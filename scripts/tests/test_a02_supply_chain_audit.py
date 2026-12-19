@@ -99,7 +99,7 @@ class ActualRepositoryAuditTests(unittest.TestCase):
         self.assertEqual(summary["lockfiles_checked"], 3)
         self.assertEqual(summary["lockfiles_valid"], 3)
         # Five local workspace crates; external closures are unchanged.
-        self.assertEqual(summary["locked_packages_total"], 244)
+        self.assertEqual(summary["locked_packages_total"], 245)
         expected_lock_counts = {
             # Total, local, external, and hashed external packages.
             "tools/hf-release/uv.lock": (53, 1, 52, 52),

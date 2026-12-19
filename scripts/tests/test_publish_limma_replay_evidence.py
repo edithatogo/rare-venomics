@@ -187,12 +187,16 @@ class ContractTests(unittest.TestCase):
                 ("edithatogo/limma-rust", True),
                 ("../limma-rust", 1467383364),
             ):
-                with self.subTest(repository=repository), self.assertRaises(replay.pub.ReleaseError):
+                with (
+                    self.subTest(repository=repository),
+                    self.assertRaises(replay.pub.ReleaseError),
+                ):
                     replay.download_artifact(
-                        source, Path(temp) / "unused", repository=repository,
+                        source,
+                        Path(temp) / "unused",
+                        repository=repository,
                         repository_id=repository_id,
                     )
-
 
 
 class DownloadAndArchiveTests(unittest.TestCase):
@@ -230,19 +234,27 @@ class DownloadAndArchiveTests(unittest.TestCase):
         source = fixture()["source_artifacts"][0]
         source.update(repository="edithatogo/limma-rust", repository_id=1467383364)
         metadata = provider(source)
-        metadata["workflow_run"].update(
-            repository_id=1467383364, head_repository_id=1467383364
-        )
+        metadata["workflow_run"].update(repository_id=1467383364, head_repository_id=1467383364)
         with tempfile.TemporaryDirectory() as temp:
             destination = Path(temp) / "archive.zip"
             with (
-                patch.object(replay.subprocess, "run", return_value=types.SimpleNamespace(
-                    stdout=json.dumps(metadata).encode())) as request,
-                patch.object(replay.subprocess, "Popen", side_effect=lambda *a, **k: POPEN(
-                    [sys.executable, "-c", f"import os; os.write(1, {ZIP!r})"], **k)),
+                patch.object(
+                    replay.subprocess,
+                    "run",
+                    return_value=types.SimpleNamespace(stdout=json.dumps(metadata).encode()),
+                ) as request,
+                patch.object(
+                    replay.subprocess,
+                    "Popen",
+                    side_effect=lambda *a, **k: POPEN(
+                        [sys.executable, "-c", f"import os; os.write(1, {ZIP!r})"], **k
+                    ),
+                ),
             ):
                 replay.download_artifact(
-                    source, destination, repository="edithatogo/limma-rust",
+                    source,
+                    destination,
+                    repository="edithatogo/limma-rust",
                     repository_id=1467383364,
                 )
                 self.assertEqual(destination.read_bytes(), ZIP)

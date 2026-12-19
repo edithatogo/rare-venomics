@@ -204,9 +204,9 @@ pub fn detect_native(
                 .zip(red.scale.zip(green.scale))
                 .map(|((r_mu, g_mu), (r_sd, g_sd))| (r_mu + g_mu, r_sd + g_sd)),
         };
-        let value = pair.zip(parameters).map(|((m, u), (mu, sd))| {
-            probability(f64::from(u32::from(m) + u32::from(u)), mu, sd)
-        });
+        let value = pair
+            .zip(parameters)
+            .map(|((m, u), (mu, sd))| probability(f64::from(u32::from(m) + u32::from(u)), mu, sd));
         if let Some(p) = value {
             counts.passing += usize::from(p < DETECTION_THRESHOLD);
         } else {

@@ -562,13 +562,13 @@ class FairReleaseAuditTests(unittest.TestCase):
             ("meth-qc", "optional = true", "optional = 1"),
             ("meth-qc", "workspace = true, optional", "workspace = 1, optional"),
             ("meth-qc", '"dep:meth-io", "dep:meth-types"', '"dep:meth-io"'),
-            ("meth-qc", "[features]", '[features]\nother = []'),
-            ("meth-qc", 'publish = false', 'publish = false\nbuild = "build.rs"'),
+            ("meth-qc", "[features]", "[features]\nother = []"),
+            ("meth-qc", "publish = false", 'publish = false\nbuild = "build.rs"'),
             ("meth-enrichment", "default = []", 'default = ["ffi"]\nffi = []'),
             (
                 "meth-enrichment",
                 "[features]",
-                '[dependencies]\nmeth-types = { workspace = true }\n\n[features]',
+                "[dependencies]\nmeth-types = { workspace = true }\n\n[features]",
             ),
         )
         for name, before, after in faults:
@@ -628,7 +628,7 @@ class FairReleaseAuditTests(unittest.TestCase):
             ('name = "meth-enrichment"', 'name = "other-enrichment"'),
             ('license = "GPL-2.0-only"', 'license = "GPL-2.0-or-later"'),
             ('license = "GPL-2.0-only"', 'license = "GPL-3.0-or-later"'),
-            ('license = "GPL-2.0-only"', 'license.workspace = true'),
+            ('license = "GPL-2.0-only"', "license.workspace = true"),
             ('license = "GPL-2.0-only"', ""),
             (
                 'license = "GPL-2.0-only"',
@@ -732,13 +732,11 @@ class FairReleaseAuditTests(unittest.TestCase):
         by_path = {}
         for annotation in annotations:
             paths = annotation["path"]
-            for path in (paths if isinstance(paths, list) else [paths]):
+            for path in paths if isinstance(paths, list) else [paths]:
                 by_path[path] = annotation["SPDX-License-Identifier"]
         self.assertEqual(by_path["tools/**"], "Apache-2.0")
         self.assertEqual(by_path["tools/sesame-rs/crates/meth-qc/**"], "GPL-2.0-or-later")
-        self.assertEqual(
-            by_path["tools/sesame-rs/crates/meth-enrichment/**"], "GPL-2.0-only"
-        )
+        self.assertEqual(by_path["tools/sesame-rs/crates/meth-enrichment/**"], "GPL-2.0-only")
         self.assertEqual(
             by_path["tools/sesame-rs/crates/meth-qc/LICENSE-GPL-3.0-or-later"],
             "GPL-3.0-or-later",

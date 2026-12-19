@@ -423,29 +423,26 @@ and the existing T07 work package. Source integration, actual hosted results,
 receiving on main, durable publication and elapsed observation are separate
 acceptance steps.
 
-Python: cProfile for complete technical-array orchestration and comparisons;
-process CPU, I/O counters and lifetime peak RSS; tracemalloc on the bounded
-invented positive control Function costs and scoped process observations. The
-full-array replay keeps allocation tracing off to preserve its memory
-envelope.
-
-R: Rprof on the original technical-array and enrichment methods, with bounded
-function and sampled heap summaries Sampled R time and positive heap changes.
-Rprof heap samples are not process RSS or complete allocation ownership.
-
-Rust/native: Callgrind and DHAT heap/copy diagnostics on unchanged enrichment
-APIs and 10,000/100,000-locus invented QC inputs; separate 32 MiB
-known-allocation control Instructions, allocation lifetime and copies on
-recorded native tools. Instrumented time is diagnostic.
-
-Shared measurement: Received central collector/evaluator plus the
-authoritative envelope/artifact verifier Full raw attempts, order, output
-hashes, limits and failures are retained.
-
-Independent consumer: Six separately assigned limma-rust runner blocks,
-complete/missing R fixtures and fixed slowdown, wrong-output and skipped-work
-controls One pair per independent job; repetitions are not additional
-independent observations.
+- **Python:** cProfile records function costs for complete technical-array
+  orchestration and comparisons. The receipt records process CPU, I/O counters
+  and lifetime peak RSS. Tracemalloc runs on the bounded invented positive
+  control; allocation tracing stays off during full-array replay to preserve
+  its memory envelope.
+- **R:** Rprof samples the original technical-array and enrichment methods.
+  Bounded function and heap summaries retain sampled time and positive heap
+  changes. These heap samples are not process RSS or complete allocation
+  ownership.
+- **Rust and native code:** Callgrind and DHAT record instructions, allocation
+  lifetime and copies for the unchanged enrichment APIs and invented
+  10,000/100,000-locus QC inputs. A separate 32 MiB allocation control checks
+  that collection is working. Instrumented time is diagnostic.
+- **Shared measurement:** The received central collector, evaluator and
+  authoritative envelope verifier retain raw attempts, execution order,
+  output hashes, limits and failures.
+- **Independent consumer:** Six separately assigned limma-rust runner blocks
+  exercise complete and missing R fixtures, with fixed slowdown, wrong-output
+  and skipped-work controls. Each job supplies one independent pair;
+  repetitions within a job do not add independent observations.
 
 Scalene remains an available Python investigation option. This continuation
 implements cProfile, tracemalloc, Rprof, Callgrind and DHAT; it does not claim

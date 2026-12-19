@@ -644,7 +644,9 @@ def replay_platform(
         [
             str(args.rscript),
             "--vanilla",
-            str(ROOT / "scripts/tests/performance_reference_profile.R") if args.profiles else str(R_DRIVER),
+            str(ROOT / "scripts/tests/performance_reference_profile.R")
+            if args.profiles
+            else str(R_DRIVER),
             name,
             str(paths["Grn"]),
             str(paths["Red"]),
@@ -661,7 +663,9 @@ def replay_platform(
         {
             "PERFORMANCE_R_DRIVER": str(R_DRIVER),
             "PERFORMANCE_R_OUTPUT": str(work / "r-profile"),
-        } if args.profiles else None,
+        }
+        if args.profiles
+        else None,
     )
     if args.profiles:
         result["r_profile"] = profiling.receive_r_profile(work / "r-profile")
@@ -806,8 +810,10 @@ def main(argv: list[str] | None = None) -> int:
     profile = profiling.PythonProfile(output / "python-profile.json") if args.profiles else None
     if profile is not None:
         receipt["profile_source_sha256"] = {
-            path: digest(ROOT / path) for path in (
-                "scripts/performance_profile.py", "scripts/tests/performance_reference_profile.R",
+            path: digest(ROOT / path)
+            for path in (
+                "scripts/performance_profile.py",
+                "scripts/tests/performance_reference_profile.R",
                 "research/contracts/performance-workloads-v1.json",
             )
         }

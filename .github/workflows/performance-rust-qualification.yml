@@ -305,23 +305,27 @@ jobs:
           memory_mib=$((available_kib * 85 / 100 / 1024))
           test "$memory_mib" -ge 6144
           printf 'memory_limit_mib=%s\nhost_available_kib=%s\n' "$memory_mib" "$available_kib" > "$output/resource-limit.txt"
+          test -x /usr/bin/time
+          /usr/bin/time --version > "$output/time-version.txt"
+          sha256sum /usr/bin/time > "$output/time-sha256.txt"
           name=atlas-p1-enrichment
           trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
           status=0
           docker run --name "$name" --cpus=2 --memory="$memory_mib"m --pids-limit=256 \
             -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+            -v "/usr/bin/time:/native-tools/time:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/qualify_reference.R:/qualification.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts:/production-scripts:ro" \
             -v "$RUNNER_TEMP/atlas-reference-input:/input:ro" \
             -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
               mkdir -p /tmp/atlas-reference
               for stage in install technical limma; do
-                /usr/bin/time -v -o "/output/$stage-resource.txt" \
+                /native-tools/time -v -o "/output/$stage-resource.txt" \
                   Rscript --vanilla /qualification.R /input /output "$stage" /tmp/atlas-reference
               done
               original_status=0
               PERFORMANCE_R_DRIVER=/qualification.R PERFORMANCE_R_OUTPUT=/output/enrichment-profile \
-                /usr/bin/time -v -o /output/enrichment-resource.txt \
+                /native-tools/time -v -o /output/enrichment-resource.txt \
                   Rscript --vanilla /production-scripts/tests/performance_reference_profile.R \
                     /input /output enrichment /tmp/atlas-reference || original_status=$?
               export_status=0
@@ -371,6 +375,8 @@ jobs:
             artifacts/reference-qualification/*-resource.txt
             artifacts/reference-qualification/container-state.json
             artifacts/reference-qualification/container.txt
+            artifacts/reference-qualification/time-version.txt
+            artifacts/reference-qualification/time-sha256.txt
             artifacts/reference-qualification/resource-limit.txt
           if-no-files-found: error
           retention-days: 14

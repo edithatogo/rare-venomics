@@ -8,8 +8,8 @@ use meth_qc::array::{
     receive_hm450_batch,
 };
 use meth_qc::detection::{
-    DetectionDesign, DetectionSignal, MAX_DETECTION_LOCI, MAX_NEGATIVE_CONTROLS,
-    NativeDetection, detect_native,
+    DetectionDesign, DetectionSignal, MAX_DETECTION_LOCI, MAX_NEGATIVE_CONTROLS, NativeDetection,
+    detect_native,
 };
 use meth_qc::{HM450_THRESHOLDS, METRIC_NAMES};
 use std::collections::HashSet;
@@ -48,7 +48,9 @@ fn table(path: &str, header: &[&str], max_rows: usize) -> Result<Vec<Vec<String>
         }
         let fields: Vec<String> = line.split('\t').map(str::to_owned).collect();
         if fields.len() != header.len()
-            || fields.iter().any(|field| field.len() > 4096 || field.chars().any(char::is_control))
+            || fields
+                .iter()
+                .any(|field| field.len() > 4096 || field.chars().any(char::is_control))
         {
             return Err("invalid fixture field count, length or control character".into());
         }
@@ -140,11 +142,19 @@ fn detection_outputs(directory: &str) -> Result<(BufWriter<File>, BufWriter<File
     let mut detection = output_file(directory, "detection.tsv")?;
     let mut background = output_file(directory, "background.tsv")?;
     writeln!(detection, "assay_id\tprobe_id\tp\tpassing\tmissing")?;
-    writeln!(background, "assay_id\tchannel\tlocation\tscale\tpresent\tmissing")?;
+    writeln!(
+        background,
+        "assay_id\tchannel\tlocation\tscale\tpresent\tmissing"
+    )?;
     Ok((detection, background))
 }
 
-fn array_mode(manifest_path: &str, control_path: &str, pair_path: &str, output: &str) -> Result<()> {
+fn array_mode(
+    manifest_path: &str,
+    control_path: &str,
+    pair_path: &str,
+    output: &str,
+) -> Result<()> {
     let manifest = table(
         manifest_path,
         &["probe_id", "m_address", "u_address", "channel"],
@@ -182,7 +192,7 @@ fn array_mode(manifest_path: &str, control_path: &str, pair_path: &str, output: 
                 "Red" => ControlChannel::Red,
                 "Both" => ControlChannel::Both,
                 "" | "NA" => ControlChannel::Unspecified,
-                _ => return Err("unrecognized native control channel".into()),
+                _ => return Err("invalid method control channel role".into()),
             },
         })
     })
@@ -220,7 +230,10 @@ fn array_mode(manifest_path: &str, control_path: &str, pair_path: &str, output: 
             ))
         })
         .collect::<Result<Vec<_>>>()?;
-    let references: Vec<_> = parsed_pairs.iter().map(|(green, red)| (green, red)).collect();
+    let references: Vec<_> = parsed_pairs
+        .iter()
+        .map(|(green, red)| (green, red))
+        .collect();
     let batch = receive_hm450_batch(&layout, &ids, &references)?;
     let (mut detection, mut background) = detection_outputs(output)?;
     let mut signals = output_file(output, "signals.tsv")?;
@@ -303,7 +316,13 @@ struct DetectionAssay {
 fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()> {
     let rows = table(
         signal_path,
-        &["assay_id", "probe_id", "design", "methylated", "unmethylated"],
+        &[
+            "assay_id",
+            "probe_id",
+            "design",
+            "methylated",
+            "unmethylated",
+        ],
         MAX_BATCH_CELLS,
     )?;
     let mut assays: Vec<DetectionAssay> = Vec::new();
@@ -358,7 +377,9 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
         }
         let control = identifier(&row[1])?;
         let assay = &mut assays[index];
-        if !seen_controls.insert(control.clone()) || assay.control_ids.len() >= MAX_NEGATIVE_CONTROLS {
+        if !seen_controls.insert(control.clone())
+            || assay.control_ids.len() >= MAX_NEGATIVE_CONTROLS
+        {
             return Err("negative-control axis is oversized or duplicated".into());
         }
         assay.control_ids.push(control);

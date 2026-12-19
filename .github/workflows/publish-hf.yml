@@ -1096,14 +1096,19 @@ jobs:
       id-token: write
     env:
       SOURCE_REVISION: ${{ github.sha }}
-      PERFORMANCE_WORK: ${{ runner.temp }}/performance-publication
-      HF_HOME: ${{ runner.temp }}/performance-publication/hub-cache
       HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
           egress-policy: audit
+      - name: Initialize runner temporary evidence paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' \
+            "PERFORMANCE_WORK=$RUNNER_TEMP/performance-publication" \
+            "HF_HOME=$RUNNER_TEMP/performance-publication/hub-cache" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.sha }}

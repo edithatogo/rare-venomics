@@ -213,8 +213,9 @@ def download_artifact(
         and type(repository_id) is int
         and repository_id > 0
         and len(repository.split("/")) == 2
-        and all(part and all(c.isalnum() or c in "._-" for c in part)
-                for part in repository.split("/")),
+        and all(
+            part and all(c.isalnum() or c in "._-" for c in part) for part in repository.split("/")
+        ),
         "download repository differs from reviewed source",
     )
     endpoint = f"repos/{repository}/actions/artifacts/{source['artifact_id']}"

@@ -5,20 +5,39 @@ from __future__ import annotations
 
 import cProfile
 import csv
-import io
 import json
 import math
 import os
-import pstats
 import resource
 import time
 import tracemalloc
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FUNCTIONS = 256
 MAX_R_ROWS = 128
+
+
+class PythonFunctionObservation(TypedDict):
+    """One public cProfile entry without caller arguments or object values."""
+
+    file: str
+    line: int
+    function: str
+    primitive_calls: int
+    calls: int
+    self_seconds: float
+    cumulative_seconds: float
+
+
+class RFunctionObservation(TypedDict):
+    """One validated aggregate row emitted by the native R profiler."""
+
+    function: str
+    total_seconds: float
+    self_seconds: float
+    positive_memory_delta_mib: float | None
 
 
 def process_snapshot() -> dict[str, int | float | None]:
@@ -45,7 +64,7 @@ def process_snapshot() -> dict[str, int | float | None]:
 
 
 def counter_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
-    result = {}
+    result: dict[str, Any] = {}
     for key in before:
         first, last = before[key], after[key]
         result[key] = last if key.startswith("lifetime_") else (
@@ -90,21 +109,27 @@ class PythonProfile:
         self.profiler.disable()
         elapsed = time.monotonic() - self.wall
         after = process_snapshot()
-        memory = None
+        memory: dict[str, int] | None = None
         if self.allocations:
             current, peak = tracemalloc.get_traced_memory()
             memory = {"current_bytes": current, "peak_bytes": peak, "trace_frames": 1}
             tracemalloc.stop()
-        stats = pstats.Stats(self.profiler, stream=io.StringIO())
-        rows = []
-        for (filename, line, name), (primitive, calls, own, cumulative, _callers) in stats.stats.items():
+        rows: list[PythonFunctionObservation] = []
+        for entry in self.profiler.getstats():
+            code = entry.code
+            if isinstance(code, str):
+                filename, line, name = "~", 0, code
+            else:
+                filename, line, name = code.co_filename, code.co_firstlineno, code.co_name
             rows.append({
                 "file": source_label(filename), "line": line, "function": name[:200],
-                "primitive_calls": primitive, "calls": calls,
-                "self_seconds": own, "cumulative_seconds": cumulative,
+                "primitive_calls": entry.callcount - entry.reccallcount,
+                "calls": entry.callcount,
+                "self_seconds": float(entry.inlinetime),
+                "cumulative_seconds": float(entry.totaltime),
             })
         rows.sort(key=lambda row: (-row["cumulative_seconds"], row["file"], row["line"]))
-        receipt = {
+        receipt: dict[str, Any] = {
             "schema_version": 1, "diagnostic_only": True,
             "performance_acceptance": False, "scientific_admission": False,
             "scope": "Python parent only; native and R children require separate profiles",
@@ -135,38 +160,33 @@ def receive_r_profile(directory: Path) -> dict[str, Any]:
         raise ValueError("R profile missing, linked or oversized")
     try:
         with metadata.open(encoding="utf-8", newline="") as stream:
-            reader = csv.DictReader(stream, delimiter="\t", strict=True)
-            if reader.fieldnames != ["metric", "value"]:
+            reader = csv.reader(stream, delimiter="\t", strict=True)
+            if next(reader, None) != ["metric", "value"]:
                 raise ValueError("invalid R profile metadata fields")
             rows = list(reader)
         required = {"sampling_seconds", "interval_seconds", "memory_profiling", "completed"}
-        if len(rows) != 4 or any(
-            set(row) != {"metric", "value"} or any(value is None for value in row.values())
-            for row in rows
-        ):
+        if len(rows) != 4 or any(len(row) != 2 for row in rows):
             raise ValueError("invalid R profile metadata")
-        values = {row["metric"]: float(row["value"]) for row in rows}
+        values: dict[str, float] = {row[0]: float(row[1]) for row in rows}
         if (set(values) != required or any(not math.isfinite(value) for value in values.values())
                 or values["sampling_seconds"] <= 0 or values["interval_seconds"] != 0.01
                 or values["memory_profiling"] not in (0, 1) or values["completed"] != 1):
             raise ValueError("incomplete or invalid R profile")
         fields = ["function", "total_seconds", "self_seconds", "positive_memory_delta_mib"]
+        result: list[RFunctionObservation] = []
         with functions.open(encoding="utf-8", newline="") as stream:
-            reader = csv.DictReader(stream, delimiter="\t", strict=True)
-            if reader.fieldnames != fields:
+            reader = csv.reader(stream, delimiter="\t", strict=True)
+            if next(reader, None) != fields:
                 raise ValueError("invalid R function fields")
-            result = []
             for row in reader:
-                if (set(row) != set(fields) or any(value is None for value in row.values())
-                        or len(result) >= MAX_R_ROWS or not row["function"]
-                        or len(row["function"]) > 200
-                        or any(ord(c) < 32 for c in row["function"])):
+                if (len(row) != len(fields) or len(result) >= MAX_R_ROWS or not row[0]
+                        or len(row[0]) > 200 or any(ord(c) < 32 for c in row[0])):
                     raise ValueError("invalid R function record")
-                total, own = float(row["total_seconds"]), float(row["self_seconds"])
+                name, total_text, own_text, memory_text = row
+                total, own = float(total_text), float(own_text)
                 if (not all(math.isfinite(v) and v >= 0 for v in (total, own))
                         or own > total + 1e-9 or total > values["sampling_seconds"] + 1e-9):
                     raise ValueError("invalid R function timing")
-                memory_text = row["positive_memory_delta_mib"]
                 memory = None if memory_text == "" else float(memory_text)
                 if (values["memory_profiling"] == 1 and
                         (memory is None or not math.isfinite(memory) or memory < 0)):
@@ -174,12 +194,12 @@ def receive_r_profile(directory: Path) -> dict[str, Any]:
                 if values["memory_profiling"] == 0 and memory is not None:
                     raise ValueError("unsupported R memory claimed")
                 result.append({
-                    "function": row["function"], "total_seconds": total, "self_seconds": own,
+                    "function": name, "total_seconds": total, "self_seconds": own,
                     "positive_memory_delta_mib": memory,
                 })
         if not result:
             raise ValueError("R profile contains no sampled functions")
-    except (csv.Error, TypeError) as error:
+    except csv.Error as error:
         raise ValueError("malformed R profile") from error
     return {
         "diagnostic_only": True, "performance_acceptance": False, "metrics": values,

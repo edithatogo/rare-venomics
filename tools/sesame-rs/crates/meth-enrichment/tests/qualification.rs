@@ -25,9 +25,7 @@ fn inputs() -> (Vec<Probe>, Vec<String>, Vec<AnnotationPair>) {
             annotation_present: i != 8,
         })
         .collect();
-    let selected = [1, 3, 5, 7, 8]
-        .map(|i| format!("cg{i:08}"))
-        .to_vec();
+    let selected = [1, 3, 5, 7, 8].map(|i| format!("cg{i:08}")).to_vec();
     let pairs = [
         (1, "10", "Body"),
         (1, "20", "TSS200"),
@@ -95,10 +93,16 @@ fn mapping_preserves_complete_axes_and_multimap_weights() {
     assert_eq!(mapped.genes().len(), 6);
     assert_eq!(mapped.probes().len(), 8);
     assert_eq!(mapped.annotation().genome_build, "hg19");
-    assert_eq!(mapped.probes()[0].disposition, ProbeDisposition::MultipleGenes);
+    assert_eq!(
+        mapped.probes()[0].disposition,
+        ProbeDisposition::MultipleGenes
+    );
     assert_eq!(mapped.probes()[1].disposition, ProbeDisposition::OneGene);
     assert_eq!(mapped.probes()[6].disposition, ProbeDisposition::Unmapped);
-    assert_eq!(mapped.probes()[7].disposition, ProbeDisposition::AnnotationAbsent);
+    assert_eq!(
+        mapped.probes()[7].disposition,
+        ProbeDisposition::AnnotationAbsent
+    );
     assert!(mapped.probes()[7].selected);
     assert_eq!(mapped.genes()[0].id, "10");
     assert_eq!(mapped.genes()[0].equivalent_cpg, 0.5);
@@ -152,8 +156,8 @@ fn source_pair_permutations_and_first_duplicate_group_are_explicit() {
 #[test]
 fn epic_v2_replicates_and_feature_aliases_do_not_collapse() {
     let groups = [
-        "exon_2", "exon_363", "exon_364", "exon_1", "3UTR", "5UTR", "TSS200", "TSS1500",
-        "exon_02", "exon_+2",
+        "exon_2", "exon_363", "exon_364", "exon_1", "3UTR", "5UTR", "TSS200", "TSS1500", "exon_02",
+        "exon_+2",
     ];
     let probes: Vec<Probe> = groups
         .iter()
@@ -207,11 +211,23 @@ fn mapping_rejects_incompatible_or_ambiguous_inputs() {
         map_probes(p, s, a, id, features).unwrap_err()
     };
     assert_eq!(
-        run(&[], &selected, &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &[],
+            &selected,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::EmptyInput
     );
     assert_eq!(
-        run(&probes, &[], &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &[],
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::EmptyInput
     );
     assert_eq!(
@@ -232,20 +248,36 @@ fn mapping_rejects_incompatible_or_ambiguous_inputs() {
     );
     assert_eq!(
         run(
-            &probes, &selected, &pairs, identity(Platform::Hm450), &[Feature::ExonBoundary]
+            &probes,
+            &selected,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::ExonBoundary]
         ),
         EnrichmentError::IncompatibleAnnotation
     );
     probes[1].id = probes[0].id.clone();
     assert_eq!(
-        run(&probes, &selected, &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &selected,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::InvalidIdentity
     );
     probes = inputs().0;
     for invalid in ["bad", "cg00000001_extra", "cg0000000x"] {
         probes[0].id = invalid.to_owned();
         assert_eq!(
-            run(&probes, &selected, &pairs, identity(Platform::Hm450), &[Feature::All]),
+            run(
+                &probes,
+                &selected,
+                &pairs,
+                identity(Platform::Hm450),
+                &[Feature::All]
+            ),
             EnrichmentError::InvalidIdentity
         );
     }
@@ -253,30 +285,57 @@ fn mapping_rejects_incompatible_or_ambiguous_inputs() {
     let mut duplicated = selected.clone();
     duplicated.push(selected[0].clone());
     assert_eq!(
-        run(&probes, &duplicated, &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &duplicated,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::InvalidIdentity
     );
     assert_eq!(
         run(
-            &probes, &["cg99999999".to_owned()], &pairs, identity(Platform::Hm450),
+            &probes,
+            &["cg99999999".to_owned()],
+            &pairs,
+            identity(Platform::Hm450),
             &[Feature::All]
         ),
         EnrichmentError::InvalidIdentity
     );
     pairs[0].gene = "not-an-entrez-id".to_owned();
     assert_eq!(
-        run(&probes, &selected, &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &selected,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::InvalidIdentity
     );
     pairs = inputs().2;
     probes[0].annotation_present = false;
     assert_eq!(
-        run(&probes, &selected, &pairs, identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &selected,
+            &pairs,
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::IncompatibleAnnotation
     );
     probes = inputs().0;
     assert_eq!(
-        run(&probes, &selected, &[], identity(Platform::Hm450), &[Feature::All]),
+        run(
+            &probes,
+            &selected,
+            &[],
+            identity(Platform::Hm450),
+            &[Feature::All]
+        ),
         EnrichmentError::NoSelectedGenes
     );
 }
@@ -308,7 +367,10 @@ fn legacy_feature_names_and_epic_exon_boundary_are_supported() {
 fn native_family_receiver_preserves_raw_values_and_full_bh() {
     let family = prepare_family(&mapping(), &sets()).unwrap();
     assert_eq!(family.sets().len(), 4);
-    assert_eq!(family.sets()[3].disposition, SetDisposition::NoGeneInUniverse);
+    assert_eq!(
+        family.sets()[3].disposition,
+        SetDisposition::NoGeneInUniverse
+    );
     assert_eq!(family.sets()[0].source_genes, 3);
     assert_eq!(family.sets()[0].eligible_genes, 2);
     assert_eq!(family.requests().next().unwrap().fractional_de, 1.0);
@@ -416,14 +478,16 @@ fn short_bias_series_and_undefined_odds_are_explicit() {
         &[Feature::All],
     )
     .unwrap();
-    assert!(prepare_family(
-        &mapped,
-        &[GeneSet {
-            id: "zero-odds".to_owned(),
-            genes: vec!["30".to_owned()],
-        }]
-    )
-    .is_err());
+    assert!(
+        prepare_family(
+            &mapped,
+            &[GeneSet {
+                id: "zero-odds".to_owned(),
+                genes: vec!["30".to_owned()],
+            }]
+        )
+        .is_err()
+    );
 }
 
 fn enumerate(red: usize, white: usize, draws: usize, odds: f64, q: usize) -> f64 {
@@ -454,9 +518,11 @@ fn weighted_urn_matches_independent_small_sequence_enumeration() {
             for draws in 0..=red + white {
                 for odds in [0.25, 0.5, 1.0, 2.0, 4.0] {
                     for q in 0..=red {
-                        let actual =
-                            diagnostic_wallenius_tail(&request(red, white, draws, odds, q), 100_000)
-                                .unwrap();
+                        let actual = diagnostic_wallenius_tail(
+                            &request(red, white, draws, odds, q),
+                            100_000,
+                        )
+                        .unwrap();
                         close(actual, enumerate(red, white, draws, odds, q));
                     }
                 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 use meth_qc::detection::{
-    DetectionDesign, DetectionError, DetectionSignal, MAX_DETECTION_LOCI,
-    MAX_NEGATIVE_CONTROLS, detect_native,
+    DetectionDesign, DetectionError, DetectionSignal, MAX_DETECTION_LOCI, MAX_NEGATIVE_CONTROLS,
+    detect_native,
 };
 use meth_qc::{DETECTION_THRESHOLD, DetectionCounts};
 
@@ -35,7 +35,14 @@ fn even_odd_backgrounds_drop_zero_and_missing_independently() {
     assert_eq!(result.red_background().present(), 3);
     assert_eq!(result.red_background().missing(), 1);
     assert_eq!(result.probabilities(), &[Some(0.5); 3]);
-    assert_eq!(result.counts(), DetectionCounts { total: 3, passing: 0, missing: 0 });
+    assert_eq!(
+        result.counts(),
+        DetectionCounts {
+            total: 3,
+            passing: 0,
+            missing: 0
+        }
+    );
 }
 
 #[test]
@@ -58,10 +65,17 @@ fn degenerate_background_obeys_native_equality_and_full_denominator() {
         })
         .collect();
     let result = detect_native(&input, &[Some(100); 4], &[Some(100); 4]).unwrap();
-    for chunk in result.probabilities().chunks_exact(5) {
+    for chunk in result.probabilities().as_chunks::<5>().0.iter() {
         assert_eq!(chunk, &[Some(1.0), Some(0.0), Some(0.0), None, None]);
     }
-    assert_eq!(result.counts(), DetectionCounts { total: 15, passing: 6, missing: 6 });
+    assert_eq!(
+        result.counts(),
+        DetectionCounts {
+            total: 15,
+            passing: 6,
+            missing: 6
+        }
+    );
 }
 
 #[test]
@@ -75,11 +89,25 @@ fn channel_missingness_is_not_a_pass_or_a_shrunken_universe() {
     assert_eq!(result.probabilities(), &[None, Some(0.0), None]);
     assert_eq!(result.green_background().location(), None);
     assert_eq!(result.green_background().scale(), None);
-    assert_eq!(result.counts(), DetectionCounts { total: 3, passing: 1, missing: 2 });
+    assert_eq!(
+        result.counts(),
+        DetectionCounts {
+            total: 3,
+            passing: 1,
+            missing: 2
+        }
+    );
     for empty in [vec![], vec![None, Some(0)]] {
         let missing = detect_native(&input, &empty, &empty).unwrap();
         assert_eq!(missing.probabilities(), &[None; 3]);
-        assert_eq!(missing.counts(), DetectionCounts { total: 3, passing: 0, missing: 3 });
+        assert_eq!(
+            missing.counts(),
+            DetectionCounts {
+                total: 3,
+                passing: 0,
+                missing: 3
+            }
+        );
     }
 }
 
@@ -124,7 +152,11 @@ fn all_u16_positive_signals_are_bounded_monotone_and_use_strict_threshold() {
         )
         .unwrap();
         let values: Vec<_> = result.probabilities().iter().map(|p| p.unwrap()).collect();
-        assert!(values.iter().all(|p| p.is_finite() && (0.0..=1.0).contains(p)));
+        assert!(
+            values
+                .iter()
+                .all(|p| p.is_finite() && (0.0..=1.0).contains(p))
+        );
         assert!(values.windows(2).all(|pair| pair[0] >= pair[1]));
         assert_eq!(
             result.counts().passing,
@@ -165,7 +197,13 @@ fn seeded_permutation_color_exchange_scale_and_duplicate_control_invariants() {
         let mut reversed_signals = signals.clone();
         reversed_signals.reverse();
         let reversed = detect_native(&reversed_signals, &green, &red).unwrap();
-        assert!(reference.probabilities().iter().rev().eq(reversed.probabilities()));
+        assert!(
+            reference
+                .probabilities()
+                .iter()
+                .rev()
+                .eq(reversed.probabilities())
+        );
         let swapped: Vec<_> = signals
             .iter()
             .map(|row| signal(row.design, row.unmethylated, row.methylated))
@@ -206,7 +244,10 @@ fn seeded_permutation_color_exchange_scale_and_duplicate_control_invariants() {
 #[test]
 fn malformed_shapes_and_resource_limits_return_typed_errors() {
     let row = signal(DetectionDesign::TypeII, Some(1), Some(2));
-    assert_eq!(detect_native(&[], &[], &[]), Err(DetectionError::EmptyUniverse));
+    assert_eq!(
+        detect_native(&[], &[], &[]),
+        Err(DetectionError::EmptyUniverse)
+    );
     assert_eq!(
         detect_native(&[row], &[Some(1)], &[]),
         Err(DetectionError::NegativeControlShape)

@@ -29,6 +29,32 @@ class ProfileTests(unittest.TestCase):
             self.assertGreater(record["elapsed_instrumented_seconds"], 0)
             self.assertFalse(tracemalloc.is_tracing())
 
+    def test_public_profiler_preserves_recursive_and_builtin_call_counts(self):
+        def descend(remaining):
+            return 0 if remaining == 0 else 1 + descend(remaining - 1)
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "recursive.json"
+            with profile.PythonProfile(output):
+                self.assertEqual(descend(4), 4)
+                self.assertEqual(sum(range(10)), 45)
+            record = json.loads(output.read_text())
+            recursive = [
+                row for row in record["functions"]
+                if row["function"] == "descend"
+            ]
+            self.assertEqual(len(recursive), 1)
+            self.assertEqual(recursive[0]["calls"], 5)
+            self.assertEqual(recursive[0]["primitive_calls"], 1)
+            self.assertGreaterEqual(recursive[0]["cumulative_seconds"],
+                                    recursive[0]["self_seconds"])
+            builtins = [row for row in record["functions"] if row["file"] == "~"]
+            self.assertTrue(any("sum" in row["function"] for row in builtins))
+            self.assertTrue(all(row["line"] == 0 for row in builtins))
+            self.assertTrue(all(
+                0 <= row["primitive_calls"] <= row["calls"] for row in record["functions"]
+            ))
+
     def test_failure_is_retained_and_propagated(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "profile.json"

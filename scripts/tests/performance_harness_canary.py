@@ -752,9 +752,12 @@ def main() -> int:
         pin, _ = research.load(ROOT / PIN_PATH, max_bytes=MAX_FILE)
         destination = args.prepare_runtime.absolute()
         temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-        if (os.environ.get("GITHUB_ACTIONS") != "true"
-                or destination.exists() or destination.is_symlink()
-                or not destination.parent.resolve(strict=True).is_relative_to(temporary)):
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or destination.exists()
+            or destination.is_symlink()
+            or not destination.parent.resolve(strict=True).is_relative_to(temporary)
+        ):
             raise ValueError("runtime destination must be new in runner temporary storage")
         receive_runtime(validate_pin(pin), destination)
         return 0

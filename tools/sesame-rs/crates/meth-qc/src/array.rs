@@ -9,8 +9,8 @@
 //! specimen identity, independent samples, or scientific admission.
 
 use crate::detection::{
-    DetectionDesign, DetectionError, DetectionSignal, MAX_DETECTION_LOCI,
-    MAX_NEGATIVE_CONTROLS, NativeDetection, detect_native,
+    DetectionDesign, DetectionError, DetectionSignal, MAX_DETECTION_LOCI, MAX_NEGATIVE_CONTROLS,
+    NativeDetection, detect_native,
 };
 use crate::{Hm450SummaryInput, QcError, QcSummary, summarize_hm450};
 use meth_io::{Idat, ProbeChannel, ProbeManifest, SignalError, extract_raw_signals};
@@ -22,7 +22,10 @@ use std::fmt::{Display, Formatter};
 pub const MAX_BATCH_ASSAYS: usize = 16;
 pub const MAX_BATCH_CELLS: usize = 8_000_000;
 
-/// Manifest channel metadata. The selected native controls have one channel.
+/// Channel role selected by MethylAid's native Type/ExtendedType rules.
+///
+/// This is not the control annotation's `Color` field. The native numerical
+/// method does not use that field to choose red or green intensities.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ControlChannel {
     Green,
@@ -31,7 +34,10 @@ pub enum ControlChannel {
     Unspecified,
 }
 
-/// Unmodified native control annotation, before any address join.
+/// Native control identity with an explicitly declared method channel role.
+///
+/// Preserve original annotation colours in source provenance; do not copy them
+/// into `channel`. Selected roles are checked against native subtype rules.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ControlSpec {
     pub address: u32,
@@ -77,7 +83,7 @@ impl Display for ArrayError {
             Self::ResourceLimit => f.write_str("HM450 array resource limit exceeded"),
             Self::ControlIdentity => f.write_str("blank, zero or duplicate control identity"),
             Self::ControlSelection => f.write_str("native control selection is not one-to-one"),
-            Self::ControlChannel => f.write_str("selected control channel metadata disagrees"),
+            Self::ControlChannel => f.write_str("selected method control channel disagrees"),
             Self::MissingNegativeControls => f.write_str("native negative controls are absent"),
             Self::IncompleteProbeMapping { index } => {
                 write!(f, "probe {index} has an incomplete native address mapping")
@@ -86,7 +92,10 @@ impl Display for ArrayError {
                 write!(f, "probe {index} has an address absent from the IDAT pair")
             }
             Self::MissingControlAddress { index } => {
-                write!(f, "control {index} has an address absent from the IDAT pair")
+                write!(
+                    f,
+                    "control {index} has an address absent from the IDAT pair"
+                )
             }
             Self::MissingSelectedControl { index } => {
                 write!(f, "selected control {index} has zero intensity")
@@ -158,10 +167,7 @@ impl Hm450ArrayLayout {
                     slots.extend(slot);
                 }
                 "BISULFITE CONVERSION I" => {
-                    for (offset, token) in ["C1", "C2", "C3", "C4", "C5", "C6"]
-                        .iter()
-                        .enumerate()
-                    {
+                    for (offset, token) in ["C1", "C2", "C3", "C4", "C5", "C6"].iter().enumerate() {
                         if control.extended_type.contains(token) {
                             slots.push(offset + 4);
                         }
@@ -264,10 +270,7 @@ fn positive_median(values: impl Iterator<Item = Option<u16>>) -> Result<f64, Arr
     })
 }
 
-fn control_intensities(
-    idat: &Idat<'_>,
-    layout: &Hm450ArrayLayout,
-) -> Vec<Option<u16>> {
+fn control_intensities(idat: &Idat<'_>, layout: &Hm450ArrayLayout) -> Vec<Option<u16>> {
     let mut values = vec![None; layout.controls.len()];
     for row in idat.rows() {
         if let Some(&index) = layout.control_index.get(&row.address) {
@@ -291,8 +294,7 @@ pub fn receive_hm450(
     if green.barcode() != red.barcode() {
         return Err(ArrayError::PairBarcodeMismatch);
     }
-    let raw = extract_raw_signals(green, red, &layout.manifest, 0)
-        .map_err(ArrayError::Signals)?;
+    let raw = extract_raw_signals(green, red, &layout.manifest, 0).map_err(ArrayError::Signals)?;
     let signals: Vec<DetectionSignal> = raw
         .rows()
         .iter()

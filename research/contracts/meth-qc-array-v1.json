@@ -137,13 +137,27 @@
       "incomplete required probe mapping",
       "missing required probe/negative/selected control address",
       "duplicate/zero control address",
-      "ambiguous/missing control subtype or channel mismatch",
+      "ambiguous/missing control subtype or declared method channel mismatch",
       "zero selected scalar control",
       "all-missing M or U median"
     ],
     "unused_control_annotations": "intersection with observed addresses is allowed; unselected absent controls are not required",
     "platform_identity": "structural shape/cardinality does not authenticate HM450; external manifest provenance and complete original-runtime comparison are required",
-    "sample_identity": "barcodes/names and duplicate technical columns do not establish biological identity or independence"
+    "sample_identity": "barcodes/names and duplicate technical columns do not establish biological identity or independence",
+    "control_channel_boundary": {
+      "method_role": "The transport channel field is a declared MethylAid numerical role derived from Type and ExtendedType and checked independently by the Rust adapter.",
+      "original_annotation_color": "The native control Color annotation is preserved separately as provenance; as.background does not use it to select IntGrn or IntRed.",
+      "selected_roles": "NP C/G green; NP A/T red; BS C1/C2/C3 green; BS C4/C5/C6 red; HYB High/Low green.",
+      "negative_role": "Both channels are required.",
+      "unused_role": "Unspecified; no invented numerical channel.",
+      "original_method_source": "native_reference.sources.R/summarizedData.R; exact installed as.background body is checked before qualification.",
+      "prior_failure": {
+        "run_id": 50468413589,
+        "job_id": 155723657122,
+        "reason": "Original control Color values were incorrectly interpreted as channel enum values.",
+        "accepted": false
+      }
+    }
   },
   "bounds": {
     "loci_per_assay": 1500000,
@@ -254,7 +268,8 @@
         "detection_missing"
       ]
     },
-    "output_policy": "new destination only; per-locus/control matrices are temporary and never uploaded by the native oracle"
+    "output_policy": "new destination only; per-locus/control matrices are temporary and never uploaded by the native oracle",
+    "control_channel_semantics": "Explicit native-method role, never a direct copy or guessed normalization of minfi TypeControl Color."
   },
   "qualification": {
     "driver": "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
@@ -336,7 +351,8 @@
       "array-receipt.tsv",
       "array-failure.tsv when failed",
       "runtime-versions.tsv",
-      "session-info.txt"
+      "session-info.txt",
+      "native-control-colour-inventory.tsv"
     ],
     "cleanup": "temporary manifest/control exports and full candidate probe vectors deleted on success and error",
     "maturity_status": "executable candidate; exact candidate and receiving-tree hosted evidence is required before acceptance",
@@ -348,7 +364,24 @@
       "production rollout/update/rollback admission"
     ],
     "installed_reference_verification": "Five pinned original MethylAid source files downloaded only to the hosted temporary directory, checked against frozen SHA-256, and parsed without executing their bodies. Eight installed function/method formals and bodies compared to those source definitions before numerical qualification.",
-    "oracle_output_numeric_validation": "Literal NA is the sole missing numeric token; malformed text or nonfinite numeric tokens cannot coerce to a passing missing comparison. Literal identifiers such as NA remain identifiers."
+    "oracle_output_numeric_validation": "Literal NA is the sole missing numeric token; malformed text or nonfinite numeric tokens cannot coerce to a passing missing comparison. Literal identifiers such as NA remain identifiers.",
+    "control_metadata_qualification": {
+      "full_original_annotation": "temporary export with retained SHA-256 only",
+      "aggregate_inventory": "type, original Color, explicit Color missingness, method channel role and control count; no addresses or intensities",
+      "bounds": {
+        "annotation_rows": 65536,
+        "type_levels": 32,
+        "color_levels": 32,
+        "field_characters": 128,
+        "nonempty_inventory_rows": 256
+      },
+      "invariants": [
+        "original Color substitutions leave method roles unchanged",
+        "exact control-row permutation",
+        "missing, duplicated and ambiguous selected subtypes reject",
+        "wrong selected channel role rejects before IDAT execution"
+      ]
+    }
   },
   "licensing": {
     "source": "GPL-2.0-or-later",

@@ -40,11 +40,15 @@ def make_pin(payloads=None):
                 "git_blob": blob(raw),
             }
             for name, raw in zip(canary.MODULES, payloads, strict=True)
-        ] + [
+        ]
+        + [
             {
-                "path": path, "sha256": canary.digest(b"verified fixture\n"),
-                "size_bytes": len(b"verified fixture\n"), "git_blob": blob(b"verified fixture\n"),
-            } for path in sorted(canary.VERIFIER_PATHS)
+                "path": path,
+                "sha256": canary.digest(b"verified fixture\n"),
+                "size_bytes": len(b"verified fixture\n"),
+                "git_blob": blob(b"verified fixture\n"),
+            }
+            for path in sorted(canary.VERIFIER_PATHS)
         ],
         "protocol": copy.deepcopy(canary.PROTOCOL),
     }

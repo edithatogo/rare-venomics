@@ -53,8 +53,7 @@ fn boolean(value: &str) -> Result<bool> {
 fn near(a: f64, b: f64) -> bool {
     a.is_finite()
         && b.is_finite()
-        && ((a - b).abs() <= TOLERANCE
-            || (a - b).abs() <= TOLERANCE * a.abs().max(b.abs()))
+        && ((a - b).abs() <= TOLERANCE || (a - b).abs() <= TOLERANCE * a.abs().max(b.abs()))
 }
 
 #[derive(Default)]
@@ -88,7 +87,9 @@ fn rows(
     )?;
     let reader = BufReader::new(File::open(&path)?);
     let mut lines = reader.lines();
-    let first = lines.next().ok_or_else(|| failure("missing TSV header"))??;
+    let first = lines
+        .next()
+        .ok_or_else(|| failure("missing TSV header"))??;
     ensure(
         first.split('\t').collect::<Vec<_>>() == header,
         format!("{name}: schema mismatch"),
@@ -139,7 +140,10 @@ fn verify_hashes(directory: &Path) -> Result<()> {
         "pwf-cases.tsv",
         "urn-cases.tsv",
     ] {
-        ensure(files.contains(required), format!("missing hash: {required}"))?;
+        ensure(
+            files.contains(required),
+            format!("missing hash: {required}"),
+        )?;
     }
     let status = Command::new("sha256sum")
         .args(["--check", "--strict", "sha256sums.txt"])
@@ -196,7 +200,9 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
     let mut metadata = BTreeMap::new();
     rows(directory, "metadata.tsv", &["key", "value"], |_, row| {
         ensure(
-            metadata.insert(row[0].to_owned(), row[1].to_owned()).is_none(),
+            metadata
+                .insert(row[0].to_owned(), row[1].to_owned())
+                .is_none(),
             "duplicate metadata key",
         )
     })?;
@@ -208,7 +214,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             "annotation_release",
             "IlluminaHumanMethylation450kanno.ilmn12.hg19@0.6.1",
         ),
-        ("native_revision", "3ca88f7dada1aece92cf3f9776eaf50ac010471e"),
+        (
+            "native_revision",
+            "3ca88f7dada1aece92cf3f9776eaf50ac010471e",
+        ),
         ("scientific_admission", "false"),
         ("original_source_qualified", "true"),
     ] {
@@ -224,7 +233,9 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         &["package", "version", "license"],
         |_, row| {
             ensure(
-                packages.insert(row[0].to_owned(), row[1].to_owned()).is_none(),
+                packages
+                    .insert(row[0].to_owned(), row[1].to_owned())
+                    .is_none(),
                 "duplicate native package",
             )
         },
@@ -271,7 +282,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             Ok(())
         },
     )?;
-    ensure(probes.len() == 4000 && selected.len() == 200, "fixture axis drift")?;
+    ensure(
+        probes.len() == 4000 && selected.len() == 200,
+        "fixture axis drift",
+    )?;
     let mut pairs = Vec::new();
     let mut pair_weights = Vec::new();
     rows(
@@ -358,7 +372,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             Ok(())
         },
     )?;
-    ensure(genes.len() == mapping.genes().len(), "gene universe length drift")?;
+    ensure(
+        genes.len() == mapping.genes().len(),
+        "gene universe length drift",
+    )?;
     for (actual, native) in mapping.genes().iter().zip(&genes) {
         ensure(
             actual.id == native.id
@@ -380,14 +397,20 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         &["case", "ordinal", "selected", "equivalent_cpg", "pwf"],
         |_, row| {
             let case = pwf_cases.entry(row[0].to_owned()).or_default();
-            ensure(integer(row[1])? == case.selected.len() + 1, "PWF case order drift")?;
+            ensure(
+                integer(row[1])? == case.selected.len() + 1,
+                "PWF case order drift",
+            )?;
             case.selected.push(boolean(row[2])?);
             case.bias.push(number(row[3])?);
             case.expected.push(number(row[4])?);
             Ok(())
         },
     )?;
-    ensure(pwf_cases.len() == 56, "missing independent native PWF cases")?;
+    ensure(
+        pwf_cases.len() == 56,
+        "missing independent native PWF cases",
+    )?;
     for (name, case) in pwf_cases {
         let actual = estimate_probability_weights(&case.selected, &case.bias)?;
         for (value, native) in actual.into_iter().zip(case.expected) {
@@ -409,12 +432,20 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             ensure(matches!(row[0], "GO" | "Reactome"), "unknown collection")?;
             let collection = collections.entry(row[0].to_owned()).or_default();
             ensure(
-                collection.index.insert(row[1].to_owned(), collection.sets.len()).is_none(),
+                collection
+                    .index
+                    .insert(row[1].to_owned(), collection.sets.len())
+                    .is_none(),
                 "duplicate set identity",
             )?;
             let eligible = integer(row[3])?;
             ensure(
-                row[4] == if eligible > 0 { "tested" } else { "no_gene_in_tested_universe" },
+                row[4]
+                    == if eligible > 0 {
+                        "tested"
+                    } else {
+                        "no_gene_in_tested_universe"
+                    },
                 "inconsistent set disposition",
             )?;
             collection.sets.push(GeneSet {
@@ -431,7 +462,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             Ok(())
         },
     )?;
-    ensure(collections.len() == 2, "both prespecified families are required")?;
+    ensure(
+        collections.len() == 2,
+        "both prespecified families are required",
+    )?;
     let gene_ids: BTreeSet<&str> = genes.iter().map(|gene| gene.id.as_str()).collect();
     rows(
         directory,
@@ -458,9 +492,20 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         directory,
         "set-intermediates.tsv",
         &[
-            "collection", "set_id", "disposition", "N", "fractional_DE",
-            "native_integer_DE", "draws", "pwf_inside", "pwf_outside", "odds",
-            "raw_p", "received_p", "raw_fdr", "received_fdr",
+            "collection",
+            "set_id",
+            "disposition",
+            "N",
+            "fractional_DE",
+            "native_integer_DE",
+            "draws",
+            "pwf_inside",
+            "pwf_outside",
+            "odds",
+            "raw_p",
+            "received_p",
+            "raw_fdr",
+            "received_fdr",
         ],
         |_, row| {
             let collection = collections
@@ -481,7 +526,8 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 ensure(
                     row[2] == "no_gene_in_tested_universe"
                         && [4, 5, 7, 8, 9, 10, 11, 12, 13]
-                            .iter().all(|&column| row[column] == "NA"),
+                            .iter()
+                            .all(|&column| row[column] == "NA"),
                     "empty set carries a manufactured test result",
                 )?;
                 return Ok(());
@@ -504,7 +550,9 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 raw_p: number(row[10])?,
                 raw_fdr: number(row[12])?,
             });
-            collection.received.push((number(row[11])?, number(row[13])?));
+            collection
+                .received
+                .push((number(row[11])?, number(row[13])?));
             Ok(())
         },
     )?;
@@ -512,7 +560,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         directory,
         "native-tail-audit.tsv",
         &[
-            "collection", "set_id", "original_tail_sum", "native_zero_fallback",
+            "collection",
+            "set_id",
+            "original_tail_sum",
+            "native_zero_fallback",
             "precise_inclusive_tail",
         ],
         |_, row| {
@@ -521,11 +572,17 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 .ok_or_else(|| failure("tail audit has unknown collection"))?;
             ensure(
                 collection.index.contains_key(row[1])
-                    && collection.audits.insert(row[1].to_owned(), TailAudit {
-                        original_sum: number(row[2])?,
-                        fallback: boolean(row[3])?,
-                        precise: number(row[4])?,
-                    }).is_none(),
+                    && collection
+                        .audits
+                        .insert(
+                            row[1].to_owned(),
+                            TailAudit {
+                                original_sum: number(row[2])?,
+                                fallback: boolean(row[3])?,
+                                precise: number(row[4])?,
+                            },
+                        )
+                        .is_none(),
                 "unknown or duplicate native tail audit",
             )
         },
@@ -554,7 +611,11 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         )?;
         let family_started = Instant::now();
         let family = prepare_family(&mapping, &collection.sets)?;
-        writeln!(resource, "{name}_pwf_and_sets\t{:.17e}", family_started.elapsed().as_secs_f64())?;
+        writeln!(
+            resource,
+            "{name}_pwf_and_sets\t{:.17e}",
+            family_started.elapsed().as_secs_f64()
+        )?;
         for (actual, native) in family.pwf().iter().zip(&genes) {
             checks.compare("full-universe native PWF", *actual, native.pwf)?;
         }
@@ -567,12 +628,22 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             )?;
             if expected.tested {
                 checks.compare(
-                    "PWF inside", actual.pwf_inside.ok_or_else(|| failure("missing inside PWF"))?,
-                    expected.inside.ok_or_else(|| failure("missing native inside PWF"))?,
+                    "PWF inside",
+                    actual
+                        .pwf_inside
+                        .ok_or_else(|| failure("missing inside PWF"))?,
+                    expected
+                        .inside
+                        .ok_or_else(|| failure("missing native inside PWF"))?,
                 )?;
                 checks.compare(
-                    "PWF outside", actual.pwf_outside.ok_or_else(|| failure("missing outside PWF"))?,
-                    expected.outside.ok_or_else(|| failure("missing native outside PWF"))?,
+                    "PWF outside",
+                    actual
+                        .pwf_outside
+                        .ok_or_else(|| failure("missing outside PWF"))?,
+                    expected
+                        .outside
+                        .ok_or_else(|| failure("missing native outside PWF"))?,
                 )?;
             } else {
                 empty_sets += 1;
@@ -580,7 +651,11 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         }
         let receive_started = Instant::now();
         let received = receive_native_tails(&family, &collection.native)?;
-        writeln!(resource, "{name}_receive_and_bh\t{:.17e}", receive_started.elapsed().as_secs_f64())?;
+        writeln!(
+            resource,
+            "{name}_receive_and_bh\t{:.17e}",
+            receive_started.elapsed().as_secs_f64()
+        )?;
         ensure(
             received.len() == collection.received.len()
                 && collection.audits.len() == received.len(),
@@ -597,14 +672,22 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 (row.received_fdr <= 0.05) == (native_fdr <= 0.05),
                 "received significance decision changed",
             )?;
-            let audit = collection.audits.get(&row.request.set_id)
+            let audit = collection
+                .audits
+                .get(&row.request.set_id)
                 .ok_or_else(|| failure("missing tested tail audit"))?;
-            ensure(audit.fallback == (audit.original_sum == 0.0), "fallback predicate drift")?;
+            ensure(
+                audit.fallback == (audit.original_sum == 0.0),
+                "fallback predicate drift",
+            )?;
             if !audit.fallback {
                 checks.compare("original native tail sum", row.raw_p, audit.original_sum)?;
             }
             if row.request.reported_de == 0 {
-                ensure(audit.precise == 1.0, "uncorroborated native zero-count boundary")?;
+                ensure(
+                    audit.precise == 1.0,
+                    "uncorroborated native zero-count boundary",
+                )?;
             }
             fallback_count += usize::from(audit.fallback);
             diagnostic_total += 1;
@@ -614,16 +697,26 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                     precise_tail_mismatches += usize::from(!near(value, audit.precise));
                     recurrence.push(value);
                     writeln!(
-                        diagnostic, "{name}\t{}\t{:.17e}\t{:.17e}\t{value:.17e}\t{:.17e}\t{}\tcomputed",
-                        row.request.set_id, row.raw_p, row.received_p, audit.precise, audit.fallback,
+                        diagnostic,
+                        "{name}\t{}\t{:.17e}\t{:.17e}\t{value:.17e}\t{:.17e}\t{}\tcomputed",
+                        row.request.set_id,
+                        row.raw_p,
+                        row.received_p,
+                        audit.precise,
+                        audit.fallback,
                     )?;
                 }
                 Err(error) => {
                     recurrence_complete = false;
                     diagnostic_errors += 1;
                     writeln!(
-                        diagnostic, "{name}\t{}\t{:.17e}\t{:.17e}\tNA\t{:.17e}\t{}\t{error}",
-                        row.request.set_id, row.raw_p, row.received_p, audit.precise, audit.fallback,
+                        diagnostic,
+                        "{name}\t{}\t{:.17e}\t{:.17e}\tNA\t{:.17e}\t{}\t{error}",
+                        row.request.set_id,
+                        row.raw_p,
+                        row.received_p,
+                        audit.precise,
+                        audit.fallback,
                     )?;
                 }
             }
@@ -637,7 +730,11 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 decision_changes += usize::from((*value <= 0.05) != (expected.1 <= 0.05));
             }
         }
-        writeln!(resource, "{name}_diagnostic_recurrence\t{:.17e}", tail_started.elapsed().as_secs_f64())?;
+        writeln!(
+            resource,
+            "{name}_diagnostic_recurrence\t{:.17e}",
+            tail_started.elapsed().as_secs_f64()
+        )?;
     }
     let mut urn_mismatches = 0;
     let mut urn_errors = 0;
@@ -645,8 +742,14 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         directory,
         "urn-cases.tsv",
         &[
-            "red", "white", "draws", "odds", "fractional_DE", "native_integer_DE",
-            "raw_sum", "precise_inclusive_tail",
+            "red",
+            "white",
+            "draws",
+            "odds",
+            "fractional_DE",
+            "native_integer_DE",
+            "raw_sum",
+            "precise_inclusive_tail",
         ],
         |ordinal, row| {
             let request = TailRequest {
@@ -679,15 +782,24 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
     writeln!(report, "metric\tvalue")?;
     for (key, value) in [
         ("native_mapping_pwf_family_receiver", "passed".to_owned()),
-        ("qualified_fixture", "HM450_4000_CpGs_200_selected_GO_Reactome_v98".to_owned()),
+        (
+            "qualified_fixture",
+            "HM450_4000_CpGs_200_selected_GO_Reactome_v98".to_owned(),
+        ),
         ("numeric_comparisons", checks.count.to_string()),
-        ("maximum_absolute_error", format!("{:.17e}", checks.maximum_absolute_error)),
+        (
+            "maximum_absolute_error",
+            format!("{:.17e}", checks.maximum_absolute_error),
+        ),
         ("tested_sets", tested_sets.to_string()),
         ("empty_sets_retained", empty_sets.to_string()),
         ("diagnostic_terms", diagnostic_total.to_string()),
         ("diagnostic_errors", diagnostic_errors.to_string()),
         ("native_tail_mismatches", native_tail_mismatches.to_string()),
-        ("precise_tail_mismatches", precise_tail_mismatches.to_string()),
+        (
+            "precise_tail_mismatches",
+            precise_tail_mismatches.to_string(),
+        ),
         ("diagnostic_bh_mismatches", bh_mismatches.to_string()),
         ("diagnostic_decision_changes", decision_changes.to_string()),
         ("native_exact_zero_fallbacks", fallback_count.to_string()),
@@ -695,18 +807,28 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         ("native_urn_mismatches", urn_mismatches.to_string()),
         ("native_urn_errors", urn_errors.to_string()),
         ("diagnostic_native_tail_parity", tail_parity.to_string()),
-        ("standalone_native_replacement_qualified", "false".to_owned()),
+        (
+            "standalone_native_replacement_qualified",
+            "false".to_owned(),
+        ),
         ("scientific_admission", "false".to_owned()),
     ] {
         writeln!(report, "{key}\t{value}")?;
     }
-    writeln!(resource, "total_exchange_and_checks\t{:.17e}", started.elapsed().as_secs_f64())?;
+    writeln!(
+        resource,
+        "total_exchange_and_checks\t{:.17e}",
+        started.elapsed().as_secs_f64()
+    )?;
     println!(
         "Native-input Rust slice passed for {tested_sets} complete-family terms; \
          bounded recurrence parity={tail_parity}. Standalone replacement remains unqualified."
     );
     if strict_tail {
-        ensure(tail_parity, "full-family native tail parity failed; see unfiltered diagnostics")?;
+        ensure(
+            tail_parity,
+            "full-family native tail parity failed; see unfiltered diagnostics",
+        )?;
     }
     Ok(())
 }
@@ -714,7 +836,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
 // This deterministic profile fixture is invented and cannot create an oracle
 // receipt. It exercises the same kernels without requiring public data downloads.
 fn synthetic_benchmark(iterations: usize) -> Result<()> {
-    ensure((1..=1000).contains(&iterations), "benchmark iterations must be 1..1000")?;
+    ensure(
+        (1..=1000).contains(&iterations),
+        "benchmark iterations must be 1..1000",
+    )?;
     let probes: Vec<Probe> = (0..1024)
         .map(|index| Probe {
             id: format!("cg{index:08}"),

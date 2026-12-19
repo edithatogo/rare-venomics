@@ -509,6 +509,8 @@ def _audit_reviewed_method_disposition(
     expected_member: str,
 ) -> dict[str, Any]:
     """Check only the two named reviewed boundaries, never a generic GPL exception."""
+    expected_features: dict[str, list[str]]
+    expected_dependencies: dict[str, dict[str, bool]]
     if expected_member == METH_QC_MEMBER:
         name, license_id = "meth-qc", METH_QC_LICENSE
         disposition_name = "meth-qc-feature-qualified-gpl-v2"
@@ -675,7 +677,7 @@ def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[s
         )
 
     if isinstance(raw_members, list) and (
-        len(members) != len(raw_members) or len(members) != len(set(members))
+        len(members) != len(cast(list[object], raw_members)) or len(members) != len(set(members))
     ):
         findings.append(
             AuditFinding(

@@ -97,11 +97,7 @@ pub fn estimate_probability_weights(
     }
     let count = selected.len();
     let mut order: Vec<usize> = (0..count).collect();
-    order.sort_by(|&a, &b| {
-        bias[a]
-            .total_cmp(&bias[b])
-            .then(a.cmp(&b))
-    });
+    order.sort_by(|&a, &b| bias[a].total_cmp(&bias[b]).then(a.cmp(&b)));
     let mut half = count / 4;
     let mut width = 2 * half + 1;
     if width > count {
@@ -163,17 +159,21 @@ pub fn estimate_probability_weights(
 /// fract.counts=TRUE. Native annotation flattening is supplied to map_probes.
 /// Undefined whole-universe sets, zero outside weight and incompatible members
 /// fail the complete exchange; no set is removed because of its result.
-pub fn prepare_family(
-    mapping: &Mapping,
-    sets: &[GeneSet],
-) -> Result<Family, EnrichmentError> {
+pub fn prepare_family(mapping: &Mapping, sets: &[GeneSet]) -> Result<Family, EnrichmentError> {
     if sets.is_empty() {
         return Err(EnrichmentError::EmptyInput);
     }
     let selected: Vec<bool> = mapping.genes.iter().map(|gene| gene.selected).collect();
-    let bias: Vec<f64> = mapping.genes.iter().map(|gene| gene.equivalent_cpg).collect();
+    let bias: Vec<f64> = mapping
+        .genes
+        .iter()
+        .map(|gene| gene.equivalent_cpg)
+        .collect();
     let pwf = estimate_probability_weights(&selected, &bias)?;
-    if pwf.iter().any(|p| !p.is_finite() || *p < 0.0 || *p > 1.0 + NATIVE_TOLERANCE) {
+    if pwf
+        .iter()
+        .any(|p| !p.is_finite() || *p < 0.0 || *p > 1.0 + NATIVE_TOLERANCE)
+    {
         return Err(EnrichmentError::InvalidNumeric);
     }
     let genes: BTreeMap<&str, usize> = mapping
@@ -218,18 +218,16 @@ pub fn prepare_family(
         if size == genes.len() {
             return Err(EnrichmentError::InvalidNumeric);
         }
-        let fractional = sum(
-            inside
-                .iter()
-                .map(|&index| mapping.genes[index].selected_fractional_count),
-        );
+        let fractional = sum(inside
+            .iter()
+            .map(|&index| mapping.genes[index].selected_fractional_count));
         let pwf_inside = sum(inside.iter().map(|&index| pwf[index])) / size as f64;
-        let pwf_outside = sum(
-            pwf.iter()
-                .enumerate()
-                .filter(|(index, _)| !inside.contains(index))
-                .map(|(_, p)| *p),
-        ) / (genes.len() - size) as f64;
+        let pwf_outside = sum(pwf
+            .iter()
+            .enumerate()
+            .filter(|(index, _)| !inside.contains(index))
+            .map(|(_, p)| *p))
+            / (genes.len() - size) as f64;
         let odds = pwf_inside / pwf_outside;
         if !odds.is_finite()
             || odds <= 0.0
@@ -281,7 +279,10 @@ pub fn adjust_bh(values: &[f64]) -> Result<Vec<f64>, EnrichmentError> {
     if values.is_empty() {
         return Err(EnrichmentError::EmptyInput);
     }
-    if values.iter().any(|p| !p.is_finite() || !(0.0..=1.0).contains(p)) {
+    if values
+        .iter()
+        .any(|p| !p.is_finite() || !(0.0..=1.0).contains(p))
+    {
         return Err(EnrichmentError::InvalidNumeric);
     }
     Ok(bh(values))
@@ -344,9 +345,7 @@ pub fn receive_native_tails(
         .zip(probabilities)
         .zip(received)
         .map(|((row, received_p), received_fdr)| {
-            if !near(row.raw_fdr, received_fdr)
-                || (row.raw_fdr <= 0.05) != (received_fdr <= 0.05)
-            {
+            if !near(row.raw_fdr, received_fdr) || (row.raw_fdr <= 0.05) != (received_fdr <= 0.05) {
                 return Err(EnrichmentError::ExchangeMismatch);
             }
             Ok(EnrichmentRow {

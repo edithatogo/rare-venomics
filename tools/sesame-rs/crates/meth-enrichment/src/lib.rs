@@ -66,7 +66,11 @@ pub(crate) fn near(a: f64, b: f64) -> bool {
 }
 
 pub(crate) fn clean_id(id: &str) -> bool {
-    !id.is_empty() && id.is_ascii() && !id.bytes().any(|c| c.is_ascii_whitespace() || c.is_ascii_control())
+    !id.is_empty()
+        && id.is_ascii()
+        && !id
+            .bytes()
+            .any(|c| c.is_ascii_whitespace() || c.is_ascii_control())
 }
 
 // R sums use an extended accumulator where available. Compensation preserves

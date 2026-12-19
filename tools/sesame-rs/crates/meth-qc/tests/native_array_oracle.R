@@ -236,24 +236,79 @@ canonical_controls <- function(raw) {
         !anyNA(controls$Address),!anyDuplicated(as.character(controls$Address)))
     controls
 }
-native_intermediates <- function(raw,controls,mu) {
-    addresses <- as.character(controls$Address)
-    g <- minfi::getGreen(raw)
-    r <- minfi::getRed(raw)
-    stopifnot(identical(colnames(g),colnames(mu)),identical(colnames(r),colnames(mu)))
+native_control_selection <- function(controls) {
     select <- function(type,expression,exact=FALSE) {
         found <- which(controls$Type==type & if (exact)
             controls$ExtendedType==expression else grepl(expression,controls$ExtendedType))
         stopifnot(length(found)==1L)
-        addresses[found]
+        found
     }
     selected <- c(
         select("NON-POLYMORPHIC","NP (C)",TRUE),
         select("NON-POLYMORPHIC","NP (G)",TRUE),
         select("NON-POLYMORPHIC","NP (A)",TRUE),
         select("NON-POLYMORPHIC","NP (T)",TRUE),
-        vapply(paste0("C",1:6),function(x) select("BISULFITE CONVERSION I",x),character(1)),
+        vapply(paste0("C",1:6),function(x) select("BISULFITE CONVERSION I",x),integer(1)),
         select("HYBRIDIZATION","High"),select("HYBRIDIZATION","Low"))
+    stopifnot(length(selected)==12L,!anyDuplicated(selected))
+    unname(selected)
+}
+native_control_roles <- function(controls) {
+    # Original as.background chooses channels from Type/ExtendedType and the
+    # IntGrn/IntRed fields. Its numerical body never consults control Color.
+    # Preserve Color as provenance; do not reinterpret annotation labels as channels.
+    selected <- native_control_selection(controls)
+    roles <- rep("NA",nrow(controls))
+    roles[controls$Type=="NEGATIVE"] <- "Both"
+    roles[selected] <- c("Grn","Grn","Red","Red",rep("Grn",3L),rep("Red",3L),
+        "Grn","Grn")
+    roles
+}
+record_control_annotation <- function(controls,roles,scratch) {
+    stopifnot(length(roles)==nrow(controls),nrow(controls)<=65536L)
+    colors <- as.character(controls$Color)
+    missing_color <- is.na(colors)
+    colors[missing_color] <- "<missing>"
+    kinds <- as.character(controls$Type)
+    stopifnot(!anyNA(kinds),all(nchar(kinds)<=128L),all(nchar(colors)<=128L),
+        !any(grepl("[\r\n\t]",kinds)),!any(grepl("[\r\n\t]",colors)),
+        length(unique(kinds))<=32L,length(unique(colors))<=32L)
+    inventory <- as.data.frame(table(type=kinds,native_color=colors,
+        native_color_missing=missing_color,method_channel=roles))
+    inventory <- inventory[inventory$Freq>0L,,drop=FALSE]
+    names(inventory)[names(inventory)=="Freq"] <- "controls"
+    stopifnot(nrow(inventory)<=256L,sum(inventory$controls)==nrow(controls))
+    atlas_qc_emit(inventory,file.path(output,"native-control-colour-inventory.tsv"))
+    # Full original public annotation remains ephemeral. Retain only its hash.
+    path <- write_input(controls[,c("Address","Type","Color","ExtendedType")],
+        file.path(scratch,"native-original-control-annotation.tsv"))
+    remember("original_control_annotation_before_method_roles",path)
+}
+qualify_control_roles <- function(controls,roles) {
+    changed_colors <- controls
+    changed_colors$Color <- rep(c("synthetic-palette","NA"),length.out=nrow(controls))
+    check("control_role_transport","original_colour_not_a_channel",
+        identical(native_control_roles(changed_colors),roles))
+    permutation <- rev(seq_len(nrow(controls)))
+    check("control_role_transport","control_order_preserved",
+        identical(native_control_roles(controls[permutation,,drop=FALSE]),roles[permutation]))
+    selected <- native_control_selection(controls)
+    missing <- controls[-selected[1L],,drop=FALSE]
+    duplicated <- rbind(controls,controls[selected[1L],,drop=FALSE])
+    ambiguous <- controls
+    ambiguous$ExtendedType[selected[5L]] <- "C1 C2"
+    for (case in c("missing","duplicated","ambiguous")) {
+        value <- get(case)
+        rejected <- inherits(try(native_control_roles(value),silent=TRUE),"try-error")
+        check("control_role_transport",paste0(case,"_subtype_rejected"),rejected)
+    }
+}
+native_intermediates <- function(raw,controls,mu) {
+    addresses <- as.character(controls$Address)
+    g <- minfi::getGreen(raw)
+    r <- minfi::getRed(raw)
+    stopifnot(identical(colnames(g),colnames(mu)),identical(colnames(r),colnames(mu)))
+    selected <- addresses[native_control_selection(controls)]
     fields <- c("methylated_median","unmethylated_median","np_c_green","np_g_green",
         "np_a_red","np_t_red","bs_c1_green","bs_c2_green","bs_c3_green",
         "bs_c4_red","bs_c5_red","bs_c6_red","hyb_high_green","hyb_low_green")
@@ -377,9 +432,12 @@ real_oracle <- function(scratch) {
         nrow(probes)==nrow(p))
     probes <- probes[match(rownames(p),probes$probe_id),,drop=FALSE]
     controls <- canonical_controls(raw)
+    roles <- native_control_roles(controls)
+    record_control_annotation(controls,roles,scratch)
+    qualify_control_roles(controls,roles)
     exported_controls <- data.frame(address=as.character(controls$Address),
         type=as.character(controls$Type),extended_type=as.character(controls$ExtendedType),
-        channel=as.character(controls$Color))
+        channel=roles)
     manifest <- write_input(probes,file.path(scratch,"native-manifest.tsv"))
     control <- write_input(exported_controls,file.path(scratch,"native-controls.tsv"))
     pair_table <- data.frame(assay_id=ids,green=paths[1L],red=paths[2L])
@@ -391,6 +449,12 @@ real_oracle <- function(scratch) {
     expected <- native_summary(raw,p)
     compare_array("original_HM450_two_position_axis",destination,raw,p,negative,expected)
     for (path in c(manifest,control,pairs)) remember("original_HM450_two_position_axis",path)
+
+    wrong_role <- exported_controls
+    wrong_role$channel[native_control_selection(controls)[1L]] <- "Red"
+    malformed_controls <- write_input(wrong_role,file.path(scratch,"wrong-method-channel.tsv"))
+    run_candidate("incorrect_selected_method_channel_rejected",
+        c("array",manifest,malformed_controls,pairs,file.path(scratch,"wrong-channel-result")),FALSE)
 
     # Re-run a full native feature/assay permutation, without filtering loci.
     reverse_manifest <- write_input(probes[nrow(probes):1L,,drop=FALSE],

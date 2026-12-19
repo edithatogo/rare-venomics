@@ -57,8 +57,24 @@ control selection and complete required address joins.
 With `--features idat`, `array::Hm450ArrayLayout` combines a complete
 `meth_io::ProbeManifest` with native control annotations. It verifies unique
 nonzero control addresses, full probe mappings, selected native subtype
-cardinalities, channel metadata and unambiguous control labels. It does not
-infer that an arbitrary manifest is HM450 from those structural properties.
+cardinalities, declared method channel roles and unambiguous control labels.
+It does not infer that an arbitrary manifest is HM450 from those properties.
+
+A control annotation's `Color` field is not this channel-role declaration.
+The original MethylAid `as.background` method chooses `IntGrn` or `IntRed`
+from `Type` and `ExtendedType`: NP C/G and BS C1/C2/C3 use green; NP A/T
+and BS C4/C5/C6 use red; HYB High/Low use green. The reference exporter
+derives those roles explicitly, declares both channels for negative controls
+and leaves unselected controls unspecified. The Rust adapter independently
+checks selected roles against those native subtype rules.
+
+The hosted oracle retains a bounded original-colour/type/role inventory and
+the hash of the full original control annotation. Full annotation rows remain
+temporary. Changing annotation colours must not alter the selected roles;
+missing, repeated or ambiguous subtypes and an incorrect declared role fail.
+This corrects the receiving failure in run 50468413589, where annotation
+colours had been mistaken for assay channels. It does not relax the selected
+control channel checks or replace the native numerical method.
 
 `receive_hm450` uses the existing reader and signal assembler. Paired
 ordered address bytes and optional barcode metadata must agree. Required
@@ -118,7 +134,7 @@ In the existing pinned native container, install the exact received reference
 versions: R 4.5.2, Bioconductor 3.22, MethylAid 1.44.0, minfi 1.56.0,
 matrixStats 1.6.0 and IlluminaHumanMethylation450kmanifest 0.4.0. Mount the
 repository read-only at `/work`, the already approved original technical
-pair at `/input`, and a writable aggregate-output directory. Then run:
+pair at `/input`, and an existing writable aggregate-output directory. Run:
 
 ```sh
 Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R \
