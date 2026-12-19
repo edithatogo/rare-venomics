@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "inspection_id": "pmc-supplement-exact-member-inspection-2026-12-19",
+  "scope": "Fixed original member inventory and bounded notice evidence only; no scientific rows, raw retention or publication.",
+  "byte_receiving": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pmc-supplement-byte-receiving.json",
+    "sha256": "7a43c0629aa55b63dd5a39e956d288e897d75ef92b3efbb5ac27250f8f5e2d7e",
+    "source_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+    "run_id": 50477485204,
+    "run_attempt": 1,
+    "artifact_id": 17306195477,
+    "artifact_sha256": "0b998ecfe3f5640365e956f12151784552d5891b22cc876f12e5ee7aa1c0ed0a"
+  },
+  "initial_batch": {
+    "path": "research/acquisition-batches/pmc-supplements.json",
+    "sha256": "87165506bac8ac80b92e45ac11011725b03ef9e8af0c6e82c757a3577de791bb"
+  },
+  "initial_ledger": {
+    "path": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+    "sha256": "a7d7da5074093aac084296fdd105696944107ee3153ac4989e4561886785eb5b"
+  },
+  "acquisition_helper": {
+    "path": "scripts/acquisition_batch.py",
+    "sha256": "1d14841db968aedf71e8cd0b86d3f293446ccd2521717895a43c721c3444958b"
+  },
+  "original_limits": {
+    "max_object_bytes": 3145728,
+    "min_free_bytes": 536870912,
+    "max_uncompressed_bytes": 67108864,
+    "max_members": 256,
+    "timeout_seconds": 180,
+    "retries": 1
+  },
+  "member_limits": {
+    "max_member_bytes": 16777216,
+    "max_member_name_bytes": 512,
+    "max_notice_bytes": 16384,
+    "max_notice_candidates": 16,
+    "max_total_notice_bytes": 65536,
+    "max_notice_excerpts": 16,
+    "max_notice_line_chars": 512,
+    "max_report_bytes": 524288
+  },
+  "objects": [
+    {
+      "source_id": "PMC8473211",
+      "pmcid": "PMC8473211",
+      "name": "toxins-13-00654-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8473211/toxins-13-00654-s001.zip",
+      "size_bytes": 1985647,
+      "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "expected_files": 10,
+      "expected_members": 10,
+      "expected_uncompressed_bytes": 2021318,
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/",
+      "prior_article_license_observation": "CC-BY-4.0",
+      "source_boundary": "Keep venom extracellular-vesicle and mouse plasma extracellular-vesicle materials distinct; not human.",
+      "member_redistribution_review": "pending",
+      "publication": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "pmcid": "PMC9503785",
+      "name": "toxins-14-00613-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9503785/toxins-14-00613-s001.zip",
+      "size_bytes": 1338636,
+      "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+      "expected_files": 5,
+      "expected_members": 5,
+      "expected_uncompressed_bytes": 1388890,
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+      "prior_article_license_observation": "CC-BY-4.0",
+      "source_boundary": "Mouse plasma host-response proteomics; this selection does not include MassIVE raw measurements.",
+      "member_redistribution_review": "pending",
+      "publication": false
+    },
+    {
+      "source_id": "MTBLS5430",
+      "pmcid": "PMC9610966",
+      "name": "toxins-14-00657-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9610966/toxins-14-00657-s001.zip",
+      "size_bytes": 2251885,
+      "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+      "expected_files": 4,
+      "expected_members": 4,
+      "expected_uncompressed_bytes": 2298541,
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/",
+      "prior_article_license_observation": "CC-BY-4.0",
+      "source_boundary": "Mouse host-response metabolomics and lipidomics; no human cohort or raw deposit expansion.",
+      "member_redistribution_review": "pending",
+      "publication": false
+    }
+  ],
+  "notice_policy": {
+    "candidate_selection": "Only archive/member comments and ordinary text files whose basename starts with a notice-specific token: README, LICENSE, LICENCE, COPYING, COPYRIGHT, NOTICE, ATTRIBUTION or TERMS.",
+    "supported_file_extensions": [
+      "",
+      "txt",
+      "md",
+      "rst"
+    ],
+    "retained_text": "Only bounded printable lines containing explicit rights or attribution terms, excluding lines with tab, comma, pipe or semicolon delimiters; no surrounding data rows or document/table bodies. Line numbers and full member hashes bind excerpts.",
+    "unsupported_or_oversized": "Keep the candidate identity and explicit unresolved status. No automatic decoder, binary-document extraction or truncation presented as a complete notice.",
+    "licence_inference": "No article-to-member licence inheritance and no automated redistribution decision. A separate source-specific review must assess returned evidence and the exact article notice."
+  },
+  "publication": false,
+  "raw_retention": false,
+  "scientific_admission": false,
+  "production_accepted": false,
+  "consumer_stages": []
+}
