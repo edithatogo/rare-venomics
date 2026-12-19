@@ -29,8 +29,16 @@ jobs:
       - name: Plan Silver Parquet feature lake
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/silver_feature_lake.py plan --out artifacts/medallion/silver-plan.json
+      - name: Verify synthetic typed Parquet and DuckDB joins
+        run: |
+          uv run --no-project --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/silver-contracts-2026-12-19/qualify.py \
+            > artifacts/medallion/silver-qualification.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: medallion-silver-plan
-          path: artifacts/medallion/silver-plan.json
+          name: medallion-silver-plan-${{ github.run_attempt }}
+          path: |
+            artifacts/medallion/silver-plan.json
+            artifacts/medallion/silver-qualification.json
+          if-no-files-found: error
           retention-days: 14
