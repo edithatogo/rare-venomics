@@ -214,9 +214,7 @@ def window_fixture(runs=None, cohorts=None):
             }
         )
     start = evidence.utc_timestamp(evidence.LM_WINDOW["start_inclusive"])
-    expected = [
-        (start + evidence.timedelta(days=index)).date().isoformat() for index in range(14)
-    ]
+    expected = [(start + evidence.timedelta(days=index)).date().isoformat() for index in range(14)]
     report = {
         "schema_version": 1,
         "window": copy.deepcopy(evidence.LM_WINDOW),
@@ -530,8 +528,7 @@ class ScheduledEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "invalid member inventory"):
             evidence.read_plan(evidence.canonical(plan))
         source["zip_members"] = {
-            f"{evidence.WINDOW_HISTORY}/run-{run_id}/download.log": 0
-            for run_id in range(1, 66)
+            f"{evidence.WINDOW_HISTORY}/run-{run_id}/download.log": 0 for run_id in range(1, 66)
         } | {f"{evidence.WINDOW_ASSESSMENT}/failure.json": 1}
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "run count exceeds"):
             evidence.read_plan(evidence.canonical(plan))
@@ -696,8 +693,7 @@ class ScheduledEvidenceTests(unittest.TestCase):
         ]
         for mutation in mutations:
             source, files, report = (
-                copy.deepcopy(value)
-                for value in (original_source, original_files, original_report)
+                copy.deepcopy(value) for value in (original_source, original_files, original_report)
             )
             mutation(report)
             refresh_window(source, files, report)
@@ -733,9 +729,7 @@ class ScheduledEvidenceTests(unittest.TestCase):
     def test_failed_or_partial_download_is_preserved_but_never_qualified(self):
         run = window_run()
         for kind in ("exit", "partial", "malformed", "invalid-jobs", "identity", "future"):
-            _plan, source, files, report = window_fixture(
-                [run], {run["id"]: cohort_for_run(run)}
-            )
+            _plan, source, files, report = window_fixture([run], {run["id"]: cohort_for_run(run)})
             prefix = f"{evidence.WINDOW_HISTORY}/run-1000"
             if kind == "exit":
                 files[f"{prefix}/download-exit.txt"] = b"1\n"

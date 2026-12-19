@@ -99,8 +99,8 @@ WINDOW_RUN_LEAVES = {
 }
 WINDOW_RUN_MEMBER = re.compile(r"performance-window-history/run-([1-9][0-9]*)/([^/]+)")
 MAX_WINDOW_RUNS = 64
-MAX_WINDOW_MEMBERS = len(WINDOW_CORE) + len(WINDOW_FAILURES) + MAX_WINDOW_RUNS * len(
-    WINDOW_RUN_LEAVES
+MAX_WINDOW_MEMBERS = (
+    len(WINDOW_CORE) + len(WINDOW_FAILURES) + MAX_WINDOW_RUNS * len(WINDOW_RUN_LEAVES)
 )
 CODE = [
     PLAN,
@@ -132,8 +132,7 @@ def document(raw: bytes) -> Record:
 
 def utc_timestamp(value: Any) -> datetime:
     require(
-        type(value) is str
-        and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value) is not None,
+        type(value) is str and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value) is not None,
         "invalid provider timestamp",
     )
     return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
@@ -193,8 +192,10 @@ def allowed_members(source: Record) -> set[str]:
             else set()
         )
     if kind == "lm_window_v1":
-        return WINDOW_CORE | set(window_run_members(source)) | (
-            WINDOW_FAILURES if source["record_state"] == "failed_partial" else set()
+        return (
+            WINDOW_CORE
+            | set(window_run_members(source))
+            | (WINDOW_FAILURES if source["record_state"] == "failed_partial" else set())
         )
     if kind == "lm_block_v1":
         prefix = f"block-{source['block']}/"
@@ -350,8 +351,7 @@ def read_plan(raw: bytes) -> Record:
         for name, size in members.items():
             pub.relative_path(name)
             empty_diagnostic = source["format"] == "lm_window_v1" and (
-                name == f"{WINDOW_HISTORY}/artifact-requests.tsv"
-                or name.endswith("/download.log")
+                name == f"{WINDOW_HISTORY}/artifact-requests.tsv" or name.endswith("/download.log")
             )
             minimum = 0 if empty_diagnostic else 1
             require(
@@ -502,8 +502,7 @@ def validate_lm_cohort(cohort: Record, source: Record) -> None:
     if source_event(source) == "schedule":
         binding = cohort["maintenance"]
         require(
-            canonical(binding["window"]) == canonical(LM_WINDOW)
-            and binding["event"] == "schedule",
+            canonical(binding["window"]) == canonical(LM_WINDOW) and binding["event"] == "schedule",
             "scheduled observation boundary differs",
         )
         require(
@@ -523,8 +522,7 @@ def validate_lm_cohort(cohort: Record, source: Record) -> None:
 def window_provider_runs(value: Record) -> list[Record]:
     runs = pipeline.records(value["workflow_runs"])
     require(
-        type(value["total_count"]) is int
-        and value["total_count"] == len(runs) <= MAX_WINDOW_RUNS,
+        type(value["total_count"]) is int and value["total_count"] == len(runs) <= MAX_WINDOW_RUNS,
         "partial or oversized window provider inventory",
     )
     seen: set[int] = set()
@@ -546,8 +544,7 @@ def window_provider_runs(value: Record) -> list[Record]:
         require(bool(run["head_sha"].strip("0")), "zero window source revision")
         for key in ("repository", "head_repository"):
             require(
-                run[key]["id"] == 1467383364
-                and run[key]["full_name"] == "edithatogo/limma-rust",
+                run[key]["id"] == 1467383364 and run[key]["full_name"] == "edithatogo/limma-rust",
                 "window provider repository differs",
             )
         require(
@@ -603,8 +600,7 @@ def validate_window(bundle: Path, source: Record) -> None:
         )
         raw_exit = (bundle / prefix / "download-exit.txt").read_bytes()
         require(
-            re.fullmatch(rb"(0|[1-9][0-9]{0,2})\n", raw_exit) is not None
-            and int(raw_exit) <= 255,
+            re.fullmatch(rb"(0|[1-9][0-9]{0,2})\n", raw_exit) is not None and int(raw_exit) <= 255,
             "invalid window download exit",
         )
         if (
