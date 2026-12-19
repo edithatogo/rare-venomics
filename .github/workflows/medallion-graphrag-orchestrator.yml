@@ -78,33 +78,49 @@ jobs:
           test "$(gh api "repos/${REPO}/git/ref/heads/main" --jq .object.sha)" = "$BASE_SHA"
           TARGET="research/registries/discovery-intake-latest.json"
           BRANCH="chore/discovery-intake-latest"
-          EXISTING_PR="$(gh api "repos/${REPO}/pulls?state=open&head=${REPO%%/*}:${BRANCH}" --jq '.[0].number // empty')"
-          if [ -n "$EXISTING_PR" ]; then
-            # Preserve the candidate commit and its verification on identical reruns.
-            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha')"
-            REPORT_SHA="$(git hash-object --no-filters artifacts/medallion/discovery-intake-report.json)"
-            if [ "$FILE_SHA" = "$REPORT_SHA" ]; then
-              echo "Discovery intake report matches pending PR #${EXISTING_PR}; leaving branch unchanged."
-              exit 0
-            fi
-          else
+          PENDING="$(gh api --paginate "repos/${REPO}/pulls?state=open&base=main&per_page=100" | \
+            jq -rs --arg repo "$REPO" '[.[][] | select(.head.repo.full_name == $repo and (.head.ref | test("^chore/discovery-intake-(latest|[0-9a-f]{40})$")))] | if length > 1 then error("Multiple intake PRs need reconciliation") elif length == 1 then .[0] | [.head.ref, .number] | @tsv else empty end')"
+          EXISTING_PR=""
+          if [ -n "$PENDING" ]; then
+            read -r BRANCH EXISTING_PR <<< "$PENDING"
+          fi
+          if [ -z "$EXISTING_PR" ]; then
             if [ -f "$TARGET" ] && cmp -s "$TARGET" artifacts/medallion/discovery-intake-report.json; then
               echo "Discovery intake report unchanged; no PR needed."
               exit 0
             fi
-            gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null 2>&1 || \
-              gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" -f sha="${BASE_SHA}" -F force=false >/dev/null
-            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
+            for BRANCH in chore/discovery-intake-latest "chore/discovery-intake-${BASE_SHA}"; do
+              BRANCH_SHA="$(gh api "repos/${REPO}/git/matching-refs/heads/${BRANCH}" \
+                --jq ".[] | select(.ref == \"refs/heads/${BRANCH}\") | .object.sha")"
+              if [ -z "$BRANCH_SHA" ]; then
+                gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null
+                break
+              fi
+              # Reuse only current-base, report-only orphan work. Never reset a branch.
+              REUSABLE="$(gh api "repos/${REPO}/compare/${BASE_SHA}...${BRANCH_SHA}" \
+                --jq "(.status == \"ahead\" or .status == \"identical\") and (.files | length <= 1 and all(.filename == \"${TARGET}\" and .status != \"renamed\"))")"
+              if [ "$REUSABLE" = true ]; then
+                break
+              fi
+              if [ "$BRANCH" != chore/discovery-intake-latest ]; then
+                echo "Source-qualified intake branch contains other work; refusing to change it." >&2
+                exit 1
+              fi
+            done
           fi
-          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
-          if [ -n "$FILE_SHA" ]; then
+          # A missing file is an empty directory-list match; API errors stay fatal.
+          FILE_SHA="$(gh api "repos/${REPO}/contents/research/registries?ref=${BRANCH}" \
+            --jq '.[] | select(.name == "discovery-intake-latest.json" and .type == "file") | .sha')"
+          REPORT_SHA="$(git hash-object --no-filters artifacts/medallion/discovery-intake-report.json)"
+          if [ "$FILE_SHA" != "$REPORT_SHA" ]; then
+            CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
+            SHA_ARGS=()
+            if [ -n "$FILE_SHA" ]; then
+              SHA_ARGS=(-f "sha=${FILE_SHA}")
+            fi
             gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
               -f message="chore(discovery): update scheduled discovery intake report" \
-              -f content="${CONTENT_B64}" -f branch="${BRANCH}" -f sha="${FILE_SHA}" >/dev/null
-          else
-            gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
-              -f message="chore(discovery): initialize scheduled discovery intake report" \
-              -f content="${CONTENT_B64}" -f branch="${BRANCH}" >/dev/null
+              -f content="${CONTENT_B64}" -f branch="${BRANCH}" "${SHA_ARGS[@]}" >/dev/null
           fi
           if [ -z "$EXISTING_PR" ]; then
             gh api -X POST "repos/${REPO}/pulls" \
@@ -147,3 +163,4 @@ jobs:
       graph_sha256: ${{ needs.graphrag.outputs.payload-sha256 }}
       graph_source_revision: ${{ needs.graphrag.outputs.source-revision }}
       dry_run: true
+
