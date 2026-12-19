@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_type": "p0_current_source_review",
   "work_package": "WP-T09-ENVENOMATION-INTAKE-01",
-  "source_base_revision": "ab013e2c2a77da449a99a0340390f36260f7e39c",
+  "source_base_revision": "6ab2bc63a59836331741e0633439e5ab62923e72",
   "review_status": "accepted_source_only",
   "independent_reviewers": [
     "/root",
@@ -10,14 +10,16 @@
   ],
   "source_contributions": [
     "fc577b111fc1307ca09f78d2d1513dc8986655df",
-    "1eb545cc292d4547e36c9ee7f747dcbce6ecb403"
+    "1eb545cc292d4547e36c9ee7f747dcbce6ecb403",
+    "6c0cacbfcfb199a17ba3e231d0999663e66f3015"
   ],
   "scope": [
     "Exact reference member/rights adapter with a distinct publication acceptance boundary",
     "Complete pending/held source-disposition reconciliation",
     "Actual three-supplement byte receiving retained separately from original ledgers",
     "Bounded main-only complete ZIP member and notice inspector",
-    "Existing model-reference coverage source/input trigger expansion"
+    "Existing model-reference coverage source/input trigger expansion",
+    "Test-only canonical publisher module identity and actual import-order regression; production reference checks, exact member rights and exception handling remain unchanged."
   ],
   "hosted_predecessor": {
     "source_revision": "476cfd1e66101cea5e438cea55af0cc1a8d34d29",
@@ -47,5 +49,36 @@
     "Actual supplement member notice inspection and independent rights disposition",
     "Whole-source expected inventories for unresolved external sources",
     "Immutable public retention and scientific admission require their separate existing contracts"
+  ],
+  "hosted_observations": [
+    {
+      "source_revision": "47bc5e6846a410841e38489a7fced122c8c72f7d",
+      "strict_run": 50483614468,
+      "strict_job": 155770906320,
+      "conclusion": "failure",
+      "passed_checks": 43,
+      "total_checks": 44,
+      "failed_checks": [
+        "publisher-tests"
+      ],
+      "publisher_tests": 206,
+      "publisher_errors": 58,
+      "artifact": {
+        "id": 17308980074,
+        "size_bytes": 468224,
+        "sha256": "2621201717db9e395ca1974468d814678d624d385d7d7bd5a2e6a0b6b022342d"
+      },
+      "root_cause": "The legacy test loader replaced the canonical publisher module after performance_evidence and replay imported it, creating a second exception class.",
+      "repair": {
+        "source_revision": "6c0cacbfcfb199a17ba3e231d0999663e66f3015",
+        "received_paths": [
+          "tools/hf-release/tests/test_publisher.py",
+          "tools/hf-release/tests/test_reference_evidence.py"
+        ],
+        "independent_reviewer": "/root/p1_lake_graph_engine",
+        "review_scope": "source_only",
+        "production_changes": false
+      }
+    }
   ]
 }

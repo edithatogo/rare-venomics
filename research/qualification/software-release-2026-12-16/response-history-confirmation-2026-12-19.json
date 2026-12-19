@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "artifact": "openssf_response_history_confirmation",
+  "assessment_date": "2026-12-19",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 420,
+  "work_package": "WP-ASSURANCE-01",
+  "milestones": [
+    "A04.fair_research_software",
+    "A05.advanced_verification",
+    "A06.release_assurance",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "writer": "root",
+  "branch": "maintenance/openssf-response-confirmation-20261219",
+  "source_revision": "ab013e2c2a77da449a99a0340390f36260f7e39c",
+  "objective": "Complete the source response-history assessment using the owner's supplied private-report fact and bounded public-history refresh; retain the separate provider and native scanner receiving requirements.",
+  "acceptance_boundary": "Update only the response status and justification, preserve both earlier dated assessments, qualify the exact candidate through current hosted gates, then observe actual saved provider state and native alert receiving.",
+  "scope": {
+    "changed_paths": [
+      ".bestpractices.json",
+      "research/qualification/software-release-2026-12-16/response-history-confirmation-2026-12-19.json"
+    ],
+    "existing_owner": "root in active WP-ASSURANCE-01",
+    "concurrent_prs_checked": [
+      431,
+      432,
+      433,
+      434
+    ],
+    "overlapping_changed_paths": [],
+    "manifest_edit_required": false
+  },
+  "before": {
+    "Met": 64,
+    "N/A": 2,
+    "?": 1,
+    "Unmet": 0
+  },
+  "proposed_after": {
+    "Met": 65,
+    "N/A": 2,
+    "?": 0,
+    "Unmet": 0
+  },
+  "criterion": {
+    "id": "vulnerability_report_response",
+    "previous_status": "?",
+    "proposed_status": "Met",
+    "justification": "On 19 December 2026, the owner confirmed that no private vulnerability reports had been received since the recorded 16 December attestation; the earlier attestation covered the preceding six months. The public-history audit identified 13 explicit vulnerability/scanner reports, all acknowledged within 14 days, with a longest observed first response of 110168 seconds (30 h 36 min 8 s). A bounded refresh through 19 December at 11:43:41 UTC found no additional explicit public vulnerability or scanner report. The authenticated GitHub advisory inventory observed on 19 December showed zero triage, draft, published and closed advisories. This dated response-history assessment supports the criterion without inferring that no undiscovered vulnerabilities exist, treating internal diagnostics as automatically separate received reports, or backdating responses. https://github.com/edithatogo/rare-venomics/issues/420 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/response-history-confirmation-2026-12-19.json",
+    "source": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/criteria.md#vulnerability_report_response",
+    "threshold_days": 14,
+    "assessment_window_start": "2026-06-19",
+    "assessment_window_end": "2026-12-19"
+  },
+  "owner_confirmation": {
+    "confirmed_local_date": "2026-12-19",
+    "observed_in_task_at_utc": "2026-12-19T11:41:35Z",
+    "source": "Direct owner response in this task to the question about private reports since the 16 December attestation.",
+    "no_private_reports_since": "2026-12-16",
+    "channels_in_question": [
+      "GitHub private reporting",
+      "email",
+      "other private channels"
+    ],
+    "previous_attestation": {
+      "date": "2026-12-16",
+      "scope": "No private vulnerability reports in the preceding six months.",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json"
+    },
+    "new_private_reports": 0,
+    "receipt_or_acknowledgement_dates_invented": false
+  },
+  "public_history": {
+    "prior_primary_reports": 13,
+    "prior_primary_reports_within_14_days": 13,
+    "longest_primary_response_seconds": 110168,
+    "prior_receipt": "research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json",
+    "delta": {
+      "cutoff_utc": "2026-12-19T03:35:07Z",
+      "observed_through_utc": "2026-12-19T11:43:41Z",
+      "conversation_comments": 21,
+      "conversation_comments_strictly_after_cutoff": 20,
+      "inline_comments": 4,
+      "updated_prs_reviewed": 18,
+      "review_submissions": 11,
+      "review_submissions_after_cutoff": 3,
+      "updated_non_pr_issue_bodies": 4,
+      "new_pr_bodies": 13,
+      "additional_explicit_vulnerability_or_scanner_reports": 0,
+      "reviewed_prs": [
+        435,
+        433,
+        432,
+        434,
+        427,
+        431,
+        430,
+        429,
+        428,
+        425,
+        423,
+        426,
+        424,
+        415,
+        421,
+        422,
+        419,
+        283
+      ],
+      "reviewed_non_pr_issues": [
+        15,
+        18,
+        398,
+        420
+      ]
+    },
+    "functional_findings_kept_separate": [
+      {
+        "pr": 426,
+        "comments": [
+          4986907613,
+          4986907615
+        ],
+        "reported_at": "2026-12-19T07:56:38Z",
+        "acknowledgement_comment": 7863870779,
+        "acknowledged_at": "2026-12-19T08:27:24Z",
+        "seconds": 1846,
+        "classification": "Workflow test-step rename and branch-update retry failures; no exploitable vulnerability asserted."
+      },
+      {
+        "pr": 427,
+        "comment": 4987260575,
+        "reported_at": "2026-12-19T09:46:57Z",
+        "classification": "Missing receipt directory stops verification/publication; current PR body records repair. No exact first-acknowledgement time inferred."
+      }
+    ],
+    "limits": "Dated public records and direct owner attestation. Internal diagnostics and functional findings are not automatically distinct received vulnerability reports; no exhaustive undiscovered-vulnerability claim or backdated response."
+  },
+  "native_advisory_inventory": {
+    "observed_local_date": "2026-12-19",
+    "authenticated_owner_view": true,
+    "triage": 0,
+    "draft": 0,
+    "published": 0,
+    "closed": 0,
+    "url": "https://github.com/edithatogo/rare-venomics/security/advisories",
+    "scope": "Visible current GitHub inventory; owner confirmation separately covers private channels."
+  },
+  "provider_at_preparation": {
+    "project": 18196,
+    "url": "https://www.bestpractices.dev/en/projects/18196/passing",
+    "last_verified_saved_percent": 99,
+    "last_verified_badge_level": "in_progress",
+    "last_verified_provider_updated_at": "2026-12-19T11:00:17Z",
+    "submission_this_continuation": false,
+    "reason": "Browser connector reports that this turn has no originating browser context; restoring it or saving the prepared provider form remains necessary.",
+    "proposal_documentation": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/automation-proposals.md",
+    "proposal_fields": [
+      "vulnerability_report_response_status",
+      "vulnerability_report_response_justification"
+    ],
+    "proposal_status": "Met",
+    "proposal_requires_save": true,
+    "passing_observed": false,
+    "native_alert_7_fixed_observed": false,
+    "later_observations": "Record actual provider and native scanner receiving in this continuation's PR and issue evidence; preserve this preparation checkpoint."
+  },
+  "historical_evidence": [
+    {
+      "path": "research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json",
+      "blob": "f4d8845bd47640155dfb30783e21118f45789c1c",
+      "preserved_unchanged": true
+    },
+    {
+      "path": "research/qualification/software-release-2026-12-16/provider-applicability-reconciliation-2026-12-19.json",
+      "blob": "325f5b5aa07a7f36e8aab63db00eeeb38812d1e8",
+      "preserved_unchanged": true
+    }
+  ],
+  "baseline": {
+    "revision": "ab013e2c2a77da449a99a0340390f36260f7e39c",
+    "strict_run": 50481691766,
+    "strict_job": 155764951237,
+    "privacy_job": 155764951099,
+    "strict_and_privacy": "success",
+    "repository_assurance_run": 50481692075,
+    "repository_assurance": "success",
+    "scope": "Current-main baseline only; this new candidate needs its own exact hosted qualification."
+  },
+  "review": {
+    "actual_independent_contexts": true,
+    "scope": "Independent source ownership and official-criterion review, plus a separately delegated public-history delta; no simulated or native human approval.",
+    "exact_candidate_review": "Pending at preparation; retain subsequent result with the PR evidence."
+  },
+  "receiving_at_preparation": {
+    "installed_hook_replay": "pending",
+    "full_hosted_checks": "pending",
+    "protected_merge": "pending",
+    "receiving_main": "pending"
+  },
+  "promotes_scientific_milestone": false,
+  "promotes_assurance_milestone": false
+}
