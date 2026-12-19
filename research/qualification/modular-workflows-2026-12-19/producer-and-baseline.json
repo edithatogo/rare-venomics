@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "Central protected source receiving and initial hosted modular metadata handoff; not consumer acceptance",
+  "central": {
+    "pr": 591,
+    "reviewed_head": "aba6b4cf78c6a85ff1f771525be72f6b68c8cb44",
+    "merge_revision": "724e194448b56edec31b384528c1d054eb419a7e",
+    "tree": "a7b813087a2c263aee22a990f05a8651455b5407",
+    "exact_tree": true,
+    "engine_blob": "750517e8d6161829b23100c2d59d161a70f2533e",
+    "engine_pin": {
+      "schema_version": 1,
+      "repository": "edithatogo/repository-standards",
+      "revision": "724e194448b56edec31b384528c1d054eb419a7e",
+      "path": "scripts/work_packages.py",
+      "sha256": "b1fb81aed5acad32d2f351aaae32aec0bfcb05435deb6aaf48f71e8ed4e0f746",
+      "size_bytes": 24519
+    },
+    "all_seven_candidate_workflows_passed": true,
+    "receiving_main_checks": "in_progress_at_observation",
+    "review_thread_resolved": true
+  },
+  "baseline": {
+    "source_revision": "ff44489bd3746b5c1d309917ae843317ded02a13",
+    "records": 100,
+    "registry_bytes": 624962,
+    "observed_audit": {
+      "artifact_id": 17298011284,
+      "sha256": "1b3de7cbde99b1ff038dc111c56bab7090706e653e0747371ce790c379f76950",
+      "run_id": 50458908789,
+      "source_candidate": "19b89e303b272812031dd508967260175e9ceb5f",
+      "received": 87,
+      "unfinished": 13
+    }
+  },
+  "modular_initial": {
+    "head": "b6a1d39ea00ba1ed50b20e952b67da8e284ea20d",
+    "run_id": 50461616584,
+    "graph_artifact_id": 17299370726,
+    "graph_artifact_sha256": "ef320dae05c3e0a458b4725824a55c93cfc89d1e275a242ceeaa08edc3bbe702",
+    "graph_snapshot_id": "c80866dbd264e9d9aef37c0792701f667058cdc38e099a6b7f064988c0fba053",
+    "metadata_shard_jobs": [
+      155702509058,
+      155702509121
+    ],
+    "both_verified_same_artifact": true,
+    "scheduled_pr_job": "skipped",
+    "strict_run": "cancelled_after_candidate_advanced",
+    "scientific_admission": false
+  },
+  "limitations": [
+    "No longitudinal runtime or cost improvement claimed.",
+    "Current full consumer candidate and main receiving remain to be verified.",
+    "No writer credential or trusted publication boundary changed."
+  ]
+}
