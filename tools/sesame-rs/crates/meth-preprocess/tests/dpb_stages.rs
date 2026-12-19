@@ -119,7 +119,7 @@ fn linear_and_nonlinear_dye_bias_preserve_raw_and_match_analytical_identities() 
     let raw_bal = fixture_raw(true, false);
     let mut assay_lin = PreprocessedAssay::from_raw(&raw_bal);
     let sum_lin = assay_lin.dye_bias_corr_linear().unwrap();
-    assert!((sum_lin.scale_factor - 1.0).abs() < 1e-12);
+    assert!((sum_lin.scale_factor - 0.224).abs() < 1e-12);
     assert_eq!(assay_lin.stages_applied(), &[PrepStage::DyeBiasCorrection]);
     assert!(assay_lin.flags()[1].contains(CellFlags::DERIVED_NORMALIZATION));
     // Raw u16 intensities remain untouched
@@ -128,7 +128,7 @@ fn linear_and_nonlinear_dye_bias_preserve_raw_and_match_analytical_identities() 
     let raw_skew = fixture_raw(false, false);
     let mut assay_skew = PreprocessedAssay::from_raw(&raw_skew);
     let sum_skew = assay_skew.dye_bias_corr_linear().unwrap();
-    assert!((sum_skew.scale_factor - 2.0).abs() < 1e-12);
+    assert!((sum_skew.scale_factor - 0.448).abs() < 1e-12);
 
     let mut assay_nl = PreprocessedAssay::from_raw(&raw_skew);
     let sum_nl = assay_nl.dye_bias_corr_nonlinear().unwrap();
@@ -201,7 +201,9 @@ fn poobah_noob_and_full_qcdpb_pipeline_and_views_succeed() {
     assert!(assay.m_values()[3].is_nan());
     assert!(assay.unmasked_betas()[0].is_finite());
     assert!(assay.unmasked_m_values()[0].is_finite());
-    assert!(report.noob.probes_corrected >= 4);
+    assert!(report.noob.skipped_sparse_background);
+    assert_eq!(report.noob.probes_corrected, 0);
+    assert_eq!(report.noob.green_mu, None);
 
     let ids = ["S1".to_string()];
     let pval_view = assay.detection_pval_view(&ids).unwrap();
@@ -239,7 +241,7 @@ fn analytical_beta_m_value_and_fail_closed_errors() {
         Err(PreprocessError::InvalidOffset(_))
     ));
 
-    // Type-II-only assay lacks OOB pools -> EmptyOobPool on P and B
+    // Type-II-only: P uses the 1:1000 prior; sparse B leaves signals intact.
     let g_bytes = encode_idat(&[(201, 500, 10, 5), (202, 500, 10, 5)]);
     let r_bytes = encode_idat(&[(201, 500, 10, 5), (202, 500, 10, 5)]);
     let g_id = Idat::parse(&g_bytes, Limits::default()).unwrap();
@@ -253,14 +255,13 @@ fn analytical_beta_m_value_and_fail_closed_errors() {
     .unwrap();
     let raw_ii = extract_raw_signals(&g_id, &r_id, &man, 1).unwrap();
     let mut assay_ii = PreprocessedAssay::from_raw(&raw_ii);
-    assert_eq!(
-        assay_ii.detection_poobah(0.05),
-        Err(PreprocessError::EmptyOobPool)
-    );
-    assert_eq!(
-        assay_ii.background_noob(15.0),
-        Err(PreprocessError::EmptyOobPool)
-    );
+    let detection = assay_ii.detection_poobah(0.05).unwrap();
+    assert!(detection.green_used_prior && detection.red_used_prior);
+    assert_eq!(assay_ii.detection_pvals(), &[0.5]);
+    let before = assay_ii.corrected_in_band(0);
+    let background = assay_ii.background_noob(15.0).unwrap();
+    assert!(background.skipped_sparse_background);
+    assert_eq!(assay_ii.corrected_in_band(0), before);
 
     // Green-only assay lacks Red norm controls -> EmptyNormControls on D
     let man_g = ProbeManifest::try_new(vec![ProbeSpec {
@@ -276,14 +277,14 @@ fn analytical_beta_m_value_and_fail_closed_errors() {
         assay_g.dye_bias_corr_linear(),
         Err(PreprocessError::EmptyNormControls)
     );
-    assert_eq!(
-        assay_g.dye_bias_corr_nonlinear(),
-        Err(PreprocessError::EmptyNormControls)
-    );
+    let guard = assay_g.dye_bias_corr_nonlinear().unwrap();
+    assert_eq!(guard.green_failed_masked, 1);
+    assert_eq!(guard.probes_scaled, 0);
+    assert_eq!(assay_g.dye_bias_masked(), &[true]);
 }
 
 #[test]
-fn absent_signal_green_and_type_ii_report_pval_one_and_low_intensity_noob_is_positive() {
+fn absent_signal_reports_pval_one_and_sparse_noob_preserves_low_intensity() {
     let g_bytes = encode_idat(&[
         (101, 4000, 10, 5),
         (102, 1000, 10, 5),
@@ -339,9 +340,10 @@ fn absent_signal_green_and_type_ii_report_pval_one_and_low_intensity_noob_is_pos
     assert_eq!(assay.detection_pvals()[3], 1.0);
     assert!(assay.flags()[2].contains(CellFlags::FAILED_MEASUREMENT));
     assert!(assay.flags()[3].contains(CellFlags::FAILED_MEASUREMENT));
-    assay.background_noob(15.0).unwrap();
+    let summary = assay.background_noob(15.0).unwrap();
+    assert!(summary.skipped_sparse_background);
     let (_, u_low) = assay.corrected_in_band(4).unwrap();
-    assert!(u_low.unwrap() > 15.0);
+    assert_eq!(u_low, Some(5.0));
 }
 
 #[test]

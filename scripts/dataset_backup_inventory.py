@@ -12,7 +12,6 @@ from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY_PATH = "research/registries/dataset-backup-inventory.json"
-MAX_WORK_PACKAGES = 100
 
 
 def _load_json_object(root: Path, rel_path: str) -> dict[str, Any]:
@@ -136,8 +135,11 @@ def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
         "additional_source_count": len(additional),
         "pending_envenomation_sources": pending_envenomation,
         "external_snapshots": snapshot_status,
+        # Capacity enforcement belongs to the pinned central context engine.
         "work_packages_total": len(wp_files),
-        "work_packages_cap": MAX_WORK_PACKAGES,
+        "work_packages_received": len(received_wps),
+        "work_packages_unfinished": len(wp_files) - len(received_wps),
+        "work_packages_registry_bytes": sum(path.stat().st_size for path in wp_files),
         "received_work_packages_archivable": len(received_wps),
         "stream_modalities": inv.get("stream_modalities", {}),
         "zero_local_retention": True,

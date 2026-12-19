@@ -98,7 +98,15 @@ class ActualRepositoryAuditTests(unittest.TestCase):
         self.assertEqual(summary["unpinned_external_action_refs"], 0)
         self.assertEqual(summary["lockfiles_checked"], 3)
         self.assertEqual(summary["lockfiles_valid"], 3)
-        self.assertEqual(summary["locked_packages_total"], 243)
+        # meth-qc adds one local workspace crate; external closures are unchanged.
+        self.assertEqual(summary["locked_packages_total"], 244)
+        expected_lock_counts = {
+            # Total, local, external, and hashed external packages.
+            "tools/hf-release/uv.lock": (53, 1, 52, 52),
+            "tools/catalogue/Cargo.lock": (181, 1, 180, 180),
+            "tools/sesame-rs/Cargo.lock": (10, 4, 6, 6),
+        }
+        self.assertEqual({lf["path"] for lf in receipt["lockfiles"]}, set(expected_lock_counts))
 
         finding_triples = {(f["code"], f["path"], f["subject"]) for f in receipt["findings"]}
         self.assertIn(
@@ -130,6 +138,15 @@ class ActualRepositoryAuditTests(unittest.TestCase):
             actual_sha = hashlib.sha256((REPO_ROOT / lf["path"]).read_bytes()).hexdigest()
             self.assertEqual(lf["sha256"], actual_sha)
             self.assertTrue(lf["valid_lockfile"])
+            self.assertEqual(
+                (
+                    lf["package_count"],
+                    lf["local_package_count"],
+                    lf["external_package_count"],
+                    lf["hashed_external_package_count"],
+                ),
+                expected_lock_counts[lf["path"]],
+            )
 
 
 class WorkflowNegativeControlTests(unittest.TestCase):

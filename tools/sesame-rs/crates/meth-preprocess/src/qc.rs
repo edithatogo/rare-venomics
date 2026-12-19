@@ -98,7 +98,7 @@ fn mean_and_median(values: &[f64]) -> (f64, f64) {
 /// Absent-signal pOOBAH failures (`p == 1.0`) are treated as finite detection
 /// failures (included in `frac_dt*` denominators and NOT counted in `num_dtna`),
 /// while non-finite (`NaN`) detection p-values count in `num_dtna` / `frac_dtna`.
-/// Uses `probe.quality_masked || probe.channel_failed_masked` as the pre-`P`
+/// Uses Q, C and D mask lineage as the pre-P
 /// mask; pass an explicit pre-detection mask via
 /// [`compute_sample_qc_with_pre_mask`] when invoking mid-pipeline after `P`.
 /// Beta QC metrics (`mean_beta`, `median_beta`, `frac_meth`, `frac_unmeth`,
@@ -213,7 +213,9 @@ pub fn compute_sample_qc_with_pre_mask(
         dt_all.push(pval, pval_threshold);
         let was_pre_masked = match pre_detection_masked {
             Some(mask) => mask[idx],
-            None => probe.quality_masked || probe.channel_failed_masked,
+            None => {
+                probe.quality_masked || probe.channel_failed_masked || assay.dye_bias_masked()[idx]
+            }
         };
         pre_mask_buf.push(was_pre_masked);
         if !was_pre_masked {
@@ -249,14 +251,10 @@ pub fn compute_sample_qc_with_pre_mask(
     let (mean_ir, median_ir) = mean_and_median(&ir_vals);
 
     let mut dbp_copy = assay.clone_for_dbp(&pre_mask_buf);
-    let dbp_ok = dbp_copy.dye_bias_corr_nonlinear().is_ok()
-        && dbp_copy.background_noob(15.0).is_ok()
-        && dbp_copy.detection_poobah(pval_threshold).is_ok();
-    let beta_values = if dbp_ok {
-        dbp_copy.betas()
-    } else {
-        assay.betas()
-    };
+    dbp_copy.dye_bias_corr_nonlinear()?;
+    dbp_copy.background_noob(15.0)?;
+    dbp_copy.detection_poobah(pval_threshold)?;
+    let beta_values = dbp_copy.betas();
 
     let mut num_na_beta = 0usize;
     let mut finite_betas = Vec::with_capacity(num_probes);

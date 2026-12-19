@@ -2,6 +2,16 @@ name: Reusable Discovery Intake
 
 on:
   workflow_call:
+    outputs:
+      artifact-id:
+        description: Exact same-run producer artifact
+        value: ${{ jobs.discovery-intake.outputs.artifact-id }}
+      payload-sha256:
+        description: SHA-256 of the selected JSON payload
+        value: ${{ jobs.discovery-intake.outputs.payload-sha256 }}
+      source-revision:
+        description: Exact producer checkout revision
+        value: ${{ jobs.discovery-intake.outputs.source-revision }}
 
 permissions:
   contents: read
@@ -11,6 +21,10 @@ jobs:
     name: Discovery intake & backup plan
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      payload-sha256: ${{ steps.seal.outputs.payload-sha256 }}
+      source-revision: ${{ steps.seal.outputs.source-revision }}
     permissions:
       contents: read
     steps:
@@ -31,8 +45,18 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/dataset_backup_inventory.py audit --out artifacts/medallion/discovery-audit.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/dataset_backup_inventory.py plan-backup --out artifacts/medallion/backup-plan.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py discovery-report --out artifacts/medallion/discovery-intake-report.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      - name: Seal the verified producer payload
+        id: seal
+        run: |
+          set -euo pipefail
+          payload="artifacts/medallion/discovery-intake-report.json"
+          test -f "$payload" && test ! -L "$payload"
+          printf 'payload-sha256=%s\n' "$(sha256sum "$payload" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          printf 'source-revision=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: medallion-discovery-intake
+          name: medallion-discovery-intake-${{ github.run_attempt }}
           path: artifacts/medallion/
+          if-no-files-found: error
           retention-days: 14

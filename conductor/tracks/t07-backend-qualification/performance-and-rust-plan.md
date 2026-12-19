@@ -282,3 +282,154 @@ receiving-main evidence. A planning merge cannot mark P01-P12 executed.
 [sesame-repair]: ../../../research/sesame-parity-repair-plan.md
 [dependencies]: ../../dependencies.json
 [ci]: ../../../research/ci-plan.md
+
+## 19 December — first executable repair and migration package
+
+The planning package was received through [PR #422](https://github.com/edithatogo/rare-venomics/pull/422)
+at `ce764525f270483e677c9fb3fd90c10221768c4c`; its receiving Strict CI
+[run 50439401523](https://github.com/edithatogo/rare-venomics/actions/runs/50439401523)
+passed. The same WP-T07-PERFORMANCE-RUST-01 now owns implementation and
+review repairs. Subsequent OpenSSF documentation at `47969442d67cce94f3c332eeb828d7d7c15c46dd`
+is preserved; there is no overlapping open runtime candidate.
+
+The bounded candidate implements SeSAMe D/P/B, beta-floor and mask-lineage
+repairs; keeps original raw/Q/C behavior; and adds explicit complete-axis
+background/control selection. Eighteen stage-fed synthetic cases are checked
+against the unchanged pinned R numerical functions. Complete public EPIC and
+EPICv2 technical replay uses the existing receiver and unchanged tolerances.
+The C adapter separately repairs its sorted-address precondition after checking
+the original paired vectors. Original legacy outputs remain reproducible.
+No result is accepted from source inspection alone.
+
+The new `meth-qc` crate implements the five HM450 summary metrics and exact
+reference flags from native intermediate inputs. Its GPL-2.0-or-later licence
+is explicit; existing Apache packages remain separate. The native detection
+estimator, IDAT/control joins and sample-axis adapter remain qualified native
+dependencies. The QC and enrichment contracts freeze exact source behavior;
+complete enrichment intermediate export and a new enrichment numerical engine
+remain open.
+
+Validation uses existing free public hosted lanes, including the actual
+installed native hook on the complete candidate, sanitizers, default Rust
+checks, native MethylAid and stage-fed SeSAMe R oracles. Full-array mismatches
+remain failures/held scope; no denominator reduction or tolerance widening is
+allowed. Central measurement collection is independently received in
+[repository-standards PR #590](https://github.com/edithatogo/repository-standards/pull/590)
+before any consumer pin advances. Actual execution, independent review,
+source-bound receiving and remaining limitations must be recorded before
+closing this bounded increment. P01-P12 and scientific milestones remain
+open where their broader acceptance evidence is absent.
+
+### Retained execution observations for PR #424
+
+These observations describe tested intermediate candidates. They do not
+complete P01-P12 or accept a later source revision. Final protected integration
+and receiving-main evidence belong in the
+[PR #424 report](https://github.com/edithatogo/rare-venomics/pull/424).
+
+- **Central inheritance received:** repository-standards
+  `a08203278f0dc82dd7d1c4ccab71dff56b45c97b`, accepted and receiving tree
+  `7ed2836f03e8e8cce4b307c8c9320a295382fcc9`.
+  [Receiving run 50442159729](https://github.com/edithatogo/repository-standards/actions/runs/50442159729)
+  ran 3,559 tests across 288 modules, with 79 skips and no failed, errored,
+  crashed or timed-out modules. This receives the bounded common collector;
+  consumer execution and broader measurement coverage remain separate.
+- **Earlier numerical attempt:** candidate
+  `82c7f99c75bb8b1d2bf673c4fee0ae78664c21e2`, tested merge
+  `6abdfeb9ff3c1772fd3fe6d354b117bfa894521d`, passed the
+  18-case/1,018-row pinned R stage oracle and every
+  EPIC comparison: 866,553 probes, all six stages and all three implementation
+  pairs. EPICv2 acquisition failed before comparison with connection refused.
+  [Run 50442837613](https://github.com/edithatogo/rare-venomics/actions/runs/50442837613)
+  remains a failed complete-platform attempt; EPIC alone is not two-platform
+  acceptance.
+- **Repeated numerical attempt:** candidate
+  `59ba2fcd90b257d9409628fa9bd0407da7b489aa`, tested merge
+  `13740c1b0f3613c25a6de070ca1a3e2ecf548b79`, exact tree
+  `0a7eb1bd07912d8dc84cd087e30869d699725f57`, again passed the pinned
+  stage oracle and complete EPIC. Every channel, mask and missingness check
+  passed; continuous values retained the frozen tolerances. EPICv2 again
+  failed during acquisition before any comparison command.
+  [Run 50444021033](https://github.com/edithatogo/rare-venomics/actions/runs/50444021033)
+  also passed the independent C address-order, sanitizer and legacy checks.
+  Both technical arrays' complete raw values were separately checked by that
+  C lane; this does not substitute for complete D/P/B parity.
+- **Native QC and measurement:** the nine-assay/45-metric-row MethylAid
+  comparison passed in
+  [run 50442837569](https://github.com/edithatogo/rare-venomics/actions/runs/50442837569).
+  Its initial eight-invocation A/A exercise completed with an inconclusive
+  result, before the source/run-record review repairs. In
+  [run 50444021077](https://github.com/edithatogo/rare-venomics/actions/runs/50444021077),
+  native QC passed again, but the revised canary failed before collecting
+  observations because the artifact API rejected the workflow's dot-directory
+  path. The failed artifact is retained; it is not a completed canary.
+  The repair uses an external immutable Git source reference and preserves
+  the artifact API's existing path restrictions.
+- **Current-base strict evidence:** the installed native-hook replay for the
+  exact merge/tree above ran in
+  [run 50444021029](https://github.com/edithatogo/rare-venomics/actions/runs/50444021029).
+  Rust debug/release tests, documentation, Clippy, formatting, dependency and
+  coverage gates passed. Patch coverage was 97% against the unchanged 90%
+  requirement. The shared Python group ran 2,467 tests with four errors from
+  the same workflow-reference defect and five skips; two Python files also
+  required formatting. This full attempt remains failed, despite the passing
+  individual gates. The next combined candidate must replay the full gate.
+
+The integration repairs also preserve the three previously verified source
+artifacts under explicit historical paths and refresh only the current
+curated README identity. Tagged publication bytes, prior evidence hashes,
+scientific readiness and the original numerical tolerances stay unchanged.
+
+Complete profiling, independent timing cohorts, the native QC detection
+estimator, enrichment implementation, wider platform support, downstream
+shadowing and sustained maturity remain open. No measured speedup, default
+backend promotion or scientific admission follows from these observations.
+
+The repeated acquisition failures use the same source URLs and immutable pins
+as the successful C lane. The continuation aligns the replay to pinned Python
+3.15.2 and adds at most three same-source attempts with aggregate failure
+records. Integrity failures and permanent transport failures are not retried.
+The existing whole-replay deadline remains in force, and any incomplete
+platform still fails the complete comparison. These repairs require a fresh
+hosted execution; they do not retrospectively change the failed attempts.
+
+### Complete-array and repaired consumer observation
+
+Candidate `0830b2833fc844426f7e7d51197990e489bf2329` was tested as merge
+`5d8e20762c70d682991db10e3953ea8aff2a9fc4`, exact tree
+`d4217a928bf61b3f5c28fb3d622a1c3a25ab0447`.
+
+[Native comparison run 50446225601](https://github.com/edithatogo/rare-venomics/actions/runs/50446225601)
+passed the 18-case pinned R oracle and both complete arrays: 866,553 EPIC
+probes and 937,690 EPICv2 probes, all six stages and all three C/R/Rust pairs.
+Every mask, channel and missingness comparison passed, with no value over the
+unchanged numerical tolerance. The receipt reports complete families and a
+passed numerical comparison; parity acceptance, production admission and
+scientific admission remain false. Acquisition succeeded on each first attempt
+in this run, so retry behavior is established by the separate deterministic
+controls, not inferred from this successful transfer. The C reference lane
+also passed its full address-order, legacy and sanitizer checks.
+
+[Native QC and consumer run 50446225593](https://github.com/edithatogo/rare-venomics/actions/runs/50446225593)
+passed the 14 canary boundary tests, the nine-assay/45-metric-row native
+MethylAid comparison and the actual repaired collector. All eight observations
+completed and the evaluator retained one usable pair with an inconclusive
+outcome. Artifact `17291699745` has SHA-256
+`45eb148b8d529a54a498be8d92ac03d3371ce2f08c8c68c3a2da5765fefd62b3`;
+its 14 files include the frozen definition, raw observations, evaluation and
+research envelope. Definition, receipt and raw-observation run IDs agree.
+The envelope records execution passed, science not assessed and publication
+not published. The central schema verifier and durable preservation remain
+explicitly unreceived; no speedup or method admission is asserted.
+
+[Strict run 50446225609](https://github.com/edithatogo/rare-venomics/actions/runs/50446225609)
+ran the full installed-hook verification. All 2,488 shared Python tests passed
+apart from five declared skips; the separate 12- and 16-test groups passed.
+Every Rust, coverage, dependency, type, format, contract and privacy gate
+passed. The attempt still failed because the Python linter required explicit
+binding of three loop values in two negative-test callbacks. Repository health
+also flagged an invented wrong-checksum byte string. The continuation binds those
+callback values and uses an equally invalid same-length test payload. No
+production algorithm, source pin, comparison criterion or expected failure is
+changed. The exact final candidate still requires full protected and
+receiving-main verification, recorded in the PR report.
