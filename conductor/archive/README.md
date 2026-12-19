@@ -166,3 +166,8 @@ determination for current use; historical holds below do not supersede it.
   before the existing downstream method/N1 boundaries.
 
 [archive-native-qc-receiving]: source_method_receiving_20261209/index.md#181-native-qc-adapter-receiving
+
+- [T07 — DPB atomic rollback package](t07_dpb_atomic_20261219/index.md):
+  previously received PR #249 record archived intact to make room for the
+  substantive performance/Rust planning successor. Numerical DPB parity remains
+  separately held; original acceptance and failed evidence are retained.
