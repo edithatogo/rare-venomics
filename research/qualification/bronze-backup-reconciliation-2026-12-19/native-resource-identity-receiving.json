@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "receiving_id": "native-reference-resource-identity-2026-12-19",
+  "status": "selected_reference_metadata_verified",
+  "observed_at_utc": "2026-12-19 15:11:16 UTC",
+  "receiver": "/root/rust_science_assurance",
+  "source_run": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "run_id": 48306234909,
+    "run_attempt": 1,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48306234909",
+    "workflow": ".github/workflows/native-reference.yml",
+    "workflow_id": 428950693,
+    "event": "push",
+    "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "observed_conclusion": "success"
+  },
+  "artifact": {
+    "id": 16289190101,
+    "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+    "size_bytes": 53089906,
+    "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "expired": false,
+    "created_at_utc": "2026-12-09T13:16:09Z",
+    "updated_at_utc": "2026-12-09T13:16:09Z",
+    "expires_at_utc": "2026-12-23T13:16:03Z",
+    "provider_declared_archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "metadata_source": "GitHub run artifact listing and existing official artifact locator",
+    "full_archive_sha256_reverified_by_this_receiving": false,
+    "full_archive_body_read_by_this_analysis": false
+  },
+  "prior_private_preservation": {
+    "status": "previously_preserved_exactly_in_private_Library",
+    "archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "provenance": "Existing preservation observation supplied by the parent task; this receiving did not rematerialize or rehash the private Library copy.",
+    "reverified_here": false,
+    "private_locator_included": false
+  },
+  "bounded_range_receiving": {
+    "max_combined_metadata_bytes": 1048576,
+    "max_uncompressed_tsv_bytes": 262144,
+    "request_count": 5,
+    "actual_received_bytes": 8122,
+    "every_response_status": 206,
+    "exact_content_range_and_archive_total_checked_before_body": true,
+    "declared_content_length_if_present_matched": true,
+    "identity_content_encoding_required": true,
+    "same_nonempty_provider_etag_required": true,
+    "if_match_sent_on_subsequent_requests": true,
+    "response_read_bounded_to_requested_length_plus_one": true,
+    "whole_archive_fallback": false,
+    "ranges": [
+      {
+        "start": 53089884,
+        "end": 53089905,
+        "status": 206,
+        "bytes": 22,
+        "sha256": "24fa1a887a8b3108e2456b31c7ac4a4e91211deb9302636ade060d66c026668f",
+        "content_range": "bytes 53089884-53089905/53089906"
+      },
+      {
+        "start": 53082105,
+        "end": 53089883,
+        "status": 206,
+        "bytes": 7779,
+        "sha256": "31dbcd907e4a793d08c36d79de9c96fd9257c671067e84d1497333d068e27749",
+        "content_range": "bytes 53082105-53089883/53089906"
+      },
+      {
+        "start": 37733865,
+        "end": 37733894,
+        "status": 206,
+        "bytes": 30,
+        "sha256": "4306bd4b3403012645c343da23e29402fcaa798fe779ef8bee9563e274429e0d",
+        "content_range": "bytes 37733865-37733894/53089906"
+      },
+      {
+        "start": 37733895,
+        "end": 37733915,
+        "status": 206,
+        "bytes": 21,
+        "sha256": "16b1df85e0b7719b272d1c0f26619828469d0b1def42f9efa29fab596a8ae653",
+        "content_range": "bytes 37733895-37733915/53089906"
+      },
+      {
+        "start": 37733916,
+        "end": 37734185,
+        "status": 206,
+        "bytes": 270,
+        "sha256": "c70bc540253554ae9ba1c3ef7a40d4421c3c7bedb28593d2dee841847a0f94d8",
+        "content_range": "bytes 37733916-37734185/53089906"
+      }
+    ]
+  },
+  "zip_structure": {
+    "end_of_central_directory_bytes": 22,
+    "single_disk": true,
+    "comment_bytes": 0,
+    "central_directory_bytes": 7779,
+    "central_directory_sha256": "31dbcd907e4a793d08c36d79de9c96fd9257c671067e84d1497333d068e27749",
+    "entry_count": 102,
+    "central_extent_and_entry_count_verified": true,
+    "duplicate_or_unsafe_member_paths_rejected": true,
+    "selected_metadata_member_count": 1
+  },
+  "selected_member": {
+    "name": "reference-objects.tsv",
+    "compression_method": 8,
+    "compression": "deflate",
+    "compressed_bytes": 270,
+    "uncompressed_bytes": 390,
+    "crc32": "f2073b9d",
+    "uncompressed_sha256_independently_computed": "30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d",
+    "compressed_sha256": "c70bc540253554ae9ba1c3ef7a40d4421c3c7bedb28593d2dee841847a0f94d8",
+    "local_header_and_exact_member_name_verified": true,
+    "decompression_complete_without_trailing_data": true,
+    "expanded_size_and_crc32_verified": true,
+    "data_rows": 4,
+    "columns": [
+      "EHID",
+      "Title",
+      "serialized_rds_sha256"
+    ]
+  },
+  "reference_resources": [
+    {
+      "ehid": "EH8552",
+      "title": "idatSignature",
+      "declared_serialized_rds_sha256": "8157347b59594c06bc33f06302b60f3f183f0dbda9c8e994cfadfb67803b405f",
+      "underlying_rds_bytes_reverified": false
+    },
+    {
+      "ehid": "EH7317",
+      "title": "HM450.address",
+      "declared_serialized_rds_sha256": "0c8ee2cb6305d5f4c9be1f3e31aeba432153d579cbf2349fba6e13dbe5c2fc71",
+      "underlying_rds_bytes_reverified": false
+    },
+    {
+      "ehid": "EH3677",
+      "title": "HM450.probeInfo",
+      "declared_serialized_rds_sha256": "4b860b55b9302e64cf37d5cc38fc2682f7b860bd4670f923dd7c9f90f32f1c7b",
+      "underlying_rds_bytes_reverified": false
+    },
+    {
+      "ehid": "EH7319",
+      "title": "KYCG.HM450.Mask.20220123",
+      "declared_serialized_rds_sha256": "89e7956fdeaf251bddfd6b6b0d771e5546af0f0173b9d166ef345ca3daf9c8c5",
+      "underlying_rds_bytes_reverified": false
+    }
+  ],
+  "expected_identity_comparison": [
+    {
+      "title": "HM450.address",
+      "expected_ehid": "EH7317",
+      "observed_ehid": "EH7317",
+      "matches": true
+    },
+    {
+      "title": "KYCG.HM450.Mask.20220123",
+      "expected_ehid": "EH7319",
+      "observed_ehid": "EH7319",
+      "matches": true
+    }
+  ],
+  "checksum_provenance": {
+    "executed_source_path": "scripts/tests/qualify_reference.R",
+    "executed_source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "executed_source_git_blob": "3f9e18635969115fb82f8468524f6475042fd879",
+    "source_url": "https://github.com/edithatogo/rare-venomics/blob/dbb85da7dc597812ff1b22da594122394c9297d5/scripts/tests/qualify_reference.R",
+    "interpretation": "The technical stage caches required sesameData titles, loads each with sesameDataGet, serializes with saveRDS(version=3), hashes those bytes and writes the catalogue EHID/Title plus the serialization digest.",
+    "r_serialization_format_version": 3,
+    "r_software_version_established_by_this_tsv": false,
+    "package_versions_established_by_this_tsv": false,
+    "underlying_probe_or_sample_counts_established_by_this_tsv": false,
+    "declared_hashes_are_original_provider_file_checksums": false,
+    "declared_rds_hashes_independently_reverified_here": false
+  },
+  "boundaries": {
+    "no_other_archive_member_payload_received": true,
+    "rds_probe_or_sample_member_payloads_received": 0,
+    "full_archive_or_dataset_disk_retention": false,
+    "repository_code_executed": false,
+    "new_credentials": false,
+    "signed_urls_or_local_paths_included": false,
+    "metadata_tsv_and_locator_cleared_from_working_stores": true,
+    "source_specific_rights_review_unchanged": true,
+    "public_reference_payload_redistribution_approved": false,
+    "scientific_admission": false,
+    "native_resource_identity_ambiguity_resolved_for_the_two_expected_ids": true,
+    "underlying_payload_qualification_completed_by_this_receiving": false
+  }
+}

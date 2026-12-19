@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Preserve exact time-critical reference identities, reconcile complete Bronze source dispositions, and qualify the three measured PMC supplement member families through bounded read-only hosted receivers.",
+  "objective": "Complete the fixed-source Bronze metadata receiver and opaque exact-identity PRIDE SEARCH acquisition, preserving the existing reference/member inspection, original 18-source denominator, source-specific rights and sole trusted publisher.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "work/bronze-backup-reconciliation-20261219",
+  "branch": "impl/t09-bronze-source-inventory-20261219",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -26,7 +26,13 @@
     "Retain all eighteen source dispositions with explicit pending and held reasons, measured object identities and null expected counts where whole-source completeness is not established. Never infer complete backup from a manifest-only inventory.",
     "Receive the three actual supplement byte observations, then run the default-off main-only member inspection with complete member hashes, bounded notice excerpts, full source checks, exclusive aggregate receipts and temporary-byte cleanup. Member inspection grants no redistribution or scientific admission.",
     "Keep the existing literal-ID/reference coverage replay current when its source, tests or three exact input contracts change; retain the original count/hash gates and aggregate-only evidence.",
-    "Advance the combined current-base candidate only after independent source review and all hosted/native/provider gates; preserve earlier failed attempts and separate receiving-main evidence."
+    "Advance the combined current-base candidate only after independent source review and all hosted/native/provider gates; preserve earlier failed attempts and separate receiving-main evidence.",
+    "Receive all18 original source dispositions from an exact fixed input. Use the existing native Rust catalogue only for its seven supported PRIDE seeds; preserve independent successes and failure checkpoints, original response identities, declared per-object sizes/checksums and unknown algorithms. Keep unsupported primary providers, cross-index observations, source completeness and rights separate.",
+    "Qualify only the original PXD041548 SEARCH payload with its exact reviewed size and SHA256/SHA1, resolving its identifying-looking filename and transfer location privately. Public receipts contain only the fixed opaque selector and safe evidence fields. Reject ambiguous selections, wrong project/category, changed bytes, unsafe transport, unreviewed publication and leaked source paths.",
+    "Run both new source receivers only through explicit default-off main-only manual inputs with exact-current-main checks, read-only permissions, new exclusive external work/receipt paths and aggregate-only uploads. Keep raw provider caches/logs and original payload bytes temporary; preserve safe failure receipts and clean temporary data on every path.",
+    "Reuse existing publisher retained-artifact preparation, CAS/no-overwrite and full immutable readback for any future reviewed SEARCH upload. The committed pending review rejects upload before authentication, Strict waiting or transfer; no second workflow writer or publication activation is introduced by this increment.",
+    "Receive the complete current-base combined candidate through independent review, installed native-hook replay, all applicable unchanged hosted/provider gates and receiving-main checks. Actual live metadata/SEARCH execution and any later immutable retention require distinct source-bound receipts; do not advance complete-dataset-backup or scientific milestones from offline tests.",
+    "Receive only the fixed PRJNA855360/SRP384752 ENA metadata report using its documented complete-report query, finite bounds, exact header and aligned file-location/MD5/size lists. Preserve original metadata response identity and opaque file projections; report historical25-run differences explicitly without inferring independent biological samples, payload completeness, redistribution permission or scientific admission. This additional default-off manual receiver performs no sequence download or publication."
   ],
   "context": [
     "AGENTS.md",
@@ -38,7 +44,10 @@
     "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
     "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
     "research/releases/2026-12-19-cpic-diplotypes/manifest.json",
-    "research/qualification/envenomation-archive-2026-12-18/README.md"
+    "research/qualification/envenomation-archive-2026-12-18/README.md",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json"
   ],
   "writers": [
     {
@@ -80,7 +89,16 @@
         "scripts/pmc_supplement_members.py",
         "scripts/tests/test_pmc_supplement_members.py",
         ".github/workflows/model-reference-replay.yml",
-        "tools/hf-release/tests/test_publisher_receipt.py"
+        "tools/hf-release/tests/test_publisher_receipt.py",
+        "pyproject.toml",
+        ".github/opengrep-reviewed-findings.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/tests/test_bronze_source_inventory.py",
+        "tools/hf-release/pride_search_evidence.py",
+        "tools/hf-release/tests/test_pride_search_evidence.py",
+        "scripts/ena_source_inventory.py",
+        "scripts/tests/test_ena_source_inventory.py"
       ]
     }
   ],
@@ -255,6 +273,21 @@
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-cpic-receiving.json",
       "sha256": "5a2efd9672272cf12733c7b3bc69ab37adb1b8c69868823925b3d9969affa122",
       "source_sha": "d6ff055d513129773b8fe4829dcb6a3d522732da"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/implementation-source-review.json",
+      "sha256": "218aa90b444dda7ef8b15ab88f27b1d36c5dd68d51fa76096a18033b97818af5"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-implementation-review.json",
+      "sha256": "ee3972fa44e6edd9cf45e07ebc33897ae1b14ecb6c62650340b87f69aa6229e2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
+      "sha256": "458e96b70f85754ad86ac93de00ae1d6282919a367bd9cd496707281dcdd2297"
     }
   ],
   "exclusions": [
@@ -278,7 +311,9 @@
     "After fully verified PR426 engineering receiving, receive its bounded lifecycle record and reserve exactly the existing reusable discovery workflow, that T00 metadata record, scripts/acquisition_batch.py, scripts/tests/test_acquisition_batch.py, research/acquisition-batches/pmc-supplements.json and research/qualification/pmc-supplement-intake-2026-12-19/source-review.json in this single T09 package. Preserve every T00 historical writer and evidence entry and all received MAINT metadata/receipts. The optional three-supplement byte qualification does not infer payload SHA256 values, ZIP-member redistribution rights, immutable Hub retention or scientific admission; no parent caller, shared acquisition action, README, credential or publisher boundary is added or changed by this extension.",
     "PR427 continues from current main 1d1bd0969b2911c4ca4125cbffc24bd1497f3d5e. Transfer only conductor/work-packages/WP-ASSURANCE-01.json, conductor/work-packages/WP-RD-ORCHESTRATION-01.json and this package's metadata edit reservations serially to WP-T07-PERFORMANCE-RUST-01/root for its bounded performance integration and failing-check repairs. Preserve this package's active status, all other writer reservations, historical PR425 records, pending receiving evidence and scientific holds.",
     "PR432 is the substantive continuation of received PR425/426/430 engineering. Their historical evidence and the original reference ledgers remain unchanged. PR427 source is combined exactly; only the recorded serial metadata/source-inventory handoffs and the existing model coverage trigger expansion accompany this P0 continuation. The public publisher workflow remains reserved by T07 until its separate serialized T08 activation.",
-    "For the sequential T08 integration after PR432 receiving, transfer only the exact OpenGrep source-inventory record, T07 and T09 package-record edit reservations, and the existing VIT requalification test to WP-T08-MEDALLION-CONTRACTS-01/root. Preserve every Bronze/reference/member-inspection implementation, the original rights and completeness holds, all previous receiving evidence and this active parent. The fixed VIT continuation changes its qualified output directory and exact publisher source allowlist only; it does not change any original scientific freeze, method, denominator or numerical result."
-  ],
-  "pull_request": 432
+    "For the sequential T08 integration after PR432 receiving, transfer only the exact OpenGrep source-inventory record, T07 and T09 package-record edit reservations, and the existing VIT requalification test to WP-T08-MEDALLION-CONTRACTS-01/root. Preserve every Bronze/reference/member-inspection implementation, the original rights and completeness holds, all previous receiving evidence and this active parent. The fixed VIT continuation changes its qualified output directory and exact publisher source allowlist only; it does not change any original scientific freeze, method, denominator or numerical result.",
+    "After ordinary PR437 merge and independently verified receiving on 34a4b202b84437e4398b3c4ff3709c986a1c8052, transfer only pyproject.toml, .github/opengrep-reviewed-findings.json and conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json serially from WP-T08-MEDALLION-CONTRACTS-01/root to WP-T09-ENVENOMATION-INTAKE-01/root for the fixed Bronze metadata and opaque SEARCH continuation. Exact receiving Strict50498305550 passed all44, repository assurance50498305803 passed all10, and deterministic50498305489 reconciled102 packages and756 evidence entries. Preserve PR437 treece61972f8322ebf6fdac86b3021c90efbb627e17, all historical evidence and every other reservation. T08 remains active for actual immutable Silver/graph/Gold publication, independent quality and scientific acceptance. This source/configuration handoff grants no source completeness, rights, publication or scientific admission.",
+    "This substantive continuation preserves all prior PR425/426/427/430/431/432/437 source and failure records. The new metadata wrapper does not add MetaboLights, MassIVE or iProX enumeration, infer missing expected file counts, copy unavailable payloads or treat cross-index file arrays as current primary revisions. The existing publisher workflow and all other T08 writers remain unchanged. Six new source/test paths are reserved by this same T09/root integrator, with no competing package or branch writer.",
+    "Original native reference metadata was received from still-live artifact16289190101 using five validated206 ranges totalling8122 bytes. The unique390-byte reference-objects.tsv has SHA25630c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d and confirms historical EH7317/HM450.address and EH7319/KYCG.HM450.Mask.20220123, alongside two other static resource identities. Its four serialized-RDS SHA256 values are historical declarations from saveRDS(version=3), not newly received RDS or upstream-file checksums. No RDS/probe/sample-data member was transferred, and exact-member redistribution and underlying-byte qualification remain held. Preserve the separately verified private carrier and its distinct archive identity."
+  ]
 }
