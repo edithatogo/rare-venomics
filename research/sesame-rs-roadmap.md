@@ -604,3 +604,16 @@ These results qualify the stated mapping semantics, not real genomic-build
 identity or scientific cohort admission.
 
 [rd-foundation-followup]: qualification/rare-disease-foundations-2026-12-14/README.md
+
+## 19 December — measured engineering and parity repair
+
+Use the [source-grounded SeSAMe repair plan](sesame-parity-repair-plan.md)
+for the observed D/P/B, derived-beta and mask-lineage gaps. The
+[performance programme](performance-engineering.md) and
+[T07 executable sequence][performance-rust-t07] define independent stage-fed
+oracles, complete-array receiving and optimisation after method acceptance.
+Retain original failed comparisons, the separate C lookup diagnosis and all
+existing tolerances. The synthetic integer ECDF timing does not establish a
+valid pOOBAH implementation for fractional corrected intensities.
+
+[performance-rust-t07]: ../conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md

@@ -1,0 +1,284 @@
+# T07 performance engineering and Rust migration plan
+
+Owner direction: 19 December 2026, Australia/Brisbane.
+Work package: `WP-T07-PERFORMANCE-RUST-01`.
+This is an executable plan. Implementation, numerical qualification,
+performance gain and sustained maturity are not completed by accepting it.
+
+Read the [performance design][performance], [P1 migration plan][migration]
+and [SeSAMe repair dossier][sesame-repair]. Reuse the existing T07 and central
+F04 tracks. The [dependency graph][dependencies] remains the sole milestone
+readiness record. P01-P12, SR, QC and EN labels below identify work units, not
+new canonical milestones or a second acceptance ledger.
+
+## Scope, ownership and receiving
+
+Root integrates the consumer work package. The existing repository-standards
+F04 owner receives common measurement/contracts before the consumer advances
+a central implementation pin. The existing limma-rust owner retains numerical
+and fitting changes. One writer owns each overlapping path; independently
+scoped reviewers inspect the complete candidate and retained failures.
+
+This planning increment owns the four new plan/design files, their discovery
+links in T07 and the existing roadmaps, its work-package record and the bounded
+archive reconciliation. It does not alter the shared dependency graph,
+scientific protocol, backend pin, numerical tolerances or runtime code.
+Future implementation reservations must be narrowed to the actual batch and
+rechecked against live candidates before editing.
+
+The active package directory already contains the configured maximum of 100
+records. Archive the actually received `WP-T02-FREEZE-ATOMIC-01` record intact
+and link its original acceptance and receiving evidence. Keep the DPB atomic
+record in the active registry: the frozen dense-retrieval case references it.
+Register this substantive successor in the freed slot. Retain all original
+numerical failure and rollback evidence; do not enlarge the cap or remove
+unreceived work merely to make room.
+
+## Conductor mapping
+
+- **Existing owner / milestone:** T00 / `T00.strict_code` **Work in this
+  programme:** Harness adapter and pinned central inheritance **Scope
+  retained:** Every candidate requalifies; no new acceptance from an old pass
+
+- **Existing owner / milestone:** A05 / `A05.advanced_verification` **Work in
+  this programme:** Fault injection, fuzz/property/mutation and portability
+  checks **Scope retained:** Applicability and actual execution required
+
+- **Existing owner / milestone:** A07 / `A07.operational_maturity` **Work in
+  this programme:** Resource baselines, regression evidence, rollback and
+  maintenance **Scope retained:** Advisory metrics do not grant deployment
+
+- **Existing owner / milestone:** T07 / `T07.technical_preprocessing` **Work in
+  this programme:** SeSAMe DPB repair and bounded QC compatibility **Scope
+  retained:** Completed native scope remains complete; optional Rust scope
+  remains held
+
+- **Existing owner / milestone:** T07 / `T07.consumer_contract` **Work in this
+  programme:** QC/enrichment method and consumer exports **Scope retained:** No
+  widening of existing accepted method scope
+
+- **Existing owner / milestone:** External limma LM tracks **Work in this
+  programme:** Existing full-scale qualification and measured fitting
+  optimisations **Scope retained:** Current producer pin and failed numerical
+  evidence preserved
+
+- **Existing owner / milestone:** Central F04 **Work in this programme:** Common
+  performance evidence and validation contract **Scope retained:** Consumer
+  numerical/rights rules remain consumer-owned
+
+## Dependency order
+
+```mermaid
+flowchart TD
+  A["P01 frozen inventory"] --> B["P02 central harness contract"]
+  A --> C["P04 SeSAMe parity repairs"]
+  B --> D["P03 measured baseline"]
+  C --> E["P05 complete method receiving"]
+  D --> F["P06 measured optimisation"]
+  E --> F
+  B --> G["P07 QC and P08 enrichment ports"]
+  G --> H["P09 robustness and portability"]
+  F --> H
+  H --> I["P10 inheritance and P11 rollout"]
+  I --> J["P12 sustained maturity"]
+```
+
+Source/licence and independent method contracts precede each new port.
+SeSAMe repairs need not block central profiling, independent QC arithmetic
+fixtures or enrichment planning. Unrelated admitted scientific routes retain
+their current prerequisites.
+
+## Executable work units
+
+### P01 — Freeze the actual workload and evidence
+
+- [ ] Recheck current main, open PRs, package reservations and existing
+  upstream implementations. Identify concrete runtime callers, not just
+  library imports or an old roadmap entry.
+- [ ] Create source/lock/input/oracle manifests with exact identities,
+  supported options, sizes, seeds, thread budgets and expected full outputs.
+- [ ] Record existing timing coverage and unavailable metrics; preserve the
+  original SeSAMe and limma failed families as regression inputs.
+- [ ] Predeclare per-lane minutes, RAM, disk, artifact size/retention and
+  stopping rules, with free standard public hosted execution only.
+
+Exit: reviewed frozen workload and resource protocol; no benchmark claim.
+
+### P02 — Receive the reusable central measurement contract
+
+- [ ] Use existing F04 paired evaluation and research evidence components.
+  Map actual native/Python/R outputs and add only a missing bounded adapter.
+- [ ] Qualify input validation, units, process scope, parent/child identity,
+  provenance and rejected stale/partial/malformed evidence.
+- [ ] Keep common code in repository-standards; retain local method workloads.
+  Reference its exact reviewed revision and receiving evidence before adoption.
+
+Exit: centrally received capability or an explicit source/receiving hold.
+Do not copy the shared engine into a second independent implementation.
+
+### P03 — Profile and establish uninstrumented baselines
+
+- [ ] Add stage spans for parse, join, Q/C/D/P/B, views, QC, fit and export.
+  Profile native subprocesses directly and record collection coverage.
+- [ ] Run separate diagnostic profiles and uninstrumented paired repetitions.
+  Keep cold/setup/network/build and warm-compute questions distinct.
+- [ ] Exercise no-change, deliberate slowdown, excess allocation, wrong-output,
+  skipped-work and incomplete-run controls.
+- [ ] Calibrate variance and consumer-specific budgets. Preserve every raw
+  observation and distinguish repeats from independent matched runner blocks.
+
+Exit: reproducible baseline and sensitivity/noise report; initially advisory.
+
+### P04 — Repair SeSAMe numerical and masking semantics
+
+- [ ] Execute SR-01/SR-02: pinned reference contract and independent stage-fed
+  fixtures, including raw/Q/QC preservation and full metadata/control lineage.
+- [ ] Execute SR-03: complete D mapping, tie/extrapolation, RGdistort masking,
+  derived-beta floors and every QC reader of these masks.
+- [ ] Execute SR-04/SR-05: shared background/control pools, P sparse semantics,
+  B robust estimation and separately qualified normal-exp tail arithmetic.
+- [ ] Execute SR-06: independent C address-lookup repair and new reference pin,
+  preserving the original failed comparison and direct R/Rust diagnostic.
+
+Exit: each supported component matches the independently frozen contract.
+A partial dye correction, tolerance change or discarded mismatch is not done.
+
+### P05 — Receive complete SeSAMe method parity
+
+- [ ] Execute SR-07: all six stages, both complete retained EPIC platforms and
+  separately scoped HM450 qualification, without dropping any field or probe.
+- [ ] Require exact masks, missingness, IDs/channels and threshold decisions;
+  apply original continuous tolerances and retain all residuals.
+- [ ] Execute SR-08: independent review, current-base installed-hook and full
+  hosted checks; verify actual receiving-main source and artifacts.
+- [ ] Record supported options/platforms explicitly. Update only accepted
+  optional Rust scope; native qualification and cohort admission stay distinct.
+
+Exit: complete bounded method acceptance or an enumerated remaining hold.
+No automatic producer/default-method switch follows.
+
+### P06 — Optimise only measured hotspots
+
+- [ ] Rank whole-workload costs and compare avoided copies/work, bounded
+  cache/layout/batching changes and thread budgets before new dependencies.
+- [ ] At the limma owner, examine factorisation reuse for identical effective
+  designs only if profiling supports it; retain full-family EB/BH and rank.
+- [ ] Run one coherent optimisation experiment, complete oracle comparisons,
+  then uninstrumented kernel and end-to-end receiving.
+- [ ] Reject ineffective complexity; record negative results. SIMD, PGO,
+  allocators and parallel reductions need separate measured qualification.
+
+Exit: useful measured improvement with uncertainty and preserved semantics,
+or a documented decision to retain the simpler implementation.
+
+### P07 — Implement P1 numerical QC
+
+- [ ] Execute QC-01/QC-02: source/licence disposition, actual caller profile,
+  pinned MethylAid method and intermediate independent reference exports.
+- [ ] Execute QC-03 to QC-05: five metric calculations, complete-locus
+  detection, exact equality flags and current serializer contract.
+- [ ] Execute QC-06: the technical corpus and independently supported platform
+  scope. Carry QC-07/QC-08 performance, shadow and maturity work into P09-P12.
+
+Exit: the named QC implementation passes M0-M2 for its declared scope.
+P09-P12 complete its later maturity gates. A pOOBAH replacement cannot stand
+in for MethylAid detection.
+
+### P08 — Implement P1 probe-aware enrichment
+
+- [ ] Execute EN-01/EN-02: method/licence contracts and complete independent
+  intermediate fixtures for actual gometh/gsameth consumers.
+- [ ] Execute EN-03 to EN-06: named mapping, probe/multi-gene correction,
+  bias/PWF, qualified tails and full-family receiving/BH.
+- [ ] Execute EN-07: prespecified statistical falsification. Carry EN-08
+  performance, downstream shadow and operational qualification into P09-P12.
+
+Exit: the selected enrichment implementation passes M0-M2 and its initial
+statistical falsification. P09-P12 complete later maturity gates. Retain raw
+upstream probabilities and the narrowly qualified zero-count receiver; no
+blanket clipping or alternative method disguised as compatibility.
+
+### P09 — Qualify robustness, packaging and portability
+
+- [ ] Apply the migration plan's fault-oriented matrix: properties,
+  differential tests, shrunk fuzz cases, targeted mutation and resource limits.
+- [ ] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
+  feature combinations, MSRV/current compiler and no-default-features.
+- [ ] Qualify actual supported architectures and thread budgets, error/state
+  atomicity, reproducible outputs and documented unsupported cases.
+- [ ] Review names, APIs, source licences, feature closure, public examples,
+  scientific-contract versions, release metadata and dependency provenance.
+
+Exit: independently reviewed supported-method/feature/platform matrix.
+No unsafe/FFI, new crate, runtime or dependency without an actual need.
+
+### P10 — Inherit the central harness
+
+- [ ] Receive the central F04 implementation before advancing consumer pins.
+  Verify exact source/file digests through the existing adoption mechanism.
+- [ ] Demonstrate rejection of changed bytes, wrong versions, stale receipts
+  and attempted override of local numerical gates.
+- [ ] Execute rare-venomics consumer canary and an independently owned second
+  actual consumer before generalising the reusable capability.
+- [ ] Feed later upgrades and drift into existing repository-standards
+  maintenance, preserving ownership and local workloads.
+
+Exit: actual consumer receiving evidence. A central document or CI pass alone
+does not establish harness rollout.
+
+### P11 — Shadow, release and rollback
+
+- [ ] Run the qualified candidate beside the accepted reference for a frozen
+  eligible consumer; compare the complete export and downstream results.
+- [ ] Demonstrate restart/interruption safety and rollback to the last accepted
+  method/harness pins, preserving original and failed attempts.
+- [ ] Complete independent exact-source review, all required hosted/provider
+  checks, release reproducibility and documented method/platform limitations.
+- [ ] Change a default only through the existing reviewed receiving process.
+  Keep experimental crate publication off until release is authorised.
+
+Exit: bounded consumer release accepted. Scientific, clinical and data
+publication decisions retain their separate authority and evidence.
+
+### P12 — Sustain maturity and reconsider later libraries
+
+- [ ] Freeze an observation window and bounded recurring workloads; assess
+  regression sensitivity, false alarms, resource drift and artifact retention.
+- [ ] Perform one real dependency/reference update and rollback rehearsal.
+  Requalify affected methods, features and consumers.
+- [ ] Document end-to-end benefit, maintenance cost and unresolved limitations.
+  Do not claim frontier-level robustness from a checklist or test count.
+- [ ] Reassess the [later-library roadmap][migration] only when its stated
+  consumer/measurement trigger is met; archive completed bounded work.
+
+Exit: sustained observed evidence for the declared scope, with maintained
+fallbacks and honest open parent/scientific requirements.
+
+## Existing verification commands and evidence
+
+The repository's [CI contract][ci] remains authoritative. Run source-bound
+baseline before code changes and the complete candidate afterwards through
+the hosted route. Existing commands include:
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/verify.py --deep
+python scripts/repo_context.py validate
+python scripts/repo_context.py conflicts WP-T07-PERFORMANCE-RUST-01 \
+  --changed-from origin/main
+```
+
+Run the context commands using the pinned project interpreter in the actual
+workflow. Provide freshly observed PR metadata where required. Register exact
+method/benchmark commands when implemented; this plan invents no runnable CLI.
+
+For every accepted batch record exact base/head/tree, input/oracle/lock hashes,
+commands actually executed, exit states, complete comparison denominators,
+raw measurements, independent review findings, residual holds and actual
+receiving-main evidence. A planning merge cannot mark P01-P12 executed.
+
+[performance]: ../../../research/performance-engineering.md
+[migration]: ../../../research/rust-migration-programme.md
+[sesame-repair]: ../../../research/sesame-parity-repair-plan.md
+[dependencies]: ../../dependencies.json
+[ci]: ../../../research/ci-plan.md

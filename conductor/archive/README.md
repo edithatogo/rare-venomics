@@ -166,3 +166,8 @@ determination for current use; historical holds below do not supersede it.
   before the existing downstream method/N1 boundaries.
 
 [archive-native-qc-receiving]: source_method_receiving_20261209/index.md#181-native-qc-adapter-receiving
+
+- [T02 — Freeze atomic package](t02_freeze_atomic_20261219/index.md):
+  previously received PR #248 record archived intact to make room for the
+  substantive performance/Rust planning programme. Original acceptance,
+  receiving, failure and scientific-state evidence are retained.

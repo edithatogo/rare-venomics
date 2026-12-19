@@ -176,3 +176,12 @@ retention. In medallion order, Bronze backup
 track][t08-graphrag-track].
 
 [t08-graphrag-track]: tracks/t08-graphrag-factorial/index.md
+
+## 19 December — performance engineering and Rust maturity
+
+The [T07 performance and migration plan][performance-rust-plan] connects
+shared repository-standards F04 harness inheritance, complete SeSAMe numerical
+and masking repair, P1 QC/enrichment ports and the later library roadmap.
+Implementation and method acceptance remain open at their stated scopes.
+
+[performance-rust-plan]: tracks/t07-backend-qualification/performance-and-rust-plan.md

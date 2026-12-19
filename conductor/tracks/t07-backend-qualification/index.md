@@ -78,3 +78,11 @@ the qualified native C/R reference route.
 [selected40-primary-m]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
 [selected40-array-row]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
 [selected40-fixed-column]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
+
+## 19 December — performance and Rust programme
+
+The [executable performance and migration plan](performance-and-rust-plan.md)
+adds profiling, central harness inheritance, SeSAMe DPB repair and P1
+MethylAid/missMethyl compatibility through sustained maturity. It extends
+existing T07 responsibilities; all previously completed native scopes remain
+unchanged and experimental Rust acceptance remains separately held.
