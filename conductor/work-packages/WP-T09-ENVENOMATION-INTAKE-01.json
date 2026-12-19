@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Complete the fixed-source Bronze metadata receiver and opaque exact-identity PRIDE SEARCH acquisition, preserving the existing reference/member inspection, original 18-source denominator, source-specific rights and sole trusted publisher.",
+  "objective": "Complete the fixed-source Bronze metadata receiver and opaque exact-identity PRIDE SEARCH acquisition, preserving the existing reference/member inspection, original 18-source denominator, source-specific rights and sole trusted publisher; retain separately reviewed synthetic performance evidence through that same publisher.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -33,7 +33,8 @@
     "Reuse existing publisher retained-artifact preparation, CAS/no-overwrite and full immutable readback for any future reviewed SEARCH upload. The committed pending review rejects upload before authentication, Strict waiting or transfer; no second workflow writer or publication activation is introduced by this increment.",
     "Receive the complete current-base combined candidate through independent review, installed native-hook replay, all applicable unchanged hosted/provider gates and receiving-main checks. Actual live metadata/SEARCH execution and any later immutable retention require distinct source-bound receipts; do not advance complete-dataset-backup or scientific milestones from offline tests.",
     "Receive only the fixed PRJNA855360/SRP384752 ENA metadata report using its documented complete-report query, finite bounds, exact header and aligned file-location/MD5/size lists. Preserve original metadata response identity and opaque file projections; report historical25-run differences explicitly without inferring independent biological samples, payload completeness, redistribution permission or scientific admission. This additional default-off manual receiver performs no sequence download or publication.",
-    "When the unchanged central OpenGrep job fails, receive a bounded identity-only diagnostic from the same source, exact pinned scanner, unchanged p/python registry selector and full source scope. Require declared scan coverage, original source bytes, native positive/negative controls and temporary-report cleanup. Preserve failures and review each actual finding independently; no matching snippet, raw report, acceptance override or automatic disposition is published."
+    "When the unchanged central OpenGrep job fails, receive a bounded identity-only diagnostic from the same source, exact pinned scanner, unchanged p/python registry selector and full source scope. Require declared scan coverage, original source bytes, native positive/negative controls and temporary-report cleanup. Preserve failures and review each actual finding independently; no matching snippet, raw report, acceptance override or automatic disposition is published.",
+    "Preserve the exact original eight-artifact performance plan at research/experiments/performance-evidence-history/2026-12-19-original-eight.json and select only the separately reviewed main54 synthetic canary in the active plan. Reuse the unchanged complete-archive rv_canary_v1 validator, exact provider/source/native-verifier identities, current-main Strict, scoped publisher, CAS/no-overwrite and full immutable readback. Preserve completed_inconclusive and every false admission/acceptance flag. A qualified plan is not a publication receipt or performance acceptance."
   ],
   "context": [
     "AGENTS.md",
@@ -48,7 +49,11 @@
     "research/qualification/envenomation-archive-2026-12-18/README.md",
     "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
     "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
-    "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json"
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+    "research/experiments/performance-evidence.json",
+    "tools/hf-release/performance_evidence.py",
+    "tools/hf-release/tests/test_performance_evidence.py",
+    "research/qualification/performance-evidence-main54-2026-12-19/source-review.json"
   ],
   "writers": [
     {
@@ -106,7 +111,13 @@
         "scripts/tests/test_dataset_backup_inventory.py",
         "scripts/medallion_live_checks.py",
         "scripts/tests/test_medallion_live_checks.py",
-        "scripts/tests/test_silver_feature_lake.py"
+        "scripts/tests/test_silver_feature_lake.py",
+        "research/experiments/performance-evidence.json",
+        "tools/hf-release/tests/test_performance_evidence.py",
+        "research/experiments/performance-evidence-history/2026-12-19-original-eight.json",
+        "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
       ]
     }
   ],
@@ -302,6 +313,11 @@
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
       "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351",
       "source_sha": "3e4cd84dfeb0512d549e4ced2c279ac9f11ed9a8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
+      "sha256": "c84f700fb8416fc912781aa23da17e93e63e17d609dce2ff1476bd502cf59757"
     }
   ],
   "exclusions": [
@@ -333,7 +349,8 @@
     "The actual PR440 diagnostic receipt is retained byte-for-byte from successful run 50505575197, attempt 1/job 155838333234. Separate-agent review accepted only the exact SEARCH SHA-1 warning as not applicable to cryptographic security because complete fixed SHA-256/size verification precedes the additive historical compatibility check, and immutable publication requires the same strong original-byte readback. Preserve the warning's complete fingerprint, source hash and real PR review reference. Every future scan must match the existing exact-set gate. No raw finding/source snippet, code change, broad scanner exclusion, rights grant or scientific admission is introduced.",
     "PR440 completion audit extends only the existing active T09/root reservation to the previously unowned scripts/dataset_backup_inventory.py and scripts/tests/test_dataset_backup_inventory.py. The existing registry and archive validator already belong to this writer. Bind the active backup inventory to the reviewed dated coverage ledger, reuse exact catalogue/review validation and distinguish pending, rights-held and complete states. Preserve the historical empty ledger, every source-specific rights condition, canonical readiness, current-main safety and all other ownership. Offline inventory reconciliation grants no payload acquisition, public retention or scientific admission.",
     "The same PR440 backup-summary correction adds only the previously unowned scripts/medallion_live_checks.py and scripts/tests/test_medallion_live_checks.py. Its existing discovery caller consumes the already validated coverage identities and separate unresolved counts; remove the duplicate historical-ledger read without changing remote query or publisher behavior. No other writer or historical receipt is altered.",
-    "PR440 final installed-hook run 50508318428 on candidate e1866d23813058ed823bf5fe09f8bf41e594b4f4 passed 43 of 44 checks and exposed one legacy positive Silver fixture missing the now-validated envenomation catalogue. Transfer only scripts/tests/test_silver_feature_lake.py serially from WP-T08-MEDALLION-CONTRACTS-01/root to WP-T09-ENVENOMATION-INTAKE-01/root for the exact public metadata copy. Preserve the existing coverage/review fixture, all negative assertions, production source, all other reservations, historical evidence and scientific/retention holds. The new combined source must pass actual hosted qualification before merge."
+    "PR440 final installed-hook run 50508318428 on candidate e1866d23813058ed823bf5fe09f8bf41e594b4f4 passed 43 of 44 checks and exposed one legacy positive Silver fixture missing the now-validated envenomation catalogue. Transfer only scripts/tests/test_silver_feature_lake.py serially from WP-T08-MEDALLION-CONTRACTS-01/root to WP-T09-ENVENOMATION-INTAKE-01/root for the exact public metadata copy. Preserve the existing coverage/review fixture, all negative assertions, production source, all other reservations, historical evidence and scientific/retention holds. The new combined source must pass actual hosted qualification before merge.",
+    "Serially receive only the active performance retention plan and its observed-plan test assertion from WP-T07-PERFORMANCE-RUST-01/harness_completion, plus the T07/T08 package-record edit reservations from WP-T08-MEDALLION-CONTRACTS-01/root. Add only the exact historical-plan and source-review paths for this batch. Main54 artifact 17315891712 is the existing invented-HM450 summary canary format, not the mixed P1, native-QC or SeSAMe families; those distinct formats retain their own source/rights/receiving requirements. Preserve all original eight-plan bytes and already retained Hub objects, the production adapter/workflow and 8 MiB cap, all broader unfinished scientific/provider work and canonical milestone statuses. The root integrator alone advances the existing T09 branch after independent source review; main stays stable while an existing publisher or source-bound manual run is active."
   ],
-  "pull_request": 440
+  "pull_request": 441
 }
