@@ -77,6 +77,36 @@ class TestMedallionLiveChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No public immutable HF file nodes"):
             mlc.verify_hf_range_read(no_files, opener=fake_ok)
 
+    def test_range_requires_server_proof(self) -> None:
+        snap = lhg.build_layered_graphrag(ROOT)
+
+        def check(status: int, content_range: str, body: bytes) -> dict[str, Any]:
+            def opener(req: urllib.request.Request, _timeout: float) -> mlc._RangeResponse:
+                self.assertEqual(req.get_header("Range"), "bytes=0-63")
+                headers = {"Content-Range": content_range} if content_range else {}
+                return mlc._RangeResponse(status, headers, body)
+
+            return mlc.verify_hf_range_read(snap, max_objects=1, byte_count=64, opener=opener)
+
+        for status, header, body in (
+            (200, "", b"x" * 100),
+            (206, "", b"x" * 64),
+            (206, "bytes 1-64/100", b"x" * 64),
+            (206, "bytes 0-62/100", b"x" * 63),
+            (206, "bytes 0-63/*", b"x" * 64),
+            (206, "bytes 0-63/32", b"x" * 64),
+            (206, "bytes 0-63/100", b"x" * 63),
+            (206, "bytes 0-63/100", b"x" * 65),
+        ):
+            with self.subTest(status=status, header=header, length=len(body)):
+                with self.assertRaisesRegex(ValueError, "Unexpected HF range response"):
+                    check(status, header, body)
+
+        short = check(206, "bytes 0-15/16", b"x" * 16)
+        self.assertEqual(short["checks"][0]["bytes_read"], 16)
+        exact = check(206, "bytes 0-63/64", b"x" * 64)
+        self.assertEqual(exact["checks"][0]["bytes_read"], 64)
+
     def test_discovery_report_and_cli(self) -> None:
         report = mlc.build_discovery_intake_report(ROOT)
         self.assertEqual(report["hub_repository"], "edithatogo/rare-omics-atlas")

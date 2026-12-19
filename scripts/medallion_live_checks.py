@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -22,7 +23,6 @@ import layered_hybrid_graphrag as lhg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 HF_BASE = "https://huggingface.co/datasets"
-ALLOWED_STATUSES = (200, 206)
 
 
 class _RangeResponse:
@@ -99,6 +99,7 @@ def verify_hf_range_read(
             url,
             headers={
                 "Range": f"bytes=0-{byte_count - 1}",
+                "Accept-Encoding": "identity",
                 "User-Agent": "rare-venomics-medallion-check/1.0",
             },
             method="GET",
@@ -106,15 +107,31 @@ def verify_hf_range_read(
         try:
             with http_open(req, timeout) as resp:
                 status = int(getattr(resp, "status", 0))
-                headers = dict(getattr(resp, "headers", {}) or {})
-                data = bytes(resp.read(byte_count))
+                headers = {
+                    key.lower(): value
+                    for key, value in dict(getattr(resp, "headers", {}) or {}).items()
+                }
+                # Read at most one extra byte so an oversized response cannot pass.
+                data = bytes(resp.read(byte_count + 1))
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise ValueError(f"HF range read failed for {obj_path}: {exc}") from exc
-        if status not in ALLOWED_STATUSES or not data:
+        content_range = headers.get("content-range", "")
+        match = re.fullmatch(r"bytes 0-([0-9]+)/([0-9]+)", content_range)
+        if status != 206 or match is None:
             raise ValueError(
                 f"Unexpected HF range response {status} ({len(data)} bytes) for {obj_path}"
             )
-        content_range = headers.get("Content-Range") or headers.get("content-range") or ""
+        end, total = map(int, match.groups())
+        expected_bytes = min(byte_count, total)
+        if (
+            total <= 0
+            or end != expected_bytes - 1
+            or len(data) != expected_bytes
+            or headers.get("content-encoding", "identity").lower() != "identity"
+        ):
+            raise ValueError(
+                f"Unexpected HF range response {status} ({len(data)} bytes) for {obj_path}"
+            )
         checks.append(
             {
                 "repo_id": repo_id,
