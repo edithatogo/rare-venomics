@@ -162,7 +162,9 @@ def require_source(root: Path, source_revision: str, manifest: pub.Manifest) -> 
     )
 
 
-def validate_provider(value: object, source: Artifact) -> None:
+def validate_provider(
+    value: object, source: Artifact, *, repository_id: int = gate.REPOSITORY_ID
+) -> None:
     require(isinstance(value, dict), "invalid provider artifact response")
     record = cast(dict[str, Any], value)
     expected = {
@@ -184,8 +186,8 @@ def validate_provider(value: object, source: Artifact) -> None:
     run = cast(dict[str, Any], run)
     expected_run = {
         "id": source["run_id"],
-        "repository_id": gate.REPOSITORY_ID,
-        "head_repository_id": gate.REPOSITORY_ID,
+        "repository_id": repository_id,
+        "head_repository_id": repository_id,
         "head_sha": source["head_revision"],
     }
     require(
@@ -197,16 +199,33 @@ def validate_provider(value: object, source: Artifact) -> None:
     )
 
 
-def download_artifact(source: Artifact, destination: Path) -> None:
-    """Use the existing gh API route with an exact byte and wall-time bound."""
-    endpoint = f"repos/{gate.REPOSITORY}/actions/artifacts/{source['artifact_id']}"
+def download_artifact(
+    source: Artifact,
+    destination: Path,
+    *,
+    repository: str = gate.REPOSITORY,
+    repository_id: int = gate.REPOSITORY_ID,
+) -> None:
+    """Reuse the bounded transport; callers must freeze and validate their own contract."""
+    require(
+        repository == source["repository"]
+        and repository_id == source["repository_id"]
+        and type(repository_id) is int
+        and repository_id > 0
+        and len(repository.split("/")) == 2
+        and all(
+            part and all(c.isalnum() or c in "._-" for c in part) for part in repository.split("/")
+        ),
+        "download repository differs from reviewed source",
+    )
+    endpoint = f"repos/{repository}/actions/artifacts/{source['artifact_id']}"
     metadata = subprocess.run(
         ["gh", "api", endpoint],
         check=True,
         capture_output=True,
         timeout=30,
     ).stdout
-    validate_provider(pipeline.load_json(metadata), source)
+    validate_provider(pipeline.load_json(metadata), source, repository_id=repository_id)
     destination.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + DOWNLOAD_SECONDS
     with (

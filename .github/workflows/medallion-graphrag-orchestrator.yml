@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: false
+      execute_frozen_replays:
+        description: Execute the two existing frozen public families after current-main qualification
+        required: false
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'research/registries/**'
@@ -15,6 +20,11 @@ on:
       - 'scripts/silver_feature_lake.py'
       - 'scripts/layered_hybrid_graphrag.py'
       - 'scripts/factorial_pipeline.py'
+      - 'scripts/scientific_tranche_pipeline.py'
+      - 'scripts/gold_result_index.py'
+      - 'scripts/tests/test_scientific_tranche_pipeline.py'
+      - 'scripts/tests/test_gold_result_index.py'
+      - 'scripts/tests/test_modular_workflows.py'
       - '.github/workflows/reusable-*.yml'
       - '.github/workflows/medallion-graphrag-orchestrator.yml'
   schedule:
@@ -255,5 +265,257 @@ jobs:
         with:
           name: medallion-factorial-reconciliation-${{ github.run_attempt }}
           path: ${{ runner.temp }}/factorial-reconciliation/
+          if-no-files-found: error
+          retention-days: 14
+
+  scientific-plan:
+    name: Plan existing frozen scientific families
+    needs: graphrag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      plan-sha256: ${{ steps.seal.outputs.plan-sha256 }}
+      execution-enabled: ${{ steps.seal.outputs.execution-enabled }}
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's exact graph and metadata plan
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.graphrag.outputs.artifact-id }}
+          path: artifacts/medallion
+          merge-multiple: true
+      - name: Verify scientific planning handoff
+        env:
+          EXPECTED_SHA256: ${{ needs.graphrag.outputs.payload-sha256 }}
+          EXPECTED_PLAN_SHA256: ${{ needs.graphrag.outputs.plan-sha256 }}
+          SOURCE_REVISION: ${{ needs.graphrag.outputs.source-revision }}
+        run: |
+          set -euo pipefail
+          test "$SOURCE_REVISION" = "$GITHUB_SHA"
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$EXPECTED_PLAN_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test -f artifacts/medallion/graphrag-snapshot.json
+          test ! -L artifacts/medallion/graphrag-snapshot.json
+          test -f artifacts/medallion/factorial-plan.json
+          test ! -L artifacts/medallion/factorial-plan.json
+          printf '%s  %s\n' "$EXPECTED_SHA256" artifacts/medallion/graphrag-snapshot.json | sha256sum --check --strict
+          printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/medallion/factorial-plan.json | sha256sum --check --strict
+      - name: Bind complete consumers and preserve every unregistered scientific hold
+        env:
+          REQUEST_FROZEN_REPLAY: ${{ github.event_name == 'workflow_dispatch' && inputs.execute_frozen_replays == true }}
+        run: |
+          set -euo pipefail
+          replay_args=()
+          if [ "$REQUEST_FROZEN_REPLAY" = true ]; then
+            replay_args=(--execute-frozen-replays)
+          fi
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/scientific_tranche_pipeline.py plan --metadata-plan artifacts/medallion/factorial-plan.json --source-revision "$GITHUB_SHA" --out artifacts/scientific/plan.json "${replay_args[@]}"
+      - name: Seal scientific plan
+        id: seal
+        run: |
+          set -euo pipefail
+          plan_sha="$(sha256sum artifacts/scientific/plan.json | cut -d ' ' -f 1)"
+          enabled="$(jq -r .execution_enabled artifacts/scientific/plan.json)"
+          [[ "$plan_sha" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$enabled" == true || "$enabled" == false ]]
+          {
+            printf 'plan-sha256=%s\n' "$plan_sha"
+            printf 'execution-enabled=%s\n' "$enabled"
+          } >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-scientific-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/scientific/plan.json
+          if-no-files-found: error
+          retention-days: 14
+
+  scientific-family:
+    name: Receive frozen scientific family (${{ matrix.consumer }})
+    needs: scientific-plan
+    if: >-
+      needs.scientific-plan.outputs.execution-enabled == 'true' &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.execute_frozen_replays == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: read
+      actions: write
+    concurrency:
+      group: scientific-family-${{ matrix.consumer }}
+      cancel-in-progress: false
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        consumer: [first-results, vit]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HF_HOME: ${{ runner.temp }}/scientific-public-hub-cache
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's exact scientific plan
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.scientific-plan.outputs.artifact-id }}
+          path: artifacts/scientific
+          merge-multiple: true
+      - name: Verify scientific execution handoff
+        env:
+          EXPECTED_PLAN_SHA256: ${{ needs.scientific-plan.outputs.plan-sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_PLAN_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test -f artifacts/scientific/plan.json
+          test ! -L artifacts/scientific/plan.json
+          printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/scientific/plan.json | sha256sum --check --strict
+          test "$(jq -r .source_revision artifacts/scientific/plan.json)" = "$GITHUB_SHA"
+          test "$(jq -r .orchestration_run_id artifacts/scientific/plan.json)" = "$GITHUB_RUN_ID"
+          test "$(jq -r .execution_enabled artifacts/scientific/plan.json)" = true
+      - name: Reuse verified cache or dispatch the unchanged fixed workflow
+        env:
+          SCIENTIFIC_CONSUMER: ${{ matrix.consumer }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/scientific_tranche_pipeline.py run --plan artifacts/scientific/plan.json --consumer "$SCIENTIFIC_CONSUMER" --attempt-id "run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT-$SCIENTIFIC_CONSUMER" --out "$RUNNER_TEMP/scientific-attempt"
+      - name: Retain complete failed and cached attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-scientific-attempt-${{ matrix.consumer }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scientific-attempt/
+          if-no-files-found: error
+          retention-days: 14
+
+  scientific-reconcile:
+    name: Reconcile scientific families into typed immutable Gold
+    needs: [scientific-plan, scientific-family]
+    if: always() && needs.scientific-plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive exact scientific plan for reconciliation
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.scientific-plan.outputs.artifact-id }}
+          path: artifacts/scientific
+          merge-multiple: true
+      - name: Verify scientific reconciliation handoff
+        id: scientific-handoff
+        env:
+          EXPECTED_PLAN_SHA256: ${{ needs.scientific-plan.outputs.plan-sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_PLAN_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test -f artifacts/scientific/plan.json
+          test ! -L artifacts/scientific/plan.json
+          printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/scientific/plan.json | sha256sum --check --strict
+          test "$(jq -r .source_revision artifacts/scientific/plan.json)" = "$GITHUB_SHA"
+          test "$(jq -r .orchestration_run_id artifacts/scientific/plan.json)" = "$GITHUB_RUN_ID"
+      - name: Receive all same-run scientific attempts and retries
+        id: scientific-attempts
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          pattern: medallion-scientific-attempt-*
+          path: ${{ runner.temp }}/scientific-reconciliation/attempts
+          merge-multiple: false
+      - name: Reconcile scientific families and validate real Parquet readback
+        id: scientific-receive
+        if: always() && steps.scientific-handoff.outcome == 'success'
+        run: |
+          set -euo pipefail
+          destination="$RUNNER_TEMP/scientific-reconciliation"
+          mkdir -p "$destination/attempts"
+          attempts=()
+          while IFS= read -r -d '' path; do
+            attempts+=(--attempt-dir "$(dirname "$path")")
+          done < <(find "$destination/attempts" -mindepth 2 -maxdepth 2 -type f -name receipt.json -print0 | sort -z)
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/scientific_tranche_pipeline.py reconcile --plan artifacts/scientific/plan.json "${attempts[@]}" --out artifacts/scientific/gold --receipt "$destination/reconciliation.json"
+      - name: Retain scientific reconciliation status
+        if: always()
+        env:
+          SCIENTIFIC_HANDOFF_OUTCOME: ${{ steps.scientific-handoff.outcome }}
+          SCIENTIFIC_ATTEMPTS_OUTCOME: ${{ steps.scientific-attempts.outcome }}
+          SCIENTIFIC_RECONCILIATION_OUTCOME: ${{ steps.scientific-receive.outcome }}
+          SCIENTIFIC_EXECUTION_ENABLED: ${{ needs.scientific-plan.outputs.execution-enabled }}
+        run: |
+          set -euo pipefail
+          destination="$RUNNER_TEMP/scientific-reconciliation"
+          mkdir -p "$destination"
+          status=incomplete
+          if [ "$SCIENTIFIC_HANDOFF_OUTCOME" = success ] && [ "$SCIENTIFIC_RECONCILIATION_OUTCOME" = success ]; then
+            if [ "$SCIENTIFIC_EXECUTION_ENABLED" = false ] || [ "$SCIENTIFIC_ATTEMPTS_OUTCOME" = success ]; then
+              status=complete
+            fi
+          fi
+          printf '{"schema_version":1,"record_type":"scientific_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","execution_enabled":"%s","scientific_admission":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$SCIENTIFIC_EXECUTION_ENABLED" > "$destination/workflow-status.json"
+          test "$status" = complete
+      - name: Retain exact immutable Gold bundle
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-scientific-gold-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/scientific/gold/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain scientific reconciliation failures and prior attempts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-scientific-reconciliation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scientific-reconciliation/
           if-no-files-found: error
           retention-days: 14

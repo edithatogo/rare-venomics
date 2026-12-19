@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "release_id": "2026-12-19-native-reference-members",
+  "scientific_admission": false,
+  "production_accepted": false,
+  "consumer_stages": [],
+  "source_artifact": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "artifact_id": 16289190101,
+    "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+    "run_id": 48306234909,
+    "run_attempt": 1,
+    "workflow_path": ".github/workflows/native-reference.yml",
+    "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "size_bytes": 53089906,
+    "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "member_count": 102
+  },
+  "review_record_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json",
+  "publication_route": "tools/hf-release/reference_evidence.py through the existing trusted publisher only",
+  "objects": [
+    {
+      "kind": "retained_artifact",
+      "source_path": "selected/annotation-native-gene-pairs.tsv",
+      "path_in_repo": "bronze/reference/hm450/2026-12-19-native-reference-members/annotation-native-gene-pairs.tsv",
+      "size_bytes": 12397886,
+      "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+      "redistribution_basis": "HELD pending source-specific redistribution evidence for HM450.address v1.13.1 and KYCG.HM450.Mask.20220123; installed package licences alone are insufficient. Exact field-scope and source identity review is bound separately; no public release is authorized by this manifest alone."
+    },
+    {
+      "kind": "retained_artifact",
+      "source_path": "selected/technical-cohort-qc-denominator.txt",
+      "path_in_repo": "bronze/reference/hm450/2026-12-19-native-reference-members/technical-cohort-qc-denominator.txt",
+      "size_bytes": 4498626,
+      "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+      "redistribution_basis": "HELD pending source-specific redistribution evidence for HM450.address v1.13.1 and KYCG.HM450.Mask.20220123; installed package licences alone are insufficient. Exact field-scope and source identity review is bound separately; no public release is authorized by this manifest alone."
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-NOTICE.md",
+      "path_in_repo": "releases/2026-12-19-native-reference-members/NOTICE.md",
+      "size_bytes": 3206,
+      "sha256": "abc40127d6075ae88dc71cae07aea103ecea87b83c9798c21010aa858796307c",
+      "redistribution_basis": "Repository-authored attribution and rights-hold record with links to primary notices; no third-party resource licence is granted."
+    }
+  ]
+}

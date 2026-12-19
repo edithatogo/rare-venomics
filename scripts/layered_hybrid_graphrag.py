@@ -427,8 +427,10 @@ def validate_dense_index(snapshot: dict[str, Any]) -> str | None:
         or contract["requirements_sha256"] != dense.REQUIREMENTS_SHA256
         or contract["model"] != dense.load_model_lock(DENSE_MODEL)
         or not _is_digest(contract["corpus_sha256"])
-        or contract["encoder_sha256"] != hashlib.sha256(Path(dense.__file__).read_bytes()).hexdigest()
-        or contract["query_method_sha256"] != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        or contract["encoder_sha256"]
+        != hashlib.sha256(Path(dense.__file__).read_bytes()).hexdigest()
+        or contract["query_method_sha256"]
+        != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         or contract["quality_qualified"] is not False
         or contract["scientific_admission"] is not False
     ):
@@ -439,14 +441,15 @@ def validate_dense_index(snapshot: dict[str, Any]) -> str | None:
         for node in snapshot["layers"][name]["nodes"]
     }
     vectors = layer.get("dense_vectors")
-    if not isinstance(vectors, dict) or set(vectors) != ids:
+    if not isinstance(vectors, dict) or set(cast(dict[str, object], vectors)) != ids:
         raise ValueError("Learned dense index must cover every input node exactly")
     for vector in cast(dict[str, object], vectors).values():
-        _unit_dense_vector(vector)
+        validate_dense_vector(vector)
     return _canonical_sha256(contract)
 
 
-def _unit_dense_vector(value: object) -> list[float]:
+def validate_dense_vector(value: object) -> list[float]:
+    """Validate and return the finite unit vector required by the learned index."""
     if not isinstance(value, list) or len(cast(list[object], value)) != 384:
         raise ValueError("Learned vectors must have exactly 384 dimensions")
     values = cast(list[Any], value)
@@ -782,7 +785,7 @@ def hybrid_query(
     else:
         if embedding_identity != identity:
             raise ValueError("Dense query must use the exact indexed model and input contract")
-        q_vec = _unit_dense_vector(query_vector)
+        q_vec = validate_dense_vector(query_vector)
     k1 = 1.5
     b = 0.75
     hits: list[dict[str, Any]] = []

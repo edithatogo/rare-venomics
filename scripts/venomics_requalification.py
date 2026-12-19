@@ -10,7 +10,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-QUALIFICATION = "research/qualification/venomics-rerun-2026-12-14"
+QUALIFICATION = "research/qualification/venomics-rerun-2026-12-19"
 ADDENDUM = QUALIFICATION + "/execution-bindings.json"
 REVIEW = QUALIFICATION + "/independent-review.json"
 COMMON_CHANGES = {

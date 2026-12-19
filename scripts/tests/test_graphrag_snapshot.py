@@ -39,7 +39,11 @@ def small_graph():
                 }
             ],
             "edges": [
-                {"source": f"node-{index}", "relation": "links", "target": f"node-{(index + 1) % 3}"}
+                {
+                    "source": f"node-{index}",
+                    "relation": "links",
+                    "target": f"node-{(index + 1) % 3}",
+                }
             ],
         }
     bm25, vectors = snapshot.graph._build_indices(
@@ -187,7 +191,8 @@ class GraphSnapshotTests(unittest.TestCase):
                 "queries": [{"id": row["id"], "vector": VECTOR.copy()} for row in queries],
                 "quality_qualified": False,
                 "quality_holds": [
-                    "held_out_real_cases_not_qualified", "onnx_reference_numerics_not_qualified"
+                    "held_out_real_cases_not_qualified",
+                    "onnx_reference_numerics_not_qualified",
                 ],
                 "diagnostics": {
                     "truncated_chunks": 0,
@@ -218,9 +223,7 @@ class GraphSnapshotTests(unittest.TestCase):
         )
 
     def generated(self, name="release"):
-        return snapshot.generate(
-            self.root, self.work / name, REVISION, self.cold, self.warm
-        )
+        return snapshot.generate(self.root, self.work / name, REVISION, self.cold, self.warm)
 
     def test_source_inventory_and_public_text_inputs_are_exact_and_bounded(self):
         actual = self.real_inventory(self.root)
@@ -231,15 +234,17 @@ class GraphSnapshotTests(unittest.TestCase):
         self.assertTrue(any(path.startswith("conductor/work-packages/") for path in paths))
         for row in actual:
             raw = (self.root / row["path"]).read_bytes()
-            self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()),
-                             (row["size_bytes"], row["sha256"]))
+            self.assertEqual(
+                (len(raw), hashlib.sha256(raw).hexdigest()), (row["size_bytes"], row["sha256"])
+            )
         corpus = self.prepared["corpus"]
         self.assertEqual(corpus["sources_sha256"], snapshot.digest(self.sources))
         self.assertEqual(corpus["source_graph_sha256"], self.base["snapshot_id"])
         self.assertEqual(corpus["scope"], "public_graph_metadata_only")
         self.assertEqual(len(corpus["documents"]), 3)
-        self.assertEqual(corpus["corpus_sha256"],
-                         snapshot.dense.content_digest(corpus, "corpus_sha256"))
+        self.assertEqual(
+            corpus["corpus_sha256"], snapshot.dense.content_digest(corpus, "corpus_sha256")
+        )
         with mock.patch.object(snapshot, "MAX_SOURCE_FILES", 1), self.assertRaises(ValueError):
             self.real_inventory(self.root)
         with mock.patch.object(snapshot, "MAX_ENCODER_RECEIPT_BYTES", 1):
@@ -256,7 +261,7 @@ class GraphSnapshotTests(unittest.TestCase):
     def test_model_notices_match_all_pinned_bytes(self):
         spec = snapshot.dense.load_model_lock(snapshot.graph.DENSE_MODEL)
         for path, asset in (
-            (snapshot.DIRECTORY + "/model-NOTICE.md", "NOTICE.md"),
+            (snapshot.DIRECTORY + "/model-NOTICE.txt", "NOTICE.md"),
             (snapshot.DIRECTORY + "/model-BGE-LICENSE.txt", "LICENSE-BGE-MIT.txt"),
             ("LICENSE", "LICENSE"),
         ):
@@ -287,6 +292,8 @@ class GraphSnapshotTests(unittest.TestCase):
             lambda r: r.update(corpus_sha256="c" * 64),
             lambda r: r.update(queries_sha256="d" * 64),
             lambda r: r["embedding_spec"].update(model_key="another"),
+            lambda r: r.update(diagnostics=None),
+            lambda r: r["diagnostics"].update(cache=None),
             lambda r: r["diagnostics"].update(extra=1),
             lambda r: r["diagnostics"].update(peak_rss_scope="unknown"),
             lambda r: r["diagnostics"]["runtime_identity"].update(architecture="arm64"),
@@ -340,7 +347,8 @@ class GraphSnapshotTests(unittest.TestCase):
             with (
                 self.subTest(reason=reason),
                 mock.patch.object(
-                    snapshot.graph, "hybrid_query",
+                    snapshot.graph,
+                    "hybrid_query",
                     side_effect=[[{"node_id": "same", "score": 1.0}], second],
                 ),
                 self.assertRaisesRegex(ValueError, reason),
@@ -350,12 +358,16 @@ class GraphSnapshotTests(unittest.TestCase):
     def test_serialized_family_binds_source_runtime_method_and_preserves_holds(self):
         candidate = self.generated()
         graph, payloads = snapshot.validate_candidate(candidate, self.root)
-        self.assertEqual({path.name for path in (self.work / "release").iterdir()},
-                         {*snapshot.GENERATED_FILES, "manifest.json"})
+        self.assertEqual(
+            {path.name for path in (self.work / "release").iterdir()},
+            {*snapshot.GENERATED_FILES, "manifest.json"},
+        )
         self.assertEqual(len(payloads), 9)
         self.assertEqual(candidate["source_paths"], ["LICENSE"])
-        self.assertEqual(candidate["publication_payload_sha256"],
-                         snapshot.digest(candidate["publication_objects"]))
+        self.assertEqual(
+            candidate["publication_payload_sha256"],
+            snapshot.digest(candidate["publication_objects"]),
+        )
         self.assertFalse(candidate["publication_verified"])
         self.assertFalse(candidate["scientific_admission"])
         self.assertEqual(graph["embedding_backend"], snapshot.graph.DENSE_BACKEND)
@@ -364,8 +376,10 @@ class GraphSnapshotTests(unittest.TestCase):
         self.assertEqual(len(rows["dense-index.parquet"]), candidate["node_vector_rows"])
         self.assertEqual(len(rows["edges.parquet"]), 3)
         self.assertTrue(rows["lexical-index.parquet"])
-        self.assertEqual(snapshot._schemas(self.arrow)["dense-index.parquet"].fields[1],
-                         ("vector", ("list", "float32", 384), False))
+        self.assertEqual(
+            snapshot._schemas(self.arrow)["dense-index.parquet"].fields[1],
+            ("vector", ("list", "float32", 384), False),
+        )
         basis = graph["layers"][snapshot.LAYERS[2]]["snapshot_identity"]
         self.assertEqual(basis["source_revision"], REVISION)
         self.assertEqual(basis["sources"], self.sources)
@@ -387,14 +401,18 @@ class GraphSnapshotTests(unittest.TestCase):
         second = self.generated("second")
         self.assertEqual(first["snapshot_id"], second["snapshot_id"])
         self.assertEqual(first["publication_objects"], second["publication_objects"])
-        self.assertNotEqual(first["qualification"]["cold_receipt_sha256"],
-                            second["qualification"]["cold_receipt_sha256"])
+        self.assertNotEqual(
+            first["qualification"]["cold_receipt_sha256"],
+            second["qualification"]["cold_receipt_sha256"],
+        )
         changed = copy.deepcopy(self.prepared)
         changed["corpus"]["source_revision"] = "c" * 40
-        one = snapshot._snapshot(self.prepared, {"node-0": VECTOR, "node-1": VECTOR,
-                                                "node-2": VECTOR}, self.root)
-        two = snapshot._snapshot(changed, {"node-0": VECTOR, "node-1": VECTOR,
-                                          "node-2": VECTOR}, self.root)
+        one = snapshot._snapshot(
+            self.prepared, {"node-0": VECTOR, "node-1": VECTOR, "node-2": VECTOR}, self.root
+        )
+        two = snapshot._snapshot(
+            changed, {"node-0": VECTOR, "node-1": VECTOR, "node-2": VECTOR}, self.root
+        )
         self.assertNotEqual(one["snapshot_id"], two["snapshot_id"])
 
     def test_missing_extra_changed_linked_and_resealed_objects_are_not_received(self):
@@ -473,7 +491,11 @@ class GraphSnapshotTests(unittest.TestCase):
         remote.mkdir(exist_ok=True)
         for index, payload in enumerate(payloads):
             path = remote / str(index)
-            raw = payload.content.read_bytes() if isinstance(payload.content, Path) else payload.content
+            raw = (
+                payload.content.read_bytes()
+                if isinstance(payload.content, Path)
+                else payload.content
+            )
             path.write_bytes(raw)
             files[payload.path_in_repo] = path
         return files
@@ -508,8 +530,9 @@ class GraphSnapshotTests(unittest.TestCase):
         self.assertFalse(result["numerical_reference_qualified"])
         self.assertFalse(result["scientific_admission"])
         self.assertEqual(self.database.commands[-1], snapshot.JOIN_SQL)
-        self.assertTrue(all(f"/resolve/{HUB_REVISION}/" in url
-                            for url in self.database.views.values()))
+        self.assertTrue(
+            all(f"/resolve/{HUB_REVISION}/" in url for url in self.database.views.values())
+        )
         provenance = next(path for name, path in files.items() if name.endswith("/provenance.json"))
         provenance.write_bytes(b"changed provenance")
         with self.assertRaisesRegex(ValueError, "remote graph bytes"):
@@ -530,8 +553,10 @@ class GraphSnapshotTests(unittest.TestCase):
             self.assertEqual(queries["items"][0]["current_text"], "public metadata")
             self.assertEqual(model, snapshot.graph.DENSE_MODEL)
             self.assertTrue(offline)
-            return {"embedding_spec": snapshot._expected_spec(),
-                    "queries": [{"id": "query", "vector": VECTOR.copy()}]}
+            return {
+                "embedding_spec": snapshot._expected_spec(),
+                "queries": [{"id": "query", "vector": VECTOR.copy()}],
+            }
 
         with mock.patch.object(snapshot.dense, "encode", side_effect=encode):
             result = snapshot.query(indexed, "public metadata", self.work / "cache")
@@ -577,40 +602,77 @@ class GraphSnapshotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bound"):
             snapshot._write(self.work / "empty", b"")
         with self.assertRaisesRegex(ValueError, "external"):
-            snapshot.generate(self.root, self.root / "untracked-graph-output",
-                              REVISION, self.cold, self.warm)
+            snapshot.generate(
+                self.root, self.root / "untracked-graph-output", REVISION, self.cold, self.warm
+            )
         self.assertFalse((self.root / "untracked-graph-output").exists())
 
     def test_cli_prepares_generates_queries_and_preserves_existing_paths(self):
         inputs = self.work / "inputs"
         with mock.patch("sys.stdout", new_callable=io.StringIO):
-            self.assertEqual(snapshot.main(["prepare-inputs", "--source-revision", REVISION,
-                                            "--output-dir", str(inputs)]), 0)
-        self.assertEqual({p.name for p in inputs.iterdir()},
-                         {"graph-input.json", "corpus.json", "queries.json"})
+            self.assertEqual(
+                snapshot.main(
+                    ["prepare-inputs", "--source-revision", REVISION, "--output-dir", str(inputs)]
+                ),
+                0,
+            )
+        self.assertEqual(
+            {p.name for p in inputs.iterdir()}, {"graph-input.json", "corpus.json", "queries.json"}
+        )
         cold, warm = self.work / "cold.json", self.work / "warm.json"
         cold.write_text(json.dumps(self.cold))
         warm.write_text(json.dumps(self.warm))
         release = self.work / "cli-release"
-        args = ["generate", "--source-revision", REVISION, "--output-dir", str(release),
-                "--cold-receipt", str(cold), "--warm-receipt", str(warm)]
+        args = [
+            "generate",
+            "--source-revision",
+            REVISION,
+            "--output-dir",
+            str(release),
+            "--cold-receipt",
+            str(cold),
+            "--warm-receipt",
+            str(warm),
+        ]
         with mock.patch("sys.stdout", new_callable=io.StringIO):
             self.assertEqual(snapshot.main(args), 0)
         graph_path = release / "graph.json"
         original = graph_path.read_bytes()
-        with mock.patch.object(snapshot, "query", return_value={"results": []}), mock.patch(
-            "sys.stdout", new_callable=io.StringIO
+        with (
+            mock.patch.object(snapshot, "query", return_value={"results": []}),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
         ):
-            self.assertEqual(snapshot.main(["query", "--snapshot", str(graph_path),
-                                            "--cache-dir", str(self.work / "cache"),
-                                            "--offline", "--query", "metadata"]), 0)
+            self.assertEqual(
+                snapshot.main(
+                    [
+                        "query",
+                        "--snapshot",
+                        str(graph_path),
+                        "--cache-dir",
+                        str(self.work / "cache"),
+                        "--offline",
+                        "--query",
+                        "metadata",
+                    ]
+                ),
+                0,
+            )
         for invalid in (
             args,
             ["prepare-inputs"],
             ["query"],
             ["generate", "--source-revision", REVISION, "--output-dir", str(self.work / "missing")],
-            ["generate", "--source-revision", REVISION, "--output-dir", str(self.work / "same"),
-             "--cold-receipt", str(cold), "--warm-receipt", str(cold)],
+            [
+                "generate",
+                "--source-revision",
+                REVISION,
+                "--output-dir",
+                str(self.work / "same"),
+                "--cold-receipt",
+                str(cold),
+                "--warm-receipt",
+                str(cold),
+            ],
         ):
             with self.subTest(args=invalid), mock.patch("sys.stderr", new_callable=io.StringIO):
                 self.assertEqual(snapshot.main(invalid), 1)

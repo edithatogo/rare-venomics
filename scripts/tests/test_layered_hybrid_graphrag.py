@@ -369,7 +369,6 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
                 with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, reason):
                     lhg._read_bounded_object(source, 100)
 
-
     @staticmethod
     def learned_snapshot():
         """Synthetic vectors exercise identity/shape gates; no model quality is inferred."""
@@ -421,9 +420,7 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
             [2.0] + [0.0] * 383,
         ):
             with self.subTest(invalid=repr(invalid)[:40]), self.assertRaises(ValueError):
-                lhg.hybrid_query(
-                    snapshot, "###", query_vector=invalid, embedding_identity=identity
-                )
+                lhg.hybrid_query(snapshot, "###", query_vector=invalid, embedding_identity=identity)
         fallback = lhg.build_layered_graphrag(ROOT)
         self.assertIsNone(lhg.validate_dense_index(fallback))
         with self.assertRaisesRegex(ValueError, "mix learned"):
@@ -438,12 +435,20 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
             lambda s: s["layers"][layer_key].pop("embedding_contract"),
             lambda s: s["layers"][layer_key]["embedding_contract"].update(model_key="bge-small"),
             lambda s: s["layers"][layer_key]["embedding_contract"].update(quality_qualified=True),
-            lambda s: s["layers"][layer_key]["embedding_contract"].update(scientific_admission=True),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                scientific_admission=True
+            ),
             lambda s: s["layers"][layer_key]["embedding_contract"].update(corpus_sha256="unbound"),
             lambda s: s["layers"][layer_key]["embedding_contract"].update(encoder_sha256="0" * 64),
-            lambda s: s["layers"][layer_key]["embedding_contract"].update(query_method_sha256="0" * 64),
-            lambda s: s["layers"][layer_key]["embedding_contract"].update(model_lock_sha256="0" * 64),
-            lambda s: s["layers"][layer_key]["embedding_contract"].update(requirements_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                query_method_sha256="0" * 64
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                model_lock_sha256="0" * 64
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                requirements_sha256="0" * 64
+            ),
             lambda s: s["layers"][layer_key]["embedding_contract"]["model"].update(revision="main"),
             lambda s: s["layers"][layer_key]["dense_vectors"].pop(first),
             lambda s: s["layers"][layer_key]["dense_vectors"].update(extra=[1.0] + [0.0] * 383),

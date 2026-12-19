@@ -13,8 +13,9 @@ The fixed candidate is
 It derives from
 [MedEmbed-small at its pinned revision][upstream].
 The derivative and upstream declare Apache-2.0; the reported BGE base is MIT.
-The exact publisher NOTICE and retained BGE licence are included beside the
-source intake record. The repository Apache-2.0 licence matches the pinned
+The exact publisher NOTICE is retained as `model-NOTICE.txt`, preserving its
+bytes without editorial changes. The retained BGE licence is included beside
+the source intake record. The repository Apache-2.0 licence matches the pinned
 model licence bytes. Generated snapshots retain these notices. Original data
 rights remain attached to their source evidence.
 

@@ -125,7 +125,7 @@ fn directory(data: &[u8], limits: Limits) -> Result<BTreeMap<u16, &[u8]>, IdatEr
         .ok_or(IdatError::Bounds)?;
     let table = data.get(16..end).ok_or(IdatError::Bounds)?;
     let mut entries = Vec::with_capacity(count);
-    for entry in table.chunks_exact(10) {
+    for entry in table.as_chunks::<10>().0 {
         let code = u16::from_le_bytes(bytes(entry, 0)?);
         let offset =
             usize::try_from(u64::from_le_bytes(bytes(entry, 2)?)).map_err(|_| IdatError::Bounds)?;
@@ -241,7 +241,7 @@ impl<'a> Idat<'a> {
         let sd = required(&fields, 103, intensity_bytes)?;
         let beads = required(&fields, 107, count)?;
         let mut seen = HashSet::with_capacity(count);
-        for value in addresses.chunks_exact(4) {
+        for value in addresses.as_chunks::<4>().0 {
             if !seen.insert(address(value)) {
                 return Err(IdatError::DuplicateAddress);
             }
@@ -285,9 +285,11 @@ impl<'a> Idat<'a> {
 
     pub fn rows(&self) -> impl Iterator<Item = RawRow> + '_ {
         self.addresses
-            .chunks_exact(4)
-            .zip(self.means.chunks_exact(2))
-            .zip(self.sd.chunks_exact(2))
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .zip(self.means.as_chunks::<2>().0)
+            .zip(self.sd.as_chunks::<2>().0)
             .zip(self.beads.iter().copied())
             .map(|(((id, mean), sd), beads)| RawRow {
                 address: address(id),

@@ -319,5 +319,98 @@ class TestModularWorkflows(unittest.TestCase):
                     self.assertFalse(status["fresh_numerical_execution"])
 
 
+    def test_scientific_handoff_rejects_changed_source_bytes_and_untrusted_plan(self):
+        script = self.workflow_script(
+            "medallion-graphrag-orchestrator.yml", "Verify scientific execution handoff"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plan = root / "artifacts/scientific/plan.json"
+            plan.parent.mkdir(parents=True)
+            content = {
+                "source_revision": "a" * 40, "orchestration_run_id": 123,
+                "execution_enabled": True,
+            }
+
+            def receive(change=None, **environment):
+                payload = json.dumps({**content, **(change or {})}).encode()
+                plan.write_bytes(payload)
+                return subprocess.run(
+                    ["bash", "-c", script], cwd=root,
+                    env={
+                        **os.environ, "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "123",
+                        "EXPECTED_PLAN_SHA256": hashlib.sha256(payload).hexdigest(), **environment,
+                    },
+                    capture_output=True, check=False,
+                ).returncode
+
+            self.assertEqual(receive(), 0)
+            self.assertNotEqual(receive(GITHUB_SHA="b" * 40), 0)
+            self.assertNotEqual(receive({"source_revision": "b" * 40}), 0)
+            self.assertNotEqual(receive({"orchestration_run_id": 124}), 0)
+            self.assertNotEqual(receive({"execution_enabled": False}), 0)
+            self.assertNotEqual(receive(EXPECTED_PLAN_SHA256="bad"), 0)
+            self.assertNotEqual(receive(EXPECTED_PLAN_SHA256="c" * 64), 0)
+
+    def test_scientific_final_status_retains_missing_and_failed_receiving(self):
+        script = self.workflow_script(
+            "medallion-graphrag-orchestrator.yml", "Retain scientific reconciliation status"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            environment = {
+                **os.environ, "RUNNER_TEMP": tmp, "GITHUB_RUN_ID": "123",
+                "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": "a" * 40,
+                "SCIENTIFIC_HANDOFF_OUTCOME": "success",
+                "SCIENTIFIC_ATTEMPTS_OUTCOME": "success",
+                "SCIENTIFIC_RECONCILIATION_OUTCOME": "success",
+                "SCIENTIFIC_EXECUTION_ENABLED": "true",
+            }
+            for changed, complete in (
+                ({}, True),
+                ({"SCIENTIFIC_HANDOFF_OUTCOME": "failure"}, False),
+                ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "failure"}, False),
+                ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "skipped"}, False),
+                ({"SCIENTIFIC_ATTEMPTS_OUTCOME": "failure"}, False),
+                ({"SCIENTIFIC_ATTEMPTS_OUTCOME": "failure", "SCIENTIFIC_EXECUTION_ENABLED": "false"}, True),
+            ):
+                with self.subTest(changed=changed):
+                    result = subprocess.run(
+                        ["bash", "-c", script], env={**environment, **changed},
+                        capture_output=True, check=False,
+                    )
+                    receipt = json.loads(
+                        (Path(tmp) / "scientific-reconciliation/workflow-status.json").read_text()
+                    )
+                    self.assertEqual(result.returncode == 0, complete)
+                    self.assertEqual(receipt["status"], "complete" if complete else "incomplete")
+                    self.assertFalse(receipt["scientific_admission"])
+
+    def test_scientific_matrix_is_closed_and_real_parquet_is_separately_qualified(self):
+        workflow = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text()
+        scientific = workflow.split("\n  scientific-family:\n", 1)[1].split("\n  scientific-reconcile:\n", 1)[0]
+        self.assertIn("consumer: [first-results, vit]", scientific)
+        self.assertIn("github.repository_id == '1467227964'", scientific)
+        self.assertIn("github.ref == 'refs/heads/main'", scientific)
+        self.assertIn("actions: write", scientific)
+        self.assertIn("inputs.execute_frozen_replays == true", scientific)
+        self.assertNotIn("github.event_name == 'schedule'", scientific)
+        replay_input = workflow.split("      execute_frozen_replays:\n", 1)[1].split("\n  pull_request:", 1)[0]
+        self.assertIn("default: false", replay_input)
+        self.assertIn("cancel-in-progress: false", scientific)
+        self.assertIn("max-parallel: 2", scientific)
+        self.assertIn("needs.scientific-plan.outputs.execution-enabled == 'true'", scientific)
+        self.assertNotIn("workflow_call", scientific)
+        reconciliation = self.workflow_script(
+            "medallion-graphrag-orchestrator.yml",
+            "Reconcile scientific families and validate real Parquet readback",
+        )
+        self.assertIn("--with pyarrow==26.0.1", reconciliation)
+        self.assertIn("-mindepth 2 -maxdepth 2", reconciliation)
+        self.assertIn("scripts/scientific_tranche_pipeline.py reconcile", reconciliation)
+        self.assertIn("pattern: medallion-scientific-attempt-*", workflow)
+        self.assertIn("name: medallion-scientific-gold-", workflow)
+        self.assertIn("path: artifacts/scientific/gold/", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

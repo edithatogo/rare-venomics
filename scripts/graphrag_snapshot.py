@@ -74,7 +74,7 @@ CODE = (
     "research/study-evidence/studies.json",
     "LICENSE",
     DIRECTORY + "/model-source.json",
-    DIRECTORY + "/model-NOTICE.md",
+    DIRECTORY + "/model-NOTICE.txt",
     DIRECTORY + "/model-BGE-LICENSE.txt",
 )
 REDISTRIBUTION = (
@@ -105,8 +105,8 @@ def digest(value: object) -> str:
 
 
 def read_record(path: Path, maximum: int = MAX_OBJECT_BYTES) -> Record:
-    raw = dense._read_bounded(path, maximum)
-    result = dense._parse_json(raw)
+    raw = dense.read_bounded(path, maximum)
+    result = dense.parse_json_object(raw)
     canonical(result)
     return result
 
@@ -117,12 +117,12 @@ def _file(root: Path, relative: str, maximum: int = MAX_OBJECT_BYTES) -> bytes:
         and not any(part in (".", "..") for part in relative.split("/")),
         "source path is not a bounded relative file",
     )
-    return dense._read_bounded(root / relative, maximum)
+    return dense.read_bounded(root / relative, maximum)
 
 
 def source_inventory(root: Path) -> list[Record]:
     """Bind the complete finite source set consulted by the existing graph builder."""
-    names = set(CODE)
+    names: set[str] = set(CODE)
     inventory = read_record(root / graph.dbi.INVENTORY_PATH)
     names.update(
         inventory[field]
@@ -132,7 +132,7 @@ def source_inventory(root: Path) -> list[Record]:
     studies = read_record(root / graph.sgs.PLAN)
     names.update(row["path"] for row in studies["evidence"])
     packages = root / "conductor/work-packages"
-    dense._regular_path(packages)
+    dense.reject_symlinks(packages)
     names.update(path.relative_to(root).as_posix() for path in packages.glob("*.json"))
     require(len(names) <= MAX_SOURCE_FILES, "source inventory exceeds its fixed bound")
     result: list[Record] = []
@@ -225,11 +225,13 @@ def _runtime_versions(root: Path) -> dict[str, str]:
 def _vectors(rows: object, identities: list[str]) -> dict[str, list[float]]:
     require(isinstance(rows, list), "encoder vectors must be a list")
     result: dict[str, list[float]] = {}
-    for row in cast(list[Record], rows):
-        require(isinstance(row, dict) and set(row) == {"id", "vector"}, "invalid vector record")
+    for item in cast(list[object], rows):
+        require(isinstance(item, dict), "invalid vector record")
+        row = cast(Record, item)
+        require(set(row) == {"id", "vector"}, "invalid vector record")
         identity = row["id"]
         require(identity in identities and identity not in result, "unknown or duplicate vector")
-        result[identity] = graph._unit_dense_vector(row["vector"])
+        result[identity] = graph.validate_dense_vector(row["vector"])
     require(set(result) == set(identities), "incomplete encoder vector family")
     return result
 
@@ -243,9 +245,16 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
         require(
             set(receipt)
             == {
-                "schema_version", "corpus_sha256", "queries_sha256", "embedding_spec",
-                "documents", "queries", "quality_qualified", "quality_holds",
-                "diagnostics", "receipt_sha256",
+                "schema_version",
+                "corpus_sha256",
+                "queries_sha256",
+                "embedding_spec",
+                "documents",
+                "queries",
+                "quality_qualified",
+                "quality_holds",
+                "diagnostics",
+                "receipt_sha256",
             }
             and type(receipt.get("schema_version")) is int
             and receipt.get("schema_version") == 1
@@ -256,16 +265,25 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
         )
         for key, source in (("corpus_sha256", "corpus"), ("queries_sha256", "queries")):
             require(receipt.get(key) == prepared[source][key], "stale graph encoder input")
-        diagnostics = receipt["diagnostics"]
+        raw_diagnostics: object = receipt["diagnostics"]
+        require(isinstance(raw_diagnostics, dict), "encoder observations must be an object")
+        diagnostics = cast(Record, raw_diagnostics)
         require(
-            isinstance(diagnostics, dict)
-            and set(diagnostics)
+            set(diagnostics)
             == {
-                "truncated_chunks", "maximum_original_chunk_tokens",
-                "tokens_before_truncation", "tokens_after_truncation",
-                "document_chunks", "query_chunks", "elapsed_seconds",
-                "inference_seconds", "peak_rss_bytes", "peak_rss_scope",
-                "runtime_versions", "runtime_identity", "cache",
+                "truncated_chunks",
+                "maximum_original_chunk_tokens",
+                "tokens_before_truncation",
+                "tokens_after_truncation",
+                "document_chunks",
+                "query_chunks",
+                "elapsed_seconds",
+                "inference_seconds",
+                "peak_rss_bytes",
+                "peak_rss_scope",
+                "runtime_versions",
+                "runtime_identity",
+                "cache",
             }
             and diagnostics["peak_rss_scope"] == "process_high_water_mark",
             "encoder observation fields differ",
@@ -276,7 +294,9 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
             == {"python": ENCODER_PYTHON, "platform": "linux", "architecture": "x86_64"},
             "encoder runtime differs from the qualified execution contract",
         )
-        cache = diagnostics["cache"]
+        raw_cache: object = diagnostics["cache"]
+        require(isinstance(raw_cache, dict), "encoder cache observations must be an object")
+        cache = cast(Record, raw_cache)
         expected_assets = [
             {"name": name, **pin, "hit": offline} for name, pin in spec["assets"].items()
         ]
@@ -298,16 +318,20 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
             "encoder resource accounting differs",
         )
         for field in (
-            "truncated_chunks", "maximum_original_chunk_tokens",
-            "tokens_before_truncation", "tokens_after_truncation",
-            "document_chunks", "query_chunks",
+            "truncated_chunks",
+            "maximum_original_chunk_tokens",
+            "tokens_before_truncation",
+            "tokens_after_truncation",
+            "document_chunks",
+            "query_chunks",
         ):
             require(
                 type(diagnostics[field]) is int and diagnostics[field] >= 0,
                 "invalid token accounting",
             )
         for group, source, field in (
-            ("documents", "corpus", "text"), ("queries", "queries", "current_text")
+            ("documents", "corpus", "text"),
+            ("queries", "queries", "current_text"),
         ):
             rows = prepared[source]["documents" if group == "documents" else "items"]
             count = sum(len(dense.split_chunks(row["title"], row[field])) for row in rows)
@@ -345,7 +369,7 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
         for identity, vector in sorted(vectors[0]["documents"].items())
     }
     for vector in converted.values():
-        graph._unit_dense_vector(vector)
+        graph.validate_dense_vector(vector)
     indexed = _snapshot(prepared, converted, root)
     identity = graph.validate_dense_index(indexed)
     query_checks: list[Record] = []
@@ -446,7 +470,7 @@ def _snapshot(prepared: Record, vectors: dict[str, list[float]], root: Path) -> 
     layer["embedding_contract"] = _contract(prepared["corpus"])
     layer["snapshot_identity"] = _basis(prepared, vectors, root)
     snapshot["embedding_backend"] = graph.DENSE_BACKEND
-    snapshot["snapshot_id"] = graph._canonical_sha256(
+    snapshot["snapshot_id"] = digest(
         {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
     )
     ok, errors = graph.verify_graph_gate(snapshot)
@@ -568,7 +592,7 @@ def _notice(root: Path) -> bytes:
     )
     return (
         introduction.encode()
-        + _file(root, DIRECTORY + "/model-NOTICE.md")
+        + _file(root, DIRECTORY + "/model-NOTICE.txt")
         + b"\n\n"
         + _file(root, DIRECTORY + "/model-BGE-LICENSE.txt")
         + b"\n\n"
@@ -578,7 +602,7 @@ def _notice(root: Path) -> bytes:
 
 def _write(path: Path, raw: bytes) -> None:
     require(0 < len(raw) <= MAX_OBJECT_BYTES, "generated graph object exceeds its bound")
-    dense._regular_path(path)
+    dense.reject_symlinks(path)
     with path.open("xb") as stream:
         stream.write(raw)
 
@@ -599,7 +623,7 @@ def generate(
     snapshot = _snapshot(prepared, execution["vectors"], root)
     pa, pq, _ = _libraries()
     rows, schemas = _table_rows(snapshot), _schemas(pa)
-    dense._regular_path(output_dir)
+    dense.reject_symlinks(output_dir)
     require(
         output_dir.absolute().resolve() == output_dir.absolute()
         and not output_dir.resolve().is_relative_to(root.resolve()),
@@ -623,7 +647,7 @@ def generate(
     prefix = f"graphrag/{snapshot['snapshot_id']}"
     objects: list[Record] = []
     for name in GENERATED_FILES:
-        raw = dense._read_bounded(output_dir / name, MAX_OBJECT_BYTES)
+        raw = dense.read_bounded(output_dir / name, MAX_OBJECT_BYTES)
         objects.append(
             {
                 "kind": "retained_artifact",
@@ -670,12 +694,12 @@ def generate(
 
 def validate_candidate(candidate: Record, root: Path = ROOT) -> tuple[Record, list[pub.Payload]]:
     output = Path(candidate["output_dir"])
-    dense._regular_path(output)
+    dense.reject_symlinks(output)
     require(
         {path.name for path in output.iterdir()} == {*GENERATED_FILES, "manifest.json"},
         "graph output family contains missing or extra files",
     )
-    manifest_raw = dense._read_bounded(output / "manifest.json", MAX_OBJECT_BYTES)
+    manifest_raw = dense.read_bounded(output / "manifest.json", MAX_OBJECT_BYTES)
     manifest = pub.read_manifest(manifest_raw)
     require(manifest == candidate["manifest"], "graph candidate manifest changed")
     identity = candidate["snapshot_id"]
@@ -859,22 +883,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "query":
-            require(
-                args.snapshot is not None and args.cache_dir is not None,
-                "snapshot/cache required",
-            )
+            if args.snapshot is None or args.cache_dir is None:
+                raise ValueError("snapshot/cache required")
             result = query(
-                read_record(args.snapshot), args.query, args.cache_dir,
-                offline=args.offline, top_k=args.top_k,
+                read_record(args.snapshot),
+                args.query,
+                args.cache_dir,
+                offline=args.offline,
+                top_k=args.top_k,
             )
         else:
-            require(
-                args.output_dir is not None and args.source_revision is not None,
-                "output/revision required",
-            )
+            if args.output_dir is None or args.source_revision is None:
+                raise ValueError("output/revision required")
             if args.command == "prepare-inputs":
                 prepared = prepare_inputs(args.root, args.source_revision)
-                dense._regular_path(args.output_dir)
+                dense.reject_symlinks(args.output_dir)
                 require(
                     args.output_dir.absolute().resolve() == args.output_dir.absolute()
                     and not args.output_dir.resolve().is_relative_to(args.root.resolve()),
@@ -883,7 +906,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.output_dir.mkdir(parents=True, exist_ok=False)
                 for name, value in (
                     ("graph-input.json", prepared["snapshot"]),
-                    ("corpus.json", prepared["corpus"]), ("queries.json", prepared["queries"]),
+                    ("corpus.json", prepared["corpus"]),
+                    ("queries.json", prepared["queries"]),
                 ):
                     _write(args.output_dir / name, canonical(value) + b"\n")
                 result = {
@@ -894,16 +918,16 @@ def main(argv: list[str] | None = None) -> int:
                     "scientific_admission": False,
                 }
             else:
-                require(
-                    args.cold_receipt is not None and args.warm_receipt is not None,
-                    "both receipts required",
-                )
+                if args.cold_receipt is None or args.warm_receipt is None:
+                    raise ValueError("both receipts required")
                 require(
                     args.cold_receipt.absolute() != args.warm_receipt.absolute(),
                     "distinct encoder receipts required",
                 )
                 result = generate(
-                    args.root, args.output_dir, args.source_revision,
+                    args.root,
+                    args.output_dir,
+                    args.source_revision,
                     read_record(args.cold_receipt, MAX_ENCODER_RECEIPT_BYTES),
                     read_record(args.warm_receipt, MAX_ENCODER_RECEIPT_BYTES),
                 )

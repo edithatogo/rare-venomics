@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "record_id": "pmc-supplement-byte-receiving-2026-12-19",
+  "observed_on": "2026-12-19",
+  "scope": "Actual hosted byte and ZIP-integrity qualification of the three previously reviewed published supplements. This separate record preserves the earlier pre-execution source observations unchanged.",
+  "decision": "three_original_supplements_byte_qualified_publication_review_pending",
+  "evidence_review": {
+    "receipt_decoded_by": "/root",
+    "receipt_decoding_method": "The root integrator downloaded the aggregate receipt ZIP into memory, verified its provider digest and size, decoded its sole attempt-0001.json member, and supplied the exact measured fields recorded here. No source payload was downloaded by this receiving review.",
+    "receiving_reviewer": "/root/p0_assets_bronze",
+    "independent_checks": "Direct GitHub API read of the completed run, job steps and decoded job log, aggregate artifact identity and digest; exact Git source readback and SHA-256 of the batch, source ledger and acquisition helper.",
+    "original_inner_receipt_bytes_reproduced": false,
+    "original_inner_receipt_sha256_claimed": false
+  },
+  "execution": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "source_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+    "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+    "workflow_git_blob_sha1": "7cfadcbc2726def2f4a62e666f24f9ad3bf0efe5",
+    "workflow_sha256": "355d18d1c031674d77282079ce02f1c19c1e4cebc29ab9f62b3eb6364758de04",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "run_id": 50477485204,
+    "run_attempt": 1,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50477485204",
+    "job_id": 155752034836,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50477485204/job/155752034836",
+    "job_name": "Qualify reviewed public supplement bytes",
+    "run_conclusion": "success",
+    "job_conclusion": "success",
+    "runner": "ubuntu-24.04 standard GitHub-hosted Linux",
+    "python": "3.15.2",
+    "started_at_utc": "2026-12-19T10:43:51.911363+00:00",
+    "completed_at_utc": "2026-12-19T10:44:01.627780+00:00"
+  },
+  "receipt_artifact": {
+    "artifact_id": 17306195477,
+    "name": "pmc-supplement-intake-2ec82f6f8e08c6f856d24f5883dd432cc5864ca0-50477485204",
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50477485204/artifacts/17306195477",
+    "size_bytes": 1301,
+    "sha256": "0b998ecfe3f5640365e956f12151784552d5891b22cc876f12e5ee7aa1c0ed0a",
+    "created_at_utc": "2026-12-19T10:44:02Z",
+    "expires_at_utc": "2027-01-02T10:44:01Z",
+    "members": [
+      "attempt-0001.json"
+    ],
+    "contains_source_payloads": false
+  },
+  "identity": {
+    "batch_id": "pmc-supplements-initial-byte-qualification",
+    "batch_path": "research/acquisition-batches/pmc-supplements.json",
+    "batch_sha256": "87165506bac8ac80b92e45ac11011725b03ef9e8af0c6e82c757a3577de791bb",
+    "batch_git_blob_sha1": "96066b3858b413b7cddfafaa36b497a05f013793",
+    "code_path": "scripts/acquisition_batch.py",
+    "code_sha256": "1d14841db968aedf71e8cd0b86d3f293446ccd2521717895a43c721c3444958b",
+    "code_git_blob_sha1": "e86daefec00a1ca485686aa394e2b71644ac09d0",
+    "ledger": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+    "ledger_sha256": "a7d7da5074093aac084296fdd105696944107ee3153ac4989e4561886785eb5b",
+    "ledger_git_blob_sha1": "8c9221c6782e1a8193150b98b29727925ccdaca6",
+    "source_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+    "selection": [
+      "toxins-13-00654-s001.zip",
+      "toxins-14-00613-s001.zip",
+      "toxins-14-00657-s001.zip"
+    ]
+  },
+  "observed_receipt_summary": {
+    "schema_version": 1,
+    "scope": "public_source_byte_qualification_only",
+    "status": "all_verified",
+    "verified_objects": 3,
+    "payload_hashes_predeclared": false,
+    "previous_success_reused_without_bytes": false,
+    "resumed_from_sha256": null,
+    "raw_retained": false,
+    "publication": false,
+    "scientific_admission": false,
+    "source_specific_rights_and_notice_review": "separate_pending_review"
+  },
+  "objects": [
+    {
+      "source_id": "PMC8473211",
+      "pmcid": "PMC8473211",
+      "name": "toxins-13-00654-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8473211/toxins-13-00654-s001.zip",
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/211/S-EPMC8473211/Files/toxins-13-00654-s001.zip",
+      "expected_bytes": 1985647,
+      "expected_sha256": null,
+      "observed_bytes": 1985647,
+      "observed_sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "status": "download_verified",
+      "format_check": {
+        "kind": "complete_zip_crc",
+        "files": 10,
+        "members": 10,
+        "uncompressed_bytes": 2021318,
+        "rows_inspected": false,
+        "member_names_retained": false,
+        "member_notices_reviewed": false
+      },
+      "public_redistribution_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "pmcid": "PMC9503785",
+      "name": "toxins-14-00613-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9503785/toxins-14-00613-s001.zip",
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/785/S-EPMC9503785/Files/toxins-14-00613-s001.zip",
+      "expected_bytes": 1338636,
+      "expected_sha256": null,
+      "observed_bytes": 1338636,
+      "observed_sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+      "status": "download_verified",
+      "format_check": {
+        "kind": "complete_zip_crc",
+        "files": 5,
+        "members": 5,
+        "uncompressed_bytes": 1388890,
+        "rows_inspected": false,
+        "member_names_retained": false,
+        "member_notices_reviewed": false
+      },
+      "public_redistribution_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS5430",
+      "pmcid": "PMC9610966",
+      "name": "toxins-14-00657-s001.zip",
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9610966/toxins-14-00657-s001.zip",
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/966/S-EPMC9610966/Files/toxins-14-00657-s001.zip",
+      "expected_bytes": 2251885,
+      "expected_sha256": null,
+      "observed_bytes": 2251885,
+      "observed_sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+      "status": "download_verified",
+      "format_check": {
+        "kind": "complete_zip_crc",
+        "files": 4,
+        "members": 4,
+        "uncompressed_bytes": 2298541,
+        "rows_inspected": false,
+        "member_names_retained": false,
+        "member_notices_reviewed": false
+      },
+      "public_redistribution_approved": false,
+      "scientific_admission": false
+    }
+  ],
+  "totals": {
+    "byte_qualified_originals": 3,
+    "observed_bytes": 5576168,
+    "zip_files": 19,
+    "zip_members": 19,
+    "uncompressed_bytes": 5708749,
+    "retained_source_payloads": 0,
+    "public_payload_uploads": 0,
+    "complete_whole_source_inventories": 0
+  },
+  "next_review": {
+    "status": "pending_member_specific_notice_and_publication_scope_review",
+    "existing_ledger_scope": "The frozen source ledger authorizes initial byte and bounded ZIP-integrity qualification only. Its article-level CC-BY-4.0 observations do not assert that every archive member has been inspected or approve a public mirror.",
+    "why_remaining": "All three executed format checks explicitly record member_names_retained=false, member_notices_reviewed=false and rows_inspected=false. The aggregate receipt therefore cannot identify exact internal members, bind their notices or assess third-party exclusions.",
+    "required_evidence": [
+      "Reacquire only the same three named original ZIPs through the existing reviewed source route on an approved ephemeral hosted runner, require these measured original sizes and SHA-256 values before inspecting them, and retain only bounded review metadata.",
+      "Enumerate the complete safe member inventory with each original member path, byte size and SHA-256; bind that inventory to the original ZIP identity and preserve the observed 10, 5 and 4 member counts without inferring filenames from article supplement labels.",
+      "Inspect the exact included attribution, licence and third-party notices and the source-specific article notice; record which unchanged originals or members are covered and any exclusions. The prior ledger's article CC-BY-4.0 declaration must remain distinguishable from newly observed member evidence.",
+      "Keep mouse host-response metabolomics/lipidomics, venom extracellular-vesicle material, mouse plasma extracellular-vesicle material and mouse plasma proteomics within their recorded source boundaries. Do not add human cohorts, participant linkage, MassIVE or MetaboLights raw deposits or scientific admission.",
+      "If the exact publication scope is supported, prepare the existing publisher's immutable manifest and attributed notice, obtain the required source-specific independent review, then use its current-main Strict, guarded-parent and immutable remote readback route. Until then public publication remains false."
+    ],
+    "new_batch_or_manifest_authorized_by_this_record": false
+  },
+  "preserved_historical_records": [
+    {
+      "path": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+      "sha256": "a7d7da5074093aac084296fdd105696944107ee3153ac4989e4561886785eb5b"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+      "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage.json",
+      "sha256": "c0d5a5e98fd3ce6f94756bf06ace895773e5cdf26375516bbdee2ffe8de175f7"
+    }
+  ],
+  "scientific_admission": false,
+  "production_accepted": false,
+  "consumer_stages": [],
+  "all_18_sources_fully_archived": false,
+  "limits": [
+    "Measured payload digests are new first-download observations, not comparisons against predeclared payload hashes. Listed provider sizes, bounded archive structure and complete ZIP CRC checks were verified.",
+    "No scientific rows, internal filenames or member-specific notices were retained by this execution. This receiving record cannot substitute for that review.",
+    "The hosted helper removed source payloads after inspection and the artifact contains only the aggregate attempt receipt. A successful byte qualification is not a retained Bronze copy or immutable Hub publication.",
+    "This observation is reconstructed from the decoded receipt fields and separately verified provider/source metadata; it does not claim to reproduce or hash the original inner receipt bytes.",
+    "Earlier failed workflow attempts and pre-execution observations remain historical evidence and are not replaced by this successful run."
+  ]
+}

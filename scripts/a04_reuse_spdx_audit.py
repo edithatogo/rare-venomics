@@ -22,6 +22,9 @@ MILESTONES: Final[tuple[str, str]] = (
     "A06.release_assurance",
 )
 EXPECTED_CODE_LICENSE: Final[str] = "Apache-2.0"
+# One reviewed native reference exporter; this is not a general GPL exception.
+METH_ENRICHMENT_REFERENCE_PATH: Final[str] = "scripts/tests/meth_enrichment_reference.R"
+METH_ENRICHMENT_REFERENCE_LICENSE: Final[str] = "GPL-2.0-only"
 HGNC_REL_PATH: Final[str] = "research/registries/hgnc-gene-references.json"
 HGNC_EXPECTED_LICENSE: Final[str] = "CC0-1.0"
 CROSSWALK_REL_PATH: Final[str] = "research/registries/initial-disease-crosswalk.tsv"
@@ -532,12 +535,22 @@ def _audit_code_coverage(
     script_files = _iter_regular_files(repo_root / "scripts", repo_root)
     workflow_files = _iter_regular_files(repo_root / ".github" / "workflows", repo_root)
 
-    def _check_group(rel_paths: list[str], scope_label: str) -> tuple[int, int, int]:
-        covered = 0
+    def _check_group(rel_paths: list[str], scope_label: str) -> tuple[int, int, int, int]:
+        apache_covered = 0
+        method_covered = 0
         uncovered = 0
         mismatched = 0
         for rel_file in rel_paths:
             resolved = _resolve_license(repo_root, rel_file, compiled)
+            reviewed_method = rel_file == METH_ENRICHMENT_REFERENCE_PATH
+            expected = (
+                METH_ENRICHMENT_REFERENCE_LICENSE if reviewed_method else EXPECTED_CODE_LICENSE
+            )
+            # Neither a companion override nor a broad TOML rule may disguise a
+            # different or removed licence notice in this reviewed native source.
+            original_notice_matches = not reviewed_method or _extract_spdx_identifiers(
+                repo_root / rel_file
+            ) == (METH_ENRICHMENT_REFERENCE_LICENSE,)
             if resolved is None:
                 uncovered += 1
                 findings.append(
@@ -548,37 +561,47 @@ def _audit_code_coverage(
                         "code or workflow file is not matched by any REUSE.toml annotation",
                     )
                 )
-            elif resolved != EXPECTED_CODE_LICENSE:
+            elif resolved != expected or not original_notice_matches:
                 mismatched += 1
                 findings.append(
                     AuditFinding(
                         "code_license_mismatch",
                         scope_label,
                         rel_file,
-                        f"expected {EXPECTED_CODE_LICENSE}, resolved {resolved!r}",
+                        f"expected {expected}, resolved {resolved!r}; "
+                        f"reviewed original notice matches={original_notice_matches}",
                     )
                 )
+            elif reviewed_method:
+                method_covered += 1
             else:
-                covered += 1
-        return covered, uncovered, mismatched
+                apache_covered += 1
+        return apache_covered, method_covered, uncovered, mismatched
 
-    scripts_covered, scripts_uncovered, scripts_mismatched = _check_group(script_files, "scripts")
-    wf_covered, wf_uncovered, wf_mismatched = _check_group(workflow_files, "workflows")
+    scripts_apache, scripts_methods, scripts_uncovered, scripts_mismatched = _check_group(
+        script_files, "scripts"
+    )
+    wf_apache, wf_methods, wf_uncovered, wf_mismatched = _check_group(workflow_files, "workflows")
     total_checked = len(script_files) + len(workflow_files)
-    total_covered = scripts_covered + wf_covered
+    total_apache = scripts_apache + wf_apache
+    total_methods = scripts_methods + wf_methods
+    total_covered = total_apache + total_methods
     ratio = round(total_covered / total_checked, 6) if total_checked > 0 else 0.0
 
     return {
         "scripts_files_checked": len(script_files),
-        "scripts_apache_covered": scripts_covered,
+        "scripts_apache_covered": scripts_apache,
+        "scripts_reviewed_method_covered": scripts_methods,
         "scripts_uncovered": scripts_uncovered,
         "scripts_mismatched": scripts_mismatched,
         "workflow_files_checked": len(workflow_files),
-        "workflow_apache_covered": wf_covered,
+        "workflow_apache_covered": wf_apache,
         "workflow_uncovered": wf_uncovered,
         "workflow_mismatched": wf_mismatched,
         "total_code_files_checked": total_checked,
-        "total_code_files_apache_covered": total_covered,
+        "total_code_files_apache_covered": total_apache,
+        "total_code_files_reviewed_method_covered": total_methods,
+        "total_code_files_covered": total_covered,
         "code_coverage_ratio": ratio,
     }
 

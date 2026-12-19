@@ -112,3 +112,377 @@ jobs:
           path: artifacts/medallion/
           if-no-files-found: error
           retention-days: 14
+
+  biomedical-snapshot:
+    name: Qualify public biomedical cold and offline graph snapshot
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      PYTHONPATH: scripts:tools/hf-release
+      PYTHONWARNINGS: error
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      UV_CACHE_DIR: ${{ runner.temp }}/graph-biomedical/uv-cache
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Initialize isolated graph qualification paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e "$RUNNER_TEMP/graph-biomedical"
+          mkdir -p "$RUNNER_TEMP/graph-biomedical/evidence"
+          printf '%s\n' \
+            "GRAPH_WORK=$RUNNER_TEMP/graph-biomedical" \
+            "HF_HOME=$RUNNER_TEMP/graph-biomedical/hub-cache" >> "$GITHUB_ENV"
+      - name: Checkout exact graph source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Set up isolated encoder Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Set up pinned projection tooling
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Retain exact source and locked model identity
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          git diff --quiet HEAD --
+          git rev-parse HEAD > "$GRAPH_WORK/evidence/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$GRAPH_WORK/evidence/source-tree.txt"
+          sha256sum scripts/graphrag_snapshot.py scripts/dense_encoder.py \
+            scripts/layered_hybrid_graphrag.py tools/hf-release/graph_release.py \
+            tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
+            tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \
+            tools/triage-reranker/requirements-linux-x64-py312.lock \
+            > "$GRAPH_WORK/evidence/source-files.sha256"
+          cp tools/dense-retrieval/model-lock.json "$GRAPH_WORK/evidence/model-lock.json"
+          cp tools/triage-reranker/requirements-linux-x64-py312.lock \
+            "$GRAPH_WORK/evidence/encoder-requirements.lock"
+      - name: Install the hash-locked CPU encoder and frozen projection environment
+        id: install
+        shell: bash
+        env:
+          PYTHONWARNINGS: default
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m venv "$GRAPH_WORK/model-runtime"
+          "$GRAPH_WORK/model-runtime/bin/python" -m pip install \
+            --require-hashes --only-binary=:all: --no-cache-dir --disable-pip-version-check \
+            -r tools/triage-reranker/requirements-linux-x64-py312.lock
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+      - name: Audit both actual installed runtime inventories
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 python - <<'PY'
+          import importlib.metadata
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          work = Path(os.environ["GRAPH_WORK"])
+          evidence = work / "evidence"
+          inventory_code = """
+          import importlib.metadata
+          import json
+          import sys
+          from pathlib import Path
+          print(json.dumps({
+              "python": sys.version.split()[0],
+              "packages": sorted((d.metadata["Name"], d.version)
+                                 for d in importlib.metadata.distributions()),
+              "paths": sorted({str(Path(p).resolve()) for p in sys.path
+                               if p.endswith("site-packages")}),
+          }))
+          """
+          model = json.loads(subprocess.check_output(
+              [str(work / "model-runtime/bin/python"), "-c", inventory_code],
+              text=True, timeout=30,
+          ))
+          projection = {
+              "python": sys.version.split()[0],
+              "packages": sorted((d.metadata["Name"], d.version)
+                                 for d in importlib.metadata.distributions()),
+              "paths": sorted({str(Path(p).resolve()) for p in sys.path
+                               if p.endswith("site-packages")}),
+          }
+          for name, observed, expected in (
+              ("encoder", model, "3.12.16"), ("projection", projection, "3.15.2")
+          ):
+              paths = observed["paths"]
+              if observed["python"] != expected or not 0 < len(paths) <= 16:
+                  raise ValueError("Actual runtime identity or dependency paths differ")
+              if not 0 < len(observed["packages"]) <= 256:
+                  raise ValueError("Installed runtime inventory exceeds its bound")
+              record = {
+                  **observed, "source_revision": os.environ["SOURCE_REVISION"],
+                  "scientific_admission": False,
+              }
+              raw = json.dumps(record, sort_keys=True, indent=2) + "\n"
+              if len(raw.encode()) > 131072:
+                  raise ValueError("Runtime record exceeds its bound")
+              (evidence / f"{name}-runtime.json").write_text(raw)
+              command = [
+                  sys.executable, "-m", "pip_audit", "--strict", "--format", "cyclonedx-json",
+                  "--output", str(evidence / f"{name}-runtime.cyclonedx.json"),
+              ]
+              for path in paths:
+                  command.extend(["--path", path])
+              subprocess.run(command, check=True, timeout=300)
+          PY
+      - name: Enforce the installed encoder runtime vulnerability policy
+        id: encoder-scan
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ runner.temp }}/graph-biomedical/evidence/encoder-runtime.cyclonedx.json
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/graph-biomedical/evidence/grype-encoder
+          artifact-name: grype-graph-encoder-${{ github.sha }}-${{ github.run_attempt }}
+          upload-artifact: 'false'
+      - name: Enforce the installed projection runtime vulnerability policy
+        id: projection-scan
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ runner.temp }}/graph-biomedical/evidence/projection-runtime.cyclonedx.json
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/graph-biomedical/evidence/grype-projection
+          artifact-name: grype-graph-projection-${{ github.sha }}-${{ github.run_attempt }}
+          upload-artifact: 'false'
+      - name: Prepare the bounded source-bound graph corpus
+        id: inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python scripts/graphrag_snapshot.py prepare-inputs \
+            --source-revision "$SOURCE_REVISION" --output-dir "$GRAPH_WORK/inputs" \
+            > "$GRAPH_WORK/evidence/prepared-inputs.json"
+      - name: Encode MedEmbed with a new empty cache
+        id: cold
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test ! -e "$GRAPH_WORK/model-cache"
+          "$GRAPH_WORK/model-runtime/bin/python" scripts/dense_encoder.py \
+            --corpus "$GRAPH_WORK/inputs/corpus.json" \
+            --queries "$GRAPH_WORK/inputs/queries.json" \
+            --cache-dir "$GRAPH_WORK/model-cache" --model medembed-small-int8 \
+            --output "$GRAPH_WORK/encoder-cold.json"
+      - name: Replay MedEmbed using the complete offline cache
+        id: warm
+        shell: bash
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          "$GRAPH_WORK/model-runtime/bin/python" scripts/dense_encoder.py \
+            --corpus "$GRAPH_WORK/inputs/corpus.json" \
+            --queries "$GRAPH_WORK/inputs/queries.json" \
+            --cache-dir "$GRAPH_WORK/model-cache" --model medembed-small-int8 --offline \
+            --output "$GRAPH_WORK/encoder-warm.json"
+      - name: Qualify the exact typed candidate without publication
+        id: qualify
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python tools/hf-release/graph_release.py \
+            --source-revision "$SOURCE_REVISION" --work "$GRAPH_WORK/candidate" \
+            --cold-receipt "$GRAPH_WORK/encoder-cold.json" \
+            --warm-receipt "$GRAPH_WORK/encoder-warm.json" \
+            --receipt "$GRAPH_WORK/evidence/dry-run.json"
+      - name: Retain bounded aggregate qualification and failure observations
+        id: receipt
+        if: always()
+        shell: bash
+        env:
+          SOURCE_OUTCOME: ${{ steps.source.outcome }}
+          INSTALL_OUTCOME: ${{ steps.install.outcome }}
+          RUNTIME_OUTCOME: ${{ steps.runtime.outcome }}
+          ENCODER_SCAN_OUTCOME: ${{ steps.encoder-scan.outcome }}
+          PROJECTION_SCAN_OUTCOME: ${{ steps.projection-scan.outcome }}
+          INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          COLD_OUTCOME: ${{ steps.cold.outcome }}
+          WARM_OUTCOME: ${{ steps.warm.outcome }}
+          QUALIFY_OUTCOME: ${{ steps.qualify.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          work = Path(os.environ["RUNNER_TEMP"]) / "graph-biomedical"
+          evidence = work / "evidence"
+          evidence.mkdir(parents=True, exist_ok=True)
+          stages = (
+              "source", "install", "runtime", "encoder_scan", "projection_scan",
+              "inputs", "cold", "warm", "qualify",
+          )
+          outcomes = {name: os.environ.get(name.upper() + "_OUTCOME", "") for name in stages}
+          result = {
+              "schema_version": 1,
+              "record_type": "biomedical_graph_workflow_qualification",
+              "source_revision": os.environ["SOURCE_REVISION"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "status": "incomplete",
+              "step_outcomes": outcomes,
+              "encoder_receipts": {},
+              "publication": False,
+              "independent_retrieval_qualified": False,
+              "numerical_reference_qualified": False,
+              "scientific_admission": False,
+              "clinical_admission": False,
+          }
+
+          def bounded(path, maximum):
+              if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= maximum:
+                  raise ValueError("Receipt is absent or outside its fixed bound")
+              with path.open("rb") as stream:
+                  raw = stream.read(maximum + 1)
+              if len(raw) > maximum or len(raw) != path.stat().st_size:
+                  raise ValueError("Receipt changed during its bounded read")
+              value = json.loads(raw)
+              if not isinstance(value, dict):
+                  raise ValueError("Receipt must be an object")
+              return raw, value
+
+          metric_fields = (
+              "truncated_chunks", "maximum_original_chunk_tokens",
+              "tokens_before_truncation", "tokens_after_truncation",
+              "document_chunks", "query_chunks", "elapsed_seconds",
+              "inference_seconds", "peak_rss_bytes", "peak_rss_scope",
+              "runtime_versions", "runtime_identity", "cache",
+          )
+          for phase in ("cold", "warm"):
+              try:
+                  raw, value = bounded(work / f"encoder-{phase}.json", 64 * 1024 * 1024)
+                  if value.get("quality_qualified") is not False:
+                      raise ValueError("Encoder receipt qualification scope differs")
+                  diagnostics = value["diagnostics"]
+                  if not isinstance(diagnostics, dict) or set(diagnostics) != set(metric_fields):
+                      raise ValueError("Encoder observation fields differ")
+                  observed = {
+                      "status": "bounded_observation",
+                      "receipt_sha256": value["receipt_sha256"],
+                      "actual_file_sha256": hashlib.sha256(raw).hexdigest(),
+                      "actual_file_bytes": len(raw),
+                      "corpus_sha256": value["corpus_sha256"],
+                      "queries_sha256": value["queries_sha256"],
+                      "document_rows": len(value["documents"]),
+                      "query_rows": len(value["queries"]),
+                      "diagnostics": {key: diagnostics[key] for key in metric_fields},
+                      "vectors_retained_in_this_receipt": False,
+                      "quality_qualified": False,
+                  }
+                  for key in ("receipt_sha256", "corpus_sha256", "queries_sha256"):
+                      if not isinstance(observed[key], str) or not re.fullmatch("[0-9a-f]{64}", observed[key]):
+                          raise ValueError("Encoder receipt identity differs")
+                  if not 0 < observed["document_rows"] <= 2048 or observed["query_rows"] != 3:
+                      raise ValueError("Encoder record denominator differs")
+                  if len(json.dumps(observed, allow_nan=False).encode()) > 131072:
+                      raise ValueError("Encoder observations exceed their fixed bound")
+                  result["encoder_receipts"][phase] = observed
+              except (OSError, ValueError, KeyError, TypeError) as error:
+                  result["encoder_receipts"][phase] = {
+                      "status": "unavailable", "failure_type": type(error).__name__,
+                  }
+          try:
+              _, dry = bounded(evidence / "dry-run.json", 1024 * 1024)
+              accepted = (
+                  dry.get("status") in ("dry_run_verified", "already_published_verified")
+                  and dry.get("source_revision") == os.environ["SOURCE_REVISION"]
+                  and dry.get("scientific_admission") is False
+                  and isinstance(dry.get("snapshot_id"), str)
+                  and re.fullmatch("[0-9a-f]{64}", dry["snapshot_id"]) is not None
+                  and isinstance(dry.get("objects"), list) and len(dry["objects"]) == 9
+                  and all(value == "success" for value in outcomes.values())
+                  and all(value["status"] == "bounded_observation"
+                          for value in result["encoder_receipts"].values())
+              )
+              if accepted:
+                  result.update(status="engineering_qualified", snapshot_id=dry["snapshot_id"])
+          except (OSError, ValueError, KeyError, TypeError) as error:
+              result["dry_run_failure_type"] = type(error).__name__
+          raw = json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n"
+          if len(raw.encode()) > 1024 * 1024:
+              raise ValueError("Aggregate graph observations exceed their fixed bound")
+          with (evidence / "qualification.json").open("x", encoding="utf-8") as stream:
+              stream.write(raw)
+          raise SystemExit(0 if result["status"] == "engineering_qualified" else 1)
+          PY
+      - name: Retain aggregate source runtime and encoder evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: graph-biomedical-qualification-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/graph-biomedical/evidence/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain the qualified closed graph candidate
+        if: steps.qualify.outcome == 'success' && steps.receipt.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: graph-biomedical-candidate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/graph-biomedical/candidate/graph.json
+            ${{ runner.temp }}/graph-biomedical/candidate/nodes.parquet
+            ${{ runner.temp }}/graph-biomedical/candidate/edges.parquet
+            ${{ runner.temp }}/graph-biomedical/candidate/lexical-index.parquet
+            ${{ runner.temp }}/graph-biomedical/candidate/dense-index.parquet
+            ${{ runner.temp }}/graph-biomedical/candidate/embedding.json
+            ${{ runner.temp }}/graph-biomedical/candidate/NOTICE.md
+            ${{ runner.temp }}/graph-biomedical/candidate/manifest.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove all ephemeral weights caches inputs and encoder receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/graph-biomedical/model-cache" \
+            "$RUNNER_TEMP/graph-biomedical/hub-cache" \
+            "$RUNNER_TEMP/graph-biomedical/uv-cache" \
+            "$RUNNER_TEMP/graph-biomedical/model-runtime" \
+            "$RUNNER_TEMP/graph-biomedical/inputs" \
+            "$RUNNER_TEMP/graph-biomedical/encoder-cold.json" \
+            "$RUNNER_TEMP/graph-biomedical/encoder-warm.json"

@@ -81,6 +81,23 @@ def _parse_json(raw: bytes) -> Record:
     return cast(Record, value)
 
 
+def reject_symlinks(path: Path) -> None:
+    """Reject links anywhere in an input, output or cache path."""
+    _regular_path(path)
+
+
+def read_bounded(path: Path, limit: int) -> bytes:
+    """Read a regular unlinked file using an explicit positive byte bound."""
+    if type(limit) is not int or limit <= 0:
+        raise ValueError("input byte limit must be a positive integer")
+    return _read_bounded(path, limit)
+
+
+def parse_json_object(raw: bytes) -> Record:
+    """Parse an object and reject duplicate keys at every nesting level."""
+    return _parse_json(raw)
+
+
 def content_digest(value: Record, field: str) -> str:
     """Hash the complete canonical record, excluding only its digest field."""
     raw = json.dumps(

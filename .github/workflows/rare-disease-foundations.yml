@@ -14,6 +14,10 @@ on:
       - scripts/tests/technical_array_reference.R
       - scripts/tests/sesame_stage_reference.R
       - scripts/tests/replay_technical_array_repair.py
+      - scripts/performance_profile.py
+      - scripts/tests/test_performance_profile.py
+      - scripts/tests/performance_reference_profile.R
+      - research/contracts/performance-workloads-v1.json
       - scripts/tests/test_replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
@@ -44,6 +48,10 @@ on:
       - scripts/tests/technical_array_reference.R
       - scripts/tests/sesame_stage_reference.R
       - scripts/tests/replay_technical_array_repair.py
+      - scripts/performance_profile.py
+      - scripts/tests/test_performance_profile.py
+      - scripts/tests/performance_reference_profile.R
+      - research/contracts/performance-workloads-v1.json
       - scripts/tests/test_replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
@@ -512,7 +520,7 @@ jobs:
             --native-source "$RUNNER_TEMP/sesame-repair-native" \
             --c-adapter "$RUNNER_TEMP/sesame-repair-native-adapter" \
             --rust-adapter "$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/qualify_technical_array" \
-            --output artifacts/verification/sesame-repair/technical-arrays
+            --output artifacts/verification/sesame-repair/technical-arrays --profiles
       - name: Report aggregate technical comparison
         if: success() || failure()
         shell: bash

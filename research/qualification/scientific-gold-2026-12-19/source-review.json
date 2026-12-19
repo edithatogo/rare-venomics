@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "status": "independently_reviewed_source_requires_hosted_receiving",
+  "scope": "public_silver_biomedical_graph_closed_scientific_families_and_typed_gold",
+  "contributors": {
+    "graph_and_actual_CI_repair": "3387c0f97a84dd93f809fe94a4fdb1f7a11428e9",
+    "read_only_biomedical_workflow": "d1b1b32076ec4879820d34925441a1df892da5b4",
+    "scientific_engine": "6d3279234ea4e3ce18ad174a3b63c4cef78d6924",
+    "gold_publisher": "eed3b7029463fb33b0dfce9480a82e6e61818f98",
+    "vit_unchanged_scientific_contracts": "2d1f3a5e9b312f629b0477c03a8266c551e4137b"
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "component": "3387_graph_CI_repair",
+      "decision": "accepted_source_only",
+      "checks": [
+        "public_helpers_preserve_bounds",
+        "validated_narrowing",
+        "exact_upstream_notice_bytes",
+        "workflow_API_compatibility"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "d1b1_read_only_workflow",
+      "decision": "accepted_source_only",
+      "checks": [
+        "exact_CLI_contracts",
+        "both_installed_runtime_audits",
+        "offline_replay",
+        "closed_artifact_family",
+        "cleanup"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "7761499_and_79301_scientific_receiving",
+      "decision": "accepted_source_only",
+      "checks": [
+        "manual_default_off_execution",
+        "exact_attempt_artifact_identity",
+        "typed_Parquet_bounds_before_materialization",
+        "immutable_metadata_bounds_before_transfer",
+        "complete_byte_verification_after_transfer"
+      ]
+    },
+    {
+      "reviewer": "/root/rust_science_assurance",
+      "component": "eed3_Gold_publisher_and_tests",
+      "decision": "accepted_source_only",
+      "checks": [
+        "actual_provider_evidence",
+        "existing_scoped_publisher",
+        "bounded_receiving",
+        "complete_immutable_readback"
+      ]
+    },
+    {
+      "reviewer": "/root",
+      "component": "6d327_manual_context_alignment",
+      "decision": "accepted_source_only",
+      "checks": [
+        "push_schedule_explicit_execution_rejected",
+        "manual_admission_matches_workflow"
+      ]
+    }
+  ],
+  "integrated_tests_observed": false,
+  "actual_biomedical_inference_observed": false,
+  "new_hub_publication_observed": false,
+  "new_scientific_replay_observed": false,
+  "independent_retrieval_quality_qualified": false,
+  "scientific_admission": false,
+  "human_peer_review": false,
+  "holds": [
+    "separate_actual_hosted_and_receiving_evidence_required",
+    "other_modalities_and_studies_require_their_original_admission",
+    "provider_cache_requires_authoritative_metadata_while_available",
+    "numerical_reference_and_independent_relevance_qualification_remain_separate",
+    "external_certification_and_prospective_maturity_require_actual_observations"
+  ]
+}
