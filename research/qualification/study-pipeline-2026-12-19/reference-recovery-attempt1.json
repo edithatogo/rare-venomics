@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "Exact original public reference members verified through a separately pinned existing carrier",
+  "pull_request": 415,
+  "head_revision": "31d0470a5850c7fd07064186214500579d0a295e",
+  "merge_revision": "7d3265df7af3db2b31e900234d5c8f41d226ccb0",
+  "tree": "2fa11da583e715dd47d3f15ebcc78c1d333dadb1",
+  "run_id": 50432600895,
+  "job_id": 155609515421,
+  "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50432600895",
+  "workflow_blob": "3b1bdf5ba3b70485f42fb77593c0f7856d33e9d6",
+  "source": "Exact aggregate JSON emitted by the completed hosted receiving step, read via the GitHub job-log connector.",
+  "existing_rejection_controls": {
+    "passed": 3,
+    "scope": "model_eval artifact and canonical coordinate/gene reference hash controls"
+  },
+  "receiving": {
+    "scope": "public reference metadata only; no scientific or device acceptance",
+    "status": "passed",
+    "source_revision": "7d3265df7af3db2b31e900234d5c8f41d226ccb0",
+    "github_run_id": "50432600895",
+    "github_run_attempt": "1",
+    "original_native_archive_downloaded": false,
+    "reference_members_retained": false,
+    "retention": "aggregate_only",
+    "retention_basis": "research/qualification/t09-estate-schedule-2026-12-08.json",
+    "scientific_admission": false,
+    "official_owner_device_accepted": false,
+    "stage": "complete",
+    "native_transport_artifact": {
+      "artifact_id": 16289190101,
+      "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+      "run_id": 48306234909,
+      "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+      "bytes": 53089906,
+      "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+      "role": "replacement_carrier_only",
+      "expires_at": "2026-12-23T13:16:03Z"
+    },
+    "native_artifact_id": 15303996739,
+    "native_artifact_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "native_source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "native_reference_receipt_sha256": "d6170321abedfd619e67500eee676718ca393cb14e4254e07807660c73a804e7",
+    "coordinates_sha256": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+    "gene_pairs_sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+    "vocabulary_source_commit": "7b137f593caa941ee5b12b803ff98759c1d5c90c",
+    "annotation_sha256": "de21ac9a6cee14db35e0e013269119beff8e916c3afbdb94288f917d82a78991",
+    "vocabulary_sha256": "bd5021bf778d6b143ecc8d131b1090075824edc97cae5c5202b4e66490e64ff6",
+    "counts": {
+      "reference_probes": 408966,
+      "vocabulary_probes": 49156,
+      "exact_matches": 43663,
+      "vocabulary_unmatched": 5493,
+      "coordinate_eligible_matches": 43663,
+      "reference_regions_ge3": 46274,
+      "vocabulary_regions_ge3": 1762,
+      "qc_pass_reference_probes": null,
+      "qc_pass_matches": null,
+      "qc_pass_regions_ge3": null
+    },
+    "gene_counts": {
+      "reference_mapped_probes": 312815,
+      "vocabulary_mapped_probes": 37944,
+      "reference_gene_pairs": 344498,
+      "vocabulary_gene_pairs": 42551,
+      "reference_genes": 18962,
+      "vocabulary_genes": 15081,
+      "reference_genes_ge3": 18060,
+      "vocabulary_genes_ge3": 5744,
+      "genes_with_all_reference_pairs_retained": 71
+    },
+    "clean_readback": {
+      "annotation-native-coordinates.tsv": {
+        "bytes": 41674584,
+        "sha256": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f"
+      },
+      "annotation-native-gene-pairs.tsv": {
+        "bytes": 12397886,
+        "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0"
+      }
+    },
+    "reference_members_match_original": true
+  },
+  "limits": [
+    "Exact coordinate and gene-pair bytes are currently verified in the newer carrier; this is not recovery of the entire original archive.",
+    "The workflow retains only aggregate evidence and grants no reference redistribution permission or durable Hub backup.",
+    "Carrier expiry remains 23 December 2026. Original owner-controlled saved archives remain separate locators.",
+    "No fresh empirical Kabuki replay, graph admission, cross-disease result or owner-device acceptance."
+  ]
+}

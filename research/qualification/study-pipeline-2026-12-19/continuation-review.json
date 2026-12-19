@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "source_revision": "f802ca90b5f9b97229c40ccd2fd6c3346a890664",
+  "scope": "Independent static review of the bounded continuation",
+  "independence": "Separate runtime and admission agents reviewed each other's contributions; root reviewed all diffs and integrated one workflow failure-receipt correction.",
+  "files": [
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "original_blob": "e39e1cfb4e3b38c6b8437fbbd19d4bb30ab26d9f",
+      "proposed_blob": "f42447b9e2b87cc90fad3afc11fb7e44ef331508",
+      "sha256": "463c4a8e0bf0c9f8b32bfe69bb677bb1be8f893605031c6b5a778d7f26685514"
+    },
+    {
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "original_blob": "7ad1ff00682d054e20d1aae8844ff49a0c0f3797",
+      "proposed_blob": "c8014cf5a90a5770e5d69c2c90f9429257d26ab8",
+      "sha256": "a1c417f1f79026a1a9e9c6a1d3e9277428bbc525bc2996161742a20b7cfcfa33"
+    },
+    {
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "original_blob": "0895f0b35ec82dfa881829ee82f853adbabee672",
+      "proposed_blob": "91f54db50b6dfc78e545a44b441c6f859eb26656",
+      "sha256": "51a47ea5613c9d563abe94afa1705053bcc76c6d2d293c576dda209b9f7f97e9"
+    },
+    {
+      "path": "research/experiments/rare-disease-orchestration.md",
+      "original_blob": "b29128540374eb7289d66dba1af5e2eaa8bebbe2",
+      "proposed_blob": "1fba03f161711cc00908817f7a9779c4421fe42a",
+      "sha256": "23d665d77ecee84b7a8c9833782ac2de12c8ff73cbee4697e0436fab399dcf0d"
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "original_blob": "4f45f6b3855366ccdfc98d082def50e473a7391f",
+      "proposed_blob": "d326b6603b037950614fc2781cce38fba6002122",
+      "sha256": "b3af90abc5012385510be0b733c6397109ecfe44f811ab4ded2eb36e1dd6a61a"
+    },
+    {
+      "path": "scripts/tests/test_study_design.py",
+      "original_blob": "e9fe3444648495a4c46f9802b96786f063c66fd6",
+      "proposed_blob": "dc5bbb343f1652588d35add800d12488fb0b2d2a",
+      "sha256": "c47ce960e334c330c2482e4134050dad64a58628db4a422718d76514d4e806f6"
+    },
+    {
+      "path": "research/study-evidence/README.md",
+      "original_blob": "a1604d6284eaa38031739424780d882e37a91049",
+      "proposed_blob": "53b1037e439864653e3f366b7a4630ca2a562a41",
+      "sha256": "09f4a4cbb021daccaef0f1364ebb526e744214e1e3089f0ad8fa5f4bd55ef9a1"
+    },
+    {
+      "path": ".github/workflows/model-reference-replay.yml",
+      "original_blob": "bb8fdf005d566de71636309314b3e68e7333fd12",
+      "proposed_blob": "3b1bdf5ba3b70485f42fb77593c0f7856d33e9d6",
+      "sha256": "a5dd5e3df5ab1b62f341cec6c214e5d365950e42918c7865d11f2bb594eaaf39"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "admission_recovery",
+      "scope": "Hosted orchestration source/tests/workflow/guide",
+      "result": "no_blocking_static_findings",
+      "checks": [
+        "Private inventory and digest not accessed in Actions; no private adapter or route call.",
+        "Canonical main-only standard hosted workflow; no private queue, credentials or publication.",
+        "Existing private-status finalizer supports held studies, empty estimates and no batch eligibility.",
+        "Optional-cohort role and arrival selection unchanged."
+      ],
+      "nonblocking_note": "Existing private-status envelope retains null execution flags and see_private_runtime_receipts; explicit benchmark reason reports the known no-execution hold."
+    },
+    {
+      "reviewer": "runtime_replay",
+      "scope": "Sotos residual-df explanation/test, current versus historical graph guide and reference carrier receiving",
+      "result": "no_blocking_static_findings",
+      "checks": [
+        "Only one current study hold string changes; residual df floor5, factors, contrasts and not-admitted status unchanged.",
+        "Synthetic pool supplies no independent unit; df4 held and distinct seventh-unit df5 positive control preserve scientific_admission=false.",
+        "Original v1 plan SHA181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28 and registry snapshots preserved.",
+        "Replacement transport and original member identities remain distinct; unique-member, size and hash checks plus clean readback retain failure behavior."
+      ],
+      "repair": "Root adds if: always() to the receiving Python step so a retrieval failure also emits a typed failed receipt; exceptions still fail the workflow."
+    }
+  ],
+  "behavioral_tests_executed": false,
+  "hosted_native_hook": "pending",
+  "current_base_full_verification": "pending",
+  "scientific_admission": false,
+  "publication_authority_changed": false
+}
