@@ -6,7 +6,7 @@
   "package": "WP-T09-ENVENOMATION-INTAKE-01",
   "implementation_owner": "p0_assets_bronze",
   "integrator": "root",
-  "status": "independent_source_review_and_hosted_receiving_pending",
+  "status": "independent_source_review_accepted_hosted_receiving_pending",
   "objective": "Implement the fixed eighteen-source metadata receiver using the existing seven-source PRIDE transport and the separately missing opaque PXD041548 SEARCH acquisition/publication handoff.",
   "source_files": [
     {
@@ -136,12 +136,23 @@
     "scientific_admission": false
   },
   "independent_review": {
-    "status": "pending_exact_full_byte_readback_successor_review",
-    "reviewer": null,
-    "source_review_only": true
+    "status": "accepted_source_only",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "reviewer_kind": "separate_agent",
+    "reviewed_commit": "a8ec788a3b53b86345ce027dec152c4ae4af6195",
+    "reviewed_predecessors": [
+      "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "4993ee08bac4fcb3c0a490ef70dd6a161364d99e"
+    ],
+    "source_review_only": true,
+    "scope": "Both production modules/tests, fixed contracts, native provider/dependency boundaries, complete immutable SEARCH byte readback, import-time cache guards, occupied/new publication failure paths and residual cleanup; all seven recorded size/SHA bindings independently matched.",
+    "execution_observed": false,
+    "actual_source_payload_acquisition_observed": false,
+    "hub_publication_observed": false,
+    "not_human_peer_review": true
   },
   "receiving_requirements": [
-    "Independent source review of exact blobs",
+    "Preserve the completed exact-source independent review; any subsequent source changes require their own bounded review",
     "Root serial shared-path ownership handoff and exact workflow/typing/SAST integration",
     "Current-base installed native-hook replay and all protected hosted checks",
     "Observed clean receiving main",
