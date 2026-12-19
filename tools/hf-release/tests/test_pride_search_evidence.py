@@ -559,9 +559,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
             self.assertEqual((repo, revision), (search.pub.HUB_REPOSITORY, COMMIT))
             self.assertEqual(len(payloads), 5)
             self.assertFalse(receipt["publication_verified"])
-            return [
-                {"path_in_repo": item.path_in_repo, "sha256": item.sha256} for item in payloads
-            ]
+            return [{"path_in_repo": item.path_in_repo, "sha256": item.sha256} for item in payloads]
 
         with patch.object(search.pub, "verify_remote", side_effect=readback):
             search.preserve(self.root, self.work, REVISION, True, receipt)
@@ -915,8 +913,9 @@ class PrideSearchEvidenceTests(unittest.TestCase):
                 self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
                 self.assertTrue(all(call.kwargs["capture_output"] for call in run.call_args_list))
         for key in self.context():
-            with self.subTest(key=key), patch.dict(
-                os.environ, {**self.context(), key: SECRET}, clear=True
+            with (
+                self.subTest(key=key),
+                patch.dict(os.environ, {**self.context(), key: SECRET}, clear=True),
             ):
                 with self.assertRaises(search.pub.ReleaseError):
                     search.require_source(ROOT, REVISION, False)

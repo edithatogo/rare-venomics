@@ -197,9 +197,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.write()
         with (self.work / "native-output/datasets.jsonl").open("ab") as stream:
             stream.write(b'{"accession":')
-        rows = {
-            row["source_id"]: row for row in inv.receive_checkpoints(self.work, self.sources)
-        }
+        rows = {row["source_id"]: row for row in inv.receive_checkpoints(self.work, self.sources)}
         self.assertEqual(rows[inv.PRIDE_IDS[0]]["status"], "complete_primary_response_enumerated")
         self.assertFalse(rows[inv.PRIDE_IDS[0]]["checkpoint_files_complete"]["datasets"])
         self.assertEqual(rows[inv.PRIDE_IDS[1]]["status"], "provider_attempt_failed")
@@ -345,9 +343,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             self.assertTrue(kwargs["start_new_session"])
             self.assertEqual(kwargs["env"]["CARGO_TARGET_DIR"], str(self.work / "native-target"))
             registry = json.loads((self.work / "registry.json").read_bytes())
-            self.assertEqual(
-                registry, {"datasets": [{"accession": a} for a in inv.PRIDE_IDS]}
-            )
+            self.assertEqual(registry, {"datasets": [{"accession": a} for a in inv.PRIDE_IDS]})
             for accession in inv.PRIDE_IDS if all_sources else inv.PRIDE_IDS[:1]:
                 self.fixture(accession)
             self.write()
@@ -643,9 +639,7 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                             f"{key}: ${{{{ runner.temp }}}}/pride-search-evidence-work/{suffix}",
                             job,
                         )
-                    self.assertLess(
-                        job.index("HF_HUB_CACHE:"), job.index("python " + consumer)
-                    )
+                    self.assertLess(job.index("HF_HUB_CACHE:"), job.index("python " + consumer))
                 upload = job.split("uses: actions/upload-artifact@", 1)[1]
                 paths = [
                     line.strip() for line in upload.splitlines() if line.strip().startswith("path:")
@@ -678,9 +672,9 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
         )
         for job_id in ("bronze-source-metadata", "pride-search-evidence", "ena-source-metadata"):
             _, job = self.workflow_job(job_id)
-            gate = job.split(
-                "      - name: Require the exact current main checkout\n", 1
-            )[1].split("\n      - ", 1)[0]
+            gate = job.split("      - name: Require the exact current main checkout\n", 1)[1].split(
+                "\n      - ", 1
+            )[0]
             script = textwrap.dedent(gate.split("        run: |\n", 1)[1])
             with tempfile.TemporaryDirectory() as temporary:
                 directory = Path(temporary)

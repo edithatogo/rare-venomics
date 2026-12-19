@@ -257,8 +257,7 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
     require(
         1 <= len(members) <= 64
         and all(
-            isinstance(item, str) and 0 < len(item) <= 64 and item.isprintable()
-            for item in members
+            isinstance(item, str) and 0 < len(item) <= 64 and item.isprintable() for item in members
         ),
         "file membership shape differs",
     )
@@ -305,8 +304,7 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
     require(
         checksum is None
         or (
-            isinstance(checksum, str)
-            and re.fullmatch(r"[0-9A-Fa-f]{1,128}", checksum) is not None
+            isinstance(checksum, str) and re.fullmatch(r"[0-9A-Fa-f]{1,128}", checksum) is not None
         ),
         "declared checksum shape differs",
     )
@@ -476,9 +474,7 @@ def enumerate_sources(root: Path, work: Path, sources: list[Record], receipt: Re
             ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
         ).strip()
         require(
-            re.fullmatch(
-                r"rustc 1\.95\.0 \([0-9a-f]{7,40} [0-9]{4}-[0-9]{2}-[0-9]{2}\)", runtime
-            )
+            re.fullmatch(r"rustc 1\.95\.0 \([0-9a-f]{7,40} [0-9]{4}-[0-9]{2}-[0-9]{2}\)", runtime)
             is not None,
             "native runtime differs",
         )

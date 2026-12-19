@@ -81,19 +81,19 @@ CODE = [
     ".github/workflows/reusable-discovery-intake.yml",
 ]
 NOTICE = (
-    "PXD041548: selected original SEARCH object\n"
-    "PRIDE project: https://www.ebi.ac.uk/pride/archive/projects/PXD041548\n"
-    "Original study: https://doi.org/10.1371/journal.pntd.0012072\n"
-    "The source project declares CC0; article and supplement terms are separate.\n"
-    "This release preserves the original selected bytes under an opaque destination.\n"
-    "The original file name, source locations, machine paths and peptide rows are\n"
-    "not reproduced in this notice or the public transport receipt. The payload\n"
-    "itself is unmodified; its public disclosure needs a separate exact-byte review.\n"
-    "The provider checksum list does not explicitly identify its digest algorithm.\n"
-    "The selected entry is compared with computed SHA-1, in addition to SHA-256.\n"
-    "No RAW object, participant linkage, scientific analysis or clinical admission\n"
-    "is supplied by this preservation contract.\n"
-).encode()
+    b"PXD041548: selected original SEARCH object\n"
+    b"PRIDE project: https://www.ebi.ac.uk/pride/archive/projects/PXD041548\n"
+    b"Original study: https://doi.org/10.1371/journal.pntd.0012072\n"
+    b"The source project declares CC0; article and supplement terms are separate.\n"
+    b"This release preserves the original selected bytes under an opaque destination.\n"
+    b"The original file name, source locations, machine paths and peptide rows are\n"
+    b"not reproduced in this notice or the public transport receipt. The payload\n"
+    b"itself is unmodified; its public disclosure needs a separate exact-byte review.\n"
+    b"The provider checksum list does not explicitly identify its digest algorithm.\n"
+    b"The selected entry is compared with computed SHA-1, in addition to SHA-256.\n"
+    b"No RAW object, participant linkage, scientific analysis or clinical admission\n"
+    b"is supplied by this preservation contract.\n"
+)
 Record = dict[str, Any]
 
 
@@ -326,15 +326,19 @@ def select_search(raw: bytes) -> tuple[str, str, Record]:
         )
         source_urls.add(expected)
     require(len(source_urls) == 1, "unique HTTPS SEARCH route is missing")
-    return name, expected, {
-        "opaque_selector_sha256": acquisition.digest(encoded(row)),
-        "metadata_size_bytes": len(raw),
-        "metadata_sha256": acquisition.digest(raw),
-        "inventory_entries": len(rows),
-        "search_entries": 1,
-        "raw_entries_not_downloaded": raw_count,
-        "filename_and_locations_disclosed": False,
-    }
+    return (
+        name,
+        expected,
+        {
+            "opaque_selector_sha256": acquisition.digest(encoded(row)),
+            "metadata_size_bytes": len(raw),
+            "metadata_sha256": acquisition.digest(raw),
+            "inventory_entries": len(rows),
+            "search_entries": 1,
+            "raw_entries_not_downloaded": raw_count,
+            "filename_and_locations_disclosed": False,
+        },
+    )
 
 
 def provider_digest(raw: bytes, selected_name: str) -> str:
