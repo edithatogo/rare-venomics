@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive source-bound public Silver tables, a pinned biomedical Layer 0–2 graph, verified complete result edges and manually opted-in closed scientific-family execution through the sole existing publisher and complete typed Gold index.",
+  "objective": "Complete source-bound installed-runtime SBOM receiving for the public Silver, biomedical GraphRAG and typed Gold continuation, retaining the already merged implementation, exact scientific families and sole trusted publisher.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -9,8 +9,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "impl/t08-public-silver-factorial-20261219",
-  "pull_request": 431,
+  "branch": "impl/t08-runtime-sbom-receiving-20261219",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -23,7 +22,8 @@
     "Execute only the two original complete frozen consumers after an explicit manual workflow_dispatch opt-in. Enforce the actual current-main run, exact run attempt, artifact identity/time window, full output bytes and all original native scientific checks. Schedules and default/manual-without-opt-in calls remain held.",
     "Produce and receive a typed PyArrow 26.0.1 Gold index and the complete bounded export, including every attempt, failed/missing/held row and original successful family byte. Before any remote transfer check immutable object metadata; verify complete bytes, Parquet structure, exact provider evidence and the full content identity before cache reuse or publication.",
     "Activate all new targets only within the received current-base publish-hf.yml after serial ownership release. Retain the sole scoped OIDC writer, current-main Strict, exact tracked source, guarded parent/CAS, no overwrite, immutable complete-byte readback and observed failure receipts.",
-    "Receive the unchanged report from the actually automated discovery PR433 after its successful current-source Strict and Codecov qualification. The report records source dispositions and preserves its original inventory hashes; it grants no dataset or scientific admission."
+    "Receive the unchanged report from the actually automated discovery PR433 after its successful current-source Strict and Codecov qualification. The report records source dispositions and preserves its original inventory hashes; it grants no dataset or scientific admission.",
+    "Every new scanner consumes an identity-bearing Syft inventory of all actual active installed package paths, reconciled to the complete runtime name/version set. Retain separate pip-audit and raw per-path Syft evidence, including identical repeated package observations. Deduplicate only their reconciliation set union. Reject absent or incomplete identities, duplicate BOM-reference definitions and conflicting installed package versions without synthesizing identities or weakening the existing Grype policy."
   ],
   "context": [
     "AGENTS.md",
@@ -40,6 +40,7 @@
     {
       "owner": "root",
       "paths": [
+        ".github/actions/publisher-runtime-sbom/",
         ".github/opengrep-reviewed-findings.json",
         ".github/workflows/medallion-graphrag-orchestrator.yml",
         ".github/workflows/publish-hf.yml",
@@ -47,10 +48,13 @@
         ".github/workflows/reusable-graphrag-build.yml",
         ".github/workflows/reusable-silver-normalize.yml",
         "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
         "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "pyproject.toml",
         "research/qualification/graphrag-snapshot-2026-12-19/README.md",
         "research/qualification/graphrag-snapshot-2026-12-19/model-BGE-LICENSE.txt",
         "research/qualification/graphrag-snapshot-2026-12-19/model-NOTICE.txt",
@@ -78,6 +82,8 @@
         "scripts/tests/test_gold_result_index.py",
         "scripts/tests/test_graphrag_snapshot.py",
         "scripts/tests/test_graphrag_workflow.py",
+        "scripts/tests/test_installed_runtime_sbom.py",
+        "scripts/tests/test_installed_runtime_sbom_merge.py",
         "scripts/tests/test_layered_hybrid_graphrag.py",
         "scripts/tests/test_modular_workflows.py",
         "scripts/tests/test_scientific_tranche_pipeline.py",
@@ -119,6 +125,9 @@
     "The shared encoder's three paths and WP-DENSE-RETRIEVAL-01 coordination record are transferred atomically into this package. Other dense-retrieval work and WP-BIOMED-EMBEDDINGS-01 Gemma access/quality holds remain unchanged.",
     "The root integrator receives the shared publisher workflow from T07 and the exact source-inventory/T07/T09 record/VIT-test reservations from T09 serially. Preserve all received T07/432 implementation and finding dispositions; new scanned files are hash-bound without adding a finding waiver.",
     "Immutable Gold retention is distinct from indefinitely reusable provider qualification. If original GitHub run/artifact metadata becomes unavailable, current provider-backed cache reuse remains held; retained ordinary JSON is not an authenticated substitute and there is no silent 404 fallback.",
-    "The generated report-only PR433 is included by ordinary ancestry in this single integration, using its exact c8a28119dd07a40d870919a6a3f9763e3d519ee1 blob after inspection and hosted qualification. No automated approval or direct-main writer is introduced."
+    "The generated report-only PR433 is included by ordinary ancestry in this single integration, using its exact c8a28119dd07a40d870919a6a3f9763e3d519ee1 blob after inspection and hosted qualification. No automated approval or direct-main writer is introduced.",
+    "After the actual biomedical 5453 runtime audit passed pip-audit but rejected an identity-free CycloneDX handoff, transfer only .github/actions/publisher-runtime-sbom/ from WP-ASSURANCE-01/root and that package-record edit reservation from WP-T07-PERFORMANCE-RUST-01/root serially to WP-T08-MEDALLION-CONTRACTS-01/root. Reuse the checksum-pinned central Syft generator and exact installed-distribution reconciliation for the fixed publisher, encoder, projection and Gold runtimes. Preserve the original publisher default, all scanner thresholds and failed observations, pinned model/runtime locks, unrelated assurance reservations and current-source receiving gates.",
+    "PR431 was squash-merged by the repository owner as 66feb3bd6c807fc71b86689975454cfbfda42cf4 with the exact qualified 5453 tree c28a2040992dc44fbd87650b2f2255d6b2502bd2. Retain that engineering receiving and the separate biomedical runtime-inventory failure. This substantive continuation remains in the same active package; a protected merge alone does not establish model execution, immutable publication, scheduled operation or scientific admission.",
+    "For the substantive T08 runtime-SBOM continuation after PR431 receiving, transfer only pyproject.toml serially from WP-T08-SEARCHRIGHT-CATALOGUE-01/root to WP-T08-MEDALLION-CONTRACTS-01/root. Add the exact new .github/actions/publisher-runtime-sbom/inventory.py helper to existing Ruff and strict Pyright inclusion and its action directory to existing branch coverage. Preserve every prior include, threshold, dependency, Searchright implementation, catalogue evidence and active parent status."
   ]
 }

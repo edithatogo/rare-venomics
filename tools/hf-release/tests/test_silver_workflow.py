@@ -177,6 +177,9 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
             )
         )
         cls.audit = one(lambda step: '"pip_audit"' in field(step, "run", 8))
+        cls.inventory = one(
+            lambda step: field(step, "uses", 8) == "./.github/actions/publisher-runtime-sbom"
+        )
         cls.scan = one(lambda step: "/grype-scan@" in field(step, "uses", 8))
         cls.retention = one(lambda step: "actions/upload-artifact@" in field(step, "uses", 8))
         cls.cleanup = one(lambda step: "rm -rf --" in field(step, "run", 8))
@@ -204,10 +207,11 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
                 self.assertNotIn(self.upload, enabled_steps(self.job, self.context, strict=state))
 
     def test_every_audit_or_dry_failure_prevents_write_and_retains_evidence(self):
-        self.assertLess(self.audit, self.scan)
+        self.assertLess(self.audit, self.inventory)
+        self.assertLess(self.inventory, self.scan)
         self.assertLess(self.scan, self.dry)
         self.assertLess(self.dry, self.upload)
-        for failed in (self.audit, self.scan, self.dry):
+        for failed in (self.audit, self.inventory, self.scan, self.dry):
             with self.subTest(failed=failed):
                 active = enabled_steps(self.job, self.context, failed_step=failed)
                 self.assertNotIn(self.upload, active)
@@ -216,7 +220,12 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
         active = enabled_steps(self.job, self.context, failed_step=self.upload)
         self.assertIn(self.retention, active)
         self.assertIn(self.cleanup, active)
+        inventory = self.steps[self.inventory]
+        self.assertEqual(field(inventory, "runtime-profile", 10), "projection")
+        self.assertEqual(field(inventory, "source-revision", 10), "${{ github.sha }}")
+        self.assertEqual(field(inventory, "id", 8), "runtime-inventory")
         scan = self.steps[self.scan]
+        self.assertEqual(field(scan, "sbom", 10), "${{ steps.runtime-inventory.outputs.sbom }}")
         self.assertEqual(field(scan, "mode", 10), "enforce")
         self.assertEqual(field(scan, "severity-cutoff", 10), "critical")
 
@@ -257,6 +266,44 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
         )
         self.assertEqual(field(checkout, "ref", 10), "${{ github.sha }}")
         self.assertEqual(field(checkout, "persist-credentials", 10), "false")
+
+    def test_overlay_cache_initialization_and_cleanup_use_only_the_fixed_ephemeral_root(self):
+        initialize = next(
+            step for step in self.steps
+            if field(step, "name", 8) == "Initialize ephemeral Silver paths"
+        )
+        with tempfile.TemporaryDirectory(prefix="silver runner ") as temporary:
+            runner = Path(temporary)
+            environment_file = runner / "environment"
+            environment = {
+                "PATH": os.defpath, "RUNNER_TEMP": str(runner),
+                "GITHUB_ENV": str(environment_file),
+            }
+            result = subprocess.run(
+                ["/bin/bash", "-c", field(initialize, "run", 8)],
+                env=environment, capture_output=True, text=True, check=False, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            work = runner / "silver-publication"
+            observed = dict(
+                line.split("=", 1) for line in environment_file.read_text().splitlines()
+            )
+            self.assertEqual(observed, {
+                "SILVER_WORK": str(work), "HF_HOME": str(work / "hub-cache"),
+                "UV_CACHE_DIR": str(work / "uv-cache"),
+            })
+            (work / "uv-cache").mkdir()
+            (work / "uv-cache/fixture").write_text("ephemeral overlay")
+            owner = runner / "owner"
+            owner.write_text("preserve")
+            result = subprocess.run(
+                ["/bin/bash", "-c", field(self.steps[self.cleanup], "run", 8)],
+                env=environment, capture_output=True, text=True, check=False, timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((work / "uv-cache").exists())
+            self.assertTrue((work / "evidence").is_dir())
+            self.assertEqual(owner.read_text(), "preserve")
 
     def test_actual_audit_snippet_inventories_all_installation_paths_and_blocks_failure(self):
         shell = field(self.steps[self.audit], "run", 8)

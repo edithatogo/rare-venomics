@@ -340,23 +340,64 @@ class HostedGoldWorkflow(WorkflowShellFixture):
     def test_enforced_runtime_scan_and_dry_receiving_precede_the_writer(self):
         ordered = (
             "Inventory and audit the actual pinned Gold receiving environment",
+            "Catalogue the actual installed Gold receiving runtime",
             "Scan the actual installed Gold receiving runtime",
             GOLD_DRY_NAME,
             GOLD_PUBLISH_NAME,
         )
         offsets = [self.job.index("      - name: " + name + "\n") for name in ordered]
         self.assertEqual(offsets, sorted(offsets))
-        scan = step_block(self.job, ordered[1])
-        self.assertIn("python-runtime.cyclonedx.json", scan)
+        inventory = step_block(self.job, ordered[1])
+        self.assertIn("uses: ./.github/actions/publisher-runtime-sbom", inventory)
+        self.assertIn("runtime-profile: gold", inventory)
+        self.assertIn("source-revision: ${{ github.sha }}", inventory)
+        scan = step_block(self.job, ordered[2])
+        self.assertIn("sbom: ${{ steps.runtime-inventory.outputs.sbom }}", scan)
         self.assertIn("mode: enforce", scan)
         self.assertIn("severity-cutoff: critical", scan)
         for name in ordered:
             step = step_block(self.job, name)
             self.assertNotIn("continue-on-error:", step)
             self.assertNotIn("if: always()", step)
-        for step in (self.audit, scan, self.dry):
+        for step in (self.audit, inventory, scan, self.dry):
             self.assertNotIn("HF_OIDC_RESOURCE", step)
             self.assertNotIn("--upload", step)
+
+    def test_overlay_cache_is_initialized_in_the_same_fixed_gold_runtime_root(self):
+        initialize = step_block(self.job, "Initialize ephemeral Gold receiving paths")
+        environment_file = self.base / "step-environment"
+        result = self.run_script(initialize, env={"GITHUB_ENV": str(environment_file)})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        observed = dict(line.split("=", 1) for line in environment_file.read_text().splitlines())
+        self.assertEqual(observed, {
+            "GOLD_WORK": str(self.work), "HF_HOME": str(self.work / "hub-cache"),
+            "UV_CACHE_DIR": str(self.work / "uv-cache"),
+        })
+
+    def test_failed_catalogue_prevents_provider_receiving_and_publication_but_keeps_evidence(self):
+        import test_silver_workflow as boundary
+
+        job = boundary.job_block(self.workflow, "hosted-gold")
+        items = boundary.steps(job)
+        inventory = next(
+            index for index, step in enumerate(items)
+            if boundary.field(step, "uses", 8) == "./.github/actions/publisher-runtime-sbom"
+        )
+        context = {
+            "github": {
+                "repository": CONTEXT["github.repository"],
+                "repository_id": CONTEXT["github.repository_id"],
+                "ref": CONTEXT["github.ref"],
+                "event_name": CONTEXT["github.event_name"],
+            },
+            "inputs": {"target": "hosted-gold"},
+        }
+        active = boundary.enabled_steps(job, context, failed_step=inventory)
+        for index, step in enumerate(items):
+            if "gold_release.py" in boundary.field(step, "run", 8):
+                self.assertNotIn(index, active)
+            if boundary.field(step, "if", 8) == "always()":
+                self.assertIn(index, active)
 
     def test_failure_evidence_is_retained_and_cleanup_removes_only_ephemeral_payloads(self):
         retention = step_block(
@@ -365,11 +406,11 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         self.assertIn("if: always()", retention)
         self.assertIn("retention-days: 14", retention)
         self.assertIn("gold-publication/evidence/", retention)
-        for forbidden in ("dry-output", "publish-output", "hub-cache"):
+        for forbidden in ("dry-output", "publish-output", "hub-cache", "uv-cache"):
             self.assertNotIn(forbidden, retention)
         cleanup = step_block(self.job, "Remove ephemeral Gold export and remote cache")
         self.assertIn("if: always()", cleanup)
-        for name in ("dry-output", "publish-output", "hub-cache"):
+        for name in ("dry-output", "publish-output", "hub-cache", "uv-cache"):
             directory = self.work / name
             directory.mkdir()
             (directory / "ephemeral").write_text("synthetic")
@@ -383,7 +424,7 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         self.assertTrue(
             all(
                 not (self.work / name).exists()
-                for name in ("dry-output", "publish-output", "hub-cache")
+                for name in ("dry-output", "publish-output", "hub-cache", "uv-cache")
             )
         )
 

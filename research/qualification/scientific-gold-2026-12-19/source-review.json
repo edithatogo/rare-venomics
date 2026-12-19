@@ -208,6 +208,114 @@
         "locked_package_audits": "clean",
         "model_execution_observed": false
       }
+    },
+    {
+      "candidate": "5453ea546c5503ac0305966dff8a103e391674dd",
+      "strict_run_id": 50486180800,
+      "strict_job_id": 155778612780,
+      "conclusion": "success",
+      "tested_merge": "69701d8d8e2df23fe1932d89c81fd5b5b8ba5841",
+      "artifact": {
+        "id": 17308614769,
+        "size_bytes": 578299,
+        "sha256": "81d83b47287fab06b0fcfd0971c34c9c3635a7d5e8083809e786927d193a03ca",
+        "actual_bytes_verified": true
+      },
+      "native_hook_passed": true,
+      "checks": {
+        "passed": 44,
+        "failed": 0
+      },
+      "harness": {
+        "tests": 2652,
+        "skipped": 5,
+        "status": "passed",
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "publisher_suite": {
+        "tests": 290,
+        "status": "passed"
+      },
+      "type_errors": 0,
+      "patch_coverage": {
+        "changed_lines": 2677,
+        "missing_lines": 52,
+        "percent": 98
+      },
+      "biomedical_runtime": {
+        "run_id": 50486180876,
+        "job_id": 155778814668,
+        "status": "failure_before_model_execution",
+        "artifact_id": 17308982888,
+        "size_bytes": 11449,
+        "sha256": "5b153961c19cddaac36324c169913a31205e2f93ff35b8d01008055a58b2f7bf",
+        "pip_audit": "Both actual installed runtimes passed with zero known vulnerabilities.",
+        "grype_policy": "SBOM has no versioned package identities; metadata or byte inventories are insufficient",
+        "cause": "pip-audit CycloneDX contains name/version components without the provider package URLs required by the unchanged scanner."
+      },
+      "scientific_plan": "skipped",
+      "typed_Gold_reconciliation": "skipped",
+      "scientific_admission": false
+    },
+    {
+      "record_type": "owner_squash_integration",
+      "pull_request": 431,
+      "merged_at": "2026-12-19T12:22:53Z",
+      "merged_by": "edithatogo",
+      "source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "parent": "6ab2bc63a59836331741e0633439e5ab62923e72",
+      "tree": "c28a2040992dc44fbd87650b2f2255d6b2502bd2",
+      "identical_to_qualified_candidate_tree": true,
+      "independent_biomedical_failure_retained": true,
+      "receiving_main_at_preparation": "pending"
+    },
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "source": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "tree": "c28a2040992dc44fbd87650b2f2255d6b2502bd2",
+      "p0_candidate": "ca89674721cce60015e97c918b5059b7bab937b3",
+      "changed_paths": 24,
+      "exactly_matching_blobs": 21,
+      "missing_paths": 0,
+      "expected_handoff_only": [
+        ".github/opengrep-reviewed-findings.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+      ],
+      "source_review": "accepted",
+      "receiving_main": "pending"
+    },
+    {
+      "record_type": "actual_receiving_main_verification",
+      "source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "strict_run_id": 50486871588,
+      "strict_job_id": 155780719174,
+      "checks_passed": 44,
+      "failed_checks": [],
+      "dirty_paths": [],
+      "source_tree_sha256": "591b5adb99c566db0b177932137b94be4caf8a38ca0109d992ed1981abaf2836",
+      "native_hook": "Separate premerge5453 native replay passed; skipped by design on push.",
+      "artifact": {
+        "id": 17309636603,
+        "size_bytes": 574811,
+        "sha256": "55ca65863169d73f8212b31efa5208e7ebc1e36a8fc5c758d5f00eed81a4da53",
+        "actual_bytes_verified_by": "/root/rust_science_assurance"
+      },
+      "harness": {
+        "tests": 2652,
+        "skipped": 5,
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "publisher_tests": 290,
+      "patch_percent": 98,
+      "type_errors": 0,
+      "scientific_admission": false
     }
   ],
   "repairs": {
@@ -215,7 +323,9 @@
     "event_bound_checkouts": "Use the pinned action's event ref and SHA, then require successful exact Git HEAD equality before repository execution; keep all artifact/source handoff checks.",
     "canonical_test_module": "Receive a test-only canonical publisher import and source-path validation; retain production exception classes and rights gates.",
     "types_and_layout": "Use the exact hosted formatter diagnostics and explicit validated value types; preserve all original numerical and family contracts.",
-    "pip_free_bootstrap": "Use the already pinned uv installer and the unchanged twenty-package hash-locked binary requirements in a standard-library venv created without pip. Preserve both complete actual installed-runtime audits, Grype, source/model pins and offline model replay."
+    "pip_free_bootstrap": "Use the already pinned uv installer and the unchanged twenty-package hash-locked binary requirements in a standard-library venv created without pip. Preserve both complete actual installed-runtime audits, Grype, source/model pins and offline model replay.",
+    "installed_runtime_sbom": "Reuse the existing checksum-pinned central Syft action and preserve its native publisher branch byte-for-byte. Closed encoder/projection/Gold profiles inventory all actual active installation paths, retain per-path Syft reports and provider identities, namespace only local BOM references for the bounded merged document and reconcile its full PyPI name/version union against the actual runtime. Both separate pip-audit checks and existing Grype thresholds remain enforced.",
+    "helper_verification_scope": "Independent review identified that the colocated new helper was outside existing includes. Add only its exact path to Ruff and strict Pyright and its action directory to branch coverage, retaining all other gates and existing sources."
   },
   "followup_sources": {
     "scientific_and_Gold_types_layout_and_tranche": "db352d3936e8f0e11d21ee0b9ecb219e583a960a",
@@ -223,6 +333,100 @@
     "publisher_workflow_tests": "5483937a59f6e9cefac59a0af17b2b1e082dfcc9",
     "complete_canonical_test_loaders": "ba571885a44640ddd40a2bcd0e58776a199bf898",
     "read_only_pip_free_installer": "8504b448e0102ad960520b226866741fd697e874",
-    "publisher_pip_free_installer": "ba05a679464a986f4ad5b5b61cf33a5aa9930adc"
-  }
+    "publisher_pip_free_installer": "ba05a679464a986f4ad5b5b61cf33a5aa9930adc",
+    "installed_runtime_sbom": "232789fb5ea06bc3a8bd2d1615605ebc9f210401",
+    "runtime_sbom_merge_regressions": "821caefb3b0f29910460d4cf8aea712495050d3c",
+    "runtime_sbom_layout": "86ab06aa4a0625663363c57360f7c659569b3462"
+  },
+  "current_repair_source_review": "independently_reviewed_source_pending_combined_hosted_receiving",
+  "runtime_inventory_review": {
+    "exact_production_contribution": "232789fb5ea06bc3a8bd2d1615605ebc9f210401",
+    "independent_production_reviewer": "/root/rust_science_assurance",
+    "merge_tests_reviewer": "/root/p1_lake_graph_engine",
+    "primary_tests_reviewer": "/root/p0_assets_bronze",
+    "coordination_reviewer": "/root/p0_assets_bronze",
+    "test_execution": "Pending actual current-base hosted qualification.",
+    "actual_tool_shape": {
+      "syft_version": "1.57.2",
+      "cyclonedx_version": "1.7",
+      "provider_artifact_id": 17309306917,
+      "artifact_bytes": 28814,
+      "artifact_sha256": "faaa30d1c7f0aa984b66a254fbc4d61b9037f8d14f142fec695f5d35daca986d",
+      "components": 184,
+      "pypi_identities": 50,
+      "grype_policy": "enforce",
+      "severity_cutoff": "critical",
+      "matches": 0,
+      "actual_bytes_observed_by": "/root/rust_science_assurance",
+      "dependency_entries": 22
+    },
+    "resolved_review_findings": [
+      "Include the exact new helper in Ruff, strict Pyright and branch coverage; preserve every previous include and threshold.",
+      "Accept the actual pinned provider's CycloneDX1.7 shape after immutable source and real artifact inspection; preserve unknown-version rejection.",
+      "State identical repeated package observations are retained and their set union reconciled; duplicate BOM definitions and conflicting versions fail.",
+      "Name the Searchright writer explicitly in both serial pyproject handoff records."
+    ],
+    "source_hashes": [
+      {
+        "path": ".github/actions/publisher-runtime-sbom/action.yml",
+        "bytes": 7135,
+        "sha256": "263aee4b6d34985882d71d440936d2ddc92c9aa8d08b1f95ffc34180f53d9480"
+      },
+      {
+        "path": "tools/hf-release/graph_release.py",
+        "bytes": 15338,
+        "sha256": "c0c3fc383897dfa915c5ed46ab6cd8d4b47465eef3a46084944f2d3643dd74f3"
+      },
+      {
+        "path": "tools/hf-release/silver_release.py",
+        "bytes": 12212,
+        "sha256": "1ec7f29226e62458412ed1a9b30ed2cffd8165d23630ece4f3adcf604f6fb5f6"
+      },
+      {
+        "path": "tools/hf-release/gold_release.py",
+        "bytes": 21924,
+        "sha256": "aba6355d2a0d1a80b2caa5c206aecb71c3f97641130071299a7b9457b48d88d9"
+      },
+      {
+        "path": ".github/actions/publisher-runtime-sbom/inventory.py",
+        "bytes": 24843,
+        "sha256": "15db1ef5b0b1942ea69f4f167a52f76c520c1bcb1ea6f37b191a54d6ae48c006"
+      }
+    ],
+    "layout_only_followup": "86ab06aa4a0625663363c57360f7c659569b3462"
+  },
+  "fixed_family_replays_at_received_source": [
+    {
+      "consumer": "first-results",
+      "source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "event": "push",
+      "run_id": 50486871530,
+      "job_id": 155780719044,
+      "status": "success",
+      "artifact_id": 17309408162,
+      "artifact_bytes": 5433967,
+      "artifact_sha256": "c739ad41604a8bd736749ceaee1e40505e8356266e3e2dc3fef5633f75e3b164",
+      "retained_files": 8,
+      "created_at": "2026-12-19T12:32:39Z",
+      "expires": "2027-01-18",
+      "gold_receiving_observed": false,
+      "immutable_hub_publication_observed": false
+    },
+    {
+      "consumer": "vit",
+      "source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "event": "push",
+      "run_id": 50486871555,
+      "job_id": 155780719156,
+      "status": "success",
+      "artifact_id": 17309871192,
+      "artifact_bytes": 1384004,
+      "artifact_sha256": "5c00d5744f8d948df587f4e36c9914235a6c16ccb795d9a9c64618e5dd7596da",
+      "retained_files": 6,
+      "created_at": "2026-12-19T12:32:18Z",
+      "expires": "2027-01-18",
+      "gold_receiving_observed": false,
+      "immutable_hub_publication_observed": false
+    }
+  ]
 }

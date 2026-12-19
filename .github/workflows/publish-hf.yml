@@ -1320,7 +1320,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/silver-publication/evidence"
           printf '%s\n' \
             "SILVER_WORK=$RUNNER_TEMP/silver-publication" \
-            "HF_HOME=$RUNNER_TEMP/silver-publication/hub-cache" >> "$GITHUB_ENV"
+            "HF_HOME=$RUNNER_TEMP/silver-publication/hub-cache" \
+            "UV_CACHE_DIR=$RUNNER_TEMP/silver-publication/uv-cache" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -1366,10 +1367,17 @@ jobs:
               command.extend(["--path", path])
           subprocess.run(command, check=True, timeout=300)
           PY
+      - name: Catalogue the actual installed projection runtime
+        id: runtime-inventory
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          runtime-profile: projection
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/silver-publication/evidence/syft
       - name: Scan the actual installed projection runtime
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/silver-publication/evidence/python-runtime.cyclonedx.json
+          sbom: ${{ steps.runtime-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -1413,7 +1421,8 @@ jobs:
           set -euo pipefail
           rm -rf -- "$RUNNER_TEMP/silver-publication/dry-output" \
             "$RUNNER_TEMP/silver-publication/publish-output" \
-            "$RUNNER_TEMP/silver-publication/hub-cache"
+            "$RUNNER_TEMP/silver-publication/hub-cache" \
+            "$RUNNER_TEMP/silver-publication/uv-cache"
 
   hosted-reference-check:
     needs: strict-gate
@@ -1519,7 +1528,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/gold-publication/evidence"
           printf '%s\n' \
             "GOLD_WORK=$RUNNER_TEMP/gold-publication" \
-            "HF_HOME=$RUNNER_TEMP/gold-publication/hub-cache" >> "$GITHUB_ENV"
+            "HF_HOME=$RUNNER_TEMP/gold-publication/hub-cache" \
+            "UV_CACHE_DIR=$RUNNER_TEMP/gold-publication/uv-cache" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.sha }}
@@ -1565,10 +1575,17 @@ jobs:
               command.extend(["--path", path])
           subprocess.run(command, check=True, timeout=300)
           PY
+      - name: Catalogue the actual installed Gold receiving runtime
+        id: runtime-inventory
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          runtime-profile: gold
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/gold-publication/evidence/syft
       - name: Scan the actual installed Gold receiving runtime
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/gold-publication/evidence/python-runtime.cyclonedx.json
+          sbom: ${{ steps.runtime-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -1614,7 +1631,8 @@ jobs:
           set -euo pipefail
           rm -rf -- "$RUNNER_TEMP/gold-publication/dry-output" \
             "$RUNNER_TEMP/gold-publication/publish-output" \
-            "$RUNNER_TEMP/gold-publication/hub-cache"
+            "$RUNNER_TEMP/gold-publication/hub-cache" \
+            "$RUNNER_TEMP/gold-publication/uv-cache"
 
   hosted-graph:
     name: Publish the qualified biomedical graph snapshot
@@ -1684,6 +1702,8 @@ jobs:
             tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
             tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \
             tools/triage-reranker/requirements-linux-x64-py312.lock \
+            .github/actions/publisher-runtime-sbom/action.yml \
+            .github/actions/publisher-runtime-sbom/inventory.py \
             > "$GRAPH_WORK/evidence/source-files.sha256"
           cp tools/dense-retrieval/model-lock.json "$GRAPH_WORK/evidence/model-lock.json"
           cp tools/triage-reranker/requirements-linux-x64-py312.lock \
@@ -1765,11 +1785,18 @@ jobs:
                   command.extend(["--path", path])
               subprocess.run(command, check=True, timeout=300)
           PY
+      - name: Catalogue the actual installed encoder runtime
+        id: encoder-inventory
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          runtime-profile: encoder
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/graph-publication/evidence/syft-encoder
       - name: Enforce the installed encoder runtime vulnerability policy
         id: encoder-scan
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/graph-publication/evidence/encoder-runtime.cyclonedx.json
+          sbom: ${{ steps.encoder-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -1777,11 +1804,18 @@ jobs:
           output-directory: ${{ runner.temp }}/graph-publication/evidence/grype-encoder
           artifact-name: grype-graph-encoder-${{ github.sha }}-${{ github.run_attempt }}
           upload-artifact: 'false'
+      - name: Catalogue the actual installed projection runtime
+        id: projection-inventory
+        uses: ./.github/actions/publisher-runtime-sbom
+        with:
+          runtime-profile: projection
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/graph-publication/evidence/syft-projection
       - name: Enforce the installed projection runtime vulnerability policy
         id: projection-scan
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/graph-publication/evidence/projection-runtime.cyclonedx.json
+          sbom: ${{ steps.projection-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -1863,6 +1897,8 @@ jobs:
           SOURCE_OUTCOME: ${{ steps.source.outcome }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           RUNTIME_OUTCOME: ${{ steps.runtime.outcome }}
+          ENCODER_INVENTORY_OUTCOME: ${{ steps.encoder-inventory.outcome }}
+          PROJECTION_INVENTORY_OUTCOME: ${{ steps.projection-inventory.outcome }}
           ENCODER_SCAN_OUTCOME: ${{ steps.encoder-scan.outcome }}
           PROJECTION_SCAN_OUTCOME: ${{ steps.projection-scan.outcome }}
           INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
@@ -1883,7 +1919,8 @@ jobs:
           evidence = work / "evidence"
           evidence.mkdir(parents=True, exist_ok=True)
           stages = (
-              "source", "install", "runtime", "encoder_scan", "projection_scan",
+              "source", "install", "runtime", "encoder_inventory", "projection_inventory",
+              "encoder_scan", "projection_scan",
               "inputs", "cold", "warm", "qualify", "publish",
           )
           outcomes = {name: os.environ.get(name.upper() + "_OUTCOME", "") for name in stages}

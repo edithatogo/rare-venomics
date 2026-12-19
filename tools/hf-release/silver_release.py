@@ -39,6 +39,8 @@ CODE = [
     "tools/hf-release/publisher.py",
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
+    ".github/actions/publisher-runtime-sbom/action.yml",
+    ".github/actions/publisher-runtime-sbom/inventory.py",
     "scripts/publisher_strict_gate.py",
     "scripts/silver_feature_lake.py",
     "scripts/dataset_backup_inventory.py",
