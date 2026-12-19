@@ -798,6 +798,36 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertFalse(self.work.exists())
         self.assertEqual((ambient / "sentinel").read_text(), "unchanged")
 
+    def test_occupied_cache_drift_stops_before_existing_object_downloads(self):
+        public, writer, factory = self.publication_fixture()
+        ambient = self.base / "ambient-cache"
+        ambient.mkdir()
+        (ambient / "sentinel").write_text("unchanged")
+
+        def paths(*_args, **_kwargs):
+            search.hf_constants.HF_HUB_CACHE = str(ambient)
+            return [{"path": "occupied"}]
+
+        with (
+            patch.object(
+                search.hf_constants, "HF_HUB_CACHE", self.cache_environment["HF_HUB_CACHE"]
+            ),
+            patch.object(search.pub, "verify_remote") as verify,
+            patch.object(search.pipeline, "existing_provenance") as provenance,
+            patch.object(search.pub, "public_download") as download,
+        ):
+            public.get_paths_info.side_effect = paths
+            with self.assertRaisesRegex(search.pub.ReleaseError, "import-time cache"):
+                search.preserve(self.root, self.work, REVISION, True, {})
+        self.assertEqual(factory.call_count, 1)
+        self.assertEqual(public.get_paths_info.call_count, 1)
+        verify.assert_not_called()
+        provenance.assert_not_called()
+        download.assert_not_called()
+        writer.create_commit.assert_not_called()
+        self.assertFalse(self.work.exists())
+        self.assertEqual((ambient / "sentinel").read_text(), "unchanged")
+
     def test_source_failure_after_full_readback_cannot_leave_verified_publication(self):
         public, writer, _factory = self.publication_fixture()
         download = self.remote_download_fixture(public, COMMIT)

@@ -522,6 +522,7 @@ def publish(
         revision=parent,
     )
     if occupied:
+        require_cache(work)
         expected = payloads[:-1]
         checked = pub.verify_remote(public, pub.HUB_REPOSITORY, parent, expected)
         release = pipeline.Release(

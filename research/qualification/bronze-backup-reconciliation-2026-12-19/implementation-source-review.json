@@ -21,13 +21,13 @@
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
-      "size_bytes": 27917,
-      "sha256": "b3a67f1be17864bbcf0e3358b706422aadf5aea5f0bf62176c89ecb977c0a6b0"
+      "size_bytes": 27945,
+      "sha256": "5d118ba94865e0f6dd3db104eb0ae0cfbf37778bbd3718b8bea547e537e7638b"
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
-      "size_bytes": 48677,
-      "sha256": "125648d50e8491fb9f0c5ce3b320391a5bc2c5f9c07b2b4f063826239286719f"
+      "size_bytes": 50063,
+      "sha256": "23de0b572545ef4bd1597ab612ef0ec15e822b833cd7492255c165035490d24a"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
@@ -99,7 +99,7 @@
   ],
   "synthetic_regression_design": {
     "inventory_methods": 14,
-    "search_methods": 36,
+    "search_methods": 37,
     "controls": [
       "fixed input/type/source closure",
       "partial checkpoint preservation",
@@ -122,7 +122,8 @@
       "new publication and occupied replay both require full original byte readback; post-commit or post-read source failure preserves observed Hub identity and clears verification",
       "environment plus imported SDK HF_HOME, HF_HUB_CACHE and HF_XET_CACHE must name exact canonical descendants before transfer, auth or writer construction",
       "cache symlink, changed cache during Hub read, absent or stale import-time settings and residual cleanup failures cannot produce verified publication",
-      "complete seven-source metadata still fails if cleanup leaves a directory or dangling symlink, retaining successful metadata observations without declaring successful receiving"
+      "complete seven-source metadata still fails if cleanup leaves a directory or dangling symlink, retaining successful metadata observations without declaring successful receiving",
+      "occupied-release cache drift is rejected before any small-object verifier, prior-provenance read, download or credentialed writer"
     ]
   },
   "actual_execution": {
@@ -189,6 +190,12 @@
       "finding": "A returned cleanup call did not by itself prove that owned work and private cache bytes were gone.",
       "repair": "Both receivers now require no remaining directory or symlink after cleanup; inventory tests preserve complete seven-source observations but fail for residual work, and SEARCH tests preserve the observed commit while clearing publication verification.",
       "review_mode": "Root-requested lifecycle correction shared with independently reviewed ENA receiver; actual tests pending."
+    },
+    {
+      "prior_candidate": "4993ee08bac4fcb3c0a490ef70dd6a161364d99e",
+      "finding": "The occupied-release branch could reach small-object download-capable verifiers after its metadata read without rechecking cache identity.",
+      "repair": "Add require_cache immediately inside the occupied branch and a failure-path fixture proving no verifier, provenance read, download or writer occurs after cache drift.",
+      "review_mode": "Actual independent source review by p1_lake_graph_engine; exact successor review pending."
     }
   ],
   "native_order_evidence": {
@@ -219,6 +226,14 @@
     "reviewer": "/root/p1_lake_graph_engine",
     "decision": "accepted_source_only",
     "scope": "Both modules/tests, four contracts, native provider/checkpoint and publisher/dependency boundaries; all seven recorded byte/hash bindings independently matched.",
+    "execution_observed": false
+  },
+  "reviewed_full_readback_predecessor": {
+    "commit": "4993ee08bac4fcb3c0a490ef70dd6a161364d99e",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "decision": "accepted_subject_to_occupied_cache_recheck",
+    "review_mode": "source_only",
+    "finding": "After an occupied-path metadata response, recheck cache identity before the first download-capable verifier or prior-provenance read.",
     "execution_observed": false
   }
 }
