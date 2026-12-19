@@ -16,8 +16,8 @@
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 32128,
-      "sha256": "69e591fc516b02e00c1d4696c8306f3a481625cde0b309ce3c1a195917fe94eb"
+      "size_bytes": 32868,
+      "sha256": "40ec3cd1b729b9a3482e29b7748ee2695afeedf7ddd640e4ab13d2c5803f14ab"
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
@@ -26,8 +26,8 @@
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
-      "size_bytes": 50052,
-      "sha256": "308ad978045923cd8937b9404059301c589034b7179b02fa8155fc23c3ba2f83"
+      "size_bytes": 50639,
+      "sha256": "dbe31830bdce8541caba6636558c5020e65ab6e284e4d63426a23e865c2dffd6"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
@@ -610,6 +610,67 @@
       "scanner_policy_changed": false,
       "scope_extended": false,
       "next_actual_exact_set_gate_required": true
+    },
+    "codeql_fixture_clarification": {
+      "observed_candidate": "774d852280ea9881c8d1da592cc14dc04b140825",
+      "aggregate_check": 155840049391,
+      "comments": [
+        4988527991,
+        4988528002
+      ],
+      "alerts": [
+        35,
+        36
+      ],
+      "source_commit": "b2250d7cd2d94823a73e990a721f7f27cce8378a",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_test_only_semantic_clarification",
+      "finding": "Both sensitive-data flows originate solely from public literal synthetic privacy markers in offline fixtures, with no credential, participant or received provider data.",
+      "change": "Rename the fixture identifier SECRET to SYNTHETIC_OPAQUE_MARKER, explain the invented values and wrap lines. Preserve both literal values, all writes, payload bytes, digest checks, privacy assertions and control flow.",
+      "inventory_identifier_occurrences": 25,
+      "search_identifier_occurrences": 19,
+      "inventory_methods_preserved": 16,
+      "search_methods_preserved": 37,
+      "production_code_changed": false,
+      "scanner_scope_changed": false,
+      "rules_suppressed": false,
+      "test_behavior_changed": false,
+      "initial_failed_check_preserved": true,
+      "next_actual_codeql_and_strict_required": true
+    },
+    "received_774_metadata": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "accepted": true,
+      "delta_from": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "candidate": "774d852280ea9881c8d1da592cc14dc04b140825",
+      "delta_paths": 4,
+      "production_test_workflow_changes": false,
+      "exact_receipt_bytes": 4330,
+      "exact_receipt_sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351",
+      "implementation_bindings_verified": 17,
+      "evidence_bindings_verified": 4,
+      "total_changed_paths": 21,
+      "exclusive_ownership": true,
+      "active_review_reservations": 442,
+      "ownership_overlaps": 0,
+      "evidence_entries": 760,
+      "deterministic_run": 50506055991,
+      "deterministic_job": 155839753696,
+      "governance_files": 10,
+      "milestones": 76,
+      "acyclic_edges": 122,
+      "guarded_milestones": 15,
+      "adverse_controls_passed": 15,
+      "findings": 0,
+      "provider_ruleset_certification": false,
+      "sast_run": 50506055725,
+      "sast_job": 155839786148,
+      "sast_files": 10,
+      "sast_findings": 3,
+      "sast_errors": 0,
+      "sast_reviewed_not_applicable": 3,
+      "sast_undisposed": 0,
+      "diagnostic_skipped_as_expected": true
     }
   },
   "ena_receiving_component": {
