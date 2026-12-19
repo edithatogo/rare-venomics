@@ -369,6 +369,105 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
                 with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, reason):
                     lhg._read_bounded_object(source, 100)
 
+
+    @staticmethod
+    def learned_snapshot():
+        """Synthetic vectors exercise identity/shape gates; no model quality is inferred."""
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        layer = snapshot["layers"]["layer_2_study_context"]
+        ids = sorted(layer["dense_vectors"])
+        layer["dense_vectors"] = {identity: [1.0] + [0.0] * 383 for identity in ids}
+        layer["dense_vectors"][ids[-1]] = [0.0, 1.0] + [0.0] * 382
+        layer["embedding_contract"] = {
+            "backend": "onnxruntime-cpu",
+            "model_key": lhg.DENSE_MODEL,
+            "model_lock_sha256": lhg.dense.MODEL_LOCK_SHA256,
+            "requirements_sha256": lhg.dense.REQUIREMENTS_SHA256,
+            "model": lhg.dense.load_model_lock(lhg.DENSE_MODEL),
+            "corpus_sha256": "a" * 64,
+            "encoder_sha256": lhg.hashlib.sha256(Path(lhg.dense.__file__).read_bytes()).hexdigest(),
+            "query_method_sha256": lhg.hashlib.sha256(Path(lhg.__file__).read_bytes()).hexdigest(),
+            "quality_qualified": False,
+            "scientific_admission": False,
+        }
+        snapshot["embedding_backend"] = lhg.DENSE_BACKEND
+        snapshot["snapshot_id"] = lhg._canonical_sha256(
+            {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
+        )
+        return snapshot
+
+    def test_learned_query_requires_exact_model_identity_and_matching_vector_space(self):
+        snapshot = self.learned_snapshot()
+        identity = lhg.validate_dense_index(snapshot)
+        vector = [0.0, 1.0] + [0.0] * 382
+        with self.assertRaisesRegex(ValueError, "exact indexed model"):
+            lhg.hybrid_query(snapshot, "###")
+        with self.assertRaisesRegex(ValueError, "exact indexed model"):
+            lhg.hybrid_query(snapshot, "###", query_vector=vector, embedding_identity="b" * 64)
+        results = lhg.hybrid_query(
+            snapshot, "###", top_k=1, query_vector=vector, embedding_identity=identity
+        )
+        expected = sorted(snapshot["layers"]["layer_2_study_context"]["dense_vectors"])[-1]
+        self.assertEqual(results[0]["node_id"], expected)
+        self.assertEqual(results[0]["score"], 0.35)
+        self.assertFalse(snapshot["scientific_admission"])
+        for invalid in (
+            None,
+            [1.0] * 32,
+            [True] + [0.0] * 383,
+            [float("nan")] + [0.0] * 383,
+            [float("inf")] + [0.0] * 383,
+            [0.0] * 384,
+            [2.0] + [0.0] * 383,
+        ):
+            with self.subTest(invalid=repr(invalid)[:40]), self.assertRaises(ValueError):
+                lhg.hybrid_query(
+                    snapshot, "###", query_vector=invalid, embedding_identity=identity
+                )
+        fallback = lhg.build_layered_graphrag(ROOT)
+        self.assertIsNone(lhg.validate_dense_index(fallback))
+        with self.assertRaisesRegex(ValueError, "mix learned"):
+            lhg.hybrid_query(fallback, "###", query_vector=vector, embedding_identity=identity)
+
+    def test_learned_index_shape_coverage_model_and_holds_survive_resealing(self):
+        original = self.learned_snapshot()
+        layer_key = "layer_2_study_context"
+        first = next(iter(original["layers"][layer_key]["dense_vectors"]))
+        changes = (
+            lambda s: s.update(embedding_backend="other"),
+            lambda s: s["layers"][layer_key].pop("embedding_contract"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(model_key="bge-small"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(quality_qualified=True),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(scientific_admission=True),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(corpus_sha256="unbound"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(encoder_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(query_method_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(model_lock_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(requirements_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"]["model"].update(revision="main"),
+            lambda s: s["layers"][layer_key]["dense_vectors"].pop(first),
+            lambda s: s["layers"][layer_key]["dense_vectors"].update(extra=[1.0] + [0.0] * 383),
+            lambda s: s["layers"][layer_key]["dense_vectors"].update({first: [1.0]}),
+        )
+        for change in changes:
+            snapshot = json.loads(json.dumps(original))
+            change(snapshot)
+            snapshot["snapshot_id"] = lhg._canonical_sha256(
+                {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
+            )
+            with self.subTest(change=change):
+                self.assertFalse(lhg.verify_graph_gate(snapshot)[0])
+        snapshot = json.loads(json.dumps(original))
+        snapshot["embedding_backend"] = "deterministic_hash_projection_v1"
+        with self.assertRaisesRegex(ValueError, "Hash fallback"):
+            lhg.validate_dense_index(snapshot)
+        snapshot["layers"][layer_key].pop("embedding_contract")
+        with self.assertRaisesRegex(ValueError, "finite dimensions"):
+            lhg.validate_dense_index(snapshot)
+        snapshot["layers"][layer_key]["dense_vectors"] = {"a": [float("inf")] * 32}
+        with self.assertRaisesRegex(ValueError, "finite dimensions"):
+            lhg.validate_dense_index(snapshot)
+
     def test_cli_subcommands(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             snap_path = Path(tmp) / "graphrag.json"

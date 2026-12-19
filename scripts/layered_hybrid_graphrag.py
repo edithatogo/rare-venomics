@@ -17,12 +17,15 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import dataset_backup_inventory as dbi  # noqa: E402
+import dense_encoder as dense  # noqa: E402
 import silver_feature_lake as sfl  # noqa: E402
 import study_graph_sources as sgs  # noqa: E402
 from experiment_pipeline import reject_constant, unique  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EMBED_DIM = 32
+DENSE_MODEL = "medembed-small-int8"
+DENSE_BACKEND = "onnxruntime-cpu:medembed-small-int8"
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 HISTORICAL_VALIDATION_SCOPE = "structural_payload_only_requires_fixed_receiving"
 HISTORICAL_RELEASES = {
@@ -382,6 +385,79 @@ def _is_digest(value: object, length: int = 64) -> bool:
     return isinstance(value, str) and re.fullmatch(rf"[0-9a-f]{{{length}}}", value) is not None
 
 
+def validate_dense_index(snapshot: dict[str, Any]) -> str | None:
+    """Validate learned-vector identity and coverage; do not qualify retrieval or science."""
+    layer = snapshot["layers"]["layer_2_study_context"]
+    contract = layer.get("embedding_contract")
+    if snapshot.get("embedding_backend") == "deterministic_hash_projection_v1":
+        if contract is not None:
+            raise ValueError("Hash fallback cannot claim a learned embedding contract")
+        fallback = layer.get("dense_vectors")
+        if not isinstance(fallback, dict) or any(
+            not isinstance(vector, list)
+            or len(cast(list[object], vector)) != EMBED_DIM
+            or any(
+                type(item) not in (int, float) or not math.isfinite(item)
+                for item in cast(list[Any], vector)
+            )
+            for vector in cast(dict[str, object], fallback).values()
+        ):
+            raise ValueError("Hash fallback vectors must use their explicit finite dimensions")
+        return None
+    if snapshot.get("embedding_backend") != DENSE_BACKEND or not isinstance(contract, dict):
+        raise ValueError("Unknown dense backend or missing embedding contract")
+    contract = cast(dict[str, Any], contract)
+    expected = {
+        "backend",
+        "model_key",
+        "model_lock_sha256",
+        "requirements_sha256",
+        "model",
+        "corpus_sha256",
+        "encoder_sha256",
+        "query_method_sha256",
+        "quality_qualified",
+        "scientific_admission",
+    }
+    if (
+        set(contract) != expected
+        or contract["backend"] != "onnxruntime-cpu"
+        or contract["model_key"] != DENSE_MODEL
+        or contract["model_lock_sha256"] != dense.MODEL_LOCK_SHA256
+        or contract["requirements_sha256"] != dense.REQUIREMENTS_SHA256
+        or contract["model"] != dense.load_model_lock(DENSE_MODEL)
+        or not _is_digest(contract["corpus_sha256"])
+        or contract["encoder_sha256"] != hashlib.sha256(Path(dense.__file__).read_bytes()).hexdigest()
+        or contract["query_method_sha256"] != hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        or contract["quality_qualified"] is not False
+        or contract["scientific_admission"] is not False
+    ):
+        raise ValueError("Learned embedding identity differs from the fixed model contract")
+    ids = {
+        node["id"]
+        for name in ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
+        for node in snapshot["layers"][name]["nodes"]
+    }
+    vectors = layer.get("dense_vectors")
+    if not isinstance(vectors, dict) or set(vectors) != ids:
+        raise ValueError("Learned dense index must cover every input node exactly")
+    for vector in cast(dict[str, object], vectors).values():
+        _unit_dense_vector(vector)
+    return _canonical_sha256(contract)
+
+
+def _unit_dense_vector(value: object) -> list[float]:
+    if not isinstance(value, list) or len(cast(list[object], value)) != 384:
+        raise ValueError("Learned vectors must have exactly 384 dimensions")
+    values = cast(list[Any], value)
+    if any(type(item) not in (int, float) or not math.isfinite(item) for item in values):
+        raise ValueError("Learned vectors must contain finite numbers")
+    result = [float(item) for item in values]
+    if abs(math.hypot(*result) - 1.0) > 1e-4:
+        raise ValueError("Learned vectors must have unit norm")
+    return result
+
+
 def _is_relative_object_path(value: object) -> bool:
     return (
         isinstance(value, str)
@@ -640,6 +716,12 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
             except ValueError as exc:
                 errors.append(str(exc))
 
+    if not errors:
+        try:
+            validate_dense_index(snapshot)
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append(str(exc))
+
     expected_id = _canonical_sha256(
         {
             "schema_version": snapshot.get("schema_version"),
@@ -659,6 +741,8 @@ def hybrid_query(
     *,
     top_k: int = 5,
     layers: list[str] | None = None,
+    query_vector: list[float] | None = None,
+    embedding_identity: str | None = None,
 ) -> list[dict[str, Any]]:
     """Run deterministic BM25 + dense cosine + 1-hop neighbor retrieval."""
     ok, errs = verify_graph_gate(snapshot)
@@ -690,7 +774,15 @@ def hybrid_query(
             neighbors.setdefault(t, set()).add(s)
 
     q_tokens = _tokenize(query_text)
-    q_vec = _dense_vector(query_text)
+    identity = validate_dense_index(snapshot)
+    if identity is None:
+        if query_vector is not None or embedding_identity is not None:
+            raise ValueError("Cannot mix learned query vectors with the hash fallback")
+        q_vec = _dense_vector(query_text)
+    else:
+        if embedding_identity != identity:
+            raise ValueError("Dense query must use the exact indexed model and input contract")
+        q_vec = _unit_dense_vector(query_vector)
     k1 = 1.5
     b = 0.75
     hits: list[dict[str, Any]] = []

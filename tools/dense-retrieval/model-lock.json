@@ -56,6 +56,56 @@
         }
       },
       "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "medembed-small-int8": {
+      "model_id": "medbrevia/medembed-small-v0.1-onnx-int8",
+      "revision": "6cbe4664f1e0067da935f5abc24e4f8b5406b13f",
+      "license": "Apache-2.0",
+      "gated": false,
+      "dimensions": 384,
+      "max_tokens": 512,
+      "pooling": "graph_cls_l2",
+      "normalization": "l2",
+      "query_prefix": "",
+      "document_prefix": "",
+      "model_asset": "onnx/model_int8.onnx",
+      "output_name": "sentence_embedding",
+      "domain": "medical_literature",
+      "numerical_reference_qualified": false,
+      "assets": {
+        "onnx/model_int8.onnx": {
+          "size_bytes": 34057273,
+          "sha256": "accb5b9e914356d01190c9f208ac822b345b24daeee4aa0fb345dfcc89a871d5"
+        },
+        "tokenizer.json": {
+          "size_bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        "LICENSE": {
+          "size_bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "LICENSE-BGE-MIT.txt": {
+          "size_bytes": 1256,
+          "sha256": "717538de4d6bd844f8e3e0b17acc07d7a56840270857b57421818c2120c07c9f"
+        },
+        "NOTICE.md": {
+          "size_bytes": 1306,
+          "sha256": "df1a6fedd1ff4d1e9042151d971beaa2eaf58a49e9f75849b97aa315516c330c"
+        },
+        "PROVENANCE.json": {
+          "size_bytes": 6166,
+          "sha256": "a57ad15afcb7aff61c24c68ec48e0af18b00b0bd7113a0ee4641e9acaf63e953"
+        }
+      },
+      "source_url": "https://huggingface.co/medbrevia/medembed-small-v0.1-onnx-int8/tree/6cbe4664f1e0067da935f5abc24e4f8b5406b13f",
+      "source_model": {
+        "model_id": "abhinand/MedEmbed-small-v0.1",
+        "revision": "40a5850d046cfdb56154e332b4d7099b63e8d50e",
+        "license": "Apache-2.0"
+      },
+      "quantization": "dynamic_per_channel_symmetric_reduced_range_qint8",
+      "publisher_reference_scope": "12_synthetic_inputs_only_not_repository_qualification"
     }
   },
   "deferred_challengers": [

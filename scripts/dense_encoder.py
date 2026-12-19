@@ -29,7 +29,7 @@ from typing import Any, Protocol, cast
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_LOCK = ROOT / "tools/dense-retrieval/model-lock.json"
 REQUIREMENTS = ROOT / "tools/triage-reranker/requirements-linux-x64-py312.lock"
-MODEL_LOCK_SHA256 = "72fbc241ddb931fa8a86de22855c6ec30ebb023dd3c2a2ddcd59218b9a0ce073"
+MODEL_LOCK_SHA256 = "413f1ed980801e1ad0e680683373d54b2bb6e597a1838223006a34abc2efc6d1"
 REQUIREMENTS_SHA256 = "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52"
 MAX_INPUT_BYTES = 16 * 1024 * 1024
 MAX_TEXT_BYTES = 256 * 1024
@@ -259,14 +259,24 @@ class OnnxBackend:
             raise ValueError("model has unexpected inputs")
         if any(node.type != "tensor(int64)" or len(node.shape) != 2 for node in inputs):
             raise ValueError("model has unexpected input types or ranks")
-        outputs = [node for node in self.session.get_outputs() if node.name == "last_hidden_state"]
+        self.output_name = spec.get("output_name", "last_hidden_state")
+        pooled_graph = spec["pooling"] == "graph_cls_l2"
+        expected_name = "sentence_embedding" if pooled_graph else "last_hidden_state"
+        expected_rank = 2 if pooled_graph else 3
+        if self.output_name != expected_name or spec["pooling"] not in {
+            "cls",
+            "attention_mask_mean",
+            "graph_cls_l2",
+        }:
+            raise ValueError("model has an unsupported pooling or output contract")
+        outputs = [node for node in self.session.get_outputs() if node.name == self.output_name]
         if (
             len(outputs) != 1
             or outputs[0].type != "tensor(float)"
-            or len(outputs[0].shape) != 3
-            or outputs[0].shape[2] != spec["dimensions"]
+            or len(outputs[0].shape) != expected_rank
+            or outputs[0].shape[-1] != spec["dimensions"]
         ):
-            raise ValueError("model has an unexpected token-embedding output")
+            raise ValueError("model has an unexpected embedding output")
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         original = self.tokenizer.encode_batch(texts, padding=None, truncation=None)
@@ -290,11 +300,17 @@ class OnnxBackend:
                 [row.type_ids for row in encoded], dtype=self.numpy.int64
             ),
         }
-        hidden = self.session.run(["last_hidden_state"], feed)[0]
-        expected = (len(texts), feed["input_ids"].shape[1], self.spec["dimensions"])
+        hidden = self.session.run([self.output_name], feed)[0]
+        expected = (
+            (len(texts), self.spec["dimensions"])
+            if self.spec["pooling"] == "graph_cls_l2"
+            else (len(texts), feed["input_ids"].shape[1], self.spec["dimensions"])
+        )
         if hidden.shape != expected:
-            raise ValueError("inference returned an unexpected token-embedding shape")
-        if self.spec["pooling"] == "cls":
+            raise ValueError("inference returned an unexpected embedding shape")
+        if self.spec["pooling"] == "graph_cls_l2":
+            pooled = hidden
+        elif self.spec["pooling"] == "cls":
             pooled = hidden[:, 0, :]
         else:
             mask = feed["attention_mask"].astype(self.numpy.float32)[..., None]
@@ -345,7 +361,9 @@ def encode(
         for name, pin in cast(dict[str, Record], spec["assets"]).items():
             paths[name], hit = cached_asset(Path(cache_dir), spec, name, offline=offline)
             cache_receipts.append({"name": name, **pin, "hit": hit})
-        backend = backend_factory(paths["onnx/model.onnx"], paths["tokenizer.json"], spec)
+        backend = backend_factory(
+            paths[spec.get("model_asset", "onnx/model.onnx")], paths["tokenizer.json"], spec
+        )
         versions = backend.versions
         inference_started = time.perf_counter()
         for offset in range(0, len(texts), BATCH_SIZE):
@@ -403,6 +421,11 @@ def encode(
             "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
             "peak_rss_scope": "process_high_water_mark",
             "runtime_versions": versions,
+            "runtime_identity": {
+                "python": platform.python_version(),
+                "platform": sys.platform,
+                "architecture": platform.machine(),
+            },
             "cache": {"offline": offline, "assets": cache_receipts},
         },
     }
@@ -415,7 +438,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--corpus", type=Path, required=True)
     parser.add_argument("--queries", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path, required=True)
-    parser.add_argument("--model", choices=("minilm", "bge", "bge-small"), default="minilm")
+    parser.add_argument(
+        "--model", choices=("minilm", "bge", "bge-small", "medembed-small-int8"), default="minilm"
+    )
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
