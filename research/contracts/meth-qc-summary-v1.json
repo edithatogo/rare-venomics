@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "contract_id": "meth-qc-summary-v1",
+  "frozen_on": "2026-12-19",
+  "plan_batches": [
+    "QC-01",
+    "QC-02",
+    "QC-03",
+    "QC-04"
+  ],
+  "scope": "HM450 single-assay summaries from explicitly native intermediates; not an IDAT or detection-estimator replacement",
+  "source_baseline": {
+    "repository": "edithatogo/rare-venomics",
+    "revision": "ce764525f270483e677c9fb3fd90c10221768c4c",
+    "consumer": "scripts/native_cohort_qc.R",
+    "consumer_git_blob": "e6ffff08c69183ea6bfd52e90616e274ccd83dfe",
+    "native_comparator": "scripts/tests/test_native_methylaid_qc.R",
+    "native_comparator_git_blob": "eceb5941cdc3904b199efe0239daaaea5086d1f2",
+    "callers": [
+      "atlas_qc_run -> atlas_qc_methylaid -> MethylAid::summarizeWholeBunch"
+    ],
+    "profiling_status": "not executed by this contract; measure before claiming a bottleneck or speedup"
+  },
+  "native_reference": {
+    "repository": "https://github.com/bioc/MethylAid",
+    "revision": "b29b80381bc6eb01edb77bb9ab9e4ba3c4edd6a2",
+    "version": "1.44.0",
+    "license": "GPL-2.0-or-later",
+    "sources": {
+      "DESCRIPTION": "b8091fe747c57b3794ac19e87231e5ce40c29375",
+      "R/summarizedData.R": "f0fa16dae0b1ed8283563170c9fdd8d8b0040925",
+      "R/filterControlPlots.R": "3145d3347b12fd7fb3e5bb44aa9ce2e8b20c513a",
+      "R/util.R": "1b7b3c32c699c8d6ed06dc07bde30244db9eeddc",
+      "R/summarization.R": "229180a9d48aa9d1b9ad692c497990e42d7fa2e3",
+      "R/summarizeControls.R": "60e3d90cdc91f5fe45b36eb3474a802b98264e45",
+      "R/replaceZeros.R": "6832dca086255d715ee6d5ca3606f303c4379095"
+    },
+    "runtime": {
+      "R": ">=4.5.0,<4.6.0",
+      "Bioconductor": "3.22",
+      "minfi": "1.56.0"
+    },
+    "technical_adapter_manifest": "IlluminaHumanMethylation450kmanifest 0.4.0; not used by the invented intermediate fixture",
+    "container": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f"
+  },
+  "implementation": {
+    "package": "meth-qc",
+    "crate": "meth_qc",
+    "version": "0.1.0",
+    "path": "tools/sesame-rs/crates/meth-qc",
+    "license": "GPL-2.0-or-later",
+    "publish": false,
+    "dependency_policy": "Rust stdlib only; no link from existing Apache crates",
+    "precision": "f64",
+    "threads": 1,
+    "core_heap_allocations": 0,
+    "complexity": "O(number of native detection loci) time and O(1) additional space",
+    "assay_axis": "one assay per call; fixed typed control arrays do not authenticate addresses or sample identity"
+  },
+  "native_intermediate_inputs": {
+    "intensity_units": "positive finite raw intensities; log2 is applied exactly once inside the core",
+    "raw_zero_policy": "upstream replaceZero changes raw red/green zero to NA before preprocessRaw and detectionP",
+    "mu": {
+      "fields": [
+        "methylated_median",
+        "unmethylated_median"
+      ],
+      "native_producer": "MethylAid::summarizeMUvalues uses minfi::preprocessRaw then colMedians(na.rm=TRUE)",
+      "required": "both positive and finite",
+      "formula": "0.5 * (log2(methylated_median) + log2(unmethylated_median))"
+    },
+    "control_groups": [
+      {
+        "field": "np_green_c_g",
+        "type": "NON-POLYMORPHIC",
+        "extended_types": [
+          "NP (C)",
+          "NP (G)"
+        ],
+        "channel": "green",
+        "cardinality": 2
+      },
+      {
+        "field": "np_red_a_t",
+        "type": "NON-POLYMORPHIC",
+        "extended_types": [
+          "NP (A)",
+          "NP (T)"
+        ],
+        "channel": "red",
+        "cardinality": 2
+      },
+      {
+        "field": "bisulfite_green_c1_c2_c3",
+        "type": "BISULFITE CONVERSION I",
+        "extended_type_match": "C1|C2|C3",
+        "channel": "green",
+        "cardinality": 3
+      },
+      {
+        "field": "bisulfite_red_c4_c5_c6",
+        "type": "BISULFITE CONVERSION I",
+        "extended_type_match": "C4|C5|C6",
+        "channel": "red",
+        "cardinality": 3
+      },
+      {
+        "field": "hybridization_green_high_low",
+        "type": "HYBRIDIZATION",
+        "extended_type_match": [
+          "High",
+          "Low"
+        ],
+        "channel": "green",
+        "cardinality": 2
+      }
+    ],
+    "control_formulas": {
+      "OP": "0.5 * (mean(log2(NP green C/G)) + mean(log2(NP red A/T)))",
+      "BS": "0.5 * (mean(log2(BS green C1/C2/C3)) + mean(log2(BS red C4/C5/C6)))",
+      "HC": "0.5 * (log2(HYB green High) + log2(HYB green Low))"
+    },
+    "detection": {
+      "native_producer": "MethylAid::detectionP(RGset, na.rm=TRUE) after native zero replacement",
+      "source_method": "negative-control channel medians/MADs and Type-I/II normal tails; not pOOBAH",
+      "pass_operator": "<",
+      "pass_threshold": 0.01,
+      "numerator": "count of nonmissing native p strictly below 0.01",
+      "denominator": "length of complete native manifest locus vector, including missing detection values",
+      "missing_representation": "None in Rust; NA or NaN from native R becomes None",
+      "invalid_representation": "Some(NaN), infinities, and finite p outside [0,1] are errors",
+      "empty_universe": "error",
+      "all_missing": "DP=0; all loci remain in denominator and are reported missing"
+    }
+  },
+  "metrics": {
+    "order": [
+      "MU",
+      "OP",
+      "BS",
+      "HC",
+      "DP"
+    ],
+    "thresholds": [
+      10.5,
+      11.75,
+      12.75,
+      13.25,
+      0.95
+    ],
+    "flagged_operator": "<=",
+    "invalid_values": "nonfinite summaries or DP outside [0,1] are errors",
+    "decision_tolerance": 0
+  },
+  "export": {
+    "fixture": "tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv",
+    "fixture_identity": "exact Git blob in the candidate tree and SHA-256 recorded by the native oracle",
+    "fixture_origin": "invented numerical intermediates; no patient values or array-manifest rows",
+    "example": "summary_fixture",
+    "example_input": "fixture is compiled with include_str!; no runtime arguments",
+    "example_output": "stdout TSV",
+    "columns": [
+      "assay_id",
+      "metric",
+      "value",
+      "reference_threshold",
+      "flagged",
+      "detection_total",
+      "detection_passing",
+      "detection_missing"
+    ],
+    "row_order": "fixture assay order, then MU/OP/BS/HC/DP for each assay",
+    "number_format": "Rust scientific notation with 17 decimal places; native R %.17g; compare parsed f64",
+    "native_consumer_unchanged": "sample-screen.tsv keeps metric,value,reference_threshold,flagged",
+    "adapter_requirements": [
+      "retain full literal assay and native locus IDs with exact order and no duplicate identifiers",
+      "join controls by unique full address and expected type/channel, never row position alone",
+      "export native raw medians, complete control metadata and detection inputs/counts before a real-array parity claim",
+      "do not substitute the 408966-site downstream analysis denominator",
+      "do not source golden outputs from the candidate Rust implementation"
+    ],
+    "fixture_cases": 7,
+    "fixture_git_blob": "e9947d714a2dc620c717b273fd075bdce8740562"
+  },
+  "qualification": {
+    "native_driver": "tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R",
+    "independent_calls": [
+      "MethylAid::prepareData",
+      "MethylAid::updateObject",
+      "MethylAid::as.background",
+      "existing atlas_qc_flags"
+    ],
+    "scalar_absolute_tolerance": 1e-12,
+    "exact_fields": [
+      "assay_id",
+      "metric",
+      "reference_threshold",
+      "flagged",
+      "detection_total",
+      "detection_passing",
+      "detection_missing"
+    ],
+    "retained_outputs": [
+      "native-summary.tsv",
+      "summary-comparison.tsv",
+      "summary-receipt.tsv",
+      "input-hashes.tsv",
+      "session-info.txt"
+    ],
+    "unit_scenarios": [
+      "powers-of-two known answers",
+      "adjacent representable threshold values",
+      "strict p=0.01 boundary",
+      "missing denominator",
+      "all missing",
+      "empty",
+      "all intensity slots malformed",
+      "invalid probabilities",
+      "control and locus permutations",
+      "common intensity scaling",
+      "positive subnormal and maximal finite intensities"
+    ],
+    "maturity_status": "candidate implementation; actual hosted execution and independent receiving evidence are required",
+    "remaining_holds": [
+      "native negative-control detection estimator port",
+      "real IDAT/control/sample-axis adapter",
+      "multiple assay integration",
+      "EPIC and EPICv2 methods",
+      "full M2-M6 robustness, portability, rollout and update/rollback",
+      "measured performance gain"
+    ],
+    "native_driver_git_blob": "8a23356aeb2dbb8946b1f6e4d397253ecd8895db"
+  },
+  "scientific_admission": false,
+  "sample_admission": false,
+  "native_consumer_replaced": false
+}

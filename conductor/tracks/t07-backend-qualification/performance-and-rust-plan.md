@@ -282,3 +282,40 @@ receiving-main evidence. A planning merge cannot mark P01-P12 executed.
 [sesame-repair]: ../../../research/sesame-parity-repair-plan.md
 [dependencies]: ../../dependencies.json
 [ci]: ../../../research/ci-plan.md
+
+## 19 December — first executable repair and migration package
+
+The planning package was received through [PR #422](https://github.com/edithatogo/rare-venomics/pull/422)
+at `ce764525f270483e677c9fb3fd90c10221768c4c`; its receiving Strict CI
+[run 50439401523](https://github.com/edithatogo/rare-venomics/actions/runs/50439401523)
+passed. The same WP-T07-PERFORMANCE-RUST-01 now owns implementation and
+review repairs. Subsequent OpenSSF documentation at `47969442d67cce94f3c332eeb828d7d7c15c46dd`
+is preserved; there is no overlapping open runtime candidate.
+
+The bounded candidate implements SeSAMe D/P/B, beta-floor and mask-lineage
+repairs; keeps original raw/Q/C behavior; and adds explicit complete-axis
+background/control selection. Eighteen stage-fed synthetic cases are checked
+against the unchanged pinned R numerical functions. Complete public EPIC and
+EPICv2 technical replay uses the existing receiver and unchanged tolerances.
+The C adapter separately repairs its sorted-address precondition after checking
+the original paired vectors. Original legacy outputs remain reproducible.
+No result is accepted from source inspection alone.
+
+The new `meth-qc` crate implements the five HM450 summary metrics and exact
+reference flags from native intermediate inputs. Its GPL-2.0-or-later licence
+is explicit; existing Apache packages remain separate. The native detection
+estimator, IDAT/control joins and sample-axis adapter remain qualified native
+dependencies. The QC and enrichment contracts freeze exact source behavior;
+complete enrichment intermediate export and a new enrichment numerical engine
+remain open.
+
+Validation uses existing free public hosted lanes, including the actual
+installed native hook on the complete candidate, sanitizers, default Rust
+checks, native MethylAid and stage-fed SeSAMe R oracles. Full-array mismatches
+remain failures/held scope; no denominator reduction or tolerance widening is
+allowed. Central measurement collection is independently received in
+[repository-standards PR #590](https://github.com/edithatogo/repository-standards/pull/590)
+before any consumer pin advances. Actual execution, independent review,
+source-bound receiving and remaining limitations must be recorded before
+closing this bounded increment. P01-P12 and scientific milestones remain
+open where their broader acceptance evidence is absent.

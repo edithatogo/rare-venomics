@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "contract_id": "meth-enrichment-reference-v1",
+  "frozen_on": "2026-12-19",
+  "plan_batches": [
+    "EN-01",
+    "EN-02"
+  ],
+  "scope": "frozen native HM450 GO and Reactome synthetic reference/export boundary; no new enrichment engine",
+  "source_baseline": {
+    "repository": "edithatogo/rare-venomics",
+    "revision": "ce764525f270483e677c9fb3fd90c10221768c4c",
+    "generator": "scripts/tests/qualify_reference.R",
+    "generator_git_blob": "3f9e18635969115fb82f8468524f6475042fd879",
+    "generator_stage": "enrichment",
+    "workflow": ".github/workflows/native-reference.yml",
+    "workflow_git_blob": "acda98f929985957f4b81e4281a082c86ab8e5f9",
+    "observed_method_callers": [
+      "gometh(collection=\"GO\")",
+      "gsameth(collection=reactome_sets)",
+      "getMappedEntrezIDs",
+      "missMethyl::.getFlatAnnotation",
+      "missMethyl::.estimatePWF"
+    ],
+    "profiling_status": "not executed by this contract; separately measure annotation loading/flattening, mapping, PWF, tails and BH"
+  },
+  "native_reference": {
+    "repository": "https://github.com/bioc/missMethyl",
+    "revision": "3ca88f7dada1aece92cf3f9776eaf50ac010471e",
+    "version": "1.44.0",
+    "license": "GPL-2.0-only",
+    "sources": {
+      "DESCRIPTION": "8e5f37bac714ca96438e9807f8a019a668e732cd",
+      "R/gometh.R": "38e2798e6aff380a71123dbf84cfc7508429ecbf",
+      "R/gsameth.R": "3fd70d39460b2248f7063bc8ac03ff890d9c549a",
+      "R/getMappedEntrezIDs.R": "ab5cf5b864a224f2e7acb8f74e993b641e2f73e2"
+    },
+    "packages": {
+      "missMethyl": "1.44.0",
+      "BiasedUrn": "2.0.12",
+      "limma": "3.66.0",
+      "minfi": "1.56.0",
+      "GO.db": "3.22.0",
+      "org.Hs.eg.db": "3.22.0",
+      "IlluminaHumanMethylation450kanno.ilmn12.hg19": "0.6.1"
+    },
+    "runtime": {
+      "R": ">=4.5.0,<4.6.0",
+      "Bioconductor": "3.22"
+    },
+    "reuse_decision": "retain original missMethyl and BiasedUrn processes; no independently qualified Rust equivalent established for this exact method",
+    "new_crate_created": false,
+    "license_disposition": "no upstream code translated into the Apache workspace; any future meth-enrichment implementation must resolve its own GPL-2-only and linking boundary"
+  },
+  "method_options": {
+    "array_type": "450K",
+    "annotation_build": "hg19",
+    "plot_bias": false,
+    "prior_prob": true,
+    "equiv_cpg": true,
+    "fract_counts": true,
+    "genomic_features": "ALL",
+    "sig_genes": false,
+    "collections": [
+      "native .getGO() idList and metadata",
+      "Reactome v98 numeric human all-level sets"
+    ]
+  },
+  "input_family": {
+    "universe_file": "synthetic-probe-universe.txt in the existing native scratch exchange",
+    "universe_count": 4000,
+    "selected_count": 200,
+    "selection": "universe[seq(1,length(universe),by=20L)]",
+    "ids": "exact ordered native fixture IDs; no duplicates; selected is a subset of all.cpg",
+    "preservation": "retain all original all.cpg/sig.cpg entries even when absent from annotation or unmapped to genes",
+    "annotation_memory_bound": "slice the exact present tested annotation rows before flattening; never change the tested CpG universe",
+    "reactome_contract": "research/contracts/reactome-v98.json",
+    "reactome_contract_git_blob": "39d892883c6c9b312b321cdb312b7b786d057812",
+    "family_policy": "complete nonempty eligible native family per collection; retain every excluded/empty set with its reason; no post-result pathway selection"
+  },
+  "mapping_semantics": {
+    "annotation": "pinned native .getFlatAnnotation including alias2SymbolTable and org.Hs.eg.db symbol-to-Entrez first-match semantics",
+    "pair_duplicates": "native keeps the first CpG/Entrez pair and its associated genomic group",
+    "universe_order": "native table-derived Entrez universe order; preserve names/order, not merely set equality",
+    "multi_gene_weights": "inverse count of unique gene associations for each tested CpG",
+    "equivalent_cpg": "sum inverse multimap weights by native gene universe",
+    "selected_fractional_count": "sum selected inverse multimap weights per selected gene, capped at one",
+    "no_coordinate_inference": "hg19 annotation is not promoted to hg38 solely because CpG IDs match",
+    "reactome_duplicates": "unique numeric gene/pathway pairs from the frozen resource; evidence rows accounted separately"
+  },
+  "numerical_semantics": {
+    "pwf": "native order(bias) then limma::tricubeMovingAverage(D[order],span=0.5), restored to native gene order",
+    "bias": "native equivalent CpG counts",
+    "odds": "mean native PWF in the eligible set divided by mean native PWF outside the set",
+    "draws": "length of the native selected Entrez-gene vector, not the fractional DE sum",
+    "native_raw_tail": "BiasedUrn pWNCHypergeo(fractional_DE,...,lower.tail=FALSE) plus dWNCHypergeo(fractional_DE,...), preserving native integer coercion",
+    "native_exact_zero_fallback": "when the raw sum equals zero, native gsameth calls phyper(q=fractional_DE-0.5,m=selected_gene_count,n=universe_gene_count-selected_gene_count,k=set_size,lower.tail=FALSE)",
+    "reported_de": "floor(fractional_DE) after the native P.DE and complete-family BH calculation",
+    "raw_bh": "stats::p.adjust(raw P.DE, method=\"BH\") over the complete tested family",
+    "undefined_states": "retain and diagnose nonfinite/undefined odds, tails or inputs; do not claim support from a different method or silently remove a set"
+  },
+  "existing_exports": {
+    "enrichment-mapping.tsv": [
+      "metric",
+      "value"
+    ],
+    "enrichment-raw.tsv": [
+      "GOID",
+      "N",
+      "DE",
+      "P.DE",
+      "FDR"
+    ],
+    "enrichment-received.tsv": [
+      "GOID",
+      "N",
+      "DE",
+      "P.DE",
+      "FDR"
+    ],
+    "enrichment-invalid-terms.tsv": [
+      "GOID",
+      "raw_p",
+      "fractional_DE",
+      "integer_q",
+      "m1",
+      "m2",
+      "draws",
+      "odds",
+      "native_sum",
+      "direct_upper_tail",
+      "independent_urn_tail"
+    ],
+    "reactome-family.tsv": [
+      "pathway",
+      "source_genes",
+      "eligible_genes",
+      "disposition"
+    ],
+    "reactome-raw.tsv": [
+      "pathway",
+      "N",
+      "DE",
+      "P.DE",
+      "FDR"
+    ],
+    "reactome-received.tsv": [
+      "pathway",
+      "N",
+      "DE",
+      "P.DE",
+      "FDR"
+    ],
+    "reactome-zero-boundary.tsv": [
+      "pathway",
+      "fractional_DE",
+      "native_integer_DE",
+      "odds",
+      "inclusive_upper_tail"
+    ]
+  },
+  "required_intermediate_export_for_future_port": {
+    "execution_status": "contract frozen; complete intermediate fixture export and fresh receiving remain open",
+    "cpg-universe.tsv": [
+      "ordinal",
+      "cpg",
+      "selected",
+      "annotation_present",
+      "gene_mapped",
+      "disposition"
+    ],
+    "cpg-gene-pairs.tsv": [
+      "native_ordinal",
+      "cpg",
+      "entrez_id",
+      "genomic_group",
+      "multimap_count",
+      "inverse_multimap_weight"
+    ],
+    "gene-universe.tsv": [
+      "native_ordinal",
+      "entrez_id",
+      "selected",
+      "probe_frequency",
+      "equivalent_cpg",
+      "selected_fractional_count",
+      "pwf"
+    ],
+    "set-membership.tsv": [
+      "collection",
+      "set_id",
+      "entrez_id",
+      "in_native_universe"
+    ],
+    "set-intermediates.tsv": [
+      "collection",
+      "set_id",
+      "disposition",
+      "N",
+      "fractional_DE",
+      "native_integer_DE",
+      "draws",
+      "pwf_inside",
+      "pwf_outside",
+      "odds",
+      "raw_p",
+      "received_p",
+      "raw_fdr",
+      "received_fdr"
+    ],
+    "provenance": [
+      "exact source and package/container revisions",
+      "annotation and Reactome bytes/hashes/rights",
+      "input and ordered-axis SHA-256",
+      "generator source hash",
+      "complete stdout/stderr/warnings/exit status",
+      "runtime/thread/resource observations"
+    ],
+    "independent_origin": "export from the unchanged original R methods before comparing any Rust candidate; never regenerate golden outputs with a port"
+  },
+  "receiver": {
+    "inherited_function": "receive_zero_count_tails in the pinned native generator",
+    "preconditions": [
+      "finite integer N>0",
+      "finite integer 0<=DE<=N",
+      "finite raw p and raw FDR",
+      "raw FDR in [0,1]",
+      "abs(raw p-1)<=1e-12 for DE=0",
+      "raw p in [0,1] for DE>0",
+      "raw FDR agrees with native full-family p.adjust(raw p,\"BH\") at its existing 1e-12 check",
+      "native mapping/fractional counts and positive finite odds corroborate every zero-count boundary"
+    ],
+    "correction": "set only DE=0 inclusive-tail p to exactly 1; recompute BH on the unchanged full family",
+    "preserved": [
+      "all IDs and order",
+      "N and DE",
+      "every nonzero-count p exactly",
+      "raw tables and failing raw diagnostics"
+    ],
+    "existing_fixture_acceptance": [
+      "max absolute FDR change <=1e-12",
+      "identical FDR<=0.05 decisions",
+      "received p/FDR strictly within [0,1]"
+    ],
+    "forbidden": [
+      "blanket clipping",
+      "omitting invalid pathways",
+      "changing family after results",
+      "substituting ordinary hypergeometric/GSEA/CAMERA for the selected method",
+      "tolerance widening to admit a decision change"
+    ]
+  },
+  "remaining_holds": [
+    "complete native intermediate export",
+    "new independently qualified mapping or numerical Rust slice",
+    "full nonzero-tail and calibration qualification",
+    "profile-led performance decision",
+    "M3-M6 robustness, portability, rollout and maturity"
+  ],
+  "scientific_admission": false,
+  "native_probability_domain_pass_claimed": false,
+  "rust_enrichment_replacement_claimed": false
+}

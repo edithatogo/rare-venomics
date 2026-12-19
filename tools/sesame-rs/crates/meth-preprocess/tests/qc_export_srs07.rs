@@ -222,20 +222,14 @@ fn compute_sample_qc_enforces_v2_semantics_and_handles_empty_denominators() {
     assert_eq!(qc.num_dtna, 0);
     assert_eq!(qc.frac_dtna, 0.0);
 
-    // Detection outcomes at threshold 0.5:
-    // 0 cg_g_high:   OOB G=[0,0,120,180,200], in-band=5000,1000 -> p=0.0 <= 0.5 (unmasked)
-    // 1 cg_r_low:    OOB R=[100,150], in-band=500,4500 -> p=0.0 <= 0.5 (unmasked)
-    // 2 ch_ii_mid:   ug=2500 > 200, ur=2500 > 150 -> p=0.0 <= 0.5 (unmasked)
-    // 3 rs_r_partial: mr=3000 > 150 -> p=0.0 <= 0.5 (unmasked)
-    // 4 cg_miss_both: absent signal -> p=1.0 > 0.5 (masked by pOOBAH, counted in overall denom!)
-    // 5 ch_ii_qmask: ug=4000, ur=1000 -> p=0.0 <= 0.5 (masked by Q!)
-    // 6 rs_r_zero:   mr=400, ur=400 > 150 -> p=0.0 <= 0.5 (unmasked)
-    assert_eq!(qc.num_dt, 6);
-    assert!((qc.frac_dt - (6.0 / 7.0)).abs() < 1e-12);
-    // Pre-detection unmasked probes are indices 0, 1, 2, 3, 4, 6 (6 probes;
-    // index 4 cg_miss_both failed P with p=1.0 and MUST remain in denominator)
-    assert_eq!(qc.num_dt_masked, 5);
-    assert!((qc.frac_dt_masked - (5.0 / 6.0)).abs() < 1e-12);
+    // Both OOB pools are sparse, so each uses the native 1:1000 prior.
+    // The strong probes 0, 1, 2, 3 and 5 pass; probe 4 is missing.
+    // Probe 6 has max=400 and p=0.6, and therefore also fails.
+    assert_eq!(qc.num_dt, 5);
+    assert!((qc.frac_dt - (5.0 / 7.0)).abs() < 1e-12);
+    // Q excludes probe 5 from this denominator, while both P failures stay.
+    assert_eq!(qc.num_dt_masked, 4);
+    assert!((qc.frac_dt_masked - (4.0 / 6.0)).abs() < 1e-12);
 
     // Explicit pre-detection mask length mismatch fails closed
     assert_eq!(
@@ -251,9 +245,9 @@ fn compute_sample_qc_enforces_v2_semantics_and_handles_empty_denominators() {
     // ch: 2 (pass), 5 (pass) -> 2/2
     assert_eq!(qc.num_dt_ch, 2);
     assert!((qc.frac_dt_ch - 1.0).abs() < 1e-12);
-    // rs: 3 (pass), 6 (pass) -> 2/2
-    assert_eq!(qc.num_dt_rs, 2);
-    assert!((qc.frac_dt_rs - 1.0).abs() < 1e-12);
+    // rs: 3 (pass), 6 (p=0.6 fail) -> 1/2.
+    assert_eq!(qc.num_dt_rs, 1);
+    assert!((qc.frac_dt_rs - 0.5).abs() < 1e-12);
 
     // Channel intensity summary stats:
     // TypeII G: [2500, 4000] -> mean 3250, median 3250
@@ -625,7 +619,7 @@ fn limma_m_value_exchange_exposes_zero_copy_aligned_views_and_rejects_bad_axes()
 
 #[test]
 fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
-    // Weak real-signal probe cg_weak_g sits below both OOB G=[150, 200] and OOB R max (140) -> fails P!
+    // This weak probe remains below the sparse P prior after midpoint D.
     let green_rows = vec![
         (301, 5000, 10, 5),
         (302, 1000, 10, 5),
@@ -638,7 +632,7 @@ fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
         (301, 120, 10, 5),
         (302, 140, 10, 5),
         (303, 4500, 10, 5),
-        (304, 1500, 10, 5),
+        (304, 100, 10, 5),
         (305, 110, 10, 5),
         (306, 130, 10, 5),
     ];
@@ -712,7 +706,7 @@ fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
             PrepStage::BackgroundNoob,
         ]
     );
-    // Single-channel fallback path in compute_sample_qc (EmptyNormControls -> raw betas)
+    // The native nonlinear guard masks Green when the Red population is absent.
     let g_only_manifest = ProbeManifest::try_new(vec![ProbeSpec {
         probe_id: "cg_g_only".into(),
         channel: ProbeChannel::Green,
@@ -723,5 +717,6 @@ fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
     let g_only_raw = extract_raw_signals(&green, &red, &g_only_manifest, 1).unwrap();
     let g_only_assay = PreprocessedAssay::from_raw(&g_only_raw);
     let g_only_qc = compute_sample_qc(&g_only_assay, 0.05).unwrap();
-    assert!((g_only_qc.mean_beta - g_only_assay.betas()[0]).abs() < 1e-12);
+    assert!(g_only_qc.mean_beta.is_nan());
+    assert_eq!(g_only_qc.num_na_beta, 1);
 }

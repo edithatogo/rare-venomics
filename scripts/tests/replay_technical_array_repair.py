@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""Replay two frozen public technical arrays; retain aggregate evidence only.
+
+The caller supplies the qualified serial R runtime, unchanged original R
+sources, clean pinned SeSAMe/YAME checkout, corrected C adapter and Rust release
+exporter. All raw and per-probe files remain in a runner-temporary directory.
+This is a numerical qualification attempt, not scientific or rollout admission.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import resource
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import acquisition_batch as acquisition  # noqa: E402
+import epic_reference as epic  # noqa: E402
+import qualify_technical_arrays as receiver  # noqa: E402
+from qualify_limma import digest, read_object, require  # noqa: E402
+from qualify_preprocessing import Q_TRACKS, check_source, checked_file  # noqa: E402
+
+Record = dict[str, Any]
+WALL_SECONDS = 24 * 60
+COMMAND_SECONDS = 900
+PARENT_MEMORY = 512 * 1024 * 1024
+CHILD_MEMORY = 3584 * 1024 * 1024
+R_DRIVER = ROOT / "scripts/tests/technical_array_reference.R"
+R_DRIVER_SHA256 = "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c"
+STAGES = ("raw", "Q", "QC", "QCD", "QCDP", "QCDPB")
+
+
+def wall_expired(_signum: int, _frame: object) -> None:
+    raise TimeoutError("technical replay wall budget exhausted")
+
+
+def child_limits() -> None:
+    resource.setrlimit(resource.RLIMIT_AS, (CHILD_MEMORY, CHILD_MEMORY))
+    resource.setrlimit(resource.RLIMIT_CPU, (COMMAND_SECONDS, COMMAND_SECONDS))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (512 * 1024 * 1024,) * 2)
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+
+def run_command(
+    argv: list[str],
+    work: Path,
+    stdout: Path,
+    evidence: list[Record],
+    role: str,
+    deadline: float,
+) -> None:
+    """Run one bounded producer; capture logs privately and retain only hashes."""
+    remaining = deadline - time.monotonic()
+    require(remaining > 0, "technical replay wall budget exhausted")
+    timeout = min(COMMAND_SECONDS, remaining)
+    stderr = stdout.with_suffix(stdout.suffix + ".stderr")
+    row: Record = {
+        "role": role,
+        "executable_sha256": digest(Path(argv[0])),
+        "timeout_seconds": timeout,
+        "status": "failed",
+        "returncode": None,
+    }
+    evidence.append(row)
+    environment = {
+        **os.environ,
+        "LC_ALL": "C",
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "RAYON_NUM_THREADS": "1",
+        "YAME_DATA_HOME": str(work / "no-network-assets"),
+    }
+    started = time.monotonic()
+    process: subprocess.Popen[bytes] | None = None
+    try:
+        with stdout.open("xb") as out, stderr.open("xb") as err:
+            process = subprocess.Popen(
+                argv,
+                cwd=work,
+                stdin=subprocess.DEVNULL,
+                stdout=out,
+                stderr=err,
+                env=environment,
+                start_new_session=True,
+                preexec_fn=child_limits,
+            )
+            try:
+                code = process.wait(timeout=timeout)
+            except BaseException:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.wait()
+                raise
+        row["returncode"] = code
+        require(code == 0, f"producer failed: {role}")
+        row["status"] = "passed"
+    except (subprocess.TimeoutExpired, TimeoutError):
+        row["status"] = "timeout"
+        raise
+    finally:
+        row["elapsed_seconds"] = round(time.monotonic() - started, 6)
+        for key, path in (("stdout", stdout), ("stderr", stderr)):
+            if path.is_file():
+                row[key] = {"bytes": path.stat().st_size, "sha256": digest(path)}
+
+
+def source_bindings(args: argparse.Namespace, contract: Record) -> dict[str, str]:
+    check_source(args.native_source, contract)
+    manifest = read_object(ROOT / contract["r_source_manifest"])
+    require(manifest["source_revision"] == contract["r_source_revision"], "R source drift")
+    require(len(manifest["sources"]) == 10, "complete original R source set required")
+    result = {
+        "R_driver": digest(R_DRIVER),
+        "receiver": digest(Path(receiver.__file__)),
+        "helper": digest(Path(__file__)),
+        "rscript": digest(args.rscript),
+        "c_adapter": digest(args.c_adapter),
+        "rust_adapter": digest(args.rust_adapter),
+        "yame": digest(args.native_source / "YAME/yame"),
+    }
+    require(result["R_driver"] == R_DRIVER_SHA256, "original R adapter changed")
+    for pin in manifest["sources"]:
+        result["R/" + pin["name"]] = checked_file(args.r_source / pin["name"], pin)
+    library = Path(os.environ["R_LIBS_USER"]).resolve(strict=True)
+    runtime = args.rscript.parent.parent / "lib/R/lib/libR.so"
+    for name, path in (
+        ("libR", runtime),
+        ("serial_preprocessCore", library / "preprocessCore/libs/preprocessCore.so"),
+    ):
+        require(path.is_file(), f"missing runtime library: {name}")
+        result[name] = digest(path)
+    return result
+
+
+def download_inputs(
+    name: str, spec: Record, audit: Record, platform_pin: Record, work: Path
+) -> tuple[dict[str, Path], dict[str, Record]]:
+    paths: dict[str, Path] = {}
+    pins: dict[str, Record] = {}
+    selected = [item for item in audit["selection"] if item["platform"] == name]
+    require(len(selected) == 2, "exact frozen paired source selection required")
+    batch = acquisition.Batch(
+        batch_id="frozen-gm12878-technical-replay",
+        adapter="public-idat",
+        ledger="platform-fixture-source-audit.json",
+        batch_sha256=receiver.CONTRACT_SHA256,
+        ledger_sha256=contract_audit_hash(audit),
+        sources=(),
+        limits={"max_object_bytes": 20_000_000, "timeout_seconds": 120, "retries": 0},
+    )
+    for item in selected:
+        pin = spec["raw_objects"][item["name"]]
+        require(pin["bytes"] == item["source_listed_bytes"], "source size selection drift")
+        target = work / item["name"]
+        source = acquisition.Source(
+            accession=name,
+            name=item["name"],
+            url=item["url"],
+            expected_bytes=pin["bytes"],
+            expected_sha256=pin["sha256"],
+        )
+        acquisition.download(source, target, batch)
+        checked_file(target, pin)
+        paths[item["channel"]] = target
+        pins[item["channel"]] = pin
+        target.chmod(0o400)
+    require(set(paths) == {"Grn", "Red"}, "paired source channels differ")
+    for kind, suffix in epic.ASSETS.items():
+        pin = platform_pin[kind]
+        frozen = spec["assets"][kind]
+        require(
+            pin["bytes"] == frozen["bytes"] and pin["sha256"] == frozen["sha256"],
+            "annotation contract mismatch",
+        )
+        target = work / f"{name}.{suffix}"
+        epic.fetch_asset(pin, target)
+        target.chmod(0o400)
+        paths[kind] = target
+        pins[kind] = pin
+    return paths, pins
+
+
+def contract_audit_hash(audit: Record) -> str:
+    # load_contract has already checked the exact source-audit bytes.
+    require(audit["raw_rehosting_authorised"] is False, "unexpected source-use scope")
+    return digest(receiver.EVIDENCE / "platform-fixture-source-audit.json")
+
+
+def decode_masks(
+    name: str,
+    paths: dict[str, Path],
+    pins: Record,
+    spec: Record,
+    audit: Record,
+    native: Path,
+    ids: list[str],
+    work: Path,
+    commands: list[Record],
+    deadline: float,
+) -> Record:
+    lineage = epic.mask_lineage(work, name, pins)
+    tracks = lineage["tracks"]
+    original = next(item for item in audit["stage_mask_track_inputs"]
+                    if item["platform"] == name)
+    require(original["header"] == ["Probe_ID", *tracks], "native mask track order drift")
+    decoded = work / "yame-tracks.tsv"
+    run_command(
+        [str(native / "YAME/yame"), "unpack", "-C", "-c", "-s", "65536",
+         str(paths["mask"]), *tracks],
+        work, decoded, commands, "YAME all-mask decode", deadline,
+    )
+    full = work / "mask-tracks.tsv"
+    quality = work / "Q.tsv"
+    selected = [tracks.index(track) for track in Q_TRACKS]
+    set_rows = 0
+    row_count = 0
+    with full.open("xb") as all_out, quality.open("xb") as q_out:
+        all_out.write(("\t".join(["Probe_ID", *tracks]) + "\n").encode("ascii"))
+        q_out.write(b"Probe_ID\tQ\n")
+        iterator = epic.table_rows(decoded, tracks, len(ids), compressed=False)
+        for index, bits in enumerate(iterator):
+            require(index < len(ids), "surplus decoded mask row")
+            require(all(bit in {"0", "1"} for bit in bits), "nonbinary decoded mask")
+            quality_bit = int(any(bits[i] == "1" for i in selected))
+            all_out.write(("\t".join([ids[index], *bits]) + "\n").encode("ascii"))
+            q_out.write(f"{ids[index]}\t{quality_bit}\n".encode("ascii"))
+            set_rows += quality_bit
+            row_count += 1
+    require(row_count == len(ids) == original["rows"], "incomplete decoded mask family")
+    require(
+        full.stat().st_size == original["decoded_bytes"]
+        and digest(full) == original["decoded_sha256"],
+        "decoded named mask differs from frozen source audit",
+    )
+    checked_file(quality, spec["assets"]["quality"])
+    ordered_hash = hashlib.sha256()
+    for identity in ids:
+        ordered_hash.update((identity + "\n").encode("ascii"))
+    require(
+        ordered_hash.hexdigest() == original["ordered_full_ids_sha256"]
+        and set_rows == original["native_Q_union_set_rows"],
+        "full mask identity or Q count differs",
+    )
+    paths.update(all_tracks=full, quality=quality)
+    full.chmod(0o400)
+    quality.chmod(0o400)
+    return {
+        "rows": row_count,
+        "track_count": len(tracks),
+        "ordered_ids_sha256": ordered_hash.hexdigest(),
+        "Q_set_rows": set_rows,
+        "Q_sha256": digest(quality),
+        "all_tracks_decoded_sha256": digest(full),
+        "all_tracks_decoded_bytes": full.stat().st_size,
+        "historical_gzip_recreated": False,
+        "decoded_content_matches_frozen_audit": True,
+    }
+
+
+def named_set(path: Path, allowed: set[str]) -> set[str]:
+    require(path.stat().st_size <= epic.MAX_TSV_BYTES, "native ID list exceeds bound")
+    result: set[str] = set()
+    with path.open("rb") as stream:
+        while raw := stream.readline(513):
+            require(len(raw) <= 512 and raw.endswith(b"\n"), "invalid native ID line")
+            value = raw[:-1].decode("ascii")
+            require(value in allowed and value not in result, "unknown or duplicate native ID")
+            result.add(value)
+    return result
+
+
+def background_input(r_output: Path, ids: list[str], path: Path) -> Record:
+    allowed = set(ids)
+    excluded = named_set(r_output / "background-mask-ids.txt", allowed)
+    negative = named_set(r_output / "negative-row-ids.txt", allowed)
+    require(bool(excluded), "native background exclusion set is empty")
+    with path.open("xb") as stream:
+        stream.write(b"Probe_ID\tbackground_excluded\tnegative_control\n")
+        for identity in ids:
+            row = (
+                f"{identity}\t{int(identity in excluded)}\t"
+                f"{int(identity in negative)}\n"
+            )
+            stream.write(row.encode("ascii"))
+    path.chmod(0o400)
+    return {
+        "rows": len(ids),
+        "background_excluded_rows": len(excluded),
+        "negative_control_rows": len(negative),
+        "sha256": digest(path),
+        "native_background_ids_sha256": digest(r_output / "background-mask-ids.txt"),
+        "native_negative_ids_sha256": digest(r_output / "negative-row-ids.txt"),
+    }
+
+
+def aggregate_table(path: Path) -> list[dict[str, str]]:
+    """Receive only known per-stage counts/booleans, never arbitrary producer text."""
+    require(path.is_file() and path.stat().st_size <= 65536, "aggregate table exceeds bound")
+    with path.open(encoding="ascii", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    require(len(rows) == len(STAGES), "aggregate stage family differs")
+    require([row.get("stage") for row in rows] == list(STAGES), "aggregate stage order differs")
+    for row in rows:
+        require(1 < len(row) <= 32, "aggregate width differs")
+        for key, value in row.items():
+            require(key is not None and value is not None, "malformed aggregate row")
+            require(
+                key == "stage" or value in {"TRUE", "FALSE"} or value.isdecimal(),
+                "aggregate field is not a count or boolean",
+            )
+    return rows
+
+
+def replay_platform(
+    name: str,
+    spec: Record,
+    args: argparse.Namespace,
+    contract: Record,
+    annotation: Record,
+    audit: Record,
+    work: Path,
+    result: Record,
+    deadline: float,
+) -> None:
+    commands: list[Record] = []
+    result.update(status="running", commands=commands, stages={})
+    paths, pins = download_inputs(name, spec, audit, annotation, work)
+    result["input_sha256"] = {key: checked_file(paths[key], pin) for key, pin in pins.items()}
+    ids = receiver.ordered_ids(paths["ordering"], spec["rows"], 4096)
+    result["masks"] = decode_masks(
+        name, paths, annotation, spec, audit, args.native_source, ids, work, commands, deadline
+    )
+    input_hashes = {key: digest(path) for key, path in paths.items()}
+    roots = {engine: work / engine for engine in receiver.ENGINES}
+    run_command(
+        [str(args.rscript), "--vanilla", str(R_DRIVER), name, str(paths["Grn"]),
+         str(paths["Red"]), str(paths["ordering"]), str(paths["all_tracks"]),
+         str(args.r_source), str(roots["R"])],
+        work, work / "r.stdout", commands, "R original full stages", deadline,
+    )
+    background = work / "background.tsv"
+    result["background"] = background_input(roots["R"], ids, background)
+    run_command(
+        [str(args.c_adapter), name, str(paths["ordering"]), str(paths["mask"]),
+         str(paths["Grn"]), str(paths["Red"]), str(roots["C"]), "paired-address-order-v1"],
+        work, work / "c.stdout", commands, "C paired-address repair full stages", deadline,
+    )
+    run_command(
+        [str(args.rust_adapter), name, str(paths["ordering"]), str(paths["quality"]),
+         str(background), str(paths["Grn"]), str(paths["Red"]), spec["barcode"],
+         str(roots["Rust"])],
+        work, work / "rust.stdout", commands, "Rust repaired full stages", deadline,
+    )
+    stage_paths = [root / (stage + ".tsv") for root in roots.values() for stage in STAGES]
+    require(
+        sum(path.stat().st_size for path in stage_paths)
+        <= contract["limits"]["max_stage_output_total_bytes"],
+        "complete stage outputs exceed frozen bound",
+    )
+    for stage in STAGES:
+        result["stages"][stage] = receiver.compare_stage(
+            {engine: root / (stage + ".tsv") for engine, root in roots.items()},
+            ids, stage in contract["comparison"]["exact_stages"],
+            contract["comparison"], contract["limits"],
+        )
+        print(f"Received complete {name}/{stage}: {len(ids)} rows", flush=True)
+    require(
+        {key: digest(path) for key, path in paths.items()} == input_hashes,
+        "read-only technical inputs changed",
+    )
+    require(digest(background) == result["background"]["sha256"], "background input changed")
+    result["r_stage_summary"] = aggregate_table(roots["R"] / "stage-summary.tsv")
+    result["r_pool_lineage"] = aggregate_table(roots["R"] / "pool-lineage.tsv")
+    result["c_stage_status"] = aggregate_table(roots["C"] / "native-status.tsv")
+    primary = all(
+        pair["parity_passed"] for stage in result["stages"].values()
+        for pair in stage["pairs"].values()
+    )
+    r_rust = all(
+        pair["parity_passed"] for stage in result["stages"].values()
+        for pair in stage["supplementary_pairs"].values()
+    )
+    result.update(
+        status="passed" if primary and r_rust else "held",
+        full_families_validated=True,
+        all_primary_parity_passed=primary,
+        r_vs_rust_parity_passed=r_rust,
+        scientific_admission=False,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    require(sys.platform == "linux" and os.getenv("GITHUB_ACTIONS") == "true",
+            "technical replay requires the approved Linux GitHub-hosted job")
+    output = args.output.absolute()
+    require(
+        output.resolve().is_relative_to(ROOT / "artifacts")
+        and not any(path.is_symlink() for path in [output, *output.parents]),
+        "unsafe aggregate output directory",
+    )
+    require(not output.exists(), "aggregate output directory must be new")
+    output.mkdir(parents=True, mode=0o700)
+    receipt: Record = {
+        "schema_version": 1,
+        "scope": "two_frozen_public_GM12878_technical_arrays_only",
+        "status": "failed",
+        "scientific_admission": False,
+        "production_admission": False,
+        "raw_rehosting": False,
+        "per_probe_values_retained": False,
+        "parity_accepted": False,
+        "contract_sha256": receiver.CONTRACT_SHA256,
+        "supplementary_contract_sha256": receiver.SUPPLEMENT_SHA256,
+        "github_run_id": os.getenv("GITHUB_RUN_ID"),
+        "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
+        "source_revision": os.getenv("GITHUB_SHA"),
+        "limits": {
+            "wall_seconds": WALL_SECONDS,
+            "command_seconds": COMMAND_SECONDS,
+            "cpu_affinity_maximum": 2,
+            "parent_address_space_bytes": PARENT_MEMORY,
+            "child_address_space_bytes": CHILD_MEMORY,
+            "memory_scope": "per-process address-space caps; no process-tree RSS claim",
+            "subprocess_cleanup": "separate process group killed and reaped on interruption",
+        },
+        "platforms": {},
+    }
+    started = time.monotonic()
+    deadline = started + WALL_SECONDS
+    original_handler = signal.signal(signal.SIGALRM, wall_expired)
+    signal.setitimer(signal.ITIMER_REAL, WALL_SECONDS)
+    try:
+        require(bool(os.getenv("R_LIBS_USER")), "serial R_LIBS_USER is required")
+        for name in ("rscript", "r_source", "native_source", "c_adapter", "rust_adapter"):
+            setattr(args, name, getattr(args, name).resolve(strict=True))
+        for path in (args.rscript, args.c_adapter, args.rust_adapter):
+            require(path.is_file() and os.access(path, os.X_OK), "missing producer executable")
+        affinity = sorted(os.sched_getaffinity(0))[:2]
+        require(bool(affinity), "no eligible CPU affinity")
+        os.sched_setaffinity(0, affinity)
+        resource.setrlimit(resource.RLIMIT_AS, (PARENT_MEMORY, CHILD_MEMORY))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        contract = receiver.load_contract()
+        require(tuple(contract["stages"]) == STAGES, "frozen stage family differs")
+        require(tuple(contract["platforms"]) == ("EPIC", "EPICv2"), "platform family differs")
+        require(
+            contract["comparison"]["absolute_tolerance"] == 1e-12
+            and contract["comparison"]["relative_tolerance"] == 1e-12,
+            "frozen numerical tolerance differs",
+        )
+        audit = read_object(receiver.EVIDENCE / "platform-fixture-source-audit.json")
+        annotation = epic.load_contract(epic.CONTRACT)
+        before = source_bindings(args, contract)
+        receipt["source_sha256"] = before
+        temporary_root = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+        require(not temporary_root.is_relative_to(output), "scratch overlaps uploaded output")
+        for name, spec in contract["platforms"].items():
+            result: Record = {"status": "failed", "full_families_validated": False}
+            receipt["platforms"][name] = result
+            if time.monotonic() >= deadline:
+                result.update(status="held", reason="whole_replay_deadline")
+                continue
+            try:
+                with tempfile.TemporaryDirectory(
+                    prefix=f"technical-repair-{name}-", dir=temporary_root
+                ) as temporary:
+                    replay_platform(
+                        name, spec, args, contract, annotation["platforms"][name], audit,
+                        Path(temporary), result, deadline,
+                    )
+            except (OSError, ValueError, EOFError, MemoryError, subprocess.SubprocessError) as error:
+                result.update(status="failed", error_type=type(error).__name__, error=str(error))
+        require(receiver.load_contract() == contract, "frozen contracts changed")
+        require(source_bindings(args, contract) == before, "source or runtime changed")
+        results = list(receipt["platforms"].values())
+        receipt["full_families_validated"] = all(x["full_families_validated"] for x in results)
+        receipt["status"] = (
+            "failed" if any(x["status"] == "failed" for x in results)
+            else "held" if any(x["status"] == "held" for x in results)
+            else "passed"
+        )
+        receipt["numerical_comparison_passed"] = receipt["status"] == "passed"
+    except (OSError, ValueError, EOFError, MemoryError, subprocess.SubprocessError) as error:
+        receipt.update(status="failed", error_type=type(error).__name__, error=str(error))
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, original_handler)
+        receipt["elapsed_seconds"] = round(time.monotonic() - started, 6)
+        with (output / "receipt.json").open("x", encoding="utf-8") as stream:
+            json.dump(receipt, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+    print(f"Technical replay {receipt['status']}; aggregate receipt: {output}")
+    return 0 if receipt["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

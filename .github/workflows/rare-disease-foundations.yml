@@ -9,7 +9,11 @@ on:
       - scripts/qualify_mapping_comparators.py
       - scripts/qualify_technical_arrays.py
       - scripts/tests/technical_array_reference.c
+      - scripts/tests/native_address_order.h
+      - scripts/tests/test_native_address_order.c
       - scripts/tests/technical_array_reference.R
+      - scripts/tests/sesame_stage_reference.R
+      - scripts/tests/replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
@@ -34,7 +38,11 @@ on:
       - scripts/qualify_mapping_comparators.py
       - scripts/qualify_technical_arrays.py
       - scripts/tests/technical_array_reference.c
+      - scripts/tests/native_address_order.h
+      - scripts/tests/test_native_address_order.c
       - scripts/tests/technical_array_reference.R
+      - scripts/tests/sesame_stage_reference.R
+      - scripts/tests/replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
@@ -104,6 +112,18 @@ jobs:
             -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
             scripts/tests/technical_array_reference.c "$native"/src/*.o \
             "${libraries[@]}" -o "$RUNNER_TEMP/technical-array-reference"
+      - name: Check paired IDAT address ordering through the actual native API
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/rare-disease-sesame"
+          read -r -a libraries <<< "$("$native/YAME/yame-config" --libs)"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I"$native/include" \
+            -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+            scripts/tests/test_native_address_order.c "$native"/src/*.o \
+            "${libraries[@]}" -o "$RUNNER_TEMP/test-native-address-order"
+          "$RUNNER_TEMP/test-native-address-order" "$RUNNER_TEMP/native-ordering.tsv" \
+            > artifacts/verification/rare-disease-platform/address-order-test.json
       - name: Verify all pinned EPIC and EPICv2 references
         run: |
           uv run --no-project --python 3.15.2 python scripts/epic_reference.py \
@@ -117,7 +137,9 @@ jobs:
           set -euo pipefail
           uv run --no-project --python 3.15.2 python - <<'PY'
           import csv
+          import gzip
           import hashlib
+          import itertools
           import json
           import os
           import resource
@@ -129,6 +151,8 @@ jobs:
           sys.path.insert(0, "scripts")
           from acquisition_batch import Batch, Source, download
           from epic_reference import fetch_asset, load_contract
+          sys.path.insert(0, "scripts/tests")
+          from preprocessing_reference import beta, read_means, signals
           root = Path("research/qualification/rare-disease-foundations-2026-12-14")
           contract_path = root / "technical-array-comparison/contract.json"
           prior_path = root / "technical-array-comparison/c-execution.json"
@@ -145,7 +169,7 @@ jobs:
           out = Path("artifacts/verification/rare-disease-platform")
           out.mkdir(parents=True, exist_ok=True)
           receipt = {"source_revision": os.environ["GITHUB_SHA"], "helper_sha256": sha256(Path("scripts/tests/technical_array_reference.c")),
-                     "binary_sha256": sha256(binary), "contract_sha256": sha256(contract_path),
+                     "binary_sha256": sha256(binary), "address_order_header_sha256": sha256(Path("scripts/tests/native_address_order.h")), "contract_sha256": sha256(contract_path),
                      "prior_c_receipt_sha256": sha256(prior_path), "status": "failed",
                      "sanitizers": ["address", "undefined"], "leak_detection": False,
                      "scientific_admission": False, "raw_rehosting": False, "runs": []}
@@ -191,7 +215,75 @@ jobs:
                       run["outputs_sha256"] = {path.name: sha256(path) for path in target.glob("*.tsv")}
                       assert run["outputs_sha256"] == {key: value["sha256"] for key, value in prior["outputs"][name].items()}
                       run["all_output_hashes_match_frozen_c"] = True
-              receipt["status"] = "passed_memory_diagnostics_only"
+                      corrected = work / (name + "-address-ordered")
+                      corrected_command = command[:-1] + [str(corrected), "paired-address-order-v1"]
+                      corrected_result = subprocess.run(
+                          corrected_command, capture_output=True, timeout=300,
+                          preexec_fn=limits, check=False)
+                      (out / (name + "-address-ordered.stderr")).write_bytes(corrected_result.stderr)
+                      assert corrected_result.returncode == 0 and not corrected_result.stderr
+                      independent = {}
+                      for channel in ("Grn", "Red"):
+                          independent[channel] = paths[channel]
+                          if paths[channel].suffix == ".gz":
+                              with gzip.open(paths[channel], "rb") as compressed:
+                                  payload = compressed.read(33554433)
+                              assert 0 < len(payload) <= 33554432
+                              plain = work / (name + "-independent-" + channel + ".idat")
+                              plain.write_bytes(payload)
+                              independent[channel] = plain
+                      green_addresses, green_means = read_means(independent["Grn"])
+                      red_addresses, red_means = read_means(independent["Red"])
+                      assert green_addresses == red_addresses
+                      expected_missing = 0
+                      observed_rows = 0
+                      with gzip.open(paths["ordering"], "rt") as ordering_handle, (corrected / "raw.tsv").open() as raw_handle:
+                          originals = csv.DictReader(ordering_handle, delimiter="\t")
+                          actuals = csv.DictReader(raw_handle, delimiter="\t")
+                          assert actuals.fieldnames == ["probe_id", "channel", "methylated", "unmethylated", "beta", "unmasked_beta", "detection_p", "mask"]
+                          for original, actual in itertools.zip_longest(originals, actuals):
+                              assert original is not None and actual is not None
+                              observed_rows += 1
+                              channel = original["col"]
+                              m_address = None if original["M"] == "NA" else int(original["M"])
+                              u_address = None if original["U"] == "NA" else int(original["U"])
+                              expected_m, expected_u = signals(
+                                  channel, m_address, u_address, green_means, red_means)
+                              expected_beta = beta(expected_m, expected_u)
+                              expected_missing += expected_m is None or expected_u is None
+                              assert actual["probe_id"] == original["Probe_ID"]
+                              assert actual["channel"] == channel
+                              assert actual["mask"] == "0" and actual["detection_p"] == "NA"
+                              for field, expected in (("methylated", expected_m),
+                                                      ("unmethylated", expected_u),
+                                                      ("beta", expected_beta),
+                                                      ("unmasked_beta", expected_beta)):
+                                  if expected is None:
+                                      assert actual[field] == "NA"
+                                  else:
+                                      assert float(actual[field]) == expected
+                      assert observed_rows == platform["rows"]
+                      with (corrected / "native-status.tsv").open() as handle:
+                          corrected_rows = list(csv.DictReader(handle, delimiter="\t"))
+                      assert [row["stage"] for row in corrected_rows] == contract["stages"]
+                      assert all(int(row["rows"]) == observed_rows and
+                                 int(row["missing_addresses"]) == expected_missing
+                                 for row in corrected_rows)
+                      for item in audit["selection"]:
+                          if item["platform"] == name:
+                              assert sha256(paths[item["channel"]]) == platform["raw_objects"][item["name"]]["sha256"]
+                      run["address_order_repair"] = {
+                          "mode": "paired-address-order-v1",
+                          "scope": "complete raw stage against independent dictionary lookup",
+                          "rows": observed_rows,
+                          "legacy_missing_rows": int(rows[0]["missing_addresses"]),
+                          "true_missing_rows": expected_missing,
+                          "original_inputs_unchanged": True,
+                          "raw_values_and_missingness_match_independent_lookup": True,
+                          "later_stage_parity_accepted": False,
+                          "outputs_sha256": {path.name: sha256(path) for path in corrected.glob("*.tsv")},
+                      }
+              receipt["status"] = "passed_memory_and_address_order_diagnostics"
           finally:
               (out / "technical-memory-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
           PY
@@ -287,5 +379,146 @@ jobs:
         with:
           name: rare-disease-synthetic-${{ github.sha }}
           path: artifacts/verification/rare-disease-foundations
+          if-no-files-found: error
+          retention-days: 14
+
+  sesame-repair-parity:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: scripts
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Prepare the pinned C and serial R repair references
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/sesame-repair-native"
+          runtime="$RUNNER_TEMP/sesame-repair-runtime"
+          evidence=artifacts/verification/sesame-repair
+          lock=research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-runtime-explicit.txt
+          mkdir -p "$runtime/source" "$runtime/serial-library" "$evidence"
+          git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$native"
+          git -C "$native" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
+          git -C "$native" submodule update --init --recursive
+          test "$(git -C "$native/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
+          make -C "$native" CURL=0 -j2 sesame \
+            > "$evidence/native-build.log" 2>&1
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 6647388 \
+            https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.5.0-1.tar.bz2 \
+            -o "$runtime/micromamba.tar.bz2"
+          printf '%s  %s\n' 4ae6e5cdff233616c94d4bb69cf77a572d67b0b227073de12c3aa0ff23795ded "$runtime/micromamba.tar.bz2" | sha256sum --check -
+          tar -xjf "$runtime/micromamba.tar.bz2" -C "$runtime" bin/micromamba
+          printf '%s  %s\n' e7a333fe5a52893c035c79101fe63ba12dc649ed41fa32f0682cb57fd8af8917 "$lock" | sha256sum --check -
+          "$runtime/bin/micromamba" create --no-rc --root-prefix "$runtime/cache" \
+            --prefix "$runtime/environment" --file "$lock" --yes > "$evidence/runtime-install.log" 2>&1
+      - name: Receive exact unchanged R sources and build serial preprocessCore
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from acquisition_batch import Batch, Source, download
+          base = Path("research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison")
+          manifest_path = Path("research/qualification/t07-reference-2026-11-23/reference-sources.json")
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert digest(manifest_path) == "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b"
+          original = json.loads(manifest_path.read_bytes())
+          intake_path = base / "r-source-intake.json"
+          intake = json.loads(intake_path.read_bytes())
+          assert intake["source_revision"] == original["source_revision"] == "8b1fcfaed89b28e0def8b031a81611a0a770053c"
+          assert intake["files"][:10] == original["sources"] and len(intake["files"]) == 11
+          root = Path(os.environ["RUNNER_TEMP"]) / "sesame-repair-runtime/source"
+          received = {}
+          for pin in intake["files"]:
+              assert Path(pin["name"]).name == pin["name"]
+              source = Source("sesame-reference", pin["name"], pin["url"], pin["bytes"], pin["sha256"])
+              batch = Batch("sesame-repair", "pinned-original-source", str(intake_path),
+                            digest(manifest_path), digest(intake_path), (source,),
+                            {"max_object_bytes": 150000, "timeout_seconds": 120, "retries": 0})
+              target = root / pin["name"]
+              download(source, target, batch)
+              assert target.stat().st_size == pin["bytes"] and digest(target) == pin["sha256"]
+              received[pin["name"]] = digest(target)
+          Path("artifacts/verification/sesame-repair/source-hashes.json").write_text(json.dumps(received, indent=2) + "\n")
+          PY
+          runtime="$RUNNER_TEMP/sesame-repair-runtime"
+          export PATH="$runtime/environment/bin:$PATH"
+          "$runtime/environment/bin/R" CMD INSTALL --no-multiarch \
+            --configure-args='--disable-threading' --library="$runtime/serial-library" \
+            "$runtime/source/preprocessCore_1.72.0.tar.gz" \
+            > artifacts/verification/sesame-repair/serial-install.log 2>&1
+          printf 'R_LIBS_USER=%s\n' "$runtime/serial-library" >> "$GITHUB_ENV"
+      - name: Build the actual Rust candidate and native comparison adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 build --release --locked --manifest-path tools/sesame-rs/Cargo.toml --examples
+          native="$RUNNER_TEMP/sesame-repair-native"
+          read -r -a libraries <<< "$("$native/YAME/yame-config" --libs)"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I"$native/include" \
+            scripts/tests/technical_array_reference.c "$native"/src/*.o \
+            "${libraries[@]}" -o "$RUNNER_TEMP/sesame-repair-native-adapter"
+      - name: Require independent stage-fed R parity for every synthetic boundary case
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/sesame-repair-runtime"
+          oracle="$RUNNER_TEMP/sesame-stage-reference.tsv"
+          fixture=tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-inputs.tsv
+          "$runtime/environment/bin/Rscript" --vanilla scripts/tests/sesame_stage_reference.R \
+            "$runtime/source" "$fixture" "$oracle"
+          SESAME_STAGE_REFERENCE_OUTPUT="$oracle" cargo +1.95.0 test --locked \
+            --manifest-path tools/sesame-rs/Cargo.toml -p meth-preprocess --lib \
+            dpb::parity_regressions::stage_fed_pinned_r_oracle -- --ignored --exact --nocapture
+          sha256sum "$fixture" "$oracle" > artifacts/verification/sesame-repair/stage-input-output-sha256.txt
+      - name: Replay complete public technical arrays with unchanged frozen tolerances
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/tests/replay_technical_array_repair.py \
+            --rscript "$RUNNER_TEMP/sesame-repair-runtime/environment/bin/Rscript" \
+            --r-source "$RUNNER_TEMP/sesame-repair-runtime/source" \
+            --native-source "$RUNNER_TEMP/sesame-repair-native" \
+            --c-adapter "$RUNNER_TEMP/sesame-repair-native-adapter" \
+            --rust-adapter "$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/qualify_technical_array" \
+            --output artifacts/verification/sesame-repair/technical-arrays
+      - name: Confirm source identity after execution
+        if: success() || failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "sesame-repair-runtime/source"
+          expected = json.loads(Path("artifacts/verification/sesame-repair/source-hashes.json").read_bytes())
+          assert all(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest for name, digest in expected.items())
+          PY
+      - name: Retain aggregate repair evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sesame-repair-${{ github.sha }}
+          path: artifacts/verification/sesame-repair
           if-no-files-found: error
           retention-days: 14

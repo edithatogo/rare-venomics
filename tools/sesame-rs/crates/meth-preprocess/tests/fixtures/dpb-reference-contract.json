@@ -1,0 +1,93 @@
+{
+  "schema": "sesame-stage-fed-synthetic-v1",
+  "scientific_acceptance": false,
+  "claim": "candidate method conformance only; actual hosted receipt required",
+  "source": {
+    "repository": "https://github.com/zwdzwd/sesame",
+    "revision": "8b1fcfaed89b28e0def8b031a81611a0a770053c",
+    "package_version": "1.31.12",
+    "license": "MIT + file LICENSE",
+    "license_copyright": "YEAR: 2024; COPYRIGHT HOLDER: Wanding Zhou",
+    "license_blob": "8a0a94b9478815bf02b9cd102ebecfc5ccc6f7c1",
+    "source_files": [
+      "readIDAT.R",
+      "sesame.R",
+      "SigDFMethods.R",
+      "mask.R",
+      "QC.R",
+      "channel_inference.R",
+      "dye_bias.R",
+      "detection.R",
+      "background.R",
+      "open.R"
+    ],
+    "source_integrity": "hosted runner verifies full files against existing technical-array reference-sources.json before and after"
+  },
+  "runtime": {
+    "R": "4.5.2",
+    "MASS": "7.3.66",
+    "preprocessCore": "1.72.0",
+    "dplyr": "1.2.1",
+    "stringr": "1.6.0",
+    "stringi": "1.8.7",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "inputs": {
+    "file": "dpb-stage-inputs.tsv",
+    "cases": 18,
+    "rows": 1018,
+    "origin": "authored deterministic synthetic values; no public or restricted human observations",
+    "stages": "independent stage inputs, not downstream output of a defective upstream stage",
+    "missing": "literal NA; distinct from observed zero",
+    "identity": "complete ordered case/probe_id pairs; no prefix collapse"
+  },
+  "method_options": {
+    "D": "dyeBiasNL(mask=TRUE); RGdistort is NA or >10 masks Green Type-I only; midpoint maps both colors",
+    "L": "dyeBiasL(ref=NULL); unmasked in-band mean and unmasked Type-I medians",
+    "P": "pOOBAH(combine.neg=TRUE, threshold per case); <=100 finite entries per color uses 1:1000",
+    "B": "noob(combine.neg=TRUE, offset per case); either color <100 positive entries leaves signals unchanged",
+    "beta": "getBetas(mask=TRUE/FALSE, sum.TypeI=FALSE, collapseToPfx=FALSE)"
+  },
+  "metadata_adapter": "Only sesameDataList/Get/Has retrieval is fixture-backed. Native backgroundMask, negControls and numerical functions are unchanged. Platform is explicitly EPIC; controls are live rows selected by native Address/Type metadata.",
+  "acceptance": {
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-12,
+    "continuous_rule": "absolute OR relative; fixed before execution",
+    "exact": [
+      "identities",
+      "order",
+      "channels",
+      "mask",
+      "missingness",
+      "expected error/no-error"
+    ],
+    "expected_errors": [
+      "d_singular",
+      "b_constant_bg",
+      "b_constant_ib"
+    ],
+    "default_test": "hand-derived regression assertions",
+    "hosted_oracle_test": "dpb::parity_regressions::stage_fed_pinned_r_oracle (ignored unless explicitly invoked; environment is mandatory)"
+  },
+  "implementation_boundaries": [
+    "Background metadata must be explicitly configured for platform parity. Default recognizes negative IDs only and has no platform background exclusion.",
+    "Linear D rejects undefined or nonpositive normalization denominators instead of returning nonfinite corrected signals.",
+    "Degenerate nonlinear interpolation and zero-MAD noob fits return explicit errors without mutating assay values or masks.",
+    "Huber convergence is bounded at 1000 iterations; nonconvergence returns an error.",
+    "Stable normal-exponential conditional expectation is implemented independently; extreme-tail parity is not inferred from positivity or hand-derived identities.",
+    "No native C, preprocessCore, MASS or R implementation is vendored or linked into this Rust crate.",
+    "C oracle licence includes academic/nonprofit research-use preamble and commercial-use permission request; it is not represented here as plain BSD."
+  ],
+  "api_changes": [
+    "NoobSummary fitted parameters use Option<f64>; None means no fit for sparse background.",
+    "DyeBiasSummary adds green_failed_masked; PoobahSummary records pre-prior sizes and per-color prior use.",
+    "QC propagates DBP errors instead of substituting raw beta metrics."
+  ],
+  "held": [
+    "full technical-array parity until observed hosted gate",
+    "unsupported-platform qualification",
+    "scientific or clinical admission",
+    "performance claims without measured harness receipts"
+  ]
+}

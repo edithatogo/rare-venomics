@@ -5,11 +5,25 @@ on:
     paths:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/native_cohort_qc.R
+      - research/contracts/meth-qc-summary-v1.json
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - tools/sesame-rs/crates/meth-qc/**
+      - tools/sesame-rs/Cargo.toml
+      - tools/sesame-rs/Cargo.lock
+      - rust-toolchain.toml
   push:
     branches: [main]
     paths:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/native_cohort_qc.R
+      - research/contracts/meth-qc-summary-v1.json
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - tools/sesame-rs/crates/meth-qc/**
+      - tools/sesame-rs/Cargo.toml
+      - tools/sesame-rs/Cargo.lock
+      - rust-toolchain.toml
   workflow_dispatch:
 
 permissions:
@@ -35,6 +49,44 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Test and export the bounded Rust summary fixture
+        timeout-minutes: 10
+        shell: bash
+        env:
+          CARGO_BUILD_JOBS: '2'
+          RUST_TEST_THREADS: '2'
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/meth-qc
+          output="$GITHUB_WORKSPACE/artifacts/meth-qc"
+          tested_sha="$(git rev-parse HEAD)"
+          test "$tested_sha" = "$GITHUB_SHA"
+          printf '%s\n' "$tested_sha" > "$output/source-revision.txt"
+          # This is a per-process address-space ceiling, not a measured RSS peak.
+          ulimit -v 4194304
+          printf 'address_space_limit_kib=4194304\nbuild_jobs=2\ntest_threads=2\ncommand_timeout_seconds=180\n' \
+            > "$output/rust-resource-limit.txt"
+          sha256sum rust-toolchain.toml tools/sesame-rs/Cargo.toml tools/sesame-rs/Cargo.lock \
+            research/contracts/meth-qc-summary-v1.json \
+            tools/sesame-rs/crates/meth-qc/Cargo.toml \
+            tools/sesame-rs/crates/meth-qc/src/lib.rs \
+            tools/sesame-rs/crates/meth-qc/tests/summary.rs \
+            tools/sesame-rs/crates/meth-qc/examples/summary_fixture.rs \
+            tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
+            tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R \
+            scripts/native_cohort_qc.R > "$output/input-sha256.txt"
+          timeout --signal=TERM --kill-after=10s 180s \
+            rustup toolchain install 1.95.0 --profile minimal > "$output/toolchain-install.log" 2>&1
+          rustc +1.95.0 --version --verbose > "$output/compiler-version.txt"
+          cargo +1.95.0 --version > "$output/cargo-version.txt"
+          timeout --signal=TERM --kill-after=10s 180s \
+            cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc \
+            > "$output/rust-tests.log" 2>&1
+          timeout --signal=TERM --kill-after=10s 180s \
+            cargo +1.95.0 run --locked --release --manifest-path tools/sesame-rs/Cargo.toml \
+              -p meth-qc --example summary_fixture \
+            > "$output/rust-summary.tsv" 2> "$output/rust-summary-build.log"
+          sha256sum "$output/rust-summary.tsv" > "$output/rust-summary-sha256.txt"
       - name: Receive only the previously qualified unrelated HM450 technical pair
         run: |
           set -euo pipefail
@@ -80,18 +132,26 @@ jobs:
           memory_mib=$((available_kib * 85 / 100 / 1024))
           test "$memory_mib" -ge 6144
           printf 'memory_limit_mib=%s\nhost_available_kib=%s\n' "$memory_mib" "$available_kib" > "$output/resource-limit.txt"
+          cp "$output/container.txt" artifacts/meth-qc/container.txt
+          cp "$output/resource-limit.txt" artifacts/meth-qc/reference-resource-limit.txt
           name=atlas-native-methylaid
           trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
           status=0
-          docker run --name "$name" --cpus=2 --memory="$memory_mib"m \
+          docker run --name "$name" --cpus=2 --memory="$memory_mib"m --pids-limit=256 \
             -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
             -v "$RUNNER_TEMP/atlas-methylaid:/input:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/test_native_methylaid_qc.R:/qualification.R:ro" \
-            -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
+            -v "$GITHUB_WORKSPACE:/workspace:ro" \
+            -v "$GITHUB_WORKSPACE/artifacts/meth-qc:/workspace/artifacts/meth-qc" \
+            -w /workspace -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
               Rscript --vanilla -e "BiocManager::install(c(\"MethylAid\",\"minfi\",\"IlluminaHumanMethylation450kmanifest\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
+              Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R \
+                tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
+                artifacts/meth-qc/rust-summary.tsv artifacts/meth-qc
               Rscript --vanilla /qualification.R /input /output
             ' || status=$?
           docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
+          cp "$output/container-state.json" artifacts/meth-qc/container-state.json
           exit "$status"
       - name: Preserve aggregate technical diagnostics only
         if: always()
@@ -99,5 +159,13 @@ jobs:
         with:
           name: native-methylaid-qc-${{ github.sha }}
           path: artifacts/native-methylaid
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve invented summary fixture and native oracle evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: meth-qc-summary-${{ github.sha }}
+          path: artifacts/meth-qc
           if-no-files-found: error
           retention-days: 14
