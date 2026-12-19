@@ -1137,5 +1137,151 @@ class OrchestrationBoundary(unittest.TestCase):
         self.assertNotIn("sensitive private path", errors.getvalue())
 
 
+class HostedExecutionBoundary(unittest.TestCase):
+    """Public planning must decide the private hold before touching its locators."""
+
+    @staticmethod
+    def plan():
+        return {
+            "freeze_id": "f" * 64,
+            "catalogue": None,
+            "cohorts": [{"accession": "GSE97362"}, {"accession": "GSE116300"}],
+        }
+
+    def run_public_plan(self, mode, private_inventory=None):
+        records = {}
+        with (
+            patch.object(Path, "mkdir"),
+            patch.object(orchestration, "freeze", return_value=self.plan()) as freeze,
+            patch.object(orchestration, "verify_freeze"),
+            patch.object(
+                orchestration, "write", side_effect=lambda p, v: records.update({p.name: v})
+            ),
+            patch.object(
+                orchestration, "study_inputs", side_effect=lambda f, t, q, b: {"track": t}
+            ),
+            patch.object(
+                orchestration, "disposition", return_value=orchestration.held("study_held")
+            ),
+            patch.object(orchestration, "private_input") as private_input,
+            patch.object(orchestration, "private_adapters") as private_adapters,
+            patch.object(orchestration.cohort_native_qc, "execution_route") as private_route,
+        ):
+            result = orchestration.run(
+                Path("/invented-source"),
+                Path("/invented-public-status"),
+                mode=mode,
+                private_inventory=private_inventory,
+                private_inventory_sha256="invalid-and-must-not-be-consumed",
+            )
+        freeze.assert_called_once()
+        private_input.assert_not_called()
+        private_adapters.assert_not_called()
+        private_route.assert_not_called()
+        return result, records
+
+    def test_actions_private_request_is_held_before_private_inputs_on_every_runner(self):
+        for runner in ("github-hosted", "self-hosted", ""):
+            for locator in (None, Path("/private/must-not-be-opened.json")):
+                with (
+                    self.subTest(runner=runner, locator=locator is None),
+                    patch.dict(
+                        os.environ,
+                        {
+                            "GITHUB_ACTIONS": "true",
+                            "GITHUB_REF": "refs/heads/main",
+                            "GITHUB_EVENT_NAME": "workflow_dispatch",
+                            "RUNNER_ENVIRONMENT": runner,
+                        },
+                    ),
+                ):
+                    result, records = self.run_public_plan("execute-private", locator)
+                self.assertEqual(result["mode"], "execute-private")
+                self.assertEqual(result["status"], "held")
+                self.assertEqual(
+                    result["benchmark"],
+                    orchestration.held("approved_hosted_private_route_unavailable"),
+                )
+                self.assertEqual(records["run.json"], result)
+                self.assertEqual(records["benchmark.json"], result["benchmark"])
+                self.assertEqual(set(records["preprocessing.json"]), {"GSE97362", "GSE116300"})
+                self.assertTrue(
+                    all(v == result["benchmark"] for v in records["preprocessing.json"].values())
+                )
+                self.assertFalse(result["publication_enabled"])
+                self.assertFalse(result["scientific_promotion"])
+                self.assertNotIn("/private/", json.dumps(records))
+                self.assertNotIn("invalid-and-must-not-be-consumed", json.dumps(records))
+
+    def test_hosted_dry_run_retains_existing_public_planning(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            result, records = self.run_public_plan("dry-run")
+        self.assertEqual(result["status"], "dry_run_complete")
+        self.assertEqual(
+            result["benchmark"], orchestration.held("dry_run_does_not_replay_benchmark")
+        )
+        self.assertTrue(
+            all(v["status"] == "held" for v in records["preprocessing.json"].values())
+        )
+
+    def test_private_request_cli_returns_held_code_and_public_reason(self):
+        result = {
+            "status": "held",
+            "freeze_id": "f" * 64,
+            "benchmark": orchestration.held("approved_hosted_private_route_unavailable"),
+        }
+        output = io.StringIO()
+        with (
+            patch.object(
+                sys,
+                "argv",
+                [
+                    "studies_orchestrator.py",
+                    "run",
+                    "--mode",
+                    "execute-private",
+                    "--out",
+                    "/invented-public-status",
+                    "--private-inventory",
+                    "/private/must-not-be-opened.json",
+                ],
+            ),
+            patch.object(orchestration, "run", return_value=result),
+            redirect_stdout(output),
+        ):
+            self.assertEqual(orchestration.main(), 2)
+        summary = json.loads(output.getvalue())
+        self.assertEqual(summary["status"], "held")
+        self.assertEqual(
+            summary["benchmark_reason_codes"], ["approved_hosted_private_route_unavailable"]
+        )
+        self.assertFalse(summary["publication_enabled"])
+        self.assertNotIn("/private/", output.getvalue())
+
+    def test_manual_workflow_has_no_private_device_queue_or_locator_input(self):
+        path = (
+            Path(__file__).resolve().parents[2] / ".github/workflows/rare-disease-orchestration.yml"
+        )
+        workflow = path.read_text(encoding="utf-8")
+        runners = [line.strip() for line in workflow.splitlines() if "runs-on:" in line]
+        self.assertEqual(runners, ["runs-on: ubuntu-24.04"])
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertIn("options: [dry-run, execute-private]", workflow)
+        self.assertIn('scripts/studies_orchestrator.py run --mode "$REQUESTED_MODE"', workflow)
+        self.assertIn("REQUESTED_MODE: ${{ inputs.mode }}", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        for forbidden in (
+            "self-hosted",
+            "private_inventory",
+            "inputs.target",
+            "secrets.",
+            "id-token:",
+        ):
+            self.assertNotIn(forbidden, workflow)
+        for command in ("finalize", "verify", "index"):
+            self.assertIn(f"scripts/rare_disease_batch.py {command}", workflow)
+        self.assertEqual(workflow.count("if: always()"), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

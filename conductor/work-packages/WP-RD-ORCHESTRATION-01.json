@@ -1,6 +1,6 @@
 {
   "id": "WP-RD-ORCHESTRATION-01",
-  "objective": "Receive the prior replay/admission and storage-metadata increments, restore the clinician-facing overview and current catalogue example, and preserve the unresolved private runtime, graph admission and empirical study boundaries.",
+  "objective": "Receive the completed documentation increment, reconcile the hosted-only study entry point, expose the small Sotos design limit and recover exact public reference identities without changing accepted science or publication authority.",
   "status": "active",
   "milestones": [
     "T01.analysis_admission",
@@ -13,7 +13,7 @@
     "T09.hf_publication"
   ],
   "integrator": "root",
-  "branch": "fix/rd-catalogue-example-20261218",
+  "branch": "fix/rd-hosted-recovery-20261219",
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
     "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
@@ -32,7 +32,7 @@
     "Restore only the existing source-contract release registration to its independently verified already-published manifest and exact historical Git sources. Keep current repaired source code, prior failure receipts, the publisher and immutable Hub objects unchanged.",
     "Repair the observed current-main CII classification regression by reusing the qualified A02 uses-reference receiver, preserving valid commit-bound self-repository references, full scalar validation, external hash pinning and malformed-reference failures. Do not modify workflow syntax or scanner compatibility rules.",
     "Receive the exact protected central privacy-tooling revision through full synchronized workflow/hook pins, unchanged scanner rules and runtime, explicit independent provenance review, current staged/full-history checks and all native/hosted gates. No target-local admission or source-intake file accompanies the dependency update.",
-    "The storage contribution preserves this candidate\u2019s existing plan, graph/catalogue bindings, historical resolver and source tests; adds real archived-provenance corruption/missing-object controls; receives PR392 from exact source-bound native/hosted/main evidence; and retains the actual parent history-scan failure and all new candidate gate outcomes.",
+    "The storage contribution preserves this candidate’s existing plan, graph/catalogue bindings, historical resolver and source tests; adds real archived-provenance corruption/missing-object controls; receives PR392 from exact source-bound native/hosted/main evidence; and retains the actual parent history-scan failure and all new candidate gate outcomes.",
     "Receive PR395 only as the bounded implementation and preparation increment proved by its exact reviewed head, receiving-main tree, installed native-hook evidence and completed main verification; retain all unresolved scientific parent scopes.",
     "Reuse the existing replay and output receivers for recovered original benchmark materials; reject incomplete or altered input, provenance, numerical and runtime contracts without granting fresh inference or publication authority.",
     "Reject malformed protocol SHA-256 values and unknown native-control identity lists at the existing public bundle metadata checker, even when a shared-control guard is declared; this check does not qualify covariance, freeze N1 or enable empirical E4/E5 execution.",
@@ -40,7 +40,11 @@
     "Reject missing or empty native-control identities and invalid SHA-256 protocol metadata without promoting E4/E5 eligibility or changing scientific definitions.",
     "The public opening leads with the balanced Kabuki result, keeps the findings/methods routes and stream status, and places technical badges below the overview. Completed backup and architecture claims require the actual receiving evidence; the five canonical medallion/GraphRAG/factorial milestones remain explicitly planned.",
     "The executable catalogue example uses the same exact filename and SHA-256 as the current manual workflow. Preserve both historical catalogue files and the observed rejection of the older source binding.",
-    "Retain exact PR403 and PR404 native-hook, changed-blob and receiving-main evidence before serial metadata/README ownership handoff. The current source-preview manifest changes only its README size/hash and is reproduced by the existing generator; published release and Zenodo bytes remain immutable."
+    "Retain exact PR403 and PR404 native-hook, changed-blob and receiving-main evidence before serial metadata/README ownership handoff. The current source-preview manifest changes only its README size/hash and is reproduced by the existing generator; published release and Zenodo bytes remain immutable.",
+    "Under the current hosted-only direction, the manual entry point has no private device queue or private locator inputs. An execute-private request records an explicit held outcome before private inventory access; default public dry-run and checksum sealing remain.",
+    "Keep GSE191276 inferentially held at the unchanged minimum residual degrees of freedom: even six admissible individual rows have at most four after intercept and disease. The pooled parental assay supplies no additional independent unit.",
+    "Receive the unexpired native-reference carrier by exact archive identity, then independently verify the original coordinate and gene-pair member hashes and clean readback. Preserve original and transport identities separately and retain aggregate receipts only.",
+    "Preserve historical graph v1 and current producer pins. The current study hold explanation changes no contrasts, factors, scientific admission, frozen N1, numerical tolerances, source rights or publication permission."
   ],
   "context": [
     "AGENTS.md",
@@ -64,7 +68,9 @@
     "software-release-manifest.json",
     "research/qualification/study-pipeline-2026-12-18/pr403-receiving.json",
     "research/qualification/study-pipeline-2026-12-18/pr404-receiving.json",
-    "research/qualification/study-pipeline-2026-12-18/documentation-review.json"
+    "research/qualification/study-pipeline-2026-12-18/documentation-review.json",
+    "research/qualification/study-pipeline-2026-12-19/continuation.json",
+    "research/qualification/study-pipeline-2026-12-19/continuation-review.json"
   ],
   "writers": [
     {
@@ -76,14 +82,8 @@
         "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
         "research/qualification/study-pipeline-2026-12-18/consolidation.json",
         "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
-        "README.md",
-        "software-release-manifest.json",
-        "research/experiments/rare-disease-orchestration.md",
-        "research/qualification/study-pipeline-2026-12-18/pr403-receiving.json",
-        "research/qualification/study-pipeline-2026-12-18/pr404-receiving.json",
-        "research/qualification/study-pipeline-2026-12-18/documentation-review.json"
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "research/qualification/study-pipeline-2026-12-19/"
       ]
     },
     {
@@ -113,6 +113,29 @@
       "owner": "landing",
       "paths": [
         "research/qualification/study-pipeline-2026-12-18/landing-audit.md"
+      ]
+    },
+    {
+      "owner": "runtime_replay",
+      "paths": [
+        "scripts/studies_orchestrator.py",
+        "scripts/tests/test_studies_orchestrator.py",
+        ".github/workflows/rare-disease-orchestration.yml",
+        "research/experiments/rare-disease-orchestration.md"
+      ]
+    },
+    {
+      "owner": "admission_recovery",
+      "paths": [
+        "research/study-evidence/studies.json",
+        "scripts/tests/test_study_design.py",
+        "research/study-evidence/README.md"
+      ]
+    },
+    {
+      "owner": "discovery_repair",
+      "paths": [
+        ".github/workflows/model-reference-replay.yml"
       ]
     }
   ],
@@ -314,6 +337,18 @@
       "path": "research/qualification/study-pipeline-2026-12-18/documentation-review.json",
       "sha256": "758c492d9582c9a6e949c742e232233db9ca1725a2720d08fcafb7302e8344ea",
       "source_sha": "3027de0d91c26913823dd5ceef294dea3c0a0bd1"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-19/continuation.json",
+      "sha256": "2ce483774b3678c920c87174ddc2b947684a2d5e82e83a4482fcea354923e403",
+      "source_sha": "f802ca90b5f9b97229c40ccd2fd6c3346a890664"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-19/continuation-review.json",
+      "sha256": "04dd5153acf1268a47359da1098ff6733272664234034df8842512214969b99f",
+      "source_sha": "f802ca90b5f9b97229c40ccd2fd6c3346a890664"
     }
   ],
   "exclusions": [
@@ -365,7 +400,10 @@
     "The completed CI workflow reservation is released without assigning an unrecorded successor. Its current active owner becomes none. Re-reserve only the existing A07 development expectation for a factual current-ownership update, preserving the same App provenance input, no-action and abstention rules, model/runtime pins and historical evaluations.",
     "This bounded continuation receives only original evidence and the two metadata/replay receiving repairs. The historical T03/T04 README, frozen admission/N1 bytes, full-result comparisons, private graph guard, scientific definitions, workflow entry point and publisher remain unchanged. Recovered assay identities are not participant/family matches. Runtime and upstream-evidence holds remain explicit.",
     "PR404 receives current main18eef2a from PR403. Preserve its narrower active replay/admission continuation, original evidence, PR403 identity and all current code reservations. The portability ownership.json remains an immutable historical observation at7fbb9f4; PR403 already released the completed storage-package metadata reservation. Only this RD package-record reservation now transfers serially to WP-T09-STORAGE-QUALIFICATION-01/root for the metadata integration. The new current-main-18eef receipt binds the incoming source and this one-path handoff; fresh current-base native, hosted and receiving-main verification remain required. Receive the integrated metadata before a future substantive handoff.",
-    "PR406 continues the same rare-disease programme package after exact PR403 receiving and the PR404 metadata prerequisite. Release the ten still-owned completed PR403 paths; its package-record path was already handed to storage in PR404. Reacquire only the current guide, this package record, the two root README/source-preview files from Assurance, the two package metadata edit paths and the three source-bound review/receiving records for this bounded documentation correction. Keep all other writers, parent scientific milestones, original results, catalogue versions, historical release bytes and the publisher unchanged. Prior local proposals were not committed; the copied technical receiving receipts and separate current candidate checks own acceptance."
-  ],
-  "pull_request": 406
+    "PR406 continues the same rare-disease programme package after exact PR403 receiving and the PR404 metadata prerequisite. Release the ten still-owned completed PR403 paths; its package-record path was already handed to storage in PR404. Reacquire only the current guide, this package record, the two root README/source-preview files from Assurance, the two package metadata edit paths and the three source-bound review/receiving records for this bounded documentation correction. Keep all other writers, parent scientific milestones, original results, catalogue versions, historical release bytes and the publisher unchanged. Prior local proposals were not committed; the copied technical receiving receipts and separate current candidate checks own acceptance.",
+    "19 December continuation receives PR406 from its retained exact-tree/native/main evidence and releases the completed README, source-preview and predecessor metadata reservations. PR413 owns its current independent source-preview change. Keep all prior qualification bytes unchanged.",
+    "The received graph test and README reservations transfer serially from WP-RD-STUDY-EVIDENCE-GRAPH-01 to this package for one synthetic residual-df boundary control and current-versus-historical replay guidance. The graph engine and archived v1 remain unchanged.",
+    "The later hosted-only owner direction supersedes the earlier device-queue guidance for this entry point. Public-only held receipts replace the unavailable self-hosted dispatch, without relaxing the original private execution guard or granting a public empirical route.",
+    "The replacement reference archive is a transport carrier only. Exact original member identities remain mandatory; no full archive or reference member is republished. Searchright PR865 and regional PR401 remain with their active integrators; their pending gates are not completed here."
+  ]
 }

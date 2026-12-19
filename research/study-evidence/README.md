@@ -5,8 +5,11 @@ release evidence to the existing rare-disease study requests. It generates
 structural design diagnostics without reading outcome matrices, fitting an
 effect, changing scientific admission or publishing data.
 
-The [v1 graph](v1/graph.json), [study specifications](studies.json) and
-[output manifest](v1/manifest.json) are reproducible from pinned inputs. The
+The archived [v1 graph](v1/graph.json) and [output manifest](v1/manifest.json)
+remain bound to their original
+[study specifications](../qualification/study-pipeline-2026-12-18/historical-studies-v1.json)
+and source snapshots. The [current study requests](studies.json) advance
+separately. The
 [audit](../qualification/study-evidence-graph-2026-12-18/audit.md) explains
 which existing components are reused and which scientific limits remain.
 
@@ -48,9 +51,21 @@ SHA-256.
 | E3 Kabuki replication, GSE116300 | Primary, array row, row plus column |
 | E3 conditional EPIC, GSE218186 | Separate candidate primary model |
 | E4 Sotos/Weaver, GSE74432 | Joint case/control and direct disease contrasts |
-| E4 Sotos, GSE191276 | Conditional corroboration |
+| E4 Sotos, GSE191276 | Descriptive-only candidate under the current residual-df floor |
 | E5 cross-study transfer | Existing conditional model comparisons |
 | E6 Sotos and ADNP | Two conditional multiomics comparisons |
+
+GSE191276 has a structural inferential hold in addition to its unresolved
+metadata. The [T03 specification](../../conductor/tracks/t03-comparison/spec.md)
+records three cases and three individual controls plus a pooled parental
+assay. Even if all six individual assays were admissible
+independent units, an intercept and disease term leave at most four residual
+degrees of freedom, below the unchanged required minimum of five. Additional
+batch terms or QC exclusions cannot raise this bound; the pooled assay
+cannot supply a seventh independent unit. This calculation does not verify
+the source participants' independence. Any descriptive use remains subject
+to the existing rights, linkage, QC and design requirements. Completing
+metadata alone cannot release the requested inferential design.
 
 All twelve current public projections have empty eligible tables and
 explicit candidate-level reasons. The 588 source assays remain inspectable
@@ -62,26 +77,34 @@ not repaired by selecting new levels from outcomes.
 
 ## Reproduce
 
-Use the pinned runtime already specified by the repository:
+Run the current bootstrap in an approved hosted runner with the repository's
+pinned runtime:
 
 ```sh
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/study_evidence_graph.py --bootstrap-public \
-  --out artifacts/study-evidence/public-v1
-```
-
-Replay the committed graph without rebuilding its source projection:
-
-```sh
-uv run --project tools/hf-release --frozen --python 3.15.2 python \
-  scripts/study_evidence_graph.py \
-  --graph research/study-evidence/v1/graph.json \
-  --out artifacts/study-evidence/replay-v1
+  --out artifacts/study-evidence/public-current
 ```
 
 Outputs require a fresh directory and are never overwritten. Exit 2 means
 the diagnostics completed with explicit study holds; it is not a successful
 scientific-admission decision. Invalid or stale evidence is an error.
+
+The committed v1 graph requires its original source bytes. Supplying it to
+the CLI with today's default study plan and registry files is correctly
+rejected. The existing
+[historical regression](../../scripts/tests/test_study_graph_sources.py)
+restores `historical-studies-v1.json` and the pinned registry snapshots in a
+temporary test root, verifies the committed graph, and checks that current
+source bytes cannot satisfy the historical pins. Run it in the hosted
+validation lane:
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  -m unittest discover -s scripts/tests -p test_study_graph_sources.py
+```
+
+Current bootstrap outputs do not replace or repin the retained v1 evidence.
 
 ## Graph and design rules
 

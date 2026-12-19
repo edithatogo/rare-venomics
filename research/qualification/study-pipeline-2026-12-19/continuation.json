@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "timezone": "Australia/Brisbane",
+  "scope": "Hosted execution readiness, source-size design diagnostics and exact public reference recovery",
+  "source_revision": "f802ca90b5f9b97229c40ccd2fd6c3346a890664",
+  "status": "candidate_pending_hosted_qualification",
+  "scientific_admission": false,
+  "fresh_empirical_kabuki_replay": false,
+  "publication_performed": false,
+  "preceding_increment": {
+    "pull_request": 406,
+    "reviewed_head": "07b10f0472e15a58867dd400f4153f34f92839e9",
+    "qualified_base": "f84e49e889212ae093e876448ac684a5a8aab235",
+    "receiving_main": "c91dc0d6868417f95b29190b939c5690ec36c081",
+    "receiving_tree": "6dbc538dd4a839931a5eec22307d1c408cd0a086",
+    "actual_installed_hook_checks": {
+      "passed": 44,
+      "total": 44
+    },
+    "receiving_main_checks": {
+      "passed": 44,
+      "total": 44
+    },
+    "changed_blobs_received": 9,
+    "retained_receipt_sha256": "c37a63feb7a1a67c8063f253eddb6564a9e3c352c7b4b2919df4b9a03d49e1c7",
+    "current_readback": "The retained delivery receipt and live merged PR were read on 19 December. Historical qualification applies to the recorded tree, not current main.",
+    "released_paths": [
+      "README.md",
+      "software-release-manifest.json",
+      "conductor/work-packages/WP-ASSURANCE-01.json",
+      "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "research/qualification/study-pipeline-2026-12-18/pr403-receiving.json",
+      "research/qualification/study-pipeline-2026-12-18/pr404-receiving.json",
+      "research/qualification/study-pipeline-2026-12-18/documentation-review.json"
+    ]
+  },
+  "reuse_decisions": {
+    "orchestration": "Extend the existing scheduler and single manual workflow; reuse the existing run manifest, receiving and derived index. No additional scheduler, readiness register, runner allocator or publisher.",
+    "design": "The existing exact-rank consumer already enforces the residual degrees-of-freedom floor. Clarify the current candidate hold and add a synthetic boundary control; do not replace the validator.",
+    "reference": "Reuse model-reference-replay.yml and model_eval reference/hash receivers. Verify the replacement carrier separately against original member pins; retain aggregate evidence only.",
+    "discovery": "Searchright PR865 owns the unfinished provider repair. Retain the accepted producer pin 9869bb68fd37c573727ab80e8790bd5556e41f37; no new discovery queries or provider implementation.",
+    "runtime": "Reuse native-reference.yml for invented-input native qualification. Restricted empirical execution remains unavailable under the current hosted-only direction."
+  },
+  "source_recovery": {
+    "coordinate": {
+      "path": "annotation-native-coordinates.tsv",
+      "bytes": 41674584,
+      "sha256": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+      "status": "candidate_locator_found_byte_verification_pending"
+    },
+    "replacement_carrier": {
+      "artifact_id": 16289190101,
+      "run_id": 48306234909,
+      "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+      "bytes": 53089906,
+      "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+      "expires_at": "2026-12-23T13:16:03Z"
+    },
+    "original_reference": {
+      "artifact_id": 15303996739,
+      "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+      "bytes": 39441568,
+      "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "current_actions_artifacts": 0
+    },
+    "remaining_originals": [
+      {
+        "kind": "component_adjudication",
+        "bytes": 69453,
+        "sha256": "2c115de664f91c089a923c9a509dcd4ebc7876a3a1d4e75741ef4e1105b3dfb5",
+        "status": "not_located"
+      },
+      {
+        "kind": "post_qc_design",
+        "bytes": 3008,
+        "sha256": "b58b8edaae38fa0a3826af2d11bbc64f93ede4d99d97d3166c5254cf9f646403",
+        "status": "not_located"
+      }
+    ],
+    "boundary": "Missing upstream originals limit exact reconstruction and new graph admission. They do not reopen accepted sealed benchmark provenance or become new replay prerequisites.",
+    "durable_reference_redistribution": "held_member_specific_selection_and_distribution_conditions"
+  },
+  "design_finding": {
+    "study_id": "E4.GSE191276.corroboration",
+    "source_specification": "conductor/tracks/t03-comparison/spec.md",
+    "source_individual_assays_upper_bound": 6,
+    "minimum_rank_for_requested_disease_contrast": 2,
+    "residual_df_upper_bound": 4,
+    "unchanged_minimum_residual_df": 5,
+    "pooled_parental_assay_counted_as_independent": false,
+    "actual_biological_independence_verified": false,
+    "disposition": "inferential_design_held_descriptive_use_still_conditional",
+    "optional_cohort_does_not_block_other_studies": true,
+    "archived_v1": "unchanged; replay uses original study and registry snapshots"
+  },
+  "baseline": {
+    "run_id": 50404991987,
+    "original_failed_job": 155516761313,
+    "original_failure": "TLS handshake timeout retrieving a pinned native tool checksum manifest before verification",
+    "bounded_retry_job": 155606577994,
+    "retry_status_at_candidate_preparation": "success",
+    "publisher_retried": false,
+    "retry_run_attempt": 2,
+    "retry_native_check_count": 44,
+    "retry_artifact_id": 17285884450
+  },
+  "ownership": {
+    "integrator": "root",
+    "existing_package": "WP-RD-ORCHESTRATION-01",
+    "branch": "fix/rd-hosted-recovery-20261219",
+    "concurrent_prs": [
+      {
+        "pull_request": 401,
+        "head": "92f64e36dfc643bd1ca44ef5e6cedee195a2a870",
+        "disposition": "Separate active integrator; two regional source/test paths untouched. Existing package still points to PR298; no global ownership-clean claim."
+      },
+      {
+        "pull_request": 413,
+        "head": "fcc7feac4d3fd5a52412d779686c27f507e9e2bb",
+        "disposition": "Separate active PGX integrator; software-release-manifest.json and Rust PGX paths untouched. Completed PR406 reservation released."
+      },
+      {
+        "pull_request": 414,
+        "head": "f117b6663b01a8935f101ff0476ae0f1fbff05cf",
+        "disposition": "Separate active T08 integrator; all five live-diagnostics/workflow/plan paths are disjoint."
+      }
+    ],
+    "graph_handoff": {
+      "pull_request": 386,
+      "receiving_main": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+      "receiving_tree": "d8cba2ded12eb57cae69244acb1204ee1c7b4a08",
+      "receiving_checks": {
+        "passed": 44,
+        "total": 44
+      },
+      "paths": [
+        "scripts/tests/test_study_design.py",
+        "research/study-evidence/README.md"
+      ],
+      "historical_evidence_unchanged": true
+    }
+  },
+  "qualification": {
+    "local_repository_or_dataset_retention": false,
+    "local_behavioral_tests_run": false,
+    "candidate_native_hook": "required_pending",
+    "candidate_hosted_checks": "required_pending",
+    "receiving_main": "required_after_protected_merge",
+    "no_gate_waived": true
+  }
+}
