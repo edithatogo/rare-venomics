@@ -27,21 +27,57 @@ it; pin and qualify that tool before accepting its output.
 
 ## Requirements
 
-| Priority | Requirement | Acceptance evidence |
-| --- | --- | --- |
-| Must | Frozen workload, source, toolchain, build, resource and method identities | Reproducible receipt and exact output verification |
-| Must | Separate correctness, profiling and uninstrumented timing | Three explicit outcomes; no profiler time used as a speed claim |
-| Must | End-to-end and named-stage CPU, elapsed time, memory and I/O | Actual measurements or explicit unavailable values with scope and units |
-| Must | Independent references, full families and decision boundaries | Unchanged tolerances, zero lost masks/rows and retained failed cases |
-| Must | Paired base/head measurements and calibrated noise | Raw repetitions, order, variance and central evaluator output |
-| Must | Bounded, free standard public hosted execution | Time, RAM, storage, parallelism and artifact limits; no paid fallback |
-| Must | Reusable central harness with pinned consumer adoption | Two consumer receipts before general rollout; no copied second engine |
-| Must | Systematic Rust APIs, names, licensing and release controls | Package/feature matrix, source provenance and release checklist |
-| Should | Stack, allocation, cache and thread diagnostics | Selected profiler capability observed on actual runner |
-| Should | Cross-platform, compiler and feature qualification | Explicit supported matrix and held unsupported combinations |
-| Should | Algorithm, layout, batching and concurrency experiments | Whole-workload improvement with unchanged semantic outputs |
-| Could | SIMD, PGO, LTO and alternative allocator trials | Separate measured candidates; portable fallback retained |
-| Later | GPU, distributed compute and new numerical methods | A real eligible consumer, measured ceiling and independent contract |
+- **Priority:** Must **Requirement:** Frozen workload, source, toolchain, build,
+  resource and method identities **Acceptance evidence:** Reproducible receipt
+  and exact output verification
+
+- **Priority:** Must **Requirement:** Separate correctness, profiling and
+  uninstrumented timing **Acceptance evidence:** Three explicit outcomes; no
+  profiler time used as a speed claim
+
+- **Priority:** Must **Requirement:** End-to-end and named-stage CPU, elapsed
+  time, memory and I/O **Acceptance evidence:** Actual measurements or explicit
+  unavailable values with scope and units
+
+- **Priority:** Must **Requirement:** Independent references, full families and
+  decision boundaries **Acceptance evidence:** Unchanged tolerances, zero lost
+  masks/rows and retained failed cases
+
+- **Priority:** Must **Requirement:** Paired base/head measurements and
+  calibrated noise **Acceptance evidence:** Raw repetitions, order, variance and
+  central evaluator output
+
+- **Priority:** Must **Requirement:** Bounded, free standard public hosted
+  execution **Acceptance evidence:** Time, RAM, storage, parallelism and
+  artifact limits; no paid fallback
+
+- **Priority:** Must **Requirement:** Reusable central harness with pinned
+  consumer adoption **Acceptance evidence:** Two consumer receipts before
+  general rollout; no copied second engine
+
+- **Priority:** Must **Requirement:** Systematic Rust APIs, names, licensing and
+  release controls **Acceptance evidence:** Package/feature matrix, source
+  provenance and release checklist
+
+- **Priority:** Should **Requirement:** Stack, allocation, cache and thread
+  diagnostics **Acceptance evidence:** Selected profiler capability observed on
+  actual runner
+
+- **Priority:** Should **Requirement:** Cross-platform, compiler and feature
+  qualification **Acceptance evidence:** Explicit supported matrix and held
+  unsupported combinations
+
+- **Priority:** Should **Requirement:** Algorithm, layout, batching and
+  concurrency experiments **Acceptance evidence:** Whole-workload improvement
+  with unchanged semantic outputs
+
+- **Priority:** Could **Requirement:** SIMD, PGO, LTO and alternative allocator
+  trials **Acceptance evidence:** Separate measured candidates; portable
+  fallback retained
+
+- **Priority:** Later **Requirement:** GPU, distributed compute and new
+  numerical methods **Acceptance evidence:** A real eligible consumer, measured
+  ceiling and independent contract
 
 ## Observed starting point
 
@@ -53,7 +89,8 @@ call-stack, allocation, I/O or stage attribution. The existing
 
 The full Strict CI run [50435991455][baseline] passed on that exact source.
 This is engineering baseline evidence, not a new performance experiment.
-The held [SeSAMe stage comparison][parity] and [limma full-scale exchange][limma]
+The held [SeSAMe stage comparison][parity] and [limma full-scale
+exchange][limma]
 remain independent numerical requirements. No speedup is measured by this
 planning increment.
 
@@ -78,16 +115,38 @@ flowchart TD
 
 ### Tool assignments
 
-| Layer | First choice | Purpose and limit |
-| --- | --- | --- |
-| Workflow and process | Existing phase timers, GNU time, runner/cgroup counters where available | Explicit process-tree versus single-process scope; retain unknowns |
-| Python | Existing cProfile; Scalene when native/Python/memory attribution is needed | Python orchestration only; profile spawned R/Rust processes directly |
-| R | Rprof and memory profiling; native profiler for compiled calls | State CPU versus elapsed sampling; record GC and symbol availability |
-| Native Rust/C | perf where permitted, or samply on supported runner | Call stacks, thread activity and optional hardware counters; missing permissions remain unavailable |
-| Rust hot kernel | Criterion from its current maintained project | Warm-up, repetitions, throughput, compiler barriers and input size; no end-to-end claim from a microbenchmark |
-| CLI comparison | Existing paired producer or hyperfine adapter | Paired same-runner repetitions; exclude setup only when the question permits |
-| Heap investigations | Existing allocator counters; dhat/heaptrack only when needed | Allocation count/lifetime and copying; separate diagnostic builds |
-| Deterministic CI cost | Callgrind-compatible instruction measurement if a timing noise problem remains | Instruction count is not elapsed time and does not model every hardware effect |
+- **Layer:** Workflow and process **First choice:** Existing phase timers, GNU
+  time, runner/cgroup counters where available **Purpose and limit:** Explicit
+  process-tree versus single-process scope; retain unknowns
+
+- **Layer:** Python **First choice:** Existing cProfile; Scalene when
+  native/Python/memory attribution is needed **Purpose and limit:** Python
+  orchestration only; profile spawned R/Rust processes directly
+
+- **Layer:** R **First choice:** Rprof and memory profiling; native profiler for
+  compiled calls **Purpose and limit:** State CPU versus elapsed sampling;
+  record GC and symbol availability
+
+- **Layer:** Native Rust/C **First choice:** perf where permitted, or samply on
+  supported runner **Purpose and limit:** Call stacks, thread activity and
+  optional hardware counters; missing permissions remain unavailable
+
+- **Layer:** Rust hot kernel **First choice:** Criterion from its current
+  maintained project **Purpose and limit:** Warm-up, repetitions, throughput,
+  compiler barriers and input size; no end-to-end claim from a microbenchmark
+
+- **Layer:** CLI comparison **First choice:** Existing paired producer or
+  hyperfine adapter **Purpose and limit:** Paired same-runner repetitions;
+  exclude setup only when the question permits
+
+- **Layer:** Heap investigations **First choice:** Existing allocator counters;
+  dhat/heaptrack only when needed **Purpose and limit:** Allocation
+  count/lifetime and copying; separate diagnostic builds
+
+- **Layer:** Deterministic CI cost **First choice:** Callgrind-compatible
+  instruction measurement if a timing noise problem remains **Purpose and
+  limit:** Instruction count is not elapsed time and does not model every
+  hardware effect
 
 [Scalene][scalene], [Criterion][criterion], [samply][samply],
 [Rprof][rprof] and [hyperfine][hyperfine] have different measurement boundaries.
@@ -151,16 +210,37 @@ Record infrastructure failure separately from method failure and regression.
 
 ## Workload ladder
 
-| Workload | Required coverage | Decision |
-| --- | --- | --- |
-| Tiny synthetic | Zero, missing, ties, extreme tails, empty controls, duplicate IDs, reordered addresses, boundary thresholds | Known answers and error/rollback semantics |
-| Kernel scale | Geometric sizes and missingness masks, balanced and skewed signals | Complexity, allocation and cache behaviour |
-| Complete synthetic matrix | Existing 408,966-feature n18/n22 families and appropriately bounded n40 extensions | Whole-family limma exchange and memory ceiling |
-| Technical arrays | Existing eligible EPIC/EPICv2 GM12878 inputs, then separately qualified HM450 scope | All six stages and all probes; no cohort admission |
-| End-to-end native consumer | Existing fixed input/export/reference route | Workflow wall/CPU/memory/I/O and output equality |
-| P1 QC/enrichment | Frozen MethylAid controls and missMethyl universe/annotation/edge cases | Numerical, flag, tail and family preservation |
-| Stress and portability | Resource limits, interrupted writes, multiple thread counts, supported OS/architectures | Bounded failure, repeatability and supported matrix |
-| Later domain consumers | Actual regional, simulation, tabular or graph workloads | Activate only from an observed need |
+- **Workload:** Tiny synthetic **Required coverage:** Zero, missing, ties,
+  extreme tails, empty controls, duplicate IDs, reordered addresses, boundary
+  thresholds **Decision:** Known answers and error/rollback semantics
+
+- **Workload:** Kernel scale **Required coverage:** Geometric sizes and
+  missingness masks, balanced and skewed signals **Decision:** Complexity,
+  allocation and cache behaviour
+
+- **Workload:** Complete synthetic matrix **Required coverage:** Existing
+  408,966-feature n18/n22 families and appropriately bounded n40 extensions
+  **Decision:** Whole-family limma exchange and memory ceiling
+
+- **Workload:** Technical arrays **Required coverage:** Existing eligible
+  EPIC/EPICv2 GM12878 inputs, then separately qualified HM450 scope
+  **Decision:** All six stages and all probes; no cohort admission
+
+- **Workload:** End-to-end native consumer **Required coverage:** Existing fixed
+  input/export/reference route **Decision:** Workflow wall/CPU/memory/I/O and
+  output equality
+
+- **Workload:** P1 QC/enrichment **Required coverage:** Frozen MethylAid
+  controls and missMethyl universe/annotation/edge cases **Decision:**
+  Numerical, flag, tail and family preservation
+
+- **Workload:** Stress and portability **Required coverage:** Resource limits,
+  interrupted writes, multiple thread counts, supported OS/architectures
+  **Decision:** Bounded failure, repeatability and supported matrix
+
+- **Workload:** Later domain consumers **Required coverage:** Actual regional,
+  simulation, tabular or graph workloads **Decision:** Activate only from an
+  observed need
 
 Full-resolution scale experiments use bounded batches within free runner
 resources. A memory hold is recorded honestly. A smaller experiment can
@@ -244,12 +324,21 @@ obligation; a speed target never authorises it.
 
 ## Harness engineering and automation
 
-| Tier | Trigger and scope | Required output |
-| --- | --- | --- |
-| PR | Existing strict checks; small deterministic semantic and performance-smoke workloads | Invalid receipt/family and gross resource regressions detected |
-| Scheduled bounded | Selected representative paired workloads on free standard public runners | Raw repeats, trends and advisory comparisons |
-| Release or manual qualification | Full qualified matrix, supported environments and adverse cases | Independent exact-source acceptance and rollback evidence |
-| Diagnostic | Explicit selected hotspot investigation | Profiles retained separately from benchmark evidence |
+- **Tier:** PR **Trigger and scope:** Existing strict checks; small
+  deterministic semantic and performance-smoke workloads **Required output:**
+  Invalid receipt/family and gross resource regressions detected
+
+- **Tier:** Scheduled bounded **Trigger and scope:** Selected representative
+  paired workloads on free standard public runners **Required output:** Raw
+  repeats, trends and advisory comparisons
+
+- **Tier:** Release or manual qualification **Trigger and scope:** Full
+  qualified matrix, supported environments and adverse cases **Required
+  output:** Independent exact-source acceptance and rollback evidence
+
+- **Tier:** Diagnostic **Trigger and scope:** Explicit selected hotspot
+  investigation **Required output:** Profiles retained separately from benchmark
+  evidence
 
 Reuse existing workflow concurrency, timeouts, permissions, immutable action
 pins and cancellation. Keep credential-bearing publication separate from

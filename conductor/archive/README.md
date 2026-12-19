@@ -167,7 +167,7 @@ determination for current use; historical holds below do not supersede it.
 
 [archive-native-qc-receiving]: source_method_receiving_20261209/index.md#181-native-qc-adapter-receiving
 
-- [T07 — DPB atomic rollback package](t07_dpb_atomic_20261219/index.md):
-  previously received PR #249 record archived intact to make room for the
-  substantive performance/Rust planning successor. Numerical DPB parity remains
-  separately held; original acceptance and failed evidence are retained.
+- [T02 — Freeze atomic package](t02_freeze_atomic_20261219/index.md):
+  previously received PR #248 record archived intact to make room for the
+  substantive performance/Rust planning programme. Original acceptance,
+  receiving, failure and scientific-state evidence are retained.

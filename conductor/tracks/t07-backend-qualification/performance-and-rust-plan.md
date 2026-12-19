@@ -27,23 +27,44 @@ Future implementation reservations must be narrowed to the actual batch and
 rechecked against live candidates before editing.
 
 The active package directory already contains the configured maximum of 100
-records. Archive the actually received `WP-T07-DPB-ATOMIC-01` record intact,
-link its original acceptance evidence and update its current acceptance link.
-Register this substantive successor in that freed slot. Retain all original
+records. Archive the actually received `WP-T02-FREEZE-ATOMIC-01` record intact
+and link its original acceptance and receiving evidence. Keep the DPB atomic
+record in the active registry: the frozen dense-retrieval case references it.
+Register this substantive successor in the freed slot. Retain all original
 numerical failure and rollback evidence; do not enlarge the cap or remove
 unreceived work merely to make room.
 
 ## Conductor mapping
 
-| Existing owner / milestone | Work in this programme | Scope retained |
-| --- | --- | --- |
-| T00 / `T00.strict_code` | Harness adapter and pinned central inheritance | Every candidate requalifies; no new acceptance from an old pass |
-| A05 / `A05.advanced_verification` | Fault injection, fuzz/property/mutation and portability checks | Applicability and actual execution required |
-| A07 / `A07.operational_maturity` | Resource baselines, regression evidence, rollback and maintenance | Advisory metrics do not grant deployment |
-| T07 / `T07.technical_preprocessing` | SeSAMe DPB repair and bounded QC compatibility | Completed native scope remains complete; optional Rust scope remains held |
-| T07 / `T07.consumer_contract` | QC/enrichment method and consumer exports | No widening of existing accepted method scope |
-| External limma LM tracks | Existing full-scale qualification and measured fitting optimisations | Current producer pin and failed numerical evidence preserved |
-| Central F04 | Common performance evidence and validation contract | Consumer numerical/rights rules remain consumer-owned |
+- **Existing owner / milestone:** T00 / `T00.strict_code` **Work in this
+  programme:** Harness adapter and pinned central inheritance **Scope
+  retained:** Every candidate requalifies; no new acceptance from an old pass
+
+- **Existing owner / milestone:** A05 / `A05.advanced_verification` **Work in
+  this programme:** Fault injection, fuzz/property/mutation and portability
+  checks **Scope retained:** Applicability and actual execution required
+
+- **Existing owner / milestone:** A07 / `A07.operational_maturity` **Work in
+  this programme:** Resource baselines, regression evidence, rollback and
+  maintenance **Scope retained:** Advisory metrics do not grant deployment
+
+- **Existing owner / milestone:** T07 / `T07.technical_preprocessing` **Work in
+  this programme:** SeSAMe DPB repair and bounded QC compatibility **Scope
+  retained:** Completed native scope remains complete; optional Rust scope
+  remains held
+
+- **Existing owner / milestone:** T07 / `T07.consumer_contract` **Work in this
+  programme:** QC/enrichment method and consumer exports **Scope retained:** No
+  widening of existing accepted method scope
+
+- **Existing owner / milestone:** External limma LM tracks **Work in this
+  programme:** Existing full-scale qualification and measured fitting
+  optimisations **Scope retained:** Current producer pin and failed numerical
+  evidence preserved
+
+- **Existing owner / milestone:** Central F04 **Work in this programme:** Common
+  performance evidence and validation contract **Scope retained:** Consumer
+  numerical/rights rules remain consumer-owned
 
 ## Dependency order
 

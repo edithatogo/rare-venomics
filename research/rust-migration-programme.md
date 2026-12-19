@@ -37,13 +37,25 @@ migration priority**; it does not rename the existing P1 clinical paper.
    passed method, consumer, operational and scientific admission boundaries.
    Optional ports do not become prerequisites for unrelated scientific work.
 
-| Work | Existing owner / milestone | Target boundary |
-| --- | --- | --- |
-| SeSAMe numerical and masking repair | T07; `T07.technical_preprocessing` | Existing `meth-preprocess` stages and independently pinned R/C comparators |
-| MethylAid-compatible QC | T07; `T07.technical_preprocessing`, `T07.consumer_contract` | Five numerical QC diagnostics and flags; independent native reference |
-| missMethyl-compatible enrichment | T07; `T07.consumer_contract` | First `gometh` and `gsameth` runtime contracts already exercised by this repository |
-| Release and continuing qualification | T00/T07; `A05.advanced_verification`, `A07.operational_maturity` | Supported platforms, consumers, update replay and rollback |
-| Shared performance evidence | T00; `T00.strict_code` and the existing assurance milestones | Repository-standards-owned schema, runners, validation and adoption contract |
+- **Work:** SeSAMe numerical and masking repair **Existing owner / milestone:**
+  T07; `T07.technical_preprocessing` **Target boundary:** Existing
+  `meth-preprocess` stages and independently pinned R/C comparators
+
+- **Work:** MethylAid-compatible QC **Existing owner / milestone:** T07;
+  `T07.technical_preprocessing`, `T07.consumer_contract` **Target boundary:**
+  Five numerical QC diagnostics and flags; independent native reference
+
+- **Work:** missMethyl-compatible enrichment **Existing owner / milestone:**
+  T07; `T07.consumer_contract` **Target boundary:** First `gometh` and `gsameth`
+  runtime contracts already exercised by this repository
+
+- **Work:** Release and continuing qualification **Existing owner / milestone:**
+  T00/T07; `A05.advanced_verification`, `A07.operational_maturity` **Target
+  boundary:** Supported platforms, consumers, update replay and rollback
+
+- **Work:** Shared performance evidence **Existing owner / milestone:** T00;
+  `T00.strict_code` and the existing assurance milestones **Target boundary:**
+  Repository-standards-owned schema, runners, validation and adoption contract
 
 The planning package is `WP-T07-PERFORMANCE-RUST-01`. It adds executable tasks
 and acceptance criteria through the existing owner plans; it creates no new
@@ -62,13 +74,27 @@ the current `meth-types`, `meth-io` and `meth-preprocess` identities and the
 separate `limma-core` owner. SeSAMe.rs remains the project label; it does not
 require `-rs` in Cargo package names. New names describe capabilities.
 
-| Capability | Planned Cargo package | Rust crate/import name | Creation rule |
-| --- | --- | --- | --- |
-| Sample QC | `meth-qc` | `meth_qc` | Add when its first licensed, independently testable QC function is implemented |
-| Probe-aware enrichment | `meth-enrichment` | `meth_enrichment` | Add with the first qualified mapping/numerical slice, after provenance disposition |
-| Existing preprocessing | `meth-preprocess` | `meth_preprocess` | Extend existing modules; no second preprocessing crate |
-| Existing I/O and axes | `meth-io`, `meth-types` | `meth_io`, `meth_types` | Reuse existing contracts; add only a required shared type |
-| Differential modelling | Existing `limma-core` | `limma_core` | Extend its own LM tracks; retain separate-process integration until linking is cleared |
+- **Capability:** Sample QC **Planned Cargo package:** `meth-qc` **Rust
+  crate/import name:** `meth_qc` **Creation rule:** Add when its first licensed,
+  independently testable QC function is implemented
+
+- **Capability:** Probe-aware enrichment **Planned Cargo package:**
+  `meth-enrichment` **Rust crate/import name:** `meth_enrichment` **Creation
+  rule:** Add with the first qualified mapping/numerical slice, after provenance
+  disposition
+
+- **Capability:** Existing preprocessing **Planned Cargo package:**
+  `meth-preprocess` **Rust crate/import name:** `meth_preprocess` **Creation
+  rule:** Extend existing modules; no second preprocessing crate
+
+- **Capability:** Existing I/O and axes **Planned Cargo package:** `meth-io`,
+  `meth-types` **Rust crate/import name:** `meth_io`, `meth_types` **Creation
+  rule:** Reuse existing contracts; add only a required shared type
+
+- **Capability:** Differential modelling **Planned Cargo package:** Existing
+  `limma-core` **Rust crate/import name:** `limma_core` **Creation rule:**
+  Extend its own LM tracks; retain separate-process integration until linking is
+  cleared
 
 These are internal proposed names, not a claim that crates.io names are
 available or that publication is authorised. Keep `publish = false` until a
@@ -132,15 +158,42 @@ work package for compatible changes and one integrator for overlapping paths.
 Do not open a PR for every row. Extend existing scripts and fixtures before
 introducing another harness.
 
-| Stage | Required work and evidence | Exit condition |
-| --- | --- | --- |
-| M0: contract and reuse | Census actual callers; profile stage; freeze method/options, axes, failure domains, oracle and licence/provenance | Named consumer, supported scope and acceptance tolerances fixed before inspecting candidate outcomes |
-| M1: minimal implementation | Small independent known-answer cases; failing regression before each repair; typed implementation and stable export | Intended slice works; unsupported cases fail explicitly; no production promotion |
-| M2: numerical qualification | Fresh pinned native oracle, full intermediate outputs, decision boundaries, full families and complete failure accounting | Every prespecified field and decision criterion passes for the claimed scope |
-| M3: robustness | Property/metamorphic tests, bounded fuzzing, targeted mutation, resource bounds, missing/duplicate/error paths | Demonstrated rejection and diagnostic behaviour; no false-green gate; no hidden unsupported domain |
-| M4: performance and portability | Uninstrumented paired baselines; diagnostic profiles; supported compiler/OS/architecture matrix and reproducible build metadata | Measured benefit or documented deployment benefit; no unacceptable resource/numerical regression |
-| M5: consumer rollout | Shadow execution, exact output contract, fixed downstream replay, restart and rollback rehearsal | Intended consumer receives the exact qualified revision; fallback remains available |
-| M6: sustained maturity | Release candidate, documentation/API review, update requalification, drift detection, maintained regression corpus | One complete update-and-rollback rehearsal and continued receiving evidence; residual limitations published |
+- **Stage:** M0: contract and reuse **Required work and evidence:** Census
+  actual callers; profile stage; freeze method/options, axes, failure domains,
+  oracle and licence/provenance **Exit condition:** Named consumer, supported
+  scope and acceptance tolerances fixed before inspecting candidate outcomes
+
+- **Stage:** M1: minimal implementation **Required work and evidence:** Small
+  independent known-answer cases; failing regression before each repair; typed
+  implementation and stable export **Exit condition:** Intended slice works;
+  unsupported cases fail explicitly; no production promotion
+
+- **Stage:** M2: numerical qualification **Required work and evidence:** Fresh
+  pinned native oracle, full intermediate outputs, decision boundaries, full
+  families and complete failure accounting **Exit condition:** Every
+  prespecified field and decision criterion passes for the claimed scope
+
+- **Stage:** M3: robustness **Required work and evidence:** Property/metamorphic
+  tests, bounded fuzzing, targeted mutation, resource bounds,
+  missing/duplicate/error paths **Exit condition:** Demonstrated rejection and
+  diagnostic behaviour; no false-green gate; no hidden unsupported domain
+
+- **Stage:** M4: performance and portability **Required work and evidence:**
+  Uninstrumented paired baselines; diagnostic profiles; supported
+  compiler/OS/architecture matrix and reproducible build metadata **Exit
+  condition:** Measured benefit or documented deployment benefit; no
+  unacceptable resource/numerical regression
+
+- **Stage:** M5: consumer rollout **Required work and evidence:** Shadow
+  execution, exact output contract, fixed downstream replay, restart and
+  rollback rehearsal **Exit condition:** Intended consumer receives the exact
+  qualified revision; fallback remains available
+
+- **Stage:** M6: sustained maturity **Required work and evidence:** Release
+  candidate, documentation/API review, update requalification, drift detection,
+  maintained regression corpus **Exit condition:** One complete
+  update-and-rollback rehearsal and continued receiving evidence; residual
+  limitations published
 
 Stages are evidence gates, not automatic calendar deadlines. A tiny fixture
 pass does not complete M2; M6 is not implied by a high test count. QC-07/QC-08
@@ -148,7 +201,8 @@ and EN-08 continue through the shared P09-P12 robustness, rollout and maturity
 work; they are not prerequisites requiring M6 before P09 can start. Maintain the
 existing strict verification, native hook replay, privacy and provider checks.
 Use free standard public hosted execution for eligible synthetic/public
-fixtures. Follow the hosted-only execution policy with zero local repository or dataset
+fixtures. Follow the hosted-only execution policy with zero local repository
+or dataset
 retention; approved storage and execution rules still apply.
 
 The implementation batches register exact commands with the inherited harness.
@@ -176,16 +230,49 @@ not the fraction of the fixed 408,966-site analysis family passing pOOBAH.
 Those values describe the current contract; they do not establish universal
 clinical limits or approve a new population's sample policy.
 
-| Batch | Concrete implementation task | Required validation / receipt |
-| --- | --- | --- |
-| QC-01 | Inventory every caller of `atlas_qc_methylaid`; time input, native summary, detection, control transforms and serialization separately | Profile and call graph; raw/control/sample axes; exact version and fixture pins; bounded licence decision |
-| QC-02 | Extend the existing native comparator to export intermediate quantities needed by Rust | Raw medians, selected control membership, channel means/transforms, native detection inputs and denominator; independently runnable oracle |
-| QC-03 | Reuse `meth-io` and `meth-types` for paired arrays and canonical controls; implement MU/OP/BS/HC in the chosen package/module | HM450 known answers; singleton and multiple samples; zero/nonfinite/missing controls; wrong channel, duplicate address and axis mismatch rejection |
-| QC-04 | Implement the pinned negative-control median/MAD detection estimator and DP aggregation | Intermediate agreement; zero dispersion and extreme tails; absent loci retained; strict P < 0.01 boundary; exact denominator |
-| QC-05 | Reproduce the five scalar diagnostics and exact flag decisions through the current serializer | Every metric, threshold, identifier and flag; immediately below/equal/above thresholds; no use of disease labels |
-| QC-06 | Replay the approved technical corpus; extend one additional platform at a time only after its independent reference is fixed | Full family and control inventories; scalar errors plus exact decisions; explicit unsupported-platform results |
-| QC-07 | Optimise measured hotspots, run shadow receiving and qualify the complete runtime replacement | Same input/version/thread budget, cold/warm timings, process-tree resources, deterministic flags, consumer rollback |
-| QC-08 | Complete M3–M6 and document the supported scope | Fuzz/resource/API/portability/update evidence, dependency closure and preserved native reference |
+- **Batch:** QC-01 **Concrete implementation task:** Inventory every caller of
+  `atlas_qc_methylaid`; time input, native summary, detection, control
+  transforms and serialization separately **Required validation / receipt:**
+  Profile and call graph; raw/control/sample axes; exact version and fixture
+  pins; bounded licence decision
+
+- **Batch:** QC-02 **Concrete implementation task:** Extend the existing native
+  comparator to export intermediate quantities needed by Rust **Required
+  validation / receipt:** Raw medians, selected control membership, channel
+  means/transforms, native detection inputs and denominator; independently
+  runnable oracle
+
+- **Batch:** QC-03 **Concrete implementation task:** Reuse `meth-io` and
+  `meth-types` for paired arrays and canonical controls; implement MU/OP/BS/HC
+  in the chosen package/module **Required validation / receipt:** HM450 known
+  answers; singleton and multiple samples; zero/nonfinite/missing controls;
+  wrong channel, duplicate address and axis mismatch rejection
+
+- **Batch:** QC-04 **Concrete implementation task:** Implement the pinned
+  negative-control median/MAD detection estimator and DP aggregation **Required
+  validation / receipt:** Intermediate agreement; zero dispersion and extreme
+  tails; absent loci retained; strict P < 0.01 boundary; exact denominator
+
+- **Batch:** QC-05 **Concrete implementation task:** Reproduce the five scalar
+  diagnostics and exact flag decisions through the current serializer **Required
+  validation / receipt:** Every metric, threshold, identifier and flag;
+  immediately below/equal/above thresholds; no use of disease labels
+
+- **Batch:** QC-06 **Concrete implementation task:** Replay the approved
+  technical corpus; extend one additional platform at a time only after its
+  independent reference is fixed **Required validation / receipt:** Full family
+  and control inventories; scalar errors plus exact decisions; explicit
+  unsupported-platform results
+
+- **Batch:** QC-07 **Concrete implementation task:** Optimise measured hotspots,
+  run shadow receiving and qualify the complete runtime replacement **Required
+  validation / receipt:** Same input/version/thread budget, cold/warm timings,
+  process-tree resources, deterministic flags, consumer rollback
+
+- **Batch:** QC-08 **Concrete implementation task:** Complete M3–M6 and document
+  the supported scope **Required validation / receipt:**
+  Fuzz/resource/API/portability/update evidence, dependency closure and
+  preserved native reference
 
 The existing singleton-axis repair only restores a missing name after checking
 the full underlying address and sample identity. Do not generalise it into
@@ -213,16 +300,49 @@ inclusive tail. Reuse that work. A new implementation must distinguish
 compatibility with the pinned raw calculation from the accepted receiving
 contract; matching an invalid raw probability is not production acceptance.
 
-| Batch | Concrete implementation task | Required validation / receipt |
-| --- | --- | --- |
-| EN-01 | Census `gometh`, `gsameth` and mapping callers; profile annotation loading/flattening, mapping, PWF fitting, tails and BH separately | Exact API/options/versions and consumer family; identify reuse before new numerical code |
-| EN-02 | Extend the independent R generator with compact intermediate fixtures and full-family outputs | Full CpG/gene/set membership, missing/unmapped counts, equivalent-probe and fractional counts, PWF, odds, raw p and received p/FDR |
-| EN-03 | Implement deterministic named mapping and set construction | Unmapped and multi-gene probes, duplicate policy, genomic-feature restrictions, EPICv2 replicate identifiers, build/version mismatch and empty-set dispositions |
-| EN-04 | Implement or reuse the specified bias/PWF fitting and odds calculation | Independent intermediate reference, ties, singleton/constant bias, near-degenerate probabilities and declared undefined domains |
-| EN-05 | Qualify the required Wallenius inclusive tails and existing fractional-count coercion | Small independently enumerable urn cases; full tails and endpoints; high-precision spot references; probability domain and monotonicity where mathematically applicable |
-| EN-06 | Compose `gometh` and `gsameth` outputs and complete-family BH | All original and received fields; ordering/IDs; zero-count boundary; excluded sets retained with reason; complete GO and Reactome/custom family |
-| EN-07 | Run falsification simulations and frozen downstream comparisons | Null calibration and probe-number/multi-gene bias; strong/weak effects, overlapping sets, selection-rule sensitivity; prespecified Monte Carlo uncertainty |
-| EN-08 | Optimise, shadow the real consumer and finish M3–M6 | Measured stage/end-to-end results, controlled memory/threading, stable export, replayable update and rollback |
+- **Batch:** EN-01 **Concrete implementation task:** Census `gometh`, `gsameth`
+  and mapping callers; profile annotation loading/flattening, mapping, PWF
+  fitting, tails and BH separately **Required validation / receipt:** Exact
+  API/options/versions and consumer family; identify reuse before new numerical
+  code
+
+- **Batch:** EN-02 **Concrete implementation task:** Extend the independent R
+  generator with compact intermediate fixtures and full-family outputs
+  **Required validation / receipt:** Full CpG/gene/set membership,
+  missing/unmapped counts, equivalent-probe and fractional counts, PWF, odds,
+  raw p and received p/FDR
+
+- **Batch:** EN-03 **Concrete implementation task:** Implement deterministic
+  named mapping and set construction **Required validation / receipt:** Unmapped
+  and multi-gene probes, duplicate policy, genomic-feature restrictions, EPICv2
+  replicate identifiers, build/version mismatch and empty-set dispositions
+
+- **Batch:** EN-04 **Concrete implementation task:** Implement or reuse the
+  specified bias/PWF fitting and odds calculation **Required validation /
+  receipt:** Independent intermediate reference, ties, singleton/constant bias,
+  near-degenerate probabilities and declared undefined domains
+
+- **Batch:** EN-05 **Concrete implementation task:** Qualify the required
+  Wallenius inclusive tails and existing fractional-count coercion **Required
+  validation / receipt:** Small independently enumerable urn cases; full tails
+  and endpoints; high-precision spot references; probability domain and
+  monotonicity where mathematically applicable
+
+- **Batch:** EN-06 **Concrete implementation task:** Compose `gometh` and
+  `gsameth` outputs and complete-family BH **Required validation / receipt:**
+  All original and received fields; ordering/IDs; zero-count boundary; excluded
+  sets retained with reason; complete GO and Reactome/custom family
+
+- **Batch:** EN-07 **Concrete implementation task:** Run falsification
+  simulations and frozen downstream comparisons **Required validation /
+  receipt:** Null calibration and probe-number/multi-gene bias; strong/weak
+  effects, overlapping sets, selection-rule sensitivity; prespecified Monte
+  Carlo uncertainty
+
+- **Batch:** EN-08 **Concrete implementation task:** Optimise, shadow the real
+  consumer and finish M3–M6 **Required validation / receipt:** Measured
+  stage/end-to-end results, controlled memory/threading, stable export,
+  replayable update and rollback
 
 ### Numerical and scientific constraints
 
@@ -287,20 +407,60 @@ The aim is measurable robustness, not a claim of being at the frontier merely
 because more tools run. Add each method below where it tests an actual failure
 mode; use the central harness rather than a parallel framework.
 
-| Risk | Required engineering evidence |
-| --- | --- |
-| Shared oracle error | Independent R process; separately authored small mathematical cases; targeted high-precision or third-implementation triangulation for disputed tails |
-| Axis/membership corruption | Named round trips and alignment checks; permutation tests with exact inverse mapping; missing/duplicate/unknown/build mismatch cases |
-| False invariance | Only mathematically justified metamorphic properties; do not assume arbitrary intensity scaling, probe duplication or family partitioning leaves a method unchanged |
-| Decision boundary drift | Adjacent representable values around each threshold, exact equality, signed zero/nonfinite policy, subnormal/extreme-tail cases and exact categorical decisions |
-| Gate that always passes | Targeted mutation of threshold, mask, annotation identity, tail sign or family size must fail the relevant check; unsupported/missing profiler results remain unknown/held |
-| Parser and resource failure | Bounded fuzzing of owned input boundaries, malformed/truncated/oversized inputs, allocation limits and timeout/cancellation cleanup; retain reproducing seeds |
-| Unsafe/native integration | Default safe Rust; review each justified unsafe block; Miri/sanitizer checks for applicable owned paths and supported targets; FFI ownership/lifetime/ABI contract |
-| Concurrency drift | Fixed thread budgets, serial/parallel equivalence, deterministic reduction and output order; race tooling only where shared state exists; no nested oversubscription |
-| Misleading speedup | Same source/input/method/outputs, paired raw samples, profiler overhead separated, cold/warm/build/I/O accounting, no cherry-picked runs or unqualified hardware extrapolation |
-| Unreproducible release | Lock/source/toolchain/asset hashes, dependency and licence checks, SBOM/provenance through existing standards, documented feature closure and clean rebuild |
-| Broken receiving route | Existing consumer schema and complete-family replay, no hidden fallback, explicit error disposition, interruption/retry and rollback drill |
-| Unmaintained port | Named owner, upstream-change review, retained negative cases, update requalification, deprecation/API contract and a maintained native fallback |
+- **Risk:** Shared oracle error **Required engineering evidence:** Independent R
+  process; separately authored small mathematical cases; targeted high-precision
+  or third-implementation triangulation for disputed tails
+
+- **Risk:** Axis/membership corruption **Required engineering evidence:** Named
+  round trips and alignment checks; permutation tests with exact inverse
+  mapping; missing/duplicate/unknown/build mismatch cases
+
+- **Risk:** False invariance **Required engineering evidence:** Only
+  mathematically justified metamorphic properties; do not assume arbitrary
+  intensity scaling, probe duplication or family partitioning leaves a method
+  unchanged
+
+- **Risk:** Decision boundary drift **Required engineering evidence:** Adjacent
+  representable values around each threshold, exact equality, signed
+  zero/nonfinite policy, subnormal/extreme-tail cases and exact categorical
+  decisions
+
+- **Risk:** Gate that always passes **Required engineering evidence:** Targeted
+  mutation of threshold, mask, annotation identity, tail sign or family size
+  must fail the relevant check; unsupported/missing profiler results remain
+  unknown/held
+
+- **Risk:** Parser and resource failure **Required engineering evidence:**
+  Bounded fuzzing of owned input boundaries, malformed/truncated/oversized
+  inputs, allocation limits and timeout/cancellation cleanup; retain reproducing
+  seeds
+
+- **Risk:** Unsafe/native integration **Required engineering evidence:** Default
+  safe Rust; review each justified unsafe block; Miri/sanitizer checks for
+  applicable owned paths and supported targets; FFI ownership/lifetime/ABI
+  contract
+
+- **Risk:** Concurrency drift **Required engineering evidence:** Fixed thread
+  budgets, serial/parallel equivalence, deterministic reduction and output
+  order; race tooling only where shared state exists; no nested oversubscription
+
+- **Risk:** Misleading speedup **Required engineering evidence:** Same
+  source/input/method/outputs, paired raw samples, profiler overhead separated,
+  cold/warm/build/I/O accounting, no cherry-picked runs or unqualified hardware
+  extrapolation
+
+- **Risk:** Unreproducible release **Required engineering evidence:**
+  Lock/source/toolchain/asset hashes, dependency and licence checks,
+  SBOM/provenance through existing standards, documented feature closure and
+  clean rebuild
+
+- **Risk:** Broken receiving route **Required engineering evidence:** Existing
+  consumer schema and complete-family replay, no hidden fallback, explicit error
+  disposition, interruption/retry and rollback drill
+
+- **Risk:** Unmaintained port **Required engineering evidence:** Named owner,
+  upstream-change review, retained negative cases, update requalification,
+  deprecation/API contract and a maintained native fallback
 
 Use a tiered budget: fast deterministic method/contract tests on relevant PRs;
 broader fuzz/property/mutation and cross-platform checks on scheduled or manual
@@ -323,29 +483,127 @@ current upstream maintenance, API, licensing, capability and exact source at
 activation. The [candidate audit][candidate-audit] and [existing port
 roadmap][port-roadmap] retain source-specific history.
 
-| Candidate / method | Disposition and activation trigger | Required qualification |
-| --- | --- | --- |
-| BMIQ / wateRmelon | Existing SRS-11 plan; implement only for a frozen normalisation comparison | Mixture fitting, convergence/initialisation, type-I/II mapping, boundary beta and scientific sensitivity; no arbitrary stacking with other normalisations |
-| minfi functional normalisation | Existing SRS-12 plan; selected control-informed normalisation consumer | Control construction, PCs, regression/quantile semantics, platform/sex handling and exact sample dependence |
-| sva ComBat | Existing SRS-13 plan; estimable, prespecified batch-adjustment use | Confounding rejection, parametric/nonparametric settings, singleton/degenerate batches, training-only fit and transport rules |
-| missMethyl SWAN, RUVm, DiffVar | Separate later methods; do not imply package-wide parity from enrichment | Method-specific reference, control/rank/variance assumptions and known-truth calibration |
-| missMethyl `goregion` / `gsaregion` | Extend qualified enrichment only when a frozen region analysis requires it | Coordinate/build convention, region-to-CpG membership, overlap/duplicate treatment and whole-family numerical agreement |
-| DMRcate / bumphunter | Later only if the chosen scientific procedure requires them | Smoothing/clustering/permutation/null model and family semantics; an interval merge or Brown combination is not an equivalent port |
-| EpiDISH / cell composition | Later, if an admitted tissue/reference panel needs it | Reference matrix provenance, constrained fitting, mixtures, unknown cell types, uncertainty and downstream confounding sensitivity |
-| Polars / Arrow / Parquet; optional Zarr | Reuse existing Rust engines for a measured join/I/O/materialisation bottleneck | Typed/null/axis round trips, projection/chunk semantics, bounded memory, copies and complete-family reconstruction; changing a Python wrapper alone may not help |
-| bedrs / existing interval tools | Adopt a suitable library for an actual coordinate operation | Half-open/closed conversion, strand/build conventions, missing sequence levels, overlap and duplicate cases; no wholesale GenomicRanges clone |
-| hpo / Semsimian / ontolius | Reuse for a concrete phenotype/ontology consumer | Source/relations/IC corpus, negation/onset/frequency and ambiguity; preserve unsupported semantics; verify native versus Python dependency closure |
-| petgraph / rustworkx-core / existing Leiden | Reuse graph algorithms only when a defined model needs them | Directed/signed/weighted/multiplex semantics, objective, seeds, disconnected/duplicate nodes and perturbation stability |
-| rsfgsea | Existing-engine adoption for genuine preranked enrichment | Frozen universe/ranks/ties/scoring/permutations, tails/FDR and leading edges; no substitution for missMethyl or CAMERA |
-| rsdeseq2 and specialised count models | Existing-engine assessment for an admitted RNA-count consumer | Size factors, dispersion/GLM/shrinkage, zeros/outliers, design and contrasts; no use as a continuous beta-value replacement |
-| noodles / Rust-Bio / modkit | Reuse format/sequence/modified-base tools when the assay supplies those inputs | Format/coordinate/modification and chemistry semantics, unsupported tags and independent caller comparison; not Illumina array preprocessing |
-| Sage / mzdata / rustyms | Later assessment only if eligible raw proteomics becomes an actual workload | Spectra/modifications/peptides/protein inference, target-decoy/FDR and known reference material; no claim these are current dependencies |
-| nuts-rs / nutpie / existing PPL route | Prefer an existing engine for a specified T04 model | Independent density and gradient checks, Jacobians, simulation-based calibration, diagnostics, posterior agreement within Monte Carlo error |
-| diffsol / rebop / established solver | Later, for an identifiable quantitative model | Conservation, positivity, stiffness/events/tolerance convergence or stochastic moment/distribution checks; methylation alone does not identify kinetics |
-| num-dual / ad_trait; experimental Enzyme | Add only for an actual derivative workload | Analytic/directional checks, transformed parameters, operation coverage, compiler/support limits and end-to-end cost |
-| MOFA2 / mofapy2 | Retain specialist route where scientifically selected; no justified full Rust port yet | Same latent model, missingness, objective, uncertainty and stability; PCA/NMF is not equivalent |
-| Burn / Candle / CubeCL / other accelerator stack | Deferred until qualified CPU workload and measured opportunity exist | Actual available free hardware, precision, transfer/setup/full time, convergence/decisions and deterministic fallback; choose one required stack |
-| Own regional/meta-analysis numerical kernels | Profile-driven extension at existing owner, not a pre-emptive new library | Prove production hotspot, preserve independent Python/R audit, fixed statistical family and known-truth checks |
+- **Candidate / method:** BMIQ / wateRmelon **Disposition and activation
+  trigger:** Existing SRS-11 plan; implement only for a frozen normalisation
+  comparison **Required qualification:** Mixture fitting,
+  convergence/initialisation, type-I/II mapping, boundary beta and scientific
+  sensitivity; no arbitrary stacking with other normalisations
+
+- **Candidate / method:** minfi functional normalisation **Disposition and
+  activation trigger:** Existing SRS-12 plan; selected control-informed
+  normalisation consumer **Required qualification:** Control construction, PCs,
+  regression/quantile semantics, platform/sex handling and exact sample
+  dependence
+
+- **Candidate / method:** sva ComBat **Disposition and activation trigger:**
+  Existing SRS-13 plan; estimable, prespecified batch-adjustment use **Required
+  qualification:** Confounding rejection, parametric/nonparametric settings,
+  singleton/degenerate batches, training-only fit and transport rules
+
+- **Candidate / method:** missMethyl SWAN, RUVm, DiffVar **Disposition and
+  activation trigger:** Separate later methods; do not imply package-wide parity
+  from enrichment **Required qualification:** Method-specific reference,
+  control/rank/variance assumptions and known-truth calibration
+
+- **Candidate / method:** missMethyl `goregion` / `gsaregion` **Disposition and
+  activation trigger:** Extend qualified enrichment only when a frozen region
+  analysis requires it **Required qualification:** Coordinate/build convention,
+  region-to-CpG membership, overlap/duplicate treatment and whole-family
+  numerical agreement
+
+- **Candidate / method:** DMRcate / bumphunter **Disposition and activation
+  trigger:** Later only if the chosen scientific procedure requires them
+  **Required qualification:** Smoothing/clustering/permutation/null model and
+  family semantics; an interval merge or Brown combination is not an equivalent
+  port
+
+- **Candidate / method:** EpiDISH / cell composition **Disposition and
+  activation trigger:** Later, if an admitted tissue/reference panel needs it
+  **Required qualification:** Reference matrix provenance, constrained fitting,
+  mixtures, unknown cell types, uncertainty and downstream confounding
+  sensitivity
+
+- **Candidate / method:** Polars / Arrow / Parquet; optional Zarr **Disposition
+  and activation trigger:** Reuse existing Rust engines for a measured
+  join/I/O/materialisation bottleneck **Required qualification:**
+  Typed/null/axis round trips, projection/chunk semantics, bounded memory,
+  copies and complete-family reconstruction; changing a Python wrapper alone may
+  not help
+
+- **Candidate / method:** bedrs / existing interval tools **Disposition and
+  activation trigger:** Adopt a suitable library for an actual coordinate
+  operation **Required qualification:** Half-open/closed conversion,
+  strand/build conventions, missing sequence levels, overlap and duplicate
+  cases; no wholesale GenomicRanges clone
+
+- **Candidate / method:** hpo / Semsimian / ontolius **Disposition and
+  activation trigger:** Reuse for a concrete phenotype/ontology consumer
+  **Required qualification:** Source/relations/IC corpus,
+  negation/onset/frequency and ambiguity; preserve unsupported semantics; verify
+  native versus Python dependency closure
+
+- **Candidate / method:** petgraph / rustworkx-core / existing Leiden
+  **Disposition and activation trigger:** Reuse graph algorithms only when a
+  defined model needs them **Required qualification:**
+  Directed/signed/weighted/multiplex semantics, objective, seeds,
+  disconnected/duplicate nodes and perturbation stability
+
+- **Candidate / method:** rsfgsea **Disposition and activation trigger:**
+  Existing-engine adoption for genuine preranked enrichment **Required
+  qualification:** Frozen universe/ranks/ties/scoring/permutations, tails/FDR
+  and leading edges; no substitution for missMethyl or CAMERA
+
+- **Candidate / method:** rsdeseq2 and specialised count models **Disposition
+  and activation trigger:** Existing-engine assessment for an admitted RNA-count
+  consumer **Required qualification:** Size factors, dispersion/GLM/shrinkage,
+  zeros/outliers, design and contrasts; no use as a continuous beta-value
+  replacement
+
+- **Candidate / method:** noodles / Rust-Bio / modkit **Disposition and
+  activation trigger:** Reuse format/sequence/modified-base tools when the assay
+  supplies those inputs **Required qualification:**
+  Format/coordinate/modification and chemistry semantics, unsupported tags and
+  independent caller comparison; not Illumina array preprocessing
+
+- **Candidate / method:** Sage / mzdata / rustyms **Disposition and activation
+  trigger:** Later assessment only if eligible raw proteomics becomes an actual
+  workload **Required qualification:** Spectra/modifications/peptides/protein
+  inference, target-decoy/FDR and known reference material; no claim these are
+  current dependencies
+
+- **Candidate / method:** nuts-rs / nutpie / existing PPL route **Disposition
+  and activation trigger:** Prefer an existing engine for a specified T04 model
+  **Required qualification:** Independent density and gradient checks,
+  Jacobians, simulation-based calibration, diagnostics, posterior agreement
+  within Monte Carlo error
+
+- **Candidate / method:** diffsol / rebop / established solver **Disposition and
+  activation trigger:** Later, for an identifiable quantitative model **Required
+  qualification:** Conservation, positivity, stiffness/events/tolerance
+  convergence or stochastic moment/distribution checks; methylation alone does
+  not identify kinetics
+
+- **Candidate / method:** num-dual / ad_trait; experimental Enzyme **Disposition
+  and activation trigger:** Add only for an actual derivative workload
+  **Required qualification:** Analytic/directional checks, transformed
+  parameters, operation coverage, compiler/support limits and end-to-end cost
+
+- **Candidate / method:** MOFA2 / mofapy2 **Disposition and activation
+  trigger:** Retain specialist route where scientifically selected; no justified
+  full Rust port yet **Required qualification:** Same latent model, missingness,
+  objective, uncertainty and stability; PCA/NMF is not equivalent
+
+- **Candidate / method:** Burn / Candle / CubeCL / other accelerator stack
+  **Disposition and activation trigger:** Deferred until qualified CPU workload
+  and measured opportunity exist **Required qualification:** Actual available
+  free hardware, precision, transfer/setup/full time, convergence/decisions and
+  deterministic fallback; choose one required stack
+
+- **Candidate / method:** Own regional/meta-analysis numerical kernels
+  **Disposition and activation trigger:** Profile-driven extension at existing
+  owner, not a pre-emptive new library **Required qualification:** Prove
+  production hotspot, preserve independent Python/R audit, fixed statistical
+  family and known-truth checks
 
 An inactive candidate has a clear activation condition and remains off the
 critical path. At activation, choose reuse, a small upstream-compatible change,

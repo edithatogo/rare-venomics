@@ -11,7 +11,8 @@ these repairs do not require another crate or repository.
 ## Scope and source identities
 
 The current-source diagnosis uses rare-venomics main
-`ed0815134a17836e741d0c92c06dd3ff6a9236ec`. The [Rust DPB implementation][rust-dpb]
+`ed0815134a17836e741d0c92c06dd3ff6a9236ec`. The [Rust DPB
+implementation][rust-dpb]
 has blob `c2bd2e3e6a58dbb1518c6b46041c585e9491be69`.
 The retained comparison uses the original reference identities and inputs in
 its [frozen contract][contract] and [receipt][receipt]. Read those identities
@@ -32,12 +33,21 @@ Do not call the discrepancies floating-point noise or relax a tolerance.
 The existing [complete receipt][receipt] includes direct supplementary
 `R_vs_Rust` comparisons. Reuse these; do not build another comparator.
 
-| Platform | Retained R versus Rust result | Consequence |
-| --- | --- | --- |
-| EPIC, 866,553 rows | raw/Q/QC exact; QCD onward held | Rust assembly is not the cause of the separate C missing-address defect |
-| EPIC | 6,628 mask differences at QCDP and QCDPB | Investigate D and P independently before end-to-end replay |
-| EPICv2, 937,690 rows | raw/Q/QC exact; QCD onward held | Preserve the passing early stages while repairing DPB |
-| EPICv2 | 1,361 mask differences at QCDP and QCDPB | Require zero unexplained mask differences before replacement |
+- **Platform:** EPIC, 866,553 rows **Retained R versus Rust result:** raw/Q/QC
+  exact; QCD onward held **Consequence:** Rust assembly is not the cause of the
+  separate C missing-address defect
+
+- **Platform:** EPIC **Retained R versus Rust result:** 6,628 mask differences
+  at QCDP and QCDPB **Consequence:** Investigate D and P independently before
+  end-to-end replay
+
+- **Platform:** EPICv2, 937,690 rows **Retained R versus Rust result:** raw/Q/QC
+  exact; QCD onward held **Consequence:** Preserve the passing early stages
+  while repairing DPB
+
+- **Platform:** EPICv2 **Retained R versus Rust result:** 1,361 mask differences
+  at QCDP and QCDPB **Consequence:** Require zero unexplained mask differences
+  before replacement
 
 These counts describe the retained candidate, not a candidate produced by this
 plan. The earlier [audit][audit] passing means that failures were faithfully
@@ -117,7 +127,8 @@ separate source of value and missingness differences after a D correction.
 
 Qualify the SeSAMe-derived view explicitly; preserve the generic helper's
 public meaning if it serves other consumers. Keep beta and M-value definitions
-separate. Add D mask provenance without relabeling it as a Q or channel-inference
+separate. Add D mask provenance without relabeling it as a Q or
+channel-inference
 failure. Audit all readers of pre-detection masks, including the independent
 DBP clone in [sample QC][rust-qc], and preserve rollback after failed stages.
 
@@ -165,7 +176,8 @@ work runs on free standard public runners with declared resource limits.
 - [ ] SR-07: Run complete six-stage EPIC and EPICv2 qualification against the
   frozen original families, plus the scoped HM450 and platform contracts already
   supported. Compare direct R/Rust as well as original and repaired C routes.
-- [ ] SR-08: Complete independent review, exact-tree strict CI and installed-hook
+- [ ]  SR-08: Complete independent review, exact-tree strict CI and
+      installed-hook
   replay, then receive the bounded method on main. Update technical readiness
   only from observed accepted evidence. Scientific and cohort admission remain
   separate; keep unsupported options held.
@@ -175,22 +187,51 @@ work runs on free standard public runners with declared resource limits.
 
 ## Required validation matrix
 
-| Boundary | Required falsification and known answers |
-| --- | --- |
-| D pools | Type-II outliers cannot change fitted Type-I maps; masked Type-I probes participate under the default; both maps use original signals |
-| D interpolation | Equal/unequal pool lengths, nonlinear targets, repeated ties, exact knots, interior fractions, zero values, both extrapolation tails |
-| D degeneracy | Missing channel, all-zero support, one unique knot, absent signals, RGdistort missing/just below/exactly/just above 10 |
-| P pools | Background-mask exclusion independent of Q; negative controls present/absent; repeated signals; 100 versus 101 observations |
-| P decisions | Both channels missing, one present, opposite-channel maximum, exact threshold and adjacent binary64 values, fractional corrected signals |
-| B estimation | 99 versus 100 positive backgrounds, zeros, upper-cap equality, outliers, zero MAD, Huber stopping/convergence and alpha floor |
-| B tails | Ordinary and extreme normal-exp arguments, high-precision mathematical oracle versus frozen reference semantics, finite/NA status |
-| Views/state | `(0,0)` and near-floor betas, exact masks and mask reasons, preserved raw values, failed-stage rollback and retry equivalence |
-| C lookup | Address permutation invariance, genuinely missing addresses, duplicate rejection and unchanged original input hashes |
-| Full export | Complete IDs/order/rows/fields, every mask and missingness disagreement, no averaging or dropping failures |
+- **Boundary:** D pools **Required falsification and known answers:** Type-II
+  outliers cannot change fitted Type-I maps; masked Type-I probes participate
+  under the default; both maps use original signals
 
-Use property and metamorphic checks where they express real invariants, alongside
+- **Boundary:** D interpolation **Required falsification and known answers:**
+  Equal/unequal pool lengths, nonlinear targets, repeated ties, exact knots,
+  interior fractions, zero values, both extrapolation tails
+
+- **Boundary:** D degeneracy **Required falsification and known answers:**
+  Missing channel, all-zero support, one unique knot, absent signals, RGdistort
+  missing/just below/exactly/just above 10
+
+- **Boundary:** P pools **Required falsification and known answers:**
+  Background-mask exclusion independent of Q; negative controls present/absent;
+  repeated signals; 100 versus 101 observations
+
+- **Boundary:** P decisions **Required falsification and known answers:** Both
+  channels missing, one present, opposite-channel maximum, exact threshold and
+  adjacent binary64 values, fractional corrected signals
+
+- **Boundary:** B estimation **Required falsification and known answers:** 99
+  versus 100 positive backgrounds, zeros, upper-cap equality, outliers, zero
+  MAD, Huber stopping/convergence and alpha floor
+
+- **Boundary:** B tails **Required falsification and known answers:** Ordinary
+  and extreme normal-exp arguments, high-precision mathematical oracle versus
+  frozen reference semantics, finite/NA status
+
+- **Boundary:** Views/state **Required falsification and known answers:**
+  `(0,0)` and near-floor betas, exact masks and mask reasons, preserved raw
+  values, failed-stage rollback and retry equivalence
+
+- **Boundary:** C lookup **Required falsification and known answers:** Address
+  permutation invariance, genuinely missing addresses, duplicate rejection and
+  unchanged original input hashes
+
+- **Boundary:** Full export **Required falsification and known answers:**
+  Complete IDs/order/rows/fields, every mask and missingness disagreement, no
+  averaging or dropping failures
+
+Use property and metamorphic checks where they express real invariants,
+alongside
 independent known answers. Add mutation tests that alter masks, remove a stage,
-drop/reorder rows, substitute NA for zero, widen a tolerance or switch an oracle.
+drop/reorder rows, substitute NA for zero, widen a tolerance or switch an
+oracle.
 All such corruptions must be rejected. Maintain f64 for the qualified numerical
 contract; separately test any binary32 export against its own declared format.
 
@@ -200,7 +241,8 @@ Keep the current contract's exact raw/Q/QC comparisons and later continuous
 gate of absolute error at most `1e-12` **or** relative error at most `1e-12`.
 Masks, channels, identities and missingness are discrete contracts; require
 exact agreement within the supported scope. The receiving comparator must
-retain denominators, paired finite/NA counts, maxima, and honest unknown metrics.
+retain denominators, paired finite/NA counts, maxima, and honest unknown
+metrics.
 Add RMS/ULP diagnostics as supplementary evidence, never replacement gates.
 
 Progress from synthetic component conformance to complete technical arrays,
