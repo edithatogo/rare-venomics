@@ -256,6 +256,264 @@ jobs:
     permissions:
       contents: read
 
+  opengrep-finding-identities:
+    name: Bounded Python SAST finding identities
+    needs: opengrep-python
+    if: ${{ always() && needs.opengrep-python.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Project exact finding identities without matched source or raw diagnostics
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import tempfile
+          from datetime import UTC, datetime
+          from pathlib import Path, PurePosixPath
+          
+          BINARY_SHA = "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808"
+          VERSION = "1.33.1"
+          root = Path.cwd().resolve()
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          receipt_path = temporary / "opengrep-finding-identities.json"
+          work = None
+          receipt = {
+              "schema_version": 1, "status": "failed", "engine_version": VERSION,
+              "binary_sha256": BINARY_SHA, "source_path": "tools/hf-release",
+              "source_repository": "edithatogo/rare-venomics",
+              "ruleset": "p/python", "severities": ["WARNING", "ERROR"],
+              "source_revision": None, "run_id": None, "run_attempt": None,
+              "scanner_exit": None, "finding_count": None, "analysis_error_count": None,
+              "scanned_file_count": None, "files": [], "findings": [],
+              "central_gate_unchanged": True, "disposition_changed": False,
+              "matched_source_or_raw_report_retained": False,
+              "raw_cleanup_complete": False,
+              "started_at_utc": datetime.now(UTC).isoformat(),
+          }
+          
+          
+          def require(condition):
+              if not condition:
+                  raise ValueError("bounded finding identity contract differs")
+          
+          
+          def canonical(value):
+              return json.dumps(
+                  value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+              ).encode()
+          
+          
+          def unique(pairs):
+              result = {}
+              for key, value in pairs:
+                  require(key not in result)
+                  result[key] = value
+              return result
+          
+          
+          def reject_constant(_value):
+              raise ValueError("nonfinite report")
+          
+          
+          def git(*args):
+              return subprocess.check_output(["git", *args], stderr=subprocess.PIPE, timeout=30)
+          
+          
+          def source_bytes(name, tracked):
+              require(isinstance(name, str) and 0 < len(name) <= 1024 and name in tracked)
+              path = PurePosixPath(name)
+              require(
+                  not path.is_absolute() and path.as_posix() == name and ".." not in path.parts
+                  and re.fullmatch(r"[A-Za-z0-9_./-]+", name) is not None
+              )
+              local = root / name
+              require(
+                  local.resolve() == local and not local.is_symlink()
+                  and local.is_file() and local.stat().st_size <= 8 * 1024 * 1024
+              )
+              raw = local.read_bytes()
+              require(raw == git("show", f"HEAD:{name}"))
+              return raw
+          
+          
+          try:
+              require(temporary.is_absolute() and temporary.resolve() == temporary)
+              require(
+                  receipt_path.resolve() == receipt_path and not receipt_path.exists()
+                  and not receipt_path.is_symlink() and not receipt_path.is_relative_to(root)
+              )
+              require(os.environ.get("GITHUB_REPOSITORY") == "edithatogo/rare-venomics")
+              require(os.environ.get("GITHUB_REPOSITORY_ID") == "1467227964")
+              revision = os.environ.get("GITHUB_SHA", "")
+              require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None)
+              require(git("rev-parse", "HEAD").decode().strip() == revision)
+              require(git("diff", "--name-only", "HEAD") == b"")
+              receipt["source_revision"] = revision
+              for name, key in (("GITHUB_RUN_ID", "run_id"), ("GITHUB_RUN_ATTEMPT", "run_attempt")):
+                  value = os.environ.get(name, "")
+                  require(re.fullmatch(r"[1-9][0-9]*", value) is not None)
+                  receipt[key] = value
+              tracked = set(git("ls-files", "-z").decode().split("\0")) - {""}
+              work = Path(tempfile.mkdtemp(prefix="opengrep-identities-", dir=temporary))
+              binary = work / "opengrep"
+              receipt["stage"] = "binary"
+              with (work / "download.stderr").open("xb") as errors:
+                  subprocess.run(
+                      ["curl", "--fail", "--silent", "--show-error", "--location",
+                       "--proto", "=https", "--proto-redir", "=https", "--tlsv1.2",
+                       "--retry", "2", "--max-time", "120", "--max-filesize", "67108864",
+                       f"https://github.com/opengrep/opengrep/releases/download/v{VERSION}/opengrep_manylinux_x86",
+                       "--output", str(binary)],
+                      check=True, stdout=subprocess.DEVNULL, stderr=errors, timeout=300,
+                  )
+              require(binary.is_file() and 0 < binary.stat().st_size <= 67108864)
+              require(hashlib.sha256(binary.read_bytes()).hexdigest() == BINARY_SHA)
+              binary.chmod(0o500)
+              version = subprocess.run(
+                  [str(binary), "--version"], capture_output=True, check=True, timeout=30
+              ).stdout.decode().strip()
+              require(version == VERSION)
+              receipt["binary_verified"] = True
+              receipt["stage"] = "native_controls"
+              for label, text, expected in (("bad", 'eval("1+1")\n', 1), ("good", 'print("safe")\n', 0)):
+                  fixture = work / f"{label}.py"
+                  fixture.write_text(text)
+                  with (work / f"{label}.stdout").open("xb") as out:
+                      with (work / f"{label}.stderr").open("xb") as err:
+                          result = subprocess.run(
+                              [str(binary), "scan", "--quiet", "--strict", "--error",
+                               "--pattern", "eval(...)", "--lang", "python", str(fixture)],
+                              stdout=out, stderr=err, timeout=30,
+                          )
+                  require(result.returncode == expected)
+              receipt["native_controls_passed"] = True
+              receipt["stage"] = "scan"
+              report_path = work / "report.json"
+              with report_path.open("xb") as out, (work / "scanner.stderr").open("xb") as err:
+                  result = subprocess.run(
+                      [str(binary), "scan", "--json", "--strict", "--error", "--config", "p/python",
+                       "--severity", "WARNING", "--severity", "ERROR", "tools/hf-release"],
+                      stdout=out, stderr=err, timeout=180,
+                  )
+              receipt["scanner_exit"] = result.returncode
+              require(0 < report_path.stat().st_size <= 16 * 1024 * 1024)
+              raw = report_path.read_bytes()
+              receipt["report_sha256"] = hashlib.sha256(raw).hexdigest()
+              report = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
+              receipt["stage"] = "projection"
+              require(isinstance(report, dict) and report.get("version") == VERSION)
+              findings, errors, paths = report.get("results"), report.get("errors"), report.get("paths")
+              require(isinstance(findings, list) and len(findings) <= 2000)
+              require(isinstance(errors, list) and len(errors) <= 2000 and isinstance(paths, dict))
+              scanned = paths.get("scanned")
+              require(isinstance(scanned, list) and 0 < len(scanned) <= 4096)
+              require(all(isinstance(name, str) for name in scanned))
+              require(len(set(scanned)) == len(scanned))
+              receipt.update(
+                  finding_count=len(findings), analysis_error_count=len(errors),
+                  scanned_file_count=len(scanned),
+              )
+              inventory = {}
+              for name in scanned:
+                  require(name.startswith("tools/hf-release/") and name.endswith(".py"))
+                  content = source_bytes(name, tracked)
+                  inventory[name] = {
+                      "path": name, "sha256": hashlib.sha256(content).hexdigest(),
+                      "size_bytes": len(content), "line_count": len(content.splitlines()),
+                  }
+              declaration = json.loads(
+                  source_bytes(".github/opengrep-reviewed-findings.json", tracked),
+                  object_pairs_hook=unique, parse_constant=reject_constant,
+              )
+              require(isinstance(declaration, dict) and isinstance(declaration.get("files"), list))
+              declared = declaration["files"]
+              require(
+                  len(declared) == len(inventory)
+                  and all(isinstance(item, dict) for item in declared)
+                  and {item.get("path") for item in declared} == set(inventory)
+                  and all(item.get("sha256") == inventory[item["path"]]["sha256"] for item in declared)
+              )
+              receipt["files"] = [inventory[name] for name in sorted(inventory)]
+              receipt["declared_scan_coverage_matched"] = True
+              seen = set()
+              for item in findings:
+                  require(isinstance(item, dict))
+                  name, rule = item.get("path"), item.get("check_id")
+                  start, end, extra = item.get("start"), item.get("end"), item.get("extra")
+                  require(name in inventory and isinstance(rule, str))
+                  require(re.fullmatch(r"[A-Za-z0-9_.:/-]{1,512}", rule) is not None)
+                  require(isinstance(start, dict) and isinstance(end, dict) and isinstance(extra, dict))
+                  first, last, severity = start.get("line"), end.get("line"), extra.get("severity")
+                  require(
+                      type(first) is int and type(last) is int
+                      and 1 <= first <= last <= inventory[name]["line_count"] + 1
+                      and severity in ("WARNING", "ERROR")
+                  )
+                  fingerprint = hashlib.sha256(canonical(item)).hexdigest()
+                  require((name, fingerprint) not in seen)
+                  seen.add((name, fingerprint))
+                  receipt["findings"].append({
+                      "path": name, "check_id": rule, "start_line": first, "end_line": last,
+                      "severity": severity, "source_sha256": inventory[name]["sha256"],
+                      "finding_sha256": fingerprint,
+                  })
+              require(not errors and result.returncode == (1 if findings else 0))
+              require(git("rev-parse", "HEAD").decode().strip() == revision)
+              require(git("diff", "--name-only", "HEAD") == b"")
+              receipt.update(status="identities_projected", stage="complete")
+          except Exception as error:
+              receipt.update(status="failed", failure_type=type(error).__name__)
+          finally:
+              if work is not None:
+                  try:
+                      shutil.rmtree(work)
+                  except OSError:
+                      receipt.update(status="failed", cleanup_failed=True)
+              clean = work is None or (not work.exists() and not work.is_symlink())
+              receipt["raw_cleanup_complete"] = clean
+              receipt["matched_source_or_raw_report_retained"] = not clean
+              if not clean:
+                  receipt.update(status="failed", cleanup_failed=True)
+              receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
+          
+          try:
+              encoded = (json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+              require(len(encoded) <= 2 * 1024 * 1024)
+              require(
+                  receipt_path.resolve() == receipt_path and not receipt_path.exists()
+                  and not receipt_path.is_symlink() and not receipt_path.is_relative_to(root)
+              )
+              with receipt_path.open("xb") as stream:
+                  stream.write(encoded)
+          except (OSError, ValueError):
+              raise SystemExit(1) from None
+          raise SystemExit(0 if receipt["status"] == "identities_projected" else 1)
+          PY
+      - name: Preserve only bounded finding identities
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: opengrep-identities-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/opengrep-finding-identities.json
+          if-no-files-found: error
+          retention-days: 14
+
   codeql-qualified:
     name: CodeQL qualification (${{ matrix.language }})
     runs-on: ubuntu-24.04
