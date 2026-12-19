@@ -62,11 +62,9 @@ class TestMedallionLiveChecks(unittest.TestCase):
 
         # Empty public file list triggers explicit error
         no_files: dict[str, Any] = json.loads(json.dumps(snap))
-        no_files["layers"]["layer_2_study_context"]["nodes"] = [
-            n
-            for n in no_files["layers"]["layer_2_study_context"]["nodes"]
-            if n.get("kind") != "file"
-        ]
+        for node in no_files["layers"]["layer_2_study_context"]["nodes"]:
+            if node.get("kind") == "file":
+                node["attrs"]["access"] = "restricted"
         no_files["snapshot_id"] = lhg._canonical_sha256(
             {
                 "schema_version": no_files["schema_version"],

@@ -3,10 +3,24 @@
   "hub_repository": "edithatogo/rare-omics-atlas",
   "uri_template": "hf://datasets/{hub_repository}/silver/{modality}/{dataset_id}/{table}.parquet",
   "duckdb_read_template": "SELECT * FROM read_parquet('{uri}') LIMIT 100",
+  "column_types": {
+    "dataset_id": "string", "sample_id": "string", "probe_id": "string",
+    "gene_symbol": "string", "gene_id": "string", "beta_value": "float64",
+    "normalized_count": "float64", "tissue": "string", "condition": "string",
+    "batch": "string", "platform": "string", "peptide_id": "string",
+    "intensity": "float64", "uniprot_accession": "string", "taxon_id": "string",
+    "venom_gland_flag": "bool", "cohort_id": "string", "phenotype_id": "string",
+    "count": "int64", "denominator": "int64", "outcome_scope": "string",
+    "star_allele": "string", "drug_id": "string", "cpic_level": "string",
+    "edition": "string", "guideline_url": "string", "genome_build": "string",
+    "mapping_status": "string", "entity_id": "string"
+  },
   "modalities": {
     "methylation": {
       "required_columns": ["dataset_id", "sample_id", "probe_id", "beta_value", "gene_symbol"],
       "feature_id_column": "probe_id",
+      "feature_map_columns": ["dataset_id", "probe_id", "genome_build", "mapping_status", "entity_id", "gene_symbol"],
+      "units": {"beta_value": "fraction"},
       "anchor_entity_type": "gene",
       "sample_metadata_columns": ["dataset_id", "sample_id", "tissue", "condition", "batch"],
       "embed_raw_matrix_in_graph": false

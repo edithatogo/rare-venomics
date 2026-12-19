@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -80,13 +81,31 @@ def load_silver_schemas(root: Path = ROOT) -> dict[str, Any]:
             or spec.get("embed_raw_matrix_in_graph") is not False
         ):
             raise ValueError(f"Invalid Silver modality contract: {mod_name}")
+        for table in ("required_columns", "sample_metadata_columns", "feature_map_columns"):
+            if table in spec:
+                table_types(spec, table, schemas)
     return schemas
+
+
+def table_types(spec: dict[str, Any], table: str, schemas: dict[str, Any]) -> dict[str, str]:
+    """Return the ordered, non-null scalar columns of a declared table."""
+    columns = cast(list[str], spec[table])
+    types = cast(dict[str, str], schemas.get("column_types", {}))
+    if (
+        not columns
+        or len(set(columns)) != len(columns)
+        or any(types.get(col) not in ("string", "float64", "int64", "bool") for col in columns)
+    ):
+        raise ValueError("Invalid Silver column types or duplicate columns")
+    return {col: types[col] for col in columns}
 
 
 def validate_silver_record(
     modality: str,
     record: dict[str, Any],
     schemas: dict[str, Any],
+    *,
+    table: str = "required_columns",
 ) -> None:
     """Fail-closed validation of one Silver feature record."""
     modalities = cast(dict[str, Any], schemas["modalities"])
@@ -96,14 +115,37 @@ def validate_silver_record(
         if forbidden in record:
             raise ValueError(f"Raw dense matrix key forbidden in Silver record: {forbidden}")
     spec = cast(dict[str, Any], modalities[modality])
-    required_columns = cast(list[str], spec["required_columns"])
-    for col in required_columns:
+    types = table_types(spec, table, schemas)
+    for col, kind in types.items():
         if col not in record or record[col] is None:
             raise ValueError(f"Missing required Silver column {col!r} for {modality}")
-        if col.endswith("_id") or col in {"gene_symbol", "star_allele", "cpic_level"}:
-            val = record[col]
-            if not isinstance(val, str) or not val.strip():
-                raise ValueError(f"Silver identifier column {col!r} must be a non-empty string")
+        val = record[col]
+        if kind == "string" and (not isinstance(val, str) or not val.strip()):
+            raise ValueError(f"Silver column {col!r} must be a non-empty string")
+        if kind == "float64" and (type(val) is not float or not math.isfinite(val)):
+            raise ValueError(f"Expected finite float64 for {col}")
+        if kind == "bool" and type(val) is not bool:
+            raise ValueError(f"Expected boolean for {col}")
+        if kind == "int64" and (type(val) is not int or not 0 <= val < 2**63):
+            raise ValueError(f"Expected nonnegative int64 for {col}")
+    if set(record) != set(types):
+        raise ValueError("Unexpected Silver column")
+    if "beta_value" in record and not 0 <= record["beta_value"] <= 1:
+        raise ValueError("Beta fraction outside [0, 1]")
+    if "count" in record and record["count"] > record["denominator"]:
+        raise ValueError("Count exceeds denominator")
+
+
+def pinned_feature_query(modality: str, dataset_id: str, revision: str) -> str:
+    """Render a bounded preview at an explicit Hub commit. The caller verifies admission."""
+    if (
+        not re.fullmatch(r"[a-z0-9_]+", dataset_id)
+        or not re.fullmatch(r"[a-z0-9_]+", modality)
+        or not re.fullmatch(r"[0-9a-f]{40}", revision)
+    ):
+        raise ValueError("Expected canonical Silver identifiers and immutable Hub revision")
+    uri = f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/silver/{modality}/{dataset_id}"
+    return f"SELECT * FROM read_parquet('{uri}/features.parquet') LIMIT 100"
 
 
 def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:
@@ -149,7 +191,6 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
 
     hub_repo = cast(str, schemas["hub_repository"])
     uri_template = cast(str, schemas["uri_template"])
-    duckdb_template = cast(str, schemas["duckdb_read_template"])
     modalities_spec = cast(dict[str, Any], schemas["modalities"])
 
     tables: list[dict[str, Any]] = []
@@ -168,7 +209,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
             spec = cast(dict[str, Any], modalities_spec[mod])
             table_key = f"{mod}:{dataset_id}"
             if table_key in seen_ids:
-                continue
+                raise ValueError(f"Ambiguous Silver table identity: {table_key}")
             seen_ids.add(table_key)
             features_uri = uri_template.format(
                 hub_repository=hub_repo,
@@ -199,7 +240,6 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
                     "features_uri": features_uri,
                     "sample_metadata_uri": sample_uri,
                     "feature_entity_map_uri": anchor_uri,
-                    "duckdb_sample_query": duckdb_template.format(uri=features_uri),
                     "embed_raw_matrix_in_graph": False,
                 }
             )
@@ -241,7 +281,6 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
                         dataset_id=dataset_id,
                         table="feature_entity_map",
                     ),
-                    "duckdb_sample_query": duckdb_template.format(uri=features_uri),
                     "embed_raw_matrix_in_graph": False,
                 }
             )
@@ -249,6 +288,12 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
     tables.sort(key=lambda item: (item["modality"], item["dataset_id"]))
     modality_counts: dict[str, int] = {}
     for t in tables:
+        t["publication_verified"] = False
+        t["scientific_admission"] = False
+        t["feature_types"] = table_types(
+            modalities_spec[t["modality"]], "required_columns", schemas
+        )
+        t["duckdb_sample_query"] = None
         modality_counts[t["modality"]] = modality_counts.get(t["modality"], 0) + 1
 
     return {

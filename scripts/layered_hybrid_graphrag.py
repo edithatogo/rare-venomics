@@ -134,7 +134,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
         )
     for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
         ds_id = cast(str, tbl["dataset_id"])
-        ds_node_id = f"dataset:{ds_id}"
+        ds_node_id = f"dataset:{tbl['modality']}:{ds_id}"
         l0_nodes.append(
             {
                 "id": ds_node_id,
@@ -142,6 +142,8 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
                 "label": ds_id,
                 "modality": tbl["modality"],
                 "features_uri": tbl["features_uri"],
+                "feature_types": tbl["feature_types"],
+                "publication_verified": False,
                 "summary": f"Silver dataset {ds_id} modality {tbl['modality']} {tbl['source_accession']}",
             }
         )
@@ -149,7 +151,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
             {
                 "source": ds_node_id,
                 "target": f"hub:{backup_audit['hub_repository']}",
-                "relation": "archived_in",
+                "relation": "planned_in",
             }
         )
     l0_nodes.append(
@@ -179,7 +181,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
         }
 
     for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
-        ds_node_id = f"dataset:{tbl['dataset_id']}"
+        ds_node_id = f"dataset:{tbl['modality']}:{tbl['dataset_id']}"
         anchor_type = cast(str, tbl["anchor_entity_type"])
         aid = f"anchor:{anchor_type}:{tbl['modality']}"
         l1_anchors.setdefault(
@@ -196,7 +198,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
             {
                 "source": ds_node_id,
                 "target": aid,
-                "relation": "has_anchor_bridge",
+                "relation": "has_modality",
             }
         )
 
@@ -298,11 +300,95 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
+def input_graph_rev(snapshot: dict[str, Any]) -> str:
+    """Hash only input Layers 0-2 so Layer 3 Gold writes do not bust caches."""
+    layers = cast(dict[str, Any], snapshot["layers"])
+    return _canonical_sha256(
+        {
+            "schema_version": snapshot.get("schema_version"),
+            "hub_repository": snapshot.get("hub_repository"),
+            "layer_0_provenance": layers.get("layer_0_provenance"),
+            "layer_1_biological_anchors": layers.get("layer_1_biological_anchors"),
+            "layer_2_study_context": layers.get("layer_2_study_context"),
+        }
+    )
+
+
+def metadata_receipt(edge: dict[str, Any], graph_rev: str) -> dict[str, Any]:
+    """Bind every metadata field to the exact input graph. This never admits results."""
+    payload = {key: value for key, value in edge.items() if key != "evidence_sha256"}
+    return {
+        "cell_id": edge["cell_id"],
+        "tranche_id": edge["tranche_id"],
+        "tier": edge["tier"],
+        "graph_rev": graph_rev,
+        "scientific_admission": False,
+        "evidence_sha256": _canonical_sha256({"graph_rev": graph_rev, "edge": payload}),
+    }
+
+
+def _gold_records(
+    edges: list[dict[str, Any]], receipts: list[dict[str, Any]], graph_rev: str, datasets: set[str]
+) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
+    records: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for raw in cast(list[object], edges):
+        if not isinstance(raw, dict):
+            raise ValueError("Invalid Gold edge")
+        edge = cast(dict[str, Any], raw)
+        if set(edge) != {*_GOLD_REQUIRED_FIELDS, "freeze_sha256"}:
+            raise ValueError("Invalid Gold edge fields")
+        for key in _GOLD_REQUIRED_FIELDS:
+            if not isinstance(edge[key], str) or not edge[key].strip():
+                raise ValueError(f"Invalid Gold edge field: {key}")
+        cid, tier, freeze = edge["cell_id"], edge["tier"], edge["freeze_sha256"]
+        if (
+            not re.fullmatch("[0-9a-f]{64}", cid)
+            or cid in records
+            or edge["source_dataset_id"] not in datasets
+            or edge["target_dataset_id"] not in datasets
+            or edge["metric"] != "contract_readiness_concordance"
+            or edge["direction"] != "unassessed_metadata_only"
+            or tier not in ("exploratory_atlas", "confirmatory")
+            or (tier == "exploratory_atlas" and freeze is not None)
+            or (
+                tier == "confirmatory"
+                and (not isinstance(freeze, str) or not re.fullmatch("[0-9a-f]{64}", freeze))
+            )
+        ):
+            raise ValueError("Invalid Gold edge identity or metadata scope")
+        expected = metadata_receipt(edge, graph_rev)
+        if edge["evidence_sha256"] != expected["evidence_sha256"]:
+            raise ValueError("Invalid Gold edge evidence")
+        records[cid] = (dict(edge), expected)
+    if len(receipts) != len(records) or sorted(_canonical_sha256(r) for r in receipts) != sorted(
+        _canonical_sha256(pair[1]) for pair in records.values()
+    ):
+        raise ValueError("Gold receipts do not match metadata edges")
+    return records
+
+
+def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
+    return {
+        node["label"]
+        for node in snapshot["layers"]["layer_0_provenance"]["nodes"]
+        if node.get("kind") == "silver_dataset"
+    }
+
+
+def _identifier(item: object, field: str) -> str:
+    if not isinstance(item, dict):
+        return ""
+    value = cast(dict[str, Any], item).get(field)
+    return value if isinstance(value, str) and value.strip() else ""
+
+
 def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
     """Verify graph completeness, layer integrity, and snapshot_id before analysis."""
     errors: list[str] = []
     if snapshot.get("schema_version") != 1:
         errors.append("schema_version must be 1")
+    if snapshot.get("scientific_admission") is not False:
+        errors.append("metadata graph cannot admit science")
     if snapshot.get("graph_complete") is not True:
         errors.append("graph_complete must be true")
     layers_raw = snapshot.get("layers")
@@ -338,6 +424,33 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
             or not isinstance(gold_map.get("receipts"), list)
         ):
             errors.append("invalid layer_3_gold_results structure")
+
+    if not errors:
+        inputs = [
+            layers[k]
+            for k in ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
+        ]
+        nodes = [n for layer in inputs for n in layer["nodes"]]
+        ids = {_identifier(node, "id") for node in nodes}
+        if "" in ids or len(ids) != len(nodes):
+            errors.append("invalid or duplicate graph node identity")
+        elif any(
+            _identifier(e, "source") not in ids or _identifier(e, "target") not in ids
+            for layer in inputs
+            for e in layer["edges"]
+        ):
+            errors.append("unresolved graph endpoint")
+        else:
+            gold = layers["layer_3_gold_results"]
+            try:
+                _gold_records(
+                    gold["edges"],
+                    gold["receipts"],
+                    input_graph_rev(snapshot),
+                    _dataset_ids(snapshot),
+                )
+            except ValueError as exc:
+                errors.append(str(exc))
 
     expected_id = _canonical_sha256(
         {
@@ -442,19 +555,15 @@ def merge_gold_edges(
     snap_copy = cast(dict[str, Any], json.loads(json.dumps(snapshot)))
     snap_copy_layers = cast(dict[str, Any], snap_copy["layers"])
     gold = cast(dict[str, Any], snap_copy_layers["layer_3_gold_results"])
-    by_cell: dict[str, dict[str, Any]] = {
-        cast(str, e["cell_id"]): e for e in cast(list[dict[str, Any]], gold["edges"])
-    }
-    for edge in gold_edges:
-        for req in _GOLD_REQUIRED_FIELDS:
-            if req not in edge or not isinstance(edge[req], str) or not edge[req].strip():
-                raise ValueError(f"Invalid Gold edge field: {req}")
-        by_cell[edge["cell_id"]] = dict(edge)
-
-    gold["edges"] = [by_cell[k] for k in sorted(by_cell)]
-    if receipts:
-        gold_receipts = cast(list[dict[str, Any]], gold["receipts"])
-        gold["receipts"] = [*gold_receipts, *receipts]
+    revision = input_graph_rev(snapshot)
+    datasets = _dataset_ids(snapshot)
+    records = _gold_records(gold["edges"], gold["receipts"], revision, datasets)
+    for cid, pair in _gold_records(gold_edges, receipts or [], revision, datasets).items():
+        if cid in records and records[cid] != pair:
+            raise ValueError("Contradictory Gold evidence for an existing cell")
+        records[cid] = pair
+    gold["edges"] = [records[cid][0] for cid in sorted(records)]
+    gold["receipts"] = [records[cid][1] for cid in sorted(records)]
     snap_copy["snapshot_id"] = _canonical_sha256(
         {
             "schema_version": snap_copy["schema_version"],
