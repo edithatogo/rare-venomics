@@ -1,7 +1,6 @@
 """Failure reporting must never replace a publication input."""
 
 import hashlib
-import importlib.util
 import json
 import sys
 import tempfile
@@ -12,13 +11,13 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-SPEC = importlib.util.spec_from_file_location(
-    "publisher", Path(__file__).parents[1] / "publisher.py"
-)
-assert SPEC is not None and SPEC.loader is not None
-PUBLISHER = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = PUBLISHER
-SPEC.loader.exec_module(PUBLISHER)
+TOOL_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(TOOL_ROOT))
+import publisher as PUBLISHER  # noqa: E402
+
+publisher_source = getattr(PUBLISHER, "__file__", None)
+if publisher_source is None or Path(publisher_source).resolve() != TOOL_ROOT / "publisher.py":
+    raise ImportError("publisher receipt tests imported a different source path")
 
 
 class ReceiptInputProtection(unittest.TestCase):

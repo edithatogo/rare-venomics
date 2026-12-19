@@ -211,10 +211,10 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.commit = self.stack.enter_context(patch.object(ref.pub, "commit_verified_payloads"))
 
     @staticmethod
-    def load_publisher_test_module():
+    def load_publisher_test_module(filename):
         spec = importlib.util.spec_from_file_location(
             "reference_publisher_order_fixture",
-            ROOT / "tools/hf-release/tests/test_publisher.py",
+            ROOT / "tools/hf-release/tests" / filename,
         )
         assert spec is not None and spec.loader is not None
         module = importlib.util.module_from_spec(spec)
@@ -226,24 +226,33 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.assertIs(sys.modules["publisher"], canonical)
         self.assertIs(ref.replay.pub, canonical)
         with patch.dict(sys.modules, {"publisher": canonical}):
-            publisher_tests = self.load_publisher_test_module()
-            self.assertIs(publisher_tests.publisher, canonical)
-            self.assertIs(sys.modules["publisher"], canonical)
-            self.assertIs(ref.replay.pub, canonical)
-            with self.assertRaisesRegex(canonical.ReleaseError, "identity fixture"):
-                ref.require(False, "identity fixture")
+            for filename, attribute in (
+                ("test_publisher.py", "publisher"),
+                ("test_publisher_receipt.py", "PUBLISHER"),
+            ):
+                with self.subTest(module=filename):
+                    publisher_tests = self.load_publisher_test_module(filename)
+                    self.assertIs(getattr(publisher_tests, attribute), canonical)
+                    self.assertIs(sys.modules["publisher"], canonical)
+                    self.assertIs(ref.replay.pub, canonical)
+                    with self.assertRaisesRegex(canonical.ReleaseError, "identity fixture"):
+                        ref.require(False, "identity fixture")
 
     def test_publisher_loader_rejects_a_cached_module_from_a_different_source(self):
         canonical = ref.pub
-        for source in (None, str(self.base / "other-publisher.py")):
-            foreign = types.ModuleType("publisher")
-            if source is not None:
-                foreign.__file__ = source
-            with self.subTest(source=source), patch.dict(sys.modules, {"publisher": foreign}):
-                with self.assertRaisesRegex(ImportError, "different source path"):
-                    self.load_publisher_test_module()
-                self.assertIs(sys.modules["publisher"], foreign)
-            self.assertIs(sys.modules["publisher"], canonical)
+        for filename in ("test_publisher.py", "test_publisher_receipt.py"):
+            for source in (None, str(self.base / "other-publisher.py")):
+                foreign = types.ModuleType("publisher")
+                if source is not None:
+                    foreign.__file__ = source
+                with (
+                    self.subTest(module=filename, source=source),
+                    patch.dict(sys.modules, {"publisher": foreign}),
+                ):
+                    with self.assertRaisesRegex(ImportError, "different source path"):
+                        self.load_publisher_test_module(filename)
+                    self.assertIs(sys.modules["publisher"], foreign)
+                self.assertIs(sys.modules["publisher"], canonical)
 
     def test_fixed_contract_and_independent_hold_are_bound(self):
         manifest, review = ref.read_contract(self.raw, self.review_raw, NOTICE)
