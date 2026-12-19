@@ -97,9 +97,10 @@ def request_url() -> str:
 def source_identity(root: Path) -> Record:
     contract = acquisition.record(acquisition.local_path(root, CONTRACT_PATH))
     require(
-        contract.get("schema_version") == 1
+        type(contract.get("schema_version")) is int
+        and contract["schema_version"] == 1
         and contract.get("inventory_id") == INVENTORY_ID
-        and contract.get("spec") == SPEC,
+        and canonical(contract.get("spec")) == canonical(SPEC),
         "fixed ENA contract differs",
     )
     bindings: list[Record] = []
@@ -435,6 +436,8 @@ def main(argv: list[str] | None = None) -> int:
             except OSError:
                 receipt.update(status="failed", cleanup_failed=True)
             receipt["raw_metadata_retained"] = work.exists() or work.is_symlink()
+            if receipt["raw_metadata_retained"]:
+                receipt.update(status="failed", cleanup_failed=True)
         receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
     try:
         write_receipt(destination, receipt)

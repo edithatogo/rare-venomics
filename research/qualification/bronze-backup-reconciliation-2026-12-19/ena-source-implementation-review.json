@@ -4,19 +4,19 @@
   "source_base": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
   "authored_on": "2026-12-19",
   "author": "/root/rust_science_assurance",
-  "status": "pending_independent_source_review",
+  "status": "pending_independent_repair_delta_review",
   "review_mode": "source_only",
   "source_bindings": [
     {
       "path": "scripts/ena_source_inventory.py",
-      "sha": "f6c7f3b3019f3682890dc682c8bf31c8af1050fd",
-      "size_bytes": 16925,
+      "sha": "a32764788121778d3df42518476b91c83f00f9d5",
+      "size_bytes": 17117,
       "identity_algorithm": "git_blob_sha1"
     },
     {
       "path": "scripts/tests/test_ena_source_inventory.py",
-      "sha": "3dcf81b9db874f6db2fafaacce76f91fcb04bb0f",
-      "size_bytes": 21874,
+      "sha": "3161159cb00c44aa0b8bb87b87e4117107f735c8",
+      "size_bytes": 23584,
       "identity_algorithm": "git_blob_sha1"
     },
     {
@@ -35,7 +35,7 @@
     "Technical run/file counts remain separate from the earlier 25-run observation, rights, source completeness and biological independence."
   ],
   "authored_offline_controls": {
-    "count": 25,
+    "count": 27,
     "execution_status": "not_executed_during_authoring",
     "scopes": [
       "Exact TSV header and width, invalid/empty bytes, study aliases and unique technical run identifiers.",
@@ -44,7 +44,8 @@
       "Finite transfer/row/file/list/cell/locator/receipt boundaries and the one fixed request.",
       "Current-main/manual/source/runtime rejection before transport and source-drift rejection after receiving.",
       "Distinct new external work/receipt paths, existing and symlink rejection, final receipt race, unsafe provider output and exclusive receipt creation.",
-      "Sanitized transfer/parse failure receipts, opaque projection, metadata-response/source/payload bindings and visible cleanup failures."
+      "Sanitized transfer/parse failure receipts, opaque projection, metadata-response/source/payload bindings and visible cleanup failures.",
+      "Boolean/float aliases cannot satisfy the fixed integer contract; an observed remaining work path after cleanup prevents success."
     ]
   },
   "reuse_decision": {
@@ -73,5 +74,32 @@
     "source_inventory_complete": false,
     "scientific_admission": false,
     "readiness_changed": false
-  }
+  },
+  "reviewed_predecessor": "4f218f69334808f744fc3a6f0a7895899b245ca3",
+  "source_review_observations": [
+    {
+      "reviewer": "/root",
+      "role": "integrator_source_review",
+      "mode": "source_only",
+      "finding": "Require an exact int schema_version and canonical JSON equality for spec; ordinary Python equality accepted boolean/float aliases.",
+      "repair": "Exact type and canonical JSON comparison with negative controls; no scope or source-identity-model expansion."
+    },
+    {
+      "reviewer": "/root/rust_science_assurance",
+      "role": "author_source_review",
+      "mode": "source_only",
+      "finding": "Remaining work after cleanup must force failed status rather than merely report retention.",
+      "repair": "A final observed work path sets failed status and cleanup_failed; no-op cleanup regression added."
+    },
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "role": "independent_agent",
+      "mode": "source_only",
+      "reviewed_commit": "4f218f69334808f744fc3a6f0a7895899b245ca3",
+      "decision": "accepted_subject_to_exact_type_and_residual_cleanup_repairs",
+      "scope": "All four files and 25 authored tests, including the reused acquisition.download implementation; no additional blocking defect found.",
+      "execution_observed": false,
+      "live_ena_response_observed": false
+    }
+  ]
 }

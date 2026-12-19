@@ -382,6 +382,14 @@ class EnaReceivingTests(unittest.TestCase):
         self.assertTrue(value["cleanup_failed"])
         self.assertTrue(value["raw_metadata_retained"])
 
+    def test_remaining_work_after_cleanup_cannot_be_reported_as_success(self):
+        with patch.object(ena.shutil, "rmtree"):
+            code, value, _fetch, _guard = self.invoke()
+        self.assertEqual(code, 1)
+        self.assertEqual(value["status"], "failed")
+        self.assertTrue(value["cleanup_failed"])
+        self.assertTrue(value["raw_metadata_retained"])
+
     def test_receipt_budget_failure_does_not_leave_private_work(self):
         with (
             patch.dict(ena.LIMITS, {"max_receipt_bytes": 1}),
@@ -423,6 +431,38 @@ class EnaReceivingTests(unittest.TestCase):
         path.write_text(json.dumps(contract))
         with self.assertRaises(ValueError):
             ena.source_identity(root)
+
+    def test_contract_rejects_boolean_and_float_aliases_for_fixed_integers(self):
+        root = self.base / "typed-checkout"
+        for name in ena.CODE:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic source binding\n")
+        original = {
+            "schema_version": 1,
+            "inventory_id": ena.INVENTORY_ID,
+            "spec": copy.deepcopy(ena.SPEC),
+        }
+        mutations = []
+        boolean_schema = copy.deepcopy(original)
+        boolean_schema["schema_version"] = True
+        mutations.append(boolean_schema)
+        float_schema = copy.deepcopy(original)
+        float_schema["schema_version"] = 1.0
+        mutations.append(float_schema)
+        for value in (False, 0.0):
+            changed = copy.deepcopy(original)
+            changed["spec"]["limit"] = value
+            mutations.append(changed)
+        float_retries = copy.deepcopy(original)
+        float_retries["spec"]["limits"]["retries"] = 1.0
+        mutations.append(float_retries)
+        path = root / ena.CONTRACT_PATH
+        for changed in mutations:
+            with self.subTest(changed=changed):
+                path.write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    ena.source_identity(root)
 
 
 class EnaSourceGuardTests(unittest.TestCase):
