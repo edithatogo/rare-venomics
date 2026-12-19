@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T02-HOSTED-WORKFLOW-01",
+  "record_type": "source_admission_boundary_review",
+  "source_base_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+  "review_mode": "implementation_source_only",
+  "reviewer": "/root/rust_science_assurance",
+  "independent_review": "pending",
+  "tests_executed": false,
+  "numerical_execution": false,
+  "scientific_admission": false,
+  "source_evidence": [
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/pull/401",
+      "accepted_head": "d779186a41c523c35186622392b954ecbc08895e",
+      "boundary": "Existing CpG N1 does not admit regional/pathway execution."
+    },
+    {
+      "path": "scripts/t02_regional_pathway_inference.py",
+      "revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+      "functions": [
+        "run_execute_mode",
+        "run_execute_real_mode"
+      ],
+      "boundary": "Both scientific entry points remain held."
+    }
+  ],
+  "finding": "The separate hosted runner accepted a caller-owned approval flag plus the CpG protocol digest while the canonical regional/pathway entry points were held.",
+  "repair": [
+    "execute-admitted rejects before input reads, output preparation or numerical helpers.",
+    "qualify-synthetic requires a literal true synthetic_roundtrip_fixture marker and emits synthetic-only, non-admitting scope.",
+    "Existing numerical controls move to the synthetic route unchanged.",
+    "The received selected40 synthetic round-trip calls the distinct synthetic command and verifies its scope.",
+    "Workflow retains qualification and a fail-closed reserved empirical mode."
+  ],
+  "ownership": {
+    "integrator": "root",
+    "existing_runner_package_status": "received",
+    "existing_builder_package": "WP-T02-SELECTED40-BUNDLE-BUILDER-01",
+    "existing_builder_package_status": "received",
+    "active_regional_package": "WP-T02-REGIONAL-PATHWAY-01",
+    "active_regional_inference_paths_unchanged": true,
+    "open_pull_requests_observed": [
+      427,
+      431,
+      432
+    ],
+    "no_observed_overlap": true
+  },
+  "files": [
+    {
+      "path": "scripts/t02_regional_pathway_runner.py",
+      "prior_blob": "fc2ed957b0353e77d2f1fee6372fd7b4a37d41da",
+      "sha256": "12fffff7ad5cb1eef653f2d18dfa8048eed4225fe08fabc7001e4d002a4661af"
+    },
+    {
+      "path": "scripts/tests/test_t02_regional_pathway_runner.py",
+      "prior_blob": "d20f93217264cde655c5c87390bfb6d07bb796b1",
+      "sha256": "864bd7804fd2c125345d51d077d3487ce5fcca3a281b8fcff6c8bed9eb842436"
+    },
+    {
+      "path": ".github/workflows/t02-regional-pathway.yml",
+      "prior_blob": "79995b15662f3cd3622e815371dd979a2463c961",
+      "sha256": "328ac96c5a72a290816555e5fa539d1cd22d93f7e6d5beadf88570ee27f0a824"
+    },
+    {
+      "path": "scripts/t02_selected40_bundle_builder.py",
+      "prior_blob": "1a8e24bb62fbd2d6cd2598c2dfed9157eac8400d",
+      "sha256": "694b4aee6aa1132bd77f5850a5f12eff89df807b0e896a1c7053d5f82d435091"
+    },
+    {
+      "path": "scripts/tests/test_t02_selected40_bundle_builder.py",
+      "prior_blob": "14567e9b02ffe8dcf33438654aa050b01ebdf492",
+      "sha256": "b0abbe33c6ad43baf4bcd5c51ff69ee1b0d070a1d07122f4391ba784f144403d"
+    }
+  ],
+  "verification_required": [
+    "Independent source review of all changed paths.",
+    "Exact current-base installed native-hook replay and full hosted Strict checks.",
+    "Existing selected40 synthetic round-trip and new empirical pre-read rejection controls.",
+    "Changed-blob verification and receiving-main evidence."
+  ],
+  "remaining_holds": [
+    "Separate prospective regional/pathway N1 and admission.",
+    "Actual native-export, mapping, universe and calibrated-method bindings.",
+    "Qualified eligible execution environment and independent scientific receiving.",
+    "No new empirical source, protocol, patient-data processing, publication or milestone promotion."
+  ]
+}

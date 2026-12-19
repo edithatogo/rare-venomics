@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Hosted qualification and admitted-cohort runner for T02 regional DMR and CAMERA inference."""
+"""Synthetic T02 regional/pathway qualification; empirical execution remains held."""
 
 from __future__ import annotations
 
@@ -253,7 +253,10 @@ class CohortDescriptor(TypedDict):
 class ExecutionManifest(TypedDict):
     schema_version: int
     work_package_id: str
-    mode: Literal["execute-admitted"]
+    mode: Literal["qualify-synthetic"]
+    result_scope: Literal["synthetic_qualification_only"]
+    synthetic_roundtrip_fixture: Literal[True]
+    scientific_admission: Literal[False]
     promotes_t02_results: Literal[False]
     requires_independent_receiving: Literal[True]
     protocol_sha256: str
@@ -1051,8 +1054,25 @@ def run_execute_admitted(
     out_dir: Path,
     *,
     protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
+) -> NoReturn:
+    """Keep the hosted entry point at the same admission boundary received in PR401."""
+    # The received CpG N1 holds regional inference and does not admit pathways.
+    # A caller-supplied approval flag or digest cannot extend that frozen scope.
+    # Reject before reading input paths, preparing output, or calling numerical helpers.
+    raise ValueError(
+        "T02 regional/pathway execution is held: separate verified regional/pathway "
+        "N1/admission, bound native exports and a qualified execution route are required"
+    )
+
+
+def run_qualify_synthetic(
+    cohort_bundle: Path,
+    expected_sha256: str,
+    out_dir: Path,
+    *,
+    protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
 ) -> ExecutionManifest:
-    """Execute admitted GSE97362/GSE116300 T02 inference with discovery-locked parameters."""
+    """Qualify explicitly synthetic cohort-shaped fixtures without scientific admission."""
     _require_fresh_out_dir(out_dir)
     expected_hex = _normalize_sha256_hex(expected_sha256, "expected_sha256")
     requested_protocol = _normalize_sha256_hex(protocol_sha256, "protocol_sha256")
@@ -1072,6 +1092,8 @@ def run_execute_admitted(
         )
 
     bundle = _require_mapping(loads_strict_json(raw_bytes.decode("utf-8")), "cohort_bundle")
+    if bundle.get("synthetic_roundtrip_fixture") is not True:
+        raise ValueError("qualify-synthetic requires synthetic_roundtrip_fixture=true")
     if bundle.get("cohort_admission_approved") is not True:
         raise ValueError("cohort_admission_approved must be explicitly true before execution")
     bundle_protocol = _normalize_sha256_hex(bundle.get("protocol_sha256"), "bundle.protocol_sha256")
@@ -1133,7 +1155,10 @@ def run_execute_admitted(
     manifest: ExecutionManifest = {
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
-        "mode": "execute-admitted",
+        "mode": "qualify-synthetic",
+        "result_scope": "synthetic_qualification_only",
+        "synthetic_roundtrip_fixture": True,
+        "scientific_admission": False,
         "promotes_t02_results": False,
         "requires_independent_receiving": True,
         "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
@@ -1183,34 +1208,41 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional repository root override for calibration reference checks",
     )
 
-    exec_parser = subparsers.add_parser(
-        "execute-admitted",
-        help="Run discovery-locked Brown DMR and CAMERA inference on an admitted cohort bundle",
-    )
-    exec_parser.add_argument(
-        "--cohort-bundle",
-        type=Path,
-        required=True,
-        help="Path to admitted cohort bundle JSON",
-    )
-    exec_parser.add_argument(
-        "--expected-sha256",
-        type=str,
-        required=True,
-        help="Expected 64-character SHA-256 hex digest of the cohort bundle",
-    )
-    exec_parser.add_argument(
-        "--out-dir",
-        type=Path,
-        required=True,
-        help="Fresh output directory for admitted execution outputs",
-    )
-    exec_parser.add_argument(
-        "--protocol-sha256",
-        type=str,
-        default=EXPECTED_PROTOCOL_SHA256,
-        help="Expected frozen CpG protocol SHA-256 hex digest",
-    )
+    for command, help_text in (
+        (
+            "execute-admitted",
+            "Held until separate verified regional/pathway N1 and execution admission",
+        ),
+        (
+            "qualify-synthetic",
+            "Qualify explicitly synthetic cohort-shaped fixtures without scientific admission",
+        ),
+    ):
+        exec_parser = subparsers.add_parser(command, help=help_text)
+        exec_parser.add_argument(
+            "--cohort-bundle",
+            type=Path,
+            required=True,
+            help="Cohort-shaped JSON; synthetic qualification requires its explicit fixture flag",
+        )
+        exec_parser.add_argument(
+            "--expected-sha256",
+            type=str,
+            required=True,
+            help="Expected 64-character SHA-256 hex digest of the cohort bundle",
+        )
+        exec_parser.add_argument(
+            "--out-dir",
+            type=Path,
+            required=True,
+            help="Fresh output directory for synthetic qualification outputs",
+        )
+        exec_parser.add_argument(
+            "--protocol-sha256",
+            type=str,
+            default=EXPECTED_PROTOCOL_SHA256,
+            help="Frozen CpG reference digest; this does not supply regional/pathway admission",
+        )
     return parser
 
 
@@ -1234,7 +1266,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
 
-        manifest = run_execute_admitted(
+        if args.command == "execute-admitted":
+            run_execute_admitted(
+                args.cohort_bundle,
+                args.expected_sha256,
+                args.out_dir,
+                protocol_sha256=args.protocol_sha256,
+            )
+        manifest = run_qualify_synthetic(
             args.cohort_bundle,
             args.expected_sha256,
             args.out_dir,
@@ -1244,6 +1283,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             dumps_strict_json(
                 {
                     "mode": manifest["mode"],
+                    "result_scope": manifest["result_scope"],
+                    "synthetic_roundtrip_fixture": manifest["synthetic_roundtrip_fixture"],
+                    "scientific_admission": manifest["scientific_admission"],
                     "promotes_t02_results": manifest["promotes_t02_results"],
                     "protocol_sha256": manifest["protocol_sha256"],
                     "cohort_bundle_sha256": manifest["cohort_bundle_sha256"],

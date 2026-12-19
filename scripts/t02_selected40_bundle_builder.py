@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """T02 selected40 empirical bundle assembler, provenance verifier, and round-trip qualifier.
 
-Bridges frozen native CpG exports for GSE97362 (11 cases + 11 native controls)
+Assembles frozen native CpG exports for GSE97362 (11 cases + 11 native controls)
 and GSE116300 (9 cases + 9 native controls) under frozen protocol
-86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417 into
-scripts/t02_regional_pathway_runner.py execute-admitted without promoting
-T02.results or any scientific milestone.
+86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417.
+Only the explicitly synthetic round-trip uses the runner's qualify-synthetic
+entry point. A sealed bundle does not grant regional/pathway admission.
 """
 
 from __future__ import annotations
@@ -1325,7 +1325,7 @@ def build_bundle(
     protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
     allow_synthetic_roundtrip: bool = False,
 ) -> BundleReceipt:
-    """Assemble and SHA-256-seal a T02 selected40 bundle for execute-admitted."""
+    """Assemble and seal a selected40 bundle without granting regional/pathway admission."""
     validated_protocol = _validate_protocol_sha256(protocol_sha256)
 
     disc_file = _resolve_input_file(discovery_export, label="discovery_export")
@@ -1515,7 +1515,7 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
         ("cg00000003", "chr1", "1600", "0.0019", "0.64", "0.23", "false", "G3"),
         ("cg00000004", "chr1", "1900", "0.0032", "0.57", "0.22", "false", "G4"),
         # Region chr2:5000-5800 intentionally retains 1 observed probe + 1 masked + 1 absent
-        # so execute-admitted emits an explicit held_missing_probes row.
+        # so qualify-synthetic emits an explicit held_missing_probes row.
         ("cg00000005", "chr2", "5000", "0.0450", "-0.26", "0.19", "false", "G5"),
         ("cg00000006", "chr2", "5400", "", "-0.12", "0.19", "true", "G6"),
         ("cg00000008", "chr3", "9000", "0.0180", "0.29", "0.15", "false", "G8"),
@@ -1676,7 +1676,7 @@ def run_verify_roundtrip(
     python_executable: str = sys.executable,
     timeout_s: float = 120.0,
 ) -> tuple[int, RoundtripReceipt]:
-    """Run synthetic selected40 build-bundle and execute-admitted end-to-end round-trip."""
+    """Run synthetic selected40 build-bundle and qualify-synthetic end-to-end round-trip."""
     resolved_repo_root = (
         _reject_symlink_and_resolve(repo_root, label="repo_root")
         if repo_root is not None
@@ -1694,13 +1694,13 @@ def run_verify_roundtrip(
 
     fixture_dir = resolved_out_dir / "fixtures"
     bundle_dir = resolved_out_dir / "bundle"
-    exec_dir = resolved_out_dir / "execute-admitted"
+    exec_dir = resolved_out_dir / "qualify-synthetic"
     receipt_path = resolved_out_dir / ROUNDTRIP_RECEIPT_FILENAME
 
     for target, target_label in (
         (fixture_dir, "fixtures directory"),
         (bundle_dir, "bundle directory"),
-        (exec_dir, "execute-admitted directory"),
+        (exec_dir, "qualify-synthetic directory"),
         (receipt_path, "roundtrip receipt"),
     ):
         _require_absent(target, label=target_label)
@@ -1722,7 +1722,7 @@ def run_verify_roundtrip(
     cmd = [
         python_executable,
         str(resolved_runner),
-        "execute-admitted",
+        "qualify-synthetic",
         "--cohort-bundle",
         str(bundle_path),
         "--expected-sha256",
@@ -1762,12 +1762,12 @@ def run_verify_roundtrip(
         ),
     )
     record(
-        "execute_admitted_exit_zero",
+        "qualify_synthetic_exit_zero",
         completed.returncode == 0,
         (
-            "t02_regional_pathway_runner execute-admitted exited 0"
+            "t02_regional_pathway_runner qualify-synthetic exited 0"
             if completed.returncode == 0
-            else f"execute-admitted exited {completed.returncode}: {completed.stderr.strip()}"
+            else f"qualify-synthetic exited {completed.returncode}: {completed.stderr.strip()}"
         ),
     )
 
@@ -1843,7 +1843,10 @@ def run_verify_roundtrip(
     manifest = parsed_outputs.get("execution-manifest.json")
     manifest_ok = (
         manifest is not None
-        and manifest.get("mode") == "execute-admitted"
+        and manifest.get("mode") == "qualify-synthetic"
+        and manifest.get("result_scope") == "synthetic_qualification_only"
+        and manifest.get("synthetic_roundtrip_fixture") is True
+        and manifest.get("scientific_admission") is False
         and manifest.get("cohort_bundle_sha256") == bundle_sha256
         and manifest.get("protocol_sha256") == EXPECTED_PROTOCOL_SHA256
         and manifest.get("requires_independent_receiving") is True
@@ -1955,7 +1958,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     build_parser_cmd = subparsers.add_parser(
         "build-bundle",
-        help="Validate selected40 native exports and emit an execute-admitted JSON bundle",
+        help="Validate selected40 native exports and emit a sealed JSON bundle",
     )
     build_parser_cmd.add_argument("--discovery-export", type=Path, required=True)
     build_parser_cmd.add_argument("--replication-export", type=Path, required=True)
@@ -1981,7 +1984,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     rt_parser = subparsers.add_parser(
         "verify-roundtrip",
-        help="Run synthetic selected40 build-bundle and execute-admitted end-to-end verification",
+        help="Run synthetic selected40 build-bundle and qualify-synthetic end-to-end verification",
     )
     rt_parser.add_argument("--output-dir", type=Path, required=True)
     return parser

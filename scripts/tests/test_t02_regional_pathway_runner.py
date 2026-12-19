@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Offline unit tests for T02 hosted qualification and admitted-cohort runner."""
+"""Offline tests for synthetic T02 qualification and the empirical admission boundary."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t02_regional_pathway_runner as runner
@@ -215,6 +216,7 @@ def _make_valid_bundle(
 
     return {
         "schema_version": 1,
+        "synthetic_roundtrip_fixture": True,
         "cohort_admission_approved": True,
         "protocol_sha256": runner.EXPECTED_PROTOCOL_SHA256,
         "pathways": pathways,
@@ -244,6 +246,61 @@ def _write_bundle(tmp_path: Path, payload: object, name: str = "bundle.json") ->
 
 
 class T02RegionalPathwayRunnerTests(unittest.TestCase):
+    def test_empirical_admission_rejects_before_read_output_or_numerics(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle_path, bundle_sha = _write_bundle(root, _make_valid_bundle())
+            output = root / "held-output"
+            with (
+                mock.patch.object(Path, "read_bytes") as read_bytes,
+                mock.patch.object(runner, "_require_fresh_out_dir") as prepare_output,
+                mock.patch.object(runner, "_execute_cohort_inference") as numerical,
+            ):
+                for path, digest in (
+                    (bundle_path, bundle_sha),
+                    (root / "missing.json", "not-a-digest"),
+                ):
+                    with self.assertRaisesRegex(ValueError, "separate verified regional/pathway"):
+                        runner.run_execute_admitted(path, digest, output)
+                stderr = io.StringIO()
+                with contextlib.redirect_stderr(stderr):
+                    status = runner.main(
+                        [
+                            "execute-admitted",
+                            "--cohort-bundle",
+                            str(bundle_path),
+                            "--expected-sha256",
+                            bundle_sha,
+                            "--out-dir",
+                            str(output),
+                        ]
+                    )
+                self.assertEqual(status, 1)
+                self.assertIn("execution is held", stderr.getvalue())
+                read_bytes.assert_not_called()
+                prepare_output.assert_not_called()
+                numerical.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_synthetic_qualification_requires_explicit_fixture_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for index, marker in enumerate((None, False, 0, 1, "true")):
+                bundle = _make_valid_bundle()
+                if marker is None:
+                    bundle.pop("synthetic_roundtrip_fixture")
+                else:
+                    bundle["synthetic_roundtrip_fixture"] = marker
+                path, digest = _write_bundle(root, bundle, f"unqualified-{index}.json")
+                output = root / f"output-{index}"
+                with (
+                    mock.patch.object(runner, "_execute_cohort_inference") as numerical,
+                    self.assertRaisesRegex(ValueError, "requires synthetic_roundtrip_fixture"),
+                ):
+                    runner.run_qualify_synthetic(path, digest, output)
+                numerical.assert_not_called()
+                self.assertFalse(output.exists())
+
     def test_strict_json_helpers_and_sanitization(self) -> None:
         sanitized = runner.sanitize_json_value(
             {
@@ -326,7 +383,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             receipt_default = runner.run_qualify(out_dir_default)
             self.assertEqual(receipt_default["mode"], "qualify")
 
-    def test_execute_admitted_end_to_end_and_discovery_only_locking(self) -> None:
+    def test_qualify_synthetic_end_to_end_and_discovery_only_locking(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             bundle_a = _make_valid_bundle(include_residuals=True, replication_shift=0.0)
@@ -337,7 +394,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             with contextlib.redirect_stdout(stdout_buf):
                 rc = runner.main(
                     [
-                        "execute-admitted",
+                        "qualify-synthetic",
                         "--cohort-bundle",
                         str(path_a),
                         "--expected-sha256",
@@ -348,13 +405,20 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                 )
             self.assertEqual(rc, 0)
             cli_out = json.loads(stdout_buf.getvalue())
-            self.assertEqual(cli_out["mode"], "execute-admitted")
+            self.assertEqual(cli_out["mode"], "qualify-synthetic")
+            self.assertEqual(cli_out["result_scope"], "synthetic_qualification_only")
+            self.assertTrue(cli_out["synthetic_roundtrip_fixture"])
+            self.assertFalse(cli_out["scientific_admission"])
             self.assertFalse(cli_out["promotes_t02_results"])
             self.assertEqual(cli_out["cohort_bundle_sha256"], sha_a)
 
             manifest_a = runner.verify_strict_json_file(out_a / "execution-manifest.json")
             assert isinstance(manifest_a, dict)
             self.assertFalse(manifest_a["promotes_t02_results"])
+            self.assertEqual(manifest_a["mode"], "qualify-synthetic")
+            self.assertEqual(manifest_a["result_scope"], "synthetic_qualification_only")
+            self.assertTrue(manifest_a["synthetic_roundtrip_fixture"])
+            self.assertFalse(manifest_a["scientific_admission"])
             self.assertTrue(manifest_a["requires_independent_receiving"])
             self.assertEqual(manifest_a["discovery_cohort"]["cohort_id"], "GSE97362")
             self.assertEqual(manifest_a["discovery_cohort"]["cases"], 11)
@@ -406,7 +470,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             path_b, sha_b = _write_bundle(tmp_path, bundle_b, "bundle_b.json")
             out_b = tmp_path / "run-b"
-            runner.run_execute_admitted(path_b, sha_b, out_b)
+            runner.run_qualify_synthetic(path_b, sha_b, out_b)
 
             frozen_b_bytes = (out_b / "frozen-discovery-config.json").read_bytes()
             self.assertEqual(frozen_a_bytes, frozen_b_bytes)
@@ -415,14 +479,14 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                 (out_b / "replication-results.json").read_bytes(),
             )
 
-    def test_execute_admitted_icc_fallback_and_clamping_edge_cases(self) -> None:
+    def test_qualify_synthetic_icc_fallback_and_clamping_edge_cases(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             # Without residuals -> uses ICC estimator.
             bundle = _make_valid_bundle(include_residuals=False)
             bundle_path, sha = _write_bundle(tmp_path, bundle)
             out_dir = tmp_path / "icc-run"
-            manifest = runner.run_execute_admitted(bundle_path, sha, out_dir)
+            manifest = runner.run_qualify_synthetic(bundle_path, sha, out_dir)
             frozen = json.loads(
                 (out_dir / "frozen-discovery-config.json").read_text(encoding="utf-8")
             )
@@ -450,7 +514,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                 probe["effect"] = 1.0
             path_one, sha_one = _write_bundle(tmp_path, bundle_one, "one.json")
             out_one = tmp_path / "one-run"
-            runner.run_execute_admitted(path_one, sha_one, out_one)
+            runner.run_qualify_synthetic(path_one, sha_one, out_one)
             frozen_one = json.loads(
                 (out_one / "frozen-discovery-config.json").read_text(encoding="utf-8")
             )
@@ -499,20 +563,20 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             # Invalid SHA-256 format.
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(valid_path, "not-a-hex-digest", tmp_path / "o1")
+                runner.run_qualify_synthetic(valid_path, "not-a-hex-digest", tmp_path / "o1")
 
             # SHA-256 mismatch.
             wrong_sha = "0" * 64
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(valid_path, wrong_sha, tmp_path / "o2")
+                runner.run_qualify_synthetic(valid_path, wrong_sha, tmp_path / "o2")
 
             # Missing cohort bundle file.
             with self.assertRaises(FileNotFoundError):
-                runner.run_execute_admitted(tmp_path / "missing.json", valid_sha, tmp_path / "o3")
+                runner.run_qualify_synthetic(tmp_path / "missing.json", valid_sha, tmp_path / "o3")
 
             # Protocol mismatch via CLI parameter.
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(
+                runner.run_qualify_synthetic(
                     valid_path,
                     valid_sha,
                     tmp_path / "o4",
@@ -523,12 +587,12 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             existing = tmp_path / "exists"
             existing.mkdir()
             with self.assertRaises(FileExistsError):
-                runner.run_execute_admitted(valid_path, valid_sha, existing)
+                runner.run_qualify_synthetic(valid_path, valid_sha, existing)
 
             link_out = tmp_path / "link-out"
             link_out.symlink_to(tmp_path / "dangling-target")
             with self.assertRaises(FileExistsError):
-                runner.run_execute_admitted(valid_path, valid_sha, link_out)
+                runner.run_qualify_synthetic(valid_path, valid_sha, link_out)
 
             # Unapproved admission (False, 1, missing).
             for bad_approval in (False, 1, "true", None):
@@ -539,26 +603,26 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                     bad_bundle["cohort_admission_approved"] = bad_approval
                 p, s = _write_bundle(tmp_path, bad_bundle, f"unapproved_{bad_approval}.json")
                 with self.assertRaises(ValueError):
-                    runner.run_execute_admitted(p, s, tmp_path / f"out_unapp_{bad_approval}")
+                    runner.run_qualify_synthetic(p, s, tmp_path / f"out_unapp_{bad_approval}")
 
             # Bundle protocol mismatch.
             bad_proto = copy.deepcopy(valid)
             bad_proto["protocol_sha256"] = "f" * 64
             p, s = _write_bundle(tmp_path, bad_proto, "bad_proto.json")
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(p, s, tmp_path / "out_proto")
+                runner.run_qualify_synthetic(p, s, tmp_path / "out_proto")
 
             # Non-object root JSON.
             p_arr, s_arr = _write_bundle(tmp_path, [1, 2, 3], "arr.json")
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(p_arr, s_arr, tmp_path / "out_arr")
+                runner.run_qualify_synthetic(p_arr, s_arr, tmp_path / "out_arr")
 
             # CLI error path returns exit code 1.
             stderr_buf = io.StringIO()
             with contextlib.redirect_stderr(stderr_buf):
                 rc_err = runner.main(
                     [
-                        "execute-admitted",
+                        "qualify-synthetic",
                         "--cohort-bundle",
                         str(valid_path),
                         "--expected-sha256",
@@ -668,7 +732,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                 out_dir = tmp_path / f"out_{label}"
                 with self.subTest(case=label):
                     with self.assertRaises(ValueError):
-                        runner.run_execute_admitted(p, s, out_dir)
+                        runner.run_qualify_synthetic(p, s, out_dir)
                     self.assertFalse(out_dir.exists())
 
             # Non-finite JSON literal inside bundle rejected fail-closed.
@@ -677,7 +741,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             nan_bundle_path.write_text(nan_text, encoding="utf-8")
             nan_sha = hashlib.sha256(nan_bundle_path.read_bytes()).hexdigest()
             with self.assertRaises(ValueError):
-                runner.run_execute_admitted(nan_bundle_path, nan_sha, tmp_path / "out_nan")
+                runner.run_qualify_synthetic(nan_bundle_path, nan_sha, tmp_path / "out_nan")
 
             # Direct non-finite float rejection helper test.
             with self.assertRaises(ValueError):
@@ -731,7 +795,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             bundle_path, sha = _write_bundle(tmp_path, bundle, "p1_probe_loss.json")
             out_dir = tmp_path / "p1_out"
-            runner.run_execute_admitted(bundle_path, sha, out_dir)
+            runner.run_qualify_synthetic(bundle_path, sha, out_dir)
 
             frozen = json.loads(
                 (out_dir / "frozen-discovery-config.json").read_text(encoding="utf-8")
@@ -832,7 +896,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             )
             p_dh, s_dh = _write_bundle(tmp_path, bundle_disc_held, "p1_disc_held.json")
             out_dh = tmp_path / "p1_dh_out"
-            runner.run_execute_admitted(p_dh, s_dh, out_dh)
+            runner.run_qualify_synthetic(p_dh, s_dh, out_dh)
             tr_dh = json.loads((out_dh / "transfer-receipt.json").read_text(encoding="utf-8"))
             chr3_tr = {r["region_id"]: r for r in tr_dh["regional_transfer"]}["chr3:9000-9400"]
             self.assertEqual(chr3_tr["status"], "held_discovery_insufficient_probes")
@@ -852,7 +916,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             path_bg, sha_bg = _write_bundle(tmp_path, bundle, "p2_bg_missing.json")
             out_bg = tmp_path / "p2_bg_out"
-            runner.run_execute_admitted(path_bg, sha_bg, out_bg)
+            runner.run_qualify_synthetic(path_bg, sha_bg, out_bg)
             frozen_bg = json.loads(
                 (out_bg / "frozen-discovery-config.json").read_text(encoding="utf-8")
             )
@@ -871,7 +935,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                     del gene["residuals"]
             path_mm, sha_mm = _write_bundle(tmp_path, bundle_member_missing, "p2_mm_missing.json")
             out_mm = tmp_path / "p2_mm_out"
-            runner.run_execute_admitted(path_mm, sha_mm, out_mm)
+            runner.run_qualify_synthetic(path_mm, sha_mm, out_mm)
             frozen_mm = json.loads(
                 (out_mm / "frozen-discovery-config.json").read_text(encoding="utf-8")
             )
@@ -963,7 +1027,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             path_p3, sha_p3 = _write_bundle(tmp_path, bundle, "p3_support.json")
             out_p3 = tmp_path / "p3_out"
-            runner.run_execute_admitted(path_p3, sha_p3, out_p3)
+            runner.run_qualify_synthetic(path_p3, sha_p3, out_p3)
             transfer = json.loads((out_p3 / "transfer-receipt.json").read_text(encoding="utf-8"))
 
             reg_by_id = {r["region_id"]: r for r in transfer["regional_transfer"]}
