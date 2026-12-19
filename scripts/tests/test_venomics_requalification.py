@@ -610,17 +610,8 @@ class RepositoryQualificationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name).resolve() / "historical-source"
+        self.root = Path(self.temp.name).resolve() / "reviewed-source"
         self.root.mkdir()
-        snapshot = (
-            ROOT
-            / "research/qualification/envenomation-omics-intake-2026-12-18"
-            / "source-snapshots/venomics-reviewed-2026-12-14"
-        )
-        overrides = {
-            "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
-            "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
-        }
         paths = {subject.ADDENDUM, *subject.SUPPORT, *subject.REVIEWED_CODE}
         addendum = json.loads(subject.read_owned(ROOT, subject.ADDENDUM))
         for lane, spec in subject.LANES.items():
@@ -636,13 +627,7 @@ class RepositoryQualificationTests(unittest.TestCase):
                 for item in addendum["lanes"][lane]["historical_outputs"].values()
             )
         for name in sorted(paths):
-            raw = (
-                subject.read_owned(snapshot, name + ".txt")
-                if name in overrides
-                else subject.read_owned(ROOT, name)
-            )
-            if name in overrides:
-                self.assertEqual(subject.sha256(raw), overrides[name])
+            raw = subject.read_owned(ROOT, name)
             destination = self.root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(raw)
@@ -690,9 +675,9 @@ class RepositoryQualificationTests(unittest.TestCase):
                 total += len(result["outputs"])
         self.assertEqual(total, 8)
 
-    def test_current_publisher_does_not_inherit_historical_execution_approval(self):
+    def test_future_publisher_drift_cannot_inherit_current_execution_approval(self):
         name = "tools/hf-release/publisher.py"
-        (self.root / name).write_bytes(subject.read_owned(ROOT, name))
+        (self.root / name).write_bytes(subject.read_owned(ROOT, name) + b"\n")
         with self.assertRaisesRegex(
             subject.QualificationError, "independent_review_binding_changed"
         ):
@@ -703,9 +688,43 @@ class RepositoryQualificationTests(unittest.TestCase):
             ):
                 runner.read_freeze(self.root)
 
-    def test_actual_current_checkout_still_requires_its_own_execution_review(self):
-        with self.assertRaisesRegex(subject.QualificationError, "support_binding_changed"):
-            subject.read_addendum(ROOT)
+    def test_actual_current_checkout_has_its_own_exact_execution_review(self):
+        addendum = subject.read_addendum(ROOT)
+        for lane, runner in READERS.items():
+            with self.subTest(lane=lane):
+                freeze = runner.read_freeze(ROOT)
+                self.assertEqual(
+                    addendum["lanes"][lane]["original_freeze_sha256"],
+                    subject.ORIGINAL_FREEZES[lane],
+                )
+                self.assertEqual(
+                    subject.sha256(
+                        subject.read_owned(ROOT, subject.LANES[lane]["analysis"] + "/freeze.json")
+                    ),
+                    subject.ORIGINAL_FREEZES[lane],
+                )
+                self.assertEqual(freeze["status"], "frozen_reviewed")
+
+    def test_previous_qualification_and_historical_publisher_remain_unchanged(self):
+        historical = "research/qualification/venomics-rerun-2026-12-14"
+        evidence = {
+            "execution-bindings.json": "aa3bf5f685e923a4da0201b271f8d87540d6fc438851953b8c3923d9ab4a99d9",
+            "independent-review.json": "a27592cb73bb5c08d2caabd5215308de6c5fe43a5e5b6ad9ef8f063a305d4688",
+        }
+        for name, pin in evidence.items():
+            with self.subTest(name=name):
+                self.assertEqual(
+                    subject.sha256(subject.read_owned(ROOT, historical + "/" + name)), pin
+                )
+        original = (
+            "research/qualification/envenomation-omics-intake-2026-12-18/"
+            "source-snapshots/venomics-reviewed-2026-12-14/"
+            "tools/hf-release/publisher.py.txt"
+        )
+        self.assertEqual(
+            subject.sha256(subject.read_owned(ROOT, original)),
+            "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "scope": "execution_only_original_science_unchanged",
+  "decision": "accepted_for_bounded_execution_requalification",
+  "prior_reviewed_publisher_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+  "current_publisher_sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+  "changes": [
+    {
+      "commit": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+      "pull_request": 391,
+      "paths": [
+        "tools/hf-release/publisher.py",
+        "scripts/tests/test_venomics_requalification.py"
+      ],
+      "description": "Two exact PMC source allowlist entries; historical fixture isolation and explicit rejection of unreviewed current checkout."
+    },
+    {
+      "commit": "1d1bd0969b2911c4ca4125cbffc24bd1497f3d5e",
+      "pull_request": 425,
+      "paths": [
+        "tools/hf-release/publisher.py"
+      ],
+      "description": "Explicit CPIC workbook edition allowlist, separate from original edition."
+    }
+  ],
+  "observed_failed_run": {
+    "run_id": 50475748748,
+    "job_id": 155746641023,
+    "source_revision": "f2ca810a4e7c65a44cf3234fd07a1e6bace5e990",
+    "strict_gate": "passed",
+    "execution_preflight": "QualificationError",
+    "fresh_numerical_execution": false,
+    "artifact": {
+      "id": 17304818574,
+      "name": "venomics-vit-results-f2ca810a4e7c65a44cf3234fd07a1e6bace5e990-50475748748",
+      "archive_size_bytes": 594,
+      "archive_sha256": "ae6a8f2313437d39f87998b192298d35040d85f082ccc24f44057fa5ab4352d8",
+      "expires_at": "2027-01-18T10:25:14Z",
+      "metadata_observed": true,
+      "archive_downloaded_for_this_review": false
+    }
+  },
+  "source_review_only": true,
+  "retained_original_freezes": {
+    "first-results": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+    "vit": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016"
+  },
+  "reviewer": "/root/p1_lake_graph_engine",
+  "review_mode": "source_only",
+  "candidate_commit": "3979d5de26d0929479937066d1fc6679e330bf5b",
+  "tests_observed": false,
+  "numerical_execution_observed": false,
+  "human_peer_review": false,
+  "findings": [
+    "Removing exactly the two PMC literal entries, the four-line CPIC edition tuple declaration and its single membership check reproduces the complete prior reviewed publisher text byte-for-byte.",
+    "The fixed VIT and first-results consumers use publisher.public_download on pinned immutable Hub paths; those code paths and all transport/hash/numerical execution logic are unchanged.",
+    "Only the publisher after-hash changes in each new lane execution binding. Both original freeze pins and every complete historical output binding match the previous addendum.",
+    "The helper changes only its dated fixed qualification-directory pointer; all finite mismatch, original-inventory, complete-output and preflight guards remain unchanged."
+  ]
+}

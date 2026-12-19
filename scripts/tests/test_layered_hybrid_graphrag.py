@@ -145,6 +145,334 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid Gold edge"):
             lhg.merge_gold_edges(snap, [{"cell_id": "x"}])
 
+    @staticmethod
+    def historical_record(receiver="vit"):
+        """Invented structurally consistent assertion; never independent scientific receiving."""
+        count = 3 if receiver == "vit" else 5
+        release = lhg.HISTORICAL_RELEASES[receiver]
+        outputs = [
+            {
+                "path": f"gold/invented/output-{index}.json",
+                "size_bytes": index + 1,
+                "sha256": "c" * 64,
+            }
+            for index in range(count)
+        ]
+        record = {
+            "schema_version": 1,
+            "record_type": "verified_historical_result",
+            "receiver": receiver,
+            "release_id": release,
+            "source": {
+                "repo_id": "edithatogo/rare-omics-atlas",
+                "revision": "a" * 40,
+                "path": f"releases/{release}/N2.json",
+                "sha256": "b" * 64,
+                "size_bytes": 100,
+            },
+            "registered_manifest": {
+                "repository": "edithatogo/rare-venomics",
+                "path": f"research/releases/{release}/manifest.json",
+                "sha256": "d" * 64,
+            },
+            "protocol_sha256": "e" * 64,
+            "execution_sha256": "f" * 64,
+            "n2_sha256": "b" * 64,
+            "input_objects_sha256": "1" * 64,
+            "output_family_sha256": lhg._canonical_sha256(outputs),
+            "outputs": outputs,
+            "family": {
+                "unit": "registered_output_objects",
+                "expected": count,
+                "complete": count,
+                "held": 0,
+                "failed": 0,
+                "null": 0,
+            },
+            "result_scope": "historical_N2_accepted_complete_family",
+            "fresh_numerical_execution": False,
+            "scientific_admission": False,
+        }
+        record["payload_sha256"] = lhg._canonical_sha256(record)
+        return record
+
+    def test_historical_receipts_remain_source_assertions(self):
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        record = self.historical_record()
+        merged = lhg.merge_historical_results(snapshot, [record])
+        self.assertTrue(lhg.verify_graph_gate(merged)[0])
+        self.assertEqual(lhg.input_graph_rev(snapshot), lhg.input_graph_rev(merged))
+        self.assertFalse(merged["scientific_admission"])
+        layer = merged["layers"]["layer_3_gold_results"]
+        self.assertEqual(layer["received_result_families"], [record])
+        self.assertEqual(layer["received_result_validation_scope"], lhg.HISTORICAL_VALIDATION_SCOPE)
+        self.assertEqual(layer["edges"], [])
+        self.assertEqual(layer["receipts"], [])
+        self.assertEqual(lhg.merge_historical_results(merged, [record]), merged)
+        self.assertEqual(snapshot["layers"]["layer_3_gold_results"]["received_result_families"], [])
+        lhg.validate_historical_result(self.historical_record("first-results"))
+        changed = {**record, "protocol_sha256": "2" * 64}
+        changed["payload_sha256"] = lhg._canonical_sha256(
+            {key: value for key, value in changed.items() if key != "payload_sha256"}
+        )
+        with self.assertRaisesRegex(ValueError, "Contradictory"):
+            lhg.merge_historical_results(merged, [changed])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            lhg.merge_historical_results(snapshot, [record, record])
+        snapshot["graph_complete"] = False
+        with self.assertRaisesRegex(ValueError, "Graph gate"):
+            lhg.merge_historical_results(snapshot, [record])
+
+    def test_historical_receipt_contract_rejects_incomplete_or_resealed_claims(self):
+        record = self.historical_record()
+        invalid = (
+            None,
+            {},
+            {**record, "schema_version": True},
+            {**record, "receiver": "arbitrary"},
+            {**record, "scientific_admission": True},
+            {**record, "fresh_numerical_execution": True},
+            {**record, "execution_sha256": "unbound"},
+            {**record, "source": None},
+            {**record, "source": {**record["source"], "revision": "main"}},
+            {**record, "source": {**record["source"], "path": "../n2.json"}},
+            {**record, "source": {**record["source"], "sha256": "a" * 64}},
+            {**record, "registered_manifest": None},
+            {**record, "registered_manifest": {**record["registered_manifest"], "sha256": ""}},
+            {**record, "family": None},
+            {**record, "family": {**record["family"], "held": 1}},
+            {**record, "family": {**record["family"], "held": False}},
+            {**record, "outputs": record["outputs"][:2]},
+            {**record, "outputs": [None, *record["outputs"][1:]]},
+            {
+                **record,
+                "outputs": [{**record["outputs"][0], "size_bytes": True}, *record["outputs"][1:]],
+            },
+            {**record, "outputs": list(reversed(record["outputs"]))},
+            {**record, "outputs": [record["outputs"][0]] * 3},
+            {**record, "payload_sha256": "0" * 64},
+        )
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                lhg.validate_historical_result(value)
+        snapshot = lhg.merge_historical_results(lhg.build_layered_graphrag(ROOT), [record])
+        gold = snapshot["layers"]["layer_3_gold_results"]
+        for scope, records in (
+            ("independent_scientific_admission", [record]),
+            (lhg.HISTORICAL_VALIDATION_SCOPE, [record, record]),
+        ):
+            gold["received_result_validation_scope"] = scope
+            gold["received_result_families"] = records
+            snapshot["snapshot_id"] = lhg._canonical_sha256(
+                {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
+            )
+            ok, errors = lhg.verify_graph_gate(snapshot)
+            self.assertFalse(ok, errors)
+            self.assertTrue(any("historical" in error.lower() for error in errors))
+
+    def test_historical_receiver_identity_survives_payload_resealing(self):
+        original = self.historical_record()
+        for change in (
+            {"release_id": "unregistered"},
+            {"source": {**original["source"], "path": "releases/another/N2.json"}},
+            {
+                "registered_manifest": {
+                    **original["registered_manifest"],
+                    "path": "research/releases/another/manifest.json",
+                }
+            },
+        ):
+            record = {**original, **change}
+            record["payload_sha256"] = lhg._canonical_sha256(
+                {key: value for key, value in record.items() if key != "payload_sha256"}
+            )
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                lhg.validate_historical_result(record)
+
+    def test_merge_received_cli_preserves_scope_and_requires_new_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            snapshot = root / "snapshot.json"
+            snapshot.write_text(json.dumps(lhg.build_layered_graphrag(ROOT)), encoding="utf-8")
+            files = []
+            for receiver in ("first-results", "vit"):
+                path = root / f"{receiver}.json"
+                path.write_text(json.dumps(self.historical_record(receiver)), encoding="utf-8")
+                files.extend(["--received-result", str(path)])
+            output = root / "new-directory/graph.json"
+            args = ["merge-received", "--snapshot", str(snapshot), *files, "--out", str(output)]
+            self.assertEqual(lhg.main(args), 0)
+            original = output.read_bytes()
+            merged = json.loads(original)
+            self.assertTrue(lhg.verify_graph_gate(merged)[0])
+            self.assertFalse(merged["scientific_admission"])
+            gold = merged["layers"]["layer_3_gold_results"]
+            self.assertEqual(len(gold["received_result_families"]), 2)
+            self.assertEqual(
+                gold["received_result_validation_scope"], lhg.HISTORICAL_VALIDATION_SCOPE
+            )
+            self.assertEqual(lhg.main(args), 1)
+            self.assertEqual(output.read_bytes(), original)
+            replay = root / "replay.json"
+            self.assertEqual(
+                lhg.main(
+                    ["merge-received", "--snapshot", str(output), *files, "--out", str(replay)]
+                ),
+                1,
+            )
+            self.assertFalse(replay.exists())
+            for bad_args in (
+                ["merge-received"],
+                ["merge-received", "--snapshot", str(snapshot), "--out", str(replay)],
+                ["build", "--received-result", str(root / "vit.json")],
+                [
+                    "merge-received",
+                    "--snapshot",
+                    str(snapshot),
+                    *files,
+                    *files,
+                    "--out",
+                    str(replay),
+                ],
+            ):
+                with self.subTest(args=bad_args):
+                    self.assertEqual(lhg.main(bad_args), 1)
+            self.assertFalse(replay.exists())
+
+    def test_merge_received_rejects_linked_and_unbounded_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source.json"
+            source.write_text("{}", encoding="utf-8")
+            linked = root / "linked.json"
+            linked.symlink_to(source)
+            with self.assertRaisesRegex(ValueError, "symlinks"):
+                lhg._read_bounded_object(linked, 10)
+            directory = root / "real"
+            directory.mkdir()
+            alias = root / "alias"
+            alias.symlink_to(directory, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlinks"):
+                lhg.merge_received_files(source, [source], alias / "output.json")
+            with self.assertRaisesRegex(ValueError, "sixteen"):
+                lhg.merge_received_files(source, [source] * 17, root / "unused.json")
+            with self.assertRaisesRegex(ValueError, "oversized"):
+                lhg._read_bounded_object(source, 1)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                lhg._read_bounded_object(root / "missing.json", 10)
+            for raw, reason in (
+                ('{"field":1,"field":2}', "duplicate"),
+                ('{"field":NaN}', "nonfinite"),
+                ("[]", "object"),
+            ):
+                source.write_text(raw, encoding="utf-8")
+                with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, reason):
+                    lhg._read_bounded_object(source, 100)
+
+    @staticmethod
+    def learned_snapshot():
+        """Synthetic vectors exercise identity/shape gates; no model quality is inferred."""
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        layer = snapshot["layers"]["layer_2_study_context"]
+        ids = sorted(layer["dense_vectors"])
+        layer["dense_vectors"] = {identity: [1.0] + [0.0] * 383 for identity in ids}
+        layer["dense_vectors"][ids[-1]] = [0.0, 1.0] + [0.0] * 382
+        layer["embedding_contract"] = {
+            "backend": "onnxruntime-cpu",
+            "model_key": lhg.DENSE_MODEL,
+            "model_lock_sha256": lhg.dense.MODEL_LOCK_SHA256,
+            "requirements_sha256": lhg.dense.REQUIREMENTS_SHA256,
+            "model": lhg.dense.load_model_lock(lhg.DENSE_MODEL),
+            "corpus_sha256": "a" * 64,
+            "encoder_sha256": lhg.hashlib.sha256(Path(lhg.dense.__file__).read_bytes()).hexdigest(),
+            "query_method_sha256": lhg.hashlib.sha256(Path(lhg.__file__).read_bytes()).hexdigest(),
+            "quality_qualified": False,
+            "scientific_admission": False,
+        }
+        snapshot["embedding_backend"] = lhg.DENSE_BACKEND
+        snapshot["snapshot_id"] = lhg._canonical_sha256(
+            {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
+        )
+        return snapshot
+
+    def test_learned_query_requires_exact_model_identity_and_matching_vector_space(self):
+        snapshot = self.learned_snapshot()
+        identity = lhg.validate_dense_index(snapshot)
+        vector = [0.0, 1.0] + [0.0] * 382
+        with self.assertRaisesRegex(ValueError, "exact indexed model"):
+            lhg.hybrid_query(snapshot, "###")
+        with self.assertRaisesRegex(ValueError, "exact indexed model"):
+            lhg.hybrid_query(snapshot, "###", query_vector=vector, embedding_identity="b" * 64)
+        results = lhg.hybrid_query(
+            snapshot, "###", top_k=1, query_vector=vector, embedding_identity=identity
+        )
+        expected = sorted(snapshot["layers"]["layer_2_study_context"]["dense_vectors"])[-1]
+        self.assertEqual(results[0]["node_id"], expected)
+        self.assertEqual(results[0]["score"], 0.35)
+        self.assertFalse(snapshot["scientific_admission"])
+        for invalid in (
+            None,
+            [1.0] * 32,
+            [True] + [0.0] * 383,
+            [float("nan")] + [0.0] * 383,
+            [float("inf")] + [0.0] * 383,
+            [0.0] * 384,
+            [2.0] + [0.0] * 383,
+        ):
+            with self.subTest(invalid=repr(invalid)[:40]), self.assertRaises(ValueError):
+                lhg.hybrid_query(snapshot, "###", query_vector=invalid, embedding_identity=identity)
+        fallback = lhg.build_layered_graphrag(ROOT)
+        self.assertIsNone(lhg.validate_dense_index(fallback))
+        with self.assertRaisesRegex(ValueError, "mix learned"):
+            lhg.hybrid_query(fallback, "###", query_vector=vector, embedding_identity=identity)
+
+    def test_learned_index_shape_coverage_model_and_holds_survive_resealing(self):
+        original = self.learned_snapshot()
+        layer_key = "layer_2_study_context"
+        first = next(iter(original["layers"][layer_key]["dense_vectors"]))
+        changes = (
+            lambda s: s.update(embedding_backend="other"),
+            lambda s: s["layers"][layer_key].pop("embedding_contract"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(model_key="bge-small"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(quality_qualified=True),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                scientific_admission=True
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(corpus_sha256="unbound"),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(encoder_sha256="0" * 64),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                query_method_sha256="0" * 64
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                model_lock_sha256="0" * 64
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"].update(
+                requirements_sha256="0" * 64
+            ),
+            lambda s: s["layers"][layer_key]["embedding_contract"]["model"].update(revision="main"),
+            lambda s: s["layers"][layer_key]["dense_vectors"].pop(first),
+            lambda s: s["layers"][layer_key]["dense_vectors"].update(extra=[1.0] + [0.0] * 383),
+            lambda s: s["layers"][layer_key]["dense_vectors"].update({first: [1.0]}),
+        )
+        for change in changes:
+            snapshot = json.loads(json.dumps(original))
+            change(snapshot)
+            snapshot["snapshot_id"] = lhg._canonical_sha256(
+                {key: snapshot[key] for key in ("schema_version", "hub_repository", "layers")}
+            )
+            with self.subTest(change=change):
+                self.assertFalse(lhg.verify_graph_gate(snapshot)[0])
+        snapshot = json.loads(json.dumps(original))
+        snapshot["embedding_backend"] = "deterministic_hash_projection_v1"
+        with self.assertRaisesRegex(ValueError, "Hash fallback"):
+            lhg.validate_dense_index(snapshot)
+        snapshot["layers"][layer_key].pop("embedding_contract")
+        with self.assertRaisesRegex(ValueError, "finite dimensions"):
+            lhg.validate_dense_index(snapshot)
+        snapshot["layers"][layer_key]["dense_vectors"] = {"a": [float("inf")] * 32}
+        with self.assertRaisesRegex(ValueError, "finite dimensions"):
+            lhg.validate_dense_index(snapshot)
+
     def test_cli_subcommands(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             snap_path = Path(tmp) / "graphrag.json"

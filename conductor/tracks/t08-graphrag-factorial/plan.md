@@ -113,8 +113,10 @@ scientific and external certification acceptance remain distinct.
   immutable feature inputs, accepted method/software versions and parameters.
 - [ ] Read and verify the immutable Gold results index, execute every planned
   eligible shard, and reconcile complete, held, failed and null result families
-  before reuse or promotion. Current hosted examples run shard zero for two
-  metadata-only tranches.
+  before reuse or promotion. The current continuation replaces the former
+  two-tranche, shard-zero
+  examples with a sealed complete matrix and exact plan reconciliation;
+  actual hosted acceptance is recorded separately.
 - [x] Merge metadata-only Gold edge records into a new JSON snapshot while
   retaining explicit false scientific-admission flags.
 - [ ] Receive actual exploratory and confirmatory scientific summaries with
@@ -136,3 +138,23 @@ requirement and the chosen engines, catalogues, recovery and lifecycle operation
 are qualified. Select array or distributed execution only for demonstrated
 access-pattern or resource needs, retaining source identity and existing
 scientific and hosting constraints.
+
+## 19 December implementation continuation
+
+The received PR429 baseline has a bounded continuation in
+[the current qualification record](../../../research/qualification/silver-contracts-2026-12-19/README.md).
+It adds the first real, already received AIHW aggregate Silver projection,
+immutable remote-query receiving, fixed historical result-family receivers,
+and full eligible metadata-shard scheduling and reconciliation. Remaining
+checkboxes above describe broader acceptance and are not closed merely by
+source integration.
+
+The AIHW slice preserves source suppression and table-specific denominators;
+it cannot supply biological mappings or admission for other modalities.
+The first-results and VIT historical receivers preserve original complete
+families without claiming a new fit. New scientific studies retain their
+existing QC, source, independence, design, N1 and method gates.
+
+No storage/compute extension has a demonstrated workload requirement in this
+continuation. Continue measuring the immutable Parquet baseline before
+proposing Iceberg, DuckLake, array storage or distributed execution.

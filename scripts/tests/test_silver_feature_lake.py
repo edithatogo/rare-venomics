@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -98,6 +99,84 @@ class TestSilverFeatureLake(unittest.TestCase):
         for args in (("m", "x", "main"), ("m", "a/b", rev), ("x'", "b", rev)):
             with self.assertRaises(ValueError):
                 sfl.pinned_feature_query(*args)
+
+    def test_received_aihw_projection_preserves_scope_and_unmapped_entities(self) -> None:
+        normalized = sfl.aihw_silver_tables(ROOT)
+        self.assertEqual(normalized["source"]["sha256"], sfl.AIHW_SHA256)
+        self.assertEqual(normalized["source"]["revision"], sfl.AIHW_HUB_REVISION)
+        self.assertEqual(normalized["source_cell_count"], 1366)
+        self.assertEqual(normalized["suppression_literals_preserved"], 25)
+        self.assertFalse(normalized["publication_verified"])
+        self.assertFalse(normalized["scientific_admission"])
+        self.assertEqual(len(normalized["other_modalities"]), 4)
+        tables = normalized["tables"]
+        features, mappings = tables["features"], tables["feature_entity_map"]
+        self.assertEqual(len(features), 12)
+        self.assertEqual(sum(row["count"] for row in features), 2887)
+        self.assertTrue(all(row["denominator"] == 2887 for row in features))
+        self.assertEqual(
+            {row["phenotype_id"] for row in features},
+            {row["phenotype_id"] for row in mappings},
+        )
+        self.assertTrue(all(row["entity_id"] is None for row in mappings))
+        self.assertTrue(
+            all(row["mapping_status"] == "held_no_reviewed_ontology_mapping" for row in mappings)
+        )
+        self.assertTrue(all(row["source_sha256"] == sfl.AIHW_SHA256 for row in mappings))
+        self.assertEqual(len(tables["sample_metadata"]), 1)
+        self.assertIsNone(tables["sample_metadata"][0]["taxon_id"])
+        self.assertIn("not unique people", tables["sample_metadata"][0]["outcome_scope"])
+        # A source-native administrative category is never silently converted to HPO.
+        self.assertTrue(all(row["phenotype_id"].startswith("AIHW:Table7:C") for row in mappings))
+
+    def test_aihw_requires_exact_received_inputs_and_qualified_reader(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for relative in (
+                sfl.AIHW_SOURCE,
+                sfl.AIHW_RELEASE + "/manifest.json",
+                sfl.AIHW_RELEASE + "/NOTICE.md",
+                sfl.SCHEMAS_PATH,
+            ):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / relative, target)
+            self.assertEqual(sfl.aihw_silver_tables(root), sfl.aihw_silver_tables(ROOT))
+            source = root / sfl.AIHW_SOURCE
+            original = source.read_bytes()
+            source.write_bytes(original + b"\n")
+            with self.assertRaisesRegex(ValueError, "identity changed"):
+                sfl.aihw_silver_tables(root)
+            source.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing exact"):
+                sfl.aihw_silver_tables(root)
+            source.symlink_to(ROOT / sfl.AIHW_SOURCE)
+            with self.assertRaisesRegex(ValueError, "Missing exact"):
+                sfl.aihw_silver_tables(root)
+        with mock.patch.object(sfl, "V01_READER_SHA256", "0" * 64):
+            with self.assertRaisesRegex(ValueError, "reader changed"):
+                sfl.aihw_silver_tables(ROOT)
+
+    def test_nullable_mappings_do_not_relax_other_fields(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        row = sfl.aihw_silver_tables(ROOT)["tables"]["feature_entity_map"][0]
+        sfl.validate_silver_record("clinical_aggregate", row, schemas, table="feature_map_columns")
+        for column in ("dataset_id", "phenotype_id", "mapping_status", "source_sha256"):
+            with (
+                self.subTest(column=column),
+                self.assertRaisesRegex(ValueError, "Missing required"),
+            ):
+                sfl.validate_silver_record(
+                    "clinical_aggregate",
+                    {**row, column: None},
+                    schemas,
+                    table="feature_map_columns",
+                )
+        for invalid in (["entity_id"], {"columns": ["missing"]}, {"columns": ["entity_id"] * 2}):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "nullable"):
+                sfl.table_types(
+                    {"columns": ["entity_id"], "nullable_columns": invalid}, "columns", schemas
+                )
 
     def test_cli_and_malformed_schema_branches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

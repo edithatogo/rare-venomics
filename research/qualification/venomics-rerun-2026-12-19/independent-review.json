@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_for_bounded_replay",
+  "scope": "execution_only_original_science_unchanged",
+  "reviewed_sha256": {
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+    "scripts/tests/test_venomics_first_results.py": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+    "scripts/tests/test_venomics_requalification.py": "3bd2af00461bdde745dd450d573bce05bd704c798d69329382224073a1bc9cc9",
+    "scripts/tests/test_venomics_vit_run.py": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+    "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+    "scripts/venomics_requalification.py": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
+    "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+    "tools/hf-release/publisher.py": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "reviewers": {
+    "method": {
+      "decision": "accepted",
+      "reviewer": "/root/p0_assets_bronze",
+      "review_mode": "source_only",
+      "candidate_commit": "3979d5de26d0929479937066d1fc6679e330bf5b",
+      "scope": "Full helper and six-file patch, old/new binding records and all test scopes inspected. Original freezes, finite allowed change sets, before/after comparisons, original execution inventory and complete five plus three output checks are unchanged. New current-root, future-drift and historical-preservation tests retain the fail-closed boundary. No test or numerical execution claimed."
+    },
+    "dependency": {
+      "decision": "accepted",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "review_mode": "source_only",
+      "candidate_commit": "3979d5de26d0929479937066d1fc6679e330bf5b",
+      "evidence": "dependency-review.json",
+      "evidence_sha256": "9a27ed4df970e3a984cf41763f2bafe504b6efa6cb5911afdb6b39c104679862",
+      "scope": "Independent complete publisher before/after comparison and actual candidate dependency/execution/support records. Exact named allowlist additions only; fixed immutable readback, transport, hash checks and numerical code unchanged. No test or numerical execution claimed."
+    },
+    "scope": {
+      "decision": "accepted",
+      "reviewer": "/root/p0_assets_bronze",
+      "review_mode": "source_only",
+      "candidate_commit": "3979d5de26d0929479937066d1fc6679e330bf5b",
+      "scope": "No workflow, numerical consumer, original protocol, source payload, original freeze or historical qualification is changed. Runtime acceptance is limited to the exact new execution addendum. Integrated native-hook/Strict checks and actual fixed-main complete-family replay remain required."
+    }
+  },
+  "limits": [
+    "Source inspection only at this candidate; no tests or numerical execution claimed.",
+    "Original scientific freezes, N1, fixed consumer code, immutable input and complete historical output families remain unchanged.",
+    "Required hosted checks, protected integration, current-main Strict gate and actual complete-family replay remain mandatory."
+  ],
+  "date": "2026-12-19",
+  "review_mode": "source_only",
+  "candidate_commit": "3979d5de26d0929479937066d1fc6679e330bf5b",
+  "tests_observed": false,
+  "numerical_execution_observed": false,
+  "human_peer_review": false,
+  "receiving_integrator": "/root"
+}

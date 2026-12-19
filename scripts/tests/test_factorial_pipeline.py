@@ -3,12 +3,16 @@
 
 from __future__ import annotations
 
+import gzip
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -299,6 +303,304 @@ class TestFactorialPipeline(unittest.TestCase):
                 0,
             )
             self.assertEqual(fp.main(["plan", "--root", str(Path(tmp) / "missing")]), 1)
+
+    def test_confirmatory_capability_and_software_bound_cache(self):
+        cfg = fp.load_analysis_tranches(ROOT)
+        snap = lhg.build_layered_graphrag(ROOT)
+        clinical = next(row for row in cfg["tranches"] if row["id"] == "clinical_toxinology")
+        self.assertFalse(clinical["supports_confirmatory_freeze"])
+        exploratory = fp.plan_factorial_cells(snap, cfg)
+        confirmed = fp.plan_factorial_cells(snap, cfg, tier="confirmatory", freeze_sha256="e" * 64)
+        eligible = [
+            row
+            for row in confirmed["cells"]
+            if row["tranche_id"] == "clinical_toxinology" and row["status"] != "not_applicable"
+        ]
+        self.assertTrue(eligible)
+        self.assertTrue(all(row["status"] == "held" for row in eligible))
+        held = fp.execute_shard(
+            snap,
+            confirmed,
+            tranche_id="clinical_toxinology",
+            tier="confirmatory",
+            freeze_sha256="e" * 64,
+        )
+        self.assertEqual(held["gold_edges"], [])
+        self.assertFalse(held["scientific_admission"])
+        result = fp.execute_shard(snap, exploratory, tranche_id="methylation_cpg")
+        cache = {edge["cell_id"] for edge in result["gold_edges"]}
+        binding = fp.source_contract(ROOT)
+        for changed in (
+            {**binding, "code": {**binding["code"], "scripts/factorial_pipeline.py": "a" * 64}},
+            {**binding, "environment": {**binding["environment"], "python": "0.0"}},
+        ):
+            with mock.patch.object(fp, "source_contract", return_value=changed):
+                new_plan = fp.plan_factorial_cells(
+                    result["updated_snapshot"], cfg, existing_cell_ids=cache
+                )
+                self.assertEqual(new_plan["status_counts"]["skipped_cached"], 0)
+                with self.assertRaisesRegex(ValueError, "Changed factorial plan"):
+                    fp.execute_shard(snap, exploratory, tranche_id="methylation_cpg")
+        revised = json.loads(json.dumps(cfg))
+        revised["tranches"][0]["default_params"]["fdr_threshold"] = 0.01
+        new_plan = fp.plan_factorial_cells(
+            result["updated_snapshot"], revised, existing_cell_ids=cache
+        )
+        self.assertEqual(new_plan["status_counts"]["skipped_cached"], 0)
+        with self.assertRaises(ValueError):
+            fp.compute_cell_id("x", "1", {"parameter": float("nan")}, [], "f" * 64)
+
+    def test_source_contract_hashes_bytes_and_rejects_symlinks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = set(fp.SOURCE_PATHS) | set(fp.ep.ENVIRONMENT_PATHS)
+            for name in paths:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("initial\n", encoding="utf-8")
+            first = fp.source_contract(root)
+            path = root / fp.SOURCE_PATHS[0]
+            path.write_text("changed\n", encoding="utf-8")
+            self.assertNotEqual(fp.source_contract(root), first)
+            path.unlink()
+            path.symlink_to(root / fp.SOURCE_PATHS[1])
+            with self.assertRaises(ValueError):
+                fp.source_contract(root)
+
+    def test_matrix_reconciliation_preserves_missing_failures_and_retry_denominator(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        plan = fp.plan_factorial_cells(snap, fp.load_analysis_tranches(ROOT), shard_size=1)
+        matrix = fp.matrix_for_plan(plan)
+        self.assertEqual(len(matrix["include"]), plan["shard_count"])
+        matrix_ids = [(row["tranche_id"], int(row["shard_index"])) for row in matrix["include"]]
+        self.assertEqual(len(matrix_ids), len(set(matrix_ids)))
+        self.assertEqual(
+            sum(len(row["cell_ids"]) for row in plan["shards"]),
+            plan["status_counts"]["scheduled"],
+        )
+        reports = [
+            fp.execute_shard(
+                snap,
+                plan,
+                tranche_id=row["tranche_id"],
+                shard_index=int(row["shard_index"]),
+                attempt_id="first",
+                include_snapshot=False,
+            )
+            for row in matrix["include"]
+        ]
+        complete = fp.reconcile_shards(snap, plan, reports)
+        self.assertTrue(complete["all_shards_succeeded"])
+        self.assertFalse(complete["scientific_admission"])
+        self.assertEqual(sum(complete["counts"].values()), plan["total_cells"])
+        self.assertEqual(complete["counts"]["held"], plan["status_counts"]["held"])
+        self.assertEqual(
+            complete["counts"]["metadata_completed"], plan["status_counts"]["scheduled"]
+        )
+        self.assertEqual(
+            len(complete["updated_snapshot"]["layers"]["layer_3_gold_results"]["edges"]),
+            plan["status_counts"]["scheduled"],
+        )
+        missing = fp.reconcile_shards(snap, plan, reports[1:])
+        self.assertEqual(missing["status"], "incomplete")
+        self.assertEqual(missing["counts"]["not_executed"], 1)
+        failed = {
+            key: reports[0][key]
+            for key in (
+                "schema_version",
+                "tranche_id",
+                "shard_index",
+                "attempt_id",
+                "plan_sha256",
+                "graph_rev",
+                "scientific_admission",
+            )
+        }
+        failed.update(status="failed", error_type="OSError")
+        incomplete = fp.reconcile_shards(snap, plan, [failed, *reports[1:]])
+        self.assertEqual(incomplete["counts"]["failed"], 1)
+        retry = dict(reports[0], attempt_id="retry")
+        recovered = fp.reconcile_shards(snap, plan, [failed, retry, *reports[1:]])
+        self.assertTrue(recovered["all_shards_succeeded"])
+        self.assertEqual(len(recovered["attempts"]), len(reports) + 1)
+        self.assertTrue(any(row["status"] == "failed" for row in recovered["attempts"]))
+        self.assertEqual(recovered["counts"], complete["counts"])
+        for altered in (
+            [*reports, reports[0]],
+            [dict(reports[0], plan_sha256="a" * 64), *reports[1:]],
+            [dict(reports[0], tranche_id="unregistered"), *reports[1:]],
+            [dict(reports[0], executed_count=999), *reports[1:]],
+            [dict(failed, scientific_admission=True), *reports[1:]],
+        ):
+            with self.subTest(altered=altered[0]["tranche_id"]), self.assertRaises(ValueError):
+                fp.reconcile_shards(snap, plan, altered)
+        with self.assertRaises(ValueError):
+            fp.matrix_for_plan(dict(plan, plan_sha256="b" * 64))
+        with self.assertRaises(ValueError):
+            fp.reconcile_shards(snap, dict(plan, shard_size=2), reports)
+
+    def test_fixed_historical_receiver_reads_complete_original_family(self):
+        # This is an offline fixture readback on the hosted test runner. It is not
+        # evidence that an immutable Hub revision was fetched by this unit test.
+        for receiver, count in (("vit", 3), ("first-results", 5)):
+            contract = fp.historical_result_contract(receiver)
+            self.assertEqual(len(contract["expected_outputs"]), count)
+            objects = [
+                contract["n2_object"],
+                contract["execution_object"],
+                *contract["selected_objects"].values(),
+            ]
+            lookup = {row["path_in_repo"]: ROOT / row["source_path"] for row in objects}
+            revision = contract["registration"].get("revision", "e" * 40)
+            calls = []
+            cache = tempfile.TemporaryDirectory()
+            self.addCleanup(cache.cleanup)
+            cache_root = Path(cache.name)
+
+            def download(
+                repository,
+                path,
+                received_revision,
+                *,
+                expected_revision=revision,
+                expected_lookup=lookup,
+                seen_calls=calls,
+                cache_root=cache_root,
+            ):
+                self.assertEqual(repository, fp.ep.HUB_REPOSITORY)
+                self.assertEqual(received_revision, expected_revision)
+                seen_calls.append(path)
+                # Reproduce the pinned Hub SDK's snapshot-to-blob cache layout.
+                cached = cache_root / "snapshots" / expected_revision / path
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.symlink_to(expected_lookup[path])
+                self.assertTrue(cached.is_symlink())
+                return cached
+
+            publisher = SimpleNamespace(public_download=download)
+            with (
+                mock.patch.dict(
+                    os.environ, {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted"}
+                ),
+                mock.patch.dict(sys.modules, {"publisher": publisher}),
+            ):
+                result = fp.receive_historical_result(receiver, revision)
+                if receiver == "first-results":
+                    with self.assertRaisesRegex(ValueError, "revision changed"):
+                        fp.receive_historical_result(receiver, "f" * 40)
+            self.assertEqual(len(calls), count + 2)
+            self.assertEqual(result["family"]["expected"], count)
+            self.assertEqual(result["family"]["complete"], count)
+            self.assertFalse(result["scientific_admission"])
+            self.assertFalse(result["fresh_numerical_execution"])
+            self.assertEqual(result["result_scope"], "historical_N2_accepted_complete_family")
+            self.assertEqual(result["outputs"], sorted(result["outputs"], key=lambda x: x["path"]))
+            self.assertEqual(
+                result["output_family_sha256"], fp._canonical_sha256(result["outputs"])
+            )
+            self.assertEqual(
+                result["payload_sha256"],
+                fp._canonical_sha256({k: v for k, v in result.items() if k != "payload_sha256"}),
+            )
+        with self.assertRaisesRegex(ValueError, "unregistered result receiver"):
+            fp.historical_result_contract("arbitrary.py")
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+            with self.assertRaisesRegex(ValueError, "hosted route"):
+                fp.receive_historical_result("vit", "e" * 40)
+        intents = fp.consumer_intents()
+        self.assertFalse(intents["automatic_dispatch"])
+        self.assertEqual(len(intents["consumers"]), 2)
+        self.assertTrue(all(row["registered"] for row in intents["consumers"]))
+        self.assertTrue(all(row["inputs"] == {} for row in intents["consumers"]))
+
+    def test_receiver_rejects_truncated_substituted_and_expanded_output_bytes(self):
+        expected_bytes = b"feature,value\nheld,\nnull,\npassed,1\n"
+        expected = {"size_bytes": len(expected_bytes), "sha256": fp.ep.digest(expected_bytes)}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "result.gz"
+            for raw in (expected_bytes, expected_bytes[:-1], expected_bytes + b"extra"):
+                payload = gzip.compress(raw)
+                path.write_bytes(payload)
+                obj = {
+                    "source_path": "results/result.csv.gz",
+                    "size_bytes": len(payload),
+                    "sha256": fp.ep.digest(payload),
+                }
+                if raw == expected_bytes:
+                    fp._verify_result_object(path, obj, expected)
+                    with self.assertRaises(ValueError):
+                        fp._verify_result_object(path, dict(obj, sha256="a" * 64), expected)
+                else:
+                    with self.assertRaises(ValueError):
+                        fp._verify_result_object(path, obj, expected)
+            path.write_bytes(expected_bytes)
+            fp._verify_result_object(path, {"source_path": "result.csv", **expected}, expected)
+            with self.assertRaises(ValueError):
+                fp._verify_result_object(
+                    path,
+                    {"source_path": "result.csv", **expected},
+                    dict(expected, sha256="b" * 64),
+                )
+
+    def test_cli_complete_matrix_reconciliation_and_failed_attempt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            snapshot = root / "snapshot.json"
+            plan_file = root / "plan.json"
+            matrix_file = root / "matrix.json"
+            self.assertEqual(lhg.main(["build", "--out", str(snapshot)]), 0)
+            common = ["--snapshot", str(snapshot)]
+            self.assertEqual(fp.main(["plan", *common, "--out", str(plan_file)]), 0)
+            common += ["--plan", str(plan_file)]
+            self.assertEqual(fp.main(["matrix", *common, "--out", str(matrix_file)]), 0)
+            matrix = json.loads(matrix_file.read_text())
+            receipt_args = []
+            for index, row in enumerate(matrix["include"]):
+                path = root / f"receipt-{index}.json"
+                args = [
+                    "run-shard",
+                    *common,
+                    "--tranche-id",
+                    row["tranche_id"],
+                    "--shard-index",
+                    row["shard_index"],
+                    "--compact",
+                    "--out",
+                    str(path),
+                ]
+                self.assertEqual(fp.main(args), 0)
+                self.assertNotIn("updated_snapshot", json.loads(path.read_text()))
+                receipt_args.extend(["--receipt", str(path)])
+            received = root / "received.json"
+            self.assertEqual(
+                fp.main(["reconcile", *common, *receipt_args, "--out", str(received)]), 0
+            )
+            self.assertTrue(json.loads(received.read_text())["all_shards_succeeded"])
+            incomplete = root / "incomplete.json"
+            self.assertEqual(fp.main(["reconcile", *common, "--out", str(incomplete)]), 1)
+            self.assertFalse(json.loads(incomplete.read_text())["all_shards_succeeded"])
+            failed = root / "failed.json"
+            first = matrix["include"][0]
+            with mock.patch.object(fp, "execute_shard", side_effect=OSError("fixture")):
+                self.assertEqual(
+                    fp.main(
+                        [
+                            "run-shard",
+                            *common,
+                            "--tranche-id",
+                            first["tranche_id"],
+                            "--shard-index",
+                            first["shard_index"],
+                            "--out",
+                            str(failed),
+                        ]
+                    ),
+                    1,
+                )
+            self.assertEqual(json.loads(failed.read_text())["status"], "failed")
+            intent = root / "intents.json"
+            self.assertEqual(fp.main(["consumer-intents", "--out", str(intent)]), 0)
+            self.assertEqual(fp.main(["receive-result"]), 1)
 
 
 if __name__ == "__main__":

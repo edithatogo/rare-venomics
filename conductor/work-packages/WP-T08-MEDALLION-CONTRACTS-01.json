@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify typed Silver contracts for synthetic human methylation data, protect metadata-only GraphRAG and Gold receipt identities, and hold unlinked factorial pairs.",
+  "objective": "Receive source-bound public Silver tables, a pinned biomedical Layer 0–2 graph, verified complete result edges and manually opted-in closed scientific-family execution through the sole existing publisher and complete typed Gold index.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -9,13 +9,21 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "feat/t08-silver-graph-contracts-20261219",
-  "pull_request": null,
+  "branch": "impl/t08-public-silver-factorial-20261219",
+  "pull_request": 431,
   "acceptance": [
-    "Synthetic feature, sample and mapping tables round-trip through typed Parquet and a bounded DuckDB join on hosted execution. Report the exact schemas and hashes without publishing data.",
-    "Gold metadata edges and receipts match one-to-one, reject contradictory evidence and unsupported scientific claims, and replay idempotently.",
-    "Modality labels confer no pairing evidence. Reject stale plans, wrong tiers and unintended shards. Preserve explicit held and cached dispositions.",
-    "Receive only after independent review, current-base native-hook replay and protected hosted checks."
+    "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
+    "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
+    "Bind historical Layer 3 result families to each fixed original manifest, N2, protocol, execution and complete output inventory. Source receivers read actual immutable bytes. Structural graph validation alone grants no fresh scientific admission or cache authority.",
+    "Qualify the pinned public biomedical ONNX CPU encoder on cold and offline-warm paths with complete asset hashes, exact input/model/runtime identity, finite unit vectors and replayed queries. Preserve independent relevance/numerical/clinical/scientific holds.",
+    "Generate the closed seven-object typed graph snapshot plus unchanged publisher manifest/provenance. Reconstruct and verify all nine immutable remote objects and the actual bounded node/vector DuckDB join; learned queries must use the exact indexed model and encoder/query code identity.",
+    "Bind factorial plan and cache identity to full immutable inputs, method/parameter/source/runtime contracts. Schedule every eligible whole-family shard within the existing resource cap, preserve attempts, and reject missing, failed, duplicate, contradictory or stale receipts during complete reconciliation.",
+    "Qualify producer/consumer source and artifact hashes on the actual locked hosted runtime; retain all held, null and failed dispositions. Pairwise scientific work remains held without reviewed specimen/biological linkage.",
+    "Receive only after independent exact-source review, current-base installed native-hook replay, all applicable protected hosted/provider checks and receiving-main execution.",
+    "Execute only the two original complete frozen consumers after an explicit manual workflow_dispatch opt-in. Enforce the actual current-main run, exact run attempt, artifact identity/time window, full output bytes and all original native scientific checks. Schedules and default/manual-without-opt-in calls remain held.",
+    "Produce and receive a typed PyArrow 26.0.1 Gold index and the complete bounded export, including every attempt, failed/missing/held row and original successful family byte. Before any remote transfer check immutable object metadata; verify complete bytes, Parquet structure, exact provider evidence and the full content identity before cache reuse or publication.",
+    "Activate all new targets only within the received current-base publish-hf.yml after serial ownership release. Retain the sole scoped OIDC writer, current-main Strict, exact tracked source, guarded parent/CAS, no overwrite, immutable complete-byte readback and observed failure receipts.",
+    "Receive the unchanged report from the actually automated discovery PR433 after its successful current-source Strict and Codecov qualification. The report records source dispositions and preserves its original inventory hashes; it grants no dataset or scientific admission."
   ],
   "context": [
     "AGENTS.md",
@@ -24,22 +32,68 @@
     "conductor/tracks/t08-graphrag-factorial/spec.md",
     "conductor/tracks/t08-graphrag-factorial/plan.md",
     "research/registries/silver-layer-schemas.json",
-    "research/registries/analysis-tranches.json"
+    "research/registries/analysis-tranches.json",
+    "research/qualification/graphrag-snapshot-2026-12-19/README.md",
+    "research/qualification/scientific-gold-2026-12-19/README.md"
   ],
   "writers": [
     {
       "owner": "root",
       "paths": [
-        "scripts/silver_feature_lake.py",
-        "scripts/tests/test_silver_feature_lake.py",
-        "scripts/layered_hybrid_graphrag.py",
-        "scripts/tests/test_layered_hybrid_graphrag.py",
-        "scripts/factorial_pipeline.py",
-        "scripts/tests/test_factorial_pipeline.py",
-        "research/registries/silver-layer-schemas.json",
+        ".github/opengrep-reviewed-findings.json",
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/reusable-analysis-tranche.yml",
+        ".github/workflows/reusable-graphrag-build.yml",
         ".github/workflows/reusable-silver-normalize.yml",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/graphrag-snapshot-2026-12-19/README.md",
+        "research/qualification/graphrag-snapshot-2026-12-19/model-BGE-LICENSE.txt",
+        "research/qualification/graphrag-snapshot-2026-12-19/model-NOTICE.txt",
+        "research/qualification/graphrag-snapshot-2026-12-19/model-source.json",
+        "research/qualification/scientific-gold-2026-12-19/README.md",
+        "research/qualification/scientific-gold-2026-12-19/source-review.json",
+        "research/qualification/silver-contracts-2026-12-19/README.md",
+        "research/qualification/silver-contracts-2026-12-19/implementation-review.json",
         "research/qualification/silver-contracts-2026-12-19/qualify.py",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+        "research/qualification/venomics-rerun-2026-12-19/README.md",
+        "research/qualification/venomics-rerun-2026-12-19/dependency-review.json",
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "research/registries/discovery-intake-latest.json",
+        "research/registries/silver-layer-schemas.json",
+        "scripts/dense_encoder.py",
+        "scripts/factorial_pipeline.py",
+        "scripts/gold_result_index.py",
+        "scripts/graphrag_snapshot.py",
+        "scripts/layered_hybrid_graphrag.py",
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/silver_feature_lake.py",
+        "scripts/tests/test_dense_encoder.py",
+        "scripts/tests/test_factorial_pipeline.py",
+        "scripts/tests/test_gold_result_index.py",
+        "scripts/tests/test_graphrag_snapshot.py",
+        "scripts/tests/test_graphrag_workflow.py",
+        "scripts/tests/test_layered_hybrid_graphrag.py",
+        "scripts/tests/test_modular_workflows.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py",
+        "scripts/tests/test_silver_feature_lake.py",
+        "scripts/tests/test_venomics_requalification.py",
+        "scripts/venomics_requalification.py",
+        "tools/dense-retrieval/model-lock.json",
+        "tools/hf-release/gold_release.py",
+        "tools/hf-release/graph_release.py",
+        "tools/hf-release/silver_release.py",
+        "tools/hf-release/tests/test_gold_release.py",
+        "tools/hf-release/tests/test_gold_workflow.py",
+        "tools/hf-release/tests/test_graph_release.py",
+        "tools/hf-release/tests/test_graph_workflow.py",
+        "tools/hf-release/tests/test_silver_release.py",
+        "tools/hf-release/tests/test_silver_workflow.py"
       ]
     }
   ],
@@ -47,11 +101,24 @@
     {
       "kind": "implementation",
       "path": "research/qualification/silver-contracts-2026-12-19/qualify.py",
-      "sha256": "3f9619c6fef126aa795bcfccf6c17460ce9be06d557e8c72190a171c17829a09"
+      "sha256": "d21e1bd2c132a8a73ebb53cda79675f3a0a268246742d0aee80cc4163d4a0dba",
+      "source_sha": "85836334a61a93b3b8bd7a8cf778729b3e532434"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/silver_release.py",
+      "sha256": "c45c54e9aa74c8bcc7863929f31dc2e263ba11f318c0fdb67d7cc1d63faa8fa6",
+      "source_sha": "ceba995309ec9e3f7722ffc5a7c3c7620e2d634e"
     }
   ],
   "exclusions": [
-    "Synthetic qualification and metadata gates only. No raw samples, new sources, publishing, scientific execution, external certification or milestone changes.",
-    "Production Silver readback, entity adjudication and scientific result admission require their own evidence. Keep existing source and numerical holds."
+    "Continuation explicitly expands PR429's received synthetic-only baseline under the owner's complete-implementation instruction. Preserve all baseline evidence in immutable Git history; new source, publication, numerical and receiving claims require their own observations.",
+    "Only the already received AIHW aggregate source is selected for real Silver generation. Other modalities, uncertain entity/taxon mappings and pairwise biological links remain held.",
+    "No new biological question, source family, patient-level output, original protocol change, tolerance relaxation, incomplete multiple-testing family, new credentials or paid compute.",
+    "Historical-result receipt is distinct from fresh numerical execution and prospective scientific admission. External certification and sustained performance maturity require actual independent observations.",
+    "The shared encoder's three paths and WP-DENSE-RETRIEVAL-01 coordination record are transferred atomically into this package. Other dense-retrieval work and WP-BIOMED-EMBEDDINGS-01 Gemma access/quality holds remain unchanged.",
+    "The root integrator receives the shared publisher workflow from T07 and the exact source-inventory/T07/T09 record/VIT-test reservations from T09 serially. Preserve all received T07/432 implementation and finding dispositions; new scanned files are hash-bound without adding a finding waiver.",
+    "Immutable Gold retention is distinct from indefinitely reusable provider qualification. If original GitHub run/artifact metadata becomes unavailable, current provider-backed cache reuse remains held; retained ordinary JSON is not an authenticated substitute and there is no silent 404 fallback.",
+    "The generated report-only PR433 is included by ordinary ancestry in this single integration, using its exact c8a28119dd07a40d870919a6a3f9763e3d519ee1 blob after inspection and hosted qualification. No automated approval or direct-main writer is introduced."
   ]
 }

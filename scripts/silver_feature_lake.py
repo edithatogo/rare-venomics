@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
+import io
 import json
 import math
 import re
@@ -22,6 +25,14 @@ SCHEMAS_PATH = "research/registries/silver-layer-schemas.json"
 DISPOSITIONS_PATH = "research/experiments/source-dispositions.json"
 FORBIDDEN_MATRIX_KEYS = frozenset({"raw_matrix", "beta_matrix", "expression_matrix"})
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
+AIHW_RELEASE = "research/releases/2026-12-10-v01-aihw-animals"
+AIHW_SOURCE = AIHW_RELEASE + "/aihw-animals-2021-22-aggregate-cells.csv"
+AIHW_SHA256 = "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349"
+AIHW_MANIFEST_SHA256 = "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d"
+AIHW_NOTICE_SHA256 = "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5"
+AIHW_HUB_REVISION = "c0c1c8816aa0f101a3cc147c472592c884ad8210"
+V01_READER_SHA256 = "944860b91f47516a9d41fd7d485fff81ea1b7426c5ffc0943c2a7019c64324e2"
+AIHW_DATASET = "aihw_animals_2021_22"
 
 
 def _slug(value: str) -> str:
@@ -88,7 +99,7 @@ def load_silver_schemas(root: Path = ROOT) -> dict[str, Any]:
 
 
 def table_types(spec: dict[str, Any], table: str, schemas: dict[str, Any]) -> dict[str, str]:
-    """Return the ordered, non-null scalar columns of a declared table."""
+    """Return the ordered scalar columns of a declared table."""
     columns = cast(list[str], spec[table])
     types = cast(dict[str, str], schemas.get("column_types", {}))
     if (
@@ -97,6 +108,17 @@ def table_types(spec: dict[str, Any], table: str, schemas: dict[str, Any]) -> di
         or any(types.get(col) not in ("string", "float64", "int64", "bool") for col in columns)
     ):
         raise ValueError("Invalid Silver column types or duplicate columns")
+    nullable_by_table = spec.get("nullable_columns", {})
+    if not isinstance(nullable_by_table, dict):
+        raise ValueError("Invalid Silver nullable columns")
+    nullable = cast(dict[str, Any], nullable_by_table).get(table, [])
+    if not isinstance(nullable, list):
+        raise ValueError("Invalid Silver nullable columns")
+    nullable_items = cast(list[object], nullable)
+    if not all(isinstance(col, str) and col in columns for col in nullable_items) or len(
+        set(cast(list[str], nullable_items))
+    ) != len(nullable_items):
+        raise ValueError("Invalid Silver nullable columns")
     return {col: types[col] for col in columns}
 
 
@@ -116,7 +138,10 @@ def validate_silver_record(
             raise ValueError(f"Raw dense matrix key forbidden in Silver record: {forbidden}")
     spec = cast(dict[str, Any], modalities[modality])
     types = table_types(spec, table, schemas)
+    nullable = spec.get("nullable_columns", {}).get(table, [])
     for col, kind in types.items():
+        if col in record and record[col] is None and col in nullable:
+            continue
         if col not in record or record[col] is None:
             raise ValueError(f"Missing required Silver column {col!r} for {modality}")
         val = record[col]
@@ -146,6 +171,113 @@ def pinned_feature_query(modality: str, dataset_id: str, revision: str) -> str:
         raise ValueError("Expected canonical Silver identifiers and immutable Hub revision")
     uri = f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/silver/{modality}/{dataset_id}"
     return f"SELECT * FROM read_parquet('{uri}/features.parquet') LIMIT 100"
+
+
+def aihw_silver_tables(root: Path = ROOT) -> dict[str, Any]:
+    """Normalize the already received aggregate partition, preserving unmapped states."""
+    import venomics_v01_results as v01
+
+    def pinned(relative: str, expected: str) -> bytes:
+        path = root / relative
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("Missing exact AIHW source")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError("AIHW source identity changed")
+        return raw
+
+    raw = pinned(AIHW_SOURCE, AIHW_SHA256)
+    manifest = json.loads(pinned(AIHW_RELEASE + "/manifest.json", AIHW_MANIFEST_SHA256))
+    pinned(AIHW_RELEASE + "/NOTICE.md", AIHW_NOTICE_SHA256)
+    reader = Path(v01.__file__).read_bytes()
+    if hashlib.sha256(reader).hexdigest() != V01_READER_SHA256:
+        raise ValueError("Qualified V01 aggregate reader changed")
+    source = next(item for item in manifest["objects"] if item["source_path"] == AIHW_SOURCE)
+    rows = list(csv.DictReader(io.StringIO(raw.decode("utf-8"))))
+    if len(rows) != 1366 or sum(row["value"] == "n.p. " for row in rows) != 25:
+        raise ValueError("AIHW source-cell or suppression denominator changed")
+    selected = v01.australian_tables(raw)
+    total = selected["venomous_administrative_case_total"]
+    cohort = "australia_2021_22_published_injury_cases"
+    features: list[dict[str, Any]] = []
+    mappings: list[dict[str, Any]] = []
+    for row in selected["Table7"]:
+        feature = f"AIHW:Table7:C{row['source_row']}"
+        features.append(
+            {
+                "dataset_id": AIHW_DATASET,
+                "cohort_id": cohort,
+                "phenotype_id": feature,
+                "count": int(row["published_C_to_H"]["C"]),
+                "denominator": total,
+            }
+        )
+        mappings.append(
+            {
+                "dataset_id": AIHW_DATASET,
+                "phenotype_id": feature,
+                "entity_id": None,
+                "mapping_status": "held_no_reviewed_ontology_mapping",
+                "source_sheet": "Table7",
+                "source_cell": f"C{row['source_row']}",
+                "source_label": row["label"],
+                "source_sha256": AIHW_SHA256,
+            }
+        )
+    samples = [
+        {
+            "dataset_id": AIHW_DATASET,
+            "cohort_id": cohort,
+            "taxon_id": None,
+            "outcome_scope": (
+                "Published Australian injury hospitalisation cases in 2021-22 "
+                "under AIHW exclusions; not unique people or clinical event microdata"
+            ),
+        }
+    ]
+    tables = {
+        "features": ("required_columns", features),
+        "sample_metadata": ("sample_metadata_columns", samples),
+        "feature_entity_map": ("feature_map_columns", mappings),
+    }
+    schemas = load_silver_schemas(root)
+    for table, records in tables.values():
+        for record in records:
+            validate_silver_record("clinical_aggregate", record, schemas, table=table)
+    if len(features) != 12 or sum(record["count"] for record in features) != total:
+        raise ValueError("AIHW complete published category partition changed")
+    return {
+        "schema_version": 1,
+        "dataset_id": AIHW_DATASET,
+        "modality": "clinical_aggregate",
+        "scope": "received_public_aggregate_format_projection",
+        "source": {
+            "repo_id": manifest["repo_id"],
+            "revision": AIHW_HUB_REVISION,
+            "path": source["path_in_repo"],
+            "size_bytes": len(raw),
+            "sha256": AIHW_SHA256,
+        },
+        "source_manifest_sha256": AIHW_MANIFEST_SHA256,
+        "source_notice_sha256": AIHW_NOTICE_SHA256,
+        "qualified_reader_sha256": V01_READER_SHA256,
+        "redistribution_basis": source["redistribution_basis"],
+        "source_cell_count": len(rows),
+        "suppression_literals_preserved": 25,
+        "selected_feature_count": len(features),
+        "published_denominator": total,
+        "unit": "published_injury_hospitalisation_cases",
+        "identifier_namespace": "AIHW published table/cell; no ontology assertion",
+        "biological_mapping": "held_no_reviewed_ontology_mapping",
+        "publication_verified": False,
+        "scientific_admission": False,
+        "other_modalities": {
+            name: "held_no_selected_source_contract"
+            for name in schemas["modalities"]
+            if name != "clinical_aggregate"
+        },
+        "tables": {name: records for name, (_table, records) in tables.items()},
+    }
 
 
 def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:

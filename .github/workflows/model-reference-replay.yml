@@ -4,10 +4,20 @@ on:
   pull_request:
     paths:
       - .github/workflows/model-reference-replay.yml
+      - scripts/model_eval.py
+      - scripts/tests/test_model_eval.py
+      - research/qualification/methylgpt-artifact-readiness-2026-11-29.json
+      - research/qualification/t07-native-named-receiving-2026-11-29.json
+      - research/qualification/t09-estate-schedule-2026-12-08.json
   push:
     branches: [main]
     paths:
       - .github/workflows/model-reference-replay.yml
+      - scripts/model_eval.py
+      - scripts/tests/test_model_eval.py
+      - research/qualification/methylgpt-artifact-readiness-2026-11-29.json
+      - research/qualification/t07-native-named-receiving-2026-11-29.json
+      - research/qualification/t09-estate-schedule-2026-12-08.json
   workflow_dispatch:
 
 permissions:

@@ -7,12 +7,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location(
-    "publisher", Path(__file__).parents[1] / "publisher.py"
-)
-publisher = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = publisher
-spec.loader.exec_module(publisher)
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE))
+import publisher  # noqa: E402
+
+publisher_source = getattr(publisher, "__file__", None)
+if publisher_source is None or Path(publisher_source).resolve() != BASE / "publisher.py":
+    raise ImportError("publisher tests imported a different source path")
 
 
 class Contracts(unittest.TestCase):

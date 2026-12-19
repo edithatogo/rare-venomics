@@ -470,6 +470,111 @@ class DenseEncoderTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "symlink"):
                 encoder._checked_asset(link, 3, digest)
 
+    def test_biomedical_pooled_export_uses_its_declared_sentence_output(self):
+        spec = encoder.load_model_lock("medembed-small-int8")
+        self.assertFalse(spec["gated"])
+        self.assertFalse(spec["numerical_reference_qualified"])
+        self.assertEqual(spec["dimensions"], 384)
+        self.assertEqual(spec["max_tokens"], 512)
+        self.assertEqual(
+            spec["assets"]["tokenizer.json"],
+            encoder.load_model_lock("bge")["assets"]["tokenizer.json"],
+        )
+        self.assertEqual(
+            set(spec["assets"]),
+            {
+                "onnx/model_int8.onnx",
+                "tokenizer.json",
+                "LICENSE",
+                "LICENSE-BGE-MIT.txt",
+                "NOTICE.md",
+                "PROVENANCE.json",
+            },
+        )
+
+        class PooledSession(Session):
+            def get_outputs(self):
+                return [
+                    SimpleNamespace(
+                        name="sentence_embedding", type="tensor(float)", shape=[None, 384]
+                    )
+                ]
+
+            def run(self, outputs, feed):
+                if outputs != ["sentence_embedding"]:
+                    raise AssertionError("Token pooling was requested for an already pooled graph")
+                return [Array([[0.6, 0.8] + [0.0] * 382 for _ in feed["input_ids"].data])]
+
+        session = PooledSession()
+        with (
+            patch.object(encoder, "runtime_versions", return_value={"fake": "1"}),
+            patch.object(
+                encoder.importlib, "import_module", side_effect=backend_modules(session).get
+            ),
+        ):
+            backend = encoder.OnnxBackend(Path("model"), Path("tokenizer"), spec)
+            vectors = backend.embed(["short", "long"])
+        self.assertEqual(vectors, [[0.6, 0.8] + [0.0] * 382] * 2)
+        for changed in (
+            {"output_name": "last_hidden_state"},
+            {"pooling": "unreviewed"},
+            {"dimensions": 768},
+        ):
+            with (
+                self.subTest(changed=changed),
+                patch.object(encoder, "runtime_versions", return_value={"fake": "1"}),
+                patch.object(
+                    encoder.importlib, "import_module", side_effect=backend_modules(session).get
+                ),
+                self.assertRaises(ValueError),
+            ):
+                encoder.OnnxBackend(Path("model"), Path("tokenizer"), {**spec, **changed})
+        with (
+            patch.object(encoder, "runtime_versions", return_value={"fake": "1"}),
+            patch.object(
+                encoder.importlib, "import_module", side_effect=backend_modules(Session()).get
+            ),
+            self.assertRaises(ValueError),
+        ):
+            encoder.OnnxBackend(Path("model"), Path("tokenizer"), spec)
+
+    def test_biomedical_encoder_receives_all_pinned_assets_and_keeps_quality_held(self):
+        corpus, queries = inputs()
+        spec = encoder.load_model_lock("medembed-small-int8")
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+
+            def asset(root, received, name, *, offline):
+                self.assertEqual(root, cache)
+                self.assertEqual(received, spec)
+                self.assertTrue(offline)
+                return cache / name, True
+
+            def factory(model, tokenizer, received):
+                self.assertEqual(model, cache / "onnx/model_int8.onnx")
+                self.assertEqual(tokenizer, cache / "tokenizer.json")
+                return FakeBackend(model, tokenizer, received)
+
+            with patch.object(encoder, "cached_asset", side_effect=asset) as download:
+                receipt = encoder.encode(
+                    corpus, queries, cache, "medembed-small-int8", True, backend_factory=factory
+                )
+            self.assertEqual(download.call_count, len(spec["assets"]))
+        self.assertFalse(receipt["quality_qualified"])
+        self.assertIn("onnx_reference_numerics_not_qualified", receipt["quality_holds"])
+        self.assertEqual(len(receipt["documents"][0]["vector"]), 384)
+        self.assertTrue(all(row["hit"] for row in receipt["diagnostics"]["cache"]["assets"]))
+
+    def test_public_bounded_reader_rejects_invalid_limits_before_file_access(self):
+        for limit in (-1, 0, True):
+            with (
+                self.subTest(limit=limit),
+                patch.object(encoder, "_read_bounded") as read,
+                self.assertRaisesRegex(ValueError, "positive integer"),
+            ):
+                encoder.read_bounded(Path("must-not-be-read"), limit)
+            read.assert_not_called()
+
     def test_duplicate_keys_and_nonfinite_json_fail(self):
         with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             encoder._parse_json(b'{"schema_version":1,"schema_version":2}')

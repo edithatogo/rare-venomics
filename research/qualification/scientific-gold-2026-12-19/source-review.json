@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "status": "independently_reviewed_source_requires_hosted_receiving",
+  "scope": "public_silver_biomedical_graph_closed_scientific_families_and_typed_gold",
+  "contributors": {
+    "graph_and_actual_CI_repair": "3387c0f97a84dd93f809fe94a4fdb1f7a11428e9",
+    "read_only_biomedical_workflow": "d1b1b32076ec4879820d34925441a1df892da5b4",
+    "scientific_engine": "6d3279234ea4e3ce18ad174a3b63c4cef78d6924",
+    "gold_publisher": "eed3b7029463fb33b0dfce9480a82e6e61818f98",
+    "vit_unchanged_scientific_contracts": "2d1f3a5e9b312f629b0477c03a8266c551e4137b"
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "component": "3387_graph_CI_repair",
+      "decision": "accepted_source_only",
+      "checks": [
+        "public_helpers_preserve_bounds",
+        "validated_narrowing",
+        "exact_upstream_notice_bytes",
+        "workflow_API_compatibility"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "d1b1_read_only_workflow",
+      "decision": "accepted_source_only",
+      "checks": [
+        "exact_CLI_contracts",
+        "both_installed_runtime_audits",
+        "offline_replay",
+        "closed_artifact_family",
+        "cleanup"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "7761499_and_79301_scientific_receiving",
+      "decision": "accepted_source_only",
+      "checks": [
+        "manual_default_off_execution",
+        "exact_attempt_artifact_identity",
+        "typed_Parquet_bounds_before_materialization",
+        "immutable_metadata_bounds_before_transfer",
+        "complete_byte_verification_after_transfer"
+      ]
+    },
+    {
+      "reviewer": "/root/rust_science_assurance",
+      "component": "eed3_Gold_publisher_and_tests",
+      "decision": "accepted_source_only",
+      "checks": [
+        "actual_provider_evidence",
+        "existing_scoped_publisher",
+        "bounded_receiving",
+        "complete_immutable_readback"
+      ]
+    },
+    {
+      "reviewer": "/root",
+      "component": "6d327_manual_context_alignment",
+      "decision": "accepted_source_only",
+      "checks": [
+        "push_schedule_explicit_execution_rejected",
+        "manual_admission_matches_workflow"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "db352_types_and_Gold_source_rebinding",
+      "decision": "accepted_source_only",
+      "checks": [
+        "validated_values_before_typed_locals",
+        "unchanged_runtime_gates_and_cast_counts",
+        "original_complete_numerical_families",
+        "independently_recomputed_final_Gold_SHA256"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "6c0_graph_checkout_and_canonical_test_imports",
+      "decision": "accepted_source_only",
+      "checks": [
+        "pinned_checkout_event_ref_and_SHA",
+        "early_successful_exact_source_guard",
+        "allocation_time_paths",
+        "actual_test_loader_error_identity_and_foreign_source_rejection"
+      ]
+    }
+  ],
+  "integrated_tests_observed": true,
+  "actual_biomedical_inference_observed": false,
+  "new_hub_publication_observed": false,
+  "new_scientific_replay_observed": false,
+  "independent_retrieval_quality_qualified": false,
+  "scientific_admission": false,
+  "human_peer_review": false,
+  "holds": [
+    "separate_actual_hosted_and_receiving_evidence_required",
+    "other_modalities_and_studies_require_their_original_admission",
+    "provider_cache_requires_authoritative_metadata_while_available",
+    "numerical_reference_and_independent_relevance_qualification_remain_separate",
+    "external_certification_and_prospective_maturity_require_actual_observations"
+  ],
+  "integrated_acceptance": false,
+  "current_repair_candidate_tests_observed": false,
+  "observations": [
+    {
+      "candidate": "9f47374f23c5d51988b66846764f856b1b515b5b",
+      "strict_run_id": 50483572924,
+      "strict_job_id": 155770688761,
+      "conclusion": "failure",
+      "artifact": {
+        "id": 17308187465,
+        "size_bytes": 514287,
+        "sha256": "0a1e5d3ad0dac9b72be15c2f4ddf945fc250d92d86f2527e4c7dad234985978e"
+      },
+      "harness": {
+        "tests": 2648,
+        "skipped": 5,
+        "status": "passed",
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "patch_coverage": {
+        "changed_lines": 2675,
+        "missing_lines": 52,
+        "percent": 98
+      },
+      "failed_checks": [
+        "workflow-lint",
+        "python-lint",
+        "python-format",
+        "python-types",
+        "publisher-tests"
+      ],
+      "publisher_suite": {
+        "tests": 286,
+        "errors": 58,
+        "root_cause": "test_publisher_replaced_the_canonical_module_after_replay_import"
+      },
+      "type_errors": 11,
+      "source_review_does_not_replace_fresh_hosted_receiving": true
+    },
+    {
+      "candidate": "a294db933b3c81e6f2627035511bcd2444c09186",
+      "strict_run_id": 50485041677,
+      "strict_job_id": 155775133440,
+      "conclusion": "failure",
+      "artifact": {
+        "id": 17309047148,
+        "size_bytes": 481124,
+        "sha256": "bc41d37f5b87494205a547e4fc30d4fcb01687f8977384574f46f3fcc160c891"
+      },
+      "harness": {
+        "tests": 2651,
+        "skipped": 5,
+        "status": "passed",
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "patch_coverage": {
+        "changed_lines": 2677,
+        "missing_lines": 52,
+        "percent": 98
+      },
+      "failed_checks": [
+        "python-lint",
+        "python-format",
+        "publisher-tests"
+      ],
+      "type_errors": 0,
+      "publisher_suite": {
+        "tests": 289,
+        "errors": 72,
+        "failures": 1,
+        "root_cause": "Second legacy receipt loader replaced canonical publisher, with a missing import in the first repair."
+      },
+      "actions_CodeQL": {
+        "results": 0,
+        "artifact_id": 17308476993,
+        "artifact_size_bytes": 20448,
+        "artifact_sha256": "08a3320d57eeeadb9b68e51dc53700bbac981d1b552cb4c94ff3cd4087013fa1"
+      },
+      "medallion": {
+        "run_id": 50485041704,
+        "silver_job_id": 155775280947,
+        "silver": "success",
+        "metadata_graph_job_id": 155775457074,
+        "metadata_graph": "success",
+        "biomedical_job_id": 155775457076,
+        "biomedical": "failure_before_model_execution",
+        "scientific_plan": "skipped",
+        "typed_Gold_reconciliation": "skipped"
+      },
+      "biomedical_runtime": {
+        "artifact_id": 17309120236,
+        "size_bytes": 7739,
+        "sha256": "c5951b98e4c70cf939ff1fcdd9a02cf2f326f8260f2f6147ad60552968064e9d",
+        "vulnerable_bootstrap_package": "pip==25.0.1",
+        "bootstrap_in_encoder_lock": false,
+        "locked_encoder_packages": 20,
+        "locked_package_audits": "clean",
+        "model_execution_observed": false
+      }
+    }
+  ],
+  "repairs": {
+    "allocation_time_paths": "Preserve the exact three paths while moving runner-dependent values to supported step contexts.",
+    "event_bound_checkouts": "Use the pinned action's event ref and SHA, then require successful exact Git HEAD equality before repository execution; keep all artifact/source handoff checks.",
+    "canonical_test_module": "Receive a test-only canonical publisher import and source-path validation; retain production exception classes and rights gates.",
+    "types_and_layout": "Use the exact hosted formatter diagnostics and explicit validated value types; preserve all original numerical and family contracts.",
+    "pip_free_bootstrap": "Use the already pinned uv installer and the unchanged twenty-package hash-locked binary requirements in a standard-library venv created without pip. Preserve both complete actual installed-runtime audits, Grype, source/model pins and offline model replay."
+  },
+  "followup_sources": {
+    "scientific_and_Gold_types_layout_and_tranche": "db352d3936e8f0e11d21ee0b9ecb219e583a960a",
+    "graph_workflow_and_canonical_test_loader": "6c0cacbfcfb199a17ba3e231d0999663e66f3015",
+    "publisher_workflow_tests": "5483937a59f6e9cefac59a0af17b2b1e082dfcc9",
+    "complete_canonical_test_loaders": "ba571885a44640ddd40a2bcd0e58776a199bf898",
+    "read_only_pip_free_installer": "8504b448e0102ad960520b226866741fd697e874",
+    "publisher_pip_free_installer": "ba05a679464a986f4ad5b5b61cf33a5aa9930adc"
+  }
+}
