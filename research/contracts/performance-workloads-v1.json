@@ -60,7 +60,31 @@
   "correctness": {
     "sesame": "full EPIC866553/EPICv2 937690; raw/Q/QC/QCD/QCDP/QCDPB; unchanged1e-12 abs-or-rel; exact masks",
     "qc": "pinned R4.5.2/MethylAid1.44.0/minfi1.56.0 full HM450 plus invented boundaries",
-    "enrichment": "full original GO/Reactomev98 families; native-tail exchange explicit"
+    "enrichment": "full original GO/Reactomev98 families; native-tail exchange explicit",
+    "enrichment_tail_diagnostic": {
+      "scope": "exploratory fixed-case diagnostic only; original full-family gates unchanged",
+      "selection_source": "run50491064765/artifact17311254629 sha256:59f669a0f11980d9084a03c196c0c569e8cb2290369166f4ba6c71702c201242",
+      "cases": [
+        "GO:0050789",
+        "R-HSA-1643685",
+        "GO:0019637",
+        "GO:0005929",
+        "GO:0042826"
+      ],
+      "method": "independent backward conditional-tail Decimal recurrence; no cutoff or normalization",
+      "precisions": [
+        80,
+        120
+      ],
+      "parameters": "exact native binary64 odds; exported integer DE",
+      "controls": [
+        "exact small-urn enumeration",
+        "exact central hypergeometric"
+      ],
+      "deadline_seconds": 120,
+      "standalone_acceptance": false,
+      "scientific_admission": false
+    }
   },
   "portability": {
     "edition": "2024",

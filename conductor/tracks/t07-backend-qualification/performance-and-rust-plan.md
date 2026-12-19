@@ -525,6 +525,14 @@ stale metadata snapshot or create a competing publisher.
    and direct-tail versus p+d diagnostics to test native convergence. Missing
    native values remain explicit held/error observations. Change neither the
    Rust recurrence nor a frozen tolerance on the basis of a suspected cause.
+   Run50491064765 retained120 Rust/native differences after native precision
+   requests converged at1e-14/1e-16. Investigate five explicitly exploratory
+   cases selected from that retained run: GO:0050789, R-HSA-1643685, GO:0019637,
+   GO:0005929 and GO:0042826. The independent test oracle uses Decimal backward
+   conditional-tail arithmetic at80/120 digits, exact binary64 odds and the
+   original integer threshold, with exact small-urn and central-hypergeometric
+   controls. Preserve every original full-family comparison. These selected
+   cases diagnose a discrepancy; they cannot qualify a replacement backend.
 5. Independently qualify actual limma crate packaging and named consumer outputs
    at its own repository boundary. Reproducible packaging does not count as an
    actual dependency-update/rollback cycle.

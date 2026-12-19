@@ -122,6 +122,18 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             pyright tools/hf-release/performance_evidence.py \
             2>&1 | tee artifacts/performance-profiles/publisher-pyright.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            pyright scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-pyright.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff check scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-ruff.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format --check scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-format.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m unittest discover -s scripts/tests -p test_meth_enrichment_contract.py -v \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-tests.log
       - name: Retain the locked formatter's read-only diagnostic patch
         if: always()
         timeout-minutes: 2
@@ -479,6 +491,7 @@ jobs:
             sudo chown -R --no-dereference "$(id -u):$(id -g)" "$output"
           fi
       - name: Compare the complete Rust mapping, PWF and family receiver
+        id: family-receiver
         if: always() && steps.native-reference.outcome != 'skipped'
         run: |
           set -euo pipefail
@@ -491,6 +504,18 @@ jobs:
           Path("artifacts/performance-profiles/r-enrichment.json").write_text(
               json.dumps(value, indent=2, allow_nan=False) + "\n")
           PY
+      - name: Diagnose fixed native tail residuals with an independent high precision test oracle
+        # The complete-family receiver owns authoritative exchange validation.
+        if: always() && steps.family-receiver.outcome == 'success'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 120s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+              python scripts/tests/test_meth_enrichment_contract.py \
+                --native-diagnostic artifacts/reference-qualification/meth-enrichment \
+                artifacts/performance-profiles/decimal-tail-diagnostic.json \
+              > artifacts/performance-profiles/decimal-tail-diagnostic.log 2>&1
       - name: Retain full synthetic enrichment and diagnostic evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
