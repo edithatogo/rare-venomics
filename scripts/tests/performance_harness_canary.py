@@ -21,27 +21,46 @@ import re
 import shutil
 import sys
 import tempfile
+from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
-from typing import Any, Iterator
+from typing import Any
 from urllib.request import urlopen
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import experiment_pipeline as research
 
 ROOT = Path(__file__).resolve().parents[2]
 PIN_PATH = "conductor/performance-harness.json"
 CRATE = "tools/sesame-rs/crates/meth-qc"
 FIXTURE = f"{CRATE}/tests/fixtures/hm450-summary-v1.tsv"
 CONTRACT = "research/contracts/meth-qc-summary-v1.json"
+NATIVE_DRIVER = f"{CRATE}/tests/native_summary_oracle.R"
+NATIVE_CONSUMER = "scripts/native_cohort_qc.R"
+WORKFLOW = ".github/workflows/native-methylaid-qc.yml"
 MODULES = ("bounded_process", "paired_performance_budget", "performance_measurement")
 MODULE_PATHS = {f"scripts/{name}.py" for name in MODULES}
 METRICS = ("MU", "OP", "BS", "HC", "DP")
 SUMMARY_FIELDS = (
-    "assay_id", "metric", "value", "reference_threshold", "flagged",
-    "detection_total", "detection_passing", "detection_missing",
+    "assay_id",
+    "metric",
+    "value",
+    "reference_threshold",
+    "flagged",
+    "detection_total",
+    "detection_passing",
+    "detection_missing",
 )
 COMPARISON_FIELDS = (
-    "assay_id", "metric", "abs_error", "numeric_pass", "flag_pass",
-    "threshold_pass", "count_pass",
+    "assay_id",
+    "metric",
+    "abs_error",
+    "numeric_pass",
+    "flag_pass",
+    "threshold_pass",
+    "count_pass",
 )
 PROTOCOL = {
     "kind": "meth_qc_summary_aa_canary_v1",
@@ -57,22 +76,33 @@ PROTOCOL = {
     "env": {"LANG": "C", "LC_ALL": "C", "RUST_BACKTRACE": "0"},
 }
 SOURCE_PATHS = (
-    PIN_PATH, "scripts/tests/performance_harness_canary.py", CONTRACT, FIXTURE,
-    f"{CRATE}/src/lib.rs", f"{CRATE}/examples/summary_fixture.rs",
-    f"{CRATE}/Cargo.toml", f"{CRATE}/tests/native_summary_oracle.R",
-    "scripts/native_cohort_qc.R", "tools/sesame-rs/Cargo.toml",
-    "tools/sesame-rs/Cargo.lock",
+    PIN_PATH,
+    "scripts/tests/performance_harness_canary.py",
+    CONTRACT,
+    FIXTURE,
+    f"{CRATE}/src/lib.rs",
+    f"{CRATE}/examples/summary_fixture.rs",
+    f"{CRATE}/Cargo.toml",
+    f"{CRATE}/tests/native_summary_oracle.R",
+    "scripts/native_cohort_qc.R",
+    "tools/sesame-rs/Cargo.toml",
+    "tools/sesame-rs/Cargo.lock", "rust-toolchain.toml", WORKFLOW,
+    "scripts/experiment_pipeline.py", "scripts/model_eval.py",
+    "scripts/named_artifact_receiving.py",
 )
 MAX_FILE = 1024 * 1024
 
 
-def canonical(value: object) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=True, allow_nan=False).encode("ascii")
+# Reuse the established local research interface, including its strict reader.
+canonical = research.canonical
+digest = research.digest
+write_json = research.write_json
 
 
-def digest(raw: bytes) -> str:
-    return hashlib.sha256(raw).hexdigest()
+def git_blob(raw: bytes) -> str:
+    return hashlib.sha1(
+        f"blob {len(raw)}\0".encode("ascii") + raw, usedforsecurity=False
+    ).hexdigest()
 
 
 def read_bytes(path: Path, limit: int = MAX_FILE) -> bytes:
@@ -103,18 +133,28 @@ def fingerprint(path: Path, limit: int = MAX_FILE) -> dict[str, Any]:
 
 
 def validate_pin(pin: Any) -> dict[str, Any]:
-    fields = {"schema_version", "repository", "revision", "admission",
-              "receiving_run_url", "files", "protocol"}
+    fields = {
+        "schema_version",
+        "repository",
+        "revision",
+        "admission",
+        "receiving_run_url",
+        "files",
+        "protocol",
+    }
     if (
-        type(pin) is not dict or set(pin) != fields
-        or type(pin["schema_version"]) is not int or pin["schema_version"] != 1
+        type(pin) is not dict
+        or set(pin) != fields
+        or type(pin["schema_version"]) is not int
+        or pin["schema_version"] != 1
         or pin["repository"] != "edithatogo/repository-standards"
         or type(pin["revision"]) is not str
         or re.fullmatch(r"[0-9a-f]{40}", pin["revision"]) is None
         or not pin["revision"].strip("0")
         or pin["admission"] not in ("pending_receiving", "received")
         or canonical(pin["protocol"]) != canonical(PROTOCOL)
-        or type(pin["files"]) is not list or len(pin["files"]) != 3
+        or type(pin["files"]) is not list
+        or len(pin["files"]) != 3
     ):
         raise ValueError("invalid_performance_pin")
     seen = set()
@@ -122,7 +162,8 @@ def validate_pin(pin: Any) -> dict[str, Any]:
         if (
             type(item) is not dict
             or set(item) != {"path", "sha256", "size_bytes", "git_blob"}
-            or type(item["path"]) is not str or item["path"] not in MODULE_PATHS
+            or type(item["path"]) is not str
+            or item["path"] not in MODULE_PATHS
             or item["path"] in seen
             or type(item["size_bytes"]) is not int
             or not 0 < item["size_bytes"] <= MAX_FILE
@@ -141,20 +182,16 @@ def validate_pin(pin: Any) -> dict[str, Any]:
         or re.fullmatch(
             r"https://github\.com/edithatogo/repository-standards/actions/runs/[1-9][0-9]*",
             pin["receiving_run_url"],
-        ) is None
+        )
+        is None
     ):
         raise ValueError("missing_producer_receiving_reference")
     return pin
 
 
 def verified_bytes(raw: bytes, item: dict[str, Any]) -> bytes:
-    blob = hashlib.sha1(
-        f"blob {len(raw)}\0".encode("ascii") + raw, usedforsecurity=False
-    ).hexdigest()
-    if (
-        len(raw) != item["size_bytes"] or digest(raw) != item["sha256"]
-        or blob != item["git_blob"]
-    ):
+    blob = git_blob(raw)
+    if len(raw) != item["size_bytes"] or digest(raw) != item["sha256"] or blob != item["git_blob"]:
         raise ValueError("producer_bytes_differ_from_pin")
     return raw
 
@@ -194,8 +231,10 @@ def inherited_engine(pin: dict[str, Any], runner_temp: Path) -> Iterator[ModuleT
 def tsv(raw: bytes, fields: tuple[str, ...] | None = None) -> list[dict[str, str]]:
     reader = csv.DictReader(io.StringIO(raw.decode("utf-8")), delimiter="\t")
     if (
-        not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames))
-        or fields is not None and tuple(reader.fieldnames) != fields
+        not reader.fieldnames
+        or len(reader.fieldnames) != len(set(reader.fieldnames))
+        or fields is not None
+        and tuple(reader.fieldnames) != fields
     ):
         raise ValueError("invalid_native_oracle_columns")
     rows = list(reader)
@@ -204,17 +243,46 @@ def tsv(raw: bytes, fields: tuple[str, ...] | None = None) -> list[dict[str, str
     return rows
 
 
+def native_source_bindings(root: Path, contract: dict[str, Any]) -> dict[str, str]:
+    """Reject changed native implementations even when fresh input hashes agree."""
+    try:
+        bindings = (
+            (
+                NATIVE_DRIVER,
+                contract["qualification"]["native_driver"],
+                contract["qualification"]["native_driver_git_blob"],
+            ),
+            (
+                NATIVE_CONSUMER,
+                contract["source_baseline"]["consumer"],
+                contract["source_baseline"]["consumer_git_blob"],
+            ),
+        )
+    except (KeyError, TypeError):
+        raise ValueError("missing_native_source_contract") from None
+    result = {}
+    for path, declared, expected in bindings:
+        if (
+            declared != path or type(expected) is not str
+            or re.fullmatch(r"[0-9a-f]{40}", expected) is None
+            or not expected.strip("0") or git_blob(read_bytes(root / path)) != expected
+        ):
+            raise ValueError("native_source_differs_from_frozen_contract")
+        result[path] = expected
+    return result
+
+
 def qualified_oracle(root: Path, oracle: Path) -> dict[str, Any]:
     """Bind complete native comparison evidence; do not duplicate its comparator."""
     fixture = read_bytes(root / FIXTURE)
-    contract = json.loads(read_bytes(root / CONTRACT))
+    contract, _ = research.load(root / CONTRACT, max_bytes=MAX_FILE)
+    native_sources = native_source_bindings(root, contract)
     fixture_rows = tsv(fixture)
     assays = [row["assay_id"] for row in fixture_rows]
-    blob = hashlib.sha1(
-        f"blob {len(fixture)}\0".encode("ascii") + fixture, usedforsecurity=False
-    ).hexdigest()
+    blob = git_blob(fixture)
     if (
-        not all(assays) or len(set(assays)) != len(assays)
+        not all(assays)
+        or len(set(assays)) != len(assays)
         or contract["contract_id"] != "meth-qc-summary-v1"
         or contract["export"]["fixture"] != FIXTURE
         or contract["export"]["fixture_cases"] != len(assays)
@@ -226,10 +294,16 @@ def qualified_oracle(root: Path, oracle: Path) -> dict[str, Any]:
     folder = oracle.parent
     files = {
         "rust_summary": oracle,
-        **{name: folder / name for name in (
-            "summary-receipt.tsv", "summary-comparison.tsv", "native-summary.tsv",
-            "input-hashes.tsv", "session-info.txt",
-        )},
+        **{
+            name: folder / name
+            for name in (
+                "summary-receipt.tsv",
+                "summary-comparison.tsv",
+                "native-summary.tsv",
+                "input-hashes.tsv",
+                "session-info.txt",
+            )
+        },
     }
     payloads = {name: read_bytes(path) for name, path in files.items()}
     receipt_rows = tsv(payloads["summary-receipt.tsv"], ("key", "value"))
@@ -250,16 +324,18 @@ def qualified_oracle(root: Path, oracle: Path) -> dict[str, Any]:
         if [(row["assay_id"], row["metric"]) for row in rows] != expected:
             raise ValueError("incomplete_or_reordered_native_metric_family")
         if name == "summary-comparison.tsv" and any(
-            row[field] != "TRUE" for row in rows
+            row[field] != "TRUE"
+            for row in rows
             for field in ("numeric_pass", "flag_pass", "threshold_pass", "count_pass")
         ):
             raise ValueError("native_comparison_failed")
     inputs = tsv(payloads["input-hashes.tsv"], ("file", "sha256"))
-    identities = {
-        (root / row["file"]).resolve(): row["sha256"] for row in inputs
+    identities = {(root / row["file"]).resolve(): row["sha256"] for row in inputs}
+    required = {
+        oracle.resolve(),
+        (root / FIXTURE).resolve(),
+        (root / "scripts/native_cohort_qc.R").resolve(),
     }
-    required = {oracle.resolve(), (root / FIXTURE).resolve(),
-                (root / "scripts/native_cohort_qc.R").resolve()}
     if len(inputs) != len(identities) or set(identities) != required:
         raise ValueError("native_input_boundary_mismatch")
     if any(digest(read_bytes(path)) != expected_hash for path, expected_hash in identities.items()):
@@ -270,7 +346,9 @@ def qualified_oracle(root: Path, oracle: Path) -> dict[str, Any]:
         "native_comparison_rerun_by_collector": False,
         "byte_oracle": "independently_R_qualified_Rust_summary_stdout",
         "native_R_byte_identity_asserted": False,
-        "assays": len(assays), "metric_rows": len(expected),
+        "native_source_blobs": native_sources,
+        "assays": len(assays),
+        "metric_rows": len(expected),
         "expected_stdout_sha256": digest(payloads["rust_summary"]),
         "fixture": fingerprint(root / FIXTURE),
         "contract": fingerprint(root / CONTRACT),
@@ -289,10 +367,110 @@ def source_snapshot(root: Path, binary: Path, oracle: Path) -> dict[str, Any]:
     return result
 
 
-def write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n",
-                    encoding="utf-8")
 
+def artifact_reference(output: Path, name: str, role: str) -> dict[str, Any]:
+    """Use the research reference API without asserting durable preservation."""
+    result = research.reference(output, name, role)
+    result["retention"] = "ephemeral"
+    return result
+
+
+def freeze_research_definition(root: Path, output: Path, revision: str) -> str:
+    """Freeze the existing seven-field definition before collecting observations."""
+    pipeline = research.reference(root, WORKFLOW, "workflow-pipeline")
+    pipeline.update(
+        locator=(
+            f"https://github.com/edithatogo/rare-venomics/blob/{revision}/{WORKFLOW}"
+        ),
+        revision=revision,
+        retention="external",
+    )
+    definition = {
+        "repository": "edithatogo/rare-venomics",
+        "source_revision": revision,
+        "protocol": artifact_reference(output, "protocol.json", "measurement-protocol"),
+        "inputs": [
+            artifact_reference(output, "oracle-binding.json", "qualified-native-oracle"),
+            artifact_reference(output, "source-closure.json", "source-binary-closure"),
+        ],
+        "pipeline": pipeline,
+        "environment": artifact_reference(output, "environment.json", "runner-environment"),
+        "parameters": artifact_reference(output, "parameters.json", "paired-parameters"),
+    }
+    write_json(output / "research-definition.json", definition)
+    return "sha256:" + digest(canonical(definition))
+
+
+def retain_research_run(output: Path, receipt: dict[str, Any]) -> None:
+    """Retain the established envelope; scientific and preservation gates stay open."""
+    definition, _ = research.load(output / "research-definition.json", max_bytes=MAX_FILE)
+    attempt, _ = research.load(output / "attempt.json", max_bytes=MAX_FILE)
+    run_id = "sha256:" + digest(canonical(definition))
+    attempt_id = research.identifier(attempt["id"])
+    completed = receipt["status"] == "completed_inconclusive"
+    if completed and (
+        receipt["run_id"] != run_id or receipt["attempt_id"] != attempt_id
+    ):
+        raise ValueError("collector_research_identity_mismatch")
+    evidence = [
+        artifact_reference(output, name, role)
+        for name, role in (
+            ("research-definition.json", "frozen-definition"),
+            ("attempt.json", "hosted-attempt"),
+            ("producer-pin.json", "received-producer-pin"),
+            ("oracle-binding.json", "native-oracle-binding"),
+            ("plan.json", "measurement-plan"),
+        )
+        if (output / name).is_file()
+    ]
+    outputs = [
+        artifact_reference(output, name, role)
+        for name, role in (
+            ("raw-receipt.json", "raw-observations"),
+            ("evaluation.json", "advisory-evaluation"),
+        )
+        if (output / name).is_file()
+    ]
+    if not outputs:
+        outputs = [{
+            "role": "measurement-output", "retention": "held",
+            "reason": "Collection failed before a measurement artifact was retained.",
+        }]
+    limitations = [
+        "One A/A runner block remains inconclusive; no performance acceptance.",
+        "Native numerical qualification is a separate preceding R gate.",
+        "Compiler observation does not attest the binary build or shared libraries.",
+        "The local research interface is reused; the central schema verifier was not run.",
+        "Rendered diagrams remain held; the workflow is the immutable pipeline reference.",
+        "CI artifacts have 14-day retention; durable preservation is not received.",
+    ]
+    if not completed:
+        limitations.append(f"Collection did not complete: {receipt.get('reason', 'unknown')}")
+    record = {
+        "schema_version": 1,
+        "experiment_id": "meth-qc-summary-aa-canary-v1",
+        "record_mode": "prospective",
+        "definition": definition,
+        "run_id": run_id,
+        "attempt": {
+            "id": attempt_id,
+            "observed_at": attempt["observed_at"],
+            "execution_status": "passed" if completed else "failed",
+            "scientific_status": "not_assessed",
+            "publication_status": "not_published",
+            "evidence": evidence,
+            "outputs": outputs,
+            "limitations": limitations,
+        },
+        "diagrams": {
+            name: {
+                "role": name, "retention": "held",
+                "reason": "This bounded collector did not generate a rendered diagram.",
+            }
+            for name in ("bpmn", "mermaid", "erd")
+        },
+    }
+    write_json(output / "research-run.json", record)
 
 def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.name != "posix":
@@ -300,13 +478,21 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
     if os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         raise ValueError("requires_standard_hosted_runner")
     runner_temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    identity = {key: os.environ[key] for key in (
-        "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB",
-    )}
+    identity = {
+        key: os.environ[key]
+        for key in (
+            "GITHUB_REPOSITORY",
+            "GITHUB_RUN_ID",
+            "GITHUB_RUN_ATTEMPT",
+            "GITHUB_JOB",
+        )
+    }
     if (
         identity["GITHUB_REPOSITORY"] != "edithatogo/rare-venomics"
-        or any(re.fullmatch(r"[1-9][0-9]*", identity[key]) is None
-               for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
+        or any(
+            re.fullmatch(r"[1-9][0-9]*", identity[key]) is None
+            for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
+        )
         or re.fullmatch(r"[A-Za-z0-9_-]{1,80}", identity["GITHUB_JOB"]) is None
     ):
         raise ValueError("invalid_hosted_attempt_identity")
@@ -314,7 +500,8 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
     oracle = oracle.resolve(strict=True)
     if not os.access(binary, os.X_OK):
         raise ValueError("summary_fixture_not_executable")
-    pin = validate_pin(json.loads(read_bytes(ROOT / PIN_PATH)))
+    pin_record, _ = research.load(ROOT / PIN_PATH, max_bytes=MAX_FILE)
+    pin = validate_pin(pin_record)
     binding = qualified_oracle(ROOT, oracle)
     before = source_snapshot(ROOT, binary, oracle)
     write_json(output / "oracle-binding.json", binding)
@@ -322,16 +509,25 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
     with inherited_engine(pin, runner_temp) as engine:
         transport = sys.modules["bounded_process"]
         environment = {
-            name: os.environ[name] for name in (
-                "PATH", "HOME", "RUSTUP_HOME", "CARGO_HOME", "RUSTUP_TOOLCHAIN",
-            ) if name in os.environ
+            name: os.environ[name]
+            for name in (
+                "PATH",
+                "HOME",
+                "RUSTUP_HOME",
+                "CARGO_HOME",
+                "RUSTUP_TOOLCHAIN",
+            )
+            if name in os.environ
         }
         environment["LC_ALL"] = "C"
+
         # Metadata subprocesses are outside the eight timed invocations.
         def observe(argv: list[str]) -> str:
-            return transport.run_bounded(
-                argv, env=environment, cwd=str(ROOT), limit=16384, timeout=5
-            ).decode("utf-8").strip()
+            return (
+                transport.run_bounded(argv, env=environment, cwd=str(ROOT), limit=16384, timeout=5)
+                .decode("utf-8")
+                .strip()
+            )
 
         git = shutil.which("git")
         rustc = shutil.which("rustc")
@@ -352,65 +548,108 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
             "observation": "current_toolchain_after_build; not binary_build_attestation",
         }
         context = {
-            "system": platform.system(), "release": platform.release(),
-            "machine": platform.machine(), "processor": platform.processor() or None,
+            "system": platform.system(),
+            "release": platform.release(),
+            "machine": platform.machine(),
+            "processor": platform.processor() or None,
             "cpu_count": os.cpu_count(),
             "affinity": (
                 sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None
             ),
             "python": sys.version,
-            "runner": {key: os.environ.get(key) for key in (
-                "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion",
-            )},
+            "runner": {
+                key: os.environ.get(key)
+                for key in (
+                    "RUNNER_OS",
+                    "RUNNER_ARCH",
+                    "ImageOS",
+                    "ImageVersion",
+                )
+            },
             "compiler": compiler,
             "shared_library_closure": "not_enumerated",
             "hardware_equivalence_verified": False,
         }
         closure = {
-            "source_revision": revision, "files": before, "compiler": compiler,
+            "source_revision": revision,
+            "files": before,
+            "compiler": compiler,
             "producer": pin,
             "runtime_closure_scope": (
                 "observed source/binary/lock/compiler; shared libraries unknown"
             ),
         }
-        workload = {key: binding[key] for key in (
-            "fixture", "contract", "family_sha256", "expected_stdout_sha256",
-        )}
+        workload = {
+            key: binding[key]
+            for key in (
+                "fixture",
+                "contract",
+                "family_sha256",
+                "expected_stdout_sha256",
+            )
+        }
         protocol_sha = digest(canonical(PROTOCOL))
         context_sha = digest(canonical(context))
         closure_sha = digest(canonical(closure))
         workload_sha = digest(canonical(workload))
         arm = {
-            "source_revision": revision, "runtime_closure_sha256": closure_sha,
-            "argv": [str(binary)], "env": PROTOCOL["env"], "cwd": str(ROOT),
+            "source_revision": revision,
+            "runtime_closure_sha256": closure_sha,
+            "argv": [str(binary)],
+            "env": PROTOCOL["env"],
+            "cwd": str(ROOT),
         }
-        definition = {
-            "context_sha256": context_sha, "workload_sha256": workload_sha,
-            "protocol_sha256": protocol_sha, "arm": arm,
+        parameters = {
+            "context_sha256": context_sha,
+            "workload_sha256": workload_sha,
+            "protocol_sha256": protocol_sha,
+            "arm": arm,
         }
+        attempt_id = (
+            f"github-{identity['GITHUB_RUN_ID']}-{identity['GITHUB_RUN_ATTEMPT']}"
+        )
+        write_json(output / "environment.json", context)
+        write_json(output / "source-closure.json", closure)
+        write_json(output / "protocol.json", PROTOCOL)
+        write_json(output / "parameters.json", parameters)
+        write_json(output / "attempt.json", {
+            "id": attempt_id, "observed_at": datetime.now(UTC).isoformat(),
+            "hosted": identity,
+            "artifact_retention": {
+                "kind": "ephemeral_GitHub_Actions_artifact",
+                "retention_days": 14, "durable_preservation": "held",
+                "expiry_observed": False,
+            },
+        })
+        run_id = freeze_research_definition(ROOT, output, revision)
         spec = {
             "schema_version": 1,
-            "run_id": "sha256:" + digest(canonical(definition)),
-            "attempt_id": (
-                f"github:{identity['GITHUB_RUN_ID']}:{identity['GITHUB_RUN_ATTEMPT']}"
-            ),
+            "run_id": run_id,
+            "attempt_id": attempt_id,
             "block_id": digest(canonical(identity)),
-            "context_sha256": context_sha, "workload_sha256": workload_sha,
+            "context_sha256": context_sha,
+            "workload_sha256": workload_sha,
             "protocol_sha256": protocol_sha,
             "expected_stdout_sha256": binding["expected_stdout_sha256"],
-            **{key: PROTOCOL[key] for key in (
-                "repetitions", "warmups", "timeout_seconds", "output_limit_bytes",
-                "max_spread_basis_points", "first_arm",
-            )},
+            **{
+                key: PROTOCOL[key]
+                for key in (
+                    "repetitions",
+                    "warmups",
+                    "timeout_seconds",
+                    "output_limit_bytes",
+                    "max_spread_basis_points",
+                    "first_arm",
+                )
+            },
             "arms": {"baseline": dict(arm), "candidate": dict(arm)},
         }
-        write_json(output / "environment.json", {"context": context, "attempt": identity})
-        write_json(output / "source-closure.json", closure)
         write_json(output / "plan.json", spec)
         receipt = engine.measure_block(spec)
         write_json(output / "raw-receipt.json", receipt)
         evaluation = engine.evaluate_blocks(
-            [(spec, receipt)], context_sha256=context_sha,
+            [(spec, receipt)],
+            context_sha256=context_sha,
             budget_basis_points=PROTOCOL["budget_basis_points"],
             expected_pairs=PROTOCOL["expected_pairs"],
         )
@@ -428,25 +667,32 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
         if evaluation["classification"] != "inconclusive":
             raise ValueError("invalid_single_block_inference")
         return {
-            "schema_version": 1, "status": "completed_inconclusive",
+            "schema_version": 1,
+            "status": "completed_inconclusive",
             "scope": "one_hosted_AA_short_CLI_canary",
-            "run_id": spec["run_id"], "attempt_id": spec["attempt_id"],
+            "run_id": spec["run_id"],
+            "attempt_id": spec["attempt_id"],
             "block_id": spec["block_id"],
             "classification": evaluation["classification"],
-            "expected_pairs": 1, "attempted_blocks": 1,
+            "expected_pairs": 1,
+            "attempted_blocks": 1,
             "independent_blocks_verified": False,
             "producer_bytes_verified": True,
             "producer_receiving_evidence": "reviewed pin reference; not re-attested by collector",
             "source_input_drift_detected": False,
             "collector_instrumentation_detected": False,
-            "cpu_ns": None, "peak_rss_bytes": None, "memory_scope": "not_measured",
+            "cpu_ns": None,
+            "peak_rss_bytes": None,
+            "memory_scope": "not_measured",
             "command_deadline_budget_seconds": 16,
             "command_budget_scope": (
                 "eight invocations; excludes metadata/download/cleanup overhead"
             ),
             "byte_oracle": binding["byte_oracle"],
-            "provenance_verified": False, "acceptance_authorized": False,
-            "speedup_claim": False, "scientific_admission": False,
+            "provenance_verified": False,
+            "acceptance_authorized": False,
+            "speedup_claim": False,
+            "scientific_admission": False,
             "limitations": [
                 "Same compiled single-process Rust fixture binary in both arms.",
                 "One runner block; repeats and warmups are not independent pairs.",
@@ -474,10 +720,26 @@ def main() -> int:
         receipt = collect(args.binary, args.oracle, output)
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as error:
         receipt = {
-            "schema_version": 1, "status": "held_or_failed",
-            "reason": str(error), "speedup_claim": False,
-            "provenance_verified": False, "acceptance_authorized": False,
+            "schema_version": 1,
+            "status": "held_or_failed",
+            "reason": str(error),
+            "speedup_claim": False,
+            "provenance_verified": False,
+            "acceptance_authorized": False,
             "scientific_admission": False,
+        }
+        status = 1
+    try:
+        if (output / "research-definition.json").is_file():
+            retain_research_run(output, receipt)
+            receipt["research_envelope"] = "research-run.json"
+            receipt["research_envelope_validation"] = "central_verifier_not_executed"
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError) as error:
+        receipt = {
+            "schema_version": 1, "status": "held_or_failed",
+            "reason": f"research_envelope_retention_failed: {error}",
+            "speedup_claim": False, "provenance_verified": False,
+            "acceptance_authorized": False, "scientific_admission": False,
         }
         status = 1
     write_json(output / "receipt.json", receipt)

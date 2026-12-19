@@ -437,7 +437,10 @@ fn assert_stage_reference(rows: &[Row], output: &str, expected_errors: &[&str]) 
     let errors: BTreeSet<_> = expected_errors.iter().copied().collect();
     assert_eq!(errors.len(), expected_errors.len(), "duplicate error case");
     for name in &errors {
-        assert!(rows.iter().any(|row| row.case == *name), "missing error case");
+        assert!(
+            rows.iter().any(|row| row.case == *name),
+            "missing error case"
+        );
     }
     let mut families = BTreeSet::new();
     let mut start = 0;
@@ -520,6 +523,7 @@ fn synthetic_parser_fixture() -> (Vec<Row>, String) {
     // Hand-derived parser fixtures, not measured native R output:
     // P uses the sparse 1:1000 prior: min(1 - 2/1000, 1 - 3/1000).
     // B leaves a singleton unchanged; D has one distinct source knot.
+    // Type II stores (M, U) in (UG, UR); MG and MR are absent.
     let first = Row {
         case: "synthetic_p".into(),
         stage: "P".into(),
@@ -530,19 +534,19 @@ fn synthetic_parser_fixture() -> (Vec<Row>, String) {
         mask: false,
         background: false,
         negative: false,
-        signals: [Some(2.0), None, None, Some(3.0)],
+        signals: [None, None, Some(2.0), Some(3.0)],
     };
     let zero = Row {
         id: "synthetic_2".into(),
         mask: true,
-        signals: [Some(0.0), None, None, Some(0.0)],
+        signals: [None, None, Some(0.0), Some(0.0)],
         ..first.clone()
     };
     let sparse = Row {
         case: "synthetic_b".into(),
         stage: "B".into(),
         id: "synthetic_3".into(),
-        signals: [Some(4.0), None, None, Some(6.0)],
+        signals: [None, None, Some(4.0), Some(6.0)],
         ..first.clone()
     };
     let green = Row {
@@ -560,9 +564,9 @@ fn synthetic_parser_fixture() -> (Vec<Row>, String) {
     };
     let reference = concat!(
         "case\tstage\tprobe_id\tstatus\tmg\tmr\tug\tur\tmask\tbeta\tunmasked_beta\tdetection_p\n",
-        "synthetic_p\tP\tsynthetic_1\tok\t2\tNA\tNA\t3\t0\t0.4\t0.4\t0.997\n",
-        "synthetic_p\tP\tsynthetic_2\tok\t0\tNA\tNA\t0\t1\tNA\t0.5\t1\n",
-        "synthetic_b\tB\tsynthetic_3\tok\t4\tNA\tNA\t6\t0\t0.4\t0.4\tNA\n",
+        "synthetic_p\tP\tsynthetic_1\tok\tNA\tNA\t2\t3\t0\t0.4\t0.4\t0.997\n",
+        "synthetic_p\tP\tsynthetic_2\tok\tNA\tNA\t0\t0\t1\tNA\t0.5\t1\n",
+        "synthetic_b\tB\tsynthetic_3\tok\tNA\tNA\t4\t6\t0\t0.4\t0.4\tNA\n",
         "synthetic_error\tD\tsynthetic_4\terror\t1\t1\t1\t1\t0\t0.5\t0.5\tNA\n",
         "synthetic_error\tD\tsynthetic_5\terror\t1\t1\t1\t1\t0\t0.5\t0.5\tNA\n",
     );
@@ -570,9 +574,7 @@ fn synthetic_parser_fixture() -> (Vec<Row>, String) {
 }
 
 fn assert_parser_rejects(rows: &[Row], reference: &str, errors: &[&str]) {
-    assert!(
-        std::panic::catch_unwind(|| assert_stage_reference(rows, reference, errors)).is_err()
-    );
+    assert!(std::panic::catch_unwind(|| assert_stage_reference(rows, reference, errors)).is_err());
 }
 
 #[test]
@@ -616,11 +618,11 @@ fn reference_validator_rejects_schema_identity_status_mask_and_numeric_mutations
         (1, 2, "other_probe"),
         (1, 3, "error"),
         (1, 3, "held"),
-        (1, 4, "NA"),
+        (1, 6, "NA"),
         (1, 5, "0"),
-        (1, 4, "NaN"),
-        (1, 4, "inf"),
-        (1, 4, "not_a_number"),
+        (1, 6, "NaN"),
+        (1, 6, "inf"),
+        (1, 6, "not_a_number"),
         (1, 8, "2"),
         (1, 8, "1"),
         (1, 9, "0.5"),

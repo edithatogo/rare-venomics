@@ -162,6 +162,8 @@ jobs:
       - name: Collect one inherited A/A performance observation block
         id: performance-canary
         timeout-minutes: 3
+        env:
+          RUSTUP_TOOLCHAIN: '1.95.0'
         shell: bash
         run: |
           set -euo pipefail

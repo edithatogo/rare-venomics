@@ -448,9 +448,7 @@ class FairReleaseAuditTests(unittest.TestCase):
                             _write(path, path.read_text(encoding="utf-8").splitlines()[0] + "\n")
                         receipt = audit.run_audit(root)
                         self.assertFalse(receipt["all_checks_passed"])
-                        self.assertFalse(
-                            receipt["metadata_consistency"]["all_licenses_consistent"]
-                        )
+                        self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
                         self.assertTrue(
                             any(
                                 item["code"] == "license_mismatch" and item["path"] == rel

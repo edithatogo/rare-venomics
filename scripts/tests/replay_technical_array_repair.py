@@ -215,14 +215,25 @@ def decode_masks(
 ) -> Record:
     lineage = epic.mask_lineage(work, name, pins)
     tracks = lineage["tracks"]
-    original = next(item for item in audit["stage_mask_track_inputs"]
-                    if item["platform"] == name)
+    original = next(item for item in audit["stage_mask_track_inputs"] if item["platform"] == name)
     require(original["header"] == ["Probe_ID", *tracks], "native mask track order drift")
     decoded = work / "yame-tracks.tsv"
     run_command(
-        [str(native / "YAME/yame"), "unpack", "-C", "-c", "-s", "65536",
-         str(paths["mask"]), *tracks],
-        work, decoded, commands, "YAME all-mask decode", deadline,
+        [
+            str(native / "YAME/yame"),
+            "unpack",
+            "-C",
+            "-c",
+            "-s",
+            "65536",
+            str(paths["mask"]),
+            *tracks,
+        ],
+        work,
+        decoded,
+        commands,
+        "YAME all-mask decode",
+        deadline,
     )
     full = work / "mask-tracks.tsv"
     quality = work / "Q.tsv"
@@ -292,10 +303,7 @@ def background_input(r_output: Path, ids: list[str], path: Path) -> Record:
     with path.open("xb") as stream:
         stream.write(b"Probe_ID\tbackground_excluded\tnegative_control\n")
         for identity in ids:
-            row = (
-                f"{identity}\t{int(identity in excluded)}\t"
-                f"{int(identity in negative)}\n"
-            )
+            row = f"{identity}\t{int(identity in excluded)}\t{int(identity in negative)}\n"
             stream.write(row.encode("ascii"))
     path.chmod(0o400)
     return {
@@ -348,23 +356,60 @@ def replay_platform(
     input_hashes = {key: digest(path) for key, path in paths.items()}
     roots = {engine: work / engine for engine in receiver.ENGINES}
     run_command(
-        [str(args.rscript), "--vanilla", str(R_DRIVER), name, str(paths["Grn"]),
-         str(paths["Red"]), str(paths["ordering"]), str(paths["all_tracks"]),
-         str(args.r_source), str(roots["R"])],
-        work, work / "r.stdout", commands, "R original full stages", deadline,
+        [
+            str(args.rscript),
+            "--vanilla",
+            str(R_DRIVER),
+            name,
+            str(paths["Grn"]),
+            str(paths["Red"]),
+            str(paths["ordering"]),
+            str(paths["all_tracks"]),
+            str(args.r_source),
+            str(roots["R"]),
+        ],
+        work,
+        work / "r.stdout",
+        commands,
+        "R original full stages",
+        deadline,
     )
     background = work / "background.tsv"
     result["background"] = background_input(roots["R"], ids, background)
     run_command(
-        [str(args.c_adapter), name, str(paths["ordering"]), str(paths["mask"]),
-         str(paths["Grn"]), str(paths["Red"]), str(roots["C"]), "paired-address-order-v1"],
-        work, work / "c.stdout", commands, "C paired-address repair full stages", deadline,
+        [
+            str(args.c_adapter),
+            name,
+            str(paths["ordering"]),
+            str(paths["mask"]),
+            str(paths["Grn"]),
+            str(paths["Red"]),
+            str(roots["C"]),
+            "paired-address-order-v1",
+        ],
+        work,
+        work / "c.stdout",
+        commands,
+        "C paired-address repair full stages",
+        deadline,
     )
     run_command(
-        [str(args.rust_adapter), name, str(paths["ordering"]), str(paths["quality"]),
-         str(background), str(paths["Grn"]), str(paths["Red"]), spec["barcode"],
-         str(roots["Rust"])],
-        work, work / "rust.stdout", commands, "Rust repaired full stages", deadline,
+        [
+            str(args.rust_adapter),
+            name,
+            str(paths["ordering"]),
+            str(paths["quality"]),
+            str(background),
+            str(paths["Grn"]),
+            str(paths["Red"]),
+            spec["barcode"],
+            str(roots["Rust"]),
+        ],
+        work,
+        work / "rust.stdout",
+        commands,
+        "Rust repaired full stages",
+        deadline,
     )
     stage_paths = [root / (stage + ".tsv") for root in roots.values() for stage in STAGES]
     require(
@@ -375,8 +420,10 @@ def replay_platform(
     for stage in STAGES:
         result["stages"][stage] = receiver.compare_stage(
             {engine: root / (stage + ".tsv") for engine, root in roots.items()},
-            ids, stage in contract["comparison"]["exact_stages"],
-            contract["comparison"], contract["limits"],
+            ids,
+            stage in contract["comparison"]["exact_stages"],
+            contract["comparison"],
+            contract["limits"],
         )
         print(f"Received complete {name}/{stage}: {len(ids)} rows", flush=True)
     require(
@@ -388,11 +435,13 @@ def replay_platform(
     result["r_pool_lineage"] = aggregate_table(roots["R"] / "pool-lineage.tsv")
     result["c_stage_status"] = aggregate_table(roots["C"] / "native-status.tsv")
     primary = all(
-        pair["parity_passed"] for stage in result["stages"].values()
+        pair["parity_passed"]
+        for stage in result["stages"].values()
         for pair in stage["pairs"].values()
     )
     r_rust = all(
-        pair["parity_passed"] for stage in result["stages"].values()
+        pair["parity_passed"]
+        for stage in result["stages"].values()
         for pair in stage["supplementary_pairs"].values()
     )
     result.update(
@@ -410,8 +459,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
-    require(sys.platform == "linux" and os.getenv("GITHUB_ACTIONS") == "true",
-            "technical replay requires the approved Linux GitHub-hosted job")
+    require(
+        sys.platform == "linux" and os.getenv("GITHUB_ACTIONS") == "true",
+        "technical replay requires the approved Linux GitHub-hosted job",
+    )
     output = args.output.absolute()
     require(
         output.resolve().is_relative_to(ROOT / "artifacts")
@@ -485,18 +536,33 @@ def main(argv: list[str] | None = None) -> int:
                     prefix=f"technical-repair-{name}-", dir=temporary_root
                 ) as temporary:
                     replay_platform(
-                        name, spec, args, contract, annotation["platforms"][name], audit,
-                        Path(temporary), result, deadline,
+                        name,
+                        spec,
+                        args,
+                        contract,
+                        annotation["platforms"][name],
+                        audit,
+                        Path(temporary),
+                        result,
+                        deadline,
                     )
-            except (OSError, ValueError, EOFError, MemoryError, subprocess.SubprocessError) as error:
+            except (
+                OSError,
+                ValueError,
+                EOFError,
+                MemoryError,
+                subprocess.SubprocessError,
+            ) as error:
                 result.update(status="failed", error_type=type(error).__name__, error=str(error))
         require(receiver.load_contract() == contract, "frozen contracts changed")
         require(source_bindings(args, contract) == before, "source or runtime changed")
         results = list(receipt["platforms"].values())
         receipt["full_families_validated"] = all(x["full_families_validated"] for x in results)
         receipt["status"] = (
-            "failed" if any(x["status"] == "failed" for x in results)
-            else "held" if any(x["status"] == "held" for x in results)
+            "failed"
+            if any(x["status"] == "failed" for x in results)
+            else "held"
+            if any(x["status"] == "held" for x in results)
             else "passed"
         )
         receipt["numerical_comparison_passed"] = receipt["status"] == "passed"
