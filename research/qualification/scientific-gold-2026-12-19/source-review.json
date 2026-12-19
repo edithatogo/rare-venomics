@@ -499,6 +499,128 @@
         "Two new malformed-collection fixtures removed definitions while retaining their references; dangling-reference validation correctly ran before the intended shape assertion."
       ],
       "repair_boundary": "Preserve historical source, apply exact formatter layout and isolate malformed-collection fixtures without changing production validation, dropping controls or broadening assertions."
+    },
+    {
+      "record_type": "actual_biomedical_engineering_qualification",
+      "pr_head": "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+      "tested_merge": "4e0b50cc469b88d9f0b0e56b7edeb44682b811cb",
+      "source_tree": "af57c107e4ef4774a6323ab3633c75e66d3f9267",
+      "run_id": 50490338010,
+      "job_id": 155791618062,
+      "conclusion": "success",
+      "artifact": {
+        "id": 17311140754,
+        "size_bytes": 2630045,
+        "sha256": "daceeef260087e65ad1f6bedff48e4e9dc76adc89e620ff8c2c46752b2a0c9cc"
+      },
+      "qualification": {
+        "path": "qualification.json",
+        "size_bytes": 7404,
+        "sha256": "f251e4fceefcd77ea09c7fb6d0569ac14e3fe7b429382c89c5e2e3ce2198bfa4",
+        "status": "engineering_qualified",
+        "successful_outcomes": 11,
+        "document_rows": 707,
+        "query_rows": 3,
+        "max_replay_absolute_difference": 0
+      },
+      "dry_receipt": {
+        "path": "dry-run.json",
+        "size_bytes": 13384,
+        "sha256": "256d2c5bdf6fcf844be46175a8e58fe56b9ed9e8bf86db2c71bba3b857b8de6f",
+        "snapshot_id": "47bb01e000d47806aca9a550ce63b25da8afa61daab9e3ee827ce1b29ca8f23d",
+        "payload_objects": 9
+      },
+      "runtime": {
+        "encoder": {
+          "packages": 20,
+          "scanned_paths": 1,
+          "generation_receipt_sha256": "411a9189d38bf0d62b0a39723ee5161c47940ae7a921e7acdb222b936cb56f18"
+        },
+        "projection": {
+          "packages": 52,
+          "scanned_paths": 3,
+          "generation_receipt_sha256": "d5b109af9ec25e711fdb25373bd5b50fe079f0e79211e22e9b76da72a0bb90ac"
+        },
+        "inventory_helper_sha256": "a493abfc4acfcb1f5c19aea17564246a855139f6e611a3d9451b238ed1aded4d",
+        "grype_matches": 0,
+        "grype_policy": "enforce",
+        "unmatchable_components": 0
+      },
+      "new_hub_publication": false,
+      "independent_retrieval_quality_qualified": false,
+      "scientific_admission": false,
+      "clinical_qualification": false,
+      "actual_aggregate_bytes_verified_by": "/root/p1_lake_graph_engine"
+    },
+    {
+      "record_type": "actual_workflow_validator_compatibility_failure",
+      "pr_head": "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+      "tested_merge": "4e0b50cc469b88d9f0b0e56b7edeb44682b811cb",
+      "run_id": 50490338308,
+      "job_id": 155791408475,
+      "findings": 6,
+      "actionlint_version": "1.7.11",
+      "problem": "Dedicated self-repository action syntax is executed by GitHub and accepted by Zizmor, but the existing Actionlint parser requires an explicit action ref.",
+      "resolution": "Version the six action dependencies with the full repository path and immutable c4a65 commit; action/helper bytes are identical to the qualified archive and current sources. Preserve every validator and require fresh receiving on the new candidate.",
+      "scanner_exception": false
+    },
+    {
+      "record_type": "actual_native_hook_candidate_failure",
+      "pr_head": "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+      "tested_merge": "4e0b50cc469b88d9f0b0e56b7edeb44682b811cb",
+      "run_id": 50490338018,
+      "job_id": 155791407533,
+      "artifact": {
+        "id": 17310643940,
+        "size_bytes": 476980,
+        "sha256": "ab74981b956089bf107af1bbf22ee0ee7ba6dfc859a76553d423a6c6e9e14bdc"
+      },
+      "receipt_sha256": "dd98b3ca757193434451f3ca15d51134c16ed5fc52ca570ec3f0c31e47b2df20",
+      "native_source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "staged_paths": 24,
+      "source_tree_sha256": "debb03445fda9e9567e5fcb992886088e06ec9aad7e608e7632cedb2243d123e",
+      "checks": 44,
+      "passed_checks": 42,
+      "failed_checks": [
+        "workflow-lint",
+        "harness-tests"
+      ],
+      "harness_tests": 2693,
+      "harness_skips": 5,
+      "harness_failures": 1,
+      "publisher_tests": 293,
+      "python_files_formatted": 398,
+      "type_errors": 0,
+      "patch_percent": 98,
+      "archive_and_merger_controls": "passed",
+      "finding": "Actionlint and the existing CII dependency-pinning classifier reject the six new $/ action references. The sole harness failure is the real-repository CII assertion of the same defect.",
+      "repair": "Use the immutable full repository@40-hex action dependency at c4a65; retain all validators and negative controls."
+    },
+    {
+      "record_type": "actual_curated_archive_and_receiving_audit",
+      "pr_head": "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+      "tested_merge": "4e0b50cc469b88d9f0b0e56b7edeb44682b811cb",
+      "archive_run_id": 50490338308,
+      "archive_job_id": 155791408384,
+      "archive_files": 30,
+      "archive_manifest_sha256": "f06f10cfc6cbb8aa05a74751da0f563b5a04c710ed0c3daac4e83c1f13182daa",
+      "extracted_catalogue_tests": "passed",
+      "receiving_run_id": 50490338075,
+      "receiving_job_id": 155791407710,
+      "artifact": {
+        "id": 17310389530,
+        "size_bytes": 40083,
+        "sha256": "dd9200e8f64c1f66d542364702c250c8cbe96faeb262b29ad4de9d592f14f1eb"
+      },
+      "receipt": {
+        "path": "work_package_receiving.json",
+        "size_bytes": 1329,
+        "sha256": "02bfa31aaa57cf005246f95144025d7706195d3610f0aedc80154ce8155e3f8e"
+      },
+      "packages": 102,
+      "evidence_entries": 756,
+      "findings": [],
+      "scientific_admission": false
     }
   ],
   "repairs": {
@@ -523,7 +645,8 @@
     "runtime_sbom_observed_formatter_and_archive": "c82b924a96783b9330886a1e31fd0ba4aa34078f",
     "runtime_sbom_merger_fixture_repair": "262ebbd730a660c51016479307d798e346502606",
     "runtime_sbom_self_action_references": "3a2ad3258757a535990eefb77e398bb8d776767b",
-    "runtime_sbom_archive_source_review": "19f9de8b3b0a3fa33ee960a84c50ac84af86f9dc"
+    "runtime_sbom_archive_source_review": "19f9de8b3b0a3fa33ee960a84c50ac84af86f9dc",
+    "runtime_inventory_versioned_action": "eec6cc9db5227de130c445145171231cec12b11c"
   },
   "current_repair_source_review": "independently_reviewed_source_pending_combined_hosted_receiving",
   "runtime_inventory_review": {
@@ -656,10 +779,19 @@
     "root_source_review": "Accepted exact diffs; final combined ownership/source review and fresh native/runtime receiving remain required."
   },
   "actual_biomedical_inference_evidence": {
-    "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
-    "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
-    "run_id": 50488641896,
-    "job_id": 155786398146
+    "pr_head": "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+    "tested_merge": "4e0b50cc469b88d9f0b0e56b7edeb44682b811cb",
+    "run_id": 50490338010,
+    "job_id": 155791618062
   },
-  "current_repair_biomedical_inference_observed": false
+  "current_repair_biomedical_inference_observed": false,
+  "versioned_runtime_action": {
+    "reference": "edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+    "action_sha256": "263aee4b6d34985882d71d440936d2ddc92c9aa8d08b1f95ffc34180f53d9480",
+    "helper_sha256": "a493abfc4acfcb1f5c19aea17564246a855139f6e611a3d9451b238ed1aded4d",
+    "executed_source_binding": "The action's source-revision input and checked-out helper remain bound to the new workflow execution source. The immutable component's two source blobs match the reviewed current checkout.",
+    "new_literal_pin_execution_observed": false,
+    "independent_source_review": "accepted",
+    "future_implementation_changes_require_reviewed_pin_update": true
+  }
 }
