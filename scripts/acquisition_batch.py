@@ -22,13 +22,15 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from http.client import HTTPException
+from http.client import HTTPException, IncompleteRead
 from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 Record = dict[str, Any]
 CHUNK = 1024 * 1024
+GEO_RECEIPT = "research/qualification/bronze-methylation-receiving-2026-12-08.json"
+GEO_RECEIPT_SHA256 = "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e"
 PMC_SUPPLEMENTS = {
     "PMC9610966": ("toxins-14-00657-s001.zip", 2_251_885),
     "PMC8473211": ("toxins-13-00654-s001.zip", 1_985_647),
@@ -40,7 +42,7 @@ def digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def record(path: Path) -> Record:
+def record(path: Path, *, expected_digest: str | None = None) -> Record:
     """Read bounded, ordinary JSON without silently accepting duplicate keys."""
     if path.resolve() != path.absolute() or not path.is_file() or path.stat().st_size > 2 * CHUNK:
         raise ValueError("record must be a bounded regular file")
@@ -53,7 +55,10 @@ def record(path: Path) -> Record:
             value[key] = item
         return value
 
-    value: object = json.loads(path.read_bytes(), object_pairs_hook=unique)
+    raw = path.read_bytes()
+    if expected_digest is not None and digest(raw) != expected_digest:
+        raise ValueError("reviewed receipt changed")
+    value: object = json.loads(raw, object_pairs_hook=unique)
     if not isinstance(value, dict):
         raise ValueError("record must be an object")
     return cast(Record, value)
@@ -112,6 +117,7 @@ class Batch:
             "code_sha256": digest(Path(__file__).read_bytes()),
             "source_revision": source_revision,
             "selection": [s.name for s in self.sources],
+            **({"receiving_sha256": GEO_RECEIPT_SHA256} if self.adapter == "geo-series" else {}),
         }
 
 
@@ -152,6 +158,9 @@ def load_batch(
     adapter = value.get("adapter")
     sources: list[Source] = []
     if adapter == "geo-series":
+        # Bind the reviewed listing to the independently retained byte observations.
+        receipt = record(local_path(root, GEO_RECEIPT), expected_digest=GEO_RECEIPT_SHA256)
+        pins = {(row["accession"], row["file"], row["source_url"]): row for row in receipt["files"]}
         candidates = cast(list[Record], ledger["source_candidates"])
         if len(candidates) != 20 or len({c["accession"] for c in candidates}) != 20:
             raise ValueError("series inventory differs from reviewed scope")
@@ -172,13 +181,14 @@ def load_batch(
                     rf"{code}_[A-Za-z0-9._+-]+\.(tar|gz)", name
                 ):
                     raise ValueError("invalid listed source filename")
-                sources.append(
-                    Source(
-                        code,
-                        name,
-                        f"https://ftp.ncbi.nlm.nih.gov/geo/series/{code[:-3]}nnn/{code}/suppl/{name}",
-                    )
-                )
+                url = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{code[:-3]}nnn/{code}/suppl/{name}"
+                pin = pins.pop((code, name, url), None)
+                if pin is None:
+                    raise ValueError("GEO source absent or repeated in reviewed listing")
+                size = integer(pin["size_bytes"], limits["max_object_bytes"])
+                sources.append(Source(code, name, url, size, sha256(pin["sha256"])))
+        if pins:
+            raise ValueError("GEO listing omits received files")
     elif adapter == "geo-platform":
         objects = cast(list[Record], ledger["objects"])
         if len(objects) != 6 or sum(len(o["occurrences"]) for o in objects) != 45:
@@ -292,33 +302,57 @@ def download(source: Source, target: Path, batch: Batch) -> str:
     deadline = time.monotonic() + batch.limits["timeout_seconds"]
     handler = BioStudiesRedirect(source) if batch.adapter == "pmc-supplements" else NoRedirect()
     opener = urllib.request.build_opener(handler)
+    resumable = batch.adapter == "geo-series" and source.expected_sha256 is not None
+    offset = 0
     for attempt in range(batch.limits["retries"] + 1):
-        target.unlink(missing_ok=True)
+        request: str | urllib.request.Request = source.url
+        if offset:
+            request = urllib.request.Request(source.url, headers={"Range": f"bytes={offset}-"})
+        else:
+            target.unlink(missing_ok=True)
         try:
-            with (
-                opener.open(
-                    source.url, timeout=min(120, batch.limits["timeout_seconds"])
-                ) as response,
-                target.open("xb") as output,
-            ):
+            with opener.open(
+                request, timeout=min(120, batch.limits["timeout_seconds"])
+            ) as response:
                 effective_url = response.geturl()
-                if response.getcode() != 200 or (
-                    effective_url != source.url
-                    and not (
-                        isinstance(handler, BioStudiesRedirect) and handler.allows(effective_url)
-                    )
+                if effective_url != source.url and not (
+                    isinstance(handler, BioStudiesRedirect) and handler.allows(effective_url)
                 ):
                     raise ValueError("source response differs")
-                size = 0
-                while chunk := response.read(CHUNK):
-                    size += len(chunk)
-                    if size > maximum or time.monotonic() > deadline:
-                        raise ValueError("transfer exceeds byte or time budget")
-                    output.write(chunk)
+                if response.getcode() == 200:
+                    # A server may ignore Range and send a complete replacement.
+                    if offset:
+                        target.unlink()
+                    offset = 0
+                elif (
+                    not offset
+                    or response.getcode() != 206
+                    or response.getheader("Content-Range")
+                    != f"bytes {offset}-{maximum - 1}/{maximum}"
+                ):
+                    raise ValueError("source response differs")
+                size = offset
+                with target.open("ab" if offset else "xb") as output:
+                    while chunk := response.read(CHUNK):
+                        size += len(chunk)
+                        if size > maximum or time.monotonic() > deadline:
+                            raise ValueError("transfer exceeds byte or time budget")
+                        output.write(chunk)
+                if resumable and size < maximum and attempt < batch.limits["retries"]:
+                    raise IncompleteRead(b"", maximum - size)
             return effective_url
-        except OSError:
-            if attempt == batch.limits["retries"] or time.monotonic() >= deadline:
+        except (OSError, IncompleteRead) as exc:
+            if (
+                attempt == batch.limits["retries"]
+                or time.monotonic() >= deadline
+                or (isinstance(exc, IncompleteRead) and not resumable)
+            ):
                 raise
+            if resumable and target.exists():
+                # Only this invocation's prefix is eligible. inspect() rehashes the entire file.
+                offset = target.stat().st_size
+                if offset >= maximum:
+                    raise
     raise ValueError("retry budget did not permit acquisition")
 
 
