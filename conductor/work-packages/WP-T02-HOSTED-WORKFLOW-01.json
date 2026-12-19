@@ -1,33 +1,37 @@
 {
   "id": "WP-T02-HOSTED-WORKFLOW-01",
-  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner for T02 regional DMR and CAMERA pathway qualification and admitted-empirical execution without promoting T02.results.",
-  "status": "received",
+  "objective": "Align the separate hosted regional/pathway entry point with the received N1 admission boundary while preserving explicitly synthetic numerical qualification and selected40 round-trip verification.",
+  "status": "active",
   "milestones": [
     "T02.results"
   ],
   "integrator": "root",
-  "branch": "feat/t02-hosted-workflow-20261216",
-  "pull_request": 353,
+  "branch": "impl/t02-admission-boundary-20261219",
+  "pull_request": null,
   "acceptance": [
-    "scripts/t02_regional_pathway_runner.py supports qualify and execute-admitted modes with frozen discovery RegionBin membership, eligible-pathway CAMERA estimation, and strict RFC 8259 JSON.",
-    "scripts/tests/test_t02_regional_pathway_runner.py achieves >=99% branch coverage across 9 tests.",
-    ".github/workflows/t02-regional-pathway.yml passes live on main in qualify mode (run 49787570206) with promotes_t02_results: false."
+    "The execute-admitted API and CLI reject before input reads, output preparation or numerical helpers until a separate verified regional/pathway N1 and admission contract is implemented.",
+    "A distinct qualify-synthetic route requires the literal synthetic fixture marker and emits synthetic-only, scientific_admission=false receipts.",
+    "Existing numerical controls, discovery-frozen whole-family behavior and the received selected40 synthetic builder round trip remain executable and pass unchanged numerical assertions.",
+    "The exact current-base candidate passes installed native-hook replay, full Strict/provider checks, independent source review and fresh receiving-main qualification."
   ],
   "context": [
     "AGENTS.md",
     "conductor/workflow.md",
     "conductor/tracks/t02-kabuki/spec.md",
-    "research/qualification/t02-hosted-workflow-2026-12-16/README.md"
+    "research/qualification/t02-hosted-workflow-2026-12-16/README.md",
+    "research/qualification/t02-admission-boundary-2026-12-19/source-review.json"
   ],
   "writers": [
     {
       "owner": "root",
       "paths": [
         "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
-        "scripts/t02_regional_pathway_runner.py",
-        "scripts/tests/test_t02_regional_pathway_runner.py",
         ".github/workflows/t02-regional-pathway.yml",
-        "research/qualification/t02-hosted-workflow-2026-12-16/README.md"
+        "research/qualification/t02-admission-boundary-2026-12-19/source-review.json",
+        "scripts/t02_regional_pathway_runner.py",
+        "scripts/t02_selected40_bundle_builder.py",
+        "scripts/tests/test_t02_regional_pathway_runner.py",
+        "scripts/tests/test_t02_selected40_bundle_builder.py"
       ]
     }
   ],
@@ -52,7 +56,9 @@
     }
   ],
   "exclusions": [
-    "Does not promote T02.results; WP-T02-REGIONAL-PATHWAY-01 remains active pending admitted empirical execution and independent receiving.",
-    "Zero restricted human data processed on GitHub Actions."
+    "Historical PR353 and PR363 receiving evidence remains immutable and is not relabelled as verification of this changed-source continuation.",
+    "The original CpG N1 does not supply regional/pathway admission. No scientific protocol, formula, family, threshold or existing selected40 result is changed.",
+    "The active WP-T02-REGIONAL-PATHWAY-01 owns its inference implementation and retains its existing separate scientific holds; its reserved paths remain unchanged.",
+    "No restricted human data, new empirical result, publication, certificate or canonical milestone promotion."
   ]
 }

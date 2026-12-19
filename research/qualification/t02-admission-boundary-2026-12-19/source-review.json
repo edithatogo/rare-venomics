@@ -5,7 +5,17 @@
   "source_base_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
   "review_mode": "implementation_source_only",
   "reviewer": "/root/rust_science_assurance",
-  "independent_review": "pending",
+  "independent_review": {
+    "reviewer": "/root",
+    "decision": "accepted_source_only",
+    "scope": "all_six_declared_paths",
+    "notes": [
+      "Empirical dispatch terminates before input or output operations.",
+      "Synthetic route retains existing numerical formulas and whole-family tests with explicit non-admitting outputs.",
+      "Builder round-trip calls and verifies the synthetic route.",
+      "Hosted verification and actual receiving are still required."
+    ]
+  },
   "tests_executed": false,
   "numerical_execution": false,
   "scientific_admission": false,
