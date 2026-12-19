@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "review_id": "envenomation-source-inventory-2026-12-19",
+  "observed_on": "2026-12-19",
+  "source_revision": "f2ca810a4e7c65a44cf3234fd07a1e6bace5e990",
+  "receiving_parent": "ecf76b8ad412f66ea7fc3d1297b2f36386490c06",
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "scope": "Actual source-metadata review and immutable Hub metadata reconciliation. Original payloads remain outside Git; no new publication, participant linkage, assay analysis or scientific admission.",
+  "reviewer": {
+    "agent": "/root/p0_assets_bronze",
+    "execution_mode": "actual_separate_agent_read_only_source_review",
+    "human_peer_review": false
+  },
+  "published_supplement_inventories": [
+    {
+      "source_id": "PMC6563188",
+      "provider": "BioStudies / Europe PMC",
+      "accession": "S-EPMC6563188",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+      "observed_on": "2026-12-19",
+      "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+          "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+        }
+      ],
+      "article_url": "https://www.mdpi.com/2072-6651/11/5/246",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "raw_accession_status": "Not identified in the reviewed primary article; this does not prove that no separate raw deposit exists.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PMC8618272",
+      "provider": "BioStudies / Europe PMC",
+      "accession": "S-EPMC8618272",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+      "observed_on": "2026-12-19",
+      "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+          "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "raw_accession_status": "Not identified in the reviewed primary article; this does not prove that no separate raw deposit exists.",
+      "source_level_completion": false
+    }
+  ],
+  "known_original_objects": [
+    {
+      "source_id": "PMC6563188",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+      "size_bytes": 92224,
+      "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+      "hash_origin": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+      "hub_revision": "d3e10c193ce855c124f146895e1c759228f2ed48",
+      "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d3e10c193ce855c124f146895e1c759228f2ed48/bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+      "provider_git_blob_oid": "c0fe7a1a1a1d800c298e8d2d6f66b6fef3074a78",
+      "observed_size_bytes": 92224,
+      "provider_last_commit": "a449ba3519dbb8369fbd30215b9c0fc7c8715b01",
+      "path_and_size_match": true,
+      "verification": "immutable_provider_metadata_only",
+      "payload_redownloaded": false,
+      "sha256_recomputed": false
+    },
+    {
+      "source_id": "PMC8618272",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+      "size_bytes": 62439,
+      "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+      "hash_origin": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+      "hub_revision": "d3e10c193ce855c124f146895e1c759228f2ed48",
+      "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d3e10c193ce855c124f146895e1c759228f2ed48/bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+      "provider_git_blob_oid": "05b185d848d1883198b3c6f495d8d2d6ecc0458c",
+      "observed_size_bytes": 62439,
+      "provider_last_commit": "a449ba3519dbb8369fbd30215b9c0fc7c8715b01",
+      "path_and_size_match": true,
+      "verification": "immutable_provider_metadata_only",
+      "payload_redownloaded": false,
+      "sha256_recomputed": false
+    },
+    {
+      "source_id": "PXD041548",
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+      "size_bytes": 357982,
+      "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+      "hash_origin": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "hub_revision": "d3e10c193ce855c124f146895e1c759228f2ed48",
+      "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d3e10c193ce855c124f146895e1c759228f2ed48/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+      "provider_git_blob_oid": "f0870df6fe0afebaacbc02269f695dff20b7b976",
+      "observed_size_bytes": 357982,
+      "provider_last_commit": "13a5cdc3876e59ce73ab02e351d333fdcad2cdcd",
+      "path_and_size_match": true,
+      "verification": "immutable_provider_metadata_only",
+      "payload_redownloaded": false,
+      "sha256_recomputed": false
+    },
+    {
+      "source_id": "PXD041548",
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+      "size_bytes": 825630,
+      "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+      "hash_origin": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "hub_revision": "d3e10c193ce855c124f146895e1c759228f2ed48",
+      "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d3e10c193ce855c124f146895e1c759228f2ed48/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+      "provider_git_blob_oid": "0e06f9db0e6e6713a665047d7c2ad957801c0d82",
+      "observed_size_bytes": 825630,
+      "provider_last_commit": "13a5cdc3876e59ce73ab02e351d333fdcad2cdcd",
+      "path_and_size_match": true,
+      "verification": "immutable_provider_metadata_only",
+      "payload_redownloaded": false,
+      "sha256_recomputed": false
+    },
+    {
+      "source_id": "PRJNA855360",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+      "size_bytes": 1280254,
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+      "hash_origin": "research/releases/2026-12-08-skin-supplement/manifest.json",
+      "hub_revision": "d3e10c193ce855c124f146895e1c759228f2ed48",
+      "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d3e10c193ce855c124f146895e1c759228f2ed48/bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+      "provider_git_blob_oid": "1356a1bb94c7ab6ff9b845d553e45484288a0b06",
+      "observed_size_bytes": 1280254,
+      "provider_last_commit": "9346f07e4de0d10c47dbc644dcb8d06325a7eb35",
+      "path_and_size_match": true,
+      "verification": "immutable_provider_metadata_only",
+      "payload_redownloaded": false,
+      "sha256_recomputed": false
+    }
+  ],
+  "reviewed_pending_supplements": [
+    {
+      "source_id": "MTBLS5430",
+      "pmcid": "PMC9610966",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9610966",
+      "name": "toxins-14-00657-s001.zip",
+      "size_bytes": 2251885,
+      "metadata_sha256": "e62b68cdbc6a2bec740c9bfb52853d9132f9ece09789441453d8ef640df55752",
+      "metadata_evidence": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+      "evidence_mode": "previous_source_review_not_fresh_metadata_read",
+      "payload_sha256": null,
+      "payload_qualified": false,
+      "public_redistribution_approved": false
+    },
+    {
+      "source_id": "PMC8473211",
+      "pmcid": "PMC8473211",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+      "name": "toxins-13-00654-s001.zip",
+      "size_bytes": 1985647,
+      "metadata_sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+      "metadata_evidence": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+      "evidence_mode": "previous_source_review_not_fresh_metadata_read",
+      "payload_sha256": null,
+      "payload_qualified": false,
+      "public_redistribution_approved": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "pmcid": "PMC9503785",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9503785",
+      "name": "toxins-14-00613-s001.zip",
+      "size_bytes": 1338636,
+      "metadata_sha256": "4f07e56b8e123c1bdfe43a84dd716f0bd24b6c19a2c54260797a02717aa411e9",
+      "metadata_evidence": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+      "evidence_mode": "previous_source_review_not_fresh_metadata_read",
+      "payload_sha256": null,
+      "payload_qualified": false,
+      "public_redistribution_approved": false
+    }
+  ],
+  "primary_observations": [
+    {
+      "source_id": "PXD041548",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548",
+      "method": "Full primary JSON rendered in the cloud browser",
+      "project_accession": "PXD041548",
+      "submission_type": "PARTIAL",
+      "license": "Creative Commons Public Domain (CC0)",
+      "observed_on": "2026-12-19",
+      "limits": "Project licensing does not resolve the separate existing SEARCH-file disclosure hold or qualify a participant/run crosswalk."
+    },
+    {
+      "source_id": "PMC8473211",
+      "url": "https://www.mdpi.com/2072-6651/13/9/654",
+      "observed_on": "2026-12-19",
+      "article_license": "CC-BY-4.0",
+      "data_availability_statement": "Not applicable.",
+      "supplement_labels": [
+        "S1: venom composition",
+        "S2: venom extracellular-vesicle composition",
+        "S3: heatmap",
+        "S4: plasma extracellular-vesicle quantification"
+      ],
+      "limits": "The labels do not establish ZIP member count or raw deposit absence."
+    }
+  ],
+  "incomplete_attempts": [
+    {
+      "source_id": "PXD041548",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files?pageSize=100",
+      "transport": "cloud_browser",
+      "reported_http_status": 200,
+      "rendered_characters": 32225,
+      "result": "incomplete_json",
+      "details": "Rendered content ended inside a publicFileLocations field. JSON parsing failed; no file total or whole-response digest was accepted."
+    },
+    {
+      "source_id": "PXD041548",
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files?pageSize=20&page=0",
+      "transport": "cloud_browser",
+      "reported_http_status": 200,
+      "result": "incomplete_json_and_load_timeout",
+      "details": "One bounded smaller-page recovery still ended within a record and did not reach the load state within the bounded wait. No further retry or transport substitution was made."
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_id": "PMC6563188",
+      "known_registered_originals": 1,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://www.mdpi.com/2072-6651/11/5/246",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "unresolved": "The published supplement inventory is complete at the named provider. A complete source-level raw/processed census is not established."
+    },
+    {
+      "source_id": "PMC8618272",
+      "known_registered_originals": 1,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "unresolved": "The published supplement inventory is complete at the named provider. A complete source-level raw/processed census is not established."
+    },
+    {
+      "source_id": "PXD041548",
+      "known_registered_originals": 2,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "pride_deposit": "CC0",
+        "article_and_supplements": "CC-BY-4.0",
+        "evidence": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548"
+      },
+      "unresolved": "Current project metadata confirms CC0. The new full file response was incomplete; preserve the prior 60 RAW plus one SEARCH count as historical evidence only. SEARCH selection and disclosure hold remains."
+    },
+    {
+      "source_id": "PRJNA855360",
+      "known_registered_originals": 1,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "raw_read_specific_licence": "not separately assessed in this task",
+        "evidence": "https://www.mdpi.com/2072-6651/16/6/276"
+      },
+      "unresolved": "The published supplement is retained. The prior 25-run sequence inventory has unresolved raw-specific rights and donor/library mapping; no new raw review or transfer."
+    },
+    {
+      "source_id": "MTBLS9306",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI terms; not separately evaluated for raw mirroring"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "MTBLS5430",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "open_access_MDPI; check specific file licence before mirror",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "Reviewed PMC9610966 supplement byte qualification is pending. The MTBLS5430 raw inventory and file-specific rights remain unreviewed."
+    },
+    {
+      "source_id": "PMC8473211",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_applicable_no_verified_raw_deposit"
+      },
+      "unresolved": "The article describes Supplemental Data S1-S4 and its Data Availability Statement says Not applicable. This is not a raw-inventory completeness assertion; exact ZIP member qualification remains pending."
+    },
+    {
+      "source_id": "PMC9503785",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "Reviewed supplement byte qualification is pending. MassIVE MSV000089455 is a separate raw inventory and rights boundary."
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "copyright_ACS_2011_available_to_purchase",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "No reviewed public raw-file locator; the ACS article remains metadata-only and no paywalled content is selected."
+    },
+    {
+      "source_id": "PXD016503",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD021561",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD021060",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD056368",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "Inventory both PXD056368 and companion MTBLS11304 within this single source record; neither inventory nor file-specific rights is complete."
+    },
+    {
+      "source_id": "PXD040300",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD066016",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD057613",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    },
+    {
+      "source_id": "PXD073641",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "Complete file inventory and raw-specific rights remain unreviewed; preserve the existing repository taxonomy conflict."
+    },
+    {
+      "source_id": "PMC13480627",
+      "known_registered_originals": 0,
+      "full_source_inventory_complete": false,
+      "rights_scope": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The frozen catalogue supplies source locators and classification only; complete raw/processed inventory, exact file identity and source-specific redistribution review remain outstanding."
+    }
+  ],
+  "decision": {
+    "full_source_inventories_completed": 0,
+    "published_supplement_provider_inventories_completed": 2,
+    "known_original_paths_observed": 5,
+    "known_original_bytes": 2618529,
+    "all_18_sources_fully_archived": false,
+    "scientific_admission": false,
+    "new_payloads_acquired": 0,
+    "public_payloads_uploaded": 0,
+    "coverage_file_unchanged": true
+  },
+  "limits": [
+    "Provider Git blob OIDs are retained as provider identifiers and are not mislabeled as payload SHA-256.",
+    "The five retained payload hashes come from accepted manifests; this session checked immutable provider path and size metadata and did not repeat binary hash verification.",
+    "The two complete BioStudies published-supplement listings do not establish an exhaustive raw/processed inventory for their studies.",
+    "The current gate coverage remains pending. This evidence does not close issue 398 or change Conductor milestone readiness.",
+    "All other source statements explicitly retain their historical or unreviewed scope; no unobserved response, checksum, licence, payload receipt or successful execution is inferred."
+  ]
+}
