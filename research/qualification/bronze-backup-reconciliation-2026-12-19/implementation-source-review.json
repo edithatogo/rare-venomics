@@ -11,23 +11,23 @@
   "source_files": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 22858,
-      "sha256": "e1cf6c1a266e00de2e0f93d1d0e70cb1ef12f14bdab1aaeb8ea1492f226e07e3"
+      "size_bytes": 23019,
+      "sha256": "163e432c0443e7e15eda2c22bf0885a584da72391732ee8290c297ddff4a652a"
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 21980,
-      "sha256": "cf487332090fd51e17fdf33cf61f36076d61cd0c7a66f3f8ae2ed105485ebe59"
+      "size_bytes": 24008,
+      "sha256": "4af8c0926a92eca25377453aabc2c99165b307570cb3a2d1193965fe40f637a4"
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
-      "size_bytes": 25455,
-      "sha256": "d9b41c47ba105ff85b8f7e4b174a96e0dcdb42b7cffcacdb511ea6faf7d7957b"
+      "size_bytes": 27917,
+      "sha256": "b3a67f1be17864bbcf0e3358b706422aadf5aea5f0bf62176c89ecb977c0a6b0"
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
-      "size_bytes": 35309,
-      "sha256": "c4d50535f41a6f344d8c8f573732affeddde92bcd0a888299811b876e0e17c64"
+      "size_bytes": 48677,
+      "sha256": "125648d50e8491fb9f0c5ce3b320391a5bc2c5f9c07b2b4f063826239286719f"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
@@ -63,7 +63,10 @@
     "The committed review holds --upload before Strict wait, credential construction or transfer. Future activation requires source-bound actual qualification and exact payload/receipt disclosure review in the existing trusted publisher context.",
     "An opaque output name does not remove identifiers inside original bytes. No new blanket institutional or author-permission prerequisite is invented.",
     "Receipts use exclusive creation with a final canonical-path/symlink recheck; failure receipts omit original names, paths, source URLs, provider errors and command logs.",
-    "No shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status is changed by this contribution."
+    "No shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status is changed by this contribution.",
+    "Both new publication and verified occupied replay additionally use the existing pipeline.remote_bytes primitive for the one selected original at an immutable forty-hex revision; exact 21493014-byte size and original SHA-256 are required before publication_verified becomes true.",
+    "Before Python starts, the caller must set HF_HOME, HF_HUB_CACHE and HF_XET_CACHE beneath the new owned SEARCH work directory. The adapter validates both environment strings and actual imported SDK constants, never rewrites globals, and removes the complete owned cache with the source bytes.",
+    "Small release objects retain the existing verification protocol; no generic downloader, alternative writer, mutable Hub read or ambient-cache cleanup is introduced."
   ],
   "cli_contracts": [
     {
@@ -95,8 +98,8 @@
     }
   ],
   "synthetic_regression_design": {
-    "inventory_methods": 13,
-    "search_methods": 26,
+    "inventory_methods": 14,
+    "search_methods": 36,
     "controls": [
       "fixed input/type/source closure",
       "partial checkpoint preservation",
@@ -114,7 +117,12 @@
       "one existing CAS writer and complete immutable readback",
       "existing publication verification without rewrite",
       "observed remote commit retained when readback fails",
-      "exclusive receipt creation and parent-symlink races"
+      "exclusive receipt creation and parent-symlink races",
+      "actual pipeline.remote_bytes reconstruction for the immutable selected original, including complete, truncated, changed and oversized remote bytes with internally consistent provider metadata",
+      "new publication and occupied replay both require full original byte readback; post-commit or post-read source failure preserves observed Hub identity and clears verification",
+      "environment plus imported SDK HF_HOME, HF_HUB_CACHE and HF_XET_CACHE must name exact canonical descendants before transfer, auth or writer construction",
+      "cache symlink, changed cache during Hub read, absent or stale import-time settings and residual cleanup failures cannot produce verified publication",
+      "complete seven-source metadata still fails if cleanup leaves a directory or dangling symlink, retaining successful metadata observations without declaring successful receiving"
     ]
   },
   "actual_execution": {
@@ -127,7 +135,7 @@
     "scientific_admission": false
   },
   "independent_review": {
-    "status": "pending",
+    "status": "pending_exact_full_byte_readback_successor_review",
     "reviewer": null,
     "source_review_only": true
   },
@@ -163,6 +171,24 @@
       "finding": "The positive occupied-release fixture delegated remote verification to a mock and did not establish rejection of partial occupancy.",
       "repair": "A one-object-occupied fixture now executes the real publisher.verify_remote family-count check with an actual RepoFile object and asserts rejection before credentialed writer construction, commit or public download.",
       "review_mode": "actual independent source review by p1_lake_graph_engine; hosted regression unexecuted"
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "Existing large-object LFS SHA-256 metadata verification alone does not perform a fresh full download of the selected original.",
+      "repair": "Delegate one exact immutable selected-object read to pipeline.remote_bytes after both new CAS and occupied replay; independently compare original size/SHA-256, record download_sha256 proof, and clear publication_verified on any subsequent failure while preserving observed Hub identity.",
+      "review_mode": "Parent requested stronger acceptance; source authored only, exact successor review and hosted execution pending."
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "The SDK initializes cache constants at import, so setting environment variables after importing the publisher/pipeline would not prove ephemeral Hub cache use.",
+      "repair": "Validate the caller's pre-import environment and the actual SDK constants against exact canonical work/hf, work/hf/hub and work/hf/xet; recheck before writer and full readback; delete only owned work. Never mutate SDK constants or ambient cache in production.",
+      "review_mode": "P1 primary SDK source review; root owns corresponding pre-Python workflow environment."
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "A returned cleanup call did not by itself prove that owned work and private cache bytes were gone.",
+      "repair": "Both receivers now require no remaining directory or symlink after cleanup; inventory tests preserve complete seven-source observations but fail for residual work, and SEARCH tests preserve the observed commit while clearing publication verification.",
+      "review_mode": "Root-requested lifecycle correction shared with independently reviewed ENA receiver; actual tests pending."
     }
   ],
   "native_order_evidence": {
@@ -173,9 +199,26 @@
   },
   "remote_verification_scope": {
     "local_acquisition": "Complete actual size/SHA-256 and computed selected-object SHA-1 compared with the named provider entry.",
-    "standard_publisher": "Existing publisher.verify_remote at the immutable Hub revision; LFS objects are checked by provider size/SHA-256 metadata and small ordinary Git blobs by bounded immutable byte downloads.",
-    "fresh_full_remote_search_payload_download": false,
+    "standard_publisher": "Existing publisher.verify_remote checks the complete immutable family; LFS metadata and small ordinary Git byte verification remain unchanged.",
+    "additional_selected_original": "pipeline.remote_bytes reads only PREFIX/selected-search.ctxt at the observed immutable commit with maximum=21493014; the adapter requires exact original size and SHA-256 and records verification_method=download_sha256.",
+    "fresh_full_remote_search_payload_download_required_for_success": true,
+    "fresh_full_remote_search_payload_download_observed": false,
     "actual_publication_observed": false,
-    "interpretation": "The 21,493,014-byte SEARCH object uses the existing large-object LFS verification protocol. Do not describe this as a fresh full remote payload download."
+    "receipt_gate": "publication_verified is false until full-byte readback and the final current-source guard pass; any CLI failure resets it while retaining observed commit/publication fields.",
+    "ephemeral_cache": {
+      "HF_HOME": "<new SEARCH work>/hf",
+      "HF_HUB_CACHE": "<new SEARCH work>/hf/hub",
+      "HF_XET_CACHE": "<new SEARCH work>/hf/xet",
+      "environment_set_before_python_required": true,
+      "actual_imported_constants_checked": true,
+      "ambient_cache_mutated_or_deleted": false
+    }
+  },
+  "reviewed_predecessor": {
+    "commit": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "decision": "accepted_source_only",
+    "scope": "Both modules/tests, four contracts, native provider/checkpoint and publisher/dependency boundaries; all seven recorded byte/hash bindings independently matched.",
+    "execution_observed": false
   }
 }

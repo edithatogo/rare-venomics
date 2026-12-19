@@ -535,8 +535,12 @@ def enumerate_sources(root: Path, work: Path, sources: list[Record], receipt: Re
             ),
         )
     finally:
-        shutil.rmtree(work)
-        receipt["raw_metadata_cleanup_complete"] = not work.exists()
+        try:
+            shutil.rmtree(work)
+        finally:
+            complete = not work.exists() and not work.is_symlink()
+            receipt["raw_metadata_cleanup_complete"] = complete
+        require(complete, "metadata work cleanup is incomplete")
 
 
 def write_receipt(path: Path, work: Path, receipt: Record) -> None:

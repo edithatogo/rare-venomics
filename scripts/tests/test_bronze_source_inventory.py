@@ -406,6 +406,53 @@ class BronzeSourceInventoryTests(unittest.TestCase):
                 self.assertFalse(self.work.exists())
                 self.assertTrue(receipt["raw_metadata_cleanup_complete"])
 
+    def test_complete_metadata_fails_if_owned_work_remains_after_cleanup(self):
+        original = inv.shutil.rmtree
+
+        def start(*_args, **_kwargs):
+            for accession in inv.PRIDE_IDS:
+                self.fixture(accession)
+            self.write()
+            return NativeProcess(0, False)
+
+        for kind in ("directory", "dangling-symlink"):
+            with self.subTest(kind=kind):
+                self.datasets.clear()
+                self.files.clear()
+                self.requests.clear()
+                destination = self.base / f"{kind}-receipt.json"
+
+                def cleanup(path, *, case=kind):
+                    if case == "dangling-symlink":
+                        original(path)
+                        path.symlink_to(self.base / "absent-cleanup-target")
+
+                command = [
+                    "--source-revision",
+                    REVISION,
+                    "--work-dir",
+                    str(self.work),
+                    "--receipt",
+                    str(destination),
+                ]
+                with (
+                    patch.object(inv, "require_source"),
+                    patch.object(inv.subprocess, "check_output", return_value=RUNTIME),
+                    patch.object(inv.subprocess, "Popen", side_effect=start),
+                    patch.object(inv.shutil, "rmtree", side_effect=cleanup),
+                ):
+                    self.assertEqual(inv.main(command), 1)
+                receipt = json.loads(destination.read_bytes())
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["complete_primary_response_count"], 7)
+                self.assertFalse(receipt["raw_metadata_cleanup_complete"])
+                self.assertTrue(self.work.exists() or self.work.is_symlink())
+                self.assertNotIn(SECRET, destination.read_text())
+                if self.work.is_symlink():
+                    self.work.unlink()
+                else:
+                    original(self.work)
+
     def context(self):
         return {
             "GITHUB_ACTIONS": "true",

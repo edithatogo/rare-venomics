@@ -15,6 +15,7 @@ from pathlib import Path, PureWindowsPath
 from typing import Any, cast
 from urllib.parse import quote, urlsplit
 
+import huggingface_hub.constants as hf_constants
 import pipeline
 import publisher as pub
 
@@ -450,8 +451,52 @@ def prepare_release(
     return manifest, raw, pub.prepare(manifest, raw, work, work, False, revision)
 
 
+def require_cache(work: Path) -> None:
+    require(
+        work.is_absolute()
+        and work.resolve() == work
+        and not work.is_symlink()
+        and not work.is_relative_to(ROOT.resolve()),
+        "SEARCH cache work is not canonical and external",
+    )
+    expected = {
+        "HF_HOME": work / "hf",
+        "HF_HUB_CACHE": work / "hf/hub",
+        "HF_XET_CACHE": work / "hf/xet",
+    }
+    for key, path in expected.items():
+        require(
+            os.environ.get(key) == str(path)
+            and getattr(hf_constants, key, None) == str(path)
+            and path.resolve() == path
+            and not path.is_symlink(),
+            "SEARCH requires import-time cache isolation inside its owned work",
+        )
+
+
+def verify_search_bytes(api: Any, revision: str, work: Path) -> Record:
+    revision = pipeline.hex_value(revision, 40)
+    require_cache(work)
+    path = f"{PREFIX}/{PAYLOAD_NAME}"
+    raw = pipeline.remote_bytes(api, revision, path, maximum=SOURCE["payload_size_bytes"])
+    digest = acquisition.digest(raw)
+    require(
+        len(raw) == SOURCE["payload_size_bytes"] and digest == SOURCE["payload_sha256"],
+        "immutable SEARCH byte readback differs",
+    )
+    return {
+        "path_in_repo": path,
+        "revision": revision,
+        "size_bytes": len(raw),
+        "sha256": digest,
+        "verification_method": "download_sha256",
+        "status": "verified",
+    }
+
+
 def publish(
     root: Path,
+    work: Path,
     revision: str,
     contract: Record,
     manifest: pub.Manifest,
@@ -459,8 +504,10 @@ def publish(
     payloads: list[pub.Payload],
     receipt: Record,
 ) -> None:
+    receipt["publication_verified"] = False
     require_approval(root, contract)
     require_source(root, revision, True)
+    require_cache(work)
     from huggingface_hub import HfApi
 
     public = HfApi(token=False)
@@ -484,20 +531,28 @@ def publish(
         checked += pub.verify_remote(public, pub.HUB_REPOSITORY, parent, [prior])
         require_source(root, revision, True)
         receipt.update(
-            status="already_published_verified",
+            status="awaiting_original_byte_readback",
             hub_verified_revision=parent,
             remote_objects=checked,
             publication=True,
-            publication_verified=True,
         )
+        receipt["original_byte_readback"] = verify_search_bytes(public, parent, work)
+        require_source(root, revision, True)
+        receipt.update(status="already_published_verified", publication_verified=True)
         return
     require_approval(root, contract)
     require_source(root, revision, True)
+    require_cache(work)
     receipt["publication_attempted"] = True
     pub.commit_verified_payloads(
         HfApi(), pub.HUB_REPOSITORY, RELEASE_ID, parent, payloads, payloads, receipt
     )
-    receipt.update(publication=True, publication_verified=True)
+    receipt.update(status="awaiting_original_byte_readback", publication=True)
+    receipt["original_byte_readback"] = verify_search_bytes(
+        public, pipeline.hex_value(receipt.get("hub_commit"), 40), work
+    )
+    require_source(root, revision, True)
+    receipt.update(status="published_verified", publication_verified=True)
 
 
 def external_path(path: Path) -> Path:
@@ -522,12 +577,17 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
     if upload:
         # The actual held contract stops before auth, Strict wait or source transfer.
         require_approval(root, contract)
+    work = external_path(work)
+    require_cache(work)
+    if upload:
         receipt["strict_gate"] = gate.wait_for_strict(revision)
         require_source(root, revision, True)
     work = external_path(work)
+    require_cache(work)
     work.mkdir(mode=0o700)
     receipt["temporary_bytes_cleanup_complete"] = False
     try:
+        require_cache(work)
         metadata = work / "private-metadata.json"
         download(
             METADATA_URL,
@@ -579,10 +639,16 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             ],
         )
         if upload:
-            publish(root, revision, contract, manifest, manifest_raw, payloads, receipt)
+            publish(root, work, revision, contract, manifest, manifest_raw, payloads, receipt)
     finally:
-        shutil.rmtree(work)
-        receipt["temporary_bytes_cleanup_complete"] = not work.exists()
+        try:
+            shutil.rmtree(work)
+        finally:
+            complete = not work.exists() and not work.is_symlink()
+            receipt["temporary_bytes_cleanup_complete"] = complete
+            if not complete:
+                receipt["publication_verified"] = False
+        require(complete, "SEARCH temporary cleanup is incomplete")
 
 
 def write_receipt(path: Path, work: Path, receipt: Record) -> None:
@@ -628,7 +694,9 @@ def main(argv: list[str] | None = None) -> int:
         code = 0
     except Exception:
         # Even third-party exceptions may quote the private source URL or native path.
-        receipt.update(status="failed", failure="opaque_search_boundary_failed")
+        receipt.update(
+            status="failed", failure="opaque_search_boundary_failed", publication_verified=False
+        )
         if receipt.get("hub_commit") is not None:
             receipt["publication"] = True
         code = 1

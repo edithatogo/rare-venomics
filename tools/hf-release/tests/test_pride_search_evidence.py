@@ -47,6 +47,14 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.receipt_path = self.base / "receipt.json"
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
+        self.cache_environment = {
+            "HF_HOME": str(self.work / "hf"),
+            "HF_HUB_CACHE": str(self.work / "hf/hub"),
+            "HF_XET_CACHE": str(self.work / "hf/xet"),
+        }
+        self.stack.enter_context(patch.dict(os.environ, self.cache_environment))
+        for key, value in self.cache_environment.items():
+            self.stack.enter_context(patch.object(search.hf_constants, key, value))
         self.original_source = search.SOURCE
         self.source = dict(search.SOURCE)
         self.stack.enter_context(patch.object(search, "SOURCE", self.source))
@@ -501,14 +509,56 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         )
         return public, writer, factory
 
+    def remote_download_fixture(self, api, revision, raw=None, *, occupied=False):
+        from huggingface_hub.hf_api import RepoFile
+
+        data = self.payload if raw is None else raw
+        expected_revision = revision
+        selected = f"{search.PREFIX}/{search.PAYLOAD_NAME}"
+        observed = search.pub.bytes_payload(selected, data)
+
+        def paths(repo, names, *, repo_type, revision):
+            self.assertEqual((repo, repo_type), (search.pub.HUB_REPOSITORY, "dataset"))
+            if names != [selected]:
+                self.assertEqual(len(names), 5)
+                self.assertEqual(revision, PARENT)
+                return [{"path": "occupied"}] if occupied else []
+            self.assertEqual(revision, expected_revision)
+            return [
+                RepoFile(
+                    path=selected,
+                    size=observed.size_bytes,
+                    oid=observed.git_blob_sha1,
+                    lfs={
+                        "size": observed.size_bytes,
+                        "oid": observed.sha256,
+                        "pointerSize": 100,
+                    },
+                )
+            ]
+
+        def download(repo, name, pin):
+            self.assertEqual((repo, name, pin), (search.pub.HUB_REPOSITORY, selected, revision))
+            target = self.work / "hf/hub/synthetic-selected-original"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            return target
+
+        api.get_paths_info.side_effect = paths
+        return self.stack.enter_context(
+            patch.object(search.pub, "public_download", side_effect=download)
+        )
+
     def test_accepted_fixture_delegates_one_cas_commit_and_exact_remote_readback(self):
         public, writer, factory = self.publication_fixture()
+        downloaded = self.remote_download_fixture(public, COMMIT)
         receipt = {}
 
         def readback(api, repo, revision, payloads):
             self.assertIs(api, writer)
             self.assertEqual((repo, revision), (search.pub.HUB_REPOSITORY, COMMIT))
             self.assertEqual(len(payloads), 5)
+            self.assertFalse(receipt["publication_verified"])
             return [
                 {"path_in_repo": item.path_in_repo, "sha256": item.sha256} for item in payloads
             ]
@@ -526,11 +576,17 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "published_verified")
         self.assertTrue(receipt["publication_verified"])
         self.assertEqual(len(receipt["remote_objects"]), 5)
+        downloaded.assert_called_once()
+        self.assertEqual(receipt["original_byte_readback"]["revision"], COMMIT)
+        self.assertEqual(receipt["original_byte_readback"]["sha256"], self.source["payload_sha256"])
+        self.assertEqual(
+            receipt["original_byte_readback"]["verification_method"], "download_sha256"
+        )
         self.assertFalse(self.work.exists())
 
     def test_existing_release_requires_all_payloads_and_provenance_without_writer(self):
         public, writer, factory = self.publication_fixture()
-        public.get_paths_info.return_value = [{"path": "occupied"}]
+        downloaded = self.remote_download_fixture(public, PARENT, occupied=True)
         prior = search.pub.bytes_payload(
             f"releases/{search.RELEASE_ID}/provenance.json", b"synthetic prior provenance"
         )
@@ -552,6 +608,11 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         provenance.assert_called_once()
         self.assertEqual(len(receipt["remote_objects"]), 5)
         self.assertEqual(receipt["status"], "already_published_verified")
+        self.assertTrue(receipt["publication_verified"])
+        downloaded.assert_called_once()
+        self.assertEqual(receipt["original_byte_readback"]["revision"], PARENT)
+        self.assertEqual(receipt["original_byte_readback"]["sha256"], self.source["payload_sha256"])
+        self.assertFalse(self.work.exists())
 
     def test_one_occupied_object_fails_real_full_family_verification_before_writer(self):
         from huggingface_hub.hf_api import RepoFile
@@ -577,6 +638,206 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         download.assert_not_called()
         provenance.assert_not_called()
         self.assertFalse(self.work.exists())
+
+    def test_full_readback_checks_actual_bytes_beyond_matching_provider_metadata(self):
+        self.work.mkdir()
+        for kind, raw in (
+            ("complete", self.payload),
+            ("truncated", self.payload[:-1]),
+            ("wrong-hash", b"x" * len(self.payload)),
+            ("oversized", self.payload + b"x"),
+        ):
+            with self.subTest(kind=kind):
+                api = Mock()
+                download = self.remote_download_fixture(api, COMMIT, raw)
+                if kind == "complete":
+                    proof = search.verify_search_bytes(api, COMMIT, self.work)
+                    self.assertEqual(proof["size_bytes"], len(self.payload))
+                    self.assertEqual(proof["sha256"], self.source["payload_sha256"])
+                    self.assertEqual(proof["verification_method"], "download_sha256")
+                else:
+                    with self.assertRaises(search.pub.ReleaseError):
+                        search.verify_search_bytes(api, COMMIT, self.work)
+                self.assertEqual(download.call_count, int(kind != "oversized"))
+                self.assertEqual(api.get_paths_info.call_args.kwargs["revision"], COMMIT)
+
+    def test_full_readback_rejects_mutable_revision_before_metadata_or_download(self):
+        api = Mock()
+        with patch.object(search.pub, "public_download") as download:
+            for revision in ("main", "a" * 39, "A" * 40):
+                with self.subTest(revision=revision), self.assertRaises(search.pub.ReleaseError):
+                    search.verify_search_bytes(api, revision, self.work)
+        api.get_paths_info.assert_not_called()
+        download.assert_not_called()
+
+    def test_full_byte_failure_after_commit_retains_commit_without_verified_claim(self):
+        public, writer, _factory = self.publication_fixture()
+        download = self.remote_download_fixture(public, COMMIT, b"x" * len(self.payload))
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(
+                search.pub, "verify_remote", return_value=[{"status": "metadata_verified"}]
+            ),
+        ):
+            self.assertEqual(search.main(self.command(True)), 1)
+        writer.create_commit.assert_called_once()
+        download.assert_called_once()
+        receipt = json.loads(self.receipt_path.read_bytes())
+        self.assertEqual(receipt["hub_commit"], COMMIT)
+        self.assertTrue(receipt["publication"])
+        self.assertTrue(receipt["publication_attempted"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertEqual(receipt["status"], "failed")
+        self.assertNotIn("original_byte_readback", receipt)
+        self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
+        self.assertFalse(self.work.exists())
+        self.assertNotIn(SECRET, self.receipt_path.read_text())
+
+    def test_download_failure_after_commit_preserves_commit_and_sanitizes_error(self):
+        public, writer, _factory = self.publication_fixture()
+        download = self.remote_download_fixture(public, COMMIT)
+        download.side_effect = OSError(self.url)
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(search.pub, "verify_remote", return_value=[]),
+        ):
+            self.assertEqual(search.main(self.command(True)), 1)
+        writer.create_commit.assert_called_once()
+        receipt = json.loads(self.receipt_path.read_bytes())
+        self.assertEqual(receipt["hub_commit"], COMMIT)
+        self.assertTrue(receipt["publication"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertNotIn("original_byte_readback", receipt)
+        self.assertNotIn(SECRET, self.receipt_path.read_text())
+        self.assertFalse(self.work.exists())
+
+    def test_occupied_release_still_requires_full_original_bytes_without_rewrite(self):
+        public, writer, factory = self.publication_fixture()
+        download = self.remote_download_fixture(public, PARENT, self.payload[:-1], occupied=True)
+        prior = search.pub.bytes_payload(
+            f"releases/{search.RELEASE_ID}/provenance.json", b"synthetic prior provenance"
+        )
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(search.pipeline, "existing_provenance", return_value=prior),
+            patch.object(search.pub, "verify_remote", return_value=[]),
+        ):
+            self.assertEqual(search.main(self.command(True)), 1)
+        download.assert_called_once()
+        self.assertEqual(factory.call_count, 1)
+        writer.create_commit.assert_not_called()
+        receipt = json.loads(self.receipt_path.read_bytes())
+        self.assertEqual(receipt["hub_verified_revision"], PARENT)
+        self.assertTrue(receipt["publication"])
+        self.assertFalse(receipt["publication_attempted"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertNotIn("hub_commit", receipt)
+        self.assertNotIn("original_byte_readback", receipt)
+        self.assertFalse(self.work.exists())
+
+    def test_import_time_cache_constants_and_environment_must_match_before_transfer(self):
+        self.accept_fixture()
+        ambient = self.base / "ambient-cache"
+        ambient.mkdir()
+        sentinel = ambient / "sentinel"
+        sentinel.write_text("ambient bytes must remain untouched")
+        for key in self.cache_environment:
+            for changed in ("environment", "imported-constant", "missing-environment"):
+                with self.subTest(key=key, changed=changed), ExitStack() as local:
+                    if changed == "environment":
+                        local.enter_context(patch.dict(os.environ, {key: str(ambient)}))
+                    elif changed == "imported-constant":
+                        local.enter_context(patch.object(search.hf_constants, key, str(ambient)))
+                    else:
+                        local.enter_context(patch.dict(os.environ))
+                        del os.environ[key]
+                    local.enter_context(patch.object(search, "require_source"))
+                    strict = local.enter_context(patch.object(search.gate, "wait_for_strict"))
+                    fetch = local.enter_context(patch.object(search.acquisition, "download"))
+                    api = local.enter_context(patch("huggingface_hub.HfApi"))
+                    with self.assertRaisesRegex(search.pub.ReleaseError, "import-time cache"):
+                        search.preserve(self.root, self.work, REVISION, True, {})
+                    strict.assert_not_called()
+                    fetch.assert_not_called()
+                    api.assert_not_called()
+                    self.assertFalse(self.work.exists())
+                    self.assertEqual(sentinel.read_text(), "ambient bytes must remain untouched")
+
+    def test_cache_symlink_cannot_escape_owned_work_before_full_download(self):
+        self.work.mkdir()
+        ambient = self.base / "ambient-cache"
+        ambient.mkdir()
+        (ambient / "sentinel").write_text("unchanged")
+        (self.work / "hf").symlink_to(ambient, target_is_directory=True)
+        api = Mock()
+        with patch.object(search.pub, "public_download") as download:
+            with self.assertRaisesRegex(search.pub.ReleaseError, "import-time cache"):
+                search.verify_search_bytes(api, COMMIT, self.work)
+        api.get_paths_info.assert_not_called()
+        download.assert_not_called()
+        self.assertEqual((ambient / "sentinel").read_text(), "unchanged")
+
+    def test_cache_change_during_public_hub_read_stops_before_writer(self):
+        public, writer, factory = self.publication_fixture()
+        ambient = self.base / "ambient-cache"
+        ambient.mkdir()
+        (ambient / "sentinel").write_text("unchanged")
+
+        def paths(*_args, **_kwargs):
+            search.hf_constants.HF_HUB_CACHE = str(ambient)
+            return []
+
+        with patch.object(
+            search.hf_constants, "HF_HUB_CACHE", self.cache_environment["HF_HUB_CACHE"]
+        ):
+            public.get_paths_info.side_effect = paths
+            with self.assertRaisesRegex(search.pub.ReleaseError, "import-time cache"):
+                search.preserve(self.root, self.work, REVISION, True, {})
+        self.assertEqual(factory.call_count, 1)
+        writer.create_commit.assert_not_called()
+        self.assertFalse(self.work.exists())
+        self.assertEqual((ambient / "sentinel").read_text(), "unchanged")
+
+    def test_source_failure_after_full_readback_cannot_leave_verified_publication(self):
+        public, writer, _factory = self.publication_fixture()
+        download = self.remote_download_fixture(public, COMMIT)
+
+        def current(*_args):
+            if download.call_count:
+                raise search.pub.ReleaseError("source changed after byte readback")
+
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(search, "require_source", side_effect=current),
+            patch.object(search.pub, "verify_remote", return_value=[]),
+        ):
+            self.assertEqual(search.main(self.command(True)), 1)
+        writer.create_commit.assert_called_once()
+        receipt = json.loads(self.receipt_path.read_bytes())
+        self.assertEqual(receipt["hub_commit"], COMMIT)
+        self.assertEqual(receipt["original_byte_readback"]["revision"], COMMIT)
+        self.assertTrue(receipt["publication"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertEqual(receipt["status"], "failed")
+        self.assertFalse(self.work.exists())
+
+    def test_residual_work_cannot_leave_a_verified_publication_receipt(self):
+        public, writer, _factory = self.publication_fixture()
+        self.remote_download_fixture(public, COMMIT)
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(search.pub, "verify_remote", return_value=[]),
+            patch.object(search.shutil, "rmtree"),
+        ):
+            self.assertEqual(search.main(self.command(True)), 1)
+        writer.create_commit.assert_called_once()
+        receipt = json.loads(self.receipt_path.read_bytes())
+        self.assertEqual(receipt["hub_commit"], COMMIT)
+        self.assertTrue(receipt["publication"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertFalse(receipt["temporary_bytes_cleanup_complete"])
+        self.assertEqual(receipt["status"], "failed")
+        self.assertTrue(self.work.exists())
 
     def test_private_hub_blocks_credentialed_writer(self):
         public, writer, factory = self.publication_fixture()
