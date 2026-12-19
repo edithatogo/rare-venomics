@@ -8,6 +8,7 @@ on:
       - tools/hf-release/performance_evidence.py
       - tools/hf-release/tests/test_performance_evidence.py
       - scripts/tests/test_performance_profile.py
+      - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
       - scripts/tests/qualify_reference.R
@@ -24,6 +25,7 @@ on:
       - tools/hf-release/performance_evidence.py
       - tools/hf-release/tests/test_performance_evidence.py
       - scripts/tests/test_performance_profile.py
+      - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
       - scripts/tests/qualify_reference.R
@@ -76,6 +78,7 @@ jobs:
           sha256sum tools/sesame-rs/Cargo.toml tools/sesame-rs/Cargo.lock research/contracts/performance-workloads-v1.json > "$output/inputs.txt"
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace > "$output/default-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features > "$output/all-features-tests.log" 2>&1
+          cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc --features idat --example array_fixture > "$output/detection-transport-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --no-default-features > "$output/no-default-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" clippy --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features --all-targets -- -D warnings > "$output/clippy.log" 2>&1
           cargo "+$QUALIFICATION_RUST" doc --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features --no-deps > "$output/rustdoc.log" 2>&1
@@ -121,6 +124,18 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             pyright tools/hf-release/performance_evidence.py \
             2>&1 | tee artifacts/performance-profiles/publisher-pyright.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            pyright scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-pyright.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff check scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-ruff.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format --check scripts/tests/test_meth_enrichment_contract.py \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-format.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m unittest discover -s scripts/tests -p test_meth_enrichment_contract.py -v \
+            2>&1 | tee artifacts/performance-profiles/decimal-oracle-tests.log
       - name: Retain the locked formatter's read-only diagnostic patch
         if: always()
         timeout-minutes: 2
@@ -156,6 +171,31 @@ jobs:
           sha256sum tools/sesame-rs/target/release/examples/qualify_enrichment tools/sesame-rs/target/release/examples/array_fixture > artifacts/performance-profiles/binaries-sha256.txt
         env:
           CARGO_PROFILE_RELEASE_DEBUG: '1'
+      - name: Receive the frozen pre-optimisation detection source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: 66feb3bd6c807fc71b86689975454cfbfda42cf4
+          path: performance-baseline-source
+          persist-credentials: false
+          submodules: false
+          sparse-checkout: |
+            tools/sesame-rs
+            rust-toolchain.toml
+          sparse-checkout-cone-mode: false
+      - name: Build the frozen detection baseline with the same compiler
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: '1'
+        run: |
+          set -euo pipefail
+          output=artifacts/performance-profiles
+          test "$(git -C performance-baseline-source rev-parse HEAD)" = 66feb3bd6c807fc71b86689975454cfbfda42cf4
+          cargo +1.95.0 build --release --locked --manifest-path performance-baseline-source/tools/sesame-rs/Cargo.toml -p meth-qc --features idat --example array_fixture
+          git rev-parse HEAD > "$output/detection-candidate-revision.txt"
+          git ls-files -s -- tools/sesame-rs > "$output/detection-candidate-source.txt"
+          git -C performance-baseline-source ls-files -s -- tools/sesame-rs > "$output/detection-baseline-source.txt"
+          sha256sum performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture > "$output/detection-baseline-binary.txt"
+          ldd tools/sesame-rs/target/release/examples/array_fixture > "$output/detection-candidate-libraries.txt"
+          ldd performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture > "$output/detection-baseline-libraries.txt"
       - name: Receive the pinned native diagnostic tool
         timeout-minutes: 5
         run: |
@@ -225,15 +265,21 @@ jobs:
               "performance_acceptance": False,
           }, indent=2) + "\n")
           PY
-      - name: Profile detection parsing, estimation and export at fixed sizes
-        timeout-minutes: 8
+      - name: Compare detection allocations against the frozen baseline
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
           output="$GITHUB_WORKSPACE/artifacts/performance-profiles"
-          binary="$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/array_fixture"
+          programs="$RUNNER_TEMP/detection-binaries"
+          mkdir "$programs"
+          install -m 755 tools/sesame-rs/target/release/examples/array_fixture "$programs/proposed"
+          install -m 755 performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$programs/baseline"
+          binary="$programs/proposed"
+          previous="$programs/baseline"
           work="$RUNNER_TEMP/detection-profile"
           mkdir "$work"
+          ulimit -f 65536
           python3 - "$work" <<'PY'
           from pathlib import Path
           import sys
@@ -251,16 +297,113 @@ jobs:
               for i in range(64):
                   stream.write(f"profile\tnegative-{i:02d}\t{100+i}\t{120+2*i}\n")
           PY
+          cat > "$output/detection-comparison-protocol.json" <<'JSON'
+          {
+            "schema_version": 1,
+            "baseline_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+            "counts": [10000, 100000],
+            "warmups": 1,
+            "measured_repetitions": 3,
+            "order": "baseline/candidate first; alternate each repetition",
+            "timeout_seconds_per_uninstrumented_command": 60,
+            "outputs": ["detection.tsv", "background.tsv"],
+            "oracle": "byte-exact legacy baseline outputs; no independent scientific oracle",
+            "heap_gate": "candidate allocated bytes, blocks and global-peak bytes do not increase",
+            "instrumentation": "DHAT3.22.0; fixed100000 synthetic loci",
+            "timing_inference": "one hosted block; descriptive GNU time logs only",
+            "performance_acceptance": false,
+            "scientific_admission": false
+          }
+          JSON
           for count in 10000 100000; do
-            /usr/bin/time -v -o "$output/detection-$count-resource.txt" timeout --signal=TERM --kill-after=10s 60s "$binary" detect "$work/signals-$count.tsv" "$work/negatives.tsv" "$work/baseline-$count"
+            for iteration in 0 1 2 3; do
+              arms="baseline candidate"
+              if [ $((iteration % 2)) -eq 1 ]; then arms="candidate baseline"; fi
+              for arm in $arms; do
+                executable="$binary"
+                if [ "$arm" = baseline ]; then executable="$previous"; fi
+                destination="$work/$arm-$count-$iteration"
+                /usr/bin/time -v -o "$output/detection-$count-$iteration-$arm-resource.txt" timeout --signal=TERM --kill-after=10s 60s "$executable" detect "$work/signals-$count.tsv" "$work/negatives.tsv" "$destination"
+                if [ "$arm" != baseline ] || [ "$iteration" -ne 0 ]; then
+                  for name in detection.tsv background.tsv; do
+                    cmp "$work/baseline-$count-0/$name" "$destination/$name"
+                  done
+                fi
+              done
+            done
+            sha256sum "$work/signals-$count.tsv" "$work/negatives.tsv" "$work/baseline-$count-0/detection.tsv" "$work/baseline-$count-0/background.tsv" > "$output/detection-$count-sha256.txt"
             timeout --signal=TERM --kill-after=10s 120s valgrind --tool=callgrind --callgrind-out-file="$output/detection-$count-callgrind.out" "$binary" detect "$work/signals-$count.tsv" "$work/negatives.tsv" "$work/profile-$count" > "$output/detection-$count.stdout" 2> "$output/detection-$count.log"
-            cmp "$work/baseline-$count/detection.tsv" "$work/profile-$count/detection.tsv"
-            cmp "$work/baseline-$count/background.tsv" "$work/profile-$count/background.tsv"
-            sha256sum "$work/signals-$count.tsv" "$work/baseline-$count/detection.tsv" "$work/baseline-$count/background.tsv" > "$output/detection-$count-sha256.txt"
+            cmp "$work/baseline-$count-0/detection.tsv" "$work/profile-$count/detection.tsv"
+            cmp "$work/baseline-$count-0/background.tsv" "$work/profile-$count/background.tsv"
             callgrind_annotate --auto=no --inclusive=yes "$output/detection-$count-callgrind.out" > "$output/detection-$count-summary.txt"
           done
-          timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$output/detection-100000-dhat.json" "$binary" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-100000" > "$output/detection-heap.stdout" 2> "$output/detection-heap.log"
-          cmp "$work/baseline-100000/detection.tsv" "$work/heap-100000/detection.tsv"
+          for arm in baseline candidate; do
+            executable="$binary"
+            label=next
+            if [ "$arm" = baseline ]; then executable="$previous"; label=base; fi
+            timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$output/detection-100000-$arm-dhat.json" "$executable" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-$label" > "$output/detection-$arm-heap.stdout" 2> "$output/detection-$arm-heap.log"
+            cmp "$work/baseline-100000-0/detection.tsv" "$work/heap-$label/detection.tsv"
+            cmp "$work/baseline-100000-0/background.tsv" "$work/heap-$label/background.tsv"
+          done
+          PYTHONPATH=scripts python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from performance_profile import receive_dhat_profile
+          root = Path("artifacts/performance-profiles")
+          profiles = {
+              arm: receive_dhat_profile(root / f"detection-100000-{arm}-dhat.json")
+              for arm in ("baseline", "candidate")
+          }
+          metrics = ("allocated_bytes", "allocated_blocks", "global_peak_bytes")
+          comparisons = {
+              key: {
+                  "baseline": profiles["baseline"][key],
+                  "candidate": profiles["candidate"][key],
+                  "delta": profiles["candidate"][key] - profiles["baseline"][key],
+                  "nonincreasing": profiles["candidate"][key] <= profiles["baseline"][key],
+              }
+              for key in metrics
+          }
+          passed = all(row["nonincreasing"] for row in comparisons.values())
+          evidence_names = (
+              "detection-comparison-protocol.json", "detection-10000-sha256.txt",
+              "detection-100000-sha256.txt", "detection-candidate-source.txt",
+              "detection-baseline-source.txt", "binaries-sha256.txt",
+              "detection-baseline-binary.txt", "compiler.txt", "valgrind-version.txt",
+              "native-tool-closure.txt", "detection-candidate-libraries.txt",
+              "detection-baseline-libraries.txt",
+          )
+          receipt = {
+              "schema_version": 1,
+              "status": "passed" if passed else "allocation_regression",
+              "baseline_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+              "candidate_revision": (root / "detection-candidate-revision.txt").read_text().strip(),
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "profiles": profiles,
+              "comparisons": comparisons,
+              "exact_output_comparisons": 36,
+              "source_inputs": {
+                  name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                  for name in evidence_names
+              },
+              "performance_acceptance": False,
+              "speedup_claim": False,
+              "scientific_admission": False,
+              "limitations": [
+                  "One synthetic hosted block; no throughput or population inference.",
+                  "DHAT allocations include process/export overhead; both executable and heap-output paths have equal lengths.",
+                  "GNU time logs are uninstrumented descriptive observations, not a timing gate.",
+                  "Baseline equality is a transport regression check; native R remains separate.",
+              ],
+          }
+          (root / "detection-allocation-comparison.json").write_text(
+              json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+          if not passed:
+              raise SystemExit("detection allocation regression")
+          PY
       - name: Verify unrelated technical fixture against existing input pins
         run: |
           set -euo pipefail
@@ -350,6 +493,7 @@ jobs:
             sudo chown -R --no-dereference "$(id -u):$(id -g)" "$output"
           fi
       - name: Compare the complete Rust mapping, PWF and family receiver
+        id: family-receiver
         if: always() && steps.native-reference.outcome != 'skipped'
         run: |
           set -euo pipefail
@@ -362,6 +506,18 @@ jobs:
           Path("artifacts/performance-profiles/r-enrichment.json").write_text(
               json.dumps(value, indent=2, allow_nan=False) + "\n")
           PY
+      - name: Diagnose fixed native tail residuals with an independent high precision test oracle
+        # The complete-family receiver owns authoritative exchange validation.
+        if: always() && steps.family-receiver.outcome == 'success'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 120s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+              python scripts/tests/test_meth_enrichment_contract.py \
+                --native-diagnostic artifacts/reference-qualification/meth-enrichment \
+                artifacts/performance-profiles/decimal-tail-diagnostic.json \
+              > artifacts/performance-profiles/decimal-tail-diagnostic.log 2>&1
       - name: Retain full synthetic enrichment and diagnostic evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

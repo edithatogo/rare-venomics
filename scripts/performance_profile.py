@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import cProfile
 import csv
+import hashlib
 import json
 import math
 import os
@@ -12,7 +13,7 @@ import resource
 import time
 import tracemalloc
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FUNCTIONS = 256
@@ -239,4 +240,76 @@ def receive_r_profile(directory: Path) -> dict[str, Any]:
         "scope": "Rprof sampled R call stacks; native C internals and transient allocations omitted",
         "memory_scope": "sampled positive heap changes in MiB; not allocation ownership or process RSS",
         "functions": result,
+    }
+
+
+def receive_dhat_profile(path: Path) -> dict[str, Any]:
+    """Sum actual v2 heap events, including bytes at the common global peak."""
+    limit = 16 * 1024 * 1024
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+        raise ValueError("DHAT profile missing, linked or oversized")
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("DHAT profile grew beyond its bound")
+
+    def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate DHAT field")
+            result[key] = value
+        return result
+
+    decoded: object = json.loads(raw, object_pairs_hook=unique_object)
+    if type(decoded) is not dict:
+        raise ValueError("invalid DHAT v2 heap profile")
+    data = cast(dict[str, Any], decoded)
+    if (
+        type(data.get("dhatFileVersion")) is not int
+        or data["dhatFileVersion"] != 2
+        or data.get("mode") != "heap"
+        or data.get("tu") != "instrs"
+        or type(data.get("pps")) is not list
+        or not 0 < len(data["pps"]) <= 65536
+        or any(type(data.get(key)) is not int or data[key] < 0 for key in ("tg", "te"))
+        or data["tg"] > data["te"]
+    ):
+        raise ValueError("invalid DHAT v2 heap profile")
+    names = {
+        "tb": "allocated_bytes",
+        "tbk": "allocated_blocks",
+        "gb": "global_peak_bytes",
+        "gbk": "global_peak_blocks",
+    }
+    totals = dict.fromkeys(names, 0)
+    points = cast(list[Any], data["pps"])
+    for raw_point in points:
+        if type(raw_point) is not dict:
+            raise ValueError("invalid DHAT allocation counters")
+        point = cast(dict[str, Any], raw_point)
+        if any(
+            type(point.get(key)) is not int or not 0 <= point[key] <= 2**64 - 1 for key in names
+        ):
+            raise ValueError("invalid DHAT allocation counters")
+        if point["gb"] > point["tb"] or point["gbk"] > point["tbk"]:
+            raise ValueError("DHAT peak exceeds cumulative allocation")
+        for key in names:
+            totals[key] += point[key]
+    if (
+        totals["tb"] == 0
+        or totals["tbk"] == 0
+        or any(value > 2**64 - 1 for value in totals.values())
+    ):
+        raise ValueError("empty or overflowing DHAT allocation totals")
+    return {
+        "diagnostic_only": True,
+        "performance_acceptance": False,
+        "scientific_admission": False,
+        "profile_sha256": hashlib.sha256(raw).hexdigest(),
+        "profile_bytes": len(raw),
+        "program_points": len(points),
+        "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
+        "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
+        **{names[key]: value for key, value in totals.items()},
     }
