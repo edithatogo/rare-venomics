@@ -234,6 +234,12 @@
       "manifest": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
       "manifest_sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-19-cpic-diplotypes",
+      "manifest": "research/releases/2026-12-19-cpic-diplotypes/manifest.json",
+      "manifest_sha256": "86f9a65a9dcd3f5b112b7aa73ee428759f0f5d7b948d8637032c938ab478d3e4",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -441,7 +447,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
+      "source_context": "Aicardi-Goutières PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -1990,6 +1996,32 @@
       "original_files": 2,
       "original_bytes": 154663,
       "analysis_admitted": false
+    },
+    {
+      "source_id": "CPIC_diplotype_workbooks_2026_12_11",
+      "artifact_scope": "15 exact dated CPIC reference workbooks; one unresolved identity excluded",
+      "release_selection": "registered_publish",
+      "reason": "CPIC-specific CC0 licensing verified; both source observations agree on 16 selected records. Preserve independently of the earlier edition. Storage only; no new native consumer or scientific admission.",
+      "source_evidence": [
+        {
+          "path": "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+          "sha256": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5"
+        },
+        {
+          "path": "research/releases/2026-12-19-cpic-diplotypes/NOTICE.md",
+          "sha256": "5f8d54a455bc32d1d10e706877a036c6bfeb6581abdf6d0e1350ff7e586adf23"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": "2026-12-19-cpic-diplotypes",
+      "original_files": 15,
+      "original_bytes": 2210552,
+      "unresolved_reference_ids": [
+        1405723
+      ],
+      "next_action": "Existing trusted publisher exact-byte and immutable readback; later scientific reference qualification remains separate."
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
