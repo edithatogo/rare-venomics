@@ -254,6 +254,9 @@ class TestSilverFeatureLake(unittest.TestCase):
                 ROOT / "research/qualification/envenomation-archive-2026-12-18",
                 fake / "research/qualification/envenomation-archive-2026-12-18",
             )
+            catalogue_path = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+            (fake / catalogue_path).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / catalogue_path, fake / catalogue_path)
             shutil.copytree(ROOT / "conductor/work-packages", fake / "conductor/work-packages")
             # Exercise all 5 inferred modalities + reference fallback
             (fake / "research/registries/silver-layer-schemas.json").write_text(
