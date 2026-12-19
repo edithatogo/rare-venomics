@@ -2,6 +2,12 @@ name: Medallion GraphRAG Orchestrator
 
 on:
   workflow_dispatch:
+    inputs:
+      open_intake_pr:
+        description: Open a discovery intake PR if the report changed
+        required: false
+        type: boolean
+        default: false
   pull_request:
     paths:
       - 'research/registries/**'
@@ -23,6 +29,75 @@ jobs:
     permissions:
       contents: read
     uses: $/.github/workflows/reusable-discovery-intake.yml
+
+  discovery-auto-pr:
+    name: Scheduled discovery intake PR
+    needs: discovery
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.open_intake_pr == true))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Generate discovery report and open PR when changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py discovery-report --out artifacts/medallion/discovery-intake-report.json
+          TARGET="research/registries/discovery-intake-latest.json"
+          BRANCH="chore/discovery-intake-latest"
+          EXISTING_PR="$(gh api "repos/${REPO}/pulls?state=open&head=${REPO%%/*}:${BRANCH}" --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            # Preserve the candidate commit and its verification on identical reruns.
+            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha')"
+            REPORT_SHA="$(git hash-object --no-filters artifacts/medallion/discovery-intake-report.json)"
+            if [ "$FILE_SHA" = "$REPORT_SHA" ]; then
+              echo "Discovery intake report matches pending PR #${EXISTING_PR}; leaving branch unchanged."
+              exit 0
+            fi
+          else
+            if [ -f "$TARGET" ] && cmp -s "$TARGET" artifacts/medallion/discovery-intake-report.json; then
+              echo "Discovery intake report unchanged; no PR needed."
+              exit 0
+            fi
+            gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null 2>&1 || \
+              gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" -f sha="${BASE_SHA}" -F force=true >/dev/null
+            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
+          fi
+          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
+          if [ -n "$FILE_SHA" ]; then
+            gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
+              -f message="chore(discovery): update scheduled discovery intake report" \
+              -f content="${CONTENT_B64}" -f branch="${BRANCH}" -f sha="${FILE_SHA}" >/dev/null
+          else
+            gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
+              -f message="chore(discovery): initialize scheduled discovery intake report" \
+              -f content="${CONTENT_B64}" -f branch="${BRANCH}" >/dev/null
+          fi
+          if [ -z "$EXISTING_PR" ]; then
+            gh api -X POST "repos/${REPO}/pulls" \
+              -f title="chore(discovery): update scheduled discovery intake report" \
+              -f head="${BRANCH}" -f base="main" \
+              -f body="Automated scheduled discovery intake sweep report from medallion-graphrag-orchestrator.yml." >/dev/null
+          fi
 
   silver:
     name: Silver feature lake plan
