@@ -167,8 +167,9 @@ class SupplementMemberTests(unittest.TestCase):
         self.ledger["byte_receiving"]["sha256"] = digest
         self.write_ledger()
         bindings = {**members.BINDINGS, "byte_receiving": (members.RECEIVING_PATH, digest)}
-        with patch.object(members, "BINDINGS", bindings), self.assertRaisesRegex(
-            ValueError, "receiving is incomplete"
+        with (
+            patch.object(members, "BINDINGS", bindings),
+            self.assertRaisesRegex(ValueError, "receiving is incomplete"),
         ):
             members.load_ledger(self.root)
 
@@ -177,9 +178,14 @@ class SupplementMemberTests(unittest.TestCase):
         pins["unreviewed"] = pins.pop(self.batch.sources[0].accession)
         with patch.object(members, "PINS", pins), self.assertRaisesRegex(ValueError, "missing"):
             members.load_ledger(self.root)
-        with patch.object(
-            members.acquisition, "load_batch", return_value=replace(self.batch, adapter="other")
-        ), self.assertRaisesRegex(ValueError, "boundary differs"):
+        with (
+            patch.object(
+                members.acquisition,
+                "load_batch",
+                return_value=replace(self.batch, adapter="other"),
+            ),
+            self.assertRaisesRegex(ValueError, "boundary differs"),
+        ):
             members.load_ledger(self.root)
 
     def test_complete_inventory_hashes_every_member_without_retaining_data_rows(self):
@@ -275,8 +281,11 @@ class SupplementMemberTests(unittest.TestCase):
                 ]
             )
         self.assertEqual(
-            ["bounded_notice_excerpts", "notice_byte_budget_exceeded",
-             "notice_candidate_budget_exceeded"],
+            [
+                "bounded_notice_excerpts",
+                "notice_byte_budget_exceeded",
+                "notice_candidate_budget_exceeded",
+            ],
             [row["status"] for row in result["notice_candidates"]],
         )
         self.assertFalse(result["public_redistribution_approved"])
@@ -328,22 +337,26 @@ class SupplementMemberTests(unittest.TestCase):
             path.write_bytes(damaged)
             source = replace(source, expected_sha256=members.acquisition.digest(damaged))
             batch = replace(batch, sources=(source,))
-            with self.subTest(encrypted=encrypted), self.assertRaises(
-                (ValueError, zipfile.BadZipFile)
+            with (
+                self.subTest(encrypted=encrypted),
+                self.assertRaises((ValueError, zipfile.BadZipFile)),
             ):
                 members.inspect_members(source, path, batch)
 
     def test_member_size_and_time_bounds_are_enforced_after_shared_validation(self):
         source, batch, path, _raw, pins = self.synthetic([("data", b"content")])
-        with patch.object(members, "PINS", pins), patch.dict(
-            members.LIMITS, max_member_bytes=3
-        ), self.assertRaisesRegex(ValueError, "member bound"):
+        with (
+            patch.object(members, "PINS", pins),
+            patch.dict(members.LIMITS, max_member_bytes=3),
+            self.assertRaisesRegex(ValueError, "member bound"),
+        ):
             members.inspect_members(source, path, batch)
         original = members.acquisition.inspect(source, path, batch)
-        with patch.object(members, "PINS", pins), patch.object(
-            members.acquisition, "inspect", return_value=original
-        ), patch.object(members.time, "monotonic", side_effect=[0, 181]), self.assertRaisesRegex(
-            ValueError, "time budget"
+        with (
+            patch.object(members, "PINS", pins),
+            patch.object(members.acquisition, "inspect", return_value=original),
+            patch.object(members.time, "monotonic", side_effect=[0, 181]),
+            self.assertRaisesRegex(ValueError, "time budget"),
         ):
             members.inspect_members(source, path, batch)
 
@@ -353,15 +366,16 @@ class SupplementMemberTests(unittest.TestCase):
             path.unlink()
             record = {}
 
-            def download(_source, destination, _batch):
+            def download(_source, destination, _batch, raw=raw, failed=failed):
                 destination.write_bytes(raw)
                 if failed:
                     raise OSError("private-error-not-for-receipt")
-                return source.url
+                return _source.url
 
-            with patch.object(members, "PINS", pins), patch.object(
-                members.acquisition, "download", side_effect=download
-            ) as fetch:
+            with (
+                patch.object(members, "PINS", pins),
+                patch.object(members.acquisition, "download", side_effect=download) as fetch,
+            ):
                 members.inspect_batch(batch, self.work, record)
             self.assertEqual(1, fetch.call_count)
             self.assertEqual("incomplete" if failed else "all_members_verified", record["status"])
@@ -372,9 +386,11 @@ class SupplementMemberTests(unittest.TestCase):
     def test_inspection_disk_and_external_work_requirements_fail_closed(self):
         _source, batch, path, _raw, pins = self.synthetic()
         path.unlink()
-        with patch.object(members, "PINS", pins), patch.object(
-            members.shutil, "disk_usage", return_value=Mock(free=0)
-        ), patch.object(members.acquisition, "download") as fetch:
+        with (
+            patch.object(members, "PINS", pins),
+            patch.object(members.shutil, "disk_usage", return_value=Mock(free=0)),
+            patch.object(members.acquisition, "download") as fetch,
+        ):
             record = {}
             members.inspect_batch(batch, self.work, record)
             fetch.assert_not_called()
@@ -407,10 +423,15 @@ class SupplementMemberTests(unittest.TestCase):
 
     def test_exact_manual_hosted_source_context_and_current_main_are_required(self):
         context = self.context()
-        with patch.dict(os.environ, context, clear=True), patch.object(
-            members.subprocess, "check_output",
-            side_effect=[REVISION, REVISION + "\trefs/heads/main"],
-        ), patch.object(members.subprocess, "run") as run:
+        with (
+            patch.dict(os.environ, context, clear=True),
+            patch.object(
+                members.subprocess,
+                "check_output",
+                side_effect=[REVISION, REVISION + "\trefs/heads/main"],
+            ),
+            patch.object(members.subprocess, "run") as run,
+        ):
             members.require_source(members.ROOT, REVISION)
             self.assertEqual(2, run.call_count)
             self.assertTrue(all(call.kwargs["check"] for call in run.call_args_list))
@@ -427,9 +448,11 @@ class SupplementMemberTests(unittest.TestCase):
             ("GITHUB_RUN_ID", "not-a-run"),
             ("GITHUB_RUN_ATTEMPT", "0"),
         ):
-            with self.subTest(key=key), patch.dict(
-                os.environ, {**context, key: value}, clear=True
-            ), self.assertRaises(ValueError):
+            with (
+                self.subTest(key=key),
+                patch.dict(os.environ, {**context, key: value}, clear=True),
+                self.assertRaises(ValueError),
+            ):
                 members.require_source(members.ROOT, REVISION)
         with self.assertRaises(ValueError):
             members.require_source(members.ROOT, "main")
@@ -438,38 +461,61 @@ class SupplementMemberTests(unittest.TestCase):
         with patch.object(members.acquisition, "__file__", str(self.base / "foreign.py")):
             with self.assertRaisesRegex(ValueError, "outside"):
                 members.require_source(members.ROOT, REVISION)
-        with patch.dict(os.environ, context, clear=True), patch.object(
-            members.subprocess, "check_output",
-            side_effect=["b" * 40, REVISION + "\trefs/heads/main"],
-        ), self.assertRaisesRegex(ValueError, "current main"):
+        with (
+            patch.dict(os.environ, context, clear=True),
+            patch.object(
+                members.subprocess,
+                "check_output",
+                side_effect=["b" * 40, REVISION + "\trefs/heads/main"],
+            ),
+            self.assertRaisesRegex(ValueError, "current main"),
+        ):
             members.require_source(members.ROOT, REVISION)
-        with patch.dict(os.environ, context, clear=True), patch.object(
-            members.subprocess, "check_output",
-            side_effect=[REVISION, "b" * 40 + "\trefs/heads/main"],
-        ), self.assertRaisesRegex(ValueError, "current main"):
+        with (
+            patch.dict(os.environ, context, clear=True),
+            patch.object(
+                members.subprocess,
+                "check_output",
+                side_effect=[REVISION, "b" * 40 + "\trefs/heads/main"],
+            ),
+            self.assertRaisesRegex(ValueError, "current main"),
+        ):
             members.require_source(members.ROOT, REVISION)
-        with patch.dict(os.environ, context, clear=True), patch.object(
-            members.subprocess, "check_output",
-            side_effect=[REVISION, REVISION + "\trefs/heads/main"],
-        ), patch.object(
-            members.subprocess, "run", side_effect=subprocess.CalledProcessError(1, ["git"])
-        ), self.assertRaises(subprocess.CalledProcessError):
+        with (
+            patch.dict(os.environ, context, clear=True),
+            patch.object(
+                members.subprocess,
+                "check_output",
+                side_effect=[REVISION, REVISION + "\trefs/heads/main"],
+            ),
+            patch.object(
+                members.subprocess,
+                "run",
+                side_effect=subprocess.CalledProcessError(1, ["git"]),
+            ),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
             members.require_source(members.ROOT, REVISION)
 
     def arguments(self, destination=None):
         return [
-            "--source-revision", REVISION,
-            "--work-dir", str(self.work),
-            "--receipt", str(destination or self.base / "receipt.json"),
+            "--source-revision",
+            REVISION,
+            "--work-dir",
+            str(self.work),
+            "--receipt",
+            str(destination or self.base / "receipt.json"),
         ]
 
     def test_cli_preserves_pending_rights_and_rechecks_source_after_inspection(self):
         def inspect(_batch, _work, receipt):
             receipt.update(status="all_members_verified", verified_objects=3)
 
-        with patch.object(members, "ROOT", self.root), patch.object(
-            members, "require_source"
-        ) as source, patch.object(members, "inspect_batch", side_effect=inspect):
+        with (
+            patch.object(members, "ROOT", self.root),
+            patch.object(members, "require_source") as source,
+            patch.object(members, "inspect_batch", side_effect=inspect),
+        ):
             self.assertEqual(0, members.main(self.arguments()))
         self.assertEqual(2, source.call_count)
         result = json.loads((self.base / "receipt.json").read_bytes())
@@ -485,12 +531,16 @@ class SupplementMemberTests(unittest.TestCase):
             def inspect(_batch, _work, receipt):
                 receipt.update(status="all_members_verified")
 
-            failures = [None, ValueError("private-source-detail")] if later else [
-                ValueError("private-source-detail")
-            ]
-            with patch.object(members, "ROOT", self.root), patch.object(
-                members, "require_source", side_effect=failures
-            ), patch.object(members, "inspect_batch", side_effect=inspect) as run:
+            failures = (
+                [None, ValueError("private-source-detail")]
+                if later
+                else [ValueError("private-source-detail")]
+            )
+            with (
+                patch.object(members, "ROOT", self.root),
+                patch.object(members, "require_source", side_effect=failures),
+                patch.object(members, "inspect_batch", side_effect=inspect) as run,
+            ):
                 self.assertEqual(1, members.main(self.arguments(destination)))
             self.assertEqual(int(later), run.call_count)
             result = destination.read_text()
@@ -519,25 +569,25 @@ class SupplementMemberTests(unittest.TestCase):
         for final_race in (False, True):
             destination = self.base / f"race-{final_race}.json"
             original = members.receipt_path
-            checks = 0
+            checks = [0]
 
-            def checked(path):
-                nonlocal checks
+            def checked(path, original=original, checks=checks, final_race=final_race):
                 result = original(path)
-                checks += 1
-                if final_race and checks == 3:
+                checks[0] += 1
+                if final_race and checks[0] == 3:
                     path.write_text("competing")
                 return result
 
-            def inspect(_batch, _work, receipt):
+            def inspect(_batch, _work, receipt, final_race=final_race, destination=destination):
                 if not final_race:
                     destination.write_text("competing")
                 receipt["status"] = "all_members_verified"
 
-            with patch.object(members, "ROOT", self.root), patch.object(
-                members, "require_source"
-            ), patch.object(members, "inspect_batch", side_effect=inspect), patch.object(
-                members, "receipt_path", side_effect=checked
+            with (
+                patch.object(members, "ROOT", self.root),
+                patch.object(members, "require_source"),
+                patch.object(members, "inspect_batch", side_effect=inspect),
+                patch.object(members, "receipt_path", side_effect=checked),
             ):
                 self.assertEqual(1, members.main(self.arguments(destination)))
             self.assertEqual("competing", destination.read_text())
@@ -552,9 +602,11 @@ class SupplementMemberTests(unittest.TestCase):
             parent.symlink_to(outside, target_is_directory=True)
             receipt["status"] = "all_members_verified"
 
-        with patch.object(members, "ROOT", self.root), patch.object(
-            members, "require_source"
-        ), patch.object(members, "inspect_batch", side_effect=inspect):
+        with (
+            patch.object(members, "ROOT", self.root),
+            patch.object(members, "require_source"),
+            patch.object(members, "inspect_batch", side_effect=inspect),
+        ):
             self.assertEqual(1, members.main(self.arguments(destination)))
         self.assertEqual([], list(outside.iterdir()))
 

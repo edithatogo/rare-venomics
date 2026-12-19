@@ -87,7 +87,14 @@ LIMITS = {
     "max_report_bytes": 524288,
 }
 NOTICE_TOKENS = {
-    "readme", "license", "licence", "copying", "copyright", "notice", "attribution", "terms"
+    "readme",
+    "license",
+    "licence",
+    "copying",
+    "copyright",
+    "notice",
+    "attribution",
+    "terms",
 }
 NOTICE_WORDS = re.compile(
     r"copyright|\u00a9|licen[cs]e|creative commons|cc.by|attribution|rights reserved"
@@ -124,7 +131,10 @@ def load_ledger(root: Path) -> tuple[acquisition.Batch, Record]:
         and all(
             ledger.get(key) is False
             for key in (
-                "publication", "raw_retention", "scientific_admission", "production_accepted"
+                "publication",
+                "raw_retention",
+                "scientific_admission",
+                "production_accepted",
             )
         )
         and ledger.get("consumer_stages") == [],
@@ -269,8 +279,9 @@ def notice_text(data: bytes) -> Record:
     for number, line in enumerate(text.splitlines(), 1):
         if not NOTICE_WORDS.search(line):
             continue
-        if any(separator in line for separator in "\t,|;") or (
-            len(line) > LIMITS["max_notice_line_chars"]
+        if (
+            any(separator in line for separator in "\t,|;")
+            or len(line) > LIMITS["max_notice_line_chars"]
         ):
             omitted += 1
         elif len(excerpts) >= LIMITS["max_notice_excerpts"]:
@@ -285,9 +296,7 @@ def notice_text(data: bytes) -> Record:
     }
 
 
-def inspect_members(
-    source: acquisition.Source, path: Path, batch: acquisition.Batch
-) -> Record:
+def inspect_members(source: acquisition.Source, path: Path, batch: acquisition.Batch) -> Record:
     observed = acquisition.inspect(source, path, batch)
     pinned = PINS[source.accession]
     counts = observed["format_check"]
