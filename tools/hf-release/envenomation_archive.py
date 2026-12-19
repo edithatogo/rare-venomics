@@ -53,7 +53,6 @@ def file_reference(obj: Record) -> Record:
     return {"release_id": release_id, "path_in_repo": path, "size_bytes": size, "sha256": digest}
 
 
-
 def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[Record], list[str]]:
     """Bind every source disposition to the exact catalogue and reviewed inventory evidence."""
     import pipeline
@@ -141,6 +140,7 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         ):
             raise ValueError("supplement subset evidence differs")
     return list(records.values()), list(references)
+
 
 def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, Record]) -> Record:
     """Select registered releases only; absent qualification is explicitly pending."""

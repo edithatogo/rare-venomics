@@ -190,7 +190,9 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
     )
     subprocess.run(
         ["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"],
-        check=True, capture_output=True, timeout=30,
+        check=True,
+        capture_output=True,
+        timeout=30,
     )
     if upload:
         gate.require_context(revision)
@@ -444,7 +446,6 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             )
     finally:
         shutil.rmtree(work)
-
 
 
 def receipt_path(path: Path, work: Path) -> Path:

@@ -568,7 +568,6 @@ class ReferenceEvidenceTests(unittest.TestCase):
             if failure:
                 self.assertEqual(record["failure_type"], "ReleaseError")
 
-
     def test_receipt_created_during_work_is_preserved(self):
         destination = self.base / "receipt.json"
 
