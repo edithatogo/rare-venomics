@@ -891,30 +891,32 @@ class T02RealExecutionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
             bundle_path.mkdir()
-            results_path = bundle_path / "discovery-limma-results.tsv"
+            (bundle_path / "discovery").mkdir()
+            results_path = bundle_path / "discovery" / "primary.tsv"
             results_path.write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
+                "id\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tp\tbh\tci_lower\tci_upper\n"
                 "cg01\t0.001\t0.5\t0.1\t0.08\t10.0\t12.0\t0.01\t0.3\t0.7\n"
                 "cg02\t0.002\t-0.3\t0.15\t0.12\t10.0\t12.0\t0.02\t-0.6\t0.0\n",
                 encoding="utf-8",
             )
-            results = t02.load_admitted_limma_results(bundle_path, "discovery")
+            results = t02.load_admitted_limma_results(bundle_path / "discovery", "discovery")
             self.assertEqual(len(results), 2)
-            self.assertIn("cg01", results)
-            self.assertIn("cg02", results)
-            self.assertAlmostEqual(results["cg01"]["p"], 0.001)
-            self.assertAlmostEqual(results["cg01"]["effect"], 0.5)
-            self.assertAlmostEqual(results["cg01"]["bh"], 0.01)
+            self.assertIn("cg00000001", results)
+            self.assertIn("cg00000002", results)
+            self.assertAlmostEqual(results["cg00000001"]["p"], 0.001)
+            self.assertAlmostEqual(results["cg00000001"]["effect"], 0.5)
+            self.assertAlmostEqual(results["cg00000001"]["bh"], 0.002)
 
     def test_load_admitted_limma_results_missing_column(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
             bundle_path.mkdir()
-            results_path = bundle_path / "discovery-limma-results.tsv"
+            (bundle_path / "discovery").mkdir()
+            results_path = bundle_path / "discovery" / "primary.tsv"
             results_path.write_text("probe_id\tp\ncg01\t0.001\n", encoding="utf-8")
             with self.assertRaises(ValueError) as cm:
                 t02.load_admitted_limma_results(bundle_path, "discovery")
-            self.assertIn("effect", str(cm.exception))
+            self.assertIn("native result columns differ", str(cm.exception))
 
     def test_run_regional_inference_real_basic(self) -> None:
         discovery_results = {
@@ -1216,8 +1218,10 @@ class T02RealExecutionTests(unittest.TestCase):
         pathway_memberships = [
             {"pathway_id": "path1", "pathway_name": "Pathway One", "gene_ids": ["GENE1", "GENE2"]},
         ]
+        discovery_results["cg05"] = {"effect": -0.4}
+        replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3"}
+        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -1296,7 +1300,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             bh_summary = {"family_size": 1, "tested_count": 1, "missing_count": 0, "results": []}
@@ -1320,7 +1324,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             bh_summary = {"family_size": 1, "tested_count": 1, "missing_count": 0, "results": []}
@@ -1344,7 +1348,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": 8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             pathway_results = [
@@ -1354,7 +1358,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01, "t_camera": 5.0},
                     "replication": {"p_camera": 0.05, "t_camera": 4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
@@ -1377,7 +1381,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
                 {
                     "region": "region2",
@@ -1395,7 +1399,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_receiving_main_reconciliation(region_results, pathway_results, out_dir)
@@ -1410,30 +1414,32 @@ class T02RealExecutionTests(unittest.TestCase):
             self.assertEqual(receipt["reconciliation"]["pathways_tested"], 1)
             self.assertEqual(receipt["reconciliation"]["pathways_held"], 0)
 
-    def test_load_admitted_limma_results_fallback_path(self) -> None:
+    def test_load_admitted_limma_results_native_root(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
             bundle_path.mkdir()
-            # Use fallback filename (no role prefix)
-            results_path = bundle_path / "limma-results.tsv"
+            (bundle_path / "discovery").mkdir()
+            # The consumer accepts the native output root.
+            results_path = bundle_path / "discovery" / "primary.tsv"
             results_path.write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
+                "id\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tp\tbh\tci_lower\tci_upper\n"
                 "cg01\t0.001\t0.5\t0.1\t0.08\t10.0\t12.0\t0.01\t0.3\t0.7\n",
                 encoding="utf-8",
             )
             results = t02.load_admitted_limma_results(bundle_path, "discovery")
             self.assertEqual(len(results), 1)
-            self.assertAlmostEqual(results["cg01"]["p"], 0.001)
+            self.assertAlmostEqual(results["cg00000001"]["p"], 0.001)
 
     def test_load_admitted_limma_results_empty_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
             bundle_path.mkdir()
-            results_path = bundle_path / "discovery-limma-results.tsv"
+            (bundle_path / "discovery").mkdir()
+            results_path = bundle_path / "discovery" / "primary.tsv"
             results_path.write_text("", encoding="utf-8")
             with self.assertRaises(ValueError) as cm:
                 t02.load_admitted_limma_results(bundle_path, "discovery")
-            self.assertIn("Empty limma results file", str(cm.exception))
+            self.assertIn("native result columns differ", str(cm.exception))
 
     def test_load_region_membership_empty_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1661,8 +1667,10 @@ class T02RealExecutionTests(unittest.TestCase):
                 "gene_ids": ["GENE3"],
             },  # insufficient genes
         ]
+        discovery_results["cg05"] = {"effect": -0.4}
+        replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3"}
+        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -1750,7 +1758,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": 8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
                 {
                     "region": "region2",
@@ -1768,7 +1776,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01, "t_camera": 5.0},
                     "replication": {"p_camera": 0.05, "t_camera": 4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
@@ -1795,7 +1803,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
                 {
                     "region": "region2",
@@ -1813,7 +1821,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_receiving_main_reconciliation(region_results, pathway_results, out_dir)
@@ -1860,13 +1868,14 @@ class T02RealExecutionTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError) as cm:
                 t02.run_execute_real_mode(args)
-            self.assertIn("Admission contract mismatch", str(cm.exception))
+            self.assertIn("separate regional/pathway admission", str(cm.exception))
+            self.assertFalse(out_dir.exists())
 
-    def test_load_admitted_limma_results_both_paths_fail(self) -> None:
+    def test_load_admitted_limma_results_native_missing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
             bundle_path.mkdir()
-            # Neither discovery-limma-results.tsv nor limma-results.tsv exists
+            # The native primary export does not exist.
             with self.assertRaises(FileNotFoundError) as cm:
                 t02.load_admitted_limma_results(bundle_path, "discovery")
             self.assertIn("Admitted limma results not found", str(cm.exception))
@@ -2061,8 +2070,10 @@ class T02RealExecutionTests(unittest.TestCase):
         pathway_memberships = [
             {"pathway_id": "path1", "pathway_name": "Pathway One", "gene_ids": ["GENE1", "GENE2"]},
         ]
+        discovery_results["cg05"] = {"effect": -0.4}
+        replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3"}
+        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -2093,7 +2104,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": 8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             pathway_results = [
@@ -2103,15 +2114,15 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01, "t_camera": 5.0},
                     "replication": {"p_camera": 0.05, "t_camera": 4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
             import json
 
             receipt = json.loads((out_dir / "transfer-receipt.json").read_text(encoding="utf-8"))
-            self.assertEqual(receipt["region_transfer"][0]["same_direction"], 1)
-            self.assertEqual(receipt["region_transfer"][0]["direction_denominator"], 1)
+            self.assertIsNone(receipt["region_transfer"][0]["same_direction"])
+            self.assertEqual(receipt["region_transfer"][0]["direction_denominator"], 0)
             self.assertEqual(receipt["pathway_transfer"][0]["same_direction"], 1)
             self.assertEqual(receipt["pathway_transfer"][0]["direction_denominator"], 1)
 
@@ -2124,12 +2135,12 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": -8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results2, pathway_results, out_dir2)
             receipt2 = json.loads((out_dir2 / "transfer-receipt.json").read_text(encoding="utf-8"))
-            self.assertEqual(receipt2["region_transfer"][0]["same_direction"], 0)
+            self.assertIsNone(receipt2["region_transfer"][0]["same_direction"])
 
     def test_load_gene_universe_empty_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -2233,7 +2244,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": 8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
                 {
                     "region": "region2",
@@ -2251,7 +2262,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01, "t_camera": 5.0},
                     "replication": {"p_camera": 0.05, "t_camera": 4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
@@ -2274,7 +2285,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             pathway_results = [
@@ -2284,7 +2295,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
                 {
                     "pathway": "path2",
@@ -2314,7 +2325,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },  # significant
                 {
                     "region": "region2",
@@ -2322,7 +2333,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.1},
                     "replication": {"p_brown": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.1]),
                 },  # not significant
                 {
                     "region": "region3",
@@ -2340,7 +2351,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },  # significant
                 {
                     "pathway": "path2",
@@ -2348,7 +2359,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.1},
                     "replication": {"p_camera": 0.05},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.1]),
                 },  # not significant
             ]
             t02.write_receiving_main_reconciliation(region_results, pathway_results, out_dir)
@@ -2437,9 +2448,13 @@ class T02RealExecutionTests(unittest.TestCase):
         pathway_memberships = [
             {"pathway_id": "path1", "pathway_name": "Pathway One", "gene_ids": ["GENE1", "GENE2"]},
         ]
-        gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4", "GENE5"]
+        discovery_results["cg04"] = {"effect": -0.4}
+        discovery_results["cg05"] = {"effect": -0.2}
+        replication_results["cg04"] = {"effect": -0.3}
+        replication_results["cg05"] = {"effect": -0.1}
+        gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
         # cg02 not in probe_to_gene -> should be skipped
-        probe_to_gene = {"cg01": "GENE1", "cg03": "GENE2"}
+        probe_to_gene = {"cg01": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -2450,7 +2465,7 @@ class T02RealExecutionTests(unittest.TestCase):
         )
         self.assertEqual(len(pathway_results), 1)
         self.assertEqual(pathway_results[0]["status"], "tested")
-        # Only cg01 and cg03 should contribute to gene stats
+        # Unmapped cg02 must not contribute to gene stats.
         self.assertIsNotNone(pathway_results[0]["discovery"])
 
     def test_run_pathway_inference_real_complement_too_small(self) -> None:
@@ -2516,7 +2531,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_brown": 0.01, "fisher_stat": 10.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": -8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             # Pathway: discovery significant, replication significant, opposite direction
@@ -2527,7 +2542,7 @@ class T02RealExecutionTests(unittest.TestCase):
                     "reason": None,
                     "discovery": {"p_camera": 0.01, "t_camera": 5.0},
                     "replication": {"p_camera": 0.05, "t_camera": -4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": t02.benjamini_hochberg([0.01]),
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
@@ -2536,8 +2551,8 @@ class T02RealExecutionTests(unittest.TestCase):
             import json
 
             receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-            self.assertEqual(receipt["region_transfer"][0]["same_direction"], 0)
-            self.assertEqual(receipt["region_transfer"][0]["direction_denominator"], 1)
+            self.assertIsNone(receipt["region_transfer"][0]["same_direction"])
+            self.assertEqual(receipt["region_transfer"][0]["direction_denominator"], 0)
             self.assertEqual(receipt["pathway_transfer"][0]["same_direction"], 0)
             self.assertEqual(receipt["pathway_transfer"][0]["direction_denominator"], 1)
 
@@ -2545,15 +2560,16 @@ class T02RealExecutionTests(unittest.TestCase):
         """Test transfer receipt when discovery not significant (not selected)."""
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "output"
-            # Region: discovery NOT significant (p > 0.05)
+            # Both nominal p-values are below alpha; adjusted q-values are not.
             region_results = [
                 {
                     "region": "region1",
                     "status": "tested",
                     "reason": None,
-                    "discovery": {"p_brown": 0.1, "fisher_stat": 2.0},
+                    "discovery": {"p_brown": 0.04, "fisher_stat": 2.0},
                     "replication": {"p_brown": 0.05, "fisher_stat": 8.0},
-                    "bh_full_family": None,
+                    "bh_full_family": {**t02.benjamini_hochberg([0.04, None]),
+                    "results": t02.benjamini_hochberg([0.04, None])["results"][:1]},
                 },
             ]
             pathway_results = [
@@ -2561,216 +2577,104 @@ class T02RealExecutionTests(unittest.TestCase):
                     "pathway": "path1",
                     "status": "tested",
                     "reason": None,
-                    "discovery": {"p_camera": 0.1, "t_camera": 1.5},
+                    "discovery": {"p_camera": 0.04, "t_camera": 1.5},
                     "replication": {"p_camera": 0.05, "t_camera": 4.0},
-                    "bh_full_family": None,
+                    "bh_full_family": {**t02.benjamini_hochberg([0.04, None]),
+                    "results": t02.benjamini_hochberg([0.04, None])["results"][:1]},
                 },
             ]
             t02.write_transfer_receipt(region_results, pathway_results, out_dir)
             import json
 
             receipt = json.loads((out_dir / "transfer-receipt.json").read_text(encoding="utf-8"))
-            # Not selected -> direction_denominator = 0, same_direction = 0
+            # Nominal p < .05 but full-family q > .05: neither selected nor directional.
             self.assertEqual(receipt["region_transfer"][0]["discovery_selected"], 0)
             self.assertEqual(receipt["region_transfer"][0]["replication_eligible"], 1)
             self.assertEqual(receipt["region_transfer"][0]["direction_denominator"], 0)
-            self.assertEqual(receipt["region_transfer"][0]["same_direction"], 0)
+            self.assertIsNone(receipt["region_transfer"][0]["same_direction"])
             self.assertEqual(receipt["pathway_transfer"][0]["discovery_selected"], 0)
             self.assertEqual(receipt["pathway_transfer"][0]["direction_denominator"], 0)
-            self.assertEqual(receipt["pathway_transfer"][0]["same_direction"], 0)
+            self.assertIsNone(receipt["pathway_transfer"][0]["same_direction"])
 
-    def test_run_execute_real_mode_full_flow(self) -> None:
-        """Test the full execute-real mode flow with valid inputs."""
+    def test_run_execute_real_mode_rejects_cpg_only_admission(self) -> None:
+        """Neither held nor admitted CpG evidence authorizes regional analysis."""
         import argparse
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            out_dir = root / "output"
             admission = root / "admission.tsv"
-            admission.write_text("contract_id\tkabuki-native-cpg-v1\n", encoding="utf-8")
-
-            # Discovery bundle
-            discovery_bundle = root / "discovery"
-            discovery_bundle.mkdir()
-            (discovery_bundle / "discovery-limma-results.tsv").write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
-                "cg01\t0.001\t0.5\t0.1\t0.08\t10.0\t12.0\t0.01\t0.3\t0.7\n"
-                "cg02\t0.002\t-0.3\t0.15\t0.12\t10.0\t12.0\t0.02\t-0.6\t0.0\n"
-                "cg03\t0.003\t0.2\t0.1\t0.08\t10.0\t12.0\t0.03\t0.0\t0.4\n",
-                encoding="utf-8",
-            )
-
-            # Replication bundle
-            replication_bundle = root / "replication"
-            replication_bundle.mkdir()
-            (replication_bundle / "replication-limma-results.tsv").write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
-                "cg01\t0.01\t0.4\t0.1\t0.08\t10.0\t12.0\t0.05\t0.2\t0.6\n"
-                "cg02\t0.02\t-0.2\t0.15\t0.12\t10.0\t12.0\t0.06\t-0.5\t0.1\n"
-                "cg03\t0.03\t0.1\t0.1\t0.08\t10.0\t12.0\t0.07\t-0.1\t0.3\n",
-                encoding="utf-8",
-            )
-
-            # Region membership
-            region_membership = root / "regions.tsv"
-            region_membership.write_text(
-                "region_id\tprobe_id\tchrom\tstart_bp\tend_bp\n"
-                "region1\tcg01\tchr1\t1000\t2000\n"
-                "region1\tcg02\tchr1\t1500\t2000\n"
-                "region1\tcg03\tchr1\t2500\t3000\n",
-                encoding="utf-8",
-            )
-
-            # Pathway membership
-            pathway_membership = root / "pathways.tsv"
-            pathway_membership.write_text(
-                "pathway_id\tpathway_name\tgene_id\n"
-                "path1\tPathway One\tGENE1\n"
-                "path1\tPathway One\tGENE2\n",
-                encoding="utf-8",
-            )
-
-            # Gene universe
-            gene_universe = root / "universe.tsv"
-            gene_universe.write_text("gene_id\nGENE1\nGENE2\nGENE3\n", encoding="utf-8")
-
-            # Probe to gene mapping
-            probe_to_gene = root / "mapping.tsv"
-            probe_to_gene.write_text(
-                "probe_id\tgene_id\ncg01\tGENE1\ncg02\tGENE1\ncg03\tGENE2\n",
-                encoding="utf-8",
-            )
-
-            args = argparse.Namespace(
-                root=root,
-                output=out_dir,
-                admission=admission,
-                admission_sha256="abc",
-                n1_sha256="def",
-                discovery_bundle=discovery_bundle,
-                replication_bundle=replication_bundle,
-                discovery_bundle_sha256="ghi",
-                replication_bundle_sha256="jkl",
-                region_membership=region_membership,
-                pathway_membership=pathway_membership,
-                gene_universe=gene_universe,
-                probe_to_gene=probe_to_gene,
-                ar1_rho=0.5,
-                mean_inter_gene_corr=0.01,
-            )
-
-            # This should run without raising
-            rc = t02.run_execute_real_mode(args)
-            self.assertEqual(rc, 0)
-
-            # Verify all output files exist
-            self.assertTrue((out_dir / "regional-receipt.json").is_file())
-            self.assertTrue((out_dir / "pathway-receipt.json").is_file())
-            self.assertTrue((out_dir / "transfer-receipt.json").is_file())
-            self.assertTrue((out_dir / "receiving-main-reconciliation.json").is_file())
-            self.assertTrue((out_dir / "inference-receipt.json").is_file())
-
-            # Verify inference receipt promotes results
-            import json
-
-            receipt = json.loads((out_dir / "inference-receipt.json").read_text(encoding="utf-8"))
-            self.assertEqual(receipt["scope"], t02.SCOPE_LABEL_REAL)
-            self.assertTrue(receipt["promotes_t02_results"])
-            self.assertEqual(receipt["protocol_sha256"], t02.PROTOCOL_SHA256)
-            self.assertEqual(receipt["admission_contract"], t02.ADMISSION_CONTRACT)
+            out_dir = root / "output"
+            for status in ("held", "admitted_for_research_inference"):
+                with self.subTest(status=status):
+                    admission.write_text(
+                        f"contract_id\\tkabuki-native-cpg-v1\\nstatus\\t{status}\\n",
+                        encoding="utf-8",
+                    )
+                    args = argparse.Namespace(
+                        admission=admission,
+                        admission_sha256=hashlib.sha256(admission.read_bytes()).hexdigest(),
+                        output=out_dir,
+                    )
+                    with self.assertRaisesRegex(ValueError, "separate regional/pathway admission"):
+                        t02.run_execute_real_mode(args)
+                    self.assertFalse(out_dir.exists())
 
     def test_main_execute_real_branch(self) -> None:
-        """Test main() dispatches to execute-real command."""
-
+        """The CLI cannot bypass the scientific hold."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             out_dir = root / "output"
-            admission = root / "admission.tsv"
-            admission.write_text("contract_id\tkabuki-native-cpg-v1\n", encoding="utf-8")
-
-            discovery_bundle = root / "discovery"
-            discovery_bundle.mkdir()
-            (discovery_bundle / "discovery-limma-results.tsv").write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
-                "cg01\t0.001\t0.5\t0.1\t0.08\t10.0\t12.0\t0.01\t0.3\t0.7\n"
-                "cg02\t0.002\t-0.3\t0.15\t0.12\t10.0\t12.0\t0.02\t-0.6\t0.0\n"
-                "cg03\t0.003\t0.2\t0.1\t0.08\t10.0\t12.0\t0.03\t0.0\t0.4\n",
-                encoding="utf-8",
-            )
-
-            replication_bundle = root / "replication"
-            replication_bundle.mkdir()
-            (replication_bundle / "replication-limma-results.tsv").write_text(
-                "probe_id\tp\teffect\tordinary_se\tmoderated_se\tresidual_df\tmoderated_df\tbh\tci_lower\tci_upper\n"
-                "cg01\t0.01\t0.4\t0.1\t0.08\t10.0\t12.0\t0.05\t0.2\t0.6\n"
-                "cg02\t0.02\t-0.2\t0.15\t0.12\t10.0\t12.0\t0.06\t-0.5\t0.1\n"
-                "cg03\t0.03\t0.1\t0.1\t0.08\t10.0\t12.0\t0.07\t-0.1\t0.3\n",
-                encoding="utf-8",
-            )
-
-            region_membership = root / "regions.tsv"
-            region_membership.write_text(
-                "region_id\tprobe_id\tchrom\tstart_bp\tend_bp\n"
-                "region1\tcg01\tchr1\t1000\t2000\n"
-                "region1\tcg02\tchr1\t1500\t2000\n"
-                "region1\tcg03\tchr1\t2500\t3000\n",
-                encoding="utf-8",
-            )
-
-            pathway_membership = root / "pathways.tsv"
-            pathway_membership.write_text(
-                "pathway_id\tpathway_name\tgene_id\n"
-                "path1\tPathway One\tGENE1\n"
-                "path1\tPathway One\tGENE2\n",
-                encoding="utf-8",
-            )
-
-            gene_universe = root / "universe.tsv"
-            gene_universe.write_text("gene_id\nGENE1\nGENE2\nGENE3\n", encoding="utf-8")
-
-            probe_to_gene = root / "mapping.tsv"
-            probe_to_gene.write_text(
-                "probe_id\tgene_id\ncg01\tGENE1\ncg02\tGENE1\ncg03\tGENE2\n",
-                encoding="utf-8",
-            )
-
-            # Call main with execute-real args
             argv = [
-                "execute-real",
-                "--root",
-                str(root),
-                "--output",
-                str(out_dir),
-                "--admission",
-                str(admission),
-                "--admission-sha256",
-                "abc",
-                "--n1-sha256",
-                "def",
-                "--discovery-bundle",
-                str(discovery_bundle),
-                "--replication-bundle",
-                str(replication_bundle),
-                "--discovery-bundle-sha256",
-                "ghi",
-                "--replication-bundle-sha256",
-                "jkl",
-                "--region-membership",
-                str(region_membership),
-                "--pathway-membership",
-                str(pathway_membership),
-                "--gene-universe",
-                str(gene_universe),
-                "--probe-to-gene",
-                str(probe_to_gene),
-                "--ar1-rho",
-                "0.5",
-                "--mean-inter-gene-corr",
-                "0.01",
+                "execute-real", "--root", str(root), "--output", str(out_dir),
+                "--admission", str(root / "absent.tsv"), "--admission-sha256", "abc",
+                "--n1-sha256", "def", "--discovery-bundle", str(root / "discovery"),
+                "--replication-bundle", str(root / "replication"),
+                "--discovery-bundle-sha256", "ghi", "--replication-bundle-sha256", "jkl",
+                "--region-membership", str(root / "regions.tsv"),
+                "--pathway-membership", str(root / "pathways.tsv"),
+                "--gene-universe", str(root / "universe.tsv"),
+                "--probe-to-gene", str(root / "mapping.tsv"),
             ]
-            rc = t02.main(argv)
-            self.assertEqual(rc, 0)
-            self.assertTrue((out_dir / "inference-receipt.json").is_file())
+            with self.assertRaisesRegex(ValueError, "separate regional/pathway admission"):
+                t02.main(argv)
+            self.assertFalse(out_dir.exists())
+
+    def test_replication_only_missing_probe_holds_one_region(self) -> None:
+        discovery = {pid: {"p": 0.01} for pid in ("a", "b", "c", "d")}
+        replication = {pid: {"p": 0.02} for pid in ("a", "b", "c")}
+        regions: list[t02.RegionMembership] = [
+            {"region_id": "held", "chrom": "chr1", "start_bp": 1,
+             "end_bp": 3, "probe_ids": ["a", "b", "d"]},
+            {"region_id": "tested", "chrom": "chr1", "start_bp": 4,
+             "end_bp": 6, "probe_ids": ["a", "b", "c"]},
+        ]
+        results, bh = t02.run_regional_inference_real(discovery, replication, regions, 0.5)
+        self.assertEqual([r["status"] for r in results], ["held_insufficient_common", "tested"])
+        self.assertEqual(bh["family_size"], 2)
+        self.assertEqual(bh["missing_count"], 1)
+
+    def test_missing_frozen_universe_gene_holds_pathway_family(self) -> None:
+        measured = {"a": {"effect": 0.5}, "b": {"effect": 0.3},
+                    "c": {"effect": -0.3}, "d": {"effect": 0.0}}
+        pathways: list[t02.PathwayMembership] = [
+            {"pathway_id": "set", "pathway_name": "Set", "gene_ids": ["A", "B"]},
+        ]
+        mapping = {"a": "A", "b": "B", "c": "C", "d": "D"}
+        for discovery, replication in (
+            (measured, {k: v for k, v in measured.items() if k != "d"}),
+            ({k: v for k, v in measured.items() if k != "d"}, measured),
+        ):
+            results, bh = t02.run_pathway_inference_real(
+                discovery, replication, pathways, ["A", "B", "C", "D"], mapping, 0.01
+            )
+            self.assertEqual(results[0]["status"], "held_missing_measured_genes")
+            self.assertIsNone(results[0]["discovery"])
+            self.assertEqual(bh["missing_count"], 1)
+        results, bh = t02.run_pathway_inference_real(
+            measured, measured, pathways, ["A", "B", "C", "D"], mapping, 0.01
+        )
+        self.assertEqual(results[0]["status"], "tested")
+        self.assertEqual(bh["tested_count"], 1)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """T02 regional (DMR) and pathway (CAMERA) inference framework.
 
-Scope: method definition, synthetic calibration, and real execution on admitted
-cohorts. Real execution promotes T02.results when run with qualified private
-route and admitted GSE97362 11+11 discovery / GSE116300 9+9 replication bundles.
+Scope: method definition, synthetic calibration, and candidate inference helpers.
+Scientific execution remains held until separate regional/pathway admission
+binds the frozen inputs and the qualified private route.
 """
 
 from __future__ import annotations
@@ -228,12 +228,12 @@ def load_cpg_effects(path: Path) -> list[dict[str, object]]:
 
 
 # =============================================================================
-# Real execution types and functions (promotes T02.results)
+# Candidate inference helpers (do not promote T02.results)
 # =============================================================================
 
 PROTOCOL_SHA256 = "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417"
 ADMISSION_CONTRACT = "kabuki-native-cpg-v1"
-SCOPE_LABEL_REAL = "real_estimand_calibration_and_cohort_admission; promotes T02.results"
+SCOPE_LABEL_REAL = "regional_pathway_candidate_only; does not promote T02.results"
 
 
 class CohortMValueBundle(TypedDict):
@@ -269,7 +269,7 @@ class PathwayInferenceResult(TypedDict):
 class InferenceReceipt(TypedDict):
     schema_version: int
     scope: str
-    promotes_t02_results: bool
+    promotes_t02_results: Literal[False]
     protocol_sha256: str
     admission_contract: str
     admission_sha256: str
@@ -289,62 +289,26 @@ def compute_ar1_correlation_matrix(probe_positions: Sequence[int], rho: float) -
 
 
 def load_admitted_limma_results(bundle_path: Path, role: str) -> dict[str, dict[str, float]]:
-    """Load per-probe limma results from admitted bundle.
+    """Read the native primary family, using the CpG receiver's schema checks.
 
-    Expected TSV columns: probe_id, chrom, pos, effect, ordinary_se, moderated_se,
-    residual_df, moderated_df, p, bh, ci_lower, ci_upper
+    Accept the native run root or the explicit role directory. Loading a
+    validated table alone is not scientific admission.
     """
-    # The admitted bundle from T07 native inference produces per-probe results.
-    # In the qualified private route, this loads the actual discovery/replication
-    # limma output from the frozen primary model (intercept + case + sex + chip).
-    results_path = bundle_path / f"{role}-limma-results.tsv"
+    from cohort_inference import FIT_COLUMNS, fit_rows
+
+    if role not in {"discovery", "replication"}:
+        raise ValueError("Unknown native inference role")
+    folder = bundle_path if bundle_path.name == role else bundle_path / role
+    results_path = folder / "primary.tsv"
     if not results_path.is_file():
-        # Fallback: try the named artifact structure
-        results_path = bundle_path / "limma-results.tsv"
-    if not results_path.is_file():
-        raise FileNotFoundError(
-            f"Admitted limma results not found at {results_path}. "
-            "Run cohort_inference.py with --role {role} first."
-        )
-
-    lines = results_path.read_text(encoding="utf-8").strip().splitlines()
-    if not lines:
-        raise ValueError(f"Empty limma results file: {results_path}")
-
-    header = lines[0].split("\t")
-    expected = [
-        "probe_id",
-        "p",
-        "effect",
-        "ordinary_se",
-        "moderated_se",
-        "residual_df",
-        "moderated_df",
-        "bh",
-        "ci_lower",
-        "ci_upper",
-    ]
-    for exp in expected:
-        if exp not in header:
-            raise ValueError(f"Missing required column '{exp}' in limma results")
-
-    results: dict[str, dict[str, float]] = {}
-    for line in lines[1:]:
-        parts = line.split("\t")
-        row = dict(zip(header, parts, strict=True))
-        probe_id = row["probe_id"]
-        results[probe_id] = {
-            "p": float(row["p"]),
-            "effect": float(row["effect"]),
-            "ordinary_se": float(row["ordinary_se"]),
-            "moderated_se": float(row["moderated_se"]),
-            "residual_df": float(row["residual_df"]),
-            "moderated_df": float(row["moderated_df"]),
-            "bh": float(row["bh"]),
-            "ci_lower": float(row["ci_lower"]),
-            "ci_upper": float(row["ci_upper"]),
-        }
-    return results
+        raise FileNotFoundError(f"Admitted limma results not found at {results_path}")
+    rows = fit_rows(results_path)
+    if not rows:
+        raise ValueError("Empty limma results file")
+    return {
+        row["id"]: {column: float(row[column]) for column in FIT_COLUMNS[1:]}
+        for row in rows
+    }
 
 
 def load_region_membership(membership_path: Path) -> list[RegionMembership]:
@@ -530,37 +494,23 @@ def run_pathway_inference_real(
     mean_inter_gene_corr: float,
 ) -> tuple[list[PathwayInferenceResult], BHResultSummary]:
     """Run CAMERA competitive test on defined pathways for both cohorts."""
-    # Convert probe-level effects to gene-level statistics
-    # For each gene, aggregate probe effects (e.g., mean effect)
-    gene_stats_discovery: dict[str, float] = {}
-    gene_stats_replication: dict[str, float] = {}
-    gene_probe_counts: dict[str, int] = {}
+    def measured_gene_stats(
+        cohort: dict[str, dict[str, float]],
+    ) -> dict[str, float]:
+        totals: dict[str, float] = {}
+        counts: dict[str, int] = {}
+        for probe_id, row in cohort.items():
+            gene = probe_to_gene.get(probe_id)
+            if gene is None or not math.isfinite(row["effect"]):
+                continue
+            totals[gene] = totals.get(gene, 0.0) + row["effect"]
+            counts[gene] = counts.get(gene, 0) + 1
+        return {gene: total / counts[gene] for gene, total in totals.items()}
 
-    for probe_id, disc_res in discovery_results.items():
-        gene_id = probe_to_gene.get(probe_id)
-        if gene_id is None:
-            continue
-        gene_stats_discovery[gene_id] = gene_stats_discovery.get(gene_id, 0.0) + disc_res["effect"]
-        gene_probe_counts[gene_id] = gene_probe_counts.get(gene_id, 0) + 1
-
-    for probe_id, repl_res in replication_results.items():
-        gene_id = probe_to_gene.get(probe_id)
-        if gene_id is None:
-            continue
-        gene_stats_replication[gene_id] = (
-            gene_stats_replication.get(gene_id, 0.0) + repl_res["effect"]
-        )
-
-    # Average effects per gene
-    for gene_id, count in gene_probe_counts.items():
-        if gene_id in gene_stats_discovery:
-            gene_stats_discovery[gene_id] /= count
-        if gene_id in gene_stats_replication:
-            gene_stats_replication[gene_id] /= count
-
-    # Align with gene universe
-    disc_stats = [gene_stats_discovery.get(g, 0.0) for g in gene_universe]
-    repl_stats = [gene_stats_replication.get(g, 0.0) for g in gene_universe]
+    gene_stats_discovery = measured_gene_stats(discovery_results)
+    gene_stats_replication = measured_gene_stats(replication_results)
+    missing_discovery = set(gene_universe) - gene_stats_discovery.keys()
+    missing_replication = set(gene_universe) - gene_stats_replication.keys()
 
     results: list[PathwayInferenceResult] = []
     pathway_pvals_discovery: list[float | None] = []
@@ -599,6 +549,27 @@ def run_pathway_inference_real(
             pathway_pvals_discovery.append(None)
             continue
 
+        # The competitive contrast includes the entire frozen complement.
+        # A missing gene is not an observed zero; do not shrink the universe.
+        if missing_discovery or missing_replication:
+            results.append(
+                {
+                    "pathway": pathway_def["pathway_id"],
+                    "status": "held_missing_measured_genes",
+                    "reason": (
+                        f"frozen universe missing {len(missing_discovery)} discovery "
+                        f"and {len(missing_replication)} replication genes"
+                    ),
+                    "discovery": None,
+                    "replication": None,
+                    "bh_full_family": None,
+                }
+            )
+            pathway_pvals_discovery.append(None)
+            continue
+
+        disc_stats = [gene_stats_discovery[g] for g in gene_universe]
+        repl_stats = [gene_stats_replication[g] for g in gene_universe]
         disc_result = camera_competitive_test(disc_stats, set_indices, mean_inter_gene_corr)
         repl_result = camera_competitive_test(repl_stats, set_indices, mean_inter_gene_corr)
 
@@ -676,6 +647,15 @@ def write_pathway_receipt(
     )
 
 
+def _discovery_bh_selected(summary: BHResultSummary | None) -> bool:
+    """Only a tested, full-family adjusted q-value can select a result."""
+    if summary is None or len(summary["results"]) != 1:
+        return False
+    entry = summary["results"][0]
+    q = entry["q_bh"]
+    return entry["disposition"] == "tested" and q is not None and 0.0 <= q <= 0.05
+
+
 def write_transfer_receipt(
     region_results: list[RegionalInferenceResult],
     pathway_results: list[PathwayInferenceResult],
@@ -688,43 +668,35 @@ def write_transfer_receipt(
     transfer_regions: list[dict[str, object]] = []
     for r in region_results:
         if r["status"] == "tested" and r["discovery"] and r["replication"]:
-            disc_sel = 1 if r["discovery"]["p_brown"] <= 0.05 else 0
-            repl_eligible = 1  # replication exists (guarded by if condition)
-            same_dir = 0
-            if disc_sel and repl_eligible:
-                # Use effect direction from discovery and replication
-                disc_effect = r["discovery"]["fisher_stat"]
-                repl_effect = r["replication"]["fisher_stat"]
-                # For Brown, fisher_stat is unsigned; use mean effect direction
-                # Real impl would use the signed case coefficient
-                same_dir = 1 if (disc_effect * repl_effect > 0) else 0
+            disc_sel = int(_discovery_bh_selected(r["bh_full_family"]))
+            repl_eligible = 1
+            # Brown combines unsigned p-values. No signed estimand exists.
             transfer_regions.append(
                 {
                     "region": r["region"],
                     "discovery_selected": disc_sel,
                     "replication_eligible": repl_eligible,
-                    "same_direction": same_dir,
-                    "direction_denominator": disc_sel,
+                    "same_direction": None,
+                    "direction_denominator": 0,
                 }
             )
 
     transfer_pathways: list[dict[str, object]] = []
     for p in pathway_results:
         if p["status"] == "tested" and p["discovery"] and p["replication"]:
-            disc_sel = 1 if p["discovery"]["p_camera"] <= 0.05 else 0
-            repl_eligible = 1  # replication exists (guarded by if condition)
-            same_dir = 0
-            if disc_sel and repl_eligible:
-                disc_effect = p["discovery"]["t_camera"]
-                repl_effect = p["replication"]["t_camera"]
-                same_dir = 1 if (disc_effect * repl_effect > 0) else 0
+            disc_sel = int(_discovery_bh_selected(p["bh_full_family"]))
+            repl_eligible = 1
+            disc_effect = p["discovery"]["t_camera"]
+            repl_effect = p["replication"]["t_camera"]
+            directional = bool(disc_sel and disc_effect != 0 and repl_effect != 0)
+            same_dir = int(disc_effect * repl_effect > 0) if directional else None
             transfer_pathways.append(
                 {
                     "pathway": p["pathway"],
                     "discovery_selected": disc_sel,
                     "replication_eligible": repl_eligible,
                     "same_direction": same_dir,
-                    "direction_denominator": disc_sel,
+                    "direction_denominator": int(directional),
                 }
             )
 
@@ -775,7 +747,7 @@ def write_receiving_main_reconciliation(
                         for r in region_results
                         if r["status"] == "tested"
                         and r["discovery"]
-                        and r["discovery"]["p_brown"] <= 0.05
+                        and _discovery_bh_selected(r["bh_full_family"])
                     ),
                     "replication_eligible_regions": sum(
                         1 for r in region_results if r["status"] == "tested" and r["replication"]
@@ -785,13 +757,13 @@ def write_receiving_main_reconciliation(
                         for p in pathway_results
                         if p["status"] == "tested"
                         and p["discovery"]
-                        and p["discovery"]["p_camera"] <= 0.05
+                        and _discovery_bh_selected(p["bh_full_family"])
                     ),
                     "replication_eligible_pathways": sum(
                         1 for p in pathway_results if p["status"] == "tested" and p["replication"]
                     ),
                 },
-                "status": "received",
+                "status": "candidate_not_received",
             },
             indent=2,
         )
@@ -801,77 +773,14 @@ def write_receiving_main_reconciliation(
 
 
 def run_execute_real_mode(args: argparse.Namespace) -> int:
-    """Execute real regional/pathway inference on admitted cohorts."""
-    # Verify admission contract
-    admission_lines = args.admission.read_text(encoding="utf-8").strip().splitlines()
-    admission_dict = dict(line.split("\t") for line in admission_lines if "\t" in line)
-    if admission_dict.get("contract_id") != ADMISSION_CONTRACT:
-        raise ValueError(f"Admission contract mismatch: {admission_dict.get('contract_id')}")
+    """Keep the real CLI closed until a separate verified admission exists.
 
-    # Load admitted limma results
-    discovery_results = load_admitted_limma_results(args.discovery_bundle, "discovery")
-    replication_results = load_admitted_limma_results(args.replication_bundle, "replication")
-
-    # Load frozen memberships
-    region_memberships = load_region_membership(args.region_membership)
-    pathway_memberships = load_pathway_membership(args.pathway_membership)
-    gene_universe = load_gene_universe(args.gene_universe)
-    probe_to_gene = load_probe_to_gene(args.probe_to_gene)
-
-    # Run inference
-    region_results, region_bh = run_regional_inference_real(
-        discovery_results, replication_results, region_memberships, args.ar1_rho
-    )
-
-    pathway_results, pathway_bh = run_pathway_inference_real(
-        discovery_results,
-        replication_results,
-        pathway_memberships,
-        gene_universe,
-        probe_to_gene,
-        args.mean_inter_gene_corr,
-    )
-
-    # Write receipts
-    write_regional_receipt(region_results, region_bh, args.output)
-    write_pathway_receipt(pathway_results, pathway_bh, args.output)
-    write_transfer_receipt(region_results, pathway_results, args.output)
-    write_receiving_main_reconciliation(region_results, pathway_results, args.output)
-
-    # Write combined inference receipt
-    receipt: InferenceReceipt = {
-        "schema_version": 1,
-        "scope": SCOPE_LABEL_REAL,
-        "promotes_t02_results": True,
-        "protocol_sha256": PROTOCOL_SHA256,
-        "admission_contract": ADMISSION_CONTRACT,
-        "admission_sha256": args.admission_sha256,
-        "n1_sha256": args.n1_sha256,
-        "discovery_bundle_sha256": args.discovery_bundle_sha256,
-        "replication_bundle_sha256": args.replication_bundle_sha256,
-        "region_family": region_results,
-        "pathway_family": pathway_results,
-        "region_bh_summary": region_bh,
-        "pathway_bh_summary": pathway_bh,
-    }
-
-    out_path = args.output / "inference-receipt.json"
-    out_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-
-    print(
-        json.dumps(
-            {
-                "scope": SCOPE_LABEL_REAL,
-                "output": str(args.output),
-                "promotes_t02_results": True,
-                "regions_total": len(region_memberships),
-                "regions_tested": sum(1 for r in region_results if r["status"] == "tested"),
-                "pathways_total": len(pathway_memberships),
-                "pathways_tested": sum(1 for p in pathway_results if p["status"] == "tested"),
-            }
-        )
-    )
-    return 0
+    The existing kabuki-native-cpg-v1 N1 holds regions and does not admit
+    pathways. Neither its receipt nor caller-supplied digests grant a new
+    scope. A separately reviewed N1/admission must bind actual native exports,
+    memberships, universe, mapping and calibrated parameters before execution.
+    """
+    return run_execute_mode(args)
 
 
 # =============================================================================
@@ -1792,13 +1701,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--discovery-bundle",
         type=Path,
         required=True,
-        help="Path to admitted discovery M-value bundle directory",
+        help="Native discovery primary-family output directory (execution held)",
     )
     execute_real_parser.add_argument(
         "--replication-bundle",
         type=Path,
         required=True,
-        help="Path to admitted replication M-value bundle directory",
+        help="Native replication primary-family output directory (execution held)",
     )
     execute_real_parser.add_argument(
         "--discovery-bundle-sha256", required=True, help="SHA-256 of discovery bundle manifest"
