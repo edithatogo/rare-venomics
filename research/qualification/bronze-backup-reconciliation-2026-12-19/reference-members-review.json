@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "review_id": "exact-hm450-reference-members-2026-12-19",
+  "reviewed_on": "2026-12-19",
+  "execution_mode": "actual_independent_review",
+  "reviewer": "/root/p1_lake_graph_engine",
+  "implementation_owner": "/root/p0_assets_bronze",
+  "manifest_sha256": "ad05a43bbd6c5fa0afd8165c9a05bfe9ebd4c9195dd69c6bf191b73ea467595d",
+  "notice_sha256": "cca53e55a2ff7cc56a35868c553b5317f0d9fecbab27b1c0a8f90eb9fbe9e780",
+  "source_artifact_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+  "member_names": [
+    "annotation-native-gene-pairs.tsv",
+    "technical-cohort-qc-denominator.txt"
+  ],
+  "decision": "rights_hold",
+  "checks": {
+    "reference_fields_only": true,
+    "exact_member_identity": true,
+    "resource_redistribution": false,
+    "notices_complete": false
+  },
+  "scope": "Independent source inspection and package/resource notice review for exactly two unchanged members. Member identity comes from the existing private preservation receipt and provider metadata; this review did not download, rehash or execute the retained payload.",
+  "scientific_admission": false,
+  "production_accepted": false,
+  "consumer_stages": [],
+  "source_derivation": {
+    "path": "scripts/tests/qualify_reference.R",
+    "artifact_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "reviewed_main_revision": "f2ca810a4e7c65a44cf3234fd07a1e6bace5e990",
+    "git_blob_sha1": "3f9e18635969115fb82f8468524f6475042fd879",
+    "source_texts_identical": true,
+    "gene_pair_fields": [
+      "cpg",
+      "entrezid",
+      "symbol",
+      "alias",
+      "group"
+    ],
+    "denominator": "Sorted fixed autosomal native HM450 CpGs using native hg38 coordinates and static recommended masks; independent of observed beta, detection and bead counts.",
+    "serializes_participant_measurements": false
+  },
+  "exact_resource_dependencies": [
+    {
+      "title": "HM450.address",
+      "path": "sesameData/v1.13.1/HM450.address.rda",
+      "source_version": "23-Jan-2022",
+      "provider": "Illumina Inc",
+      "resource_redistribution_terms_bound": false
+    },
+    {
+      "title": "KYCG.HM450.Mask.20220123",
+      "path": "sesameData/v1.13.1/KYCG.HM450.Mask.20220123.rda",
+      "source_version": "23-Jan-2022",
+      "provider": "ZhouLab",
+      "resource_redistribution_terms_bound": false
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/edithatogo/rare-venomics/blob/dbb85da7dc597812ff1b22da594122394c9297d5/scripts/tests/qualify_reference.R",
+      "git_blob_sha1": "3f9e18635969115fb82f8468524f6475042fd879",
+      "supports": "Native selected output fields and outcome-blind denominator derivation; does not establish resource rights."
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/851657bc328e6c640fde671b4f7446586ef882c5/inst/extdata/metadata.csv",
+      "git_blob_sha1": "a3cdae324468b7d9c272a970e2bbf4c8b5ffc8f4",
+      "supports": "Exact resource paths, dates and providers. No resource licence column."
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/851657bc328e6c640fde671b4f7446586ef882c5/DESCRIPTION",
+      "git_blob_sha1": "f709acbd934a58b70c51b4955abd01467966745b",
+      "supports": "sesameData 1.28.0 package declaration Artistic-2.0; not asserted as a remote data licence."
+    },
+    {
+      "url": "https://github.com/bioc/ExperimentHubData/blob/4c5fbbf209a853989e73f195a34e222807bf3af3/R/ExperimentHubMetadata-class.R",
+      "git_blob_sha1": "453c71f5facb795614fec4df9da3a628dd97f786",
+      "supports": "Constructor does not pass or inherit a resource licence from package DESCRIPTION."
+    },
+    {
+      "url": "https://bioconductor.org/packages/devel/bioc/vignettes/HubPub/inst/doc/CreateAHubPackage.html",
+      "section": "2.1.3",
+      "observed_on": "2026-12-19",
+      "immutable": false,
+      "supports": "Large Hub data are hosted separately and are not formally part of the software package."
+    },
+    {
+      "url": "https://github.com/zhou-lab/InfiniumAnnotation/tree/1585c55e119d952dc9d4ee1ed88fdc936a5d59cf",
+      "readme_git_blob_sha1": "b75c6d331dddfc425cba7b33d7046a53c182a98e",
+      "supports": "Complete untruncated tree and README inspected; no applicable licence, copyright, notice or terms grant located."
+    },
+    {
+      "url": "https://zenodo.org/records/17508949",
+      "observed_on": "2026-12-19",
+      "supports": "CC-BY-4.0 names a different 20240513 mask; it does not identify HM450.address or the required 20220123 mask."
+    }
+  ],
+  "resolution_required": "Bind actual source-specific terms for the two named ExperimentHub inputs or these exact derivatives. Reconcile receipt resource EHIDs and serialized hashes, update attributed notice and exact manifest binding, and record a fresh independent review. This is an unresolved rights dependency, not a request for human-only approval.",
+  "retention_boundary": {
+    "private_exact_carrier_previously_preserved": true,
+    "approved_ci_readable_private_replacement": false,
+    "live_github_carrier_expires_at": "2026-12-23T13:16:03Z",
+    "whole_archive_publication": false,
+    "allowed_ephemeral_qualification": true,
+    "public_payload_upload": false,
+    "source_receipt_contains_metadata_only": true
+  },
+  "excluded_members": [
+    "annotation-native-coordinates.tsv",
+    "technical-control-correction-probes.tsv.gz"
+  ],
+  "adapter_test_execution": "Pending hosted test execution on the receiving candidate; no numerical replay or public upload is claimed."
+}

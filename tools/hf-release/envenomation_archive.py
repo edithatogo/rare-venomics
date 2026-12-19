@@ -11,7 +11,7 @@ from typing import Any
 
 Record = dict[str, Any]
 CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
-COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage.json"
+COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json"
 BATCH_LIMIT = 4_000_000_000
 SOURCE_KINDS = {"source_archive", "external_source"}
 
@@ -52,6 +52,95 @@ def file_reference(obj: Record) -> Record:
         raise ValueError("invalid original-file reference")
     return {"release_id": release_id, "path_in_repo": path, "size_bytes": size, "sha256": digest}
 
+
+
+def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[Record], list[str]]:
+    """Bind every source disposition to the exact catalogue and reviewed inventory evidence."""
+    import pipeline
+    import publisher as pub
+
+    catalogue = pipeline.load_json(catalogue_bytes)
+    sources = unique(catalogue["records"], "source_id")
+    coverage = pipeline.load_json(raw)
+    catalogue_sha = pipeline.digest(catalogue_bytes)
+    if (
+        type(coverage.get("schema_version")) is not int
+        or coverage["schema_version"] != 2
+        or coverage.get("catalogue_sha256") != catalogue_sha
+        or coverage.get("inventory_scope") != "whole_source_raw_processed_and_supplements"
+        or coverage.get("scientific_admission") is not False
+    ):
+        raise ValueError("qualification does not bind the exact whole-source catalogue")
+    records = unique(coverage["records"], "source_id")
+    if records.keys() != sources.keys():
+        raise ValueError("every catalogue source requires one explicit disposition")
+    references = unique(coverage["evidence_files"], "path")
+    evidence: dict[str, Record] = {}
+    for path, record in references.items():
+        if not path.startswith("research/qualification/") or not path.endswith(".json"):
+            raise ValueError("coverage evidence is outside the qualification record")
+        data = pub.local_path(root, path).read_bytes()
+        if pipeline.digest(data) != record.get("sha256"):
+            raise ValueError("coverage evidence digest differs")
+        value = pipeline.load_json(data)
+        if value.get("source_catalogue", {}).get("sha256") != catalogue_sha:
+            raise ValueError("inventory evidence belongs to a different catalogue")
+        evidence[path] = value
+    for source_id, row in records.items():
+        path = row.get("evidence")
+        if (
+            not isinstance(path, str)
+            or path not in evidence
+            or row.get("evidence_sha256") != references[path]["sha256"]
+        ):
+            raise ValueError("source disposition lacks its exact inventory review")
+        review = evidence[path]
+        reviewed = unique(review["source_coverage"], "source_id")
+        if source_id not in reviewed:
+            raise ValueError("source disposition is absent from its inventory review")
+        original = reviewed[source_id]
+        inventory = row.get("inventory", {})
+        complete = inventory.get("complete")
+        expected = inventory.get("expected_files")
+        known = len(sources[source_id]["archive_objects"])
+        if (
+            type(complete) is not bool
+            or complete is not original.get("full_source_inventory_complete")
+            or type(inventory.get("known_registered_files")) is not int
+            or inventory["known_registered_files"] != known
+            or inventory.get("unresolved") != original.get("unresolved")
+            or inventory.get("rights_scope") != original.get("rights_scope")
+            or (not complete and expected is not None)
+            or (
+                complete
+                and (
+                    type(expected) is not int
+                    or expected <= 0
+                    or expected != len(row["files"])
+                    or expected != original.get("source_file_count")
+                )
+            )
+            or (row["state"] == "complete" and not complete)
+        ):
+            raise ValueError("source inventory denominator or disposition is unsupported")
+        supplements = [
+            value
+            for value in review.get("published_supplement_inventories", [])
+            if value["source_id"] == source_id
+        ]
+        pending = [
+            value
+            for value in review.get("reviewed_pending_supplements", [])
+            if value["source_id"] == source_id
+        ]
+        if (
+            len(supplements) > 1
+            or inventory.get("published_supplement_inventory")
+            != (supplements[0] if supplements else None)
+            or inventory.get("pending_supplement_qualification") != pending
+        ):
+            raise ValueError("supplement subset evidence differs")
+    return list(records.values()), list(references)
 
 def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, Record]) -> Record:
     """Select registered releases only; absent qualification is explicitly pending."""
@@ -95,7 +184,10 @@ def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, 
             if prior != obj:
                 raise ValueError("conflicting original-file references")
             selected.setdefault(rid, {})[path] = obj
-        planned.append({"source_id": source_id, "state": state, "files": list(files.values())})
+        item = {"source_id": source_id, "state": state, "files": list(files.values())}
+        if "inventory" in review:
+            item["inventory"] = review["inventory"]
+        planned.append(item)
     for rid, files in selected.items():
         originals = {
             o["path_in_repo"] for o in releases[rid]["objects"] if o["kind"] in SOURCE_KINDS
@@ -139,14 +231,15 @@ def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
             status = "partially_archived" if verified else "inventory_pending"
         else:
             status = state
-        results.append(
-            {
-                "source_id": source["source_id"],
-                "status": status,
-                "qualified_files": count,
-                "verified_files": verified,
-            }
-        )
+        item = {
+            "source_id": source["source_id"],
+            "status": status,
+            "qualified_files": count,
+            "verified_files": verified,
+        }
+        if "inventory" in source:
+            item["inventory"] = source["inventory"]
+        results.append(item)
     return {
         "complete": bool(results) and all(r["status"] == "fully_archived" for r in results),
         "sources": results,
@@ -180,7 +273,19 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     plan = pipeline.read_plan(root, "research/experiments/pipeline.json")
     pipeline.assert_checkout(plan, args.source_revision)
-    paths = [CATALOGUE_PATH, COVERAGE_PATH, "tools/hf-release/envenomation_archive.py"]
+    catalogue_bytes = (root / CATALOGUE_PATH).read_bytes()
+    catalogue = pipeline.load_json(catalogue_bytes)
+    if len(catalogue["records"]) != 18:
+        raise ValueError("the intake must contain exactly 18 sources")
+    coverage, evidence_paths = read_coverage(
+        root, catalogue_bytes, (root / COVERAGE_PATH).read_bytes()
+    )
+    paths = [
+        CATALOGUE_PATH,
+        COVERAGE_PATH,
+        "tools/hf-release/envenomation_archive.py",
+        *evidence_paths,
+    ]
     subprocess.run(
         ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *paths],
         check=True,
@@ -190,18 +295,9 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("archive qualification source inputs are not clean")
     if Path(__file__).resolve() != root / "tools/hf-release/envenomation_archive.py":
         raise ValueError("archive gate must execute from the source checkout")
-    catalogue_bytes = (root / CATALOGUE_PATH).read_bytes()
-    catalogue = pipeline.load_json(catalogue_bytes)
-    if len(catalogue["records"]) != 18:
-        raise ValueError("the intake must contain exactly 18 sources")
-    coverage = pipeline.load_json((root / COVERAGE_PATH).read_bytes())
-    if coverage.get("schema_version") != 1 or coverage.get("catalogue_sha256") != pipeline.digest(
-        catalogue_bytes
-    ):
-        raise ValueError("qualification does not bind the exact catalogue")
     selected = plan_archive(
         catalogue,
-        coverage["records"],
+        coverage,
         {
             r.id: {"objects": r.manifest["objects"], "consumers": r.consumers, "mode": r.mode}
             for r in plan.releases

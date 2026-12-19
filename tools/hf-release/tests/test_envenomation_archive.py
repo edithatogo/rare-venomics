@@ -37,6 +37,67 @@ def receipt(**changes):
     }
 
 
+def coverage_fixture(root, catalogue_bytes, choices=None):
+    catalogue = json.loads(catalogue_bytes)
+    evidence_path = "research/qualification/invented-coverage-review.json"
+    digest = hashlib.sha256(catalogue_bytes).hexdigest()
+    evidence = {
+        "source_catalogue": {"sha256": digest},
+        "source_coverage": [],
+        "published_supplement_inventories": [],
+        "reviewed_pending_supplements": [],
+    }
+    rows = []
+    for source in catalogue["records"]:
+        chosen = (choices or {}).get(source["source_id"], {})
+        complete = chosen.get("state") == "complete"
+        files = chosen.get("files", [])
+        row = {
+            "source_id": source["source_id"],
+            "state": chosen.get("state", "pending"),
+            "evidence": evidence_path,
+            "files": files,
+            "inventory": {
+                "complete": complete,
+                "expected_files": len(files) if complete else None,
+                "known_registered_files": len(source["archive_objects"]),
+                "rights_scope": {"fixture": "invented bytes only"},
+                "unresolved": "Invented fixture evidence; no real dataset claim",
+                "published_supplement_inventory": None,
+                "pending_supplement_qualification": [],
+            },
+        }
+        rows.append(row)
+        evidence["source_coverage"].append(
+            {
+                "source_id": source["source_id"],
+                "full_source_inventory_complete": complete,
+                "source_file_count": len(files) if complete else None,
+                "rights_scope": row["inventory"]["rights_scope"],
+                "unresolved": row["inventory"]["unresolved"],
+            }
+        )
+    path = root / evidence_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = (json.dumps(evidence, indent=2) + "\n").encode()
+    path.write_bytes(data)
+    sha = hashlib.sha256(data).hexdigest()
+    for row in rows:
+        row["evidence_sha256"] = sha
+    value = {
+        "schema_version": 2,
+        "catalogue_sha256": digest,
+        "inventory_scope": "whole_source_raw_processed_and_supplements",
+        "scientific_admission": False,
+        "evidence_files": [{"path": evidence_path, "sha256": sha}],
+        "records": rows,
+    }
+    destination = root / gate.COVERAGE_PATH
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(value), encoding="utf-8")
+    return value
+
+
 class ArchiveTests(unittest.TestCase):
     def test_full_inventory_can_reconcile_exact_archive_subset(self):
         selected = ["raw-1"]
@@ -181,11 +242,7 @@ class ArchiveTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            digest = hashlib.sha256(catalogue.read_bytes()).hexdigest()
-            coverage.write_text(
-                json.dumps({"schema_version": 1, "catalogue_sha256": digest, "records": []}),
-                encoding="utf-8",
-            )
+            coverage_fixture(root, catalogue.read_bytes())
             plan = SimpleNamespace(releases=[], sha256=SHA)
             pipeline = SimpleNamespace(
                 read_plan=lambda *_: plan,
@@ -221,15 +278,8 @@ class ArchiveTests(unittest.TestCase):
                         id="raw-1", manifest=RELEASE, consumers=[], mode="publish", content=manifest
                     )
                 ]
-                coverage.write_text(
-                    json.dumps(
-                        {
-                            "schema_version": 1,
-                            "catalogue_sha256": digest,
-                            "records": [{**COVERAGE[0], "source_id": "0"}],
-                        }
-                    ),
-                    encoding="utf-8",
+                coverage_fixture(
+                    root, catalogue.read_bytes(), {"0": {"state": "complete", "files": [FILE]}}
                 )
                 row["releases"] = [receipt(manifest_sha256=hashlib.sha256(manifest).hexdigest())]
                 inventory.write_text(json.dumps(row), encoding="utf-8")
@@ -262,6 +312,145 @@ class ArchiveTests(unittest.TestCase):
                 catalogue.write_text('{"records": []}', encoding="utf-8")
                 with self.assertRaises(ValueError):
                     gate.main(args)
+
+
+class SourceBoundCoverageTests(unittest.TestCase):
+    def test_all_eighteen_real_dispositions_keep_unknown_denominators_and_five_originals(self):
+        import pipeline
+
+        root = Path(__file__).resolve().parents[3]
+        raw = (root / gate.CATALOGUE_PATH).read_bytes()
+        rows, paths = gate.read_coverage(root, raw, (root / gate.COVERAGE_PATH).read_bytes())
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(len(paths), 1)
+        self.assertEqual(sum(len(row["files"]) for row in rows), 5)
+        self.assertEqual(sum(row["state"] == "rights_hold" for row in rows), 1)
+        self.assertTrue(all(row["state"] != "complete" for row in rows))
+        self.assertTrue(all(row["inventory"]["expected_files"] is None for row in rows))
+        subsets = [row for row in rows if row["inventory"]["published_supplement_inventory"]]
+        self.assertEqual({row["source_id"] for row in subsets}, {"PMC6563188", "PMC8618272"})
+        pending = sum(len(row["inventory"]["pending_supplement_qualification"]) for row in rows)
+        self.assertEqual(pending, 3)
+        registered = pipeline.read_plan(root, "research/experiments/pipeline.json")
+        releases = {
+            release.id: {
+                "objects": release.manifest["objects"],
+                "consumers": release.consumers,
+                "mode": release.mode,
+            }
+            for release in registered.releases
+        }
+        plan = gate.plan_archive(json.loads(raw), rows, releases)
+        by_release = {}
+        for source in plan["sources"]:
+            for obj in source["files"]:
+                row = by_release.setdefault(
+                    obj["release_id"],
+                    {
+                        "release_id": obj["release_id"],
+                        "status": "remote_verified",
+                        "hub_revision": REVISION,
+                        "remote_objects": [],
+                    },
+                )
+                row["remote_objects"].append(
+                    {
+                        "path_in_repo": obj["path_in_repo"],
+                        "size_bytes": obj["size_bytes"],
+                        "observed_hash": obj["sha256"],
+                        "status": "verified",
+                    }
+                )
+        # Invented positive readback for all known files cannot complete the source census.
+        result = gate.reconcile(plan, list(by_release.values()), REVISION)
+        self.assertFalse(result["complete"])
+        self.assertEqual(sum(row["verified_files"] for row in result["sources"]), 5)
+        self.assertFalse(any(row["status"] == "fully_archived" for row in result["sources"]))
+        self.assertTrue(
+            all(row["inventory"]["expected_files"] is None for row in result["sources"])
+        )
+        historical = root / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
+        self.assertEqual(
+            hashlib.sha256(historical.read_bytes()).hexdigest(),
+            "c0d5a5e98fd3ce6f94756bf06ace895773e5cdf26375516bbdee2ffe8de175f7",
+        )
+
+    def test_dispositions_and_denominators_require_current_evidence(self):
+        raw = json.dumps(CATALOGUE).encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            coverage = coverage_fixture(root, raw)
+            rows, paths = gate.read_coverage(root, raw, json.dumps(coverage).encode())
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(len(paths), 1)
+            mutations = (
+                lambda value: value.update(schema_version=True),
+                lambda value: value.update(catalogue_sha256="0" * 64),
+                lambda value: value.update(inventory_scope="published_supplements_only"),
+                lambda value: value.update(scientific_admission=True),
+                lambda value: value.update(records=[]),
+                lambda value: value["records"].append(value["records"][0]),
+                lambda value: value["records"][0].update(source_id="unknown"),
+                lambda value: value["records"][0].update(evidence="unknown.json"),
+                lambda value: value["records"][0].update(evidence_sha256="0" * 64),
+                lambda value: value["records"][0].update(state="complete"),
+                lambda value: value["records"][0]["inventory"].update(expected_files=1),
+                lambda value: value["records"][0]["inventory"].update(known_registered_files=True),
+                lambda value: value["records"][0]["inventory"].update(complete=True),
+                lambda value: value["records"][0]["inventory"].update(rights_scope={}),
+                lambda value: value["records"][0]["inventory"].update(unresolved="none"),
+                lambda value: value["records"][0]["inventory"].update(
+                    published_supplement_inventory={"complete": True}
+                ),
+                lambda value: value["records"][0]["inventory"].update(
+                    pending_supplement_qualification=[{"name": "unobserved.zip"}]
+                ),
+                lambda value: value["evidence_files"][0].update(path="../escape.json"),
+                lambda value: value["evidence_files"][0].update(sha256="0" * 64),
+            )
+            for mutate in mutations:
+                value = json.loads(json.dumps(coverage))
+                mutate(value)
+                with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                    gate.read_coverage(root, raw, json.dumps(value).encode())
+
+    def test_changed_evidence_source_and_complete_file_denominator_fail_closed(self):
+        raw = json.dumps(CATALOGUE).encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            coverage = coverage_fixture(root, raw, {"A": {"state": "complete", "files": [FILE]}})
+            rows, _ = gate.read_coverage(root, raw, json.dumps(coverage).encode())
+            self.assertEqual(rows[0]["inventory"]["expected_files"], 1)
+            path = root / coverage["evidence_files"][0]["path"]
+            original = path.read_bytes()
+            path.write_bytes(original + b"\n")
+            with self.assertRaisesRegex(ValueError, "digest differs"):
+                gate.read_coverage(root, raw, json.dumps(coverage).encode())
+            path.write_bytes(original)
+            for expected in (None, True, 0, 2):
+                value = json.loads(json.dumps(coverage))
+                value["records"][0]["inventory"]["expected_files"] = expected
+                with self.subTest(expected=expected), self.assertRaises(ValueError):
+                    gate.read_coverage(root, raw, json.dumps(value).encode())
+            for mutation in (
+                lambda value: value["source_catalogue"].update(sha256="0" * 64),
+                lambda value: value.update(source_coverage=[]),
+                lambda value: value["source_coverage"].append(value["source_coverage"][0]),
+                lambda value: value["source_coverage"][0].update(source_file_count=2),
+                lambda value: value.update(
+                    published_supplement_inventories=[{"source_id": "A"}, {"source_id": "A"}]
+                ),
+            ):
+                value = json.loads(original)
+                mutation(value)
+                changed = json.dumps(value).encode()
+                path.write_bytes(changed)
+                pinned = json.loads(json.dumps(coverage))
+                sha = hashlib.sha256(changed).hexdigest()
+                pinned["evidence_files"][0]["sha256"] = sha
+                pinned["records"][0]["evidence_sha256"] = sha
+                with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                    gate.read_coverage(root, raw, json.dumps(pinned).encode())
 
 
 if __name__ == "__main__":
