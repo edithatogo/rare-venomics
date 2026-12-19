@@ -35,6 +35,10 @@ class BatchTests(unittest.TestCase):
         self.series = batcher.load_batch(batcher.ROOT, SERIES)
 
     def fixture(self, source=PLATFORM):
+        if source == SERIES:
+            path = self.root / batcher.GEO_RECEIPT
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((batcher.ROOT / batcher.GEO_RECEIPT).read_bytes())
         value = json.loads((batcher.ROOT / source).read_text())
         ledger = json.loads((batcher.ROOT / value["ledger"]).read_text())
         value["ledger"] = "ledger.json"
@@ -320,6 +324,18 @@ class BatchTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 batcher.local_path(self.root, value)
 
+    def test_series_uses_all_and_only_frozen_receiving_pins(self):
+        self.assertEqual(33, len(self.series.sources))
+        self.assertEqual(27_825_071_893, sum(s.expected_bytes for s in self.series.sources))
+        self.assertTrue(all(s.expected_sha256 for s in self.series.sources))
+        raw = batcher.load_batch(batcher.ROOT, SERIES, selected=("GSE132181_RAW.tar",))
+        self.assertEqual(5_923_256_320, raw.sources[0].expected_bytes)
+        self.assertEqual(batcher.GEO_RECEIPT_SHA256, raw.identity(REVISION)["receiving_sha256"])
+        self.fixture(SERIES)
+        (self.root / batcher.GEO_RECEIPT).write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "reviewed receipt changed"):
+            batcher.load_batch(self.root, "batch.json")
+
     def test_series_scope_rejects_changed_counts_duplicate_or_unsafe_names(self):
         mutations = [
             lambda d: d["source_candidates"].pop(),
@@ -333,6 +349,8 @@ class BatchTests(unittest.TestCase):
             lambda d: d["source_candidates"][0].update(scientific_admission=True),
             lambda d: d["source_candidates"][0].update(objects=["../unreviewed.gz"]),
             lambda d: d["source_candidates"][0].update(objects=[False]),
+            lambda d: d["source_candidates"][0]["objects"].pop(),
+            lambda d: d["source_candidates"][0].update(objects=["GSE199836_other.gz"]),
             lambda d: d["source_candidates"][1]["objects"].append(
                 d["source_candidates"][1]["objects"][0]
             ),
@@ -502,7 +520,7 @@ class BatchTests(unittest.TestCase):
         return path
 
     def test_archive_checks_keep_only_counts_and_reject_unsafe_or_truncated_members(self):
-        source = next(s for s in self.series.sources if s.name == "GSE104812_RAW.tar")
+        source = batcher.Source("GSE104812", "GSE104812_RAW.tar", "https://example.invalid")
         regular = batcher.tarfile.REGTYPE
         directory = batcher.tarfile.DIRTYPE
         path = self.tar(
@@ -565,11 +583,79 @@ class BatchTests(unittest.TestCase):
         response.getcode = lambda: code
         return response
 
+    def test_series_short_read_retries_only_the_missing_range_and_checks_whole_file(self):
+        payload = gzip.compress(b"synthetic", mtime=0)
+        source = batcher.Source(
+            "test", "test.gz", "https://example.invalid", len(payload), batcher.digest(payload)
+        )
+        batch = replace(self.series, sources=(source,))
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            request = build.return_value.open
+            request.side_effect = [self.response(source, b""), self.response(source, payload)]
+            result = batcher.record(self.execute(batch, batcher.download))
+            self.assertEqual("all_verified", result["status"])
+            self.assertEqual(source.url, request.call_args.args[0])
+        end = len(payload) - 1
+        correct = f"bytes 7-{end}/{len(payload)}"
+        cases = [
+            (206, correct, payload[7:], "all_verified"),
+            (200, None, payload, "all_verified"),
+            (206, correct, payload[7:-1], "incomplete"),
+            (206, correct, b"X" + payload[8:], "incomplete"),
+            (206, None, payload[7:], "incomplete"),
+            (206, correct.replace("7-", "6-"), payload[7:], "incomplete"),
+            (416, None, b"", "incomplete"),
+        ]
+        for code, header, body, expected in cases:
+            with (
+                self.subTest(code=code, header=header, size=len(body)),
+                patch.object(batcher.urllib.request, "build_opener") as build,
+            ):
+                response = self.response(source, body, code=code)
+                response.getheader = lambda name, value=header: value
+                request = build.return_value.open
+                request.side_effect = [self.response(source, payload[:7]), response]
+                result = batcher.record(self.execute(batch, batcher.download))
+                self.assertEqual(expected, result["status"])
+                self.assertEqual(2, request.call_count)
+                self.assertEqual("bytes=7-", request.call_args.args[0].get_header("Range"))
+                self.assertFalse(result["publication"])
+                self.assertFalse(result["scientific_admission"])
+                self.assertEqual([], list(self.work.iterdir()))
+
+    def test_partial_transfer_never_imports_a_prefix_from_an_earlier_attempt(self):
+        source = self.series.sources[0]
+        target = self.work / source.name
+        target.write_bytes(b"stale")
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            request = build.return_value.open
+            request.side_effect = [IncompleteRead(b"partial"), OSError("offline")]
+            with self.assertRaises(OSError):
+                batcher.download(source, target, self.series)
+            self.assertEqual(source.url, request.call_args.args[0])
+            self.assertFalse(target.exists())
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            request = build.return_value.open
+            response = self.response(source, b"")
+            response.read = Mock(side_effect=[b"one", OSError("broken connection")])
+            request.return_value = response
+            with self.assertRaises(OSError):
+                batcher.download(replace(source, expected_bytes=3), target, self.series)
+            self.assertEqual(1, request.call_count)
+
     def test_download_bounds_status_no_redirect_and_retry(self):
         batch, payloads = self.synthetic()
         source = batch.sources[0]
         target = self.work / source.name
         batch = replace(batch, limits={**batch.limits, "retries": 1})
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            first = self.response(source, b"")
+            first.read = Mock(side_effect=[b"x", OSError("disconnected")])
+            request = build.return_value.open
+            request.side_effect = [first, self.response(source, payloads[source.name])]
+            batcher.download(source, target, batch)
+            self.assertEqual(source.url, request.call_args.args[0])
+            self.assertEqual(payloads[source.name], target.read_bytes())
         with self.assertRaises(ValueError):
             batcher.download(source, target, replace(batch, limits={**batch.limits, "retries": -1}))
         with patch.object(batcher.urllib.request, "build_opener") as build:
