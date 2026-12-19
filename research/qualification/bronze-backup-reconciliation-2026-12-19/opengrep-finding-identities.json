@@ -1,0 +1,122 @@
+{
+  "analysis_error_count": 0,
+  "binary_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "binary_verified": true,
+  "central_gate_unchanged": true,
+  "completed_at_utc": "2026-12-19T15:34:51.371717+00:00",
+  "declared_scan_coverage_matched": true,
+  "disposition_changed": false,
+  "engine_version": "1.33.1",
+  "files": [
+    {
+      "line_count": 194,
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958",
+      "size_bytes": 7967
+    },
+    {
+      "line_count": 329,
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "561d965cf62efb137fcce87bd5d6147d41dd7c0d9d2c0f0748eb2cb931238c0d",
+      "size_bytes": 14780
+    },
+    {
+      "line_count": 542,
+      "path": "tools/hf-release/gold_release.py",
+      "sha256": "aba6355d2a0d1a80b2caa5c206aecb71c3f97641130071299a7b9457b48d88d9",
+      "size_bytes": 21924
+    },
+    {
+      "line_count": 402,
+      "path": "tools/hf-release/graph_release.py",
+      "sha256": "c0c3fc383897dfa915c5ed46ab6cd8d4b47465eef3a46084944f2d3643dd74f3",
+      "size_bytes": 15338
+    },
+    {
+      "line_count": 1159,
+      "path": "tools/hf-release/performance_evidence.py",
+      "sha256": "2387725feab4131a30db9bcf60469693f008f001d7a305a59f53c4a9b5449311",
+      "size_bytes": 44669
+    },
+    {
+      "line_count": 1037,
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "size_bytes": 42973
+    },
+    {
+      "line_count": 716,
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05",
+      "size_bytes": 28013
+    },
+    {
+      "line_count": 985,
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+      "size_bytes": 53297
+    },
+    {
+      "line_count": 504,
+      "path": "tools/hf-release/reference_evidence.py",
+      "sha256": "71766ecbf3417b72be95eab42aeb50c3291ceaf48e30665d2de76497bf4b1c44",
+      "size_bytes": 19921
+    },
+    {
+      "line_count": 314,
+      "path": "tools/hf-release/silver_release.py",
+      "sha256": "1ec7f29226e62458412ed1a9b30ed2cffd8165d23630ece4f3adcf604f6fb5f6",
+      "size_bytes": 12212
+    }
+  ],
+  "finding_count": 3,
+  "findings": [
+    {
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "end_line": 622,
+      "finding_sha256": "9b24b7e7431c3fd629a76199123b29230574d2236af44d9e0de9fb097cf94ad9",
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "severity": "WARNING",
+      "source_sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05",
+      "start_line": 622
+    },
+    {
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "end_line": 525,
+      "finding_sha256": "4dd3866ac364c0ac0bbe679a4d7e5fcb287f000f9b43a2b90406b5744f9926a3",
+      "path": "tools/hf-release/publisher.py",
+      "severity": "WARNING",
+      "source_sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+      "start_line": 525
+    },
+    {
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "end_line": 613,
+      "finding_sha256": "6a35e29f833a283db56e44478f36cc788c3b81c4a8551920327f1b934fd15eed",
+      "path": "tools/hf-release/publisher.py",
+      "severity": "WARNING",
+      "source_sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+      "start_line": 611
+    }
+  ],
+  "matched_source_or_raw_report_retained": false,
+  "native_controls_passed": true,
+  "raw_cleanup_complete": true,
+  "report_sha256": "d2ded91e8da5b5c6c6f2ee785174c8b76305593ad09ba692c8a9902daf0eebea",
+  "ruleset": "p/python",
+  "run_attempt": "1",
+  "run_id": "50505575197",
+  "scanned_file_count": 10,
+  "scanner_exit": 1,
+  "schema_version": 1,
+  "severities": [
+    "WARNING",
+    "ERROR"
+  ],
+  "source_path": "tools/hf-release",
+  "source_repository": "edithatogo/rare-venomics",
+  "source_revision": "f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1",
+  "stage": "complete",
+  "started_at_utc": "2026-12-19T15:34:42.052457+00:00",
+  "status": "identities_projected"
+}

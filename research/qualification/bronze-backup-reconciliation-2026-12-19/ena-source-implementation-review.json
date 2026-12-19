@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "inventory_id": "ena-fixed-project-read-run-metadata-2026-12-19",
+  "source_base": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+  "authored_on": "2026-12-19",
+  "author": "/root/rust_science_assurance",
+  "status": "accepted_source_only",
+  "review_mode": "source_only",
+  "source_bindings": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "sha": "4e4b2a76f13285dce32fa4833c4052d68f6e4bec",
+      "size_bytes": 17181,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "sha": "3161159cb00c44aa0b8bb87b87e4117107f735c8",
+      "size_bytes": 23584,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+      "sha": "648ca5e84e5a0e4d9f3469f2724d64f837323b00",
+      "size_bytes": 6165,
+      "identity_algorithm": "git_blob_sha1"
+    }
+  ],
+  "task_scope": [
+    "Exactly four new files; no shared helper, source inventory, workflow, configuration, branch or publication mutation.",
+    "A fixed read-only metadata receiver for PRJNA855360/SRP384752 through the existing bounded acquisition helper.",
+    "One exact ENA file-report endpoint, read_run TSV fields and limit=0; no caller URL, accession, authorization or upload options.",
+    "Finite transfer, row, per-run list, file and receipt bounds; source-bound main-manual hosted runtime.",
+    "Opaque provider-locator identities and explicitly MD5-labelled declarations; metadata body and provider file paths are not retained publicly.",
+    "Technical run/file counts remain separate from the earlier 25-run observation, rights, source completeness and biological independence."
+  ],
+  "authored_offline_controls": {
+    "count": 27,
+    "execution_status": "not_executed_during_authoring",
+    "scopes": [
+      "Exact TSV header and width, invalid/empty bytes, study aliases and unique technical run identifiers.",
+      "Aligned per-run URL/MD5/size lists, missing declared values, orphan attributes, malformed checksums/counts and duplicate/conflicting file declarations.",
+      "Historical 25-run comparison without a hardcoded scientific denominator or completeness assertion.",
+      "Finite transfer/row/file/list/cell/locator/receipt boundaries and the one fixed request.",
+      "Current-main/manual/source/runtime rejection before transport and source-drift rejection after receiving.",
+      "Distinct new external work/receipt paths, existing and symlink rejection, final receipt race, unsafe provider output and exclusive receipt creation.",
+      "Sanitized transfer/parse failure receipts, opaque projection, metadata-response/source/payload bindings and visible cleanup failures.",
+      "Boolean/float aliases cannot satisfy the fixed integer contract; an observed remaining work path after cleanup prevents success."
+    ]
+  },
+  "reuse_decision": {
+    "reused": "scripts/acquisition_batch.py: Source, Batch, download, NoRedirect, record, local_path and digest",
+    "source_policy": "Same fixed public hosted manual workflow and frozen Python runtime as existing bounded metadata receivers.",
+    "no_duplicate_catalogue": "Existing Rust catalogue only has GEO/PRIDE routing. This source-specific stdlib adapter fills the one requested ENA metadata contract without altering native catalogue seeds or introducing another service.",
+    "scope_limit": "Metadata receiving is not raw-read preservation, file content verification, scientific admission or donor/library resolution."
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "reviewer_kind": "separate_agent",
+      "mode": "source_only",
+      "reviewed_commits": [
+        "4f218f69334808f744fc3a6f0a7895899b245ca3",
+        "12438b97daefd742ffe0b30f2900c574940e9aae"
+      ],
+      "decision": "accepted_source_only",
+      "scope": "Read all four initial files and reused acquisition.download, then the complete three-file successor diff. Confirmed exact integer/canonical spec binding, residual-cleanup failure and both regression cases; no other blocking defect found.",
+      "tests_executed": false,
+      "live_provider_response_observed": false,
+      "not_human_peer_review": true
+    }
+  ],
+  "receiving_requirements": [
+    "Actual separate-agent source review of this exact candidate, with any repairs and updated source bindings.",
+    "Root-owned manual-only default-false discovery workflow wiring and existing T09 ownership/lifecycle integration.",
+    "Exact current-base installed native-hook replay, hosted offline tests, lint/format/type/coverage and existing protected repository checks.",
+    "Observed receiving-main source and clean aggregate evidence after ordinary protected integration.",
+    "A separately observed fixed main/manual ENA metadata request; retain failure as failure and do not invent a live response or new dataset checksum."
+  ],
+  "observations": {
+    "provider_schema_read": true,
+    "primary_target_project_payload_requested": false,
+    "local_repository_execution": false,
+    "local_dataset_execution": false,
+    "local_repository_retention": false,
+    "hosted_tests_executed": false,
+    "raw_files_downloaded": 0,
+    "publication": false,
+    "source_inventory_complete": false,
+    "scientific_admission": false,
+    "readiness_changed": false,
+    "scope": "Original source-only authoring observations; subsequent hosted layout repair and exact source review are recorded in format_repair."
+  },
+  "reviewed_predecessor": "4f218f69334808f744fc3a6f0a7895899b245ca3",
+  "source_review_observations": [
+    {
+      "reviewer": "/root",
+      "role": "integrator_source_review",
+      "mode": "source_only",
+      "finding": "Require an exact int schema_version and canonical JSON equality for spec; ordinary Python equality accepted boolean/float aliases.",
+      "repair": "Exact type and canonical JSON comparison with negative controls; no scope or source-identity-model expansion."
+    },
+    {
+      "reviewer": "/root/rust_science_assurance",
+      "role": "author_source_review",
+      "mode": "source_only",
+      "finding": "Remaining work after cleanup must force failed status rather than merely report retention.",
+      "repair": "A final observed work path sets failed status and cleanup_failed; no-op cleanup regression added."
+    },
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "role": "independent_agent",
+      "mode": "source_only",
+      "reviewed_commit": "4f218f69334808f744fc3a6f0a7895899b245ca3",
+      "decision": "accepted_subject_to_exact_type_and_residual_cleanup_repairs",
+      "scope": "All four files and 25 authored tests, including the reused acquisition.download implementation; no additional blocking defect found.",
+      "execution_observed": false,
+      "live_ena_response_observed": false
+    }
+  ],
+  "original_reviewed_source_bindings": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "sha": "a32764788121778d3df42518476b91c83f00f9d5",
+      "size_bytes": 17117,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "sha": "3161159cb00c44aa0b8bb87b87e4117107f735c8",
+      "size_bytes": 23584,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+      "sha": "648ca5e84e5a0e4d9f3469f2724d64f837323b00",
+      "size_bytes": 6165,
+      "identity_algorithm": "git_blob_sha1"
+    }
+  ],
+  "format_repair": {
+    "source_commit": "3478fa1bf95d13dca5e1c747f8590f5a633f0785",
+    "source_sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c",
+    "observed_run_id": 50503968721,
+    "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+    "change": "Apply the exact hosted Ruff request_url parenthesization and line layout; fixed endpoint, accession, fields, TSV format and limit remain unchanged.",
+    "reviewers": [
+      "/root/p1_lake_graph_engine",
+      "/root/p0_assets_bronze"
+    ],
+    "decision": "accepted_source_only",
+    "next_head_hosted_execution": false,
+    "prior_hosted_harness_and_type_checks_passed": true
+  }
+}

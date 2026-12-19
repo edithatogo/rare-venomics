@@ -158,20 +158,15 @@ def build_discovery_intake_report(root: Path = ROOT) -> dict[str, Any]:
     """Emit a deterministic discovery intake report without fabricating rights."""
     audit = dbi.audit_backup_inventory(root)
     plan = dbi.plan_backup_batch(root)
-    cov_path = root / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
-    if cov_path.is_symlink() or not cov_path.is_file():
-        raise ValueError("Missing envenomation archive coverage.json")
-    cov = cast(dict[str, Any], json.loads(cov_path.read_text(encoding="utf-8")))
     return {
         "schema_version": 1,
         "hub_repository": audit["hub_repository"],
         "publish_release_count": len(cast(list[Any], plan["publish_releases"])),
         "reuse_release_count": len(cast(list[Any], plan["reuse_releases"])),
         "unpiped_release_count": audit["unpiped_release_count"],
-        "pending_envenomation_sources": audit["pending_envenomation_sources"],
-        "envenomation_catalogue_sha256": cov.get("catalogue_sha256", ""),
+        **{key: audit[key] for key in dbi.ENVENOMATION_FIELDS},
         "external_snapshots": audit["external_snapshots"],
-        "pr_recommended": bool(audit["pending_envenomation_sources"] > 0),
+        "pr_recommended": bool(audit["unresolved_envenomation_sources"] > 0),
         "zero_local_retention": True,
     }
 

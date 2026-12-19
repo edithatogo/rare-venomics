@@ -1,0 +1,602 @@
+"""Receive fixed PRIDE metadata checkpoints into an eighteen-source Bronze inventory."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, cast
+
+import acquisition_batch as acquisition
+
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTORY = "research/qualification/bronze-backup-reconciliation-2026-12-19"
+INPUT_PATH = DIRECTORY + "/source-metadata-input.json"
+CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+CATALOGUE_SHA256 = "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+BASELINE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json"
+SOURCE_IDS = (
+    "PMC6563188",
+    "PMC8618272",
+    "PXD041548",
+    "PRJNA855360",
+    "MTBLS9306",
+    "MTBLS5430",
+    "PMC8473211",
+    "PMC9503785",
+    "10.1021/pr101208f",
+    "PXD016503",
+    "PXD021561",
+    "PXD021060",
+    "PXD056368",
+    "PXD040300",
+    "PXD066016",
+    "PXD057613",
+    "PXD073641",
+    "PMC13480627",
+)
+PRIDE_IDS = (
+    "PXD016503",
+    "PXD021060",
+    "PXD021561",
+    "PXD041548",
+    "PXD056368",
+    "PXD066016",
+    "PXD073641",
+)
+LIMITS = {
+    "native_timeout_seconds": 1800,
+    "max_response_bytes": 32 * 1024 * 1024,
+    "max_checkpoint_bytes": 128 * 1024 * 1024,
+    "max_line_bytes": 128 * 1024,
+    "max_rows": 100000,
+    "max_receipt_bytes": 32 * 1024 * 1024,
+}
+Record = dict[str, Any]
+INPUT: Record = {
+    "schema_version": 1,
+    "inventory_id": "envenomation-fixed-source-metadata-2026-12-19",
+    "catalogue_path": CATALOGUE_PATH,
+    "catalogue_sha256": CATALOGUE_SHA256,
+    "source_ids": list(SOURCE_IDS),
+    "native_pride_ids": list(PRIDE_IDS),
+    "opaque_file_identity_sources": list(PRIDE_IDS),
+    "native_runtime": "rustc 1.95.0",
+    "limits": LIMITS,
+    "publication": False,
+    "scientific_admission": False,
+}
+CODE = [
+    "scripts/bronze_source_inventory.py",
+    "scripts/acquisition_batch.py",
+    INPUT_PATH,
+    CATALOGUE_PATH,
+    BASELINE_PATH,
+    "tools/catalogue/src/main.rs",
+    "tools/catalogue/src/lib.rs",
+    "tools/catalogue/Cargo.toml",
+    "tools/catalogue/Cargo.lock",
+    ".github/workflows/reusable-discovery-intake.yml",
+]
+WORKFLOW = ".github/workflows/reusable-discovery-intake.yml"
+REPOSITORY = "edithatogo/rare-venomics"
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def encoded(value: object) -> bytes:
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def decode(raw: bytes) -> Any:
+    def unique(pairs: list[tuple[str, Any]]) -> Record:
+        result: Record = {}
+        for key, value in pairs:
+            require(key not in result, "duplicate metadata key")
+            result[key] = value
+        return result
+
+    def constant(_value: str) -> None:
+        raise ValueError("nonfinite metadata value")
+
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=constant)
+
+
+def load_input(root: Path) -> list[Record]:
+    value = acquisition.record(acquisition.local_path(root, INPUT_PATH))
+    require(encoded(value) == encoded(INPUT), "fixed metadata input differs")
+    catalogue = acquisition.record(
+        acquisition.local_path(root, CATALOGUE_PATH), expected_digest=CATALOGUE_SHA256
+    )
+    records = catalogue.get("records")
+    require(isinstance(records, list), "catalogue records missing")
+    rows = cast(list[Any], records)
+    require(
+        all(isinstance(row, dict) for row in rows)
+        and [row.get("source_id") for row in rows] == list(SOURCE_IDS),
+        "eighteen-source catalogue differs",
+    )
+    return cast(list[Record], rows)
+
+
+def require_source(root: Path, revision: str) -> None:
+    require(
+        re.fullmatch(r"[0-9a-f]{40}", revision) is not None and root.resolve() == ROOT.resolve(),
+        "metadata source differs",
+    )
+    for module, path in (
+        (sys.modules[__name__], "scripts/bronze_source_inventory.py"),
+        (acquisition, "scripts/acquisition_batch.py"),
+    ):
+        require(
+            module.__file__ is not None
+            and Path(module.__file__).resolve() == acquisition.local_path(root, path),
+            "metadata code is outside the checkout",
+        )
+    expected = {
+        "GITHUB_ACTIONS": "true",
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux",
+        "GITHUB_REPOSITORY": REPOSITORY,
+        "GITHUB_REPOSITORY_ID": "1467227964",
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF": "refs/heads/main",
+        "GITHUB_SHA": revision,
+        "GITHUB_WORKFLOW_REF": f"{REPOSITORY}/{WORKFLOW}@refs/heads/main",
+    }
+    require(
+        all(os.environ.get(key) == value for key, value in expected.items()),
+        "metadata enumeration requires the fixed manual main hosted context",
+    )
+    for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+        require(
+            re.fullmatch(r"[1-9][0-9]*", os.environ.get(key, "")) is not None,
+            "metadata run identity differs",
+        )
+    head = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=30
+    ).strip()
+    remote = subprocess.check_output(
+        ["git", "-C", str(root), "ls-remote", "--exit-code", "origin", "refs/heads/main"],
+        text=True,
+        timeout=30,
+    ).strip()
+    require(head == revision and remote == f"{revision}\trefs/heads/main", "current main differs")
+    subprocess.run(
+        ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *CODE],
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+    subprocess.run(
+        ["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"],
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+
+
+def read_rows(path: Path) -> tuple[list[Record], bool]:
+    """Keep complete preceding rows when a checkpoint ends mid-write."""
+    if not path.exists():
+        return [], False
+    require(
+        path.resolve() == path.absolute()
+        and path.is_file()
+        and path.stat().st_size <= LIMITS["max_checkpoint_bytes"],
+        "checkpoint is not a bounded regular file",
+    )
+    rows: list[Record] = []
+    with path.open("rb") as stream:
+        while raw := stream.readline(LIMITS["max_line_bytes"] + 1):
+            if len(raw) > LIMITS["max_line_bytes"] or not raw.endswith(b"\n"):
+                return rows, False
+            try:
+                value = decode(raw)
+                require(isinstance(value, dict), "checkpoint row is not an object")
+            except (ValueError, UnicodeError):
+                return rows, False
+            rows.append(cast(Record, value))
+            require(len(rows) <= LIMITS["max_rows"], "checkpoint row bound exceeded")
+    return rows, True
+
+
+def endpoint(accession: str, files: bool = False) -> str:
+    require(accession in PRIDE_IDS, "source is outside the fixed native subset")
+    base = f"https://www.ebi.ac.uk/pride/ws/archive/v3/projects/{accession}"
+    return base + "/files/all" if files else base
+
+
+def receive_response(cache: Path, url: str, requests: list[Record]) -> tuple[Any, Record]:
+    key = acquisition.digest(url.encode())
+    successful = [
+        row
+        for row in requests
+        if row.get("url") == url and row.get("http_status") == 200 and row.get("error") is None
+    ]
+    require(len(successful) == 1, "missing or duplicate successful response")
+    row = successful[0]
+    require(
+        row.get("request_id") == key
+        and row.get("final_url") == url
+        and row.get("cache_reused") is False
+        and row.get("cache_object") == f"{key}.body"
+        and type(row.get("bytes")) is int
+        and 0 < row["bytes"] <= LIMITS["max_response_bytes"]
+        and isinstance(row.get("sha256"), str)
+        and re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) is not None,
+        "fresh response identity or route differs",
+    )
+    path = acquisition.local_path(cache, f"{key}.body")
+    require(path.is_file() and path.stat().st_size == row["bytes"], "response size differs")
+    raw = path.read_bytes()
+    require(acquisition.digest(raw) == row["sha256"], "response hash differs")
+    return decode(raw), {
+        "source_url": url,
+        "size_bytes": len(raw),
+        "sha256": row["sha256"],
+        "redirect_observed": False,
+        "cache_reused": False,
+    }
+
+
+def file_projection(accession: str, source: Record, native: Record) -> Record:
+    raw_memberships = source.get("projectAccessions")
+    require(isinstance(raw_memberships, list), "file memberships are not an array")
+    members = cast(list[Any], raw_memberships)
+    require(
+        1 <= len(members) <= 64
+        and all(
+            isinstance(item, str) and 0 < len(item) <= 64 and item.isprintable() for item in members
+        ),
+        "file membership shape differs",
+    )
+    memberships = cast(list[str], members)
+    require(
+        accession in memberships and len(set(memberships)) == len(memberships),
+        "file project membership differs",
+    )
+    name = source.get("fileName")
+    locations = source.get("publicFileLocations")
+    category = source.get("fileCategory")
+    require(
+        isinstance(name, str)
+        and 0 < len(name) <= 4096
+        and name.isprintable()
+        and isinstance(locations, list)
+        and isinstance(category, dict),
+        "file metadata shape differs",
+    )
+    location_rows = cast(list[Any], locations)
+    require(len(location_rows) <= 8, "file location count differs")
+    urls: list[str] = []
+    for item in location_rows:
+        require(isinstance(item, dict), "file location is not an object")
+        location = cast(Record, item)
+        value = location.get("value")
+        require(
+            isinstance(value, str) and len(value) <= 8192 and value.isprintable(),
+            "file locations differ",
+        )
+        urls.append(cast(str, value))
+    category_value = cast(Record, category).get("value")
+    require(
+        isinstance(category_value, str)
+        and re.fullmatch(r"[A-Z][A-Z0-9_ -]{0,63}", category_value) is not None,
+        "file category differs",
+    )
+    size = source.get("fileSizeBytes")
+    require(
+        size is None or (type(size) is int and 0 <= size <= 2**63 - 1),
+        "declared file size differs",
+    )
+    checksum = source.get("checksum")
+    require(
+        checksum is None
+        or (
+            isinstance(checksum, str) and re.fullmatch(r"[0-9A-Fa-f]{1,128}", checksum) is not None
+        ),
+        "declared checksum shape differs",
+    )
+    require(
+        native.get("dataset_accession") == accession
+        and native.get("file_name") == name
+        and native.get("source_urls") == urls
+        and native.get("source_size_bytes") == size
+        and native.get("source_checksum") == checksum
+        and native.get("source_checksum_algorithm") is None
+        and native.get("source_file_category") == category_value
+        and native.get("download_verified") is False,
+        "native file projection differs from the complete response",
+    )
+    return {
+        "opaque_object_id": acquisition.digest(encoded([accession, name, urls])),
+        "source_record_sha256": acquisition.digest(encoded(source)),
+        "source_size_bytes": size,
+        "source_checksum": checksum,
+        "source_checksum_algorithm": None,
+        "source_file_category": category_value,
+        "filename_and_locations_disclosed": False,
+        "download_verified": False,
+    }
+
+
+def receive_source(
+    accession: str, dataset: Record, files: list[Record], requests: list[Record], cache: Path
+) -> Record:
+    project, project_receipt = receive_response(cache, endpoint(accession), requests)
+    source_files, file_receipt = receive_response(cache, endpoint(accession, True), requests)
+    require(
+        isinstance(project, dict) and isinstance(source_files, list),
+        "project or complete file array differs",
+    )
+    project_row = cast(Record, project)
+    require(project_row.get("accession") == accession, "project accession differs")
+    source_rows = cast(list[Any], source_files)
+    require(
+        len(source_rows) <= LIMITS["max_rows"]
+        and all(isinstance(row, dict) for row in source_rows),
+        "source file array shape differs",
+    )
+    native_rows = [row for row in files if row.get("dataset_accession") == accession]
+    require(
+        dataset.get("status") == "catalogued"
+        and dataset.get("repository") == "PRIDE"
+        and dataset.get("analysis_admitted") is False
+        and type(dataset.get("source_file_count")) is int
+        and dataset["source_file_count"] == len(source_rows) == len(native_rows)
+        and dataset.get("source_request_ids")
+        == sorted(
+            [
+                acquisition.digest(endpoint(accession).encode()),
+                acquisition.digest(endpoint(accession, True).encode()),
+            ]
+        ),
+        "native denominator or request identity differs",
+    )
+    names: set[str] = set()
+    projected: list[Record] = []
+    for source, native in zip(source_rows, native_rows, strict=True):
+        projection = file_projection(accession, cast(Record, source), native)
+        name = cast(str, source["fileName"])
+        require(name not in names, "duplicate source object")
+        names.add(name)
+        projected.append(projection)
+    license_value = project_row.get("license")
+    license_label = license_value if license_value in ("CC0", "CC-BY", "CC-BY-4.0") else None
+    dates: Record = {}
+    for key in ("publicationDate", "submissionDate"):
+        value = project_row.get(key)
+        dates[key] = (
+            value
+            if isinstance(value, str)
+            and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}(?:T[0-9:.+-]+Z?)?", value)
+            else None
+        )
+    return {
+        "status": "complete_primary_response_enumerated",
+        "provider": "PRIDE",
+        "metadata_responses": [project_receipt, file_receipt],
+        "source_file_count": len(projected),
+        "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+        "files": projected,
+        "source_license_label": license_label,
+        "source_license_value_sha256": acquisition.digest(encoded(license_value)),
+        "source_dates": dates,
+        "full_source_backup_complete": False,
+        "rights_review_complete": False,
+        "source_path_disclosure_review_complete": False,
+    }
+
+
+def receive_checkpoints(work: Path, sources: list[Record]) -> list[Record]:
+    out = work / "native-output"
+    datasets, dataset_complete = read_rows(out / "datasets.jsonl")
+    files, file_complete = read_rows(out / "files.jsonl")
+    requests, request_complete = read_rows(out / "requests.jsonl")
+    allowed_urls = {endpoint(a, f) for a in PRIDE_IDS for f in (False, True)}
+    require(
+        all(row.get("accession") in PRIDE_IDS for row in datasets)
+        and all(row.get("dataset_accession") in PRIDE_IDS for row in files)
+        and all(row.get("url") in allowed_urls for row in requests),
+        "native checkpoint contains a foreign source",
+    )
+    result: list[Record] = []
+    for source in sources:
+        accession = source["source_id"]
+        row: Record = {
+            "source_id": accession,
+            "accessions": source["accessions"],
+            "catalogue_sha256": CATALOGUE_SHA256,
+            "status": "not_enumerated_by_this_adapter",
+            "source_file_count": None,
+            "files": [],
+            "full_source_backup_complete": False,
+            "payloads_downloaded": False,
+            "rights_review_complete": False,
+            "scientific_admission": False,
+        }
+        if accession in PRIDE_IDS:
+            matches = [item for item in datasets if item.get("accession") == accession]
+            row["status"] = "not_observed_in_checkpoint"
+            if len(matches) != 0:
+                row["status"] = "metadata_qualification_failed"
+                try:
+                    require(len(matches) == 1, "duplicate source checkpoint")
+                    if matches[0].get("status") == "failed":
+                        row["status"] = "provider_attempt_failed"
+                    else:
+                        row.update(
+                            receive_source(accession, matches[0], files, requests, work / "cache")
+                        )
+                except (OSError, ValueError, TypeError, KeyError):
+                    # Provider values and native errors may contain private source paths.
+                    row["status"] = "metadata_qualification_failed"
+            row["checkpoint_files_complete"] = {
+                "datasets": dataset_complete,
+                "files": file_complete,
+                "requests": request_complete,
+            }
+        result.append(row)
+    return result
+
+
+def external_path(path: Path, *, absent: bool = True) -> Path:
+    result = acquisition.local_path(path.absolute().parent, path.name)
+    require(
+        result.resolve() == result.absolute()
+        and not result.is_relative_to(ROOT.resolve())
+        and (not absent or not result.exists()),
+        "a new canonical external path is required",
+    )
+    return result
+
+
+def enumerate_sources(root: Path, work: Path, sources: list[Record], receipt: Record) -> None:
+    work = external_path(work)
+    work.mkdir(mode=0o700)
+    receipt["raw_metadata_cleanup_complete"] = False
+    try:
+        registry = {"datasets": [{"accession": accession} for accession in PRIDE_IDS]}
+        (work / "registry.json").write_bytes(encoded(registry))
+        receipt["native_registry_sha256"] = acquisition.digest(encoded(registry))
+        runtime = subprocess.check_output(
+            ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
+        ).strip()
+        require(
+            re.fullmatch(r"rustc 1\.95\.0 \([0-9a-f]{7,40} [0-9]{4}-[0-9]{2}-[0-9]{2}\)", runtime)
+            is not None,
+            "native runtime differs",
+        )
+        receipt["native_runtime"] = runtime
+        command = [
+            "cargo",
+            "+1.95.0",
+            "run",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            str(root / "tools/catalogue/Cargo.toml"),
+            "--",
+            "--registry",
+            str(work / "registry.json"),
+            "--out",
+            str(work / "native-output"),
+            "--cache",
+            str(work / "cache"),
+            "--refresh",
+        ]
+        env = {**os.environ, "CARGO_TARGET_DIR": str(work / "native-target")}
+        with (work / "native.stdout").open("xb") as out, (work / "native.stderr").open("xb") as err:
+            with subprocess.Popen(
+                command,
+                cwd=root,
+                env=env,
+                stdout=out,
+                stderr=err,
+                start_new_session=True,
+            ) as process:
+                try:
+                    receipt["native_exit_code"] = process.wait(
+                        timeout=LIMITS["native_timeout_seconds"]
+                    )
+                    receipt["native_timed_out"] = False
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait(timeout=30)
+                    receipt["native_exit_code"] = None
+                    receipt["native_timed_out"] = True
+        rows = receive_checkpoints(work, sources)
+        complete = sum(row["status"] == "complete_primary_response_enumerated" for row in rows)
+        receipt.update(
+            records=rows,
+            complete_primary_response_count=complete,
+            not_enumerated_source_count=len(SOURCE_IDS) - len(PRIDE_IDS),
+            status=(
+                "fixed_native_subset_enumerated"
+                if complete == len(PRIDE_IDS)
+                and receipt.get("native_exit_code") == 0
+                and not receipt.get("native_timed_out")
+                else "partial_metadata_inventory"
+            ),
+        )
+    finally:
+        try:
+            shutil.rmtree(work)
+        finally:
+            complete = not work.exists() and not work.is_symlink()
+            receipt["raw_metadata_cleanup_complete"] = complete
+        require(complete, "metadata work cleanup is incomplete")
+
+
+def write_receipt(path: Path, work: Path, receipt: Record) -> None:
+    raw = encoded(receipt)
+    require(len(raw) <= LIMITS["max_receipt_bytes"], "metadata receipt exceeds bound")
+    path = external_path(path)
+    require(not path.is_relative_to(work.absolute()), "receipt is inside ephemeral work")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path = external_path(path)
+    with path.open("xb") as stream:
+        stream.write(raw)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--work-dir", required=True, type=Path)
+    parser.add_argument("--receipt", required=True, type=Path)
+    args = parser.parse_args(argv)
+    receipt: Record = {
+        "schema_version": 1,
+        "inventory_id": INPUT["inventory_id"],
+        "source_revision": args.source_revision,
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "status": "failed",
+        "started_at_utc": datetime.now(UTC).isoformat(),
+        "records": [],
+        "publication": False,
+        "scientific_admission": False,
+        "full_source_backup_complete": False,
+        "raw_metadata_cleanup_complete": None,
+        "provider_errors_disclosed": False,
+        "filename_and_locations_disclosed": False,
+    }
+    try:
+        destination = external_path(args.receipt)
+        work = external_path(args.work_dir)
+        require(not destination.is_relative_to(work), "receipt is inside ephemeral work")
+        require_source(ROOT, args.source_revision)
+        sources = load_input(ROOT)
+        receipt["source_bindings"] = {
+            path: acquisition.digest(acquisition.local_path(ROOT, path).read_bytes())
+            for path in CODE
+        }
+        enumerate_sources(ROOT, work, sources, receipt)
+        require_source(ROOT, args.source_revision)
+        code = 0 if receipt["status"] == "fixed_native_subset_enumerated" else 1
+    except Exception:
+        # Never print native provider exception strings, command output or source paths.
+        receipt["status"] = "failed"
+        receipt["failure"] = "fixed_metadata_boundary_failed"
+        code = 1
+    receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
+    try:
+        write_receipt(args.receipt, args.work_dir, receipt)
+    except (OSError, ValueError):
+        return 1
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1141 @@
+{
+  "schema_version": 1,
+  "record_type": "source_implementation_review",
+  "date": "2026-12-19",
+  "base_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+  "package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "implementation_owner": "p0_assets_bronze",
+  "integrator": "root",
+  "status": "contributor_source_reviews_accepted_combined_hosted_receiving_pending",
+  "objective": "Complete the fixed eighteen-source/seven-PRIDE metadata receiver, separate fixed ENA metadata receiver, opaque exact PXD041548 SEARCH qualification/publication handoff and original native reference identity receiving within the existing T09 package.",
+  "source_files": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 22965,
+      "sha256": "cdd1744d7a6ce67e7625da2d8cefef4d8d47570f9454a4aacb07257bef8c4aee"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 32868,
+      "sha256": "40ec3cd1b729b9a3482e29b7748ee2695afeedf7ddd640e4ab13d2c5803f14ab"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "size_bytes": 28013,
+      "sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pride_search_evidence.py",
+      "size_bytes": 50639,
+      "sha256": "dbe31830bdce8541caba6636558c5020e65ab6e284e4d63426a23e865c2dffd6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+      "size_bytes": 1235,
+      "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+      "size_bytes": 3024,
+      "sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-observations.json",
+      "size_bytes": 19332,
+      "sha256": "945b5a615bee69df41ac6c6a98a1bcf681347e2fb480bcb2f3d313278b933783"
+    },
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "size_bytes": 17181,
+      "sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "size_bytes": 23584,
+      "sha256": "84601825b11f970a1593fb52dffbe58a38ff6d4410541ea837e1e70a57aec9a6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+      "size_bytes": 6165,
+      "sha256": "7d0522405219a0d4c30085cb702ef4122e6001aa2b59e3e04d3fa79b573fe9b2"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-implementation-review.json",
+      "size_bytes": 8276,
+      "sha256": "27e46b912adfe33cbc63c10fd3d814aff0967737b95c732129ebf338ab0859f5"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 14357,
+      "sha256": "9d49ca6715dbedb46a416b5c03fee4be822de02a1dcc53c39d943fafd13562e1"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 1128,
+      "sha256": "bec28c4f0d68b15a123ac12b8497d19b4e542c585591f56876e687ffccd8ddaa"
+    },
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "size_bytes": 6622,
+      "sha256": "f97fa34115c9a933d372cb915a8f62424dbcebbc48974fd74611e1380f074ce5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
+      "size_bytes": 7755,
+      "sha256": "458e96b70f85754ad86ac93de00ae1d6282919a367bd9cd496707281dcdd2297"
+    },
+    {
+      "path": ".github/workflows/repository-assurance.yml",
+      "size_bytes": 35149,
+      "sha256": "c88a07ea4e237c8926665c79f943f78d0277cbd679b7c55e8a0e964ad727c3df"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
+      "size_bytes": 4330,
+      "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351"
+    },
+    {
+      "path": "research/registries/dataset-backup-inventory.json",
+      "size_bytes": 1153,
+      "sha256": "55725703307794e4969bf7a148097ad6803c68923c51af1cc722d2a090d9ac68"
+    },
+    {
+      "path": "scripts/dataset_backup_inventory.py",
+      "size_bytes": 9881,
+      "sha256": "556345a6278203dc516bafa1cce0132943dedc586a42ac00556c16dee1cf2463"
+    },
+    {
+      "path": "scripts/tests/test_dataset_backup_inventory.py",
+      "size_bytes": 15842,
+      "sha256": "437631e9b1a29a6bd5e65098d6ff53cdd3a7d5234dd459f241fce59c6819dae5"
+    },
+    {
+      "path": "scripts/medallion_live_checks.py",
+      "size_bytes": 7851,
+      "sha256": "69da23ab73fbd7578591609e6c6ca0794ceeb631059095f7fb09f1871a44e236"
+    },
+    {
+      "path": "scripts/tests/test_medallion_live_checks.py",
+      "size_bytes": 7824,
+      "sha256": "7bd49c4e82ed4065c47f8bfac411a4d6df082b4cdcc4e8be367e01ee9e11f544"
+    },
+    {
+      "path": "scripts/tests/test_silver_feature_lake.py",
+      "size_bytes": 15611,
+      "sha256": "96d95795b275000b90b327f8f211348ff785e8609ae8ec99ff56806c2d9b68f3"
+    }
+  ],
+  "reuse": {
+    "native_enumerator": "tools/catalogue/src/main.rs",
+    "native_normalizer": "tools/catalogue/src/lib.rs",
+    "bounded_transfer": "scripts/acquisition_batch.py",
+    "manifest_and_cas_readback": "tools/hf-release/publisher.py",
+    "immutable_existing_provenance": "tools/hf-release/pipeline.py",
+    "current_main_strict": "scripts/publisher_strict_gate.py"
+  },
+  "implementation_boundaries": [
+    "The metadata receiver is fixed to all eighteen catalogue records and exactly seven native PRIDE accessions. It does not add provider transport for the other eleven records.",
+    "Native provider output and stdout/stderr remain in a new external work directory. Complete source rows are received even after a nonzero native exit or a bounded timeout; raw output, cache and build directory are removed after receipt projection.",
+    "Every accepted native source binds both actual primary metadata responses, full returned-array count, per-object opaque identity and nullable declared bytes/checksums. The source-declared checksum algorithm stays null; no payload download or repository-wide total is inferred.",
+    "All seven sources use opaque filename/location projection in this first receiver. The independent 144-path cross-index observation remains explicitly secondary metadata without a primary revision or payload identity.",
+    "The SEARCH selector binds the exact historical 69272-byte metadata response, one SEARCH member, 21493014-byte original and named provider checksum-list comparison. It follows no redirects and does not fetch any RAW file.",
+    "The SEARCH adapter prepares only the unchanged original at a generic destination, fixed NOTICE and allowlisted public review, then delegates manifest/provenance/CAS/immutable readback to the existing publisher.",
+    "The committed review holds --upload before Strict wait, credential construction or transfer. Future activation requires source-bound actual qualification and exact payload/receipt disclosure review in the existing trusted publisher context.",
+    "An opaque output name does not remove identifiers inside original bytes. No new blanket institutional or author-permission prerequisite is invented.",
+    "Receipts use exclusive creation with a final canonical-path/symlink recheck; failure receipts omit original names, paths, source URLs, provider errors and command logs.",
+    "The accepted PRIDE/SEARCH contributor baseline changed no shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status. The combined integration adds the separately reviewed workflow/configuration/ownership changes recorded below; canonical readiness and publisher policy remain unchanged.",
+    "Both new publication and verified occupied replay additionally use the existing pipeline.remote_bytes primitive for the one selected original at an immutable forty-hex revision; exact 21493014-byte size and original SHA-256 are required before publication_verified becomes true.",
+    "Before Python starts, the caller must set HF_HOME, HF_HUB_CACHE and HF_XET_CACHE beneath the new owned SEARCH work directory. The adapter validates both environment strings and actual imported SDK constants, never rewrites globals, and removes the complete owned cache with the source bytes.",
+    "Small release objects retain the existing verification protocol; no generic downloader, alternative writer, mutable Hub read or ambient-cache cleanup is introduced."
+  ],
+  "cli_contracts": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "arguments": [
+        "--source-revision",
+        "40-hex SHA",
+        "--work-dir",
+        "new external path",
+        "--receipt",
+        "new external sibling JSON"
+      ],
+      "runtime": "Existing source-bound Python 3.15.2 plus pinned Rust 1.95.0; fixed manual main read-only discovery identity",
+      "success_scope": "complete seven returned primary response arrays; eighteen explicit source dispositions; full backup remains false"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "arguments": [
+        "--source-revision",
+        "40-hex SHA",
+        "--work-dir",
+        "new external path",
+        "--receipt",
+        "new external sibling JSON",
+        "optional --upload"
+      ],
+      "default_scope": "actual exact-byte qualification and retained-artifact preparation with temporary cleanup",
+      "upload_scope": "existing fixed trusted publisher only, after actual independent receiving/disclosure review, current main Strict, resource-scoped CAS and immutable byte readback"
+    }
+  ],
+  "synthetic_regression_design": {
+    "inventory_methods": 16,
+    "search_methods": 37,
+    "controls": [
+      "fixed input/type/source closure",
+      "partial checkpoint preservation",
+      "truncated and malformed JSON",
+      "foreign and duplicate project/file/request identities",
+      "source metadata and payload hash/size mismatch",
+      "unknown sizes and unknown checksum algorithms",
+      "private provider strings excluded from stdout/stderr/receipts",
+      "native process-group timeout cleanup",
+      "fixed metadata selector and exact HTTPS conversion",
+      "redirect/credentials/query/path drift rejection",
+      "named provider checksum versus actual payload SHA-1",
+      "held upload before authentication and acquisition",
+      "source advance after Strict and after Hub read",
+      "one existing CAS writer and complete immutable readback",
+      "existing publication verification without rewrite",
+      "observed remote commit retained when readback fails",
+      "exclusive receipt creation and parent-symlink races",
+      "actual pipeline.remote_bytes reconstruction for the immutable selected original, including complete, truncated, changed and oversized remote bytes with internally consistent provider metadata",
+      "new publication and occupied replay both require full original byte readback; post-commit or post-read source failure preserves observed Hub identity and clears verification",
+      "environment plus imported SDK HF_HOME, HF_HUB_CACHE and HF_XET_CACHE must name exact canonical descendants before transfer, auth or writer construction",
+      "cache symlink, changed cache during Hub read, absent or stale import-time settings and residual cleanup failures cannot produce verified publication",
+      "complete seven-source metadata still fails if cleanup leaves a directory or dangling symlink, retaining successful metadata observations without declaring successful receiving",
+      "occupied-release cache drift is rejected before any small-object verifier, prior-provenance read, download or credentialed writer"
+    ],
+    "inventory_contributor_methods": 14,
+    "inventory_integration_workflow_methods": 2,
+    "ena_methods": 27,
+    "counts_are_authored_source_methods_not_execution_results": true
+  },
+  "actual_execution": {
+    "local_repository_execution": false,
+    "local_tests": false,
+    "hosted_tests": false,
+    "actual_native_enumeration": false,
+    "actual_search_requalification": false,
+    "publication": false,
+    "scientific_admission": false,
+    "scope": "Original contributor source-only work; subsequent hosted execution is recorded in integration_review.initial_hosted_attempt and later receiving records."
+  },
+  "independent_review": {
+    "status": "accepted_source_only",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "reviewer_kind": "separate_agent",
+    "reviewed_commit": "a8ec788a3b53b86345ce027dec152c4ae4af6195",
+    "reviewed_predecessors": [
+      "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "4993ee08bac4fcb3c0a490ef70dd6a161364d99e"
+    ],
+    "source_review_only": true,
+    "scope": "Both production modules/tests, fixed contracts, native provider/dependency boundaries, complete immutable SEARCH byte readback, import-time cache guards, occupied/new publication failure paths and residual cleanup; all seven recorded size/SHA bindings independently matched.",
+    "execution_observed": false,
+    "actual_source_payload_acquisition_observed": false,
+    "hub_publication_observed": false,
+    "not_human_peer_review": true,
+    "review_applies_to": "contributor_source_files at the recorded reviewed commit; combined integration reviewed separately"
+  },
+  "receiving_requirements": [
+    "Preserve the completed exact-source independent review; any subsequent source changes require their own bounded review",
+    "Root serial shared-path ownership handoff and exact workflow/typing/SAST integration",
+    "Current-base installed native-hook replay and all protected hosted checks",
+    "Observed clean receiving main",
+    "Separate manual native metadata and opaque SEARCH qualification receipts",
+    "Exact disclosure/receiving review before any existing-publisher activation"
+  ],
+  "parent_complete_dataset_backup": false,
+  "canonical_milestones_changed": false,
+  "source_repairs": [
+    {
+      "prior_candidate": "3de23f131fb856e228990bbbe0c0def7a2a4647c",
+      "finding": "Installing Rust 1.95.0 does not select it for bare cargo/rustc commands.",
+      "repair": "Both commands explicitly select +1.95.0; the actual argv regression verifies compiler and native launcher pins.",
+      "review_mode": "root actual source review, no execution"
+    },
+    {
+      "finding": "Nested untyped JSON collection checks can lose strict type information before bounded iteration.",
+      "repair": "Validate collection/object shape, cast to explicit list[Any]/Record locals, then inspect lengths and fields. Runtime rejection and projection semantics remain unchanged.",
+      "review_mode": "implementation source review, actual hosted typing still pending"
+    },
+    {
+      "prior_candidate": "3106f4b2325d15d1d91369d9b7ba0eeefbf6c558",
+      "finding": "The native PRIDE normalizer permits files shared with another project; requiring a singleton membership would introduce an unsupported inventory assumption.",
+      "repair": "Only the general metadata receiver now accepts a bounded distinct nonempty string membership list containing the requested accession. It adds no requests and emits only the requested source plus opaque identities. SEARCH keeps its historical singleton requirement. Positive sharing and missing/duplicate/malformed membership controls added.",
+      "review_mode": "actual independent source review by p1_lake_graph_engine; final repaired-source review pending"
+    },
+    {
+      "finding": "The positive occupied-release fixture delegated remote verification to a mock and did not establish rejection of partial occupancy.",
+      "repair": "A one-object-occupied fixture now executes the real publisher.verify_remote family-count check with an actual RepoFile object and asserts rejection before credentialed writer construction, commit or public download.",
+      "review_mode": "actual independent source review by p1_lake_graph_engine; hosted regression unexecuted"
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "Existing large-object LFS SHA-256 metadata verification alone does not perform a fresh full download of the selected original.",
+      "repair": "Delegate one exact immutable selected-object read to pipeline.remote_bytes after both new CAS and occupied replay; independently compare original size/SHA-256, record download_sha256 proof, and clear publication_verified on any subsequent failure while preserving observed Hub identity.",
+      "review_mode": "Parent requested stronger acceptance; source authored only, exact successor review and hosted execution pending."
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "The SDK initializes cache constants at import, so setting environment variables after importing the publisher/pipeline would not prove ephemeral Hub cache use.",
+      "repair": "Validate the caller's pre-import environment and the actual SDK constants against exact canonical work/hf, work/hf/hub and work/hf/xet; recheck before writer and full readback; delete only owned work. Never mutate SDK constants or ambient cache in production.",
+      "review_mode": "P1 primary SDK source review; root owns corresponding pre-Python workflow environment."
+    },
+    {
+      "prior_candidate": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+      "finding": "A returned cleanup call did not by itself prove that owned work and private cache bytes were gone.",
+      "repair": "Both receivers now require no remaining directory or symlink after cleanup; inventory tests preserve complete seven-source observations but fail for residual work, and SEARCH tests preserve the observed commit while clearing publication verification.",
+      "review_mode": "Root-requested lifecycle correction shared with independently reviewed ENA receiver; actual tests pending."
+    },
+    {
+      "prior_candidate": "4993ee08bac4fcb3c0a490ef70dd6a161364d99e",
+      "finding": "The occupied-release branch could reach small-object download-capable verifiers after its metadata read without rechecking cache identity.",
+      "repair": "Add require_cache immediately inside the occupied branch and a failure-path fixture proving no verifier, provenance read, download or writer occurs after cache drift.",
+      "review_mode": "Actual independent source review by p1_lake_graph_engine; exact successor review pending."
+    }
+  ],
+  "native_order_evidence": {
+    "source_revision": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+    "normalizer_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+    "driver_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+    "finding": "normalise_pride iterates the raw file array in order and pushes one normalized row per item; main appends per-source file rows without sorting. Only the accession list is sorted. Filtering checkpoint rows by accession preserves raw file-array order."
+  },
+  "remote_verification_scope": {
+    "local_acquisition": "Complete actual size/SHA-256 and computed selected-object SHA-1 compared with the named provider entry.",
+    "standard_publisher": "Existing publisher.verify_remote checks the complete immutable family; LFS metadata and small ordinary Git byte verification remain unchanged.",
+    "additional_selected_original": "pipeline.remote_bytes reads only PREFIX/selected-search.ctxt at the observed immutable commit with maximum=21493014; the adapter requires exact original size and SHA-256 and records verification_method=download_sha256.",
+    "fresh_full_remote_search_payload_download_required_for_success": true,
+    "fresh_full_remote_search_payload_download_observed": false,
+    "actual_publication_observed": false,
+    "receipt_gate": "publication_verified is false until full-byte readback and the final current-source guard pass; any CLI failure resets it while retaining observed commit/publication fields.",
+    "ephemeral_cache": {
+      "HF_HOME": "<new SEARCH work>/hf",
+      "HF_HUB_CACHE": "<new SEARCH work>/hf/hub",
+      "HF_XET_CACHE": "<new SEARCH work>/hf/xet",
+      "environment_set_before_python_required": true,
+      "actual_imported_constants_checked": true,
+      "ambient_cache_mutated_or_deleted": false
+    }
+  },
+  "reviewed_predecessor": {
+    "commit": "da75da3987c2d5a567341d5737dcb9825b50e3d3",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "decision": "accepted_source_only",
+    "scope": "Both modules/tests, four contracts, native provider/checkpoint and publisher/dependency boundaries; all seven recorded byte/hash bindings independently matched.",
+    "execution_observed": false
+  },
+  "reviewed_full_readback_predecessor": {
+    "commit": "4993ee08bac4fcb3c0a490ef70dd6a161364d99e",
+    "reviewer": "/root/p1_lake_graph_engine",
+    "decision": "accepted_subject_to_occupied_cache_recheck",
+    "review_mode": "source_only",
+    "finding": "After an occupied-path metadata response, recheck cache identity before the first download-capable verifier or prior-provenance read.",
+    "execution_observed": false
+  },
+  "contributor_source_files": {
+    "commit": "0506034f12c79debbbe68475bdb454730712644c",
+    "reviewed_source_commit": "a8ec788a3b53b86345ce027dec152c4ae4af6195",
+    "files": [
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "size_bytes": 23019,
+        "sha256": "163e432c0443e7e15eda2c22bf0885a584da72391732ee8290c297ddff4a652a"
+      },
+      {
+        "path": "scripts/tests/test_bronze_source_inventory.py",
+        "size_bytes": 24008,
+        "sha256": "4af8c0926a92eca25377453aabc2c99165b307570cb3a2d1193965fe40f637a4"
+      },
+      {
+        "path": "tools/hf-release/pride_search_evidence.py",
+        "size_bytes": 27945,
+        "sha256": "5d118ba94865e0f6dd3db104eb0ae0cfbf37778bbd3718b8bea547e537e7638b"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pride_search_evidence.py",
+        "size_bytes": 50063,
+        "sha256": "23de0b572545ef4bd1597ab612ef0ec15e822b833cd7492255c165035490d24a"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "size_bytes": 1235,
+        "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+        "size_bytes": 3024,
+        "sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-observations.json",
+        "size_bytes": 15347,
+        "sha256": "b3ada0522172fe04eb3aa3236dbedcb4e095cfea02c04d3731f6d4d6e38b5aee"
+      }
+    ]
+  },
+  "integration_review": {
+    "status": "source_and_exact_finding_independently_reviewed_final_hosted_receiving_required",
+    "integrator": "root",
+    "source_base": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "contributors": [
+      {
+        "commit": "0506034f12c79debbbe68475bdb454730712644c",
+        "reviewer": "/root/p1_lake_graph_engine",
+        "status": "accepted_source_only"
+      },
+      {
+        "commit": "fa953d178e7cf9d09865fb68097940a1e34f11bf",
+        "reviewer": "/root/p0_assets_bronze",
+        "status": "accepted_source_only"
+      }
+    ],
+    "shared_changes": [
+      "Three manual-only/default-false main-bound readonly jobs with source guards and receipt-only upload.",
+      "Import-time SEARCH cache paths are inside the new owned work directory.",
+      "Existing test discovery plus explicit strict Pyright adapter inclusion; exact OpenGrep file inventory grows from nine to ten with prior findings and policy unchanged.",
+      "Serial transfer of exactly three shared reservations from received T08 engineering to the same active T09 package.",
+      "Two additional workflow tests exercise the actual source-check shell, including failed Git commands that print the expected SHA, and fixed event/source/cache/receipt boundaries."
+    ],
+    "hosted_tests": false,
+    "local_repository_execution": false,
+    "live_provider_receiving": false,
+    "publication": false,
+    "scientific_admission": false,
+    "current_main_reconciliation": {
+      "previous_main": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+      "current_main": "54cb5d777e10d3448d691fe15fff978f0874abef",
+      "received_pr": 438,
+      "overlapping_paths": [],
+      "preservation": "Build from the entire current-main tree ad915423daf44ce5d4061987144dfbaff5cf06ca; preserve every received performance change unchanged.",
+      "requires_new_hosted_qualification": true
+    },
+    "independent_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "candidate": "dbbbbe80c69000f1fde3cb6710819aa39e6d38f2",
+      "tree": "6126e4cd8e4cd9c804d5b4febee8757a0ab94f70",
+      "base": "54cb5d777e10d3448d691fe15fff978f0874abef",
+      "decision": "accepted_source_only",
+      "scope": "All18 changed files; workflow default-off/event/source/cache/receipt boundaries, exact source/configuration/evidence hashes, serial ownership and current-main preservation.",
+      "package_receiving": {
+        "packages": 102,
+        "received": 88,
+        "active": 12,
+        "review": 2,
+        "active_review_reservations": 442,
+        "overlaps": 0,
+        "changed_paths_with_one_owner": 18
+      },
+      "source_hashes_verified": 15,
+      "new_evidence_hashes_verified": 3,
+      "production_defects_found": 0,
+      "wording_repairs_requested": [
+        "Qualify the no-shared-changes statement as the original component baseline.",
+        "Describe all three manual jobs rather than both receivers.",
+        "Separate14 original inventory methods from2 integration workflow methods."
+      ],
+      "wording_repairs_applied": true,
+      "hosted_execution_claimed": false,
+      "independent_native_range_receiving_repeated": false
+    },
+    "sast_diagnostic_review": {
+      "candidate": "984a5895d02b7f60638653550d102b2ccf5f96c7",
+      "parent": "095ec1f63e4b5eda14e3cfc5b706b78daff59dd4",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only_for_bounded_hosted_qualification",
+      "path": ".github/workflows/repository-assurance.yml",
+      "blob": "67f7393ca300ec86c486786e8ece0d1411235284",
+      "size_bytes": 35149,
+      "sha256": "c88a07ea4e237c8926665c79f943f78d0277cbd679b7c55e8a0e964ad727c3df",
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "central_workflow_blob": "c66ee451dfcfce634a43b92673db8713bb121d57",
+      "unchanged_original_workflow_bytes_verified": true,
+      "scanner_configuration_matches": true,
+      "python_isolated": true,
+      "failure_only": true,
+      "raw_findings_or_source_excerpts_retained": false,
+      "new_dispositions": 0,
+      "rules_qualification": "p/python is the same registry selector used by the unchanged central gate, not an independently content-pinned rule bundle.",
+      "observation_boundary": "Actual hosted output will be a new same-source diagnostic observation. It does not recover the discarded original report or establish identical registry bytes across executions.",
+      "hosted_receiving": false,
+      "local_execution": false
+    },
+    "initial_hosted_attempt": {
+      "candidate": "dbbbbe80c69000f1fde3cb6710819aa39e6d38f2",
+      "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+      "strict_run": 50503968721,
+      "assurance_run": 50503969307,
+      "deterministic_run": 50503968732,
+      "known_findings": [
+        {
+          "job_id": 155833249168,
+          "kind": "undisposed_sast_finding",
+          "scanned_files": 10,
+          "findings": 3,
+          "analysis_errors": 0,
+          "matched_existing_dispositions": 2,
+          "unreviewed": 1,
+          "exact_new_finding_not_yet_received": true
+        },
+        {
+          "job_id": 155833249152,
+          "kind": "spelling",
+          "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+          "cause": "Missing delimiter joins SHA256 label and hexadecimal digest.",
+          "repair": "Inserted a delimiter; preserved all64 digest characters."
+        }
+      ],
+      "overall_status": "failed_attempt_preserved_three_source_metadata_repairs_applied",
+      "native_strict_result": "failure",
+      "failed_checks": [
+        "contracts",
+        "python-lint",
+        "python-format"
+      ],
+      "other_checks_passed": {
+        "python_types": true,
+        "harness_tests": 2748,
+        "harness_additional_groups": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "patch_coverage_percent_reported": 98,
+        "patch_lines": 756,
+        "patch_missing_lines": 10,
+        "rust_checks": true
+      },
+      "strict_artifact": {
+        "id": 17316816238,
+        "size_bytes": 484578,
+        "sha256": "eb65ea936a9fd4f73d7d0eb84e2c60244c6cb42e73906350332ebcef9ce83443",
+        "members": 63,
+        "full_archive_bytes_and_crc_verified_by": "/root/p0_assets_bronze"
+      },
+      "contract_diagnosis": {
+        "package_index": 74,
+        "package": "WP-T09-ENVENOMATION-INTAKE-01",
+        "missing_field": "pull_request",
+        "engine_revision": "724e194448b56edec31b384528c1d054eb419a7e",
+        "contract_log_sha256": "0eaed70be2e3d72b367fa4a70164adf14c73bfcdccc67908521b47fdcb555d1c",
+        "root_source_confirmation": true,
+        "repair": "Use actual pull_request integer440, preserving the exact pinned engine schema."
+      },
+      "lint_diagnosis": {
+        "rule": "UP012",
+        "path": "tools/hf-release/pride_search_evidence.py",
+        "repair": "Replace the ASCII NOTICE literal's .encode() with equivalent bytes literals; preserve exact notice bytes."
+      },
+      "format_diagnosis": {
+        "actual_ruff_version": "0.15.13",
+        "changed_files": 5,
+        "already_formatted_files": 400,
+        "repair": "Apply the actual hosted Ruff layout diff without changing behavior."
+      }
+    },
+    "observed_source_repairs": {
+      "candidate": "a047552551502b33461b750fb795867f00b9dd08",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only",
+      "behavior_changes": 0,
+      "hosted_ruff_diff_applied": true,
+      "notice_bytes_preserved": {
+        "size_bytes": 837,
+        "sha256": "4517ad3e56370a544228fa910d18d68cd9387a614175539c4f80e6a1b5b229a8"
+      },
+      "independently_verified_current_file_hashes": 4,
+      "next_head_hosted_receiving_required": true
+    },
+    "ena_format_repair": {
+      "source_commit": "3478fa1bf95d13dca5e1c747f8590f5a633f0785",
+      "source_sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c",
+      "observed_run_id": 50503968721,
+      "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+      "change": "Apply the exact hosted Ruff request_url parenthesization and line layout; fixed endpoint, accession, fields, TSV format and limit remain unchanged.",
+      "reviewers": [
+        "/root/p1_lake_graph_engine",
+        "/root/p0_assets_bronze"
+      ],
+      "decision": "accepted_source_only",
+      "next_head_hosted_execution": false,
+      "prior_hosted_harness_and_type_checks_passed": true
+    },
+    "coordinator_repair": {
+      "pull_request": 440,
+      "exact_package_schema_restored": true,
+      "sha256_label_delimiter_repaired": true,
+      "additional_serial_reservations": [
+        ".github/workflows/repository-assurance.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
+      ],
+      "all_other_writers_preserved": true
+    },
+    "final_metadata_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "candidate": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "tree": "695fa9ebf8b75788ab26add36db78d4093584ce3",
+      "decision": "accepted_source_only",
+      "source_hashes_verified": 16,
+      "new_evidence_hashes_verified": 3,
+      "packages": 102,
+      "received": 88,
+      "active": 12,
+      "review": 2,
+      "reservations": 442,
+      "overlaps": 0,
+      "evidence_entries": 759,
+      "changed_paths": 20,
+      "all_changed_paths_exclusively_owned": true,
+      "other_reservations_preserved": true,
+      "wording_repair": "Describe p/python as the unchanged registry selector, rather than content-pinned rules."
+    },
+    "actual_sast_diagnostic": {
+      "run_id": 50505575197,
+      "run_attempt": 1,
+      "central_job_id": 155838244117,
+      "diagnostic_job_id": 155838333234,
+      "pr_head": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "tested_source": "f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1",
+      "source_tree": "695fa9ebf8b75788ab26add36db78d4093584ce3",
+      "status": "success",
+      "artifact": {
+        "id": 17316522657,
+        "size_bytes": 1622,
+        "sha256": "d495f5002439118d2ddf141411d4cf987f988e23d2ddf7cf8c789354ad51932a"
+      },
+      "receipt": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
+        "size_bytes": 4330,
+        "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351",
+        "git_blob": "f508370c123270eaa1e25b3f7585c531a3a76928"
+      },
+      "independent_receivers": [
+        "/root/p0_assets_bronze",
+        "/root/p1_lake_graph_engine"
+      ],
+      "root_exact_projected_receipt_read": true,
+      "scanned_files": 10,
+      "findings": 3,
+      "analysis_errors": 0,
+      "scanner_exit": 1,
+      "native_controls_passed": true,
+      "raw_cleanup_complete": true,
+      "raw_source_or_diagnostics_retained": false,
+      "old_fingerprints_unchanged": true,
+      "original_discarded_scan_report_recovered": false
+    },
+    "exact_sast_finding_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "not_applicable_to_cryptographic_security",
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "end_line": 622,
+      "finding_sha256": "9b24b7e7431c3fd629a76199123b29230574d2236af44d9e0de9fb097cf94ad9",
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "severity": "WARNING",
+      "source_sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05",
+      "start_line": 622,
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/440#issue-7123332775",
+      "reason": "Separate agent /root/p1_lake_graph_engine independently received the successful bounded diagnostic from PR 440 assurance run 50505575197, attempt 1, job 155838333234, on tested source f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1 (the same tree as candidate 94259237810e540d3f5bb8a4598b298f7eb174a6). It verified artifact 17316522657 and its exact projected receipt, ten source files, three findings, zero analysis errors, both unchanged prior fingerprints and completed raw cleanup. This exact warning at line 622 correctly detects SHA-1 use. Its security applicability is absent: download must complete pub.verify_file validation of the fixed size of 21493014 bytes and full SHA-256 before hashlib.sha1(usedforsecurity=False) is constructed. That calculation adds only a historical compatibility comparison with the provider checksum-list entry, whose source file is separately pinned by SHA-256. SHA-1 cannot replace or bypass SHA-256 and size validation. New publication and occupied replay also require full immutable pipeline.remote_bytes and the fixed original SHA-256 and size before publication_verified. The source SHA-256 is 91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05. Preserve the provider's explicitly unknown checksum-algorithm declaration, all rights and scientific holds, engine 1.33.1, p/python selector, WARNING/ERROR severities and scanner exit policy. This independently reviewed disposition is limited to the exact finding. It changes no code and adds no blanket rule exclusion or automatic disposition. The fresh exact-set gate must still match this complete finding and all existing dispositions.",
+      "code_changed": false,
+      "scanner_policy_changed": false,
+      "scope_extended": false,
+      "next_actual_exact_set_gate_required": true
+    },
+    "codeql_fixture_clarification": {
+      "observed_candidate": "774d852280ea9881c8d1da592cc14dc04b140825",
+      "aggregate_check": 155840049391,
+      "comments": [
+        4988527991,
+        4988528002
+      ],
+      "alerts": [
+        35,
+        36
+      ],
+      "source_commit": "b2250d7cd2d94823a73e990a721f7f27cce8378a",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_test_only_semantic_clarification",
+      "finding": "Both sensitive-data flows originate solely from public literal synthetic privacy markers in offline fixtures, with no credential, participant or received provider data.",
+      "change": "Rename the fixture identifier SECRET to SYNTHETIC_OPAQUE_MARKER, explain the invented values and wrap lines. Preserve both literal values, all writes, payload bytes, digest checks, privacy assertions and control flow.",
+      "inventory_identifier_occurrences": 25,
+      "search_identifier_occurrences": 19,
+      "inventory_methods_preserved": 16,
+      "search_methods_preserved": 37,
+      "production_code_changed": false,
+      "scanner_scope_changed": false,
+      "rules_suppressed": false,
+      "test_behavior_changed": false,
+      "initial_failed_check_preserved": true,
+      "next_actual_codeql_and_strict_required": true
+    },
+    "received_774_metadata": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "accepted": true,
+      "delta_from": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "candidate": "774d852280ea9881c8d1da592cc14dc04b140825",
+      "delta_paths": 4,
+      "production_test_workflow_changes": false,
+      "exact_receipt_bytes": 4330,
+      "exact_receipt_sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351",
+      "implementation_bindings_verified": 17,
+      "evidence_bindings_verified": 4,
+      "total_changed_paths": 21,
+      "exclusive_ownership": true,
+      "active_review_reservations": 442,
+      "ownership_overlaps": 0,
+      "evidence_entries": 760,
+      "deterministic_run": 50506055991,
+      "deterministic_job": 155839753696,
+      "governance_files": 10,
+      "milestones": 76,
+      "acyclic_edges": 122,
+      "guarded_milestones": 15,
+      "adverse_controls_passed": 15,
+      "findings": 0,
+      "provider_ruleset_certification": false,
+      "sast_run": 50506055725,
+      "sast_job": 155839786148,
+      "sast_files": 10,
+      "sast_findings": 3,
+      "sast_errors": 0,
+      "sast_reviewed_not_applicable": 3,
+      "sast_undisposed": 0,
+      "diagnostic_skipped_as_expected": true
+    },
+    "received_3570": {
+      "candidate": "3570dae763fbc0f07f209d53da476064524bce56",
+      "tested_merge": "eebb30d8e7c3a839c6f87056444c81f5456a4e34",
+      "git_tree": "70140aa7917f911a4849403b860c7e95da49f9f6",
+      "strict": {
+        "run": 50506777212,
+        "job": 155842088839,
+        "conclusion": "success",
+        "artifact": {
+          "id": 17317438223,
+          "bytes": 583925,
+          "sha256": "37837fa1de70ea0d6058688988ecb8ef86940c29cfa8fa9a97a2053644a9d6b7",
+          "members": 64,
+          "all_CRC_verified": true
+        },
+        "receipt": {
+          "bytes": 19570,
+          "sha256": "db7eca7adb1e705830fb86a396095a5ad617af0b399b967e3af7abadfb202af7",
+          "source_tree_sha256": "e54d603cede556bae84b24b2f21604ea9f93fcf8b4d3b2ed671bcf077ebe6531",
+          "checks_passed": 44,
+          "failed_checks": []
+        },
+        "native_hook": {
+          "bytes": 235,
+          "sha256": "28b13184f5a9484c639a05fe074d39d2565f5989364a71fc3187affd788e0681",
+          "replay": "fab86c051567472bd2bcbb435eb5e0458ec2e831",
+          "base": "54cb5d777e10d3448d691fe15fff978f0874abef",
+          "staged_paths": 21,
+          "hook_passed": true
+        },
+        "harness_tests": 2748,
+        "harness_skipped": 5,
+        "additional_suites": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "formatted_python_files": 405,
+        "pyright_errors": 0,
+        "pyright_warnings": 0,
+        "patch_lines": 756,
+        "patch_uncovered_lines": 10,
+        "patch_coverage_reported_percent": 98,
+        "total_python_coverage_reported_percent": 99,
+        "privacy_blocking_findings": 0,
+        "privacy_phone_number_advisories": 3,
+        "independent_receiver": "/root/p0_assets_bronze"
+      },
+      "codeql": {
+        "run": 50506777590,
+        "aggregate": 155842250460,
+        "aggregate_conclusion": "success",
+        "annotations": 0,
+        "all_languages": [
+          "actions",
+          "python",
+          "rust"
+        ],
+        "all_execution_successful": true,
+        "all_SARIF_results": 0,
+        "independent_receiver": "/root/p1_lake_graph_engine",
+        "rust": {
+          "artifact_id": 17317765761,
+          "artifact_bytes": 24916,
+          "artifact_sha256": "02419f97b490354e289073619779b6cf718d97e7c60a3b9be819a7fcb3bfbf24",
+          "sarif_bytes": 234394,
+          "sarif_sha256": "cc497fda4e711d573755e1114077894a28b0cb712e27b50cb95d6c84967046b0",
+          "version": "2.27.6"
+        }
+      },
+      "scope": "Received current3570 engineering; the subsequently identified inventory/caller correction requires combined-source qualification before merge."
+    },
+    "active_inventory_correction": {
+      "source_commit": "227705e51a65e47695e48f5b82eabfdc0a7fee28",
+      "source_parent": "3570dae763fbc0f07f209d53da476064524bce56",
+      "source_tree": "bd0cfa3aff27fb577ccf2ccb7190877b1a4dbcc5",
+      "author": "/root/rust_science_assurance",
+      "integrator": "/root",
+      "independent_review": {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "candidate": "227705e51a65e47695e48f5b82eabfdc0a7fee28",
+        "decision": "accepted_source_only",
+        "production_defects_found": 0,
+        "all_five_paths_reviewed": true,
+        "existing_frozen_runtime_reused": true,
+        "provider_not_started": true,
+        "closed_state_guard": true,
+        "actual_validation_negative_cases": [
+          "stale catalogue",
+          "missing source",
+          "duplicate source",
+          "unknown source",
+          "unknown state",
+          "evidence mismatch",
+          "false completeness",
+          "symlink"
+        ],
+        "HF_range_prefix_unchanged": true,
+        "CLI_suffix_unchanged": true,
+        "requested_clarification": "Complete refers to reviewed source inventory, not immutable byte retention or rights/scientific acceptance.",
+        "requires_actual_hosted_qualification": true,
+        "final_candidate": "c675fd922d2ea9e8849c9a8f2a1c88018149b15c",
+        "docstring_clarification_applied": true,
+        "remaining_source_defects": 0
+      },
+      "problem": "The active inventory and direct discovery caller read the historical empty coverage ledger. Pending counts were derived without catalogue, source-identity or state validation, and rights-held sources were not reported separately.",
+      "reuse": {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "revision": "3570dae763fbc0f07f209d53da476064524bce56",
+        "function": "read_coverage",
+        "shared_source_unchanged": true
+      },
+      "active_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "reviewed_coverage_states": {
+        "pending": 17,
+        "rights_hold": 1,
+        "source_unavailable": 0,
+        "complete": 0
+      },
+      "unresolved_sources": 18,
+      "change": "Receive the exact catalogue-bound coverage and review evidence through the existing validator, enforce the four allowed states, propagate coverage identities and distinct state/unresolved counts through the backup plan and discovery report, and recommend review whenever any source remains unresolved.",
+      "bounded_caller_search": "Two current module/test pairs plus research/registries/discovery-intake-latest.json; preserve that historical snapshot.",
+      "new_exact_reservations": [
+        "scripts/dataset_backup_inventory.py",
+        "scripts/tests/test_dataset_backup_inventory.py",
+        "scripts/medallion_live_checks.py",
+        "scripts/tests/test_medallion_live_checks.py"
+      ],
+      "already_owned_registry": true,
+      "historical_ledger_changed": false,
+      "publisher_changed": false,
+      "workflow_changed": false,
+      "dependencies_changed": false,
+      "source_rights_changed": false,
+      "coverage_state_count_is_immutable_retention_proof": false,
+      "whole_source_backup_complete": false,
+      "scientific_admission": false,
+      "local_repository_execution": false,
+      "new_hosted_qualification_required": true,
+      "final_source_commit": "c675fd922d2ea9e8849c9a8f2a1c88018149b15c",
+      "final_source_tree": "3ca8413f219862b4ac5ca8b7cf75be44a5d0b7b6"
+    },
+    "received_e186": {
+      "candidate": "e1866d23813058ed823bf5fe09f8bf41e594b4f4",
+      "tested_merge": "432e4444d2a8ee01013fd5a70c75943bb32ceab9",
+      "tree": "d1904c637aa2dcc0791fccfb3b37a2fe9acd78a3",
+      "metadata_review": {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "decision": "accepted",
+        "source_bindings": 22,
+        "prior_bindings_preserved": 17,
+        "new_bindings": 5,
+        "review_bytes": 46012,
+        "review_sha256": "55d8ff21db88847fd3014d307a0458117e2e55c2def71ccb85559c6d6d0d51eb",
+        "packages": 102,
+        "reservations": 446,
+        "overlaps": 0,
+        "evidence_entries": 760,
+        "only_new_writer_paths": 4
+      },
+      "deterministic": {
+        "run": 50508318507,
+        "job": 155846734546,
+        "conclusion": "success",
+        "governance_files": 10,
+        "milestones": 76,
+        "acyclic_edges": 122,
+        "guarded_milestones_unpromoted": 15,
+        "controls_passed": 15,
+        "findings": 0
+      },
+      "sast": {
+        "run": 50508318779,
+        "job": 155846735930,
+        "conclusion": "success",
+        "scanned_files": 10,
+        "findings": 3,
+        "analysis_errors": 0,
+        "reviewed_not_applicable": 3,
+        "undisposed": 0,
+        "diagnostic_skipped_as_expected": true
+      },
+      "discovery": {
+        "run": 50508318469,
+        "job": 155846734906,
+        "attempt": 1,
+        "artifact": {
+          "id": 17318270354,
+          "bytes": 2756,
+          "sha256": "83e0fe024f53bd9b83ace2cc81489db568b856dd95f4470c597562518bf14773",
+          "all_members_CRC_SHA_verified": true,
+          "metadata_only": true
+        },
+        "registered_releases": 48,
+        "publish": 41,
+        "reuse": 7,
+        "state_counts": {
+          "pending": 17,
+          "rights_hold": 1,
+          "source_unavailable": 0,
+          "complete": 0
+        },
+        "source_count": 18,
+        "unresolved": 18,
+        "pr_recommended": true,
+        "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "coverage_sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "three_outputs_agree": true,
+        "receiver": "/root/rust_science_assurance",
+        "conclusion": "success",
+        "started_at": "2026-12-19T16:01:12Z",
+        "completed_at": "2026-12-19T16:01:33Z",
+        "members": [
+          {
+            "path": "backup-plan.json",
+            "bytes": 3075,
+            "crc32": "ef410852",
+            "sha256": "90a94aa14647c131766cddfcf6a76a9a6be89e57ab9a9470e73743d5813ea4f4"
+          },
+          {
+            "path": "discovery-audit.json",
+            "bytes": 1613,
+            "crc32": "342a533c",
+            "sha256": "f3d86cb6c290526d198987be27f580c63c34e6742e506005c3ab6aed3a04172a"
+          },
+          {
+            "path": "discovery-intake-report.json",
+            "bytes": 1087,
+            "crc32": "8a4d561f",
+            "sha256": "af24c48206cdad98de3dce0fa5c4560e66753b70b4ad1f2b58ed181965ef5361"
+          }
+        ],
+        "manual_jobs_correctly_skipped": 5,
+        "live_provider_receiving": false,
+        "scientific_admission": false
+      },
+      "strict": {
+        "run": 50508318428,
+        "job": 155846734576,
+        "conclusion": "failure",
+        "checks_passed": 43,
+        "checks_total": 44,
+        "failed_checks": [
+          "harness-tests"
+        ],
+        "artifact": {
+          "id": 17317464502,
+          "bytes": 481911,
+          "sha256": "8b969593e213af20135bb782311bf6cc063d1f1d19a1f33b31b8b8595af99e9c",
+          "members": 63,
+          "all_CRC_verified": true
+        },
+        "receipt": {
+          "bytes": 19849,
+          "sha256": "8979456c82fc946f9cf40755486016919d8c4bf12df47e57935d26459f69cb06",
+          "source_tree_sha256": "13ad5a3abdd2d2a87ccbcfccda83ff94f86ffa54dca960d1e86cb616f7addb31"
+        },
+        "harness_tests": 2751,
+        "harness_errors": 1,
+        "harness_skips": 5,
+        "additional_suites": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "formatted_files": 405,
+        "pyright_errors": 0,
+        "patch_lines": 776,
+        "patch_missing": 12,
+        "patch_reported_percent": 98,
+        "receiver": "/root/p0_assets_bronze",
+        "cause": "Old positive fake Silver repository in test_cli_and_malformed_schema_branches omits the now-required reviewed source catalogue and coverage review inputs.",
+        "repair": "Complete the existing positive fixture with public metadata; preserve production validation and negative assertions."
+      },
+      "codeql": {
+        "status": "success",
+        "run": 50508318779,
+        "receiver": "/root/p1_lake_graph_engine",
+        "tested_merge": "432e4444d2a8ee01013fd5a70c75943bb32ceab9",
+        "tree": "d1904c637aa2dcc0791fccfb3b37a2fe9acd78a3",
+        "python": {
+          "artifact_id": 17317722569,
+          "artifact_bytes": 55988,
+          "artifact_sha256": "f9c0908e33537f6c0827b6b64bb00864f91b7cbec7ac30c8d838c9125fb20a39",
+          "sarif_bytes": 504103,
+          "sarif_sha256": "555ca06df0a50eae4590cf224610e78c390136f4657a1b9b1f03329ba4142710",
+          "execution_successful": true,
+          "results": 0,
+          "rules": 50,
+          "retained_specific_rules": [
+            "py/weak-sensitive-data-hashing",
+            "py/clear-text-storage-sensitive-data"
+          ]
+        },
+        "actions": {
+          "artifact_id": 17317134214,
+          "artifact_bytes": 20451,
+          "artifact_sha256": "eb9e81f3611fddd3f77bc36dce1734a80288bf9cfdec4da9c9ae93b343fe19a4",
+          "sarif_bytes": 192006,
+          "sarif_sha256": "9355f5ae1d769af1ba0785fea6a16c434c5bcdb89b88c563690f0da1dd8b5d39",
+          "execution_successful": true,
+          "results": 0,
+          "rules": 23
+        },
+        "aggregate": 155846990748,
+        "aggregate_conclusion": "success",
+        "aggregate_annotations": 0,
+        "all_languages_successful": true,
+        "all_SARIF_results": 0,
+        "rust": {
+          "artifact_id": 17317644835,
+          "artifact_bytes": 24933,
+          "artifact_sha256": "8b4a13b20a4141d9675a951ef4960f0739ca7593a678e70d3be016165ca63b3e",
+          "sarif_bytes": 234397,
+          "sarif_sha256": "d0712d8aaaed63800be3219dd831d605f6b981baa1e4db4813f1489749e19d2e",
+          "rules": 29,
+          "results": 0,
+          "execution_successful": true
+        }
+      },
+      "merged": false,
+      "orchestration": {
+        "run": 50508318469,
+        "conclusion": "success",
+        "completed_at": "2026-12-19T16:07:41Z",
+        "factorial": {
+          "job": 155848711304,
+          "artifact": {
+            "id": 17317972498,
+            "bytes": 113641,
+            "sha256": "59789baec25b2b9644c4d9e72cd23f932d4e96786f11eeea9267d472b48f3b7b"
+          },
+          "reconciliation": {
+            "bytes": 1932616,
+            "crc32": "cda72290",
+            "sha256": "e621affddd517db7a1ffe8b814c0070e477f03f4c5005a3acec203379693fc25"
+          },
+          "workflow_status_sha256": "593ffe994167daa7f740b2e1c2bdf9a17ab3e23d6f1933c5622ec164b83d42c0",
+          "all_shards_succeeded": true,
+          "metadata_only_attempts": 10,
+          "cells": 450,
+          "metadata_completed": 43,
+          "held": 300,
+          "not_applicable": 107,
+          "failed": 0,
+          "not_executed": 0,
+          "skipped_cached": 0,
+          "scientific_admission": false
+        },
+        "gold": {
+          "job": 155848223772,
+          "conclusion": "success",
+          "python": "3.15.2",
+          "pyarrow": "26.0.1",
+          "artifact": {
+            "id": 17317244124,
+            "bytes": 670,
+            "sha256": "ee18f5c711742c4780fd48453f1bb66f1b2969d633e175690ee2bc41de5d695e"
+          },
+          "reconciliation": {
+            "bytes": 304,
+            "crc32": "164b1a8c",
+            "sha256": "d9af1a9fbc1807719a7c24bff21538ba5778ac6427d75f7e079dc47cad1c530d"
+          },
+          "workflow_status_sha256": "78118cb1f29dde21896cbb6d420f4c94042ec2c41212422ae0e28817c4510bff",
+          "held": 2,
+          "passed": 0,
+          "cached": 0,
+          "failed": 0,
+          "missing": 0,
+          "execution_enabled": false,
+          "fresh_numerical_families": 0,
+          "unregistered_factorial_holds": 450,
+          "scientific_admission": false,
+          "content_id": "1da943124dff6de29cf5a1e488c2781a79a0356583a381fe3f18743fc6f716ed",
+          "scientific_receive_job": 155848224322,
+          "scientific_receive_conclusion": "skipped",
+          "bundle": {
+            "id": 17317304011,
+            "provider_bytes": 34373,
+            "provider_sha256": "1a8ceaf413169d9a1e03548352cb965f5e269cd683c1ad47cf5872a1b9721872",
+            "root_receiving_download": false
+          }
+        },
+        "biomedical": {
+          "job": 155846953962,
+          "conclusion": "success"
+        },
+        "receiver": "/root/rust_science_assurance"
+      }
+    },
+    "silver_fixture_closure": {
+      "candidate": "01a09d971bbc3031858d91259c75cadd12c4256d",
+      "parent": "e1866d23813058ed823bf5fe09f8bf41e594b4f4",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only",
+      "changed_path": "scripts/tests/test_silver_feature_lake.py",
+      "added_lines": 3,
+      "change": "Copy only the missing committed catalogue metadata into the existing positive fake Silver repository. Preserve the copied reviewed coverage and every negative assertion.",
+      "exact_inverse_restores_original_test": true,
+      "source_binding": {
+        "size_bytes": 15611,
+        "sha256": "96d95795b275000b90b327f8f211348ff785e8609ae8ec99ff56806c2d9b68f3"
+      },
+      "reservation_transfer": {
+        "from": "WP-T08-MEDALLION-CONTRACTS-01/root",
+        "to": "WP-T09-ENVENOMATION-INTAKE-01/root",
+        "other_writers_changed": false
+      },
+      "production_changed": false,
+      "test_added": false,
+      "gate_changed": false,
+      "provider_call": false,
+      "actual_next_head_hosted_receiving_required": true
+    }
+  },
+  "ena_receiving_component": {
+    "contributor_commit": "fa953d178e7cf9d09865fb68097940a1e34f11bf",
+    "source_review_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-implementation-review.json",
+    "independent_source_review": "accepted_source_only",
+    "authored_offline_tests": 27,
+    "live_receiving": false,
+    "raw_downloads": 0
+  },
+  "native_reference_metadata_receiving": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
+    "sha256": "458e96b70f85754ad86ac93de00ae1d6282919a367bd9cd496707281dcdd2297",
+    "original_artifact_id": 16289190101,
+    "original_source": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "selected_tsv_sha256": "30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d",
+    "bytes_transferred": 8122,
+    "rows": 4,
+    "EH7317_and_EH7319_match_expected": true,
+    "serialized_rds_hashes": "historical_declarations_not_independently_verified_payloads",
+    "rights_resolved": false
+  }
+}

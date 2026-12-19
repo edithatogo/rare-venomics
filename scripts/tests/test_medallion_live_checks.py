@@ -11,6 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -108,7 +109,12 @@ class TestMedallionLiveChecks(unittest.TestCase):
     def test_discovery_report_and_cli(self) -> None:
         report = mlc.build_discovery_intake_report(ROOT)
         self.assertEqual(report["hub_repository"], "edithatogo/rare-omics-atlas")
-        self.assertEqual(report["pending_envenomation_sources"], 18)
+        self.assertEqual(report["pending_envenomation_sources"], 17)
+        self.assertEqual(report["envenomation_source_count"], 18)
+        self.assertEqual(report["unresolved_envenomation_sources"], 18)
+        self.assertEqual(report["envenomation_state_counts"]["rights_hold"], 1)
+        self.assertEqual(report["envenomation_state_counts"]["complete"], 0)
+        self.assertEqual(report["envenomation_coverage_path"], mlc.dbi.archive.COVERAGE_PATH)
         self.assertTrue(report["pr_recommended"])
         self.assertTrue(report["zero_local_retention"])
 
@@ -129,8 +135,6 @@ class TestMedallionLiveChecks(unittest.TestCase):
             )
             snap_file = Path(tmp) / "snap.json"
             self.assertEqual(lhg.main(["build", "--root", str(ROOT), "--out", str(snap_file)]), 0)
-            from unittest import mock
-
             with mock.patch(
                 "urllib.request.urlopen",
                 return_value=mlc._RangeResponse(206, {"Content-Range": "bytes 0-63/99"}, b"a" * 64),
@@ -143,6 +147,33 @@ class TestMedallionLiveChecks(unittest.TestCase):
                 )
             with self.assertRaisesRegex(ValueError, "Missing or invalid JSON file"):
                 mlc.build_discovery_intake_report(Path(tmp))
+
+    def test_held_sources_recommend_review_without_reopening_legacy_coverage(self) -> None:
+        audit = mlc.dbi.audit_backup_inventory(ROOT)
+        plan = mlc.dbi.plan_backup_batch(ROOT)
+        audit.update(
+            pending_envenomation_sources=0,
+            envenomation_state_counts={
+                "pending": 0,
+                "rights_hold": 17,
+                "source_unavailable": 1,
+                "complete": 0,
+            },
+            unresolved_envenomation_sources=18,
+        )
+        with (
+            mock.patch.object(mlc.dbi, "audit_backup_inventory", return_value=audit),
+            mock.patch.object(mlc.dbi, "plan_backup_batch", return_value=plan),
+            mock.patch.object(
+                Path, "read_text", side_effect=AssertionError("duplicate coverage read")
+            ),
+        ):
+            report = mlc.build_discovery_intake_report(ROOT)
+        self.assertTrue(report["pr_recommended"])
+        self.assertEqual(report["pending_envenomation_sources"], 0)
+        self.assertEqual(report["unresolved_envenomation_sources"], 18)
+        for field in mlc.dbi.ENVENOMATION_FIELDS:
+            self.assertEqual(report[field], audit[field])
 
 
 if __name__ == "__main__":
