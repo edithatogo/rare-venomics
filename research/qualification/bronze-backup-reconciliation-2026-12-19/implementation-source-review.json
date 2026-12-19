@@ -11,23 +11,23 @@
   "source_files": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 23019,
-      "sha256": "163e432c0443e7e15eda2c22bf0885a584da72391732ee8290c297ddff4a652a"
+      "size_bytes": 22965,
+      "sha256": "cdd1744d7a6ce67e7625da2d8cefef4d8d47570f9454a4aacb07257bef8c4aee"
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 32226,
-      "sha256": "cfa7db7b64fdbe67399dc8acafc67272cdf7c1c34e70e165c8de25fb0b23476f"
+      "size_bytes": 32128,
+      "sha256": "69e591fc516b02e00c1d4696c8306f3a481625cde0b309ce3c1a195917fe94eb"
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
-      "size_bytes": 27945,
-      "sha256": "5d118ba94865e0f6dd3db104eb0ae0cfbf37778bbd3718b8bea547e537e7638b"
+      "size_bytes": 28013,
+      "sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05"
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
-      "size_bytes": 50063,
-      "sha256": "23de0b572545ef4bd1597ab612ef0ec15e822b833cd7492255c165035490d24a"
+      "size_bytes": 50052,
+      "sha256": "308ad978045923cd8937b9404059301c589034b7179b02fa8155fc23c3ba2f83"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
@@ -46,8 +46,8 @@
     },
     {
       "path": "scripts/ena_source_inventory.py",
-      "size_bytes": 17117,
-      "sha256": "291f16724b2e5751bba7db1c48363e9e670cf657e897c9d1b305f6423968871b"
+      "size_bytes": 17181,
+      "sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c"
     },
     {
       "path": "scripts/tests/test_ena_source_inventory.py",
@@ -61,8 +61,8 @@
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-implementation-review.json",
-      "size_bytes": 6763,
-      "sha256": "ee3972fa44e6edd9cf45e07ebc33897ae1b14ecb6c62650340b87f69aa6229e2"
+      "size_bytes": 8276,
+      "sha256": "27e46b912adfe33cbc63c10fd3d814aff0967737b95c732129ebf338ab0859f5"
     },
     {
       "path": ".github/workflows/reusable-discovery-intake.yml",
@@ -77,12 +77,17 @@
     {
       "path": ".github/opengrep-reviewed-findings.json",
       "size_bytes": 4710,
-      "sha256": "68498acbc98a36b142d2a23022e22693c27d7cc8f87c45bcb641f137259a5599"
+      "sha256": "5234c4bd39fbd74dda6eba69f32bf5801db8bd2000b2d8dd1ab31704f0cd9286"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
       "size_bytes": 7755,
       "sha256": "458e96b70f85754ad86ac93de00ae1d6282919a367bd9cd496707281dcdd2297"
+    },
+    {
+      "path": ".github/workflows/repository-assurance.yml",
+      "size_bytes": 35149,
+      "sha256": "c88a07ea4e237c8926665c79f943f78d0277cbd679b7c55e8a0e964ad727c3df"
     }
   ],
   "reuse": {
@@ -103,7 +108,7 @@
     "The committed review holds --upload before Strict wait, credential construction or transfer. Future activation requires source-bound actual qualification and exact payload/receipt disclosure review in the existing trusted publisher context.",
     "An opaque output name does not remove identifiers inside original bytes. No new blanket institutional or author-permission prerequisite is invented.",
     "Receipts use exclusive creation with a final canonical-path/symlink recheck; failure receipts omit original names, paths, source URLs, provider errors and command logs.",
-    "No shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status is changed by this contribution.",
+    "The accepted PRIDE/SEARCH contributor baseline changed no shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status. The combined integration adds the separately reviewed workflow/configuration/ownership changes recorded below; canonical readiness and publisher policy remain unchanged.",
     "Both new publication and verified occupied replay additionally use the existing pipeline.remote_bytes primitive for the one selected original at an immutable forty-hex revision; exact 21493014-byte size and original SHA-256 are required before publication_verified becomes true.",
     "Before Python starts, the caller must set HF_HOME, HF_HUB_CACHE and HF_XET_CACHE beneath the new owned SEARCH work directory. The adapter validates both environment strings and actual imported SDK constants, never rewrites globals, and removes the complete owned cache with the source bytes.",
     "Small release objects retain the existing verification protocol; no generic downloader, alternative writer, mutable Hub read or ambient-cache cleanup is introduced."
@@ -138,7 +143,7 @@
     }
   ],
   "synthetic_regression_design": {
-    "inventory_methods": 14,
+    "inventory_methods": 16,
     "search_methods": 37,
     "controls": [
       "fixed input/type/source closure",
@@ -164,7 +169,11 @@
       "cache symlink, changed cache during Hub read, absent or stale import-time settings and residual cleanup failures cannot produce verified publication",
       "complete seven-source metadata still fails if cleanup leaves a directory or dangling symlink, retaining successful metadata observations without declaring successful receiving",
       "occupied-release cache drift is rejected before any small-object verifier, prior-provenance read, download or credentialed writer"
-    ]
+    ],
+    "inventory_contributor_methods": 14,
+    "inventory_integration_workflow_methods": 2,
+    "ena_methods": 27,
+    "counts_are_authored_source_methods_not_execution_results": true
   },
   "actual_execution": {
     "local_repository_execution": false,
@@ -173,7 +182,8 @@
     "actual_native_enumeration": false,
     "actual_search_requalification": false,
     "publication": false,
-    "scientific_admission": false
+    "scientific_admission": false,
+    "scope": "Original contributor source-only work; subsequent hosted execution is recorded in integration_review.initial_hosted_attempt and later receiving records."
   },
   "independent_review": {
     "status": "accepted_source_only",
@@ -330,7 +340,7 @@
     ]
   },
   "integration_review": {
-    "status": "pending_exact_combined_tree_review",
+    "status": "combined_source_and_observed_repairs_accepted_next_head_hosted_qualification_required",
     "integrator": "root",
     "source_base": "54cb5d777e10d3448d691fe15fff978f0874abef",
     "contributors": [
@@ -364,6 +374,166 @@
       "overlapping_paths": [],
       "preservation": "Build from the entire current-main tree ad915423daf44ce5d4061987144dfbaff5cf06ca; preserve every received performance change unchanged.",
       "requires_new_hosted_qualification": true
+    },
+    "independent_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "candidate": "dbbbbe80c69000f1fde3cb6710819aa39e6d38f2",
+      "tree": "6126e4cd8e4cd9c804d5b4febee8757a0ab94f70",
+      "base": "54cb5d777e10d3448d691fe15fff978f0874abef",
+      "decision": "accepted_source_only",
+      "scope": "All18 changed files; workflow default-off/event/source/cache/receipt boundaries, exact source/configuration/evidence hashes, serial ownership and current-main preservation.",
+      "package_receiving": {
+        "packages": 102,
+        "received": 88,
+        "active": 12,
+        "review": 2,
+        "active_review_reservations": 442,
+        "overlaps": 0,
+        "changed_paths_with_one_owner": 18
+      },
+      "source_hashes_verified": 15,
+      "new_evidence_hashes_verified": 3,
+      "production_defects_found": 0,
+      "wording_repairs_requested": [
+        "Qualify the no-shared-changes statement as the original component baseline.",
+        "Describe all three manual jobs rather than both receivers.",
+        "Separate14 original inventory methods from2 integration workflow methods."
+      ],
+      "wording_repairs_applied": true,
+      "hosted_execution_claimed": false,
+      "independent_native_range_receiving_repeated": false
+    },
+    "sast_diagnostic_review": {
+      "candidate": "984a5895d02b7f60638653550d102b2ccf5f96c7",
+      "parent": "095ec1f63e4b5eda14e3cfc5b706b78daff59dd4",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only_for_bounded_hosted_qualification",
+      "path": ".github/workflows/repository-assurance.yml",
+      "blob": "67f7393ca300ec86c486786e8ece0d1411235284",
+      "size_bytes": 35149,
+      "sha256": "c88a07ea4e237c8926665c79f943f78d0277cbd679b7c55e8a0e964ad727c3df",
+      "central_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "central_workflow_blob": "c66ee451dfcfce634a43b92673db8713bb121d57",
+      "unchanged_original_workflow_bytes_verified": true,
+      "scanner_configuration_matches": true,
+      "python_isolated": true,
+      "failure_only": true,
+      "raw_findings_or_source_excerpts_retained": false,
+      "new_dispositions": 0,
+      "rules_qualification": "p/python is the same registry selector used by the unchanged central gate, not an independently content-pinned rule bundle.",
+      "observation_boundary": "Actual hosted output will be a new same-source diagnostic observation. It does not recover the discarded original report or establish identical registry bytes across executions.",
+      "hosted_receiving": false,
+      "local_execution": false
+    },
+    "initial_hosted_attempt": {
+      "candidate": "dbbbbe80c69000f1fde3cb6710819aa39e6d38f2",
+      "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+      "strict_run": 50503968721,
+      "assurance_run": 50503969307,
+      "deterministic_run": 50503968732,
+      "known_findings": [
+        {
+          "job_id": 155833249168,
+          "kind": "undisposed_sast_finding",
+          "scanned_files": 10,
+          "findings": 3,
+          "analysis_errors": 0,
+          "matched_existing_dispositions": 2,
+          "unreviewed": 1,
+          "exact_new_finding_not_yet_received": true
+        },
+        {
+          "job_id": 155833249152,
+          "kind": "spelling",
+          "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+          "cause": "Missing delimiter joins SHA256 label and hexadecimal digest.",
+          "repair": "Inserted a delimiter; preserved all64 digest characters."
+        }
+      ],
+      "overall_status": "failed_attempt_preserved_three_source_metadata_repairs_applied",
+      "native_strict_result": "failure",
+      "failed_checks": [
+        "contracts",
+        "python-lint",
+        "python-format"
+      ],
+      "other_checks_passed": {
+        "python_types": true,
+        "harness_tests": 2748,
+        "harness_additional_groups": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "patch_coverage_percent_reported": 98,
+        "patch_lines": 756,
+        "patch_missing_lines": 10,
+        "rust_checks": true
+      },
+      "strict_artifact": {
+        "id": 17316816238,
+        "size_bytes": 484578,
+        "sha256": "eb65ea936a9fd4f73d7d0eb84e2c60244c6cb42e73906350332ebcef9ce83443",
+        "members": 63,
+        "full_archive_bytes_and_crc_verified_by": "/root/p0_assets_bronze"
+      },
+      "contract_diagnosis": {
+        "package_index": 74,
+        "package": "WP-T09-ENVENOMATION-INTAKE-01",
+        "missing_field": "pull_request",
+        "engine_revision": "724e194448b56edec31b384528c1d054eb419a7e",
+        "contract_log_sha256": "0eaed70be2e3d72b367fa4a70164adf14c73bfcdccc67908521b47fdcb555d1c",
+        "root_source_confirmation": true,
+        "repair": "Use actual pull_request integer440, preserving the exact pinned engine schema."
+      },
+      "lint_diagnosis": {
+        "rule": "UP012",
+        "path": "tools/hf-release/pride_search_evidence.py",
+        "repair": "Replace the ASCII NOTICE literal's .encode() with equivalent bytes literals; preserve exact notice bytes."
+      },
+      "format_diagnosis": {
+        "actual_ruff_version": "0.15.13",
+        "changed_files": 5,
+        "already_formatted_files": 400,
+        "repair": "Apply the actual hosted Ruff layout diff without changing behavior."
+      }
+    },
+    "observed_source_repairs": {
+      "candidate": "a047552551502b33461b750fb795867f00b9dd08",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only",
+      "behavior_changes": 0,
+      "hosted_ruff_diff_applied": true,
+      "notice_bytes_preserved": {
+        "size_bytes": 837,
+        "sha256": "4517ad3e56370a544228fa910d18d68cd9387a614175539c4f80e6a1b5b229a8"
+      },
+      "independently_verified_current_file_hashes": 4,
+      "next_head_hosted_receiving_required": true
+    },
+    "ena_format_repair": {
+      "source_commit": "3478fa1bf95d13dca5e1c747f8590f5a633f0785",
+      "source_sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c",
+      "observed_run_id": 50503968721,
+      "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+      "change": "Apply the exact hosted Ruff request_url parenthesization and line layout; fixed endpoint, accession, fields, TSV format and limit remain unchanged.",
+      "reviewers": [
+        "/root/p1_lake_graph_engine",
+        "/root/p0_assets_bronze"
+      ],
+      "decision": "accepted_source_only",
+      "next_head_hosted_execution": false,
+      "prior_hosted_harness_and_type_checks_passed": true
+    },
+    "coordinator_repair": {
+      "pull_request": 440,
+      "exact_package_schema_restored": true,
+      "sha256_label_delimiter_repaired": true,
+      "additional_serial_reservations": [
+        ".github/workflows/repository-assurance.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
+      ],
+      "all_other_writers_preserved": true
     }
   },
   "ena_receiving_component": {

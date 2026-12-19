@@ -83,14 +83,18 @@ def canonical(value: object) -> bytes:
 
 
 def request_url() -> str:
-    return ENDPOINT + "?" + urlencode(
-        {
-            "accession": PROJECT,
-            "result": "read_run",
-            "fields": ",".join(FIELDS),
-            "format": "tsv",
-            "limit": 0,
-        }
+    return (
+        ENDPOINT
+        + "?"
+        + urlencode(
+            {
+                "accession": PROJECT,
+                "result": "read_run",
+                "fields": ",".join(FIELDS),
+                "format": "tsv",
+                "limit": 0,
+            }
+        )
     )
 
 

@@ -9,8 +9,8 @@
   "source_bindings": [
     {
       "path": "scripts/ena_source_inventory.py",
-      "sha": "a32764788121778d3df42518476b91c83f00f9d5",
-      "size_bytes": 17117,
+      "sha": "4e4b2a76f13285dce32fa4833c4052d68f6e4bec",
+      "size_bytes": 17181,
       "identity_algorithm": "git_blob_sha1"
     },
     {
@@ -88,7 +88,8 @@
     "publication": false,
     "source_inventory_complete": false,
     "scientific_admission": false,
-    "readiness_changed": false
+    "readiness_changed": false,
+    "scope": "Original source-only authoring observations; subsequent hosted layout repair and exact source review are recorded in format_repair."
   },
   "reviewed_predecessor": "4f218f69334808f744fc3a6f0a7895899b245ca3",
   "source_review_observations": [
@@ -116,5 +117,39 @@
       "execution_observed": false,
       "live_ena_response_observed": false
     }
-  ]
+  ],
+  "original_reviewed_source_bindings": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "sha": "a32764788121778d3df42518476b91c83f00f9d5",
+      "size_bytes": 17117,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "sha": "3161159cb00c44aa0b8bb87b87e4117107f735c8",
+      "size_bytes": 23584,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+      "sha": "648ca5e84e5a0e4d9f3469f2724d64f837323b00",
+      "size_bytes": 6165,
+      "identity_algorithm": "git_blob_sha1"
+    }
+  ],
+  "format_repair": {
+    "source_commit": "3478fa1bf95d13dca5e1c747f8590f5a633f0785",
+    "source_sha256": "6803db094fd2391215947242d2af2d21eb3f65446bfa6f0b1dff02d9a9d1325c",
+    "observed_run_id": 50503968721,
+    "tested_merge": "3c366aec627c64776a3b6ff798434b5b8856854a",
+    "change": "Apply the exact hosted Ruff request_url parenthesization and line layout; fixed endpoint, accession, fields, TSV format and limit remain unchanged.",
+    "reviewers": [
+      "/root/p1_lake_graph_engine",
+      "/root/p0_assets_bronze"
+    ],
+    "decision": "accepted_source_only",
+    "next_head_hosted_execution": false,
+    "prior_hosted_harness_and_type_checks_passed": true
+  }
 }
