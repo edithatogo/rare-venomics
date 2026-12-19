@@ -370,7 +370,6 @@ jobs:
         consumer: [first-results, vit]
     env:
       GH_TOKEN: ${{ github.token }}
-      HF_HOME: ${{ runner.temp }}/scientific-public-hub-cache
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -408,6 +407,7 @@ jobs:
       - name: Reuse verified cache or dispatch the unchanged fixed workflow
         env:
           SCIENTIFIC_CONSUMER: ${{ matrix.consumer }}
+          HF_HOME: ${{ runner.temp }}/scientific-public-hub-cache
         run: |
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/scientific_tranche_pipeline.py run --plan artifacts/scientific/plan.json --consumer "$SCIENTIFIC_CONSUMER" --attempt-id "run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT-$SCIENTIFIC_CONSUMER" --out "$RUNNER_TEMP/scientific-attempt"

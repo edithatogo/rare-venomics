@@ -165,12 +165,16 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
             return matches[0]
 
         cls.upload = one(
-            lambda step: "tools/hf-release/silver_release.py" in field(step, "run", 8)
-            and "--upload" in shlex.split(field(step, "run", 8))
+            lambda step: (
+                "tools/hf-release/silver_release.py" in field(step, "run", 8)
+                and "--upload" in shlex.split(field(step, "run", 8))
+            )
         )
         cls.dry = one(
-            lambda step: "tools/hf-release/silver_release.py" in field(step, "run", 8)
-            and "--upload" not in shlex.split(field(step, "run", 8))
+            lambda step: (
+                "tools/hf-release/silver_release.py" in field(step, "run", 8)
+                and "--upload" not in shlex.split(field(step, "run", 8))
+            )
         )
         cls.audit = one(lambda step: '"pip_audit"' in field(step, "run", 8))
         cls.scan = one(lambda step: "/grype-scan@" in field(step, "uses", 8))

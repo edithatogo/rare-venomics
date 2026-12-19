@@ -74,6 +74,54 @@ class TestModularWorkflows(unittest.TestCase):
         self.assertIn("needs.discovery.outputs.artifact-id", orchestrator)
         self.assertNotIn("force=true", orchestrator)
 
+    def test_analysis_checkout_rejects_changed_or_unavailable_event_source(self) -> None:
+        workflow = (ROOT / ".github/workflows/reusable-analysis-tranche.yml").read_text(
+            encoding="utf-8"
+        )
+        checkout = workflow.split("      - uses: actions/checkout@", 1)[1]
+        checkout = checkout.split("\n      - ", 1)[0]
+        self.assertNotIn("\n          ref:", checkout)
+        self.assertNotIn("\n          repository:", checkout)
+        self.assertIn("persist-credentials: false", checkout)
+        self.assertIn("submodules: false", checkout)
+        self.assertLess(
+            workflow.index("Verify the event-bound checkout"),
+            workflow.index("      - uses: astral-sh/setup-uv@"),
+        )
+        script = self.workflow_script(
+            "reusable-analysis-tranche.yml", "Verify the event-bound checkout"
+        )
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+
+        def receive(expected: str, directory: Path, **environment: str) -> int:
+            return subprocess.run(
+                ["bash", "-c", script],
+                cwd=directory,
+                env={**os.environ, "GITHUB_SHA": expected, **environment},
+                capture_output=True,
+                check=False,
+            ).returncode
+
+        self.assertEqual(receive(revision, ROOT), 0)
+        changed = ("0" if revision[0] != "0" else "1") + revision[1:]
+        self.assertNotEqual(receive(changed, ROOT), 0)
+        self.assertNotEqual(receive("", ROOT), 0)
+        self.assertNotEqual(receive("refs/heads/main", ROOT), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            git = directory / "git"
+            git.write_text(
+                "#!/bin/sh\nprintf '%s\\n' \"$GITHUB_SHA\"\nexit 1\n",
+                encoding="utf-8",
+            )
+            git.chmod(0o700)
+            self.assertNotEqual(
+                receive(revision, ROOT, PATH=str(directory) + os.pathsep + os.environ["PATH"]),
+                0,
+            )
+
     def test_exact_handoff_rejects_tampering_and_non_dry_run(self) -> None:
         workflow = (ROOT / ".github/workflows/reusable-analysis-tranche.yml").read_text(
             encoding="utf-8"
@@ -318,7 +366,6 @@ class TestModularWorkflows(unittest.TestCase):
                     self.assertFalse(status["scientific_admission"])
                     self.assertFalse(status["fresh_numerical_execution"])
 
-
     def test_scientific_handoff_rejects_changed_source_bytes_and_untrusted_plan(self):
         script = self.workflow_script(
             "medallion-graphrag-orchestrator.yml", "Verify scientific execution handoff"
@@ -328,7 +375,8 @@ class TestModularWorkflows(unittest.TestCase):
             plan = root / "artifacts/scientific/plan.json"
             plan.parent.mkdir(parents=True)
             content = {
-                "source_revision": "a" * 40, "orchestration_run_id": 123,
+                "source_revision": "a" * 40,
+                "orchestration_run_id": 123,
                 "execution_enabled": True,
             }
 
@@ -336,12 +384,17 @@ class TestModularWorkflows(unittest.TestCase):
                 payload = json.dumps({**content, **(change or {})}).encode()
                 plan.write_bytes(payload)
                 return subprocess.run(
-                    ["bash", "-c", script], cwd=root,
+                    ["bash", "-c", script],
+                    cwd=root,
                     env={
-                        **os.environ, "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "123",
-                        "EXPECTED_PLAN_SHA256": hashlib.sha256(payload).hexdigest(), **environment,
+                        **os.environ,
+                        "GITHUB_SHA": "a" * 40,
+                        "GITHUB_RUN_ID": "123",
+                        "EXPECTED_PLAN_SHA256": hashlib.sha256(payload).hexdigest(),
+                        **environment,
                     },
-                    capture_output=True, check=False,
+                    capture_output=True,
+                    check=False,
                 ).returncode
 
             self.assertEqual(receive(), 0)
@@ -358,8 +411,11 @@ class TestModularWorkflows(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             environment = {
-                **os.environ, "RUNNER_TEMP": tmp, "GITHUB_RUN_ID": "123",
-                "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": "a" * 40,
+                **os.environ,
+                "RUNNER_TEMP": tmp,
+                "GITHUB_RUN_ID": "123",
+                "GITHUB_RUN_ATTEMPT": "2",
+                "GITHUB_SHA": "a" * 40,
                 "SCIENTIFIC_HANDOFF_OUTCOME": "success",
                 "SCIENTIFIC_ATTEMPTS_OUTCOME": "success",
                 "SCIENTIFIC_RECONCILIATION_OUTCOME": "success",
@@ -371,12 +427,20 @@ class TestModularWorkflows(unittest.TestCase):
                 ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "failure"}, False),
                 ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "skipped"}, False),
                 ({"SCIENTIFIC_ATTEMPTS_OUTCOME": "failure"}, False),
-                ({"SCIENTIFIC_ATTEMPTS_OUTCOME": "failure", "SCIENTIFIC_EXECUTION_ENABLED": "false"}, True),
+                (
+                    {
+                        "SCIENTIFIC_ATTEMPTS_OUTCOME": "failure",
+                        "SCIENTIFIC_EXECUTION_ENABLED": "false",
+                    },
+                    True,
+                ),
             ):
                 with self.subTest(changed=changed):
                     result = subprocess.run(
-                        ["bash", "-c", script], env={**environment, **changed},
-                        capture_output=True, check=False,
+                        ["bash", "-c", script],
+                        env={**environment, **changed},
+                        capture_output=True,
+                        check=False,
                     )
                     receipt = json.loads(
                         (Path(tmp) / "scientific-reconciliation/workflow-status.json").read_text()
@@ -387,14 +451,18 @@ class TestModularWorkflows(unittest.TestCase):
 
     def test_scientific_matrix_is_closed_and_real_parquet_is_separately_qualified(self):
         workflow = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text()
-        scientific = workflow.split("\n  scientific-family:\n", 1)[1].split("\n  scientific-reconcile:\n", 1)[0]
+        scientific = workflow.split("\n  scientific-family:\n", 1)[1].split(
+            "\n  scientific-reconcile:\n", 1
+        )[0]
         self.assertIn("consumer: [first-results, vit]", scientific)
         self.assertIn("github.repository_id == '1467227964'", scientific)
         self.assertIn("github.ref == 'refs/heads/main'", scientific)
         self.assertIn("actions: write", scientific)
         self.assertIn("inputs.execute_frozen_replays == true", scientific)
         self.assertNotIn("github.event_name == 'schedule'", scientific)
-        replay_input = workflow.split("      execute_frozen_replays:\n", 1)[1].split("\n  pull_request:", 1)[0]
+        replay_input = workflow.split("      execute_frozen_replays:\n", 1)[1].split(
+            "\n  pull_request:", 1
+        )[0]
         self.assertIn("default: false", replay_input)
         self.assertIn("cancel-in-progress: false", scientific)
         self.assertIn("max-parallel: 2", scientific)

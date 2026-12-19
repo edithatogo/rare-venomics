@@ -18,8 +18,7 @@ WORKFLOW = ROOT / ".github/workflows/publish-hf.yml"
 REVISION = "a" * 40
 GOLD_DRY_NAME = "Qualify the exact provider artifact and complete Gold family without publication"
 GOLD_PUBLISH_NAME = (
-    "Publish through the existing guarded client and reread "
-    "the complete immutable Gold export"
+    "Publish through the existing guarded client and reread the complete immutable Gold export"
 )
 CONTEXT = {
     "github.repository": "edithatogo/rare-venomics",
@@ -62,11 +61,15 @@ def guard(job: str) -> str:
 
 def evaluate_guard(expression: str, context: dict[str, object]) -> bool:
     """Interpret only the boolean/comparison syntax used by these actual job guards."""
-    expression = re.sub(
-        r"\b(?:github|inputs|needs)\.[A-Za-z0-9_.-]+",
-        lambda match: repr(context[match.group()]),
-        expression,
-    ).replace("&&", " and ").replace("||", " or ")
+    expression = (
+        re.sub(
+            r"\b(?:github|inputs|needs)\.[A-Za-z0-9_.-]+",
+            lambda match: repr(context[match.group()]),
+            expression,
+        )
+        .replace("&&", " and ")
+        .replace("||", " or ")
+    )
 
     def visit(node):
         if isinstance(node, ast.Expression):

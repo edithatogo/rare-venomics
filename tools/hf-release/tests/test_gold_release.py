@@ -76,9 +76,9 @@ class GoldPublicationTests(unittest.TestCase):
                 for name, raw in sorted(self.bytes.items())
             ],
         }
-        self.zip_raw = zip_bytes([
-            *self.bytes.items(), ("output-manifest.json", encoded(self.manifest))
-        ])
+        self.zip_raw = zip_bytes(
+            [*self.bytes.items(), ("output-manifest.json", encoded(self.manifest))]
+        )
         self.source = {
             "artifact_id": 789,
             "artifact_name": f"medallion-scientific-gold-{RUN_ID}-{ATTEMPT}",
@@ -151,7 +151,11 @@ class GoldPublicationTests(unittest.TestCase):
         for row in observed["objects"]:
             release.pub.verify_file(
                 bundle / row["path"],
-                {"path_in_repo": row["path"], "size_bytes": row["size_bytes"], "sha256": row["sha256"]},
+                {
+                    "path_in_repo": row["path"],
+                    "size_bytes": row["size_bytes"],
+                    "sha256": row["sha256"],
+                },
             )
         return observed
 
@@ -177,7 +181,11 @@ class GoldPublicationTests(unittest.TestCase):
     def remember_payloads(self, payloads):
         self.remote_paths.clear()
         for index, payload in enumerate(payloads):
-            raw = payload.content.read_bytes() if isinstance(payload.content, Path) else payload.content
+            raw = (
+                payload.content.read_bytes()
+                if isinstance(payload.content, Path)
+                else payload.content
+            )
             target = self.remote / str(index)
             target.write_bytes(raw)
             self.remote_paths[payload.path_in_repo] = target
@@ -204,8 +212,9 @@ class GoldPublicationTests(unittest.TestCase):
             mock.patch.object(release, "source_artifact", side_effect=self.checked_artifact),
             mock.patch.object(release.replay, "download_artifact", side_effect=self.downloaded),
             mock.patch.object(release.gold, "validate_export", side_effect=self.checked_export),
-            mock.patch.object(release.scientific, "verify_export_providers",
-                              side_effect=self.checked_providers),
+            mock.patch.object(
+                release.scientific, "verify_export_providers", side_effect=self.checked_providers
+            ),
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
             mock.patch.object(release.pub, "commit_verified_payloads", side_effect=self.committed),
         ]
@@ -216,8 +225,14 @@ class GoldPublicationTests(unittest.TestCase):
 
     def preserve(self, upload, receipt):
         return release.preserve(
-            self.root, self.work, REVISION, RUN_ID, upload, receipt,
-            read_client=self.reader, write_client=self.writer,
+            self.root,
+            self.work,
+            REVISION,
+            RUN_ID,
+            upload,
+            receipt,
+            read_client=self.reader,
+            write_client=self.writer,
         )
 
     def test_provider_run_attempt_artifact_digest_and_repository_must_all_match(self):
@@ -225,12 +240,19 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release, "read_api", side_effect=[run, listing]) as api:
             observed, attempt = release.source_artifact(RUN_ID, REVISION)
         self.assertEqual((observed, attempt), (self.source, ATTEMPT))
-        self.assertEqual(api.call_args_list[1].args[0],
-                         f"actions/runs/{RUN_ID}/artifacts?per_page=100")
+        self.assertEqual(
+            api.call_args_list[1].args[0], f"actions/runs/{RUN_ID}/artifacts?per_page=100"
+        )
         run_changes = (
-            {"id": True}, {"workflow_id": 1}, {"path": "other.yml"},
-            {"head_branch": "feature"}, {"head_sha": "f" * 40}, {"status": "in_progress"},
-            {"conclusion": "failure"}, {"event": "pull_request"}, {"run_attempt": True},
+            {"id": True},
+            {"workflow_id": 1},
+            {"path": "other.yml"},
+            {"head_branch": "feature"},
+            {"head_sha": "f" * 40},
+            {"status": "in_progress"},
+            {"conclusion": "failure"},
+            {"event": "pull_request"},
+            {"run_attempt": True},
             {"repository": {"id": 1, "full_name": release.gate.REPOSITORY}},
             {"head_repository": {"id": release.gate.REPOSITORY_ID, "full_name": "other/repo"}},
         )
@@ -242,8 +264,11 @@ class GoldPublicationTests(unittest.TestCase):
             ):
                 release.source_artifact(RUN_ID, REVISION)
         for change in (
-            {"id": True}, {"expired": True}, {"size_in_bytes": 0},
-            {"size_in_bytes": release.MAX_ARCHIVE_BYTES + 1}, {"digest": "unbound"},
+            {"id": True},
+            {"expired": True},
+            {"size_in_bytes": 0},
+            {"size_in_bytes": release.MAX_ARCHIVE_BYTES + 1},
+            {"digest": "unbound"},
             {"name": f"medallion-scientific-gold-{RUN_ID}-1"},
             {"workflow_run": {**listing["artifacts"][0]["workflow_run"], "head_sha": "f" * 40}},
             {"workflow_run": {**listing["artifacts"][0]["workflow_run"], "repository_id": 1}},
@@ -273,23 +298,27 @@ class GoldPublicationTests(unittest.TestCase):
     def test_api_json_is_bounded_unique_and_object_shaped(self):
         with mock.patch.object(release.gate, "read_command", return_value='{"ok":true}') as read:
             self.assertEqual(release.read_api("actions/runs/1"), {"ok": True})
-        self.assertEqual(read.call_args.args[0][-1],
-                         f"repos/{release.gate.REPOSITORY}/actions/runs/1")
+        self.assertEqual(
+            read.call_args.args[0][-1], f"repos/{release.gate.REPOSITORY}/actions/runs/1"
+        )
         for raw in ("[]", '{"a":1,"a":2}', '{"a":NaN}', ""):
             with mock.patch.object(release.gate, "read_command", return_value=raw):
                 with self.assertRaises(ValueError):
                     release.read_api("actions/runs/1")
-        with mock.patch.object(release, "MAX_JSON_BYTES", 1), mock.patch.object(
-            release.gate, "read_command", return_value="{}"
-        ), self.assertRaises(release.pub.ReleaseError):
+        with (
+            mock.patch.object(release, "MAX_JSON_BYTES", 1),
+            mock.patch.object(release.gate, "read_command", return_value="{}"),
+            self.assertRaises(release.pub.ReleaseError),
+        ):
             release.read_api("actions/runs/1")
 
     def test_checkout_runtime_source_and_complete_tracked_closure_precede_upload(self):
         paths = ("scripts/gold_result_index.py", "scripts/scientific_tranche_pipeline.py")
         with (
             mock.patch.object(release.gold, "source_paths", return_value=paths),
-            mock.patch.object(release.subprocess, "run",
-                              return_value=SimpleNamespace(stdout=REVISION)) as git,
+            mock.patch.object(
+                release.subprocess, "run", return_value=SimpleNamespace(stdout=REVISION)
+            ) as git,
             mock.patch.object(release.gate, "require_context") as context,
             mock.patch.object(release.gate, "require_current_source") as current,
         ):
@@ -303,8 +332,9 @@ class GoldPublicationTests(unittest.TestCase):
             with (
                 self.subTest(paths=paths),
                 mock.patch.object(release.gold, "source_paths", return_value=paths),
-                mock.patch.object(release.subprocess, "run",
-                                  return_value=SimpleNamespace(stdout=REVISION)),
+                mock.patch.object(
+                    release.subprocess, "run", return_value=SimpleNamespace(stdout=REVISION)
+                ),
                 self.assertRaises(release.pub.ReleaseError),
             ):
                 release.require_source(release.ROOT, REVISION, False)
@@ -315,16 +345,21 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release.gold, "__file__", str(self.base / "foreign.py")):
             with self.assertRaisesRegex(release.pub.ReleaseError, "outside"):
                 release.require_source(release.ROOT, REVISION, False)
-        with mock.patch.object(release.subprocess, "run",
-                               return_value=SimpleNamespace(stdout="f" * 40)):
+        with mock.patch.object(
+            release.subprocess, "run", return_value=SimpleNamespace(stdout="f" * 40)
+        ):
             with self.assertRaisesRegex(release.pub.ReleaseError, "checkout"):
                 release.require_source(release.ROOT, REVISION, False)
         with (
             mock.patch.object(release.gold, "source_paths", return_value=("a",)),
             mock.patch.object(
-                release.subprocess, "run",
-                side_effect=[SimpleNamespace(stdout=REVISION), SimpleNamespace(),
-                             subprocess.CalledProcessError(1, ["git", "diff"])],
+                release.subprocess,
+                "run",
+                side_effect=[
+                    SimpleNamespace(stdout=REVISION),
+                    SimpleNamespace(),
+                    subprocess.CalledProcessError(1, ["git", "diff"]),
+                ],
             ),
             self.assertRaises(subprocess.CalledProcessError),
         ):
@@ -335,12 +370,15 @@ class GoldPublicationTests(unittest.TestCase):
         archive.write_bytes(self.zip_raw)
         bundle = self.base / "extracted"
         release.extract_export(archive, bundle)
-        self.assertEqual((bundle / "results_index.parquet").read_bytes(), self.bytes["results_index.parquet"])
+        self.assertEqual(
+            (bundle / "results_index.parquet").read_bytes(), self.bytes["results_index.parquet"]
+        )
         self.assertEqual(json.loads((bundle / "output-manifest.json").read_bytes()), self.manifest)
         with self.assertRaises(release.pub.ReleaseError):
             release.extract_export(archive, bundle)
-        corrupted = self.zip_raw.replace(self.bytes["results_index.parquet"],
-                                         b"X" + self.bytes["results_index.parquet"][1:], 1)
+        corrupted = self.zip_raw.replace(
+            self.bytes["results_index.parquet"], b"X" + self.bytes["results_index.parquet"][1:], 1
+        )
         archive.write_bytes(corrupted)
         with self.assertRaises(zipfile.BadZipFile):
             release.extract_export(archive, self.base / "crc-failure")
@@ -350,9 +388,14 @@ class GoldPublicationTests(unittest.TestCase):
         symlink.create_system = 3
         symlink.external_attr = (stat.S_IFLNK | 0o777) << 16
         cases = (
-            [("../outside", b"x")], [("/absolute", b"x")], [(".git/config", b"x")],
-            [("a\\b", b"x")], [("a//b", b"x")], [("a", b"x"), ("A", b"y")],
-            [(symlink, b"destination")], [("folder/", b"unexpected")],
+            [("../outside", b"x")],
+            [("/absolute", b"x")],
+            [(".git/config", b"x")],
+            [("a\\b", b"x")],
+            [("a//b", b"x")],
+            [("a", b"x"), ("A", b"y")],
+            [(symlink, b"destination")],
+            [("folder/", b"unexpected")],
         )
         for number, entries in enumerate(cases):
             archive = self.base / f"bad-{number}.zip"
@@ -364,7 +407,10 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release, "MAX_TOTAL_BYTES", 2):
             with self.assertRaises(release.pub.ReleaseError):
                 release.extract_export(archive, self.base / "large")
-        with mock.patch.object(release, "MAX_FILES", 0), self.assertRaises(release.pub.ReleaseError):
+        with (
+            mock.patch.object(release, "MAX_FILES", 0),
+            self.assertRaises(release.pub.ReleaseError),
+        ):
             release.extract_export(archive, self.base / "many")
         with mock.patch.object(release.time, "monotonic", side_effect=[0, 121]):
             with self.assertRaisesRegex(release.pub.ReleaseError, "timed out"):
@@ -381,28 +427,42 @@ class GoldPublicationTests(unittest.TestCase):
             self.assertFalse((self.base / name).exists())
 
     def test_provider_verification_counts_cannot_be_replaced_by_flags(self):
-        with mock.patch.object(release.scientific, "verify_export_providers",
-                               return_value=self.provider()):
+        with mock.patch.object(
+            release.scientific, "verify_export_providers", return_value=self.provider()
+        ):
             self.assertEqual(release.provider_receipt(self.work, self.manifest), self.provider())
         for field, value in (
-            ("schema_version", True), ("content_id", "0" * 64), ("source_revision", "main"),
-            ("orchestration_run_id", RUN_ID + 1), ("orchestration_run_attempt", 1),
-            ("actual_provider_receipts_verified", True), ("actual_provider_receipts_verified", 0),
-            ("unique_provider_runs_verified", 0), ("unique_provider_runs_verified", 2),
+            ("schema_version", True),
+            ("content_id", "0" * 64),
+            ("source_revision", "main"),
+            ("orchestration_run_id", RUN_ID + 1),
+            ("orchestration_run_attempt", 1),
+            ("actual_provider_receipts_verified", True),
+            ("actual_provider_receipts_verified", 0),
+            ("unique_provider_runs_verified", 0),
+            ("unique_provider_runs_verified", 2),
             ("cache_authority", True),
         ):
             with (
                 self.subTest(field=field, value=value),
-                mock.patch.object(release.scientific, "verify_export_providers",
-                                  return_value={**self.provider(), field: value}),
+                mock.patch.object(
+                    release.scientific,
+                    "verify_export_providers",
+                    return_value={**self.provider(), field: value},
+                ),
                 self.assertRaises(release.pub.ReleaseError),
             ):
                 release.provider_receipt(self.work, self.manifest)
         held = copy.deepcopy(self.manifest)
         held["index"]["status_counts"]["passed"] = 0
-        verified = {**self.provider(), "actual_provider_receipts_verified": 0,
-                    "unique_provider_runs_verified": 0}
-        with mock.patch.object(release.scientific, "verify_export_providers", return_value=verified):
+        verified = {
+            **self.provider(),
+            "actual_provider_receipts_verified": 0,
+            "unique_provider_runs_verified": 0,
+        }
+        with mock.patch.object(
+            release.scientific, "verify_export_providers", return_value=verified
+        ):
             self.assertEqual(release.provider_receipt(self.work, held), verified)
 
     def test_dry_run_receives_exact_export_and_leaves_no_work_or_writer(self):
@@ -414,7 +474,9 @@ class GoldPublicationTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "dry_run_verified")
         self.assertEqual(receipt["source_artifact"]["sha256"], self.source["sha256"])
         self.assertEqual(len(receipt["objects"]), 3)
-        self.assertEqual(receipt["typed_index_status_counts"], self.manifest["index"]["status_counts"])
+        self.assertEqual(
+            receipt["typed_index_status_counts"], self.manifest["index"]["status_counts"]
+        )
         self.assertFalse(receipt["scientific_admission"])
         self.assertNotIn("commit", self.events)
         self.assertFalse(self.work.exists())
@@ -430,16 +492,27 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release.gate, "wait_for_strict", side_effect=strict):
             receipt = {}
             self.preserve(True, receipt)
-        expected = ["source", "artifact-identity", "download", "typed-export",
-                    "provider-verification", "strict", "source", "artifact-identity",
-                    "provider-verification", "commit"]
-        self.assertEqual(self.events[:len(expected)], expected)
+        expected = [
+            "source",
+            "artifact-identity",
+            "download",
+            "typed-export",
+            "provider-verification",
+            "strict",
+            "source",
+            "artifact-identity",
+            "provider-verification",
+            "commit",
+        ]
+        self.assertEqual(self.events[: len(expected)], expected)
         self.assertEqual(self.events.count("remote-byte"), 3)
         self.assertEqual(receipt["hub_commit"], HUB_REVISION)
         remote = receipt["remote_qualification"]
         self.assertEqual(remote["actual_object_bytes_verified"], 3)
         self.assertEqual(remote["typed_index_rows"], 2)
-        self.assertEqual(remote["typed_index_status_counts"], self.manifest["index"]["status_counts"])
+        self.assertEqual(
+            remote["typed_index_status_counts"], self.manifest["index"]["status_counts"]
+        )
         self.assertFalse(remote["scientific_admission"])
         self.assertFalse(self.work.exists())
 
@@ -448,25 +521,37 @@ class GoldPublicationTests(unittest.TestCase):
         for name in ("strict", "source", "artifact", "providers"):
             with self.subTest(name=name):
                 self.work = self.base / f"held-{name}"
-                before = [None, release.gate.GateError("source changed")] if name == "source" else None
+                before = (
+                    [None, release.gate.GateError("source changed")] if name == "source" else None
+                )
                 strict_error = release.gate.GateError("held") if name == "strict" else None
                 changed = {**self.source, "artifact_id": self.source["artifact_id"] + 1}
-                artifacts = [(self.source, ATTEMPT), (changed, ATTEMPT)] if name == "artifact" else None
+                artifacts = (
+                    [(self.source, ATTEMPT), (changed, ATTEMPT)] if name == "artifact" else None
+                )
                 providers = [self.provider(), {**self.provider(), "cache_authority": True}]
                 with (
                     mock.patch.object(release, "require_source", side_effect=before),
                     mock.patch.object(release.gate, "wait_for_strict", side_effect=strict_error),
-                    mock.patch.object(release, "source_artifact", side_effect=artifacts,
-                                      return_value=(self.source, ATTEMPT)),
-                    mock.patch.object(release.scientific, "verify_export_providers",
-                                      side_effect=providers if name == "providers" else None,
-                                      return_value=self.provider()),
+                    mock.patch.object(
+                        release,
+                        "source_artifact",
+                        side_effect=artifacts,
+                        return_value=(self.source, ATTEMPT),
+                    ),
+                    mock.patch.object(
+                        release.scientific,
+                        "verify_export_providers",
+                        side_effect=providers if name == "providers" else None,
+                        return_value=self.provider(),
+                    ),
                     mock.patch("huggingface_hub.HfApi") as api,
                     mock.patch.object(release.pub, "commit_verified_payloads") as commit,
                     self.assertRaises(ValueError),
                 ):
-                    release.preserve(self.root, self.work, REVISION, RUN_ID, True, {},
-                                     read_client=self.reader)
+                    release.preserve(
+                        self.root, self.work, REVISION, RUN_ID, True, {}, read_client=self.reader
+                    )
                 api.assert_not_called()
                 commit.assert_not_called()
                 self.assertFalse(self.work.exists())
@@ -475,8 +560,9 @@ class GoldPublicationTests(unittest.TestCase):
         self.prerequisites()
         self.reader.get_paths_info.return_value = [object()]
         with (
-            mock.patch.object(release.pub, "verify_remote",
-                              side_effect=release.pub.ReleaseError("partial")),
+            mock.patch.object(
+                release.pub, "verify_remote", side_effect=release.pub.ReleaseError("partial")
+            ),
             mock.patch.object(release.pub, "commit_verified_payloads") as commit,
             self.assertRaisesRegex(release.pub.ReleaseError, "partial"),
         ):
@@ -523,8 +609,11 @@ class GoldPublicationTests(unittest.TestCase):
     def test_carrier_bytes_scope_disk_target_and_existing_work_are_checked(self):
         self.prerequisites()
         with (
-            mock.patch.object(release.replay, "download_artifact",
-                              side_effect=lambda _source, path: path.write_bytes(b"bad")),
+            mock.patch.object(
+                release.replay,
+                "download_artifact",
+                side_effect=lambda _source, path: path.write_bytes(b"bad"),
+            ),
             self.assertRaises(release.pub.ReleaseError),
         ):
             self.preserve(False, {})
@@ -542,8 +631,10 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release.shutil, "disk_usage", return_value=SimpleNamespace(free=0)):
             with self.assertRaisesRegex(release.pub.ReleaseError, "free space"):
                 self.preserve(False, {})
-        for info in (SimpleNamespace(private=True, sha=HUB_PARENT),
-                     SimpleNamespace(private=False, sha="main")):
+        for info in (
+            SimpleNamespace(private=True, sha=HUB_PARENT),
+            SimpleNamespace(private=False, sha="main"),
+        ):
             self.reader.repo_info.return_value = info
             with self.assertRaises(release.pub.ReleaseError):
                 release.target(self.reader)
@@ -566,53 +657,71 @@ class GoldPublicationTests(unittest.TestCase):
     def test_payload_and_remote_receiving_reconstruct_every_byte_and_typed_index(self):
         bundle = self.prepared_bundle()
         payloads = release.bundle_payloads(bundle, self.manifest)
-        self.assertEqual([p.path_in_repo for p in payloads], sorted(p.path_in_repo for p in payloads))
+        self.assertEqual(
+            [p.path_in_repo for p in payloads], sorted(p.path_in_repo for p in payloads)
+        )
         self.remember_payloads(payloads)
         with (
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
             mock.patch.object(release.gold, "validate_export", side_effect=self.checked_export),
-            mock.patch.object(release.scientific, "verify_export_providers",
-                              side_effect=self.checked_providers),
+            mock.patch.object(
+                release.scientific, "verify_export_providers", side_effect=self.checked_providers
+            ),
         ):
             output = self.base / "readback"
-            observed = release.verify_immutable_export(payloads, self.manifest, HUB_REVISION, output)
+            observed = release.verify_immutable_export(
+                payloads, self.manifest, HUB_REVISION, output
+            )
             self.assertEqual(observed["actual_object_bytes_verified"], len(payloads))
-            self.assertEqual((output / "results_index.parquet").read_bytes(), self.bytes["results_index.parquet"])
+            self.assertEqual(
+                (output / "results_index.parquet").read_bytes(), self.bytes["results_index.parquet"]
+            )
             self.assertEqual(self.events.count("typed-export"), 1)
             self.assertEqual(self.events.count("provider-verification"), 1)
             first = self.remote_paths[payloads[0].path_in_repo]
             raw = first.read_bytes()
             first.write_bytes(b"X" + raw[1:])
             with self.assertRaises(release.pub.ReleaseError):
-                release.verify_immutable_export(payloads, self.manifest, HUB_REVISION,
-                                                self.base / "wrong-bytes")
+                release.verify_immutable_export(
+                    payloads, self.manifest, HUB_REVISION, self.base / "wrong-bytes"
+                )
             first.write_bytes(raw + b"x")
             with self.assertRaisesRegex(release.pub.ReleaseError, "size differs"):
-                release.verify_immutable_export(payloads, self.manifest, HUB_REVISION,
-                                                self.base / "wrong-size")
+                release.verify_immutable_export(
+                    payloads, self.manifest, HUB_REVISION, self.base / "wrong-size"
+                )
         self.remember_payloads(payloads)
         with (
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
-            mock.patch.object(release.gold, "validate_export", return_value={**self.manifest, "extra": 1}),
+            mock.patch.object(
+                release.gold, "validate_export", return_value={**self.manifest, "extra": 1}
+            ),
             self.assertRaisesRegex(release.pub.ReleaseError, "typed export differs"),
         ):
-            release.verify_immutable_export(payloads, self.manifest, HUB_REVISION,
-                                            self.base / "typed-drift")
+            release.verify_immutable_export(
+                payloads, self.manifest, HUB_REVISION, self.base / "typed-drift"
+            )
         with self.assertRaises(release.pub.ReleaseError):
             release.verify_immutable_export(payloads, self.manifest, "main", self.base / "mutable")
         with self.assertRaises(release.pub.ReleaseError):
             release.verify_immutable_export(payloads, self.manifest, HUB_REVISION, output)
         foreign = [replace(payloads[0], path_in_repo="another/path")]
         with self.assertRaisesRegex(release.pub.ReleaseError, "namespace"):
-            release.verify_immutable_export(foreign, self.manifest, HUB_REVISION,
-                                            self.base / "foreign")
-        with mock.patch.object(release, "MAX_FILES", 1), self.assertRaises(release.pub.ReleaseError):
+            release.verify_immutable_export(
+                foreign, self.manifest, HUB_REVISION, self.base / "foreign"
+            )
+        with (
+            mock.patch.object(release, "MAX_FILES", 1),
+            self.assertRaises(release.pub.ReleaseError),
+        ):
             release.bundle_payloads(bundle, self.manifest)
-        with mock.patch.object(release, "MAX_JSON_BYTES", 1), self.assertRaises(release.pub.ReleaseError):
+        with (
+            mock.patch.object(release, "MAX_JSON_BYTES", 1),
+            self.assertRaises(release.pub.ReleaseError),
+        ):
             release.bundle_payloads(bundle, self.manifest)
         with self.assertRaises(release.pub.ReleaseError):
             release.bundle_payloads(bundle, {**self.manifest, "content_id": "wrong"})
-
 
     def test_actual_gold_module_coupling_keeps_two_synthetic_held_families_unadmitted(self):
         fixture_spec = importlib.util.spec_from_file_location(
@@ -622,8 +731,10 @@ class GoldPublicationTests(unittest.TestCase):
         assert fixture_spec is not None and fixture_spec.loader is not None
         fixtures = importlib.util.module_from_spec(fixture_spec)
         fixture_spec.loader.exec_module(fixtures)
-        tasks = [fixtures.fixture_task(receiver, status="held")[0]
-                 for receiver in sorted(release.gold.CONSUMERS)]
+        tasks = [
+            fixtures.fixture_task(receiver, status="held")[0]
+            for receiver in sorted(release.gold.CONSUMERS)
+        ]
         by_consumer = {task["consumer"]: task for task in tasks}
         plan = fixtures.fixture_plan(tasks, execution_enabled=False)
         attempts = [
@@ -695,8 +806,16 @@ class GoldPublicationTests(unittest.TestCase):
         self.assertFalse((outside / "new").exists())
 
     def arguments(self, receipt, upload=False):
-        args = ["--source-revision", REVISION, "--run-id", str(RUN_ID),
-                "--work", str(self.work), "--receipt", str(receipt)]
+        args = [
+            "--source-revision",
+            REVISION,
+            "--run-id",
+            str(RUN_ID),
+            "--work",
+            str(self.work),
+            "--receipt",
+            str(receipt),
+        ]
         if upload:
             args.append("--upload")
         return args
@@ -727,7 +846,6 @@ class GoldPublicationTests(unittest.TestCase):
         with mock.patch.object(release, "preserve") as preserve:
             self.assertEqual(release.main(self.arguments(self.work / "receipt.json")), 1)
         preserve.assert_not_called()
-
 
     def test_actual_remote_failure_after_commit_cleans_work_and_retains_the_commit_receipt(self):
         self.prerequisites()
@@ -768,8 +886,18 @@ class GoldPublicationTests(unittest.TestCase):
             destination = parent / "receipt.json"
             mkdir = Path.mkdir
 
-            def complete(_root, _work, _revision, _run_id, _upload, receipt,
-                         scenario=scenario, parent=parent, destination=destination, outside=outside):
+            def complete(
+                _root,
+                _work,
+                _revision,
+                _run_id,
+                _upload,
+                receipt,
+                scenario=scenario,
+                parent=parent,
+                destination=destination,
+                outside=outside,
+            ):
                 receipt.update(status="dry_run_verified")
                 if scenario == "competing":
                     parent.mkdir()
@@ -779,8 +907,15 @@ class GoldPublicationTests(unittest.TestCase):
                 elif scenario == "oversize":
                     receipt["extra"] = "x" * 1024
 
-            def changed(path, *args, scenario=scenario, parent=parent,
-                        outside=outside, mkdir=mkdir, **kwargs):
+            def changed(
+                path,
+                *args,
+                scenario=scenario,
+                parent=parent,
+                outside=outside,
+                mkdir=mkdir,
+                **kwargs,
+            ):
                 mkdir(path, *args, **kwargs)
                 if scenario == "mkdir" and path == parent:
                     path.rmdir()

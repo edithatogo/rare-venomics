@@ -65,9 +65,31 @@
         "push_schedule_explicit_execution_rejected",
         "manual_admission_matches_workflow"
       ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "db352_types_and_Gold_source_rebinding",
+      "decision": "accepted_source_only",
+      "checks": [
+        "validated_values_before_typed_locals",
+        "unchanged_runtime_gates_and_cast_counts",
+        "original_complete_numerical_families",
+        "independently_recomputed_final_Gold_SHA256"
+      ]
+    },
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "6c0_graph_checkout_and_canonical_test_imports",
+      "decision": "accepted_source_only",
+      "checks": [
+        "pinned_checkout_event_ref_and_SHA",
+        "early_successful_exact_source_guard",
+        "allocation_time_paths",
+        "actual_test_loader_error_identity_and_foreign_source_rejection"
+      ]
     }
   ],
-  "integrated_tests_observed": false,
+  "integrated_tests_observed": true,
   "actual_biomedical_inference_observed": false,
   "new_hub_publication_observed": false,
   "new_scientific_replay_observed": false,
@@ -80,5 +102,59 @@
     "provider_cache_requires_authoritative_metadata_while_available",
     "numerical_reference_and_independent_relevance_qualification_remain_separate",
     "external_certification_and_prospective_maturity_require_actual_observations"
-  ]
+  ],
+  "integrated_acceptance": false,
+  "current_repair_candidate_tests_observed": false,
+  "observations": [
+    {
+      "candidate": "9f47374f23c5d51988b66846764f856b1b515b5b",
+      "strict_run_id": 50483572924,
+      "strict_job_id": 155770688761,
+      "conclusion": "failure",
+      "artifact": {
+        "id": 17308187465,
+        "size_bytes": 514287,
+        "sha256": "0a1e5d3ad0dac9b72be15c2f4ddf945fc250d92d86f2527e4c7dad234985978e"
+      },
+      "harness": {
+        "tests": 2648,
+        "skipped": 5,
+        "status": "passed",
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "patch_coverage": {
+        "changed_lines": 2675,
+        "missing_lines": 52,
+        "percent": 98
+      },
+      "failed_checks": [
+        "workflow-lint",
+        "python-lint",
+        "python-format",
+        "python-types",
+        "publisher-tests"
+      ],
+      "publisher_suite": {
+        "tests": 286,
+        "errors": 58,
+        "root_cause": "test_publisher_replaced_the_canonical_module_after_replay_import"
+      },
+      "type_errors": 11,
+      "source_review_does_not_replace_fresh_hosted_receiving": true
+    }
+  ],
+  "repairs": {
+    "allocation_time_paths": "Preserve the exact three paths while moving runner-dependent values to supported step contexts.",
+    "event_bound_checkouts": "Use the pinned action's event ref and SHA, then require successful exact Git HEAD equality before repository execution; keep all artifact/source handoff checks.",
+    "canonical_test_module": "Receive a test-only canonical publisher import and source-path validation; retain production exception classes and rights gates.",
+    "types_and_layout": "Use the exact hosted formatter diagnostics and explicit validated value types; preserve all original numerical and family contracts."
+  },
+  "followup_sources": {
+    "scientific_and_Gold_types_layout_and_tranche": "db352d3936e8f0e11d21ee0b9ecb219e583a960a",
+    "graph_workflow_and_canonical_test_loader": "6c0cacbfcfb199a17ba3e231d0999663e66f3015",
+    "publisher_workflow_tests": "5483937a59f6e9cefac59a0af17b2b1e082dfcc9"
+  }
 }

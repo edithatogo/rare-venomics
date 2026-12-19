@@ -110,9 +110,7 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
 
 
 def read_api(path: str) -> dict[str, Any]:
-    raw = gate.read_command(
-        ["gh", "api", f"repos/{gate.REPOSITORY}/{path}"], time.monotonic() + 30
-    )
+    raw = gate.read_command(["gh", "api", f"repos/{gate.REPOSITORY}/{path}"], time.monotonic() + 30)
     require(0 < len(raw.encode()) <= MAX_JSON_BYTES, "provider response exceeds bound")
     result = pipeline.load_json(raw.encode())
     require(isinstance(result, dict), "provider response is not an object")
@@ -134,8 +132,10 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
         "conclusion": "success",
     }
     require(
-        all(type(run.get(key)) is type(value) and run[key] == value
-            for key, value in expected.items()),
+        all(
+            type(run.get(key)) is type(value) and run[key] == value
+            for key, value in expected.items()
+        ),
         "Gold provider run identity or qualification differs",
     )
     require(run.get("event") in {"workflow_dispatch", "schedule"}, "Gold run event differs")
@@ -156,12 +156,17 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
     artifacts = listing.get("artifacts")
     count = listing.get("total_count")
     require(
-        isinstance(artifacts, list) and type(count) is int
-        and 0 <= count <= 100 and len(artifacts) == count,
+        isinstance(artifacts, list)
+        and type(count) is int
+        and 0 <= count <= 100
+        and len(artifacts) == count,
         "Gold artifact inventory is incomplete or exceeds bound",
     )
-    matches = [item for item in cast(list[Any], artifacts)
-               if isinstance(item, dict) and item.get("name") == name]
+    matches = [
+        item
+        for item in cast(list[Any], artifacts)
+        if isinstance(item, dict) and item.get("name") == name
+    ]
     require(len(matches) == 1, "Gold artifact is missing or duplicated")
     artifact = cast(dict[str, Any], matches[0])
     artifact_id = artifact.get("id")
@@ -264,8 +269,10 @@ def provider_receipt(bundle: Path, manifest: dict[str, Any]) -> dict[str, Any]:
         and result.get("cache_authority") is False,
         "Gold provider verification is incomplete",
     )
-    require(expected == 0 or result["unique_provider_runs_verified"] > 0,
-            "Gold provider verification has no actual run")
+    require(
+        expected == 0 or result["unique_provider_runs_verified"] > 0,
+        "Gold provider verification has no actual run",
+    )
     return cast(dict[str, Any], result)
 
 
@@ -294,8 +301,7 @@ def bundle_payloads(bundle: Path, manifest: dict[str, Any]) -> list[pub.Payload]
     require(len(raw) <= MAX_JSON_BYTES, "Gold output manifest changed beyond bound")
     payloads.append(pub.bytes_payload(prefix + "output-manifest.json", raw))
     require(
-        len(payloads) <= MAX_FILES
-        and sum(item.size_bytes for item in payloads) <= MAX_TOTAL_BYTES,
+        len(payloads) <= MAX_FILES and sum(item.size_bytes for item in payloads) <= MAX_TOTAL_BYTES,
         "Gold publication inventory exceeds bound",
     )
     return sorted(payloads, key=lambda item: item.path_in_repo)
@@ -315,7 +321,7 @@ def verify_immutable_export(
     pub.local_path(output.absolute().parent, output.name)
     for payload in payloads:
         require(payload.path_in_repo.startswith(prefix), "Gold readback namespace differs")
-        name = payload.path_in_repo[len(prefix):]
+        name = payload.path_in_repo[len(prefix) :]
         cached = pub.public_download(pub.HUB_REPOSITORY, payload.path_in_repo, revision).resolve(
             strict=True
         )
@@ -365,10 +371,14 @@ def target(api: HfApi) -> str:
 
 
 def occupied(api: HfApi, revision: str, payloads: list[pub.Payload]) -> bool:
-    return bool(api.get_paths_info(
-        pub.HUB_REPOSITORY, [item.path_in_repo for item in payloads],
-        repo_type="dataset", revision=revision,
-    ))
+    return bool(
+        api.get_paths_info(
+            pub.HUB_REPOSITORY,
+            [item.path_in_repo for item in payloads],
+            repo_type="dataset",
+            revision=revision,
+        )
+    )
 
 
 def preserve(
@@ -388,8 +398,10 @@ def preserve(
     require(not work.exists() and not work.is_symlink(), "Gold work directory already exists")
     require(not work.resolve().is_relative_to(root.resolve()), "Gold work overlaps source")
     pub.local_path(work.absolute().parent, work.name)
-    require(shutil.disk_usage(work.parent).free >= 4 * MAX_TOTAL_BYTES,
-            "Gold work has insufficient free space")
+    require(
+        shutil.disk_usage(work.parent).free >= 4 * MAX_TOTAL_BYTES,
+        "Gold work has insufficient free space",
+    )
     source, attempt = source_artifact(run_id, revision)
     work.mkdir()
     try:
@@ -416,15 +428,22 @@ def preserve(
         reader = read_client if read_client is not None else HfApi(token=False)
         parent = target(reader)
         receipt.update(
-            schema_version=1, status="dry_run_verified", source_revision=revision,
-            source_artifact=source, source_run_attempt=attempt,
-            content_id=manifest["content_id"], hub_parent_commit=parent,
-            result_scope="existing_frozen_families_only", scientific_admission=False,
+            schema_version=1,
+            status="dry_run_verified",
+            source_revision=revision,
+            source_artifact=source,
+            source_run_attempt=attempt,
+            content_id=manifest["content_id"],
+            hub_parent_commit=parent,
+            result_scope="existing_frozen_families_only",
+            scientific_admission=False,
             typed_index_rows=manifest["index"]["rows"],
             typed_index_status_counts=manifest["index"]["status_counts"],
             provider_verification=providers,
-            objects=[{"path_in_repo": p.path_in_repo, "size_bytes": p.size_bytes,
-                      "sha256": p.sha256} for p in payloads],
+            objects=[
+                {"path_in_repo": p.path_in_repo, "size_bytes": p.size_bytes, "sha256": p.sha256}
+                for p in payloads
+            ],
         )
         if occupied(reader, parent, payloads):
             receipt["remote_objects"] = pub.verify_remote(
@@ -437,8 +456,10 @@ def preserve(
             receipt["strict_gate"] = gate.wait_for_strict(revision)
             require_source(root, revision, True)
             again, again_attempt = source_artifact(run_id, revision)
-            require(again == source and again_attempt == attempt,
-                    "Gold provider artifact changed before publication")
+            require(
+                again == source and again_attempt == attempt,
+                "Gold provider artifact changed before publication",
+            )
             receipt["provider_verification"] = provider_receipt(bundle, manifest)
             writer = write_client if write_client is not None else HfApi()
             parent = target(writer)
@@ -450,8 +471,13 @@ def preserve(
                 receipt.update(status="already_published_verified", hub_verified_revision=parent)
             else:
                 pub.commit_verified_payloads(
-                    writer, pub.HUB_REPOSITORY, "scientific-gold-" + manifest["content_id"][:32],
-                    parent, payloads, payloads, receipt,
+                    writer,
+                    pub.HUB_REPOSITORY,
+                    "scientific-gold-" + manifest["content_id"][:32],
+                    parent,
+                    payloads,
+                    payloads,
+                    receipt,
                 )
         remote_revision = receipt.get("hub_commit") or receipt.get("hub_verified_revision")
         require(immutable(remote_revision), "Gold publication lacks immutable readback")

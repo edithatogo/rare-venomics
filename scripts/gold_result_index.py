@@ -102,13 +102,17 @@ def source_paths(root: Path = ROOT) -> tuple[str, ...]:
         freeze = strict(regular(root, freeze_path))
         names.add(freeze_path)
         names.update(ep.mapping(freeze["code_and_evidence"]))
-        names.update(release + "/" + leaf for leaf in ("manifest.json", "N2.json", "execution.json"))
+        names.update(
+            release + "/" + leaf for leaf in ("manifest.json", "N2.json", "execution.json")
+        )
         names.update(
             release + "/payloads/" + name + (".gz" if name.endswith(".csv") else "")
             for name in spec["outputs"]
         )
         if lane == "first-results":
-            names.update(analysis + "/" + stream + "/n1.json" for stream in ("v01", "bothrops", "t06"))
+            names.update(
+                analysis + "/" + stream + "/n1.json" for stream in ("v01", "bothrops", "t06")
+            )
         else:
             names.add(analysis + "/t06/n1.json")
     return tuple(sorted(names))
@@ -139,8 +143,13 @@ def validate_row(value: object) -> dict[str, Any]:
     ep.require(row["status"] in STATUSES, "Gold status differs")
     ep.identifier(row["attempt_id"])
     for name in (
-        "cell_id", "binding_sha256", "input_objects_sha256", "software_sha256",
-        "protocol_sha256", "parameters_sha256", "receipt_sha256",
+        "cell_id",
+        "binding_sha256",
+        "input_objects_sha256",
+        "software_sha256",
+        "protocol_sha256",
+        "parameters_sha256",
+        "receipt_sha256",
     ):
         ep.sha(row[name])
     ep.sha(row["source_revision"], 40)
@@ -148,11 +157,20 @@ def validate_row(value: object) -> dict[str, Any]:
         row["cell_id"] == row["binding_sha256"],
         "cell identity differs from exact scientific binding",
     )
-    for name in ("expected_outputs", "complete_outputs", "held_outputs", "failed_outputs", "null_outputs"):
+    for name in (
+        "expected_outputs",
+        "complete_outputs",
+        "held_outputs",
+        "failed_outputs",
+        "null_outputs",
+    ):
         ep.require(type(row[name]) is int and row[name] >= 0, "invalid full-family count")
     ep.require(row["expected_outputs"] == CONSUMERS[row["consumer"]], "family denominator changed")
     ep.require(
-        sum(row[name] for name in ("complete_outputs", "held_outputs", "failed_outputs", "null_outputs"))
+        sum(
+            row[name]
+            for name in ("complete_outputs", "held_outputs", "failed_outputs", "null_outputs")
+        )
         == row["expected_outputs"],
         "family outcomes do not reconcile",
     )
@@ -160,12 +178,16 @@ def validate_row(value: object) -> dict[str, Any]:
     expected_path = f"receipts/{row['cell_id']}/{row['attempt_id']}.json"
     ep.require(row["receipt_path"] == expected_path, "receipt locator differs")
     reasons = json.loads(
-        ep.text(row["reason_codes_json"]), object_pairs_hook=ep.unique, parse_constant=ep.reject_constant
+        ep.text(row["reason_codes_json"]),
+        object_pairs_hook=ep.unique,
+        parse_constant=ep.reject_constant,
     )
     ep.strings(reasons)
     ep.require(ep.canonical(reasons).decode() == row["reason_codes_json"], "noncanonical reasons")
     if row["status"] in SUCCESS:
-        ep.require(row["complete_outputs"] == row["expected_outputs"], "partial family cannot cache")
+        ep.require(
+            row["complete_outputs"] == row["expected_outputs"], "partial family cannot cache"
+        )
         ep.sha(row["output_family_sha256"])
         for name in ("workflow_run_id", "workflow_run_attempt"):
             ep.require(type(row[name]) is int and row[name] > 0, "missing actual workflow identity")
@@ -176,9 +198,12 @@ def validate_row(value: object) -> dict[str, Any]:
         )
     else:
         ep.require(
-            row["complete_outputs"] == 0 and row["null_outputs"] == 0
-            and row["held_outputs"] == (row["expected_outputs"] if row["status"] in {"held", "missing"} else 0)
-            and row["failed_outputs"] == (row["expected_outputs"] if row["status"] == "failed" else 0),
+            row["complete_outputs"] == 0
+            and row["null_outputs"] == 0
+            and row["held_outputs"]
+            == (row["expected_outputs"] if row["status"] in {"held", "missing"} else 0)
+            and row["failed_outputs"]
+            == (row["expected_outputs"] if row["status"] == "failed" else 0),
             "unverified family cannot report complete output objects",
         )
         ep.require(row["output_family_sha256"] is None, "unverified output has no cache identity")
@@ -199,14 +224,19 @@ def _arrow() -> tuple[Any, Any]:
 
 def arrow_schema(pa: Any) -> Any:
     return pa.schema(
-        [pa.field(name, getattr(pa, "bool_" if kind == "bool" else kind)(), nullable=nullable) for name, kind, nullable in FIELDS],
+        [
+            pa.field(name, getattr(pa, "bool_" if kind == "bool" else kind)(), nullable=nullable)
+            for name, kind, nullable in FIELDS
+        ],
         metadata={b"rare_venomics_gold_schema": b"scientific-result-families-v1"},
     )
 
 
 def write_index(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     ep.require(0 < len(rows) <= MAX_ROWS, "Gold row bound")
-    ordered = sorted((validate_row(row) for row in rows), key=lambda r: (r["cell_id"], r["attempt_id"]))
+    ordered = sorted(
+        (validate_row(row) for row in rows), key=lambda r: (r["cell_id"], r["attempt_id"])
+    )
     keys = [(row["cell_id"], row["attempt_id"]) for row in ordered]
     ep.require(len(keys) == len(set(keys)), "duplicate result attempt")
     ep.require(not path.exists() and not path.is_symlink(), "Gold index already exists")
@@ -215,14 +245,18 @@ def write_index(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     with path.open("xb") as stream:
         pq.write_table(table, stream, compression="zstd", version="2.6")
     ep.require(path.stat().st_size <= MAX_INDEX_BYTES, "Gold index exceeds bound")
-    pin = {"size_bytes": path.stat().st_size, "sha256": ep.digest(path.read_bytes())}
-    actual = read_index(path, pin["sha256"], pin["size_bytes"])
+    size_bytes = path.stat().st_size
+    sha256 = ep.digest(path.read_bytes())
+    pin = {"size_bytes": size_bytes, "sha256": sha256}
+    actual = read_index(path, sha256, size_bytes)
     ep.require(actual == ordered, "Parquet logical round trip differs")
     return {
         **pin,
         "rows": len(ordered),
         "logical_rows_sha256": digest(ordered),
-        "status_counts": {status: sum(row["status"] == status for row in ordered) for status in sorted(STATUSES)},
+        "status_counts": {
+            status: sum(row["status"] == status for row in ordered) for status in sorted(STATUSES)
+        },
     }
 
 
@@ -238,18 +272,25 @@ def read_index(path: Path, expected_sha256: str, expected_size_bytes: int) -> li
     metadata = parquet.metadata
     ep.require(metadata is not None, "Gold Parquet metadata missing")
     ep.require(
-        type(metadata.num_rows) is int and 0 < metadata.num_rows <= MAX_ROWS
-        and type(metadata.num_row_groups) is int and 0 < metadata.num_row_groups <= MAX_ROWS,
+        type(metadata.num_rows) is int
+        and 0 < metadata.num_rows <= MAX_ROWS
+        and type(metadata.num_row_groups) is int
+        and 0 < metadata.num_row_groups <= MAX_ROWS,
         "Gold Parquet metadata row bound",
     )
-    ep.require(parquet.schema_arrow.equals(arrow_schema(pa), check_metadata=True), "Gold Arrow schema differs")
+    ep.require(
+        parquet.schema_arrow.equals(arrow_schema(pa), check_metadata=True),
+        "Gold Arrow schema differs",
+    )
     expanded = 0
     declared_rows = 0
     for number in range(metadata.num_row_groups):
         group = metadata.row_group(number)
         ep.require(
-            type(group.num_rows) is int and group.num_rows > 0
-            and type(group.total_byte_size) is int and group.total_byte_size > 0,
+            type(group.num_rows) is int
+            and group.num_rows > 0
+            and type(group.total_byte_size) is int
+            and group.total_byte_size > 0,
             "invalid Gold Parquet row-group metadata",
         )
         declared_rows += group.num_rows
@@ -257,7 +298,9 @@ def read_index(path: Path, expected_sha256: str, expected_size_bytes: int) -> li
         ep.require(expanded <= MAX_INDEX_DECODED_BYTES, "Gold Parquet expansion exceeds bound")
     ep.require(declared_rows == metadata.num_rows, "Gold Parquet row-group denominator differs")
     table = parquet.read()
-    ep.require(table.schema.equals(arrow_schema(pa), check_metadata=True), "Gold Arrow schema differs")
+    ep.require(
+        table.schema.equals(arrow_schema(pa), check_metadata=True), "Gold Arrow schema differs"
+    )
     ep.require(table.num_rows == metadata.num_rows, "Gold materialized row count differs")
     rows = [validate_row(row) for row in table.to_pylist()]
     ep.require(
@@ -274,32 +317,34 @@ def read_index(path: Path, expected_sha256: str, expected_size_bytes: int) -> li
 def row_for_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
     binding = receipt["binding"]
     family = receipt["family"]
-    return validate_row({
-        "schema_version": 1,
-        "cell_id": receipt["cell_id"],
-        "consumer": receipt["consumer"],
-        "tier": binding["tier"],
-        "status": receipt["status"],
-        "attempt_id": receipt["attempt_id"],
-        "binding_sha256": digest(binding),
-        "input_objects_sha256": binding["input_objects_sha256"],
-        "software_sha256": binding["software_sha256"],
-        "protocol_sha256": binding["protocol_sha256"],
-        "parameters_sha256": binding["parameters_sha256"],
-        "source_revision": receipt["source_revision"],
-        "workflow_run_id": receipt.get("workflow_run_id"),
-        "workflow_run_attempt": receipt.get("workflow_run_attempt"),
-        "expected_outputs": family["expected"],
-        "complete_outputs": family["complete"],
-        "held_outputs": family["held"],
-        "failed_outputs": family["failed"],
-        "null_outputs": family["null"],
-        "output_family_sha256": receipt.get("output_family_sha256"),
-        "receipt_path": f"receipts/{receipt['cell_id']}/{receipt['attempt_id']}.json",
-        "receipt_sha256": digest(receipt),
-        "fresh_numerical_execution": receipt["fresh_numerical_execution"],
-        "reason_codes_json": ep.canonical(receipt["reason_codes"]).decode(),
-    })
+    return validate_row(
+        {
+            "schema_version": 1,
+            "cell_id": receipt["cell_id"],
+            "consumer": receipt["consumer"],
+            "tier": binding["tier"],
+            "status": receipt["status"],
+            "attempt_id": receipt["attempt_id"],
+            "binding_sha256": digest(binding),
+            "input_objects_sha256": binding["input_objects_sha256"],
+            "software_sha256": binding["software_sha256"],
+            "protocol_sha256": binding["protocol_sha256"],
+            "parameters_sha256": binding["parameters_sha256"],
+            "source_revision": receipt["source_revision"],
+            "workflow_run_id": receipt.get("workflow_run_id"),
+            "workflow_run_attempt": receipt.get("workflow_run_attempt"),
+            "expected_outputs": family["expected"],
+            "complete_outputs": family["complete"],
+            "held_outputs": family["held"],
+            "failed_outputs": family["failed"],
+            "null_outputs": family["null"],
+            "output_family_sha256": receipt.get("output_family_sha256"),
+            "receipt_path": f"receipts/{receipt['cell_id']}/{receipt['attempt_id']}.json",
+            "receipt_sha256": digest(receipt),
+            "fresh_numerical_execution": receipt["fresh_numerical_execution"],
+            "reason_codes_json": ep.canonical(receipt["reason_codes"]).decode(),
+        }
+    )
 
 
 def validate_receipt(
@@ -319,10 +364,16 @@ def validate_receipt(
         ep.require(task["status"] == "ready", "held task cannot supply a cache result")
         expected = expected_outputs(task["consumer"], root)
         ep.require(receipt["outputs"] == expected, "complete output family differs")
-        ep.require(receipt["output_family_sha256"] == digest(expected), "output family hash differs")
+        ep.require(
+            receipt["output_family_sha256"] == digest(expected), "output family hash differs"
+        )
         ep.require(family_dir is not None, "full result bytes required")
         assert family_dir is not None
-        names = {p.relative_to(family_dir).as_posix() for p in family_dir.rglob("*") if p.is_file() or p.is_symlink()}
+        names = {
+            p.relative_to(family_dir).as_posix()
+            for p in family_dir.rglob("*")
+            if p.is_file() or p.is_symlink()
+        }
         ep.require(names == {row["path"] for row in expected}, "missing or extra family files")
         for output in expected:
             ep.model_eval.verify_artifact(
@@ -338,7 +389,9 @@ def validate_receipt(
     return row
 
 
-def write_export(plan: dict[str, Any], attempts: list[dict[str, Any]], output: Path) -> dict[str, Any]:
+def write_export(
+    plan: dict[str, Any], attempts: list[dict[str, Any]], output: Path
+) -> dict[str, Any]:
     ep.require(not output.exists() and not output.is_symlink(), "Gold export must be fresh")
     ep.require(0 < len(attempts) <= MAX_ROWS, "attempt bound")
     output.mkdir(parents=True)
@@ -369,7 +422,10 @@ def write_export(plan: dict[str, Any], attempts: list[dict[str, Any]], output: P
     index = write_index(rows, output / INDEX_NAME)
     names = sorted(p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file())
     objects = [file_record(output, name) for name in names]
-    ep.require(len(objects) < MAX_FILES and sum(row["size_bytes"] for row in objects) <= MAX_BYTES, "export bound")
+    ep.require(
+        len(objects) < MAX_FILES and sum(row["size_bytes"] for row in objects) <= MAX_BYTES,
+        "export bound",
+    )
     content = {
         "schema_version": 1,
         "record_type": "scientific_gold_export",
@@ -384,7 +440,10 @@ def write_export(plan: dict[str, Any], attempts: list[dict[str, Any]], output: P
     }
     manifest = {**content, "content_id": digest(content)}
     manifest_raw = ep.canonical(manifest)
-    ep.require(sum(row["size_bytes"] for row in objects) + len(manifest_raw) <= MAX_BYTES, "complete export byte bound")
+    ep.require(
+        sum(row["size_bytes"] for row in objects) + len(manifest_raw) <= MAX_BYTES,
+        "complete export byte bound",
+    )
     (output / "output-manifest.json").write_bytes(manifest_raw)
     validate_export(output, source_revision=plan["source_revision"])
     return manifest
@@ -392,13 +451,25 @@ def write_export(plan: dict[str, Any], attempts: list[dict[str, Any]], output: P
 
 def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict[str, Any]:
     manifest = strict(regular(bundle, "output-manifest.json"))
-    ep.mapping(manifest, {
-        "schema_version", "record_type", "source_revision", "orchestration_run_id",
-        "orchestration_run_attempt", "plan_sha256", "index", "objects",
-        "scientific_admission", "result_scope", "content_id",
-    })
+    ep.mapping(
+        manifest,
+        {
+            "schema_version",
+            "record_type",
+            "source_revision",
+            "orchestration_run_id",
+            "orchestration_run_attempt",
+            "plan_sha256",
+            "index",
+            "objects",
+            "scientific_admission",
+            "result_scope",
+            "content_id",
+        },
+    )
     ep.require(
-        type(manifest["schema_version"]) is int and manifest["schema_version"] == 1
+        type(manifest["schema_version"]) is int
+        and manifest["schema_version"] == 1
         and manifest["record_type"] == "scientific_gold_export"
         and manifest["scientific_admission"] is False
         and manifest["result_scope"] == "existing_frozen_families_only",
@@ -413,13 +484,25 @@ def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict
     ep.require(0 < len(objects) < MAX_FILES, "Gold object count bound")
     for row in objects:
         ep.mapping(row, {"path", "size_bytes", "sha256"})
-        ep.require(type(row["size_bytes"]) is int and 0 <= row["size_bytes"] <= MAX_BYTES, "Gold object size bound")
+        ep.require(
+            type(row["size_bytes"]) is int and 0 <= row["size_bytes"] <= MAX_BYTES,
+            "Gold object size bound",
+        )
         ep.sha(row["sha256"])
     names = [ep.relative(row["path"]) for row in objects]
-    ep.require(len(names) == len(set(names)) and names == sorted(names), "Gold inventory order/duplicates")
-    actual = {p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file() or p.is_symlink()}
+    ep.require(
+        len(names) == len(set(names)) and names == sorted(names), "Gold inventory order/duplicates"
+    )
+    actual = {
+        p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file() or p.is_symlink()
+    }
     ep.require(actual == set(names) | {"output-manifest.json"}, "Gold export inventory differs")
-    ep.require(sum(row["size_bytes"] for row in objects) + regular(bundle, "output-manifest.json").stat().st_size <= MAX_BYTES, "Gold export size bound")
+    ep.require(
+        sum(row["size_bytes"] for row in objects)
+        + regular(bundle, "output-manifest.json").stat().st_size
+        <= MAX_BYTES,
+        "Gold export size bound",
+    )
     for row in objects:
         ep.require(file_record(bundle, row["path"]) == row, "Gold object hash differs")
     plan = strict(regular(bundle, "plan.json"))
@@ -430,20 +513,29 @@ def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict
             type(manifest[key]) is int and manifest[key] >= 0 and plan[key] == manifest[key],
             "Gold orchestration binding differs",
         )
-    index = cast(dict[str, Any], ep.mapping(manifest["index"], {"path", "size_bytes", "sha256", "rows", "logical_rows_sha256", "status_counts"}))
+    index = cast(
+        dict[str, Any],
+        ep.mapping(
+            manifest["index"],
+            {"path", "size_bytes", "sha256", "rows", "logical_rows_sha256", "status_counts"},
+        ),
+    )
     ep.require(index["path"] == INDEX_NAME, "Gold index name differs")
     rows = read_index(regular(bundle, INDEX_NAME), index["sha256"], index["size_bytes"])
     ep.require(
         len(rows) == index["rows"]
         and digest(rows) == index["logical_rows_sha256"]
-        and index["status_counts"] == {status: sum(row["status"] == status for row in rows) for status in sorted(STATUSES)},
+        and index["status_counts"]
+        == {status: sum(row["status"] == status for row in rows) for status in sorted(STATUSES)},
         "Gold logical rows differ",
     )
     tasks = {row["cell_id"]: row for row in plan["tasks"]}
     accounted = {"plan.json", INDEX_NAME}
     for row in rows:
         if row["status"] == "passed":
-            ep.require(row["source_revision"] == manifest["source_revision"], "fresh result source differs")
+            ep.require(
+                row["source_revision"] == manifest["source_revision"], "fresh result source differs"
+            )
         receipt = strict(regular(bundle, row["receipt_path"]))
         ep.require(digest(receipt) == row["receipt_sha256"], "Gold receipt differs")
         task = tasks.get(row["cell_id"])

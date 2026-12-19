@@ -16,9 +16,7 @@ import test_gold_workflow as controls  # noqa: E402
 DRY_NAME = "Qualify the exact typed candidate without publication"
 PUBLISH_NAME = "Publish through the existing guarded client and qualify immutable graph queries"
 RECEIPT_NAME = "Retain bounded aggregate publication and failure observations"
-CLEANUP_NAME = (
-    "Remove all ephemeral weights caches inputs generated output and encoder receipts"
-)
+CLEANUP_NAME = "Remove all ephemeral weights caches inputs generated output and encoder receipts"
 STAGES = (
     "source",
     "install",
@@ -83,6 +81,29 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
         self.assertNotIn("HF_TOKEN:", self.job)
         self.assertIn("ref: ${{ github.sha }}", self.job)
         self.assertIn("persist-credentials: false", self.job)
+
+    def test_runner_cache_paths_are_initialized_after_runner_allocation(self):
+        self.assertNotIn("${{ runner.", self.job.split("    steps:", 1)[0])
+        runner = self.base / "allocated runner"
+        runner.mkdir()
+        environment = self.base / "step-environment"
+        step = controls.step_block(self.job, "Initialize isolated graph publication paths")
+        overrides = {"RUNNER_TEMP": str(runner), "GITHUB_ENV": str(environment)}
+        result = self.run_script(step, env=overrides)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        original = environment.read_text()
+        work = runner / "graph-publication"
+        self.assertEqual(
+            dict(line.split("=", 1) for line in original.splitlines()),
+            {
+                "GRAPH_WORK": str(work),
+                "HF_HOME": str(work / "hub-cache"),
+                "UV_CACHE_DIR": str(work / "uv-cache"),
+            },
+        )
+        self.assertTrue((work / "evidence").is_dir())
+        self.assertNotEqual(self.run_script(step, env=overrides).returncode, 0)
+        self.assertEqual(environment.read_text(), original)
 
     def test_both_audited_runtimes_and_offline_replay_precede_any_writer(self):
         order = (

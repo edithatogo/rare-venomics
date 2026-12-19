@@ -1638,7 +1638,6 @@ jobs:
       TOKENIZERS_PARALLELISM: 'false'
       OMP_NUM_THREADS: '2'
       HF_HUB_DISABLE_TELEMETRY: '1'
-      UV_CACHE_DIR: ${{ runner.temp }}/graph-publication/uv-cache
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
@@ -1653,6 +1652,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/graph-publication/evidence"
           printf '%s\n' \
             "GRAPH_WORK=$RUNNER_TEMP/graph-publication" \
+            "UV_CACHE_DIR=$RUNNER_TEMP/graph-publication/uv-cache" \
             "HF_HOME=$RUNNER_TEMP/graph-publication/hub-cache" >> "$GITHUB_ENV"
       - name: Checkout exact graph source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

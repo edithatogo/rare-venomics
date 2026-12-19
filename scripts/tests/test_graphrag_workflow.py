@@ -136,7 +136,8 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
         self.assertIn("runs-on: ubuntu-24.04", self.job)
         self.assertIn("timeout-minutes: 30", self.job)
         self.assertIn("permissions:\n      contents: read", self.job)
-        self.assertIn("ref: ${{ github.sha }}", self.job)
+        self.assertNotIn("          ref:", self.job)
+        self.assertNotIn("          repository:", self.job)
         self.assertIn("persist-credentials: false", self.job)
         self.assertIn("python-version: '3.12.16'", self.job)
         self.assertIn("enable-cache: false", self.job)
@@ -164,6 +165,106 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
         self.assertIn("--with pyarrow==26.0.1 --with duckdb==2.0.1", dry)
         self.assertIn("python tools/hf-release/graph_release.py", dry)
         self.assertIn('--source-revision "$SOURCE_REVISION"', dry)
+
+    def test_runner_paths_are_initialized_only_after_runner_allocation(self):
+        header = self.job.split("    steps:", 1)[0]
+        self.assertNotIn("${{ runner.", header)
+        runner = self.base / "fresh runner"
+        runner.mkdir()
+        environment_file = self.base / "step-environment"
+        command = [
+            "bash",
+            "-c",
+            self.script("Initialize isolated graph qualification paths"),
+        ]
+        environment = {
+            **self.env,
+            "RUNNER_TEMP": str(runner),
+            "GITHUB_ENV": str(environment_file),
+        }
+        result = subprocess.run(
+            command,
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        work = runner / "graph-biomedical"
+        original = environment_file.read_text()
+        self.assertEqual(
+            dict(line.split("=", 1) for line in original.splitlines()),
+            {
+                "GRAPH_WORK": str(work),
+                "HF_HOME": str(work / "hub-cache"),
+                "UV_CACHE_DIR": str(work / "uv-cache"),
+            },
+        )
+        self.assertTrue((work / "evidence").is_dir())
+        repeated = subprocess.run(
+            command,
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        self.assertNotEqual(repeated.returncode, 0)
+        self.assertEqual(environment_file.read_text(), original)
+
+    def test_both_event_bound_checkouts_stop_source_drift_before_repository_code(self):
+        binary = self.base / "source-check-bin"
+        binary.mkdir()
+        git = binary / "git"
+        git.write_text(
+            '#!/bin/sh\n'
+            'test "$#" -eq 2 && test "$1" = rev-parse && test "$2" = HEAD || exit 64\n'
+            'printf "%s\\n" "$OBSERVED_REVISION"\n'
+            'exit "$GIT_EXIT"\n'
+        )
+        git.chmod(0o700)
+        for job, name, next_step in (
+            (
+                self.metadata,
+                "Verify event-bound metadata checkout",
+                "      - uses: astral-sh/setup-uv@",
+            ),
+            (
+                self.job,
+                "Verify event-bound biomedical checkout",
+                "      - name: Set up isolated encoder Python",
+            ),
+        ):
+            self.assertNotIn("          ref:", job)
+            self.assertNotIn("          repository:", job)
+            self.assertIn("persist-credentials: false", job)
+            self.assertIn("submodules: false", job)
+            self.assertLess(job.index("uses: actions/checkout@"), job.index(name))
+            self.assertLess(job.index(name), job.index(next_step))
+            block = job.split("      - name: " + name + "\n", 1)[1].split("\n      - ", 1)[0]
+            script = textwrap.dedent(block.split("        run: |\n", 1)[1])
+            for observed, exit_code, accepted in (
+                (REVISION, "0", True),
+                ("f" * 40, "0", False),
+                (REVISION, "17", False),
+            ):
+                with self.subTest(job=name, observed=observed, git_exit=exit_code):
+                    result = subprocess.run(
+                        ["/bin/bash", "-c", script],
+                        env={
+                            **self.env,
+                            "PATH": str(binary) + os.pathsep + os.defpath,
+                            "GITHUB_SHA": REVISION,
+                            "OBSERVED_REVISION": observed,
+                            "GIT_EXIT": exit_code,
+                        },
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        timeout=30,
+                    )
+                    self.assertEqual(result.returncode == 0, accepted, result.stderr)
 
     def test_actual_runtime_paths_are_audited_before_any_model_execution(self):
         audit = self.python_script("Audit both actual installed runtime inventories")
@@ -260,7 +361,13 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
 
     def test_missing_changed_or_unqualified_receipts_cannot_complete(self):
         for change in (
-            "missing", "changed-source", "snapshot", "quality", "nonfinite", "shape", "oversize"
+            "missing",
+            "changed-source",
+            "snapshot",
+            "quality",
+            "nonfinite",
+            "shape",
+            "oversize",
         ):
             with self.subTest(change=change):
                 self.write_fixture_receipts()
