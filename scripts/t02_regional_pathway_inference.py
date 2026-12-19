@@ -305,10 +305,7 @@ def load_admitted_limma_results(bundle_path: Path, role: str) -> dict[str, dict[
     rows = fit_rows(results_path)
     if not rows:
         raise ValueError("Empty limma results file")
-    return {
-        row["id"]: {column: float(row[column]) for column in FIT_COLUMNS[1:]}
-        for row in rows
-    }
+    return {row["id"]: {column: float(row[column]) for column in FIT_COLUMNS[1:]} for row in rows}
 
 
 def load_region_membership(membership_path: Path) -> list[RegionMembership]:

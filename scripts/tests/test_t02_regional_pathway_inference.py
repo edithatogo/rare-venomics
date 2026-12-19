@@ -1221,7 +1221,13 @@ class T02RealExecutionTests(unittest.TestCase):
         discovery_results["cg05"] = {"effect": -0.4}
         replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
+        probe_to_gene = {
+            "cg01": "GENE1",
+            "cg02": "GENE1",
+            "cg03": "GENE2",
+            "cg04": "GENE3",
+            "cg05": "GENE4",
+        }
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -1670,7 +1676,13 @@ class T02RealExecutionTests(unittest.TestCase):
         discovery_results["cg05"] = {"effect": -0.4}
         replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
+        probe_to_gene = {
+            "cg01": "GENE1",
+            "cg02": "GENE1",
+            "cg03": "GENE2",
+            "cg04": "GENE3",
+            "cg05": "GENE4",
+        }
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
@@ -2073,7 +2085,13 @@ class T02RealExecutionTests(unittest.TestCase):
         discovery_results["cg05"] = {"effect": -0.4}
         replication_results["cg05"] = {"effect": -0.3}
         gene_universe = ["GENE1", "GENE2", "GENE3", "GENE4"]
-        probe_to_gene = {"cg01": "GENE1", "cg02": "GENE1", "cg03": "GENE2", "cg04": "GENE3", "cg05": "GENE4"}
+        probe_to_gene = {
+            "cg01": "GENE1",
+            "cg02": "GENE1",
+            "cg03": "GENE2",
+            "cg04": "GENE3",
+            "cg05": "GENE4",
+        }
         pathway_results, bh_summary = t02.run_pathway_inference_real(
             discovery_results,
             replication_results,
