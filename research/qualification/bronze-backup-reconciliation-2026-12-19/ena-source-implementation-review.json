@@ -4,7 +4,7 @@
   "source_base": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
   "authored_on": "2026-12-19",
   "author": "/root/rust_science_assurance",
-  "status": "pending_independent_repair_delta_review",
+  "status": "accepted_source_only",
   "review_mode": "source_only",
   "source_bindings": [
     {
@@ -54,7 +54,22 @@
     "no_duplicate_catalogue": "Existing Rust catalogue only has GEO/PRIDE routing. This source-specific stdlib adapter fills the one requested ENA metadata contract without altering native catalogue seeds or introducing another service.",
     "scope_limit": "Metadata receiving is not raw-read preservation, file content verification, scientific admission or donor/library resolution."
   },
-  "independent_reviews": [],
+  "independent_reviews": [
+    {
+      "reviewer": "/root/p0_assets_bronze",
+      "reviewer_kind": "separate_agent",
+      "mode": "source_only",
+      "reviewed_commits": [
+        "4f218f69334808f744fc3a6f0a7895899b245ca3",
+        "12438b97daefd742ffe0b30f2900c574940e9aae"
+      ],
+      "decision": "accepted_source_only",
+      "scope": "Read all four initial files and reused acquisition.download, then the complete three-file successor diff. Confirmed exact integer/canonical spec binding, residual-cleanup failure and both regression cases; no other blocking defect found.",
+      "tests_executed": false,
+      "live_provider_response_observed": false,
+      "not_human_peer_review": true
+    }
+  ],
   "receiving_requirements": [
     "Actual separate-agent source review of this exact candidate, with any repairs and updated source bindings.",
     "Root-owned manual-only default-false discovery workflow wiring and existing T09 ownership/lifecycle integration.",
