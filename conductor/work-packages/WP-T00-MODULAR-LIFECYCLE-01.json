@@ -1,0 +1,61 @@
+{
+  "id": "WP-T00-MODULAR-LIFECYCLE-01",
+  "objective": "Receive shared retained-history capacity, truthful package telemetry and exact same-run read-only workflow handoffs without modifying scientific or trusted-publisher boundaries.",
+  "status": "active",
+  "milestones": [
+    "T00.modular_workflows",
+    "T00.context",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "feat/modular-workflow-lifecycle-20261219",
+  "pull_request": 426,
+  "acceptance": [
+    "Protected central receiving and exact context-engine bytes are verified; the existing 100 records remain unchanged and the successor record passes native validation.",
+    "Work-package telemetry derives unfinished and received counts; no local hard-coded total cap.",
+    "Both metadata-only shards receive the same verified graph artifact and reject changed payloads, stale source or non-dry-run requests.",
+    "Discovery PR consumes the same-run producer report and does not force-reset branches; actual scheduled writer execution remains separately qualified.",
+    "Current-base installed native-hook, hosted assurance and provider checks pass; independent review and exact main receiving are retained."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/context-engine.json",
+    "conductor/tracks/t08-graphrag-factorial/plan.md",
+    "research/qualification/modular-workflows-2026-12-19/producer-and-baseline.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        ".github/workflows/reusable-analysis-tranche.yml",
+        ".github/workflows/reusable-discovery-intake.yml",
+        ".github/workflows/reusable-graphrag-build.yml",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "scripts/dataset_backup_inventory.py",
+        "scripts/tests/test_dataset_backup_inventory.py",
+        "scripts/tests/test_modular_workflows.py",
+        "conductor/context-engine.json",
+        "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
+        "research/qualification/modular-workflows-2026-12-19/producer-and-baseline.json",
+        "scripts/tests/test_discovery_auto_pr.py",
+        "conductor/workflow.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/modular-workflows-2026-12-19/producer-and-baseline.json",
+      "sha256": "067ca27aed5787a35e67deed032b50b0724f912863ab0a0837ba95b5d3fffb9a",
+      "source_sha": "b6a1d39ea00ba1ed50b20e952b67da8e284ea20d"
+    }
+  ],
+  "exclusions": [
+    "Preserve all 100 historical/active records and existing PR423 and PR425 ownership. No source manifest or study-evidence pin changes.",
+    "Existing trusted publish-hf.yml remains the sole public data writer; no new credential, paid runner, empirical or private scientific execution.",
+    "No automatic status transition, archival deletion, force push, or scientific milestone promotion."
+  ]
+}

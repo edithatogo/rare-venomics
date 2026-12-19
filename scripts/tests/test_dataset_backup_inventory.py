@@ -26,7 +26,12 @@ class TestDatasetBackupInventory(unittest.TestCase):
         self.assertEqual(summary["core_dataset_count"], 29)
         self.assertEqual(summary["pending_envenomation_sources"], 18)
         self.assertIn("cpic_corpus", summary["external_snapshots"])
-        self.assertEqual(summary["work_packages_total"], 100)
+        self.assertGreater(summary["work_packages_total"], 0)
+        self.assertEqual(
+            summary["work_packages_total"],
+            summary["work_packages_received"] + summary["work_packages_unfinished"],
+        )
+        self.assertGreater(summary["work_packages_registry_bytes"], 0)
         self.assertTrue(summary["zero_local_retention"])
 
         plan = dbi.plan_backup_batch(ROOT)
@@ -215,6 +220,10 @@ class TestDatasetBackupInventory(unittest.TestCase):
             res2 = dbi.audit_backup_inventory(fake)
             self.assertEqual(res2["pending_envenomation_sources"], 18)
             self.assertEqual(res2["received_work_packages_archivable"], 1)
+            self.assertEqual(res2["work_packages_received"], 1)
+            self.assertEqual(res2["work_packages_unfinished"], 1)
+            self.assertEqual(res2["work_packages_total"], 2)
+            self.assertNotIn("work_packages_cap", res2)
 
             shutil.rmtree(fake / "conductor/work-packages")
             with self.assertRaisesRegex(ValueError, "work-packages directory missing"):
