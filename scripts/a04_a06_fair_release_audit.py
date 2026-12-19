@@ -23,9 +23,14 @@ MILESTONES: tuple[str, str] = ("A04.fair_research_software", "A06.release_assura
 EXPECTED_LICENSE = "Apache-2.0"
 METH_QC_MEMBER = "crates/meth-qc"
 METH_QC_LICENSE = "GPL-2.0-or-later"
+METH_ENRICHMENT_MEMBER = "crates/meth-enrichment"
+METH_ENRICHMENT_LICENSE = "GPL-2.0-only"
 # Reviewed complete texts: changes require a new explicit licence disposition.
 METH_QC_LICENSE_SHA256 = "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
-METH_QC_NOTICE_SHA256 = "fdba3afba4d05bb2ee68c523ea4e8aa48073bcde9f8f196d1885369fcec12116"
+METH_QC_NOTICE_SHA256 = "26d13c96627a56f5e2962dbef8d8126e209c31a081f42c79b1ef55897c7547ca"
+GPL3_LICENSE_SHA256 = "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0"
+METH_ENRICHMENT_LICENSE_SHA256 = "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+METH_ENRICHMENT_NOTICE_SHA256 = "ebb6a44b1ad9e9dbd10560ecdd7471f852aa5da524c76aead6c33125b1a7587f"
 EXPECTED_REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
 EXPECTED_TITLE = "Rare Venomics"
 PUBLICATION_PATH = "research/qualification/software-release-2026-12-16/publication.json"
@@ -494,40 +499,118 @@ def _audit_catalogue_cargo(repo_root: Path, findings: list[AuditFinding]) -> dic
     }
 
 
-def _audit_meth_qc_disposition(
+def _audit_reviewed_method_disposition(
     repo_root: Path,
     member: str,
-    package: dict[str, Any],
+    manifest: dict[str, Any],
+    workspace: dict[str, Any],
     findings: list[AuditFinding],
+    *,
+    expected_member: str,
 ) -> dict[str, Any]:
-    """Verify the one named, non-publishable GPL crate and its complete notices."""
+    """Check only the two named reviewed boundaries, never a generic GPL exception."""
+    expected_features: dict[str, list[str]]
+    expected_dependencies: dict[str, dict[str, bool]]
+    if expected_member == METH_QC_MEMBER:
+        name, license_id = "meth-qc", METH_QC_LICENSE
+        disposition_name = "meth-qc-feature-qualified-gpl-v2"
+        documents_expected = (
+            (f"tools/sesame-rs/{METH_QC_MEMBER}/LICENSE", METH_QC_LICENSE_SHA256),
+            (f"tools/sesame-rs/{METH_QC_MEMBER}/NOTICE.md", METH_QC_NOTICE_SHA256),
+            (
+                f"tools/sesame-rs/{METH_QC_MEMBER}/LICENSE-GPL-3.0-or-later",
+                GPL3_LICENSE_SHA256,
+            ),
+            ("LICENSES/GPL-2.0-or-later.txt", METH_QC_LICENSE_SHA256),
+            ("LICENSES/GPL-3.0-or-later.txt", GPL3_LICENSE_SHA256),
+        )
+        expected_features = {"default": [], "idat": ["dep:meth-io", "dep:meth-types"]}
+        expected_dependencies = {
+            "meth-io": {"workspace": True, "optional": True},
+            "meth-types": {"workspace": True, "optional": True},
+        }
+        feature_licenses = {
+            "default": METH_QC_LICENSE,
+            "no-default-features": METH_QC_LICENSE,
+            "idat_combined_binary": "GPL-3.0-or-later",
+        }
+    elif expected_member == METH_ENRICHMENT_MEMBER:
+        name, license_id = "meth-enrichment", METH_ENRICHMENT_LICENSE
+        disposition_name = "meth-enrichment-gpl-2.0-only-stdlib-v1"
+        documents_expected = (
+            (
+                f"tools/sesame-rs/{METH_ENRICHMENT_MEMBER}/LICENSE",
+                METH_ENRICHMENT_LICENSE_SHA256,
+            ),
+            (
+                f"tools/sesame-rs/{METH_ENRICHMENT_MEMBER}/NOTICE.md",
+                METH_ENRICHMENT_NOTICE_SHA256,
+            ),
+            ("LICENSES/GPL-2.0-only.txt", METH_ENRICHMENT_LICENSE_SHA256),
+        )
+        expected_features = {"default": []}
+        expected_dependencies = {}
+        feature_licenses = {
+            "default": METH_ENRICHMENT_LICENSE,
+            "no-default-features": METH_ENRICHMENT_LICENSE,
+        }
+    else:
+        raise ValueError("no reviewed method licence disposition for this member")
+
+    package = _as_dict(manifest.get("package")) or {}
     member_rel = f"tools/sesame-rs/{member}/Cargo.toml"
-    expected_rel = f"tools/sesame-rs/{METH_QC_MEMBER}/Cargo.toml"
+    expected_rel = f"tools/sesame-rs/{expected_member}/Cargo.toml"
     root = repo_root.resolve()
     checks = {
-        "exact_member_path": member == METH_QC_MEMBER,
+        "exact_member_path": member == expected_member,
         "canonical_manifest_path": (repo_root / member_rel).resolve() == root / expected_rel,
-        "exact_package_name": package.get("name") == "meth-qc",
-        "explicit_license": package.get("license") == METH_QC_LICENSE,
+        "exact_package_name": package.get("name") == name,
+        "explicit_license": package.get("license") == license_id,
+        "no_license_file_override": "license-file" not in package,
         "not_publishable": package.get("publish") is False,
+        "exact_reviewed_features": manifest.get("features") == expected_features,
+        "exact_reviewed_dependencies": manifest.get("dependencies", {}) == expected_dependencies,
+        "no_unreviewed_dependency_tables": all(
+            manifest.get(key, {}) == {}
+            for key in ("dev-dependencies", "build-dependencies", "target")
+        ),
+        "no_unreviewed_link_or_build": package.get("build", False) is False
+        and package.get("links") is None
+        and not (root / f"tools/sesame-rs/{expected_member}/build.rs").exists(),
     }
-    for name, passed in checks.items():
+    if expected_member == METH_QC_MEMBER:
+        workspace_dependencies = _as_dict(workspace.get("dependencies")) or {}
+        dependencies = _as_dict(manifest.get("dependencies")) or {}
+        checks["optional_dependency_flags_are_boolean"] = all(
+            isinstance(dependencies.get(dependency), dict)
+            and dependencies[dependency].get("workspace") is True
+            and dependencies[dependency].get("optional") is True
+            for dependency in ("meth-io", "meth-types")
+        )
+        checks["idat_dependencies_are_workspace_members"] = all(
+            f"crates/{dependency}" in workspace.get("members", [])
+            for dependency in ("meth-io", "meth-types")
+        )
+        checks["exact_optional_idat_workspace_paths"] = all(
+            workspace_dependencies.get(dependency)
+            == {"path": f"crates/{dependency}", "default-features": False}
+            and isinstance(workspace_dependencies.get(dependency), dict)
+            and workspace_dependencies[dependency].get("default-features") is False
+            for dependency in ("meth-io", "meth-types")
+        )
+    for check, passed in checks.items():
         if not passed:
             findings.append(
                 AuditFinding(
                     "license_mismatch",
                     "metadata",
                     member_rel,
-                    f"meth-qc licence disposition failed: {name}",
+                    f"{name} licence disposition failed: {check}",
                 )
             )
 
     documents: list[dict[str, Any]] = []
-    for rel, expected_sha256 in (
-        (f"tools/sesame-rs/{METH_QC_MEMBER}/LICENSE", METH_QC_LICENSE_SHA256),
-        (f"tools/sesame-rs/{METH_QC_MEMBER}/NOTICE.md", METH_QC_NOTICE_SHA256),
-        ("LICENSES/GPL-2.0-or-later.txt", METH_QC_LICENSE_SHA256),
-    ):
+    for rel, expected_sha256 in documents_expected:
         path = repo_root / rel
         regular_file = path.is_file() and path.resolve() == root / rel
         digest = _sha256_file(path) if regular_file else None
@@ -547,13 +630,15 @@ def _audit_meth_qc_disposition(
                     "license_mismatch",
                     "metadata",
                     rel,
-                    "meth-qc requires the complete reviewed licence or provenance notice",
+                    f"{name} requires the complete reviewed licence or provenance notice",
                 )
             )
     return {
-        "name": "meth-qc-gpl-2.0-or-later-v1",
+        "name": disposition_name,
         "checks": checks,
         "documents": documents,
+        "feature_licenses": feature_licenses,
+        "gpl_v2_only_idat_combination_permitted": False,
         "verified": all(checks.values())
         and all(document["matches_reviewed_text"] for document in documents),
     }
@@ -591,6 +676,18 @@ def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[s
             AuditFinding("title_name_mismatch", "metadata", rel, "missing workspace.members")
         )
 
+    if isinstance(raw_members, list) and (
+        len(members) != len(cast(list[object], raw_members)) or len(members) != len(set(members))
+    ):
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                "workspace member identities must be unique literal strings",
+            )
+        )
+
     member_records: list[dict[str, Any]] = []
     for member in sorted(members):
         member_rel = f"tools/sesame-rs/{member}/Cargo.toml"
@@ -610,8 +707,22 @@ def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[s
             inherited = False
         disposition = None
         if member == METH_QC_MEMBER or m_name == "meth-qc":
-            disposition = _audit_meth_qc_disposition(repo_root, member, m_pkg, findings)
-        if member != METH_QC_MEMBER and resolved_lic != EXPECTED_LICENSE:
+            disposition = _audit_reviewed_method_disposition(
+                repo_root, member, m_data, workspace, findings, expected_member=METH_QC_MEMBER
+            )
+        elif member == METH_ENRICHMENT_MEMBER or m_name == "meth-enrichment":
+            disposition = _audit_reviewed_method_disposition(
+                repo_root,
+                member,
+                m_data,
+                workspace,
+                findings,
+                expected_member=METH_ENRICHMENT_MEMBER,
+            )
+        if (
+            member not in (METH_QC_MEMBER, METH_ENRICHMENT_MEMBER)
+            and resolved_lic != EXPECTED_LICENSE
+        ):
             findings.append(
                 AuditFinding(
                     "license_mismatch",

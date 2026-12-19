@@ -169,6 +169,35 @@ class ContractTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(replay.pub.ReleaseError):
                 replay.validate_provider(altered, source)
 
+    def test_explicit_repository_parameters_do_not_change_the_legacy_contract(self):
+        source = fixture()["source_artifacts"][0]
+        source.update(repository="edithatogo/limma-rust", repository_id=1467383364)
+        data = provider(source)
+        data["workflow_run"].update(repository_id=1467383364, head_repository_id=1467383364)
+        replay.validate_provider(data, source, repository_id=1467383364)
+        with self.assertRaises(replay.pub.ReleaseError):
+            replay.validate_provider(data, source)
+        record = fixture()
+        record["source_artifacts"][0] = source
+        with self.assertRaises(replay.pub.ReleaseError):
+            replay.read_contract(json.dumps(record).encode())
+        with tempfile.TemporaryDirectory() as temp:
+            for repository, repository_id in (
+                (replay.gate.REPOSITORY, replay.gate.REPOSITORY_ID),
+                ("edithatogo/limma-rust", True),
+                ("../limma-rust", 1467383364),
+            ):
+                with (
+                    self.subTest(repository=repository),
+                    self.assertRaises(replay.pub.ReleaseError),
+                ):
+                    replay.download_artifact(
+                        source,
+                        Path(temp) / "unused",
+                        repository=repository,
+                        repository_id=repository_id,
+                    )
+
 
 class DownloadAndArchiveTests(unittest.TestCase):
     def download(self, data, *, return_code=0, timeout=False):
@@ -200,6 +229,36 @@ class DownloadAndArchiveTests(unittest.TestCase):
 
     def test_download_preserves_exact_bytes(self):
         self.download(ZIP)
+
+    def test_explicit_repository_uses_the_same_bounded_transport(self):
+        source = fixture()["source_artifacts"][0]
+        source.update(repository="edithatogo/limma-rust", repository_id=1467383364)
+        metadata = provider(source)
+        metadata["workflow_run"].update(repository_id=1467383364, head_repository_id=1467383364)
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp) / "archive.zip"
+            with (
+                patch.object(
+                    replay.subprocess,
+                    "run",
+                    return_value=types.SimpleNamespace(stdout=json.dumps(metadata).encode()),
+                ) as request,
+                patch.object(
+                    replay.subprocess,
+                    "Popen",
+                    side_effect=lambda *a, **k: POPEN(
+                        [sys.executable, "-c", f"import os; os.write(1, {ZIP!r})"], **k
+                    ),
+                ),
+            ):
+                replay.download_artifact(
+                    source,
+                    destination,
+                    repository="edithatogo/limma-rust",
+                    repository_id=1467383364,
+                )
+                self.assertEqual(destination.read_bytes(), ZIP)
+                self.assertIn("repos/edithatogo/limma-rust/", request.call_args.args[0][2])
 
     def test_oversize_failed_and_stalled_downloads_fail(self):
         for data, return_code, timeout in [

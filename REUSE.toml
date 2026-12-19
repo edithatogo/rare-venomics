@@ -108,7 +108,7 @@ path = "tools/sesame-rs/crates/meth-qc/**"
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Rare Venomics contributors"
 SPDX-License-Identifier = "GPL-2.0-or-later"
-SPDX-FileComment = "Isolated MethylAid-compatible summary crate; retains the complete GPL terms and upstream provenance in its LICENSE and NOTICE.md."
+SPDX-FileComment = "MethylAid-compatible default numerical source is GPL-2.0-or-later. The optional idat combined executable elects GPLv3-or-later-compatible terms with Apache-2.0 dependencies; it is not represented as GPLv2-only compatible. Complete GPL texts and exact R/MethylAid provenance remain in LICENSE, LICENSE-GPL-3.0-or-later and NOTICE.md."
 
 [[annotations]]
 path = "research/qualification/performance-rust-2026-12-19/prior-source/**"
@@ -116,3 +116,40 @@ precedence = "closest"
 SPDX-FileCopyrightText = "Rare Venomics contributors"
 SPDX-License-Identifier = "Apache-2.0"
 SPDX-FileComment = "Byte-identical historical project source retained for existing implementation evidence; not executable candidate code or third-party scientific data."
+
+
+[[annotations]]
+path = "tools/sesame-rs/crates/meth-qc/src/normal.rs"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2000-2024 The R Core Team",
+  "2003 The R Foundation",
+  "1998 Ross Ihaka",
+  "2026 Rare Venomics contributors",
+]
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-FileComment = "Modified lower-CDF adaptation of the exact R 4.5.2 source. NOTICE.md retains the revision, blob and SHA-256 identities, original authors and separately identified mathematical constant provenance."
+
+[[annotations]]
+path = "tools/sesame-rs/crates/meth-enrichment/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Rare Venomics contributors; adapted method authors retained in NOTICE.md"
+SPDX-License-Identifier = "GPL-2.0-only"
+SPDX-FileComment = "Unpublished stdlib-only probe-aware enrichment boundary. Retains missMethyl GPL-2-only and compatible limma GPLv2 method provenance. BiasedUrn source is not translated, linked or vendored; future combined distributions require a separate licence disposition."
+
+[[annotations]]
+path = "LICENSES/GPL-2.0-only.txt"
+precedence = "closest"
+SPDX-FileCopyrightText = "1989, 1991 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-2.0-only"
+SPDX-FileComment = "Complete GPL version 2 text copied byte-identically from the reviewed meth-enrichment LICENSE; the package declaration restricts that method to version 2 only."
+
+[[annotations]]
+path = [
+  "LICENSES/GPL-3.0-or-later.txt",
+  "tools/sesame-rs/crates/meth-qc/LICENSE-GPL-3.0-or-later",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc."
+SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileComment = "Complete canonical SPDX GPLv3 text, byte-identical to the reviewed meth-qc copy; supports its explicit compatible GPLv3-or-later election for optional idat combined binaries."
