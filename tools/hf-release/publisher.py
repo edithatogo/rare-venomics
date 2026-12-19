@@ -121,6 +121,10 @@ CPIC_WORKBOOK_SOURCES = (
     CPIC_TABLE_PREFIX + "G6PD_Diplotype_Phenotype_Table.xlsx",
     CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
 )
+# Exact same reviewed workbook names at the separately pinned edition.
+CPIC_WORKBOOK_SOURCES_20261211 = tuple(
+    url.replace("2026-10-26", "2026-12-11") for url in CPIC_WORKBOOK_SOURCES
+)
 REVIEWED_DATA_SOURCES = (
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip",
@@ -400,6 +404,7 @@ def validate_external_source(url: object) -> None:
         url not in (CPIC_PREFIX + "data.tsv", CPIC_PREFIX + "LICENSE.md")
         and url not in ZENODO_SOURCES
         and url not in CPIC_WORKBOOK_SOURCES
+        and url not in CPIC_WORKBOOK_SOURCES_20261211
         and url not in REVIEWED_DATA_SOURCES
     ):
         raise ReleaseError(

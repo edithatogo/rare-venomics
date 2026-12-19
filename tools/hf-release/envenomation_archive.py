@@ -155,6 +155,20 @@ def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
     }
 
 
+def select_archive_receipts(
+    selected: list[str], registered: set[str], receipts: list[Record]
+) -> list[Record]:
+    """Accept an exact full-plan inventory or the targeted archive receipts."""
+    by_release = unique(receipts, "release_id")
+    chosen = set(selected)
+    if not chosen <= registered:
+        raise ValueError("archive selection is not registered")
+    observed = set(by_release)
+    if observed != registered and not observed <= chosen:
+        raise ValueError("inventory is neither full-plan nor archive-scoped")
+    return [by_release[rid] for rid in sorted(chosen & observed)]
+
+
 def main(argv: list[str] | None = None) -> int:
     import pipeline
 
@@ -203,7 +217,13 @@ def main(argv: list[str] | None = None) -> int:
         or inventory.get("source_revision") != args.source_revision
     ):
         raise ValueError("inventory does not bind the current registered plan")
-    result = reconcile(selected, inventory["releases"], inventory["hub_revision"])
+    rows = select_archive_receipts(
+        selected["release_ids"], {r.id for r in plan.releases}, inventory["releases"]
+    )
+    expected_manifests = {r.id: pipeline.digest(r.content) for r in plan.releases}
+    if any(row.get("manifest_sha256") != expected_manifests[row["release_id"]] for row in rows):
+        raise ValueError("archive receipt manifest differs from registered release")
+    result = reconcile(selected, rows, inventory["hub_revision"])
     result["complete"] = result["complete"] and inventory.get("status") == "complete"
     print(json.dumps(result, indent=2))
     return 0 if result["complete"] else 1

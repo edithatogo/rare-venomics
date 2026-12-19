@@ -38,6 +38,38 @@ class Contracts(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_cpic_snapshot_urls_are_exact_and_versioned(self):
+        old = "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/"
+        new = old.replace("2026-10-26", "2026-12-11")
+        names = (
+            "CACNA1S",
+            "CYP2B6",
+            "CYP2C19",
+            "CYP2C9",
+            "CYP2D6",
+            "CYP3A5",
+            "DPYD",
+            "NUDT15",
+            "RYR1",
+            "SLCO1B1",
+            "TPMT",
+            "UGT1A1",
+            "ABCG2",
+            "G6PD",
+            "NAT2",
+        )
+        for gene in names:
+            suffix = f"{gene}_Diplotype_Phenotype_Table.xlsx"
+            for prefix in (old, new):
+                publisher.validate_external_source(prefix + suffix)
+        for url in (
+            new + "unreviewed_Diplotype_Phenotype_Table.xlsx",
+            new + "CYP3A5_Diplotype_Phenotype_Table.xlsx?other=1",
+            new.replace("2026-12-11", "2026-12-12") + "CYP3A5_Diplotype_Phenotype_Table.xlsx",
+        ):
+            with self.subTest(url=url), self.assertRaises(publisher.ReleaseError):
+                publisher.validate_external_source(url)
+
     def test_rejects_duplicate_destinations(self):
         self.manifest["objects"].append(dict(self.row))
         with self.assertRaises(publisher.ReleaseError):

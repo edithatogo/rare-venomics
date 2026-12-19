@@ -234,6 +234,12 @@
       "manifest": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
       "manifest_sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-19-cpic-diplotypes",
+      "manifest": "research/releases/2026-12-19-cpic-diplotypes/manifest.json",
+      "manifest_sha256": "58e2ce492bb192ad69bf019076ba09214837aa576bcb5927e77ca71ead104cab",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -1990,6 +1996,32 @@
       "original_files": 2,
       "original_bytes": 154663,
       "analysis_admitted": false
+    },
+    {
+      "source_id": "CPIC_diplotype_workbooks_2026_12_11",
+      "artifact_scope": "15 exact dated CPIC reference workbooks; one unresolved identity excluded",
+      "release_selection": "registered_publish",
+      "reason": "CPIC-specific CC0 licensing verified; both source observations agree on 16 selected records. Preserve independently of the earlier edition. Storage only; no new native consumer or scientific admission.",
+      "source_evidence": [
+        {
+          "path": "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+          "sha256": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5"
+        },
+        {
+          "path": "research/releases/2026-12-19-cpic-diplotypes/NOTICE.md",
+          "sha256": "91fb4effeaf3e9f38bd46ef2e4707f67e1e4666e98d9a2855d5caed1772718ec"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": "2026-12-19-cpic-diplotypes",
+      "original_files": 15,
+      "original_bytes": 2210552,
+      "unresolved_reference_ids": [
+        1405723
+      ],
+      "next_action": "Existing trusted publisher exact-byte and immutable readback; later scientific reference qualification remains separate."
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",

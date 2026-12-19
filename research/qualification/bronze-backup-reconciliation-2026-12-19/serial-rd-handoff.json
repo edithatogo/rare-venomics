@@ -1,0 +1,1856 @@
+{
+  "schema_version": 1,
+  "record_type": "serial_work_package_handoff",
+  "state": "prepared_from_verified_PR423_engineering_receiving",
+  "selected_package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "selected_pull_request": 425,
+  "source_package": "WP-RD-ORCHESTRATION-01",
+  "source_pull_request": 423,
+  "source_package_status_preserved": "active",
+  "source_package_branch_preserved": "fix/rd-reference-linkage-20261219",
+  "source_package_remaining_scope_preserved": true,
+  "pr423_receiving": {
+    "proof_status": "engineering_verified",
+    "approved_head_sha": "90fb6756cf613b2b393f963bf883a4e1f4de5a47",
+    "merged_commit_sha": "8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+    "receiving_main_sha": "8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+    "reviewed_tree_sha": "8fc95923c316565608afa380afcde476157a1212",
+    "received_tree_sha": "8fc95923c316565608afa380afcde476157a1212",
+    "reviewed_tree_identity_verified": true,
+    "merge_method": "squash_auto_merge_previously_enabled",
+    "strict_run_id": 50466464445,
+    "receiving_strict_job_id": 155717619058,
+    "receiving_strict_artifact_id": 17301032616,
+    "receiving_strict_artifact_sha256": "ea74f02bb5a1ceaa64dd617665aad7fa281a9267e18903e3ff67d704602486d4",
+    "receiving_strict_checks_passed": 44,
+    "native_hook_run_id": 50465443614,
+    "native_hook_job_id": 155714444940,
+    "native_artifact_id": 17300069771,
+    "native_artifact_sha256": "fd04e2d8282a6063c46f3289da44379f5ea54f2b73acd49fdfc9aedb74a78bb6",
+    "native_hook_result": "passed_in_premerge_workflow",
+    "push_native_hook_step": "skipped_by_design",
+    "required_hosted_contexts_success": true,
+    "PR_engineering_workflows": 7,
+    "receiving_engineering_workflows": 8,
+    "independent_proof_sha256": "fc6bdf46ae416981657afdf41a5875e91d35ac815528a054913355b3bf7125b6"
+  },
+  "transfers": [
+    {
+      "path": "research/study-evidence/studies.json",
+      "from_package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "admission_recovery",
+      "to_package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "to_writer": "root"
+    },
+    {
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "from_package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "runtime_replay",
+      "to_package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "to_writer": "root"
+    },
+    {
+      "path": "research/experiments/rare-disease-orchestration.md",
+      "from_package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "runtime_replay",
+      "to_package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "to_writer": "root"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "from_package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "scientific_readiness",
+      "to_package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "to_writer": "root"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "from_package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "root",
+      "to_package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "to_writer": "root"
+    }
+  ],
+  "new_reservations": [
+    {
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "writer": "root",
+      "prior_owner": null
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_integration.py",
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "writer": "root",
+      "prior_owner": null
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/",
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "writer": "root",
+      "prior_owner": null
+    }
+  ],
+  "retained_RD_qualification_reservation": "research/qualification/study-pipeline-2026-12-19/",
+  "independent_reservation_audit": {
+    "retained_packages": 100,
+    "pr423_metadata_overlay": true,
+    "reviewer": "reference_preservation",
+    "batch_and_integration_tests_prior_owner": null,
+    "new_qualification_directory_prior_owner": null,
+    "extra_pr426_package_overlaps": []
+  },
+  "central_engine": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "724e194448b56edec31b384528c1d054eb419a7e",
+    "path": "scripts/work_packages.py",
+    "sha256": "b1fb81aed5acad32d2f351aaae32aec0bfcb05435deb6aaf48f71e8ed4e0f746",
+    "size_bytes": 24519
+  },
+  "integration_preconditions": [
+    "PR426 engineering receiving and PR423 engineering receiving are independently observed at their exact accepted trees.",
+    "Native installed-hook acceptance runs before merge; receiving push Strict is a separate full verification.",
+    "Keep the unique existing RD PR423 and T09 PR425 bindings and all remaining scientific and data-retention holds.",
+    "The complete PR425 candidate requires fresh full-registry ownership, native, hosted, provider and receiving qualification."
+  ],
+  "scientific_admission": false,
+  "publication_performed": false,
+  "candidate_metadata_changes_only": true,
+  "destination_PR425_receiving": "pending",
+  "engineering_evidence": {
+    "schema_version": 1,
+    "record_type": "independent_receiving_verification",
+    "repository": "edithatogo/rare-venomics",
+    "pull_request": 423,
+    "reviewer": "/root/modular_independent_review",
+    "observed_at_utc": "2026-12-19 08:48:38 UTC",
+    "engineering_status": "qualified",
+    "receiving": {
+      "revision": "8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+      "tree": "8fc95923c316565608afa380afcde476157a1212",
+      "parents": [
+        "8a933b9d833433d3782ed890e8be8eafe89a261f"
+      ],
+      "pr_head": "90fb6756cf613b2b393f963bf883a4e1f4de5a47",
+      "pr_head_tree": "8fc95923c316565608afa380afcde476157a1212",
+      "exact_tree_identity_verified": true,
+      "merged_at": "2026-12-19T08:40:20Z",
+      "observed_auto_merge_method": "squash",
+      "reviewer_merge_action": false
+    },
+    "receiving_strict": {
+      "run_id": 50466464445,
+      "event": "push",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50466464445",
+      "artifact_id": 17301032616,
+      "artifact_name": "strict-verification-8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+      "artifact_bytes": 545143,
+      "artifact_sha256": "ea74f02bb5a1ceaa64dd617665aad7fa281a9267e18903e3ff67d704602486d4",
+      "github_registered_digest_matches": true,
+      "zip_crc_bad_member": null,
+      "actual_zip_read": true,
+      "receipt": {
+        "schema_version": 1,
+        "quality_level": "strict",
+        "status": "passed",
+        "started_at": "2026-12-19T08:40:54.682797+00:00",
+        "source_revision": "8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+        "coverage_base_revision": "8a933b9d833433d3782ed890e8be8eafe89a261f",
+        "source_tree_sha256": "e6b5bf794a7fb16a53b3d3cdf377d2503ae3b7e792482b6a4993ec3e838851ce",
+        "dirty_paths": [],
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+        "official_owner_device_accepted": false,
+        "github_run_id": "50466464445",
+        "github_workflow_ref": "edithatogo/rare-venomics/.github/workflows/ci.yml@refs/heads/main",
+        "runner_name": "GitHub Actions 1001111362",
+        "peak_rss_bytes": null,
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ],
+        "verification_scope": "full",
+        "not_applicable_checks": [],
+        "checks": [
+          {
+            "name": "rust-version",
+            "command": [
+              "rustc",
+              "+1.95.0",
+              "--version",
+              "--verbose"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.011,
+            "log": "rust-version.log"
+          },
+          {
+            "name": "python-version",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.002,
+            "log": "python-version.log"
+          },
+          {
+            "name": "uv-version",
+            "command": [
+              "uv",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.005,
+            "log": "uv-version.log"
+          },
+          {
+            "name": "cargo-llvm-cov-version",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.013,
+            "log": "cargo-llvm-cov-version.log"
+          },
+          {
+            "name": "cargo-audit-version",
+            "command": [
+              "cargo-audit",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.002,
+            "log": "cargo-audit-version.log"
+          },
+          {
+            "name": "gitleaks-version",
+            "command": [
+              "gitleaks",
+              "version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.181,
+            "log": "gitleaks-version.log"
+          },
+          {
+            "name": "actionlint-version",
+            "command": [
+              "actionlint",
+              "-version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.003,
+            "log": "actionlint-version.log"
+          },
+          {
+            "name": "diff",
+            "command": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.006,
+            "log": "diff.log"
+          },
+          {
+            "name": "python-lock",
+            "command": [
+              "uv",
+              "lock",
+              "--check",
+              "--project",
+              "tools/hf-release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.009,
+            "log": "python-lock.log"
+          },
+          {
+            "name": "contracts",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/check_contracts.py"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.553,
+            "log": "contracts.log"
+          },
+          {
+            "name": "workflow-lint",
+            "command": [
+              "actionlint",
+              "-shellcheck="
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.02,
+            "log": "workflow-lint.log"
+          },
+          {
+            "name": "rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.06,
+            "log": "rust-format.log"
+          },
+          {
+            "name": "rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 31.101,
+            "log": "rust-clippy.log"
+          },
+          {
+            "name": "rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 34.946,
+            "log": "rust-test-debug.log"
+          },
+          {
+            "name": "rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 66.533,
+            "log": "rust-test-release.log"
+          },
+          {
+            "name": "rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.126,
+            "log": "rust-doctests.log"
+          },
+          {
+            "name": "rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.404,
+            "log": "rust-docs.log"
+          },
+          {
+            "name": "sesame-rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.087,
+            "log": "sesame-rust-format.log"
+          },
+          {
+            "name": "sesame-rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.56,
+            "log": "sesame-rust-clippy.log"
+          },
+          {
+            "name": "sesame-rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 4.633,
+            "log": "sesame-rust-test-debug.log"
+          },
+          {
+            "name": "sesame-rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 7.641,
+            "log": "sesame-rust-test-release.log"
+          },
+          {
+            "name": "sesame-rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.098,
+            "log": "sesame-rust-doctests.log"
+          },
+          {
+            "name": "sesame-rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.697,
+            "log": "sesame-rust-docs.log"
+          },
+          {
+            "name": "python-lint",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.126,
+            "log": "python-lint.log"
+          },
+          {
+            "name": "python-format",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "format",
+              "--check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.157,
+            "log": "python-format.log"
+          },
+          {
+            "name": "python-types",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pyright"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 14.768,
+            "log": "python-types.log"
+          },
+          {
+            "name": "harness-tests",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/run_harness_tests.py"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 126.754,
+            "log": "harness-tests.log"
+          },
+          {
+            "name": "publisher-tests",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tools/hf-release/tests",
+              "-v"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 7.213,
+            "log": "publisher-tests.log"
+          },
+          {
+            "name": "limma-consumer-contract",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "scripts/qualify_limma.py",
+              "--output",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 6.997,
+            "log": "limma-consumer-contract.log"
+          },
+          {
+            "name": "python-coverage",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "xml",
+              "-o",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/python-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 3.81,
+            "log": "python-coverage.log"
+          },
+          {
+            "name": "python-coverage-summary",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "report"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.183,
+            "log": "python-coverage-summary.log"
+          },
+          {
+            "name": "rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 34.106,
+            "log": "rust-coverage.log"
+          },
+          {
+            "name": "rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/catalogue/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.757,
+            "log": "rust-advisories.log"
+          },
+          {
+            "name": "rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.086,
+            "log": "rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/sesame-rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 4.765,
+            "log": "sesame-rust-coverage.log"
+          },
+          {
+            "name": "sesame-rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/sesame-rs/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.392,
+            "log": "sesame-rust-advisories.log"
+          },
+          {
+            "name": "sesame-rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/sesame-rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.092,
+            "log": "sesame-rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--no-default-features",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.016,
+            "log": "sesame-rust-dependency-inventory.log"
+          },
+          {
+            "name": "patch-coverage",
+            "command": [
+              "diff-cover",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/python-coverage.xml",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/rust-coverage.xml",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/sesame-rust-coverage.xml",
+              "--compare-branch",
+              "8a933b9d833433d3782ed890e8be8eafe89a261f",
+              "--include-untracked",
+              "--branch-coverage",
+              "--fail-under",
+              "90"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.168,
+            "log": "patch-coverage.log"
+          },
+          {
+            "name": "python-advisories",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pip_audit",
+              "--strict",
+              "--progress-spinner",
+              "off",
+              "--format",
+              "cyclonedx-json",
+              "--output",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/ci/python-sbom.json"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.239,
+            "log": "python-advisories.log"
+          },
+          {
+            "name": "rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.512,
+            "log": "rust-dependency-inventory.log"
+          },
+          {
+            "name": "source-secrets",
+            "command": [
+              "gitleaks",
+              "dir",
+              "/tmp/atlas-source-scan-sacf3xo5/source",
+              "--no-banner",
+              "--redact=100",
+              "--config",
+              "/tmp/atlas-source-scan-sacf3xo5/default.toml",
+              "--gitleaks-ignore-path",
+              "/tmp/atlas-source-scan-sacf3xo5/empty-ignore",
+              "--ignore-gitleaks-allow"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.615,
+            "log": "source-secrets.log"
+          },
+          {
+            "name": "complete-history",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-c",
+              "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.019,
+            "log": "complete-history.log"
+          },
+          {
+            "name": "history-secrets",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/hooks.py",
+              "scan-history"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 4.384,
+            "log": "history-secrets.log"
+          }
+        ],
+        "failed_checks": [],
+        "elapsed_seconds": 362.768,
+        "completed_at": "2026-12-19T08:46:57.451213+00:00"
+      },
+      "native_hook_step": "skipped_by_design_on_push",
+      "source_content_digest_matches_premerge": true
+    },
+    "premerge_native": {
+      "run_id": 50465443614,
+      "event": "pull_request",
+      "workflow_head_sha": "90fb6756cf613b2b393f963bf883a4e1f4de5a47",
+      "status": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50465443614",
+      "artifact_id": 17300069771,
+      "artifact_name": "strict-verification-27913caf4ce770837c386eeed07995e9b952fed6",
+      "artifact_bytes": 547076,
+      "artifact_sha256": "fd04e2d8282a6063c46f3289da44379f5ea54f2b73acd49fdfc9aedb74a78bb6",
+      "github_registered_digest_matches": true,
+      "zip_crc_bad_member": null,
+      "actual_zip_read": true,
+      "native_hook": {
+        "base": "8a933b9d833433d3782ed890e8be8eafe89a261f",
+        "candidate": "27913caf4ce770837c386eeed07995e9b952fed6",
+        "tree": "8fc95923c316565608afa380afcde476157a1212",
+        "replay_commit": "2bdd0a19531588ea3786050ce0e16607107b1325",
+        "hook_passed": true
+      },
+      "receipt": {
+        "schema_version": 1,
+        "quality_level": "strict",
+        "status": "passed",
+        "started_at": "2026-12-19T08:30:37.144230+00:00",
+        "source_revision": "8a933b9d833433d3782ed890e8be8eafe89a261f",
+        "coverage_base_revision": "8a933b9d833433d3782ed890e8be8eafe89a261f",
+        "source_tree_sha256": "e6b5bf794a7fb16a53b3d3cdf377d2503ae3b7e792482b6a4993ec3e838851ce",
+        "dirty_paths": [
+          "M  .github/workflows/native-qc-export-replay.yml",
+          "M  conductor/work-packages/WP-ASSURANCE-01.json",
+          "M  conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+          "M  conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+          "M  conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+          "M  conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+          "A  research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
+          "A  research/qualification/study-pipeline-2026-12-19/reference-linkage-review.json",
+          "M  scripts/native_qc_receive.py",
+          "M  scripts/rare_disease_graph.py",
+          "M  scripts/tests/test_native_qc_receive.py",
+          "M  scripts/tests/test_rare_disease_graph.py"
+        ],
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "architecture": "x86_64",
+        "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+        "official_owner_device_accepted": false,
+        "github_run_id": "50465443614",
+        "github_workflow_ref": "edithatogo/rare-venomics/.github/workflows/ci.yml@refs/pull/423/merge",
+        "runner_name": "GitHub Actions 1001111000",
+        "peak_rss_bytes": null,
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ],
+        "verification_scope": "full",
+        "not_applicable_checks": [],
+        "checks": [
+          {
+            "name": "rust-version",
+            "command": [
+              "rustc",
+              "+1.95.0",
+              "--version",
+              "--verbose"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.013,
+            "log": "rust-version.log"
+          },
+          {
+            "name": "python-version",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.002,
+            "log": "python-version.log"
+          },
+          {
+            "name": "uv-version",
+            "command": [
+              "uv",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.006,
+            "log": "uv-version.log"
+          },
+          {
+            "name": "cargo-llvm-cov-version",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.018,
+            "log": "cargo-llvm-cov-version.log"
+          },
+          {
+            "name": "cargo-audit-version",
+            "command": [
+              "cargo-audit",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.002,
+            "log": "cargo-audit-version.log"
+          },
+          {
+            "name": "gitleaks-version",
+            "command": [
+              "gitleaks",
+              "version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.289,
+            "log": "gitleaks-version.log"
+          },
+          {
+            "name": "actionlint-version",
+            "command": [
+              "actionlint",
+              "-version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.003,
+            "log": "actionlint-version.log"
+          },
+          {
+            "name": "diff",
+            "command": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.008,
+            "log": "diff.log"
+          },
+          {
+            "name": "python-lock",
+            "command": [
+              "uv",
+              "lock",
+              "--check",
+              "--project",
+              "tools/hf-release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.01,
+            "log": "python-lock.log"
+          },
+          {
+            "name": "contracts",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/check_contracts.py"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.901,
+            "log": "contracts.log"
+          },
+          {
+            "name": "workflow-lint",
+            "command": [
+              "actionlint",
+              "-shellcheck="
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.029,
+            "log": "workflow-lint.log"
+          },
+          {
+            "name": "rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.088,
+            "log": "rust-format.log"
+          },
+          {
+            "name": "rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 41.647,
+            "log": "rust-clippy.log"
+          },
+          {
+            "name": "rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 45.847,
+            "log": "rust-test-debug.log"
+          },
+          {
+            "name": "rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 92.078,
+            "log": "rust-test-release.log"
+          },
+          {
+            "name": "rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.182,
+            "log": "rust-doctests.log"
+          },
+          {
+            "name": "rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.886,
+            "log": "rust-docs.log"
+          },
+          {
+            "name": "sesame-rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.137,
+            "log": "sesame-rust-format.log"
+          },
+          {
+            "name": "sesame-rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.309,
+            "log": "sesame-rust-clippy.log"
+          },
+          {
+            "name": "sesame-rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 6.417,
+            "log": "sesame-rust-test-debug.log"
+          },
+          {
+            "name": "sesame-rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 10.533,
+            "log": "sesame-rust-test-release.log"
+          },
+          {
+            "name": "sesame-rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.123,
+            "log": "sesame-rust-doctests.log"
+          },
+          {
+            "name": "sesame-rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.937,
+            "log": "sesame-rust-docs.log"
+          },
+          {
+            "name": "python-lint",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.218,
+            "log": "python-lint.log"
+          },
+          {
+            "name": "python-format",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "format",
+              "--check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.268,
+            "log": "python-format.log"
+          },
+          {
+            "name": "python-types",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pyright"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 25.087,
+            "log": "python-types.log"
+          },
+          {
+            "name": "harness-tests",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/run_harness_tests.py"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 189.393,
+            "log": "harness-tests.log"
+          },
+          {
+            "name": "publisher-tests",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tools/hf-release/tests",
+              "-v"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 9.666,
+            "log": "publisher-tests.log"
+          },
+          {
+            "name": "limma-consumer-contract",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "scripts/qualify_limma.py",
+              "--output",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 8.824,
+            "log": "limma-consumer-contract.log"
+          },
+          {
+            "name": "python-coverage",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "xml",
+              "-o",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 5.399,
+            "log": "python-coverage.log"
+          },
+          {
+            "name": "python-coverage-summary",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "report"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 3.799,
+            "log": "python-coverage-summary.log"
+          },
+          {
+            "name": "rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 50.382,
+            "log": "rust-coverage.log"
+          },
+          {
+            "name": "rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/catalogue/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.556,
+            "log": "rust-advisories.log"
+          },
+          {
+            "name": "rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.119,
+            "log": "rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 6.976,
+            "log": "sesame-rust-coverage.log"
+          },
+          {
+            "name": "sesame-rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/sesame-rs/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.48,
+            "log": "sesame-rust-advisories.log"
+          },
+          {
+            "name": "sesame-rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.135,
+            "log": "sesame-rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--no-default-features",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.022,
+            "log": "sesame-rust-dependency-inventory.log"
+          },
+          {
+            "name": "patch-coverage",
+            "command": [
+              "diff-cover",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-coverage.xml",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-coverage.xml",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml",
+              "--compare-branch",
+              "8a933b9d833433d3782ed890e8be8eafe89a261f",
+              "--include-untracked",
+              "--branch-coverage",
+              "--fail-under",
+              "90"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.249,
+            "log": "patch-coverage.log"
+          },
+          {
+            "name": "python-advisories",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pip_audit",
+              "--strict",
+              "--progress-spinner",
+              "off",
+              "--format",
+              "cyclonedx-json",
+              "--output",
+              "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-sbom.json"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.139,
+            "log": "python-advisories.log"
+          },
+          {
+            "name": "rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.763,
+            "log": "rust-dependency-inventory.log"
+          },
+          {
+            "name": "source-secrets",
+            "command": [
+              "gitleaks",
+              "dir",
+              "/tmp/atlas-source-scan-yct_qig5/source",
+              "--no-banner",
+              "--redact=100",
+              "--config",
+              "/tmp/atlas-source-scan-yct_qig5/default.toml",
+              "--gitleaks-ignore-path",
+              "/tmp/atlas-source-scan-yct_qig5/empty-ignore",
+              "--ignore-gitleaks-allow"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 3.08,
+            "log": "source-secrets.log"
+          },
+          {
+            "name": "complete-history",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-c",
+              "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.027,
+            "log": "complete-history.log"
+          },
+          {
+            "name": "history-secrets",
+            "command": [
+              "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/hooks.py",
+              "scan-history"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 7.714,
+            "log": "history-secrets.log"
+          }
+        ],
+        "failed_checks": [],
+        "elapsed_seconds": 522.095,
+        "completed_at": "2026-12-19T08:39:19.238786+00:00"
+      },
+      "synthetic_candidate_parents": [
+        "8a933b9d833433d3782ed890e8be8eafe89a261f",
+        "90fb6756cf613b2b393f963bf883a4e1f4de5a47"
+      ],
+      "synthetic_candidate_tree": "8fc95923c316565608afa380afcde476157a1212"
+    },
+    "receiving_native_qc": {
+      "run_id": 50466464378,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50466464378",
+      "status": "success",
+      "artifact_id": 17301555432,
+      "artifact_name": "native-qc-receive-8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+      "artifact_bytes": 1370,
+      "artifact_sha256": "8f38fd27e1f28399412040ebb0de411eb91ff30eb90c6eefb381387341b92545",
+      "github_registered_digest_matches": true,
+      "zip_crc_bad_member": null,
+      "actual_aggregate_receipt_read": true,
+      "receipt": {
+        "candidate_95pct_met": false,
+        "clean_readback": {
+          "technical-cohort-qc-denominator.txt": {
+            "bytes": 4498626,
+            "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+          },
+          "technical-control-correction-probes.tsv.gz": {
+            "bytes": 14101677,
+            "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"
+          }
+        },
+        "corrected_valid_fraction": 0.8959106625000611,
+        "counts": {
+          "corrected_valid": 366397,
+          "eligible_gained": 89,
+          "eligible_lost": 0,
+          "fixed_denominator": 408966,
+          "legacy_valid": 366308,
+          "manifest_probes": 486427
+        },
+        "denominator_sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+        "elapsed_seconds": 1.881,
+        "export_sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728",
+        "github_run_attempt": "1",
+        "github_run_id": "50466464378",
+        "native_artifact_id": 15303996739,
+        "native_artifact_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+        "native_reference_receipt_sha256": "d6170321abedfd619e67500eee676718ca393cb14e4254e07807660c73a804e7",
+        "native_source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+        "native_transport_artifact": {
+          "artifact_id": 16289190101,
+          "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+          "bytes": 53089906,
+          "expires_at": "2026-12-23T13:16:03Z",
+          "role": "replacement_carrier_only",
+          "run_id": 48306234909,
+          "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5"
+        },
+        "official_owner_device_accepted": false,
+        "original_native_archive_downloaded": false,
+        "peak_rss_bytes": 152436736,
+        "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+        "publication": false,
+        "python": "3.15.2",
+        "reference_members_match_pins": true,
+        "reference_members_retained": false,
+        "requested_reference": {
+          "artifact_id": 15303996739,
+          "bytes": 39441568,
+          "members": {
+            "technical-cohort-qc-denominator.txt": {
+              "bytes": 4498626,
+              "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+            },
+            "technical-control-correction-probes.tsv.gz": {
+              "bytes": 14101677,
+              "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"
+            }
+          },
+          "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+          "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+          "status": "requested_unverified"
+        },
+        "requested_transport": {
+          "artifact": {
+            "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+            "expired": false,
+            "id": 16289190101,
+            "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+            "size_in_bytes": 53089906
+          },
+          "status": "requested_unverified",
+          "workflow_run": {
+            "head_repository_id": 1467227964,
+            "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5",
+            "id": 48306234909,
+            "repository_id": 1467227964
+          }
+        },
+        "retention": "aggregate_only",
+        "retention_basis": "research/qualification/t09-estate-schedule-2026-12-08.json",
+        "sample_policy_accepted": false,
+        "scientific_admitted": false,
+        "scope": "native_technical_export_only",
+        "source_revision": "8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+        "stage": "complete",
+        "status": "passed"
+      },
+      "reviewer_downloaded_source_payloads": false
+    },
+    "pr_engineering_workflows": [
+      {
+        "id": 50465444016,
+        "name": "Repository assurance qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443636,
+        "name": "Bounded native QC export replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443645,
+        "name": "Assurance deterministic gates",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443612,
+        "name": "A07 hosted operational telemetry",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443663,
+        "name": "A07 advisory reranker pilot",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443609,
+        "name": "FAIR software advisory assessment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50465443614,
+        "name": "Strict CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "receiving_engineering_workflows": [
+      {
+        "id": 50466464461,
+        "name": "Assurance deterministic gates",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464408,
+        "name": "A07 hosted operational telemetry",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464395,
+        "name": "A07 advisory reranker pilot",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464856,
+        "name": "Repository assurance qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464445,
+        "name": "Strict CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464367,
+        "name": "FAIR software advisory assessment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464378,
+        "name": "Bounded native QC export replay",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50466464369,
+        "name": "Scorecard supply-chain security",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "downstream_publisher": {
+      "run_id": 50466464418,
+      "status_at_last_read": "in_progress",
+      "strict_gate": "success",
+      "legacy_publish_job": "skipped",
+      "hosted_pipeline_status": "in_progress",
+      "catalogue_discovery_status": "in_progress",
+      "overall_no_op": false,
+      "engineering_receiving_boundary_dependency": false
+    },
+    "limits": [
+      "Read-only verification; no source edit, repository state mutation or workflow dispatch.",
+      "Eight receiving engineering workflows include native-QC and push-only Scorecard. The PR suite contained seven workflows.",
+      "Git tree object SHA and strict receipt source_tree_sha256 are different digest kinds.",
+      "The premerge native hook and receiving push full strict verification are separate observed proofs.",
+      "Native QC remains aggregate-only: original archive not downloaded by that run, reference members not retained, sample policy not accepted, candidate 95 percent threshold not met, scientific admission false.",
+      "Code qualification does not establish complete reference retention, full Bronze coverage, owner-device acceptance, or downstream publication success."
+    ],
+    "sources": [
+      "https://api.github.com/repos/edithatogo/rare-venomics/pulls/423",
+      "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/8afba14f424db6e68ce7c4f6d8e23a5205a5c437",
+      "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/90fb6756cf613b2b393f963bf883a4e1f4de5a47",
+      "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/27913caf4ce770837c386eeed07995e9b952fed6",
+      "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/50465443614/artifacts",
+      "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/50466464445/artifacts",
+      "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/50466464378/artifacts",
+      "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs/50466464418/jobs"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Execute a reviewed GEO byte-check batch; never publish or admit scientific data."""
+"""Execute a reviewed public byte-check batch; never publish or admit scientific data."""
 
 from __future__ import annotations
 
@@ -11,10 +11,12 @@ import os
 import platform
 import re
 import shutil
+import stat
 import tarfile
 import tempfile
 import time
 import urllib.request
+import zipfile
 import zlib
 from collections import Counter
 from collections.abc import Callable
@@ -27,6 +29,11 @@ from typing import Any, cast
 ROOT = Path(__file__).resolve().parents[1]
 Record = dict[str, Any]
 CHUNK = 1024 * 1024
+PMC_SUPPLEMENTS = {
+    "PMC9610966": ("toxins-14-00657-s001.zip", 2_251_885),
+    "PMC8473211": ("toxins-13-00654-s001.zip", 1_985_647),
+    "PMC9503785": ("toxins-14-00613-s001.zip", 1_338_636),
+}
 
 
 def digest(content: bytes) -> str:
@@ -194,6 +201,34 @@ def load_batch(
             sources.append(
                 Source(code, name, url, size, sha256(obj["sha256"]), tuple(obj["occurrences"]))
             )
+    elif adapter == "pmc-supplements":
+        objects = ledger.get("objects")
+        if not isinstance(objects, list):
+            raise ValueError("supplement selection differs from reviewed scope")
+        entries = cast(list[object], objects)
+        if len(entries) != len(PMC_SUPPLEMENTS):
+            raise ValueError("supplement selection differs from reviewed scope")
+        seen: set[str] = set()
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise ValueError("invalid supplement record")
+            obj = cast(Record, entry)
+            code = obj.get("pmcid")
+            if not isinstance(code, str) or code not in PMC_SUPPLEMENTS or code in seen:
+                raise ValueError("unsupported or duplicate supplement")
+            seen.add(code)
+            name, listed_bytes = PMC_SUPPLEMENTS[code]
+            url = f"https://www.ebi.ac.uk/biostudies/files/S-E{code}/{name}"
+            if (
+                obj.get("name") != name
+                or obj.get("source_url") != url
+                or integer(obj.get("size_bytes"), limits["max_object_bytes"]) != listed_bytes
+                or "sha256" not in obj
+                or obj["sha256"] is not None
+                or obj.get("payload_received") is not False
+            ):
+                raise ValueError("initial supplement identity differs")
+            sources.append(Source(code, name, url, listed_bytes))
     else:
         raise ValueError("unsupported source adapter")
     if len({s.name for s in sources}) != len(sources):
@@ -227,11 +262,36 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def download(source: Source, target: Path, batch: Batch) -> None:
+class BioStudiesRedirect(urllib.request.HTTPRedirectHandler):
+    """Permit one provider-supplied redirect to this study's exact attachment."""
+
+    def __init__(self, source: Source):
+        self.source = source
+
+    def allows(self, url: str) -> bool:
+        return (
+            re.fullmatch(
+                r"https://ftp\.ebi\.ac\.uk/pub/databases/biostudies/S-EPMC/[0-9]{3}/"
+                + re.escape(f"S-E{self.source.accession}/Files/{self.source.name}"),
+                url,
+            )
+            is not None
+        )
+
+    def redirect_request(
+        self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str
+    ) -> urllib.request.Request | None:
+        if req.full_url == self.source.url and self.allows(newurl):
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return None
+
+
+def download(source: Source, target: Path, batch: Batch) -> str:
     """Bound URL, bytes, elapsed time and retries; do not emit source contents."""
     maximum = source.expected_bytes or batch.limits["max_object_bytes"]
     deadline = time.monotonic() + batch.limits["timeout_seconds"]
-    opener = urllib.request.build_opener(NoRedirect())
+    handler = BioStudiesRedirect(source) if batch.adapter == "pmc-supplements" else NoRedirect()
+    opener = urllib.request.build_opener(handler)
     for attempt in range(batch.limits["retries"] + 1):
         target.unlink(missing_ok=True)
         try:
@@ -241,7 +301,13 @@ def download(source: Source, target: Path, batch: Batch) -> None:
                 ) as response,
                 target.open("xb") as output,
             ):
-                if response.geturl() != source.url or response.getcode() != 200:
+                effective_url = response.geturl()
+                if response.getcode() != 200 or (
+                    effective_url != source.url
+                    and not (
+                        isinstance(handler, BioStudiesRedirect) and handler.allows(effective_url)
+                    )
+                ):
                     raise ValueError("source response differs")
                 size = 0
                 while chunk := response.read(CHUNK):
@@ -249,10 +315,11 @@ def download(source: Source, target: Path, batch: Batch) -> None:
                     if size > maximum or time.monotonic() > deadline:
                         raise ValueError("transfer exceeds byte or time budget")
                     output.write(chunk)
-            return
+            return effective_url
         except OSError:
             if attempt == batch.limits["retries"] or time.monotonic() >= deadline:
                 raise
+    raise ValueError("retry budget did not permit acquisition")
 
 
 def inspect(source: Source, path: Path, batch: Batch, observation: Record | None = None) -> Record:
@@ -263,8 +330,8 @@ def inspect(source: Source, path: Path, batch: Batch, observation: Record | None
     result.update(observed_bytes=size, observed_sha256=observed)
     if not 0 < size <= batch.limits["max_object_bytes"]:
         raise ValueError("empty or oversized object")
-    if source.expected_bytes is not None and (
-        size != source.expected_bytes or observed != source.expected_sha256
+    if (source.expected_bytes is not None and size != source.expected_bytes) or (
+        source.expected_sha256 is not None and observed != source.expected_sha256
     ):
         raise ValueError("pinned byte identity differs")
     if path.suffix == ".tar":
@@ -296,6 +363,59 @@ def inspect(source: Source, path: Path, batch: Batch, observation: Record | None
             "counts": dict(counts),
             "nested_gzip_crc_checked": False,
         }
+    elif path.suffix == ".zip":
+        expanded = 0
+        files = 0
+        seen: set[str] = set()
+        deadline = time.monotonic() + batch.limits["timeout_seconds"]
+        with zipfile.ZipFile(path) as archive:
+            members = archive.infolist()
+            if not 0 < len(members) <= batch.limits["max_members"]:
+                raise ValueError("empty ZIP or member budget exceeded")
+            if sum(member.file_size for member in members) > batch.limits["max_uncompressed_bytes"]:
+                raise ValueError("ZIP exceeds expanded byte budget")
+            for member in members:
+                raw_name = member.orig_filename
+                name = PurePosixPath(raw_name)
+                mode = stat.S_IFMT(member.external_attr >> 16)
+                if (
+                    not raw_name
+                    or not name.parts
+                    or any(ord(c) < 32 for c in raw_name)
+                    or "\\" in raw_name
+                    or ":" in raw_name
+                    or name.is_absolute()
+                    or ".." in name.parts
+                    or str(name) != raw_name.rstrip("/")
+                    or str(name) in seen
+                    or member.flag_bits & 1
+                    or mode not in (0, stat.S_IFDIR if member.is_dir() else stat.S_IFREG)
+                    or member.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                    or member.is_dir()
+                    and member.file_size != 0
+                ):
+                    raise ValueError("unsafe, duplicate or unsupported ZIP member")
+                seen.add(str(name))
+                with archive.open(member) as stream:
+                    while chunk := stream.read(CHUNK):
+                        expanded += len(chunk)
+                        if (
+                            expanded > batch.limits["max_uncompressed_bytes"]
+                            or time.monotonic() > deadline
+                        ):
+                            raise ValueError("ZIP exceeds expanded byte or time budget")
+                files += int(not member.is_dir())
+        if not files:
+            raise ValueError("ZIP contains no files")
+        result["format_check"] = {
+            "kind": "complete_zip_crc",
+            "files": files,
+            "members": len(seen),
+            "uncompressed_bytes": expanded,
+            "rows_inspected": False,
+            "member_names_retained": False,
+            "member_notices_reviewed": False,
+        }
     else:
         expanded = 0
         with gzip.open(path, "rb") as stream:
@@ -326,7 +446,7 @@ def run_batch(
     root: Path = ROOT,
     work_dir: Path | None = None,
     resume: Path | None = None,
-    fetch: Callable[[Source, Path, Batch], None] = download,
+    fetch: Callable[[Source, Path, Batch], str | None] = download,
     available_bytes: Callable[[Path], int] = lambda path: shutil.disk_usage(path).free,
 ) -> Path:
     """Keep attempt history; resumption rechecks bytes rather than trusting past status."""
@@ -363,6 +483,9 @@ def run_batch(
         "scientific_admission": False,
         "objects": [],
     }
+    if batch.adapter == "pmc-supplements":
+        receipt["payload_hashes_predeclared"] = False
+        receipt["source_specific_rights_and_notice_review"] = "separate_pending_review"
 
     def save() -> None:
         path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
@@ -389,7 +512,9 @@ def run_batch(
                     if available_bytes(work) < batch.limits["min_free_bytes"]:
                         item["status"] = "held_disk_budget"
                         continue
-                    fetch(source, target, batch)
+                    effective_url = fetch(source, target, batch)
+                    if effective_url is not None:
+                        item["effective_url"] = effective_url
                     inspect(source, target, batch, item)
                     item["status"] = "download_verified"
                 except (
@@ -398,6 +523,7 @@ def run_batch(
                     EOFError,
                     HTTPException,
                     tarfile.TarError,
+                    zipfile.BadZipFile,
                     zlib.error,
                 ) as exc:
                     item["status"] = "verification_failed"

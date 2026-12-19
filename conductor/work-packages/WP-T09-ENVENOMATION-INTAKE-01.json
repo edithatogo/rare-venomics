@@ -1,21 +1,27 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Receive the owner-supplied 18-record envenomation omics inventory, preserve two exact clinical supplements and reuse existing archive objects through the established trusted publisher.",
+  "objective": "Receive the owner-supplied 18-record envenomation omics inventory, preserve two exact clinical supplements and reuse existing archive objects through the established trusted publisher. Continue the bounded P0 medallion work through source-bound Bronze reconciliation, reviewed initial reference qualification and the Conductor priority correction, retaining separate data, scientific and engineering acceptance boundaries.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
     "T09.hf_publication",
     "T06.toxicology_sources",
-    "V02.animal_evidence"
+    "V02.animal_evidence",
+    "T09.complete_dataset_backup",
+    "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "work/envenomation-source-intake-20261218",
+  "branch": "work/bronze-backup-reconciliation-20261219",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
     "The existing publisher accepts only the two exact additional source URLs and retains every prior source, current-main CI, scoped OIDC, guarded-parent and immutable-readback boundary.",
     "Actual separate-agent review, exact-current-base native-hook replay, protected hosted gates, receiving-main verification and immutable Hub publication establish this bounded delivery.",
-    "The read-only 18-source envenomation archive completeness gate selects only registered 4 GB-bounded preservation releases without scientific consumers and reports unreviewed sources as pending without closing issue #398."
+    "The read-only 18-source envenomation archive completeness gate selects only registered 4 GB-bounded preservation releases without scientific consumers and reports unreviewed sources as pending without closing issue #398.",
+    "Preserve the independently observed CPIC 11 December edition as a separate storage-only release after protected receiving and actual immutable readback; retain the historical edition and unresolved record.",
+    "Reconcile the archive-selected releases from an exact full-plan or targeted publisher inventory without accepting unrelated, duplicate or stale manifest receipts; preserve the original gate source and test evidence.",
+    "The existing discovery reusable workflow has an explicit default-off manual option for initial byte qualification of only the three reviewed PMC supplements. Exact source selection, object and expanded ZIP bounds, cleanup, receipts and source-specific rights holds are retained; default and scheduled paths remain unchanged, and actual source payload qualification is a separate observed step after combined-tree receiving.",
+    "Receive the 19 December priority routing correction: T00.modular_workflows requires hosted CI without waiting for Silver or GraphRAG; every other dependency and all milestone statuses remain unchanged, generated tracks match the current renderer, and factorial analysis retains its GraphRAG prerequisite."
   ],
   "context": [
     "AGENTS.md",
@@ -24,7 +30,10 @@
     "conductor/capability-crosswalk.md",
     "tools/hf-release/README.md",
     "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
-    "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+    "research/releases/2026-12-19-cpic-diplotypes/manifest.json",
+    "research/qualification/envenomation-archive-2026-12-18/README.md"
   ],
   "writers": [
     {
@@ -41,7 +50,29 @@
         "scripts/tests/test_venomics_requalification.py",
         "tools/hf-release/envenomation_archive.py",
         "tools/hf-release/tests/test_envenomation_archive.py",
-        "research/qualification/envenomation-archive-2026-12-18/"
+        "research/qualification/envenomation-archive-2026-12-18/",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/experiments/pipeline.json",
+        "research/registries/dataset-backup-inventory.json",
+        "research/releases/2026-12-19-cpic-diplotypes/",
+        "research/study-evidence/studies.json",
+        ".github/workflows/rare-disease-orchestration.yml",
+        "research/experiments/rare-disease-orchestration.md",
+        "scripts/tests/test_rare_disease_graph.py",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_integration.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/",
+        "scripts/acquisition_batch.py",
+        "scripts/tests/test_acquisition_batch.py",
+        "research/acquisition-batches/pmc-supplements.json",
+        "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "conductor/index.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
       ]
     }
   ],
@@ -178,12 +209,12 @@
     },
     {
       "kind": "implementation",
-      "path": "tools/hf-release/envenomation_archive.py",
+      "path": "research/qualification/envenomation-archive-2026-12-18/historical-envenomation-archive.py.txt",
       "sha256": "01446c30b91d0b26be2289e14facdea3a15c3816e59d408698864462521b01c6"
     },
     {
       "kind": "implementation",
-      "path": "tools/hf-release/tests/test_envenomation_archive.py",
+      "path": "research/qualification/envenomation-archive-2026-12-18/historical-test-envenomation-archive.py.txt",
       "sha256": "dfba027be96120db5a96d11b0362dbc0364354efe2b7d70ff128c64d2a22dfe0"
     },
     {
@@ -195,6 +226,27 @@
       "kind": "implementation",
       "path": "research/qualification/envenomation-archive-2026-12-18/README.md",
       "sha256": "3c0d16d443630b4b537f445b4665b5aa6bd13348ee365a5bc423ac5cc316adc0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/serial-rd-handoff.json",
+      "sha256": "6ab0d63282f8894df6e165bf8acedc670f1f3c54f3c22eb7dc94a535f7bc4bc6"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+      "sha256": "a7d7da5074093aac084296fdd105696944107ee3153ac4989e4561886785eb5b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/modular-lifecycle-receiving.json",
+      "sha256": "986ee57279f68a314534a8e0ae1faa77c1e8ccf71b6a2af5e40bebe67c6f0a39"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-cpic-receiving.json",
+      "sha256": "5a2efd9672272cf12733c7b3bc69ab37adb1b8c69868823925b3d9969affa122",
+      "source_sha": "d6ff055d513129773b8fe4829dcb6a3d522732da"
     }
   ],
   "exclusions": [
@@ -213,6 +265,9 @@
     "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements.",
     "The archive completeness gate prerequisite is recorded in this active package without changing existing source manifests, publisher permissions, credentials, or closing issue #398.",
     "19 December 2026: root serially transfers only .github/opengrep-reviewed-findings.json to WP-T07-PERFORMANCE-RUST-01 for the new performance_evidence.py scanned-file inventory row. The existing four file identities, two complete reviewed findings, scanner/rule/severity/exit policy and all prior intake evidence remain unchanged. This metadata edit records that narrow transfer; every other reservation, intake scope and scientific condition remains active."
+    "PR425 continues the existing archive package after PR391; retain every historical manifest, source record and scientific consumer. New dated reference storage does not activate the new CPIC edition in scientific replay. No unreviewed envenomation payload selection.",
+    "PR425 serial handoff follows independently verified PR423 engineering receiving at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Only research/study-evidence/studies.json, .github/workflows/rare-disease-orchestration.yml, research/experiments/rare-disease-orchestration.md, scripts/tests/test_rare_disease_graph.py and conductor/work-packages/WP-RD-ORCHESTRATION-01.json transfer from their existing RD writers to WP-T09-ENVENOMATION-INTAKE-01/root. The two unreserved batch/integration tests and the new research/qualification/bronze-backup-reconciliation-2026-12-19/ directory are reserved explicitly by that same T09 writer. The RD package keeps its active status, PR423 binding, branch, milestones, all other writers and its entire existing study-pipeline qualification directory. No dual reservation or second PR425 package is introduced. The exact receipt is research/qualification/bronze-backup-reconciliation-2026-12-19/serial-rd-handoff.json. Release the temporary RD package-record reservation at T09 receiving before a later RD continuation reclaims it. Historical evidence, scientific CPIC selection, rights, N1 and scientific holds remain unchanged.",
+    "After fully verified PR426 engineering receiving, receive its bounded lifecycle record and reserve exactly the existing reusable discovery workflow, that T00 metadata record, scripts/acquisition_batch.py, scripts/tests/test_acquisition_batch.py, research/acquisition-batches/pmc-supplements.json and research/qualification/pmc-supplement-intake-2026-12-19/source-review.json in this single T09 package. Preserve every T00 historical writer and evidence entry and all received MAINT metadata/receipts. The optional three-supplement byte qualification does not infer payload SHA256 values, ZIP-member redistribution rights, immutable Hub retention or scientific admission; no parent caller, shared acquisition action, README, credential or publisher boundary is added or changed by this extension."
   ],
-  "pull_request": 391
+  "pull_request": 425
 }
