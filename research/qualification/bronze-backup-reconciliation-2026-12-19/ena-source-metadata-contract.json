@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "inventory_id": "ena-fixed-project-read-run-metadata-2026-12-19",
+  "authored_on": "2026-12-19",
+  "spec": {
+    "project": "PRJNA855360",
+    "secondary_project": "SRP384752",
+    "endpoint": "https://www.ebi.ac.uk/ena/portal/api/filereport",
+    "result": "read_run",
+    "format": "tsv",
+    "limit": 0,
+    "fields": [
+      "study_accession",
+      "secondary_study_accession",
+      "run_accession",
+      "fastq_ftp",
+      "fastq_md5",
+      "fastq_bytes",
+      "submitted_ftp",
+      "submitted_md5",
+      "submitted_bytes",
+      "sra_ftp",
+      "sra_md5",
+      "sra_bytes"
+    ],
+    "historical_observed_runs": 25,
+    "limits": {
+      "max_object_bytes": 4194304,
+      "timeout_seconds": 60,
+      "retries": 1,
+      "max_runs": 4096,
+      "max_unique_files": 16384,
+      "max_files_per_run_family": 64,
+      "max_cell_chars": 131072,
+      "max_locator_chars": 2048,
+      "max_receipt_bytes": 16777216
+    }
+  },
+  "input_context": {
+    "source_revision": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+    "source_inventory_path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "source_inventory_git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+    "historical_coverage_path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+    "historical_coverage_git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+    "historical_observation_scope": "Prior 25 technical RNA runs; not a current response, donor count, complete source census, or admission threshold.",
+    "source_class": "human_ex_vivo_host_response",
+    "run_to_donor_mapping": "unresolved"
+  },
+  "primary_sources": [
+    {
+      "url": "https://ena-docs.readthedocs.io/en/latest/retrieval/programmatic-access/file-reports.html",
+      "scope": "Fixed accession file reports; read_run accepts study/PRJ identifiers; requested fields are returned in requested order."
+    },
+    {
+      "url": "https://www.ebi.ac.uk/ena/portal/api/returnFields?result=read_run",
+      "scope": "Read-only provider schema observed for study/run identifiers and fastq, submitted and sra FTP/MD5/bytes fields; no target study payload requested during authoring."
+    },
+    {
+      "url": "https://www.ebi.ac.uk/ena/portal/api/searchFields?result=read_run",
+      "scope": "Read-only provider field schema; file byte lists are serialized text and require typed validation."
+    },
+    {
+      "url": "https://ena-docs.readthedocs.io/en/latest/retrieval/programmatic-access/advanced-search.html",
+      "scope": "ENA documents limit=0 for unrestricted search selection; file-report usage is separately evidenced by the primary EBI client below."
+    },
+    {
+      "url": "https://github.com/ebi-gene-expression-group/bioconductor-ArrayExpress/blob/e6b84e03eda47bbfe30792514ee9cf3772a0026d/R/getAE.r",
+      "git_blob": "94f42d6389e7e09fb06b1ec1954840095c622141",
+      "scope": "Primary EBI client uses the ENA /filereport endpoint with result=read_run, selected fields and limit=0. This is parameter-use evidence, not observed qualification of PRJNA855360."
+    }
+  ],
+  "runtime": {
+    "python": "3.15.2",
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "repository_id": "1467227964",
+    "permissions": "read_only",
+    "new_runtime_dependencies": [],
+    "transport_reuse": "scripts/acquisition_batch.py download with NoRedirect, fixed metadata URL, bounded bytes/time/retries and temporary owned output",
+    "language_scope": "Small stdlib transport/TSV receiving wrapper reuses the qualified Python acquisition helper; it does not duplicate the Rust catalogue or add a numerical engine."
+  },
+  "public_projection": {
+    "technical_run_accessions": true,
+    "opaque_file_ids": "SHA-256 of the exact provider locator prefixed with ena-provider-locator and a NUL separator; never a raw-file content checksum.",
+    "provider_file_paths": false,
+    "provider_response_body": false,
+    "provider_md5": "Explicitly labelled MD5; null when not reported; not verified against raw bytes.",
+    "provider_declared_bytes": "Nonnegative integers where supplied; null when not reported; known-byte sum is not a total where any size is missing.",
+    "unknown_file_family": "A blank FTP/MD5/bytes triplet means not reported, not proven absence.",
+    "alignment": "Reject unequal populated list lengths, missing locators with attributes, duplicate run IDs, duplicate locators within a run/family, and conflicting declarations for one opaque file identity.",
+    "secondary_project": "Every received row must agree with both fixed study identifiers; missing or conflicting aliases fail closed.",
+    "file_identity_scope": "Exact provider locator spelling only; not physical-file or content deduplication across alternative URLs."
+  },
+  "receiving_boundary": {
+    "historical_run_count_differences": "Reported as differences without rejecting a valid response or inferring source closure.",
+    "limit_zero_scope": "Requests all selected read_run metadata, but cannot independently prove provider completeness or cover ENA analysis records.",
+    "source_inventory_complete": false,
+    "metadata_response_sha256": "Recorded only after actual bounded receiving; not invented in this contract.",
+    "raw_files_downloaded": 0,
+    "publication": false,
+    "raw_read_rights": "not_separately_assessed",
+    "scientific_admission": false,
+    "production_accepted": false,
+    "biological_independence": "unresolved_no_run_to_donor_inference",
+    "work_and_receipt": "Distinct new canonical paths outside the checkout with existing parents; receipt outside work; exclusive final receipt creation after a final symlink check.",
+    "cleanup": "Delete invocation-owned private metadata bytes on success and failure; cleanup failure returns failure and reports retained work.",
+    "failure_projection": "Only fixed status and exception class, never provider body, file locator or arbitrary exception text.",
+    "live_provider_receiving": "not_run_during_authoring",
+    "hosted_tests": "pending_exact_candidate_receiving"
+  }
+}

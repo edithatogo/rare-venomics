@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "inventory_id": "ena-fixed-project-read-run-metadata-2026-12-19",
+  "source_base": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+  "authored_on": "2026-12-19",
+  "author": "/root/rust_science_assurance",
+  "status": "pending_independent_source_review",
+  "review_mode": "source_only",
+  "source_bindings": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "sha": "f6c7f3b3019f3682890dc682c8bf31c8af1050fd",
+      "size_bytes": 16925,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "sha": "3dcf81b9db874f6db2fafaacce76f91fcb04bb0f",
+      "size_bytes": 21874,
+      "identity_algorithm": "git_blob_sha1"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/ena-source-metadata-contract.json",
+      "sha": "648ca5e84e5a0e4d9f3469f2724d64f837323b00",
+      "size_bytes": 6165,
+      "identity_algorithm": "git_blob_sha1"
+    }
+  ],
+  "task_scope": [
+    "Exactly four new files; no shared helper, source inventory, workflow, configuration, branch or publication mutation.",
+    "A fixed read-only metadata receiver for PRJNA855360/SRP384752 through the existing bounded acquisition helper.",
+    "One exact ENA file-report endpoint, read_run TSV fields and limit=0; no caller URL, accession, authorization or upload options.",
+    "Finite transfer, row, per-run list, file and receipt bounds; source-bound main-manual hosted runtime.",
+    "Opaque provider-locator identities and explicitly MD5-labelled declarations; metadata body and provider file paths are not retained publicly.",
+    "Technical run/file counts remain separate from the earlier 25-run observation, rights, source completeness and biological independence."
+  ],
+  "authored_offline_controls": {
+    "count": 25,
+    "execution_status": "not_executed_during_authoring",
+    "scopes": [
+      "Exact TSV header and width, invalid/empty bytes, study aliases and unique technical run identifiers.",
+      "Aligned per-run URL/MD5/size lists, missing declared values, orphan attributes, malformed checksums/counts and duplicate/conflicting file declarations.",
+      "Historical 25-run comparison without a hardcoded scientific denominator or completeness assertion.",
+      "Finite transfer/row/file/list/cell/locator/receipt boundaries and the one fixed request.",
+      "Current-main/manual/source/runtime rejection before transport and source-drift rejection after receiving.",
+      "Distinct new external work/receipt paths, existing and symlink rejection, final receipt race, unsafe provider output and exclusive receipt creation.",
+      "Sanitized transfer/parse failure receipts, opaque projection, metadata-response/source/payload bindings and visible cleanup failures."
+    ]
+  },
+  "reuse_decision": {
+    "reused": "scripts/acquisition_batch.py: Source, Batch, download, NoRedirect, record, local_path and digest",
+    "source_policy": "Same fixed public hosted manual workflow and frozen Python runtime as existing bounded metadata receivers.",
+    "no_duplicate_catalogue": "Existing Rust catalogue only has GEO/PRIDE routing. This source-specific stdlib adapter fills the one requested ENA metadata contract without altering native catalogue seeds or introducing another service.",
+    "scope_limit": "Metadata receiving is not raw-read preservation, file content verification, scientific admission or donor/library resolution."
+  },
+  "independent_reviews": [],
+  "receiving_requirements": [
+    "Actual separate-agent source review of this exact candidate, with any repairs and updated source bindings.",
+    "Root-owned manual-only default-false discovery workflow wiring and existing T09 ownership/lifecycle integration.",
+    "Exact current-base installed native-hook replay, hosted offline tests, lint/format/type/coverage and existing protected repository checks.",
+    "Observed receiving-main source and clean aggregate evidence after ordinary protected integration.",
+    "A separately observed fixed main/manual ENA metadata request; retain failure as failure and do not invent a live response or new dataset checksum."
+  ],
+  "observations": {
+    "provider_schema_read": true,
+    "primary_target_project_payload_requested": false,
+    "local_repository_execution": false,
+    "local_dataset_execution": false,
+    "local_repository_retention": false,
+    "hosted_tests_executed": false,
+    "raw_files_downloaded": 0,
+    "publication": false,
+    "source_inventory_complete": false,
+    "scientific_admission": false,
+    "readiness_changed": false
+  }
+}
