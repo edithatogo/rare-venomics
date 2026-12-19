@@ -3,7 +3,7 @@
   "review_id": "proteomexchange-announcement-receiver-source-2026-12-19",
   "source_base_revision": "737972fa1859a9fa8b7b10eadcdc61a9ecea4897",
   "source_base_tree": "184dd879d313dbc685bc85e475ab4581f24e47d0",
-  "status": "authored_pending_independent_implementation_review_and_hosted_qualification",
+  "status": "source_reviewed_pending_hosted_qualification",
   "scope": "One fixed revisioned PXD040300 announcement metadata receiver for the existing T09 Bronze catalogue consumer.",
   "contributor": "p0_assets_bronze",
   "source_bindings": [
@@ -19,8 +19,8 @@
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
-      "size_bytes": 7891,
-      "sha256": "4d0a48bc35ecc201eae5b8f6d58896bf2ea3e2d58115b45249c1871572140805"
+      "size_bytes": 8037,
+      "sha256": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889"
     }
   ],
   "existing_reuse": [
@@ -95,7 +95,6 @@
     "hosted_test_outcome": null
   },
   "pending_receiving": [
-    "Independent review of the actual four-file implementation candidate.",
     "Normal hosted formatting, lint, type, test and installed-hook qualification of the integrated candidate.",
     "Actual default-off manual current-main receiving of original metadata bytes, exact projection match, source-bound receipt and cleanup.",
     "Separate review and implementation are required for any current iProX enumeration, source-file size/checksum identity, source payload retention or source-specific rights."
@@ -115,5 +114,21 @@
   "source_payloads_downloaded": 0,
   "public_publication": false,
   "scientific_admission": false,
-  "production_accepted": false
+  "production_accepted": false,
+  "independent_implementation_review": {
+    "disposition": "accepted_source_only",
+    "reviewer": "p1_lake_graph_engine",
+    "reviewer_kind": "separate_agent",
+    "not_human_peer_review": true,
+    "reviewed_revision": "6aa28b6f9e1aef2f87384f7b40475f8f2a968bae",
+    "inspected": "All four contribution files, unchanged acquisition.download/NoRedirect, and all three source-review size/SHA bindings.",
+    "independent_rendered_projection_records": 33,
+    "independent_rendered_projection_canonical_bytes": 6974,
+    "independent_rendered_projection_sha256": "790b23bb4092a01b540f435a373026d68f29444358714afa9277f80e5bec7093",
+    "findings": "No concrete semantic defect found. Fixed membership, absent/unknown semantics, opaque projection, exact context/source, exclusive receipt and failed cleanup boundaries accepted for hosted qualification.",
+    "source_identity_limit": "The independent fingerprint is of selected rendered declaration fields, not original XML bytes.",
+    "tests_executed": false,
+    "provider_acquisition_executed": false,
+    "scope_of_this_successor": "Metadata records this completed review; source and test blobs are unchanged."
+  }
 }
