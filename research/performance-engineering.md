@@ -528,7 +528,6 @@ identities and the uninstrumented paired protocol before accepting it.
 These observations do not activate a new whole-library port or establish a
 production bottleneck.
 
-
 ### Received second-consumer artifacts and final integration
 
 [Limma PR #11](https://github.com/edithatogo/limma-rust/pull/11)
