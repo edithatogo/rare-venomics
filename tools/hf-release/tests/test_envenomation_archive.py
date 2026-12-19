@@ -38,6 +38,20 @@ def receipt(**changes):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_full_inventory_can_reconcile_exact_archive_subset(self):
+        selected = ["raw-1"]
+        registered = {"raw-1", "other"}
+        rows = [receipt(), receipt(release_id="other")]
+        self.assertEqual(gate.select_archive_receipts(selected, registered, rows), [receipt()])
+        self.assertEqual(gate.select_archive_receipts(selected, registered, rows[:1]), rows[:1])
+        for invalid in (
+            [receipt(release_id="other")],
+            [*rows, receipt(release_id="unknown")],
+            [receipt(), receipt()],
+        ):
+            with self.assertRaises(ValueError):
+                gate.select_archive_receipts(selected, registered, invalid)
+
     def test_missing_review_cannot_complete(self):
         plan = gate.plan_archive(CATALOGUE, [], {"raw-1": RELEASE})
         result = gate.reconcile(plan, [], REVISION)
