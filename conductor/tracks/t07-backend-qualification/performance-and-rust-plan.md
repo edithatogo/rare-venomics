@@ -156,11 +156,12 @@ or a documented decision to retain the simpler implementation.
   pinned MethylAid method and intermediate independent reference exports.
 - [ ] Execute QC-03 to QC-05: five metric calculations, complete-locus
   detection, exact equality flags and current serializer contract.
-- [ ] Execute QC-06 to QC-08: technical corpus, supported platform expansion,
-  paired resources, shadow consumer receiving and maturity checks.
+- [ ] Execute QC-06: the technical corpus and independently supported platform
+  scope. Carry QC-07/QC-08 performance, shadow and maturity work into P09-P12.
 
-Exit: the named QC slice passes M0-M6 for its declared consumer. A pOOBAH
-replacement cannot stand in for MethylAid detection.
+Exit: the named QC implementation passes M0-M2 for its declared scope.
+P09-P12 complete its later maturity gates. A pOOBAH replacement cannot stand
+in for MethylAid detection.
 
 ### P08 — Implement P1 probe-aware enrichment
 
@@ -168,12 +169,13 @@ replacement cannot stand in for MethylAid detection.
   intermediate fixtures for actual gometh/gsameth consumers.
 - [ ] Execute EN-03 to EN-06: named mapping, probe/multi-gene correction,
   bias/PWF, qualified tails and full-family receiving/BH.
-- [ ] Execute EN-07/EN-08: prespecified statistical falsification, downstream
-  shadow replay and paired performance/operational qualification.
+- [ ] Execute EN-07: prespecified statistical falsification. Carry EN-08
+  performance, downstream shadow and operational qualification into P09-P12.
 
-Exit: the selected enrichment contract passes M0-M6. Retain raw upstream
-probabilities and the narrowly qualified zero-count receiver; no blanket
-clipping or alternative enrichment method disguised as compatibility.
+Exit: the selected enrichment implementation passes M0-M2 and its initial
+statistical falsification. P09-P12 complete later maturity gates. Retain raw
+upstream probabilities and the narrowly qualified zero-count receiver; no
+blanket clipping or alternative method disguised as compatibility.
 
 ### P09 — Qualify robustness, packaging and portability
 

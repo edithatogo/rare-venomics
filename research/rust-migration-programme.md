@@ -143,7 +143,9 @@ introducing another harness.
 | M6: sustained maturity | Release candidate, documentation/API review, update requalification, drift detection, maintained regression corpus | One complete update-and-rollback rehearsal and continued receiving evidence; residual limitations published |
 
 Stages are evidence gates, not automatic calendar deadlines. A tiny fixture
-pass does not complete M2; M6 is not implied by a high test count. Maintain the
+pass does not complete M2; M6 is not implied by a high test count. QC-07/QC-08
+and EN-08 continue through the shared P09-P12 robustness, rollout and maturity
+work; they are not prerequisites requiring M6 before P09 can start. Maintain the
 existing strict verification, native hook replay, privacy and provider checks.
 Use free standard public hosted execution for eligible synthetic/public
 fixtures. Follow the hosted-only execution policy with zero local repository or dataset

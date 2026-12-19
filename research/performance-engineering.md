@@ -116,8 +116,9 @@ children. Missing permissions or counters are null, not zero or success.
 
 ### Receipt and reproducibility
 
-Use the central contract; add a consumer-specific method section rather than
-forking the schema. Every observation binds:
+Use the central contract and link method-specific protocol/parameter payloads
+through its existing reference fields. Do not add undeclared top-level fields
+to the closed envelope or fork its schema. Every observation binds:
 
 - Repository, immutable base/head/tree, source digest and clean/dirty state.
 - Workload ID, generator/source version, exact input and oracle hashes,
@@ -140,9 +141,12 @@ contain source paths and data; validate their disclosure before preserving.
 Public benchmark inputs are synthetic or specifically eligible public technical
 data. All execution is in approved hosted workflows; no local dataset retention.
 
-Reject duplicate run IDs, swapped base/head labels, missing or truncated raw
-measurements, unsupported schema versions, nonfinite/negative timings, changed
-workload hashes, mixed thread counts, partial families and stale pass receipts.
+A frozen definition can legitimately share one run ID across new attempts.
+Require unique attempt/observation identities and reject duplicate
+(run ID, attempt ID, block, arm, iteration) observations. Also reject swapped
+base/head labels, missing or truncated raw measurements, unsupported schema
+versions, nonfinite/negative timings, changed workload hashes, mixed thread
+counts, partial families and stale pass receipts.
 Record infrastructure failure separately from method failure and regression.
 
 ## Workload ladder
