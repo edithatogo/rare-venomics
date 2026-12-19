@@ -122,10 +122,15 @@ fn write_detection(
     }
     for (probe, &value) in probes.iter().zip(result.probabilities()) {
         let probe = probe.as_ref();
+        write!(probabilities, "{assay}\t{probe}\t")?;
+        if let Some(value) = value {
+            write!(probabilities, "{value:.17e}")?;
+        } else {
+            probabilities.write_all(b"NA")?;
+        }
         writeln!(
             probabilities,
-            "{assay}\t{probe}\t{}\t{}\t{}",
-            number(value),
+            "\t{}\t{}",
             truth(value.is_some_and(|p| p < meth_qc::DETECTION_THRESHOLD)),
             truth(value.is_none())
         )?;
