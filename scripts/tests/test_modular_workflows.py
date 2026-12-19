@@ -41,6 +41,31 @@ class TestModularWorkflows(unittest.TestCase):
             self.assertGreaterEqual(wba["workflow_count"], 41)
             del tmp
 
+    def test_graph_and_discovery_use_verified_producer_artifacts(self) -> None:
+        def workflow(name: str) -> str:
+            return (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+
+        discovery = workflow("reusable-discovery-intake.yml")
+        graph = workflow("reusable-graphrag-build.yml")
+        analysis = workflow("reusable-analysis-tranche.yml")
+        orchestrator = workflow("medallion-graphrag-orchestrator.yml")
+        for producer in (discovery, graph):
+            self.assertIn("artifact-id:", producer)
+            self.assertIn("payload-sha256:", producer)
+            self.assertIn("source-revision:", producer)
+            self.assertIn("github.run_attempt", producer)
+        self.assertNotIn("layered_hybrid_graphrag.py build", analysis)
+        self.assertNotIn("factorial_pipeline.py plan", analysis)
+        self.assertNotIn("medallion_live_checks.py discovery-report", orchestrator)
+        self.assertIn("artifact-ids:", analysis)
+        self.assertIn("artifact-ids:", orchestrator)
+        self.assertIn("sha256sum --check --strict", analysis)
+        self.assertIn("sha256sum --check --strict", orchestrator)
+        self.assertIn('test "$DRY_RUN" = true', analysis)
+        self.assertIn("needs.graphrag.outputs.artifact-id", orchestrator)
+        self.assertIn("needs.discovery.outputs.artifact-id", orchestrator)
+        self.assertNotIn("force=true", orchestrator)
+
     def test_orchestrator_uses_bare_self_refs_and_medallion_dag(self) -> None:
         orch = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text(
             encoding="utf-8"
