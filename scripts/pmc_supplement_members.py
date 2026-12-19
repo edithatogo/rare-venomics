@@ -141,11 +141,11 @@ def load_ledger(root: Path) -> tuple[acquisition.Batch, Record]:
         "member ledger scope or limits differ",
     )
     for key, (path, expected) in BINDINGS.items():
-        binding = cast(Record, ledger.get(key, {}))
+        binding = ledger.get(key, {})
+        require(isinstance(binding, dict), "member ledger evidence binding differs")
+        binding = cast(Record, binding)
         require(
-            isinstance(binding, dict)
-            and binding.get("path") == path
-            and binding.get("sha256") == expected,
+            binding.get("path") == path and binding.get("sha256") == expected,
             "member ledger evidence binding differs",
         )
         require(
@@ -160,7 +160,10 @@ def load_ledger(root: Path) -> tuple[acquisition.Batch, Record]:
         "original acquisition boundary differs",
     )
     objects = ledger.get("objects")
-    require(isinstance(objects, list) and len(objects) == len(PINS), "member selection differs")
+    require(
+        isinstance(objects, list) and len(cast(list[object], objects)) == len(PINS),
+        "member selection differs",
+    )
     receiving = acquisition.record(acquisition.local_path(root, RECEIVING_PATH))
     require(
         receiving.get("observed_receipt_summary", {}).get("status") == "all_verified"
@@ -189,7 +192,8 @@ def load_ledger(root: Path) -> tuple[acquisition.Batch, Record]:
                 row.get("expected_files"),
                 row.get("expected_members"),
                 row.get("expected_uncompressed_bytes"),
-            ) == (files, members, expanded)
+            )
+            == (files, members, expanded)
             and all(
                 type(row[key]) is int
                 for key in ("expected_files", "expected_members", "expected_uncompressed_bytes")
@@ -207,8 +211,7 @@ def load_ledger(root: Path) -> tuple[acquisition.Batch, Record]:
 
 def require_source(root: Path, revision: str) -> None:
     require(
-        re.fullmatch(r"[0-9a-f]{40}", revision) is not None
-        and root.resolve() == ROOT.resolve(),
+        re.fullmatch(r"[0-9a-f]{40}", revision) is not None and root.resolve() == ROOT.resolve(),
         "member inspection source differs",
     )
     for module, path in (
