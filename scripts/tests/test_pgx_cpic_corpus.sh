@@ -52,4 +52,10 @@ for range in '200-200/202' '199-199/201' '200-200/*' '0200-200/201'; do
   fi
   jq -e '.status=="held_catalogue" and (.files|length)==0' "$work/receipt.json" >/dev/null
 done
-printf '%s\n' '5 invented transport cases passed'
+# Historical and successor selectors remain separate; neither trusts the invented source.
+bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" 2026-12-11 >/dev/null
+jq -e '.pin_edition=="2026-12-11" and .profile_counts.held_unpinned_source==1 and .scientific_acceptance==false' "$work/receipt.json" >/dev/null
+if bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" unreviewed-edition >/dev/null 2>&1; then
+  printf '%s\n' 'Unexpected pin-edition acceptance' >&2; exit 1
+fi
+printf '%s\n' '7 invented transport and edition cases passed'
