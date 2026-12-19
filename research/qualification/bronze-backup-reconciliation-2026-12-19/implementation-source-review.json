@@ -118,6 +118,11 @@
       "path": "scripts/tests/test_medallion_live_checks.py",
       "size_bytes": 7824,
       "sha256": "7bd49c4e82ed4065c47f8bfac411a4d6df082b4cdcc4e8be367e01ee9e11f544"
+    },
+    {
+      "path": "scripts/tests/test_silver_feature_lake.py",
+      "size_bytes": 15611,
+      "sha256": "96d95795b275000b90b327f8f211348ff785e8609ae8ec99ff56806c2d9b68f3"
     }
   ],
   "reuse": {
@@ -838,6 +843,279 @@
       "new_hosted_qualification_required": true,
       "final_source_commit": "c675fd922d2ea9e8849c9a8f2a1c88018149b15c",
       "final_source_tree": "3ca8413f219862b4ac5ca8b7cf75be44a5d0b7b6"
+    },
+    "received_e186": {
+      "candidate": "e1866d23813058ed823bf5fe09f8bf41e594b4f4",
+      "tested_merge": "432e4444d2a8ee01013fd5a70c75943bb32ceab9",
+      "tree": "d1904c637aa2dcc0791fccfb3b37a2fe9acd78a3",
+      "metadata_review": {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "decision": "accepted",
+        "source_bindings": 22,
+        "prior_bindings_preserved": 17,
+        "new_bindings": 5,
+        "review_bytes": 46012,
+        "review_sha256": "55d8ff21db88847fd3014d307a0458117e2e55c2def71ccb85559c6d6d0d51eb",
+        "packages": 102,
+        "reservations": 446,
+        "overlaps": 0,
+        "evidence_entries": 760,
+        "only_new_writer_paths": 4
+      },
+      "deterministic": {
+        "run": 50508318507,
+        "job": 155846734546,
+        "conclusion": "success",
+        "governance_files": 10,
+        "milestones": 76,
+        "acyclic_edges": 122,
+        "guarded_milestones_unpromoted": 15,
+        "controls_passed": 15,
+        "findings": 0
+      },
+      "sast": {
+        "run": 50508318779,
+        "job": 155846735930,
+        "conclusion": "success",
+        "scanned_files": 10,
+        "findings": 3,
+        "analysis_errors": 0,
+        "reviewed_not_applicable": 3,
+        "undisposed": 0,
+        "diagnostic_skipped_as_expected": true
+      },
+      "discovery": {
+        "run": 50508318469,
+        "job": 155846734906,
+        "attempt": 1,
+        "artifact": {
+          "id": 17318270354,
+          "bytes": 2756,
+          "sha256": "83e0fe024f53bd9b83ace2cc81489db568b856dd95f4470c597562518bf14773",
+          "all_members_CRC_SHA_verified": true,
+          "metadata_only": true
+        },
+        "registered_releases": 48,
+        "publish": 41,
+        "reuse": 7,
+        "state_counts": {
+          "pending": 17,
+          "rights_hold": 1,
+          "source_unavailable": 0,
+          "complete": 0
+        },
+        "source_count": 18,
+        "unresolved": 18,
+        "pr_recommended": true,
+        "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "coverage_sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "three_outputs_agree": true,
+        "receiver": "/root/rust_science_assurance",
+        "conclusion": "success",
+        "started_at": "2026-12-19T16:01:12Z",
+        "completed_at": "2026-12-19T16:01:33Z",
+        "members": [
+          {
+            "path": "backup-plan.json",
+            "bytes": 3075,
+            "crc32": "ef410852",
+            "sha256": "90a94aa14647c131766cddfcf6a76a9a6be89e57ab9a9470e73743d5813ea4f4"
+          },
+          {
+            "path": "discovery-audit.json",
+            "bytes": 1613,
+            "crc32": "342a533c",
+            "sha256": "f3d86cb6c290526d198987be27f580c63c34e6742e506005c3ab6aed3a04172a"
+          },
+          {
+            "path": "discovery-intake-report.json",
+            "bytes": 1087,
+            "crc32": "8a4d561f",
+            "sha256": "af24c48206cdad98de3dce0fa5c4560e66753b70b4ad1f2b58ed181965ef5361"
+          }
+        ],
+        "manual_jobs_correctly_skipped": 5,
+        "live_provider_receiving": false,
+        "scientific_admission": false
+      },
+      "strict": {
+        "run": 50508318428,
+        "job": 155846734576,
+        "conclusion": "failure",
+        "checks_passed": 43,
+        "checks_total": 44,
+        "failed_checks": [
+          "harness-tests"
+        ],
+        "artifact": {
+          "id": 17317464502,
+          "bytes": 481911,
+          "sha256": "8b969593e213af20135bb782311bf6cc063d1f1d19a1f33b31b8b8595af99e9c",
+          "members": 63,
+          "all_CRC_verified": true
+        },
+        "receipt": {
+          "bytes": 19849,
+          "sha256": "8979456c82fc946f9cf40755486016919d8c4bf12df47e57935d26459f69cb06",
+          "source_tree_sha256": "13ad5a3abdd2d2a87ccbcfccda83ff94f86ffa54dca960d1e86cb616f7addb31"
+        },
+        "harness_tests": 2751,
+        "harness_errors": 1,
+        "harness_skips": 5,
+        "additional_suites": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "formatted_files": 405,
+        "pyright_errors": 0,
+        "patch_lines": 776,
+        "patch_missing": 12,
+        "patch_reported_percent": 98,
+        "receiver": "/root/p0_assets_bronze",
+        "cause": "Old positive fake Silver repository in test_cli_and_malformed_schema_branches omits the now-required reviewed source catalogue and coverage review inputs.",
+        "repair": "Complete the existing positive fixture with public metadata; preserve production validation and negative assertions."
+      },
+      "codeql": {
+        "status": "success",
+        "run": 50508318779,
+        "receiver": "/root/p1_lake_graph_engine",
+        "tested_merge": "432e4444d2a8ee01013fd5a70c75943bb32ceab9",
+        "tree": "d1904c637aa2dcc0791fccfb3b37a2fe9acd78a3",
+        "python": {
+          "artifact_id": 17317722569,
+          "artifact_bytes": 55988,
+          "artifact_sha256": "f9c0908e33537f6c0827b6b64bb00864f91b7cbec7ac30c8d838c9125fb20a39",
+          "sarif_bytes": 504103,
+          "sarif_sha256": "555ca06df0a50eae4590cf224610e78c390136f4657a1b9b1f03329ba4142710",
+          "execution_successful": true,
+          "results": 0,
+          "rules": 50,
+          "retained_specific_rules": [
+            "py/weak-sensitive-data-hashing",
+            "py/clear-text-storage-sensitive-data"
+          ]
+        },
+        "actions": {
+          "artifact_id": 17317134214,
+          "artifact_bytes": 20451,
+          "artifact_sha256": "eb9e81f3611fddd3f77bc36dce1734a80288bf9cfdec4da9c9ae93b343fe19a4",
+          "sarif_bytes": 192006,
+          "sarif_sha256": "9355f5ae1d769af1ba0785fea6a16c434c5bcdb89b88c563690f0da1dd8b5d39",
+          "execution_successful": true,
+          "results": 0,
+          "rules": 23
+        },
+        "aggregate": 155846990748,
+        "aggregate_conclusion": "success",
+        "aggregate_annotations": 0,
+        "all_languages_successful": true,
+        "all_SARIF_results": 0,
+        "rust": {
+          "artifact_id": 17317644835,
+          "artifact_bytes": 24933,
+          "artifact_sha256": "8b4a13b20a4141d9675a951ef4960f0739ca7593a678e70d3be016165ca63b3e",
+          "sarif_bytes": 234397,
+          "sarif_sha256": "d0712d8aaaed63800be3219dd831d605f6b981baa1e4db4813f1489749e19d2e",
+          "rules": 29,
+          "results": 0,
+          "execution_successful": true
+        }
+      },
+      "merged": false,
+      "orchestration": {
+        "run": 50508318469,
+        "conclusion": "success",
+        "completed_at": "2026-12-19T16:07:41Z",
+        "factorial": {
+          "job": 155848711304,
+          "artifact": {
+            "id": 17317972498,
+            "bytes": 113641,
+            "sha256": "59789baec25b2b9644c4d9e72cd23f932d4e96786f11eeea9267d472b48f3b7b"
+          },
+          "reconciliation": {
+            "bytes": 1932616,
+            "crc32": "cda72290",
+            "sha256": "e621affddd517db7a1ffe8b814c0070e477f03f4c5005a3acec203379693fc25"
+          },
+          "workflow_status_sha256": "593ffe994167daa7f740b2e1c2bdf9a17ab3e23d6f1933c5622ec164b83d42c0",
+          "all_shards_succeeded": true,
+          "metadata_only_attempts": 10,
+          "cells": 450,
+          "metadata_completed": 43,
+          "held": 300,
+          "not_applicable": 107,
+          "failed": 0,
+          "not_executed": 0,
+          "skipped_cached": 0,
+          "scientific_admission": false
+        },
+        "gold": {
+          "job": 155848223772,
+          "conclusion": "success",
+          "python": "3.15.2",
+          "pyarrow": "26.0.1",
+          "artifact": {
+            "id": 17317244124,
+            "bytes": 670,
+            "sha256": "ee18f5c711742c4780fd48453f1bb66f1b2969d633e175690ee2bc41de5d695e"
+          },
+          "reconciliation": {
+            "bytes": 304,
+            "crc32": "164b1a8c",
+            "sha256": "d9af1a9fbc1807719a7c24bff21538ba5778ac6427d75f7e079dc47cad1c530d"
+          },
+          "workflow_status_sha256": "78118cb1f29dde21896cbb6d420f4c94042ec2c41212422ae0e28817c4510bff",
+          "held": 2,
+          "passed": 0,
+          "cached": 0,
+          "failed": 0,
+          "missing": 0,
+          "execution_enabled": false,
+          "fresh_numerical_families": 0,
+          "unregistered_factorial_holds": 450,
+          "scientific_admission": false,
+          "content_id": "1da943124dff6de29cf5a1e488c2781a79a0356583a381fe3f18743fc6f716ed",
+          "scientific_receive_job": 155848224322,
+          "scientific_receive_conclusion": "skipped",
+          "bundle": {
+            "id": 17317304011,
+            "provider_bytes": 34373,
+            "provider_sha256": "1a8ceaf413169d9a1e03548352cb965f5e269cd683c1ad47cf5872a1b9721872",
+            "root_receiving_download": false
+          }
+        },
+        "biomedical": {
+          "job": 155846953962,
+          "conclusion": "success"
+        },
+        "receiver": "/root/rust_science_assurance"
+      }
+    },
+    "silver_fixture_closure": {
+      "candidate": "01a09d971bbc3031858d91259c75cadd12c4256d",
+      "parent": "e1866d23813058ed823bf5fe09f8bf41e594b4f4",
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "accepted_source_only",
+      "changed_path": "scripts/tests/test_silver_feature_lake.py",
+      "added_lines": 3,
+      "change": "Copy only the missing committed catalogue metadata into the existing positive fake Silver repository. Preserve the copied reviewed coverage and every negative assertion.",
+      "exact_inverse_restores_original_test": true,
+      "source_binding": {
+        "size_bytes": 15611,
+        "sha256": "96d95795b275000b90b327f8f211348ff785e8609ae8ec99ff56806c2d9b68f3"
+      },
+      "reservation_transfer": {
+        "from": "WP-T08-MEDALLION-CONTRACTS-01/root",
+        "to": "WP-T09-ENVENOMATION-INTAKE-01/root",
+        "other_writers_changed": false
+      },
+      "production_changed": false,
+      "test_added": false,
+      "gate_changed": false,
+      "provider_call": false,
+      "actual_next_head_hosted_receiving_required": true
     }
   },
   "ena_receiving_component": {
