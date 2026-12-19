@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "review_id": "primary-provider-contracts-2026-12-19",
+  "task_date": "2026-12-19",
+  "observation_date_utc": "2026-12-19",
+  "client_timezone": "Australia/Brisbane",
+  "client_observation_date": "2026-12-20",
+  "scope": "Bounded primary provider contract and response review for the existing fixed Bronze source catalogue. This is derived observation metadata, not an original response archive, complete file census or milestone-readiness ledger.",
+  "catalogue_path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+  "adapter_rule": {
+    "source": "conductor/capability-crosswalk.md",
+    "source_git_blob": "08c9ee1431225254530f3efbf641a15afdb22e1a",
+    "rule": "Add an adapter only after a real source response and consumer require it.",
+    "overridden": false
+  },
+  "metabolights": {
+    "schema_version": 1,
+    "record_type": "bounded_primary_source_contract_and_fixture_review",
+    "as_of_date": "2026-12-19",
+    "source_ids": [
+      "MTBLS9306",
+      "MTBLS5430",
+      "MTBLS11304"
+    ],
+    "concrete_consumer": "Existing rare-venomics fixed18 Bronze source inventory; MTBLS11304 is a companion source.",
+    "repo_constraint": "Add an adapter only after a real source response and consumer require it.",
+    "official_guide": "https://ebi-metabolights.github.io/guides/Files/",
+    "examined_official_client": {
+      "repository": "EBI-Metabolights/metabolights-utils",
+      "source_revision": "31848abb5ee2029aae10758454f6f801bae93aae",
+      "git_commit_tree": "c7b20797b5fa5589991c0384aac3440a48f94869",
+      "recursive_tree_entries": 447,
+      "truncated": false,
+      "sources": [
+        {
+          "path": "metabolights_utils/provider/submission_repository.py",
+          "git_blob": "42c7ff8e9a5986cc8f19f44ff9894f8a708f71c4",
+          "source_sha256": "cf622e65c057072d5df6536a7a8d0ce04d598dff5a79aabef046577fbba454aa",
+          "url": "https://github.com/EBI-Metabolights/metabolights-utils/blob/31848abb5ee2029aae10758454f6f801bae93aae/metabolights_utils/provider/submission_repository.py"
+        },
+        {
+          "path": "metabolights_utils/commands/submission/submission_list.py",
+          "git_blob": "43ac7cc2854b26009ec5ef6efa2ef23a7b8f984b",
+          "source_sha256": "6cc48212641649638be6ce66e63e67227845b327355d0dbbf19e5a93857eb2c8",
+          "url": "https://github.com/EBI-Metabolights/metabolights-utils/blob/31848abb5ee2029aae10758454f6f801bae93aae/metabolights_utils/commands/submission/submission_list.py"
+        },
+        {
+          "path": "tests/metabolights_utils/commands/public/test_public_list.py",
+          "git_blob": "d9becd5c8fba24ec6f99c8d9248b683c0754206a",
+          "source_sha256": "e6904ea4015dd1ad0249f06af92967910caff456b0434899ff41cd58099a4add",
+          "url": "https://github.com/EBI-Metabolights/metabolights-utils/blob/31848abb5ee2029aae10758454f6f801bae93aae/tests/metabolights_utils/commands/public/test_public_list.py"
+        },
+        {
+          "path": "metabolights_utils/commands/submission/model.py",
+          "git_blob": "efa29422c4c605f6afa73bc923f2e59061792fff",
+          "source_sha256": "78401772ce3347c6ae983153bd1b9fab058d09680e661c610925e790ea1406a3",
+          "url": "https://github.com/EBI-Metabolights/metabolights-utils/blob/31848abb5ee2029aae10758454f6f801bae93aae/metabolights_utils/commands/submission/model.py"
+        }
+      ]
+    },
+    "source_contract": {
+      "method": "GET",
+      "path": "/studies/{study_id}/files/tree",
+      "client_requires_api_token": true,
+      "parameters": {
+        "location": "study",
+        "include_sub_dir": false,
+        "include_internal_files": false
+      },
+      "optional_parameter": "directory",
+      "response_container": "study",
+      "declared_descriptor_fields": [
+        "created_at",
+        "directory",
+        "file",
+        "status",
+        "timestamp",
+        "type",
+        "relative_path",
+        "extension",
+        "is_stop_folder",
+        "is_empty"
+      ],
+      "declared_complete_inventory_total": false,
+      "declared_snapshot_or_version": false,
+      "declared_size_bytes": false,
+      "declared_checksum": false,
+      "scope": "Official client source and typed model, not a live provider response or a guarantee for other endpoints."
+    },
+    "fixture_review": {
+      "public_list_tests": "MagicMock provider results or local ISA test folders; no recorded complete API file-list response in those tests.",
+      "rest_api_fixture_paths": [
+        "tests/test-data/rest-api-test-data/diet_aggregation_search.json",
+        "tests/test-data/rest-api-test-data/diet_search.json",
+        "tests/test-data/rest-api-test-data/ftp_sync_task_started_response.json",
+        "tests/test-data/rest-api-test-data/ftp_sync_task_success_response.json",
+        "tests/test-data/rest-api-test-data/s_MTBLS1.txt.zip",
+        "tests/test-data/rest-api-test-data/study_search.json",
+        "tests/test-data/rest-api-test-data/validation_report.json",
+        "tests/test-data/rest-api-test-data/validation_task_started_response.json",
+        "tests/test-data/rest-api-test-data/validation_task_success_response.json"
+      ],
+      "fixture_contents_downloaded": false,
+      "target_specific_code_search": {
+        "query": "MTBLS9306",
+        "scope": "EBI-Metabolights",
+        "returned_results": 0,
+        "absence_scope": "This bounded code-search result, not proof of global absence."
+      },
+      "additional_official_repository": {
+        "repository": "EBI-Metabolights/metabolights-data-reuse",
+        "source_revision": "17ad6e94ffe35d1883d1c8c67ee62518edfeff20",
+        "readme_git_blob": "c5a8acf933afe89e52b4eca922776232181bcf69",
+        "readme_source_sha256": "7d3742f3002ab3c5348f7f6970f9dec3860bb588cd4b4f92fd4b90942f5b3181",
+        "classification": "Study-level metadata and publication-reuse workbooks, not a complete provider file-list fixture.",
+        "dataset_workbooks_downloaded": false
+      }
+    },
+    "transport_limits": [
+      {
+        "route": "GitHub organization repository-list endpoint",
+        "outcome": "Connector INVALID_ARGUMENT before provider response; repository search was available.",
+        "provider_denial_inferred": false
+      }
+    ],
+    "prior_study_endpoint_attempts_repeated": 0,
+    "real_target_file_list_responses_received": 0,
+    "missing_acceptance_input": "An actually received native complete file-index response or official provenance-bearing recorded equivalent, with target accession, exact response bytes and a defensible completeness/version binding; sizes and checksum algorithms remain unknown when absent.",
+    "disposition": "No adapter authoring admitted by the current crosswalk gate. Contract discovery is complete for the examined official client; target primary response receiving remains unobserved, not provider-denied.",
+    "payload_rights_resolved": false,
+    "whole_source_inventory_complete": false,
+    "immutable_byte_retention_verified": false,
+    "scientific_admission": false,
+    "dataset_payload_downloads": 0,
+    "repository_execution": false,
+    "source_writes": false
+  },
+  "proteomexchange": {
+    "source_id": "PXD040300",
+    "provider_project": "IPX0005955000",
+    "request": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300.0-1&outputMode=XML&test=no",
+    "representation": "Actual primary XML rendered by the web tool; not original response bytes.",
+    "reviewers": [
+      "root",
+      "p0_assets_bronze",
+      "p1_lake_graph_engine"
+    ],
+    "rendered_lines": 173,
+    "declared_files": 33,
+    "raw": 32,
+    "search": 1,
+    "canonical_projection_bytes": 6974,
+    "canonical_projection_sha256": "790b23bb4092a01b540f435a373026d68f29444358714afa9277f80e5bec7093",
+    "original_response_sha256": null,
+    "scope": "Historical announcement declarations only; current iProX completeness is unknown.",
+    "receiver_contract": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
+    "source_payloads_downloaded": 0
+  },
+  "massive": {
+    "source_id": "MSV000096324",
+    "pxd": "PXD057613",
+    "announcement_request": "PXD057613.0-1",
+    "xml_dataset_id": "PXD057613-1",
+    "xml_version_cv": "1",
+    "announce_date": "2025-01-24",
+    "hosting_repository": "MassIVE",
+    "primary_xml_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD057613.0-1&outputMode=XML&test=no",
+    "xml_read_by": [
+      "root",
+      "p0_assets_bronze"
+    ],
+    "rendered_xml_lines": 82,
+    "dataset_file_list_present": false,
+    "current_file_count": null,
+    "dataset_page": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=784bb70064bc4bb4884f8a402f77df6f",
+    "licence_observation": {
+      "observed_by": "p0_assets_bronze",
+      "field_scope": "Explicit dataset licence field beneath Description, paired with dataset DOI; not a site footer.",
+      "dataset_doi": "10.25345/C56T0H76W",
+      "declared_licence": "CC0 1.0 Universal",
+      "root_independent_page_read": "Tool-inaccessible; root received the separate primary announcement XML but not this dataset page.",
+      "provider_denial_inferred": false,
+      "per_file_rights_cleared": false,
+      "exact_file_notice_review_complete": false
+    },
+    "file_listing": {
+      "dataset_page_count_and_size": "Rendered empty in the observed page.",
+      "file_browser": "No rows or complete denominator received.",
+      "selected_inventory_received": false
+    },
+    "remaining": "Receive the selected native complete file listing with scope/response identity and supplied sizes/checksums, then review exact file notices and eligible retention."
+  },
+  "other_selected_sources": [
+    {
+      "source_id": "MSV000089455",
+      "state": "Existing article accession is recorded; actual selected primary file enumeration remains unreceived.",
+      "complete_inventory": false
+    },
+    {
+      "source_id": "IPX0018067000",
+      "state": "Existing article accession is recorded; actual selected primary file enumeration and authoritative PXD cross-link remain unreceived.",
+      "pxd_alias": null,
+      "complete_inventory": false
+    }
+  ],
+  "upstream_reuse": {
+    "repository": "PRIDE-Archive/pridepy",
+    "revision": "854604939541c00a1e7e4ddfb57b56253100d8c7",
+    "sources": [
+      {
+        "path": "pridepy/download/massive.py",
+        "contract": "FTPS version-root discovery and GNPS2 HTTPS filepath CSV; selected complete response has not been received."
+      },
+      {
+        "path": "pridepy/download/iprox.py",
+        "contract": "Provider XML metadata enumeration; selected IPX0018067000 response has not been received."
+      },
+      {
+        "path": "pridepy/download/proteomexchange.py",
+        "contract": "HTTPS ProteomeCentral XML request; the selected PXD040300 response supports the fixed announcement receiver."
+      }
+    ],
+    "tests": "Examined upstream tests use invented sample responses, not actual selected complete provider inventories.",
+    "new_dependency_or_generic_adapter_added": false
+  },
+  "transport_observations": {
+    "root_massive_page": "Tool-inaccessible without a provider response or HTTP denial.",
+    "agent_gnps2_and_iprox": "Exact selected CSV/XML attempts were tool-inaccessible without provider-denial evidence.",
+    "prior_metabolights_study_endpoint_retries": 0,
+    "access_restriction_inferred": false
+  },
+  "acceptance_boundaries": {
+    "complete_bronze_backup": false,
+    "current_provider_inventories_complete": false,
+    "original_response_hashes_invented": false,
+    "payload_rights_globally_cleared": false,
+    "raw_source_payloads_downloaded": 0,
+    "raw_source_payloads_retained": false,
+    "scientific_admission": false,
+    "canonical_milestones_modified": false,
+    "source_catalogue_modified": false
+  }
+}
