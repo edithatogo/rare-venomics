@@ -276,7 +276,7 @@ jobs:
       - name: Project exact finding identities without matched source or raw diagnostics
         shell: bash
         run: |
-          python3 - <<'PY'
+          python3 -I -B - <<'PY'
           import hashlib
           import json
           import os
@@ -286,7 +286,7 @@ jobs:
           import tempfile
           from datetime import UTC, datetime
           from pathlib import Path, PurePosixPath
-          
+
           BINARY_SHA = "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808"
           VERSION = "1.33.1"
           root = Path.cwd().resolve()
@@ -306,35 +306,35 @@ jobs:
               "raw_cleanup_complete": False,
               "started_at_utc": datetime.now(UTC).isoformat(),
           }
-          
-          
+
+
           def require(condition):
               if not condition:
                   raise ValueError("bounded finding identity contract differs")
-          
-          
+
+
           def canonical(value):
               return json.dumps(
                   value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
               ).encode()
-          
-          
+
+
           def unique(pairs):
               result = {}
               for key, value in pairs:
                   require(key not in result)
                   result[key] = value
               return result
-          
-          
+
+
           def reject_constant(_value):
               raise ValueError("nonfinite report")
-          
-          
+
+
           def git(*args):
               return subprocess.check_output(["git", *args], stderr=subprocess.PIPE, timeout=30)
-          
-          
+
+
           def source_bytes(name, tracked):
               require(isinstance(name, str) and 0 < len(name) <= 1024 and name in tracked)
               path = PurePosixPath(name)
@@ -350,8 +350,8 @@ jobs:
               raw = local.read_bytes()
               require(raw == git("show", f"HEAD:{name}"))
               return raw
-          
-          
+
+
           try:
               require(temporary.is_absolute() and temporary.resolve() == temporary)
               require(
@@ -491,7 +491,7 @@ jobs:
               if not clean:
                   receipt.update(status="failed", cleanup_failed=True)
               receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
-          
+
           try:
               encoded = (json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
               require(len(encoded) <= 2 * 1024 * 1024)
