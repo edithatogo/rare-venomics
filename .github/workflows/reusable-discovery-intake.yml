@@ -103,7 +103,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - name: Receive only the fixed reviewed supplement batch
-        uses: ./.github/actions/acquisition-runtime
+        uses: edithatogo/rare-venomics/.github/actions/acquisition-runtime@b6055f7859db813c95a4f132f7688c3418b8bdf8
         with:
           batch: research/acquisition-batches/pmc-supplements.json
           output: ${{ runner.temp }}/pmc-supplement-intake
