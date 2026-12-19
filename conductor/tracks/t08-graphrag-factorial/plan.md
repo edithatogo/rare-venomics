@@ -28,7 +28,9 @@ layered graph exist before scaling automated analyses.
   Anchors, Study/Clinical Context + BM25/Biomed embeddings) plus the Layer 3
   schema into a versioned HF Parquet/index snapshot.
 - [ ] Verify end-to-end DuckDB `hf://` range reads and hybrid graph+vector
-  queries inside GitHub Actions with zero local data files.
+  queries inside GitHub Actions with zero local data files (HTTP byte-range
+  checks against published Bronze objects and hybrid queries run in
+  `reusable-graphrag-build.yml`; Silver Parquet `hf://` reads pending upload).
 
 ## Phase 3 — Modular 4-workflow spine (`T00.modular_workflows`)
 
