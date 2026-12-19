@@ -169,7 +169,9 @@ class TestModularWorkflows(unittest.TestCase):
             graph,
         )
         self.assertEqual(graph.count("factorial_pipeline.py receive-result"), 2)
-        self.assertIn("--receiver vit --hub-revision 0471b1d2822a939a3de088d9f62f6a77e24e07b5", graph)
+        self.assertIn(
+            "--receiver vit --hub-revision 0471b1d2822a939a3de088d9f62f6a77e24e07b5", graph
+        )
         self.assertIn("layered_hybrid_graphrag.py merge-received", graph)
         self.assertLess(graph.index("merge-received"), graph.index("factorial_pipeline.py plan"))
         self.assertIn("matrix: ${{ fromJSON(needs.graphrag.outputs.matrix) }}", orchestrator)
@@ -217,8 +219,11 @@ class TestModularWorkflows(unittest.TestCase):
                 path = destination / "receipts" / f"shard-{index}" / "tranche-receipt.json"
                 path.parent.mkdir(parents=True)
                 report = fp.execute_shard(
-                    snapshot, plan, tranche_id=shard["tranche_id"],
-                    shard_index=shard["shard_index"], attempt_id="attempt-2",
+                    snapshot,
+                    plan,
+                    tranche_id=shard["tranche_id"],
+                    shard_index=shard["shard_index"],
+                    attempt_id="attempt-2",
                     include_snapshot=False,
                 )
                 path.write_text(json.dumps(report))
@@ -226,19 +231,30 @@ class TestModularWorkflows(unittest.TestCase):
             first = plan["shards"][0]
             failed_path = destination / "receipts/earlier-failed/tranche-receipt.json"
             failed_path.parent.mkdir()
-            failed_path.write_text(json.dumps({
-                "schema_version": 1, "status": "failed",
-                "tranche_id": first["tranche_id"], "shard_index": first["shard_index"],
-                "attempt_id": "attempt-1", "plan_sha256": plan["plan_sha256"],
-                "graph_rev": plan["graph_rev"], "error_type": "OSError",
-                "scientific_admission": False,
-            }))
+            failed_path.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "status": "failed",
+                        "tranche_id": first["tranche_id"],
+                        "shard_index": first["shard_index"],
+                        "attempt_id": "attempt-1",
+                        "plan_sha256": plan["plan_sha256"],
+                        "graph_rev": plan["graph_rev"],
+                        "error_type": "OSError",
+                        "scientific_admission": False,
+                    }
+                )
+            )
 
             def receive():
                 return subprocess.run(
-                    ["bash", "-c", script], cwd=root,
+                    ["bash", "-c", script],
+                    cwd=root,
                     env={**os.environ, "RUNNER_TEMP": str(root / "runner")},
-                    capture_output=True, text=True, check=False,
+                    capture_output=True,
+                    text=True,
+                    check=False,
                 )
 
             result = receive()
@@ -266,10 +282,15 @@ class TestModularWorkflows(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             env = {
-                **os.environ, "RUNNER_TEMP": tmp, "GITHUB_RUN_ID": "123",
-                "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": "a" * 40,
-                "HANDOFF_OUTCOME": "success", "ATTEMPTS_OUTCOME": "success",
-                "RECONCILIATION_OUTCOME": "success", "EXPECTED_SHARD_COUNT": "2",
+                **os.environ,
+                "RUNNER_TEMP": tmp,
+                "GITHUB_RUN_ID": "123",
+                "GITHUB_RUN_ATTEMPT": "2",
+                "GITHUB_SHA": "a" * 40,
+                "HANDOFF_OUTCOME": "success",
+                "ATTEMPTS_OUTCOME": "success",
+                "RECONCILIATION_OUTCOME": "success",
+                "EXPECTED_SHARD_COUNT": "2",
             }
             for changes, expected_status in (
                 ({}, "metadata_complete"),
@@ -284,8 +305,10 @@ class TestModularWorkflows(unittest.TestCase):
             ):
                 with self.subTest(changes=changes):
                     result = subprocess.run(
-                        ["bash", "-c", script], env={**env, **changes},
-                        capture_output=True, check=False,
+                        ["bash", "-c", script],
+                        env={**env, **changes},
+                        capture_output=True,
+                        check=False,
                     )
                     status = json.loads(
                         (Path(tmp) / "factorial-reconciliation/workflow-status.json").read_text()

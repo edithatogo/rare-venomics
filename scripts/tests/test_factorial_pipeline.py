@@ -304,25 +304,26 @@ class TestFactorialPipeline(unittest.TestCase):
             )
             self.assertEqual(fp.main(["plan", "--root", str(Path(tmp) / "missing")]), 1)
 
-
     def test_confirmatory_capability_and_software_bound_cache(self):
         cfg = fp.load_analysis_tranches(ROOT)
         snap = lhg.build_layered_graphrag(ROOT)
         clinical = next(row for row in cfg["tranches"] if row["id"] == "clinical_toxinology")
         self.assertFalse(clinical["supports_confirmatory_freeze"])
         exploratory = fp.plan_factorial_cells(snap, cfg)
-        confirmed = fp.plan_factorial_cells(
-            snap, cfg, tier="confirmatory", freeze_sha256="e" * 64
-        )
+        confirmed = fp.plan_factorial_cells(snap, cfg, tier="confirmatory", freeze_sha256="e" * 64)
         eligible = [
-            row for row in confirmed["cells"]
+            row
+            for row in confirmed["cells"]
             if row["tranche_id"] == "clinical_toxinology" and row["status"] != "not_applicable"
         ]
         self.assertTrue(eligible)
         self.assertTrue(all(row["status"] == "held" for row in eligible))
         held = fp.execute_shard(
-            snap, confirmed, tranche_id="clinical_toxinology",
-            tier="confirmatory", freeze_sha256="e" * 64,
+            snap,
+            confirmed,
+            tranche_id="clinical_toxinology",
+            tier="confirmatory",
+            freeze_sha256="e" * 64,
         )
         self.assertEqual(held["gold_edges"], [])
         self.assertFalse(held["scientific_admission"])
@@ -371,9 +372,7 @@ class TestFactorialPipeline(unittest.TestCase):
         plan = fp.plan_factorial_cells(snap, fp.load_analysis_tranches(ROOT), shard_size=1)
         matrix = fp.matrix_for_plan(plan)
         self.assertEqual(len(matrix["include"]), plan["shard_count"])
-        matrix_ids = [
-            (row["tranche_id"], int(row["shard_index"])) for row in matrix["include"]
-        ]
+        matrix_ids = [(row["tranche_id"], int(row["shard_index"])) for row in matrix["include"]]
         self.assertEqual(len(matrix_ids), len(set(matrix_ids)))
         self.assertEqual(
             sum(len(row["cell_ids"]) for row in plan["shards"]),
@@ -381,8 +380,11 @@ class TestFactorialPipeline(unittest.TestCase):
         )
         reports = [
             fp.execute_shard(
-                snap, plan, tranche_id=row["tranche_id"],
-                shard_index=int(row["shard_index"]), attempt_id="first",
+                snap,
+                plan,
+                tranche_id=row["tranche_id"],
+                shard_index=int(row["shard_index"]),
+                attempt_id="first",
                 include_snapshot=False,
             )
             for row in matrix["include"]
@@ -403,9 +405,15 @@ class TestFactorialPipeline(unittest.TestCase):
         self.assertEqual(missing["status"], "incomplete")
         self.assertEqual(missing["counts"]["not_executed"], 1)
         failed = {
-            key: reports[0][key] for key in (
-                "schema_version", "tranche_id", "shard_index", "attempt_id",
-                "plan_sha256", "graph_rev", "scientific_admission",
+            key: reports[0][key]
+            for key in (
+                "schema_version",
+                "tranche_id",
+                "shard_index",
+                "attempt_id",
+                "plan_sha256",
+                "graph_rev",
+                "scientific_admission",
             )
         }
         failed.update(status="failed", error_type="OSError")
@@ -438,18 +446,36 @@ class TestFactorialPipeline(unittest.TestCase):
             contract = fp.historical_result_contract(receiver)
             self.assertEqual(len(contract["expected_outputs"]), count)
             objects = [
-                contract["n2_object"], contract["execution_object"],
+                contract["n2_object"],
+                contract["execution_object"],
                 *contract["selected_objects"].values(),
             ]
             lookup = {row["path_in_repo"]: ROOT / row["source_path"] for row in objects}
             revision = contract["registration"].get("revision", "e" * 40)
             calls = []
+            cache = tempfile.TemporaryDirectory()
+            self.addCleanup(cache.cleanup)
+            cache_root = Path(cache.name)
 
-            def download(repository, path, received_revision):
+            def download(
+                repository,
+                path,
+                received_revision,
+                *,
+                expected_revision=revision,
+                expected_lookup=lookup,
+                seen_calls=calls,
+                cache_root=cache_root,
+            ):
                 self.assertEqual(repository, fp.ep.HUB_REPOSITORY)
-                self.assertEqual(received_revision, revision)
-                calls.append(path)
-                return lookup[path]
+                self.assertEqual(received_revision, expected_revision)
+                seen_calls.append(path)
+                # Reproduce the pinned Hub SDK's snapshot-to-blob cache layout.
+                cached = cache_root / "snapshots" / expected_revision / path
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.symlink_to(expected_lookup[path])
+                self.assertTrue(cached.is_symlink())
+                return cached
 
             publisher = SimpleNamespace(public_download=download)
             with (
@@ -489,16 +515,15 @@ class TestFactorialPipeline(unittest.TestCase):
 
     def test_receiver_rejects_truncated_substituted_and_expanded_output_bytes(self):
         expected_bytes = b"feature,value\nheld,\nnull,\npassed,1\n"
-        expected = {
-            "size_bytes": len(expected_bytes), "sha256": fp.ep.digest(expected_bytes)
-        }
+        expected = {"size_bytes": len(expected_bytes), "sha256": fp.ep.digest(expected_bytes)}
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "result.gz"
             for raw in (expected_bytes, expected_bytes[:-1], expected_bytes + b"extra"):
                 payload = gzip.compress(raw)
                 path.write_bytes(payload)
                 obj = {
-                    "source_path": "results/result.csv.gz", "size_bytes": len(payload),
+                    "source_path": "results/result.csv.gz",
+                    "size_bytes": len(payload),
                     "sha256": fp.ep.digest(payload),
                 }
                 if raw == expected_bytes:
@@ -509,12 +534,11 @@ class TestFactorialPipeline(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         fp._verify_result_object(path, obj, expected)
             path.write_bytes(expected_bytes)
-            fp._verify_result_object(
-                path, {"source_path": "result.csv", **expected}, expected
-            )
+            fp._verify_result_object(path, {"source_path": "result.csv", **expected}, expected)
             with self.assertRaises(ValueError):
                 fp._verify_result_object(
-                    path, {"source_path": "result.csv", **expected},
+                    path,
+                    {"source_path": "result.csv", **expected},
                     dict(expected, sha256="b" * 64),
                 )
 
@@ -534,8 +558,15 @@ class TestFactorialPipeline(unittest.TestCase):
             for index, row in enumerate(matrix["include"]):
                 path = root / f"receipt-{index}.json"
                 args = [
-                    "run-shard", *common, "--tranche-id", row["tranche_id"],
-                    "--shard-index", row["shard_index"], "--compact", "--out", str(path),
+                    "run-shard",
+                    *common,
+                    "--tranche-id",
+                    row["tranche_id"],
+                    "--shard-index",
+                    row["shard_index"],
+                    "--compact",
+                    "--out",
+                    str(path),
                 ]
                 self.assertEqual(fp.main(args), 0)
                 self.assertNotIn("updated_snapshot", json.loads(path.read_text()))
@@ -546,18 +577,25 @@ class TestFactorialPipeline(unittest.TestCase):
             )
             self.assertTrue(json.loads(received.read_text())["all_shards_succeeded"])
             incomplete = root / "incomplete.json"
-            self.assertEqual(
-                fp.main(["reconcile", *common, "--out", str(incomplete)]), 1
-            )
+            self.assertEqual(fp.main(["reconcile", *common, "--out", str(incomplete)]), 1)
             self.assertFalse(json.loads(incomplete.read_text())["all_shards_succeeded"])
             failed = root / "failed.json"
             first = matrix["include"][0]
             with mock.patch.object(fp, "execute_shard", side_effect=OSError("fixture")):
                 self.assertEqual(
-                    fp.main([
-                        "run-shard", *common, "--tranche-id", first["tranche_id"],
-                        "--shard-index", first["shard_index"], "--out", str(failed),
-                    ]), 1,
+                    fp.main(
+                        [
+                            "run-shard",
+                            *common,
+                            "--tranche-id",
+                            first["tranche_id"],
+                            "--shard-index",
+                            first["shard_index"],
+                            "--out",
+                            str(failed),
+                        ]
+                    ),
+                    1,
                 )
             self.assertEqual(json.loads(failed.read_text())["status"], "failed")
             intent = root / "intents.json"

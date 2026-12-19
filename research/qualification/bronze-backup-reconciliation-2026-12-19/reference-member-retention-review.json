@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "review_id": "reference-member-retention-2026-12-19",
+  "reviewed_on": "2026-12-19",
+  "source_revision": "f2ca810a4e7c65a44cf3234fd07a1e6bace5e990",
+  "receiving_parent": "ecf76b8ad412f66ea7fc3d1297b2f36386490c06",
+  "scope": "Exact public provider identity, saved private preservation receipt, source derivation and version-specific package notices. No payload transfer or redistribution approval is recorded by this review.",
+  "provider": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "artifact_id": 16289190101,
+    "run_id": 48306234909,
+    "run_attempt": 1,
+    "workflow": ".github/workflows/native-reference.yml",
+    "event": "push",
+    "head_branch": "main",
+    "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "run_conclusion": "success",
+    "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+    "size_bytes": 53089906,
+    "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "expired": false,
+    "expires_at_utc": "2026-12-23T13:16:03Z",
+    "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/48306234909/artifacts/16289190101",
+    "observed_on": "2026-12-19",
+    "observation": "Live GitHub run and artifact metadata; original payload not downloaded in this session."
+  },
+  "private_preservation": {
+    "receipt_filename": "rare-venomics-native-reference-preservation-2026-12-19.json",
+    "method": "Read the complete existing owner-controlled private receipt. No fresh ZIP download or private-archive hash recomputation in this session.",
+    "receipt_records_verified_readback": true,
+    "receipt_records_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "receipt_records_unique_zip_members": 102,
+    "receipt_records_all_zip_crc_valid": true,
+    "private_locator_published": false,
+    "ci_readable_locator_established": false
+  },
+  "original_reference": {
+    "artifact_id": 15303996739,
+    "run_id": 46244370477,
+    "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "size_bytes": 39441568,
+    "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "replacement_is_same_full_archive": false,
+    "current_original_zip_readback": false,
+    "member_match_evidence": "The private receipt records exact matching bytes for the four named members. This does not make the replacement ZIP identical to the original ZIP."
+  },
+  "derivation": {
+    "path": "scripts/tests/qualify_reference.R",
+    "artifact_source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "current_main_revision": "f2ca810a4e7c65a44cf3234fd07a1e6bace5e990",
+    "both_source_texts_read": true,
+    "source_texts_identical": true,
+    "method": "Compared the complete source text returned by GitHub at both immutable revisions. This is source inspection, not a new numerical replay."
+  },
+  "members": [
+    {
+      "name": "annotation-native-coordinates.tsv",
+      "size_bytes": 41674584,
+      "sha256": "e467bbbcd75aed82a41a1de47a8e41f443f8d58ea7ff311b6244bc532faf556f",
+      "identity_evidence": "Saved private preservation receipt; no fresh member byte read in this session.",
+      "disposition": "hold_public_release",
+      "public_redistribution_approved": false,
+      "source_basis": "Native hg38 coordinates also contain historical_comparison labels derived from historical annotation inputs whose exact redistribution terms remain unresolved."
+    },
+    {
+      "name": "annotation-native-gene-pairs.tsv",
+      "size_bytes": 12397886,
+      "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+      "identity_evidence": "Saved private preservation receipt; no fresh member byte read in this session.",
+      "disposition": "candidate_for_exact_reference_only_release",
+      "public_redistribution_approved": false,
+      "source_basis": "Native hg19 CpG/gene mapping using IlluminaHumanMethylation450kanno.ilmn12.hg19 and org.Hs.eg.db with missMethyl; fields cpg, entrezid, symbol, alias and group. The row universe is the fixed reference denominator."
+    },
+    {
+      "name": "technical-cohort-qc-denominator.txt",
+      "size_bytes": 4498626,
+      "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+      "identity_evidence": "Saved private preservation receipt; no fresh member byte read in this session.",
+      "disposition": "candidate_for_exact_reference_only_release",
+      "public_redistribution_approved": false,
+      "source_basis": "Sorted autosomal CpG identifiers selected from the native manifest and static recommended masks, independently of observed beta, detection or bead-count values."
+    },
+    {
+      "name": "technical-control-correction-probes.tsv.gz",
+      "size_bytes": 14101677,
+      "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728",
+      "identity_evidence": "Saved private preservation receipt; no fresh member byte read in this session.",
+      "disposition": "hold_public_release",
+      "public_redistribution_approved": false,
+      "source_basis": "Sample-derived full-probe technical output; the exact upstream source and disclosure boundary are not qualified for public redistribution."
+    }
+  ],
+  "observed_native_notices": "package\tversion\tlicense\nsesameData\t1.28.0\tArtistic-2.0\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tArtistic-2.0\norg.Hs.eg.db\t3.22.0\tArtistic-2.0\n",
+  "primary_package_notices": [
+    {
+      "package": "sesameData",
+      "version": "1.28.0",
+      "license": "Artistic-2.0",
+      "authors": [
+        "Wanding Zhou",
+        "Hui Shen"
+      ],
+      "contributor": "Timothy Triche",
+      "source": "https://bioconductor.posit.co/packages/3.22/data/experiment/html/sesameData.html",
+      "observed_on": "2026-12-19"
+    },
+    {
+      "package": "IlluminaHumanMethylation450kanno.ilmn12.hg19",
+      "version": "0.6.1",
+      "license": "Artistic-2.0",
+      "authors": [
+        "Kasper Daniel Hansen"
+      ],
+      "source": "https://bioconductor.posit.co/packages/3.22/data/annotation/html/IlluminaHumanMethylation450kanno.ilmn12.hg19.html",
+      "observed_on": "2026-12-19"
+    },
+    {
+      "package": "org.Hs.eg.db",
+      "version": "3.22.0",
+      "license": "Artistic-2.0",
+      "authors": [
+        "Marc Carlson"
+      ],
+      "source": "https://bioconductor.posit.co/packages/3.22/data/annotation/html/org.Hs.eg.db.html",
+      "observed_on": "2026-12-19"
+    },
+    {
+      "package": "missMethyl",
+      "version": "1.44.0",
+      "license": "GPL-2",
+      "authors": [
+        "Belinda Phipson",
+        "Jovana Maksimovic"
+      ],
+      "source": "https://bioconductor.org/packages/3.22/bioc/html/missMethyl.html",
+      "observed_on": "2026-12-19",
+      "role": "Mapping software; do not automatically label derived data as GPL software."
+    }
+  ],
+  "publication_boundary": {
+    "whole_archive_publication": false,
+    "candidate_member_names": [
+      "annotation-native-gene-pairs.tsv",
+      "technical-cohort-qc-denominator.txt"
+    ],
+    "candidate_total_bytes": 16896512,
+    "source_specific_review_required": true,
+    "notices_required": true,
+    "immutable_manifest_required": true,
+    "existing_trusted_publisher_required": true,
+    "independent_remote_readback_required": true,
+    "scientific_admission": false
+  },
+  "adapter_review": {
+    "current_blocker": "The existing publisher's retained_artifact kind takes a Git-tracked source_path. A Library or arbitrary Actions artifact locator cannot be substituted for that contract.",
+    "reuse_candidates": [
+      "scripts/publish_limma_replay_evidence.py: download_artifact and validate_archive",
+      "tools/hf-release/publisher.py: verify_file, Payload, bytes_payload, commit_verified_payloads and verify_remote"
+    ],
+    "active_owner": "PR 427 owns publish-hf.yml and the draft performance evidence adapter. Coordinate the existing serial handoff before editing either path.",
+    "required_behavior": [
+      "Bind repository ID, run ID and attempt, source revision, event, workflow, artifact ID, artifact name, whole-archive bytes and SHA-256 before reading members.",
+      "Download only on the free hosted ephemeral runner with existing read permissions; keep archive payload out of Git and public outputs.",
+      "Validate exact archive/member identity, reject duplicate names, traversal, links and unreasonable expanded size, and stream only the two explicitly selected files to the bounded work directory.",
+      "Verify each selected member size and SHA-256 against the reviewed manifest. Do not copy or upload the whole ZIP, historical-comparison member or sample-derived member.",
+      "Create existing publisher Payload objects for eligible members and attributed notices; retain trusted-current-main, Strict, scoped OIDC, guarded-parent and immutable readback gates.",
+      "If the artifact expires, preserve the failure and use only an explicitly approved exact-byte replacement route. Do not regenerate a file and claim it satisfies a historical pin."
+    ]
+  },
+  "limits": [
+    "The saved private receipt supports already-completed private retention. Expiry is an automated-source availability risk, not evidence of total byte loss.",
+    "Package licence declarations and source inspection alone do not constitute an executed public release or a blanket grant covering every archive member.",
+    "No new exact-member hash, scientific result, current-original ZIP readback or approved CI-readable retention is claimed."
+  ]
+}

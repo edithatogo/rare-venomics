@@ -94,3 +94,18 @@ All repository execution uses free standard hosted runners. No local repository
 or dataset retention is introduced. Source, code, publication, scientific and
 external-certification acceptance remain separate. Canonical milestone statuses
 stay in `conductor/dependencies.json`; this document does not promote them.
+
+## First integrated hosted observation
+
+PR431 head `1612a6d51002cf58a1661e5322216ef9af7594e0` was tested at merge
+source `906af3930da732f8beb820f2973d9927833bca1d`. Run `50477339756`
+passed real Silver generation, graph construction, all ten metadata shards
+and final reconciliation. Silver artifact `17305208538` is 21,750 bytes,
+SHA-256 `20a6cfaf7b320e0fe20786503abb429a2ad30e0353419f0e8c05db063e101a6e`.
+
+Strict run `50477339737` passed harness tests, publisher tests and 95% patch
+coverage, but failed Markdown, formatting, closure-binding lint and a typing
+check. The continuation repairs those exact diagnostics and the independently
+identified Hub cache-pointer incompatibility. All corrected source still
+requires a fresh complete hosted pass. These observations establish neither
+Hub publication nor the remote query or new scientific admission.

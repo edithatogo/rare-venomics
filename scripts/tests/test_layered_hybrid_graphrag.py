@@ -145,7 +145,6 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid Gold edge"):
             lhg.merge_gold_edges(snap, [{"cell_id": "x"}])
 
-
     @staticmethod
     def historical_record(receiver="vit"):
         """Invented structurally consistent assertion; never independent scientific receiving."""

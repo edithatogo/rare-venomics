@@ -190,7 +190,11 @@ def plan_factorial_cells(
         if mode == "single_dataset":
             for ds in datasets:
                 cid = compute_cell_id(
-                    tid, tver, params, [ds["input_sha256"]], graph_rev,
+                    tid,
+                    tver,
+                    params,
+                    [ds["input_sha256"]],
+                    graph_rev,
                     execution_binding=execution_binding,
                 )
                 if ds["modality"] not in req_mods:
@@ -221,7 +225,11 @@ def plan_factorial_cells(
         else:
             for left, right in itertools.combinations(datasets, 2):
                 cid = compute_cell_id(
-                    tid, tver, params, [left["input_sha256"], right["input_sha256"]], graph_rev,
+                    tid,
+                    tver,
+                    params,
+                    [left["input_sha256"], right["input_sha256"]],
+                    graph_rev,
                     execution_binding=execution_binding,
                 )
                 if left["modality"] not in req_mods or right["modality"] not in req_mods:
@@ -466,15 +474,17 @@ def reconcile_shards(
     """Account for every planned cell; missing or failed attempts never become passes."""
     cached = {row["cell_id"] for row in plan["cells"] if row["status"] == "skipped_cached"}
     expected_plan = plan_factorial_cells(
-        snapshot, load_analysis_tranches(root), existing_cell_ids=cached,
-        shard_size=plan["shard_size"], tier=plan["tier"],
-        freeze_sha256=plan["freeze_sha256"], root=root,
+        snapshot,
+        load_analysis_tranches(root),
+        existing_cell_ids=cached,
+        shard_size=plan["shard_size"],
+        tier=plan["tier"],
+        freeze_sha256=plan["freeze_sha256"],
+        root=root,
     )
     ep.require(plan == expected_plan, "changed reconciliation plan")
     ep.require(len(reports) <= 1024, "too many shard attempts")
-    scheduled = {
-        (row["tranche_id"], row["shard_index"]): row["cell_ids"] for row in plan["shards"]
-    }
+    scheduled = {(row["tranche_id"], row["shard_index"]): row["cell_ids"] for row in plan["shards"]}
     seen: set[tuple[str, int, str]] = set()
     completed: dict[tuple[str, int], dict[str, Any]] = {}
     failures: set[tuple[str, int]] = set()
@@ -494,9 +504,17 @@ def reconcile_shards(
         )
         if report.get("status") == "failed":
             ep.require(
-                set(report) == {
-                    "schema_version", "status", "tranche_id", "shard_index", "attempt_id",
-                    "plan_sha256", "graph_rev", "error_type", "scientific_admission",
+                set(report)
+                == {
+                    "schema_version",
+                    "status",
+                    "tranche_id",
+                    "shard_index",
+                    "attempt_id",
+                    "plan_sha256",
+                    "graph_rev",
+                    "error_type",
+                    "scientific_admission",
                 }
                 and type(report["schema_version"]) is int
                 and report["schema_version"] == 1
@@ -508,37 +526,52 @@ def reconcile_shards(
         else:
             actual = {k: v for k, v in report.items() if k != "updated_snapshot"}
             expected = execute_shard(
-                snapshot, plan, tranche_id=key[0], shard_index=key[1], root=root,
-                tier=plan["tier"], freeze_sha256=plan["freeze_sha256"],
-                attempt_id=attempt, include_snapshot=False,
+                snapshot,
+                plan,
+                tranche_id=key[0],
+                shard_index=key[1],
+                root=root,
+                tier=plan["tier"],
+                freeze_sha256=plan["freeze_sha256"],
+                attempt_id=attempt,
+                include_snapshot=False,
             )
             ep.require(actual == expected, "shard result differs from its fixed metadata receiver")
             completed[key] = actual
-        attempts.append({
-            "tranche_id": key[0], "shard_index": key[1], "attempt_id": attempt,
-            "status": report["status"], "receipt_sha256": _canonical_sha256(report),
-        })
+        attempts.append(
+            {
+                "tranche_id": key[0],
+                "shard_index": key[1],
+                "attempt_id": attempt,
+                "status": report["status"],
+                "receipt_sha256": _canonical_sha256(report),
+            }
+        )
     states: dict[str, str] = {}
     edges: list[dict[str, Any]] = []
     receipts: list[dict[str, Any]] = []
     for key, ids in scheduled.items():
         status = (
-            "metadata_completed" if key in completed
-            else "failed" if key in failures else "not_executed"
+            "metadata_completed"
+            if key in completed
+            else "failed"
+            if key in failures
+            else "not_executed"
         )
         states.update(dict.fromkeys(ids, status))
         if key in completed:
             edges.extend(completed[key]["gold_edges"])
             receipts.extend(completed[key]["receipts"])
-    cells = [
-        {**row, "outcome": states.get(row["cell_id"], row["status"])}
-        for row in plan["cells"]
-    ]
+    cells = [{**row, "outcome": states.get(row["cell_id"], row["status"])} for row in plan["cells"]]
     counts = {
         state: sum(row["outcome"] == state for row in cells)
         for state in (
-            "metadata_completed", "skipped_cached", "held", "not_applicable",
-            "failed", "not_executed",
+            "metadata_completed",
+            "skipped_cached",
+            "held",
+            "not_applicable",
+            "failed",
+            "not_executed",
         )
     }
     ep.require(sum(counts.values()) == plan["total_cells"], "incomplete cell accounting")
@@ -570,8 +603,11 @@ def consumer_intents(root: Path = ROOT) -> dict[str, Any]:
         "fresh_numerical_execution": False,
         "consumers": [
             {
-                "receiver": name, "workflow": entry["workflow"], "ref": "main",
-                "event": "workflow_dispatch", "inputs": {},
+                "receiver": name,
+                "workflow": entry["workflow"],
+                "ref": "main",
+                "event": "workflow_dispatch",
+                "inputs": {},
                 "release_id": entry["release_id"],
                 "registered": entry["release_id"] in config.releases,
                 "freeze_sha256": vreq.ORIGINAL_FREEZES[name],
@@ -583,9 +619,7 @@ def consumer_intents(root: Path = ROOT) -> dict[str, Any]:
     }
 
 
-def historical_result_contract(
-    receiver: str, root: Path = ROOT
-) -> dict[str, Any]:
+def historical_result_contract(receiver: str, root: Path = ROOT) -> dict[str, Any]:
     """Resolve only the two existing, independently accepted public result families."""
     ep.require(receiver in RESULT_RECEIVERS, "unregistered result receiver")
     entry = RESULT_RECEIVERS[receiver]
@@ -638,7 +672,9 @@ def historical_result_contract(
         )
         selected[name] = candidates[0]
     inputs = execution.get("inputs")
-    ep.require(isinstance(inputs, list) and bool(inputs), "original input family missing")
+    ep.require(
+        isinstance(inputs, list) and bool(cast(list[Any], inputs)), "original input family missing"
+    )
     return {
         "receiver": receiver,
         "release_id": entry["release_id"],
@@ -668,7 +704,9 @@ def _verify_result_object(path: Path, obj: dict[str, Any], expected: dict[str, A
         with stream:
             while chunk := stream.read(min(1024 * 1024, expected["size_bytes"] - size + 1)):
                 size += len(chunk)
-                ep.require(size <= expected["size_bytes"], "result expansion exceeds original family")
+                ep.require(
+                    size <= expected["size_bytes"], "result expansion exceeds original family"
+                )
                 digest.update(chunk)
     ep.require(
         size == expected["size_bytes"] and digest.hexdigest() == expected["sha256"],
@@ -676,9 +714,7 @@ def _verify_result_object(path: Path, obj: dict[str, Any], expected: dict[str, A
     )
 
 
-def receive_historical_result(
-    receiver: str, revision: str, *, root: Path = ROOT
-) -> dict[str, Any]:
+def receive_historical_result(receiver: str, revision: str, *, root: Path = ROOT) -> dict[str, Any]:
     """Read immutable Hub outputs directly; retain original science without fitting anew."""
     ep.require(
         os.environ.get("GITHUB_ACTIONS") == "true"
@@ -696,7 +732,10 @@ def receive_historical_result(
     import publisher
 
     def receive(obj: dict[str, Any]) -> Path:
-        path = publisher.public_download(ep.HUB_REPOSITORY, obj["path_in_repo"], revision)
+        cached = publisher.public_download(ep.HUB_REPOSITORY, obj["path_in_repo"], revision)
+        # The pinned Hub SDK returns snapshot links to content-addressed cache blobs.
+        # Resolve that SDK-owned pointer; the generic verifier still rejects links.
+        path = cached.resolve(strict=True)
         ep.model_eval.verify_artifact(path, obj["size_bytes"], obj["sha256"])
         return path
 
@@ -716,12 +755,15 @@ def receive_historical_result(
         "receiver": receiver,
         "release_id": contract["release_id"],
         "source": {
-            "repo_id": ep.HUB_REPOSITORY, "revision": revision,
-            "path": n2["path_in_repo"], "sha256": n2["sha256"],
+            "repo_id": ep.HUB_REPOSITORY,
+            "revision": revision,
+            "path": n2["path_in_repo"],
+            "sha256": n2["sha256"],
             "size_bytes": n2["size_bytes"],
         },
         "registered_manifest": {
-            "repository": ep.REPOSITORY, "path": registration["manifest"],
+            "repository": ep.REPOSITORY,
+            "path": registration["manifest"],
             "sha256": contract["manifest_sha256"],
         },
         "protocol_sha256": contract["protocol_sha256"],
@@ -731,8 +773,12 @@ def receive_historical_result(
         "output_family_sha256": _canonical_sha256(outputs),
         "outputs": outputs,
         "family": {
-            "unit": "registered_output_objects", "expected": len(outputs),
-            "complete": len(outputs), "held": 0, "failed": 0, "null": 0,
+            "unit": "registered_output_objects",
+            "expected": len(outputs),
+            "complete": len(outputs),
+            "held": 0,
+            "failed": 0,
+            "null": 0,
         },
         "result_scope": "historical_N2_accepted_complete_family",
         "fresh_numerical_execution": False,
@@ -745,8 +791,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("plan", "matrix", "run-shard", "merge-gold", "reconcile",
-                 "consumer-intents", "receive-result"),
+        choices=(
+            "plan",
+            "matrix",
+            "run-shard",
+            "merge-gold",
+            "reconcile",
+            "consumer-intents",
+            "receive-result",
+        ),
     )
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--snapshot", type=Path)
@@ -777,14 +830,16 @@ def main(argv: list[str] | None = None) -> int:
             cfg = load_analysis_tranches(args.root)
             snap = (
                 cast(dict[str, Any], ep.load(args.snapshot, max_bytes=32 * 1024 * 1024)[0])
-                if args.snapshot is not None else lhg.build_layered_graphrag(args.root)
+                if args.snapshot is not None
+                else lhg.build_layered_graphrag(args.root)
             )
             supplied = None if args.plan is None else ep.load(args.plan)[0]
             existing: set[str] = set()
             if args.existing_index is not None:
                 idx_obj = json.loads(
                     args.existing_index.read_text(encoding="utf-8"),
-                    object_pairs_hook=ep.unique, parse_constant=ep.reject_constant,
+                    object_pairs_hook=ep.unique,
+                    parse_constant=ep.reject_constant,
                 )
                 if not isinstance(idx_obj, list) or not all(
                     isinstance(x, str) for x in cast(list[object], idx_obj)
@@ -793,14 +848,19 @@ def main(argv: list[str] | None = None) -> int:
                 existing = set(cast(list[str], idx_obj))
             if supplied is not None:
                 prior_ids = {
-                    row["cell_id"] for row in cast(list[dict[str, Any]], supplied["cells"])
+                    row["cell_id"]
+                    for row in cast(list[dict[str, Any]], supplied["cells"])
                     if row["status"] == "skipped_cached"
                 }
                 ep.require(not existing or existing == prior_ids, "cache differs from saved plan")
                 existing = prior_ids
             plan = plan_factorial_cells(
-                snap, cfg, existing_cell_ids=existing, tier=args.tier,
-                freeze_sha256=args.freeze_sha256, root=args.root,
+                snap,
+                cfg,
+                existing_cell_ids=existing,
+                tier=args.tier,
+                freeze_sha256=args.freeze_sha256,
+                root=args.root,
                 shard_size=None if supplied is None else cast(int, supplied["shard_size"]),
             )
             ep.require(supplied is None or supplied == plan, "saved factorial plan changed")
@@ -818,9 +878,14 @@ def main(argv: list[str] | None = None) -> int:
                 status = 0 if result["all_shards_succeeded"] else 1
             else:
                 execution = execute_shard(
-                    snap, plan, tranche_id=args.tranche_id, root=args.root,
-                    shard_index=args.shard_index, tier=args.tier,
-                    freeze_sha256=args.freeze_sha256, attempt_id=args.attempt_id,
+                    snap,
+                    plan,
+                    tranche_id=args.tranche_id,
+                    root=args.root,
+                    shard_index=args.shard_index,
+                    tier=args.tier,
+                    freeze_sha256=args.freeze_sha256,
+                    attempt_id=args.attempt_id,
                     include_snapshot=not args.compact or args.command == "merge-gold",
                 )
                 result = (
@@ -828,16 +893,23 @@ def main(argv: list[str] | None = None) -> int:
                 )
     except (ValueError, json.JSONDecodeError, OSError, KeyError, TypeError) as exc:
         print(f"Factorial pipeline error: {type(exc).__name__}", file=sys.stderr)
-        if args.command != "run-shard" or active_plan is None or not any(
-            row["tranche_id"] == args.tranche_id and row["shard_index"] == args.shard_index
-            for row in active_plan["shards"]
+        if (
+            args.command != "run-shard"
+            or active_plan is None
+            or not any(
+                row["tranche_id"] == args.tranche_id and row["shard_index"] == args.shard_index
+                for row in active_plan["shards"]
+            )
         ):
             return 1
         result = {
-            "schema_version": 1, "status": "failed",
-            "tranche_id": args.tranche_id, "shard_index": args.shard_index,
+            "schema_version": 1,
+            "status": "failed",
+            "tranche_id": args.tranche_id,
+            "shard_index": args.shard_index,
             "attempt_id": args.attempt_id,
-            "plan_sha256": active_plan["plan_sha256"], "graph_rev": active_plan["graph_rev"],
+            "plan_sha256": active_plan["plan_sha256"],
+            "graph_rev": active_plan["graph_rev"],
             "error_type": "OSError" if isinstance(exc, OSError) else "ValueError",
             "scientific_admission": False,
         }

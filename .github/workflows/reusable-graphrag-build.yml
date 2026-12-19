@@ -98,11 +98,13 @@ jobs:
           test -f "$matrix" && test ! -L "$matrix"
           jq -e '.include | type == "array" and length <= 256' "$matrix" >/dev/null
           test "$(jq '.include | length' "$matrix")" = "$(jq .shard_count "$plan")"
-          printf 'payload-sha256=%s\n' "$(sha256sum "$payload" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
-          printf 'plan-sha256=%s\n' "$(sha256sum "$plan" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
-          printf 'source-revision=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
-          printf 'matrix=%s\n' "$(jq -c . "$matrix")" >> "$GITHUB_OUTPUT"
-          printf 'shard-count=%s\n' "$(jq .shard_count "$plan")" >> "$GITHUB_OUTPUT"
+          {
+            printf 'payload-sha256=%s\n' "$(sha256sum "$payload" | cut -d ' ' -f 1)"
+            printf 'plan-sha256=%s\n' "$(sha256sum "$plan" | cut -d ' ' -f 1)"
+            printf 'source-revision=%s\n' "$GITHUB_SHA"
+            printf 'matrix=%s\n' "$(jq -c . "$matrix")"
+            printf 'shard-count=%s\n' "$(jq .shard_count "$plan")"
+          } >> "$GITHUB_OUTPUT"
       - id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

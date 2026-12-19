@@ -113,7 +113,8 @@ scientific and external certification acceptance remain distinct.
   immutable feature inputs, accepted method/software versions and parameters.
 - [ ] Read and verify the immutable Gold results index, execute every planned
   eligible shard, and reconcile complete, held, failed and null result families
-  before reuse or promotion. The current continuation replaces the former two-tranche, shard-zero
+  before reuse or promotion. The current continuation replaces the former
+  two-tranche, shard-zero
   examples with a sealed complete matrix and exact plan reconciliation;
   actual hosted acceptance is recorded separately.
 - [x] Merge metadata-only Gold edge records into a new JSON snapshot while
