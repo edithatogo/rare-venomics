@@ -15,6 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/publish-hf.yml"
+RUNTIME_ACTION = (
+    "edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@"
+    "c4a65ab4656eeb75447c7c5f701826a5b9410e79"
+)
 REVISION = "a" * 40
 GOLD_DRY_NAME = "Qualify the exact provider artifact and complete Gold family without publication"
 GOLD_PUBLISH_NAME = (
@@ -348,7 +352,7 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         offsets = [self.job.index("      - name: " + name + "\n") for name in ordered]
         self.assertEqual(offsets, sorted(offsets))
         inventory = step_block(self.job, ordered[1])
-        self.assertIn("uses: $/.github/actions/publisher-runtime-sbom", inventory)
+        self.assertIn("uses: " + RUNTIME_ACTION, inventory)
         self.assertIn("runtime-profile: gold", inventory)
         self.assertIn("source-revision: ${{ github.sha }}", inventory)
         scan = step_block(self.job, ordered[2])
@@ -386,7 +390,7 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         inventory = next(
             index
             for index, step in enumerate(items)
-            if boundary.field(step, "uses", 8) == "$/.github/actions/publisher-runtime-sbom"
+            if boundary.field(step, "uses", 8) == RUNTIME_ACTION
         )
         context = {
             "github": {

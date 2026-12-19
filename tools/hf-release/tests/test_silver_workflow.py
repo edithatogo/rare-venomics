@@ -26,6 +26,10 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/publish-hf.yml"
+RUNTIME_ACTION = (
+    "edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@"
+    "c4a65ab4656eeb75447c7c5f701826a5b9410e79"
+)
 STATUS_FUNCTIONS = {"always", "success", "failure", "cancelled"}
 
 
@@ -177,9 +181,7 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
             )
         )
         cls.audit = one(lambda step: '"pip_audit"' in field(step, "run", 8))
-        cls.inventory = one(
-            lambda step: field(step, "uses", 8) == "$/.github/actions/publisher-runtime-sbom"
-        )
+        cls.inventory = one(lambda step: field(step, "uses", 8) == RUNTIME_ACTION)
         cls.scan = one(lambda step: "/grype-scan@" in field(step, "uses", 8))
         cls.retention = one(lambda step: "actions/upload-artifact@" in field(step, "uses", 8))
         cls.cleanup = one(lambda step: "rm -rf --" in field(step, "run", 8))

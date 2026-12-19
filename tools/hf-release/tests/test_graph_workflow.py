@@ -199,7 +199,7 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
             inventory = controls.step_block(
                 self.job, f"Catalogue the actual installed {role} runtime"
             )
-            self.assertIn("uses: $/.github/actions/publisher-runtime-sbom", inventory)
+            self.assertIn("uses: " + controls.RUNTIME_ACTION, inventory)
             self.assertIn(f"runtime-profile: {role}", inventory)
             self.assertIn("source-revision: ${{ github.sha }}", inventory)
             self.assertIn("mode: enforce", step)
