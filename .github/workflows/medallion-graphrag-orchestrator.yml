@@ -63,20 +63,26 @@ jobs:
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py discovery-report --out artifacts/medallion/discovery-intake-report.json
           TARGET="research/registries/discovery-intake-latest.json"
-          if [ -f "$TARGET" ] && cmp -s "$TARGET" artifacts/medallion/discovery-intake-report.json; then
-            echo "Discovery intake report unchanged; no PR needed."
-            exit 0
-          fi
           BRANCH="chore/discovery-intake-latest"
-          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
-          REMOTE_CONTENT="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.content' 2>/dev/null | tr -d '\n' || true)"
-          if [ -n "$REMOTE_CONTENT" ] && [ "$REMOTE_CONTENT" = "$CONTENT_B64" ]; then
-            echo "Pending intake branch already matches generated report; leaving branch untouched."
-            exit 0
+          EXISTING_PR="$(gh api "repos/${REPO}/pulls?state=open&head=${REPO%%/*}:${BRANCH}" --jq '.[0].number // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            # Preserve the candidate commit and its verification on identical reruns.
+            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha')"
+            REPORT_SHA="$(git hash-object --no-filters artifacts/medallion/discovery-intake-report.json)"
+            if [ "$FILE_SHA" = "$REPORT_SHA" ]; then
+              echo "Discovery intake report matches pending PR #${EXISTING_PR}; leaving branch unchanged."
+              exit 0
+            fi
+          else
+            if [ -f "$TARGET" ] && cmp -s "$TARGET" artifacts/medallion/discovery-intake-report.json; then
+              echo "Discovery intake report unchanged; no PR needed."
+              exit 0
+            fi
+            gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null 2>&1 || \
+              gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" -f sha="${BASE_SHA}" -F force=true >/dev/null
+            FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
           fi
-          gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null 2>&1 || \
-            gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" -f sha="${BASE_SHA}" -F force=true >/dev/null
-          FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
+          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
           if [ -n "$FILE_SHA" ]; then
             gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
               -f message="chore(discovery): update scheduled discovery intake report" \
@@ -86,7 +92,6 @@ jobs:
               -f message="chore(discovery): initialize scheduled discovery intake report" \
               -f content="${CONTENT_B64}" -f branch="${BRANCH}" >/dev/null
           fi
-          EXISTING_PR="$(gh api "repos/${REPO}/pulls?state=open&head=${REPO%%/*}:${BRANCH}" --jq '.[0].number // empty')"
           if [ -z "$EXISTING_PR" ]; then
             gh api -X POST "repos/${REPO}/pulls" \
               -f title="chore(discovery): update scheduled discovery intake report" \
