@@ -12,17 +12,27 @@ upstream sources and the external BiasedUrn licence boundary.
 
 ## Implemented boundary
 
-| Layer | Implementation and acceptance boundary |
-| --- | --- |
-| IDs and universe | Unique original CpG IDs, selected subset, exact native gene order, explicit absent/unmapped/multiple-gene dispositions |
-| Annotation | Takes hash-bound native flattened pairs; first CpG/Entrez duplicate and its group win |
-| Multigene correction | Inverse unique-association count per tested CpG; equivalent counts over the whole tested universe; selected fractional counts capped at one |
-| Features | Explicit 450K/EPIC/EPIC-v2 feature names and replicate suffixes; restrictions change selected associations, not the universe |
-| PWF | Stable bias ordering, original span 0.5 tricube weights, padded convolution and native edge correction |
-| Sets | Retains every source set, source-member count and empty-universe disposition; rejects duplicate members and undefined odds |
-| Tail exchange | Requires complete native family, exact discrete parameters and IDs/order; checks fractional counts/odds at the unchanged 1e-12 tolerance |
-| BH and receipt | Verifies native raw BH, corrects only corroborated reported DE=0 tails to exactly one, recomputes the same full family, preserves nonzero raw p values and significance decisions |
-| Independent diagnostic | Bounded safe-Rust sequential weighted-urn recurrence, including support endpoints, mass and underflow checks; no production backend switch |
+- **IDs and universe:** Unique original CpG IDs, selected subset, exact native
+  gene order, explicit absent/unmapped/multiple-gene dispositions.
+- **Annotation:** Takes hash-bound native flattened pairs; first CpG/Entrez
+  duplicate and its group win.
+- **Multigene correction:** Inverse unique-association count per tested CpG;
+  equivalent counts over the whole tested universe; selected fractional counts
+  capped at one.
+- **Features:** Explicit 450K/EPIC/EPIC-v2 feature names and replicate suffixes;
+  restrictions change selected associations, not the universe.
+- **PWF:** Stable bias ordering, original span 0.5 tricube weights, padded
+  convolution and native edge correction.
+- **Sets:** Retains every source set, source-member count and empty-universe
+  disposition; rejects duplicate members and undefined odds.
+- **Tail exchange:** Requires complete native family, exact discrete parameters
+  and IDs/order; checks fractional counts/odds at the unchanged 1e-12 tolerance.
+- **BH and receipt:** Verifies native raw BH, corrects only corroborated
+  reported DE=0 tails to exactly one, recomputes the same full family,
+  preserves nonzero raw p values and significance decisions.
+- **Independent diagnostic:** Bounded safe-Rust sequential weighted-urn
+  recurrence, including support endpoints, mass and underflow checks; no
+  production backend switch.
 
 The current numerical option tuple is prior.prob=TRUE, equiv.cpg=TRUE,
 fract.counts=TRUE, with sig.genes=FALSE. The hosted complete-family fixture
@@ -46,8 +56,8 @@ or change the supported native-input receiver.
 
 ## Minimal library flow
 
-Create a complete Vec<Probe>, the selected CpG IDs and the original flattened
-Vec<AnnotationPair>. Pass them, the verified AnnotationIdentity and selected
+Create a complete `Vec<Probe>`, the selected CpG IDs and the original flattened
+`Vec<AnnotationPair>`. Pass them, the verified AnnotationIdentity and selected
 Feature values to map_probes. Use prepare_family with all prespecified
 GeneSet entries. Its requests expose the exact arguments required by the
 original native tail exchange. Pass the whole ordered native family to
@@ -82,7 +92,8 @@ creates these golden values. If the original stage failed or its outputs are
 missing/incompatible, the exporter still retains the independent raw and
 intermediate diagnostics, writes received fields as NA, records the failure
 and exits nonzero after writing its evidence. The workflow must preserve the
-original stage's nonzero status as well as the exporter's status. Exported evidence includes:
+original stage's nonzero status as well as the exporter's status. Exported
+evidence includes:
 
 - Every original tested/selected CpG, missing annotation and zero-gene row.
 - Every original flattened pair, inverse weight and native alias.
@@ -141,13 +152,14 @@ The same release executable exposes a deterministic invented-input profile:
 For Callgrind or DHAT, build once and invoke the executable at
 tools/sesame-rs/target/release/examples/qualify_enrichment with those same two
 arguments under the selected profiler. The iteration count must be 1..1000.
-Its stdout is a deterministic scope/iteration/checksum receipt; wall observations
-are emitted separately on stderr so they cannot alter a byte-exact stdout
-comparison. This path runs mapping, PWF, all prespecified sets, bounded recurrence and
-receiver/BH on 1024 invented CpGs and 32 invented sets. It prints an explicit
-invented-profile scope and no qualification/scientific admission. Its temporary
-receiver inputs cannot be serialized as native or golden evidence. Keep its
-measurements separate from end-to-end native-reference fixture measurements.
+Its stdout is a deterministic scope/iteration/checksum receipt; wall
+observations are emitted separately on stderr so they cannot alter a
+byte-exact stdout comparison. This path runs mapping, PWF, all prespecified
+sets, bounded recurrence and receiver/BH on 1024 invented CpGs and 32
+invented sets. It prints an explicit invented-profile scope and no
+qualification/scientific admission. Its temporary receiver inputs cannot
+be serialized as native or golden evidence. Keep its measurements separate
+from end-to-end native-reference fixture measurements.
 
 ## Robustness evidence and remaining gates
 

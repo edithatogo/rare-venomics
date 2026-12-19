@@ -333,7 +333,23 @@ fn native_family_receiver_preserves_raw_values_and_full_bh() {
     close(received[0].received_fdr, 0.045);
     close(received[1].received_fdr, 0.045);
     assert_eq!(received[2].received_fdr, 1.0);
-    assert!(family.pwf().iter().all(|p| *p > 0.0 && *p < 1.0));
+    // Native span-0.5 smoothing has width three here. Its tricube weights are
+    // proportional to [50653, 262144, 50653]; boundary rescaling preserves a
+    // first value of exactly one. These rational expectations are independent
+    // of the implementation and include every gene in native universe order.
+    let expected_pwf = [
+        1.0,
+        262144.0 / 312797.0,
+        312797.0 / 363450.0,
+        101306.0 / 363450.0,
+        262144.0 / 363450.0,
+        101306.0 / 363450.0,
+    ];
+    assert_eq!(family.pwf().len(), expected_pwf.len());
+    for (&actual, expected) in family.pwf().iter().zip(expected_pwf) {
+        close(actual, expected);
+    }
+    assert_eq!(family.pwf()[0], 1.0);
 
     for mutation in 0..9 {
         let mut changed = native.clone();

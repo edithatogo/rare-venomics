@@ -16,6 +16,8 @@ on:
       - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
       - tools/sesame-rs/crates/meth-qc/**
+      - tools/sesame-rs/crates/meth-io/**
+      - tools/sesame-rs/crates/meth-types/**
       - tools/sesame-rs/Cargo.toml
       - tools/sesame-rs/Cargo.lock
       - rust-toolchain.toml
@@ -35,6 +37,8 @@ on:
       - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
       - tools/sesame-rs/crates/meth-qc/**
+      - tools/sesame-rs/crates/meth-io/**
+      - tools/sesame-rs/crates/meth-types/**
       - tools/sesame-rs/Cargo.toml
       - tools/sesame-rs/Cargo.lock
       - rust-toolchain.toml
@@ -185,6 +189,7 @@ jobs:
                 tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
                 artifacts/meth-qc/rust-summary.tsv artifacts/meth-qc
               Rscript --vanilla /qualification.R /input /output
+              mkdir -p /workspace/artifacts/meth-qc/array
               Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R \
                 /input/3999492009_R01C01 \
                 /workspace/tools/sesame-rs/target/release/examples/array_fixture \
@@ -224,9 +229,11 @@ jobs:
           uv venv --python 3.15.2 "$environment"
           uv pip install --python "$environment/bin/python" --only-binary :all: --require-hashes \
             -r "$runtime/tooling/estate-evidence-requirements.txt"
-          "$environment/bin/python" "$runtime/scripts/research_evidence.py" verify \
+          verification=$(mktemp "$RUNNER_TEMP/performance-verification.XXXXXX")
+          "$environment/bin/python" -I "$runtime/scripts/research_evidence.py" verify \
             artifacts/performance-canary/research-run.json --artifact-root artifacts/performance-canary \
-            > artifacts/performance-canary/research-verification.json
+            > "$verification"
+          mv "$verification" artifacts/performance-canary/research-verification.json
           python3 - <<'PY'
           import hashlib
           import json

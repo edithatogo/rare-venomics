@@ -11,7 +11,7 @@ missMethyl 1.44.0, authored by Belinda Phipson and Jovana Maksimovic, with the
 contributors named in the original source. The inspected release declares
 GPL-2, not GPL-2-or-later.
 
-- Repository: https://github.com/bioc/missMethyl
+- Repository: <https://github.com/bioc/missMethyl>
 - Revision: 3ca88f7dada1aece92cf3f9776eaf50ac010471e
 - R/gometh.R: 38e2798e6aff380a71123dbf84cfc7508429ecbf
 - R/gsameth.R: 3fd70d39460b2248f7063bc8ac03ff890d9c549a
@@ -22,7 +22,7 @@ The tricube moving-average implementation follows the algorithm in limma
 3.66.0, by Gordon Smyth and Yifang Hu. That package permits GPL version 2 or
 later; the compatible version 2 terms apply to this adaptation.
 
-- Repository: https://github.com/bioc/limma
+- Repository: <https://github.com/bioc/limma>
 - Revision: 1c4b97114f1fd662b4a4b609cba4ebab72654822
 - R/tricubeMovingAverage.R: 3b4b660ba776d3e487982e5400f208f6f27fce54
 
@@ -33,11 +33,12 @@ contract's creation-time statements.
 
 ## External native boundary
 
-BiasedUrn 2.0.12 declares GPL-3. Its source has **not** been translated, linked or
-vendored into this GPL-2.0-only crate. The original R process produces the
-explicit tail exchange. The safe-Rust weighted-urn recurrence is independently
-derived from sequential weighted sampling without replacement and is labelled
-a bounded diagnostic, rather than a port of BiasedUrn.
+BiasedUrn 2.0.12 declares GPL-3. Its source has **not** been translated,
+linked or vendored into this GPL-2.0-only crate. The original R process
+produces the explicit tail exchange. The safe-Rust weighted-urn recurrence
+is independently derived from sequential weighted sampling without
+replacement and is labelled a bounded diagnostic, rather than a port of
+BiasedUrn.
 
 Native annotation, alias resolution, GO membership and metadata remain external
 resources. The hosted exporter records each installed package's version and

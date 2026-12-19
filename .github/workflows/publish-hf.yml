@@ -8,17 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: Single-release routes only; pipeline uses its reviewed registry
+        description: Single-release routes only; pipeline and evidence targets use reviewed plans
         required: true
         type: choice
         default: '2026-11-22'
         options: ['2026-11-22', '2026-11-25-v01', '2026-12-11-assurance-metadata']
       target:
-        description: Reviewed hosted pipeline, estate correction, V01 metadata, or registered device
+        description: Reviewed hosted pipeline, metadata, performance evidence, or registered device
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
@@ -33,7 +33,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -1077,3 +1077,204 @@ jobs:
           path: ${{ runner.temp }}/estate-publication.json
           if-no-files-found: error
           retention-days: 14
+
+  # Reviewed performance evidence uses the existing publisher identity and mutex.
+  # Manual selection keeps this bounded writer separate from other publication jobs.
+  hosted-performance:
+    needs: strict-gate
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.target == 'hosted-performance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      PERFORMANCE_WORK: ${{ runner.temp }}/performance-publication
+      HF_HOME: ${{ runner.temp }}/performance-publication/hub-cache
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Recheck exact current-main authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: >-
+          uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py
+          --source-revision "$SOURCE_REVISION"
+          --receipt "$PERFORMANCE_WORK/evidence/strict-gate.json"
+      - name: Receive the complete inherited verifier and frozen publisher runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$PERFORMANCE_WORK/evidence"
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "tools/hf-release")
+          import performance_evidence as evidence
+
+          work = Path(os.environ["PERFORMANCE_WORK"])
+          evidence.require_source(evidence.ROOT, os.environ["SOURCE_REVISION"], False)
+          pin = evidence.canary.validate_pin(
+              evidence.document(evidence.pub.local_path(evidence.ROOT, evidence.PIN).read_bytes())
+          )
+          evidence.canary.receive_runtime(pin, work / "verifier-source")
+          evidence.inherited_verifier(evidence.ROOT, work / "verifier-source")
+          evidence.pub.write_receipt(work / "evidence/producer-pin.json", pin)
+          PY
+          uv venv --python 3.15.2 "$PERFORMANCE_WORK/verifier-env"
+          uv pip install --python "$PERFORMANCE_WORK/verifier-env/bin/python" \
+            --only-binary=:all: --require-hashes \
+            --requirement "$PERFORMANCE_WORK/verifier-source/tooling/estate-evidence-requirements.txt"
+          "$PERFORMANCE_WORK/verifier-env/bin/python" -I - <<'PY' > "$PERFORMANCE_WORK/evidence/verifier-runtime.json"
+          import importlib.metadata
+          import json
+          import sys
+          import sysconfig
+
+          print(json.dumps({
+              "python": sys.version,
+              "prefix": sys.prefix,
+              "site_packages": sysconfig.get_path("purelib"),
+              "packages": sorted(
+                  (item.metadata["Name"], item.version)
+                  for item in importlib.metadata.distributions()
+              ),
+          }, sort_keys=True))
+          PY
+      - name: Audit both actual installed Python environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen python -m pip_audit --strict \
+            --format cyclonedx-json --output "$PERFORMANCE_WORK/evidence/publisher-pip-audit.cyclonedx.json"
+          verifier_packages=$(jq -er '.site_packages' "$PERFORMANCE_WORK/evidence/verifier-runtime.json")
+          uv run --project tools/hf-release --frozen python -m pip_audit --strict \
+            --path "$verifier_packages" --format cyclonedx-json \
+            --output "$PERFORMANCE_WORK/evidence/verifier-pip-audit.cyclonedx.json"
+      - name: Inventory the actual frozen publisher runtime
+        id: runtime-sbom
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@1cd424841dfd866950f5cef5c6ce0a1f33a1b57e
+        with:
+          output-directory: ${{ runner.temp }}/performance-publication/evidence/publisher-sbom
+          source-revision: ${{ github.sha }}
+      - name: Scan the publisher runtime before evidence publication
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ steps.runtime-sbom.outputs.sbom }}
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/performance-publication/evidence/grype
+          artifact-name: grype-performance-publication-${{ github.sha }}
+          upload-artifact: 'false'
+      - name: Dry-run the reviewed preservation plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen python tools/hf-release/performance_evidence.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$PERFORMANCE_WORK/dry-run"
+          --receipt "$PERFORMANCE_WORK/evidence/dry-run.json"
+          --verifier-root "$PERFORMANCE_WORK/verifier-source"
+          --verifier-python "$PERFORMANCE_WORK/verifier-env/bin/python"
+      - name: Publish the unchanged evidence through existing resource-scoped OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen python tools/hf-release/performance_evidence.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$PERFORMANCE_WORK/upload"
+          --receipt "$PERFORMANCE_WORK/evidence/publication.json"
+          --verifier-root "$PERFORMANCE_WORK/verifier-source"
+          --verifier-python "$PERFORMANCE_WORK/verifier-env/bin/python"
+          --upload
+      - name: Read back every preserved object at its immutable public Hub revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen python - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "tools/hf-release")
+          import performance_evidence as evidence
+
+          folder = Path(os.environ["PERFORMANCE_WORK"]) / "evidence"
+          result = {
+              "schema_version": 1, "status": "failed",
+              "source_revision": os.environ["SOURCE_REVISION"],
+              "scientific_admission": False, "performance_acceptance": False,
+          }
+          try:
+              dry = evidence.document((folder / "dry-run.json").read_bytes())
+              publication = evidence.document((folder / "publication.json").read_bytes())
+              evidence.require(
+                  dry["status"] == "dry_run_verified"
+                  and publication["status"] in ("published_verified", "already_published_verified")
+                  and dry["source_revision"] == publication["source_revision"] == result["source_revision"]
+                  and dry["objects"] == publication["objects"]
+                  and publication["scientific_admission"] is False
+                  and publication["performance_acceptance"] is False,
+                  "publication differs from the reviewed dry run",
+              )
+              revision = evidence.pipeline.hex_value(
+                  publication.get("hub_commit") or publication.get("hub_verified_revision"), 40
+              )
+              objects = []
+              for item in publication["objects"]:
+                  cached = evidence.pub.public_download(
+                      evidence.pub.HUB_REPOSITORY, item["path_in_repo"], revision
+                  )
+                  checked = evidence.pub.verify_file(cached.resolve(strict=True), item)
+                  objects.append({
+                      "path_in_repo": checked.path_in_repo,
+                      "size_bytes": checked.size_bytes, "sha256": checked.sha256,
+                  })
+              result.update(
+                  status="downloaded_verified", hub_revision=revision,
+                  repo_id=evidence.pub.HUB_REPOSITORY, objects=objects,
+                  original_artifacts=publication["original_artifacts"],
+              )
+          except Exception as error:
+              result["failure_type"] = type(error).__name__
+              raise SystemExit(1) from None
+          finally:
+              evidence.pub.write_receipt(folder / "immutable-readback.json", result)
+          PY
+      - name: Preserve publication, runtime, scan and immutable readback evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: performance-publication-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/performance-publication/evidence
+          if-no-files-found: warn
+          retention-days: 90

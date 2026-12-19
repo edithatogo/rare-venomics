@@ -133,39 +133,54 @@ def receive_r_profile(directory: Path) -> dict[str, Any]:
     if any(path.is_symlink() or not path.is_file() or path.stat().st_size > 65536
            for path in (metadata, functions)):
         raise ValueError("R profile missing, linked or oversized")
-    with metadata.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream, delimiter="\t"))
-    required = {"sampling_seconds", "interval_seconds", "memory_profiling", "completed"}
-    if len(rows) != 4 or any(set(row) != {"metric", "value"} for row in rows):
-        raise ValueError("invalid R profile metadata")
-    values = {row["metric"]: float(row["value"]) for row in rows}
-    if (set(values) != required or any(not math.isfinite(value) for value in values.values())
-            or values["sampling_seconds"] < 0 or values["interval_seconds"] != 0.01
-            or values["memory_profiling"] not in (0, 1) or values["completed"] != 1):
-        raise ValueError("incomplete or invalid R profile")
-    with functions.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t")
-        if reader.fieldnames != ["function", "total_seconds", "self_seconds", "positive_memory_delta_mib"]:
-            raise ValueError("invalid R function fields")
-        result = []
-        for row in reader:
-            if (len(result) >= MAX_R_ROWS or not row["function"]
-                    or len(row["function"]) > 200 or any(ord(c) < 32 for c in row["function"])):
-                raise ValueError("invalid R function record")
-            total, own = float(row["total_seconds"]), float(row["self_seconds"])
-            if not all(math.isfinite(v) and v >= 0 for v in (total, own)):
-                raise ValueError("invalid R function timing")
-            memory_text = row["positive_memory_delta_mib"]
-            memory = None if memory_text == "" else float(memory_text)
-            if (values["memory_profiling"] == 1 and
-                    (memory is None or not math.isfinite(memory) or memory < 0)):
-                raise ValueError("invalid R memory observation")
-            if values["memory_profiling"] == 0 and memory is not None:
-                raise ValueError("unsupported R memory claimed")
-            result.append({
-                "function": row["function"], "total_seconds": total, "self_seconds": own,
-                "positive_memory_delta_mib": memory,
-            })
+    try:
+        with metadata.open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter="\t", strict=True)
+            if reader.fieldnames != ["metric", "value"]:
+                raise ValueError("invalid R profile metadata fields")
+            rows = list(reader)
+        required = {"sampling_seconds", "interval_seconds", "memory_profiling", "completed"}
+        if len(rows) != 4 or any(
+            set(row) != {"metric", "value"} or any(value is None for value in row.values())
+            for row in rows
+        ):
+            raise ValueError("invalid R profile metadata")
+        values = {row["metric"]: float(row["value"]) for row in rows}
+        if (set(values) != required or any(not math.isfinite(value) for value in values.values())
+                or values["sampling_seconds"] <= 0 or values["interval_seconds"] != 0.01
+                or values["memory_profiling"] not in (0, 1) or values["completed"] != 1):
+            raise ValueError("incomplete or invalid R profile")
+        fields = ["function", "total_seconds", "self_seconds", "positive_memory_delta_mib"]
+        with functions.open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter="\t", strict=True)
+            if reader.fieldnames != fields:
+                raise ValueError("invalid R function fields")
+            result = []
+            for row in reader:
+                if (set(row) != set(fields) or any(value is None for value in row.values())
+                        or len(result) >= MAX_R_ROWS or not row["function"]
+                        or len(row["function"]) > 200
+                        or any(ord(c) < 32 for c in row["function"])):
+                    raise ValueError("invalid R function record")
+                total, own = float(row["total_seconds"]), float(row["self_seconds"])
+                if (not all(math.isfinite(v) and v >= 0 for v in (total, own))
+                        or own > total + 1e-9 or total > values["sampling_seconds"] + 1e-9):
+                    raise ValueError("invalid R function timing")
+                memory_text = row["positive_memory_delta_mib"]
+                memory = None if memory_text == "" else float(memory_text)
+                if (values["memory_profiling"] == 1 and
+                        (memory is None or not math.isfinite(memory) or memory < 0)):
+                    raise ValueError("invalid R memory observation")
+                if values["memory_profiling"] == 0 and memory is not None:
+                    raise ValueError("unsupported R memory claimed")
+                result.append({
+                    "function": row["function"], "total_seconds": total, "self_seconds": own,
+                    "positive_memory_delta_mib": memory,
+                })
+        if not result:
+            raise ValueError("R profile contains no sampled functions")
+    except (csv.Error, TypeError) as error:
+        raise ValueError("malformed R profile") from error
     return {
         "diagnostic_only": True, "performance_acceptance": False, "metrics": values,
         "scope": "Rprof sampled R call stacks; native C internals and transient allocations omitted",

@@ -120,6 +120,53 @@ class ProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 profile.receive_r_profile(root)
 
+    def test_r_transport_rejects_missing_extra_duplicate_and_unterminated_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cases = (
+                ("profile-metadata.tsv",
+                 "metric\tvalue\tmetric\nsampling_seconds\t1.2\tsampling_seconds\n"
+                 "interval_seconds\t0.01\tinterval_seconds\n"
+                 "memory_profiling\t1\tmemory_profiling\ncompleted\t1\tcompleted\n"),
+                ("profile-metadata.tsv",
+                 "metric\tvalue\nsampling_seconds\t1.2\ninterval_seconds\t0.01\n"
+                 "memory_profiling\t1\ncompleted\n"),
+                ("profile-functions.tsv",
+                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                 "kernel\t1.2\t0.5\t2.0\textra\n"),
+                ("profile-functions.tsv",
+                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                 "kernel\t1.2\n"),
+                ("profile-functions.tsv",
+                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                 '"kernel\t1.2\t0.5\t2.0\n'),
+            )
+            for filename, text in cases:
+                with self.subTest(filename=filename, text=text):
+                    self.fixture(root)
+                    (root / filename).write_text(text)
+                    with self.assertRaises(ValueError):
+                        profile.receive_r_profile(root)
+
+    def test_r_empty_or_internally_contradictory_samples_are_not_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for row in ("", "kernel\t1.2\t1.3\t2.0\n", "kernel\t1.3\t0.5\t2.0\n"):
+                with self.subTest(row=row):
+                    self.fixture(root)
+                    (root / "profile-functions.tsv").write_text(
+                        "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                        + row
+                    )
+                    with self.assertRaises(ValueError):
+                        profile.receive_r_profile(root)
+            self.fixture(root)
+            meta = root / "profile-metadata.tsv"
+            meta.write_text(meta.read_text().replace("sampling_seconds\t1.2",
+                                                    "sampling_seconds\t0"))
+            with self.assertRaises(ValueError):
+                profile.receive_r_profile(root)
+
     def test_missing_linked_and_oversized_r_profiles_fail(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

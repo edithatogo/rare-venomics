@@ -650,12 +650,27 @@ The first received implementation and its failures are preserved in the
 The current continuation adds the following actual interfaces, pending their
 own complete hosted qualification and receiving:
 
-| Crate | Added method scope | Reference and acceptance boundary |
-| --- | --- | --- |
-| `meth-qc` | Native MethylAid negative-control median/MAD detection, Type I/II backgrounds, named loci and samples, existing IDAT/address/control adapters and five summary metrics | Exact R 4.5.2 / MethylAid 1.44.0 / minfi 1.56.0 / matrixStats 1.6.0 / HM450 manifest 0.4.0 source closure. Compare every HM450 technical locus and preserve missing denominators and exact flags. |
-| `meth-enrichment` | Probe/gene mapping, multi-gene weights, fractional differential weights, tricube probability weighting, complete-family BH and native-tail receiving | Original missMethyl/limma/BiasedUrn references and complete GO/Reactome families. Exact method, family and raw tails remain visible. |
-| `meth-enrichment` diagnostic | Bounded independent noncentral urn recurrence with analytic/enumeration/monotonicity and malformed/resource cases | Optional Rust replacement requires complete native-tail and decision parity. Default receiving of native tails is not proof that the diagnostic recurrence can replace them. |
-| `meth-preprocess` | Previously received SeSAMe D/P/B and mask/beta repairs | Complete EPIC and EPICv2 C/R/Rust comparison remains required after integration. Technical parity does not confer scientific admission. |
+`meth-qc`: Native MethylAid negative-control median/MAD detection, Type I/II
+backgrounds, named loci and samples, existing IDAT/address/control adapters
+and five summary metrics Exact R 4.5.2 / MethylAid 1.44.0 / minfi 1.56.0 /
+matrixStats 1.6.0 / HM450 manifest 0.4.0 source closure. Compare every HM450
+technical locus and preserve missing denominators and exact flags.
+
+`meth-enrichment`: Probe/gene mapping, multi-gene weights, fractional
+differential weights, tricube probability weighting, complete-family BH and
+native-tail receiving Original missMethyl/limma/BiasedUrn references and
+complete GO/Reactome families. Exact method, family and raw tails remain
+visible.
+
+`meth-enrichment` diagnostic: Bounded independent noncentral urn recurrence
+with analytic/enumeration/monotonicity and malformed/resource cases Optional
+Rust replacement requires complete native-tail and decision parity. Default
+receiving of native tails is not proof that the diagnostic recurrence can
+replace them.
+
+`meth-preprocess`: Previously received SeSAMe D/P/B and mask/beta repairs
+Complete EPIC and EPICv2 C/R/Rust comparison remains required after
+integration. Technical parity does not confer scientific admission.
 
 The QC core remains GPL-2.0-or-later. Its optional IDAT feature combines
 existing Apache components under the compatible GPL-3.0-or-later election;

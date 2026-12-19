@@ -101,14 +101,16 @@ The receiving workflow must exercise the default/no-default/idat matrix,
 its normal formatting and Clippy gates, and the pre-existing summary oracle:
 
 ```sh
-cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc
+cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc
 cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
   -p meth-qc --no-default-features
 cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
   -p meth-qc --features idat
 cargo +1.95.0 clippy --locked --manifest-path tools/sesame-rs/Cargo.toml \
   -p meth-qc --all-targets --all-features -- -D warnings
-cargo +1.95.0 build --locked --release --manifest-path tools/sesame-rs/Cargo.toml \
+cargo +1.95.0 build --locked --release \
+  --manifest-path tools/sesame-rs/Cargo.toml \
   -p meth-qc --features idat --example array_fixture
 ```
 
@@ -219,4 +221,3 @@ MethylAid/R provenance and the feature-qualified licence closure.
 
 [summary-contract]: ../../../../research/contracts/meth-qc-summary-v1.json
 [array-contract]: ../../../../research/contracts/meth-qc-array-v1.json
-[programme]: ../../../../research/rust-migration-programme.md

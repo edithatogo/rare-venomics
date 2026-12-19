@@ -1388,6 +1388,7 @@ publisher. The linked performance and migration documents describe the exact
 supported interfaces and residual method boundaries.
 
 Source completion does not mark these execution gates received:
+
 - [ ] Full current-base installed-hook, Strict, numerical and privacy checks.
 - [ ] Full native QC and enrichment families with retained failed attempts.
 - [ ] Both compiler versions and both architectures, all declared features.

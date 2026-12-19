@@ -15,11 +15,11 @@ import pipeline
 import publisher as pub
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "scripts/tests"))
-import performance_harness_canary as canary  # noqa: E402
 import publish_limma_replay_evidence as replay  # noqa: E402
 import publisher_strict_gate as gate  # noqa: E402
+from scripts.tests import performance_harness_canary as canary  # noqa: E402
 
 if TYPE_CHECKING:
     from huggingface_hub import HfApi
@@ -145,10 +145,11 @@ def read_plan(raw: bytes) -> Record:
         identity = (source["repository"], source["artifact_id"])
         require(identity not in seen, "duplicate artifact identity")
         seen.add(identity)
-        members = source["zip_members"]
-        require(type(members) is dict and 0 < len(members) <= 128, "invalid member inventory")
+        raw_members = source["zip_members"]
+        require(type(raw_members) is dict and 0 < len(raw_members) <= 128, "invalid member inventory")
         permitted = allowed_members(source)
-        require(set(members) <= permitted, "unreviewed archive filename")
+        require(set(raw_members) <= permitted, "unreviewed archive filename")
+        members = cast(dict[str, Any], raw_members)
         if source["record_state"] == "complete":
             require(set(members) == permitted, "incomplete original evidence bundle")
         else:
