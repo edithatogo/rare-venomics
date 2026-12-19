@@ -256,8 +256,7 @@ def parse_report(raw: bytes) -> Record:
     )
     summary = one(root, "./DatasetSummary")
     require(
-        summary.get("hostingRepository") == "iProX"
-        and summary.get("announceDate") == "2023-02-21",
+        summary.get("hostingRepository") == "iProX" and summary.get("announceDate") == "2023-02-21",
         "announcement repository or date differs",
     )
     identifiers = one(root, "./DatasetIdentifierList")
@@ -355,8 +354,7 @@ def parse_report(raw: bytes) -> Record:
             }
         )
     require(
-        ids == {f"FILE_{index}" for index in range(1, 34)}
-        and categories == EXPECTED_CATEGORIES,
+        ids == {f"FILE_{index}" for index in range(1, 34)} and categories == EXPECTED_CATEGORIES,
         "announcement entry IDs or category counts differ",
     )
     records.sort(key=lambda item: item["id"])
