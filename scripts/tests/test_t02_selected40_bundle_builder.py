@@ -514,6 +514,13 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             )
             assert isinstance(sealed_bundle, dict)
             self.assertTrue(sealed_bundle["synthetic_roundtrip_fixture"])
+            runner_manifest = json.loads(
+                (out_dir / "qualify-synthetic" / "execution-manifest.json").read_text()
+            )
+            self.assertEqual(runner_manifest["mode"], "qualify-synthetic")
+            self.assertEqual(runner_manifest["result_scope"], "synthetic_qualification_only")
+            self.assertTrue(runner_manifest["synthetic_roundtrip_fixture"])
+            self.assertFalse(runner_manifest["scientific_admission"])
             sealed_receipt = builder.verify_strict_json_file(
                 out_dir / "bundle" / builder.BUNDLE_RECEIPT_FILENAME
             )
