@@ -283,7 +283,6 @@ class CatalogueReconciliationTests(unittest.TestCase):
                 reconcile(ROOT, self.snapshot)
 
 
-
 class CandidateReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -398,6 +397,9 @@ class CandidateReviewTests(unittest.TestCase):
                 (["candidates", 1, "redistribution_status"], "approved"),
                 (["candidates", 1, "access_status"], "controlled"),
                 (["candidates", 1, "licence_evidence"], "public_URL"),
+                (["candidates", 0, "licence_evidence"], None),
+                (["candidates", 0, "licence_evidence"], float("nan")),
+                (["candidates", 0, "licence_evidence"], ""),
                 (["candidates", 1, "hold_reasons"], []),
                 (file_prefix + ["verified_payload_sha256"], "a" * 64),
                 (
@@ -442,7 +444,9 @@ class CandidateReviewTests(unittest.TestCase):
             [
                 (prefix + ["feature_scope"], "array_methylome"),
                 (prefix + ["counts", "selected_cpgs"], None),
+                (prefix + ["counts", "selected_cpgs"], 2375),
                 (prefix + ["counts", "derived_source_observations"], None),
+                (prefix + ["counts", "derived_source_observations"], 11911),
                 (prefix + ["counts", "geo_assay_records"], 11910),
                 (prefix + ["counts", "source_listed_idat_channels"], 2),
                 (prefix + ["derivative_of"], []),
@@ -517,6 +521,109 @@ class CandidateReviewTests(unittest.TestCase):
             report.pop("observation_sha256")
             report.pop("code_sha256")
             self.assertEqual(report, self.report)
+
+    def test_coherent_relabelling_cannot_expand_the_observed_batch(self):
+        for append in (False, True):
+            review = copy.deepcopy(self.review)
+            row = copy.deepcopy(review["candidates"][1])
+            original, replacement = row["accession"], "GSE999999"
+            row["accession"] = replacement
+            for key in ("url", "metadata_url"):
+                row["source"][key] = row["source"][key].replace(original, replacement)
+            base = f"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE999nnn/{replacement}/suppl/"
+            row["archive_listing"]["url"] = base + "filelist.txt"
+            for obj in row["source_files"]:
+                obj["filename"] = obj["filename"].replace(original, replacement)
+                obj["url"] = base + obj["filename"]
+            if append:
+                review["candidates"].append(row)
+            else:
+                review["candidates"][1] = row
+            with self.subTest(append=append), self.assertRaises(ValueError):
+                validate_candidate_review(review, self.report)
+        # Match a legacy expression accession's actual files and sizes while
+        # falsely declaring its assay to be DNA methylation.
+        review = copy.deepcopy(self.review)
+        row = review["candidates"][0]
+        original = row["accession"]
+        rna = next(r for r in self.report["accessions"] if r["accession"] == "GSE152421")
+        row["accession"] = "GSE152421"
+        for key in ("url", "metadata_url"):
+            row["source"][key] = row["source"][key].replace(original, "GSE152421")
+        row["counts"].update(
+            geo_assay_records=36, source_listed_idat_channels=0, source_listed_idat_pairs=0
+        )
+        row["group_counts"] = {}
+        row["source_files"] = [
+            {
+                "filename": Path(obj["path_in_repo"]).name,
+                "url": obj["source_url"],
+                "layer": obj["artifact_class"],
+                "provider_size_bytes": obj["size_bytes"],
+                "verified_payload_sha256": None,
+                "description": "Legacy source export",
+            }
+            for obj in rna["files"]
+        ]
+        with self.assertRaises(ValueError):
+            validate_candidate_review(review, self.report)
+        review = copy.deepcopy(self.review)
+        review["candidates"].pop()
+        with self.assertRaisesRegex(ValueError, "exact ten"):
+            validate_candidate_review(review, self.report)
+        report = copy.deepcopy(self.report)
+        next(r for r in report["accessions"] if r["accession"] == "GSE97362")["assay"][
+            "modality"
+        ] = "expression"
+        with self.assertRaisesRegex(ValueError, "override reconciled"):
+            validate_candidate_review(self.review, report)
+
+    def test_coherent_derivative_rewrite_and_lost_overlap_are_rejected(self):
+        review = copy.deepcopy(self.review)
+        derived = review["candidates"][9]
+        derived["feature_scope"] = "array_methylome"
+        derived["derivative_of"] = []
+        derived["counts"].update(
+            geo_assay_records=11910, selected_cpgs=None, derived_source_observations=None
+        )
+        for obj in derived["source_files"]:
+            obj["layer"] = "processed"
+        with self.assertRaisesRegex(ValueError, "classification cannot be rewritten"):
+            validate_candidate_review(review, self.report)
+        for parents in (
+            [p for p in self.review["candidates"][9]["derivative_of"] if p != "GSE42861"],
+            [
+                "GSE999999" if p == "GSE42861" else p
+                for p in self.review["candidates"][9]["derivative_of"]
+            ],
+        ):
+            review = copy.deepcopy(self.review)
+            review["candidates"][9]["derivative_of"] = parents
+            with self.subTest(parents=parents), self.assertRaisesRegex(
+                ValueError, "source links differ"
+            ):
+                validate_candidate_review(review, self.report)
+
+    def test_nonfinite_review_does_not_leave_an_empty_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bad = root / "nonfinite.json"
+            document = copy.deepcopy(self.review)
+            document["candidates"][0]["licence_evidence"] = float("nan")
+            bad.write_text(json.dumps(document))
+            output = root / "new-output" / "report.json"
+            command = [
+                "methylation_catalogue_reconcile",
+                "--snapshot",
+                str(SNAPSHOT),
+                "--candidate-review",
+                str(bad),
+                "--out",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", command), self.assertRaises(ValueError):
+                main()
+            self.assertFalse(output.parent.exists())
 
     def test_invalid_review_fails_before_creating_output(self):
         with tempfile.TemporaryDirectory() as directory:

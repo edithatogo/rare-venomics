@@ -52,7 +52,13 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
   --out "$RUNNER_TEMP/methylation-candidate-reconciliation.json"
 ```
 
-The CLI validates the complete input before creating the exclusive output,
+Schema version 1 is bounded to these exact ten accessions. GSE97362 is its
+only annotation of an existing reconciled DNA-methylation accession. GSE207605
+retains its derived age-feature classification and source-file overlap links;
+a coordinated rewrite cannot turn it into a new full methylome. Additional
+reviewed batches require their own explicit profile qualification.
+
+The CLI validates and serializes the complete input before creating the exclusive output,
 hashes the exact review bytes and appends a distinct `candidate_review` section.
 The original accession set and intake plan are unchanged. A new CLI run truthfully
 records the current script hash; it is not byte-identical to a report produced by

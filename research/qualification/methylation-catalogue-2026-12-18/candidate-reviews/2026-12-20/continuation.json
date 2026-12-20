@@ -59,13 +59,13 @@
   "prepared_files": [
     {
       "path": "scripts/methylation_catalogue_reconcile.py",
-      "bytes": 35677,
-      "sha256": "c8d9b4cf2e03b46d9b186dd3bfff696741a52c63084d72d3ddc5cedd8da45ae0"
+      "bytes": 37002,
+      "sha256": "4c79be0a61614b8b224222630e7b9cfcf51869f22e39a6db7a4e0ba4c31f7510"
     },
     {
       "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
-      "bytes": 25433,
-      "sha256": "64cb27f4d7f671e4d8e3a91d5c5faf86df9ff626878c802b352e36d24a4d0183"
+      "bytes": 30624,
+      "sha256": "a5ff86e39bdc6af3467106a4275aa8e900c11ef37d0381e15d1d7c9a9267c9a1"
     },
     {
       "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
@@ -74,8 +74,8 @@
     },
     {
       "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
-      "bytes": 6969,
-      "sha256": "6b5f1c20c913a4ece3c101cd4320568654edd8f471a61e6548b531b5c2981827"
+      "bytes": 7359,
+      "sha256": "af2aa024416dfa182ac63ecc8bd33ad3f3e4612af95ec7f4769a84e1ec30f08b"
     }
   ],
   "prior_execution": {
@@ -108,5 +108,41 @@
     "Broader disease assessment remains referenced context; already registered accessions are not duplicated.",
     "Existing frozen source collection, selected cohorts, N1 and scientific milestones remain unchanged.",
     "Package records reserved by concurrent PR443 are not edited; this is a disjoint contribution under existing source/data reservations, not parent package closure."
-  ]
+  ],
+  "candidate_history": [
+    {
+      "revision": "feec660372a1a91a748488eb379248eea93ffa76",
+      "tree": "4d9f759a2fc6e102e4399e2732ae1415b2f265f9",
+      "prepared_files": [
+        {
+          "path": "scripts/methylation_catalogue_reconcile.py",
+          "bytes": 35677,
+          "sha256": "c8d9b4cf2e03b46d9b186dd3bfff696741a52c63084d72d3ddc5cedd8da45ae0"
+        },
+        {
+          "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "bytes": 25433,
+          "sha256": "64cb27f4d7f671e4d8e3a91d5c5faf86df9ff626878c802b352e36d24a4d0183"
+        },
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
+          "bytes": 48192,
+          "sha256": "1536ab92986b9ab851b4ef0af94bf78b960908c092104a941ee061af34e7022a"
+        },
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
+          "bytes": 6969,
+          "sha256": "6b5f1c20c913a4ece3c101cd4320568654edd8f471a61e6548b531b5c2981827"
+        }
+      ],
+      "review": "review-initial-feec6603.json",
+      "disposition": "held_for_bounded_repairs"
+    }
+  ],
+  "repair_scope": [
+    "Bind schema1 to the exact ten directory observations and GSE97362's existing DNA assay.",
+    "Preserve the GSE207605 derivative product and parent-to-filename overlap links under coherent changes.",
+    "Reject nonfinite licence annotations and serialize before exclusive output creation."
+  ],
+  "independent_review_status": "Initial findings retained; exact repaired-source recheck and hosted gates pending."
 }

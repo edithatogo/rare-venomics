@@ -1,0 +1,163 @@
+{
+  "schema_version": 2,
+  "review_id": "methylation-candidate-review-feec6603",
+  "candidate_revision": "feec660372a1a91a748488eb379248eea93ffa76",
+  "scope": "Optional ten-accession metadata review; existing reconciliation/intake preservation; no scientific admission or payload transfer.",
+  "execution_mode": "independent_read_only_source_and_retained_metadata_review",
+  "reviewers": [
+    {
+      "id": "intake_continuation_review",
+      "context": "/root/intake_continuation_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "execution": "Static GitHub source/control-flow review; no project execution."
+    },
+    {
+      "id": "catalogue_continuation_audit",
+      "context": "/root/catalogue_continuation_audit",
+      "role_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R06"
+      ],
+      "execution": "Read-only GitHub, retained Library assessment version0 and immutable Hub directory metadata; no measurement downloads."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MCR-R05-01",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Finite reviewed accession set and existing assay identity",
+      "evidence": [
+        "scripts/methylation_catalogue_reconcile.py:validate_candidate_review",
+        "scripts/tests/test_methylation_catalogue_reconcile.py:CandidateReviewTests"
+      ],
+      "observation": "The initial validator accepts any nonempty unique GSE set and treats any legacy target, including expression companions, as an existing annotation without comparing its measured assay.",
+      "interpretation": "A coherent accession or RNA relabelling can overstate the bounded directory and DNA-assay observations.",
+      "recommended_action": "Require the exact ten observed accessions, GSE97362 as the sole existing DNA annotation, and coordinated-rewrite rejection tests.",
+      "status": "open"
+    },
+    {
+      "id": "MCR-R05-02",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Derived age features and complete source-overlap links",
+      "evidence": [
+        "scripts/methylation_catalogue_reconcile.py:parents and feature_scope",
+        "reviewed-candidates.json:GSE207605"
+      ],
+      "observation": "Empty parents plus coordinated array/processed/null-count declarations pass the initial checks. Removing GSE42861 from parents while retaining its file also passes.",
+      "interpretation": "Internal consistency alone does not retain the known derivative product or its source overlap.",
+      "recommended_action": "Bind GSE207605's derivative classification and known 2374/11910 counts; require parent-to-filename set equality and coordinated-mutation tests.",
+      "status": "open"
+    },
+    {
+      "id": "MCR-R06-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Invalid input rejected before exclusive output creation",
+      "evidence": [
+        "scripts/methylation_catalogue_reconcile.py:licence_evidence",
+        "scripts/methylation_catalogue_reconcile.py:main"
+      ],
+      "observation": "An untyped existing licence_evidence field accepts JSON NaN, which can fail serialization after opening the output.",
+      "interpretation": "An invalid input can leave an empty output; this grants no transfer authority.",
+      "recommended_action": "Validate the existing reference as a nonempty string; serialize before creating output; add a NaN/no-output test.",
+      "status": "open"
+    },
+    {
+      "id": "MCR-R01-04",
+      "role_id": "R01",
+      "severity": "observation",
+      "claim_or_check": "Retained source facts and immutable directory observation",
+      "evidence": [
+        "rare-venomics-expanded-disease-assessment-2026-12-18.json SHA256 57ffb364f96a143ad95881b7135216ade98faab62f1bae437db4a102df7dcfb6",
+        "hf://datasets/edithatogo/rare-omics-atlas@ad10e775599ae7c85226275ada3f26692ff28bec"
+      ],
+      "observation": "Independent comparison found zero differences across ten metadata records, 53 filenames/URLs/available sizes/classifications and all supplied archive-list hashes/counts. The same ten Hub directory results were independently reproduced.",
+      "interpretation": "The staged factual annotations agree with retained observations; this is not fresh payload or scientific qualification.",
+      "recommended_action": "Preserve the source records and their limitations while repairing the validator.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "status": "hold_for_bounded_code_repairs",
+    "unaffected": "Legacy frozen reconciliation, intake selection and source facts.",
+    "scientific_admission": false,
+    "transfer_authority": false
+  },
+  "limitations": [
+    "All code falsification attempts were static, not executed.",
+    "No project tests or native hooks were run by reviewers.",
+    "Source observations remain dated18December; the20December Hub check covers canonical directories only.",
+    "Engineering, source rights, cohort admission and scientific acceptance remain separate."
+  ],
+  "evidence": [
+    {
+      "kind": "candidate_identity",
+      "revision": "feec660372a1a91a748488eb379248eea93ffa76",
+      "tree": "4d9f759a2fc6e102e4399e2732ae1415b2f265f9",
+      "base": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    },
+    {
+      "kind": "data_comparison",
+      "counts": {
+        "accessions": 10,
+        "filenames": 53,
+        "raw_archives": 3,
+        "processed_exports": 22,
+        "metadata_reference_files": 9,
+        "derived_feature_files": 19,
+        "transcription_differences": 0
+      },
+      "payload_downloaded": false
+    }
+  ],
+  "adversarial_findings": [
+    "Coherent multi-field changes evade single-field validation tests.",
+    "A removed derivative parent can conceal direct source overlap.",
+    "Nonfinite untyped annotations defer rejection until after file creation."
+  ],
+  "strongest_alternative_explanation": "A generic consistency checker could accept alternate reviewer-authored records, but the documented guarantee is a finite review of these ten observations. Constrain that profile instead of widening discovery or intake.",
+  "attempted_falsification": [
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Substitute an unobserved accession or relabel a legacy RNA companion as DNA methylation.",
+      "outcome": "Initial finite-set and existing-modality checks are missing.",
+      "executed": false
+    },
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Rewrite GSE207605 coherently as array_methylome/processed with empty parents and null derivative counts.",
+      "outcome": "Initial alternate branch accepts the reinterpretation.",
+      "executed": false
+    },
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Remove the GSE42861 parent while retaining its derived filename.",
+      "outcome": "Initial code has no parent/file equality guard.",
+      "executed": false
+    },
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Use NaN for existing licence_evidence.",
+      "outcome": "Initial validation permits a later serialization failure.",
+      "executed": false
+    }
+  ],
+  "decision_impact": {
+    "blocking_findings": [
+      "MCR-R05-01",
+      "MCR-R05-02"
+    ],
+    "additional_repair": [
+      "MCR-R06-03"
+    ],
+    "rights_or_transfer_escalation": "None observed.",
+    "required_recheck": "Read exact repaired production/test blobs and observe hosted and receiving-main gates."
+  }
+}

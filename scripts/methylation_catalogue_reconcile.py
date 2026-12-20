@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, cast
 
 from advisory_triage import load_json
 
@@ -35,6 +35,20 @@ TARGETS = {
     "GSE289159": ["Kabuki neural model, RNA companion"],
 }
 RAW_IDAT_ACCESSIONS = {"GSE97362", "GSE116300", "GSE218186", "GSE74432", "GSE191276"}
+CANDIDATE_ACCESSIONS = frozenset(
+    {
+        "GSE97362",
+        "GSE104451",
+        "GSE52588",
+        "GSE64495",
+        "GSE111629",
+        "GSE42861",
+        "GSE106648",
+        "GSE40279",
+        "GSE36054",
+        "GSE207605",
+    }
+)
 SOURCE_PATHS = (
     "research/datasets.md",
     "research/analyses.md",
@@ -492,15 +506,13 @@ def reconcile(root: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def validate_candidate_review(
-    review: dict[str, Any], report: dict[str, Any]
-) -> dict[str, Any]:
+def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) -> dict[str, Any]:
     """Validate metadata annotations without adding objects to the intake plan."""
 
     def fields(value: Any, expected: str) -> dict[str, Any]:
         if not isinstance(value, dict) or set(value) != set(expected.split()):
             raise ValueError("Unexpected candidate review fields")
-        return value
+        return cast(dict[str, Any], value)
 
     def sha256(value: Any) -> None:
         if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
@@ -542,7 +554,7 @@ def validate_candidate_review(
         or day(hub["observed_on"]) > integrated
     ):
         raise ValueError("Invalid candidate Hub observation")
-    candidates = review["candidates"]
+    candidates: list[dict[str, Any]] = review["candidates"]
     if not isinstance(candidates, list) or not candidates:
         raise ValueError("Candidate review requires records")
     existing = {row["accession"]: row for row in report["accessions"]}
@@ -560,6 +572,7 @@ def validate_candidate_review(
             not isinstance(accession, str)
             or re.fullmatch(r"GSE[1-9][0-9]*", accession) is None
             or accession in seen
+            or accession not in CANDIDATE_ACCESSIONS
         ):
             raise ValueError("Invalid or duplicate candidate accession")
         seen.add(accession)
@@ -568,7 +581,12 @@ def validate_candidate_review(
         expected_presence = (
             "existing_reconciled_accession" if annotation else "canonical_directory_missing"
         )
-        if row["role"] != expected_role or row["hub_presence"] != expected_presence:
+        if (
+            row["role"] != expected_role
+            or row["hub_presence"] != expected_presence
+            or annotation != (accession == "GSE97362")
+            or (annotation and existing[accession]["assay"]["modality"] != "DNA_methylation")
+        ):
             raise ValueError("Candidate cannot override reconciled accession status")
         if row["modality"] != "DNA_methylation" or not all(
             isinstance(row[k], str) and row[k].strip() for k in ("condition", "platform", "tissue")
@@ -599,7 +617,7 @@ def validate_candidate_review(
             "geo_assay_records source_listed_idat_channels source_listed_idat_pairs "
             "independent_participants derived_source_observations selected_cpgs",
         )
-        groups = row["group_counts"]
+        groups: dict[str, Any] = row["group_counts"]
         if not isinstance(groups, dict):
             raise ValueError("Invalid candidate group counts")
         for value in [*counts.values(), *groups.values()]:
@@ -619,7 +637,7 @@ def validate_candidate_review(
             or (pairs is not None and (pairs * 2 != channels or pairs > n))
         ):
             raise ValueError("Candidate count denominators or independence differ")
-        parents = row["derivative_of"]
+        parents: list[str] = row["derivative_of"]
         if (
             not isinstance(parents, list)
             or any(
@@ -630,11 +648,13 @@ def validate_candidate_review(
             or accession in parents
         ):
             raise ValueError("Invalid candidate derivative sources")
+        if bool(parents) != (accession == "GSE207605"):
+            raise ValueError("Reviewed derivative classification cannot be rewritten")
         if parents:
             if (
                 row["feature_scope"] != "selected_age_cpgs"
-                or not counts["selected_cpgs"]
-                or not counts["derived_source_observations"]
+                or counts["selected_cpgs"] != 2374
+                or counts["derived_source_observations"] != 11910
                 or n != 0
                 or channels != 0
             ):
@@ -645,7 +665,7 @@ def validate_candidate_review(
             or counts["derived_source_observations"] is not None
         ):
             raise ValueError("Array candidates cannot hide derivative feature selection")
-        listing = row["archive_listing"]
+        listing: dict[str, Any] | None = row["archive_listing"]
         base = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{accession[:-3]}nnn/{accession}/suppl/"
         if listing is not None:
             fields(
@@ -662,7 +682,7 @@ def validate_candidate_review(
                 or not listing["interpretation"].strip()
             ):
                 raise ValueError("Invalid candidate archive metadata")
-        files = row["source_files"]
+        files: list[dict[str, Any]] = row["source_files"]
         if not isinstance(files, list) or not files:
             raise ValueError("Candidate requires source file observations")
         filenames: set[str] = set()
@@ -700,6 +720,8 @@ def validate_candidate_review(
                 for f in existing[accession]["files"]
             ):
                 raise ValueError("Candidate cannot override existing Hub object identity")
+        if parents and filenames != {f"{accession}_{parent}.csv.gz" for parent in parents}:
+            raise ValueError("Derivative source links differ from listed feature files")
         if bool(channels) != any(f["layer"] == "raw" for f in files):
             raise ValueError("Source-listed IDAT channels disagree with raw file classification")
         expected_rights = (
@@ -721,13 +743,22 @@ def validate_candidate_review(
             or (row["research_use_status"], row["redistribution_status"]) != expected_rights
             or row["hold_reasons"] != expected_holds
             or (not annotation and row["licence_evidence"] is not None)
+            or (
+                annotation
+                and (
+                    not isinstance(row["licence_evidence"], str)
+                    or not row["licence_evidence"].strip()
+                )
+            )
         ):
             raise ValueError("Candidate access cannot clear source rights or selection holds")
-        limits = row["scientific_limits"]
+        limits: list[str] = row["scientific_limits"]
         if not isinstance(limits, list) or not limits or not all(
             isinstance(v, str) and v.strip() for v in limits
         ):
             raise ValueError("Candidate requires explicit scientific limits")
+    if seen != CANDIDATE_ACCESSIONS:
+        raise ValueError("Candidate review must include the exact ten observed accessions")
     return review
 
 
@@ -747,9 +778,10 @@ def main() -> int:
             "sha256": _digest(raw_review),
             "document": validate_candidate_review(json.loads(raw_review), report),
         }
+    rendered = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as handle:
-        handle.write(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
+        handle.write(rendered)
     return 0
 
 
