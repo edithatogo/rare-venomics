@@ -696,6 +696,8 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         diagnostic,
         "collection\tset_id\tnative_raw_p\tnative_received_p\trecurrence_p\tprecise_native_p\tnative_fallback\trecurrence_status"
     )?;
+    let mut family_diagnostic = File::create(directory.join("rust-recurrence-family.tsv"))?;
+    writeln!(family_diagnostic, "collection\tset_id\trecurrence_fdr\tstatus")?;
     let mut diagnostic_total = 0;
     let mut diagnostic_errors = 0;
     let mut native_tail_mismatches = 0;
@@ -890,6 +892,14 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 bh_mismatches += usize::from(!near(*value, expected.1));
                 decision_changes += usize::from((*value <= 0.05) != (expected.1 <= 0.05));
             }
+            write_recurrence_family(
+                &mut family_diagnostic,
+                name,
+                &collection.native,
+                Some(&adjusted),
+            )?;
+        } else {
+            write_recurrence_family(&mut family_diagnostic, name, &collection.native, None)?;
         }
         writeln!(
             resource,
@@ -1099,6 +1109,33 @@ fn synthetic_benchmark(iterations: usize) -> Result<()> {
     Ok(())
 }
 
+fn write_recurrence_family(
+    output: &mut impl Write,
+    name: &str,
+    rows: &[NativeTail],
+    adjusted: Option<&[f64]>,
+) -> Result<()> {
+    if let Some(values) = adjusted {
+        ensure(values.len() == rows.len(), "incomplete recurrence BH export")?;
+    }
+    for (index, row) in rows.iter().enumerate() {
+        if let Some(values) = adjusted {
+            writeln!(
+                output,
+                "{name}\t{}\t{:.17e}\tcomputed",
+                row.request.set_id, values[index]
+            )?;
+        } else {
+            writeln!(
+                output,
+                "{name}\t{}\tNA\terror:incomplete_family",
+                row.request.set_id
+            )?;
+        }
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     if args.len() == 3 && args[1] == "--synthetic-benchmark" {
@@ -1154,6 +1191,27 @@ mod tests {
                 .collect(),
             ..Collection::default()
         }
+    }
+
+    #[test]
+    fn recurrence_family_export_retains_all_rows_and_whole_family_failures() {
+        let family = collection();
+        let mut output = Vec::new();
+        write_recurrence_family(&mut output, "GO", &family.native, Some(&[0.25, 0.5])).unwrap();
+        let text = String::from_utf8(output).unwrap();
+        let lines: Vec<_> = text.lines().collect();
+        assert_eq!(lines.len(), 2);
+        assert_eq!(lines[0], "GO\tfirst\t2.50000000000000000e-1\tcomputed");
+        assert_eq!(lines[1], "GO\tsecond\t5.00000000000000000e-1\tcomputed");
+        let mut held = Vec::new();
+        write_recurrence_family(&mut held, "GO", &family.native, None).unwrap();
+        assert_eq!(
+            String::from_utf8(held).unwrap(),
+            "GO\tfirst\tNA\terror:incomplete_family\nGO\tsecond\tNA\terror:incomplete_family\n"
+        );
+        let mut invalid = Vec::new();
+        assert!(write_recurrence_family(&mut invalid, "GO", &family.native, Some(&[0.5])).is_err());
+        assert!(invalid.is_empty());
     }
 
     #[test]

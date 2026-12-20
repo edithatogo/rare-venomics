@@ -210,3 +210,64 @@ small exact grids, stable paired performance evidence, fault injection,
 platform/reproducibility evidence and an explicit rollout/fallback decision.
 No cohort, clinical, disease-effect or scientific admission follows from these
 technical tests.
+
+## Complete-family outward interval evidence
+
+The optional hosted test command extends the five exploratory Decimal cases:
+
+    python scripts/tests/test_meth_enrichment_contract.py \
+      --native-family-bounds EXCHANGE_DIR REPORT_PATH
+
+It retains that original diagnostic and every original tested term and
+no-gene-in-tested-universe disposition in source order. It rejects missing,
+duplicate or reordered family rows. The new rust-recurrence-family.tsv export
+contains the actual Rust BH result for every original term; any failed
+recurrence holds the whole corresponding BH family and emits explicit NA/status
+rows. It changes no original native or diagnostic column or acceptance gate.
+
+Both report modes share one validated input snapshot: hashes describe the
+same bytes that were parsed and used. A failure or unavailable observation in
+one of the five exploratory cases is retained in a failed subreport while the
+full-family mode continues every valid request. The standalone five-case
+command retains its original failure semantics. Input-mutation and selected
+Rust/native NA controls verify these boundaries.
+
+The independent backward test oracle writes each binary64 odds value exactly
+as integer A/B. At each state, remaining red/white weights are exact integers
+A*r and B*w. It rounds each nonnegative child product, sum and division down
+for the lower endpoint and up for the upper endpoint using explicit 80-digit
+Decimal contexts. Exact 0/1 terminal indicators and whole-support outcomes
+start an inductive arithmetic enclosure. There is no probability cutoff,
+complement reconstruction or renormalization. Exceptional numeric states
+fail; an upper endpoint slightly above one is retained rather than silently
+clipped. The enclosure relies on correctly rounded Decimal operations and is
+not formal verification of the interpreter or an all-domain proof of the Rust
+implementation. See the [Python Decimal documentation][decimal-arithmetic].
+
+BH is coordinatewise monotone: the adjusted value for term i is the minimum
+over k of n*max(p_i,p_(k))/k, capped at one. Sorting each complete endpoint
+family separately therefore bounds every original row despite rank
+uncertainty. The calculation retains separate GO and Reactome denominators.
+It tests actual Rust p/FDR against the unchanged absolute-OR-relative 1e-12
+criterion over the entire enclosure and requires an unambiguous exact decision
+at the original binary64 0.05 threshold. An interval crossing that threshold
+is held. Native requested-1e-16 comparisons and their full denominators remain
+visible; they do not determine whether the mathematical comparison passes.
+
+Bounds are frozen before execution: 1000 draws, 200000 state updates per
+request, 50000000 aggregate updates, 80 digits and a maximum interval width
+of 1e-60. Exact rational ordered-draw paths, a large central hypergeometric
+sum, extreme binary64 odds, BH ties/permutations/overlapping ranks and injected
+failure controls test these bounds independently. Native-error and missing-Rust
+rows retain the complete family. The existing five-case 80/120-digit stability
+report remains explicitly uncertified and exploratory.
+
+A passing complete-fixture comparison qualifies only that bounded mathematical
+comparison. The report always retains acceptance=false,
+standalone_native_replacement_qualified=false and scientific_admission=false.
+It does not make the default native approximation equivalent to an exact
+inclusive tail, change the original 120 retained native residuals or
+authorize a production backend switch. Wider supported-domain, independent
+platform, shadow, resource and scientific gates remain separate.
+
+[decimal-arithmetic]: https://docs.python.org/3/library/decimal.html

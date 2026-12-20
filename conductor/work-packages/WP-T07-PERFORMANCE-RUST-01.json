@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "impl/t07-performance-completion-20261219",
-  "pull_request": 427,
+  "branch": "impl/t07-family-shadow-20261220",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -19,7 +19,10 @@
     "Execute Python, R and native diagnostics and representative uninstrumented paired workloads with predeclared resource, order, output and noise contracts. Retain all observations and failures; profiling cannot establish a speed claim.",
     "Execute the existing authoritative central schema validator, verify artifact/source closure, receive durable eligible evidence through the existing trusted publisher, and execute the inherited protocol in a separately owned second actual consumer.",
     "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window.",
-    "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes."
+    "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes.",
+    "Qualify the complete frozen 24992-term disposition list using independently tested 80-digit outward tail and BH enclosures, actual Rust recurrence FDR exports, exact binary64 thresholds, original 1e-12 comparisons and bounded work. Preserve every unavailable state, native residual and original five-case diagnostic; a fixture result does not qualify a universal replacement.",
+    "Receive the two existing named HM450 transport positions through the actual shared five-metric sample-screen parser, including native-to-Rust shadow and exact native restoration, complete detection denominators and meaningful failure/interruption controls. Receive this screen-only result with the same-run full QC source/array artifact; do not infer separate biological samples or cohort/default/scientific admission.",
+    "Retain bounded original installed package descriptions, complete native GO/Entrez database metadata and installed-input hashes before the mixed archive attribution review. Bind any later source companion to actual hosted exports and unchanged historical members; keep public retention separate from code qualification and explicit upload approval."
   ],
   "context": [
     "AGENTS.md",
@@ -36,59 +39,33 @@
       "paths": [
         ".github/workflows/native-methylaid-qc.yml",
         ".github/workflows/performance-rust-qualification.yml",
-        ".github/workflows/rare-disease-foundations.yml",
         "conductor/archive/README.md",
-        "conductor/archive/t07_performance_rust_increment1_20261219/index.md",
-        "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
-        "conductor/archive/t07_performance_rust_increment1_20261219/work-package.json",
-        "conductor/performance-harness.json",
+        "conductor/archive/t07_performance_rust_qualification_20261220/",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-        "conductor/tracks/t07-backend-qualification/plan.md",
-        "research/contracts/performance-workloads-v1.json",
-        "research/performance-engineering.md",
-        "research/rust-migration-programme.md",
-        "scripts/performance_profile.py",
-        "scripts/tests/performance_harness_canary.py",
-        "scripts/tests/performance_reference_profile.R",
-        "scripts/tests/replay_technical_array_repair.py",
-        "scripts/tests/test_a02_supply_chain_audit.py",
-        "scripts/tests/test_performance_harness_canary.py",
-        "scripts/tests/test_performance_profile.py",
-        "scripts/tests/test_replay_technical_array_repair.py",
-        "tools/sesame-rs/Cargo.lock",
-        "tools/sesame-rs/Cargo.toml",
-        "tools/sesame-rs/crates/meth-io/src/lib.rs",
-        "tools/sesame-rs/crates/meth-preprocess/src/export.rs"
+        "tools/hf-release/performance_evidence.py"
       ]
     },
     {
-      "owner": "qc_completion",
+      "owner": "lifecycle_gate",
       "paths": [
-        "research/contracts/meth-qc-array-v1.json",
-        "tools/sesame-rs/crates/meth-qc/",
-        "scripts/a04_a06_fair_release_audit.py",
-        "scripts/tests/test_a04_a06_fair_release_audit.py",
-        "REUSE.toml",
-        "LICENSES/GPL-2.0-only.txt",
-        "LICENSES/GPL-3.0-or-later.txt",
-        "scripts/a04_reuse_spdx_audit.py",
-        "scripts/tests/test_a04_reuse_spdx_audit.py"
+        "scripts/cohort_native_qc.py",
+        "scripts/tests/test_cohort_native_qc.py",
+        "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R"
       ]
     },
     {
-      "owner": "enrichment_completion",
+      "owner": "tail_gate",
       "paths": [
-        "scripts/tests/meth_enrichment_reference.R",
         "scripts/tests/test_meth_enrichment_contract.py",
-        "tools/sesame-rs/crates/meth-enrichment/"
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+        "tools/sesame-rs/crates/meth-enrichment/README.md"
       ]
     },
     {
-      "owner": "harness_completion",
+      "owner": "preservation_gate",
       "paths": [
-        "tools/hf-release/performance_evidence.py",
-        "scripts/publish_limma_replay_evidence.py",
-        "scripts/tests/test_publish_limma_replay_evidence.py"
+        "scripts/tests/meth_enrichment_reference.R"
       ]
     }
   ],
@@ -104,6 +81,18 @@
       "path": "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
       "sha256": "e8065b67fc64cc7f75a48cbb5b1baaf057c1df4068eb65d22468d6c34b3f9946",
       "source_sha": "ff44489bd3746b5c1d309917ae843317ded02a13"
+    },
+    {
+      "kind": "receiving",
+      "path": "conductor/archive/t07_performance_rust_qualification_20261220/receiving.json",
+      "sha256": "43c4309acbf42dc2427a44e61f23b7da1fec1490028b66637204902899874b5d",
+      "source_sha": "ab013e2c2a77da449a99a0340390f36260f7e39c"
+    },
+    {
+      "kind": "receiving",
+      "path": "conductor/archive/t07_performance_rust_qualification_20261220/receiving.json",
+      "sha256": "43c4309acbf42dc2427a44e61f23b7da1fec1490028b66637204902899874b5d",
+      "source_sha": "54cb5d777e10d3448d691fe15fff978f0874abef"
     }
   ],
   "exclusions": [
@@ -124,6 +113,10 @@
     "After protected PR427 merge ab013e2c2a77da449a99a0340390f36260f7e39c, transfer only the shared OpenGrep source inventory and the T07/T09/RD package-record edit reservations serially to WP-T09-ENVENOMATION-INTAKE-01/root for its current-base P0 receiving. Preserve all performance implementation, tests, publisher workflow, prior evidence, active parent status and prospective maturity holds. This handoff does not declare the parent milestones complete.",
     "After protected PR427 and the sequential PR432 source-inventory receiving, transfer only .github/workflows/publish-hf.yml serially to WP-T08-MEDALLION-CONTRACTS-01/root. Preserve the complete received hosted-performance route and every original publisher guard. The T08 activation adds manual bounded Silver, biomedical graph, exact reference-check and typed Gold targets within that existing writer. Performance numerical, cross-platform and prospectively dated maturity acceptance remains in this active package.",
     "After the actual biomedical 5453 runtime audit passed pip-audit but rejected an identity-free CycloneDX handoff, transfer only .github/actions/publisher-runtime-sbom/ from WP-ASSURANCE-01/root and that package-record edit reservation from WP-T07-PERFORMANCE-RUST-01/root serially to WP-T08-MEDALLION-CONTRACTS-01/root. Reuse the checksum-pinned central Syft generator and exact installed-distribution reconciliation for the fixed publisher, encoder, projection and Gold runtimes. Preserve the original publisher default, all scanner thresholds and failed observations, pinned model/runtime locks, unrelated assurance reservations and current-source receiving gates.",
-    "After PR440 receiving on main 7fb67099237ed932c86d47ceb6ad4d9a6d2b1a38 passed all 44 Strict checks with no dirty paths and the exact qualified source tree, transfer only research/experiments/performance-evidence.json and tools/hf-release/tests/test_performance_evidence.py serially from harness_completion to WP-T09-ENVENOMATION-INTAKE-01/root for one eligible synthetic canary retention batch. Preserve the original eight-artifact plan verbatim at a distinct historical path and retain its existing immutable Hub objects. Keep the production adapter, all other writer reservations, original failed/inconclusive results, scientific/performance acceptance flags and prospectively dated maturity gates unchanged. The active T07 parent remains incomplete."
+    "After PR440 receiving on main 7fb67099237ed932c86d47ceb6ad4d9a6d2b1a38 passed all 44 Strict checks with no dirty paths and the exact qualified source tree, transfer only research/experiments/performance-evidence.json and tools/hf-release/tests/test_performance_evidence.py serially from harness_completion to WP-T09-ENVENOMATION-INTAKE-01/root for one eligible synthetic canary retention batch. Preserve the original eight-artifact plan verbatim at a distinct historical path and retain its existing immutable Hub objects. Keep the production adapter, all other writer reservations, original failed/inconclusive results, scientific/performance acceptance flags and prospectively dated maturity gates unchanged. The active T07 parent remains incomplete.",
+    "20 December 2026 serial T07 metadata handback: PR441 receiving main 2155dc54ce05de66be60346133ea51a4d60a220b passed all eight applicable push workflows, including Strict50517890476 and Assurance50517890806; current main d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a preserves its plan, adapter, tests and publisher bytes and has passed receiving Strict50522831169. Return only conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json from WP-T09-ENVENOMATION-INTAKE-01/root to WP-T07-PERFORMANCE-RUST-01/root for this substantive full-family, QC-screen and source-closure continuation. T09 retains its approved canary plan, source-review, test and T08 metadata reservations; T08 retains the publisher workflow. The canary upload has not occurred and awaits explicit artifact/destination approval after automatic approval review rejected dispatch. No existing publisher or source-bound manual run was active at handback; main must remain stable during any later publisher run. Preserve all unrelated reservations, exact review evidence and canonical milestone statuses.",
+    "Reconcile only the accepted PR427 and PR438 increments in the new historical archive, preserving each original work-package snapshot byte for byte and leaving the PR424 archive unchanged. Release their completed writer reservations; reserve only the exact current root, lifecycle_gate, tail_gate and preservation_gate paths listed here. Contributors create disjoint unreferenced commits and root remains the sole branch integrator. The T07 parent remains active and its actual update/rollback, observed maturity, supported-domain, default-backend, actual-device and scientific gates stay open.",
+    "The limma observation source stays unchanged during the frozen 20 December 2026 through 2 January 2027 window. Its first scheduled observation is due at 13:17 Australia/Brisbane on 20 December; final assessment is due 3 January 2027 at 13:17. No present manual run, source-neutral producer pin bump, package reproducibility exercise or synthetic shadow earns an observation day or a genuine dependency-update cycle.",
+    "The R source-closure export is later receiving evidence, not a recovery of missing historical worker metadata. Compare original native functions, annotation RDS/mappings and complete GO/Reactome memberships before binding new source dates to the original mixed archive. Do not change the canary format limits, relabel mixed reference data or publish any archive through this code-only increment."
   ]
 }

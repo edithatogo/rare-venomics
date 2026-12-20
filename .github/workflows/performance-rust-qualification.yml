@@ -518,7 +518,19 @@ jobs:
                 --native-diagnostic artifacts/reference-qualification/meth-enrichment \
                 artifacts/performance-profiles/decimal-tail-diagnostic.json \
               > artifacts/performance-profiles/decimal-tail-diagnostic.log 2>&1
-      - name: Retain full synthetic enrichment and diagnostic evidence
+      - name: Bound every native-family tail and actual Rust adjusted result
+        # The original native comparator and five-case diagnostic remain unchanged.
+        if: always() && steps.family-receiver.outcome == 'success'
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 1200s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+              python scripts/tests/test_meth_enrichment_contract.py \
+                --native-family-bounds artifacts/reference-qualification/meth-enrichment \
+                artifacts/performance-profiles/decimal-tail-family-bounds.json \
+              > artifacts/performance-profiles/decimal-tail-family-bounds.log 2>&1
+      - name: Retain full native, Rust and diagnostic evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

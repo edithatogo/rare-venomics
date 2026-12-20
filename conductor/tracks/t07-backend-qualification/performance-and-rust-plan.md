@@ -546,3 +546,96 @@ The14-day limma window remains20December2026–2January2027; assessment is
 diagnostic profile earns a scheduled observation day. Supported-domain,
 shadow/default-backend, real update/rollback and scientific admission remain
 their original separate evidence gates.
+
+## 20 December — supported-family, consumer and retention gates
+
+Continue the same active work package from received PR427 and PR438. The
+current inspection baseline is
+`d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a`. Its existing Strict and assurance
+runs pass; the preceding numerical source and all original failures remain
+bound to their actual PR/main receipts. The following acceptance is fixed
+before execution of this continuation.
+
+### Complete independent tail bounds
+
+Extend the existing test-only backward conditional-tail oracle to every
+ordered native term. Retain all 24,992 input dispositions: 15,995 tested terms
+and 8,997 sets without genes in the tested universe. Exact binary64 odds and
+the original integer threshold define each request. No change to the Rust
+recurrence, native tails, original families, tolerance or five-case diagnostic
+is authorised by this test extension.
+
+Use 80-digit Decimal arithmetic with explicit outward rounding at every
+weighted expectation. Exact terminal/support states and integer weights
+derived from the exact binary64 ratio support an induction enclosing the
+mathematical result. Separately qualify the enclosure with exact rational
+small-urn paths and central-hypergeometric controls. Agreement between two
+precisions is not substituted for an error bound.
+
+The full report must include every input in original order, bounds, actual
+Rust/native observations, failed/unavailable states and complete per-family
+BH/decision comparisons. Receive actual Rust recurrence FDR exports; do not
+recalculate candidate values in the independent oracle and label them Rust
+outputs. Outward BH bounds use coordinatewise monotonicity and separately
+tested tie/permutation behavior. A bound spanning a decision threshold is
+held. Preserve the original absolute-OR-relative 1e-12 comparison and report
+native discrepancies independently.
+
+The existing per-request limits remain: at most 1,000 draws, 200,000 state
+updates and population 2,000,000,000. Add a 50,000,000-update aggregate budget.
+The full-family command is limited to 1,200 seconds inside a 22-minute step;
+the existing 45-minute job limit remains. Resource exhaustion or a partial
+family fails this gate. The complete frozen fixture is a bounded mathematical
+qualification, not universal supported-domain proof, native drop-in
+compatibility, a default-backend decision or scientific admission.
+
+### Actual QC screen shadow boundary
+
+Reuse the existing assay-only sample-screen validator. Extract its current
+four-column, five-ordered-metric validation into one helper still called by
+the native receiver. Exercise native, Rust-projected and restored-native
+screen files through that same helper, using the already approved single
+HM450 technical input and its two transport positions. Retain all five
+values, original thresholds/flags and the complete native DP denominator.
+
+Require exact sample/metric axes, thresholds and flags and the existing
+continuous comparison. Verify restored native bytes and repeat the actual
+consumer check. Meaningful malformed, nonfinite, duplicate, missing, ordering,
+threshold and DP-domain controls must fail. Retain original diagnostic flags;
+method agreement does not admit the sample. This receives only the named
+screen boundary, received with the complete same-run QC source/array artifact;
+its standalone JSON does not authenticate the upstream producer. It does not
+execute the full private cohort, switch a
+production backend or substitute for full consumer/scientific acceptance.
+
+### Observation, maintenance and source preservation
+
+The limma observation workflow is active and correctly implements the frozen
+20 December 2026 through 2 January 2027 window, with assessment on 3 January
+at 13:17 Australia/Brisbane. It anchors the first actual scheduled attempt,
+including failure, and requires the complete window, at least ten qualified
+days and six comparable blocks per runtime stratum. Preserve missing/failed
+days, runtime/source drift and inconclusive hardware splits. Leave the
+observed limma source untouched during this window; manual/push runs and
+same-day retries earn no observation day.
+
+The six inherited repository-standards files on current central main are
+byte-identical to received revision
+`613422dc046d858c39866e61bea6dcab67ebdd7f`. Keep that pin. A semantic-zero
+update or an incompatible older closure cannot satisfy the genuine
+update/requalification/rollback gate. Exercise it only for a justified actual
+producer/reference/runtime change with its accepted fallback preserved.
+
+Advance the existing reviewed one-canary preservation batch through the
+existing publisher after its explicit upload approval and current-main
+checks. The mixed native-reference archive requires a separate exact
+source/attribution companion and reviewed format: original archive bytes,
+upstream code licences/notices, GO and annotation source metadata and Reactome
+version-specific terms. Do not relabel that archive as a synthetic canary,
+raise the canary's bounds or create another publisher. Keep public technical
+qualification, source rights and scientific admission distinct.
+
+Reconcile accepted PR427/438 increments with their actual receiving evidence
+in this substantive package. Return only the explicitly transferred T07
+metadata reservation; retain T08/T09's remaining publisher and source-intake
+ownership. Preserve the PR424 archive and all canonical milestone states.
