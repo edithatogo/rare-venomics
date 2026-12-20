@@ -46,9 +46,9 @@ but it cannot supply the missing evidence or grant execution authority.
 ## Input and output contract
 
 - Inputs contain only eligible public issue/PR metadata, reviewed current text,
-  bounded paths and source identities. Optional source URL and observation/update
-  timestamps remain available for review; caller-supplied metadata is not
-  authenticated by its digest.
+  bounded paths and source identities. Optional source URL and
+  observation/update timestamps remain available for review. Caller-supplied
+  metadata is not authenticated by its digest.
 - Explicit origin, work-package/track references and path matches are separate
   rule observations. Unknown origin remains unknown. A submission through an
   App and declared agent authorship are different observations.
@@ -64,7 +64,8 @@ but it cannot supply the missing evidence or grant execution authority.
   Canonical hashing uses the declared `canonical-json-utf8-v1` encoding.
 - A supplied score receipt must bind the same request, identify the exact model
   revision/backend and contain complete, unique, finite item/candidate pairs.
-  The separate runtime evidence records configuration and installed dependencies.
+  The separate runtime evidence records configuration and installed
+  dependencies.
 - Outputs preserve lexical and optional model rankings by candidate kind,
   identify uncalibrated scores and record abstention from automatic decisions.
   `advisory_only`, `no_action` and `scores_are_probabilities=false` make the
@@ -121,19 +122,78 @@ load/inference resource use. No GPU, paid/larger runner or external model API
 is part of this pilot. Suitability on public CPU runners is a design choice,
 not an unmeasured throughput or accuracy claim.
 
+## Received foundation and dense adapter
+
+The original Phase 1 increment was accepted in PR #368, with an identical
+tested and receiving tree and 44 successful Strict checks on each route.
+The [receiving reconciliation][receiving] preserves that historical result,
+the received dense pilot from PR #371 and current-base observations. The
+package stays active for its adapter and independent task-evaluation phases.
+
+The opt-in dense adapter uses the existing full-corpus retrieval core before
+the current per-kind shortlist. The current snapshot, including provenance,
+paths and references, is bound into its query identity. Catalogue and package
+bytes are reconstructed at receipt consumption. Stale or incomplete embeddings
+cannot be applied to another current request.
+
+Known Renovate cases remain deterministic-only. Empty or entirely skipped
+work produces an explicit no-model-required result, without invented vectors.
+Explicit package/reference, active-path and track matches retain precedence.
+Dense scores and reciprocal-rank fusion never become calibrated probabilities.
+
+The existing development workflow now retains four distinct comparisons:
+
+- Original lexical candidate selection, with lexical ordering.
+- Original lexical candidate selection, with the existing MiniLM reranker.
+- Dense/lexical hybrid selection, with lexical ordering of those candidates.
+- Dense/lexical hybrid selection, with the same reranker from its offline cache.
+
+The hybrid lexical result is conditional on the hybrid shortlist. It is not a
+replacement measurement of the original baseline. The default standalone
+prepare/finish interface retains its original behavior when dense input is
+absent. No live collector, scheduled writer, model asset or runtime lock
+changes.
+
+For a reviewed development snapshot, use the existing encoder as follows:
+
+```sh
+python scripts/advisory_triage.py dense-inputs \
+  --snapshot snapshot.json --catalogue conductor/triage-candidates.json \
+  --repo-root . --corpus-output corpus.json --queries-output queries.json
+
+python scripts/dense_encoder.py \
+  --corpus corpus.json --queries queries.json --model bge-small \
+  --cache-dir model-cache --output embeddings.json
+
+python scripts/advisory_triage.py prepare \
+  --snapshot snapshot.json --catalogue conductor/triage-candidates.json \
+  --repo-root . --dense-embeddings embeddings.json --output hybrid-request.json
+```
+
+Run the encoder in the existing optional hash-locked environment. The core
+continues to require no optional model dependency. The explicit
+`development_advisory_snapshots` scope separates these synthetic advisory
+cases from the original package-derived dense benchmark. Both are development
+work; independent real-task quality, calibration and label writes remain held.
+
+The integrated candidate still requires its own actual hosted model execution,
+installed-hook replay, full protected checks, independent source review and
+receiving-main observation. Historical pilot success is not a pass for the new
+adapter. Later routine receiving observations belong in the PR/CI record.
+
 ## Qualification phases
 
 ### Phase 1: deterministic foundation and development comparison
 
-- [ ] Validate public snapshot and candidate schemas, bounded current-text
+- [x] Validate public snapshot and candidate schemas, bounded current-text
   selection, source identities and deterministic rule priority.
-- [ ] Exercise malformed, duplicate, nonfinite, mismatched and unavailable
+- [x] Exercise malformed, duplicate, nonfinite, mismatched and unavailable
   inputs; verify that no GitHub write or automatic action is produced.
-- [ ] Run [offline development cases][cases] against the same lexical baseline
+- [x] Run [offline development cases][cases] against the same lexical baseline
   and, where actually available, the immutable MiniLM runtime.
-- [ ] Retain exact input/request/model/configuration identities, all failures,
+- [x] Retain exact input/request/model/configuration identities, all failures,
   actual commands, candidate rankings and measured execution resources.
-- [ ] Obtain independent source review and the existing exact-current-base
+- [x] Obtain independent source review and the existing exact-current-base
   native-hook, hosted checks and receiving-main evidence.
 
 Development examples and synthetic regressions qualify implementation
@@ -144,9 +204,10 @@ The eighteen development fixtures include five catalogue path patterns,
 explicit package routing, bot/App provenance, an action-label request and an
 unrelated request. Every case has ranking or no-action contract expectations.
 Negative expectations retain false suggestions; semantic ranking misses do not
-fail CI, whereas a failed deterministic contract does. With `--top-k 10`, all
-seven label candidates enter inference. Package and runbook retrieval still
-requires lexical or explicit-rule evidence.
+fail CI, whereas a failed deterministic contract does. In the original
+baseline, `--top-k 10` admits all seven label candidates; package and runbook
+retrieval requires lexical or explicit-rule evidence. The optional dense path
+also permits candidates retrieved through their embeddings.
 
 ### Phase 2: independently adjudicated real-task evaluation
 
@@ -180,8 +241,9 @@ this package, including when a proposed topic label has a high score.
 
 [qualification.json](qualification.json) records forty passing focused tests,
 the independent 47-assertion development replay and the lexical results.
-[review.json](review.json) records eight repaired findings and actual independent
-engineering review. Source hashes bind these observations; none is a model
+[review.json](review.json) records eight repaired findings and actual
+independent engineering review. Source hashes bind these observations;
+none is a model
 accuracy or scientific acceptance claim.
 
 The full local baseline exhausted workspace disk during Rust coverage. A later
@@ -217,3 +279,5 @@ and the received telemetry package without status changes from this pilot.
 [pr277]: https://github.com/edithatogo/rare-venomics/pull/277
 [observer]: https://github.com/edithatogo/rare-venomics/pull/367
 [plan]: ../../../conductor/tracks/t00-advisory-reranker/plan.md
+
+[receiving]: receiving.json

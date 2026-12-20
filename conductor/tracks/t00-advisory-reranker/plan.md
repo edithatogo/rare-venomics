@@ -6,24 +6,45 @@ This plan belongs to [WP-A07-ADVISORY-RERANKER-01][package] and the existing
 
 ## Phase 1: bounded implementation and development comparison
 
-- [ ] Receive strict snapshot validation and deterministic metadata, identifier
+- [x] Receive strict snapshot validation and deterministic metadata, identifier
   and active-path matching; retain historical packages as contextual matches.
-- [ ] Receive reviewed label/runbook descriptions and lexical retrieval.
-- [ ] Receive an isolated, immutable MiniLM ONNX CPU runtime and its full
+- [x] Receive reviewed label/runbook descriptions and lexical retrieval.
+- [x] Receive an isolated, immutable MiniLM ONNX CPU runtime and its full
   hash-locked dependencies, with complete request/score binding.
-- [ ] Compare the same candidates on declared development cases, including
+- [x] Compare the same candidates on declared development cases, including
   negative cases, explicit package routing, source provenance and no-action
   contracts. Record actual resource use and truncation.
-- [ ] Resolve independent engineering findings; pass native-hook replay,
+- [x] Resolve independent engineering findings; pass native-hook replay,
   current hosted checks and receiving-main verification.
 
-Source is implemented in the candidate. These acceptance boxes stay open
-until their corresponding integrated execution evidence is observed. Earlier
-local tests do not qualify subsequently changed source.
+These boxes describe the accepted PR #368 increment. The
+[receiving reconciliation][receiving] binds its original native-hook and
+receiving tree, later ownership-driven expectation repairs and the separate
+current-base observation. They do not qualify changed adapter source.
 
 The workflow runs committed synthetic cases on relevant PR/push changes and
 manual dispatch. It does not process newly opened live issues. The standalone
 CLI accepts separately reviewed current-text snapshots for future evaluation.
+
+## Dense adapter continuation
+
+- [x] Add an opt-in source-bound full-corpus dense path before the existing
+  per-kind shortlist, reusing the current retrieval core and pinned encoder.
+- [x] Preserve the original deterministic/lexical request as a separate
+  baseline. Keep hybrid-selected lexical ordering explicitly conditional.
+- [x] Bind the whole snapshot, actual catalogue/package bytes, corpus,
+  queries and embedding receipt to the resulting reranker request.
+- [x] Preserve deterministic priority, Renovate bypass, per-kind/total bounds,
+  absent-work handling, abstention and all no-action fields.
+- [ ] Observe the integrated focused tests, actual cold/offline-warm encoder
+  and cached reranker on the current candidate.
+- [ ] Receive independent exact-source review, native-hook/Strict/provider
+  qualification and the resulting main-tree verification.
+
+The candidate runs only the existing committed development cases on the
+existing public CPU workflow. Record post-merge outcomes in the PR/CI evidence
+record and reconcile them with the next substantive package. All downstream
+task-quality and label-policy phases remain open.
 
 ## Phase 2: real-task qualification
 
@@ -54,3 +75,6 @@ admit scientific data. Existing deterministic policy remains authoritative.
 
 [package]: ../../work-packages/WP-A07-ADVISORY-RERANKER-01.json
 [dependencies]: ../../dependencies.json
+
+[receiving]:
+  ../../../research/qualification/advisory-reranker-2026-12-17/receiving.json

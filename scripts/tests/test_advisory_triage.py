@@ -19,6 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import advisory_triage as triage  # noqa: E402
+import dense_retrieval as dense  # noqa: E402
 
 
 def item(item_id: str = "issue:1", **changes: Any) -> dict[str, Any]:
@@ -77,6 +78,14 @@ class AdvisoryTriageTests(unittest.TestCase):
             ],
         }
         self.package.write_text(json.dumps(self.package_data), encoding="utf-8")
+        self.write(
+            "conductor/work-packages.json",
+            {
+                "schema_version": 1,
+                "repository": "example/project",
+                "packages_dir": "conductor/work-packages",
+            },
+        )
         self.snapshot = {"schema_version": 1, "items": [item()]}
         self.catalogue = {
             "schema_version": 1,
@@ -105,6 +114,34 @@ class AdvisoryTriageTests(unittest.TestCase):
         target = self.root / name
         target.write_text(json.dumps(value), encoding="utf-8")
         return target
+
+    def embeddings(self, preferred: str = "package:WP-LOCAL-01") -> dict[str, Any]:
+        self.catalogue_path = self.write("catalogue.json", self.catalogue)
+        inputs = triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        assert inputs is not None
+        corpus, queries = inputs
+        return dense.sealed(
+            {
+                "schema_version": 1,
+                "corpus_sha256": corpus["corpus_sha256"],
+                "queries_sha256": queries["queries_sha256"],
+                "embedding_spec": {"dimensions": 2, "model_id": "synthetic-contract-only"},
+                "documents": [
+                    {
+                        "id": row["id"],
+                        "vector": [1.0, 0.0] if row["id"] == preferred else [-1.0, 0.0],
+                    }
+                    for row in corpus["documents"]
+                ],
+                "queries": [{"id": row["id"], "vector": [1.0, 0.0]} for row in queries["items"]],
+            },
+            "receipt_sha256",
+        )
+
+    def dense_request(self, vectors: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
+        return self.request(
+            dense_embeddings=vectors, catalogue_path=self.catalogue_path, **kwargs
+        )
 
     def test_deterministic_identity_and_actual_source_bytes(self) -> None:
         before = {path: path.read_bytes() for path in self.packages.glob("*.json")}
@@ -547,6 +584,327 @@ class AdvisoryTriageTests(unittest.TestCase):
             triage.load_json(file, limit=3)
         with self.assertRaises(ValueError):
             triage.load_json(self.root)
+
+    def test_dense_full_corpus_selection_preserves_the_original_baseline(self) -> None:
+        self.snapshot["items"] = [
+            item(title="Unseen semantic description", current_text="Equivalent concern")
+        ]
+        baseline = self.request(top_k=1)
+        baseline_report = triage.finish(baseline)
+        self.assertNotIn(
+            "package:WP-LOCAL-01", [row["id"] for row in baseline["items"][0]["candidates"]]
+        )
+        hybrid = self.dense_request(self.embeddings(), top_k=1)
+        selected = next(row for row in hybrid["items"][0]["candidates"] if row["kind"] == "package")
+        self.assertEqual(selected["id"], "package:WP-LOCAL-01")
+        self.assertEqual(selected["lexical_score"], 0)
+        self.assertEqual(selected["dense_score"], 1)
+        self.assertEqual(selected["fusion_rank"], 1)
+        self.assertEqual(self.request(top_k=1), baseline)
+        self.assertEqual(triage.finish(self.request(top_k=1)), baseline_report)
+        self.assertNotIn("dense_retrieval", baseline_report)
+        self.assertNotEqual(hybrid["request_sha256"], baseline["request_sha256"])
+        with self.assertRaisesRegex(ValueError, "another request"):
+            triage.finish(hybrid, receipt(baseline))
+        report = triage.finish(hybrid, receipt(hybrid))
+        self.assertEqual(report["dense_retrieval"], hybrid["dense_retrieval"])
+        self.assertEqual(report["dense_retrieval"]["evaluation_scope"], dense.ADVISORY_SCOPE)
+        self.assertFalse(report["dense_retrieval"]["independent_quality_qualified"])
+        self.assertFalse(report["dense_retrieval"]["numerical_reference_qualified"])
+        self.assertFalse(report["dense_retrieval"]["label_writing_qualified"])
+        self.assertFalse(report["writes_performed"])
+        self.assertFalse(report["promotes_readiness"])
+        self.assertTrue(report["items"][0]["abstain"])
+        rows = report["items"][0]["rankings"]["package"]["model"]
+        self.assertEqual(rows[0]["dense_score"], 1)
+        self.assertEqual(rows[0]["fusion_rank"], 1)
+
+    def test_dense_receipt_binds_whole_snapshot_and_actual_source_bytes(self) -> None:
+        vectors = self.embeddings()
+        original = copy.deepcopy(self.snapshot)
+        for changes in (
+            {"title": "Changed title"},
+            {"current_text": "Changed current text"},
+            {"actor_login": "different-user"},
+            {"via_app": "different-app"},
+            {"paths": ["scripts/other.py"]},
+            {"references": ["#44"]},
+            {
+                "source": {
+                    "url": "https://github.com/example/project/issues/1",
+                    "observed_at": "2026-12-20T00:00:00Z",
+                }
+            },
+        ):
+            self.snapshot = copy.deepcopy(original)
+            self.snapshot["items"][0].update(changes)
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, "inputs"):
+                self.dense_request(vectors)
+        self.snapshot = original
+        for path in (self.package, self.catalogue_path):
+            before = path.read_bytes()
+            path.write_bytes(before + b"\n")
+            with self.subTest(path=path.name), self.assertRaisesRegex(ValueError, "inputs"):
+                self.dense_request(vectors)
+            path.write_bytes(before)
+        other = {**self.package_data, "id": "WP-OTHER-01"}
+        self.write("conductor/work-packages/WP-OTHER-01.json", other)
+        with self.assertRaisesRegex(ValueError, "inputs"):
+            self.dense_request(vectors)
+        with self.assertRaisesRegex(ValueError, "exact advisory catalogue"):
+            self.request(dense_embeddings=vectors)
+        self.catalogue["candidates"][0]["title"] = "Different caller catalogue"
+        with self.assertRaisesRegex(ValueError, "exact advisory catalogue"):
+            self.dense_request(vectors)
+
+    def test_dense_coverage_and_vectors_reject_invalid_embedding_receipts(self) -> None:
+        vectors = self.embeddings()
+        for mutation in (
+            lambda value: value["documents"].pop(),
+            lambda value: value["queries"].clear(),
+            lambda value: value["documents"].append(value["documents"][0]),
+            lambda value: value["documents"][0].update(id="unknown"),
+            lambda value: value["documents"][0].update(vector=[0.0, 0.0]),
+            lambda value: value["documents"][0].update(vector=[True, 0.0]),
+            lambda value: value["documents"][0].update(vector=[1.0]),
+            lambda value: value["embedding_spec"].update(dimensions=0),
+        ):
+            changed = copy.deepcopy(vectors)
+            mutation(changed)
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.dense_request(dense.sealed(changed, "receipt_sha256"))
+        changed = copy.deepcopy(vectors)
+        changed["documents"][0]["vector"] = [float("nan"), 0.0]
+        with self.assertRaises(ValueError):
+            self.dense_request(changed)
+
+    def test_dense_keeps_deterministic_rules_kind_budgets_and_ties(self) -> None:
+        self.catalogue["candidates"].append(
+            candidate(
+                "label:path",
+                title="Unrelated description",
+                text="Zebra words",
+                paths=["scripts/"],
+                references=["T02.results"],
+            )
+        )
+        self.catalogue["candidates"].append(
+            candidate("precedent:semantic", kind="precedent", text="No shared words", labels=[])
+        )
+        self.snapshot["items"] = [
+            item(
+                title="WP-LOCAL-01 T02 results",
+                paths=["scripts/local.py"],
+                references=["#20"],
+            ),
+            item("renovate", actor_login="renovate[bot]"),
+        ]
+        vectors = self.embeddings(preferred="precedent:semantic")
+        self.assertEqual([row["id"] for row in vectors["queries"]], ["issue:1"])
+        request = self.dense_request(vectors, top_k=1)
+        selected = {row["kind"]: row for row in request["items"][0]["candidates"]}
+        self.assertEqual(request["pair_count"], 3)
+        self.assertEqual(selected["package"]["id"], "package:WP-LOCAL-01")
+        self.assertIn("explicit_package_id", selected["package"]["rule_matches"])
+        self.assertEqual(selected["label"]["id"], "label:path")
+        self.assertEqual(selected["label"]["rule_matches"], ["path", "track"])
+        self.assertEqual(selected["precedent"]["id"], "precedent:setup")
+        self.assertIn("explicit_reference", selected["precedent"]["rule_matches"])
+        self.assertEqual(request["items"][1]["candidates"], [])
+        self.assertEqual(request["dense_retrieval"]["query_ids"], ["issue:1"])
+        scored = receipt(request)
+        for row in scored["scores"]:
+            row["score"] = -100
+        self.assertTrue(triage.finish(request, scored)["items"][1]["abstain"])
+        self.snapshot["items"] = [item(title="🪁", current_text="🦊")]
+        tied = self.dense_request(self.embeddings(), top_k=1)
+        self.assertEqual(tied["items"][0]["candidates"][0]["id"], "label:ci")
+        current_vectors = self.embeddings()
+        with patch.object(triage, "MAX_PAIRS", 3):
+            self.assertEqual(self.request()["pair_count"], 3)
+            with self.assertRaisesRegex(
+                ValueError, "Candidate shortlist exceeds the model-pair bound"
+            ):
+                self.dense_request(current_vectors)
+
+    def test_dense_no_work_and_package_only_inputs(self) -> None:
+        path = self.write("catalogue.json", self.catalogue)
+        for items in ([], [item(actor_login="renovate[bot]")]):
+            self.snapshot["items"] = items
+            baseline = self.request()
+            self.assertIsNone(triage.prepare_dense_inputs(self.snapshot, self.root, path))
+            self.assertEqual(baseline["pair_count"], 0)
+            with self.assertRaisesRegex(ValueError, "No dense embeddings"):
+                self.request(dense_embeddings={}, catalogue_path=path)
+            snapshot = self.write("snapshot.json", self.snapshot)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                self.assertEqual(
+                    triage.main(
+                        [
+                            "dense-inputs",
+                            "--snapshot",
+                            str(snapshot),
+                            "--catalogue",
+                            str(path),
+                            "--repo-root",
+                            str(self.root),
+                            "--corpus-output",
+                            str(self.root / "unused-corpus.json"),
+                            "--queries-output",
+                            str(self.root / "unused-queries.json"),
+                        ]
+                    ),
+                    0,
+                )
+            self.assertEqual(json.loads(output.getvalue())["model_required"], False)
+            self.assertFalse((self.root / "unused-corpus.json").exists())
+        self.snapshot["items"] = [item()]
+        self.catalogue["candidates"] = []
+        self.assertEqual(self.dense_request(self.embeddings())["pair_count"], 1)
+        self.package.unlink()
+        self.catalogue_path = self.write("catalogue.json", self.catalogue)
+        self.assertIsNone(
+            triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        )
+        self.assertEqual(self.request()["pair_count"], 0)
+
+    def test_dense_source_projection_detects_inconsistent_inventory(self) -> None:
+        self.embeddings()
+        inputs = triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        assert inputs is not None
+        corpus, _ = inputs
+        packages, sources = triage._packages(self.root)
+        candidates = [triage._candidate(row) for row in self.catalogue["candidates"]] + packages
+        for change in (
+            lambda value: value["documents"].pop(),
+            lambda value: value["documents"][0].update(kind="label"),
+            lambda value: value["documents"][0].update(text="Different package content"),
+            lambda value: value["documents"][0].update(source_sha256="0" * 64),
+            lambda value: value["documents"][-1].update(title="Different catalogue title"),
+        ):
+            altered = copy.deepcopy(corpus)
+            change(altered)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                triage._match_dense_corpus(
+                    dense.sealed(altered, "corpus_sha256"), candidates, sources
+                )
+        original_build = dense.build_corpus
+
+        def changed_catalogue(root: Path, path: Path | None = None) -> dict[str, Any]:
+            assert path is not None
+            path.write_bytes(path.read_bytes() + b"\n")
+            return original_build(root, path)
+
+        with (
+            patch.object(dense, "build_corpus", side_effect=changed_catalogue),
+            self.assertRaisesRegex(ValueError, "catalogue source bytes changed"),
+        ):
+            triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+
+    def test_dense_request_metadata_is_validated_even_when_resealed(self) -> None:
+        request = self.dense_request(self.embeddings())
+        mutations = (
+            lambda value: value.update(dense_retrieval=None),
+            lambda value: value["dense_retrieval"].update(method="unqualified"),
+            lambda value: value["dense_retrieval"].update(evaluation_scope=dense.SCOPE),
+            lambda value: value["dense_retrieval"].update(independent_quality_qualified=True),
+            lambda value: value["dense_retrieval"].update(corpus_sha256="bad"),
+            lambda value: value["dense_retrieval"].update(query_ids=[]),
+            lambda value: value["dense_retrieval"].update(document_count=0),
+            lambda value: value["dense_retrieval"]["embedding_spec"].update(dimensions=True),
+            lambda value: value["items"][0]["candidates"][0].update(dense_score=2.0),
+            lambda value: value["items"][0]["candidates"][0].update(fusion_rank=0),
+        )
+        for mutate in mutations:
+            changed = copy.deepcopy(request)
+            mutate(changed)
+            changed["request_sha256"] = triage.request_digest(changed)
+            with self.subTest(mutate=mutate), self.assertRaises(ValueError):
+                triage.validate_request(changed)
+        changed = copy.deepcopy(request)
+        del changed["dense_retrieval"]
+        changed["request_sha256"] = triage.request_digest(changed)
+        with self.assertRaisesRegex(ValueError, "no retrieval identity"):
+            triage.validate_request(changed)
+
+    def test_dense_cli_roundtrip_reuses_reranker_contract_and_protects_outputs(self) -> None:
+        snapshot = self.write("snapshot.json", self.snapshot)
+        catalogue = self.write("catalogue.json", self.catalogue)
+        corpus_path, queries_path = self.root / "corpus.json", self.root / "queries.json"
+        args = [
+            "dense-inputs",
+            "--snapshot",
+            str(snapshot),
+            "--catalogue",
+            str(catalogue),
+            "--repo-root",
+            str(self.root),
+            "--corpus-output",
+            str(corpus_path),
+            "--queries-output",
+            str(queries_path),
+        ]
+        self.assertEqual(triage.main(args), 0)
+        original = corpus_path.read_bytes()
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(triage.main(args), 2)
+        self.assertEqual(corpus_path.read_bytes(), original)
+        queries = triage.load_json(queries_path)
+        self.assertEqual(queries["evaluation_scope"], dense.ADVISORY_SCOPE)
+        self.assertEqual(queries["advisory_input_sha256"], triage.json_sha256(self.snapshot))
+        self.assertEqual(queries["items"][0]["relevant_ids"], [])
+        vectors_path = self.write("embeddings.json", self.embeddings())
+        request_path = self.root / "hybrid-request.json"
+        self.assertEqual(
+            triage.main(
+                [
+                    "prepare",
+                    "--snapshot",
+                    str(snapshot),
+                    "--catalogue",
+                    str(catalogue),
+                    "--repo-root",
+                    str(self.root),
+                    "--dense-embeddings",
+                    str(vectors_path),
+                    "--output",
+                    str(request_path),
+                ]
+            ),
+            0,
+        )
+        request = triage.load_json(request_path)
+        scored_path = self.write("reranker.json", receipt(request))
+        report_path = self.root / "hybrid-report.json"
+        self.assertEqual(
+            triage.main(
+                [
+                    "finish",
+                    "--request",
+                    str(request_path),
+                    "--scores",
+                    str(scored_path),
+                    "--output",
+                    str(report_path),
+                ]
+            ),
+            0,
+        )
+        self.assertEqual(
+            triage.load_json(report_path)["dense_retrieval"], request["dense_retrieval"]
+        )
+        corpus_path.unlink()
+        queries_path.unlink()
+        same_args = args.copy()
+        same_args[-1] = str(corpus_path)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(triage.main(same_args), 2)
+        self.assertFalse(corpus_path.exists())
+        corpus_path.symlink_to(snapshot)
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(triage.main(args), 2)
+        self.assertEqual(triage.load_json(snapshot), self.snapshot)
 
     def test_cli_roundtrip_and_no_overwrite_or_symlink(self) -> None:
         snapshot = self.write("snapshot.json", self.snapshot)

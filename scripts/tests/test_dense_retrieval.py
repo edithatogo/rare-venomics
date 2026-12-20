@@ -112,6 +112,20 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(report["labels_applied"], [])
         self.assertNotIn("current_text", json.dumps(report))
 
+    def test_advisory_development_scope_survives_retrieval_and_evaluation(self) -> None:
+        corpus, queries, receipt = fixture()
+        queries["evaluation_scope"] = dense.ADVISORY_SCOPE
+        queries, receipt = bind_queries(queries, receipt)
+        report = dense.retrieve(corpus, queries, receipt)
+        self.assertEqual(report["evaluation_scope"], dense.ADVISORY_SCOPE)
+        evaluation = dense.evaluate(report, queries)
+        self.assertEqual(evaluation["evaluation_scope"], dense.ADVISORY_SCOPE)
+        self.assertFalse(evaluation["held_out"])
+        self.assertFalse(evaluation["label_writing_qualified"])
+        report["evaluation_scope"] = dense.SCOPE
+        with self.assertRaisesRegex(ValueError, "Report and queries differ"):
+            dense.evaluate(dense.sealed(report, "report_sha256"), queries)
+
     def test_exact_package_survives_semantic_disagreement(self) -> None:
         corpus, queries, receipt = fixture()
         queries["items"][0]["current_text"] = "Inspect wp-a-01 and WP-UNKNOWN-01"
@@ -464,6 +478,18 @@ class InputTests(unittest.TestCase):
                 )
             self.assertEqual(error.exception.code, 2)
             self.assertFalse((root / "same.json").exists())
+
+    def test_preparation_preserves_declared_advisory_development_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_repo(root)
+            _, queries, _ = fixture()
+            queries["evaluation_scope"] = dense.ADVISORY_SCOPE
+            for item in queries["items"]:
+                item["relevant_ids"] = []
+            queries = dense.sealed(queries, "queries_sha256")
+            _, prepared = dense.prepare(root, queries)
+            self.assertEqual(prepared, queries)
 
     def test_manifest_and_catalogue_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

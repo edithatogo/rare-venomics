@@ -15,6 +15,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any, cast
 
+import dense_retrieval as dense
 from work_package_receiving_audit import ACTIVE_STATUSES
 
 SCHEMA_VERSION = 1
@@ -375,8 +376,84 @@ def _request_rules(value: object) -> dict[str, Any]:
     return rules
 
 
+def _match_dense_corpus(
+    corpus: dict[str, Any],
+    candidates: list[dict[str, Any]],
+    package_sources: list[dict[str, str]],
+) -> None:
+    expected = {value["id"]: value for value in candidates}
+    documents = dense.validate_corpus(corpus)
+    if {value["id"] for value in documents} != set(expected):
+        raise ValueError("Dense corpus differs from the full advisory inventory")
+    sources = {value["candidate_id"]: value for value in package_sources}
+    for document in documents:
+        candidate = expected[document["id"]]
+        if document["kind"] != candidate["kind"] or document["text"] != candidate["text"]:
+            raise ValueError("Dense candidate content differs from the advisory source")
+        if candidate["kind"] == "package":
+            source = sources[candidate["id"]]
+            if (
+                document.get("source_path") != source["path"]
+                or document.get("source_sha256") != source["sha256"]
+            ):
+                raise ValueError("Dense package source bytes changed during preparation")
+        elif document["title"] != candidate["title"]:
+            raise ValueError("Dense candidate title differs from the advisory source")
+
+
+def prepare_dense_inputs(
+    snapshot: dict[str, Any], root: Path, catalogue_path: Path
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """Project validated development snapshots; no semantic work returns None."""
+    path = catalogue_path.absolute()
+    raw = _read_bytes(path, MAX_JSON_BYTES)
+    catalogue = _parse_json(raw)
+    baseline = prepare(snapshot, root, catalogue)
+    eligible = {row["id"] for row in baseline["items"] if not row["rules"]["skip_model"]}
+    if not eligible or not (baseline["package_sources"] or catalogue["candidates"]):
+        return None
+    corpus = dense.build_corpus(root, path if catalogue["candidates"] else None)
+    packages, _ = _packages(root)
+    candidates = [_candidate(value) for value in catalogue["candidates"]] + packages
+    _match_dense_corpus(corpus, candidates, baseline["package_sources"])
+    if any(
+        document["source_sha256"] != hashlib.sha256(raw).hexdigest()
+        for document in corpus["documents"]
+        if document["kind"] != "package"
+    ):
+        raise ValueError("Dense catalogue source bytes changed during preparation")
+    queries = dense.sealed(
+        {
+            "schema_version": 1,
+            "evaluation_scope": dense.ADVISORY_SCOPE,
+            "advisory_input_sha256": baseline["input_sha256"],
+            "advisory_catalogue_sha256": baseline["catalogue_sha256"],
+            "advisory_catalogue_source_sha256": hashlib.sha256(raw).hexdigest(),
+            "items": [
+                {
+                    "id": row["id"],
+                    "title": row["title"],
+                    "current_text": row["current_text"],
+                    "relevant_ids": [],
+                }
+                for row in snapshot["items"]
+                if row["id"] in eligible
+            ],
+        },
+        "queries_sha256",
+    )
+    dense.validate_queries(queries)
+    return corpus, queries
+
+
 def prepare(
-    snapshot: dict[str, Any], root: Path, catalogue: dict[str, Any], *, top_k: int = 5
+    snapshot: dict[str, Any],
+    root: Path,
+    catalogue: dict[str, Any],
+    *,
+    top_k: int = 5,
+    dense_embeddings: dict[str, Any] | None = None,
+    catalogue_path: Path | None = None,
 ) -> dict[str, Any]:
     """Build a bounded shortlist; supplied provenance is not authentication."""
     snap = _version(snapshot, "snapshot")
@@ -390,6 +467,16 @@ def prepare(
     packages, package_sources = _packages(root)
     candidates.extend(packages)
     _unique(candidates, "candidate")
+    retrieval: dict[str, Any] | None = None
+    if dense_embeddings is not None:
+        if catalogue_path is None or load_json(catalogue_path) != catalog:
+            raise ValueError("Dense retrieval requires the exact advisory catalogue file")
+        inputs = prepare_dense_inputs(snap, root, catalogue_path)
+        if inputs is None:
+            raise ValueError("No dense embeddings are needed for this snapshot")
+        corpus, queries = inputs
+        _match_dense_corpus(corpus, candidates, package_sources)
+        retrieval = dense.retrieve(corpus, queries, dense_embeddings, top_k=len(candidates))
     documents = {
         candidate["id"]: _tokens(candidate["title"] + "\n" + candidate["text"])
         for candidate in candidates
@@ -436,16 +523,39 @@ def prepare(
             )
             if reasons:
                 matches.append({"candidate_id": candidate["id"], "reasons": reasons})
-            if not renovate and (candidate["kind"] == "label" or reasons or score > 0):
+            if not renovate and (
+                retrieval is not None or candidate["kind"] == "label" or reasons or score > 0
+            ):
                 ranked.append(
                     {**candidate, "lexical_score": round(score, 12), "rule_matches": reasons}
                 )
         shortlisted: list[dict[str, Any]] = []
         for kind in KINDS:
             group = [candidate for candidate in ranked if candidate["kind"] == kind]
-            group.sort(
-                key=lambda value: (_rule_priority(value), -value["lexical_score"], value["id"])
-            )
+            if retrieval is not None and group:
+                scores = retrieval["complete_scores"][item_id]
+                lexical_ids = [
+                    value["id"]
+                    for value in sorted(
+                        group, key=lambda value: (-value["lexical_score"], value["id"])
+                    )
+                    if value["lexical_score"] > 0
+                ]
+                dense_ids = sorted(
+                    (value["id"] for value in group), key=lambda key: (-scores[key], key)
+                )
+                fused = dense.reciprocal_rank_fusion(lexical_ids, dense_ids, top_k=len(group))
+                positions = {key: index + 1 for index, key in enumerate(fused)}
+                for value in group:
+                    value["dense_score"] = scores[value["id"]]
+                    value["fusion_rank"] = positions[value["id"]]
+                group.sort(
+                    key=lambda value: (_rule_priority(value), value["fusion_rank"], value["id"])
+                )
+            else:
+                group.sort(
+                    key=lambda value: (_rule_priority(value), -value["lexical_score"], value["id"])
+                )
             shortlisted.extend(group[:top_k])
         items.append(
             {
@@ -484,6 +594,26 @@ def prepare(
         "pair_count": pair_count,
         "items": items,
     }
+    if retrieval is not None:
+        request["dense_retrieval"] = {
+            **{
+                key: retrieval[key]
+                for key in (
+                    "corpus_sha256",
+                    "queries_sha256",
+                    "embedding_receipt_sha256",
+                    "report_sha256",
+                    "embedding_spec",
+                    "evaluation_scope",
+                )
+            },
+            "method": "rules_then_per_kind_rrf",
+            "document_count": len(candidates),
+            "query_ids": sorted(row["id"] for row in retrieval["items"]),
+            "independent_quality_qualified": False,
+            "numerical_reference_qualified": False,
+            "label_writing_qualified": False,
+        }
     request["request_sha256"] = request_digest(request)
     return validate_request(request)
 
@@ -506,6 +636,43 @@ def validate_request(request: object) -> dict[str, Any]:
     sources = _list(result.get("package_sources"), "package_sources", MAX_CANDIDATES)
     if result["packages_sha256"] != json_sha256(sources):
         raise ValueError("Package source identity mismatch")
+    retrieval: dict[str, Any] | None = None
+    if "dense_retrieval" in result:
+        retrieval = _object(result["dense_retrieval"], "dense retrieval")
+        if (
+            retrieval.get("method") != "rules_then_per_kind_rrf"
+            or retrieval.get("evaluation_scope") != dense.ADVISORY_SCOPE
+            or any(
+                retrieval.get(key) is not False
+                for key in (
+                    "independent_quality_qualified",
+                    "numerical_reference_qualified",
+                    "label_writing_qualified",
+                )
+            )
+        ):
+            raise ValueError("Dense selection must retain its unqualified development scope")
+        for key in (
+            "corpus_sha256",
+            "queries_sha256",
+            "embedding_receipt_sha256",
+            "report_sha256",
+        ):
+            if (
+                not isinstance(retrieval.get(key), str)
+                or SHA256_RE.fullmatch(retrieval[key]) is None
+            ):
+                raise ValueError("Invalid dense retrieval identity")
+        count = retrieval.get("document_count")
+        spec = _object(retrieval.get("embedding_spec"), "embedding specification")
+        dimensions = spec.get("dimensions")
+        if (
+            type(count) is not int
+            or not 1 <= count <= dense.MAX_DOCUMENTS
+            or type(dimensions) is not int
+            or not 1 <= dimensions <= dense.MAX_DIMENSIONS
+        ):
+            raise ValueError("Invalid dense document or dimension bound")
     source_ids: set[str] = set()
     source_paths: set[str] = set()
     for raw_source in sources:
@@ -538,6 +705,17 @@ def validate_request(request: object) -> dict[str, Any]:
             score = _number(candidate.get("lexical_score"), "lexical_score")
             if not 0 <= score <= 1:
                 raise ValueError("Lexical score is outside its cosine range")
+            if retrieval is not None:
+                dense_score = _number(candidate.get("dense_score"), "dense score")
+                rank = candidate.get("fusion_rank")
+                if (
+                    not -1 <= dense_score <= 1
+                    or type(rank) is not int
+                    or not 1 <= rank <= retrieval["document_count"]
+                ):
+                    raise ValueError("Invalid dense candidate score or rank")
+            elif "dense_score" in candidate or "fusion_rank" in candidate:
+                raise ValueError("Dense candidate has no retrieval identity")
             reasons = _strings(candidate.get("rule_matches"), "rule_matches", 4)
             if set(reasons) - set(RULE_ORDER):
                 raise ValueError("Unknown rule match")
@@ -550,6 +728,11 @@ def validate_request(request: object) -> dict[str, Any]:
         count += len(values)
         items.append(item)
     _unique(items, "request item")
+    if retrieval is not None:
+        query_ids = _strings(retrieval.get("query_ids"), "dense query IDs", MAX_ITEMS, 128)
+        expected_ids = sorted(item["id"] for item in items if not item["rules"]["skip_model"])
+        if not expected_ids or query_ids != expected_ids:
+            raise ValueError("Dense query coverage differs from the advisory snapshot")
     if (
         type(result.get("pair_count")) is not int
         or result["pair_count"] != count
@@ -620,6 +803,14 @@ def finish(request: dict[str, Any], score_receipt: dict[str, Any] | None = None)
                         ),
                         "package_status": value.get("package_status"),
                         "rule_matches": value["rule_matches"],
+                        **(
+                            {
+                                "dense_score": value["dense_score"],
+                                "fusion_rank": value["fusion_rank"],
+                            }
+                            if "dense_retrieval" in req
+                            else {}
+                        ),
                         "score": value["lexical_score"]
                         if method == "lexical"
                         else scores[(item["id"], value["id"])],
@@ -653,7 +844,7 @@ def finish(request: dict[str, Any], score_receipt: dict[str, Any] | None = None)
                 ),
             }
         )
-    return {
+    result: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "request_sha256": req["request_sha256"],
         "input_sha256": req["input_sha256"],
@@ -669,6 +860,9 @@ def finish(request: dict[str, Any], score_receipt: dict[str, Any] | None = None)
         "model": model,
         "items": items,
     }
+    if "dense_retrieval" in req:
+        result["dense_retrieval"] = req["dense_retrieval"]
+    return result
 
 
 def _contract_assertions(item: dict[str, Any], raw: object) -> list[dict[str, Any]]:
@@ -840,6 +1034,13 @@ def main(argv: list[str] | None = None) -> int:
     prepare_parser.add_argument("--catalogue", type=Path, required=True)
     prepare_parser.add_argument("--repo-root", type=Path, required=True)
     prepare_parser.add_argument("--top-k", type=int, default=5)
+    prepare_parser.add_argument("--dense-embeddings", type=Path)
+    dense_parser = commands.add_parser("dense-inputs")
+    dense_parser.add_argument("--snapshot", type=Path, required=True)
+    dense_parser.add_argument("--catalogue", type=Path, required=True)
+    dense_parser.add_argument("--repo-root", type=Path, required=True)
+    dense_parser.add_argument("--corpus-output", type=Path, required=True)
+    dense_parser.add_argument("--queries-output", type=Path, required=True)
     finish_parser = commands.add_parser("finish")
     finish_parser.add_argument("--request", type=Path, required=True)
     finish_parser.add_argument("--scores", type=Path)
@@ -850,12 +1051,32 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "dense-inputs":
+            inputs = prepare_dense_inputs(load_json(args.snapshot), args.repo_root, args.catalogue)
+            if inputs is None:
+                print(json.dumps({"model_required": False, "reason": "no_semantic_work"}))
+                return 0
+            targets = [cast(Path, args.corpus_output), cast(Path, args.queries_output)]
+            for path in targets:
+                if path.exists() or any(part.is_symlink() for part in (path, *path.parents)):
+                    raise ValueError("Dense output must be a new nonsymlink path")
+            if targets[0].resolve() == targets[1].resolve():
+                raise ValueError("Dense output paths must differ")
+            for path, value in zip(targets, inputs, strict=True):
+                dense.write_json(path, value)
+            return 0
         if args.command == "prepare":
             output = prepare(
                 load_json(args.snapshot),
                 args.repo_root,
                 load_json(args.catalogue),
                 top_k=args.top_k,
+                dense_embeddings=(
+                    load_json(args.dense_embeddings, limit=dense.MAX_JSON_BYTES)
+                    if args.dense_embeddings
+                    else None
+                ),
+                catalogue_path=args.catalogue,
             )
         elif args.command == "finish":
             output = finish(

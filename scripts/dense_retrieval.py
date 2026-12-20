@@ -25,6 +25,7 @@ MAX_QUERIES = 32
 MAX_TEXT = 32000
 MAX_DIMENSIONS = 2048
 SCOPE = "development_queries_from_public_packages"
+ADVISORY_SCOPE = "development_advisory_snapshots"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/#-]{0,127}")
 WP = re.compile(r"\bWP-[A-Z0-9]+(?:-[A-Z0-9]+)+\b", re.IGNORECASE)
 
@@ -165,7 +166,7 @@ def validate_corpus(corpus: Record) -> list[Record]:
 
 def validate_queries(queries: Record) -> list[Record]:
     _check_seal(queries, "queries_sha256")
-    if queries.get("evaluation_scope") != SCOPE:
+    if queries.get("evaluation_scope") not in (SCOPE, ADVISORY_SCOPE):
         raise ValueError("Only public development queries are supported")
     items = _rows(queries, "items", MAX_QUERIES)
     for item in items:
@@ -291,13 +292,14 @@ def build_corpus(root: Path, catalogue: Path | None = None) -> Record:
 
 
 def prepare(root: Path, cases: Record, catalogue: Path | None = None) -> tuple[Record, Record]:
-    if cases.get("evaluation_scope", SCOPE) != SCOPE:
+    scope = cases.get("evaluation_scope", SCOPE)
+    if scope not in (SCOPE, ADVISORY_SCOPE):
         raise ValueError("Only public development cases are supported")
     corpus = build_corpus(root, catalogue)
     if "queries_sha256" in cases:
         validate_queries(cases)
     queries = sealed(
-        {"schema_version": 1, "evaluation_scope": SCOPE, "items": cases.get("items")},
+        {"schema_version": 1, "evaluation_scope": scope, "items": cases.get("items")},
         "queries_sha256",
     )
     items = validate_queries(queries)
@@ -423,7 +425,7 @@ def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -
     return sealed(
         {
             "schema_version": 1,
-            "evaluation_scope": SCOPE,
+            "evaluation_scope": queries["evaluation_scope"],
             "corpus_sha256": corpus["corpus_sha256"],
             "queries_sha256": queries["queries_sha256"],
             "embedding_receipt_sha256": receipt["receipt_sha256"],
@@ -444,7 +446,10 @@ def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -
 def evaluate(report: Record, queries: Record) -> Record:
     items = validate_queries(queries)
     _check_seal(report, "report_sha256")
-    if report.get("queries_sha256") != queries["queries_sha256"]:
+    if (
+        report.get("queries_sha256") != queries["queries_sha256"]
+        or report.get("evaluation_scope") != queries["evaluation_scope"]
+    ):
         raise ValueError("Report and queries differ")
     top_k = _number(report.get("top_k"), MAX_DOCUMENTS, "top_k")
     known = set(_ids(report.get("document_ids")))
@@ -482,7 +487,7 @@ def evaluate(report: Record, queries: Record) -> Record:
     return sealed(
         {
             "schema_version": 1,
-            "evaluation_scope": SCOPE,
+            "evaluation_scope": queries["evaluation_scope"],
             "report_sha256": report["report_sha256"],
             "queries_sha256": queries["queries_sha256"],
             "development_only": True,
