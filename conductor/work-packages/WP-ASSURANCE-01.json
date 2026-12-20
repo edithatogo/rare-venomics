@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification. Extend A07 with bounded repository triage observation and source-grounded decision-model evaluation and advisory label application stages.",
+  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification. Extend A07 with bounded repository triage observation and source-grounded decision-model evaluation and advisory label application stages. Continue with complete GLiNER score diagnostics, pinned-tokenizer routing repair and source-bound frozen-reference evaluation, without activating advisory labels.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/assurance-codeql-fixtures-20261218",
-  "pull_request": 387,
+  "branch": "impl/triage-qualification-20261220",
+  "pull_request": 447,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -46,7 +46,12 @@
     "17 December routing continuation: preserve the existing deterministic observer and add a separate read-only, source-bound route evaluation with residual-only CPU inference, pinned model bytes, bounded inputs, controlled outputs and explicit uncalibrated suggestions. Synthetic controls qualify software behavior only; real labelled holdout accuracy and advisory label activation remain separate incomplete gates.",
     "Preserve the existing A02 and A07 workflow pinning checks when adopting GitHub commit-bound self-repository references. Recognize valid $/ paths, reject malformed paths and ref suffixes, and retain unpinned external-reference findings.",
     "Repair all seven Python URL-substring fixture findings in the latest observed main SARIF: use exact parsed HTTPS endpoint identities, retain response and failure controls, add regression tests, and obtain fresh current-base CodeQL and required hosted checks without suppression. Provider alert-number state requires independent readback.",
-    "Retain exact historical release manifest and source identities when current test fixtures are repaired; verify the two reviewed historical sources from the pinned pre-repair Git tree, preserving ordinary current-file integrity checks and read-only reuse of already complete historical Hub releases."
+    "Retain exact historical release manifest and source identities when current test fixtures are repaired; verify the two reviewed historical sources from the pinned pre-repair Git tree, preserving ordinary current-file integrity checks and read-only reuse of already complete historical Hub releases.",
+    "20 December diagnostic continuation preserves the GLiNER 0.8 advisory threshold, model/runtime/source bounds and no-write contract while retaining every configured valid label score. The actual changed-source hosted comparison must distinguish score availability from model usefulness.",
+    "Repair routing against the existing pinned tokenizers 1.0 specification/compile API, retain explicit token-truncation abstention and controlled runtime-failure categories, preserve all model identities/resources, and record the actual failed first live attempt plus subsequent exact-source hosted execution.",
+    "Extend the existing route evaluator with exact case/policy/reference binding, explicit annotation provenance, related-family/time split checks and separate whole-cohort rules, residual-model and combined metrics. Reject invalid references and input/output aliases; preserve missing, unresolved and abstained denominators. Synthetic controls and unauthenticated provenance assertions do not establish held-out performance or authorize the distinct label writer.",
+    "Respect the serial package-record handoff from the received T09 continuation and preserve incoming PR443 metadata before receiving this candidate. Current-base native-hook, full hosted gates, independent exact-source review and main receiving remain mandatory; broader A05/A07 obligations stay active.",
+    "The separately owned WP-ASSURANCE-PRIVACY-ADOPTION-01 / PR449 prerequisite must reach protected main with actual native and hosted verification before this candidate inherits its received privacy producer and isolated runtime. Preserve its exact history/staged/range boundaries, Python3.15.1 privacy environment and Python3.15.2 canonical verification driver; qualify this combined model/evaluator candidate on that current base."
   ],
   "context": [
     "AGENTS.md",
@@ -62,7 +67,8 @@
     "research/qualification/gliner-triage-2026-12-17/README.md",
     "conductor/triage-routes.json",
     "conductor/triage-models.json",
-    "research/qualification/repository-routing-2026-12-17/README.md"
+    "research/qualification/repository-routing-2026-12-17/README.md",
+    "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md"
   ],
   "writers": [
     {
@@ -239,7 +245,9 @@
         "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
         ".github/workflows/assurance-deterministic-gates.yml",
         "tools/hf-release/pipeline.py",
-        "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json"
+        "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
       ]
     },
     {
@@ -290,7 +298,7 @@
       ]
     },
     {
-      "owner": "gliner_shadow_contributor",
+      "owner": "gliner_diagnosis",
       "paths": [
         "conductor/triage-gliner.json",
         ".github/workflows/a07-gliner-shadow.yml",
@@ -303,7 +311,7 @@
       ]
     },
     {
-      "owner": "issue_routing_fit",
+      "owner": "qualification_design",
       "paths": [
         "scripts/triage_route_evaluation.py",
         "scripts/tests/test_triage_route_evaluation.py",
@@ -311,7 +319,7 @@
       ]
     },
     {
-      "owner": "routing_models",
+      "owner": "routing_execution_review",
       "paths": [
         "scripts/triage_route_model.py",
         "scripts/tests/test_triage_route_model.py",
@@ -508,6 +516,24 @@
       "path": "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
       "sha256": "a23bb014563df07f8cc307fda9eadba7d7c1aec766d2b2178c33e352c77ed8e4",
       "source_sha": "b74d5e7c5363ec5d91a98b65f8b9b1368f7cb8b1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/repository-routing-2026-12-17/continuation-2026-12-20.json",
+      "sha256": "5c80cf9fdf9ec17d4bb4738873c8b941e2dfdb33840eb6753a0cfec2bdde01fd",
+      "source_sha": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/repository-routing-2026-12-17/continuation-review-2026-12-20.json",
+      "sha256": "e97e30587088b302c54f92025cd097e645c6eebde53d522cfb95fcf5d49f82a2",
+      "source_sha": "c2740afb3f2f856f2084dc1cf34846ba551d22d3"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/repository-routing-2026-12-17/continuation-review-2026-12-20.md",
+      "sha256": "6898527325432ba3d113d6a96cbcfb7f06d4ea736ccc412b9b19c5c852041ad7",
+      "source_sha": "c2740afb3f2f856f2084dc1cf34846ba551d22d3"
     }
   ],
   "exclusions": [
@@ -565,6 +591,11 @@
     "19 December 2026: after PR423 receiving, only .github/workflows/publish-hf.yml transfers serially to WP-T07-PERFORMANCE-RUST-01/harness_completion for the bounded performance-evidence adapter in the existing trusted publisher. Root reserves this package metadata only to record that handoff. Preserve publisher.py, pipeline.json, every other reservation, prior receipt, scientific boundary and unresolved A01-A08 obligation.",
     "After the actual biomedical 5453 runtime audit passed pip-audit but rejected an identity-free CycloneDX handoff, transfer only .github/actions/publisher-runtime-sbom/ from WP-ASSURANCE-01/root and that package-record edit reservation from WP-T07-PERFORMANCE-RUST-01/root serially to WP-T08-MEDALLION-CONTRACTS-01/root. Reuse the checksum-pinned central Syft generator and exact installed-distribution reconciliation for the fixed publisher, encoder, projection and Gold runtimes. Preserve the original publisher default, all scanner thresholds and failed observations, pinned model/runtime locks, unrelated assurance reservations and current-source receiving gates.",
     "PR437 receiving found that GitHub's dedicated self-repository action references load the exact workflow commit through a source archive, while the existing curated export excludes .github. Transfer only .gitattributes serially from WP-ASSURANCE-01/release_rights to WP-T08-MEDALLION-CONTRACTS-01/root, and reserve the otherwise unowned software-release-manifest.json in T08. Export only the existing original-project publisher-runtime-sbom/action.yml and inventory.py with exact manifest-bound bytes, modes and Apache-2.0 rights. Retain the default export exclusion, every other excluded source/data path, the unmodified archive validator and 16-December rights assessment. New archive byte validation and actual exact-source action loading remain required.",
-    "PR440 actual OpenGrep run 50503969307/job 155833249168 scanned all ten declared files with zero analysis errors and one new undisposed finding, but the unchanged central wrapper retained no finding identity. Transfer only .github/workflows/repository-assurance.yml from WP-ASSURANCE-01/root and conductor/work-packages/WP-ASSURANCE-01.json from WP-T08-MEDALLION-CONTRACTS-01/root serially to WP-T09-ENVENOMATION-INTAKE-01/root for a bounded failure-only diagnostic receipt. Preserve the exact central blocking job, engine, rules, severities, source inventory and existing dispositions. The additional read-only standard-runner job records only exact source/finding identities, never matched snippets, raw reports or arbitrary provider diagnostics. It cannot approve a finding or waive a gate. Preserve all other ownership, evidence, readiness and scientific boundaries; receive any disposition only after actual identity evidence and independent review."
+    "PR440 actual OpenGrep run 50503969307/job 155833249168 scanned all ten declared files with zero analysis errors and one new undisposed finding, but the unchanged central wrapper retained no finding identity. Transfer only .github/workflows/repository-assurance.yml from WP-ASSURANCE-01/root and conductor/work-packages/WP-ASSURANCE-01.json from WP-T08-MEDALLION-CONTRACTS-01/root serially to WP-T09-ENVENOMATION-INTAKE-01/root for a bounded failure-only diagnostic receipt. Preserve the exact central blocking job, engine, rules, severities, source inventory and existing dispositions. The additional read-only standard-runner job records only exact source/finding identities, never matched snippets, raw reports or arbitrary provider diagnostics. It cannot approve a finding or waive a gate. Preserve all other ownership, evidence, readiness and scientific boundaries; receive any disposition only after actual identity evidence and independent review.",
+    "20 December continuation: PR369 at 518c9b7f9229a1efb469035cc8e3037a2be3e794 has verified receiving A07 run49920252948 with three issues and seven PRs and Strict run49920252611 with all44 checks passed. The earlier queue and PR-visibility hold is resolved; the historical limited report and failed publisher run49920252580 remain retained. Later receiving observations are in PR367/369 and the dated continuation receipt.",
+    "The current branch continues existing WP-ASSURANCE-01 after received PR387; it does not close the parent package or create a new milestone. Existing GLiNER, route-evaluation and route-runtime writer roles transfer serially to gliner_diagnosis, qualification_design and routing_execution_review, preserving their reservations and all unedited source/runtime policies. Root is the sole branch integrator. Only the five GLiNER diagnostic/documentation paths, two routing-runtime paths and two evaluator paths are assigned for contributor edits.",
+    "Only WP-ASSURANCE-01.json and the T09 package-record edit reservation return from WP-T09-ENVENOMATION-INTAKE-01/root for this bounded metadata handoff. PR443 is an observed concurrent writer of the T09 package record; do not receive this proposal before that reservation is released or its accepted incoming metadata is reconciled. Preserve its P1 source, branch and qualification. All other Assurance/T09 reservations, prior receipts and unresolved obligations remain unchanged.",
+    "PR447 first hosted source c2740afb3f2f856f2084dc1cf34846ba551d22d3 passed the focused routing suites and real GLiNER comparison. Strict50566485439 preserved its staged and commit-range scanner finding on the full public tokenizers source revision at continuation receipt line62; no credential or scientific input was present. The value-preserving upstream_source_revision representation clarifies current provenance. The original commit and native failure remain retained, and historical findings require the existing independently reviewed central nonsecret procedure and explicit consumer receiving, without local exceptions, scanner changes or history rewrite. The three native Ruff-only source/test corrections preserve behavior and require fresh exact-source checks.",
+    "20 December receiving dependency: the all-branch history scan requires the independently reviewed central PR618 decision, but PR443 still owns the proposed package-record handoff. The genuine privacy prerequisite is therefore delivered separately as WP-ASSURANCE-PRIVACY-ADOPTION-01 / PR449, through the existing explicit prerequisite rule. Its four previously unreserved adoption paths and new manifest have a sole integrator and separate acceptance. This Assurance candidate does not reserve those four paths or alter competing branches; inherit protected main, preserve PR443 incoming metadata and retain all native/hosted receiving gates."
   ]
 }

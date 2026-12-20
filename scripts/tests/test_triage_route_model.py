@@ -149,6 +149,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(receipt["cases"][0]["cosine_margin"], 1.0)
         self.assertEqual(receipt["model_calls"], 8)
         self.assertEqual(receipt["runtime_status"], "ready")
+        self.assertIsNone(receipt["runtime_failure"])
         for path in (self.output, self.root / "predictions.receipt.json"):
             self.assertNotIn(SYNTHETIC_TEXT, path.read_text())
             self.assertNotIn("Reference ", path.read_text())
@@ -210,6 +211,10 @@ class RoutingTests(unittest.TestCase):
         result, receipt = self.execute()
         self.assertEqual(result["predictions"][0]["status"], "unavailable")
         self.assertEqual(receipt["runtime_status"], "unavailable")
+        self.assertEqual(
+            receipt["runtime_failure"],
+            {"stage": "route_embedding", "reason": "route_reference_truncated"},
+        )
 
     def test_backend_failure_does_not_echo_exception_or_input(self) -> None:
         self.factory.side_effect = RuntimeError(SYNTHETIC_TEXT)
@@ -217,11 +222,56 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result["predictions"][0]["status"], "unavailable")
         self.assertNotIn(SYNTHETIC_TEXT, json.dumps(receipt))
         self.assertEqual(receipt["model_calls"], 0)
+        self.assertEqual(
+            receipt["runtime_failure"],
+            {"stage": "backend_initialization", "reason": "runtime_error"},
+        )
         self.factory.side_effect = None
         self.backend.case_error = RuntimeError(SYNTHETIC_TEXT)
         result, receipt = self.execute()
         self.assertEqual(result["predictions"][0]["status"], "unavailable")
         self.assertNotIn(SYNTHETIC_TEXT, json.dumps(receipt))
+        self.assertEqual(
+            receipt["cases"][0]["failure"],
+            {"stage": "case_embedding", "reason": "runtime_error"},
+        )
+
+    def test_failure_categories_never_export_provider_messages(self) -> None:
+        controlled = (
+            "asset_integrity",
+            "asset_unavailable",
+            "offline_cache_miss",
+            "runtime_version_mismatch",
+            "unexpected_provider",
+            "unexpected_model_inputs",
+            "unexpected_model_output",
+            "unsupported_environment",
+            "invalid_embedding",
+            "invalid_tokens",
+            "route_reference_truncated",
+            "ambiguous_scores",
+        )
+        for reason in controlled:
+            self.assertEqual(router._failure_reason(router.ModelUnavailable(reason)), reason)
+        examples = (
+            (MemoryError(SYNTHETIC_TEXT), "memory_error"),
+            (ImportError(SYNTHETIC_TEXT), "import_error"),
+            (AttributeError(SYNTHETIC_TEXT), "attribute_error"),
+            (RuntimeError(SYNTHETIC_TEXT), "runtime_error"),
+            (router.ModelUnavailable(SYNTHETIC_TEXT), "runtime_error"),
+            (router.ModelUnavailable(), "runtime_error"),
+            (router.ModelUnavailable([]), "runtime_error"),
+            (router.ModelUnavailable("asset_integrity", SYNTHETIC_TEXT), "runtime_error"),
+        )
+        for error, reason in examples:
+            with self.subTest(reason=reason, error_type=type(error).__name__):
+                self.factory.side_effect = error
+                _, receipt = self.execute()
+                self.assertEqual(
+                    receipt["runtime_failure"],
+                    {"stage": "backend_initialization", "reason": reason},
+                )
+                self.assertNotIn(SYNTHETIC_TEXT, json.dumps(receipt))
 
     def test_timeout_during_reference_and_case_embedding(self) -> None:
         counter = [0]
@@ -542,18 +592,30 @@ class BackendTests(unittest.TestCase):
         self.session.get_inputs.return_value = [
             SimpleNamespace(name=name) for name in ("input_ids", "attention_mask", "token_type_ids")
         ]
-        self.session.run.return_value = [self.tensor]
+
+        def run(_output_names: object, feed: dict[str, tuple[list[list[int]], str]]) -> list[Mock]:
+            shapes = {(len(batch), len(batch[0])) for batch, _dtype in feed.values()}
+            self.assertEqual(len(shapes), 1, "ONNX input shapes must agree")
+            self.assertEqual(next(iter(shapes))[0], 1)
+            return [self.tensor]
+
+        self.session.run.side_effect = run
         self.options = SimpleNamespace()
         self.ort = Mock()
         self.ort.SessionOptions.return_value = self.options
         self.ort.InferenceSession.return_value = self.session
         self.ort.ExecutionMode.ORT_SEQUENTIAL = "sequential"
         self.encoded = SimpleNamespace(
-            ids=[101, 42, 102], attention_mask=[1, 1, 1], type_ids=[0, 0, 0], overflowing=[]
+            ids=[101, 42, 102], attention_mask=[1, 1, 1], type_ids=[0, 0, 0]
         )
-        self.tokenizer = Mock()
-        self.tokenizer.encode.return_value = self.encoded
-        self.tokenizers = Mock()
+        self.original = SimpleNamespace(ids=[101, 42, 102])
+        self.compiled = Mock(spec_set=["encode"])
+        self.compiled.encode.side_effect = lambda *_args, **kwargs: (
+            self.original if kwargs.get("truncation", "default") is None else self.encoded
+        )
+        self.tokenizer = Mock(spec_set=["compile", "truncation"])
+        self.tokenizer.compile.return_value = self.compiled
+        self.tokenizers = Mock(spec_set=["Tokenizer", "Truncation", "set_max_threads"])
         self.tokenizers.Tokenizer.from_file.return_value = self.tokenizer
         self.numpy = Mock()
         self.numpy.asarray.side_effect = lambda value, dtype: (value, dtype)
@@ -586,8 +648,18 @@ class BackendTests(unittest.TestCase):
             self.ort.InferenceSession.call_args.kwargs["providers"], ["CPUExecutionProvider"]
         )
         self.ort.disable_telemetry_events.assert_called_once_with()
-        self.tokenizer.enable_truncation.assert_called_once_with(
-            max_length=512, stride=0, direction="right"
+        self.tokenizers.set_max_threads.assert_called_once_with(1)
+        self.tokenizers.Truncation.assert_called_once_with(
+            max_length=512, strategy="longest_first", direction="right"
+        )
+        self.assertIs(self.tokenizer.truncation, self.tokenizers.Truncation.return_value)
+        self.tokenizer.compile.assert_called_once_with()
+        self.assertEqual(
+            [call.kwargs for call in self.compiled.encode.call_args_list],
+            [
+                {"add_special_tokens": True, "padding": None, "truncation": None},
+                {"add_special_tokens": True, "padding": None},
+            ],
         )
         self.assertEqual(os.environ["HF_HUB_OFFLINE"], "1")
         self.assertEqual(os.environ["TOKENIZERS_PARALLELISM"], "false")
@@ -598,8 +670,21 @@ class BackendTests(unittest.TestCase):
         self.assertTrue(
             all(call.kwargs["dtype"] == "int64" for call in self.numpy.asarray.call_args_list)
         )
-        self.encoded.overflowing = [object()]
+        self.original.ids = [1] * 513
         self.assertTrue(backend.embed(SYNTHETIC_TEXT).truncated)
+
+    def test_exact_limit_and_truncation_use_original_encoding(self) -> None:
+        backend = router.BgeBackend(self.files)
+        self.encoded.ids = [1] * 512
+        self.encoded.attention_mask = [1] * 512
+        self.encoded.type_ids = [0] * 512
+        self.tensor.shape = (1, 512, 384)
+        for original_count, truncated in ((512, False), (513, True), (800, True)):
+            with self.subTest(original_count=original_count):
+                self.original.ids = [1] * original_count
+                result = backend.embed(SYNTHETIC_TEXT)
+                self.assertEqual(result.token_count, 512)
+                self.assertEqual(result.truncated, truncated)
 
     def test_unpinned_runtime_and_python_are_rejected(self) -> None:
         with patch.object(router.importlib.metadata, "version", return_value="unapproved"):
