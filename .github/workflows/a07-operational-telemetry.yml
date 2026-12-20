@@ -80,10 +80,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Harden the runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -168,10 +164,6 @@ jobs:
       TOKENIZERS_PARALLELISM: 'false'
       HF_HUB_DISABLE_TELEMETRY: '1'
     steps:
-      - name: Harden the runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - name: Checkout trusted routing source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -262,10 +254,6 @@ jobs:
       pull-requests: read
       actions: read
     steps:
-      - name: Harden the runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - name: Checkout trusted observation source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

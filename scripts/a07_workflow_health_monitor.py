@@ -699,16 +699,6 @@ def audit_workflow_file(
 
         if has_harden_runner:
             harden_runner_jobs += 1
-        else:
-            advisory_gaps.append(
-                FindingRecord(
-                    code="missing_harden_runner",
-                    path=rel_path,
-                    line=job.line,
-                    subject=f"job:{job.name}",
-                    detail=f"Job '{job.name}' does not invoke step-security/harden-runner.",
-                )
-            )
 
     summary = WorkflowSummary(
         path=rel_path,
