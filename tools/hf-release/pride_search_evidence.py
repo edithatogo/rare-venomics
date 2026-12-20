@@ -667,6 +667,9 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
     finally:
         try:
             shutil.rmtree(work)
+        except Exception:
+            receipt["stage"] = "cleanup"
+            raise
         finally:
             complete = not work.exists() and not work.is_symlink()
             receipt["temporary_bytes_cleanup_complete"] = complete

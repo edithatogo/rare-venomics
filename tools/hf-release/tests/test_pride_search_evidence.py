@@ -912,6 +912,37 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "failed")
         self.assertTrue(self.work.exists())
 
+    def test_cleanup_error_after_removal_retains_accurate_stage_without_private_values(self):
+        real_rmtree = search.shutil.rmtree
+
+        def remove_then_fail(path):
+            real_rmtree(path)
+            raise OSError(SYNTHETIC_OPAQUE_MARKER)
+
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with (
+            patch.object(search, "ROOT", self.root),
+            patch.object(search, "require_source"),
+            patch.object(search.acquisition, "download", side_effect=self.transfer),
+            patch.object(search.shutil, "rmtree", side_effect=remove_then_fail),
+            patch("huggingface_hub.HfApi") as api,
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+        ):
+            self.assertEqual(search.main(self.command()), 1)
+        api.assert_not_called()
+        raw = self.receipt_path.read_text()
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["stage"], "cleanup")
+        self.assertEqual(receipt["failure_code"], "io_failed")
+        self.assertEqual(receipt["failure"], "opaque_search_boundary_failed")
+        self.assertEqual(receipt["status"], "failed")
+        self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
+        self.assertFalse(receipt["publication_attempted"])
+        self.assertFalse(receipt["publication_verified"])
+        self.assertFalse(self.work.exists())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, raw + stdout.getvalue() + stderr.getvalue())
+
     def test_private_hub_blocks_credentialed_writer(self):
         public, writer, factory = self.publication_fixture()
         public.repo_info.return_value.private = True
