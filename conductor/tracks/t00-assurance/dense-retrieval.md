@@ -3,9 +3,11 @@
 ## Work package and integration boundary
 
 [WP-DENSE-RETRIEVAL-01](../../work-packages/WP-DENSE-RETRIEVAL-01.json)
-owns the optional model runtime and retrieval qualification for existing
+originally delivered the optional model runtime and retrieval qualification
+for existing
 `A05.advanced_verification` and `A07.operational_maturity`
-work. Its separate rollback boundary is the downloadable embedding runtime.
+work. The received implementation now continues in the A07 and T08 packages
+specified below. Its rollback boundary remains the optional embedding runtime.
 The deterministic observer and advisory reranker were received in PR #367 and
 PR #368. The pilot reuses their public candidate vocabulary and exact optional
 runtime lock. Its scores precede shortlist selection in the planned adapter.
@@ -28,15 +30,15 @@ to the shared observer, an allowlist and calibrated abstention.
 
 ## Implementation and receiving plan
 
-- [ ] Receive the source-bound corpus, validation, deterministic baselines and
+- [x] Receive the source-bound corpus, validation, deterministic baselines and
   meaningful positive/negative unit controls through the existing native gates.
-- [ ] Execute pinned MiniLM and BGE on free standard public CPU runners; retain
+- [x] Execute pinned MiniLM and BGE on free standard public CPU runners; retain
   actual total and inference time, cache behaviour, truncation and resource
   observations alongside model, source and runtime identities.
-- [ ] Compare lexical, dense and combined retrieval on the committed development
+- [x] Compare lexical, dense and combined retrieval on the committed development
   cases. These package-derived paraphrases are development fixtures, not an
   independent estimate of generalisation or label precision.
-- [ ] Review failed matches and tie/identifier behaviour. Keep the baseline if
+- [x] Review failed matches and tie/identifier behaviour. Keep the baseline if
   dense retrieval adds no useful matches within the measured resource budget.
 - [ ] Integrate the accepted score adapter into the existing advisory shortlist
   before reranking, retaining per-kind bounds and source/request hashes.
@@ -46,6 +48,28 @@ to the shared observer, an allowlist and calibrated abstention.
 EmbeddingGemma 2 is recorded as a challenger; downloading its larger checkpoint
 and qualifying a compatible runtime is not implied by the small-model pilot.
 The optional encoder dependencies stay outside the core publisher environment.
+
+## Received pilot and adapter continuation
+
+The original bounded pilot was received in [PR #371][pilot-pr] at
+`d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7`. Its final native-hook replay
+and received tree were identical. The final patch gate reported 95%; both
+receiving CPU jobs passed all 40 focused controls and reproduced their vectors
+exactly from the offline cache.
+
+The [receiving reconciliation][receiving] retains exact identities, failed
+attempts, development metrics and observed resource limits. Both hybrid
+rankings recovered all 13 judged development queries at five results.
+MiniLM dense retrieval missed two of those queries; its hybrid ranking
+recovered them. This is a development comparison with two unjudged queries,
+not an independent quality estimate.
+
+`WP-A07-ADVISORY-RERANKER-01` continues the optional adapter, per-kind
+shortlist and independent task-evaluation work. Its substantive continuation
+reuses this retrieval core and preserves a separate lexical baseline.
+The shared encoder and model-lock ownership remain with
+`WP-T08-MEDALLION-CONTRACTS-01`. No A05/A07 or scientific milestone is
+completed by receiving the original pilot.
 
 ## Acceptance limits and evidence
 
@@ -58,3 +82,7 @@ None alone establishes retrieval usefulness. Source changes invalidate their
 corresponding receipts. Archive only the accepted bounded package after
 current-base checks, native installed-hook replay, independent review and
 receiving-main verification.
+
+[pilot-pr]: https://github.com/edithatogo/rare-venomics/pull/371
+[receiving]:
+  ../../../research/qualification/advisory-reranker-2026-12-17/receiving.json

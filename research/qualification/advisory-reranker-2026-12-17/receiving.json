@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "record_type": "source_bound_advisory_receiving_reconciliation",
+  "observed_local_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "package_id": "WP-A07-ADVISORY-RERANKER-01",
+  "scope": "Reconcile the accepted bounded PR368 advisory pilot and PR371 dense pilot with a later advisory baseline. Historical model execution is source-bound and does not qualify the new dense adapter or the subsequently changed shared encoder.",
+  "evidence_method": {
+    "github_reads": "Immutable Git commit/tree and file identities, decoded job logs, job conclusions and artifact metadata.",
+    "dense_artifact_inspection": "Bounded RAM-only ZIP inspection verified archive SHA-256 before reading native-hook, coverage, model summary and publisher failure receipts. No local repository, dataset or artifact file was retained.",
+    "advisory_artifact_inspection": "Actual advisory model summaries and Strict outcomes were inspected in decoded job logs; archive digests were observed in GitHub metadata.",
+    "review": "Independent read-only receiving-evidence review. No new repository code execution, tests, workflow dispatch or scientific analysis was performed."
+  },
+  "advisory_phase_1": {
+    "accepted_scope": "Bounded deterministic/offline implementation and optional CPU development comparison only.",
+    "source": {
+      "pull_request": 368,
+      "base_revision": "667667dccb4d8f0466f816364540aaa9dd173aba",
+      "head_revision": "63af7b08b216a9f114fa49b5e009ddc748c089a6",
+      "tested_merge_revision": "3df753c13b2e7206300e3a60ae32531aecb98249",
+      "receiving_revision": "d6b07221df25a424060c68f822016cb9bddc62ef",
+      "tested_tree": "492ac5a159b5e424a66627bb27e672e84d0f3771",
+      "receiving_tree": "492ac5a159b5e424a66627bb27e672e84d0f3771",
+      "identical_trees": true,
+      "changed_paths": 17
+    },
+    "gates": {
+      "native_hook": {
+        "run_id": 49911848333,
+        "job_id": 153827139691,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49911848333/job/153827139691",
+        "conclusion": "success",
+        "named_checks_passed": 44,
+        "replay_commit_prefix": "8db859b",
+        "actual_installed_hook_commit": true
+      },
+      "receiving_strict": {
+        "run_id": 49913348684,
+        "job_id": 153832295602,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49913348684/job/153832295602",
+        "conclusion": "success",
+        "named_checks_passed": 44,
+        "privacy_job_id": 153832296024,
+        "privacy_conclusion": "success",
+        "native_hook_replay": "skipped_on_push_as_configured",
+        "dependency_review": "skipped_on_push_as_configured"
+      },
+      "receiving_model": {
+        "run_id": 49913348709,
+        "job_id": 153832296305,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49913348709/job/153832296305",
+        "conclusion": "success",
+        "offline_tests_passed": 40,
+        "fixture_items": 18,
+        "pair_count": 353
+      }
+    },
+    "development": {
+      "independently_adjudicated": false,
+      "held_out": false,
+      "metrics": {
+        "label": {
+          "positive_cases": 15,
+          "lexical_top1_hits": 11,
+          "lexical_top3_hits": 12,
+          "model_top1_hits": 10,
+          "model_top3_hits": 11
+        },
+        "package": {
+          "positive_cases": 2,
+          "lexical_top1_hits": 2,
+          "lexical_top3_hits": 2,
+          "model_top1_hits": 2,
+          "model_top3_hits": 2
+        },
+        "precedent": {
+          "positive_cases": 7,
+          "lexical_top1_hits": 7,
+          "lexical_top3_hits": 7,
+          "model_top1_hits": 7,
+          "model_top3_hits": 7
+        }
+      },
+      "negative_cases_each_kind": 2,
+      "empty_negative_rankings_each_kind": 1,
+      "elapsed_seconds": 15.820024793999991,
+      "inference_seconds": 15.033772331000009,
+      "process_peak_rss_bytes": 691937280,
+      "truncated_pairs": 8,
+      "maximum_original_pair_tokens": 1191,
+      "decision": "Retain deterministic rules and lexical retrieval as the default; MiniLM remains optional because model label hits were lower and package/precedent hits tied."
+    },
+    "artifacts": [
+      {
+        "run_id": 49911848333,
+        "artifact_id": 17052361722,
+        "zip_sha256": "233daa3271c821ec974328f70345bf197be651e5b9c58a28a567366c80150da6",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49911848333/artifacts/17052361722"
+      },
+      {
+        "run_id": 49913348684,
+        "artifact_id": 17051459870,
+        "zip_sha256": "fcc29f89e99e3f0768bf3c578dcde50b98d1091b411f70db569dba6967847b8f",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49913348684/artifacts/17051459870"
+      },
+      {
+        "run_id": 49911848301,
+        "artifact_id": 17050978154,
+        "zip_sha256": "27d81ecac896fad1b7cded9dc77349a1bfc40bc1a6be55b830a2c2740fc0fb2c",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49911848301/artifacts/17050978154"
+      },
+      {
+        "run_id": 49913348709,
+        "artifact_id": 17052692167,
+        "zip_sha256": "3d8256ba537b4477f9558c20a7f0f01aebb17c2d840bd0f20d0b58ade01107d5",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49913348709/artifacts/17052692167"
+      }
+    ],
+    "historical_record": {
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/368",
+      "prepared_unreceived_commit": "ea7cd30b9df8cde89693c23a08f9ba8db8dbe300",
+      "note": "The earlier proposed closeout was not applied to main. Its historical evidence is retained; its proposed package status and old path reservations are not adopted."
+    }
+  },
+  "dense_initial_pilot": {
+    "accepted_scope": "Historical source-bound implementation, actual CPU execution and development comparison at PR371 receiving only. The encoder has since changed under T08; this receipt does not qualify its current implementation.",
+    "source": {
+      "pull_request": 371,
+      "base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+      "head_revision": "5ac61e315634720a8fe4c9a89c194829c9ab0cee",
+      "tested_merge_revision": "be51e74bb8665feab590e7380cbc4838d784b503",
+      "receiving_revision": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+      "tested_tree": "722eaf9239705668cd8a4295364f190d33983029",
+      "receiving_tree": "722eaf9239705668cd8a4295364f190d33983029",
+      "identical_trees": true
+    },
+    "gates": {
+      "native_hook": {
+        "run_id": 50244076035,
+        "job_id": 154963359343,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244076035/job/154963359343",
+        "conclusion": "success",
+        "hook_passed": true,
+        "replay_commit": "1a638c5b5b35c20804f3d6f24b5fa684642a09f4",
+        "named_checks_passed": 44
+      },
+      "receiving_strict": {
+        "run_id": 50244942272,
+        "job_id": 154966218925,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942272/job/154966218925",
+        "conclusion": "success",
+        "patch_coverage": "passed"
+      },
+      "coverage": {
+        "diff_coverage_percent_reported": 95,
+        "changed_executable_lines": 624,
+        "missing_changed_lines": 30,
+        "encoder_diff_coverage_percent": 95.1,
+        "retrieval_diff_coverage_percent": 95.3,
+        "encoder_python_branch_aware_percent": 96,
+        "retrieval_python_branch_aware_percent": 97
+      },
+      "receiving_models": {
+        "run_id": 50244942374,
+        "minilm_job_id": 154966219303,
+        "bge_job_id": 154966219629,
+        "minilm_conclusion": "success",
+        "bge_conclusion": "success",
+        "focused_tests_each": 40,
+        "python": "3.12.16"
+      }
+    },
+    "development": {
+      "evaluation_scope": "development_queries_from_public_packages",
+      "judged_queries": 13,
+      "unjudged_queries": 2,
+      "held_out": false,
+      "top_k": 5,
+      "queries_sha256": "f1a1b57108a36cc3e1c9a329388ab620dafe959088302f2ee12d06d5020e7fe7",
+      "metrics": {
+        "lexical": {
+          "mean_recall_at_k": 0.7692307692307693,
+          "mrr": 0.4948717948717949
+        },
+        "minilm_dense": {
+          "mean_recall_at_k": 0.8461538461538461,
+          "mrr": 0.7564102564102565
+        },
+        "minilm_hybrid": {
+          "mean_recall_at_k": 1,
+          "mrr": 0.7615384615384616
+        },
+        "bge_dense": {
+          "mean_recall_at_k": 1,
+          "mrr": 0.8141025641025641
+        },
+        "bge_hybrid": {
+          "mean_recall_at_k": 1,
+          "mrr": 0.8589743589743589
+        }
+      },
+      "match_review": "Both dense methods recovered repeated-sampling, shared-comparators and incremental-pooling, which lexical missed. MiniLM dense missed cohort-overlap and more-modalities; hybrid recovered both. Explicit package controls remained first-ranked. These observations concern implementer-authored development cases only.",
+      "runtime": {
+        "document_chunks": 206,
+        "query_chunks": 15,
+        "minilm": {
+          "cold_elapsed_seconds": 7.66052452200006,
+          "cold_inference_seconds": 6.893750699000066,
+          "cold_peak_rss_bytes": 363995136,
+          "warm_elapsed_seconds": 7.312472395999976,
+          "warm_inference_seconds": 6.868492527000058,
+          "warm_peak_rss_bytes": 361279488,
+          "truncated_chunks": 11,
+          "tokens_before_truncation": 31568,
+          "tokens_after_truncation": 31315
+        },
+        "bge": {
+          "cold_elapsed_seconds": 15.685990798999995,
+          "cold_inference_seconds": 14.390245098999998,
+          "cold_peak_rss_bytes": 506560512,
+          "warm_elapsed_seconds": 15.165727797000002,
+          "warm_inference_seconds": 14.605704779,
+          "warm_peak_rss_bytes": 501608448,
+          "truncated_chunks": 0,
+          "tokens_before_truncation": 31688,
+          "tokens_after_truncation": 31688
+        },
+        "cache_replay_both": {
+          "maximum_absolute_vector_difference": 0,
+          "tolerance": 0.000001,
+          "all_warm_assets_cached": true,
+          "within_tolerance": true,
+          "numerical_reference_qualified": false
+        },
+        "measurement_limit": "Single observed execution for each model; RSS is the process high-water mark, and these timings are not a repeated benchmark."
+      }
+    },
+    "artifacts": [
+      {
+        "run_id": 50244076035,
+        "artifact_id": 17204250363,
+        "zip_sha256": "036f6a0d5d0f773b665f64813845a6765ec248649a82ed13492d2f635ce8d278",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244076035/artifacts/17204250363"
+      },
+      {
+        "run_id": 50244942272,
+        "artifact_id": 17204172075,
+        "zip_sha256": "4169ecd5495d9a3b0b94cb46a03ada71ed06c161448f1655553a1fcbb0dee475",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942272/artifacts/17204172075"
+      },
+      {
+        "run_id": 50244942374,
+        "artifact_id": 17203971721,
+        "zip_sha256": "1e32bea613b44dc34ca44ef5409fad6bdfc3cb0983d826a1d04f1cda60dd4b55",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942374/artifacts/17203971721"
+      },
+      {
+        "run_id": 50244942374,
+        "artifact_id": 17203546807,
+        "zip_sha256": "e2b2f1445d21f96afa761e4936c59d85d6ac63f1f45de6366a35e43c87fad97a",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942374/artifacts/17203546807"
+      }
+    ],
+    "model_artifact_expiry_utc": {
+      "minilm": "2026-12-25T07:04:11Z",
+      "bge": "2026-12-25T07:04:28Z"
+    },
+    "separate_publisher_failure": {
+      "run_id": 50244942270,
+      "job_id": 154968996770,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942270/job/154968996770",
+      "historical_conclusion": "failure",
+      "failed_release": "2026-12-13-venom-source-contracts",
+      "failure_type": "ReleaseError",
+      "input_publication": {
+        "already_published_verified": 38,
+        "remote_verified": 7,
+        "failed": 1
+      },
+      "inventory": {
+        "remote_verified": 45,
+        "failed": 1
+      },
+      "artifact": {
+        "run_id": 50244942270,
+        "artifact_id": 17204500873,
+        "zip_sha256": "458a66b460983a8271733bdd17e297d1f0d6c669f5f8763afc80e9c1cdfc9ce2",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50244942270/artifacts/17204500873"
+      },
+      "limitation": "The preserved receipts do not expose a deeper error. This separate historical publication failure is neither a dense computation failure nor a claim about the current publisher."
+    }
+  },
+  "current_advisory_baseline": {
+    "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "source_comparison": {
+      "unchanged_original_paths": 15,
+      "total_original_paths": 17,
+      "changed_paths": [
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "research/qualification/advisory-reranker-2026-12-17/expectations.json"
+      ],
+      "core_reranker_tests_workflow_and_runtime_locks_unchanged": true
+    },
+    "expectation_repairs": [
+      {
+        "pull_request": 395,
+        "receiving_revision": "0d32b63d28f00fbc7b822aef02c27ee8aedd7464",
+        "case": "fixture:app-provenance",
+        "change": "Expected current CI path owner changed from WP-ASSURANCE-01 to WP-RD-ORCHESTRATION-01 after serial ownership transfer."
+      },
+      {
+        "pull_request": 403,
+        "receiving_revision": "18eef2a87de36568ec97dbaf6132b143f0c41d1b",
+        "case": "fixture:app-provenance",
+        "change": "The received path reservation was released. Expected package candidates became empty and the required path match became label:ci. The case text, origin, skip_model, no_action and abstain requirements were preserved."
+      }
+    ],
+    "gates": {
+      "strict": {
+        "run_id": 50522831169,
+        "job_id": 155891789471,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169/job/155891789471",
+        "conclusion": "success",
+        "named_checks_passed": 44,
+        "privacy_job_id": 155891789164,
+        "privacy_conclusion": "success",
+        "native_hook_replay": "skipped_on_push_as_configured",
+        "dependency_review": "skipped_on_push_as_configured"
+      },
+      "model": {
+        "run_id": 50522831216,
+        "job_id": 155891789529,
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831216/job/155891789529",
+        "conclusion": "success",
+        "offline_tests_passed": 40
+      }
+    },
+    "development": {
+      "fixture_items": 18,
+      "pair_count": 356,
+      "independently_adjudicated": false,
+      "held_out": false,
+      "denominator_change": "Package positives changed from 2 to 1 and package negatives from 2 to 3 after the received ownership lifecycle change. Historical and current package counts are not the same benchmark denominator.",
+      "metrics": {
+        "label": {
+          "positive_cases": 15,
+          "lexical_top1_hits": 11,
+          "lexical_top3_hits": 12,
+          "model_top1_hits": 10,
+          "model_top3_hits": 11,
+          "negative_cases": 2,
+          "empty_negative_rankings": 1
+        },
+        "package": {
+          "positive_cases": 1,
+          "lexical_top1_hits": 1,
+          "lexical_top3_hits": 1,
+          "model_top1_hits": 1,
+          "model_top3_hits": 1,
+          "negative_cases": 3,
+          "empty_negative_rankings": 1
+        },
+        "precedent": {
+          "positive_cases": 7,
+          "lexical_top1_hits": 7,
+          "lexical_top3_hits": 7,
+          "model_top1_hits": 7,
+          "model_top3_hits": 7,
+          "negative_cases": 2,
+          "empty_negative_rankings": 1
+        }
+      },
+      "runtime": {
+        "input_sha256": "ed6589d05d3495ea473732553903f15a2acf21da9e712ca1c8c4fa403057c504",
+        "catalogue_sha256": "40421ff9e452d19bb40a94f4877e8248ed193329db3daa4eb9b12667b507e462",
+        "packages_sha256": "e2692a9c366b99814c4cf4978178ffab3ae4fe4bc381a4ae38b6385aafe4c0dc",
+        "model_lock_sha256": "d74ad0d3ae3311e49dc061253d68e54434bb5bf2ea8ce44c6294bf9a350ec5a2",
+        "requirements_lock_sha256": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+        "elapsed_seconds": 20.420367026999998,
+        "inference_seconds": 19.986137939000002,
+        "process_peak_rss_bytes": 686264320,
+        "truncated_pairs": 24,
+        "maximum_original_pair_tokens": 1571,
+        "score_semantics": "uncalibrated_relevance_logit",
+        "repository_accuracy": "not_established",
+        "calibration": "not_established"
+      },
+      "decision": "Continue the deterministic/lexical default. The optional reranker still has fewer label hits; no current held-out benefit or calibration is established."
+    },
+    "artifacts": [
+      {
+        "run_id": 50522831169,
+        "artifact_id": 17323882360,
+        "zip_sha256": "393af5f5c98a24567e36e93f356ed11a2d0aa9d0329a9172f52408b3116d45ab",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169/artifacts/17323882360"
+      },
+      {
+        "run_id": 50522831216,
+        "artifact_id": 17322904210,
+        "zip_sha256": "7beeb037f7cfa390b426473039b14009a3c3b80e3942f3217d565755a5a5a8fb",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831216/artifacts/17322904210"
+      }
+    ],
+    "scope_limit": "This is the pre-adapter advisory baseline on the stated revision, not acceptance of all workflows on that revision or of the new combined candidate."
+  },
+  "failures_retained": {
+    "advisory_local_baselines": [
+      {
+        "attempt": "initial baseline",
+        "status": "failed",
+        "reason": "Missing required native tools/Rust PATH and limma Git TLS failure."
+      },
+      {
+        "attempt": "prepared baseline",
+        "status": "failed",
+        "reason": "Workspace disk exhausted during native coverage; limma transport failed; incomplete receipt is not success."
+      }
+    ],
+    "advisory_local_model": {
+      "status": "failed",
+      "request_sha256": "0e06e2bab6451e64678114711f6d6b855e2dd263358aad900b1aa9936c10ae77",
+      "pair_count": 353,
+      "reason": "Adapter process terminated with SIGKILL before writing scores; precise cause not established. Local environment was resource-constrained and temporary runtime files later disappeared. No successful model-comparison receipt exists for this attempt."
+    },
+    "advisory_first_hosted_model": {
+      "run_id": 49910860865,
+      "head_revision": "2789e62236ba6d8b8df887d03dfe0b5129b1ec38",
+      "conclusion": "failure",
+      "reason": "pip TLS bootstrap DeprecationWarning promoted to exception; forty tests passed but model inference did not run.",
+      "repaired_by": "63af7b08b216a9f114fa49b5e009ddc748c089a6"
+    },
+    "advisory_superseded_strict": {
+      "run_id": 49910841149,
+      "conclusion": "cancelled",
+      "acceptance_evidence": false
+    },
+    "dense_local_attempts": {
+      "source": "research/qualification/dense-retrieval-2026-12-17/README.md",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "outcomes": [
+        "Workspace reclamation interrupted initial setup.",
+        "The first frozen baseline failed before checks because origin/main was missing.",
+        "A resumed baseline completed 12 checks before disconnection during Rust Clippy; it was interrupted, not passed."
+      ]
+    },
+    "interpretation": "Later hosted successes do not retrospectively convert these failed, cancelled or interrupted attempts into successful local qualification."
+  },
+  "remaining_holds": {
+    "independently_adjudicated_real_tasks": true,
+    "grouped_temporal_holdouts": true,
+    "per_label_calibration": true,
+    "authoritative_dense_numerical_reference": true,
+    "current_shared_encoder_qualification": "Owned separately by T08; historical PR371 receipts cannot qualify changed source.",
+    "new_dense_adapter_acceptance": true,
+    "production_routing_enabled": false,
+    "label_writes_enabled": false,
+    "automatic_actions_enabled": false,
+    "a07_operational_maturity_promoted": false,
+    "scientific_milestones_promoted": false,
+    "optional_comparators": "EmbeddingGemma and ModernBERT are not qualified by this receipt."
+  },
+  "reconciliation": {
+    "advisory_package_status": "active",
+    "dense_initial_pilot": "Bounded initial implementation/execution is eligible for source-bound receiving reconciliation; unresolved independent quality/reference/production work remains with its named continuing scopes.",
+    "new_adapter_status": "unaccepted",
+    "owner_boundary": "Shared encoder, its tests and model-lock ownership remain with T08. This receiving record transfers no path reservation.",
+    "policy": "Carry these observations with the substantive advisory-adapter candidate under conductor/workflow.md; no receipt-only PR and no blanket parent completion."
+  }
+}
