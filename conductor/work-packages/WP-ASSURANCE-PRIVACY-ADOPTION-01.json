@@ -8,7 +8,7 @@
   ],
   "integrator": "root",
   "branch": "fix/privacy-producer-adoption-20261220",
-  "pull_request": null,
+  "pull_request": 449,
   "acceptance": [
     "Use only the protected repository-standards PR618 receiving commit 21c97b2d69c622dde35599423f75c673e9c6e96d. Its receiving tree matches the qualified candidate and preserves all six reviewed blobs; retain the actual original-source and historical temporary-merge outcomes and complete producer checks.",
     "Pin the existing hook checkout and both CI references to that immutable producer. Preserve Gitleaks 8.30.1, full-history/current/staged/commit-range semantics, all scanner rules and exact reviewed-identity boundaries.",
