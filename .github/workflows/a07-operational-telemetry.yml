@@ -313,8 +313,8 @@ jobs:
       github.repository_id == '1467227964' &&
       github.repository == 'edithatogo/rare-venomics' &&
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'schedule' ||
-       (github.event_name == 'workflow_dispatch' && inputs.mode == 'gliner-shadow'))
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mode == 'gliner-shadow'
     permissions:
       contents: read
       issues: read
