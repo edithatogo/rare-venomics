@@ -87,11 +87,95 @@ CODE = [
 ]
 WORKFLOW = ".github/workflows/reusable-discovery-intake.yml"
 REPOSITORY = "edithatogo/rare-venomics"
+FAILURE_STAGES = frozenset(
+    {
+        "paths",
+        "source_before",
+        "input_contract",
+        "source_bindings",
+        "native_inventory",
+        "source_after",
+        "source_checkpoint",
+        "provider_attempt",
+        "project_response",
+        "file_response",
+        "source_structure",
+        "native_projection",
+        "file_projection",
+        "source_metadata",
+    },
+)
+VALIDATION_CODES = {
+    "duplicate metadata key": "metadata_duplicate_key",
+    "nonfinite metadata value": "metadata_nonfinite_value",
+    "fixed metadata input differs": "input_contract_mismatch",
+    "catalogue records missing": "catalogue_records_missing",
+    "eighteen-source catalogue differs": "catalogue_scope_mismatch",
+    "metadata source differs": "source_revision_mismatch",
+    "metadata code is outside the checkout": "source_location_mismatch",
+    "metadata enumeration requires the fixed manual main hosted context": "hosted_context_mismatch",
+    "metadata run identity differs": "run_identity_mismatch",
+    "current main differs": "current_main_mismatch",
+    "checkpoint is not a bounded regular file": "checkpoint_file_invalid",
+    "checkpoint row is not an object": "checkpoint_row_invalid",
+    "checkpoint row bound exceeded": "checkpoint_row_budget",
+    "source is outside the fixed native subset": "source_outside_fixed_subset",
+    "missing or duplicate successful response": "response_missing_or_duplicate",
+    "fresh response identity or route differs": "response_identity_mismatch",
+    "response size differs": "response_size_mismatch",
+    "response hash differs": "response_hash_mismatch",
+    "file memberships are not an array": "file_memberships_not_array",
+    "file membership shape differs": "file_membership_shape_mismatch",
+    "file project membership differs": "file_project_membership_mismatch",
+    "file metadata shape differs": "file_metadata_shape_mismatch",
+    "file location count differs": "file_location_count_mismatch",
+    "file location is not an object": "file_location_not_object",
+    "file locations differ": "file_location_shape_mismatch",
+    "file category differs": "file_category_mismatch",
+    "declared file size differs": "file_size_invalid",
+    "declared checksum shape differs": "file_checksum_invalid",
+    "native file projection differs from the complete response": "native_file_projection_mismatch",
+    "project or complete file array differs": "source_response_shape_mismatch",
+    "project accession differs": "project_accession_mismatch",
+    "source file array shape differs": "source_file_array_mismatch",
+    "native denominator or request identity differs": "native_denominator_or_request_mismatch",
+    "duplicate source object": "source_object_duplicate",
+    "native checkpoint contains a foreign source": "checkpoint_foreign_source",
+    "duplicate source checkpoint": "source_checkpoint_duplicate",
+    "a new canonical external path is required": "external_path_invalid",
+    "native runtime differs": "native_runtime_mismatch",
+    "metadata work cleanup is incomplete": "cleanup_incomplete",
+    "metadata receipt exceeds bound": "receipt_byte_budget",
+    "receipt is inside ephemeral work": "work_receipt_paths_overlap",
+}
+
+
+class InventoryValidationError(ValueError):
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.error_code = VALIDATION_CODES.get(message, "unexpected_error")
+
+
+def failure_fields(error: Exception, stage: str) -> Record:
+    code = "unexpected_error"
+    if (
+        isinstance(error, InventoryValidationError)
+        and error.error_code in VALIDATION_CODES.values()
+    ):
+        code = error.error_code
+    elif isinstance(error, json.JSONDecodeError):
+        code = "metadata_json_invalid"
+    elif isinstance(error, UnicodeDecodeError):
+        code = "metadata_encoding_invalid"
+    return {
+        "failure_stage": stage if stage in FAILURE_STAGES else "unknown",
+        "error_code": code,
+    }
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
-        raise ValueError(message)
+        raise InventoryValidationError(message)
 
 
 def encoded(value: object) -> bytes:
@@ -107,7 +191,7 @@ def decode(raw: bytes) -> Any:
         return result
 
     def constant(_value: str) -> None:
-        raise ValueError("nonfinite metadata value")
+        raise InventoryValidationError("nonfinite metadata value")
 
     return json.loads(raw, object_pairs_hook=unique, parse_constant=constant)
 
@@ -217,7 +301,9 @@ def endpoint(accession: str, files: bool = False) -> str:
     return base + "/files/all" if files else base
 
 
-def receive_response(cache: Path, url: str, requests: list[Record]) -> tuple[Any, Record]:
+def receive_response(
+    cache: Path, url: str, requests: list[Record], *, observations: list[Record] | None = None
+) -> tuple[Any, Record]:
     key = acquisition.digest(url.encode())
     successful = [
         row
@@ -241,13 +327,16 @@ def receive_response(cache: Path, url: str, requests: list[Record]) -> tuple[Any
     require(path.is_file() and path.stat().st_size == row["bytes"], "response size differs")
     raw = path.read_bytes()
     require(acquisition.digest(raw) == row["sha256"], "response hash differs")
-    return decode(raw), {
+    observation: Record = {
         "source_url": url,
         "size_bytes": len(raw),
         "sha256": row["sha256"],
         "redirect_observed": False,
         "cache_reused": False,
     }
+    if observations is not None:
+        observations.append(observation)
+    return decode(raw), observation
 
 
 def file_projection(accession: str, source: Record, native: Record) -> Record:
@@ -332,10 +421,27 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
 
 
 def receive_source(
-    accession: str, dataset: Record, files: list[Record], requests: list[Record], cache: Path
+    accession: str,
+    dataset: Record,
+    files: list[Record],
+    requests: list[Record],
+    cache: Path,
+    *,
+    diagnostics: Record | None = None,
 ) -> Record:
-    project, project_receipt = receive_response(cache, endpoint(accession), requests)
-    source_files, file_receipt = receive_response(cache, endpoint(accession, True), requests)
+    if diagnostics is None:
+        diagnostics = {}
+    observations: list[Record] = []
+    diagnostics["metadata_responses"] = observations
+    diagnostics["stage"] = "project_response"
+    project, project_receipt = receive_response(
+        cache, endpoint(accession), requests, observations=observations
+    )
+    diagnostics["stage"] = "file_response"
+    source_files, file_receipt = receive_response(
+        cache, endpoint(accession, True), requests, observations=observations
+    )
+    diagnostics["stage"] = "source_structure"
     require(
         isinstance(project, dict) and isinstance(source_files, list),
         "project or complete file array differs",
@@ -348,6 +454,7 @@ def receive_source(
         and all(isinstance(row, dict) for row in source_rows),
         "source file array shape differs",
     )
+    diagnostics["stage"] = "native_projection"
     native_rows = [row for row in files if row.get("dataset_accession") == accession]
     require(
         dataset.get("status") == "catalogued"
@@ -364,6 +471,7 @@ def receive_source(
         ),
         "native denominator or request identity differs",
     )
+    diagnostics["stage"] = "file_projection"
     names: set[str] = set()
     projected: list[Record] = []
     for source, native in zip(source_rows, native_rows, strict=True):
@@ -372,6 +480,7 @@ def receive_source(
         require(name not in names, "duplicate source object")
         names.add(name)
         projected.append(projection)
+    diagnostics["stage"] = "source_metadata"
     license_value = project_row.get("license")
     license_label = license_value if license_value in ("CC0", "CC-BY", "CC-BY-4.0") else None
     dates: Record = {}
@@ -431,17 +540,34 @@ def receive_checkpoints(work: Path, sources: list[Record]) -> list[Record]:
             row["status"] = "not_observed_in_checkpoint"
             if len(matches) != 0:
                 row["status"] = "metadata_qualification_failed"
+                diagnostics: Record = {"stage": "source_checkpoint"}
                 try:
                     require(len(matches) == 1, "duplicate source checkpoint")
                     if matches[0].get("status") == "failed":
-                        row["status"] = "provider_attempt_failed"
+                        row.update(
+                            status="provider_attempt_failed",
+                            failure_stage="provider_attempt",
+                            error_code="native_provider_attempt_failed",
+                        )
                     else:
                         row.update(
-                            receive_source(accession, matches[0], files, requests, work / "cache")
+                            receive_source(
+                                accession,
+                                matches[0],
+                                files,
+                                requests,
+                                work / "cache",
+                                diagnostics=diagnostics,
+                            )
                         )
-                except (OSError, ValueError, TypeError, KeyError):
-                    # Provider values and native errors may contain private source paths.
-                    row["status"] = "metadata_qualification_failed"
+                except (OSError, ValueError, TypeError, KeyError) as error:
+                    # Only closed codes and verified response identities leave private work.
+                    row.update(
+                        status="metadata_qualification_failed",
+                        **failure_fields(error, diagnostics["stage"]),
+                    )
+                    if "metadata_responses" in diagnostics:
+                        row["metadata_responses"] = diagnostics["metadata_responses"]
             row["checkpoint_files_complete"] = {
                 "datasets": dataset_complete,
                 "files": file_complete,
@@ -572,23 +698,30 @@ def main(argv: list[str] | None = None) -> int:
         "provider_errors_disclosed": False,
         "filename_and_locations_disclosed": False,
     }
+    stage = "paths"
     try:
         destination = external_path(args.receipt)
         work = external_path(args.work_dir)
         require(not destination.is_relative_to(work), "receipt is inside ephemeral work")
+        stage = "source_before"
         require_source(ROOT, args.source_revision)
+        stage = "input_contract"
         sources = load_input(ROOT)
+        stage = "source_bindings"
         receipt["source_bindings"] = {
             path: acquisition.digest(acquisition.local_path(ROOT, path).read_bytes())
             for path in CODE
         }
+        stage = "native_inventory"
         enumerate_sources(ROOT, work, sources, receipt)
+        stage = "source_after"
         require_source(ROOT, args.source_revision)
         code = 0 if receipt["status"] == "fixed_native_subset_enumerated" else 1
-    except Exception:
+    except Exception as error:
         # Never print native provider exception strings, command output or source paths.
         receipt["status"] = "failed"
         receipt["failure"] = "fixed_metadata_boundary_failed"
+        receipt.update(failure_fields(error, stage))
         code = 1
     receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
     try:

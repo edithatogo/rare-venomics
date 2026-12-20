@@ -20,6 +20,13 @@ import ena_source_inventory as ena
 REVISION = "a" * 40
 PRIVATE_A = "ftp.sra.ebi.ac.uk/vol1/fixture/private-file-a.fastq.gz"
 PRIVATE_B = "ftp.sra.ebi.ac.uk/vol1/fixture/private-file-b.fastq.gz"
+# Actual observed provider header order; all fixture row values remain invented.
+OBSERVED_HEADER = (
+    "run_accession",
+    "study_accession",
+    "secondary_study_accession",
+    *ena.FIELDS[3:],
+)
 
 
 def fixture_row(**changes):
@@ -41,9 +48,10 @@ def report(rows=None, header=None):
         rows = [fixture_row()]
     stream = io.StringIO(newline="")
     writer = csv.writer(stream, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE)
-    writer.writerow(ena.FIELDS if header is None else header)
+    order = ena.FIELDS if header is None else header
+    writer.writerow(order)
     for row in rows:
-        writer.writerow([row[name] for name in ena.FIELDS])
+        writer.writerow([row.get(name, "") for name in order])
     return stream.getvalue().encode()
 
 
@@ -107,12 +115,11 @@ class EnaReportTests(unittest.TestCase):
         self.assertEqual(len(value["files"][0]["technical_run_accessions"]), 25)
         self.assertEqual(ena.parse_report(report(rows[:-1]))["technical_run_count"], 24)
 
-    def test_exact_header_and_row_width_are_required(self):
+    def test_exact_field_set_and_row_width_are_required(self):
         original = report()
         cases = [
             b"",
             b"<html>not a report</html>",
-            report([], list(reversed(ena.FIELDS))),
             report([], list(ena.FIELDS[:-1])),
             report([], [ena.FIELDS[0], *ena.FIELDS[1:-1], ena.FIELDS[0]]),
             original + b"\n",
@@ -126,6 +133,50 @@ class EnaReportTests(unittest.TestCase):
         for raw in cases:
             with self.subTest(raw=raw[:40]), self.assertRaises((ValueError, UnicodeError)):
                 ena.parse_report(raw)
+
+    def test_observed_header_order_maps_values_by_field_name(self):
+        rows = [fixture_row(), fixture_row(run_accession="SRR123457")]
+        diagnostics = {}
+        actual = ena.parse_report(report(rows, OBSERVED_HEADER), diagnostics=diagnostics)
+        self.assertEqual(actual, ena.parse_report(report(rows)))
+        self.assertEqual(
+            diagnostics,
+            {
+                "header": {
+                    "field_count": 12,
+                    "duplicate_field_present": False,
+                    "expected_field_membership": True,
+                    "expected_field_order": False,
+                },
+            },
+        )
+
+    def test_missing_extra_duplicate_and_unknown_header_fields_remain_rejected(self):
+        headers = (
+            [],
+            list(OBSERVED_HEADER[:-1]),
+            [*OBSERVED_HEADER, "extra_field"],
+            [*OBSERVED_HEADER[:-1], OBSERVED_HEADER[0]],
+            [*OBSERVED_HEADER[:-1], PRIVATE_A],
+        )
+        for header in headers:
+            with self.subTest(header=header):
+                diagnostics = {}
+                with self.assertRaisesRegex(ValueError, "^ENA TSV header differs$"):
+                    ena.parse_report(report(header=header), diagnostics=diagnostics)
+                self.assertFalse(diagnostics["header"]["expected_field_membership"])
+                self.assertNotIn(PRIVATE_A, json.dumps(diagnostics))
+
+    def test_reordered_header_keeps_both_study_identity_requirements(self):
+        for changed in (
+            {"study_accession": ena.SECONDARY_PROJECT},
+            {"secondary_study_accession": ena.PROJECT},
+            {"study_accession": "PRJNA999999"},
+            {"secondary_study_accession": ""},
+        ):
+            with self.subTest(changed=changed):
+                with self.assertRaisesRegex(ValueError, "^ENA study identity differs$"):
+                    ena.parse_report(report([fixture_row(**changed)], OBSERVED_HEADER))
 
     def test_exact_projects_unique_runs_and_valid_accessions_are_required(self):
         cases = [
@@ -273,10 +324,71 @@ class EnaReceivingTests(unittest.TestCase):
         digest = value.pop("payload_sha256")
         self.assertEqual(digest, ena.acquisition.digest(ena.canonical(value)))
 
+    def test_observed_header_receipt_records_safe_shape_without_false_failure(self):
+        code, value, _fetch, _guard = self.invoke(raw=report(header=OBSERVED_HEADER))
+        self.assertEqual(code, 0)
+        self.assertEqual(value["observation"], ena.parse_report(report()))
+        self.assertEqual(value["metadata_diagnostics"]["header"]["field_count"], 12)
+        self.assertTrue(value["metadata_diagnostics"]["header"]["expected_field_membership"])
+        self.assertFalse(value["metadata_diagnostics"]["header"]["expected_field_order"])
+        self.assertNotIn("failure_stage", value)
+        self.assertNotIn("error_code", value)
+        self.assertNotIn(PRIVATE_A, json.dumps(value))
+        self.assertFalse(self.work.exists())
+
+    def test_failed_metadata_keeps_response_identity_and_closed_parser_diagnostics(self):
+        original_limit = csv.field_size_limit(131072)
+        self.addCleanup(csv.field_size_limit, original_limit)
+        cases = (
+            (report(header=[*OBSERVED_HEADER[:-1], PRIVATE_A]), "tsv_header_mismatch"),
+            (report([fixture_row(study_accession=PRIVATE_A)]), "study_identity_mismatch"),
+            (report([fixture_row(fastq_md5="invalid;invalid")]), "file_md5_invalid"),
+            (report([fixture_row(fastq_bytes="12;-1")]), "file_byte_count_invalid"),
+            (b"\xff", "metadata_encoding_invalid"),
+            (b"x" * (csv.field_size_limit() + 1), "tsv_syntax_invalid"),
+        )
+        for index, (raw, error_code) in enumerate(cases):
+            with self.subTest(error_code=error_code):
+                self.receipt = self.base / f"diagnostic-{index}.json"
+                code, value, _fetch, _guard = self.invoke(raw=raw)
+                self.assertEqual(code, 1)
+                self.assertEqual(value["status"], "failed")
+                self.assertEqual(value["failure_stage"], "metadata_parse")
+                self.assertEqual(value["error_code"], error_code)
+                self.assertEqual(value["metadata_response"]["sha256"], ena.acquisition.digest(raw))
+                self.assertEqual(value["metadata_response"]["size_bytes"], len(raw))
+                self.assertNotIn("observation", value)
+                self.assertNotIn(PRIVATE_A, json.dumps(value))
+                self.assertFalse(value["raw_metadata_retained"])
+                self.assertFalse(self.work.exists())
+
+    def test_unowned_error_text_cannot_impersonate_a_validator_diagnostic(self):
+        code, value, _fetch, _guard = self.invoke(error=ValueError("ENA TSV header differs"))
+        self.assertEqual(code, 1)
+        self.assertEqual(value["failure_stage"], "metadata_download")
+        self.assertEqual(value["error_code"], "unexpected_error")
+        self.assertNotIn("ENA TSV header differs", json.dumps(value))
+        self.assertNotIn("metadata_response", value)
+        self.assertFalse(self.work.exists())
+
+    def test_unknown_diagnostic_stage_and_code_are_closed(self):
+        error = ena.InventoryValidationError(PRIVATE_A)
+        self.assertEqual(
+            ena.failure_fields(error, PRIVATE_A),
+            {"failure_stage": "unknown", "error_code": "unexpected_error"},
+        )
+        error.error_code = PRIVATE_B
+        self.assertEqual(
+            ena.failure_fields(error, "metadata_parse"),
+            {"failure_stage": "metadata_parse", "error_code": "unexpected_error"},
+        )
+
     def test_source_failure_precedes_network_and_work_creation(self):
         code, value, fetch, _guard = self.invoke(source_error=ValueError(PRIVATE_A))
         self.assertEqual(code, 1)
         self.assertEqual(value["failure_type"], "ValueError")
+        self.assertEqual(value["failure_stage"], "source_before")
+        self.assertEqual(value["error_code"], "unexpected_error")
         fetch.assert_not_called()
         self.assertFalse(self.work.exists())
         self.assertNotIn(PRIVATE_A, json.dumps(value))
@@ -287,6 +399,8 @@ class EnaReceivingTests(unittest.TestCase):
         self.assertEqual(value["status"], "failed")
         self.assertEqual(fetch.call_count, 1)
         self.assertEqual(guard.call_count, 2)
+        self.assertEqual(value["failure_stage"], "source_after")
+        self.assertEqual(value["error_code"], "unexpected_error")
         self.assertFalse(self.work.exists())
 
     def test_transport_and_tsv_failures_are_sanitized_and_cleaned(self):
@@ -381,6 +495,19 @@ class EnaReceivingTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertTrue(value["cleanup_failed"])
         self.assertTrue(value["raw_metadata_retained"])
+        self.assertEqual(value["failure_stage"], "cleanup")
+        self.assertEqual(value["error_code"], "cleanup_failed")
+
+    def test_cleanup_failure_preserves_the_original_parser_failure(self):
+        with patch.object(ena.shutil, "rmtree", side_effect=OSError(PRIVATE_A)):
+            code, value, _fetch, _guard = self.invoke(raw=report(header=[PRIVATE_B]))
+        self.assertEqual(code, 1)
+        self.assertEqual(value["failure_stage"], "metadata_parse")
+        self.assertEqual(value["error_code"], "tsv_header_mismatch")
+        self.assertTrue(value["cleanup_failed"])
+        self.assertTrue(value["raw_metadata_retained"])
+        self.assertNotIn(PRIVATE_A, json.dumps(value))
+        self.assertNotIn(PRIVATE_B, json.dumps(value))
 
     def test_remaining_work_after_cleanup_cannot_be_reported_as_success(self):
         with patch.object(ena.shutil, "rmtree"):
@@ -389,6 +516,8 @@ class EnaReceivingTests(unittest.TestCase):
         self.assertEqual(value["status"], "failed")
         self.assertTrue(value["cleanup_failed"])
         self.assertTrue(value["raw_metadata_retained"])
+        self.assertEqual(value["failure_stage"], "cleanup")
+        self.assertEqual(value["error_code"], "cleanup_incomplete")
 
     def test_receipt_budget_failure_does_not_leave_private_work(self):
         with (

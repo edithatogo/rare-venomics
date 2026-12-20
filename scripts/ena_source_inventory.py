@@ -71,11 +71,76 @@ CODE = (
     "tools/hf-release/uv.lock",
 )
 Record = dict[str, Any]
+FAILURE_STAGES = frozenset(
+    {
+        "source_before",
+        "source_identity",
+        "work_directory",
+        "metadata_download",
+        "metadata_response",
+        "metadata_parse",
+        "source_after",
+        "cleanup",
+    },
+)
+VALIDATION_CODES = {
+    "fixed ENA contract differs": "contract_mismatch",
+    "source file differs": "source_file_mismatch",
+    "ENA source revision differs": "source_revision_mismatch",
+    "ENA receiver code is outside the checkout": "source_location_mismatch",
+    "ENA metadata requires the fixed manual main hosted runtime": "hosted_context_mismatch",
+    "run identity differs": "run_identity_mismatch",
+    "current main differs": "current_main_mismatch",
+    "provider locator is invalid": "file_locator_invalid",
+    "provider file columns are not aligned": "file_columns_unaligned",
+    "provider MD5 is invalid": "file_md5_invalid",
+    "provider byte count is invalid": "file_byte_count_invalid",
+    "metadata byte budget differs": "metadata_byte_budget",
+    "metadata contains invalid controls": "metadata_controls_invalid",
+    "ENA TSV header differs": "tsv_header_mismatch",
+    "ENA TSV row differs": "tsv_row_shape_mismatch",
+    "metadata run budget exceeded": "run_budget",
+    "ENA study identity differs": "study_identity_mismatch",
+    "ENA run identity is invalid or duplicated": "run_identity_invalid_or_duplicate",
+    "file attributes have no provider locator": "file_locator_missing",
+    "provider file list is duplicated or over budget": "file_list_duplicate_or_over_budget",
+    "metadata file budget exceeded": "file_budget",
+    "conflicting declarations for one provider file": "file_declarations_conflict",
+    "ENA returned no technical runs": "technical_runs_missing",
+    "a new external canonical path with an existing parent is required": "external_path_invalid",
+    "ENA receipt exceeds byte budget": "receipt_byte_budget",
+    "work and receipt must be separate external paths": "work_receipt_paths_overlap",
+    "work directory identity differs": "work_directory_mismatch",
+    "metadata file identity differs": "metadata_file_mismatch",
+}
+
+
+class InventoryValidationError(ValueError):
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.error_code = VALIDATION_CODES.get(message, "unexpected_error")
+
+
+def failure_fields(error: Exception, stage: str) -> Record:
+    code = "unexpected_error"
+    if (
+        isinstance(error, InventoryValidationError)
+        and error.error_code in VALIDATION_CODES.values()
+    ):
+        code = error.error_code
+    elif isinstance(error, UnicodeDecodeError):
+        code = "metadata_encoding_invalid"
+    elif isinstance(error, csv.Error):
+        code = "tsv_syntax_invalid"
+    return {
+        "failure_stage": stage if stage in FAILURE_STAGES else "unknown",
+        "error_code": code,
+    }
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
-        raise ValueError(message)
+        raise InventoryValidationError(message)
 
 
 def canonical(value: object) -> bytes:
@@ -222,7 +287,7 @@ def values(cell: str, count: int, *, checksum: bool) -> list[str | int | None]:
     return result
 
 
-def parse_report(raw: bytes) -> Record:
+def parse_report(raw: bytes, *, diagnostics: Record | None = None) -> Record:
     require(0 < len(raw) <= LIMITS["max_object_bytes"], "metadata byte budget differs")
     text = raw.decode("utf-8")
     require(
@@ -230,7 +295,15 @@ def parse_report(raw: bytes) -> Record:
         "metadata contains invalid controls",
     )
     reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
-    require(next(reader, None) == list(FIELDS), "ENA TSV header differs")
+    header: list[str] = next(reader, [])
+    if diagnostics is not None:
+        diagnostics["header"] = {
+            "field_count": len(header),
+            "duplicate_field_present": len(header) != len(set(header)),
+            "expected_field_membership": len(header) == len(FIELDS) and set(header) == set(FIELDS),
+            "expected_field_order": header == list(FIELDS),
+        }
+    require(len(header) == len(FIELDS) and set(header) == set(FIELDS), "ENA TSV header differs")
     runs: dict[str, Record] = {}
     files: dict[str, Record] = {}
     for row in reader:
@@ -239,7 +312,7 @@ def parse_report(raw: bytes) -> Record:
             "ENA TSV row differs",
         )
         require(len(runs) < LIMITS["max_runs"], "metadata run budget exceeded")
-        cells = dict(zip(FIELDS, row, strict=True))
+        cells = dict(zip(header, row, strict=True))
         require(
             cells["study_accession"] == PROJECT
             and cells["secondary_study_accession"] == SECONDARY_PROJECT,
@@ -396,13 +469,17 @@ def main(argv: list[str] | None = None) -> int:
         "provider_checksums_verified_against_raw_bytes": False,
     }
     created = False
+    stage = "source_before"
     try:
         require_source(ROOT, revision)
+        stage = "source_identity"
         receipt["source_identity"] = source_identity(ROOT)
+        stage = "work_directory"
         work = new_external(work)
         work.mkdir(mode=0o700)
         created = True
         require(work.resolve() == work and not work.is_symlink(), "work directory identity differs")
+        stage = "metadata_download"
         target = work / "ena-file-report.tsv"
         source = acquisition.Source(PROJECT, target.name, request_url())
         batch = acquisition.Batch(
@@ -415,6 +492,7 @@ def main(argv: list[str] | None = None) -> int:
             LIMITS,
         )
         acquisition.download(source, target, batch)
+        stage = "metadata_response"
         require(
             target.resolve() == target
             and target.is_file()
@@ -428,20 +506,31 @@ def main(argv: list[str] | None = None) -> int:
             "sha256": acquisition.digest(raw),
             "requested_limit": 0,
         }
-        receipt["observation"] = parse_report(raw)
+        stage = "metadata_parse"
+        diagnostics: Record = {}
+        receipt["metadata_diagnostics"] = diagnostics
+        receipt["observation"] = parse_report(raw, diagnostics=diagnostics)
+        stage = "source_after"
         require_source(ROOT, revision)
         receipt["status"] = "metadata_received"
     except Exception as error:
-        receipt.update(status="failed", failure_type=type(error).__name__)
+        failure_type = (
+            "ValueError" if isinstance(error, InventoryValidationError) else type(error).__name__
+        )
+        receipt.update(status="failed", failure_type=failure_type, **failure_fields(error, stage))
     finally:
         if created:
             try:
                 shutil.rmtree(work)
             except OSError:
                 receipt.update(status="failed", cleanup_failed=True)
+                receipt.setdefault("failure_stage", "cleanup")
+                receipt.setdefault("error_code", "cleanup_failed")
             receipt["raw_metadata_retained"] = work.exists() or work.is_symlink()
             if receipt["raw_metadata_retained"]:
                 receipt.update(status="failed", cleanup_failed=True)
+                receipt.setdefault("failure_stage", "cleanup")
+                receipt.setdefault("error_code", "cleanup_incomplete")
         receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
     try:
         write_receipt(destination, receipt)
