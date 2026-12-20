@@ -712,7 +712,9 @@ def _route_metrics(
     records: list[dict[str, Any]], predictions: dict[str, str | None]
 ) -> dict[str, Any]:
     """Keep unresolved references and missing predictions in cohort accounting."""
-    confusion = {route: dict.fromkeys((*ROUTES, "missing"), 0) for route in (*ROUTES, "unresolved")}
+    confusion: dict[str, dict[str, int]] = {
+        route: dict.fromkeys((*ROUTES, "missing"), 0) for route in (*ROUTES, "unresolved")
+    }
     for row in records:
         expected = row["expected_route"] or "unresolved"
         actual = predictions[row["case_id"]]
