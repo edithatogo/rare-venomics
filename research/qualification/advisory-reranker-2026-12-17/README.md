@@ -281,3 +281,22 @@ and the received telemetry package without status changes from this pilot.
 [plan]: ../../../conductor/tracks/t00-advisory-reranker/plan.md
 
 [receiving]: receiving.json
+
+## Independent adapter source review
+
+The [structured review](dense-adapter-review.json) records two actual separate
+read-only agent contexts. Each reviewer excluded the files they authored.
+The review binds exact Git blobs and preserves attempted counterexamples,
+scope limits and the strongest alternative explanation for apparent benefit.
+
+| Finding | Repair |
+| --- | --- |
+| TEST-PAIR-01 | Isolate hybrid-only pair overflow with fresh inputs. |
+| DOC-GATE-01 | Wrap the observed overlong prose line. |
+| DOC-OWNER-02 | Date historical ownership and name current continuations. |
+| DOC-SCOPE-03 | Scope the lexical prerequisite to the original baseline. |
+
+All four source findings were repaired and independently re-reviewed.
+The source review leaves actual candidate execution and receiving acceptance
+held. Static inspection is not a test run. Preserve its original disposition
+and record later outcomes in the PR/CI evidence record.
