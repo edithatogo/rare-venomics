@@ -719,6 +719,18 @@ def verify_source_archive(archive: Path, expected: list[Record]) -> None:
             require(digest(zipped.read(row)) == pin["sha256"], "retained source bytes differ")
 
 
+def bound_hub_file(
+    api: Any, revision: str, path: str, limit: int, *, expected_size: int | None = None
+) -> None:
+    from huggingface_hub.hf_api import RepoFile
+
+    infos = api.get_paths_info(pub.HUB_REPOSITORY, [path], repo_type="dataset", revision=revision)
+    require(len(infos) == 1 and isinstance(infos[0], RepoFile) and infos[0].path == path
+            and type(infos[0].size) is int and 0 <= infos[0].size <= limit
+            and (expected_size is None or infos[0].size == expected_size),
+            "retained file metadata exceeds its immutable receiving bound")
+
+
 def retained_source(
     api: Any, hub_revision: str, run: Record, profile: Record, profile_raw: bytes
 ) -> Record | None:
@@ -736,6 +748,7 @@ def retained_source(
     require(bool(matches) and len({cast(re.Match[str], pattern.fullmatch(path)).group(1) for path in matches}) == 1,
             "retained planning identity is missing or ambiguous")
     path = matches[-1]
+    bound_hub_file(api, hub_revision, path, MAX_MEMBER)
     retained = read_json(pub.public_download(pub.HUB_REPOSITORY, path, hub_revision))
     match = cast(re.Match[str], pattern.fullmatch(path))
     require(retained.get("profile_id") == PROFILE_ID
@@ -761,6 +774,10 @@ def retained_source(
                             "source_path", "zip_members"} and source["source_path"] == "artifact.zip",
             "retained source has unreviewed fields")
     validate_seed(source, profile)
+    archived = f"{prefix}/{source['sha256']}"
+    bound_hub_file(api, hub_revision, archived + "/artifact.zip", MAX_ARCHIVE,
+                   expected_size=source["size_bytes"])
+    bound_hub_file(api, hub_revision, archived + "/source-context.zip", MAX_SOURCE + 65536)
     return cast(Record, source)
 
 

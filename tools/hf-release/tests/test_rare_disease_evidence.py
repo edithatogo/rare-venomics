@@ -1278,6 +1278,84 @@ class PublicationBoundaryTests(PublicBundleFixture):
         self.assertEqual(len(self.transfers), previous_downloads)
         self.assertFalse(published["scientific_admission"])
 
+    def test_retained_seed_cannot_swap_its_zip_carrier_with_identical_member_bytes(self):
+        dry = self.dry_receipt()
+        self.preserve(upload=True, expected=dry)
+        original_hash = evidence.digest(self.zipped)
+        changed_archive = self.zipped + b"invented alternate carrier"
+        changed_hash = evidence.digest(changed_archive)
+        self.hub.files = {
+            path.replace(original_hash, changed_hash): raw
+            for path, raw in self.hub.files.items()
+        }
+        archive_path = next(path for path in self.hub.files if path.endswith("/artifact.zip"))
+        self.hub.files[archive_path] = changed_archive
+        record_path = next(path for path in self.hub.files if path.endswith("/verification.json"))
+        record = evidence.document(self.hub.files[record_path])
+        record["source_artifact"].update(
+            size_bytes=len(changed_archive), sha256=changed_hash
+        )
+        self.hub.files[record_path] = evidence.canonical(record)
+        def expired(endpoint):
+            response = self.api_response(endpoint)
+            if "artifacts?" in endpoint:
+                response["artifacts"][0]["expired"] = True
+            return response
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "reviewed seed artifact changed"):
+            self.preserve(api=expired)
+        self.assertEqual(len(self.commits), 1)
+        self.assertFalse(self.work.exists())
+
+    def test_expired_future_provider_identity_must_match_its_retained_identity(self):
+        future = provider_run(id=124)
+        folder = self.copy_bundle("future-identity")
+        run_dir = folder / "rare-disease-plan"
+        manifest = evidence.read_json(run_dir / "output-manifest.json")
+        manifest["run_id"] = "rd-plan-124-1"
+        write_json(run_dir / "output-manifest.json", manifest)
+        evidence.batch.build_index([run_dir], folder / "rare-disease-summary-index.json")
+        future_files = {
+            path.relative_to(folder).as_posix(): path.read_bytes()
+            for path in folder.rglob("*") if path.is_file()
+        }
+        future_zip = make_zip(future_files)
+        expired_identity = False
+        def response(endpoint):
+            if endpoint.startswith("actions/workflows/"):
+                return {"total_count": 2, "workflow_runs": [provider_run(), future]}
+            if endpoint == "actions/runs/124/attempts/1":
+                return future
+            if endpoint == "actions/runs/124/artifacts?per_page=100":
+                row = provider_artifact(
+                    self.profile, future,
+                    id=458 if expired_identity else 457,
+                    size_in_bytes=len(future_zip),
+                    digest="sha256:" + evidence.digest(future_zip),
+                    expired=expired_identity,
+                )
+                return {"total_count": 1, "artifacts": [row]}
+            return self.api_response(endpoint)
+        def download(source, destination):
+            if source["artifact_id"] == 457:
+                destination.write_bytes(future_zip)
+            else:
+                self.download(source, destination)
+        receipt, _, _, _ = self.preserve(api=response, download=download)
+        dry = self.base / "two-public-runs.json"
+        write_json(dry, receipt)
+        published, _, _, _ = self.preserve(
+            upload=True, expected=dry, api=response, download=download
+        )
+        self.assertEqual(published["verified_runs"], 2)
+        self.assertTrue(published["coverage_complete"])
+        expired_identity = True
+        with self.assertRaisesRegex(
+            evidence.pub.ReleaseError, "expired provider identity differs"
+        ):
+            self.preserve(api=response, download=download)
+        self.assertEqual(len(self.commits), 1)
+        self.assertFalse(self.work.exists())
+
     def test_expired_seed_without_retained_bytes_cannot_claim_success(self):
         def expired(endpoint):
             response = self.api_response(endpoint)
@@ -1471,6 +1549,32 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(evidence.pub.ReleaseError):
                 evidence.require_source(self.root, PUBLISHER, self.profile, True)
         self.context.assert_not_called()
+
+    def test_retained_hub_download_requires_one_regular_file_with_exact_bounded_size(self):
+        hub = OfflineHub()
+        path = "evidence/rare-disease/invented.zip"
+        hub.files[path] = b"metadata"
+        evidence.bound_hub_file(hub, HUB_PARENT, path, 8, expected_size=8)
+        observed = hub.get_paths_info(
+            "edithatogo/rare-omics-atlas", [path], repo_type="dataset", revision=HUB_PARENT
+        )[0]
+        for rows, limit, expected in (
+            ([], 8, 8),
+            ([observed, observed], 8, 8),
+            ([types.SimpleNamespace(path=path)], 8, 8),
+            ([observed], 7, None),
+            ([observed], 8, 7),
+        ):
+            with (
+                self.subTest(rows=len(rows), limit=limit, expected=expected),
+                patch.object(hub, "get_paths_info", return_value=rows),
+                patch.object(evidence.pub, "public_download") as download,
+            ):
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.bound_hub_file(
+                        hub, HUB_PARENT, path, limit, expected_size=expected
+                    )
+                download.assert_not_called()
 
     def test_target_requires_existing_public_immutable_hub(self):
         hub = OfflineHub()
