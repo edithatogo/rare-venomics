@@ -9,6 +9,13 @@ on:
       - scripts/document_intake.py
       - scripts/tests/test_document_intake.py
       - tools/document-intake/**
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/document-intake-qualification.yml
+      - scripts/document_intake.py
+      - scripts/tests/test_document_intake.py
+      - tools/document-intake/**
   workflow_dispatch:
     inputs:
       backend:
@@ -107,6 +114,11 @@ jobs:
             --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
             --output-dir "$OUT/native"
           cp "$FIXTURE/manifest.json" "$OUT/synthetic-manifest.json"
+          receipt_sha="$(sha256sum "$OUT/native/receipt.json" | cut -d ' ' -f 1)"
+          python scripts/document_intake.py evaluate-synthetic \
+            --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+            --receipt "$OUT/native/receipt.json" --receipt-sha256 "$receipt_sha" \
+            --output "$OUT/native-acceptance.json" --backend native
       - name: Install selected CPU runtime from lock
         id: runtime
         if: env.BACKEND != 'native'
@@ -125,18 +137,55 @@ jobs:
           timeout 480s tools/document-intake/.venv/bin/python \
             tools/document-intake/run_model.py --backend "$BACKEND" --prepare \
             --cache-dir "$MODELS" --output "$OUT/model-preparation.json"
-      - name: Run selected OCR against the synthetic raster
+      - name: Run baseline OCR against the unchanged synthetic raster
         id: inference
         if: env.BACKEND != 'native'
         shell: bash
         run: |
           set -euo pipefail
           manifest_sha="$(sha256sum "$FIXTURE/manifest.json" | cut -d ' ' -f 1)"
+          variant="$BACKEND"
+          if [ "$BACKEND" = docling ]; then variant=docling-baseline; fi
           python scripts/document_intake.py qualify \
             --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
-            --output-dir "$OUT/$BACKEND" --backend "$BACKEND" \
+            --output-dir "$OUT/$variant" --backend "$BACKEND" \
             --runtime-python "$GITHUB_WORKSPACE/tools/document-intake/.venv/bin/python" \
-            --cache-dir "$MODELS"
+            --cache-dir "$MODELS" --tesseract-psm 3
+          if [ "$BACKEND" = docling ]; then
+            receipt_sha="$(sha256sum "$OUT/$variant/receipt.json" | cut -d ' ' -f 1)"
+            python scripts/document_intake.py evaluate-synthetic \
+              --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+              --receipt "$OUT/$variant/receipt.json" --receipt-sha256 "$receipt_sha" \
+              --output "$OUT/baseline-acceptance.json" --backend docling \
+              --tesseract-psm 3 --report-only
+          fi
+      - name: Compare sparse-text segmentation on the identical raster
+        id: challenger
+        if: env.BACKEND == 'docling'
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest_sha="$(sha256sum "$FIXTURE/manifest.json" | cut -d ' ' -f 1)"
+          python scripts/document_intake.py qualify \
+            --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+            --output-dir "$OUT/docling" --backend docling \
+            --runtime-python "$GITHUB_WORKSPACE/tools/document-intake/.venv/bin/python" \
+            --cache-dir "$MODELS" --tesseract-psm 11
+      - name: Require synthetic literal and cell recovery
+        id: acceptance
+        if: env.BACKEND != 'native'
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest_sha="$(sha256sum "$FIXTURE/manifest.json" | cut -d ' ' -f 1)"
+          receipt_sha="$(sha256sum "$OUT/$BACKEND/receipt.json" | cut -d ' ' -f 1)"
+          psm=3
+          if [ "$BACKEND" = docling ]; then psm=11; fi
+          python scripts/document_intake.py evaluate-synthetic \
+            --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+            --receipt "$OUT/$BACKEND/receipt.json" --receipt-sha256 "$receipt_sha" \
+            --output "$OUT/selected-acceptance.json" --backend "$BACKEND" \
+            --tesseract-psm "$psm"
       - name: Retain step outcomes
         if: always()
         shell: bash
@@ -146,13 +195,15 @@ jobs:
           RUNTIME_OUTCOME: ${{ steps.runtime.outcome }}
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
           INFERENCE_OUTCOME: ${{ steps.inference.outcome }}
+          CHALLENGER_OUTCOME: ${{ steps.challenger.outcome }}
+          ACCEPTANCE_OUTCOME: ${{ steps.acceptance.outcome }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           output = Path(os.environ['OUT'])
           output.mkdir(parents=True, exist_ok=True)
-          stages = ('NATIVE', 'BASELINE', 'RUNTIME', 'PREPARE', 'INFERENCE')
+          stages = ('NATIVE', 'BASELINE', 'RUNTIME', 'PREPARE', 'INFERENCE', 'CHALLENGER', 'ACCEPTANCE')
           result = {s.lower(): os.environ[s + '_OUTCOME'] for s in stages}
           result['backend'] = os.environ['BACKEND']
           result['scientific_qualification'] = False

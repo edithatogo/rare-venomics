@@ -7,8 +7,8 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "feat/document-intake-ocr-20261217",
-  "pull_request": 373,
+  "branch": "fix/document-intake-acceptance-20261220",
+  "pull_request": null,
   "acceptance": [
     "Validate a bounded local input manifest, exact source sizes and SHA-256 identities, eligible source scope, fixed document selections and explicit extraction failures before processing. Workflow execution accepts no arbitrary public-data input.",
     "Qualify fixed synthetic native-PDF and one-page raster controls, preserving native extraction when adequate and making model-based extraction an explicit optional route.",
@@ -16,7 +16,8 @@
     "Provide path-scoped pull-request native/Docling synthetic smoke and manual native, docling or paddle choices on standard ubuntu-24.04 runners, with read-only contents permission, finite resource bounds and small evidence artifacts. Paddle remains manual only; no label writing or publication occurs.",
     "Bind extraction outputs to source, code, model and runtime identities; distinguish exact identifier/value checks from table cell, header and structure metrics and preserve unmeasured outcomes explicitly.",
     "Record actual local validation and observed hosted synthetic native/Docling execution before claiming those boundaries complete. Keep an optional PaddleOCR-VL-1.8 CPU crop-recognition result separate from full document-pipeline qualification.",
-    "Receive the exact candidate through the existing installed-hook, hosted-check and receiving-main requirements, retaining failed attempts and independently scoped review. Synthetic smoke does not replace mandatory checks, real-source evaluation or scientific admission."
+    "Receive the exact candidate through the existing installed-hook, hosted-check and receiving-main requirements, retaining failed attempts and independently scoped review. Synthetic smoke does not replace mandatory checks, real-source evaluation or scientific admission.",
+    "Require source-bound synthetic acceptance with independently recomputed six-literal recovery and exact Docling 3x3 cell positions. Preserve baseline PSM 3 and challenger PSM 11 on identical raster bytes, score header flags separately, and keep all real-source and issue-action claims unqualified."
   ],
   "context": [
     "AGENTS.md",
@@ -41,7 +42,19 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/document-intake-2026-12-17/hosted-baseline-2026-12-18.json",
+      "sha256": "18709d2d8cdf00be988edf085f1e31aedb411ec5889f302395ebab64ac0f4914"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/document-intake-2026-12-17/hosted-baseline-2026-12-18.json",
+      "sha256": "18709d2d8cdf00be988edf085f1e31aedb411ec5889f302395ebab64ac0f4914",
+      "source_sha": "a778df2a5fb5a580a9a9a3eded0cc11a91ce5a2a"
+    }
+  ],
   "exclusions": [
     "No changes to conductor/dependencies.json, generated track readiness, scientific acceptance, existing frozen source results or source-specific institutional determinations.",
     "No edits to WP-ASSURANCE-01, T00 triage or A07 observer paths. Any later observer integration needs a coordinated path handoff.",
