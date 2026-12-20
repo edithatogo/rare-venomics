@@ -11,6 +11,63 @@ and review evidence must be recorded and bound in the package before any
 execution or receiving claim. Scientific readiness stays in the existing
 [dependency graph][dependencies].
 
+## Observed execution and the 20 December continuation
+
+[PR #373](https://github.com/edithatogo/rare-venomics/pull/373) was received at
+`a778df2a5fb5a580a9a9a3eded0cc11a91ce5a2a`. The preserved
+[hosted baseline](hosted-baseline-2026-12-18.json) binds the actual Docling
+run, artifact digest, raw raster extraction, native-hook replay and receiving
+Strict CI. Its native PDF recovered six of six reference literals. Its OCR
+recovered four of six: the identifiers were read as `ISYN-001` and
+`ISYN-002`. Seven of nine table cells and two of three column headers matched.
+The successful process and historical green workflow did not enforce those
+recognition requirements. They are not exact-recognition acceptance.
+
+The continuation adds `evaluate-synthetic` to the existing intake command.
+It verifies the manifest, source, receipt, code, page, backend and OCR
+configuration identities. It recomputes literal matches from retained text,
+checks Docling's nine exact cell positions, and writes a separate acceptance
+report. Attached signs, identifier continuations and extended units cannot
+satisfy an exact literal. Existing output files cannot be overwritten.
+
+Header flags are scored separately; successful literal/cell recovery does not
+qualify those flags, complete table semantics, invented content outside the
+references or real scientific documents. The generic `qualify` command remains
+an observational extractor. The evaluator returns failure when its bounded
+acceptance condition is unmet. `--report-only` retains a failed comparison
+without promoting it; identity/schema errors still fail. The workflow uses
+that option only for the explicitly observational PSM 3 baseline.
+
+The fixed PDF, raster generation and reference answers are unchanged. Docling
+compares Tesseract's automatic segmentation (PSM 3) with sparse-text
+segmentation (PSM 11) on the same generated raster and prepared model assets.
+Both raw results and assessments are retained. PSM, full-page mode, scale and
+embedded rendering DPI are recorded. PSM 3 remains the runtime default; PSM 11
+is an unqualified challenger until actual hosted results establish its bounded
+benefit. No text correction or fixture simplification is used to improve a
+score. The [official Tesseract guidance][tesseract-quality] describes supported
+segmentation choices and border-related recognition problems; it does not
+establish that this challenger fixes the observed errors.
+
+Path-scoped main pushes now exercise the same synthetic workflow so receiving
+execution can be observed. The selected result must pass the new literal/cell
+gate; its acceptance step has no report-only exception. Failed attempts and
+step outcomes remain artifacts. The new candidate's hosted verification and
+receiving evidence must be observed separately from the historical baseline.
+
+The 20 December clean-main local baseline was attempted before editing.
+Contracts, workflow lint, Python lint/format, isolated harness groups (12 and
+16 tests), publisher tests (330), and the current-source scan passed. The
+shared harness was terminated with exit -9 and Pyright exited 247; neither
+has a completed success receipt. Rust installation was terminated and its
+dependent checks remained failed. A separately owned full-history finding is
+being addressed by [PR #449][privacy-adoption]. This OCR package does not
+change that scanner or its review controls. Missing execution and inherited
+holds cannot be converted into acceptance.
+
+[tesseract-quality]: https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html
+[privacy-adoption]: https://github.com/edithatogo/rare-venomics/pull/449
+
 ## Existing owners and baseline
 
 The [capability crosswalk][crosswalk] assigns document extraction to T01
@@ -83,7 +140,8 @@ model installation or an actual model inference run.
 ### 2. Hosted native and Docling CPU execution
 
 The standalone `.github/workflows/document-intake-qualification.yml`
-provides path-scoped pull-request synthetic smoke and manual dispatch on
+provides path-scoped pull-request/main-push synthetic checks and manual dispatch
+on
 standard free `ubuntu-24.04` runners. Pull-request execution runs the fixed
 native and Docling controls. Limit changed-path triggers to the adapter,
 tests, runtime, workflow and qualification inputs.
@@ -100,7 +158,8 @@ software licence. Retain each selected model's notices and immutable asset
 identities with the runtime. A package licence label must not substitute for
 model-asset terms.
 
-Record actual hosted native and Docling outputs, model-loading outcome,
+Record actual hosted native and Docling outputs, synthetic acceptance,
+model-loading outcome,
 resource observations and source-bound comparison results. A configured
 workflow, downloaded model or synthetic contract check is not a hosted
 inference receipt. Keep unsuccessful runs visible. The synthetic smoke does
