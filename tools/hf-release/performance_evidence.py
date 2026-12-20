@@ -386,7 +386,7 @@ def received_metadata_bytes(item: Any, expected_path: str) -> bytes:
         and "\x00" not in item["raw_utf8"],
         "later source metadata is incomplete or oversized",
     )
-    raw = item["raw_utf8"].encode("utf-8")
+    raw = cast(str, item["raw_utf8"]).encode("utf-8")
     require(
         len(raw) == item["size_bytes"]
         and pipeline.digest(raw) == require_nonzero_hex(item["sha256"], 64),
@@ -425,7 +425,7 @@ def native_member_identities(record: Record, source: Record) -> Record:
                 type(values) is list
                 and (bool(values) or key == "method_or_provenance_components")
                 and all(type(value) is str and value in allowed for value in values)
-                and len(values) == len(set(values)),
+                and len(values) == len(set(cast(list[str], values))),
                 "missing or unknown source-specific attribution",
             )
         totals = mapping.setdefault(group, {"member_count": 0, "size_bytes": 0})
@@ -784,7 +784,7 @@ def read_plan(raw: bytes) -> Record:
     for source in sources:
         native = source.get("format") == NATIVE_FORMAT
         require(native == native_mode, "native and synthetic evidence purposes cannot be mixed")
-        selected_fields = fields | ({"attribution_companion"} if native else set())
+        selected_fields = fields | ({"attribution_companion"} if native else set[str]())
         require(
             selected_fields <= set(source) <= selected_fields | {"event", "created_at"},
             "unknown or missing artifact field",
