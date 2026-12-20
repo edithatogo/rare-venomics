@@ -907,7 +907,6 @@ class RoutingEvaluationTests(unittest.TestCase):
             self.assertEqual(1, routing.main(arguments))
         self.assertNotIn(sentinel, stderr.getvalue())
 
-
     def evaluation_arguments(self, inputs=None, output=None):
         paths = inputs or {
             "cases": self.cases_path,

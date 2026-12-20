@@ -593,9 +593,7 @@ class BackendTests(unittest.TestCase):
             SimpleNamespace(name=name) for name in ("input_ids", "attention_mask", "token_type_ids")
         ]
 
-        def run(
-            _output_names: object, feed: dict[str, tuple[list[list[int]], str]]
-        ) -> list[Mock]:
+        def run(_output_names: object, feed: dict[str, tuple[list[list[int]], str]]) -> list[Mock]:
             shapes = {(len(batch), len(batch[0])) for batch, _dtype in feed.values()}
             self.assertEqual(len(shapes), 1, "ONNX input shapes must agree")
             self.assertEqual(next(iter(shapes))[0], 1)
@@ -612,10 +610,8 @@ class BackendTests(unittest.TestCase):
         )
         self.original = SimpleNamespace(ids=[101, 42, 102])
         self.compiled = Mock(spec_set=["encode"])
-        self.compiled.encode.side_effect = (
-            lambda *_args, **kwargs: self.original
-            if kwargs.get("truncation", "default") is None
-            else self.encoded
+        self.compiled.encode.side_effect = lambda *_args, **kwargs: (
+            self.original if kwargs.get("truncation", "default") is None else self.encoded
         )
         self.tokenizer = Mock(spec_set=["compile", "truncation"])
         self.tokenizer.compile.return_value = self.compiled

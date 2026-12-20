@@ -664,8 +664,7 @@ def _reference(
         seen.add(case_id)
         case = cases[case_id]
         if any(
-            row[key] != case[key]
-            for key in ("input_sha256", "source_input_sha256", "updated_at")
+            row[key] != case[key] for key in ("input_sha256", "source_input_sha256", "updated_at")
         ):
             raise RoutingError("stale_reference_case")
         updated = _time(row["updated_at"])
@@ -713,9 +712,7 @@ def _route_metrics(
     records: list[dict[str, Any]], predictions: dict[str, str | None]
 ) -> dict[str, Any]:
     """Keep unresolved references and missing predictions in cohort accounting."""
-    confusion = {
-        route: dict.fromkeys((*ROUTES, "missing"), 0) for route in (*ROUTES, "unresolved")
-    }
+    confusion = {route: dict.fromkeys((*ROUTES, "missing"), 0) for route in (*ROUTES, "unresolved")}
     for row in records:
         expected = row["expected_route"] or "unresolved"
         actual = predictions[row["case_id"]]
