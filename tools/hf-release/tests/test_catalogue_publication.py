@@ -206,6 +206,60 @@ class CataloguePublicationTests(unittest.TestCase):
         self.assertTrue(all(payload.sha256 and payload.size_bytes for payload in payloads))
         self.assertTrue(all(obj["kind"] == "metadata" for obj in manifest["objects"]))
 
+    def test_bounded_relationship_projection_survives_regeneration_and_publication(self):
+        self.live_inputs()
+        self.profile.update(taxonomy_ids=[], organism_labels=[])
+        relations = [
+            {
+                "relation_type": "References",
+                "identifier_type": "DOI",
+                "identifier": f"10.1234/related-{index}",
+            }
+            for index in range(128)
+        ]
+        self.export["records"][2]["provider_metadata"].update(
+            related_identifiers=relations,
+            related_identifiers_total=129,
+            related_identifiers_truncated=True,
+        )
+        self.make_bundle()
+        _, payloads = self.catalogue.validate_bundle(self.root, self.bundle, self.revision)
+        source = next(p for p in payloads if p.path_in_repo.endswith("/source-export.json"))
+        catalogue = next(p for p in payloads if p.path_in_repo.endswith("/catalogue.jsonl"))
+        self.assertEqual(source.content, self.export_path.read_bytes())
+        rows = [json.loads(line) for line in catalogue.content.splitlines()]
+        row = next(row for row in rows if row["provider_id"] == "datacite")
+        self.assertEqual(row["related_identifiers"], relations)
+        self.assertEqual(
+            row["source_metadata"],
+            {"related_identifiers_total": 129, "related_identifiers_truncated": True},
+        )
+        self.assertEqual(row["relationship_status"], "source_reported_incomplete_unverified")
+        self.assertEqual(row["selection"], "candidate")
+        self.assertIs(row["scientific_admission"], False)
+        with mock.patch.object(self.publisher, "public_download", side_effect=self.hub.download):
+            receipt = self.publish(upload=True)
+        self.assertEqual(receipt["status"], "published_verified")
+        self.assertEqual(self.hub.objects[catalogue.path_in_repo], catalogue.content)
+        self.assertEqual(self.hub.objects[source.path_in_repo], source.content)
+        self.assertIs(receipt["scientific_admission"], False)
+        self.assertEqual(len(self.hub.commits), 1)
+
+        # A newly hashed projection must still agree with the immutable source export.
+        row["source_metadata"]["related_identifiers_truncated"] = False
+        path = self.bundle / "catalogue.jsonl"
+        path.write_bytes(b"".join(self.receiver.canonical(item) + b"\n" for item in rows))
+        manifest_path = self.bundle / "manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        item = next(item for item in manifest["objects"] if item["source_path"] == path.name)
+        item.update(
+            size_bytes=path.stat().st_size, sha256=hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+        self.write_json(manifest_path, manifest)
+        with self.assertRaisesRegex(ValueError, "deterministic receiving"):
+            self.publish()
+        self.assertEqual(len(self.hub.commits), 1)
+
     def test_inventory_missing_extra_directory_symlink_and_oversize_are_rejected(self):
         self.make_bundle()
         for number, change in enumerate(("missing", "extra", "directory", "symlink", "oversize")):

@@ -31,6 +31,7 @@ SCHEMA = "org.searchright.dataset-collection.v1"
 ROOT = Path(__file__).resolve().parents[1]
 COLLECTION_PATH = "research/registries/searchright-collection.json"
 MAX_EXPORT = 32 * 1024 * 1024
+MAX_RELATED_IDENTIFIERS = 128
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
 # The frozen publisher uses this historical GitHub name for the same repository.
 PUBLISHER_SOURCE_REPOSITORY = "https://github.com/edithatogo/rare-omics-atlas"
@@ -81,6 +82,8 @@ METADATA_FIELDS = {
     "rights_status",
     "file_availability",
     "related_identifiers",
+    "related_identifiers_total",
+    "related_identifiers_truncated",
     "version",
     "metadata_updated_at",
     "metadata_created_at",
@@ -363,9 +366,36 @@ def project(record: Record, source: Record, profile: Record) -> Record:
         }
         for item in sequence(metadata.get("related_identifiers", []))
     ]
+    relationship_metadata: Record = {}
+    has_total = "related_identifiers_total" in metadata
+    has_truncated = "related_identifiers_truncated" in metadata
+    require(has_total == has_truncated, "incomplete relationship projection markers")
+    if has_total:
+        require(
+            source["provider_id"] == "datacite",
+            "relationship projection markers require DataCite",
+        )
+        require("related_identifiers" in metadata, "relationship projection list is absent")
+        total_value = metadata["related_identifiers_total"]
+        truncated = metadata["related_identifiers_truncated"]
+        require(
+            type(total_value) is int and 0 <= total_value <= 18_446_744_073_709_551_615,
+            "invalid related identifier total",
+        )
+        total = int(str(total_value))
+        require(type(truncated) is bool, "invalid relationship truncation marker")
+        require(
+            len(relations) == min(total, MAX_RELATED_IDENTIFIERS)
+            and truncated == (total > len(relations)),
+            "relationship projection markers differ from retained identifiers",
+        )
+        relationship_metadata = {
+            "related_identifiers_total": total,
+            "related_identifiers_truncated": truncated,
+        }
     version = metadata.get("version")
     require(version is None or bool(label(version)), "invalid source version")
-    source_metadata: Record = {}
+    source_metadata: Record = dict(relationship_metadata)
     for field in (
         "metadata_updated_at",
         "metadata_created_at",
@@ -441,7 +471,11 @@ def project(record: Record, source: Record, profile: Record) -> Record:
         "related_identifiers": relations,
         "source_metadata": source_metadata,
         "version": version,
-        "relationship_status": "source_reported_unverified",
+        "relationship_status": (
+            "source_reported_incomplete_unverified"
+            if relationship_metadata.get("related_identifiers_truncated") is True
+            else "source_reported_unverified"
+        ),
         "rights_status": "unverified",
         "file_availability": "unverified",
         "selection": status,
