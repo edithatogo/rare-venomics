@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import cast
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIVACY_REVISION = "33255dc1b4838c110271d2a2def59fd198e0b8e7"
+PRIVACY_REVISION = "21c97b2d69c622dde35599423f75c673e9c6e96d"
 HOOKS_PATH = ".githooks"
 CONFIG_KEYS = ("strictHooks.privacyRoot", "strictHooks.privacyPython", "strictHooks.gitleaks")
 VERIFY_COMMAND = [sys.executable, "scripts/verify.py", "--deep"]
@@ -62,7 +62,8 @@ def validate_versions(tooling: Tooling) -> None:
             str(tooling.python),
             "-I",
             "-c",
-            "import sys; assert sys.version_info[:3] == (3, 15, 2); "
+            "import sys; assert sys.implementation.name == 'cpython'; "
+            "assert sys.version_info[:3] == (3, 15, 1); "
             "assert sys.prefix != sys.base_prefix",
         ],
         env=isolated_environment(),
