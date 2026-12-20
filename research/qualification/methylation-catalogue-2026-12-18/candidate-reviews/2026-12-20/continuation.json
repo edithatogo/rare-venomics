@@ -59,13 +59,13 @@
   "prepared_files": [
     {
       "path": "scripts/methylation_catalogue_reconcile.py",
-      "bytes": 37002,
-      "sha256": "4c79be0a61614b8b224222630e7b9cfcf51869f22e39a6db7a4e0ba4c31f7510"
+      "bytes": 37332,
+      "sha256": "5cf0c54f2a3ead89b0bfb4d4b79e73689121d382999748471bf7d5ec25ce4959"
     },
     {
       "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
-      "bytes": 30624,
-      "sha256": "a5ff86e39bdc6af3467106a4275aa8e900c11ef37d0381e15d1d7c9a9267c9a1"
+      "bytes": 30581,
+      "sha256": "5711bd967db0d4443e13f9d6078e6b3e5f4095012f6e9e32d097123917be3bbc"
     },
     {
       "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
@@ -74,8 +74,8 @@
     },
     {
       "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
-      "bytes": 7359,
-      "sha256": "af2aa024416dfa182ac63ecc8bd33ad3f3e4612af95ec7f4769a84e1ec30f08b"
+      "bytes": 6274,
+      "sha256": "200d4058f97ad7ab8f12c20265ad6dcfee4069fbb09ba3cea989adade6f1bf84"
     }
   ],
   "prior_execution": {
@@ -144,5 +144,45 @@
     "Preserve the GSE207605 derivative product and parent-to-filename overlap links under coherent changes.",
     "Reject nonfinite licence annotations and serialize before exclusive output creation."
   ],
-  "independent_review_status": "Initial findings retained; exact repaired-source recheck and hosted gates pending."
+  "independent_review_status": "All initial semantic findings independently resolved at d3194b01; final typing/formatting corrections and hosted receiving gates remain separate.",
+  "source_recheck": "review-recheck-d3194b01.json",
+  "execution_history": [
+    {
+      "run_id": 50565810133,
+      "head": "feec660372a1a91a748488eb379248eea93ffa76",
+      "conclusion": "cancelled_after_source_repair",
+      "observed_failed_checks": [
+        "contracts",
+        "python-format"
+      ],
+      "artifact_id": 17340399561,
+      "artifact_sha256": "99987b9451bc46ec59ce10b76ae93d8265dcf22d0b46628634612eab50bc4a57"
+    },
+    {
+      "run_id": 50566230139,
+      "head": "d3194b01be67fd6a14a6a8a5a6d237d22c53467e",
+      "candidate_merge_revision": "57e335baccac570b474b2b9da774eb9718661eda",
+      "conclusion": "failure",
+      "native_hook_passed": false,
+      "checks_total": 44,
+      "checks_passed": 41,
+      "failed_checks": [
+        "contracts",
+        "python-format",
+        "python-types"
+      ],
+      "harness_tests": "passed",
+      "publisher_tests": "passed",
+      "patch_coverage": {
+        "percent": 100,
+        "changed_production_lines": 124,
+        "missing_lines": 0
+      },
+      "artifact_id": 17341468134,
+      "artifact_bytes": 485035,
+      "artifact_sha256": "d14cf1dd1ce4808a45259076a794ae4bc4392c28c3192b7c50feb27b57d06d08",
+      "verifier_source_tree_sha256": "213ba350f64d9f9cd459f4f849464fc7c32f293257e746f4b037e1675297f5dc",
+      "correction": "Preserve runtime validation; narrow raw Any containers only after type checks, compare like set types, apply hosted formatter output and wrap new Markdown."
+    }
+  ]
 }

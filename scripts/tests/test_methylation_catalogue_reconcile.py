@@ -322,8 +322,7 @@ class CandidateReviewTests(unittest.TestCase):
             accession
             for accession, row in rows.items()
             if any(
-                obj["filename"].endswith("_RAW.tar")
-                and obj["layer"] == "metadata_reference_only"
+                obj["filename"].endswith("_RAW.tar") and obj["layer"] == "metadata_reference_only"
                 for obj in row["source_files"]
             )
         }
@@ -421,10 +420,7 @@ class CandidateReviewTests(unittest.TestCase):
     def test_assay_counts_do_not_become_independent_people(self):
         prefix = ["candidates", 1, "counts"]
         self.reject_changes(
-            [
-                (prefix + ["geo_assay_records"], value)
-                for value in (True, -1, "61", 61.0, None)
-            ]
+            [(prefix + ["geo_assay_records"], value) for value in (True, -1, "61", 61.0, None)]
             + [
                 (prefix + ["source_listed_idat_channels"], None),
                 (prefix + ["independent_participants"], 61),
@@ -599,8 +595,9 @@ class CandidateReviewTests(unittest.TestCase):
         ):
             review = copy.deepcopy(self.review)
             review["candidates"][9]["derivative_of"] = parents
-            with self.subTest(parents=parents), self.assertRaisesRegex(
-                ValueError, "source links differ"
+            with (
+                self.subTest(parents=parents),
+                self.assertRaisesRegex(ValueError, "source links differ"),
             ):
                 validate_candidate_review(review, self.report)
 

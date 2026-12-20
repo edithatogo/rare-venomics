@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "review_id": "methylation-candidate-intake-recheck-d3194b01",
+  "candidate_revision": "d3194b01be67fd6a14a6a8a5a6d237d22c53467e",
+  "scope": {
+    "work_package": "WP-RD-ORCHESTRATION-01",
+    "initial_review": "review-initial-feec6603.json",
+    "boundary": "Exact-source repair recheck of the optional finite candidate metadata contract.",
+    "scientific_admission_review": "not_applicable"
+  },
+  "execution_mode": "independent_read_only_source_recheck",
+  "reviewers": [
+    {
+      "id": "intake_continuation_review",
+      "context": "/root/intake_continuation_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "execution": "Static GitHub source/control-flow review; no project execution."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MCR-R05-01",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Exact ten-accession profile and existing DNA annotation",
+      "evidence": [
+        "production Git blob 834470220001610a2b46987e9c800c79d6d2de47",
+        "test Git blob 3a6239f93abbf13933f5eecc10a2f3fa0e9bfd89"
+      ],
+      "observation": "Exact accession membership and complete-set checks are present. Only GSE97362 may be existing, its legacy modality must be DNA_methylation, and existing file agreement remains required. Added/substituted accessions, omitted records, coherent legacy-RNA relabelling and altered existing modality have committed rejection tests.",
+      "interpretation": "The initial counterexamples are rejected by the inspected source.",
+      "recommended_action": "Retain the guards and receive actual hosted execution.",
+      "status": "resolved"
+    },
+    {
+      "id": "MCR-R05-02",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Derived product and source-overlap preservation",
+      "evidence": [
+        "production Git blob 834470220001610a2b46987e9c800c79d6d2de47",
+        "test Git blob 3a6239f93abbf13933f5eecc10a2f3fa0e9bfd89"
+      ],
+      "observation": "Only GSE207605 may and must have parents; its feature scope and 2374/11910 source counts are fixed. The parent set must match derived filenames. Coordinated reinterpretation, overlap omission/substitution and count changes have committed tests.",
+      "interpretation": "The initial derivative and overlap counterexamples are rejected by the inspected source.",
+      "recommended_action": "Receive actual hosted regression outcomes.",
+      "status": "resolved"
+    },
+    {
+      "id": "MCR-R06-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Validation and serialization before output creation",
+      "evidence": [
+        "production Git blob 834470220001610a2b46987e9c800c79d6d2de47",
+        "test Git blob 3a6239f93abbf13933f5eecc10a2f3fa0e9bfd89"
+      ],
+      "observation": "The existing licence reference must be a nonempty string. Full allow_nan=False serialization occurs before mkdir/exclusive open. Invalid types, empty/NaN references and CLI no-output cases have committed tests.",
+      "interpretation": "The original malformed value and deferred serialization failure cannot create an empty output.",
+      "recommended_action": "Receive actual hosted execution.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "status": "source_review_accepted_hosted_gates_pending",
+    "new_blocking_findings": [],
+    "execution_acceptance": "Not established by a read-only source review."
+  },
+  "limitations": [
+    "No project code or tests were executed by this reviewer.",
+    "No fresh GEO/Hub measurement or assay-quality qualification was performed.",
+    "The sidecar remains reviewed metadata, not independent verification of every source statement."
+  ],
+  "evidence": [
+    {
+      "kind": "candidate_identity",
+      "revision": "d3194b01be67fd6a14a6a8a5a6d237d22c53467e",
+      "parent": "feec660372a1a91a748488eb379248eea93ffa76",
+      "tree": "2facad00dec595e25d1597d7d06a5d05297c6f4c"
+    },
+    {
+      "kind": "production_source",
+      "git_blob": "834470220001610a2b46987e9c800c79d6d2de47",
+      "sha256": "4c79be0a61614b8b224222630e7b9cfcf51869f22e39a6db7a4e0ba4c31f7510"
+    },
+    {
+      "kind": "test_source",
+      "git_blob": "3a6239f93abbf13933f5eecc10a2f3fa0e9bfd89",
+      "sha256": "a5ff86e39bdc6af3467106a4275aa8e900c11ef37d0381e15d1d7c9a9267c9a1"
+    },
+    {
+      "kind": "unchanged_candidate_data",
+      "git_blob": "e5538e7b370b04889e909def5caf49eb8158bf1c",
+      "sha256": "1536ab92986b9ab851b4ef0af94bf78b960908c092104a941ee061af34e7022a"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "MCR-R05-01",
+      "outcome": "Explicit finite-set and legacy-modality rejection."
+    },
+    {
+      "id": "MCR-R05-02",
+      "outcome": "Accession-bound derivative semantics and exact parent/filename comparison."
+    },
+    {
+      "id": "MCR-R06-03",
+      "outcome": "Typed licence reference and serialization-before-create."
+    }
+  ],
+  "strongest_alternative_explanation": "Fixed accessions would be too restrictive for general discovery, but this is the separately versioned ten-accession review. A broader batch requires explicit qualification.",
+  "attempted_falsification": [
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Repeat arbitrary-accession, coherent RNA relabelling and incomplete-batch changes.",
+      "outcome": "Explicit guards reject them; regression tests are present.",
+      "runtime_execution": false
+    },
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Repeat coherent derivative-as-array changes and lost overlap.",
+      "outcome": "Classification or filename/parent correspondence rejects them.",
+      "runtime_execution": false
+    },
+    {
+      "mode": "static_control_flow_trace",
+      "challenge": "Trace nonfinite annotation or any serialization failure relative to filesystem creation.",
+      "outcome": "Validation and full serialization precede output creation.",
+      "runtime_execution": false
+    }
+  ],
+  "decision_impact": {
+    "previous_source_hold": "Lifted for the three inspected findings.",
+    "hosted_gate_hold": "Pending actual execution and receiving-main evidence.",
+    "scientific_admission": false,
+    "transfer_authority": false,
+    "additional_ownership_changes": false
+  }
+}

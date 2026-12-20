@@ -510,7 +510,10 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
     """Validate metadata annotations without adding objects to the intake plan."""
 
     def fields(value: Any, expected: str) -> dict[str, Any]:
-        if not isinstance(value, dict) or set(value) != set(expected.split()):
+        if (
+            not isinstance(value, dict)
+            or set(cast(dict[str, Any], value)) != set(expected.split())
+        ):
             raise ValueError("Unexpected candidate review fields")
         return cast(dict[str, Any], value)
 
@@ -554,9 +557,10 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
         or day(hub["observed_on"]) > integrated
     ):
         raise ValueError("Invalid candidate Hub observation")
-    candidates: list[dict[str, Any]] = review["candidates"]
+    candidates = review["candidates"]
     if not isinstance(candidates, list) or not candidates:
         raise ValueError("Candidate review requires records")
+    candidates = cast(list[dict[str, Any]], candidates)
     existing = {row["accession"]: row for row in report["accessions"]}
     seen: set[str] = set()
     for row in candidates:
@@ -617,9 +621,10 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
             "geo_assay_records source_listed_idat_channels source_listed_idat_pairs "
             "independent_participants derived_source_observations selected_cpgs",
         )
-        groups: dict[str, Any] = row["group_counts"]
+        groups = row["group_counts"]
         if not isinstance(groups, dict):
             raise ValueError("Invalid candidate group counts")
+        groups = cast(dict[str, Any], groups)
         for value in [*counts.values(), *groups.values()]:
             if value is not None and (type(value) is not int or value < 0):
                 raise ValueError("Candidate counts must be nonnegative integers or unknown")
@@ -637,10 +642,12 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
             or (pairs is not None and (pairs * 2 != channels or pairs > n))
         ):
             raise ValueError("Candidate count denominators or independence differ")
-        parents: list[str] = row["derivative_of"]
+        parents = row["derivative_of"]
+        if not isinstance(parents, list):
+            raise ValueError("Invalid candidate derivative sources")
+        parents = cast(list[Any], parents)
         if (
-            not isinstance(parents, list)
-            or any(
+            any(
                 not isinstance(p, str) or re.fullmatch(r"GSE[1-9][0-9]*", p) is None
                 for p in parents
             )
@@ -682,9 +689,10 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
                 or not listing["interpretation"].strip()
             ):
                 raise ValueError("Invalid candidate archive metadata")
-        files: list[dict[str, Any]] = row["source_files"]
+        files = row["source_files"]
         if not isinstance(files, list) or not files:
             raise ValueError("Candidate requires source file observations")
+        files = cast(list[dict[str, Any]], files)
         filenames: set[str] = set()
         for obj in files:
             fields(
@@ -752,12 +760,12 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
             )
         ):
             raise ValueError("Candidate access cannot clear source rights or selection holds")
-        limits: list[str] = row["scientific_limits"]
-        if not isinstance(limits, list) or not limits or not all(
-            isinstance(v, str) and v.strip() for v in limits
-        ):
+        limits = row["scientific_limits"]
+        if not isinstance(limits, list) or not limits:
             raise ValueError("Candidate requires explicit scientific limits")
-    if seen != CANDIDATE_ACCESSIONS:
+        if not all(isinstance(v, str) and v.strip() for v in cast(list[Any], limits)):
+            raise ValueError("Candidate requires explicit scientific limits")
+    if frozenset(seen) != CANDIDATE_ACCESSIONS:
         raise ValueError("Candidate review must include the exact ten observed accessions")
     return review
 
