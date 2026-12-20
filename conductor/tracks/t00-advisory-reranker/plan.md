@@ -54,8 +54,10 @@ task-quality and label-policy phases remain open.
   controls, reusing existing request validation, ranking and canonical digests.
 - [x] Document complete-inventory judgments, current-case binding, temporal and
   family boundaries, missingness and the explicit limits of declared provenance.
-- [ ] Complete independent exact-source review and current-base hosted/native
-  qualification of this substantive addition through the existing candidate.
+- [x] Complete independent exact-source review and repair the four identified
+  input-integrity findings; retain the exact reviewed source identities.
+- [ ] Complete current-base hosted/native qualification of this substantive
+  addition through the existing candidate.
 - [ ] Receive the qualified current candidate and verify its main-tree results.
 
 The [reference protocol][reference-protocol] distinguishes positive, explicit
