@@ -18,7 +18,7 @@ on:
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-reference-check, hosted-gold, hosted-graph, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
       gold_run_id:
         description: Successful current-main medallion run for hosted-gold only
         required: false
@@ -38,7 +38,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -2076,3 +2076,119 @@ jobs:
             "$RUNNER_TEMP/graph-publication/encoder-warm.json" \
             "$RUNNER_TEMP/graph-publication/dry-output" \
             "$RUNNER_TEMP/graph-publication/publish-output"
+
+  hosted-rare-disease:
+    # Finish the existing scheduled writers before preserving study artifacts.
+    # Their unrelated source holds cannot suppress independently verified evidence.
+    needs: [strict-gate, hosted-pipeline, hosted-catalogue]
+    if: >-
+      always() && needs.strict-gate.result == 'success' &&
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-rare-disease'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Initialize ephemeral study retention paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/rare-disease-publication/evidence"
+          printf '%s\n' \
+            "RD_WORK=$RUNNER_TEMP/rare-disease-publication" \
+            "HF_HOME=$RUNNER_TEMP/rare-disease-publication/hub-cache" \
+            "UV_CACHE_DIR=$RUNNER_TEMP/rare-disease-publication/uv-cache" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Recheck exact current-main Strict authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: >-
+          uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py
+          --source-revision "$SOURCE_REVISION"
+          --receipt "$RD_WORK/evidence/strict-gate.json"
+      - name: Install and audit the frozen publisher runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen python -m pip_audit --strict \
+            --format cyclonedx-json --output "$RD_WORK/evidence/python-runtime.cyclonedx.json"
+      - name: Inventory the actual installed publisher runtime
+        id: runtime-sbom
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@c4a65ab4656eeb75447c7c5f701826a5b9410e79
+        with:
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/rare-disease-publication/evidence/syft
+      - name: Scan the actual installed publisher runtime
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        with:
+          sbom: ${{ steps.runtime-sbom.outputs.sbom }}
+          mode: enforce
+          severity-cutoff: critical
+          source-sha: ${{ github.sha }}
+          source-role: build-source
+          output-directory: ${{ runner.temp }}/rare-disease-publication/evidence/grype
+          artifact-name: grype-rare-disease-publication-${{ github.sha }}
+          upload-artifact: 'false'
+      - name: Receive public study artifacts and every frozen source input
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen python tools/hf-release/rare_disease_evidence.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$RD_WORK/dry-run"
+          --receipt "$RD_WORK/evidence/dry-run.json"
+      - name: Preserve the identical qualified selection with scoped OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen python tools/hf-release/rare_disease_evidence.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$RD_WORK/upload"
+          --receipt "$RD_WORK/evidence/publication.json"
+          --expected-dry-run "$RD_WORK/evidence/dry-run.json"
+          --upload
+      - name: Retain publication and complete immutable readback evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-publication-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rare-disease-publication/evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Remove ephemeral source, output and cache bytes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- "$RUNNER_TEMP/rare-disease-publication/dry-run" \
+            "$RUNNER_TEMP/rare-disease-publication/upload" \
+            "$RUNNER_TEMP/rare-disease-publication/hub-cache" \
+            "$RUNNER_TEMP/rare-disease-publication/uv-cache"

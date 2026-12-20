@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_public_planning_retention_profile_review",
+  "status": "approved_public_metadata_profile",
+  "profile_id": "rare_disease_public_planning_v1",
+  "scope": "public_planning_only",
+  "reviewed_members": 61,
+  "reviewed_on": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "observed_at_utc": "2026-12-20 01:59:51 UTC",
+  "reviewer": {
+    "agent": "/root/graph_remaining_audit",
+    "role": "independent read-only public-metadata, source-scope and rights reviewer",
+    "actual_independent_review": true,
+    "implementation_author": false,
+    "review_document_author": true
+  },
+  "approval_basis": "Owner-directed GitHub-runner execution and eligible immutable Hub preservation, existing source-specific metadata permissions, exact producer identity, and the bounded profile specified below. This is a profile/specification review; implementation and receiving evidence remain separate.",
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "seed": {
+    "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "source_tree": "b1bbc4effd0c74910adb652c926f6084a77ec423",
+    "workflow_path": ".github/workflows/rare-disease-orchestration.yml",
+    "workflow_id": 458961521,
+    "run_id": 50565030576,
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "artifact_id": 17341066182,
+    "artifact_name": "rare-disease-plan-50565030576-1",
+    "archive_bytes": 251041,
+    "archive_sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+    "member_count": 61,
+    "uncompressed_member_bytes": 8750082,
+    "output_manifest": {
+      "path": "rare-disease-plan/output-manifest.json",
+      "bytes": 23485,
+      "sha256": "a665e49dcc6ba38fd6917d0409ad3d964e4ed63fbf7eda2ac9a9fe52385f5119",
+      "declared_objects": 57
+    },
+    "frozen_inventory": {
+      "path": "rare-disease-plan/frozen-inventory.json",
+      "bytes": 3194144,
+      "sha256": "6014b3aedc3ecc3ad74c0e5f7e694cce4a05d7287c4a0895a5e19caeab9177b0",
+      "freeze_id": "4a48730121c6233ad24c39b5ddd5dcfa6f635c021b208e8fd467a74b9f0cd6e2",
+      "freeze_id_is_raw_file_sha256": false
+    },
+    "code_content_revision": "b40e5c1f2b3652356276f82b84c83aace3d1cc95d86d30ce1c02b127dc814d65"
+  },
+  "observed_content": {
+    "graph_scope": "public_catalogue_binding",
+    "graph_nodes": 612,
+    "graph_links": 625,
+    "node_kind_counts": {
+      "assay": 588,
+      "cohort": 8,
+      "file": 16
+    },
+    "link_relation_counts": {
+      "cohort_file": 37,
+      "in_cohort": 588
+    },
+    "participant_nodes": 0,
+    "family_nodes": 0,
+    "private_sample_rows": 0,
+    "eligible_sample_rows": 0,
+    "design_rows": 0,
+    "canonical_studies": [
+      "E0",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "all_study_reports_held": true,
+    "scientific_admission": false,
+    "publication_uploaded": false,
+    "source_tree_dirty": false,
+    "exclusion_identifiers": "Public GSM accessions only in the inspected exclusion tables; assay membership is not a person or independence assertion.",
+    "source_metadata_only": "The frozen closure contains repository code, plans, rights/provenance receipts, source manifests and the existing factual public catalogue projection. Referenced source matrices and raw archives are not copied by this profile."
+  },
+  "checks_performed": [
+    "Downloaded the original public producer artifact into RAM and independently verified its complete length and SHA256.",
+    "Enumerated all 61 original ZIP member names and independently computed each member's byte length and SHA256; names were unique and paths were bounded.",
+    "Compared all 57 output-manifest members with original bytes and declared lengths/digests; every comparison matched.",
+    "Read the frozen source-file list: exactly 62 unique paths and 3,984,465 source bytes. Seed source hashes below are the producer's frozen declarations; the publisher must separately verify the actual source blobs.",
+    "Inspected run/publication/scientific flags, typed graph node and relation types, study report statuses, eligible/design table cardinalities and exclusion identifier shapes without printing sample rows.",
+    "Read the source-specific notices listed below at the exact seed source revision and independently hashed their returned original text bytes.",
+    "Verified the workflow's public main-only hosted producer route and observed the selected completed successful workflow-dispatch run through GitHub metadata."
+  ],
+  "future_run_profile": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "workflow_path": ".github/workflows/rare-disease-orchestration.yml",
+    "workflow_id": 458961521,
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "required_run_status": "completed",
+    "required_run_conclusion": "success",
+    "mode": "dry-run",
+    "required_graph_scope": "public_catalogue_binding",
+    "scientific_admission": false,
+    "allowed_archive_member_paths": [
+      "rare-disease-plan/T02.inputs.json",
+      "rare-disease-plan/T02.receipt.json",
+      "rare-disease-plan/T03.inputs.json",
+      "rare-disease-plan/T03.receipt.json",
+      "rare-disease-plan/T04.inputs.json",
+      "rare-disease-plan/T04.receipt.json",
+      "rare-disease-plan/benchmark.json",
+      "rare-disease-plan/environment.json",
+      "rare-disease-plan/frozen-inventory.json",
+      "rare-disease-plan/graph.json",
+      "rare-disease-plan/input-inventory.json",
+      "rare-disease-plan/output-manifest.json",
+      "rare-disease-plan/preprocessing.json",
+      "rare-disease-plan/result.json",
+      "rare-disease-plan/run.json",
+      "rare-disease-plan/studies/E0/contrasts.json",
+      "rare-disease-plan/studies/E0/design-report.json",
+      "rare-disease-plan/studies/E0/eligible-samples.tsv",
+      "rare-disease-plan/studies/E0/exclusions.tsv",
+      "rare-disease-plan/studies/E0/missing-combinations.json",
+      "rare-disease-plan/studies/E2/contrasts.json",
+      "rare-disease-plan/studies/E2/design-00.tsv",
+      "rare-disease-plan/studies/E2/design-01.tsv",
+      "rare-disease-plan/studies/E2/design-02.tsv",
+      "rare-disease-plan/studies/E2/design-report.json",
+      "rare-disease-plan/studies/E2/eligible-samples.tsv",
+      "rare-disease-plan/studies/E2/exclusions.tsv",
+      "rare-disease-plan/studies/E2/missing-combinations.json",
+      "rare-disease-plan/studies/E3/contrasts.json",
+      "rare-disease-plan/studies/E3/design-00.tsv",
+      "rare-disease-plan/studies/E3/design-01.tsv",
+      "rare-disease-plan/studies/E3/design-02.tsv",
+      "rare-disease-plan/studies/E3/design-03.tsv",
+      "rare-disease-plan/studies/E3/design-report.json",
+      "rare-disease-plan/studies/E3/eligible-samples.tsv",
+      "rare-disease-plan/studies/E3/exclusions.tsv",
+      "rare-disease-plan/studies/E3/missing-combinations.json",
+      "rare-disease-plan/studies/E4/contrasts.json",
+      "rare-disease-plan/studies/E4/design-00.tsv",
+      "rare-disease-plan/studies/E4/design-01.tsv",
+      "rare-disease-plan/studies/E4/design-report.json",
+      "rare-disease-plan/studies/E4/eligible-samples.tsv",
+      "rare-disease-plan/studies/E4/exclusions.tsv",
+      "rare-disease-plan/studies/E4/missing-combinations.json",
+      "rare-disease-plan/studies/E5/contrasts.json",
+      "rare-disease-plan/studies/E5/design-00.tsv",
+      "rare-disease-plan/studies/E5/design-report.json",
+      "rare-disease-plan/studies/E5/eligible-samples.tsv",
+      "rare-disease-plan/studies/E5/exclusions.tsv",
+      "rare-disease-plan/studies/E5/missing-combinations.json",
+      "rare-disease-plan/studies/E6/contrasts.json",
+      "rare-disease-plan/studies/E6/design-00.tsv",
+      "rare-disease-plan/studies/E6/design-01.tsv",
+      "rare-disease-plan/studies/E6/design-report.json",
+      "rare-disease-plan/studies/E6/eligible-samples.tsv",
+      "rare-disease-plan/studies/E6/exclusions.tsv",
+      "rare-disease-plan/studies/E6/missing-combinations.json",
+      "rare-disease-plan/study-definitions.json",
+      "rare-disease-hub-inventory.json",
+      "rare-disease-summary-index.json",
+      "rare-disease-hub-inventory.json.whole-release.json"
+    ],
+    "required_member_count": 61,
+    "source_path_policy": "Exactly the 62 finite frozen source paths listed below; no additional path, symlink target, local private input or reconstructed scientific record.",
+    "source_byte_policy": "Preserve each producer-frozen source blob unchanged, verify its length and SHA256 against the immutable producer source tree, and retain the repository path. Later eligible main runs may have new source bytes only within the same reviewed public planning profile and current source-specific permissions.",
+    "canonical_content_policy": "Use only the current trusted publisher/verifier implementation to verify canonical planning content against the immutable producer source tree. Historical source is read as data; do not execute or import historical producer code.",
+    "producer_binding_policy": "Bind repository, workflow, event, main branch, source commit/tree, run attempt, artifact ID and whole-artifact digest before processing. Follow the existing trusted publisher and current-main qualification gates.",
+    "reject": [
+      "Private execution or native/fitted scientific output",
+      "Unknown archive member layout or changed frozen source path set",
+      "Participant/family identity expansion or non-public clinical, genotype, phenotype, contact or linkage content",
+      "Source- or rights-inconsistent content, missing required notices, altered source blobs or non-canonical output",
+      "New data family, analysis mode, scientific acceptance boundary or publication permission outside this profile"
+    ]
+  },
+  "preservation_contract": {
+    "preserve_all_original_member_bytes": true,
+    "original_member_records": [
+      {
+        "path": "rare-disease-plan/T02.inputs.json",
+        "bytes": 1075863,
+        "sha256": "f1d621c72e4fbcfec88c948ba3e574582866bf734f0c0c77fa0d028ee56fc5eb"
+      },
+      {
+        "path": "rare-disease-plan/T02.receipt.json",
+        "bytes": 1486,
+        "sha256": "9391394f3bfa66e009de231564fbe5b9339cbf37913cfbaa1d9e7d6b5d7cfb60"
+      },
+      {
+        "path": "rare-disease-plan/T03.inputs.json",
+        "bytes": 237075,
+        "sha256": "840305e6c507e67ef8988dc5fb1203faf79a8059efe0f305a4544b5aacfb11ca"
+      },
+      {
+        "path": "rare-disease-plan/T03.receipt.json",
+        "bytes": 704,
+        "sha256": "b84d0ba5528164b3b94636db89fcd25ed5a7fd013863bd86f0dd8f78c037abb4"
+      },
+      {
+        "path": "rare-disease-plan/T04.inputs.json",
+        "bytes": 744266,
+        "sha256": "5ddc90f798b9d95d88d809786dc116db5766c7af91bcbd1443a12735e67d5c35"
+      },
+      {
+        "path": "rare-disease-plan/T04.receipt.json",
+        "bytes": 717,
+        "sha256": "69e648b5523b3904df31eaebb6ba33611edb6e9c8fbc004e43b84f3fb6096f22"
+      },
+      {
+        "path": "rare-disease-plan/benchmark.json",
+        "bytes": 88,
+        "sha256": "70e739329e028dd67240ce0c8e03926b9a228fcd798ecc632b256db2208ba965"
+      },
+      {
+        "path": "rare-disease-plan/environment.json",
+        "bytes": 659,
+        "sha256": "61118eb4a46248dab69385d73af7a06a088e27567b5c2c2f81675fa2a0797bdd"
+      },
+      {
+        "path": "rare-disease-plan/frozen-inventory.json",
+        "bytes": 3194144,
+        "sha256": "6014b3aedc3ecc3ad74c0e5f7e694cce4a05d7287c4a0895a5e19caeab9177b0"
+      },
+      {
+        "path": "rare-disease-plan/graph.json",
+        "bytes": 740172,
+        "sha256": "bfe0ffd5b235758c3553b6f85cd3df00c3bccd26c3a4cb291d503ec57a96c4e8"
+      },
+      {
+        "path": "rare-disease-plan/input-inventory.json",
+        "bytes": 66263,
+        "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+      },
+      {
+        "path": "rare-disease-plan/output-manifest.json",
+        "bytes": 23485,
+        "sha256": "a665e49dcc6ba38fd6917d0409ad3d964e4ed63fbf7eda2ac9a9fe52385f5119"
+      },
+      {
+        "path": "rare-disease-plan/preprocessing.json",
+        "bytes": 589,
+        "sha256": "db4571bf25bcc5eaddf7460e39e87fc7f69efc914eeba3944caab6ffd54372dc"
+      },
+      {
+        "path": "rare-disease-plan/result.json",
+        "bytes": 6171,
+        "sha256": "cd00e24cf864783596e0d8f80e7fd5227e2129542e081db2e823098f9bf63e77"
+      },
+      {
+        "path": "rare-disease-plan/run.json",
+        "bytes": 3527,
+        "sha256": "82727fabcbdf2b1b9ba16ee1fb9bee93c0f48c5b1bd1410c274df522a20b88cb"
+      },
+      {
+        "path": "rare-disease-plan/studies/E0/contrasts.json",
+        "bytes": 22,
+        "sha256": "601c9eae031b1e1b19c7bc1cbeca0b7f337b8e8f03f1e9dfda1026a4e789b935"
+      },
+      {
+        "path": "rare-disease-plan/studies/E0/design-report.json",
+        "bytes": 1286,
+        "sha256": "63f3423fa5e2ec14e0baadb07ed0eda14caf8148d334dd821d864b2d2783fb91"
+      },
+      {
+        "path": "rare-disease-plan/studies/E0/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E0/exclusions.tsv",
+        "bytes": 24,
+        "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4"
+      },
+      {
+        "path": "rare-disease-plan/studies/E0/missing-combinations.json",
+        "bytes": 25,
+        "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/contrasts.json",
+        "bytes": 974,
+        "sha256": "a5fc9a865c4054f200de85e13cde58234cbe3c115290aeaae3bc5e3ef8fd9189"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/design-00.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/design-01.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/design-02.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/design-report.json",
+        "bytes": 711763,
+        "sha256": "7d3b2ee93cfe3be017db75e22de0983c7b81bfad555ec47dcae336c0592a658a"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/exclusions.tsv",
+        "bytes": 112589,
+        "sha256": "c7a2e450cc4b9658a23802615a6214ceee707b4701df16c7293d0232a468a8ca"
+      },
+      {
+        "path": "rare-disease-plan/studies/E2/missing-combinations.json",
+        "bytes": 25,
+        "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/contrasts.json",
+        "bytes": 1291,
+        "sha256": "0d86193168e948d961aa804bf63bc1c99e4f70f40d9e3bbe16b4e2664fe9943c"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/design-00.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/design-01.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/design-02.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/design-03.tsv",
+        "bytes": 31,
+        "sha256": "1696328beee4c2535b4571db973ca32e6c65ae238664d6bdec15764dd2e42a70"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/design-report.json",
+        "bytes": 234282,
+        "sha256": "2f3339748ddca5101290b9a5406fc3f2e082ea9569d1b003e7bf3ce5e1e99f88"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/exclusions.tsv",
+        "bytes": 48194,
+        "sha256": "bdc031e8e82a9d696443ae4fe9394706e1b682f9872a8fd7d27d17c0ea4d0334"
+      },
+      {
+        "path": "rare-disease-plan/studies/E3/missing-combinations.json",
+        "bytes": 25,
+        "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/contrasts.json",
+        "bytes": 1370,
+        "sha256": "9878fb354fd13530db08d3d1c56248a66a8ec97c5421cfd30ac9e0bc8fa7e6d5"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/design-00.tsv",
+        "bytes": 45,
+        "sha256": "233a1caf05d205f7ead22ed2a87e1668b779451a1640aad08d22cb3550508227"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/design-01.tsv",
+        "bytes": 30,
+        "sha256": "6c0a240566995152723d699e46b5841356751f25abd29638a38f06ff56ae8e81"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/design-report.json",
+        "bytes": 198107,
+        "sha256": "b4d420bb44510649685b94c0f63d4c0757e024488076295bc8be402a75fd66ef"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/exclusions.tsv",
+        "bytes": 56397,
+        "sha256": "24a081efabfdd2381391b94f3e1356667efade0129a8ab8810406c16a307ffb5"
+      },
+      {
+        "path": "rare-disease-plan/studies/E4/missing-combinations.json",
+        "bytes": 25,
+        "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/contrasts.json",
+        "bytes": 22,
+        "sha256": "601c9eae031b1e1b19c7bc1cbeca0b7f337b8e8f03f1e9dfda1026a4e789b935"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/design-00.tsv",
+        "bytes": 96,
+        "sha256": "45ae2c417255cb55908a0f6af362897bc8c096e335389bfd2e0fbcea79702472"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/design-report.json",
+        "bytes": 663657,
+        "sha256": "ea9dd4d626147ad83500c5eb9caf5bc5ca8640f08483825d0a20be047170201e"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/exclusions.tsv",
+        "bytes": 187174,
+        "sha256": "0a69370aa317da839081f08a7865fdf80ba52f157ad17f068e6071fd4e572554"
+      },
+      {
+        "path": "rare-disease-plan/studies/E5/missing-combinations.json",
+        "bytes": 4419,
+        "sha256": "da1bc28251d1afabc619095701f21eb26bd7a56af23f2679d78a02e91b4ec45e"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/contrasts.json",
+        "bytes": 22,
+        "sha256": "601c9eae031b1e1b19c7bc1cbeca0b7f337b8e8f03f1e9dfda1026a4e789b935"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/design-00.tsv",
+        "bytes": 30,
+        "sha256": "6c0a240566995152723d699e46b5841356751f25abd29638a38f06ff56ae8e81"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/design-01.tsv",
+        "bytes": 29,
+        "sha256": "c94944eb771f602cf15da9214a45fd77e336e9041cc47a89935ec1c49d8cf46a"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/design-report.json",
+        "bytes": 205379,
+        "sha256": "1ccf7fcc29bd958f93517fcac736e1755efb129635e2f263ee1e1eb6f1acdc92"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/eligible-samples.tsv",
+        "bytes": 63,
+        "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/exclusions.tsv",
+        "bytes": 55524,
+        "sha256": "5559ea374314cb312ab87623a7f9ed15156f30344e43c2cc2bd3066ce8492988"
+      },
+      {
+        "path": "rare-disease-plan/studies/E6/missing-combinations.json",
+        "bytes": 2925,
+        "sha256": "5fd00393d041416fc9e10d13dc911564a36c322ab9225ce3ce52913068375016"
+      },
+      {
+        "path": "rare-disease-plan/study-definitions.json",
+        "bytes": 38246,
+        "sha256": "c79618c61076ed510eef0f84d99688b0179a0a7549437318eb2ffb1052c29010"
+      },
+      {
+        "path": "rare-disease-hub-inventory.json",
+        "bytes": 78857,
+        "sha256": "af44367480f3df1998bad5b1123f938a31bf6c40cafa734405048067224afc16"
+      },
+      {
+        "path": "rare-disease-summary-index.json",
+        "bytes": 573,
+        "sha256": "b3703d53ee690d9411fa14c7cf7353c19128a82585342a280b574fa9835012fc"
+      },
+      {
+        "path": "rare-disease-hub-inventory.json.whole-release.json",
+        "bytes": 50851,
+        "sha256": "055be777ae3071ffd8de0b11f237bdd504d8ccf4805ad6edc1c815bcda22ab4c"
+      }
+    ],
+    "source_file_count": 62,
+    "source_file_bytes": 3984465,
+    "source_files": [
+      {
+        "bytes": 4208,
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "786bd984290a265677f3dbf9d08cf5c4553b05fa014cea55e0094d880e7feb68"
+      },
+      {
+        "bytes": 103807,
+        "path": "conductor/dependencies.json",
+        "sha256": "7dcd34952f290d7cc230f8cbcd1e1b79db8116f2c5cd3feeedcc15994c40f200"
+      },
+      {
+        "bytes": 51484,
+        "path": "conductor/tracks/t01-sources/plan.md",
+        "sha256": "0e37de82c84e8974da25236a368d166d88a6240c595e4ad1f97e423a17f0a117"
+      },
+      {
+        "bytes": 28648,
+        "path": "conductor/tracks/t02-kabuki/plan.md",
+        "sha256": "ca1f97446978e88f68c8be7f8dcd13d7a9517d48198297d4cb5e8b0cecca32fe"
+      },
+      {
+        "bytes": 7653,
+        "path": "conductor/tracks/t03-comparison/spec.md",
+        "sha256": "e307e364d037d2ec780ff8561c1789dbb2889f916445c4591f736aee1194065d"
+      },
+      {
+        "bytes": 7056,
+        "path": "conductor/tracks/t04-hierarchical/spec.md",
+        "sha256": "ab8e0b31f1b3a1b0e979b704a24537ac4a5bce0e47d7cdf573a5a00fe3186557"
+      },
+      {
+        "bytes": 3422,
+        "path": "conductor/tracks/t05-multiomics/spec.md",
+        "sha256": "2da3f734471ac51108eda83703bcefcf013618c290a98b1859ee1df207242a75"
+      },
+      {
+        "bytes": 5274,
+        "path": "conductor/tracks/t07-backend-qualification/n1.md",
+        "sha256": "685f667de5df98db9a951b8e42a23188551ebe1d6824c6e0b19e0b3f2300ca82"
+      },
+      {
+        "bytes": 11619,
+        "path": "research/analyses.md",
+        "sha256": "7498e0b14cef5b7b61b16898b804e0bf9996cd8c7fb3fff7871605ee65eb91dd"
+      },
+      {
+        "bytes": 15306,
+        "path": "research/datasets.md",
+        "sha256": "a049d29451244431349f4c26ccaff982df7b17c869fa64675d1539be137ea828"
+      },
+      {
+        "bytes": 41944,
+        "path": "research/experiment-publication-plan.md",
+        "sha256": "76bfbb46faa9f28247cd6c3640d9e27fd1a6b7ce3285e27e3d8833de5882d91b"
+      },
+      {
+        "bytes": 34535,
+        "path": "research/experiments/pipeline.json",
+        "sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013"
+      },
+      {
+        "bytes": 106470,
+        "path": "research/experiments/source-dispositions.json",
+        "sha256": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e"
+      },
+      {
+        "bytes": 273896,
+        "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
+        "sha256": "56cd5f5d1be19a8e78012f14270ea8ee049a96bee8a2b1c1b3f8ea972f52c0c3"
+      },
+      {
+        "bytes": 66263,
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+        "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+      },
+      {
+        "bytes": 25302,
+        "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+        "sha256": "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e"
+      },
+      {
+        "bytes": 27929,
+        "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+        "sha256": "3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1"
+      },
+      {
+        "bytes": 16884,
+        "path": "research/qualification/first-science-2026-12-10/protocol.md",
+        "sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417"
+      },
+      {
+        "bytes": 20691,
+        "path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+        "sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
+      },
+      {
+        "bytes": 35783,
+        "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+      },
+      {
+        "bytes": 5751,
+        "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+        "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6"
+      },
+      {
+        "bytes": 1124,
+        "path": "research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/pairing-reconciliation.json",
+        "sha256": "52f02f3e43fc8a30a47aa338212efc4ae5ba5dece2ec18428bd5c993a2cc76c3"
+      },
+      {
+        "bytes": 3623,
+        "path": "research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/provenance.json",
+        "sha256": "f098f9ec314b58bcb04c5dd98d416aa8c705a8b1802b35f538bbcaf51bfd6bc4"
+      },
+      {
+        "bytes": 80450,
+        "path": "research/registries/dataset-rights.json",
+        "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+      },
+      {
+        "bytes": 25631,
+        "path": "research/registries/v02-source-feasibility.json",
+        "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f"
+      },
+      {
+        "bytes": 5832,
+        "path": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+        "sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428"
+      },
+      {
+        "bytes": 992318,
+        "path": "research/releases/2026-12-08-catalogue-refresh/tables/assays.jsonl",
+        "sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb"
+      },
+      {
+        "bytes": 37716,
+        "path": "research/releases/2026-12-08-catalogue-refresh/tables/datasets.jsonl",
+        "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2"
+      },
+      {
+        "bytes": 1089982,
+        "path": "research/releases/2026-12-08-catalogue-refresh/tables/files.jsonl",
+        "sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf"
+      },
+      {
+        "bytes": 3428,
+        "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+        "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731"
+      },
+      {
+        "bytes": 2858,
+        "path": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+        "sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab"
+      },
+      {
+        "bytes": 3882,
+        "path": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+        "sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea"
+      },
+      {
+        "bytes": 4126,
+        "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+        "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41"
+      },
+      {
+        "bytes": 13488,
+        "path": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+        "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf"
+      },
+      {
+        "bytes": 3770,
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+        "sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f"
+      },
+      {
+        "bytes": 6096,
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+        "sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540"
+      },
+      {
+        "bytes": 24031,
+        "path": "research/study-evidence/studies.json",
+        "sha256": "7917358c76dbefca99b209e9395dbf6944e79194765cbb00794fbc1d8eef982e"
+      },
+      {
+        "bytes": 7693,
+        "path": "scripts/cohort_archive_preflight.py",
+        "sha256": "8f66ba27e802aa7ee2d616cf9539b0a0ca09c50eda34936572493b0d3e42a924"
+      },
+      {
+        "bytes": 22377,
+        "path": "scripts/cohort_inference.py",
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd"
+      },
+      {
+        "bytes": 14192,
+        "path": "scripts/cohort_input_inventory.py",
+        "sha256": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e"
+      },
+      {
+        "bytes": 14902,
+        "path": "scripts/cohort_m_receive.py",
+        "sha256": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b"
+      },
+      {
+        "bytes": 20274,
+        "path": "scripts/cohort_native_qc.py",
+        "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+      },
+      {
+        "bytes": 19045,
+        "path": "scripts/cohort_qc_orchestration.py",
+        "sha256": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0"
+      },
+      {
+        "bytes": 11327,
+        "path": "scripts/cohort_transfer.py",
+        "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892"
+      },
+      {
+        "bytes": 52835,
+        "path": "scripts/experiment_pipeline.py",
+        "sha256": "d9e30452d41d6d2cbaaa7f65c596a8c33066de0f87697e470bfd7be69ee22292"
+      },
+      {
+        "bytes": 18741,
+        "path": "scripts/kabuki_benchmark_replay.py",
+        "sha256": "fba82ce878a86bf0ca41e117672652bfaa686058617449cde0da1e13bcea204e"
+      },
+      {
+        "bytes": 27353,
+        "path": "scripts/kabuki_replay_outputs.py",
+        "sha256": "384c2300ae30871eda764e9b75ad317f29324949f6a0ad02d6458ed1bd2f4c96"
+      },
+      {
+        "bytes": 23882,
+        "path": "scripts/methylation_catalogue_reconcile.py",
+        "sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda"
+      },
+      {
+        "bytes": 17460,
+        "path": "scripts/native_cohort_inference.R",
+        "sha256": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800"
+      },
+      {
+        "bytes": 13496,
+        "path": "scripts/native_cohort_qc.R",
+        "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4"
+      },
+      {
+        "bytes": 17580,
+        "path": "scripts/native_named_consumer.R",
+        "sha256": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77"
+      },
+      {
+        "bytes": 11081,
+        "path": "scripts/post_qc_design.py",
+        "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9"
+      },
+      {
+        "bytes": 32428,
+        "path": "scripts/rare_disease_batch.py",
+        "sha256": "c7d5f8c9664dbb2adbd5f76195991952262e2e813d2275d860091c65d24d34da"
+      },
+      {
+        "bytes": 20572,
+        "path": "scripts/rare_disease_graph.py",
+        "sha256": "a6d73e421a81e30e98f80ad2b12363f29f78a88ab71e36cb025faad384485b5e"
+      },
+      {
+        "bytes": 36302,
+        "path": "scripts/studies_orchestrator.py",
+        "sha256": "463c4a8e0bf0c9f8b32bfe69bb677bb1be8f893605031c6b5a778d7f26685514"
+      },
+      {
+        "bytes": 14189,
+        "path": "scripts/study_design.py",
+        "sha256": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791"
+      },
+      {
+        "bytes": 32303,
+        "path": "scripts/study_evidence_graph.py",
+        "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+      },
+      {
+        "bytes": 15118,
+        "path": "scripts/study_graph_sources.py",
+        "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+      },
+      {
+        "bytes": 42973,
+        "path": "tools/hf-release/pipeline.py",
+        "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+      },
+      {
+        "bytes": 53297,
+        "path": "tools/hf-release/publisher.py",
+        "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada"
+      },
+      {
+        "bytes": 499,
+        "path": "tools/hf-release/pyproject.toml",
+        "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972"
+      },
+      {
+        "bytes": 252266,
+        "path": "tools/hf-release/uv.lock",
+        "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+      }
+    ],
+    "source_records_evidence_origin": "Exact declarations from the independently hash-verified seed frozen-inventory.json; actual source-byte equality remains a mandatory publisher check.",
+    "additional_notice_count": 9,
+    "additional_notice_bytes": 39612,
+    "required_notices": [
+      {
+        "path": "LICENSE",
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-NOTICE.md",
+        "bytes": 3206,
+        "sha256": "abc40127d6075ae88dc71cae07aea103ecea87b83c9798c21010aa858796307c",
+        "git_blob": "ed4ca91ddc34af50bc58fb689b625a7d60bbd58f"
+      },
+      {
+        "path": "research/releases/2026-12-08-catalogue-refresh/NOTICE.md",
+        "bytes": 3136,
+        "sha256": "9654f6ebd5bc400a86de2bf0a98938596e4f8acde81ecb5b8ce86def0ba820a4",
+        "git_blob": "c9a0ac5c99a3439b0495c8a5f09a33632c9b9a20"
+      },
+      {
+        "path": "research/releases/2026-12-08-geo-originals/NOTICE.md",
+        "bytes": 1268,
+        "sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+        "git_blob": "c7d3c54cc707f45d55d03c0fb7f16d7cbd2de519"
+      },
+      {
+        "path": "research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md",
+        "bytes": 2976,
+        "sha256": "ecb7db1f693e1a08c098c6a0dc61c3a79f336804d24d4438acc02af3ae270647",
+        "git_blob": "0e224af7643949b1bce6657cc9134db63acd72d5"
+      },
+      {
+        "path": "research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md",
+        "bytes": 4404,
+        "sha256": "9b883f0557127c3dedcefb813519968f7633feb5473988fdf35ea69205815d12",
+        "git_blob": "fa9c154ccb5db86cd36712f38e0096bc2d2fe38e"
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-processed-originals/NOTICE.md",
+        "bytes": 5810,
+        "sha256": "5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3",
+        "git_blob": "0f35795a92f0b36cb97dd410ac0ebdc3539ea09f"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+        "bytes": 3749,
+        "sha256": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8",
+        "git_blob": "2c379e367023da7e7611f429fcbebe8f2ccf3cba"
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md",
+        "bytes": 3705,
+        "sha256": "d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e",
+        "git_blob": "ffdd66ec57ca491ed220b39727a6624555cdc142"
+      },
+      {
+        "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+        "bytes": 4126,
+        "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41",
+        "git_blob": "7121f6f591c8212cba4ce0f75931fbd0b8805257"
+      }
+    ],
+    "notice_byte_policy": "Preserve the original LICENSE and source-specific NOTICE files from the same immutable producer source tree. The Kabuki neural ChIP notice is already in the 62-path frozen closure; the other nine are additional attribution/rights context.",
+    "immutable_hub_refs_required": true,
+    "complete_remote_readback_required": true,
+    "failures_holds_and_uncertain_links_preserved": true,
+    "consumer_activation": "none"
+  },
+  "rights_limits": [
+    "Apache-2.0 applies to the repository work under its LICENSE; it is not assigned as a blanket licence to source data, GEO deposits, vendor resources or third-party metadata.",
+    "The catalogue snapshot is the previously reviewed factual, allowlisted GEO/PRIDE projection. Retain original study/accession/provider attribution and its existing source-specific metadata basis.",
+    "Controlled companion data, source contact details, unrestricted clinical text, personal traits, variant values and inferred individual identities remain outside the public metadata projection.",
+    "PXD003403 factual catalogue metadata does not permit its legacy proteomics payloads; no retrospective blanket PRIDE CC0 claim is made.",
+    "GEO original-source notices are retained as provenance context. This profile copies their manifests/notices and existing metadata only; it does not newly acquire, republish or interpret referenced numerical/raw source objects.",
+    "The reference-members NOTICE records unresolved resource-specific rights for HM450.address and the 20220123 mask or exact derivatives. Preserve that hold. Neither annotation-native-gene-pairs.tsv nor technical-cohort-qc-denominator.txt is authorized for public upload by this profile.",
+    "Public GSM identifiers remain assay accessions. Preserving cohort membership or a source-reported recruitment tier does not create a person, family, donor match, independence certificate or scientific admission.",
+    "Unresolved rights, failed source receipts and missing/non-estimable designs remain explicit. Preservation changes no frozen N1, historical scientific acceptance or analysis eligibility.",
+    "Other data families, private material, actual native cohort fits and changed publication scopes require their own review."
+  ],
+  "dissent_and_repairs": [
+    {
+      "finding": "The semantic freeze_id was initially described as the frozen file SHA256.",
+      "resolution": "Verified original file bytes give SHA256 6014b3ae...; retained freeze_id 4a487301... separately with explicit scope. Full values are recorded in seed.frozen_inventory.",
+      "status": "resolved_in_this_review"
+    },
+    {
+      "finding": "Source-file closure alone omits most attribution notices and LICENSE.",
+      "resolution": "Approval requires nine additional original notice/license files; the Kabuki neural ChIP notice is already frozen.",
+      "status": "required_profile_condition"
+    }
+  ],
+  "receiving_limits": {
+    "implementation_review": "pending exact candidate code review",
+    "current_profile_receiving": "pending hosted candidate tests, trusted publisher transfer and immutable full readback",
+    "no_new_scientific_analysis": true,
+    "no_local_repository_or_dataset_retention": true,
+    "no_global_recovery_claim": true
+  }
+}
