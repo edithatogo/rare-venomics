@@ -21,20 +21,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
-        with:
-          egress-policy: block
-          allowed-endpoints: >
-            eutils.ncbi.nlm.nih.gov:443
-            www.ncbi.nlm.nih.gov:443
-            www.ebi.ac.uk:443
-            www.omicsdi.org:443
-            zenodo.org:443
-            github.com:443
-            api.github.com:443
-            results-receiver.actions.githubusercontent.com:443
-            prod.app-api.stepsecurity.io:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
