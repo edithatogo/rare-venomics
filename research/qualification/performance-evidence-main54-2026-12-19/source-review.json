@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "record_type": "performance_evidence_preservation_source_review",
+  "status": "source_review_accepted_hosted_receiving_pending",
+  "purpose": "Preserve the complete existing main54 invented A/A canary through the unchanged sole publisher.",
+  "base": {
+    "repository": "edithatogo/rare-venomics",
+    "revision": "7fb67099237ed932c86d47ceb6ad4d9a6d2b1a38",
+    "tree": "fa5b87b19fe8d1fbe36860f3b95a0d2733054806",
+    "reservation_commit": "ee92b1590dfd73cf490fa342f4586c108f7e94ff"
+  },
+  "owned_paths": [
+    "research/experiments/performance-evidence.json",
+    "tools/hf-release/tests/test_performance_evidence.py",
+    "research/experiments/performance-evidence-history/2026-12-19-original-eight.json",
+    "research/qualification/performance-evidence-main54-2026-12-19/source-review.json"
+  ],
+  "existing_format": {
+    "name": "rv_canary_v1",
+    "worker_schema_verification": "executed",
+    "original_member_count": 15,
+    "adapter_path": "tools/hf-release/performance_evidence.py",
+    "adapter_git_blob": "5c5506fcf10748e8849d19bba86c7083d424778b",
+    "workflow_path": ".github/workflows/publish-hf.yml",
+    "workflow_git_blob": "8cd84568bc6aaecbbb2135e542ddd901161a3e5c",
+    "adapter_changed": false,
+    "workflow_changed": false,
+    "archive_budget_bytes": 8388608,
+    "archive_budget_changed": false,
+    "publication_route": "Existing manual hosted-performance target with its exact-current-main Strict gate, inherited verifier, scoped publisher and complete immutable readback."
+  },
+  "artifact": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "workflow_path": ".github/workflows/native-methylaid-qc.yml",
+    "workflow_id": 441936482,
+    "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "run_id": 50502417641,
+    "run_attempt": 1,
+    "conclusion": "success",
+    "artifact_id": 17315891712,
+    "artifact_name": "performance-canary-54cb5d777e10d3448d691fe15fff978f0874abef",
+    "size_bytes": 17072,
+    "sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+    "format": "rv_canary_v1",
+    "block": null,
+    "record_state": "complete",
+    "worker_schema_verification": "executed",
+    "zip_members": {
+      "artifact-hashes.json": 1737,
+      "attempt.json": 438,
+      "environment.json": 1012,
+      "evaluation.json": 982,
+      "oracle-binding.json": 2462,
+      "parameters.json": 728,
+      "plan.json": 1747,
+      "producer-pin.json": 2116,
+      "protocol.json": 370,
+      "raw-receipt.json": 9635,
+      "receipt.json": 1798,
+      "research-definition.json": 1984,
+      "research-run.json": 5712,
+      "research-verification.json": 2497,
+      "source-closure.json": 6590
+    },
+    "event": "push",
+    "created_at": "2026-12-19T15:03:18Z"
+  },
+  "metadata_receiving": {
+    "receiver": "/root/rust_science_assurance",
+    "mode": "bounded metadata-only archive in RAM",
+    "whole_archive_size_bytes": 17072,
+    "whole_archive_sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+    "whole_archive_identity_verified": true,
+    "complete_inventory_matches_existing_format": true,
+    "member_crc32_and_sha256_verified": true,
+    "original_artifact_hash_inventory_verified": true,
+    "original_worker_envelope_binding_verified": true,
+    "members": [
+      {
+        "crc32": "09ebd089",
+        "path": "artifact-hashes.json",
+        "sha256": "c8c3027122f5239b08c3722ff15014323f5e909f46a3ea9e92a5d96ccdbe894d",
+        "size_bytes": 1737
+      },
+      {
+        "crc32": "ad486e7c",
+        "path": "attempt.json",
+        "sha256": "25638bcbb08d51c722914c1ba6b49163d7e894be0e20ef6ee53b6cab18ca2395",
+        "size_bytes": 438
+      },
+      {
+        "crc32": "839001a0",
+        "path": "environment.json",
+        "sha256": "388d51510fcb2ebf7d53b64ff23ca6fbc8f32020af473f1afcf19a095f8a170b",
+        "size_bytes": 1012
+      },
+      {
+        "crc32": "987657ef",
+        "path": "evaluation.json",
+        "sha256": "2a450d163dc8797a3a6d4980a85bde6d82aef3ddaf1ba847da3db3b18623f9e8",
+        "size_bytes": 982
+      },
+      {
+        "crc32": "e6b62476",
+        "path": "oracle-binding.json",
+        "sha256": "571b433a1ee17f0375e3795e52328d2765a3b6319a657e1f6ef836404c188eb1",
+        "size_bytes": 2462
+      },
+      {
+        "crc32": "1c864433",
+        "path": "parameters.json",
+        "sha256": "e893dd98098fa8e829485c3dcaffe4b33b3bc31cfaa0c237f2343d3c31193896",
+        "size_bytes": 728
+      },
+      {
+        "crc32": "6a93aa33",
+        "path": "plan.json",
+        "sha256": "a5cc9e5a6ce1f43b1fc52d988e427d5f82d381d823d13c5e73a91d59d6b8487b",
+        "size_bytes": 1747
+      },
+      {
+        "crc32": "76bdb7c6",
+        "path": "producer-pin.json",
+        "sha256": "7ba3e363ceee444ed6b06d5edaecd3e228b0b1f4cc519d3f43cd1d63e3eb27e3",
+        "size_bytes": 2116
+      },
+      {
+        "crc32": "01e52c28",
+        "path": "protocol.json",
+        "sha256": "a5b2b24b86b7334cb7b6e2c960608745c407537362db53f9b06b96f41fb6032d",
+        "size_bytes": 370
+      },
+      {
+        "crc32": "286cae33",
+        "path": "raw-receipt.json",
+        "sha256": "bf0e9a644d168a17977f5527e45d8b03506198f81f1bf59b3dbc9ccdb63ac791",
+        "size_bytes": 9635
+      },
+      {
+        "crc32": "ff693ee6",
+        "path": "receipt.json",
+        "sha256": "8927ce5ddb144a9da943c4aa07e31ba4e0348ee410ef50051a6831434b00208a",
+        "size_bytes": 1798
+      },
+      {
+        "crc32": "d2e427c2",
+        "path": "research-definition.json",
+        "sha256": "c98ec4209a6db9f45a4816c676ca36fd032db215d176f75e0c4f47b8b34690fa",
+        "size_bytes": 1984
+      },
+      {
+        "crc32": "26ce5116",
+        "path": "research-run.json",
+        "sha256": "94af8bbb3078972f5a139c200f2e26f4f26b68640effbaa146f6227e41a62eb5",
+        "size_bytes": 5712
+      },
+      {
+        "crc32": "1b39246c",
+        "path": "research-verification.json",
+        "sha256": "23c5063d89103d899cc4c5fabadc2716513944b99f03fbf6ff61691fdd128c59",
+        "size_bytes": 2497
+      },
+      {
+        "crc32": "2a0ac7a8",
+        "path": "source-closure.json",
+        "sha256": "b10a7d950d93416b794e611d8b5a738b1c9e7f1d2be38ad251f7532e4ed8f9fa",
+        "size_bytes": 6590
+      }
+    ],
+    "underlying_assay_or_RDS_received": false,
+    "binary_or_reference_payload_received": false,
+    "repository_code_executed": false,
+    "inherited_verifier_reexecuted": false,
+    "local_artifact_retention": false,
+    "publication_performed": false
+  },
+  "rights_scope": {
+    "existing_publisher_basis": "Public invented qualification data",
+    "original_oracle_scope": "invented_HM450_native_intermediate_summary_only",
+    "producer_source_paths": [
+      ".github/workflows/native-methylaid-qc.yml",
+      "scripts/tests/performance_harness_canary.py"
+    ],
+    "basis": "The fixed producer and original oracle-binding describe invented native intermediate summaries. This complete archive contains only the 15 existing-format JSON evidence records; no assay, IDAT, RDS, reference table or executable payload is included.",
+    "scope_limit": "This receiving supplies no redistribution basis for the separate technical-array, SeSAMe or mixed reference-enrichment artifacts."
+  },
+  "preserved_history": {
+    "path": "research/experiments/performance-evidence-history/2026-12-19-original-eight.json",
+    "original_path": "research/experiments/performance-evidence.json",
+    "original_git_blob": "f41569fc094ac2661e36db5341432f08c3a72ec4",
+    "size_bytes": 26512,
+    "sha256": "55dbb609354d69a15489d05269b6ebe033b02dcc9d7ccc3994533ab795845076",
+    "original_artifact_count": 8,
+    "byte_for_byte_copy": true,
+    "historical_Hub_plans_and_payloads_modified": false,
+    "historical_original_dispositions_modified": false,
+    "explanation": "The new active plan is a one-family preservation batch. The previous eight-family plan is retained verbatim here and remains available at its original immutable source and existing immutable Hub revisions."
+  },
+  "original_outcome": {
+    "status": "completed_inconclusive",
+    "classification": "inconclusive",
+    "attempted_blocks": 1,
+    "expected_pairs": 1,
+    "command_scope": "eight invocations; excludes metadata/download/cleanup overhead",
+    "scientific_admission": false,
+    "speedup_claim": false,
+    "acceptance_authorized": false,
+    "provenance_verified": false,
+    "independent_blocks_verified": false,
+    "original_research_envelope_validation": "pending_separate_central_verifier",
+    "separate_worker_envelope_valid": true,
+    "separate_worker_producer_authentication_verified": false,
+    "separate_worker_durable_retention_verified": false,
+    "separate_worker_scientific_status_verified": false,
+    "interpretation": "Preserve the original completed-inconclusive observation and the separately executed worker report without rewriting either record or converting preservation into performance or scientific acceptance."
+  },
+  "other_main54_families": [
+    {
+      "family": "P1 allocation and reference diagnostics",
+      "artifact_id": 17315793746,
+      "archive_size_bytes": 9739595,
+      "archive_sha256": "240462da13233675eea550b81d35a0b5e8bc80b692e03e0ccc94d44ce019fbd7",
+      "archive_hash_scope": "provider-declared; earlier receiving verified selected metadata only",
+      "disposition": "excluded_from_this_batch",
+      "reason": "The mixed archive exceeds the unchanged 8 MiB bound and contains reference-enrichment evidence outside the invented canary format.",
+      "bounded_followthrough": "The producer creates detection signal/control tables synthetically. Preserving only the source revision, detection protocol and allocation comparison would require an explicit selected-metadata format with complete identity and provenance verification; the current adapter preserves complete archives and offers no such format."
+    },
+    {
+      "family": "Native QC",
+      "artifact_id": 17315921446,
+      "archive_size_bytes": 17125,
+      "archive_sha256": "90ebe367e6804907ee38737b485b1f16c07786af15b51ced0f392e71dc2f96f5",
+      "archive_hash_scope": "provider-declared; earlier receiving verified selected metadata only",
+      "disposition": "excluded_from_this_batch",
+      "reason": "The TSV/source/runtime and technical-array contracts are distinct from the rv_canary_v1 research envelope.",
+      "bounded_followthrough": "The invented summary subset is separable. Any preservation format must explicitly validate its complete metric family and separately resolve the scope of technical-array evidence; public artifact availability alone supplies no new redistribution basis."
+    },
+    {
+      "family": "SeSAMe technical repair and profile",
+      "artifact_id": 17316238478,
+      "archive_size_bytes": 40149,
+      "archive_sha256": "425341e9b6fcd114942276a9c0bbbb79e1398190e5b4d1f4910c734fc3e28960",
+      "archive_hash_scope": "provider-declared; earlier receiving verified selected metadata only",
+      "disposition": "excluded_from_this_batch",
+      "reason": "Public technical cell-line/reference-stage comparison and profiler metadata require their own explicit evidence format and redistribution-scope review.",
+      "bounded_followthrough": "Do not label these original reference-derived records as invented data, publish the original RDS/assay inputs, or infer production/scientific/performance admission from numerical agreement."
+    }
+  ],
+  "candidate_files": [
+    {
+      "path": "research/experiments/performance-evidence-history/2026-12-19-original-eight.json",
+      "size_bytes": 26512,
+      "sha256": "55dbb609354d69a15489d05269b6ebe033b02dcc9d7ccc3994533ab795845076"
+    },
+    {
+      "path": "research/experiments/performance-evidence.json",
+      "size_bytes": 1547,
+      "sha256": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729"
+    },
+    {
+      "path": "tools/hf-release/tests/test_performance_evidence.py",
+      "size_bytes": 56040,
+      "sha256": "6a9535027190bc21074b045887ad757b3ed16ff5e86a89d9f6522ddb57f683bb"
+    }
+  ],
+  "regression_scope": "The existing observed-plan test now checks the exact one-family artifact and 15-member executed-worker contract, and validates the complete original eight-family plan with a fixed byte digest. All existing authority, member-inventory, budget, verifier, cache and publication negative controls are unchanged.",
+  "independent_source_review": {
+    "status": "accepted_source_only",
+    "reviewed_candidate_commit": "0303c7ff051e47441dfa886829646f37709b2aa8",
+    "reviewers": [
+      {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "decision": "accepted_source_only",
+        "review_mode": "source review with independent bounded metadata-only artifact receiving",
+        "scope": [
+          "The complete four-path contribution and exact original historical-plan Git blob.",
+          "All 15 artifact member sizes and SHA256 identities, independently received in RAM, and the original worker envelope binding.",
+          "The recorded original-outcome and worker projections against the independently verified member identities; the inconclusive and false authority flags remain unchanged.",
+          "Current and historical plan regression assertions, with existing negative controls unchanged.",
+          "The unchanged publisher adapter, workflow, format and bounds."
+        ],
+        "repository_code_executed": false,
+        "hosted_candidate_tests_executed": false,
+        "inherited_verifier_reexecuted": false,
+        "new_immutable_Hub_preservation_observed": false
+      }
+    ],
+    "execution_claimed": false,
+    "remaining_gate": "Integrated-source hosted qualification and the existing source-bound sole-publisher receiving, inherited verification and immutable full readback remain pending."
+  },
+  "receiving_requirements": [
+    "Independent review of the four changed paths and exact historical-plan identity.",
+    "Exact integrated-source native hook and Strict gates on free public hosted runners; no local repository execution.",
+    "Existing hosted-performance dry-run must authenticate the original provider run/artifact, receive the complete metadata archive and execute the inherited verifier without altering original flags.",
+    "Only the existing sole publisher may commit the new plan and its three preservation objects; verify every object by full immutable readback before recording durable retention."
+  ],
+  "acceptance_limits": {
+    "at_candidate_authoring": {
+      "hosted_candidate_tests_executed": false,
+      "new_immutable_Hub_preservation_observed": false
+    },
+    "scientific_admission": false,
+    "performance_acceptance": false,
+    "prospective_maturity_completed": false,
+    "scope": "This increment preserves one prior canary observation. It does not close the other three artifact families, numerical tail discrepancies, source-reference rights, or the prospectively frozen maturity window."
+  }
+}

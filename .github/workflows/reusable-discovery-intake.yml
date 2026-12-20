@@ -21,6 +21,26 @@ on:
 
   workflow_dispatch:
     inputs:
+      inspect_proteomexchange_source_metadata:
+        description: Receive the fixed historical ProteomeXchange announcement inventory
+        required: false
+        type: boolean
+        default: false
+      inspect_ena_source_metadata:
+        description: Receive fixed ENA run and file metadata without sequence downloads
+        required: false
+        type: boolean
+        default: false
+      inspect_bronze_source_metadata:
+        description: Receive fixed Bronze source metadata with private provider paths
+        required: false
+        type: boolean
+        default: false
+      inspect_pride_search_evidence:
+        description: Qualify the exact opaque PRIDE SEARCH object without publication
+        required: false
+        type: boolean
+        default: false
       inspect_pmc_supplement_members:
         description: Inspect only the three pinned ZIP member inventories and bounded notices
         required: false
@@ -161,5 +181,215 @@ jobs:
         with:
           name: pmc-supplement-members-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/pmc-supplement-members/inspection.json
+          if-no-files-found: error
+          retention-days: 14
+
+  bronze-source-metadata:
+    name: Receive fixed Bronze source metadata
+    if: >-
+      inputs.inspect_bronze_source_metadata &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Require the exact current main checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          bronze_checked_out_revision=$(git rev-parse HEAD)
+          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
+          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Install the pinned native catalogue toolchain
+        run: rustup toolchain install 1.95.0 --profile minimal
+      - name: Receive fixed source metadata and preserve individual dispositions
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/bronze_source_inventory.py \
+            --source-revision "$GITHUB_SHA" \
+            --work-dir "$RUNNER_TEMP/bronze-source-inventory-work" \
+            --receipt "$RUNNER_TEMP/bronze-source-inventory-receipt.json"
+      - name: Preserve only the projected source metadata receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: bronze-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bronze-source-inventory-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  pride-search-evidence:
+    name: Qualify the fixed opaque PRIDE SEARCH object
+    if: >-
+      inputs.inspect_pride_search_evidence &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Require the exact current main checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          bronze_checked_out_revision=$(git rev-parse HEAD)
+          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
+          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Qualify the exact selected object with private transport metadata
+        env:
+          HF_HOME: ${{ runner.temp }}/pride-search-evidence-work/hf
+          HF_HUB_CACHE: ${{ runner.temp }}/pride-search-evidence-work/hf/hub
+          HF_XET_CACHE: ${{ runner.temp }}/pride-search-evidence-work/hf/xet
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python tools/hf-release/pride_search_evidence.py \
+            --source-revision "$GITHUB_SHA" \
+            --work-dir "$RUNNER_TEMP/pride-search-evidence-work" \
+            --receipt "$RUNNER_TEMP/pride-search-evidence-receipt.json"
+      - name: Preserve only the opaque qualification receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: pride-search-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pride-search-evidence-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  ena-source-metadata:
+    name: Receive fixed ENA run and file metadata
+    if: >-
+      inputs.inspect_ena_source_metadata &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Require the exact current main checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          bronze_checked_out_revision=$(git rev-parse HEAD)
+          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
+          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive only fixed project run and file metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/ena_source_inventory.py \
+            --source-revision "$GITHUB_SHA" \
+            --work-dir "$RUNNER_TEMP/ena-source-inventory-work" \
+            --receipt "$RUNNER_TEMP/ena-source-inventory-receipt.json"
+      - name: Preserve only the projected ENA metadata receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ena-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ena-source-inventory-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  proteomexchange-source-metadata:
+    name: Receive the fixed ProteomeXchange announcement metadata
+    if: >-
+      inputs.inspect_proteomexchange_source_metadata &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Require the exact current main checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          bronze_checked_out_revision=$(git rev-parse HEAD)
+          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
+          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive only the fixed historical announcement inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/proteomexchange_source_inventory.py \
+            --source-revision "$GITHUB_SHA" \
+            --work-dir "$RUNNER_TEMP/proteomexchange-source-inventory-work" \
+            --receipt "$RUNNER_TEMP/proteomexchange-source-inventory-receipt.json"
+      - name: Preserve only the projected announcement metadata receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: proteomexchange-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proteomexchange-source-inventory-receipt.json
           if-no-files-found: error
           retention-days: 14

@@ -28,6 +28,10 @@
       "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
     },
     {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05"
+    },
+    {
       "path": "tools/hf-release/publisher.py",
       "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada"
     },
@@ -52,6 +56,12 @@
       "finding_sha256": "6a35e29f833a283db56e44478f36cc788c3b81c4a8551920327f1b934fd15eed",
       "reason": "Independent PR425 source review compares main ff44489bd3746b5c1d309917ae843317ded02a13 with candidate d7d29a20c9f09ba9dabc5b21de8e215034ee2b98. The publisher changes only a second exact allowlist of 15 reviewed CPIC workbook names at the 2026-12-11 edition and its exact-membership check. No wildcard source permission is introduced. bytes_payload computes Git-compatible identity with usedforsecurity=False alongside SHA-256 and length. Its function body is byte-identical to the accepted baseline. Publisher readback enforces expected SHA-256; Git identity is not represented as collision-resistant. The two retained complete OpenGrep 1.33.1 findings have byte-identical source slices, displaced only by five lines and 244 bytes; the declaration is a prospective exact-source/finding rebinding, not a claim that a new scanner execution already passed. The archive change selects only an exact full registered inventory or an archive-scoped subset, retains missing-release holds, and enforces each selected registered manifest digest before reconciliation. The unchanged hosted exact-set guard must match the actual four-file scan, these complete findings, zero analysis errors and the expected scanner exit; any discrepancy fails. Engine, p/python rules, WARNING/ERROR severities and scanner exit policy are unchanged.",
       "review_url": "https://github.com/edithatogo/rare-venomics/pull/425#issuecomment-7863928979"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "finding_sha256": "9b24b7e7431c3fd629a76199123b29230574d2236af44d9e0de9fb097cf94ad9",
+      "reason": "Separate agent /root/p1_lake_graph_engine independently received the successful bounded diagnostic from PR 440 assurance run 50505575197, attempt 1, job 155838333234, on tested source f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1 (the same tree as candidate 94259237810e540d3f5bb8a4598b298f7eb174a6). It verified artifact 17316522657 and its exact projected receipt, ten source files, three findings, zero analysis errors, both unchanged prior fingerprints and completed raw cleanup. This exact warning at line 622 correctly detects SHA-1 use. Its security applicability is absent: download must complete pub.verify_file validation of the fixed size of 21493014 bytes and full SHA-256 before hashlib.sha1(usedforsecurity=False) is constructed. That calculation adds only a historical compatibility comparison with the provider checksum-list entry, whose source file is separately pinned by SHA-256. SHA-1 cannot replace or bypass SHA-256 and size validation. New publication and occupied replay also require full immutable pipeline.remote_bytes and the fixed original SHA-256 and size before publication_verified. The source SHA-256 is 91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05. Preserve the provider's explicitly unknown checksum-algorithm declaration, all rights and scientific holds, engine 1.33.1, p/python selector, WARNING/ERROR severities and scanner exit policy. This independently reviewed disposition is limited to the exact finding. It changes no code and adds no blanket rule exclusion or automatic disposition. The fresh exact-set gate must still match this complete finding and all existing dispositions.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/440#issue-7123332775"
     }
   ]
 }

@@ -282,8 +282,24 @@ def verifier_report(bundle, source):
 class ContractTests(unittest.TestCase):
     def test_observed_plan_and_synthetic_plan_keep_exact_archive_pins(self):
         actual = evidence.read_plan((evidence.ROOT / evidence.PLAN).read_bytes())
-        self.assertEqual(actual["artifacts"][0]["artifact_id"], 17293841116)
-        self.assertEqual(len(actual["artifacts"][0]["zip_members"]), 14)
+        self.assertEqual(len(actual["artifacts"]), 1)
+        self.assertEqual(actual["artifacts"][0]["artifact_id"], 17315891712)
+        self.assertEqual(len(actual["artifacts"][0]["zip_members"]), 15)
+        self.assertEqual(actual["artifacts"][0]["worker_schema_verification"], "executed")
+        historical_path = (
+            evidence.ROOT
+            / "research/experiments/performance-evidence-history"
+            / "2026-12-19-original-eight.json"
+        )
+        historical_raw = historical_path.read_bytes()
+        self.assertEqual(
+            evidence.pipeline.digest(historical_raw),
+            "55dbb609354d69a15489d05269b6ebe033b02dcc9d7ccc3994533ab795845076",
+        )
+        historical = evidence.read_plan(historical_raw)
+        self.assertEqual(len(historical["artifacts"]), 8)
+        self.assertEqual(historical["artifacts"][0]["artifact_id"], 17293841116)
+        self.assertEqual(len(historical["artifacts"][0]["zip_members"]), 14)
         plan, source, _files, _zipped = fixture()
         self.assertEqual(evidence.read_plan(evidence.canonical(plan)), plan)
         self.assertEqual(evidence.archived_source(source)["head_revision"], REVISION)
