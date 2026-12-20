@@ -1,6 +1,6 @@
 {
   "id": "WP-A07-ADVISORY-RERANKER-01",
-  "objective": "Qualify the optional read-only public CPU advisory pipeline, connecting source-bound full-corpus dense retrieval to existing deterministic and lexical candidate selection and the request-bound reranker, while preserving the original baseline and all independent task-quality and action-policy holds.",
+  "objective": "Qualify the optional read-only public CPU advisory pipeline, connecting source-bound full-corpus dense retrieval to existing deterministic and lexical candidate selection and the request-bound reranker, and comparing declared source-bound relevance references, while preserving the original baseline and all independent task-quality and action-policy holds.",
   "status": "active",
   "milestones": [
     "A07.operational_maturity"
@@ -21,7 +21,10 @@
     "Reconstruct dense inputs from the validated whole current snapshot and actual catalogue/package bytes; reject stale, incomplete or invalid embedding receipts and use full-corpus scores before existing per-kind shortlist limits.",
     "Preserve the byte-identical default lexical request/report, deterministic rule precedence, Renovate and empty-work bypass, per-kind and total bounds, and separate the original baseline from lexical ordering conditional on hybrid-selected candidates.",
     "Reuse the existing pinned BGE encoder, shared optional runtime and cached MiniLM reranker on free public CPU runners. Retain cold/offline-warm vector replay, separate request identities, all four development comparisons and independent-quality/reference/label holds.",
-    "Receive the substantive adapter only after independent exact-source review, current-base native-hook and complete hosted checks, actual integrated model execution and receiving-main verification; historical pilot receipts alone do not qualify changed adapter source."
+    "Receive the substantive adapter only after independent exact-source review, current-base native-hook and complete hosted checks, actual integrated model execution and receiving-main verification; historical pilot receipts alone do not qualify changed adapter source.",
+    "Compare one to four declared advisory methods against an exhaustive full-inventory reference with positive, none and unresolved judgments for labels, packages and precedents; keep shortlist recall separate from ranking metrics.",
+    "Bind all methods to the same current case cohort, input and candidate inventory; retain complete method missingness, explicit denominators, deterministic-only cases and baseline-paired changes without manufacturing an empty successful ranking.",
+    "Enforce declared update-time partitions and linked-family isolation, retain annotation/exposure declarations and reject prediction-exposed held-out declarations. Keep source authentication, prior freeze, independence, calibration, model execution, real-task quality and action authority unestablished."
   ],
   "context": [
     "AGENTS.md",
@@ -34,14 +37,17 @@
     "research/ci-plan.md",
     "research/qualification/advisory-reranker-2026-12-17/README.md",
     "conductor/tracks/t00-assurance/dense-retrieval.md",
-    "research/qualification/advisory-reranker-2026-12-17/receiving.json"
+    "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+    "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md"
   ],
   "writers": [
     {
       "owner": "workflow_fit",
       "paths": [
         "scripts/advisory_triage.py",
-        "scripts/tests/test_advisory_triage.py"
+        "scripts/tests/test_advisory_triage.py",
+        "scripts/advisory_reference_evaluation.py",
+        "scripts/tests/test_advisory_reference_evaluation.py"
       ]
     },
     {
@@ -73,7 +79,9 @@
         "conductor/tracks/t00-assurance/dense-retrieval.md",
         "research/qualification/dense-retrieval-2026-12-17/cases.json",
         "research/qualification/dense-retrieval-2026-12-17/README.md",
-        "research/qualification/advisory-reranker-2026-12-17/dense-adapter-review.json"
+        "research/qualification/advisory-reranker-2026-12-17/dense-adapter-review.json",
+        "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json"
       ]
     }
   ],
@@ -99,6 +107,11 @@
       "path": "research/qualification/advisory-reranker-2026-12-17/dense-adapter-review.json",
       "sha256": "3ba6303fab6f8829af3aee379810c6eb6841bc53d25b44e913fe5e0812842d8a",
       "source_sha": "da38ea5d13b314f1c9fced9f7b8101f7082b97cd"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+      "sha256": "d9caf755caff2eaf3d0a9cc3f684bc713f3457340163b46c4c6ea43a4bc6da6e"
     }
   ],
   "exclusions": [
@@ -113,6 +126,8 @@
     "Substantive 20 December continuation reconciles original PR368 and PR371 receiving before reusing their implementation. Keep the source-bound historical observations, original failures, ownership-driven expectation changes and distinct current-baseline denominator in receiving.json. The package remains active for adapter acceptance and later independent task evaluation.",
     "The accepted bounded WP-DENSE-RETRIEVAL-01 increment releases its core, tests, workflow and documentation reservations to this package. T08 retains the shared encoder, encoder tests, model-lock maintenance and the dense coordination-record reservation. In this same integration, root performs only the source-bound receiving update to that coordination record under its existing T08/root ownership; no T08 implementation path is edited.",
     "Only committed synthetic advisory snapshots enter the added hosted comparison. The explicit development_advisory_snapshots scope cannot establish independently judged real-task performance, production routing, calibrated labels or scientific admission. The original standalone lexical path remains the default.",
-    "workflow_fit is the sole writer of advisory_triage.py and its tests. retrieval_adapter_review contributes only the existing advisory workflow; root integrates dense-scope changes and documentation. Independent reviewers do not edit the files they review."
+    "workflow_fit is the sole writer of advisory_triage.py and its tests. retrieval_adapter_review contributes only the existing advisory workflow; root integrates dense-scope changes and documentation. Independent reviewers do not edit the files they review.",
+    "The reference-comparison continuation is received serially through this existing PR445 package. workflow_fit writes only the new advisory_reference_evaluation.py and its tests; root owns the protocol, review record and existing package/plan integration. Existing adapter and shared encoder ownership remain intact.",
+    "The reference adapter reports agreement with caller-supplied annotations and supplied catalogue/package-source digests. Snapshot update-time partitions, declared review flags and syntactically valid protocol hashes do not authenticate original-triage text, annotation independence or a prior freeze. No real reference cohort or held-out evaluation is invented by this increment."
   ]
 }

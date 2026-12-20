@@ -48,6 +48,26 @@ task-quality and label-policy phases remain open.
 
 ## Phase 2: real-task qualification
 
+### Reference comparison infrastructure
+
+- [x] Implement the bounded advisory reference adapter and synthetic contract
+  controls, reusing existing request validation, ranking and canonical digests.
+- [x] Document complete-inventory judgments, current-case binding, temporal and
+  family boundaries, missingness and the explicit limits of declared provenance.
+- [ ] Complete independent exact-source review and current-base hosted/native
+  qualification of this substantive addition through the existing candidate.
+- [ ] Receive the qualified current candidate and verify its main-tree results.
+
+The [reference protocol][reference-protocol] distinguishes positive, explicit
+negative and unresolved judgments for labels, packages and precedents. It
+separates retrieval recall from ordering quality, preserves unavailable method
+results, and reports baseline-paired outcomes with complete denominators.
+Supplied source hashes and review declarations do not authenticate a historical
+freeze or establish independence. Synthetic controls are implementation evidence;
+no independently adjudicated real-task cohort is added by this increment.
+
+### Real-task evidence and decision
+
 - [ ] Assemble eligible historical issue, PR and CI cases; independently
   adjudicate relevant packages, labels and contexts, retaining ambiguity.
 - [ ] Freeze grouped, temporal development/calibration/held-out splits.
@@ -78,3 +98,6 @@ admit scientific data. Existing deterministic policy remains authoritative.
 
 [receiving]:
   ../../../research/qualification/advisory-reranker-2026-12-17/receiving.json
+
+[reference-protocol]:
+  ../../../research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md
