@@ -20,9 +20,11 @@ from methylation_catalogue_reconcile import (  # noqa: E402
     main,
     modality,
     reconcile,
+    validate_candidate_review,
 )
 
 SNAPSHOT = ROOT / "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json"
+CANDIDATES = SNAPSHOT.parent / "candidate-reviews/2026-12-20/reviewed-candidates.json"
 
 
 class CatalogueReconciliationTests(unittest.TestCase):
@@ -279,6 +281,263 @@ class CatalogueReconciliationTests(unittest.TestCase):
         with mock.patch.object(Path, "read_bytes", changed):
             with self.assertRaisesRegex(ValueError, "Venomics source labels changed"):
                 reconcile(ROOT, self.snapshot)
+
+
+
+class CandidateReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.review = json.loads(CANDIDATES.read_text())
+        cls.report = reconcile(ROOT, json.loads(SNAPSHOT.read_text()))
+
+    def reject_changes(self, changes):
+        for path, value in changes:
+            with self.subTest(path=path, value=value):
+                review = copy.deepcopy(self.review)
+                target = review
+                for key in path[:-1]:
+                    target = target[key]
+                target[path[-1]] = value
+                with self.assertRaises(ValueError):
+                    validate_candidate_review(review, self.report)
+
+    def test_reviewed_ten_preserve_legacy_intake_and_count_denominators(self):
+        before = copy.deepcopy(self.report)
+        review = validate_candidate_review(self.review, self.report)
+        rows = {row["accession"]: row for row in review["candidates"]}
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(sum(len(row["source_files"]) for row in rows.values()), 53)
+        self.assertEqual(self.report, before)
+        self.assertEqual(self.report["intake_counts"], {"skip_exact": 20})
+        self.assertNotIn("candidate_review", self.report)
+        self.assertEqual(rows["GSE111629"]["counts"]["geo_assay_records"], 572)
+        self.assertEqual(rows["GSE111629"]["counts"]["source_listed_idat_pairs"], 571)
+        self.assertEqual(rows["GSE207605"]["counts"]["geo_assay_records"], 0)
+        self.assertEqual(rows["GSE207605"]["counts"]["derived_source_observations"], 11910)
+        self.assertEqual(rows["GSE207605"]["counts"]["selected_cpgs"], 2374)
+        self.assertTrue(
+            {"GSE40279", "GSE36054", "GSE42861"} <= set(rows["GSE207605"]["derivative_of"])
+        )
+        self.assertEqual(rows["GSE42861"]["source_files"][0]["layer"], "raw")
+        references = {
+            accession
+            for accession, row in rows.items()
+            if any(
+                obj["filename"].endswith("_RAW.tar")
+                and obj["layer"] == "metadata_reference_only"
+                for obj in row["source_files"]
+            )
+        }
+        self.assertEqual(
+            references,
+            {"GSE104451", "GSE52588", "GSE64495", "GSE106648", "GSE40279", "GSE36054"},
+        )
+        self.assertEqual(review["transfer_selection"], [])
+        self.assertFalse(review["grants_scientific_admission"])
+        self.assertFalse(review["grants_transfer_authority"])
+
+    def test_schema_dates_and_observation_pins_cannot_be_ambiguous(self):
+        self.reject_changes(
+            [
+                (["schema_version"], True),
+                (["schema_version"], 2),
+                (["record_type"], "release_manifest"),
+                (["reviewed_on"], "20261218"),
+                (["reviewed_on"], 20261218),
+                (["reviewed_on"], "2026-02-30"),
+                (["integrated_on"], "2026-12-17"),
+                (["evidence"], []),
+                (["evidence", "filename"], ""),
+                (["evidence", "sha256"], "latest"),
+                (["evidence", "sha256"], None),
+                (["hub_observation", "repo_id"], "another/dataset"),
+                (["hub_observation", "revision"], "main"),
+                (["hub_observation", "revision"], None),
+                (["hub_observation", "scope"], "all_payload_bytes"),
+                (["hub_observation", "observed_on"], "2026-12-21"),
+                (["candidates"], []),
+                (["candidates"], {}),
+                (["candidates", 0, "accession"], "GSM1"),
+                (["candidates", 0, "accession"], None),
+                (["candidates", 1, "accession"], "GSE97362"),
+                (["candidates", 0, "modality"], "expression"),
+                (["candidates", 0, "tissue"], ""),
+            ]
+        )
+        for document in (None, [], {**self.review, "release_id": "unreviewed"}):
+            with self.subTest(document_type=type(document)), self.assertRaises(ValueError):
+                validate_candidate_review(document, self.report)
+
+    def test_source_response_hashes_and_dates_are_metadata_only(self):
+        prefix = ["candidates", 1, "source"]
+        self.reject_changes(
+            [
+                (prefix + ["url"], "https://example.invalid/GSE104451"),
+                (prefix + ["metadata_url"], self.review["candidates"][0]["source"]["metadata_url"]),
+                (prefix + ["metadata_hash_scope"], "measurement_payload_bytes"),
+                (prefix + ["metadata_sha256"], "a" * 40),
+                (prefix + ["observed_at"], None),
+                (prefix + ["observed_at"], "2026-12-18"),
+                (prefix + ["observed_at"], "2026-12-19T00:00:00+00:00"),
+                (prefix + ["updated_on"], "2026-12-19"),
+            ]
+        )
+
+    def test_public_listing_cannot_grant_authority_or_override_existing_objects(self):
+        file_prefix = ["candidates", 1, "source_files", 0]
+        self.reject_changes(
+            [
+                (["grants_transfer_authority"], True),
+                (["grants_transfer_authority"], 0),
+                (["grants_scientific_admission"], True),
+                (["grants_scientific_admission"], "false"),
+                (["transfer_selection"], ["GSE104451"]),
+                (["candidates", 0, "role"], "unregistered_candidate"),
+                (["candidates", 1, "hub_presence"], "existing_reconciled_accession"),
+                (["candidates", 1, "research_use_status"], "approved"),
+                (["candidates", 1, "redistribution_status"], "approved"),
+                (["candidates", 1, "access_status"], "controlled"),
+                (["candidates", 1, "licence_evidence"], "public_URL"),
+                (["candidates", 1, "hold_reasons"], []),
+                (file_prefix + ["verified_payload_sha256"], "a" * 64),
+                (
+                    file_prefix + ["verified_payload_sha256"],
+                    self.review["candidates"][1]["source"]["metadata_sha256"],
+                ),
+                (["candidates", 0, "source_files", 0, "provider_size_bytes"], 1),
+                (["candidates", 0, "source_files", 0, "layer"], "processed"),
+            ]
+        )
+        # A locator that looks valid still cannot replace an already reconciled object.
+        review = copy.deepcopy(self.review)
+        obj = review["candidates"][0]["source_files"][0]
+        obj["url"] = obj["url"].replace(obj["filename"], "GSE97362_other.tar")
+        obj["filename"] = "GSE97362_other.tar"
+        with self.assertRaisesRegex(ValueError, "override existing"):
+            validate_candidate_review(review, self.report)
+
+    def test_assay_counts_do_not_become_independent_people(self):
+        prefix = ["candidates", 1, "counts"]
+        self.reject_changes(
+            [
+                (prefix + ["geo_assay_records"], value)
+                for value in (True, -1, "61", 61.0, None)
+            ]
+            + [
+                (prefix + ["source_listed_idat_channels"], None),
+                (prefix + ["independent_participants"], 61),
+                (prefix + ["source_listed_idat_pairs"], 1),
+                (["candidates", 1, "group_counts"], []),
+                (["candidates", 1, "group_counts", "controls"], None),
+                (["candidates", 1, "group_counts", "controls"], 15),
+                (["candidates", 1, "group_counts", "controls"], False),
+                (["candidates", 4, "counts", "source_listed_idat_pairs"], 572),
+                (["candidates", 4, "counts", "geo_assay_records"], 570),
+            ]
+        )
+
+    def test_derivatives_cannot_become_new_full_methylomes(self):
+        prefix = ["candidates", 9]
+        self.reject_changes(
+            [
+                (prefix + ["feature_scope"], "array_methylome"),
+                (prefix + ["counts", "selected_cpgs"], None),
+                (prefix + ["counts", "derived_source_observations"], None),
+                (prefix + ["counts", "geo_assay_records"], 11910),
+                (prefix + ["counts", "source_listed_idat_channels"], 2),
+                (prefix + ["derivative_of"], []),
+                (prefix + ["derivative_of"], "GSE40279"),
+                (prefix + ["derivative_of"], [1]),
+                (prefix + ["derivative_of"], ["GSM1"]),
+                (prefix + ["derivative_of"], ["GSE40279", "GSE40279"]),
+                (prefix + ["derivative_of"], ["GSE207605"]),
+                (prefix + ["source_files", 0, "layer"], "processed"),
+                (["candidates", 1, "counts", "derived_source_observations"], 61),
+                (["candidates", 1, "feature_scope"], "selected_age_cpgs"),
+                (["candidates", 1, "counts", "selected_cpgs"], 2374),
+            ]
+        )
+
+    def test_file_metadata_cannot_substitute_for_measurement_identity(self):
+        prefix = ["candidates", 1]
+        archive = prefix + ["archive_listing"]
+        obj = prefix + ["source_files", 0]
+        self.reject_changes(
+            [
+                (archive + ["url"], "https://example.invalid/filelist.txt"),
+                (archive + ["metadata_sha256"], "unknown"),
+                (archive + ["metadata_hash_scope"], "archive_payload_bytes"),
+                (archive + ["reference_member_count"], True),
+                (archive + ["reference_member_count"], -1),
+                (archive + ["interpretation"], ""),
+                (archive + ["interpretation"], None),
+                (prefix + ["source_files"], []),
+                (prefix + ["source_files"], {}),
+                (obj + ["filename"], "../GSE104451_RAW.tar"),
+                (obj + ["filename"], "GSE104451_/RAW.tar"),
+                (obj + ["filename"], None),
+                (obj + ["url"], "https://example.invalid/GSE104451_RAW.tar"),
+                (obj + ["layer"], "unknown"),
+                (obj + ["layer"], "raw"),
+                (obj + ["description"], ""),
+                (obj + ["description"], None),
+                (obj + ["provider_size_bytes"], True),
+                (obj + ["provider_size_bytes"], -1),
+                (prefix + ["scientific_limits"], []),
+                (prefix + ["scientific_limits"], [""]),
+                (prefix + ["scientific_limits"], "unverified"),
+            ]
+        )
+        review = copy.deepcopy(self.review)
+        files = review["candidates"][1]["source_files"]
+        files.append(copy.deepcopy(files[0]))
+        with self.assertRaisesRegex(ValueError, "duplicate candidate file"):
+            validate_candidate_review(review, self.report)
+
+    def test_cli_appends_separate_review_identity_without_changing_legacy_plan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "candidate-reconciliation.json"
+            command = [
+                "methylation_catalogue_reconcile",
+                "--snapshot",
+                str(SNAPSHOT),
+                "--candidate-review",
+                str(CANDIDATES),
+                "--out",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", command):
+                self.assertEqual(main(), 0)
+                with self.assertRaises(FileExistsError):
+                    main()
+            report = json.loads(output.read_text())
+            section = report.pop("candidate_review")
+            self.assertEqual(section["sha256"], hashlib.sha256(CANDIDATES.read_bytes()).hexdigest())
+            self.assertEqual(section["document"], self.review)
+            report.pop("observation_sha256")
+            report.pop("code_sha256")
+            self.assertEqual(report, self.report)
+
+    def test_invalid_review_fails_before_creating_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bad = root / "invalid.json"
+            document = copy.deepcopy(self.review)
+            document["grants_scientific_admission"] = True
+            bad.write_text(json.dumps(document))
+            output = root / "new-output" / "report.json"
+            command = [
+                "methylation_catalogue_reconcile",
+                "--snapshot",
+                str(SNAPSHOT),
+                "--candidate-review",
+                str(bad),
+                "--out",
+                str(output),
+            ]
+            with mock.patch.object(sys, "argv", command), self.assertRaises(ValueError):
+                main()
+            self.assertFalse(output.parent.exists())
 
 
 if __name__ == "__main__":

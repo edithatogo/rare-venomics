@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "record_type": "methylation_candidate_review",
+  "reviewed_on": "2026-12-18",
+  "integrated_on": "2026-12-20",
+  "evidence": {
+    "filename": "rare-venomics-expanded-disease-assessment-2026-12-18.json",
+    "sha256": "57ffb364f96a143ad95881b7135216ade98faab62f1bae437db4a102df7dcfb6",
+    "representation": "Original UTF-8 JSON assessment; source response hashes below identify metadata, not measurement payloads."
+  },
+  "hub_observation": {
+    "repo_id": "edithatogo/rare-omics-atlas",
+    "revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+    "observed_on": "2026-12-20",
+    "scope": "canonical_accession_directories_only"
+  },
+  "grants_transfer_authority": false,
+  "grants_scientific_admission": false,
+  "transfer_selection": [],
+  "candidates": [
+    {
+      "accession": "GSE97362",
+      "role": "existing_annotation",
+      "condition": "CHARGE, Kabuki, variant-bearing diagnostic groups and controls",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362&targ=self&form=text&view=quick",
+        "metadata_sha256": "5159bb5379cca45f702d49dcf65b2d1eeba94bc72936df3c28ed0b3bbce3e342",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:48:48.625018+00:00",
+        "updated_on": "2020-10-22"
+      },
+      "counts": {
+        "geo_assay_records": 235,
+        "source_listed_idat_channels": 470,
+        "source_listed_idat_pairs": 235,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "CHARGE_label": 19,
+        "CHD7_variant_label": 53,
+        "Kabuki_label": 11,
+        "KMT2D_variant_label": 26,
+        "KDM6A_variant_label": 1,
+        "Control_label": 125
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE97362_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar",
+          "layer": "raw",
+          "provider_size_bytes": 2181539840,
+          "verified_payload_sha256": null,
+          "description": "raw_IDAT_archive_previously_verified"
+        }
+      ],
+      "archive_listing": null,
+      "hub_presence": "existing_reconciled_accession",
+      "access_status": "public_source_listing",
+      "research_use_status": "existing_registered_scope",
+      "redistribution_status": "existing_exact_releases_only",
+      "licence_evidence": "Use the existing accession's exact release notices and rights references in the reconciliation.",
+      "hold_reasons": [],
+      "scientific_limits": [
+        "These are submitted source labels, not an adjudication of pathogenicity. 235 assays are not 235 syndrome cases; current selected40 admission remains narrower."
+      ]
+    },
+    {
+      "accession": "GSE104451",
+      "role": "unregistered_candidate",
+      "condition": "Silver-Russell subgroups, growth-restriction comparison and controls",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104451",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104451&targ=self&form=text&view=quick",
+        "metadata_sha256": "fbfe8a5ce03f552b854576002bb54709ab3c002e9a7db5ee596079f565b99bb0",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:48:52.199326+00:00",
+        "updated_on": "2021-07-25"
+      },
+      "counts": {
+        "geo_assay_records": 61,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "SRS_11p15_LOM": 21,
+        "SRS_maternal_UPD7": 10,
+        "clinical_SRS": 13,
+        "controls": 16,
+        "paternal_UPD7": 1
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE104451_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/GSE104451_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_archive"
+        },
+        {
+          "filename": "GSE104451_betavalues_final.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/GSE104451_betavalues_final.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        },
+        {
+          "filename": "GSE104451_methylated_final.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/GSE104451_methylated_final.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        },
+        {
+          "filename": "GSE104451_pvalues_final.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/GSE104451_pvalues_final.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "processed_QC_detection_matrix"
+        },
+        {
+          "filename": "GSE104451_unmethylated_final.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/GSE104451_unmethylated_final.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104451/suppl/filelist.txt",
+        "metadata_sha256": "236e0b443bb972264f1ed07fd85a20277f767ce6946bff4a58abfe20849cfc97",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "44 SRS cases plus 16 controls and one paternal-UPD7 individual; heterogeneous mechanisms are separate contrast groups.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE52588",
+      "role": "unregistered_candidate",
+      "condition": "Down syndrome with unaffected sibling/mother controls",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "peripheral whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52588",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52588&targ=self&form=text&view=quick",
+        "metadata_sha256": "1f9b0fcbe94a688eb51bba2a4b97bfa038b4f5856a0fc70d85a2ca62654dc949",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:48:56.460236+00:00",
+        "updated_on": "2019-08-14"
+      },
+      "counts": {
+        "geo_assay_records": 87,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "Down_syndrome": 29,
+        "unaffected_siblings": 29,
+        "mothers": 29
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE52588_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52588/suppl/GSE52588_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_archive"
+        },
+        {
+          "filename": "GSE52588_raw_data.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52588/suppl/GSE52588_raw_data.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE52nnn/GSE52588/suppl/filelist.txt",
+        "metadata_sha256": "f3cb06140cf94c311fea3862fc1408e158a443058ea35244e89b2be70ffaecef",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "29 affected subjects and family-matched controls; 87 samples are correlated within families and do not yield 87 independent cases.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE64495",
+      "role": "unregistered_candidate",
+      "condition": "Historical undefined developmental syndrome X; five strict cases, two syndrome-X-like subjects with Down or ring-X Turner, plus family/control subjects",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64495",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE64495&targ=self&form=text&view=quick",
+        "metadata_sha256": "2ce418c15c5f6015f4aff3a474e8d702d96337566871fff7ed9d6e99764a9911",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:56:56.121744+00:00",
+        "updated_on": "2022-07-06"
+      },
+      "counts": {
+        "geo_assay_records": 113,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "strict_syndrome_X": 5,
+        "syndrome_X_like_Down": 1,
+        "syndrome_X_like_ring_X_Turner": 1,
+        "other_family_and_control_subjects": 106
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE64495_Explanation_of_characteristic_variables2.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64495/suppl/GSE64495_Explanation_of_characteristic_variables2.txt.gz",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "metadata_only"
+        },
+        {
+          "filename": "GSE64495_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64495/suppl/GSE64495_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_archive"
+        },
+        {
+          "filename": "GSE64495_datSignal.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64495/suppl/GSE64495_datSignal.csv.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE64nnn/GSE64495/suppl/filelist.txt",
+        "metadata_sha256": "6139dabf8cc9576acc1cfca921e64291bdf338af3dbd01a053e34a5c5f6070be",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "Not metabolic syndrome X or a molecularly established single Mendelian syndrome. Down/ring-X each contribute one selected atypical case, not separate adequately replicated syndrome cohorts. Families are correlated. Paper does not establish arrested epigenetic ageing.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE111629",
+      "role": "unregistered_candidate",
+      "condition": "Parkinson disease and PD-free controls",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111629",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111629&targ=self&form=text&view=quick",
+        "metadata_sha256": "1a2fde1e854472cb6bd672f3c65ba39f176a4a3ce4886a1f414f96ae8847a4e1",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:56:56.387724+00:00",
+        "updated_on": "2020-01-14"
+      },
+      "counts": {
+        "geo_assay_records": 572,
+        "source_listed_idat_channels": 1142,
+        "source_listed_idat_pairs": 571,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "Parkinson_disease": 335,
+        "PD_free_controls": 237
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE111629_PEGblood_450kMethylationDataBackgroundNormalized.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE111nnn/GSE111629/suppl/GSE111629_PEGblood_450kMethylationDataBackgroundNormalized.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        },
+        {
+          "filename": "GSE111629_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE111nnn/GSE111629/suppl/GSE111629_RAW.tar",
+          "layer": "raw",
+          "provider_size_bytes": 5101649920,
+          "verified_payload_sha256": null,
+          "description": "raw_IDAT_archive_provider_listed_partial_coverage"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE111nnn/GSE111629/suppl/filelist.txt",
+        "metadata_sha256": "d3695c55946a6786221c97597d5160a670e2dc0d0f9fca2736c8e3e2a38e9ec2",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "Series prose mentions blood and saliva study context; all 572 submitted samples explicitly carry tissue whole blood. Only 571 full IDAT pairs are listed; GSM3035420 has no supplementary file.",
+        "GSM3035420 lacks a listed raw pair. The processed matrix's full sample-column coverage was not inspected."
+      ]
+    },
+    {
+      "accession": "GSE42861",
+      "role": "unregistered_candidate",
+      "condition": "Rheumatoid arthritis cases and comparison controls",
+      "modality": "DNA_methylation",
+      "platform": "HM450 / GPL13534",
+      "tissue": "Peripheral blood leukocytes",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42861",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42861&targ=self&form=text&view=quick",
+        "metadata_sha256": "e8eb65f02c2f48df835a8bcb3cb966dc145ebc1c78b8e43a3d365c9c1564fd2a",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:49:05.058274+00:00",
+        "updated_on": "2022-07-06"
+      },
+      "counts": {
+        "geo_assay_records": 689,
+        "source_listed_idat_channels": 1378,
+        "source_listed_idat_pairs": null,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {},
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE42861_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_RAW.tar",
+          "layer": "raw",
+          "provider_size_bytes": 6166384640,
+          "verified_payload_sha256": null,
+          "description": "source_advertised_IDAT_measurements_plus_platform_references"
+        },
+        {
+          "filename": "GSE42861_Readme.txt",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_Readme.txt",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "metadata_reference"
+        },
+        {
+          "filename": "GSE42861_methylation_signal_matrix.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_methylation_signal_matrix.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        },
+        {
+          "filename": "GSE42861_methylation_signal_matrix_SUBSETS.tar.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_methylation_signal_matrix_SUBSETS.tar.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        },
+        {
+          "filename": "GSE42861_non-methylated_signal_matrix.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_non-methylated_signal_matrix.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        },
+        {
+          "filename": "GSE42861_non-methylated_signal_matrix_SUBSETS.tar.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_non-methylated_signal_matrix_SUBSETS.tar.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        },
+        {
+          "filename": "GSE42861_processed_methylation_matrix.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_processed_methylation_matrix.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        },
+        {
+          "filename": "GSE42861_processed_methylation_matrix_SUBSETS.tar.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/GSE42861_processed_methylation_matrix_SUBSETS.tar.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export_or_subset"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE42nnn/GSE42861/suppl/filelist.txt",
+        "metadata_sha256": "863ece589354e0d394ec9e4c03dae4a6ece2b70c77a3265e42d853557070c433",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "689 is verified accession record count; case/control status must be preserved. Source includes RA cases, so it is not an all-healthy control cohort.",
+        "GSE207605: reanalysis_of_GSE42861. The derivative cannot provide an independent validation cohort or another 689 people.",
+        "1378 IDAT channels are provider-listed, consistent with 689 pairs; pair identity and completeness were not independently qualified."
+      ]
+    },
+    {
+      "accession": "GSE106648",
+      "role": "unregistered_candidate",
+      "condition": "Multiple sclerosis and healthy controls",
+      "modality": "DNA_methylation",
+      "platform": "Illumina HumanMethylation450 / GPL13534",
+      "tissue": "peripheral blood / PBL-derived genomic DNA",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106648",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106648&targ=self&form=text&view=quick",
+        "metadata_sha256": "8e3116a2f1c5fb2ce5b6ae794e46a3149cbc132073e735acafe9a3291de32aba",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:56:56.198722+00:00",
+        "updated_on": "2019-03-22"
+      },
+      "counts": {
+        "geo_assay_records": 279,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "MS_cases": 140,
+        "healthy_controls": 139
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE106648_Matrix_methylated_signal_intensities.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106648/suppl/GSE106648_Matrix_methylated_signal_intensities.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        },
+        {
+          "filename": "GSE106648_Matrix_unmethylated_signal_intensities.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106648/suppl/GSE106648_Matrix_unmethylated_signal_intensities.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": null,
+          "verified_payload_sha256": null,
+          "description": "numerical_measurement_export"
+        },
+        {
+          "filename": "GSE106648_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106648/suppl/GSE106648_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_archive"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106648/suppl/filelist.txt",
+        "metadata_sha256": "a18a41c5ad5be0741dd3ca6724ed0815be9dc27e976bdddece2452efada008b3",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "All 279 source records state peripheral blood; this deposit is not a sorted CD4/CD8/monocyte cohort. None lists sample supplementary IDATs. Mixed-cell and treatment-related design factors remain.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE40279",
+      "role": "unregistered_candidate",
+      "condition": "Adult blood aging reference; health/eligibility must be checked for intended comparison",
+      "modality": "DNA_methylation",
+      "platform": "HM450 / GPL13534",
+      "tissue": "Whole blood",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40279&targ=self&form=text&view=quick",
+        "metadata_sha256": "e8eb7db1c1c30f7ded03ede48e2824feef04f7ff37e3b2320e264ea020bf26d6",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:57:03.391001+00:00",
+        "updated_on": "2022-07-06"
+      },
+      "counts": {
+        "geo_assay_records": 656,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {},
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE40279_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_according_to_provider_filelist"
+        },
+        {
+          "filename": "GSE40279_average_beta.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_average_beta.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 1223258643,
+          "verified_payload_sha256": null,
+          "description": "processed_beta_matrix_or_partition"
+        },
+        {
+          "filename": "GSE40279_average_beta_GSM989827-GSM989990.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_average_beta_GSM989827-GSM989990.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 316006659,
+          "verified_payload_sha256": null,
+          "description": "processed_beta_matrix_or_partition"
+        },
+        {
+          "filename": "GSE40279_average_beta_GSM989991-GSM990299.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_average_beta_GSM989991-GSM990299.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 315678760,
+          "verified_payload_sha256": null,
+          "description": "processed_beta_matrix_or_partition"
+        },
+        {
+          "filename": "GSE40279_average_beta_GSM990300-GSM990463.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_average_beta_GSM990300-GSM990463.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 313997254,
+          "verified_payload_sha256": null,
+          "description": "processed_beta_matrix_or_partition"
+        },
+        {
+          "filename": "GSE40279_average_beta_GSM990464-GSM990627.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_average_beta_GSM990464-GSM990627.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 314769541,
+          "verified_payload_sha256": null,
+          "description": "processed_beta_matrix_or_partition"
+        },
+        {
+          "filename": "GSE40279_sample_key.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_sample_key.txt.gz",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 4563,
+          "verified_payload_sha256": null,
+          "description": "sample_key_metadata"
+        },
+        {
+          "filename": "GSE40279_signal_intensities.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/GSE40279_signal_intensities.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 5332347936,
+          "verified_payload_sha256": null,
+          "description": "source_numerical_intensity_export_not_IDAT"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE40nnn/GSE40279/suppl/filelist.txt",
+        "metadata_sha256": "10865fdc0b152b358672489c40982fa1170c84e4cec53e3c0b0c713feb113b18",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "All656 metadata records have age,sex and whole-blood fields; no diagnosis-free/rare-disease-unaffected field was observed. Metadata sample-key has656 rows with unique source labels/array positions; that does not prove independence from other studies.",
+        "GSE207605: reanalysis_of_GSE40279.",
+        "Existing rare-venomics literature/control graph: Already documented as shared external-control source across Butcher2017 and Giuili2023. Exact shared participants, per-accession membership in Butcher162 controls and independent-test status remain unresolved.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE36054",
+      "role": "unregistered_candidate",
+      "condition": "Mixed source-labelled leukocyte series with pediatric sibling subset, controls and unresolved groups",
+      "modality": "DNA_methylation",
+      "platform": "HM450 / GPL13534",
+      "tissue": "Peripheral blood leukocytes; all192 sample records specify leukocyte",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE36054",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE36054&targ=self&form=text&view=quick",
+        "metadata_sha256": "4eb3face8882c81c11fe6726dec8e3758294cec1f473755773729d8c80175c44",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:57:03.535483+00:00",
+        "updated_on": "2022-07-06"
+      },
+      "counts": {
+        "geo_assay_records": 192,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": null,
+        "selected_cpgs": null
+      },
+      "group_counts": {
+        "Ctrl": 16,
+        "Harvard.Sib.female": 54,
+        "Harvard.Sib": 78,
+        "Harvard.Sib.Failed": 1,
+        "Harvard.Sib.dup": 1,
+        "ART": 41,
+        "FX": 1
+      },
+      "feature_scope": "array_methylome",
+      "derivative_of": [],
+      "source_files": [
+        {
+          "filename": "GSE36054_RAW.tar",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36054/suppl/GSE36054_RAW.tar",
+          "layer": "metadata_reference_only",
+          "provider_size_bytes": 192020480,
+          "verified_payload_sha256": null,
+          "description": "platform_reference_only_according_to_provider_filelist"
+        },
+        {
+          "filename": "GSE36054_non-normalized.txt.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36054/suppl/GSE36054_non-normalized.txt.gz",
+          "layer": "processed",
+          "provider_size_bytes": 476983256,
+          "verified_payload_sha256": null,
+          "description": "source_numerical_intensity_export_not_IDAT"
+        }
+      ],
+      "archive_listing": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36054/suppl/filelist.txt",
+        "metadata_sha256": "a321a7993d2962c21ee24daa1d13cdcbc396c137da1c9f6339b22ae19c5356a7",
+        "metadata_hash_scope": "provider_filelist_response_bytes",
+        "reference_member_count": 4,
+        "interpretation": "Provider member listing only; archive bytes were not downloaded or independently unpacked in this review."
+      },
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "Group labels are reproduced without expanding ART or FX. One record is labelled Failed and one dup; the whole accession cannot be treated as192 clean independent children. Exact age range applies only to134 annotated records.",
+        "GEO explicitly says requested groupings by family membership were not supplied. Family independence is not established.",
+        "GSE207605: reanalysis_of_GSE36054. 134 is the published derivative input count; exact inclusion of Failed/dup or other sample identifiers has not been audited from assay payloads.",
+        "GSE36064: Known shared sample membership in official GEO sample records. Selected official sample records belong to both accessions; no exhaustive two-accession overlap count claimed.",
+        "134 records have age and sex metadata; 58 do not. Failed and duplicate labels remain unresolved.",
+        "The RAW archive lists four GPL13534 reference files and zero IDAT channels. Equal advertised archive sizes across sources do not prove identical bytes."
+      ]
+    },
+    {
+      "accession": "GSE207605",
+      "role": "unregistered_candidate",
+      "condition": "GP-age processed aging-model reference assembled from19 existing datasets",
+      "modality": "DNA_methylation",
+      "platform": "Source paper says HM450 and EPIC; GEO design wording says HM450. Preserve this source-description discrepancy until original series-specific platforms are joined.",
+      "tissue": "Source paper includes whole blood/leukocytes and fresh/dried blood samples; not one uniform collection protocol.",
+      "source": {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207605",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207605&targ=self&form=text&view=quick",
+        "metadata_sha256": "cc2786020842e314829ac40464030cfe9724385f0ae337b4ca06db986aa8bea8",
+        "metadata_hash_scope": "GEO_SOFT_response_bytes",
+        "observed_at": "2026-12-18T06:57:03.709525+00:00",
+        "updated_on": "2023-10-19"
+      },
+      "counts": {
+        "geo_assay_records": 0,
+        "source_listed_idat_channels": 0,
+        "source_listed_idat_pairs": 0,
+        "independent_participants": null,
+        "derived_source_observations": 11910,
+        "selected_cpgs": 2374
+      },
+      "group_counts": {},
+      "feature_scope": "selected_age_cpgs",
+      "derivative_of": [
+        "GSE55763",
+        "GSE84727",
+        "GSE154566",
+        "GSE51032",
+        "GSE87648",
+        "GSE157131",
+        "GSE73103",
+        "GSE105018",
+        "GSE147221",
+        "GSE72680",
+        "GSE64495",
+        "GSE103657",
+        "GSE42861",
+        "GSE72775",
+        "GSE40279",
+        "GSE69270",
+        "GSE41169",
+        "GSE36054",
+        "GSE30870"
+      ],
+      "source_files": [
+        {
+          "filename": "GSE207605_GSE103657.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE103657.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 888570,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE105018.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE105018.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 2488984,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE147221.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE147221.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 2419850,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE154566.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE154566.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 341705,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE157131.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE157131.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 3645154,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE30870.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE30870.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 89965,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE36054.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE36054.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 513489,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE40279.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE40279.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 2370974,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE41169.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE41169.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 369021,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE42861.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE42861.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 2476760,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE51032.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE51032.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 3023182,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE55763.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE55763.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 8657787,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE64495.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE64495.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 442340,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE69270.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE69270.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 290614,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE72680.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE72680.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 720291,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE72775.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE72775.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 1250593,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE73103.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE73103.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 569556,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE84727.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE84727.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 1053469,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        },
+        {
+          "filename": "GSE207605_GSE87648.csv.gz",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207605/suppl/GSE207605_GSE87648.csv.gz",
+          "layer": "derived_features",
+          "provider_size_bytes": 1420091,
+          "verified_payload_sha256": null,
+          "description": "derived_processed_beta_subset_2374_age_selected_CpGs_and_ages"
+        }
+      ],
+      "archive_listing": null,
+      "hub_presence": "canonical_directory_missing",
+      "access_status": "public_source_listing",
+      "research_use_status": "not_qualified_by_this_review",
+      "redistribution_status": "not_qualified_by_this_review",
+      "licence_evidence": null,
+      "hold_reasons": [
+        "exact_payload_identity_unqualified",
+        "exact_file_redistribution_basis_unqualified",
+        "no_selected_release"
+      ],
+      "scientific_limits": [
+        "11910 is a count of reanalysed source methylomes. It is not additive to source-cohort counts and not established as11910 unrelated unique healthy participants.",
+        "GSE40279: derived_from.",
+        "GSE36054: derived_from_subset.",
+        "GSE42861: derived_from.",
+        "GSE105018: includes_twin_study. Official source describes1658 participants, including1468 in complete twin pairs (430MZ and304DZ pairs) plus190 without complete co-twin data. Family clustering required.",
+        "GSE103657: includes_repeated_childhood_measurements. Official design has438 birth samples and148 age5 samples; at least one official sample explicitly links matched specimens. Do not treat586 source assays as independent people.",
+        "Article describes donors as healthy, while Figure1 includes all689 records from the explicitly RA case/control source GSE42861. Original phenotype selection requires audit; do not accept a blanket all-healthy label.",
+        "Article says published normalized values were used without additional normalization/batch correction; this age-prediction reuse is not a uniform preprocessing contract for cross-disease inference."
+      ]
+    }
+  ]
+}

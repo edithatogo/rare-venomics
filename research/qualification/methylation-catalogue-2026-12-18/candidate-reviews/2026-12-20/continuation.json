@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "record_type": "methylation_candidate_continuation",
+  "date": "2026-12-20",
+  "work_package": "WP-RD-ORCHESTRATION-01",
+  "milestones": [
+    "T01.source_curation"
+  ],
+  "milestone_status_changes": [],
+  "objective": "Integrate the ten reviewed owner-proposed accessions as optional metadata annotations in the existing methylation reconciler.",
+  "integration_branch": "work/methylation-candidate-review-20261220",
+  "integrator": "root",
+  "baseline_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "existing_ownership": [
+    {
+      "owner": "runtime_reuse",
+      "paths": [
+        "scripts/methylation_catalogue_reconcile.py",
+        "scripts/tests/test_methylation_catalogue_reconcile.py"
+      ]
+    },
+    {
+      "owner": "catalogue",
+      "paths": [
+        "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/"
+      ]
+    }
+  ],
+  "acceptance": [
+    "All ten proposed accessions and 53 named source files are represented with source metadata identity, assay/file distinctions, explicit rights/access and holds.",
+    "Optional input validation does not add any candidate object to the legacy intake plan or alter its 11-accession, 20-exact-object result at the frozen observation.",
+    "Existing source hashes and unqualified payload identities remain distinct; derived counts and feature selection do not imply independent people or full methylomes.",
+    "Actual independent review, exact-current-base installed-hook replay, unchanged hosted/provider gates and receiving-main verification qualify the bounded code increment."
+  ],
+  "source_observations": {
+    "retained_assessment": "rare-venomics-expanded-disease-assessment-2026-12-18.json",
+    "assessment_sha256": "57ffb364f96a143ad95881b7135216ade98faab62f1bae437db4a102df7dcfb6",
+    "library_version": 0,
+    "source_observed_on": "2026-12-18",
+    "hub_revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+    "hub_observed_on": "2026-12-20",
+    "hub_scope": "Only ten canonical accession directories checked; no exhaustive alias or byte-identity search.",
+    "hub_present_directory": {
+      "path": "bronze/geo/GSE97362",
+      "git_oid": "22d2016b9fc1ae16d662933b61e2646f483ad36c"
+    },
+    "hub_missing_directories": [
+      "bronze/geo/GSE104451",
+      "bronze/geo/GSE52588",
+      "bronze/geo/GSE64495",
+      "bronze/geo/GSE111629",
+      "bronze/geo/GSE42861",
+      "bronze/geo/GSE106648",
+      "bronze/geo/GSE40279",
+      "bronze/geo/GSE36054",
+      "bronze/geo/GSE207605"
+    ]
+  },
+  "prepared_files": [
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "bytes": 35677,
+      "sha256": "c8d9b4cf2e03b46d9b186dd3bfff696741a52c63084d72d3ddc5cedd8da45ae0"
+    },
+    {
+      "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+      "bytes": 25433,
+      "sha256": "64cb27f4d7f671e4d8e3a91d5c5faf86df9ff626878c802b352e36d24a4d0183"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
+      "bytes": 48192,
+      "sha256": "1536ab92986b9ab851b4ef0af94bf78b960908c092104a941ee061af34e7022a"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
+      "bytes": 6969,
+      "sha256": "6b5f1c20c913a4ece3c101cd4320568654edd8f471a61e6548b531b5c2981827"
+    }
+  ],
+  "prior_execution": {
+    "workflow": "Strict CI",
+    "run_id": 50522831169,
+    "revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "conclusion": "success",
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169"
+  },
+  "independent_design_reviews": [
+    {
+      "reviewer": "catalogue_continuation_audit",
+      "scope": "Existing catalogue/discovery reuse and bounded candidate integration",
+      "outcome": "Use optional reconciler input; do not add unconsumed collection or alter automatic metadata publisher."
+    },
+    {
+      "reviewer": "intake_continuation_review",
+      "scope": "Existing intake controls, observation/authority separation and ownership",
+      "outcome": "Existing reconciler and append-only catalogue subtree are suitable; preserve exact existing payload decisions and PR443-owned package records."
+    }
+  ],
+  "execution_status": "awaiting_candidate_hosted_verification",
+  "scientific_admission": false,
+  "transfer_selection": [],
+  "publication_performed": false,
+  "preserved_boundaries": [
+    "Original five methylation catalogue qualification files remain unchanged.",
+    "No source acquisition, measurement download, new release registration or publisher change.",
+    "No additional venom dataset acquisition or mirroring.",
+    "Broader disease assessment remains referenced context; already registered accessions are not duplicated.",
+    "Existing frozen source collection, selected cohorts, N1 and scientific milestones remain unchanged.",
+    "Package records reserved by concurrent PR443 are not edited; this is a disjoint contribution under existing source/data reservations, not parent package closure."
+  ]
+}

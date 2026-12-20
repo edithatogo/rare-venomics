@@ -9,6 +9,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -491,15 +492,261 @@ def reconcile(root: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def validate_candidate_review(
+    review: dict[str, Any], report: dict[str, Any]
+) -> dict[str, Any]:
+    """Validate metadata annotations without adding objects to the intake plan."""
+
+    def fields(value: Any, expected: str) -> dict[str, Any]:
+        if not isinstance(value, dict) or set(value) != set(expected.split()):
+            raise ValueError("Unexpected candidate review fields")
+        return value
+
+    def sha256(value: Any) -> None:
+        if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+            raise ValueError("Invalid candidate metadata SHA-256")
+
+    def day(value: Any) -> date:
+        if not isinstance(value, str) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is None:
+            raise ValueError("Invalid candidate observation date")
+        return date.fromisoformat(value)
+
+    fields(
+        review,
+        "schema_version record_type reviewed_on integrated_on evidence hub_observation "
+        "grants_transfer_authority grants_scientific_admission transfer_selection candidates",
+    )
+    if type(review["schema_version"]) is not int or review["schema_version"] != 1:
+        raise ValueError("Unsupported candidate review version")
+    if review["record_type"] != "methylation_candidate_review":
+        raise ValueError("Unexpected candidate review type")
+    if (
+        review["grants_transfer_authority"] is not False
+        or review["grants_scientific_admission"] is not False
+        or review["transfer_selection"] != []
+    ):
+        raise ValueError("Candidate annotations cannot grant transfer or admission")
+    reviewed, integrated = day(review["reviewed_on"]), day(review["integrated_on"])
+    if reviewed > integrated:
+        raise ValueError("Candidate review follows integration date")
+    evidence = fields(review["evidence"], "filename sha256 representation")
+    sha256(evidence["sha256"])
+    if not all(isinstance(v, str) and v.strip() for v in evidence.values()):
+        raise ValueError("Incomplete candidate evidence description")
+    hub = fields(review["hub_observation"], "repo_id revision observed_on scope")
+    if (
+        hub["repo_id"] != REPO_ID
+        or not isinstance(hub["revision"], str)
+        or re.fullmatch(r"[0-9a-f]{40}", hub["revision"]) is None
+        or hub["scope"] != "canonical_accession_directories_only"
+        or day(hub["observed_on"]) > integrated
+    ):
+        raise ValueError("Invalid candidate Hub observation")
+    candidates = review["candidates"]
+    if not isinstance(candidates, list) or not candidates:
+        raise ValueError("Candidate review requires records")
+    existing = {row["accession"]: row for row in report["accessions"]}
+    seen: set[str] = set()
+    for row in candidates:
+        fields(
+            row,
+            "accession role condition modality platform tissue source counts group_counts "
+            "feature_scope derivative_of source_files archive_listing hub_presence access_status "
+            "research_use_status redistribution_status licence_evidence hold_reasons "
+            "scientific_limits",
+        )
+        accession = row["accession"]
+        if (
+            not isinstance(accession, str)
+            or re.fullmatch(r"GSE[1-9][0-9]*", accession) is None
+            or accession in seen
+        ):
+            raise ValueError("Invalid or duplicate candidate accession")
+        seen.add(accession)
+        annotation = accession in existing
+        expected_role = "existing_annotation" if annotation else "unregistered_candidate"
+        expected_presence = (
+            "existing_reconciled_accession" if annotation else "canonical_directory_missing"
+        )
+        if row["role"] != expected_role or row["hub_presence"] != expected_presence:
+            raise ValueError("Candidate cannot override reconciled accession status")
+        if row["modality"] != "DNA_methylation" or not all(
+            isinstance(row[k], str) and row[k].strip() for k in ("condition", "platform", "tissue")
+        ):
+            raise ValueError("Candidate requires documented DNA assay and specimen context")
+        source = fields(
+            row["source"],
+            "url metadata_url metadata_sha256 metadata_hash_scope observed_at updated_on",
+        )
+        source_url = f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}"
+        if (
+            source["url"] != source_url
+            or source["metadata_url"] != source_url + "&targ=self&form=text&view=quick"
+            or source["metadata_hash_scope"] != "GEO_SOFT_response_bytes"
+            or not isinstance(source["observed_at"], str)
+        ):
+            raise ValueError("Candidate source metadata role or locator differs")
+        sha256(source["metadata_sha256"])
+        observed = datetime.fromisoformat(source["observed_at"])
+        if (
+            observed.utcoffset() is None
+            or observed.date() > reviewed
+            or day(source["updated_on"]) > observed.date()
+        ):
+            raise ValueError("Candidate source observation dates differ")
+        counts = fields(
+            row["counts"],
+            "geo_assay_records source_listed_idat_channels source_listed_idat_pairs "
+            "independent_participants derived_source_observations selected_cpgs",
+        )
+        groups = row["group_counts"]
+        if not isinstance(groups, dict):
+            raise ValueError("Invalid candidate group counts")
+        for value in [*counts.values(), *groups.values()]:
+            if value is not None and (type(value) is not int or value < 0):
+                raise ValueError("Candidate counts must be nonnegative integers or unknown")
+        n, channels, pairs = (
+            counts["geo_assay_records"],
+            counts["source_listed_idat_channels"],
+            counts["source_listed_idat_pairs"],
+        )
+        if (
+            n is None
+            or channels is None
+            or counts["independent_participants"] is not None
+            or any(v is None for v in groups.values())
+            or (groups and sum(groups.values()) != n)
+            or (pairs is not None and (pairs * 2 != channels or pairs > n))
+        ):
+            raise ValueError("Candidate count denominators or independence differ")
+        parents = row["derivative_of"]
+        if (
+            not isinstance(parents, list)
+            or any(
+                not isinstance(p, str) or re.fullmatch(r"GSE[1-9][0-9]*", p) is None
+                for p in parents
+            )
+            or len(set(parents)) != len(parents)
+            or accession in parents
+        ):
+            raise ValueError("Invalid candidate derivative sources")
+        if parents:
+            if (
+                row["feature_scope"] != "selected_age_cpgs"
+                or not counts["selected_cpgs"]
+                or not counts["derived_source_observations"]
+                or n != 0
+                or channels != 0
+            ):
+                raise ValueError("Derived feature subsets are not independent full methylomes")
+        elif (
+            row["feature_scope"] != "array_methylome"
+            or counts["selected_cpgs"] is not None
+            or counts["derived_source_observations"] is not None
+        ):
+            raise ValueError("Array candidates cannot hide derivative feature selection")
+        listing = row["archive_listing"]
+        base = f"https://ftp.ncbi.nlm.nih.gov/geo/series/{accession[:-3]}nnn/{accession}/suppl/"
+        if listing is not None:
+            fields(
+                listing,
+                "url metadata_sha256 metadata_hash_scope reference_member_count interpretation",
+            )
+            sha256(listing["metadata_sha256"])
+            if (
+                listing["url"] != base + "filelist.txt"
+                or listing["metadata_hash_scope"] != "provider_filelist_response_bytes"
+                or type(listing["reference_member_count"]) is not int
+                or listing["reference_member_count"] < 0
+                or not isinstance(listing["interpretation"], str)
+                or not listing["interpretation"].strip()
+            ):
+                raise ValueError("Invalid candidate archive metadata")
+        files = row["source_files"]
+        if not isinstance(files, list) or not files:
+            raise ValueError("Candidate requires source file observations")
+        filenames: set[str] = set()
+        for obj in files:
+            fields(
+                obj, "filename url layer provider_size_bytes verified_payload_sha256 description"
+            )
+            name = obj["filename"]
+            if (
+                not isinstance(name, str)
+                or not name.startswith(accession + "_")
+                or PurePosixPath(_relative(name)).name != name
+                or name in filenames
+                or obj["url"] != base + name
+            ):
+                raise ValueError("Invalid or duplicate candidate file locator")
+            filenames.add(name)
+            if (
+                obj["verified_payload_sha256"] is not None
+                or obj["layer"]
+                not in ("raw", "processed", "metadata_reference_only", "derived_features")
+                or not isinstance(obj["description"], str)
+                or not obj["description"].strip()
+            ):
+                raise ValueError("Candidate metadata is not verified payload identity")
+            size = obj["provider_size_bytes"]
+            if size is not None and (type(size) is not int or size < 0):
+                raise ValueError("Invalid provider-listed candidate file size")
+            if bool(parents) != (obj["layer"] == "derived_features"):
+                raise ValueError("Candidate file layer differs from feature scope")
+            if annotation and not any(
+                PurePosixPath(f["path_in_repo"]).name == name
+                and f["artifact_class"] == obj["layer"]
+                and size in (None, f["size_bytes"])
+                for f in existing[accession]["files"]
+            ):
+                raise ValueError("Candidate cannot override existing Hub object identity")
+        if bool(channels) != any(f["layer"] == "raw" for f in files):
+            raise ValueError("Source-listed IDAT channels disagree with raw file classification")
+        expected_rights = (
+            ("existing_registered_scope", "existing_exact_releases_only")
+            if annotation
+            else ("not_qualified_by_this_review", "not_qualified_by_this_review")
+        )
+        expected_holds = (
+            []
+            if annotation
+            else [
+                "exact_payload_identity_unqualified",
+                "exact_file_redistribution_basis_unqualified",
+                "no_selected_release",
+            ]
+        )
+        if (
+            row["access_status"] != "public_source_listing"
+            or (row["research_use_status"], row["redistribution_status"]) != expected_rights
+            or row["hold_reasons"] != expected_holds
+            or (not annotation and row["licence_evidence"] is not None)
+        ):
+            raise ValueError("Candidate access cannot clear source rights or selection holds")
+        limits = row["scientific_limits"]
+        if not isinstance(limits, list) or not limits or not all(
+            isinstance(v, str) and v.strip() for v in limits
+        ):
+            raise ValueError("Candidate requires explicit scientific limits")
+    return review
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--candidate-review", type=Path)
     args = parser.parse_args()
     report = reconcile(args.root, load_json(args.snapshot))
     report["observation_sha256"] = _digest(args.snapshot.read_bytes())
     report["code_sha256"] = _digest(Path(__file__).read_bytes())
+    if args.candidate_review is not None:
+        raw_review = args.candidate_review.read_bytes()
+        report["candidate_review"] = {
+            "sha256": _digest(raw_review),
+            "document": validate_candidate_review(json.loads(raw_review), report),
+        }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("x", encoding="utf-8") as handle:
         handle.write(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
