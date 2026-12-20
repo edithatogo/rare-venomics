@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A07-TEMPORAL-BASELINE-01",
+  "observed_at_utc": "2026-12-20 03:32:03 UTC",
+  "decision": "received_bounded_temporal_baseline_and_conditional_plans",
+  "scope": "PR372 engineering increment only. Parent A07/A05 milestones, neural qualification and scientific admission remain unchanged.",
+  "pull_request": {
+    "number": 372,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/372",
+    "state": "merged",
+    "head": "1d01bf3c9cf2b62b9ff46b0102fd712ec21a28bb",
+    "base": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+    "merge_candidate": "dc816ccb06b1769d4c2dfb38dd8b266b75714692",
+    "receiving_commit": "8f65b72e6bff24020a30a4de59bdafba26bdcac7",
+    "received_at_utc": "2026-12-18T07:23:38Z",
+    "qualified_and_received_tree": "30f60485a1eec98bc64a6860237c99fce22f8b40"
+  },
+  "native_hook": {
+    "run_id": 50246882042,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50246882042",
+    "artifact_id": 17205086216,
+    "artifact_sha256": "adbb92359d7d3bef70ed711571da23ffbe1983b99795573925539157155601f7",
+    "native_hook_file_sha256": "b2956c45f1796a5b4efbc31336e0edcf8acef689ffd1c9a3fc7fcbd6055e86ae",
+    "verifier_receipt_sha256": "2b84573e94028e364ddc65dd50e07f10ffa531b509d8badad13fd8f49dca4a19",
+    "native_hook_receipt": {
+      "base": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+      "candidate": "dc816ccb06b1769d4c2dfb38dd8b266b75714692",
+      "tree": "30f60485a1eec98bc64a6860237c99fce22f8b40",
+      "replay_commit": "425de87679a2df21e4bdc0b26ba1dbf7f467f471",
+      "hook_passed": true
+    },
+    "scope_mode": "full",
+    "checks_passed": 44,
+    "checks_failed": 0,
+    "checks_not_applicable": 0,
+    "a07_temporal_tests_passed": 17
+  },
+  "final_head_checks": {
+    "observed_check_runs": 18,
+    "successful_check_runs": 18,
+    "codecov_patch_percent": 98.97,
+    "codecov_patch_required_percent": 90
+  },
+  "receiving_main": {
+    "source_revision": "8f65b72e6bff24020a30a4de59bdafba26bdcac7",
+    "run_id": 50247747374,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50247747374",
+    "artifact_id": 17203684519,
+    "artifact_sha256": "bdb50f91da6438d01d214081282101938c6d501b3d74253c6adfd60bb522f8d0",
+    "receipt_sha256": "00cfa9f05548331a6235b0760d3cb1cdc910142c9a49d692bb3b0defd028f676",
+    "source_tree_sha256": "96aa2f3aaa419ade872b69a9d6ee43e0a8560b0398af0f83abda847b34150824",
+    "matches_native_verifier_source_digest": true,
+    "clean_working_tree": true,
+    "scope_mode": "full",
+    "checks_passed": 44,
+    "checks_failed": 0,
+    "checks_not_applicable": 0
+  },
+  "current_main_preservation": {
+    "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "all_changed_blobs_match_receiving": true,
+    "changed_blob_count": 13,
+    "files": [
+      {
+        "path": "conductor/tracks/t00-assurance/temporal-evaluation.md",
+        "git_blob": "c304c6a492508e859cb1822779b2a506f1bae5e8"
+      },
+      {
+        "path": "conductor/tracks/t05-multiomics/index.md",
+        "git_blob": "dd0590c19ec6823b701b611012671fd7732c6016"
+      },
+      {
+        "path": "conductor/tracks/t05-multiomics/world-model-evaluation.md",
+        "git_blob": "9a1f5f4f675089d36a5d3e3eb9fb0fdb2caaeac9"
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/dynamics-evaluation.md",
+        "git_blob": "7818ac3b5df7ba330c01a4291dda3ebd8f488764"
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/index.md",
+        "git_blob": "19fbf64b7855e18cec240d261f569954d9dc650d"
+      },
+      {
+        "path": "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json",
+        "git_blob": "36f479feb37529dbf39037d2a4d1ea910744c8e8"
+      },
+      {
+        "path": "research/qualification/a07-temporal-baseline-2026-12-17/README.md",
+        "git_blob": "60b08f6f22274539e2d3730dae3290f7618b0ed9"
+      },
+      {
+        "path": "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json",
+        "git_blob": "b6b87d095827184b3204d2a5c8ed8565f3aa9d9a"
+      },
+      {
+        "path": "research/qualification/a07-temporal-baseline-2026-12-17/reference-arithmetic.json",
+        "git_blob": "7573460c4748bb7bcb9eb8170a0e5b959ee9822f"
+      },
+      {
+        "path": "research/qualification/a07-temporal-baseline-2026-12-17/review.json",
+        "git_blob": "50b0280be8a01e060e4c9c14288ece05fc83a297"
+      },
+      {
+        "path": "research/world-model-evaluation-2026-12-17.md",
+        "git_blob": "64aa4f1ad99b8021defe8034761fcdd52df610ab"
+      },
+      {
+        "path": "scripts/a07_temporal_baseline.py",
+        "git_blob": "3e0acc03996c98e6f69c9c9b2b9fb771985a56a4"
+      },
+      {
+        "path": "scripts/tests/test_a07_temporal_baseline.py",
+        "git_blob": "f7bd27eee4483dce30d0f54bc6ccc0a861dff40d"
+      }
+    ],
+    "strict_run_id": 50522831169,
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169",
+    "artifact_id": 17323882360,
+    "artifact_sha256": "393af5f5c98a24567e36e93f356ed11a2d0aa9d0329a9172f52408b3116d45ab",
+    "receipt_sha256": "02be5d0f59b23156b1542bff35041643eed97ecaff5c05d92e3d03aec7d991ea",
+    "checks_passed": 44,
+    "checks_failed": 0,
+    "checks_not_applicable": 0,
+    "a07_temporal_tests_passed": 17,
+    "repository_assurance_run_id": 50522831547,
+    "repository_assurance_conclusion": "success"
+  },
+  "retained_failures": [
+    {
+      "kind": "historical_local_preparation",
+      "path": "local-execution.json",
+      "sha256": "737a94ba24ba47747962b655263b9b0b075694d86e54f4be8ea6482fe24169b2",
+      "disposition": "Preserve original failed attempts and local acceptance flags; later hosted evidence does not rewrite history."
+    },
+    {
+      "kind": "separate_receiving_publisher_failure",
+      "run_id": 50247747295,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50247747295",
+      "job_scope": "hosted-pipeline approved-release inventory",
+      "conclusion": "failure",
+      "disposition": "Outside this temporal engineering increment; not asserted to have passed. Current-main publisher run50522831195 succeeded separately."
+    }
+  ],
+  "review": {
+    "agent": "/root/repository_fit_review",
+    "mode": "Actual independent read-only agent context using the same inherited model; not human or heterogeneous-model review",
+    "actions": [
+      "Inspected PR metadata, exact changed blobs and current-main preservation",
+      "Downloaded and hash-checked the three verification archives against GitHub artifact digests",
+      "Read native-hook.json and full verifier receipts",
+      "Confirmed full-scope44-check results and17 temporal tests",
+      "Retained the unrelated receiving publisher failure"
+    ],
+    "findings": []
+  },
+  "lifecycle": {
+    "status_transition": "active_to_received",
+    "release_reservations": true,
+    "receiving_source_sha": "8f65b72e6bff24020a30a4de59bdafba26bdcac7",
+    "carry_with_substantive_package": "WP-A07-FIXED-WINDOW-01",
+    "retain_package_at_existing_path": true,
+    "old_receipts_unchanged": true
+  },
+  "boundaries": {
+    "promotes_a07": false,
+    "promotes_a05": false,
+    "neural_model_qualified": false,
+    "prospective_utility_established": false,
+    "scientific_admission": false,
+    "authorizes_actions": false
+  },
+  "limitations": [
+    "This dated observation binds exact source and artifact identities; it is not a receipt for future source changes.",
+    "The first two hosted artifacts expire on2027-01-01 and the current-main artifact on2027-01-02; compact observed receipt fields and hashes are retained here.",
+    "All workflows passed is not claimed; the separate historical publisher failure remains explicit."
+  ]
+}

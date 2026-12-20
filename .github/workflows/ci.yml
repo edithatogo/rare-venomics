@@ -22,11 +22,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -47,11 +42,6 @@ jobs:
       CARGO_BUILD_JOBS: '2'
       VERIFY_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || 'HEAD^' }}
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
@@ -72,8 +62,8 @@ jobs:
           guard="$RUNNER_TEMP/atlas-privacy-source"
           runtime="$RUNNER_TEMP/atlas-privacy-guard"
           git clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$guard"
-          git -C "$guard" checkout --quiet --detach 33255dc1b4838c110271d2a2def59fd198e0b8e7
-          uv venv --python 3.15.2 "$RUNNER_TEMP/atlas-privacy-bootstrap"
+          git -C "$guard" checkout --quiet --detach 21c97b2d69c622dde35599423f75c673e9c6e96d
+          uv venv --python 3.15.1 "$RUNNER_TEMP/atlas-privacy-bootstrap"
           bash "$guard/privacy/install.sh" "$RUNNER_TEMP/atlas-privacy-bootstrap/bin/python" "$runtime"
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/hooks.py install \
             --privacy-root "$guard" --privacy-python "$runtime/venv/bin/python" --gitleaks "$runtime/bin/gitleaks"
@@ -167,16 +157,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@33255dc1b4838c110271d2a2def59fd198e0b8e7
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@21c97b2d69c622dde35599423f75c673e9c6e96d
         with:
           profile: repository

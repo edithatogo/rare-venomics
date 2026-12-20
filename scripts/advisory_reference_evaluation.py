@@ -186,11 +186,9 @@ def _methods(
                 raise ValueError("Request inventory differs")
             if anchor is None:
                 anchor = request
-            elif (
-                request["input_sha256"] != anchor["input_sha256"]
-                or {row["id"]: case_digest(row) for row in request["items"]}
-                != {row["id"]: case_digest(row) for row in anchor["items"]}
-            ):
+            elif request["input_sha256"] != anchor["input_sha256"] or {
+                row["id"]: case_digest(row) for row in request["items"]
+            } != {row["id"]: case_digest(row) for row in anchor["items"]}:
                 raise ValueError("Methods must cover the same exact current cases")
             for row in request["items"]:
                 matches = {

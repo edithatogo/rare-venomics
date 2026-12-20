@@ -258,6 +258,30 @@ def probe_outputs(path: Path) -> tuple[int, int]:
     return valid_count, count - valid_count
 
 
+def read_sample_screen(path: Path) -> list[Record]:
+    """Receive the complete ordered native five-metric assay-only screen."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t", strict=True)
+        if reader.fieldnames != ["metric", "value", "reference_threshold", "flagged"]:
+            raise ValueError("native sample-screen header differs")
+        screen = list(reader)
+    if any(None in row or any(value is None for value in row.values()) for row in screen):
+        raise ValueError("native sample-screen row differs")
+    if [row["metric"] for row in screen] != list(SCREEN_THRESHOLDS):
+        raise ValueError("native sample-screen identity differs")
+    for row in screen:
+        value = float(row["value"])
+        threshold = SCREEN_THRESHOLDS[row["metric"]]
+        if (
+            not math.isfinite(value)
+            or float(row["reference_threshold"]) != threshold
+            or row["flagged"] != ("TRUE" if value <= threshold else "FALSE")
+            or (row["metric"] == "DP" and not 0 <= value <= 1)
+        ):
+            raise ValueError("native sample-screen domain or rule differs")
+    return screen
+
+
 def native_outputs(path: Path) -> Record:
     if {p.name for p in path.iterdir()} != NATIVE_FILES:
         raise ValueError("native output inventory differs")
@@ -301,27 +325,8 @@ def native_outputs(path: Path) -> Record:
     invalid = int(values["invalid_measurements"])
     if valid < 0 or invalid < 0 or valid + invalid != DENOMINATOR:
         raise ValueError("native measurement counts differ")
-    with (path / "sample-screen.tsv").open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t", strict=True)
-        if reader.fieldnames != ["metric", "value", "reference_threshold", "flagged"]:
-            raise ValueError("native sample-screen header differs")
-        screen = list(reader)
-    if any(None in row or any(value is None for value in row.values()) for row in screen):
-        raise ValueError("native sample-screen row differs")
-    if [row["metric"] for row in screen] != list(SCREEN_THRESHOLDS):
-        raise ValueError("native sample-screen identity differs")
-    flags = 0
-    for row in screen:
-        value = float(row["value"])
-        threshold = SCREEN_THRESHOLDS[row["metric"]]
-        if (
-            not math.isfinite(value)
-            or float(row["reference_threshold"]) != threshold
-            or row["flagged"] != ("TRUE" if value <= threshold else "FALSE")
-            or (row["metric"] == "DP" and not 0 <= value <= 1)
-        ):
-            raise ValueError("native sample-screen domain or rule differs")
-        flags += row["flagged"] == "TRUE"
+    screen = read_sample_screen(path / "sample-screen.tsv")
+    flags = sum(row["flagged"] == "TRUE" for row in screen)
     if int(values["flagged_metrics"]) != flags:
         raise ValueError("native flag count differs")
     if probe_outputs(path) != (valid, invalid):

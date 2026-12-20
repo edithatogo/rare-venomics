@@ -175,3 +175,8 @@ determination for current use; historical holds below do not supersede it.
 - [T07 — First performance and Rust implementation](t07_performance_rust_increment1_20261219/index.md):
   received PR #424, complete two-array numerical comparison, bounded QC core and
   inherited measurement canary; broader implementation and maturity continue.
+
+- [T07 — Native P1 methods and measured detection allocations](t07_performance_rust_qualification_20261220/index.md):
+  received PR #427 and PR #438, exact main/consumer qualification and original
+  eight-archive preservation; independent full-family, consumer, retention and
+  sustained-maturity gates continue in the active T07 package.

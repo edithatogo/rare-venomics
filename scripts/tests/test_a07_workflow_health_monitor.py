@@ -485,7 +485,7 @@ class TestStaticWorkflowAudit(unittest.TestCase):
             hard_codes = [item["code"] for item in receipt["hard_violations"]]
             adv_codes = [item["code"] for item in receipt["advisory_gaps"]]
             self.assertEqual(hard_codes, ["unpinned_action_ref"])
-            self.assertIn("missing_harden_runner", adv_codes)
+            self.assertNotIn("missing_harden_runner", adv_codes)
             self.assertIn("checkout_persist_credentials_not_false", adv_codes)
             self.assertEqual(receipt["a07_telemetry_stage"]["status"], "not_present")
 

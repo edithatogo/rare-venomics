@@ -21,8 +21,8 @@ judgment for `label`, `package` and `precedent`:
 
 | Status | Meaning | Relevant identifiers |
 | --- | --- | --- |
-| `positive` | Complete relevant set in the inventory | Nonempty, unique, correct kind |
-| `none` | The complete inventory was reviewed and no candidate is relevant | Empty |
+| `positive` | All relevant inventory items | Nonempty; unique; correct kind |
+| `none` | No relevant candidate after full review | Empty |
 | `unresolved` | Review is incomplete, ambiguous or not adjudicated | Empty |
 
 An omitted candidate in an exhaustive positive judgment is treated as

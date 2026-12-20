@@ -81,6 +81,38 @@ class ModelUnavailable(RuntimeError):
     """A model failure with a controlled, non-text diagnostic."""
 
 
+def _failure_reason(error: Exception) -> str:
+    """Expose finite categories, never provider messages or request text."""
+    reason = error.args[0] if len(error.args) == 1 else None
+    if (
+        isinstance(error, ModelUnavailable)
+        and isinstance(reason, str)
+        and reason
+        in {
+            "asset_integrity",
+            "asset_unavailable",
+            "offline_cache_miss",
+            "runtime_version_mismatch",
+            "unexpected_provider",
+            "unexpected_model_inputs",
+            "unexpected_model_output",
+            "unsupported_environment",
+            "invalid_embedding",
+            "invalid_tokens",
+            "route_reference_truncated",
+            "ambiguous_scores",
+        }
+    ):
+        return reason
+    if isinstance(error, MemoryError):
+        return "memory_error"
+    if isinstance(error, ImportError):
+        return "import_error"
+    if isinstance(error, AttributeError):
+        return "attribute_error"
+    return "runtime_error"
+
+
 @dataclass(frozen=True)
 class Asset:
     path: str
@@ -371,8 +403,12 @@ class BgeBackend:
         tokenizers: Any = importlib.import_module("tokenizers")
         ort.disable_telemetry_events()
         self._numpy: Any = numpy
-        self._tokenizer: Any = tokenizers.Tokenizer.from_file(str(files["tokenizer.json"]))
-        self._tokenizer.enable_truncation(max_length=MAX_TOKENS, stride=0, direction="right")
+        tokenizers.set_max_threads(1)
+        tokenizer: Any = tokenizers.Tokenizer.from_file(str(files["tokenizer.json"]))
+        tokenizer.truncation = tokenizers.Truncation(
+            max_length=MAX_TOKENS, strategy="longest_first", direction="right"
+        )
+        self._tokenizer: Any = tokenizer.compile()
         options: Any = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
@@ -395,7 +431,10 @@ class BgeBackend:
             raise ModelUnavailable("unexpected_model_inputs")
 
     def embed(self, text: str) -> Embedding:
-        encoded: Any = self._tokenizer.encode(text, add_special_tokens=True)
+        original: Any = self._tokenizer.encode(
+            text, add_special_tokens=True, padding=None, truncation=None
+        )
+        encoded: Any = self._tokenizer.encode(text, add_special_tokens=True, padding=None)
         token_count = len(encoded.ids)
         if not 1 <= token_count <= MAX_TOKENS:
             raise ModelUnavailable("invalid_tokens")
@@ -411,7 +450,7 @@ class BgeBackend:
         if tuple(output.shape) != (1, token_count, DIMENSIONS):
             raise ModelUnavailable("unexpected_model_output")
         vector = _unit(cast(list[float], output[0, 0].tolist()))
-        return Embedding(vector, token_count, bool(encoded.overflowing))
+        return Embedding(vector, token_count, len(original.ids) > MAX_TOKENS)
 
 
 def create_backend(model: Model, cache_dir: Path, offline: bool) -> Backend:
@@ -493,10 +532,13 @@ def run(
     vectors: dict[str, tuple[float, ...]] = {}
     model_calls = 0
     runtime_status = "not_requested"
+    runtime_failure: dict[str, str] | None = None
     failure = "unavailable"
+    startup_stage = "backend_initialization"
     if any(valid.values()):
         try:
             backend = (factory or create_backend)(model, cache_dir, offline)
+            startup_stage = "route_embedding"
             for route_id, text in route_texts.items():
                 if clock() - started >= MAX_WALL_SECONDS:
                     raise TimeoutError
@@ -508,8 +550,10 @@ def run(
             runtime_status = "ready"
         except TimeoutError:
             runtime_status, failure = "timeout", "timeout"
-        except Exception:
+            runtime_failure = {"stage": startup_stage, "reason": "timeout"}
+        except Exception as error:
             runtime_status = "unavailable"
+            runtime_failure = {"stage": startup_stage, "reason": _failure_reason(error)}
 
     for case in cases:
         case_started = clock()
@@ -558,8 +602,13 @@ def run(
                         )
                 except TimeoutError:
                     status = "timeout"
-                except Exception:
+                    metric["failure"] = {"stage": "case_embedding", "reason": "timeout"}
+                except Exception as error:
                     status = "unavailable"
+                    metric["failure"] = {
+                        "stage": "case_embedding",
+                        "reason": _failure_reason(error),
+                    }
         prediction["status"] = status
         metric.update(status=status, elapsed_ms=round((clock() - case_started) * 1000, 3))
         predictions.append(prediction)
@@ -590,6 +639,7 @@ def run(
         ],
         "runtime": RUNTIME,
         "runtime_status": runtime_status,
+        "runtime_failure": runtime_failure,
         "limits": {
             "max_cases": MAX_CASES,
             "max_text_chars": MAX_TEXT_CHARS,
