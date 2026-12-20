@@ -1,7 +1,7 @@
 {
   "id": "WP-A07-TEMPORAL-BASELINE-01",
   "objective": "Qualify a report-only chronological workflow-outcome benchmark before any compact recurrent model, and connect conditional JEPA and learned-dynamics evaluations to the existing T05 and T06 plans. Preserve all scientific admission and operational authority boundaries.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A07.operational_maturity",
     "A05.advanced_verification"
@@ -33,7 +33,8 @@
     "research/qualification/a07-temporal-baseline-2026-12-17/README.md",
     "research/qualification/a07-temporal-baseline-2026-12-17/review.json",
     "research/qualification/a07-temporal-baseline-2026-12-17/reference-arithmetic.json",
-    "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json"
+    "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json",
+    "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json"
   ],
   "writers": [
     {
@@ -67,12 +68,25 @@
       "kind": "execution",
       "path": "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json",
       "sha256": "737a94ba24ba47747962b655263b9b0b075694d86e54f4be8ea6482fe24169b2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
+      "sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235",
+      "source_sha": "1d01bf3c9cf2b62b9ff46b0102fd712ec21a28bb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
+      "sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235",
+      "source_sha": "8f65b72e6bff24020a30a4de59bdafba26bdcac7"
     }
   ],
   "exclusions": [
     "Distinct ownership boundary from active WP-ASSURANCE-01 and WP-A07-ADVISORY-RERANKER-01; do not modify their observer, workflow, policy, index, specification, plan or evaluation paths. A scheduled operational integration returns to the assurance owner.",
     "No changes to conductor/dependencies.json, generated conductor/tracks.md, frozen source snapshots, prior receipts, shared verification policy or scientific milestone readiness.",
     "No neural training, model weights, paid services, GPU runners, GitHub write actions, autonomous repair policy or claims about causal intervention benefit.",
-    "No restricted patient-data execution, new experimental perturbation, toxin activity/binding/design prediction, treatment recommendation or scientific admission. T05 and T06 additions are conditional plans only."
+    "No restricted patient-data execution, new experimental perturbation, toxin activity/binding/design prediction, treatment recommendation or scientific admission. T05 and T06 additions are conditional plans only.",
+    "20 December reconciliation: the bounded PR372 increment is received from its exact native-hook, 44-check hosted verification and receiving-main evidence. Retain original local failures and conditional scientific/model holds. Received status releases its reservations; WP-A07-FIXED-WINDOW-01 serially owns the comparator, its tests and temporal plan for the optional explicit-window extension. Parent A07/A05 milestones remain unchanged."
   ]
 }
