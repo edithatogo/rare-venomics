@@ -36,16 +36,58 @@ candidate checks are starting; no candidate pass is recorded here.
 
 ## Findings and repairs
 
-| Finding | Observation and corrective action | Disposition |
-| --- | --- | --- |
-| ROUTE-CONT-R05-001 | The pinned tokenizer lacks the legacy calls used by the failed runtime. The repair configures truncation, compiles the tokenizer, compares uncapped and bounded encodings and retains finite failure diagnostics. | Source repair independently reviewed; actual repaired-source native execution held. |
-| R05-01 | The original 512-token fixture retained three-element masks/types. The replacement sets all three arrays to 512 and makes the session fake require matching input dimensions and batch size one. | Resolved by static repair/re-review only; hosted regression pending. |
-| EVAL-CONT-R05-001 | The original evaluation CLI could overwrite an input when an output aliased it. The guard now checks all five paths before evaluation or either write, rejecting equal, hardlink, symlink and indirect aliases. | P2 resolved by static repair/re-review only; hosted regression pending. |
-| GLINER-CONT-R05-001 | Zero decoder cutoff retains diagnostic scores; exact configured-vocabulary validation rejects incomplete or invalid vectors. The downstream advisory threshold remains 0.8 and entity threshold 0.5. | No blocking source finding; actual complete-score run pending. |
-| CONT-R06-001 | Baseline and failed-run identifiers, artifact hashes, counts and resources agree with retained evidence. Current-open scope and seven-route versus 17-label separation remain explicit. | Source/evidence consistency confirmed; no empirical admission. |
-| CONT-R06-002 | The existing 44-check pass applies to the pre-change base. | Exact-candidate gates and receiving held. |
-| CONT-R06-003 | PR447 records a proposed serial handoff and expressly preserves incoming PR443 metadata. | PR443 receiving or explicit writer release must be established before integration. |
-| CONT-R06-004 | There is no accepted independent routing cohort, held-out model result or per-label writer qualification. | Real-case utility, calibration and automatic-label admission remain held. |
+- **ROUTE-CONT-R05-001.** The pinned tokenizer lacks the legacy calls used by
+  the failed runtime. The repair configures truncation, compiles the tokenizer,
+  compares uncapped and bounded encodings and retains finite failure
+  diagnostics.
+
+  **Disposition:** Source repair independently reviewed; actual repaired-source
+  native execution held.
+
+- **R05-01.** The original 512-token fixture retained three-element masks/types.
+  The replacement sets all three arrays to 512 and makes the session fake
+  require matching input dimensions and batch size one.
+
+  **Disposition:** Resolved by static repair/re-review only; hosted regression
+  pending.
+
+- **EVAL-CONT-R05-001.** The original evaluation CLI could overwrite an input
+  when an output aliased it. The guard now checks all five paths before
+  evaluation or either write, rejecting equal, hardlink, symlink and indirect
+  aliases.
+
+  **Disposition:** P2 resolved by static repair/re-review only; hosted
+  regression pending.
+
+- **GLINER-CONT-R05-001.** Zero decoder cutoff retains diagnostic scores; exact
+  configured-vocabulary validation rejects incomplete or invalid vectors. The
+  downstream advisory threshold remains 0.8 and entity threshold 0.5.
+
+  **Disposition:** No blocking source finding; actual complete-score run
+  pending.
+
+- **CONT-R06-001.** Baseline and failed-run identifiers, artifact hashes, counts
+  and resources agree with retained evidence. Current-open scope and seven-route
+  versus 17-label separation remain explicit.
+
+  **Disposition:** Source/evidence consistency confirmed; no empirical
+  admission.
+
+- **CONT-R06-002.** The existing 44-check pass applies to the pre-change base.
+
+  **Disposition:** Exact-candidate gates and receiving held.
+
+- **CONT-R06-003.** PR447 records a proposed serial handoff and expressly
+  preserves incoming PR443 metadata.
+
+  **Disposition:** PR443 receiving or explicit writer release must be
+  established before integration.
+
+- **CONT-R06-004.** There is no accepted independent routing cohort, held-out
+  model result or per-label writer qualification.
+
+  **Disposition:** Real-case utility, calibration and automatic-label admission
+  remain held.
 
 Routing production is blob
 `b361ed6095d2f2cdc3e8a1f46638296ce0d725cf`; its amended tests are
