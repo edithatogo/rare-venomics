@@ -1,0 +1,83 @@
+{
+  "id": "WP-ASSURANCE-PRIVACY-ADOPTION-01",
+  "objective": "Receive the reviewed shared privacy producer as the repository-wide prerequisite for historical scanning, independently of the active PR443/PR447 package-record handoff. Preserve the existing Assurance milestones and qualify the exact consumer runtime and installation.",
+  "status": "active",
+  "milestones": [
+    "A02.security_supply_chain",
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "fix/privacy-producer-adoption-20261220",
+  "pull_request": 449,
+  "acceptance": [
+    "Use only the protected repository-standards PR618 receiving commit 21c97b2d69c622dde35599423f75c673e9c6e96d. Its receiving tree matches the qualified candidate and preserves all six reviewed blobs; retain the actual original-source and historical temporary-merge outcomes and complete producer checks.",
+    "Pin the existing hook checkout and both CI references to that immutable producer. Preserve Gitleaks 8.30.1, full-history/current/staged/commit-range semantics, all scanner rules and exact reviewed-identity boundaries.",
+    "Use isolated CPython 3.15.1 for the received privacy installer while the canonical tools/hf-release verification driver stays on Python 3.15.2. Qualify the actual installation and preserve its locked dependencies and checksum validation.",
+    "Exercise the actual production guard with supported CPython 3.15.1 in a virtual environment and reject an unsupported implementation, version or missing virtual environment before Gitleaks runs.",
+    "Run the actual installed native hook on the current-base candidate, full 44-check Strict verification, privacy/dependency and applicable assurance/provider checks, and at least 90 percent changed-line coverage. A previous-source result or a source review cannot substitute for native execution.",
+    "Prove the received registry resolves the actual reachable historical occurrence while current/staged and unrelated findings remain blocking. Retain original failed runs and complete failure accounting; do not add a local exception, rewrite history or alter a scanner threshold.",
+    "Verify the seven-path candidate and its existing ownership boundary with current open-PR observations and the pinned context engine. Keep root as the sole integrator, obtain independent exact-source review, and preserve all other active work.",
+    "Receive through the protected main route and verify the changed blobs and actual receiving-main checks. Keep later execution and receiving observations in this PR/CI record; reconcile acceptance and release reservations with the next substantive package.",
+    "Preserve the original hook blob and historical Searchright implementation digest at the named immutable source snapshot before redirecting that one evidence path. Keep the new live-hook identity in this package, retain the original failed native and assurance attempts, and qualify both records through unchanged contracts and receiving-audit gates."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t00-assurance/spec.md",
+    "conductor/tracks/t00-assurance/plan.md",
+    "research/ci-plan.md",
+    "scripts/hooks.py",
+    "scripts/tests/test_hooks.py",
+    ".github/workflows/ci.yml"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/hooks.py",
+        "scripts/tests/test_hooks.py",
+        ".github/workflows/ci.yml",
+        "research/ci-plan.md",
+        "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "research/qualification/privacy-producer-adoption-2026-12-20/prior-source/hooks.py.txt"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/hooks.py",
+      "sha256": "9b402ed24cc56255db0798fd9714d2e512c6dfcb48071e296a7f8cb5d99663c6"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_hooks.py",
+      "sha256": "920f68900a81a7606aa75e2bb1efd1d8827039139eb9662ca2e0c716b428c331"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "7552057fa13d85b1f3748c52f7877d6ee1b88b2efd74409b58f27fe7730cd96e"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/ci-plan.md",
+      "sha256": "3da34b1073eedf6edfb2add9d92d7e7f6e7a38e32294688a6b29dd9c354a42e7"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/privacy-producer-adoption-2026-12-20/prior-source/hooks.py.txt",
+      "sha256": "a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2",
+      "source_sha": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    }
+  ],
+  "exclusions": [
+    "This is the genuine receiving prerequisite permitted by AGENTS.md and conductor/workflow.md section 2. The four implementation/documentation paths had no unfinished package owner at main d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a, and none of the seven initially observed open PRs changed them. The original five-path candidate is extended only with the Searchright package-record repair and the new historical hook snapshot. WP-T08-MEDALLION-CONTRACTS-01/root retains the existing Searchright metadata reservation and root integrates this narrow repair serially through that owner; this package does not duplicate or transfer its reservation. The new snapshot is the only additional privacy-package reservation. All existing catalogue code reservations remain unchanged. There is no new Assurance track, integrator or milestone status.",
+    "PR443 full-history checkout fetched all branch heads, including the triage branch, and its retained result blocked one generic-api-key occurrence at continuation receipt line 62. The path digest agrees with the reviewed routing receipt. Its summary omits native commit and matched-value fields, so final exact coverage requires the actual post-adoption consumer run.",
+    "Preserve PR443's active T09 package-record reservation and PR447's conditional handoff. This package edits neither existing manifest, changes neither competing branch, and does not transfer their scientific, model or metadata work. After protected receiving, those candidates must inherit the new main and pass their own current-source gates.",
+    "Remove PR447's unpublished prospective reservations for these four adoption paths when it inherits the received prerequisite. No duplicate active writer claim or exemption from source-bound receiving follows.",
+    "The original scanner failure and separate temporary-merge rejection remain retained. All source, rights, publication, scientific, model-quality and automatic-label gates remain unchanged; the parent Assurance programme remains active.",
+    "All project execution uses existing free standard public GitHub Actions runners. No repository checkout, project execution or data retention occurs locally; generic source-identity hashing is RAM-only.",
+    "The first consumer run at e91b267202db5a10cda85ab7fd98e5083887a702 passed history-secrets and 41 other Strict checks; contracts and harness-tests failed on the same stale Searchright hook evidence, also retained by the assurance run. Preserve the exact old source hash rather than rebinding historical acceptance to the new hook. The separate advisory run stopped with an HTTPError during unchanged model download; its cause is unestablished, and successful model execution remains required on the repaired candidate."
+  ]
+}
