@@ -84,7 +84,7 @@
       "Receiving record SHA-256 and all five documentation/evidence Git blob identities were independently recomputed.",
       "The original bounded package is received without promoting A07/A05. Its prior failures and unrelated publisher failure remain recorded.",
       "The new package is a serial continuation with disjoint writers. Received work packages release path ownership under the current policy.",
-      "The fixed-window contract, replay example and limitations accurately describe the candidate and do not claim new Python or workflow execution."
+      "The fixed-window contract, replay example and limitations are internally consistent and preserve the stated scope. This documentation review does not establish implementation conformance or new Python/workflow execution."
     ],
     "receiving_record_sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235"
   },
@@ -103,6 +103,21 @@
       "Full required hosted checks and provider coverage",
       "Review any actual failures without waivers",
       "Protected merge and exact receiving-main verification"
+    ]
+  },
+  "followup_review": {
+    "reviewer": "repository_fit_review",
+    "reviewed_commit": "5af58f1c7fad99442432967f67507b35ec58fc56",
+    "reviewed_record_blob": "60a361d4c8b0032aef5880087e9c1a578e575c2c",
+    "unchanged_production_and_tests_confirmed": true,
+    "findings": [
+      {
+        "id": "R06-META-01",
+        "severity": "minor",
+        "issue": "Documentation reviewer checked internal consistency, evidence, ownership and interpretation limits; implementation conformance belongs to the separate code reviewer.",
+        "resolution": "Narrowed the documentation review statement to the actual inspection performed. No production, test, interval or acceptance change.",
+        "status": "addressed"
+      }
     ]
   }
 }
