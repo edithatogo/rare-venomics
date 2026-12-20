@@ -235,6 +235,80 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         self.assertNotIn("continue-on-error:", self.job)
         self.assertNotIn("HF_TOKEN:", self.job)
 
+    def test_checkout_history_can_read_exact_frozen_protocol_bytes(self):
+        import test_silver_workflow as boundary
+
+        checkout = [
+            step
+            for step in boundary.steps(boundary.job_block(self.workflow, "hosted-gold"))
+            if boundary.field(step, "uses", 8).startswith("actions/checkout@")
+        ]
+        self.assertEqual(len(checkout), 1)
+        depth_value = boundary.field(checkout[0], "fetch-depth", 10) or "1"
+        self.assertRegex(depth_value, r"^(0|[1-9][0-9]*)$")
+        configured_depth = int(depth_value)
+        environment = {
+            **self.env,
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_ALLOW_PROTOCOL": "file",
+            "GIT_TERMINAL_PROMPT": "0",
+            "GIT_AUTHOR_NAME": "Synthetic history fixture",
+            "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+            "GIT_COMMITTER_NAME": "Synthetic history fixture",
+            "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+        }
+
+        def git(directory, *arguments, check=True):
+            return subprocess.run(
+                ["git", "-C", str(directory), *arguments],
+                env=environment,
+                capture_output=True,
+                check=check,
+                timeout=30,
+            )
+
+        origin = self.base / "synthetic-origin"
+        origin.mkdir()
+        git(origin, "init", "--quiet", "--initial-branch=main")
+        git(origin, "config", "core.autocrlf", "false")
+        protocol = Path("research/analyses/frozen-fixture/v01/n1.json")
+        frozen_bytes = b'{"scope":"invented frozen history fixture only"}\n'
+        (origin / protocol).parent.mkdir(parents=True)
+        (origin / protocol).write_bytes(frozen_bytes)
+        git(origin, "add", "--", protocol.as_posix())
+        git(origin, "commit", "--quiet", "-m", "Synthetic frozen protocol")
+        frozen_revision = git(origin, "rev-parse", "HEAD").stdout.decode().strip()
+        (origin / "freeze.json").write_text(json.dumps({"n1_revision": frozen_revision}))
+        git(origin, "add", "--", "freeze.json")
+        git(origin, "commit", "--quiet", "-m", "Synthetic current source")
+        current_revision = git(origin, "rev-parse", "HEAD").stdout.decode().strip()
+
+        for label, depth in (("shallow-control", 1), ("workflow-configured", configured_depth)):
+            with self.subTest(checkout=label, depth=depth):
+                destination = self.base / label
+                arguments = ["clone", "--quiet", "--no-checkout", "--branch", "main"]
+                if depth:
+                    arguments.extend(["--depth", str(depth)])
+                # file:// makes Git honor depth while keeping this fixture entirely offline.
+                git(self.base, *arguments, origin.as_uri(), str(destination))
+                git(destination, "checkout", "--quiet", "--detach", current_revision)
+                self.assertEqual(
+                    git(destination, "rev-parse", "HEAD").stdout.decode().strip(),
+                    current_revision,
+                )
+                self.assertEqual((destination / protocol).read_bytes(), frozen_bytes)
+                frozen = json.loads((destination / "freeze.json").read_bytes())["n1_revision"]
+                result = git(destination, "show", f"{frozen}:{protocol.as_posix()}", check=False)
+                shallow = git(destination, "rev-parse", "--is-shallow-repository").stdout.strip()
+                if label == "shallow-control":
+                    self.assertEqual(shallow, b"true")
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(shallow, b"false")
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout, frozen_bytes)
+
     def test_literal_commands_keep_run_identity_and_separate_dry_and_writer_paths(self):
         self.assertEqual(self.run_script(self.dry).returncode, 0)
         self.assertEqual(self.run_script(self.publish).returncode, 0)

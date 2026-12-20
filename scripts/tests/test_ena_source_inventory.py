@@ -500,7 +500,7 @@ class EnaReceivingTests(unittest.TestCase):
 
     def test_cleanup_failure_preserves_the_original_parser_failure(self):
         with patch.object(ena.shutil, "rmtree", side_effect=OSError(PRIVATE_A)):
-            code, value, _fetch, _guard = self.invoke(raw=report(header=[PRIVATE_B]))
+            code, value, _fetch, _guard = self.invoke(raw=report([], header=[PRIVATE_B]))
         self.assertEqual(code, 1)
         self.assertEqual(value["failure_stage"], "metadata_parse")
         self.assertEqual(value["error_code"], "tsv_header_mismatch")

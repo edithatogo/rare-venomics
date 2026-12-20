@@ -3,7 +3,7 @@
   "reviewed_on": "2026-12-20",
   "work_package": "WP-T09-ENVENOMATION-INTAKE-01",
   "base_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
-  "scope": "Repair two observed provider format incompatibilities in existing receivers and add bounded failure diagnostics without changing accepted sources, payload pins, rights or scientific gates.",
+  "scope": "Repair observed ENA, pinned PRIDE checksum-list and missing-checksum metadata representations, preserve bounded failure diagnostics, and restore historical Git provenance availability for the sole existing Gold publisher without changing payload pins, source rights or scientific gates.",
   "baseline": {
     "strict_run": 50522831169,
     "attempt": 1,
@@ -92,7 +92,7 @@
   "changes": {
     "ena": "Accept only the same twelve unique fields, and bind each row by the validated returned header. Retain both project identities, row shape, technical-run uniqueness, file limits and aligned locations/checksums/sizes.",
     "search": "After the unchanged exact-byte qualification, accept only the exact '#Checksum File' literal at physical line zero. Continue rejecting unknown, misplaced or repeated headers, ambiguous or malformed records, missing/duplicate selected entries and changed identities.",
-    "bronze": "Preserve every acceptance predicate and per-source disposition. Publish only fixed diagnostic stages/codes and already verified metadata response identities when decoding/projection fails; no private path or source exception text."
+    "bronze": "Preserve every metadata source disposition and exact native-projection agreement. Accept a provider's exact empty checksum string as absent metadata, preserve its original literal, and explicitly report whether a checksum was declared. This never verifies a payload or changes download, rights, complete-backup or scientific eligibility."
   },
   "contributions": {
     "ena_bronze": {
@@ -138,12 +138,226 @@
       "separate explicit repaired-main provider inspections"
     ],
     "source_scan_policy": "PR443 owns the pending scanner-policy and package metadata edits. Initial candidate leaves these shared paths unchanged; the existing stale-source gate must fail closed until the actual scan has been reviewed and the serial handoff is received. No suppression or gate waiver.",
-    "live_readback_complete": false
+    "live_readback_complete": false,
+    "follow_up_hosted_qualification": "pending; initial candidate failure retained without promoting checks or provider coverage"
   },
   "publication": false,
   "scientific_admission": false,
   "complete_dataset_backup": false,
   "changed_sources": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "git_blob": "d69d23f239ffe5c8387732514804c817b0a13073",
+      "sha256": "f57a6e2015ff84dbc7ff87da46853fff9232435bd9617ceb143be628610b4709"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "git_blob": "61c691cca9a54db635252581f4bff0ea9e46cfff",
+      "sha256": "847c23d9434d81d0afbbcf028a008b40ed3e51cc189e69de0d550f7f3ed4923c"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "72e32097362b27458cb8161fb1c976b01ddbe8f8",
+      "sha256": "dabf9e11cca5eadbb62b011f7432c07e7338bc27fe6b96436abab39fcecdb725"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "b28f94afa7ad31477f7e3c5e907dddafe0316ca6",
+      "sha256": "75993dff68dd4605460310f3dc6ab7abe3ced7e2c5c8f3cb42edc3e01410d0ad"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "git_blob": "6d7eeeac9146f46938963e20f8d517e75d8a516f",
+      "sha256": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pride_search_evidence.py",
+      "git_blob": "c2d777caa8be3c78da724c871fb0b57d13e50ed8",
+      "sha256": "409eca8c6875d850f071ce4cd9352ca06eaab65526df677ca3245bfcf2bb20a4"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "git_blob": "93b4d015aad7346c5ebf8e3d6870a8caa864482c",
+      "sha256": "d18b8b87996fe6ff1190c8689e6e23b84bd240b485c03acbd58a99b8b5263a39"
+    },
+    {
+      "path": "tools/hf-release/tests/test_gold_workflow.py",
+      "git_blob": "b5ccce96117754489312a29bcf76be335e3fe7b0",
+      "sha256": "817edee1228c1c64fa518ffb7241a4760389e70ea3ac3b675462a9e17c9d7baa"
+    }
+  ],
+  "follow_up_repairs": {
+    "bronze_missing_checksums": {
+      "observations": {
+        "method": "Read-only browser DOM metadata projection; no new original-byte hash established",
+        "observed_on": "2026-12-20",
+        "filename_or_location_values_retained": false,
+        "rows": [
+          {
+            "accession": "PXD041548",
+            "rows": 61,
+            "checksum_empty": 61,
+            "checksum_hex": 0
+          },
+          {
+            "accession": "PXD021060",
+            "category_other": 0,
+            "category_uppercase": 33,
+            "checksum_empty": 1,
+            "checksum_hex": 32,
+            "checksum_null": 0,
+            "checksum_other": 0,
+            "locations_bad": 0,
+            "membership_bad": 0,
+            "names_bad": 0,
+            "rows": 33,
+            "size_integer": 33,
+            "size_null": 0,
+            "size_other": 0
+          },
+          {
+            "accession": "PXD056368",
+            "category_other": 0,
+            "category_uppercase": 34,
+            "checksum_empty": 34,
+            "checksum_hex": 0,
+            "checksum_null": 0,
+            "checksum_other": 0,
+            "locations_bad": 0,
+            "membership_bad": 0,
+            "names_bad": 0,
+            "rows": 34,
+            "size_integer": 34,
+            "size_null": 0,
+            "size_other": 0
+          },
+          {
+            "accession": "PXD066016",
+            "category_other": 0,
+            "category_uppercase": 27,
+            "checksum_empty": 27,
+            "checksum_hex": 0,
+            "checksum_null": 0,
+            "checksum_other": 0,
+            "locations_bad": 0,
+            "membership_bad": 0,
+            "names_bad": 0,
+            "rows": 27,
+            "size_integer": 27,
+            "size_null": 0,
+            "size_other": 0
+          },
+          {
+            "accession": "PXD073641",
+            "category_other": 0,
+            "category_uppercase": 41,
+            "checksum_empty": 41,
+            "checksum_hex": 0,
+            "checksum_null": 0,
+            "checksum_other": 0,
+            "locations_bad": 0,
+            "membership_bad": 0,
+            "names_bad": 0,
+            "rows": 41,
+            "size_integer": 41,
+            "size_null": 0,
+            "size_other": 0
+          }
+        ]
+      },
+      "contribution": "1602ab8907f6a74d4acf3a820524459bc6c4c9a4",
+      "source_review": {
+        "integrator": "/root",
+        "independent_reviewer": "/root/p1_lake_graph_engine",
+        "disposition": "accepted for hosted qualification",
+        "tests_executed": false
+      },
+      "behavior": "Accept an exact empty checksum string as missing metadata. Preserve original null/empty/hex literals and exact agreement with the native catalogue. Add source_checksum_declared; keep unknown algorithms and every download, rights, full-backup and scientific hold.",
+      "new_test_methods": 3,
+      "live_replay": "pending"
+    },
+    "gold_history": {
+      "failure": {
+        "run_id": 50565454444,
+        "attempt": 1,
+        "status": "failure",
+        "failed_step": "Qualify the exact provider artifact and complete Gold family without publication",
+        "publication_attempted": false,
+        "hub_revision": null,
+        "diagnosis": "Historical Git provenance object unavailable in the depth-one checkout; the actual frozen files remain present in the pinned remote commit.",
+        "historical_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+        "historical_path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+        "artifact": {
+          "id": 17341190882,
+          "size_bytes": 2098582,
+          "sha256": "278a63ec988aec7547e59b49e747faaade6c3202f86f01a1d246af65771f1df0",
+          "member_count": 24,
+          "expanded_bytes": 8354147
+        },
+        "dry_receipt": {
+          "size_bytes": 164,
+          "sha256": "961e5625aeaf8219d92c1f42a29922c262176081add098fee6ff6bb1d2cf0bf7",
+          "failure_type": "ValueError"
+        }
+      },
+      "contribution": "6b475507fb999be15e7dc4bbfe22307d36bcb367",
+      "source_review": {
+        "integrator": "/root",
+        "independent_reviewer": "/root/receiving_main2155",
+        "disposition": "accepted for hosted qualification",
+        "tests_executed": false
+      },
+      "repair": "Set fetch-depth: 0 only for the existing hosted-gold checkout. Retain all provider, source, pinned protocol, credential, runtime, CAS and complete-readback guards.",
+      "frozen_revisions": [
+        {
+          "revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+          "current_main_is_descendant": true,
+          "commits_ahead": 301,
+          "commits_behind": 0
+        },
+        {
+          "revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+          "current_main_is_descendant": true,
+          "commits_ahead": 292,
+          "commits_behind": 0
+        }
+      ],
+      "frozen_n1_blobs": [
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+          "git_blob": "45b0890bd28b5317a30bf67d09ebf3bab4edf4f4"
+        },
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json",
+          "git_blob": "fa6f173b8543449564530c042efa9e3d37158df0"
+        },
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/t06/n1.json",
+          "git_blob": "131608ebe8a5c29149bb1babfb6f0b97a7c447b1"
+        }
+      ],
+      "new_test_methods": 1,
+      "test_boundary": "Use the actual workflow setting in an offline synthetic Git history fixture. Prove a depth-one negative control fails historical lookup despite the file being present at current HEAD; the configured checkout must return exact historical bytes.",
+      "live_replay": "After successful receiving-main, run the existing source-bound orchestration again before Gold. Preserve the earlier d4fe result under its original identity; do not relabel or substitute its source."
+    },
+    "ena_ci": {
+      "contribution": "7fd2ca0ca41654f3f5542a52660512c1b66ea670",
+      "changes": [
+        "Give the existing empty-list CSV header fallback an explicit string element type.",
+        "Generate the malformed-header cleanup regression with no data rows so csv.writer does not fail before the receiver."
+      ],
+      "assertions_preserved": true,
+      "runtime_contract_changed": false,
+      "new_test_methods": 0,
+      "source_review": {
+        "integrator": "/root",
+        "independent_reviewer": "/root/p1_lake_graph_engine",
+        "disposition": "accepted for hosted qualification",
+        "tests_executed": false
+      }
+    }
+  },
+  "initial_candidate_changed_sources": [
     {
       "path": "scripts/ena_source_inventory.py",
       "git_blob": "2541dff77d192803e4390c8019e6cc15205c06c9",
@@ -174,5 +388,84 @@
       "git_blob": "c2d777caa8be3c78da724c871fb0b57d13e50ed8",
       "sha256": "409eca8c6875d850f071ce4cd9352ca06eaab65526df677ca3245bfcf2bb20a4"
     }
-  ]
+  ],
+  "initial_candidate_hosted_qualification": {
+    "candidate_revision": "f73ad8e0154237f93c9fb655e123488fe0b2d347",
+    "tested_merge_revision": "824ab45b9e8511b67f7d1db28f72a95b8f23cdc8",
+    "tested_git_tree": "860dc2e16b5802fe31d4415f6caba197fbd29039",
+    "strict_run_id": 50565549592,
+    "attempt": 1,
+    "status": "failed",
+    "verification_scope": "full",
+    "checks": 44,
+    "passed": 42,
+    "failed_checks": [
+      "python-types",
+      "harness-tests"
+    ],
+    "not_applicable_checks": [],
+    "receipt_started_at": "2026-12-20T01:34:29.039548+00:00",
+    "receipt_completed_at": "2026-12-20T01:44:16.927705+00:00",
+    "source_tree_sha256": "2ae5885a942ad6682ae2bf519df909d2f09cdb2f717310d6703308b3e661bc78",
+    "receipt": {
+      "size_bytes": 18490,
+      "sha256": "6c7b1bebbe9dbc11736605a14084831d821189531f7d27a6ff00696ed461bb49"
+    },
+    "artifact": {
+      "id": 17341471284,
+      "size_bytes": 484448,
+      "sha256": "02899f845c31841b667d5297c6e9ff2ba8166a4fb437a72fa31d9a08e8d6c80f",
+      "members": 63,
+      "expanded_bytes": 5183002,
+      "all_member_crc_verified": true
+    },
+    "test_results": {
+      "shared_harness_total": 2796,
+      "errors": 1,
+      "skips": 5,
+      "additional_groups_passed": [
+        12,
+        16
+      ],
+      "publisher_tests_passed": 334,
+      "new_test_methods_passed": 16,
+      "new_test_methods_errored": 1
+    },
+    "patch_coverage": {
+      "covered_changed_lines": 124,
+      "changed_lines": 128,
+      "threshold_met": true,
+      "bronze_percent": 91.7,
+      "ena_percent": 100,
+      "search_percent": 100
+    },
+    "installed_native_hook": {
+      "actually_invoked": true,
+      "status": "failed",
+      "success_receipt_emitted": false
+    },
+    "provider_coverage": {
+      "upload_step": "skipped",
+      "codecov_check_observed": false,
+      "status": "absent; not a provider pass"
+    },
+    "privacy": "passed",
+    "dependency_review": "passed",
+    "assurance": {
+      "run_id": 50565549675,
+      "codeql_aggregate": "success; no new alerts",
+      "opengrep": "failed: reviewed source bytes changed; actual new fingerprint equivalence not yet established",
+      "policy_waiver": false
+    }
+  },
+  "manual_publication_receiving": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/manual-publication-receiving-2026-12-20.json",
+    "contribution": "6165c185c59305a32ec7842c71720a1a81cc6097",
+    "git_blob": "28699e812b3fc79f1da9296eb12a69c84ac2fb91",
+    "size_bytes": 72392,
+    "sha256": "f5c193ef6fa293ea98976c0bf36bdb65be17a195676ba38d6664ec023061bb9b",
+    "execution_source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "scope": "Retain five actual manual runs, three verified Hub publications, the reference rights hold and failed pre-publication Gold attempt; no new scientific admission.",
+    "independent_source_review": "/root/p1_lake_graph_engine accepted exact metadata bytes and all receiving boundaries"
+  }
 }

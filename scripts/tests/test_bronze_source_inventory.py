@@ -389,6 +389,66 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             {"failure_stage": "file_projection", "error_code": "unexpected_error"},
         )
 
+    def checksum_row(self, source_checksum, native_checksum):
+        self.datasets.clear()
+        self.files.clear()
+        self.requests.clear()
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        self.change_response(
+            accession, True, lambda value: value[0].update(checksum=source_checksum)
+        )
+        self.files[-1]["source_checksum"] = native_checksum
+        return self.receive()[accession]
+
+    def test_empty_null_and_hex_checksums_preserve_declared_values_and_holds(self):
+        for checksum, declared in (("", False), (None, False), ("A" * 40, True), ("f" * 128, True)):
+            with self.subTest(checksum=checksum):
+                row = self.checksum_row(checksum, checksum)
+                self.assertEqual(row["status"], "complete_primary_response_enumerated")
+                self.assertEqual(row["source_file_count"], 1)
+                item = row["files"][0]
+                self.assertEqual(item["source_checksum"], checksum)
+                self.assertIs(item["source_checksum_declared"], declared)
+                self.assertIsNone(item["source_checksum_algorithm"])
+                self.assertFalse(item["download_verified"])
+                self.assertFalse(item["filename_and_locations_disclosed"])
+                for key in (
+                    "full_source_backup_complete",
+                    "rights_review_complete",
+                    "scientific_admission",
+                    "payloads_downloaded",
+                ):
+                    self.assertFalse(row[key])
+                self.assertEqual(len(row["metadata_responses"]), 2)
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(row).decode())
+
+    def test_missing_checksum_still_requires_exact_native_literal_agreement(self):
+        for source_checksum, native_checksum in (
+            ("", None),
+            (None, ""),
+            ("", "a" * 40),
+            ("a" * 40, ""),
+        ):
+            with self.subTest(source_checksum=source_checksum, native_checksum=native_checksum):
+                row = self.checksum_row(source_checksum, native_checksum)
+                self.assertEqual(row["status"], "metadata_qualification_failed")
+                self.assertEqual(row["failure_stage"], "file_projection")
+                self.assertEqual(row["error_code"], "native_file_projection_mismatch")
+                self.assertEqual(row["files"], [])
+                self.assertIsNone(row["source_file_count"])
+                self.assertEqual(len(row["metadata_responses"]), 2)
+
+    def test_missing_checksum_does_not_admit_whitespace_nonhex_or_oversized_values(self):
+        for checksum in (" ", "\t", "\n", " f", "f ", "not-hex", "f" * 129, 0, False, [], {}):
+            with self.subTest(checksum=checksum):
+                row = self.checksum_row(checksum, checksum)
+                self.assertEqual(row["status"], "metadata_qualification_failed")
+                self.assertEqual(row["failure_stage"], "file_projection")
+                self.assertEqual(row["error_code"], "file_checksum_invalid")
+                self.assertEqual(row["files"], [])
+                self.assertIsNone(row["source_file_count"])
+
     def test_shared_project_membership_matches_native_without_new_requests(self):
         accession = inv.PRIDE_IDS[0]
         self.fixture(accession)

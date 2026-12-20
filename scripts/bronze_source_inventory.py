@@ -393,7 +393,8 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
     require(
         checksum is None
         or (
-            isinstance(checksum, str) and re.fullmatch(r"[0-9A-Fa-f]{1,128}", checksum) is not None
+            isinstance(checksum, str)
+            and (checksum == "" or re.fullmatch(r"[0-9A-Fa-f]{1,128}", checksum) is not None)
         ),
         "declared checksum shape differs",
     )
@@ -413,6 +414,7 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
         "source_record_sha256": acquisition.digest(encoded(source)),
         "source_size_bytes": size,
         "source_checksum": checksum,
+        "source_checksum_declared": checksum not in (None, ""),
         "source_checksum_algorithm": None,
         "source_file_category": category_value,
         "filename_and_locations_disclosed": False,

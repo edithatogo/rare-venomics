@@ -295,7 +295,7 @@ def parse_report(raw: bytes, *, diagnostics: Record | None = None) -> Record:
         "metadata contains invalid controls",
     )
     reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t", quoting=csv.QUOTE_NONE)
-    header: list[str] = next(reader, [])
+    header: list[str] = next(reader, list[str]())
     if diagnostics is not None:
         diagnostics["header"] = {
             "field_count": len(header),
