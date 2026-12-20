@@ -152,5 +152,138 @@
     "receiving_main": "pending",
     "real_task_quality": "not_established"
   },
-  "binding_scope": "The integrated source commit identifies final production/test and reviewed root documentation/workflow before attaching this nonbehavioral review record and its manifest evidence entry."
+  "binding_scope": "The integrated source commit identifies final production/test and reviewed root documentation/workflow before attaching this nonbehavioral review record and its manifest evidence entry.",
+  "current_base_repair": {
+    "observed_at_utc": "2026-12-20T17:16:15Z",
+    "prior_head": "18ba63204a32a4b3195f5458f158fd305ef2e343",
+    "current_main": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+    "current_main_tree": "d88629dfa0c91074626d67a875a5c178d6d860e6",
+    "source_commit": "26af923859e84bf36f8139ed2bad60a9f601ae79",
+    "source_tree": "d5537e4b34e9febe9af31583bd7dc5d8fdc2eda0",
+    "scope": "Compose received main with the unchanged dense/reference continuation; repair only the native Ruff block and two Markdown table rows.",
+    "privacy_prerequisite": {
+      "pull_request": 449,
+      "head": "177e8797cf78435efbe4aeeff1f86a8fada3401e",
+      "receiving_commit": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+      "reviewed_and_received_tree": "705b25a5f54b30883c47301541cca0e61230bc79",
+      "native_run": 50576194204,
+      "receiving_strict_run": 50581309718,
+      "receiving_workflow_runs": [
+        50581309718,
+        50581309730,
+        50581309759,
+        50581309768,
+        50581309743,
+        50581309744,
+        50581309937,
+        50581309800
+      ],
+      "observed_receiving_conclusion": "All eight workflows succeeded; native and receiving Strict each report all 44 checks passed."
+    },
+    "baseline": {
+      "commit": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+      "strict_run": 50632713891,
+      "strict_job": 156234976925,
+      "conclusion": "success",
+      "reported_passed_checks": 44,
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep"
+    },
+    "prior_head_execution": {
+      "commit": "18ba63204a32a4b3195f5458f158fd305ef2e343",
+      "tested_merge": "01a513e3dda6aa927163f4c90bdb85d429222cf2",
+      "strict_run": 50577851086,
+      "strict_job": 156064147709,
+      "failed_components": [
+        "python-format",
+        "history-secrets"
+      ],
+      "observed_privacy_revision": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+      "history_match_details_recounted": false,
+      "shared_harness": {
+        "tests_run": 2816,
+        "skipped": 5,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "reported_percent": 98,
+        "changed_executable_lines": 421,
+        "uncovered_lines": 6,
+        "conclusion": "success"
+      },
+      "assurance_run": 50577851261,
+      "assurance_failed_job": 156064148227,
+      "assurance_failures": "Two MD013 line-length findings in protocol table rows 24 and 25.",
+      "advisory_run": 50577851115,
+      "advisory_job": 156064147695,
+      "advisory_conclusion": "success",
+      "focused_tests_run": 116,
+      "advisory_scope": "Observed committed development fixtures, source-bound dense cold/offline-warm replay and cached reranking; not independent real-task qualification.",
+      "strict_artifact": {
+        "id": 17348082570,
+        "sha256": "baf38e42f518582919f614c1da8674a0e37caba4a8d7f1e4425f79f7ad43cc2e",
+        "content_downloaded_for_this_review": false
+      },
+      "attribution": "These outcomes belong to the prior head and do not qualify the repaired current-base candidate."
+    },
+    "changed_source_bindings": [
+      {
+        "path": "scripts/advisory_reference_evaluation.py",
+        "prior_git_blob": "b85559c04c06f944e25b0fd0cd2844b7c5e64271",
+        "git_blob": "b61ec2dd61d7fe4fda3de268cd38fb50f63e751a",
+        "sha256": "d760297c1dd8935ed198f719a1b959eea4daec7e6832a60ccaf50034041ffac6",
+        "change": "Exact native Ruff formatting diff; no logical change. Bounded workflow_fit contributor /root/dense_current_failures authored this path only."
+      },
+      {
+        "path": ".github/workflows/advisory-triage.yml",
+        "prior_git_blob": "37904f7d5c85f43d26353f822c2c804bbfa646b6",
+        "git_blob": "48bc4cfd95a61257dc5649e7a13b58e720d44821",
+        "sha256": "a328b2c91c39b7eef26e3cf72ca67e0ef23f9f1ef3b4374546a8c640b13182ac",
+        "change": "Compose the already received main workflow change; retain reference tests, source identities, read-only permissions, 3.12.16 runtime and immutable py312 lock."
+      },
+      {
+        "path": "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "prior_git_blob": "a5f290764ee515159c423d6562bf61b6fb9e5433",
+        "git_blob": "7e081c75be5bcf517a7f14b2ac0d7426733a5901",
+        "sha256": "8a827903222d74cbd384d80b4ddd32f28bdee85bf9df9f16c0f6fba5b2faa688",
+        "change": "Shorten two table rows; retain exhaustive-inventory, positive, explicit-none and unresolved semantics."
+      }
+    ],
+    "independent_source_review": {
+      "reviewer": "/root/dense_current_integration",
+      "authored_changed_source": false,
+      "actual_separate_agent": true,
+      "simulated": false,
+      "human_review_claimed": false,
+      "reviewed_commit": "26af923859e84bf36f8139ed2bad60a9f601ae79",
+      "reviewed_tree": "d5537e4b34e9febe9af31583bd7dc5d8fdc2eda0",
+      "result": "The exact 17-path overlay preserves 14 prior blobs and changes only the three declared source/doc/workflow blobs. Two-parent integration preserves received main. No new source blocker; current evidence hashes must be refreshed before final staging.",
+      "repository_code_executed": false
+    },
+    "ownership": {
+      "integrator": "root",
+      "source_writer": "workflow_fit via bounded /root/dense_current_failures contribution",
+      "root_paths": [
+        ".github/workflows/advisory-triage.yml",
+        "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json"
+      ],
+      "current_main_package_records": 104,
+      "active_main_packages": 15,
+      "active_main_reservations": 433,
+      "candidate_paths": 17,
+      "overlapping_unreceived_pr": 454,
+      "overlap_disposition": "PR454 optional Python update remains with its existing owner. It is not imported into this candidate; the existing py312 lock and 3.12.16 runtime remain paired."
+    },
+    "execution_boundary": {
+      "repository_code_run_locally": false,
+      "new_current_base_execution": "pending",
+      "actual_native_hook": "required",
+      "current_required_and_applicable_checks": "required",
+      "protected_receiving": "pending",
+      "real_task_quality": "not_established",
+      "label_writes_enabled": false
+    },
+    "binding_scope": "The source commit binds only the three changed source/doc/workflow blobs before the appended review and evidence-hash metadata. Original review identities and failure records remain historical. The final manifest is not bound here, avoiding a hash cycle."
+  }
 }

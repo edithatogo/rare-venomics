@@ -111,13 +111,13 @@
     {
       "kind": "implementation",
       "path": "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
-      "sha256": "d9caf755caff2eaf3d0a9cc3f684bc713f3457340163b46c4c6ea43a4bc6da6e"
+      "sha256": "8a827903222d74cbd384d80b4ddd32f28bdee85bf9df9f16c0f6fba5b2faa688"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
-      "sha256": "648843d38b30372961aaf0d114c806283f964294f55ab071c50b5903faf554b2",
-      "source_sha": "c5f2208f478db41a080b126eb9d364dc9a64dc5d"
+      "sha256": "733ecc026881e79a311c7e685e6b4375d45b9761dba883b503eefd3392cc1593",
+      "source_sha": "26af923859e84bf36f8139ed2bad60a9f601ae79"
     }
   ],
   "exclusions": [
@@ -135,6 +135,7 @@
     "workflow_fit is the sole writer of advisory_triage.py and its tests. retrieval_adapter_review contributes only the existing advisory workflow; root integrates dense-scope changes and documentation. Independent reviewers do not edit the files they review.",
     "The reference-comparison continuation is received serially through this existing PR445 package. workflow_fit writes only the new advisory_reference_evaluation.py and its tests; root owns the protocol, review record and existing package/plan integration. Existing adapter and shared encoder ownership remain intact.",
     "The reference adapter reports agreement with caller-supplied annotations and supplied catalogue/package-source digests. Snapshot update-time partitions, declared review flags and syntactically valid protocol hashes do not authenticate original-triage text, annotation independence or a prior freeze. No real reference cohort or held-out evaluation is invented by this increment.",
-    "For this serial reference-comparison increment, root extends only the existing advisory workflow's source/test path filters, offline contract invocation and source digest inventory. workflow_fit retains sole authorship of the new evaluator/test. Existing model execution, runner, runtime locks, read-only permissions and development comparisons remain unchanged."
+    "For this serial reference-comparison increment, root extends only the existing advisory workflow's source/test path filters, offline contract invocation and source digest inventory. workflow_fit retains sole authorship of the new evaluator/test. Existing model execution, runner, runtime locks, read-only permissions and development comparisons remain unchanged.",
+    "Serial current-base repair retains the source-bound prior failures and actual 116-test/model run, incorporates received main and privacy PR449, and refreshes protocol/review hashes. workflow_fit delegates only the exact evaluator Ruff-format repair to dense_current_failures; root composes the received workflow and documentation/metadata changes. The final combined tree still requires fresh installed native-hook, full hosted and receiving-main qualification. Concurrent PR454's optional Python update remains with its existing owner and is not imported."
   ]
 }
