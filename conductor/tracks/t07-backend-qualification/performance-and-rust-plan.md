@@ -639,3 +639,66 @@ Reconcile accepted PR427/438 increments with their actual receiving evidence
 in this substantive package. Return only the explicitly transferred T07
 metadata reservation; retain T08/T09's remaining publisher and source-intake
 ownership. Preserve the PR424 archive and all canonical milestone states.
+
+### Source-specific native archive receiving
+
+Add one dormant `rv_p1_reference_v1` profile to the existing performance
+evidence adapter. It is restricted to original artifact 17315793746 and its
+exact 137-member identity inventory. Its separate purpose and per-format
+16 MiB archive, 80 MiB expanded and 56 MiB member limits do not alter any
+synthetic canary or limma limit. Only the six known empty original members
+may have zero bytes. A partial, substituted or mixed-format plan fails.
+
+The separate companion binds every original member hash, applicable source
+and mechanical change, NOTICE and seven full licence texts. Require tracked
+source paths and exact bytes for every published companion object. Ten later
+installed-metadata outputs and the two existing generator/manifest boundary
+records are retained as twelve bounded original UTF-8 records. Link them to
+their own successful main-push producer and require all 23 predeclared
+original-export comparisons. Matching exports do not recover historical
+SQLite hashes or upstream source dates that the original worker never kept.
+Keep those historical fields unknown even after a later equivalence review.
+
+Keep the companion held until its source-specific independent review and
+receiving conditions are actually satisfied. A held native selection must
+fail before provider queries, authentication or transfer. Preserve the
+active one-canary plan unchanged. This code increment grants no new upload
+authority. The existing sole publisher must copy the unchanged original ZIP
+and the complete separate companion, enforce no-overwrite/CAS and verify all
+objects at an immutable destination revision. Native-reference receiving
+has no research measurement envelope: report that validation as explicitly
+not applicable and `measurement_complete=false`; empty envelope checks are
+not a passed measurement or performance acceptance.
+
+Run the focused preservation-adapter lint, format and contract tests before
+the expensive native reference stage in the same existing P1 workflow.
+Retain their logs and declared timeout; a failed local contract prevents that
+attempt from spending its native-computation budget. Full Strict and source
+receiving gates still run independently.
+
+### First hosted attempt, before final repairs
+
+The first complete-family result was received from P1 run
+[50559536872](https://github.com/edithatogo/rare-venomics/actions/runs/50559536872),
+checkout `ecdd51fd81d7f246310f44ac6dd47768a1354743` and head
+`c5229dbe9ed6523f280d953d7a1df7990e213706`. Artifact 17339183562
+is 11,076,105 bytes, SHA256
+`b04984ee3f5ca354fccd4bcd3fbe286b765345bbef3eb004a9ee6ab205229d9e`.
+All 15,995 tested Rust probabilities and adjusted values passed the independent
+outward bounds at the unchanged tolerance, across all 24,992 original ordered
+dispositions. The maximum guaranteed probability error was approximately
+1.795e-15. The 120 finest-native residuals remain visible. Every actual Rust,
+raw-native and received-native adjusted value was exactly one, so this fixture
+does not qualify nontrivial adjusted values or the significance threshold.
+The final increment adds explicit coverage reporting and separate exact
+positive controls, including actual Rust BH-to-writer-to-receiver checks.
+
+The same artifact retained all twelve source-closure records. All 23
+predeclared exports matched the original archive byte for byte. This PR
+observation does not satisfy successful-main receiving or recover historical
+full-database identities. The overall P1 attempt failed only the two Rust
+1.95 formatting hunks; its numerical result is retained without treating the
+workflow as passed. Strict run 50559555268 at the next metadata-only head
+passed 42 of 44 checks, with duplicate work-package evidence and the same
+formatting hunks outstanding. The final increment repairs those findings;
+its exact source must pass all required hosted gates afresh before merge.

@@ -136,6 +136,21 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python -m unittest discover -s scripts/tests -p test_meth_enrichment_contract.py -v \
             2>&1 | tee artifacts/performance-profiles/decimal-oracle-tests.log
+      - name: Qualify the preservation adapter before native work
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/performance-profiles
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff check tools/hf-release/performance_evidence.py tools/hf-release/tests/test_performance_evidence.py \
+            > artifacts/performance-profiles/preservation-ruff.log 2>&1
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format --check tools/hf-release/performance_evidence.py tools/hf-release/tests/test_performance_evidence.py \
+            > artifacts/performance-profiles/preservation-format.log 2>&1
+          timeout --signal=TERM --kill-after=10s 120s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+              python -m unittest discover -s tools/hf-release/tests -p test_performance_evidence.py -v \
+              > artifacts/performance-profiles/preservation-contract-tests.log 2>&1
       - name: Retain the locked formatter's read-only diagnostic patch
         if: always()
         timeout-minutes: 2

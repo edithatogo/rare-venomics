@@ -225,6 +225,18 @@ contains the actual Rust BH result for every original term; any failed
 recurrence holds the whole corresponding BH family and emits explicit NA/status
 rows. It changes no original native or diagnostic column or acceptance gate.
 
+The full report records per-family observed, unavailable, nonunit and significant
+adjusted-value counts for Rust, native raw and native received results. If every
+observed adjusted value is one and the family is complete, it explicitly records
+that the fixture does not exercise nontrivial adjusted values or the significance
+boundary. This limitation survives a passing mathematical comparison. Invented
+complete support and exact 1/45 controls check the report counts. Separate Rust
+example tests pass two nontrivial complete families through the actual BH API,
+the actual export writer and numeric receipt, including both decision sides and
+the binary64 0.05 boundary. They preserve separate family denominators and do
+not add positive signals to the frozen native inputs or establish wider-domain
+qualification.
+
 Both report modes share one validated input snapshot: hashes describe the
 same bytes that were parsed and used. A failure or unavailable observation in
 one of the five exploratory cases is retained in a failed subreport while the

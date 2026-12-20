@@ -12,6 +12,7 @@ import tempfile
 import types
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 from unittest.mock import patch
 
@@ -1036,6 +1037,7 @@ class PublicationTests(unittest.TestCase):
 
         with (
             patch.object(evidence, "require_source", side_effect=source_check) as guard,
+            patch.object(evidence, "require_upload_context"),
             patch.object(evidence, "inherited_verifier", return_value=self.pin),
             patch.object(evidence.replay, "download_artifact", side_effect=download) as transfer,
             patch.object(evidence.subprocess, "run", side_effect=execute),
@@ -1186,6 +1188,610 @@ class PublicationTests(unittest.TestCase):
                     str(evidence.ROOT / "must-not-overwrite.json"),
                 ]
             )
+
+
+class NativeReferenceTests(unittest.TestCase):
+    """Invented local process doubles; never original native publication evidence."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.root = self.directory / "root"
+        self.root.mkdir()
+        self.original_raw = (evidence.ROOT / evidence.NATIVE_COMPANION).read_bytes()
+        self.original = evidence.document(self.original_raw)
+        self.companion = copy.deepcopy(self.original)
+        self.files = {
+            item["path"]: b"" if item["size_bytes"] == 0 else f"invented member {i}\n".encode()
+            for i, item in enumerate(self.companion["member_attribution"])
+        }
+        stream = io.BytesIO()
+        with zipfile.ZipFile(stream, "w", zipfile.ZIP_STORED) as archive:
+            for name, raw in self.files.items():
+                archive.writestr(name, raw)
+        self.zipped = stream.getvalue()
+        self.expected_source = {
+            **evidence.NATIVE_SOURCE,
+            "size_bytes": len(self.zipped),
+            "sha256": evidence.pipeline.digest(self.zipped),
+        }
+        sizes = {name: len(raw) for name, raw in self.files.items()}
+        original = self.companion["original_artifact"]
+        original.update(self.expected_source)
+        original.update(zip_members=sizes, expanded_size_bytes=sum(sizes.values()))
+        mapping = {}
+        identities = {}
+        for item in self.companion["member_attribution"]:
+            raw = self.files[item["path"]]
+            item.update(
+                size_bytes=len(raw),
+                sha256=evidence.pipeline.digest(raw),
+                crc32=f"{zlib.crc32(raw):08x}",
+            )
+            identities[item["path"]] = {key: item[key] for key in ("size_bytes", "sha256", "crc32")}
+            totals = mapping.setdefault(
+                item["attribution_group"], {"member_count": 0, "size_bytes": 0}
+            )
+            totals["member_count"] += 1
+            totals["size_bytes"] += len(raw)
+        self.companion["mapping_summary"] = mapping
+        self.size_pin = evidence.pipeline.digest(evidence.canonical(sizes))
+        self.hash_pin = evidence.pipeline.digest(evidence.canonical(identities))
+        self.source = {
+            **self.expected_source,
+            "format": evidence.NATIVE_FORMAT,
+            "block": None,
+            "record_state": "complete",
+            "worker_schema_verification": "not_applicable",
+            "zip_members": sizes,
+        }
+        for name in evidence.NATIVE_TRACKED_FILES:
+            if name == evidence.NATIVE_COMPANION:
+                continue
+            destination = self.root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes((evidence.ROOT / name).read_bytes())
+        self.companion.update(
+            status="source_attribution_reviewed_for_preservation",
+            reviewed_for_publication=True,
+            redistribution_qualified=True,
+            publication_eligible=True,
+        )
+        self.companion["deferred_profile_proposal"]["implemented"] = True
+        later = self.companion["later_source_closure"]
+        later.update(
+            status="received_later_installation_metadata",
+            received_source_revision=REVISION,
+            received_provider_head_revision=REVISION,
+            received_checkout_revision=REVISION,
+            received_exporter_sha256=evidence.NATIVE_EXPORTER_SHA256,
+            received_run_id=789,
+            received_run_attempt=1,
+            received_artifact_id=987,
+            received_archive_sha256="e" * 64,
+            received_event="push",
+            received_head_branch="main",
+            received_conclusion="success",
+        )
+        later.update(
+            {
+                "received_" + key: self.expected_source[key]
+                for key in ("repository", "repository_id", "workflow_path", "workflow_id")
+            }
+        )
+        for i, item in enumerate(later["received_metadata"]):
+            item.update(self.text_record(item["path"], f"invented metadata {i}\n"))
+        generator = (
+            "key\tvalue\nschema\tmeth-enrichment-exchange-v1\n"
+            f"generator_sha256\t{evidence.NATIVE_EXPORTER_SHA256}\nscientific_admission\tfalse\n"
+        )
+        later["received_generator_metadata"] = self.text_record(
+            evidence.NATIVE_PREFIX + "metadata.tsv", generator
+        )
+        linkage = self.companion["original_byte_linkage"]
+        linkage.update(
+            status="verified_tested_exports_only",
+            source_package_declarations_match=True,
+            all_required_export_bytes_match=True,
+            independent_reviewer="invented-independent-reviewer",
+            reviewed_source_revision=REVISION,
+        )
+        for item in linkage["required_original_members"]:
+            raw = self.files[item["path"]]
+            item.update(
+                original_size_bytes=len(raw),
+                original_sha256=evidence.pipeline.digest(raw),
+                later_size_bytes=len(raw),
+                later_sha256=evidence.pipeline.digest(raw),
+                byte_identical=True,
+            )
+        self.refresh_manifest()
+        self.companion["preservation_licence_review"].update(
+            status="accepted_source_specific_preservation",
+            decision="eligible_unchanged_original_archive_with_companion",
+            reviewer="invented-independent-reviewer",
+            evidence_revision=REVISION,
+        )
+        self.save()
+        self.work = self.directory / "work"
+        self.api = types.SimpleNamespace(
+            repo_info=lambda *args, **kwargs: types.SimpleNamespace(private=False, sha=PARENT),
+            get_paths_info=lambda *args, **kwargs: [],
+        )
+
+    @staticmethod
+    def text_record(path, text):
+        raw = text.encode("utf-8")
+        return {
+            "path": path,
+            "size_bytes": len(raw),
+            "sha256": evidence.pipeline.digest(raw),
+            "received": True,
+            "raw_utf8": text,
+        }
+
+    def refresh_manifest(self):
+        later = self.companion["later_source_closure"]
+        entries = {
+            item["path"].removeprefix(evidence.NATIVE_PREFIX): item["sha256"]
+            for item in [*later["received_metadata"], later["received_generator_metadata"]]
+        }
+        entries.update(
+            {
+                item["path"].removeprefix(evidence.NATIVE_PREFIX): item["later_sha256"]
+                for item in self.companion["original_byte_linkage"]["required_original_members"]
+            }
+        )
+        later["received_manifest"] = self.text_record(
+            evidence.NATIVE_PREFIX + "sha256sums.txt",
+            "".join(f"{digest}  {name}\n" for name, digest in sorted(entries.items())),
+        )
+
+    def save(self):
+        raw = evidence.canonical(self.companion) + b"\n"
+        path = self.root / evidence.NATIVE_COMPANION
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        self.source["attribution_companion"] = {
+            "path": evidence.NATIVE_COMPANION,
+            "size_bytes": len(raw),
+            "sha256": evidence.pipeline.digest(raw),
+        }
+        self.plan = {
+            "schema_version": 1,
+            "repo_id": evidence.pub.HUB_REPOSITORY,
+            "purpose": evidence.NATIVE_PURPOSE,
+            "scientific_admission": False,
+            "performance_acceptance": False,
+            "artifacts": [self.source],
+        }
+        path = self.root / evidence.PLAN
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(evidence.canonical(self.plan))
+
+    @contextlib.contextmanager
+    def invented_pins(self):
+        with (
+            patch.dict(evidence.NATIVE_SOURCE, self.expected_source, clear=True),
+            patch.object(evidence, "NATIVE_SIZES_SHA256", self.size_pin),
+            patch.object(evidence, "NATIVE_HASHES_SHA256", self.hash_pin),
+        ):
+            yield
+
+    def receive(self):
+        with self.invented_pins(), patch.object(evidence, "require_companion_tracking") as tracking:
+            received = evidence.native_companion(self.root, self.source)
+            tracking.assert_called_once_with(self.root)
+            return received
+
+    def test_observed_archive_identity_and_legacy_bounds_remain_separate(self):
+        real_source = {
+            **evidence.NATIVE_SOURCE,
+            "format": evidence.NATIVE_FORMAT,
+            "block": None,
+            "record_state": "complete",
+            "worker_schema_verification": "not_applicable",
+            "zip_members": self.original["original_artifact"]["zip_members"],
+            "attribution_companion": {
+                "path": evidence.NATIVE_COMPANION,
+                "size_bytes": len(self.original_raw),
+                "sha256": evidence.pipeline.digest(self.original_raw),
+            },
+        }
+        real_plan = {**self.plan, "artifacts": [real_source]}
+        self.assertEqual(evidence.read_plan(evidence.canonical(real_plan)), real_plan)
+        self.assertEqual(len(real_source["zip_members"]), 137)
+        self.assertEqual(sum(size == 0 for size in real_source["zip_members"].values()), 6)
+        self.assertGreater(real_source["size_bytes"], evidence.MAX_ARCHIVE)
+        self.assertEqual(
+            evidence.archive_limits(real_source),
+            (16 * 1024**2, 56 * 1024**2, 80 * 1024**2),
+        )
+        for kind in ("rv_canary_v1", "lm_block_v1", "lm_cohort_v1", "lm_window_v1"):
+            self.assertEqual(
+                evidence.archive_limits({"format": kind}),
+                (8 * 1024**2, 2 * 1024**2, 16 * 1024**2),
+            )
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_bundle(self.root, real_source, self.root, Path(sys.executable), {})
+
+    def test_native_purpose_identity_inventory_and_caps_are_not_general_permissions(self):
+        mutations = [
+            lambda plan: plan.update(purpose="synthetic_performance_evidence_preservation"),
+            lambda plan: plan["artifacts"].append(copy.deepcopy(plan["artifacts"][0])),
+            lambda plan: plan["artifacts"][0].update(run_id=1),
+            lambda plan: plan["artifacts"][0].update(source_revision="f" * 40),
+            lambda plan: plan["artifacts"][0].update(event="pull_request"),
+            lambda plan: plan["artifacts"][0].update(worker_schema_verification="executed"),
+            lambda plan: plan["artifacts"][0].update(record_state="failed_partial"),
+            lambda plan: plan["artifacts"][0]["zip_members"].pop(next(iter(self.files))),
+            lambda plan: plan["artifacts"][0]["zip_members"].update({"unexpected.log": 0}),
+            lambda plan: plan["artifacts"][0]["zip_members"].update({next(iter(self.files)): 0}),
+            lambda plan: plan["artifacts"][0]["attribution_companion"].update(
+                path="elsewhere.json"
+            ),
+            lambda plan: plan["artifacts"][0]["attribution_companion"].update(sha256="0" * 64),
+            lambda plan: plan["artifacts"][0]["attribution_companion"].update(size_bytes=True),
+        ]
+        with self.invented_pins():
+            self.assertEqual(evidence.read_plan(evidence.canonical(self.plan)), self.plan)
+            for mutate in mutations:
+                changed = copy.deepcopy(self.plan)
+                mutate(changed)
+                with self.subTest(mutate=mutate), self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.read_plan(evidence.canonical(changed))
+            for name, limit in (
+                ("NATIVE_MAX_ARCHIVE", self.source["size_bytes"] - 1),
+                ("NATIVE_MAX_MEMBER", 1),
+                ("NATIVE_MAX_UNPACKED", 1),
+            ):
+                with (
+                    self.subTest(bound=name),
+                    patch.object(evidence, name, limit),
+                    self.assertRaises(evidence.pub.ReleaseError),
+                ):
+                    evidence.read_plan(evidence.canonical(self.plan))
+        old, _, _, _ = fixture()
+        old["purpose"] = evidence.NATIVE_PURPOSE
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.read_plan(evidence.canonical(old))
+
+    def test_held_native_selection_rejects_before_auth_provider_or_hub(self):
+        self.companion.update(
+            status="held_pending_hosted_source_linkage_and_independent_review",
+            reviewed_for_publication=False,
+            redistribution_qualified=False,
+            publication_eligible=False,
+        )
+        self.save()
+        with (
+            self.invented_pins(),
+            patch.object(evidence, "require_source") as local,
+            patch.object(evidence, "require_upload_context") as authenticated,
+            patch.object(evidence.subprocess, "run") as provider,
+            patch("huggingface_hub.HfApi") as clients,
+            self.assertRaises(evidence.pub.ReleaseError),
+        ):
+            evidence.preserve(
+                self.root, self.work, REVISION, self.root, Path(sys.executable), True, {}
+            )
+        local.assert_called_once_with(self.root, REVISION, False)
+        authenticated.assert_not_called()
+        provider.assert_not_called()
+        clients.assert_not_called()
+        self.assertFalse(self.work.exists())
+
+    def test_complete_companion_retains_nine_exact_files_and_historical_unknowns(self):
+        record, material = self.receive()
+        self.assertEqual(set(material), set(evidence.NATIVE_COMPANION_FILES))
+        for name, raw in material.items():
+            self.assertEqual(raw, (self.root / name).read_bytes())
+        for database in record["historical_database_provenance"]["databases"].values():
+            self.assertIsNone(database["historical_sqlite_sha256"])
+            self.assertIsNone(database["historical_database_metadata"])
+            self.assertIsNone(database["historical_upstream_source_dates"])
+        self.assertFalse(record["publication_performed"])
+        self.assertNotIn(evidence.NATIVE_EXPORTER, material)
+        bundle = self.directory / "bundle"
+        unpack(bundle, self.files)
+        with self.invented_pins(), patch.object(evidence.subprocess, "run") as execute:
+            report = evidence.verify_native_bundle(bundle, self.source, record)
+        execute.assert_not_called()
+        self.assertEqual(len(report["checks"]), 1)
+        self.assertEqual(report["checks"][0]["member_count"], 137)
+        self.assertEqual(
+            report["research_envelope_validation"], "not_applicable_native_reference_diagnostic"
+        )
+        for key in (
+            "research_envelope_verifier_executed",
+            "measurement_complete",
+            "scientific_admission",
+            "sample_admission",
+            "performance_acceptance",
+            "production_default_changed",
+            "historical_full_database_identity_recovered",
+        ):
+            self.assertFalse(report[key])
+
+    def test_missing_duplicate_corrupt_members_cannot_pass_empty_verification(self):
+        bundle = self.directory / "bundle"
+        unpack(bundle, self.files)
+        for mutate in (
+            lambda value: value.update(member_attribution=[]),
+            lambda value: value["member_attribution"].append(value["member_attribution"][0]),
+            lambda value: value["member_attribution"][0].update(crc32="bad"),
+            lambda value: value["member_attribution"][0].update(sha256="e" * 64),
+            lambda value: value["member_attribution"][0].update(content_source_components=[]),
+            lambda value: value["mapping_summary"]["run_observations"].update(member_count=1),
+        ):
+            changed = copy.deepcopy(self.companion)
+            mutate(changed)
+            with (
+                self.subTest(mutate=mutate),
+                self.invented_pins(),
+                self.assertRaises(evidence.pub.ReleaseError),
+            ):
+                evidence.verify_native_bundle(bundle, self.source, changed)
+        selected = next(name for name, raw in self.files.items() if raw)
+        (bundle / selected).write_bytes(b"x" * len(self.files[selected]))
+        with self.invented_pins(), self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_native_bundle(bundle, self.source, self.companion)
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_native_bundle(bundle, {"format": "rv_canary_v1"}, self.companion)
+
+    def test_readiness_source_metadata_linkage_and_review_fail_closed(self):
+        changes = [
+            lambda value: value.update(scientific_admission=True),
+            lambda value: value.update(publication_performed=True),
+            lambda value: value["original_artifact"].update(artifact_id=1),
+            lambda value: value["historical_database_provenance"]["databases"]["GO.db"].update(
+                historical_sqlite_sha256="a" * 64
+            ),
+            lambda value: value["components"]["gene-ontology"].update(
+                historical_upstream_release_date="3.22.0"
+            ),
+            lambda value: value["later_source_closure"].update(received_event="pull_request"),
+            lambda value: value["later_source_closure"].update(received_conclusion="failure"),
+            lambda value: value["later_source_closure"].update(
+                received_provider_head_revision="f" * 40
+            ),
+            lambda value: value["later_source_closure"].update(
+                received_source_revision=self.source["source_revision"]
+            ),
+            lambda value: value["later_source_closure"].update(received_run_attempt=True),
+            lambda value: value["later_source_closure"]["received_metadata"].pop(),
+            lambda value: value["later_source_closure"]["received_metadata"][0].update(
+                raw_utf8="changed"
+            ),
+            lambda value: value["later_source_closure"]["received_metadata"][0].update(
+                size_bytes=65537
+            ),
+            lambda value: value["later_source_closure"]["received_metadata"][0].update(
+                raw_utf8="\0"
+            ),
+            lambda value: value["later_source_closure"].update(received_exporter_sha256="c" * 64),
+            lambda value: value["original_byte_linkage"].update(
+                source_dates_inferred_from_package_versions=True
+            ),
+            lambda value: value["original_byte_linkage"]["required_original_members"].pop(),
+            lambda value: value["original_byte_linkage"]["required_original_members"][0].update(
+                later_sha256="c" * 64
+            ),
+            lambda value: value["original_byte_linkage"]["required_original_members"][0].update(
+                later_size_bytes=None
+            ),
+            lambda value: value["original_byte_linkage"].update(
+                independent_reviewer=value["companion_author"]
+            ),
+            lambda value: value["preservation_licence_review"].update(evidence_revision="main"),
+            lambda value: value["preservation_licence_review"].update(reviewer=""),
+            lambda value: value["deferred_profile_proposal"].update(implemented=False),
+            lambda value: value["deferred_profile_proposal"].update(measurement_complete=True),
+            lambda value: value["licence_text_inventory"].pop(),
+            lambda value: value["licence_text_inventory"][0].update(sha256="f" * 64),
+        ]
+        baseline = copy.deepcopy(self.companion)
+        for change in changes:
+            self.companion = copy.deepcopy(baseline)
+            change(self.companion)
+            self.save()
+            with (
+                self.subTest(change=change),
+                self.invented_pins(),
+                patch.object(evidence, "require_companion_tracking"),
+                self.assertRaises(evidence.pub.ReleaseError),
+            ):
+                evidence.native_companion(self.root, self.source)
+
+    def test_manifest_and_generator_bind_the_received_bytes(self):
+        baseline = copy.deepcopy(self.companion)
+        for name, text in (
+            ("received_manifest", ""),
+            ("received_manifest", "wrong\n"),
+            ("received_manifest", "a" * 64 + "  ../metadata.tsv\n"),
+            ("received_manifest", "a" * 64 + "  metadata.tsv\n" + "b" * 64 + "  metadata.tsv\n"),
+            ("received_generator_metadata", "wrong\tvalue\n"),
+            ("received_generator_metadata", "key\tvalue\nkey\tone\nkey\ttwo\n"),
+            ("received_generator_metadata", "key\tvalue\ngenerator_sha256\t" + "f" * 64 + "\n"),
+        ):
+            self.companion = copy.deepcopy(baseline)
+            later = self.companion["later_source_closure"]
+            later[name] = self.text_record(later[name]["path"], text)
+            self.save()
+            with (
+                self.subTest(record=name, text=text),
+                self.invented_pins(),
+                patch.object(evidence, "require_companion_tracking"),
+                self.assertRaises(evidence.pub.ReleaseError),
+            ):
+                evidence.native_companion(self.root, self.source)
+        self.companion = baseline
+        later = self.companion["later_source_closure"]
+        manifest = later["received_manifest"]
+        lines = manifest["raw_utf8"].splitlines()
+        later["received_manifest"] = self.text_record(manifest["path"], "\n".join(lines[1:]) + "\n")
+        self.save()
+        with self.invented_pins(), self.assertRaises(evidence.pub.ReleaseError):
+            evidence.native_companion(self.root, self.source)
+
+    def test_metadata_utf8_bytes_are_preserved_without_rewriting(self):
+        later = self.companion["later_source_closure"]
+        item = later["received_metadata"][0]
+        later["received_metadata"][0] = self.text_record(item["path"], "Name: unité\nValue:\tNA\n")
+        self.refresh_manifest()
+        self.save()
+        received, material = self.receive()
+        self.assertEqual(
+            received["later_source_closure"]["received_metadata"][0]["raw_utf8"].encode("utf-8"),
+            "Name: unité\nValue:\tNA\n".encode("utf-8"),
+        )
+        self.assertEqual(
+            material[evidence.NATIVE_COMPANION],
+            (self.root / evidence.NATIVE_COMPANION).read_bytes(),
+        )
+
+    def test_untracked_symlink_changed_notice_and_exporter_are_rejected(self):
+        with patch.object(evidence.subprocess, "run") as execute:
+            evidence.require_companion_tracking(self.root)
+        command = execute.call_args.args[0]
+        self.assertEqual(
+            command[:6], ["git", "-C", str(self.root), "ls-files", "--error-unmatch", "--"]
+        )
+        self.assertEqual(command[6:], list(evidence.NATIVE_TRACKED_FILES))
+        self.assertEqual(execute.call_args.kwargs["timeout"], 30)
+        with (
+            self.invented_pins(),
+            patch.object(
+                evidence.subprocess,
+                "run",
+                side_effect=subprocess.CalledProcessError(1, ["git", "ls-files"]),
+            ),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            evidence.native_companion(self.root, self.source)
+        notice = self.root / evidence.NATIVE_NOTICE
+        original = notice.read_bytes()
+        notice.write_bytes(b"x" * len(original))
+        with self.invented_pins(), self.assertRaises(evidence.pub.ReleaseError):
+            evidence.native_companion(self.root, self.source)
+        notice.write_bytes(original)
+        copied = self.directory / "notice-copy"
+        copied.write_bytes(original)
+        notice.unlink()
+        notice.symlink_to(copied)
+        with self.invented_pins(), self.assertRaises(evidence.pub.ReleaseError):
+            evidence.native_companion(self.root, self.source)
+        notice.unlink()
+        notice.write_bytes(original)
+        exporter = self.root / evidence.NATIVE_EXPORTER
+        exporter.write_bytes(exporter.read_bytes() + b"\n")
+        with self.invented_pins(), self.assertRaises(evidence.pub.ReleaseError):
+            evidence.native_companion(self.root, self.source)
+
+    def preserve(self, *, upload, existing=False, mutate_before_commit=False):
+        receipt = {"scientific_admission": False, "performance_acceptance": False}
+        retained = self.directory / "retained.zip"
+        retained.write_bytes(self.zipped)
+        calls = []
+        captured_payloads = []
+
+        def paths(repo, selected, **kwargs):
+            calls.append(list(selected))
+            if mutate_before_commit and len(calls) == 2:
+                notice = self.root / evidence.NATIVE_NOTICE
+                notice.write_bytes(notice.read_bytes() + b"changed\n")
+            return [types.SimpleNamespace(path=name) for name in selected] if existing else []
+
+        self.api.get_paths_info = paths
+
+        def download(source, destination, **kwargs):
+            self.assertEqual(kwargs["repository"], self.source["repository"])
+            destination.write_bytes(self.zipped)
+
+        def execute(command, **kwargs):
+            self.assertEqual(command[0], "gh")
+            return subprocess.CompletedProcess(
+                command, 0, evidence.canonical(provider_run(self.source)), b""
+            )
+
+        def commit(api, repository, release, parent, additions, payloads, result):
+            self.assertEqual(repository, evidence.pub.HUB_REPOSITORY)
+            self.assertEqual(parent, PARENT)
+            self.assertEqual(release, "native-reference-evidence-" + REVISION)
+            self.assertEqual(len(payloads), 13)
+            self.assertTrue(additions)
+            captured_payloads.extend(payloads)
+            original_zip = next(
+                item for item in payloads if item.path_in_repo.endswith("/artifact.zip")
+            )
+            self.assertEqual(original_zip.content.read_bytes(), self.zipped)
+            for name in evidence.NATIVE_COMPANION_FILES:
+                copied = next(item for item in payloads if item.path_in_repo.endswith("/" + name))
+                self.assertEqual(copied.content, (self.root / name).read_bytes())
+            result.update(status="published_verified", hub_commit="e" * 40)
+
+        with (
+            self.invented_pins(),
+            patch.object(evidence, "require_source") as source_check,
+            patch.object(evidence, "require_upload_context") as authorization,
+            patch.object(evidence, "require_companion_tracking") as tracking,
+            patch.object(evidence, "inherited_verifier") as inherited,
+            patch.object(evidence, "verify_bundle") as envelopes,
+            patch.object(evidence.subprocess, "run", side_effect=execute),
+            patch.object(evidence.replay, "download_artifact", side_effect=download) as transfer,
+            patch.object(
+                evidence.replay, "validate_archive", wraps=evidence.replay.validate_archive
+            ) as structural,
+            patch.object(evidence.pub, "commit_verified_payloads", side_effect=commit) as publish,
+            patch.object(evidence.pub, "verify_remote", return_value=[]) as readback,
+            patch.object(evidence.pub, "public_download", return_value=retained),
+            patch("huggingface_hub.HfApi", return_value=self.api),
+        ):
+            evidence.preserve(
+                self.root,
+                self.work,
+                REVISION,
+                self.root / "unused-verifier",
+                Path(sys.executable),
+                upload,
+                receipt,
+                api=self.api,
+            )
+            inherited.assert_not_called()
+            envelopes.assert_not_called()
+            structural.assert_called_once()
+            self.assertEqual(tracking.call_count, 2 if upload else 1)
+            self.assertEqual(authorization.call_count, int(upload))
+            self.assertEqual(source_check.call_count, 2 if upload else 1)
+            self.assertEqual(transfer.call_count, int(not existing))
+            self.assertEqual(publish.call_count, int(upload and not existing))
+            if existing:
+                self.assertEqual(readback.call_count, 3)
+        return receipt, captured_payloads
+
+    def test_native_publication_reuses_CAS_and_full_readback_without_measurement_authority(self):
+        receipt, _payloads = self.preserve(upload=False)
+        self.assertEqual(receipt["status"], "dry_run_verified")
+        self.assertIsNone(receipt["verifier_revision"])
+        self.assertEqual(len(receipt["objects"]), 13)
+        self.work = self.directory / "publish-work"
+        receipt, payloads = self.preserve(upload=True)
+        self.assertEqual(receipt["status"], "published_verified")
+        report = next(item for item in payloads if item.path_in_repo.endswith("/verification.json"))
+        result = evidence.document(report.content)
+        self.assertFalse(result["measurement_complete"])
+        self.assertFalse(result["research_envelope_verifier_executed"])
+        self.assertTrue(
+            all(item.path_in_repo.startswith("evidence/native-reference/") for item in payloads)
+        )
+        self.work = self.directory / "existing-work"
+        receipt, _payloads = self.preserve(upload=True, existing=True)
+        self.assertEqual(receipt["status"], "already_published_verified")
+
+    def test_changed_sidecar_before_publication_cannot_reuse_an_earlier_approval(self):
+        with self.assertRaises(evidence.pub.ReleaseError):
+            self.preserve(upload=True, mutate_before_commit=True)
 
 
 if __name__ == "__main__":

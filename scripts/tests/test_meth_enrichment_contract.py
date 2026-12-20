@@ -650,11 +650,51 @@ def family_interval_report(exchange: Path) -> dict[str, Json]:
 
     family_counts: dict[str, Json] = {}
     native_counts: dict[str, Json] = {}
+    adjusted_counts: dict[str, Json] = {}
     for collection in ("GO", "Reactome"):
         keys = [key for key in tested if key[0] == collection]
         family_counts[collection] = len(keys)
         if not keys:
             raise ValueError("expected complete GO and Reactome families")
+        observed_fdr: dict[str, list[float]] = {
+            "rust": [],
+            "native_raw": [],
+            "native_received": [],
+        }
+        for key in keys:
+            value, status = family[key]["recurrence_fdr"], family[key]["status"]
+            if status == "computed":
+                observed_fdr["rust"].append(finite(value))
+            elif status != "error:incomplete_family" or value != "NA":
+                raise ValueError("ambiguous Rust candidate FDR/status")
+            observed_fdr["native_raw"].append(finite(parameters[key]["raw_fdr"]))
+            observed_fdr["native_received"].append(finite(parameters[key]["received_fdr"]))
+        if any(not 0 <= value <= 1 for values in observed_fdr.values() for value in values):
+            raise ValueError("observed adjusted value is outside [0, 1]")
+        complete = all(len(values) == len(keys) for values in observed_fdr.values())
+        all_unit = complete and all(
+            value == 1 for values in observed_fdr.values() for value in values
+        )
+        adjusted_counts[collection] = {
+            "terms": len(keys),
+            "status": "complete" if complete else "incomplete",
+            "observations": {
+                source: {
+                    "observed": len(values),
+                    "unavailable": len(keys) - len(values),
+                    "nonunit": sum(value != 1 for value in values),
+                    "significant": sum(value <= 0.05 for value in values),
+                }
+                for source, values in observed_fdr.items()
+            },
+            "fixture_limitation": (
+                "All Rust, native raw and native received adjusted values equal one. "
+                "This family does not exercise nontrivial adjusted values or the significance "
+                "boundary; separate exact positive controls cover those paths."
+                if all_unit
+                else None
+            ),
+        }
         native_unavailable = interval_unavailable = native_mismatches = 0
         for key in keys:
             if native[key]["finest_status"] == "computed":
@@ -773,6 +813,7 @@ def family_interval_report(exchange: Path) -> dict[str, Json]:
         "source_files": snapshot.sources,
         "native_metadata": {key: value for key, value in snapshot.metadata.items()},
         "native_finest_probability_comparisons": native_counts,
+        "adjusted_value_coverage": adjusted_counts,
         "rows": rows,
         "exploratory_diagnostic": exploratory,
     }
@@ -1067,6 +1108,8 @@ class DecimalTailTests(unittest.TestCase):
                     draws="2",
                     odds="2",
                     received_p="0.93333333333333335",
+                    raw_fdr="0.93333333333333335",
+                    received_fdr="0.93333333333333335",
                 )
                 records["set-intermediates.tsv"].append(parameter)
                 rust = dict.fromkeys(COLUMNS["rust-tail-diagnostics.tsv"], "0.93333333333333335")
@@ -1147,6 +1190,91 @@ class DecimalTailTests(unittest.TestCase):
                 [(row["collection"], row["set_id"]) for row in rows if isinstance(row, dict)],
                 identifiers,
             )
+
+            def assert_adjusted_counts(
+                report: dict[str, Json],
+                *,
+                unit: bool = False,
+                significant: bool = False,
+                held_go: bool = False,
+            ) -> None:
+                coverage = report["adjusted_value_coverage"]
+                if not isinstance(coverage, dict):
+                    self.fail("adjusted-value coverage is missing")
+                for collection, count in (("GO", 5), ("Reactome", 1)):
+                    details = coverage[collection]
+                    if not isinstance(details, dict):
+                        self.fail("adjusted-value family coverage is missing")
+                    held = held_go and collection == "GO"
+                    self.assertEqual(details["terms"], count)
+                    self.assertEqual(details["status"], "incomplete" if held else "complete")
+                    self.assertEqual(
+                        details["observations"],
+                        {
+                            source: {
+                                "observed": 0 if held and source == "rust" else count,
+                                "unavailable": count if held and source == "rust" else 0,
+                                "nonunit": 0 if unit or (held and source == "rust") else count,
+                                "significant": (
+                                    count if significant and not (held and source == "rust") else 0
+                                ),
+                            }
+                            for source in ("rust", "native_raw", "native_received")
+                        },
+                    )
+                    if unit and not held:
+                        self.assertIsInstance(details["fixture_limitation"], str)
+                    else:
+                        self.assertIsNone(details["fixture_limitation"])
+
+            assert_adjusted_counts(bounded)
+            # Invented complete families: exact support gives 1; two red draws
+            # at odds 1/4 give (1/5)*(1/9)=1/45. Equal p values retain their BH.
+            probability_fields = {
+                "raw_p",
+                "received_p",
+                "raw_fdr",
+                "received_fdr",
+                "native_raw_p",
+                "native_received_p",
+                "recurrence_p",
+                "precise_native_p",
+                "default_direct",
+                "precise_sum",
+                "tighter_direct",
+                "finest_direct",
+            }
+            for threshold, odds, probability, unit, significant in (
+                ("0", "2", "1", True, False),
+                ("2", "0.25", "0.022222222222222223", False, True),
+            ):
+                for name, columns in COLUMNS.items():
+                    if name == "metadata.tsv":
+                        continue
+                    with (exchange / name).open("w", encoding="utf-8", newline="") as stream:
+                        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+                        writer.writerow(columns)
+                        for original in records[name]:
+                            row = dict(original)
+                            for field in probability_fields.intersection(row):
+                                row[field] = probability
+                            if name == "set-intermediates.tsv":
+                                row.update(
+                                    fractional_DE=threshold,
+                                    native_integer_DE=threshold,
+                                    odds=odds,
+                                )
+                            writer.writerow([row[column] for column in columns])
+                family_path.write_text(
+                    family_text.replace("0.93333333333333335", probability), encoding="utf-8"
+                )
+                control = family_interval_report(exchange)
+                self.assertEqual(control["status"], "complete")
+                self.assertIs(control["fixture_mathematical_comparison_passed"], True)
+                assert_adjusted_counts(control, unit=unit, significant=significant)
+            for name, data in source_before.items():
+                (exchange / name).write_bytes(data)
+            family_path.write_text(family_text, encoding="utf-8")
             captured: dict[str, bytes] = {}
             original_read = read_bytes
             snapshot_names = (*COLUMNS, "sha256sums.txt", "rust-recurrence-family.tsv")
@@ -1243,6 +1371,7 @@ class DecimalTailTests(unittest.TestCase):
             self.assertEqual(held["input_tested_terms"], 6)
             self.assertEqual(held["input_empty_sets"], 1)
             self.assertEqual(held["rust_probability_comparisons"], 5)
+            assert_adjusted_counts(held, held_go=True)
             rust_path.write_text(original_rust, encoding="utf-8")
             family_path.write_text(family_text, encoding="utf-8")
             native_path = exchange / "native-tail-convergence.tsv"
