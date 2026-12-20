@@ -663,3 +663,38 @@ See the [routing qualification][routing-qualification].
 
 [hf-trusted-publisher]: ../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md
 [routing-qualification]: ../../../research/qualification/repository-routing-2026-12-17/README.md
+
+## 20 December — diagnostic and reference-evaluation continuation
+
+Continue the existing WP-ASSURANCE-01 on its current-base receiving candidate.
+The observer and PR-read permission correction are received; PR367/369 retain
+the exact-source live report and 44-check Strict evidence. Preserve their
+historical incomplete snapshots and the unrelated original publisher failure.
+
+1. Repair the observed routing-runtime incompatibility against its pinned
+   tokenizer API, retain explicit controlled failure reasons and re-execute the
+   existing trusted-main manual route on a free standard public runner. Keep
+   the failed first live attempt and all held cases in its denominator.
+2. Preserve GLiNER's complete allowlisted label scores for diagnosis while
+   retaining its 0.8 suggestion threshold, model/runtime pins, title boundary
+   and no-write contract. Re-run the existing development comparison and
+   inspect actual scores before choosing any further intervention.
+3. Receive the existing route evaluator's frozen-reference comparison with
+   exact source/input/policy binding, related-family split checks, explicit
+   annotation provenance and rules/residual-model/combined outcomes. The
+   [reference protocol][routing-evaluation] retains missing, unresolved,
+   abstained and zero-support outcomes. Software fixtures are not an empirical
+   benchmark; declared review flags do not establish independence.
+4. Freeze and independently adjudicate sufficient real cases before claiming
+   usefulness. Keep development exposure separate from later held-out work.
+   Qualify the distinct label task before an additive writer; routing results
+   do not qualify label precision.
+5. Review the integrated candidate, pass actual native-hook and hosted gates,
+   and verify changed blobs plus receiving-main execution. Retain A05/A07 and
+   the broader Assurance package as active.
+
+Current-source checks and execution receipts belong to the same substantive
+candidate and its PR. Reconcile historical pilot status here; do not create a
+receipt-only successor PR or another scheduler.
+
+[routing-evaluation]: ../../../research/qualification/repository-routing-2026-12-17/evaluation-protocol.md

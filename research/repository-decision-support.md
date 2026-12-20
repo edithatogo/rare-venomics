@@ -105,7 +105,8 @@ they do not establish classification accuracy on real repository activity.
 
 ## Phase 2: real-case shadow model evaluation
 
-This phase is planned until a real model comparison is executed and reviewed.
+Development execution is recorded in the GLiNER and routing qualification
+records. Independent real-case qualification remains incomplete.
 Select a pinned model only after confirming its licence, source and suitability.
 Use free standard public GitHub-hosted CPU runners with a USD 0 service budget.
 Paid APIs, larger or GPU runners and new paid storage are outside this scope.
@@ -240,3 +241,43 @@ record; no second readiness ledger, publisher or scheduled controller is added.
 [central-triage]: https://github.com/edithatogo/repository-standards/blob/6464bcf72b2af6f1dd012899fea166ada92e4079/scripts/issue_triage.py
 [routing-qualification]: qualification/repository-routing-2026-12-17/README.md
 [central-model-probe]: https://github.com/edithatogo/repository-standards/blob/6464bcf72b2af6f1dd012899fea166ada92e4079/scripts/decision_cpu_probe.py
+
+## 20 December — diagnostic and evaluation continuation
+
+The observer visibility repair is received: the exact-source A07 report from
+[run 49920252948][observer-received] contains three issues and seven PRs, and
+[Strict 49920252611][observer-strict] passed all 44 checks. Its former queued
+status is historical. These observations establish the bounded observer, not
+model quality or automatic labels.
+
+The GLiNER development comparison executed successfully but abstained on all
+19 scored titles. Its runtime had discarded below-threshold classification
+scores. The diagnostic continuation retains the complete validated score vector
+while the adapter keeps the existing 0.8 advisory threshold. It does not tune
+that threshold on the exposed development reference.
+
+The first live routing attempt, [run 50564906620][routing-first-live], failed
+before route embedding. It retained all ten cases, including unavailable and
+truncated outcomes. The pinned tokenizer API and controlled runtime diagnostics
+require qualification on the current candidate; a failed run is not model
+execution or useful routing.
+
+Extend the existing route evaluator with a source-bound reference comparison.
+The [evaluation protocol][routing-evaluation-protocol] separates rules on the
+whole cohort, model inference on the prespecified residual cases and combined
+outcomes. Group and time validation checks declarations; independent review
+must establish the underlying annotations and their provenance. Missing model
+predictions, unresolved references and zero-support routes remain visible.
+Neither a reference file nor a successful evaluator authenticates independence.
+
+Seven-route evaluation cannot qualify the distinct 17-label task. Keep label
+application disabled until its applicable independent reference, correction
+burden and narrow writer controls are accepted. Current-scope summaries, PR
+claim checking, semantic overlap and CI log interpretation retain their own
+grounded evaluation. Optional retrieval models remain conditional on measured
+benefit.
+
+[observer-received]: https://github.com/edithatogo/rare-venomics/actions/runs/49920252948
+[observer-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/49920252611
+[routing-first-live]: https://github.com/edithatogo/rare-venomics/actions/runs/50564906620
+[routing-evaluation-protocol]: qualification/repository-routing-2026-12-17/evaluation-protocol.md

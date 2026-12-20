@@ -138,3 +138,48 @@ through the authorised API staging route.
 
 Full current-base native-hook and hosted checks, completed model comparison
 and receiving-main verification remain required before delivery.
+
+## 20 December — hosted result and score diagnostics
+
+The [18 December hosted evaluation][completed-comparison] completed model
+inference at source `d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. Its receipt
+binds the model assets, runtime lock, source and input digests. All 20 titles
+were processed; the same 19 adjudicated development cases were scored and
+PR360 remained excluded. The model abstained on all 19 at the unchanged 0.8
+advisory threshold. The rule baseline exactly matched 17 of 19, with micro F1
+0.972222. These observations supersede the earlier incomplete-comparison status;
+the SIGKILL attempts and failed native-hook observations remain retained.
+
+Measured CPU execution used 11.037385 seconds for model loading and
+13.866065 seconds for inference plus projection. Process-wide maximum RSS was
+1,107,732 KiB. These measurements are for that execution, not a general
+performance or operational-accuracy claim. Human review and held-out validation
+remain absent, and entity accuracy remains unevaluated.
+
+Inspection of the exact [GLiNER2 2.2.0 decoder][classification-decoder] identified
+a diagnostic loss. Its multi-label decoder returns a highest-scoring fallback
+when nothing reaches the requested cutoff, but the prior runtime discarded
+that score before reporting. The all-abstention result therefore did not retain
+the score distribution needed to distinguish plausible explanations. The
+current call uses the supported classification API and a classification-capable
+checkpoint; no loader or model-architecture defect was established.
+
+This continuation changes only score retention. A zero decoder cutoff requests
+the complete allowlisted score vector; the [processor][classification-processor]
+does not encode that cutoff in the schema tokens. Runtime projection rejects
+missing, duplicated, unknown or invalid scores. The existing adapter retains
+`label_scores` and still applies 0.8 to derive `suggested_labels`. Expected
+annotations, model assets, runtime lock, entity threshold, source-text limits
+and no-write authority are unchanged.
+
+Regression cases cover complete scores including 0.0, 0.79, 0.8 and 1.0;
+incomplete output; unchanged advisory thresholding; malformed scores; and
+source-free projection. These are software controls, not new quality evidence.
+The exact combined candidate still requires native-hook replay, hosted checks,
+a fresh model comparison and receiving verification. Inspect its full scores
+before choosing a further diagnostic intervention. Do not fit thresholds on
+this exposed development set and describe the result as held-out validation.
+
+[completed-comparison]: https://github.com/edithatogo/rare-venomics/actions/runs/50251385895/job/154987347044
+[classification-decoder]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/inference/runtime.py
+[classification-processor]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/processor.py

@@ -146,3 +146,40 @@ scientific admission or clinical authority.
 [tokenizer-loader]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/models/base.py
 [processor]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/processor.py
 [pointer]: https://huggingface.co/fastino/gliner2.5-small-v1/raw/0f9bfda3394fe71b6e2cd479b98d08eca5ba6f0b/model.safetensors
+
+## 20 December — preserve scores before advisory filtering
+
+The [18 December hosted comparison][hosted-comparison] completed on a free
+standard CPU runner at source
+`d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. It evaluated 20 titles,
+with 19 scored cases and one unresolved case excluded. Model loading took
+11.037385 seconds and inference plus projection took 13.866065 seconds.
+Process-wide maximum RSS was 1,107,732 KiB. The model abstained on every scored
+case at the unchanged 0.8 advisory threshold; the rule baseline exactly matched
+17 of 19. This supersedes the earlier unexecuted-model status while preserving
+the failed attempts. It is an exposed development comparison, not independent
+human review or held-out qualification.
+
+The pinned [upstream decoder][score-decoder] returns its highest-scoring label
+when no label reaches its multi-label cutoff. The earlier runtime then removed
+that below-threshold score, so the report could not explain the abstentions.
+The [upstream processor][score-processor] does not include the decoder cutoff
+in the model-facing schema tokens. The current diagnostic continuation requests
+all classification scores with a zero decoder cutoff, validates the complete
+configured vocabulary and preserves the scores in the existing report.
+
+The advisory threshold remains 0.8. The downstream adapter alone derives
+`suggested_labels` from the retained `label_scores`. Zero is an output-selection
+setting, not an acceptance threshold. Model weights, runtime lock, title bounds,
+entity threshold and no-write authority remain unchanged. Missing, duplicated,
+unknown or invalid classification scores fail closed. No expected annotations
+are passed to inference.
+
+A fresh hosted run of this changed source is required to inspect the complete
+score vectors and determine the next diagnostic step. The previous comparison
+does not establish why the scores failed the cutoff, calibrate a lower
+threshold, or qualify automatic labels.
+
+[hosted-comparison]: https://github.com/edithatogo/rare-venomics/actions/runs/50251385895/job/154987347044
+[score-decoder]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/inference/runtime.py
+[score-processor]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/processor.py
