@@ -309,6 +309,44 @@ class PrideSearchEvidenceTests(unittest.TestCase):
                 )
                 self.assertFalse(self.source["provider_checksum_algorithm_explicit"])
 
+    def test_observed_first_line_header_and_path_tab_digest_are_accepted(self):
+        record = "C:\\private\\" + self.name + "\t" + self.source["payload_computed_sha1"]
+        for newline in ("\n", "\r\n"):
+            with self.subTest(newline=repr(newline)):
+                self.checksums = ("#Checksum File" + newline + record + newline).encode()
+                self.refresh_checksum()
+                self.assertEqual(
+                    search.provider_digest(self.checksums, self.name),
+                    self.source["payload_computed_sha1"],
+                )
+                self.assertFalse(self.source["provider_checksum_algorithm_explicit"])
+        with self.assertRaisesRegex(search.pub.ReleaseError, "metadata identity differs"):
+            search.provider_digest(
+                self.checksums.replace(b"#Checksum File", b"#Checksum file"), self.name
+            )
+
+    def test_unknown_misplaced_repeated_and_disguised_headers_are_rejected(self):
+        record = (self.name + "\t" + self.source["payload_computed_sha1"] + "\n").encode()
+        header = b"#Checksum File\n"
+        cases = (
+            b"#Unknown header\n" + record,
+            b"#Checksum File \n" + record,
+            b" #Checksum File\n" + record,
+            b"\n" + header + record,
+            header + record + header,
+            b"#Unknown header\t" + self.source["payload_computed_sha1"].encode() + b"\n" + record,
+        )
+        for index, raw in enumerate(cases):
+            with self.subTest(case=index):
+                self.checksums = raw
+                self.refresh_checksum()
+                with self.assertRaisesRegex(search.pub.ReleaseError, "metadata header differs"):
+                    search.provider_digest(raw, self.name)
+        self.checksums = header + record + record
+        self.refresh_checksum()
+        with self.assertRaisesRegex(search.pub.ReleaseError, "selected provider checksum entry"):
+            search.provider_digest(self.checksums, self.name)
+
     def test_missing_duplicate_wrong_or_malformed_provider_entry_is_rejected(self):
         original = self.checksums
         for raw in (
@@ -968,6 +1006,8 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, raw + stdout.getvalue() + stderr.getvalue())
         receipt = json.loads(raw)
         self.assertEqual(receipt["failure"], "opaque_search_boundary_failed")
+        self.assertEqual(receipt["stage"], "metadata_download")
+        self.assertEqual(receipt["failure_code"], "io_failed")
         self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
         self.assertFalse(self.work.exists())
         original = self.receipt_path.read_bytes()
@@ -975,6 +1015,64 @@ class PrideSearchEvidenceTests(unittest.TestCase):
             self.assertEqual(search.main(self.command()), 1)
             guard.assert_not_called()
         self.assertEqual(self.receipt_path.read_bytes(), original)
+
+    def test_checksum_failure_receipt_uses_only_fixed_stage_and_error_categories(self):
+        cases = (
+            (TimeoutError(self.url), "operation_timed_out"),
+            (
+                search.subprocess.TimeoutExpired([SYNTHETIC_OPAQUE_MARKER], 1),
+                "operation_timed_out",
+            ),
+            (
+                search.HTTPError(self.url, 403, SYNTHETIC_OPAQUE_MARKER, None, None),
+                "http_response_rejected",
+            ),
+            (search.URLError(self.url), "transport_failed"),
+            (search.gate.GateError(self.url), "source_check_failed"),
+            (
+                search.subprocess.CalledProcessError(1, [SYNTHETIC_OPAQUE_MARKER]),
+                "source_check_failed",
+            ),
+            (search.pub.ReleaseError(self.url), "contract_rejected"),
+            (OSError(self.url), "io_failed"),
+            (ValueError(self.url), "value_rejected"),
+            (RuntimeError(self.url), "unexpected_failure"),
+        )
+        for error, expected in cases:
+            with self.subTest(category=expected, error_type=type(error).__name__):
+                self.receipt_path.unlink(missing_ok=True)
+                calls = []
+
+                def transfer(source, path, batch, failure=error, observed=calls):
+                    observed.append(source.url)
+                    if source.url == search.CHECKSUM_URL:
+                        raise failure
+                    return self.transfer(source, path, batch)
+
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with (
+                    patch.object(search, "ROOT", self.root),
+                    patch.object(search, "require_source"),
+                    patch.object(search.acquisition, "download", side_effect=transfer),
+                    patch("huggingface_hub.HfApi") as api,
+                    redirect_stdout(stdout),
+                    redirect_stderr(stderr),
+                ):
+                    self.assertEqual(search.main(self.command()), 1)
+                self.assertEqual(calls, [search.METADATA_URL, search.CHECKSUM_URL])
+                api.assert_not_called()
+                raw = self.receipt_path.read_text()
+                receipt = json.loads(raw)
+                self.assertEqual(receipt["stage"], "checksum_download")
+                self.assertEqual(receipt["failure_code"], expected)
+                self.assertEqual(receipt["failure"], "opaque_search_boundary_failed")
+                self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
+                self.assertFalse(receipt["publication_attempted"])
+                self.assertFalse(receipt["publication_verified"])
+                self.assertFalse(self.work.exists())
+                self.assertNotIn(
+                    SYNTHETIC_OPAQUE_MARKER, raw + stdout.getvalue() + stderr.getvalue()
+                )
 
     def test_remote_readback_failure_preserves_observed_commit_without_verified_claim(self):
         _public, writer, _factory = self.publication_fixture()
@@ -1039,6 +1137,8 @@ class PrideSearchEvidenceTests(unittest.TestCase):
             self.assertEqual(search.main(self.command()), 0)
         receipt = json.loads(self.receipt_path.read_bytes())
         self.assertEqual(receipt["status"], "dry_run_verified")
+        self.assertEqual(receipt["stage"], "complete")
+        self.assertNotIn("failure_code", receipt)
         self.assertFalse(receipt["publication"])
         self.assertFalse(receipt["scientific_admission"])
         self.assertFalse(receipt["publication_verified"])
