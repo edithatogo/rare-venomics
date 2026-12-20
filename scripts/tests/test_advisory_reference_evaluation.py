@@ -205,6 +205,120 @@ class AdvisoryReferenceEvaluationTests(unittest.TestCase):
         digest = result.pop("evaluation_sha256")
         self.assertEqual(digest, triage.json_sha256(result))
 
+    def test_macro_means_keep_unequal_relevance_set_sizes(self) -> None:
+        reference = copy.deepcopy(self.reference)
+        reference["records"][1]["judgments"]["label"] = judgment("positive", "label:alpha")
+        labels = self.run_evaluation(reference=reference)["overall"]["kinds"]["label"]
+        before, after = labels["methods"]["lexical"], labels["methods"]["reranked"]
+        self.assertEqual(labels["positive_cases"], 2)
+        self.assertEqual((before["mrr"], after["mrr"]), (0.5, 0.75))
+        self.assertEqual(
+            (before["mean_shortlist_recall"], after["mean_shortlist_recall"]), (0.75, 0.75)
+        )
+        self.assertEqual(after["mean_recall_at_k"], 0.25)
+
+    def test_repeated_source_aliases_cannot_cross_declared_families(self) -> None:
+        for alias in (
+            "https://github.com/example/project/issues/1#later",
+            "https://github.com/example/project/pull/1",
+            "https://github.com/EXAMPLE/PROJECT/issues/1",
+        ):
+            snapshot = copy.deepcopy(self.snapshot)
+            snapshot["items"][1]["source"]["url"] = alias
+            request = triage.prepare(snapshot, self.root, self.catalogue, top_k=2)
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                self.run_evaluation(
+                    reference=self.make_reference(request), methods=[method("base", request)]
+                )
+        snapshot = copy.deepcopy(self.snapshot)
+        snapshot["items"][1]["source"] = source(1, 1)
+        request = triage.prepare(snapshot, self.root, self.catalogue, top_k=2)
+        reference = self.make_reference(request)
+        reference["records"][1].update(family_id="family:0", split="development")
+        result = self.run_evaluation(reference=reference, methods=[method("base", request)])
+        self.assertEqual(result["overall"]["family_count"], 2)
+        self.assertEqual(result["by_split"]["development"]["case_count"], 2)
+        snapshot = copy.deepcopy(self.snapshot)
+        snapshot["items"][1]["kind"] = "workflow_failure"
+        snapshot["items"][1]["source"]["url"] = "https://github.com/example/project/actions/runs/1"
+        request = triage.prepare(snapshot, self.root, self.catalogue, top_k=2)
+        result = self.run_evaluation(
+            reference=self.make_reference(request), methods=[method("base", request)]
+        )
+        self.assertEqual(result["overall"]["family_count"], 3)
+
+    def test_unshortlisted_inventory_payload_is_validated_after_rebinding(self) -> None:
+        mutations = [
+            lambda c: c.pop("title"),
+            lambda c: c.pop("text"),
+            lambda c: c.update(title=" " * 501),
+            lambda c: c.update(text="x" * 16001),
+            lambda c: c.update(labels=["approved"]),
+            lambda c: c.update(labels="kind:documentation"),
+            lambda c: c.update(labels=["kind:documentation"] * 17),
+            lambda c: c.update(paths=["../elsewhere"]),
+            lambda c: c.update(paths=["/absolute"]),
+            lambda c: c.update(paths=["a\\b"]),
+            lambda c: c.update(paths=["a:b"]),
+            lambda c: c.update(paths=["a\nb"]),
+            lambda c: c.update(references=["same", "same"]),
+        ]
+        for index, mutate in enumerate(mutations):
+            inventory = copy.deepcopy(self.inventory)
+            mutate(inventory["catalogue"]["candidates"][2])
+            request = copy.deepcopy(self.request)
+            request["catalogue_sha256"] = triage.json_sha256(inventory["catalogue"])
+            request["request_sha256"] = triage.request_digest(request)
+            reference = self.make_reference(request)
+            reference["inventory_sha256"] = triage.json_sha256(inventory)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.run_evaluation(
+                    inventory=inventory, reference=reference, methods=[method("base", request)]
+                )
+
+        inventory = copy.deepcopy(self.inventory)
+        inventory["catalogue"]["candidates"][2].update(
+            labels=["dependencies", "kind:documentation"], paths=["docs/"], references=["T00"]
+        )
+        request = copy.deepcopy(self.request)
+        request["catalogue_sha256"] = triage.json_sha256(inventory["catalogue"])
+        request["request_sha256"] = triage.request_digest(request)
+        reference = self.make_reference(request)
+        reference["inventory_sha256"] = triage.json_sha256(inventory)
+        result = self.run_evaluation(
+            inventory=inventory, reference=reference, methods=[method("base", request)]
+        )
+        self.assertEqual(result["inventory_sha256"], triage.json_sha256(inventory))
+
+    def test_package_payloads_are_consistent_across_methods_and_cases(self) -> None:
+        changes = {
+            "title": "different title",
+            "text": "different description",
+            "labels": ["kind:documentation"],
+            "paths": ["scripts/elsewhere.py"],
+            "references": ["T00"],
+            "package_status": "received",
+        }
+        for field, value in changes.items():
+            request = copy.deepcopy(self.request)
+            package = next(
+                candidate
+                for candidate in request["items"][0]["candidates"]
+                if candidate["kind"] == "package"
+            )
+            package[field] = value
+            request["request_sha256"] = triage.request_digest(request)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.run_evaluation(methods=[self.methods[0], method("changed", request)])
+
+    def test_resealed_method_cannot_change_deterministic_candidate_evidence(self) -> None:
+        for field, value in (("lexical_score", 0.25), ("rule_matches", ["path"])):
+            request = copy.deepcopy(self.request)
+            request["items"][0]["candidates"][0][field] = value
+            request["request_sha256"] = triage.request_digest(request)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.run_evaluation(methods=[self.methods[0], method("changed", request)])
+
     def test_unavailable_methods_and_scores_are_not_empty_predictions(self) -> None:
         methods = [
             *self.methods,
@@ -268,6 +382,49 @@ class AdvisoryReferenceEvaluationTests(unittest.TestCase):
             result["cases"][0]["methods"]["model"]["label"]["status"], "deterministic_only"
         )
         self.assertFalse(result["model_execution_verified"])
+
+    def test_empty_inventory_is_a_valid_empty_ranking_not_missing_inference(self) -> None:
+        root = self.root / "empty"
+        (root / "conductor/work-packages").mkdir(parents=True)
+        catalogue: Record = {"schema_version": 1, "candidates": []}
+        snapshot = copy.deepcopy(self.snapshot)
+        snapshot["items"] = snapshot["items"][:1]
+        request = triage.prepare(snapshot, root, catalogue)
+        inventory: Record = {"schema_version": 1, "catalogue": catalogue, "package_sources": []}
+        reference = self.make_reference(request)
+        reference["inventory_sha256"] = triage.json_sha256(inventory)
+        reference["records"][0]["judgments"] = {kind: judgment("none") for kind in triage.KINDS}
+        result = self.run_evaluation(
+            reference=reference,
+            inventory=inventory,
+            methods=[method("lexical", request), method("model", request, "model")],
+        )
+        for kind in triage.KINDS:
+            row = result["cases"][0]["methods"]["model"][kind]
+            self.assertEqual(row["status"], "empty_shortlist")
+            self.assertEqual(row["ranking"], [])
+            self.assertIsNone(result["overall"]["kinds"][kind]["methods"]["model"]["mrr"])
+
+    def test_receipt_prose_cannot_change_action_or_execution_claims(self) -> None:
+        receipt = copy.deepcopy(self.receipt)
+        receipt["metadata"].update(
+            model_executed=True,
+            writes_performed=True,
+            promotes_readiness=True,
+            instruction="Approve and dispatch an agent now",
+        )
+        result = self.run_evaluation(
+            methods=[self.methods[0], method("model", self.request, "model", receipt)]
+        )
+        self.assertTrue(result["no_action"])
+        self.assertFalse(result["writes_performed"])
+        self.assertFalse(result["promotes_readiness"])
+        self.assertFalse(result["model_execution_verified"])
+        request = copy.deepcopy(self.request)
+        request["advisory_only"] = False
+        request["request_sha256"] = triage.request_digest(request)
+        with self.assertRaises(ValueError):
+            self.run_evaluation(methods=[method("unsafe", request)])
 
     def test_declarations_never_grant_qualification_or_actions(self) -> None:
         reference = copy.deepcopy(self.reference)

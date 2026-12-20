@@ -12,6 +12,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import urlsplit
 
 import advisory_triage as triage
 
@@ -84,6 +85,42 @@ def case_digest(item: Record) -> str:
     )
 
 
+def _texts(value: object, name: str, limit: int, text_limit: int = 512) -> list[str]:
+    values = [_text(part, name, text_limit) for part in _array(value, name, limit)]
+    if len(set(values)) != len(values):
+        raise ValueError(f"Duplicate {name}")
+    return values
+
+
+def _catalogue_payload(candidate: Record) -> None:
+    """Apply the existing catalogue bounds also to candidates absent from shortlists."""
+    _text(candidate.get("title"), "candidate title", 500)
+    _text(candidate.get("text"), "candidate text", 16000)
+    labels = _texts(candidate.get("labels", []), "candidate labels", 16, 80)
+    if any(
+        label not in {"dependencies", "github_actions"} and not triage.LABEL_RE.fullmatch(label)
+        for label in labels
+    ):
+        raise ValueError("Only existing descriptive catalogue labels are supported")
+    for path in _texts(candidate.get("paths", []), "candidate paths", 512):
+        if (
+            path.startswith("/")
+            or "\\" in path
+            or ":" in path
+            or any(part in {".", "..", ""} for part in path.rstrip("/").split("/"))
+            or any(ord(char) < 32 for char in path)
+        ):
+            raise ValueError("Candidate paths must be relative POSIX paths")
+    _texts(candidate.get("references", []), "candidate references", 128)
+
+
+def _source_entity(source: Record) -> str:
+    """Normalize aliases of one already validated GitHub issue, PR or workflow run."""
+    parts = urlsplit(_text(source["url"], "source URL", 512)).path.strip("/").split("/")
+    kind = "issue_or_pr" if parts[2] in {"issues", "pull"} else "workflow_run"
+    return "/".join((parts[0].casefold(), parts[1].casefold(), kind, parts[-1]))
+
+
 def _inventory(value: object) -> tuple[Record, dict[str, str]]:
     inventory = _object(value, "inventory", {"schema_version", "catalogue", "package_sources"})
     _version(inventory)
@@ -96,6 +133,7 @@ def _inventory(value: object) -> tuple[Record, dict[str, str]]:
         kind = candidate.get("kind")
         if kind not in ("label", "precedent") or identifier in known:
             raise ValueError("Invalid or duplicate catalogue candidate")
+        _catalogue_payload(candidate)
         known[identifier] = cast(str, kind)
     paths: set[str] = set()
     for raw in _array(inventory["package_sources"], "package sources", triage.MAX_CANDIDATES):
@@ -119,6 +157,8 @@ def _methods(
     methods: list[Record] = []
     anchor: Record | None = None
     identifiers: set[str] = set()
+    package_payloads: dict[str, str] = {}
+    fixed_evidence: dict[tuple[str, str], tuple[float, tuple[str, ...]]] = {}
     catalogue = {row["id"]: row for row in inventory["catalogue"]["candidates"]}
     for raw in values:
         method = _object(
@@ -153,7 +193,20 @@ def _methods(
             ):
                 raise ValueError("Methods must cover the same exact current cases")
             for row in request["items"]:
+                matches = {
+                    match["candidate_id"]: set(match["reasons"])
+                    for match in row["rules"]["matches"]
+                }
                 for candidate in row["candidates"]:
+                    if set(candidate["rule_matches"]) != matches.get(candidate["id"], set()):
+                        raise ValueError("Candidate rule evidence differs from the bound case")
+                    key = (row["id"], candidate["id"])
+                    witness: tuple[float, tuple[str, ...]] = (
+                        float(candidate["lexical_score"]),
+                        tuple(sorted(candidate["rule_matches"])),
+                    )
+                    if fixed_evidence.setdefault(key, witness) != witness:
+                        raise ValueError("Compared deterministic candidate evidence differs")
                     if known.get(candidate["id"]) != candidate["kind"]:
                         raise ValueError("Shortlisted candidate is outside the full inventory")
                     if candidate["kind"] != "package":
@@ -163,6 +216,24 @@ def _methods(
                             for key in ("title", "text", "labels", "paths", "references")
                         ):
                             raise ValueError("Shortlisted catalogue content differs")
+                    else:
+                        payload = triage.json_sha256(
+                            {
+                                key: candidate.get(
+                                    key, "unknown" if key == "package_status" else []
+                                )
+                                for key in (
+                                    "title",
+                                    "text",
+                                    "labels",
+                                    "paths",
+                                    "references",
+                                    "package_status",
+                                )
+                            }
+                        )
+                        if package_payloads.setdefault(candidate["id"], payload) != payload:
+                            raise ValueError("Compared package candidate payloads differ")
             if method["ordering"] == "lexical" and receipt is not None:
                 raise ValueError("A lexical method must not consume a model receipt")
             missing_scores = (
@@ -225,6 +296,7 @@ def _reference(
     records: list[Record] = []
     seen: set[str] = set()
     families: dict[str, str] = {}
+    entities: dict[str, str] = {}
     for raw in _array(reference["records"], "reference records", triage.MAX_ITEMS):
         record = _object(
             raw, "reference record", {"item_id", "case_sha256", "family_id", "split", "judgments"}
@@ -250,6 +322,8 @@ def _reference(
         family = _identifier(record["family_id"], "family id")
         if record["split"] != split or families.setdefault(family, split) != split:
             raise ValueError("Incorrect temporal partition or a family crosses partitions")
+        if entities.setdefault(_source_entity(source), family) != family:
+            raise ValueError("One source entity must retain one declared family")
         if split == "held_out" and provenance["candidate_predictions_seen"]:
             raise ValueError("Prediction-exposed cases cannot be declared held out")
         records.append(record)
