@@ -1,14 +1,14 @@
 {
   "id": "WP-A07-FIXED-WINDOW-01",
-  "objective": "Extend the received A07 rate-versus-Markov comparator with an optional explicit UTC evaluation window so appended post-window observations cannot move the historical comparison. Reconcile the accepted PR372 package with source-bound receiving evidence while preserving legacy behavior, observation limits and hosted-only execution.",
+  "objective": "Extend the received A07 rate-versus-Markov comparator with an optional explicit UTC evaluation window so appended post-window observations cannot move the historical comparison. Reconcile the accepted PR372 package with source-bound receiving evidence while preserving legacy behavior, observation limits and hosted-only execution. Complete the remaining temporal-plan MD013 repair after PR451, retaining the historical native-tree and receiving distinctions.",
   "status": "active",
   "milestones": [
     "A07.operational_maturity",
     "A05.advanced_verification"
   ],
   "integrator": "root",
-  "branch": "feat/a07-fixed-window-20261220",
-  "pull_request": 451,
+  "branch": "fix/a07-fixed-window-health-20261221",
+  "pull_request": null,
   "acceptance": [
     "Preserve the existing no-window 70 percent chronological mode, its reference arithmetic, outcome mapping, exclusion rules, input validation and no-action/no-promotion boundaries.",
     "Require evaluation-start and evaluation-end together; normalize explicit timezones to UTC and reject invalid, equal, reversed or not-yet-observed windows.",
@@ -18,7 +18,8 @@
     "Identify explicit caller-selected bounds and the analysis cohort in source-bound receipts without implying preregistration, complete attempt history, independent prospective scores, causal retry effects or neural-model qualification.",
     "Use existing standard-library helpers, frozen runtime and Strict CI discovery on free standard public GitHub-hosted CPU runners. No local repository/dataset retention, new dependency, collector, workflow, schedule or external service.",
     "Retain independent exact-source review and failed attempts; receive the complete current-base candidate through actual native-hook replay, required hosted checks, provider coverage and changed-blob/receiving-main verification.",
-    "Close the bounded baseline package using observed PR372 qualification and receiving proof, preserving historical failed receipts and the unrelated receiving publisher failure. Keep canonical A07/A05 and scientific readiness unchanged."
+    "Close the bounded baseline package using observed PR372 qualification and receiving proof, preserving historical failed receipts and the unrelated receiving publisher failure. Keep canonical A07/A05 and scientific readiness unchanged.",
+    "Repair the observed temporal-plan MD013 failure without changing the availability rule or adding a lint exclusion; require actual universal-health success for the repaired current-base candidate."
   ],
   "context": [
     "AGENTS.md",
@@ -33,7 +34,8 @@
     "scripts/tests/test_a07_temporal_baseline.py",
     "research/ci-plan.md",
     "research/qualification/a07-fixed-window-2026-12-20/README.md",
-    "research/qualification/a07-fixed-window-2026-12-20/review.json"
+    "research/qualification/a07-fixed-window-2026-12-20/review.json",
+    "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json"
   ],
   "writers": [
     {
@@ -60,6 +62,12 @@
       "path": "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
       "sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235",
       "source_sha": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json",
+      "sha256": "bdf9001cfba375757b2c98ff303f1863d657cc4b0a298118a6c9f3f97fb9863e",
+      "source_sha": "682c55dec6a9929eed90ffb8bf2cc15cf0313836"
     }
   ],
   "exclusions": [
@@ -67,6 +75,7 @@
     "Do not edit shared Assurance, routing, dense-retrieval, collector, workflow, privacy, publisher or scientific-analysis paths. Current open PRs439 and443-449 have disjoint changed paths at preparation.",
     "No neural training, model or weight selection, GPU or paid execution, live metadata acquisition, action-authority expansion, automatic labels, repairs, merging or milestone promotion by runtime output.",
     "No claim that a fixed window reconstructs replaced historical rows or missing attempts. The latest-attempt capture limitation remains; input totals may change while the retained analysis core remains invariant.",
-    "No changes to conductor/dependencies.json, generated tracks.md, frozen scientific source snapshots, T05/T06 admission or historical local qualification. The additional dates are caller-selected retrospective controls, not an independently preregistered protocol."
+    "No changes to conductor/dependencies.json, generated tracks.md, frozen scientific source snapshots, T05/T06 admission or historical local qualification. The additional dates are caller-selected retrospective controls, not an independently preregistered protocol.",
+    "PR451 merged the unchanged implementation at48d545ebe96ea8379d54bbe1653158f61dc86d1e. This same-package follow-up repairs its outstanding health failure; it does not rewrite the original review or erase cancelled receiving runs and the pre-merge/receiving tree difference. Current open PRs444,445,446,448,454,455 have no overlap with this repair's changed paths."
   ]
 }

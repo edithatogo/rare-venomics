@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A07-FIXED-WINDOW-01",
+  "recorded_date_aest": "2026-12-21",
+  "disposition": "remaining_health_repair_pending_hosted_qualification",
+  "continuation_of_pr": 451,
+  "repair_base": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+  "original_failures": {
+    "strict": {
+      "run_id": 50577167701,
+      "job_id": 156062049604,
+      "failed_check": "history-secrets",
+      "head": "3d62667c0777ed34679bc247213bdfd82b54a6e4"
+    },
+    "universal_health": {
+      "run_id": 50577167945,
+      "job_id": 156062050551,
+      "rule": "MD013",
+      "path": "conductor/tracks/t00-assurance/temporal-evaluation.md",
+      "line": 121,
+      "expected_maximum": 80,
+      "observed_length": 81,
+      "process_exit": 1,
+      "plan_blob": "bcb7d1123290c5cff831b6bd0617222b7b84ed27"
+    }
+  },
+  "final_pr_qualification": {
+    "head": "7787fa0d60b141413606e2ef5b1fb9fac95dd12f",
+    "source_change_since_review": "Only merge of main214ee81; all eight A07 package files retain their reviewed blobs.",
+    "run_id": 50599089063,
+    "strict_job_id": 156129713605,
+    "required_verifier_checks": {
+      "passed": 44,
+      "failed": 0,
+      "not_applicable": 0,
+      "scope": "full"
+    },
+    "temporal_tests_passed": 26,
+    "patch_coverage": {
+      "local_percent": 100,
+      "changed_production_lines": 32,
+      "missing_lines": 0,
+      "codecov_percent": 100,
+      "codecov_target_percent": 90
+    },
+    "returned_head_checks": {
+      "total": 12,
+      "successful": 12
+    },
+    "repository_assurance_success_observed": false,
+    "native_hook": {
+      "base": "214ee81b324ac1f9fa2cb9cc308fb3a055c687a8",
+      "candidate": "ce587ea09c8f9b41506ca0d73c82ada8cbda0403",
+      "tree": "b5252a872984c1f1b8b37cd46f5273bdd0e0278a",
+      "replay_commit": "25a3dceed837b4363bec7f4edefcc4216337bb86",
+      "hook_passed": true,
+      "receipt_source_content_sha256": "f2b5e3e8b786915aea081cd665e15788fbada77194c4ddfa4a0f27786e7c82f8",
+      "receipt_state": "Soft-reset base with eight intended paths staged; not a clean receiving receipt."
+    },
+    "artifact": {
+      "id": 17355802565,
+      "sha256": "d3eb220384287224c69e73fe083cd78598f0ab6196b19ccda9f56b4376ced861",
+      "size_bytes": 585563,
+      "expires_at": "2027-01-03T08:19:35Z",
+      "native_hook_sha256": "1526677a06c4901526ae932de73b24610d97f7ffecb1216d9cf5aed68b734b34",
+      "receipt_sha256": "379f5a95f536bc062fe41b39eb3f41d1219023a9075a3f528021ba741a93aac3",
+      "harness_log_sha256": "2e3a144c6284b23a1050f3618b0b742e128a0b7fb97b7a9714943e04db59e48c",
+      "patch_coverage_log_sha256": "ced7ea9934f981db97c8d99a63a221cc0adce6dbaa87c8be6de21d9b09378b3b"
+    }
+  },
+  "exact_merge_receiving": {
+    "commit": "48d545ebe96ea8379d54bbe1653158f61dc86d1e",
+    "merged_at": "2026-12-20T08:19:51Z",
+    "parent": "d8677ac367e10e359c8a64f4a0078760747292ce",
+    "tree": "6fd1ebf02a50adaf54b3223680d4c7f69f018bf2",
+    "matches_premerge_native_hook_tree": false,
+    "strict_run_id": 50601155595,
+    "strict_job_id": 156136171845,
+    "privacy_job_id": 156136172130,
+    "strict_and_privacy_result": "cancelled before runner assignment or executed steps",
+    "artifacts": [],
+    "workflows": {
+      "successful": [
+        50601155662
+      ],
+      "cancelled": [
+        50601155595,
+        50601155820,
+        50601155652,
+        50601155610,
+        50601155609,
+        50601155748
+      ]
+    },
+    "acceptance": "Cancellation is not success. The earlier tested tree does not prove pre-merge qualification of this eventual receiving tree."
+  },
+  "later_main_baseline": {
+    "source_revision": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+    "commits_after_receiving": 4,
+    "run_id": 50632713891,
+    "strict_job_id": 156234976925,
+    "privacy_job_id": 156234977277,
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/ci",
+    "scope": "full",
+    "checks": {
+      "passed": 44,
+      "failed": 0,
+      "not_applicable": 0
+    },
+    "temporal_tests_passed": 26,
+    "dirty_paths": [],
+    "coverage_base": "f5193d0a3946ede63641c7973b5aa521bca53e5e",
+    "source_content_sha256": "37c6029b95c8cf7814003fbca02d59e2a6ae6e79496958c9b2cc74c1fc674f70",
+    "native_hook_replay": false,
+    "coverage_limit": "Current-main patch coverage measures the later routing change, not a new A07 patch. A07's 100 percent patch result belongs to the final PR qualification.",
+    "artifact": {
+      "id": 17370459872,
+      "sha256": "be7fa2d6d7d62ab6dbd98f47362151e7537f4b188beca189ee62ab921b5070fd",
+      "size_bytes": 587147,
+      "expires_at": "2027-01-03T14:46:32Z",
+      "receipt_sha256": "a7bc17a8202c7d2ad73a8f88f1d33e6b574c630437745be4e67f809f5399fc9e",
+      "harness_log_sha256": "a0a08a54eb731e4ab90a11460982738bbed5814ed960dc8911ed4c3773ec9895"
+    },
+    "push_workflows": {
+      "successful_count": 8,
+      "cancelled_merge_conflict_run": 50632714245
+    }
+  },
+  "preserved_files": {
+    "verified_at": [
+      "7787fa0d60b141413606e2ef5b1fb9fac95dd12f",
+      "48d545ebe96ea8379d54bbe1653158f61dc86d1e",
+      "682c55dec6a9929eed90ffb8bf2cc15cf0313836"
+    ],
+    "blobs": {
+      "conductor/tracks/t00-assurance/temporal-evaluation.md": "bcb7d1123290c5cff831b6bd0617222b7b84ed27",
+      "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json": "87fcb2f222a6d3168d8ff44da91fab00f33d8fef",
+      "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json": "477e78a2f0838dc42ae1c2659c0995a99ecbe4db",
+      "research/qualification/a07-fixed-window-2026-12-20/README.md": "895bfd1eea550af9d3e60cd67d0fbb87fd7920ff",
+      "research/qualification/a07-fixed-window-2026-12-20/review.json": "4e3a603e4b064fbd0e2774661b894d0fd9abd406",
+      "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json": "b1d2f6d5a4afa4e9f251a7a4346dfc31167d0be0",
+      "scripts/a07_temporal_baseline.py": "989b1d05984ff00209cd4a02048d8631316e824d",
+      "scripts/tests/test_a07_temporal_baseline.py": "a7d4bc0400361a1effe30497a4987e1eeb94e124"
+    },
+    "interpretation": "All eight intended files are preserved. This does not establish equality of the complete trees or resolve the retained health failure."
+  },
+  "repair": {
+    "path": "conductor/tracks/t00-assurance/temporal-evaluation.md",
+    "before": "| Historical availability | Outcome update strictly before each prediction time |",
+    "after": "| History availability | Outcome update strictly before each prediction time |",
+    "before_length": 81,
+    "after_length": 78,
+    "rule_cell_unchanged": true,
+    "implementation_or_tests_changed": false,
+    "configuration_or_exclusions_changed": false
+  },
+  "independent_reviews": {
+    "delta_reviewer": "a07_final_delta_review",
+    "receiving_reviewer": "a07_receiving_verification",
+    "method": "Independent read-only agent contexts using the same inherited model family; not human or heterogeneous-model review.",
+    "source_disposition": "All eight original package blobs are unchanged. No new A07 semantic defect or stronger scientific claim was found.",
+    "health_disposition": "The existing MD013 failure remains applicable. The minimal table-label replacement is accepted, pending actual hosted health execution.",
+    "health_action_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "health_check_script_blob": "3193c3557eeee049c33b4206a3a62c14d95e6577",
+    "immutable_declaration_blob": "b7cf20082ee9b1766d9ce6d095c38ee8a5bab2b6",
+    "applicability": "The health action lints tracked applicable Markdown in an isolated directory. The 95-entry immutable declaration has no exemption for the temporal plan.",
+    "artifact_method": "Downloaded ZIPs and selected members were hashed and inspected entirely in Python standard-library memory; no files extracted, repository retained, or repository workflow executed locally.",
+    "initial_artifact_inspection_failure": "The default execution context failed before process start; explicit /tmp workdir and bash with login=false succeeded."
+  },
+  "acceptance_remaining": [
+    "Qualify this repaired current-base candidate through the actual installed native hook and all applicable hosted checks, including universal-health.",
+    "Verify qualified candidate head, current base and complete tree immediately before ordinary protected merge.",
+    "Verify changed blobs and the actual receiving-main results; preserve cancellations, failures and source differences.",
+    "Keep this existing work package active until bounded acceptance. A07/A05 and scientific readiness remain unchanged."
+  ],
+  "health_workflow_state": {
+    "workflow_id": 445754373,
+    "path": ".github/workflows/repository-assurance.yml",
+    "observed_state": "disabled_manually",
+    "github_updated_at": "2026-12-20T18:15:03.000+11:00",
+    "reason_or_actor_observed": false,
+    "consequence": "A missing run is not a health pass. Actual authorized workflow execution remains required for the repaired candidate."
+  },
+  "candidate_record_review": {
+    "reviewer": "a07_receiving_verification",
+    "reviewed_blob": "30a403cc3ba81255ef55a0578bacfa26a13cc226",
+    "reviewed_sha256": "0aecca746c2e692eaf8db3392616d30cc225292b3cae2772a4292ae66642ed0d",
+    "artifact_identity_and_counts_confirmed": true,
+    "findings": [
+      {
+        "severity": "minor",
+        "location": "work package final exclusion",
+        "issue": "Use merged rather than delivered while acceptance remains pending.",
+        "status": "addressed"
+      }
+    ],
+    "subsequent_metadata": "The integrator added the observed GitHub workflow state; no artifact or source identity changed."
+  }
+}

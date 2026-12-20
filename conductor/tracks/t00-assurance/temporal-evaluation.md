@@ -118,7 +118,7 @@ Validate the whole snapshot first, including rows outside the analysis window.
 | Warmup | Earlier groups, with the existing whole-group start-boundary purge |
 | Label horizon | Completed decisive first-attempt labels updated by end |
 | Later observations | Excluded from scoring and history with explicit reasons |
-| Historical availability | Outcome update strictly before each prediction time |
+| History availability | Outcome update strictly before each prediction time |
 | Empty support | Insufficient-data receipt and null scores |
 
 Filtering post-end rows before grouping also protects an old commit from a
