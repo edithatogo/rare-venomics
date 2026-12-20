@@ -6,6 +6,8 @@ on:
       - '.github/workflows/advisory-triage.yml'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
+      - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
       - 'scripts/dense_retrieval.py'
@@ -28,6 +30,8 @@ on:
       - '.github/workflows/advisory-triage.yml'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
+      - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
       - 'scripts/dense_retrieval.py'
@@ -88,6 +92,7 @@ jobs:
           python -m unittest
           scripts.tests.test_advisory_triage
           scripts.tests.test_advisory_reranker
+          scripts.tests.test_advisory_reference_evaluation
           scripts.tests.test_dense_retrieval
           scripts.tests.test_dense_encoder
       - name: Initialise diagnostic output
@@ -122,6 +127,7 @@ jobs:
                       ".github/workflows/advisory-triage.yml",
                       "scripts/advisory_triage.py",
                       "scripts/advisory_reranker.py",
+                      "scripts/advisory_reference_evaluation.py",
                       "scripts/dense_retrieval.py",
                       "scripts/dense_encoder.py",
                       "tools/dense-retrieval/model-lock.json",
