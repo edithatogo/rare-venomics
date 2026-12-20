@@ -78,3 +78,25 @@ test and documentation paths or this package record. The medallion package's
 existing root reservation for this package record remains intact; no overlapping
 reservation or publisher workflow is added. Recheck ownership and current main
 before integration and protected merge.
+
+## Independent review and repair
+
+An independently scoped agent, datacite_contract_review, inspected PR450 source
+at `1ba6e5aae02b90f9ce2f63a132ed5fffa1d27d82` (unchanged source blobs at
+`f3b11825a160aee4f0815eed37394a80133cbfa4`) against Searchright's exact
+`a23f03b7164dedee191cef63ee20d32c0c8845d7` contract.
+This was an actual separate-agent static review, not external scientific review
+or native execution.
+
+The reviewer found that the new publication test assumed `Payload.content`
+was bytes, while the existing publisher returns a `Path` for bundle files.
+The candidate now reads a Path before splitting or comparing the exact bytes,
+retaining the established bytes alternative. The finding and original candidate
+remain in Git history. No production publisher or transport change was needed.
+
+The same review checked the DataCite-only paired markers, explicit array,
+unsigned64-bit integer total excluding Boolean values, strict Boolean flag,
+retained-count agreement, exact legacy observation, malformed and boundary
+cases, lack of accession promotion, and deterministic regeneration after a
+rehashed marker mutation. It found no additional source-level blocker.
+Hosted native execution and current-source acceptance remain pending.

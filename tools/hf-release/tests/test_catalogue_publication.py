@@ -226,8 +226,16 @@ class CataloguePublicationTests(unittest.TestCase):
         _, payloads = self.catalogue.validate_bundle(self.root, self.bundle, self.revision)
         source = next(p for p in payloads if p.path_in_repo.endswith("/source-export.json"))
         catalogue = next(p for p in payloads if p.path_in_repo.endswith("/catalogue.jsonl"))
-        self.assertEqual(source.content, self.export_path.read_bytes())
-        rows = [json.loads(line) for line in catalogue.content.splitlines()]
+        source_bytes = (
+            source.content.read_bytes() if isinstance(source.content, Path) else source.content
+        )
+        catalogue_bytes = (
+            catalogue.content.read_bytes()
+            if isinstance(catalogue.content, Path)
+            else catalogue.content
+        )
+        self.assertEqual(source_bytes, self.export_path.read_bytes())
+        rows = [json.loads(line) for line in catalogue_bytes.splitlines()]
         row = next(row for row in rows if row["provider_id"] == "datacite")
         self.assertEqual(row["related_identifiers"], relations)
         self.assertEqual(
@@ -240,8 +248,8 @@ class CataloguePublicationTests(unittest.TestCase):
         with mock.patch.object(self.publisher, "public_download", side_effect=self.hub.download):
             receipt = self.publish(upload=True)
         self.assertEqual(receipt["status"], "published_verified")
-        self.assertEqual(self.hub.objects[catalogue.path_in_repo], catalogue.content)
-        self.assertEqual(self.hub.objects[source.path_in_repo], source.content)
+        self.assertEqual(self.hub.objects[catalogue.path_in_repo], catalogue_bytes)
+        self.assertEqual(self.hub.objects[source.path_in_repo], source_bytes)
         self.assertIs(receipt["scientific_admission"], False)
         self.assertEqual(len(self.hub.commits), 1)
 
