@@ -48,10 +48,6 @@ jobs:
       PIP_DISABLE_PIP_VERSION_CHECK: '1'
       PIP_INDEX_URL: https://pypi.org/simple
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
-        with:
-          egress-policy: audit
       - name: Check out candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

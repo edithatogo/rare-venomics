@@ -153,7 +153,7 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`33255dc1b4838c110271d2a2def59fd198e0b8e7`, preserving commit-range/full-history
+`21c97b2d69c622dde35599423f75c673e9c6e96d`, preserving commit-range/full-history
 semantics, value-free findings and coverage-gap reporting. Received
 [central PR #566](https://github.com/edithatogo/repository-standards/pull/566)
 adds an exact historical review of a public Git provenance identifier in an
@@ -164,9 +164,27 @@ Received [central PR #570](
 ) also binds one exact public source checksum introduced in a separate
 catalogue receipt. Independent recomputation verifies the original source
 blob, while changed coordinates, staged copies and unreviewed neighbours
-remain rejected. The scanner implementations, action, installation script
-and runtime locks are unchanged from the earlier consumer pins. No
-source-intake file is included by adopting this tooling revision.
+remain rejected. Those earlier increments left the scanner implementations,
+action, installation script and runtime locks unchanged at their receiving
+revisions. No source-intake file was included by those tooling updates.
+
+The 20 December adoption follows [central PR #618](
+  https://github.com/edithatogo/repository-standards/pull/618
+) for one independently verified public upstream source revision in this
+repository's routing receipt. Its native source replay must confirm the exact
+original finding, while changed coordinates, staged copies, temporary merges
+and unreviewed neighbours remain blocking. Original failed runs and source
+bytes remain retained.
+
+The received privacy installer uses an isolated **CPython 3.15.1** environment,
+including its version-bound Presidio wheels and source-pinned PyYAML 6.0.4.
+The canonical verification driver, publisher tools and their frozen commands
+remain on Python **3.15.2**. The hook passes the separately configured privacy
+interpreter to the scanner. The 232 KiB registry bound and independently
+reviewed additions came from the received producer; scanner matching,
+Gitleaks 8.30.1, full/staged/history semantics and failure propagation remain
+unchanged. Real hosted installation and the complete native hook qualify this
+combined dependency adoption.
 
 Earlier exact reviews from central PR #408, [PR #442](
   https://github.com/edithatogo/repository-standards/pull/442
@@ -189,7 +207,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/33255dc1b4838c110271d2a2def59fd198e0b8e7/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/21c97b2d69c622dde35599423f75c673e9c6e96d/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh
@@ -202,7 +220,7 @@ git config --local --get core.hooksPath
 ```
 
 Expected path: `.githooks`. Installation checks the clean pinned checkout,
-isolated Python 3.15.2, Gitleaks 8.30.1 and executable wrapper, preserving
+isolated CPython 3.15.1, Gitleaks 8.30.1 and executable wrapper, preserving
 conflicting hooks for integration. Stage the complete candidate:
 partial staging,
 untracked candidates and abnormal index entries are rejected. The hook scans

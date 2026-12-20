@@ -1,0 +1,72 @@
+{
+  "id": "WP-A07-FIXED-WINDOW-01",
+  "objective": "Extend the received A07 rate-versus-Markov comparator with an optional explicit UTC evaluation window so appended post-window observations cannot move the historical comparison. Reconcile the accepted PR372 package with source-bound receiving evidence while preserving legacy behavior, observation limits and hosted-only execution.",
+  "status": "active",
+  "milestones": [
+    "A07.operational_maturity",
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "feat/a07-fixed-window-20261220",
+  "pull_request": 451,
+  "acceptance": [
+    "Preserve the existing no-window 70 percent chronological mode, its reference arithmetic, outcome mapping, exclusion rules, input validation and no-action/no-promotion boundaries.",
+    "Require evaluation-start and evaluation-end together; normalize explicit timezones to UTC and reject invalid, equal, reversed or not-yet-observed windows.",
+    "Validate every captured row before selecting rows created before the end. Form commit groups and prediction times only from those selected rows, preventing a post-end sibling from changing an earlier group.",
+    "Use half-open prediction membership start <= group prediction < end and the existing whole-group purge at the start; include only eligible labels observed by the closed end horizon. Exclude later labels and post-end rows from both scoring and histories with exact accounting.",
+    "Preserve strict prior-result availability at every target and historical transition. Prove post-end append and valid late-label invariance, exact endpoint behavior, input-order independence, group purging, cold starts and honest empty-window insufficiency.",
+    "Identify explicit caller-selected bounds and the analysis cohort in source-bound receipts without implying preregistration, complete attempt history, independent prospective scores, causal retry effects or neural-model qualification.",
+    "Use existing standard-library helpers, frozen runtime and Strict CI discovery on free standard public GitHub-hosted CPU runners. No local repository/dataset retention, new dependency, collector, workflow, schedule or external service.",
+    "Retain independent exact-source review and failed attempts; receive the complete current-base candidate through actual native-hook replay, required hosted checks, provider coverage and changed-blob/receiving-main verification.",
+    "Close the bounded baseline package using observed PR372 qualification and receiving proof, preserving historical failed receipts and the unrelated receiving publisher failure. Keep canonical A07/A05 and scientific readiness unchanged."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/index.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json",
+    "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
+    "conductor/tracks/t00-assurance/temporal-evaluation.md",
+    "scripts/a07_temporal_baseline.py",
+    "scripts/tests/test_a07_temporal_baseline.py",
+    "research/ci-plan.md",
+    "research/qualification/a07-fixed-window-2026-12-20/README.md",
+    "research/qualification/a07-fixed-window-2026-12-20/review.json"
+  ],
+  "writers": [
+    {
+      "owner": "rssm_dynamics_research",
+      "paths": [
+        "scripts/a07_temporal_baseline.py",
+        "scripts/tests/test_a07_temporal_baseline.py"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json",
+        "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json",
+        "conductor/tracks/t00-assurance/temporal-evaluation.md",
+        "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
+        "research/qualification/a07-fixed-window-2026-12-20/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json",
+      "sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235",
+      "source_sha": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    }
+  ],
+  "exclusions": [
+    "Serial continuation of received WP-A07-TEMPORAL-BASELINE-01. Its received record remains at its existing path; no accepted history or earlier receipt is deleted or rewritten.",
+    "Do not edit shared Assurance, routing, dense-retrieval, collector, workflow, privacy, publisher or scientific-analysis paths. Current open PRs439 and443-449 have disjoint changed paths at preparation.",
+    "No neural training, model or weight selection, GPU or paid execution, live metadata acquisition, action-authority expansion, automatic labels, repairs, merging or milestone promotion by runtime output.",
+    "No claim that a fixed window reconstructs replaced historical rows or missing attempts. The latest-attempt capture limitation remains; input totals may change while the retained analysis core remains invariant.",
+    "No changes to conductor/dependencies.json, generated tracks.md, frozen scientific source snapshots, T05/T06 admission or historical local qualification. The additional dates are caller-selected retrospective controls, not an independently preregistered protocol."
+  ]
+}

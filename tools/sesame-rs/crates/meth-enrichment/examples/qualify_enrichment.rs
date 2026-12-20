@@ -696,6 +696,11 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         diagnostic,
         "collection\tset_id\tnative_raw_p\tnative_received_p\trecurrence_p\tprecise_native_p\tnative_fallback\trecurrence_status"
     )?;
+    let mut family_diagnostic = File::create(directory.join("rust-recurrence-family.tsv"))?;
+    writeln!(
+        family_diagnostic,
+        "collection\tset_id\trecurrence_fdr\tstatus"
+    )?;
     let mut diagnostic_total = 0;
     let mut diagnostic_errors = 0;
     let mut native_tail_mismatches = 0;
@@ -890,6 +895,14 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                 bh_mismatches += usize::from(!near(*value, expected.1));
                 decision_changes += usize::from((*value <= 0.05) != (expected.1 <= 0.05));
             }
+            write_recurrence_family(
+                &mut family_diagnostic,
+                name,
+                &collection.native,
+                Some(&adjusted),
+            )?;
+        } else {
+            write_recurrence_family(&mut family_diagnostic, name, &collection.native, None)?;
         }
         writeln!(
             resource,
@@ -1099,6 +1112,36 @@ fn synthetic_benchmark(iterations: usize) -> Result<()> {
     Ok(())
 }
 
+fn write_recurrence_family(
+    output: &mut impl Write,
+    name: &str,
+    rows: &[NativeTail],
+    adjusted: Option<&[f64]>,
+) -> Result<()> {
+    if let Some(values) = adjusted {
+        ensure(
+            values.len() == rows.len(),
+            "incomplete recurrence BH export",
+        )?;
+    }
+    for (index, row) in rows.iter().enumerate() {
+        if let Some(values) = adjusted {
+            writeln!(
+                output,
+                "{name}\t{}\t{:.17e}\tcomputed",
+                row.request.set_id, values[index]
+            )?;
+        } else {
+            writeln!(
+                output,
+                "{name}\t{}\tNA\terror:incomplete_family",
+                row.request.set_id
+            )?;
+        }
+    }
+    Ok(())
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     if args.len() == 3 && args[1] == "--synthetic-benchmark" {
@@ -1153,6 +1196,57 @@ mod tests {
                 })
                 .collect(),
             ..Collection::default()
+        }
+    }
+
+    #[test]
+    fn recurrence_family_export_retains_all_rows_and_whole_family_failures() {
+        let family = collection();
+        let mut output = Vec::new();
+        write_recurrence_family(&mut output, "GO", &family.native, Some(&[0.25, 0.5])).unwrap();
+        let text = String::from_utf8(output).unwrap();
+        let lines: Vec<_> = text.lines().collect();
+        assert_eq!(lines.len(), 2);
+        assert_eq!(lines[0], "GO\tfirst\t2.50000000000000000e-1\tcomputed");
+        assert_eq!(lines[1], "GO\tsecond\t5.00000000000000000e-1\tcomputed");
+        let mut held = Vec::new();
+        write_recurrence_family(&mut held, "GO", &family.native, None).unwrap();
+        assert_eq!(
+            String::from_utf8(held).unwrap(),
+            "GO\tfirst\tNA\terror:incomplete_family\nGO\tsecond\tNA\terror:incomplete_family\n"
+        );
+        let mut invalid = Vec::new();
+        assert!(write_recurrence_family(&mut invalid, "GO", &family.native, Some(&[0.5])).is_err());
+        assert!(invalid.is_empty());
+    }
+
+    #[test]
+    fn recurrence_family_export_uses_actual_bh_for_separate_nontrivial_families() {
+        let family = collection();
+        let controls = [
+            ("GO", [0.01, 0.4], [0.02, 0.4]),
+            ("Reactome", [0.025, 0.5], [0.05, 0.5]),
+        ];
+        let mut output = Vec::new();
+        for (name, probabilities, expected) in &controls {
+            let adjusted = adjust_bh(probabilities).unwrap();
+            assert_eq!(adjusted.as_slice(), expected);
+            write_recurrence_family(&mut output, name, &family.native, Some(&adjusted)).unwrap();
+        }
+        let text = String::from_utf8(output).unwrap();
+        let lines: Vec<_> = text.lines().collect();
+        assert_eq!(lines.len(), 4);
+        for (family_index, (name, _, expected)) in controls.iter().enumerate() {
+            for (index, expected) in expected.iter().enumerate() {
+                let fields: Vec<_> = lines[2 * family_index + index].split('\t').collect();
+                assert_eq!(fields.len(), 4);
+                assert_eq!(fields[0], *name);
+                assert_eq!(fields[1], family.native[index].request.set_id);
+                assert_eq!(fields[3], "computed");
+                let received = fields[2].parse::<f64>().unwrap();
+                assert_eq!(received, *expected);
+                assert_eq!(received <= 0.05, index == 0);
+            }
         }
     }
 

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "status": "received",
+  "scope": "PR427 and PR438 bounded implementation, technical qualification and measured allocation increments only",
+  "repository": "edithatogo/rare-venomics",
+  "reconciled_on": "2026-12-20",
+  "increments": [
+    {
+      "pull_request": 427,
+      "source": "https://github.com/edithatogo/rare-venomics/pull/427",
+      "candidate_head": "2aadead8162177dc12d777804ddb7b629a46c73b",
+      "tested_merge": "a11247e06762a7cae382fbabd1a2d4b845cccc04",
+      "receiving_commit": "ab013e2c2a77da449a99a0340390f36260f7e39c",
+      "receiving_tree": "feaaa4b947c185ded59c6868d21c952d22057334",
+      "strict": {
+        "run_id": 50481691766,
+        "checks_passed": 44,
+        "artifact_id": 17306678999,
+        "size_bytes": 561609,
+        "sha256": "17c33c6a198382d5b49f3dac38fbc6e960f6c13c06f65a638c62d2218064175d"
+      },
+      "native_qc_run": 50481691782,
+      "sesame_run": 50481691821,
+      "enrichment_profile_portability_run": 50481691780,
+      "assurance_run": 50481692075,
+      "accepted_scope": [
+        "Native MethylAid numerical QC, complete detection and named HM450 transport",
+        "Complete SeSAMe technical EPIC/EPICv2 C/R/Rust comparisons",
+        "Enrichment mapping, PWF, complete-family BH and native-tail receiving",
+        "Native, R and Python diagnostic profiles and four compiler/architecture cells",
+        "Authoritative central performance verifier and independently owned limma consumer"
+      ],
+      "original_work_package": "work-package-pr427.json"
+    },
+    {
+      "pull_request": 438,
+      "source": "https://github.com/edithatogo/rare-venomics/pull/438",
+      "candidate_head": "7dae5c128844a6a8c2582bf67dba1a68d5aa2d91",
+      "tested_merge": "70e24882695b13d6c24d76a89573392bb77e8d0a",
+      "receiving_commit": "54cb5d777e10d3448d691fe15fff978f0874abef",
+      "receiving_tree": "ad915423daf44ce5d4061987144dfbaff5cf06ca",
+      "strict": {
+        "run_id": 50502417583,
+        "checks_passed": 44,
+        "artifact_id": 17316140856,
+        "size_bytes": 577370,
+        "sha256": "2c0f17a96d19ef1dbd1efa24623458e3e67d38386227d3ae2add43ac41200b69",
+        "source_digest": "14cb10ddc51200acdc1a5a28586e0a6847e545d326a3e950728209569a419630"
+      },
+      "native_qc_run": 50502417641,
+      "sesame_run": 50502417600,
+      "enrichment_profile_portability_run": 50502417613,
+      "assurance_run": 50502418036,
+      "accepted_scope": [
+        "Detection table and probability-output allocation reduction with exact output preservation",
+        "Bounded DHAT receiving with independent failure controls",
+        "Complete native precision-convergence diagnostics",
+        "Independent five-case high-precision diagnostic with exact small-case controls"
+      ],
+      "allocation": {
+        "scope": "fixed invented 100000-locus detection transport/output fixture",
+        "baseline_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+        "baseline_allocated_bytes": 71798717,
+        "candidate_allocated_bytes": 21295626,
+        "baseline_allocated_blocks": 1200413,
+        "candidate_allocated_blocks": 145,
+        "baseline_global_peak_live_bytes": 29249632,
+        "candidate_global_peak_live_bytes": 11454752,
+        "complete_output_comparisons": 36,
+        "timing_significance_established": false
+      },
+      "full_family": {
+        "tested_terms": 15995,
+        "go_terms": 13817,
+        "reactome_terms": 2178,
+        "sets_without_genes_in_tested_universe": 8997,
+        "native_finest_precision_residuals": 120,
+        "standalone_native_replacement_qualified": false
+      },
+      "original_work_package": "work-package-pr438.json"
+    }
+  ],
+  "prior_archive": "../t07_performance_rust_increment1_20261219/index.md",
+  "central_harness": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 604,
+    "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+    "closure_files": 6
+  },
+  "limma": {
+    "repository": "edithatogo/limma-rust",
+    "consumer_pull_request": 11,
+    "consumer_revision": "d4d1d13652f5ba7f93117f4b11cb1ec9929d4974",
+    "package_pull_request": 12,
+    "package_revision": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+    "tracked_package_source_bindings": 778,
+    "complete_export_comparisons": 8
+  },
+  "approved_original_preservation": {
+    "run_id": 50487989228,
+    "source_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+    "hub_repository": "datasets/edithatogo/rare-omics-atlas",
+    "hub_revision": "0fe91f9b3522e23682977e3c463339b2c702ae78",
+    "original_archives": 8,
+    "objects": 25,
+    "size_bytes": 2171105,
+    "receipt_artifact_id": 17309992713,
+    "receipt_sha256": "5d2d5e60a435ed651986d3e00974f227f29df7a3c9c5ca7d0e6c3291902a063a",
+    "original_worker_claims_preserved": true,
+    "new_main54_canary_included": false,
+    "mixed_native_reference_archive_included": false
+  },
+  "evidence_reconciliation": {
+    "original_receiving": "Original PR and actual-main records retain independent bounded-RAM archive verification, failures and limitations.",
+    "current_check": "Merged PR identities, receiving trees, original package blobs and Strict artifact provider identities were rechecked on 20 December 2026.",
+    "numerical_reexecution_for_archive": false
+  },
+  "scientific_admission": false,
+  "production_admission": false,
+  "default_backend_changed": false,
+  "parent_work_package_status": "active",
+  "remaining": [
+    "Independent complete-family mathematical and broader supported-domain qualification; preserve native compatibility residuals",
+    "Named downstream shadow and actual compatible update/requalification/rollback",
+    "Prospectively dated limma observation window and matched runtime strata",
+    "Separate new-artifact preservation with exact source rights and attribution",
+    "Workload-specific actual-device and scientific admission"
+  ]
+}
