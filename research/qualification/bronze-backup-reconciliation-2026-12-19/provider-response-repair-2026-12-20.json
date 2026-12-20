@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-20",
+  "work_package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "base_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "scope": "Repair two observed provider format incompatibilities in existing receivers and add bounded failure diagnostics without changing accepted sources, payload pins, rights or scientific gates.",
+  "baseline": {
+    "strict_run": 50522831169,
+    "attempt": 1,
+    "passed": 44,
+    "total": 44,
+    "source_tree_sha256": "65bb66bfe97c8ec37f9c2c7a6168526ed6e8cdc29833515c2d5e9d3e3e3681b9"
+  },
+  "live_attempt": {
+    "run_id": 50563490135,
+    "attempt": 1,
+    "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "status": "failure",
+    "source_inspectors": {
+      "pmc": "success",
+      "proteomexchange": "success",
+      "ena": "failed_before_observation",
+      "search": "opaque_search_boundary_failed",
+      "bronze": "partial_metadata_inventory"
+    },
+    "bronze": {
+      "supported": 7,
+      "qualified": 2,
+      "failed": 5,
+      "outside_adapter": 11,
+      "complete_source_rows": 18,
+      "qualified_accessions": [
+        "PXD016503",
+        "PXD021561"
+      ],
+      "failed_accessions": [
+        "PXD041548",
+        "PXD021060",
+        "PXD056368",
+        "PXD066016",
+        "PXD073641"
+      ]
+    },
+    "ena_response": {
+      "size_bytes": 7108,
+      "sha256": "4020453a7c13daa143dab6d233a0066fd88474c2a3ad6bebadaf2c059e094ae8"
+    },
+    "limitations": "The original SEARCH receipt did not identify the exact failing predicate. The independently observed header incompatibility needs an actual repaired-main replay. Bronze diagnostics do not assert that its five observed failures have been repaired."
+  },
+  "observed_format_contracts": [
+    {
+      "provider": "ENA",
+      "method": "Browser rendered DOM projection",
+      "displayed_characters": 7108,
+      "nonempty_lines": 26,
+      "header": [
+        "run_accession",
+        "study_accession",
+        "secondary_study_accession",
+        "fastq_ftp",
+        "fastq_md5",
+        "fastq_bytes",
+        "submitted_ftp",
+        "submitted_md5",
+        "submitted_bytes",
+        "sra_ftp",
+        "sra_md5",
+        "sra_bytes"
+      ],
+      "data_rows": 25,
+      "row_field_counts": [
+        12
+      ],
+      "original_byte_sha256_newly_established": false
+    },
+    {
+      "provider": "PRIDE",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/checksum.txt",
+      "method": "Browser rendered DOM projection",
+      "displayed_characters": 6529,
+      "nonempty_lines": 62,
+      "header": "#Checksum File",
+      "header_index": 0,
+      "header_characters": 14,
+      "digest_last_records": 61,
+      "digest_first_records": 0,
+      "invalid_noncomment_records": 0,
+      "original_byte_sha256_newly_established": false,
+      "filenames_or_paths_retained": false
+    }
+  ],
+  "changes": {
+    "ena": "Accept only the same twelve unique fields, and bind each row by the validated returned header. Retain both project identities, row shape, technical-run uniqueness, file limits and aligned locations/checksums/sizes.",
+    "search": "After the unchanged exact-byte qualification, accept only the exact '#Checksum File' literal at physical line zero. Continue rejecting unknown, misplaced or repeated headers, ambiguous or malformed records, missing/duplicate selected entries and changed identities.",
+    "bronze": "Preserve every acceptance predicate and per-source disposition. Publish only fixed diagnostic stages/codes and already verified metadata response identities when decoding/projection fails; no private path or source exception text."
+  },
+  "contributions": {
+    "ena_bronze": {
+      "commit": "7880f4057a5af890a70ce01dcc85fb8468cc2de5",
+      "tree": "ea51b14b0a456bbc9d5fbfa105bec34114527de5",
+      "new_test_methods": 13,
+      "independent_review": {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "kind": "actual separate-agent source review",
+        "disposition": "accepted for bounded hosted qualification",
+        "tests_executed": false
+      }
+    },
+    "search": {
+      "commit": "7079ab01ec40c9e0fdbc9a5ff42d9b421d37892d",
+      "previous_commit": "b4c229fbbdfe15d155c1ff7b8008a0d975e43fc0",
+      "tree": "8372e0e0b4a7381b322a1a6853a4c95f2f9b30c9",
+      "new_test_methods": 4,
+      "independent_review": {
+        "reviewer": "/root/pr442_strict_receiving",
+        "kind": "actual separate-agent source review",
+        "disposition": "accepted for bounded hosted qualification",
+        "tests_executed": false,
+        "finding": "Cleanup removal followed by an exception could misclassify the failing stage.",
+        "repair": "Set the fixed cleanup stage in the removal exception arm and preserve the failure; add a remove-then-raise synthetic regression."
+      }
+    }
+  },
+  "root_review": {
+    "kind": "actual integrator source review",
+    "disposition": "bounded code and regression contracts accepted for hosted qualification",
+    "tests_executed": false
+  },
+  "verification_boundary": {
+    "execution": "Existing free standard public GitHub Actions runners only. No local project execution or source/dataset checkout.",
+    "required": [
+      "full current-source Strict CI",
+      "installed native-hook replay on exact current-base merge tree",
+      "unchanged patch coverage",
+      "privacy and provider checks",
+      "actual changed-source OpenGrep scan and reviewed exact bindings",
+      "ordinary protected merge and receiving-main verification",
+      "separate explicit repaired-main provider inspections"
+    ],
+    "source_scan_policy": "PR443 owns the pending scanner-policy and package metadata edits. Initial candidate leaves these shared paths unchanged; the existing stale-source gate must fail closed until the actual scan has been reviewed and the serial handoff is received. No suppression or gate waiver.",
+    "live_readback_complete": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "changed_sources": [
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "git_blob": "2541dff77d192803e4390c8019e6cc15205c06c9",
+      "sha256": "7079b5c1ae0aa0f0b19fca5d3bd25148d71e1d56e2c29039e92c12ad6c755936"
+    },
+    {
+      "path": "scripts/tests/test_ena_source_inventory.py",
+      "git_blob": "0389525bda470198da30f8217d64de636c57981d",
+      "sha256": "da1a6a02026596527046a56f3f943012cecadafbe4a6abe79cbe84118c0d5e56"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "5fce02f589e11bd75d33319d156f6add4d1549be",
+      "sha256": "88cf9f9c439d37bbae22fa8932821a6ddf998ff0b34cd9efd5679f8d8cddf71f"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "aa51dec04f4aa5b8979b8c05a9e5ae32f3cd3971",
+      "sha256": "e23ec667e48da38ed7eee04b7e5a4746013e8581da96daf63ee29b960950b441"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "git_blob": "6d7eeeac9146f46938963e20f8d517e75d8a516f",
+      "sha256": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pride_search_evidence.py",
+      "git_blob": "c2d777caa8be3c78da724c871fb0b57d13e50ed8",
+      "sha256": "409eca8c6875d850f071ce4cd9352ca06eaab65526df677ca3245bfcf2bb20a4"
+    }
+  ]
+}
