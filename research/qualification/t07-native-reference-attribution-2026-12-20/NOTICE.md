@@ -101,7 +101,7 @@ The original worker recorded these versions; the separately reviewed source
 declarations identify the terms below.
 
 | Package | Version | Declared terms |
-|---|---|---|
+| --- | --- | --- |
 | minfi | 1.56.0 | Artistic-2.0 |
 | IlluminaHumanMethylation450kanno.ilmn12.hg19 | 0.6.1 | Artistic-2.0 |
 | GO.db | 3.22.0 | Artistic-2.0 |
@@ -197,7 +197,7 @@ inside the original ZIP.
 The complete original inventory is classified as follows:
 
 | Group | Members |
-|---|---:|
+| --- | ---: |
 | missMethyl original function serializations | 5 |
 | limma original function serialization | 1 |
 | BiasedUrn original function serializations | 2 |

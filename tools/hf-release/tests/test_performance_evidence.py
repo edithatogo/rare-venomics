@@ -1644,7 +1644,7 @@ class NativeReferenceTests(unittest.TestCase):
         received, material = self.receive()
         self.assertEqual(
             received["later_source_closure"]["received_metadata"][0]["raw_utf8"].encode("utf-8"),
-            "Name: unité\nValue:\tNA\n".encode("utf-8"),
+            "Name: unité\nValue:\tNA\n".encode(),
         )
         self.assertEqual(
             material[evidence.NATIVE_COMPANION],
