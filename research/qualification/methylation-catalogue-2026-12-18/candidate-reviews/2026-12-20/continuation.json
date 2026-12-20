@@ -59,8 +59,8 @@
   "prepared_files": [
     {
       "path": "scripts/methylation_catalogue_reconcile.py",
-      "bytes": 37332,
-      "sha256": "5cf0c54f2a3ead89b0bfb4d4b79e73689121d382999748471bf7d5ec25ce4959"
+      "bytes": 37296,
+      "sha256": "0b912710c4eb40336c65784600bba536d6e1a7123294ecfa0ee8ecfd5f4c68e1"
     },
     {
       "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
@@ -97,7 +97,7 @@
       "outcome": "Existing reconciler and append-only catalogue subtree are suitable; preserve exact existing payload decisions and PR443-owned package records."
     }
   ],
-  "execution_status": "awaiting_candidate_hosted_verification",
+  "execution_status": "awaiting_current_head_verification_and_external_history_review_receiving",
   "scientific_admission": false,
   "transfer_selection": [],
   "publication_performed": false,
@@ -144,7 +144,7 @@
     "Preserve the GSE207605 derivative product and parent-to-filename overlap links under coherent changes.",
     "Reject nonfinite licence annotations and serialize before exclusive output creation."
   ],
-  "independent_review_status": "All initial semantic findings independently resolved at d3194b01; final typing/formatting corrections and hosted receiving gates remain separate.",
+  "independent_review_status": "Initial semantic findings resolved at d3194b01; final typing/runtime guard changes independently rechecked at 27ace5fa. The final single formatter hunk and current-head hosted qualification remain to receive.",
   "source_recheck": "review-recheck-d3194b01.json",
   "execution_history": [
     {
@@ -183,6 +183,46 @@
       "artifact_sha256": "d14cf1dd1ce4808a45259076a794ae4bc4392c28c3192b7c50feb27b57d06d08",
       "verifier_source_tree_sha256": "213ba350f64d9f9cd459f4f849464fc7c32f293257e746f4b037e1675297f5dc",
       "correction": "Preserve runtime validation; narrow raw Any containers only after type checks, compare like set types, apply hosted formatter output and wrap new Markdown."
+    },
+    {
+      "run_id": 50567332012,
+      "head": "27ace5fafb543ac3c08fb720b38ba1cc08847287",
+      "candidate_merge_revision": "d0abbdfc50348b6f8273b833b7bb9560aef44396",
+      "candidate_merge_tree": "1ab2a6f8d2a1b16a597efbde03c343bb2cfdbd65",
+      "conclusion": "failure",
+      "native_hook_passed": false,
+      "checks_total": 44,
+      "checks_passed": 42,
+      "failed_checks": [
+        "python-format",
+        "history-secrets"
+      ],
+      "harness_tests": "passed",
+      "publisher_tests": "passed",
+      "patch_coverage": {
+        "percent": 100,
+        "changed_production_lines": 132,
+        "missing_lines": 0
+      },
+      "artifact_id": 17342765286,
+      "artifact_bytes": 483746,
+      "artifact_sha256": "c86c17cf62d166db49c893857458e4217ab93f17fafa8192445dc669b6c1761f",
+      "verifier_source_tree_sha256": "e7672067b734b13040e8419b2f1dfe82156065c2956fd9f9084598e05cb14e0d",
+      "correction": "Apply the single hosted Ruff formatting hunk. The full-history finding is in a concurrently fetched PR447 source-provenance record; preserve the scanner and existing producer/consumer review process."
     }
-  ]
+  ],
+  "external_receiving_dependency": {
+    "reason": "The current-base full-history scan detects a public source-revision record introduced by concurrent PR447. The owned central exact-identity review and consumer adoption must receive before this candidate can claim full verification.",
+    "affected_path": "research/qualification/repository-routing-2026-12-17/continuation-2026-12-20.json",
+    "finding_rule": "generic-api-key",
+    "finding_line": 62,
+    "finding_path_sha256": "0678c37f14cbe3388e6a2f9b58e6e2f4aa422e5e49f9ca55a72e2631ab3e34c3",
+    "central_review": "https://github.com/edithatogo/repository-standards/pull/618",
+    "consumer_adoption_owner": "https://github.com/edithatogo/rare-venomics/pull/447",
+    "modification_of_external_paths": false,
+    "scanner_or_threshold_change": false,
+    "local_exception": false,
+    "force_push_or_history_rewrite": false,
+    "status": "open"
+  }
 }

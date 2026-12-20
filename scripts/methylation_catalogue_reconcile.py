@@ -510,10 +510,7 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
     """Validate metadata annotations without adding objects to the intake plan."""
 
     def fields(value: Any, expected: str) -> dict[str, Any]:
-        if (
-            not isinstance(value, dict)
-            or set(cast(dict[str, Any], value)) != set(expected.split())
-        ):
+        if not isinstance(value, dict) or set(cast(dict[str, Any], value)) != set(expected.split()):
             raise ValueError("Unexpected candidate review fields")
         return cast(dict[str, Any], value)
 
