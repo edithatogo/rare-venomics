@@ -62,6 +62,10 @@ native-hook artifact, receiving main and unchanged delivered blobs.
 The unrelated historical publisher failure and prior local failures are
 preserved; no blanket all-workflows-passed claim is made.
 
+Independent [source review][review] found no material issues in the code,
+tests or documentation. The review records exact blobs and independently
+reconstructed arithmetic; it is separate from Python execution evidence.
+
 This preparation record does not claim that the new source has passed
 qualification. Preserve actual candidate review, native-hook, hosted checks,
 provider coverage and receiving observations in its associated PR and CI
@@ -84,3 +88,4 @@ Use only free standard public CPU execution and USD 0 external-service cost.
 [plan]: ../../../conductor/tracks/t00-assurance/temporal-evaluation.md
 [receiving]: ../a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json
 [baseline]: https://github.com/edithatogo/rare-venomics/actions/runs/50522831169
+[review]: review.json
