@@ -139,9 +139,7 @@ class AdvisoryTriageTests(unittest.TestCase):
         )
 
     def dense_request(self, vectors: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
-        return self.request(
-            dense_embeddings=vectors, catalogue_path=self.catalogue_path, **kwargs
-        )
+        return self.request(dense_embeddings=vectors, catalogue_path=self.catalogue_path, **kwargs)
 
     def test_deterministic_identity_and_actual_source_bytes(self) -> None:
         before = {path: path.read_bytes() for path in self.packages.glob("*.json")}
