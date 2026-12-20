@@ -1,0 +1,3729 @@
+{
+  "schema_version": 1,
+  "record_type": "native_reference_archive_attribution_companion",
+  "status": "held_pending_hosted_source_linkage_and_independent_review",
+  "created_date": "2026-12-20",
+  "owner_work_package": "WP-T07-PERFORMANCE-RUST-01",
+  "purpose": "Preserve an unchanged original mixed native-reference/engineering archive with source-specific attribution in a separate companion.",
+  "reviewed_for_publication": false,
+  "redistribution_qualified": false,
+  "publication_eligible": false,
+  "publication_performed": false,
+  "scientific_admission": false,
+  "sample_admission": false,
+  "performance_acceptance": false,
+  "production_default_changed": false,
+  "original_artifact": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "workflow_path": ".github/workflows/performance-rust-qualification.yml",
+    "workflow_id": 460198081,
+    "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "run_id": 50502417613,
+    "run_attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "artifact_id": 17315793746,
+    "artifact_name": "performance-rust-qualification-54cb5d777e10d3448d691fe15fff978f0874abef",
+    "size_bytes": 9739595,
+    "sha256": "240462da13233675eea550b81d35a0b5e8bc80b692e03e0ccc94d44ce019fbd7",
+    "run_created_at": "2026-12-19T15:03:18Z",
+    "artifact_created_at": "2026-12-19T15:28:03Z",
+    "artifact_expires_at": "2027-01-02T15:28:02Z",
+    "expanded_size_bytes": 65955204,
+    "member_count": 137,
+    "zip_members": {
+      "performance-profiles/allocation-control-receipt.json": 243,
+      "performance-profiles/allocation-control.json": 1505,
+      "performance-profiles/allocation-control.log": 855,
+      "performance-profiles/allocation-control.stdout": 10,
+      "performance-profiles/binaries-sha256.txt": 245,
+      "performance-profiles/compiler.txt": 196,
+      "performance-profiles/copy-control.json": 955,
+      "performance-profiles/copy-control.log": 686,
+      "performance-profiles/copy-control.stdout": 10,
+      "performance-profiles/decimal-oracle-format.log": 25,
+      "performance-profiles/decimal-oracle-pyright.log": 37,
+      "performance-profiles/decimal-oracle-ruff.log": 19,
+      "performance-profiles/decimal-oracle-tests.log": 1136,
+      "performance-profiles/decimal-tail-diagnostic.json": 40876,
+      "performance-profiles/decimal-tail-diagnostic.log": 0,
+      "performance-profiles/detection-10000-0-baseline-resource.txt": 994,
+      "performance-profiles/detection-10000-0-candidate-resource.txt": 994,
+      "performance-profiles/detection-10000-1-baseline-resource.txt": 994,
+      "performance-profiles/detection-10000-1-candidate-resource.txt": 993,
+      "performance-profiles/detection-10000-2-baseline-resource.txt": 994,
+      "performance-profiles/detection-10000-2-candidate-resource.txt": 994,
+      "performance-profiles/detection-10000-3-baseline-resource.txt": 993,
+      "performance-profiles/detection-10000-3-candidate-resource.txt": 994,
+      "performance-profiles/detection-10000-callgrind.out": 185167,
+      "performance-profiles/detection-10000-sha256.txt": 527,
+      "performance-profiles/detection-10000-summary.txt": 10524,
+      "performance-profiles/detection-10000.log": 643,
+      "performance-profiles/detection-10000.stdout": 0,
+      "performance-profiles/detection-100000-0-baseline-resource.txt": 999,
+      "performance-profiles/detection-100000-0-candidate-resource.txt": 999,
+      "performance-profiles/detection-100000-1-baseline-resource.txt": 999,
+      "performance-profiles/detection-100000-1-candidate-resource.txt": 999,
+      "performance-profiles/detection-100000-2-baseline-resource.txt": 998,
+      "performance-profiles/detection-100000-2-candidate-resource.txt": 999,
+      "performance-profiles/detection-100000-3-baseline-resource.txt": 999,
+      "performance-profiles/detection-100000-3-candidate-resource.txt": 999,
+      "performance-profiles/detection-100000-baseline-dhat.json": 52241,
+      "performance-profiles/detection-100000-callgrind.out": 186848,
+      "performance-profiles/detection-100000-candidate-dhat.json": 40056,
+      "performance-profiles/detection-100000-sha256.txt": 530,
+      "performance-profiles/detection-100000-summary.txt": 10284,
+      "performance-profiles/detection-100000.log": 647,
+      "performance-profiles/detection-100000.stdout": 0,
+      "performance-profiles/detection-allocation-comparison.json": 3660,
+      "performance-profiles/detection-baseline-binary.txt": 148,
+      "performance-profiles/detection-baseline-heap.log": 1069,
+      "performance-profiles/detection-baseline-heap.stdout": 0,
+      "performance-profiles/detection-baseline-libraries.txt": 297,
+      "performance-profiles/detection-baseline-source.txt": 6453,
+      "performance-profiles/detection-candidate-heap.log": 1058,
+      "performance-profiles/detection-candidate-heap.stdout": 0,
+      "performance-profiles/detection-candidate-libraries.txt": 297,
+      "performance-profiles/detection-candidate-revision.txt": 41,
+      "performance-profiles/detection-candidate-source.txt": 6453,
+      "performance-profiles/detection-comparison-protocol.json": 714,
+      "performance-profiles/enrichment-callgrind-summary.txt": 20327,
+      "performance-profiles/enrichment-callgrind.log": 586,
+      "performance-profiles/enrichment-callgrind.out": 206237,
+      "performance-profiles/enrichment-callgrind.stdout": 119,
+      "performance-profiles/enrichment-copy.json": 100702,
+      "performance-profiles/enrichment-copy.log": 822,
+      "performance-profiles/enrichment-copy.stdout": 119,
+      "performance-profiles/enrichment-dhat.json": 176183,
+      "performance-profiles/enrichment-dhat.log": 986,
+      "performance-profiles/enrichment-dhat.stdout": 119,
+      "performance-profiles/native-tool-closure.txt": 89,
+      "performance-profiles/profile-tests.log": 2475,
+      "performance-profiles/protocol-sha256.txt": 324,
+      "performance-profiles/publisher-environment.log": 1574,
+      "performance-profiles/publisher-pyright.log": 37,
+      "performance-profiles/python-format-status.txt": 35,
+      "performance-profiles/python-format.log": 28,
+      "performance-profiles/python-format.patch": 0,
+      "performance-profiles/r-enrichment.json": 18958,
+      "performance-profiles/source-revision.txt": 41,
+      "performance-profiles/valgrind-version.txt": 16,
+      "reference-qualification/container-state.json": 224,
+      "reference-qualification/container.txt": 181,
+      "reference-qualification/disposition.txt": 433,
+      "reference-qualification/enrichment-diagnostics.tsv": 228,
+      "reference-qualification/enrichment-execution.txt": 34,
+      "reference-qualification/enrichment-invalid-terms.tsv": 1846,
+      "reference-qualification/enrichment-mapping.tsv": 257,
+      "reference-qualification/enrichment-profile/profile-functions.tsv": 3871,
+      "reference-qualification/enrichment-profile/profile-metadata.tsv": 90,
+      "reference-qualification/enrichment-raw.tsv": 494315,
+      "reference-qualification/enrichment-received.tsv": 343036,
+      "reference-qualification/enrichment-resource.txt": 853,
+      "reference-qualification/enrichment-session-info.txt": 5076,
+      "reference-qualification/enrichment-summary.tsv": 225,
+      "reference-qualification/install-resource.txt": 821,
+      "reference-qualification/limma-disposition.txt": 82,
+      "reference-qualification/limma-resource.txt": 796,
+      "reference-qualification/meth-enrichment/annotation-aliases.tsv": 118767,
+      "reference-qualification/meth-enrichment/cpg-gene-pairs.tsv": 111992,
+      "reference-qualification/meth-enrichment/cpg-universe.tsv": 206305,
+      "reference-qualification/meth-enrichment/gene-universe.tsv": 127431,
+      "reference-qualification/meth-enrichment/independent-GO-native.tsv": 494322,
+      "reference-qualification/meth-enrichment/independent-Reactome-native.tsv": 83234,
+      "reference-qualification/meth-enrichment/metadata.tsv": 1542,
+      "reference-qualification/meth-enrichment/native-function-dWNCHypergeo.R": 365,
+      "reference-qualification/meth-enrichment/native-function-estimatePWF.R": 150,
+      "reference-qualification/meth-enrichment/native-function-getFlatAnnotation.R": 2037,
+      "reference-qualification/meth-enrichment/native-function-getMappedEntrezIDs.R": 3985,
+      "reference-qualification/meth-enrichment/native-function-gometh.R": 2425,
+      "reference-qualification/meth-enrichment/native-function-gsameth.R": 5581,
+      "reference-qualification/meth-enrichment/native-function-hashes.tsv": 643,
+      "reference-qualification/meth-enrichment/native-function-pWNCHypergeo.R": 445,
+      "reference-qualification/meth-enrichment/native-function-tricubeMovingAverage.R": 1118,
+      "reference-qualification/meth-enrichment/native-resource-observations.tsv": 101,
+      "reference-qualification/meth-enrichment/native-tail-audit.tsv": 753378,
+      "reference-qualification/meth-enrichment/native-tail-convergence.tsv": 1472582,
+      "reference-qualification/meth-enrichment/native-tested-annotation.rds": 550952,
+      "reference-qualification/meth-enrichment/original-source-qualification.tsv": 64,
+      "reference-qualification/meth-enrichment/packages.tsv": 243,
+      "reference-qualification/meth-enrichment/pwf-cases.tsv": 32801,
+      "reference-qualification/meth-enrichment/rust-qualification.tsv": 595,
+      "reference-qualification/meth-enrichment/rust-resource-observations.tsv": 368,
+      "reference-qualification/meth-enrichment/rust-tail-convergence-summary.tsv": 1850,
+      "reference-qualification/meth-enrichment/rust-tail-diagnostics.tsv": 1914765,
+      "reference-qualification/meth-enrichment/session-info.txt": 5044,
+      "reference-qualification/meth-enrichment/set-index.tsv": 847737,
+      "reference-qualification/meth-enrichment/set-intermediates.tsv": 2650286,
+      "reference-qualification/meth-enrichment/set-membership.tsv": 54255195,
+      "reference-qualification/meth-enrichment/sha256sums.txt": 2537,
+      "reference-qualification/meth-enrichment/urn-cases.tsv": 62544,
+      "reference-qualification/reactome-evidence.tsv": 42,
+      "reference-qualification/reactome-family.tsv": 86750,
+      "reference-qualification/reactome-raw.tsv": 83230,
+      "reference-qualification/reactome-received.tsv": 59006,
+      "reference-qualification/reactome-summary.tsv": 449,
+      "reference-qualification/reactome-zero-boundary.tsv": 60313,
+      "reference-qualification/resource-limit.txt": 51,
+      "reference-qualification/technical-disposition.txt": 212,
+      "reference-qualification/technical-resource.txt": 810,
+      "reference-qualification/time-sha256.txt": 80,
+      "reference-qualification/time-version.txt": 336
+    }
+  },
+  "identity_receiving": {
+    "reviewer": "/root/preservation_gate",
+    "method": "Bounded RAM-only Python standard-library ZIP streaming; no extraction or project execution.",
+    "archive_sha256_verified": true,
+    "complete_member_inventory_verified": true,
+    "all_member_crc32_and_sha256_verified": true,
+    "regular_unique_relative_members": true,
+    "local_repository_or_dataset_retention": false,
+    "publisher_invoked": false
+  },
+  "source_declaration_basis": {
+    "original_packages_member": "reference-qualification/meth-enrichment/packages.tsv",
+    "original_packages_sha256": "a73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73",
+    "original_metadata_member": "reference-qualification/meth-enrichment/metadata.tsv",
+    "original_metadata_sha256": "33b31d82943320d8d7e8cb0bb8b53f65707e86ec25be1261e54c0649a7ef2a1c",
+    "generator_source_path": "scripts/tests/meth_enrichment_reference.R",
+    "generator_source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "generator_sha256_recorded_by_original_worker": "b123172103c3a4b7ae98fae187ab4f5e8d941da916b6e627ac37cb8d2496992e",
+    "original_crate_notice_path": "tools/sesame-rs/crates/meth-enrichment/NOTICE.md",
+    "original_archive_includes_full_licence_texts": false,
+    "source_declarations_are_not_blanket_archive_licence": true
+  },
+  "components": {
+    "rare-venomics": {
+      "name": "Rare Venomics original engineering metadata and observations",
+      "license_id": "Apache-2.0",
+      "grant_scope": "Project-authored metadata and original engineering records only. This is not a licence for all contents of the mixed ZIP or for upstream source/data.",
+      "source_repository": "edithatogo/rare-venomics",
+      "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+      "license_text": "LICENSES/Apache-2.0.txt",
+      "source_notice": "tools/sesame-rs/crates/meth-enrichment/NOTICE.md"
+    },
+    "missMethyl": {
+      "name": "missMethyl",
+      "version": "1.44.0",
+      "declared_license": "GPL-2",
+      "license_id": "GPL-2.0-only",
+      "license_text": "LICENSES/GPL-2.0-only.txt",
+      "authors": [
+        "Belinda Phipson",
+        "Jovana Maksimovic"
+      ],
+      "source_repository": "bioc/missMethyl",
+      "source_revision": "3ca88f7dada1aece92cf3f9776eaf50ac010471e",
+      "description_git_blob": "8e5f37bac714ca96438e9807f8a019a668e732cd",
+      "description_url": "https://github.com/bioc/missMethyl/blob/3ca88f7dada1aece92cf3f9776eaf50ac010471e/DESCRIPTION",
+      "grant_scope": "The five separately identified deparsed original R functions retain this package's terms. Method use is not a blanket licence over output data."
+    },
+    "limma": {
+      "name": "limma",
+      "version": "3.66.0",
+      "declared_license": "GPL (>=2)",
+      "license_id": "GPL-2.0-or-later",
+      "license_text": "LICENSES/GPL-2.0-or-later.txt",
+      "source_repository": "bioc/limma",
+      "source_revision": "1c4b97114f1fd662b4a4b609cba4ebab72654822",
+      "description_git_blob": "3cc535300c34ebd10eecaded7629314cba922386",
+      "description_url": "https://github.com/bioc/limma/blob/1c4b97114f1fd662b4a4b609cba4ebab72654822/DESCRIPTION",
+      "smoother_authors": [
+        "Gordon Smyth",
+        "Yifang Hu"
+      ],
+      "grant_scope": "The separately identified original tricubeMovingAverage function retains the upstream GPL version 2 or later declaration. The enclosing Rust crate's GPL-2-only choice does not rewrite this original function's declaration."
+    },
+    "BiasedUrn": {
+      "name": "BiasedUrn",
+      "version": "2.0.12",
+      "declared_license": "GPL-3",
+      "license_id": "GPL-3.0-only",
+      "license_text": "LICENSES/GPL-3.0-only.txt",
+      "authors": [
+        "Agner Fog"
+      ],
+      "source_repository": "cran/BiasedUrn",
+      "source_revision": "b660e2133f612cd5583a4797abfd87c83a8367a4",
+      "description_git_blob": "b618ace6bd9547db7adebb8af623a62535e4c21a",
+      "description_url": "https://github.com/cran/BiasedUrn/blob/b660e2133f612cd5583a4797abfd87c83a8367a4/DESCRIPTION",
+      "primary_declaration_url": "https://cran.r-project.org/web/packages/BiasedUrn/index.html",
+      "source_archive_url": "https://cran.r-project.org/src/contrib/BiasedUrn_2.0.12.tar.gz",
+      "grant_scope": "Only the two separately identified original R wrappers are redistributed in this ZIP. They remain GPL-3-only source artifacts; the companion asserts no linking, porting or combined-programme licence with the GPL-2-only Rust crate.",
+      "immutable_source_browser": "https://github.com/cran/BiasedUrn/tree/b660e2133f612cd5583a4797abfd87c83a8367a4"
+    },
+    "minfi": {
+      "name": "minfi",
+      "version": "1.56.0",
+      "declared_license": "Artistic-2.0",
+      "license_id": "Artistic-2.0",
+      "license_text": "LICENSES/Artistic-2.0.txt",
+      "authors": [
+        "Kasper Daniel Hansen",
+        "Martin Aryee",
+        "Rafael A. Irizarry"
+      ],
+      "primary_declaration_url": "https://bioconductor.org/packages/3.22/bioc/html/minfi.html",
+      "source_archive_url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/minfi_1.56.0.tar.gz",
+      "grant_scope": "Annotation extraction/runtime provenance. No minfi package source or binary is copied into the original ZIP.",
+      "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-minfi-DESCRIPTION"
+    },
+    "illumina450k-annotation": {
+      "name": "IlluminaHumanMethylation450kanno.ilmn12.hg19",
+      "version": "0.6.1",
+      "declared_license": "Artistic-2.0",
+      "license_id": "Artistic-2.0",
+      "license_text": "LICENSES/Artistic-2.0.txt",
+      "authors": [
+        "Kasper Daniel Hansen"
+      ],
+      "primary_declaration_url": "https://bioconductor.org/packages/release/data/annotation/html/IlluminaHumanMethylation450kanno.ilmn12.hg19.html",
+      "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/IlluminaHumanMethylation450kanno.ilmn12.hg19_0.6.1.tar.gz",
+      "upstream_origin": "Package documentation identifies Illumina 450K version-1.2 annotation/manifest sources and author-produced annotation additions; exact installed source notices are to be retained through later metadata receiving.",
+      "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice completeness remains subject to the separate review.",
+      "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
+      "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv"
+    },
+    "GO.db": {
+      "name": "GO.db",
+      "version": "3.22.0",
+      "declared_license": "Artistic-2.0",
+      "license_id": "Artistic-2.0",
+      "license_text": "LICENSES/Artistic-2.0.txt",
+      "authors": [
+        "Marc Carlson"
+      ],
+      "primary_declaration_url": "https://www.bioconductor.org/packages/3.22/data/annotation/html/GO.db.html",
+      "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/GO.db_3.22.0.tar.gz",
+      "grant_scope": "Package wrapper/assembly declaration. The underlying GO data retains its separate CC BY 4.0 attribution.",
+      "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-GO.db-DESCRIPTION"
+    },
+    "org.Hs.eg.db": {
+      "name": "org.Hs.eg.db",
+      "version": "3.22.0",
+      "declared_license": "Artistic-2.0",
+      "license_id": "Artistic-2.0",
+      "license_text": "LICENSES/Artistic-2.0.txt",
+      "authors": [
+        "Marc Carlson"
+      ],
+      "primary_declaration_url": "https://bioconductor.posit.co/packages/3.22/data/annotation/html/org.Hs.eg.db.html",
+      "canonical_source_url": "https://bioconductor.org/packages/3.22/data/annotation/html/org.Hs.eg.db.html",
+      "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/org.Hs.eg.db_3.22.0.tar.gz",
+      "grant_scope": "Package wrapper/assembly declaration for symbol/Entrez and GO membership provenance. Underlying source identity and source-specific notices come from the native database metadata and declared upstream sources.",
+      "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-org.Hs.eg.db-DESCRIPTION"
+    },
+    "gene-ontology": {
+      "name": "Gene Ontology data and data products",
+      "license_id": "CC-BY-4.0",
+      "license_text": "LICENSES/CC-BY-4.0.txt",
+      "creator": "Gene Ontology Consortium and its annotation contributors",
+      "primary_declaration_url": "https://geneontology.org/docs/go-citation-policy/",
+      "source_url": "https://geneontology.org/",
+      "historical_upstream_release_date": null,
+      "historical_upstream_release_identifier": null,
+      "historical_package_versions": {
+        "GO.db": "3.22.0",
+        "org.Hs.eg.db": "3.22.0"
+      },
+      "date_scope": "The original worker did not retain the database source-date metadata. These package versions are not substituted for a GO upstream release date.",
+      "attribution_requirements": [
+        "Identify the creator and designated contributors.",
+        "Retain applicable copyright, licence and warranty-disclaimer notices.",
+        "Link the source and CC BY 4.0 legal code.",
+        "Describe the exact source/package pins, known source versions and modifications; state missing original release information explicitly."
+      ],
+      "grant_scope": "GO data retains CC BY 4.0 terms across GO-only and GO rows in mixed files; package wrapper terms remain separate."
+    },
+    "reactome-v98": {
+      "name": "Reactome release-98 identifier annotation",
+      "license_id": "CC0-1.0",
+      "license_text": "LICENSES/CC0-1.0.txt",
+      "release": "98",
+      "release_announcement_date": "2026-10-21",
+      "release_announcement_url": "https://reactome.org/about/news/299-version-98-released",
+      "release_doi": "https://doi.org/10.5281/zenodo.24067822",
+      "source_url": "https://download.reactome.org/98/NCBI2Reactome_All_Levels.txt",
+      "source_size_bytes": 97248132,
+      "source_sha256": "272ca73c16eb285be1698e07c81912335a1d3804e125f789f5160dff150be243",
+      "creators": [
+        "Reactome",
+        "Ontario Institute for Cancer Research",
+        "Oregon Health and Science University",
+        "New York University Langone Medical Center",
+        "EMBL-European Bioinformatics Institute"
+      ],
+      "grant_scope": "The release-specific declaration assigns CC0 to annotation files and derived interaction data. The preserved source is an identifier-annotation file; this classification is not extended to Reactome software, database dumps, illustrations or branding.",
+      "software_policy_scope": "No Reactome software source is present among the eight R function files. This companion uses only the release-specific identifier-annotation CC0 declaration and makes no assertion about modern versus historical Reactome software licences.",
+      "release_doi_evidence": {
+        "primary_record_url": "https://zenodo.org/records/24067822",
+        "title": "Reactome Download Directory",
+        "version": "v98",
+        "declared_publication": "October 2026",
+        "creators": [
+          "Adam Wright",
+          "Joel Weiser"
+        ],
+        "affiliation": "Ontario Institute for Cancer Research",
+        "doi": "10.5281/zenodo.24067822",
+        "verification_date": "2026-12-20",
+        "verification_method": "Primary Zenodo record metadata retrieved through web search. Direct page open was unavailable. No release directory archive was downloaded.",
+        "scope": "Release-level citation only; the exact identifier-annotation file has its separate URL/size/SHA256 binding."
+      }
+    }
+  },
+  "licence_text_inventory": [
+    {
+      "license_id": "Apache-2.0",
+      "path": "LICENSES/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358,
+      "official_legal_text_url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "text_source_repository": "edithatogo/rare-venomics",
+      "text_source_revision": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
+      "text_source_path": "LICENSES/Apache-2.0.txt",
+      "text_bytes_unchanged": true
+    },
+    {
+      "license_id": "GPL-2.0-only",
+      "path": "LICENSES/GPL-2.0-only.txt",
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "size_bytes": 17337,
+      "official_legal_text_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt",
+      "text_source_repository": "edithatogo/rare-venomics",
+      "text_source_revision": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
+      "text_source_path": "LICENSES/GPL-2.0-only.txt",
+      "text_bytes_unchanged": true
+    },
+    {
+      "license_id": "GPL-2.0-or-later",
+      "path": "LICENSES/GPL-2.0-or-later.txt",
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+      "size_bytes": 17337,
+      "official_legal_text_url": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt",
+      "text_source_repository": "edithatogo/rare-venomics",
+      "text_source_revision": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
+      "text_source_path": "LICENSES/GPL-2.0-or-later.txt",
+      "text_bytes_unchanged": true
+    },
+    {
+      "license_id": "GPL-3.0-only",
+      "path": "LICENSES/GPL-3.0-only.txt",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "size_bytes": 34674,
+      "official_legal_text_url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+      "text_source_repository": "edithatogo/rare-venomics",
+      "text_source_revision": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
+      "text_source_path": "LICENSES/GPL-3.0-or-later.txt",
+      "text_bytes_unchanged": true,
+      "declaration_scope": "Exact existing GPL-v3 legal-text bytes copied to a version-3-only filename. The original BiasedUrn GPL-3 declaration controls; no later-version option is added."
+    },
+    {
+      "license_id": "Artistic-2.0",
+      "path": "LICENSES/Artistic-2.0.txt",
+      "sha256": "bae466ac8d7100c304fe76632ccc627203a3897d3f7166f3cce00fb9df8c2074",
+      "size_bytes": 8764,
+      "official_legal_text_url": "https://perlfoundation.org/artistic-license-20.html",
+      "text_source_repository": "spdx/license-list-data",
+      "text_source_revision": "8ef412df51e71cd92dafdf837676973375627222",
+      "text_source_path": "text/Artistic-2.0.txt",
+      "text_source_git_blob": "eb2e968edaac949fe90813c9ce3ee57c02dd401c",
+      "text_bytes_unchanged": true
+    },
+    {
+      "license_id": "CC-BY-4.0",
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+      "size_bytes": 17023,
+      "official_legal_text_url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "text_source_repository": "spdx/license-list-data",
+      "text_source_revision": "8ef412df51e71cd92dafdf837676973375627222",
+      "text_source_path": "text/CC-BY-4.0.txt",
+      "text_source_git_blob": "13ca539f377dc705af32b8d2ce89262298ea2f06",
+      "text_bytes_unchanged": true
+    },
+    {
+      "license_id": "CC0-1.0",
+      "path": "LICENSES/CC0-1.0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "size_bytes": 7048,
+      "official_legal_text_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+      "text_source_repository": "spdx/license-list-data",
+      "text_source_revision": "8ef412df51e71cd92dafdf837676973375627222",
+      "text_source_path": "text/CC0-1.0.txt",
+      "text_source_git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+      "text_bytes_unchanged": true
+    }
+  ],
+  "function_member_source_map": [
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-estimatePWF.R",
+      "component": "missMethyl",
+      "function_name": ".estimatePWF",
+      "upstream_source_path": "R/gometh.R",
+      "upstream_git_blob": "38e2798e6aff380a71123dbf84cfc7508429ecbf",
+      "attribution": [
+        "Belinda Phipson",
+        "Gordon Smyth"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-getFlatAnnotation.R",
+      "component": "missMethyl",
+      "function_name": ".getFlatAnnotation",
+      "upstream_source_path": "R/gometh.R",
+      "upstream_git_blob": "38e2798e6aff380a71123dbf84cfc7508429ecbf",
+      "attribution": [
+        "Jovana Maksimovic",
+        "Belinda Phipson"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-getMappedEntrezIDs.R",
+      "component": "missMethyl",
+      "function_name": "getMappedEntrezIDs",
+      "upstream_source_path": "R/getMappedEntrezIDs.R",
+      "upstream_git_blob": "ab5cf5b864a224f2e7acb8f74e993b641e2f73e2",
+      "attribution": [
+        "Belinda Phipson",
+        "Jovana Maksimovic"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-gometh.R",
+      "component": "missMethyl",
+      "function_name": "gometh",
+      "upstream_source_path": "R/gometh.R",
+      "upstream_git_blob": "38e2798e6aff380a71123dbf84cfc7508429ecbf",
+      "attribution": [
+        "Belinda Phipson",
+        "Andrew Y.F. Li Yim"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-gsameth.R",
+      "component": "missMethyl",
+      "function_name": "gsameth",
+      "upstream_source_path": "R/gsameth.R",
+      "upstream_git_blob": "3fd70d39460b2248f7063bc8ac03ff890d9c549a",
+      "attribution": [
+        "Belinda Phipson"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-tricubeMovingAverage.R",
+      "component": "limma",
+      "function_name": "tricubeMovingAverage",
+      "upstream_source_path": "R/tricubeMovingAverage.R",
+      "upstream_git_blob": "3b4b660ba776d3e487982e5400f208f6f27fce54",
+      "attribution": [
+        "Gordon Smyth",
+        "Yifang Hu"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-pWNCHypergeo.R",
+      "component": "BiasedUrn",
+      "function_name": "pWNCHypergeo",
+      "upstream_source_path": "R/urn1.R",
+      "upstream_git_blob": "6a7d0ca2b14f3b7d5de8c8468634e5f81ef23a06",
+      "attribution": [
+        "Agner Fog"
+      ]
+    },
+    {
+      "member": "reference-qualification/meth-enrichment/native-function-dWNCHypergeo.R",
+      "component": "BiasedUrn",
+      "function_name": "dWNCHypergeo",
+      "upstream_source_path": "R/urn1.R",
+      "upstream_git_blob": "6a7d0ca2b14f3b7d5de8c8468634e5f81ef23a06",
+      "attribution": [
+        "Agner Fog"
+      ]
+    }
+  ],
+  "mechanical_changes": {
+    "original_archive_preservation": {
+      "description": "The proposed preserved ZIP and every original member remain byte-identical to artifact 17315793746. This companion is later receiving metadata outside that ZIP.",
+      "original_bytes_changed": false
+    },
+    "r_function_deparse": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "The original worker wrote deparse(function, control='all') using writeLines(..., useBytes=TRUE). These are installed function serializations, not byte-for-byte copies of the upstream source files. This companion supplies original source paths, function names, authorship and package terms; it does not replace the original members."
+    },
+    "annotation_subset": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "minfi::getAnnotation retrieved the pinned 450K hg19 annotation; rows were selected in the existing 4,000-name technical CpG universe, retaining present rows and original fields. saveRDS(..., version=3) serialized the selected object. No patient measurements are represented by this annotation object.",
+      "input_is_original_annotation": true,
+      "selection_is_technical": true
+    },
+    "native_mapping_derivation": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "The installed missMethyl mapping/flattening functions, limma alias resolution and org.Hs.eg.db symbol/Entrez mappings generated ordered CpG/gene/alias tables. Duplicate CpG-Entrez pairs followed the original native function. Gene frequencies, equivalent weights and selection fractions retain the original calculation."
+    },
+    "go_membership_derivation": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "The installed missMethyl .getGO function used org.Hs.egGO2ALLEGS, deduplicated gene/GO pairs and queried GO.db term metadata. All original sets and source members were retained, including sets outside the tested gene universe; eligibility/disposition was recorded separately.",
+      "historical_upstream_release_date": null
+    },
+    "reactome_selection": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "Release-98 identifier-annotation rows were restricted to Homo sapiens and positive numeric gene IDs, then deduplicated by gene-pathway pair. The recorded 224 nonnumeric human rows were excluded by the predeclared identifier rule. All hierarchy levels and both IEA/TAS categories remain represented; no result-dependent pathway filtering was introduced.",
+      "source_total_rows": 781553,
+      "human_source_rows": 157638,
+      "unique_numeric_gene_pathway_pairs": 140535,
+      "numeric_human_pathways": 2861
+    },
+    "numerical_reference_serialization": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "Original GO/Reactome calculations, raw/received numerical outputs, counts, tail diagnostics and failures were serialized as produced. Their inclusion is neither a new scientific acceptance nor a change to the original numerical criterion."
+    },
+    "synthetic_control_observation": {
+      "producer_path": ".github/workflows/performance-rust-qualification.yml",
+      "description": "The workflow generated invented detection/allocation controls and invoked the existing Rust synthetic benchmark. Profiles, counters, timings and provenance describe those commands; they are not independent biological data or performance acceptance."
+    },
+    "native_synthetic_test_grid": {
+      "producer_path": "scripts/tests/meth_enrichment_reference.R",
+      "description": "The exporter evaluated the original installed smoother and urn functions over its explicit invented test grids. Outputs remain native reference observations, with their algorithms identified separately from the invented inputs."
+    },
+    "runtime_observation": {
+      "producer_path": ".github/workflows/performance-rust-qualification.yml",
+      "description": "Original source/runtime/compiler/resource/profile/disposition/hash records are retained byte-for-byte. Software names, method references and input identities are provenance, not a licence grant over the upstream software."
+    }
+  },
+  "member_attribution": [
+    {
+      "crc32": "90858571",
+      "path": "performance-profiles/allocation-control-receipt.json",
+      "sha256": "45d45674a3c504228f9ee4958a0ea98a139b59373d2e04b5aa5229d6340c2db6",
+      "size_bytes": 243,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "dd558e16",
+      "path": "performance-profiles/allocation-control.json",
+      "sha256": "892418ba8d85b3bcae86bb1c9c5bc152e9a54df3d155d32cefca1f6c759d49df",
+      "size_bytes": 1505,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b07f8d79",
+      "path": "performance-profiles/allocation-control.log",
+      "sha256": "0e36319a8c31a595c842e7cd1b20dcda1306e1b8175ac5f6d30eb70cfcb9012c",
+      "size_bytes": 855,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5fe649a2",
+      "path": "performance-profiles/allocation-control.stdout",
+      "sha256": "748d5ca384bc67ac89cb4813c7fa50776d914b96f0904667799b3c28bfb043b3",
+      "size_bytes": 10,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "e2add8a9",
+      "path": "performance-profiles/binaries-sha256.txt",
+      "sha256": "e0a4a02224cd1d4e05353f193bbbd5c254b238476583fd5229ff997af6a07f71",
+      "size_bytes": 245,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5e616a24",
+      "path": "performance-profiles/compiler.txt",
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "size_bytes": 196,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "17e71fcf",
+      "path": "performance-profiles/copy-control.json",
+      "sha256": "ee8321855a12b7b374a0e4f12ab90435abde18e1a4556bac05426dd6596fe3e7",
+      "size_bytes": 955,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "e163dbac",
+      "path": "performance-profiles/copy-control.log",
+      "sha256": "536fdd0139e36bfc2c92843054b373553aa3ff928b9b928c6c5e6b0c882c3685",
+      "size_bytes": 686,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5fe649a2",
+      "path": "performance-profiles/copy-control.stdout",
+      "sha256": "748d5ca384bc67ac89cb4813c7fa50776d914b96f0904667799b3c28bfb043b3",
+      "size_bytes": 10,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d2e80ab3",
+      "path": "performance-profiles/decimal-oracle-format.log",
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+      "size_bytes": 25,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "02004098",
+      "path": "performance-profiles/decimal-oracle-pyright.log",
+      "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+      "size_bytes": 37,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "9b863f92",
+      "path": "performance-profiles/decimal-oracle-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "size_bytes": 19,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5acb1638",
+      "path": "performance-profiles/decimal-oracle-tests.log",
+      "sha256": "b48aac250f01cf2ffc0ac9d76937d28528c26b2f5da97687fdc3dfc8f7e938d4",
+      "size_bytes": 1136,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "3dc9c10e",
+      "path": "performance-profiles/decimal-tail-diagnostic.json",
+      "sha256": "7fb7f1221df15dad767e3273c4a539b31f94e626580263d65a68498e601c5067",
+      "size_bytes": 40876,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/decimal-tail-diagnostic.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5dc7b813",
+      "path": "performance-profiles/detection-10000-0-baseline-resource.txt",
+      "sha256": "b0a5b1f9e1b10f3e5700b333df34f4eae554b996bc16fa334fb89e0f1e69dd8d",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "ba0a39cc",
+      "path": "performance-profiles/detection-10000-0-candidate-resource.txt",
+      "sha256": "25fbc6a7cbbcd24b8678ad0ee6fdfc40451796c61c1f46ae3cb1201a24b42b1e",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "350631da",
+      "path": "performance-profiles/detection-10000-1-baseline-resource.txt",
+      "sha256": "0b42f237e2752216bc169a30cb83bb8066a1e5a43d7b7ed6b58a13e80f0706af",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0ae12e1f",
+      "path": "performance-profiles/detection-10000-1-candidate-resource.txt",
+      "sha256": "4c779bd85875d2be9b0eb6a0e22ee8bd123d44ddc268779b4bd0cd078fe1f1ae",
+      "size_bytes": 993,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6fcd4047",
+      "path": "performance-profiles/detection-10000-2-baseline-resource.txt",
+      "sha256": "2a36b307e78dc3ada633870d2b44590d675adccd1617815a869a5e19a7bac53a",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "55d402bc",
+      "path": "performance-profiles/detection-10000-2-candidate-resource.txt",
+      "sha256": "6aa7e3ee02bef6bc00e1a3ef3815c7b8b244c3358dc6bd0de7a5492bfb1d4ab9",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "48e7903b",
+      "path": "performance-profiles/detection-10000-3-baseline-resource.txt",
+      "sha256": "43a8dbd110582f0b709fd654b341da5ecb9f833c48f61bfe27743111c490d582",
+      "size_bytes": 993,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "546f57df",
+      "path": "performance-profiles/detection-10000-3-candidate-resource.txt",
+      "sha256": "6aa208bbf6a87e37cbe9120503b01392cd8917a42740768a5d3b791ee59d2e63",
+      "size_bytes": 994,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "8ca733c6",
+      "path": "performance-profiles/detection-10000-callgrind.out",
+      "sha256": "219aacb0edb4dfada3449a5734ee32e5257977d50c44b3438734a2c02cee1465",
+      "size_bytes": 185167,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "cf9594b9",
+      "path": "performance-profiles/detection-10000-sha256.txt",
+      "sha256": "d29a4bd51c6e6c2e4b3f6a8b7039c67b129c017801fceb3c82eb0aed6bf74eaf",
+      "size_bytes": 527,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "50a4ad76",
+      "path": "performance-profiles/detection-10000-summary.txt",
+      "sha256": "bbb8d5e18395c277bd1f251a09b1be232a2958bb81cd484343817551510674f5",
+      "size_bytes": 10524,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "60517de7",
+      "path": "performance-profiles/detection-10000.log",
+      "sha256": "882bc4950cb444540ef9b88c54b0ed676ade40eb7ff43c9bfce8c8069c854826",
+      "size_bytes": 643,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/detection-10000.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "eabfd3ac",
+      "path": "performance-profiles/detection-100000-0-baseline-resource.txt",
+      "sha256": "5819b38c2c7e9091ea754462b2ff2979a1f598692d1d84d057d01e5b39704366",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "4de4e2c9",
+      "path": "performance-profiles/detection-100000-0-candidate-resource.txt",
+      "sha256": "30b0c63784f0ec1abfcc3971de887ade475be636e9d955ec3074514b5d13b985",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "a583475d",
+      "path": "performance-profiles/detection-100000-1-baseline-resource.txt",
+      "sha256": "3057e9f501d37376c19c0959b1c2670613dec8409fc068a53345d580566c5b93",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "e66c564c",
+      "path": "performance-profiles/detection-100000-1-candidate-resource.txt",
+      "sha256": "421a407482f0f3fe7bd7be588fe07a0a4971bac6ae229c774f48f3d6ed30d3b9",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "3e926419",
+      "path": "performance-profiles/detection-100000-2-baseline-resource.txt",
+      "sha256": "6abd3bb23ef4fa1bd0f8ae1d8e17698a2b478d2eac3cbefba5dd1c4e1a62a247",
+      "size_bytes": 998,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "edf925b0",
+      "path": "performance-profiles/detection-100000-2-candidate-resource.txt",
+      "sha256": "06011efc793ddcf3e2cbd362aafcfdecfafb465e4e3129c925897bf3e8366e71",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "06cab0f8",
+      "path": "performance-profiles/detection-100000-3-baseline-resource.txt",
+      "sha256": "f57f077a620b7eb80e5212ee16e67c7b78c82e0081604d2d019452ba697bbc15",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b8e807b7",
+      "path": "performance-profiles/detection-100000-3-candidate-resource.txt",
+      "sha256": "64f5cf9ea6741eccc8cd32cd435141a2d22453555d228187e551e289650db193",
+      "size_bytes": 999,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "425628b0",
+      "path": "performance-profiles/detection-100000-baseline-dhat.json",
+      "sha256": "628346f106f8c4911dd0f5a6194cc1ef15d57150fb7609e9260038f9984570d6",
+      "size_bytes": 52241,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "473efed1",
+      "path": "performance-profiles/detection-100000-callgrind.out",
+      "sha256": "9e1fc24e9a6d2e424d74d187b092f39a717614f7fc7fa1f1652ddda26439151e",
+      "size_bytes": 186848,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "99dea8ac",
+      "path": "performance-profiles/detection-100000-candidate-dhat.json",
+      "sha256": "8995ad6c691765e70674c66002dc0625497f54c508ac634522af9568eebbe7a8",
+      "size_bytes": 40056,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6e0d10ea",
+      "path": "performance-profiles/detection-100000-sha256.txt",
+      "sha256": "868d7b499362ad699d5aef1231271ca6b4616677f749034844b572a074df10d4",
+      "size_bytes": 530,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "23376375",
+      "path": "performance-profiles/detection-100000-summary.txt",
+      "sha256": "ba9479246b33d606f9dd19800255992f0133d481b4911a31aa02acdc96d06849",
+      "size_bytes": 10284,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f51a86e9",
+      "path": "performance-profiles/detection-100000.log",
+      "sha256": "5d09d1195f2cce7b9ebcd95ba352acf99e4b8539944fde7fd81eaf50c1135510",
+      "size_bytes": 647,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/detection-100000.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "ebb62700",
+      "path": "performance-profiles/detection-allocation-comparison.json",
+      "sha256": "4aecd10713bbb92d68be91ce5d052af2a3f6b299204d7688767cb9605a2c5ee8",
+      "size_bytes": 3660,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "75ddf97a",
+      "path": "performance-profiles/detection-baseline-binary.txt",
+      "sha256": "a0647915443dcef137e39a464a1e90e050ece70ce86ff1d6d79f4e7ace5344ea",
+      "size_bytes": 148,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5555c8e3",
+      "path": "performance-profiles/detection-baseline-heap.log",
+      "sha256": "634950499096030bf7f75e880612754a960012d323679dd4454ab7044db91228",
+      "size_bytes": 1069,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/detection-baseline-heap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "2db02562",
+      "path": "performance-profiles/detection-baseline-libraries.txt",
+      "sha256": "2a5bbfa2ab476cf05a3c91380067c2b1c7831e3153c507339594a9ddc8291224",
+      "size_bytes": 297,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "5cc9ca74",
+      "path": "performance-profiles/detection-baseline-source.txt",
+      "sha256": "bdbf6100f00eebccd70d0a116f3bee6c90acefe64027dd21da10ddf4f3073695",
+      "size_bytes": 6453,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0af8b2e2",
+      "path": "performance-profiles/detection-candidate-heap.log",
+      "sha256": "2a6b51b4826eeda6308bdc5619abfe34d1ae7991e268cc6528ac331fade94fff",
+      "size_bytes": 1058,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/detection-candidate-heap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "a48a0c09",
+      "path": "performance-profiles/detection-candidate-libraries.txt",
+      "sha256": "8161b96f1828864a3b44d644849f163e1a014b6bc3c861f8bd257b63b55d3a13",
+      "size_bytes": 297,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "16bb0b60",
+      "path": "performance-profiles/detection-candidate-revision.txt",
+      "sha256": "1092bfec3483e61bd69e033d810d7465ae7505d47d1c8827a55e64c1d5de04fe",
+      "size_bytes": 41,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b7cadd67",
+      "path": "performance-profiles/detection-candidate-source.txt",
+      "sha256": "5fd17e76e2fdc0de05884e1cf232d53f692f959dea85c2a2f6628f1a805602cc",
+      "size_bytes": 6453,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "cadb0257",
+      "path": "performance-profiles/detection-comparison-protocol.json",
+      "sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+      "size_bytes": 714,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "9582ea34",
+      "path": "performance-profiles/enrichment-callgrind-summary.txt",
+      "sha256": "82096a9bd57c4d720953a725ae0d211af095a22d87bec2359dbdcac322381616",
+      "size_bytes": 20327,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6bf9d06d",
+      "path": "performance-profiles/enrichment-callgrind.log",
+      "sha256": "2f786bbd0a8e1504cc1064b8053847d21afb372ebb0de587c9fcf9ecedbeb177",
+      "size_bytes": 586,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "1b742a63",
+      "path": "performance-profiles/enrichment-callgrind.out",
+      "sha256": "4b6aeea5393d80a802e12d0ef942ac3e57166763b13fc5f4c4875175fc297f5f",
+      "size_bytes": 206237,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d0557844",
+      "path": "performance-profiles/enrichment-callgrind.stdout",
+      "sha256": "5cfd5317a77ec6ffc24f702d9e3e74527e70b0579e4f20c15f8730ebb78e7713",
+      "size_bytes": 119,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "721da741",
+      "path": "performance-profiles/enrichment-copy.json",
+      "sha256": "5501021adb03d4163aaae8bd5cd40c72d3d8ae876820da15cbfa9beb7681f3a2",
+      "size_bytes": 100702,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "7ebf82c4",
+      "path": "performance-profiles/enrichment-copy.log",
+      "sha256": "dfcf7f1bcd3b2c38257e96bd438595501b8c15d243da17ea002cc28198c32e4c",
+      "size_bytes": 822,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d0557844",
+      "path": "performance-profiles/enrichment-copy.stdout",
+      "sha256": "5cfd5317a77ec6ffc24f702d9e3e74527e70b0579e4f20c15f8730ebb78e7713",
+      "size_bytes": 119,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "8ebe8a3e",
+      "path": "performance-profiles/enrichment-dhat.json",
+      "sha256": "1821353faf1ff12cbc29b8fd0238d48bb1e73754d34efe9c2e986934456d9462",
+      "size_bytes": 176183,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f18e81ae",
+      "path": "performance-profiles/enrichment-dhat.log",
+      "sha256": "42495cc57437e528ecae8de4c55407381b952fa91221053b1732b3f5430ca73b",
+      "size_bytes": 986,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d0557844",
+      "path": "performance-profiles/enrichment-dhat.stdout",
+      "sha256": "5cfd5317a77ec6ffc24f702d9e3e74527e70b0579e4f20c15f8730ebb78e7713",
+      "size_bytes": 119,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "rare-venomics"
+      ],
+      "mechanical_change_ids": [
+        "synthetic_control_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0e74c6c5",
+      "path": "performance-profiles/native-tool-closure.txt",
+      "sha256": "aac8f5a99c3940c9c1831489659e5994a2836bdf8277cfb17a3eba38461e9273",
+      "size_bytes": 89,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d056efc5",
+      "path": "performance-profiles/profile-tests.log",
+      "sha256": "bd7763c53e4e312eafc2f42eac8d60e592903ce122d3b5a91dc3f9a1386b069f",
+      "size_bytes": 2475,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "1c9a0b5d",
+      "path": "performance-profiles/protocol-sha256.txt",
+      "sha256": "fac72d8d754e93757870692bdf1fe99cd93a54623596825eff4a2b2117a3b8e3",
+      "size_bytes": 324,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "cedc3fb3",
+      "path": "performance-profiles/publisher-environment.log",
+      "sha256": "ded816ea9fd7e03f8c80283c88fb11de6dc9c91cf4608336a90957fcdedcdccd",
+      "size_bytes": 1574,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "02004098",
+      "path": "performance-profiles/publisher-pyright.log",
+      "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+      "size_bytes": 37,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "263e41d1",
+      "path": "performance-profiles/python-format-status.txt",
+      "sha256": "619109b06374807a9181ef10caca20888f8e13b61585ee6c724138c9628e8fdb",
+      "size_bytes": 35,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c570d981",
+      "path": "performance-profiles/python-format.log",
+      "sha256": "d5f9a287469a7e86827d087f8a1b31183bdb5b04572ebd4d28b80d228e4f54d0",
+      "size_bytes": 28,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "00000000",
+      "path": "performance-profiles/python-format.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "fb81dd9e",
+      "path": "performance-profiles/r-enrichment.json",
+      "sha256": "bbb4891b38ee305fdf55fd0e0881c3353a9a98f96771d2167db40b72af1834f1",
+      "size_bytes": 18958,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "16bb0b60",
+      "path": "performance-profiles/source-revision.txt",
+      "sha256": "1092bfec3483e61bd69e033d810d7465ae7505d47d1c8827a55e64c1d5de04fe",
+      "size_bytes": 41,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "29b55dd9",
+      "path": "performance-profiles/valgrind-version.txt",
+      "sha256": "06bd4b41e0b515a43bbb6fa5d24e6596c4604fbc070ea04aa1dd8d2ad3035a53",
+      "size_bytes": 16,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "ed9aa1fb",
+      "path": "reference-qualification/container-state.json",
+      "sha256": "39830da8aa9b9674e0e2f94d4bc0a09d76a4550c77634b8e04d45403012e69d9",
+      "size_bytes": 224,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f6038b0b",
+      "path": "reference-qualification/container.txt",
+      "sha256": "bca9eed95c9ca5e323129f7cf6b7047f333e146542391648f12cc802740977e1",
+      "size_bytes": 181,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c51840c2",
+      "path": "reference-qualification/disposition.txt",
+      "sha256": "b3ba19f180a438ffa033b6b365d6039b08939b42a81edd2d5fa493458b0a95ba",
+      "size_bytes": 433,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "9a684af9",
+      "path": "reference-qualification/enrichment-diagnostics.tsv",
+      "sha256": "02ff2447993518d6ab64b21db88686e454d8bc01c77daba31dc92e230af94f12",
+      "size_bytes": 228,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0fe73d81",
+      "path": "reference-qualification/enrichment-execution.txt",
+      "sha256": "3d9b3e50347d278bb5a2c3038735aa590bc443ef5ad64bd82e41b6bcbc60b9f9",
+      "size_bytes": 34,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "dc02c7da",
+      "path": "reference-qualification/enrichment-invalid-terms.tsv",
+      "sha256": "d74968c0e4363d5eaf6cfc323356dfc30c678f24b9a3f4af7a3bfb3120388653",
+      "size_bytes": 1846,
+      "attribution_group": "go",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "13b29817",
+      "path": "reference-qualification/enrichment-mapping.tsv",
+      "sha256": "1efe695477e23473447d8408af71ffd1fdbcbbc65765a28939d8b4b4acbbaa49",
+      "size_bytes": 257,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "78f2e902",
+      "path": "reference-qualification/enrichment-profile/profile-functions.tsv",
+      "sha256": "67a410b7efac3f19e21db594576f5a3a2bab308f6ae82c0df4db8c0647453167",
+      "size_bytes": 3871,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "bcff7a68",
+      "path": "reference-qualification/enrichment-profile/profile-metadata.tsv",
+      "sha256": "b9f88bcdd06fc5dac1fe06486bead8a60b86b7c79f0f0e7254c52712a924e114",
+      "size_bytes": 90,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c3ff6eba",
+      "path": "reference-qualification/enrichment-raw.tsv",
+      "sha256": "9166dd31660b1e852276d80bea883d8414afcfd013f37d2c0ec08c6b81718c99",
+      "size_bytes": 494315,
+      "attribution_group": "go",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "49703f1b",
+      "path": "reference-qualification/enrichment-received.tsv",
+      "sha256": "8a3adbe6437980a24d360351aee214ffa9b970e49fb744276b166b492e73c3df",
+      "size_bytes": 343036,
+      "attribution_group": "go",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6ce534e8",
+      "path": "reference-qualification/enrichment-resource.txt",
+      "sha256": "d3f460d10f66e818c8847cd254f6f61298cbf8f93f13fca0165bdffa4bd25bf2",
+      "size_bytes": 853,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "2ba1d5c1",
+      "path": "reference-qualification/enrichment-session-info.txt",
+      "sha256": "c57c61cad950e6abd8d318a1bcd6d789daa8899f5fc5d047939129b5c17e7885",
+      "size_bytes": 5076,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "e7b057d3",
+      "path": "reference-qualification/enrichment-summary.tsv",
+      "sha256": "063baf1060ba6ddbf9fe8884390c5897a99e64604e7ff9fa96c45b5cebd6815f",
+      "size_bytes": 225,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "7d22fb41",
+      "path": "reference-qualification/install-resource.txt",
+      "sha256": "62be767b710488471b2ca6d4ba60d46af2d9de65db709d6fea11e95d3d155507",
+      "size_bytes": 821,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b9d8ab0e",
+      "path": "reference-qualification/limma-disposition.txt",
+      "sha256": "cb8f73e158c668c89d0f4a1aebb605dec57e3698a45e660c4908b66144449f77",
+      "size_bytes": 82,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c5081cc6",
+      "path": "reference-qualification/limma-resource.txt",
+      "sha256": "ae981432a9071fd16f83fb6e3b83ac20370afebecb6e7d92bf212a4703d4f91c",
+      "size_bytes": 796,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "a579c00c",
+      "path": "reference-qualification/meth-enrichment/annotation-aliases.tsv",
+      "sha256": "d48bc29423ec7a6a01210378e660b6da00ef6a5318f6ca288da9cfdfaa412814",
+      "size_bytes": 118767,
+      "attribution_group": "annotation",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "annotation_subset",
+        "native_mapping_derivation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b20de230",
+      "path": "reference-qualification/meth-enrichment/cpg-gene-pairs.tsv",
+      "sha256": "98e830106d7cd474d1c129b9fc8d5ed402368d4d184b1ba4bf16777ac8dc4193",
+      "size_bytes": 111992,
+      "attribution_group": "annotation",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "annotation_subset",
+        "native_mapping_derivation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d24edb95",
+      "path": "reference-qualification/meth-enrichment/cpg-universe.tsv",
+      "sha256": "c6a144c759c830ed9f5a64afb5fe83b0826c69ea75d28d870dcec3cff135bdd6",
+      "size_bytes": 206305,
+      "attribution_group": "annotation",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "annotation_subset",
+        "native_mapping_derivation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6e1396c9",
+      "path": "reference-qualification/meth-enrichment/gene-universe.tsv",
+      "sha256": "8033c55a209a61736c9b61aa8f308f1fb3f75362842b535ce2b4b16831f00396",
+      "size_bytes": 127431,
+      "attribution_group": "annotation",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "annotation_subset",
+        "native_mapping_derivation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "da943832",
+      "path": "reference-qualification/meth-enrichment/independent-GO-native.tsv",
+      "sha256": "fd340e3e26c8754adc5dec29554a13d8b4d66e9af02083b3015f92825600ae91",
+      "size_bytes": 494322,
+      "attribution_group": "go",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c94f4bd1",
+      "path": "reference-qualification/meth-enrichment/independent-Reactome-native.tsv",
+      "sha256": "88bb9985e77ac7396ffb0030555de304d572fd007681eb2442268abf682d646f",
+      "size_bytes": 83234,
+      "attribution_group": "reactome",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "9a14fb8e",
+      "path": "reference-qualification/meth-enrichment/metadata.tsv",
+      "sha256": "33b31d82943320d8d7e8cb0bb8b53f65707e86ec25be1261e54c0649a7ef2a1c",
+      "size_bytes": 1542,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "1c63c05b",
+      "path": "reference-qualification/meth-enrichment/native-function-dWNCHypergeo.R",
+      "sha256": "653b167284af5344ab0904c5ff4066d25e79b00194fd73e0a0591440a6b3431b",
+      "size_bytes": 365,
+      "attribution_group": "BiasedUrn",
+      "content_source_components": [
+        "BiasedUrn"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "60e24526",
+      "path": "reference-qualification/meth-enrichment/native-function-estimatePWF.R",
+      "sha256": "c44065bdb69819f5cb14cb37b266c2a10e8fe9ec417fedae2a8c29cd39350793",
+      "size_bytes": 150,
+      "attribution_group": "missMethyl",
+      "content_source_components": [
+        "missMethyl"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "282dea37",
+      "path": "reference-qualification/meth-enrichment/native-function-getFlatAnnotation.R",
+      "sha256": "90bf8d17a34417873a546d421413a50a1a64d2a4e26e66b832e39534b8d2108d",
+      "size_bytes": 2037,
+      "attribution_group": "missMethyl",
+      "content_source_components": [
+        "missMethyl"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "63fbe37f",
+      "path": "reference-qualification/meth-enrichment/native-function-getMappedEntrezIDs.R",
+      "sha256": "d8fe2d64a3457b42e403b3b41c25f41d1f3c192e4f8071f86600e207dfd76e71",
+      "size_bytes": 3985,
+      "attribution_group": "missMethyl",
+      "content_source_components": [
+        "missMethyl"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "308aac1d",
+      "path": "reference-qualification/meth-enrichment/native-function-gometh.R",
+      "sha256": "0b959409ea6f074b62f47ac1b6dbe4406ddbf70b0fbe80d53f190334ded5c92f",
+      "size_bytes": 2425,
+      "attribution_group": "missMethyl",
+      "content_source_components": [
+        "missMethyl"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "7a3b4164",
+      "path": "reference-qualification/meth-enrichment/native-function-gsameth.R",
+      "sha256": "8fdf575b3fa235ca84c6804e7eb2ad873faff7151e913057f6c26281f3b590b8",
+      "size_bytes": 5581,
+      "attribution_group": "missMethyl",
+      "content_source_components": [
+        "missMethyl"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "4bb82000",
+      "path": "reference-qualification/meth-enrichment/native-function-hashes.tsv",
+      "sha256": "235fdc8ccb8f685b1b14ac417a3da06a8c8d848d881f2b1886ceb61b0a25a9c1",
+      "size_bytes": 643,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "df57bd5b",
+      "path": "reference-qualification/meth-enrichment/native-function-pWNCHypergeo.R",
+      "sha256": "ba08bf220dbf8b385c5a115f0b8a94791b7ece48c94def8086d4b64bac432cb1",
+      "size_bytes": 445,
+      "attribution_group": "BiasedUrn",
+      "content_source_components": [
+        "BiasedUrn"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c09b6e14",
+      "path": "reference-qualification/meth-enrichment/native-function-tricubeMovingAverage.R",
+      "sha256": "a1aa216106dacb2704d5d58655a2e88e1332409dc4b3905386119fb0ebaae18c",
+      "size_bytes": 1118,
+      "attribution_group": "limma",
+      "content_source_components": [
+        "limma"
+      ],
+      "method_or_provenance_components": [],
+      "mechanical_change_ids": [
+        "r_function_deparse"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d12bffda",
+      "path": "reference-qualification/meth-enrichment/native-resource-observations.tsv",
+      "sha256": "85173f1cdee7ac192f69dd0d3c22d2f1e350a57dc145e0e15e9d943368b4aa0e",
+      "size_bytes": 101,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "dd4a13b8",
+      "path": "reference-qualification/meth-enrichment/native-tail-audit.tsv",
+      "sha256": "690dda623cb7c16d757b9a0880210f006ddc4ce23603194edc8a853fdfe0c4d2",
+      "size_bytes": 753378,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "942d29c8",
+      "path": "reference-qualification/meth-enrichment/native-tail-convergence.tsv",
+      "sha256": "ec1d1d48dce4d3a5f94da135991456e4f4b79d868119e98abc040c0a50908045",
+      "size_bytes": 1472582,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "84f4db37",
+      "path": "reference-qualification/meth-enrichment/native-tested-annotation.rds",
+      "sha256": "511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b",
+      "size_bytes": 550952,
+      "attribution_group": "annotation",
+      "content_source_components": [
+        "illumina450k-annotation"
+      ],
+      "method_or_provenance_components": [
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "annotation_subset"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0bc460db",
+      "path": "reference-qualification/meth-enrichment/original-source-qualification.tsv",
+      "sha256": "fa4cd6c0cce8341c64ec3439c5829cefe0bc13e6e556b0f533a391b1e8dd9844",
+      "size_bytes": 64,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0fc7d563",
+      "path": "reference-qualification/meth-enrichment/packages.tsv",
+      "sha256": "a73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73",
+      "size_bytes": 243,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f6107a54",
+      "path": "reference-qualification/meth-enrichment/pwf-cases.tsv",
+      "sha256": "13bc1f04bee4b1a326b337fd776ce267d4172e505903e66e8089120f342e0b84",
+      "size_bytes": 32801,
+      "attribution_group": "native_synthetic",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn"
+      ],
+      "mechanical_change_ids": [
+        "native_synthetic_test_grid"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "af54a9be",
+      "path": "reference-qualification/meth-enrichment/rust-qualification.tsv",
+      "sha256": "a01528e71d09ce8a12cee0bdbe0db659729b442041aadef4b084a5d006aa47ce",
+      "size_bytes": 595,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "1d2c89b5",
+      "path": "reference-qualification/meth-enrichment/rust-resource-observations.tsv",
+      "sha256": "9b53d74c7797e7956ae4541d245507383cd74b273f8eab4231bf3db6f8f1539b",
+      "size_bytes": 368,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "7fee10ce",
+      "path": "reference-qualification/meth-enrichment/rust-tail-convergence-summary.tsv",
+      "sha256": "6689b52bc4ffa85eb902440c62c42878f4d49edbe56e31cdae9ed5293c2a4e3f",
+      "size_bytes": 1850,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "48c21a11",
+      "path": "reference-qualification/meth-enrichment/rust-tail-diagnostics.tsv",
+      "sha256": "66dcb0125cee9deec297efd8ff3b4e645d7611780f771ca4b3d2ba55cd6d0e95",
+      "size_bytes": 1914765,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "4e0b8a29",
+      "path": "reference-qualification/meth-enrichment/session-info.txt",
+      "sha256": "c7a701c663dab24b0254d87336edd6d5bb384c6a624c079f47e1c10aeef351c0",
+      "size_bytes": 5044,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f15c5134",
+      "path": "reference-qualification/meth-enrichment/set-index.tsv",
+      "sha256": "a0679bf341bdbf7e993c4b4822ae9530a87e61a3cf94c5833586f43d8879b1c4",
+      "size_bytes": 847737,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "77170d54",
+      "path": "reference-qualification/meth-enrichment/set-intermediates.tsv",
+      "sha256": "a9c906b182dc10394fd9e8420f72ef5d81aebbd57ab66502c70750e2ba9dd113",
+      "size_bytes": 2650286,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "d055340f",
+      "path": "reference-qualification/meth-enrichment/set-membership.tsv",
+      "sha256": "06af28be444e88453e3d911066f5ee4c919abff89865b34245cb50598a54b681",
+      "size_bytes": 54255195,
+      "attribution_group": "mixed_family",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "GO.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "go_membership_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "704f3d9f",
+      "path": "reference-qualification/meth-enrichment/sha256sums.txt",
+      "sha256": "39967229a16c4042f7b4128d4178a3ee45aee52c69883edb684648a899f2b110",
+      "size_bytes": 2537,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "1f5243f9",
+      "path": "reference-qualification/meth-enrichment/urn-cases.tsv",
+      "sha256": "819184f6bec38fe685e2ea87b2b67d47e08d157b291458806641a13f24c00087",
+      "size_bytes": 62544,
+      "attribution_group": "native_synthetic",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn"
+      ],
+      "mechanical_change_ids": [
+        "native_synthetic_test_grid"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "6992f352",
+      "path": "reference-qualification/reactome-evidence.tsv",
+      "sha256": "57934ab984e058271df7a6c486dbcccb3c2b9096e60818dc61ca323b4a3785dc",
+      "size_bytes": 42,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "b6f853fc",
+      "path": "reference-qualification/reactome-family.tsv",
+      "sha256": "c7555cdeb2121f3eb53c953f3858f8f4b42a900ceb35c07c912ac7daad5937ed",
+      "size_bytes": 86750,
+      "attribution_group": "reactome",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "75183cac",
+      "path": "reference-qualification/reactome-raw.tsv",
+      "sha256": "402befe6afdf44a4d52218434f888c83aa53ec8f2584f1909e28516e343e8d9c",
+      "size_bytes": 83230,
+      "attribution_group": "reactome",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "c55a2a47",
+      "path": "reference-qualification/reactome-received.tsv",
+      "sha256": "3c99410fb208c08cc3eeb85fbd37b1385042518cfbf1b399121ab35fe5e88dd5",
+      "size_bytes": 59006,
+      "attribution_group": "reactome",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "a182f669",
+      "path": "reference-qualification/reactome-summary.tsv",
+      "sha256": "1d89e5f42d7bbc9e7e5ac3fa79f33707a30ab35b5760ef259cfe8baaba899eb0",
+      "size_bytes": 449,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "cd2987f1",
+      "path": "reference-qualification/reactome-zero-boundary.tsv",
+      "sha256": "edafc8beea8eaaab55005112aae104f3d03720990c6eb6f37365bbd21fad9a91",
+      "size_bytes": 60313,
+      "attribution_group": "reactome",
+      "content_source_components": [
+        "rare-venomics",
+        "illumina450k-annotation",
+        "org.Hs.eg.db",
+        "reactome-v98"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi"
+      ],
+      "mechanical_change_ids": [
+        "native_mapping_derivation",
+        "reactome_selection",
+        "numerical_reference_serialization"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f9c91b81",
+      "path": "reference-qualification/resource-limit.txt",
+      "sha256": "1d77f771afedac0922aca545de9c3a5a78c70be6b496f47a91e40a82f435553f",
+      "size_bytes": 51,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0564d067",
+      "path": "reference-qualification/technical-disposition.txt",
+      "sha256": "55da859b8c16aaa056b11da9954032810ac0f8475469024292c87f1574d20e65",
+      "size_bytes": 212,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "3d7b9754",
+      "path": "reference-qualification/technical-resource.txt",
+      "sha256": "0c829bc3212ad7fcf9a69b3337870915bb8a5b24a1680a77a3af0dac98e08104",
+      "size_bytes": 810,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "0aeb0692",
+      "path": "reference-qualification/time-sha256.txt",
+      "sha256": "53657e86cac996a537975f1d42d31ff35e26d2eb8ec42bd97be2291124f2f840",
+      "size_bytes": 80,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    },
+    {
+      "crc32": "f9420031",
+      "path": "reference-qualification/time-version.txt",
+      "sha256": "a3b64288a651d40a18a243c43c871f7ae2886baa58b7e3c64a1061bfd651245f",
+      "size_bytes": 336,
+      "attribution_group": "run_observations",
+      "content_source_components": [
+        "rare-venomics"
+      ],
+      "method_or_provenance_components": [
+        "missMethyl",
+        "limma",
+        "BiasedUrn",
+        "minfi",
+        "illumina450k-annotation",
+        "GO.db",
+        "org.Hs.eg.db",
+        "gene-ontology",
+        "reactome-v98"
+      ],
+      "mechanical_change_ids": [
+        "runtime_observation"
+      ],
+      "original_member_unchanged": true
+    }
+  ],
+  "mapping_summary": {
+    "missMethyl": {
+      "member_count": 5,
+      "size_bytes": 14178
+    },
+    "limma": {
+      "member_count": 1,
+      "size_bytes": 1118
+    },
+    "BiasedUrn": {
+      "member_count": 2,
+      "size_bytes": 810
+    },
+    "annotation": {
+      "member_count": 5,
+      "size_bytes": 1115447
+    },
+    "go": {
+      "member_count": 4,
+      "size_bytes": 1333519
+    },
+    "reactome": {
+      "member_count": 5,
+      "size_bytes": 372533
+    },
+    "mixed_family": {
+      "member_count": 7,
+      "size_bytes": 61895793
+    },
+    "native_synthetic": {
+      "member_count": 2,
+      "size_bytes": 95345
+    },
+    "run_observations": {
+      "member_count": 106,
+      "size_bytes": 1126461
+    }
+  },
+  "historical_database_provenance": {
+    "status": "not_recorded_by_original_worker",
+    "databases": {
+      "GO.db": {
+        "package_version": "3.22.0",
+        "historical_sqlite_sha256": null,
+        "historical_database_metadata": null,
+        "historical_upstream_source_dates": null
+      },
+      "org.Hs.eg.db": {
+        "package_version": "3.22.0",
+        "historical_sqlite_sha256": null,
+        "historical_database_metadata": null,
+        "historical_upstream_source_dates": null
+      }
+    },
+    "limit": "A later matching subset or full exported table does not recover the historical full SQLite bytes or actual original source dates. Later metadata must not populate these historical fields.",
+    "licence_review_relation": "This historical reproducibility limit is distinct from preservation/licence sufficiency, which requires its own source-specific review and remains undecided here."
+  },
+  "later_source_closure": {
+    "status": "awaiting_hosted_receiving",
+    "expected_exporter_source_path": "scripts/tests/meth_enrichment_reference.R",
+    "exporter_contribution_commit": "9a2b5351730d62e840998f2366fb45d6e2a73f2b",
+    "candidate_source_revision_at_draft": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
+    "received_source_revision": null,
+    "received_run_id": null,
+    "received_run_attempt": null,
+    "received_artifact_id": null,
+    "received_archive_sha256": null,
+    "received_metadata": [
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-missMethyl-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-BiasedUrn-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-limma-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-minfi-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-GO.db-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-org.Hs.eg.db-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-database-GO.db-metadata.tsv",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-database-org.Hs.eg.db-metadata.tsv",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-installed-inputs.tsv",
+        "size_bytes": null,
+        "sha256": null,
+        "received": false,
+        "raw_utf8": null
+      }
+    ],
+    "relation_to_original": "If the original export bytes match, later metadata describes a separately observed installation of the pinned package versions that produced those same tested outputs. It is not attributed retroactively to the original worker.",
+    "received_repository": null,
+    "received_repository_id": null,
+    "received_workflow_path": null,
+    "received_workflow_id": null,
+    "received_event": null,
+    "received_conclusion": null,
+    "metadata_roles": {
+      "original_installed_descriptions": [
+        "reference-qualification/meth-enrichment/native-package-missMethyl-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-BiasedUrn-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-limma-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-minfi-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-GO.db-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-org.Hs.eg.db-DESCRIPTION",
+        "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION"
+      ],
+      "annotation_database_metadata": [
+        "reference-qualification/meth-enrichment/native-database-GO.db-metadata.tsv",
+        "reference-qualification/meth-enrichment/native-database-org.Hs.eg.db-metadata.tsv"
+      ],
+      "installed_input_inventory": "reference-qualification/meth-enrichment/native-installed-inputs.tsv"
+    },
+    "received_provider_head_revision": null,
+    "received_checkout_revision": null,
+    "received_head_branch": null,
+    "received_exporter_sha256": null,
+    "received_generator_metadata": {
+      "path": "reference-qualification/meth-enrichment/metadata.tsv",
+      "size_bytes": null,
+      "sha256": null,
+      "received": false,
+      "raw_utf8": null
+    },
+    "received_manifest": {
+      "path": "reference-qualification/meth-enrichment/sha256sums.txt",
+      "size_bytes": null,
+      "sha256": null,
+      "received": false,
+      "raw_utf8": null
+    }
+  },
+  "original_byte_linkage": {
+    "status": "awaiting_hosted_artifact_and_independent_comparison",
+    "required_original_members": [
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-estimatePWF.R",
+        "original_size_bytes": 150,
+        "original_sha256": "c44065bdb69819f5cb14cb37b266c2a10e8fe9ec417fedae2a8c29cd39350793",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-getFlatAnnotation.R",
+        "original_size_bytes": 2037,
+        "original_sha256": "90bf8d17a34417873a546d421413a50a1a64d2a4e26e66b832e39534b8d2108d",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-getMappedEntrezIDs.R",
+        "original_size_bytes": 3985,
+        "original_sha256": "d8fe2d64a3457b42e403b3b41c25f41d1f3c192e4f8071f86600e207dfd76e71",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-gometh.R",
+        "original_size_bytes": 2425,
+        "original_sha256": "0b959409ea6f074b62f47ac1b6dbe4406ddbf70b0fbe80d53f190334ded5c92f",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-gsameth.R",
+        "original_size_bytes": 5581,
+        "original_sha256": "8fdf575b3fa235ca84c6804e7eb2ad873faff7151e913057f6c26281f3b590b8",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-tricubeMovingAverage.R",
+        "original_size_bytes": 1118,
+        "original_sha256": "a1aa216106dacb2704d5d58655a2e88e1332409dc4b3905386119fb0ebaae18c",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-pWNCHypergeo.R",
+        "original_size_bytes": 445,
+        "original_sha256": "ba08bf220dbf8b385c5a115f0b8a94791b7ece48c94def8086d4b64bac432cb1",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-function-dWNCHypergeo.R",
+        "original_size_bytes": 365,
+        "original_sha256": "653b167284af5344ab0904c5ff4066d25e79b00194fd73e0a0591440a6b3431b",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/annotation-aliases.tsv",
+        "original_size_bytes": 118767,
+        "original_sha256": "d48bc29423ec7a6a01210378e660b6da00ef6a5318f6ca288da9cfdfaa412814",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/cpg-universe.tsv",
+        "original_size_bytes": 206305,
+        "original_sha256": "c6a144c759c830ed9f5a64afb5fe83b0826c69ea75d28d870dcec3cff135bdd6",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/cpg-gene-pairs.tsv",
+        "original_size_bytes": 111992,
+        "original_sha256": "98e830106d7cd474d1c129b9fc8d5ed402368d4d184b1ba4bf16777ac8dc4193",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/gene-universe.tsv",
+        "original_size_bytes": 127431,
+        "original_sha256": "8033c55a209a61736c9b61aa8f308f1fb3f75362842b535ce2b4b16831f00396",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-tested-annotation.rds",
+        "original_size_bytes": 550952,
+        "original_sha256": "511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/set-index.tsv",
+        "original_size_bytes": 847737,
+        "original_sha256": "a0679bf341bdbf7e993c4b4822ae9530a87e61a3cf94c5833586f43d8879b1c4",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/set-membership.tsv",
+        "original_size_bytes": 54255195,
+        "original_sha256": "06af28be444e88453e3d911066f5ee4c919abff89865b34245cb50598a54b681",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/set-intermediates.tsv",
+        "original_size_bytes": 2650286,
+        "original_sha256": "a9c906b182dc10394fd9e8420f72ef5d81aebbd57ab66502c70750e2ba9dd113",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/independent-GO-native.tsv",
+        "original_size_bytes": 494322,
+        "original_sha256": "fd340e3e26c8754adc5dec29554a13d8b4d66e9af02083b3015f92825600ae91",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/independent-Reactome-native.tsv",
+        "original_size_bytes": 83234,
+        "original_sha256": "88bb9985e77ac7396ffb0030555de304d572fd007681eb2442268abf682d646f",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-tail-audit.tsv",
+        "original_size_bytes": 753378,
+        "original_sha256": "690dda623cb7c16d757b9a0880210f006ddc4ce23603194edc8a853fdfe0c4d2",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/native-tail-convergence.tsv",
+        "original_size_bytes": 1472582,
+        "original_sha256": "ec1d1d48dce4d3a5f94da135991456e4f4b79d868119e98abc040c0a50908045",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/pwf-cases.tsv",
+        "original_size_bytes": 32801,
+        "original_sha256": "13bc1f04bee4b1a326b337fd776ce267d4172e505903e66e8089120f342e0b84",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/urn-cases.tsv",
+        "original_size_bytes": 62544,
+        "original_sha256": "819184f6bec38fe685e2ea87b2b67d47e08d157b291458806641a13f24c00087",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      },
+      {
+        "path": "reference-qualification/meth-enrichment/packages.tsv",
+        "original_size_bytes": 243,
+        "original_sha256": "a73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73",
+        "later_size_bytes": null,
+        "later_sha256": null,
+        "byte_identical": null
+      }
+    ],
+    "source_package_declarations_match": null,
+    "all_required_export_bytes_match": null,
+    "independent_reviewer": null,
+    "reviewed_source_revision": null,
+    "source_dates_inferred_from_package_versions": false,
+    "historical_database_hashes_inferred_from_export_matches": false
+  },
+  "preservation_licence_review": {
+    "status": "pending",
+    "decision": null,
+    "reviewer": null,
+    "evidence_revision": null,
+    "required_review": [
+      "Confirm the complete 137-member map and source-specific terms/notice content.",
+      "Receive the ten bounded metadata outputs and compare exact installed declarations and exported original bytes.",
+      "Retain later source dates and database hashes only under later-source-closure evidence.",
+      "Assess package data, GO attribution and annotation subset source notice sufficiency with original historical gaps stated explicitly.",
+      "Confirm separate licence treatment of the GPL-2-only, GPL-2-or-later and GPL-3-only original source members; do not assert a blanket combined-programme licence.",
+      "Review an exact per-artifact bounded profile through the existing publisher, then independently verify immutable complete remote readback if publication is separately approved."
+    ]
+  },
+  "deferred_profile_proposal": {
+    "name": "rv_p1_reference_v1",
+    "implemented": true,
+    "archive_max_bytes": 16777216,
+    "expanded_max_bytes": 83886080,
+    "member_max_bytes": 58720256,
+    "member_inventory_policy": "Exact approved per-artifact inventory; 137 is this original archive's observed count, not a template for future archives.",
+    "companion_separate_from_original_zip": true,
+    "existing_rv_canary_caps_unchanged": true,
+    "research_envelope_validation": "not_applicable_native_reference_diagnostic",
+    "measurement_complete": false,
+    "publisher_path": "tools/hf-release/performance_evidence.py",
+    "publisher_modified_by_this_contribution": false
+  },
+  "remaining_evidence": [
+    "Exact integrated hosted source-metadata artifacts and original-export byte linkage.",
+    "Independent source-specific preservation/licence review, without filling unrecoverable historical fields from later observations.",
+    "Reviewed narrow adapter/profile support and existing sole-publisher preflight, outside this companion contribution.",
+    "Explicit publication approval and immutable full readback before any durable-retention claim."
+  ],
+  "companion_author": "/root/preservation_gate",
+  "companion_notice": {
+    "path": "research/qualification/t07-native-reference-attribution-2026-12-20/NOTICE.md",
+    "size_bytes": 13941,
+    "sha256": "b9fa37dc08aa66df46217b59054c9b94bbfb21d94e1b583d106b2c1194f11b73"
+  }
+}

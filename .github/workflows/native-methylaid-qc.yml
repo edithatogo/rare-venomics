@@ -12,6 +12,8 @@ on:
       - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
+      - scripts/cohort_native_qc.py
+      - scripts/tests/test_cohort_native_qc.py
       - research/contracts/meth-qc-summary-v1.json
       - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
@@ -33,6 +35,8 @@ on:
       - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
+      - scripts/cohort_native_qc.py
+      - scripts/tests/test_cohort_native_qc.py
       - research/contracts/meth-qc-summary-v1.json
       - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
@@ -81,6 +85,16 @@ jobs:
             python3 -m unittest discover -s scripts/tests \
               -p test_performance_harness_canary.py -v \
             > artifacts/meth-qc/canary-unit-tests.log 2>&1
+      - name: Test the complete downstream screen and native restoration boundary
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/meth-qc
+          timeout --signal=TERM --kill-after=10s 120s \
+            uv run --no-project --python 3.15.2 python -m unittest discover -s scripts/tests \
+              -p test_cohort_native_qc.py -v \
+            > artifacts/meth-qc/screen-shadow-unit-tests.log 2>&1
       - name: Test and export the bounded Rust summary fixture
         timeout-minutes: 10
         shell: bash
@@ -106,7 +120,10 @@ jobs:
             tools/sesame-rs/crates/meth-qc/examples/summary_fixture.rs \
             tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
             tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R \
-            scripts/native_cohort_qc.R > "$output/input-sha256.txt"
+            scripts/native_cohort_qc.R \
+            scripts/cohort_native_qc.py \
+            scripts/tests/test_cohort_native_qc.py \
+            .github/workflows/native-methylaid-qc.yml > "$output/input-sha256.txt"
           timeout --signal=TERM --kill-after=10s 180s \
             rustup toolchain install 1.95.0 --profile minimal > "$output/toolchain-install.log" 2>&1
           rustc +1.95.0 --version --verbose > "$output/compiler-version.txt"
@@ -199,6 +216,17 @@ jobs:
           docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
           cp "$output/container-state.json" artifacts/meth-qc/container-state.json
           exit "$status"
+      - name: Receive the Rust screen shadow and restore the native fallback
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 60s \
+            uv run --no-project --python 3.15.2 python scripts/tests/test_cohort_native_qc.py \
+              --screen-shadow \
+              artifacts/meth-qc/array/screen-shadow-native.tsv \
+              artifacts/meth-qc/array/screen-shadow-rust.tsv \
+              artifacts/meth-qc/screen-shadow.json
       - name: Collect one inherited A/A performance observation block
         id: performance-canary
         timeout-minutes: 3

@@ -446,3 +446,11 @@ extend-ignore-re = [
 extend-glob = ['sources.json']
 [type.envenomation_intake_taxonomy.extend-identifiers]
 'Bitis' = 'Bitis'
+
+# Exact original ZIP CRC32 identities; preserve the frozen archive inventory.
+# This basename is unique in the tracked source, and the receiver checks every CRC.
+[type.t07_native_archive_crc32]
+extend-glob = ['archive-companion.json']
+[type.t07_native_archive_crc32.extend-identifiers]
+'ba0a39cc' = 'ba0a39cc'
+'2ba1d5c1' = '2ba1d5c1'

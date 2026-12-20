@@ -706,3 +706,461 @@ class CohortNativeQC(unittest.TestCase):
             with self.assertRaises(SystemExit) as caught:
                 runpy.run_path(str(Path(qc.__file__)), run_name="__main__")
         self.assertEqual(caught.exception.code, 0)
+
+
+SCREEN_COLUMNS = ["metric", "value", "reference_threshold", "flagged"]
+SUMMARY_COLUMNS = [
+    "assay_id",
+    *SCREEN_COLUMNS,
+    "detection_total",
+    "detection_passing",
+    "detection_missing",
+]
+TECHNICAL_ASSAYS = ("technical-z", "technical-a")
+SHADOW_LIMIT = 65536
+
+
+def shadow_summary(path):
+    """Read only the two named aggregate screens, never a per-probe export."""
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("shadow summary is not an ordinary file")
+    with path.open("rb") as stream:
+        raw = stream.read(SHADOW_LIMIT + 1)
+    if len(raw) > SHADOW_LIMIT or b"\0" in raw:
+        raise ValueError("shadow summary exceeds its text boundary")
+    stream = io.StringIO(raw.decode("utf-8"), newline="")
+    rows = list(qc.tsv_rows(stream, SUMMARY_COLUMNS))
+    axes = [(assay, metric) for assay in TECHNICAL_ASSAYS for metric in qc.SCREEN_THRESHOLDS]
+    if [(row[0], row[1]) for row in rows] != axes:
+        raise ValueError("shadow summary assay or metric order differs")
+    return raw, [dict(zip(SUMMARY_COLUMNS, row, strict=True)) for row in rows]
+
+
+def screen_bytes(rows):
+    stream = io.StringIO(newline="")
+    writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+    writer.writerow(SCREEN_COLUMNS)
+    writer.writerows([row[key] for key in SCREEN_COLUMNS] for row in rows)
+    return stream.getvalue().encode("utf-8")
+
+
+def screen_counts(rows):
+    counts = []
+    for row in rows:
+        tokens = [row[key] for key in SUMMARY_COLUMNS[-3:]]
+        if any(not token.isascii() or not token.isdecimal() or len(token) > 7 for token in tokens):
+            raise ValueError("invalid detection count token")
+        counts.append(tuple(int(token) for token in tokens))
+    total, passing, missing = counts[0]
+    if (
+        any(value != counts[0] for value in counts)
+        or not 0 < total <= 1500000
+        or passing + missing > total
+        or float(rows[-1]["value"]) != passing / total
+    ):
+        raise ValueError("full native detection denominator or DP differs")
+    return {"total": total, "passing": passing, "missing": missing}
+
+
+def replay_screen_shadow(native_path, rust_path):
+    """Exercise the actual screen receiver, then restore its native input bytes.
+
+    The existing full-array oracle owns every locus and the two transport
+    positions. This replay owns only their complete five-metric consumer
+    projection. It changes no production selection, cohort or method.
+    """
+    native_raw, native_rows = shadow_summary(native_path)
+    rust_raw, rust_rows = shadow_summary(rust_path)
+    inputs = {
+        "native": hashlib.sha256(native_raw).hexdigest(),
+        "rust": hashlib.sha256(rust_raw).hexdigest(),
+    }
+    observations = []
+    with tempfile.TemporaryDirectory(prefix="qc-screen-shadow-") as temporary:
+        active = Path(temporary) / "sample-screen.tsv"
+        for index, assay in enumerate(TECHNICAL_ASSAYS):
+            left = native_rows[index * 5 : (index + 1) * 5]
+            right = rust_rows[index * 5 : (index + 1) * 5]
+            counts = screen_counts(left)
+            if screen_counts(right) != counts:
+                raise ValueError("Rust detection counts differ from the complete native universe")
+            original, proposed = screen_bytes(left), screen_bytes(right)
+            active.write_bytes(original)
+            baseline = qc.read_sample_screen(active)
+            stages = [
+                {
+                    "source": "native",
+                    "sha256": qc.digest(active),
+                    "flagged_metrics": [
+                        row["metric"] for row in baseline if row["flagged"] == "TRUE"
+                    ],
+                }
+            ]
+            try:
+                active.write_bytes(proposed)
+                received = qc.read_sample_screen(active)
+                errors = [
+                    abs(float(a["value"]) - float(b["value"]))
+                    for a, b in zip(baseline, received, strict=True)
+                ]
+                if max(errors) > 1e-12 or any(
+                    a["metric"] != b["metric"]
+                    or float(a["reference_threshold"]) != float(b["reference_threshold"])
+                    or a["flagged"] != b["flagged"]
+                    for a, b in zip(baseline, received, strict=True)
+                ):
+                    raise ValueError("downstream native/Rust screen comparison differs")
+                stages.append(
+                    {
+                        "source": "rust-shadow",
+                        "sha256": qc.digest(active),
+                        "flagged_metrics": [
+                            row["metric"] for row in received if row["flagged"] == "TRUE"
+                        ],
+                    }
+                )
+            finally:
+                # Restoration applies to ordinary errors and KeyboardInterrupt;
+                # process death cannot mutate the untouched source summaries.
+                active.write_bytes(original)
+                restored = qc.read_sample_screen(active)
+                if active.read_bytes() != original or restored != baseline:
+                    raise ValueError("native fallback restoration differs")
+                stages.append(
+                    {
+                        "source": "restored-native",
+                        "sha256": qc.digest(active),
+                        "flagged_metrics": [
+                            row["metric"] for row in restored if row["flagged"] == "TRUE"
+                        ],
+                    }
+                )
+            observations.append(
+                {
+                    "assay_id": assay,
+                    "metrics": list(qc.SCREEN_THRESHOLDS),
+                    "detection_counts": counts,
+                    "maximum_absolute_value_error": max(errors),
+                    "stages": stages,
+                    "native_bytes_restored": True,
+                }
+            )
+    if qc.digest(native_path) != inputs["native"] or qc.digest(rust_path) != inputs["rust"]:
+        raise ValueError("shadow source summaries changed during receiving")
+    return {
+        "schema": "meth-qc-screen-shadow-v1",
+        "scope": "complete_five_metric_downstream_screen_only",
+        "status": "passed",
+        "unique_original_technical_inputs": 1,
+        "technical_transport_positions": 2,
+        "input_sha256": inputs,
+        "absolute_tolerance": 1e-12,
+        "exact_thresholds_flags_and_detection_counts": True,
+        "observations": observations,
+        "whole_cohort_received": False,
+        "scientific_admission": False,
+        "sample_admission": False,
+        "production_default_changed": False,
+    }
+
+
+def screen_shadow_cli(arguments):
+    if len(arguments) != 3:
+        raise ValueError("usage: --screen-shadow NATIVE_SUMMARY RUST_SUMMARY REPORT")
+    native, rust = (Path(value).absolute() for value in arguments[:2])
+    output = Path(arguments[2]).resolve()
+    if output.exists() or any(
+        output.is_relative_to(path.resolve().parent) for path in (native, rust)
+    ):
+        raise ValueError("shadow report must be new and outside the source summary directory")
+    root = Path(qc.__file__).resolve().parents[1]
+    paths = [
+        "scripts/cohort_native_qc.py",
+        "scripts/tests/test_cohort_native_qc.py",
+        "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
+        ".github/workflows/native-methylaid-qc.yml",
+    ]
+    report: dict[str, object] = {
+        "status": "failed",
+        "scope": "complete_five_metric_downstream_screen_only",
+        "scientific_admission": False,
+        "sample_admission": False,
+        "production_default_changed": False,
+        "whole_cohort_received": False,
+        "source_revision_reported_by_github": os.environ.get("GITHUB_SHA"),
+        "python_version": sys.version,
+    }
+    try:
+        if (
+            os.environ.get("GITHUB_ACTIONS") != "true"
+            or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
+        ):
+            raise ValueError("screen shadow execution requires the approved hosted runner")
+        sources = {path: qc.digest(root / path) for path in paths}
+        report["source_sha256"] = sources
+        result = replay_screen_shadow(native, rust)
+        if sources != {path: qc.digest(root / path) for path in paths}:
+            raise ValueError("shadow receiver sources changed during execution")
+        report.update(result)
+    except (OSError, ValueError, csv.Error) as error:
+        report["error_type"] = type(error).__name__
+        report["error"] = str(error)
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(report, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+    return 0 if report["status"] == "passed" else 1
+
+
+class SampleScreenShadowTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        inputs = self.root / "inputs"
+        inputs.mkdir()
+        self.native = inputs / "native.tsv"
+        self.rust = inputs / "rust.tsv"
+        self.rows = [
+            [
+                assay,
+                metric,
+                str(value),
+                str(qc.SCREEN_THRESHOLDS[metric]),
+                "TRUE" if value <= qc.SCREEN_THRESHOLDS[metric] else "FALSE",
+                "100",
+                "96",
+                "1",
+            ]
+            for assay in TECHNICAL_ASSAYS
+            for metric, value in zip(
+                qc.SCREEN_THRESHOLDS, [10.0, 12.0, 12.0, 13.0, 0.96], strict=True
+            )
+        ]
+        table(self.native, SUMMARY_COLUMNS, self.rows)
+        table(self.rust, SUMMARY_COLUMNS, self.rows)
+
+    def observed_receiver(self, observed):
+        original = qc.read_sample_screen
+
+        def receive(path):
+            observed.append(path.read_bytes())
+            return original(path)
+
+        return receive
+
+    def test_actual_receiver_and_both_native_restorations(self):
+        self.rows[0][2] = "10.0000000000001"
+        table(self.rust, SUMMARY_COLUMNS, self.rows)
+        before = self.native.read_bytes(), self.rust.read_bytes()
+        observed = []
+        with patch.object(qc, "read_sample_screen", side_effect=self.observed_receiver(observed)):
+            report = replay_screen_shadow(self.native, self.rust)
+        self.assertEqual(len(observed), 6)
+        self.assertEqual(observed[0], observed[2])
+        self.assertEqual(observed[3], observed[5])
+        self.assertNotEqual(observed[0], observed[1])
+        self.assertEqual(before, (self.native.read_bytes(), self.rust.read_bytes()))
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(report["unique_original_technical_inputs"], 1)
+        self.assertEqual(report["technical_transport_positions"], 2)
+        for row in report["observations"]:
+            self.assertEqual(row["metrics"], ["MU", "OP", "BS", "HC", "DP"])
+            self.assertEqual(row["detection_counts"], {"total": 100, "passing": 96, "missing": 1})
+            self.assertEqual(
+                [stage["source"] for stage in row["stages"]],
+                ["native", "rust-shadow", "restored-native"],
+            )
+            self.assertTrue(row["native_bytes_restored"])
+            self.assertLessEqual(row["maximum_absolute_value_error"], 1e-12)
+            self.assertTrue(
+                all(stage["flagged_metrics"] == ["MU", "BS", "HC"] for stage in row["stages"])
+            )
+        for key in (
+            "whole_cohort_received",
+            "scientific_admission",
+            "sample_admission",
+            "production_default_changed",
+        ):
+            self.assertFalse(report[key])
+
+    def test_complete_named_schema_and_boundaries_fail(self):
+        before = self.native.read_bytes()
+        mutations = [
+            lambda rows: rows[:-1],
+            lambda rows: rows + [rows[0]],
+            lambda rows: [rows[1], rows[0], *rows[2:]],
+            lambda rows: [rows[0], rows[0], *rows[2:]],
+            lambda rows: [
+                [*row[:1], "unknown", *row[2:]] if i == 0 else row for i, row in enumerate(rows)
+            ],
+            lambda rows: [
+                ["wrong-assay", *row[1:]] if i == 0 else row for i, row in enumerate(rows)
+            ],
+        ]
+        for mutate in mutations:
+            with self.subTest(mutate=mutate):
+                table(self.rust, SUMMARY_COLUMNS, mutate(self.rows))
+                with self.assertRaises(ValueError):
+                    replay_screen_shadow(self.native, self.rust)
+                self.assertEqual(self.native.read_bytes(), before)
+        for payload in (b"wrong\n", b"\0", b"x" * (SHADOW_LIMIT + 1), b"\xff"):
+            self.rust.write_bytes(payload)
+            with self.subTest(payload_bytes=len(payload)), self.assertRaises(ValueError):
+                replay_screen_shadow(self.native, self.rust)
+        self.rust.unlink()
+        self.rust.symlink_to(self.native)
+        with self.assertRaises(ValueError):
+            replay_screen_shadow(self.native, self.rust)
+
+    def test_bad_native_domain_and_candidate_denominators_fail(self):
+        for column, token in (
+            (5, "0"),
+            (5, "101"),
+            (6, "95"),
+            (7, "9"),
+            (5, "NA"),
+            (5, "1500001"),
+            (5, "99999999"),
+            (5, "-1"),
+        ):
+            rows = [row.copy() for row in self.rows]
+            for row in rows:
+                row[column] = token
+            table(self.rust, SUMMARY_COLUMNS, rows)
+            with self.subTest(column=column, token=token), self.assertRaises(ValueError):
+                replay_screen_shadow(self.native, self.rust)
+        rows = [row.copy() for row in self.rows]
+        rows[0][5] = "101"
+        table(self.rust, SUMMARY_COLUMNS, rows)
+        with self.assertRaises(ValueError):
+            replay_screen_shadow(self.native, self.rust)
+        table(self.rust, SUMMARY_COLUMNS, self.rows)
+        rows = [row.copy() for row in self.rows]
+        rows[4][2] = "NA"
+        table(self.native, SUMMARY_COLUMNS, rows)
+        with self.assertRaises(ValueError):
+            replay_screen_shadow(self.native, self.rust)
+
+    def test_candidate_rejection_and_interruption_restore_native(self):
+        cases = (
+            (2, "NA"),
+            (2, "NaN"),
+            (2, "inf"),
+            (2, "10.00000001"),
+            (3, "9.5"),
+            (4, "FALSE"),
+            (4, "true"),
+        )
+        for column, token in cases:
+            rows = [row.copy() for row in self.rows]
+            rows[0][column] = token
+            table(self.rust, SUMMARY_COLUMNS, rows)
+            observed = []
+            with (
+                self.subTest(column=column, token=token),
+                patch.object(
+                    qc, "read_sample_screen", side_effect=self.observed_receiver(observed)
+                ),
+                self.assertRaises(ValueError),
+            ):
+                replay_screen_shadow(self.native, self.rust)
+            self.assertEqual(len(observed), 3)
+            self.assertEqual(observed[0], observed[2])
+        table(self.rust, SUMMARY_COLUMNS, self.rows)
+        observed = []
+        original = self.observed_receiver(observed)
+
+        def interrupt(path):
+            result = original(path)
+            if len(observed) == 2:
+                raise KeyboardInterrupt
+            return result
+
+        with patch.object(qc, "read_sample_screen", side_effect=interrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                replay_screen_shadow(self.native, self.rust)
+        self.assertEqual(len(observed), 3)
+        self.assertEqual(observed[0], observed[2])
+
+    def test_shared_parser_preserves_all_five_native_rules(self):
+        target = self.root / "screen.tsv"
+        rows = [row[1:5] for row in self.rows[:5]]
+        table(target, SCREEN_COLUMNS, rows)
+        self.assertEqual(
+            [row["metric"] for row in qc.read_sample_screen(target)], list(qc.SCREEN_THRESHOLDS)
+        )
+        variants = [
+            rows[:-1],
+            rows + [rows[0]],
+            [rows[1], rows[0], *rows[2:]],
+            [rows[0], rows[0], *rows[2:]],
+            [[*rows[0], "extra"], *rows[1:]],
+            [rows[0][:-1], *rows[1:]],
+        ]
+        for variant in variants:
+            table(target, SCREEN_COLUMNS, variant)
+            with self.assertRaises(ValueError):
+                qc.read_sample_screen(target)
+        for token in ("NA", "NaN", "inf", "-0.1", "1.1"):
+            changed = [row.copy() for row in rows]
+            changed[-1][1] = token
+            table(target, SCREEN_COLUMNS, changed)
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                qc.read_sample_screen(target)
+
+    def test_input_mutation_and_failed_fallback_are_not_accepted(self):
+        observed = []
+        original = self.observed_receiver(observed)
+
+        def mutate(path):
+            result = original(path)
+            if len(observed) == 1:
+                self.rust.write_bytes(self.rust.read_bytes() + b"\n")
+            return result
+
+        with patch.object(qc, "read_sample_screen", side_effect=mutate):
+            with self.assertRaisesRegex(ValueError, "source summaries changed"):
+                replay_screen_shadow(self.native, self.rust)
+        table(self.rust, SUMMARY_COLUMNS, self.rows)
+        observed.clear()
+
+        def corrupt_restoration(path):
+            result = original(path)
+            if len(observed) == 3:
+                path.write_text("changed restoration\n", encoding="utf-8")
+            return result
+
+        with patch.object(qc, "read_sample_screen", side_effect=corrupt_restoration):
+            with self.assertRaisesRegex(ValueError, "fallback restoration differs"):
+                replay_screen_shadow(self.native, self.rust)
+
+    def test_hosted_cli_retains_success_and_failure_without_overwrite(self):
+        arguments = [str(self.native), str(self.rust), str(self.root / "report.json")]
+        hosted = {
+            "GITHUB_ACTIONS": "true",
+            "RUNNER_ENVIRONMENT": "github-hosted",
+            "GITHUB_SHA": "a" * 40,
+        }
+        with patch.dict(os.environ, hosted):
+            self.assertEqual(screen_shadow_cli(arguments), 0)
+        report = json.loads(Path(arguments[-1]).read_text())
+        self.assertEqual(report["status"], "passed")
+        self.assertEqual(len(report["source_sha256"]), 4)
+        self.assertEqual(report["source_revision_reported_by_github"], "a" * 40)
+        with self.assertRaises(ValueError):
+            screen_shadow_cli(arguments)
+        arguments[-1] = str(self.root / "failure.json")
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+            self.assertEqual(screen_shadow_cli(arguments), 1)
+        self.assertEqual(json.loads(Path(arguments[-1]).read_text())["status"], "failed")
+        arguments[-1] = str(self.native.parent / "inside.json")
+        with self.assertRaises(ValueError):
+            screen_shadow_cli(arguments)
+        with self.assertRaises(ValueError):
+            screen_shadow_cli([])
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--screen-shadow"]:
+        raise SystemExit(screen_shadow_cli(sys.argv[2:]))
+    unittest.main()
