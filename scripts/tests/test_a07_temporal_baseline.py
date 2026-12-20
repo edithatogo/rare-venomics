@@ -327,7 +327,333 @@ class TestTemporalContract(unittest.TestCase):
                 baseline.benchmark_snapshot(payload)
 
 
+class TestFixedWindowContract(unittest.TestCase):
+    def test_explicit_window_preserves_legacy_reference_arithmetic(self) -> None:
+        legacy = baseline.run_benchmark(SNAPSHOT, SNAPSHOT_SHA, SOURCE_SHA)
+        fixed = baseline.run_benchmark(
+            SNAPSHOT,
+            SNAPSHOT_SHA,
+            SOURCE_SHA,
+            evaluation_start="2026-12-07T21:00:50Z",
+            evaluation_end="2026-12-10T20:38:55Z",
+        )
+        for key in (
+            "predictions",
+            "scores",
+            "per_workflow",
+            "eligible_run_count",
+            "exclusion_counts",
+            "excluded_records",
+            "cold_start_prediction_count",
+            "unseen_workflow_prediction_count",
+        ):
+            self.assertEqual(fixed[key], legacy[key], key)
+        self.assertEqual(fixed["work_package"], "WP-A07-FIXED-WINDOW-01")
+        self.assertEqual(legacy["work_package"], "WP-A07-TEMPORAL-BASELINE-01")
+        self.assertFalse(fixed["protocol"]["cutoff_changes_with_snapshot"])
+        self.assertTrue(legacy["protocol"]["cutoff_changes_with_snapshot"])
+        self.assertIsNone(fixed["split"]["requested_warmup_fraction"])
+        self.assertEqual(legacy["split"]["requested_warmup_fraction"], 0.7)
+        self.assertEqual(fixed["protocol"]["assessment"], "exploratory_retrospective")
+        self.assertFalse(fixed["protocol"]["preregistered"])
+        self.assertFalse(fixed["protocol"]["independent_performance_estimate"])
+        self.assertEqual(fixed["split"]["source_commit_group_count"], 183)
+        self.assertEqual(fixed["split"]["analysis_commit_group_count"], 183)
+        self.assertEqual(fixed["split"]["analysis_run_count"], 302)
+        data = _snapshot([_run(index) for index in range(1, 11)])
+        self.assertEqual(
+            baseline.benchmark_snapshot(data),
+            baseline.benchmark_snapshot(data, evaluation_start=None, evaluation_end=None),
+        )
+
+    def test_half_open_prediction_window_and_closed_label_endpoint(self) -> None:
+        runs = [
+            _run(1),
+            _run(2),
+            _run(3, conclusion="failure"),
+            _run(4, workflow_id=202, updated_at=_time(45)),
+            _run(
+                5,
+                created_at=_time(45),
+                run_started_at=_time(45),
+                updated_at=_time(46),
+            ),
+            _run(
+                6,
+                created_at=_time(35),
+                run_started_at=_time(35),
+                updated_at=_time(46),
+                conclusion="failure",
+            ),
+        ]
+        result = baseline.benchmark_snapshot(
+            _snapshot(runs),
+            evaluation_start="2026-12-01T10:30:00+10:00",
+            evaluation_end="2026-12-01T10:45:00+10:00",
+        )
+        self.assertEqual(result["split"]["evaluation_start_utc"], _time(30))
+        self.assertEqual(result["split"]["evaluation_end_utc"], _time(45))
+        self.assertEqual(result["protocol"]["label_endpoint"], "updated_at <= evaluation_end")
+        self.assertEqual([row["run_id"] for row in result["predictions"]], [3, 4])
+        self.assertEqual(_prediction(result, 3)["prediction_at"], _time(30))
+        self.assertEqual(_prediction(result, 3)["history_count"], 2)
+        self.assertEqual(_prediction(result, 3)["probabilities"]["workflow_rate"], 1 / 4)
+        cold = _prediction(result, 4)
+        self.assertEqual(cold["label_available_at"], _time(45))
+        self.assertEqual(cold["probabilities"], {"workflow_rate": 0.5, "markov": 0.5})
+        self.assertIsNone(cold["previous_run_id"])
+        self.assertEqual(result["cold_start_prediction_count"], 1)
+        self.assertEqual(result["unseen_workflow_prediction_count"], 1)
+        self.assertEqual(result["exclusion_counts"], {"label_after_window": 1, "outside_window": 1})
+        self.assertEqual(result["eligible_run_count"], 4)
+        self.assertEqual(result["input_summary"]["run_count"], 6)
+        self.assertEqual(result["split"]["source_commit_group_count"], 6)
+        self.assertEqual(result["split"]["analysis_commit_group_count"], 5)
+        self.assertEqual(result["split"]["analysis_run_count"], 5)
+
+    def test_future_groups_and_late_conclusions_preserve_analysis(self) -> None:
+        runs = [_run(index) for index in range(1, 11)]
+        runs[6].update(conclusion="failure", updated_at=_time(85))
+        runs[8].update(conclusion="failure", updated_at=_time(110))
+        original = baseline.benchmark_snapshot(
+            _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+        )
+        for conclusion in ("success", "failure", "cancelled", "skipped"):
+            with self.subTest(conclusion=conclusion):
+                extended = copy.deepcopy(runs)
+                extended[8]["conclusion"] = conclusion
+                extended.extend([_run(11, conclusion=conclusion), _run(12)])
+                data = _snapshot(extended)
+                result = baseline.benchmark_snapshot(
+                    data, evaluation_start=_time(80), evaluation_end=_time(105)
+                )
+                for key in (
+                    "predictions",
+                    "scores",
+                    "per_workflow",
+                    "eligible_run_count",
+                    "cold_start_prediction_count",
+                    "unseen_workflow_prediction_count",
+                ):
+                    self.assertEqual(result[key], original[key], key)
+                for key in ("warmup_heads", "evaluation_heads", "purged_heads"):
+                    self.assertEqual(result["split"][key], original["split"][key], key)
+                self.assertEqual(
+                    result["exclusion_counts"],
+                    {"boundary_commit_group": 1, "label_after_window": 1, "outside_window": 2},
+                )
+                self.assertEqual(result["split"]["analysis_commit_group_count"], 10)
+                self.assertEqual(result["split"]["source_commit_group_count"], 12)
+                self.assertEqual(
+                    result,
+                    baseline.benchmark_snapshot(
+                        _snapshot(list(reversed(extended))),
+                        evaluation_start=_time(80),
+                        evaluation_end=_time(105),
+                    ),
+                )
+
+    def test_post_end_siblings_cannot_change_earlier_commit_groups(self) -> None:
+        runs = [_run(index) for index in range(1, 11)]
+        original = baseline.benchmark_snapshot(
+            _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+        )
+        extended = [
+            *runs,
+            _run(
+                99,
+                head_sha=runs[6]["head_sha"],
+                created_at=_time(110),
+                run_started_at=_time(110),
+                updated_at=_time(111),
+            ),
+            _run(
+                100,
+                head_sha=runs[7]["head_sha"],
+                created_at=_time(120),
+                run_started_at=_time(120),
+                updated_at=_time(121),
+                conclusion="failure",
+            ),
+        ]
+        result = baseline.benchmark_snapshot(
+            _snapshot(extended), evaluation_start=_time(80), evaluation_end=_time(105)
+        )
+        self.assertEqual(result["predictions"], original["predictions"])
+        self.assertEqual(result["scores"], original["scores"])
+        self.assertEqual(result["split"], original["split"])
+        self.assertEqual(_prediction(result, 8)["previous_run_id"], 7)
+        self.assertEqual(result["exclusion_counts"], {"outside_window": 2})
+        self.assertEqual(result["input_summary"]["run_count"], 12)
+        self.assertEqual(result["eligible_run_count"] + len(result["excluded_records"]), 12)
+
+    def test_group_times_and_boundary_purge_precede_outcome_filters(self) -> None:
+        runs = [
+            _run(1),
+            _run(2),
+            _run(
+                20,
+                head_sha=f"{2:040x}",
+                created_at=_time(29),
+                run_started_at=_time(29),
+                updated_at=_time(30),
+                conclusion="cancelled",
+            ),
+            _run(3, conclusion="cancelled"),
+            _run(
+                30,
+                head_sha=f"{3:040x}",
+                created_at=_time(35),
+                run_started_at=_time(35),
+                updated_at=_time(36),
+            ),
+            _run(4),
+        ]
+        result = baseline.benchmark_snapshot(
+            _snapshot(runs), evaluation_start=_time(30), evaluation_end=_time(45)
+        )
+        self.assertEqual(
+            result["exclusion_counts"],
+            {"boundary_commit_group": 2, "nondecisive_cancelled": 1},
+        )
+        self.assertEqual(result["split"]["purged_heads"], [f"{2:040x}"])
+        self.assertEqual(_prediction(result, 30)["prediction_at"], _time(30))
+        self.assertEqual(_prediction(result, 30)["previous_run_id"], 1)
+        self.assertEqual(_prediction(result, 4)["previous_run_id"], 30)
+        self.assertEqual(result["eligible_run_count"] + len(result["excluded_records"]), len(runs))
+
+    def test_equal_time_and_future_results_are_unavailable_at_prediction(self) -> None:
+        for available in (90, 95, 105):
+            with self.subTest(available=available):
+                runs = [_run(index) for index in range(1, 11)]
+                runs[7].update(conclusion="failure", updated_at=_time(available))
+                before = baseline.benchmark_snapshot(
+                    _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+                )
+                runs[7]["conclusion"] = "success"
+                after = baseline.benchmark_snapshot(
+                    _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+                )
+                self.assertEqual(_prediction(before, 9), _prediction(after, 9))
+                self.assertEqual(_prediction(before, 9)["previous_run_id"], 7)
+                self.assertEqual(before["scores"]["n"], 3)
+
+    def test_empty_windows_and_exclusion_priority(self) -> None:
+        for runs in ([], [_run(1)], [_run(8)], [_run(11)]):
+            with self.subTest(run_ids=[row["id"] for row in runs]):
+                result = baseline.benchmark_snapshot(
+                    _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+                )
+                self.assertEqual(result["evaluation_status"], "insufficient_data")
+                self.assertEqual(result["predictions"], [])
+                self.assertIsNone(result["scores"]["models"]["markov"]["brier_score"])
+                self.assertEqual(
+                    result["eligible_run_count"] + len(result["excluded_records"]), len(runs)
+                )
+        runs = [
+            _run(1),
+            _run(7, run_attempt=2, updated_at=_time(85)),
+            _run(8, run_attempt=2, updated_at=_time(110)),
+            _run(9, status="in_progress", conclusion=None, updated_at=_time(110)),
+            _run(10, conclusion="cancelled", updated_at=_time(110)),
+            _run(11, run_attempt=2),
+        ]
+        result = baseline.benchmark_snapshot(
+            _snapshot(runs), evaluation_start=_time(80), evaluation_end=_time(105)
+        )
+        self.assertEqual(
+            result["exclusion_counts"],
+            {
+                "boundary_commit_group": 1,
+                "label_after_window": 1,
+                "latest_rerun_attempt": 1,
+                "not_completed": 1,
+                "outside_window": 1,
+            },
+        )
+        self.assertEqual(result["evaluation_status"], "insufficient_data")
+        self.assertEqual(result["eligible_run_count"], 1)
+        self.assertEqual(len(result["excluded_records"]), 5)
+
+    def test_invalid_windows_and_outside_records_fail_closed(self) -> None:
+        data = _snapshot([_run(1), _run(8)])
+        for start, end in (
+            (None, _time(105)),
+            (_time(80), None),
+            ("", _time(105)),
+            (_time(80), ""),
+            ("invalid", _time(105)),
+            (_time(80), "invalid"),
+            ("2026-12-01T01:20:00", _time(105)),
+            (_time(80), "2026-12-01T01:45:00"),
+            (_time(105), _time(80)),
+            (_time(80), _time(80)),
+            (_time(80), "2026-12-11T00:00:00Z"),
+        ):
+            with self.subTest(start=start, end=end), self.assertRaises(ValueError):
+                baseline.benchmark_snapshot(data, evaluation_start=start, evaluation_end=end)
+        invalid = _snapshot([_run(1), _run(8), _run(11, head_sha="invalid")])
+        with self.assertRaises(ValueError):
+            baseline.benchmark_snapshot(
+                invalid, evaluation_start=_time(80), evaluation_end=_time(105)
+            )
+        exact = _snapshot([_run(1), _run(2, updated_at=_time(25))])
+        exact["observed_at"] = _time(25)
+        result = baseline.benchmark_snapshot(
+            exact, evaluation_start=_time(20), evaluation_end=_time(25)
+        )
+        self.assertEqual(result["evaluation_status"], "evaluated")
+        self.assertEqual(_prediction(result, 2)["label_available_at"], _time(25))
+
+
 class TestBoundedCli(unittest.TestCase):
+    def test_fixed_window_cli_roundtrip_and_rejection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "snapshot.json"
+            data = _snapshot([_run(index) for index in range(1, 11)])
+            raw = json.dumps(data).encode()
+            source.write_bytes(raw)
+            args = [
+                "--snapshot",
+                str(source),
+                "--expected-sha256",
+                hashlib.sha256(raw).hexdigest(),
+                "--source-revision",
+                SOURCE_SHA,
+            ]
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                self.assertEqual(
+                    baseline.main(
+                        [*args, "--evaluation-start", _time(80), "--evaluation-end", _time(105)]
+                    ),
+                    0,
+                )
+            result = json.loads(stdout.getvalue())
+            expected = baseline.benchmark_snapshot(
+                data, evaluation_start=_time(80), evaluation_end=_time(105)
+            )
+            for key in ("work_package", "protocol", "split", "scores", "predictions"):
+                self.assertEqual(result[key], expected[key], key)
+            self.assertTrue(result["snapshot_input"]["sha256_verified"])
+            self.assertEqual(result["source_base_revision"], SOURCE_SHA)
+            self.assertEqual(source.read_bytes(), raw)
+            for window_args in (
+                ["--evaluation-start", _time(80)],
+                ["--evaluation-end", _time(105)],
+                [
+                    "--evaluation-start",
+                    "unrestricted-window-sentinel",
+                    "--evaluation-end",
+                    _time(105),
+                ],
+            ):
+                stderr = io.StringIO()
+                with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(baseline.main([*args, *window_args]), 2)
+                self.assertNotIn("unrestricted-window-sentinel", stderr.getvalue())
+                self.assertNotIn(str(source), stderr.getvalue())
+
     def test_cli_output_receipt_and_write_protection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

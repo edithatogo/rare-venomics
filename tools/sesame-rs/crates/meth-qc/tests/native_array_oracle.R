@@ -435,6 +435,20 @@ compare_array <- function(case,directory,raw,p,negative,summary) {
         record(case,paste0("exact_summary_",field),
             identical(actual[[field]],as.character(native[[field]])),nrow(native))
     }
+    if (case=="original_HM450_two_position_axis") {
+        # Retain only complete aggregate screens from the existing one original
+        # public HM450 input in its two transport positions. The downstream
+        # receiver projects these exact five named rows; no per-probe export
+        # or new normalization/tolerance is added.
+        native$value <- atlas_qc_fmt(native$value)
+        native$reference_threshold <- atlas_qc_fmt(native$reference_threshold)
+        native_path <- file.path(output,"screen-shadow-native.tsv")
+        rust_path <- file.path(output,"screen-shadow-rust.tsv")
+        atlas_qc_emit(native,native_path)
+        atlas_qc_emit(actual,rust_path)
+        remember("downstream_screen_shadow",native_path)
+        remember("downstream_screen_shadow",rust_path)
+    }
     native <- summary$intermediates
     actual <- read_output(directory,"intermediates.tsv",names(native))
     check(case,"intermediate_axes",identical(actual$assay_id,native$assay_id) &&

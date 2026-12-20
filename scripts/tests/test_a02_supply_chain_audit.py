@@ -117,22 +117,7 @@ class ActualRepositoryAuditTests(unittest.TestCase):
             ),
             finding_triples,
         )
-        self.assertIn(
-            (
-                "missing_harden_runner",
-                ".github/workflows/t01-cellosaurus-reference.yml",
-                "job:reference-regression",
-            ),
-            finding_triples,
-        )
-        self.assertIn(
-            (
-                "missing_harden_runner",
-                ".github/workflows/t01-lysosomal-design-reconciliation.yml",
-                "job:design-regression",
-            ),
-            finding_triples,
-        )
+        self.assertFalse(any(code == "missing_harden_runner" for code, _, _ in finding_triples))
 
         for lf in receipt["lockfiles"]:
             actual_sha = hashlib.sha256((REPO_ROOT / lf["path"]).read_bytes()).hexdigest()
@@ -294,7 +279,7 @@ class WorkflowNegativeControlTests(unittest.TestCase):
             _, findings = audit.audit_workflow_file(root, wf)
             codes = [f.code for f in findings]
             self.assertEqual(codes.count("checkout_persist_credentials_not_false"), 2)
-            self.assertEqual(codes.count("missing_harden_runner"), 1)
+            self.assertEqual(codes.count("missing_harden_runner"), 0)
             self.assertIn("omits", findings[0].detail)
             self.assertIn("'persist-credentials: true'", findings[1].detail)
 

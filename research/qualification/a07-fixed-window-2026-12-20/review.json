@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A07-FIXED-WINDOW-01",
+  "review_date": "2026-12-20",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 451,
+  "initial_candidate_commit": "ed8840b4f1e13c59d2249de6ff26c14ad6219da8",
+  "initial_candidate_tree": "be990983f045454468553ec79ab134b3a32cb406",
+  "source_base": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "disposition": "source_review_accepted; hosted_qualification_pending",
+  "reviewer_independence": {
+    "production_and_test_author": "rssm_dynamics_research",
+    "documentation_and_integration_author": "root",
+    "code_reviewer": "jepa_simulation_research",
+    "documentation_reviewer": "repository_fit_review",
+    "method": "Separate agent contexts with read-only GitHub inspection. Reviewers did not author or mutate the reviewed implementation or documentation.",
+    "limitation": "Agents share the inherited model family. This is neither human review nor heterogeneous-model review, and it does not replace hosted execution or protected merge gates."
+  },
+  "reviewed_blobs": {
+    "scripts/a07_temporal_baseline.py": "989b1d05984ff00209cd4a02048d8631316e824d",
+    "scripts/tests/test_a07_temporal_baseline.py": "a7d4bc0400361a1effe30497a4987e1eeb94e124",
+    "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json": "477e78a2f0838dc42ae1c2659c0995a99ecbe4db",
+    "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json": "a7a0a760b51006521297596f837d081eb2e372c7",
+    "conductor/tracks/t00-assurance/temporal-evaluation.md": "bcb7d1123290c5cff831b6bd0617222b7b84ed27",
+    "research/qualification/a07-fixed-window-2026-12-20/README.md": "7c6d7ef05da587650c15283084cfe1fd05e9bc9a",
+    "research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json": "b1d2f6d5a4afa4e9f251a7a4346dfc31167d0be0"
+  },
+  "baseline_blobs": {
+    "scripts/a07_temporal_baseline.py": "3e0acc03996c98e6f69c9c9b2b9fb771985a56a4",
+    "scripts/tests/test_a07_temporal_baseline.py": "f7bd27eee4483dce30d0f54bc6ccc0a861dff40d"
+  },
+  "supporting_blobs": {
+    "scripts/a07_workflow_health_monitor.py": "0a12ceb5e65d2178b0b5ea10d61d4dd29ebef4d9",
+    "scripts/a07_ops_telemetry_audit.py": "d93518ff6e169fa7904e4d6f3c12fcb9f1a9d8",
+    "research/qualification/assurance-2026-12-11/operations-input.json": "375a97c662470348ec9e416da97e65888e8c4886"
+  },
+  "code_review": {
+    "roles": [
+      "R04 temporal and statistical contract",
+      "R05 tests, accounting and receipt claims"
+    ],
+    "findings": [],
+    "verified_by_source_inspection": [
+      "The no-window mode retains the original 70 percent cutoff, cohort, exclusion rules, arithmetic and receipt behavior; source hashes naturally change.",
+      "All rows are validated before explicit-window filtering. Both timezone-aware bounds are required, with start < end <= capture time.",
+      "Rows created at or after the end are removed before commit grouping. Post-end siblings cannot alter an earlier group or its boundary purge.",
+      "Prediction membership is start <= group prediction time < end. Eligible outcomes have updated_at <= end; history still requires updated_at < each prediction time.",
+      "Group timing and whole-group start purging precede outcome filtering. Historical transition predecessors are selected at their successor's own prediction time.",
+      "Exclusions are mutually exclusive with exact accounting. Capture-wide counts may change while retained analysis results stay invariant.",
+      "The diff retains all 17 baseline test methods and adds nine methods. Prepared assertions cover endpoints, append invariance, late labels, purge ordering, empty windows, invalid inputs and CLI bindings.",
+      "Receipts preserve exploratory/no-action/no-promotion limits and distinguish caller-selected dates from preregistration or prospective qualification."
+    ],
+    "independent_arithmetic": {
+      "execution_kind": "Separately written JavaScript arithmetic in memory; not execution of submitted Python.",
+      "evaluation_start": "2026-12-07T21:00:50Z",
+      "evaluation_end": "2026-12-10T20:38:55Z",
+      "source_and_analysis_rows": 302,
+      "source_and_analysis_commit_groups": 183,
+      "eligible_rows": 291,
+      "warmup_rows": 143,
+      "evaluation_predictions": 148,
+      "excluded_rows": 11,
+      "workflow_rate": {
+        "brier": 0.05542178027879753,
+        "log_loss": 0.20868207626807916
+      },
+      "markov": {
+        "brier": 0.03889857330848798,
+        "log_loss": 0.17238805311591848
+      },
+      "history_memberships_checked": 8827,
+      "transition_pairs_checked": 8296,
+      "availability_or_identity_violations": 0,
+      "boundary_cases": [
+        "Appending post-end siblings to existing warmup and evaluation commits preserves predictions, scores, partitions and analysis counts; both appended rows are outside_window.",
+        "The half-open example includes start-time creation, excludes end-time creation, includes a label exactly at end and excludes a later label."
+      ]
+    }
+  },
+  "documentation_review": {
+    "findings": [],
+    "verified": [
+      "Prior PR372 native-hook, full 44-check qualification, 17 temporal tests, final-head checks and receiving-main evidence agree with the receiving record.",
+      "Receiving record SHA-256 and all five documentation/evidence Git blob identities were independently recomputed.",
+      "The original bounded package is received without promoting A07/A05. Its prior failures and unrelated publisher failure remain recorded.",
+      "The new package is a serial continuation with disjoint writers. Received work packages release path ownership under the current policy.",
+      "The fixed-window contract, replay example and limitations are internally consistent and preserve the stated scope. This documentation review does not establish implementation conformance or new Python/workflow execution."
+    ],
+    "receiving_record_sha256": "70103de62d10688c340db3a2a4581c38671866707bb1562c853a2b02220a7235"
+  },
+  "followup_metadata_scope": [
+    "Set the new work package pull_request field to 451.",
+    "Link this review record from the new package context and qualification README.",
+    "Production and test blobs remain the exact independently reviewed versions."
+  ],
+  "execution_and_acceptance": {
+    "submitted_python_executed_by_reviewers": false,
+    "local_repository_or_dataset_retained": false,
+    "hosted_candidate_pass_claimed": false,
+    "merge_or_receiving_claimed": false,
+    "remaining": [
+      "Actual installed native-hook replay on the current-base candidate tree",
+      "Full required hosted checks and provider coverage",
+      "Review any actual failures without waivers",
+      "Protected merge and exact receiving-main verification"
+    ]
+  },
+  "followup_review": {
+    "reviewer": "repository_fit_review",
+    "reviewed_commit": "5af58f1c7fad99442432967f67507b35ec58fc56",
+    "reviewed_record_blob": "60a361d4c8b0032aef5880087e9c1a578e575c2c",
+    "unchanged_production_and_tests_confirmed": true,
+    "findings": [
+      {
+        "id": "R06-META-01",
+        "severity": "minor",
+        "issue": "Documentation reviewer checked internal consistency, evidence, ownership and interpretation limits; implementation conformance belongs to the separate code reviewer.",
+        "resolution": "Narrowed the documentation review statement to the actual inspection performed. No production, test, interval or acceptance change.",
+        "status": "addressed"
+      }
+    ]
+  }
+}

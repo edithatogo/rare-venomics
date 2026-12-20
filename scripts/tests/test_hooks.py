@@ -244,6 +244,65 @@ class NativeHookContracts(unittest.TestCase):
         with patch.object(hooks, "run", side_effect=FileNotFoundError("missing executable")):
             self.assertEqual(self.invoke("run"), 2)
 
+    def test_privacy_interpreter_contract_with_controlled_subprocess_observations(self) -> None:
+        # Execute the actual guard under declared observations, not a native
+        # installation claim. The hosted installer qualifies the real runtime.
+        real_run = subprocess.run
+        for implementation, version, isolated, accepted in (
+            ("cpython", (3, 15, 1), True, True),
+            ("pypy", (3, 15, 1), True, False),
+            ("cpython", (3, 15, 2), True, False),
+            ("cpython", (3, 14, 5), True, False),
+            ("cpython", (3, 15, 1), False, False),
+        ):
+            prefix = "/controlled/venv" if isolated else "/controlled/base"
+            observations = (
+                "import sys\n"
+                "from types import SimpleNamespace\n"
+                "runtime_details = dict(vars(sys.implementation))\n"
+                f"runtime_details['name'] = {implementation!r}\n"
+                "sys.implementation = SimpleNamespace(**runtime_details)\n"
+                f"sys.version_info = {version!r}\n"
+                f"sys.prefix = {prefix!r}\n"
+                "sys.base_prefix = '/controlled/base'\n"
+            )
+
+            def controlled_probe(
+                command: list[str],
+                *,
+                env: dict[str, str],
+                check: bool,
+                capture_output: bool,
+                timeout: int,
+                observation_script: str = observations,
+            ) -> subprocess.CompletedProcess[bytes]:
+                self.assertEqual(command[:3], [str(self.tooling.python), "-I", "-c"])
+                self.assertEqual(len(command), 4)
+                self.assertTrue(check)
+                self.assertTrue(capture_output)
+                return real_run(
+                    [sys.executable, "-I", "-c", observation_script + command[3]],
+                    env=env,
+                    check=check,
+                    capture_output=capture_output,
+                    timeout=timeout,
+                )
+
+            with (
+                self.subTest(implementation=implementation, version=version, isolated=isolated),
+                patch.object(hooks.subprocess, "run", side_effect=controlled_probe),
+                patch.object(
+                    hooks.subprocess, "check_output", return_value="8.30.1\n"
+                ) as binary_version,
+            ):
+                if accepted:
+                    self.original_versions(self.tooling)
+                    binary_version.assert_called_once()
+                else:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        self.original_versions(self.tooling)
+                    binary_version.assert_not_called()
+
     def test_incomplete_installed_configuration_cannot_pass(self) -> None:
         self.command("git", "-C", str(self.root), "config", "core.hooksPath", ".githooks")
         self.assertEqual(self.invoke("run"), 2)
