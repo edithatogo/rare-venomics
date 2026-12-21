@@ -3,7 +3,7 @@ name = "rare-venomics-document-intake"
 version = "0.1.0"
 description = "Optional CPU document extraction evaluation"
 license = "Apache-2.0"
-requires-python = ">=3.15,<3.16"
+requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [project.optional-dependencies]
@@ -11,14 +11,14 @@ docling = [
   "docling-slim[convert-core,format-pdf,models-local]==2.159.1",
   "docling-core==2.110.0",
   "docling-ibm-models[opencv-python-headless]==4.0.6",
-  "huggingface-hub==2.8.0",
-  "transformers==5.27.1",
+  "huggingface-hub==2.4.0",
+  "transformers==5.25.0",
   "torch==2.13.0+cpu",
   "torchvision==0.28.0+cpu",
 ]
 paddle = [
-  "huggingface-hub==2.8.0",
-  "transformers[vision]==5.27.1",
+  "huggingface-hub==2.4.0",
+  "transformers[vision]==5.25.0",
   "torch==2.13.0+cpu",
   "torchvision==0.28.0+cpu",
   "sentencepiece>=0.2.0,<0.3",
