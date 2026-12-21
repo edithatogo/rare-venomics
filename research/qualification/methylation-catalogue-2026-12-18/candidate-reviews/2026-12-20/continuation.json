@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "methylation_candidate_continuation",
+  "date": "2026-12-20",
+  "work_package": "WP-RD-ORCHESTRATION-01",
+  "milestones": [
+    "T01.source_curation"
+  ],
+  "milestone_status_changes": [],
+  "objective": "Integrate the ten reviewed owner-proposed accessions as optional metadata annotations in the existing methylation reconciler.",
+  "integration_branch": "work/methylation-candidate-review-20261220",
+  "integrator": "root",
+  "baseline_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "existing_ownership": [
+    {
+      "owner": "runtime_reuse",
+      "paths": [
+        "scripts/methylation_catalogue_reconcile.py",
+        "scripts/tests/test_methylation_catalogue_reconcile.py"
+      ]
+    },
+    {
+      "owner": "catalogue",
+      "paths": [
+        "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/"
+      ]
+    }
+  ],
+  "acceptance": [
+    "All ten proposed accessions and 53 named source files are represented with source metadata identity, assay/file distinctions, explicit rights/access and holds.",
+    "Optional input validation does not add any candidate object to the legacy intake plan or alter its 11-accession, 20-exact-object result at the frozen observation.",
+    "Existing source hashes and unqualified payload identities remain distinct; derived counts and feature selection do not imply independent people or full methylomes.",
+    "Actual independent review, exact-current-base installed-hook replay, unchanged hosted/provider gates and receiving-main verification qualify the bounded code increment."
+  ],
+  "source_observations": {
+    "retained_assessment": "rare-venomics-expanded-disease-assessment-2026-12-18.json",
+    "assessment_sha256": "57ffb364f96a143ad95881b7135216ade98faab62f1bae437db4a102df7dcfb6",
+    "library_version": 0,
+    "source_observed_on": "2026-12-18",
+    "hub_revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+    "hub_observed_on": "2026-12-20",
+    "hub_scope": "Only ten canonical accession directories checked; no exhaustive alias or byte-identity search.",
+    "hub_present_directory": {
+      "path": "bronze/geo/GSE97362",
+      "git_oid": "22d2016b9fc1ae16d662933b61e2646f483ad36c"
+    },
+    "hub_missing_directories": [
+      "bronze/geo/GSE104451",
+      "bronze/geo/GSE52588",
+      "bronze/geo/GSE64495",
+      "bronze/geo/GSE111629",
+      "bronze/geo/GSE42861",
+      "bronze/geo/GSE106648",
+      "bronze/geo/GSE40279",
+      "bronze/geo/GSE36054",
+      "bronze/geo/GSE207605"
+    ]
+  },
+  "prepared_files": [
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "bytes": 37296,
+      "sha256": "0b912710c4eb40336c65784600bba536d6e1a7123294ecfa0ee8ecfd5f4c68e1"
+    },
+    {
+      "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+      "bytes": 30581,
+      "sha256": "5711bd967db0d4443e13f9d6078e6b3e5f4095012f6e9e32d097123917be3bbc"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
+      "bytes": 48192,
+      "sha256": "1536ab92986b9ab851b4ef0af94bf78b960908c092104a941ee061af34e7022a"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
+      "bytes": 6274,
+      "sha256": "200d4058f97ad7ab8f12c20265ad6dcfee4069fbb09ba3cea989adade6f1bf84"
+    }
+  ],
+  "prior_execution": {
+    "workflow": "Strict CI",
+    "run_id": 50522831169,
+    "revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "conclusion": "success",
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169"
+  },
+  "independent_design_reviews": [
+    {
+      "reviewer": "catalogue_continuation_audit",
+      "scope": "Existing catalogue/discovery reuse and bounded candidate integration",
+      "outcome": "Use optional reconciler input; do not add unconsumed collection or alter automatic metadata publisher."
+    },
+    {
+      "reviewer": "intake_continuation_review",
+      "scope": "Existing intake controls, observation/authority separation and ownership",
+      "outcome": "Existing reconciler and append-only catalogue subtree are suitable; preserve exact existing payload decisions and PR443-owned package records."
+    }
+  ],
+  "execution_status": "awaiting_current_head_verification_and_external_history_review_receiving",
+  "scientific_admission": false,
+  "transfer_selection": [],
+  "publication_performed": false,
+  "preserved_boundaries": [
+    "Original five methylation catalogue qualification files remain unchanged.",
+    "No source acquisition, measurement download, new release registration or publisher change.",
+    "No additional venom dataset acquisition or mirroring.",
+    "Broader disease assessment remains referenced context; already registered accessions are not duplicated.",
+    "Existing frozen source collection, selected cohorts, N1 and scientific milestones remain unchanged.",
+    "Package records reserved by concurrent PR443 are not edited; this is a disjoint contribution under existing source/data reservations, not parent package closure."
+  ],
+  "candidate_history": [
+    {
+      "revision": "feec660372a1a91a748488eb379248eea93ffa76",
+      "tree": "4d9f759a2fc6e102e4399e2732ae1415b2f265f9",
+      "prepared_files": [
+        {
+          "path": "scripts/methylation_catalogue_reconcile.py",
+          "bytes": 35677,
+          "sha256": "c8d9b4cf2e03b46d9b186dd3bfff696741a52c63084d72d3ddc5cedd8da45ae0"
+        },
+        {
+          "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "bytes": 25433,
+          "sha256": "64cb27f4d7f671e4d8e3a91d5c5faf86df9ff626878c802b352e36d24a4d0183"
+        },
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/reviewed-candidates.json",
+          "bytes": 48192,
+          "sha256": "1536ab92986b9ab851b4ef0af94bf78b960908c092104a941ee061af34e7022a"
+        },
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/candidate-reviews/2026-12-20/README.md",
+          "bytes": 6969,
+          "sha256": "6b5f1c20c913a4ece3c101cd4320568654edd8f471a61e6548b531b5c2981827"
+        }
+      ],
+      "review": "review-initial-feec6603.json",
+      "disposition": "held_for_bounded_repairs"
+    }
+  ],
+  "repair_scope": [
+    "Bind schema1 to the exact ten directory observations and GSE97362's existing DNA assay.",
+    "Preserve the GSE207605 derivative product and parent-to-filename overlap links under coherent changes.",
+    "Reject nonfinite licence annotations and serialize before exclusive output creation."
+  ],
+  "independent_review_status": "Initial semantic findings resolved at d3194b01; final typing/runtime guard changes independently rechecked at 27ace5fa. The final single formatter hunk and current-head hosted qualification remain to receive.",
+  "source_recheck": "review-recheck-d3194b01.json",
+  "execution_history": [
+    {
+      "run_id": 50565810133,
+      "head": "feec660372a1a91a748488eb379248eea93ffa76",
+      "conclusion": "cancelled_after_source_repair",
+      "observed_failed_checks": [
+        "contracts",
+        "python-format"
+      ],
+      "artifact_id": 17340399561,
+      "artifact_sha256": "99987b9451bc46ec59ce10b76ae93d8265dcf22d0b46628634612eab50bc4a57"
+    },
+    {
+      "run_id": 50566230139,
+      "head": "d3194b01be67fd6a14a6a8a5a6d237d22c53467e",
+      "candidate_merge_revision": "57e335baccac570b474b2b9da774eb9718661eda",
+      "conclusion": "failure",
+      "native_hook_passed": false,
+      "checks_total": 44,
+      "checks_passed": 41,
+      "failed_checks": [
+        "contracts",
+        "python-format",
+        "python-types"
+      ],
+      "harness_tests": "passed",
+      "publisher_tests": "passed",
+      "patch_coverage": {
+        "percent": 100,
+        "changed_production_lines": 124,
+        "missing_lines": 0
+      },
+      "artifact_id": 17341468134,
+      "artifact_bytes": 485035,
+      "artifact_sha256": "d14cf1dd1ce4808a45259076a794ae4bc4392c28c3192b7c50feb27b57d06d08",
+      "verifier_source_tree_sha256": "213ba350f64d9f9cd459f4f849464fc7c32f293257e746f4b037e1675297f5dc",
+      "correction": "Preserve runtime validation; narrow raw Any containers only after type checks, compare like set types, apply hosted formatter output and wrap new Markdown."
+    },
+    {
+      "run_id": 50567332012,
+      "head": "27ace5fafb543ac3c08fb720b38ba1cc08847287",
+      "candidate_merge_revision": "d0abbdfc50348b6f8273b833b7bb9560aef44396",
+      "candidate_merge_tree": "1ab2a6f8d2a1b16a597efbde03c343bb2cfdbd65",
+      "conclusion": "failure",
+      "native_hook_passed": false,
+      "checks_total": 44,
+      "checks_passed": 42,
+      "failed_checks": [
+        "python-format",
+        "history-secrets"
+      ],
+      "harness_tests": "passed",
+      "publisher_tests": "passed",
+      "patch_coverage": {
+        "percent": 100,
+        "changed_production_lines": 132,
+        "missing_lines": 0
+      },
+      "artifact_id": 17342765286,
+      "artifact_bytes": 483746,
+      "artifact_sha256": "c86c17cf62d166db49c893857458e4217ab93f17fafa8192445dc669b6c1761f",
+      "verifier_source_tree_sha256": "e7672067b734b13040e8419b2f1dfe82156065c2956fd9f9084598e05cb14e0d",
+      "correction": "Apply the single hosted Ruff formatting hunk. The full-history finding is in a concurrently fetched PR447 source-provenance record; preserve the scanner and existing producer/consumer review process."
+    }
+  ],
+  "external_receiving_dependency": {
+    "reason": "The current-base full-history scan detects a public source-revision record introduced by concurrent PR447. The owned central exact-identity review and consumer adoption must receive before this candidate can claim full verification.",
+    "affected_path": "research/qualification/repository-routing-2026-12-17/continuation-2026-12-20.json",
+    "finding_rule": "generic-api-key",
+    "finding_line": 62,
+    "finding_path_sha256": "0678c37f14cbe3388e6a2f9b58e6e2f4aa422e5e49f9ca55a72e2631ab3e34c3",
+    "central_review": "https://github.com/edithatogo/repository-standards/pull/618",
+    "consumer_adoption_owner": "https://github.com/edithatogo/rare-venomics/pull/447",
+    "modification_of_external_paths": false,
+    "scanner_or_threshold_change": false,
+    "local_exception": false,
+    "force_push_or_history_rewrite": false,
+    "status": "open"
+  }
+}
