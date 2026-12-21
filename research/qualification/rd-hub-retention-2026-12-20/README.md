@@ -19,8 +19,8 @@ Its 14-day artifact retention was not a durable Hub archive.
 
 The 62 frozen source files total 3,984,465 bytes. They include all 41 code/runtime
 pins in the output manifest. Many are represented only by immutable Git and
-checksum references in the original ZIP. Nine additional notices add 39,612 bytes, giving
-the source companion 71 files.
+checksum references in the original ZIP. Nine additional notices add 39,612
+bytes, giving the source companion 71 files.
 The companion source snapshot closes
 that byte-retention gap without altering the original run or its graph.
 

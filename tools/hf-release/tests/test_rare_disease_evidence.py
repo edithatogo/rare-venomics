@@ -48,9 +48,7 @@ def profile_fixture():
         "source_paths": ["research/fixture.json", "scripts/fixture.py"],
         "permitted_control_paths": [],
         "notice_paths": ["LICENSE", "research/NOTICE.md"],
-        "artifact_members": sorted(
-            evidence.OUTER | {"rare-disease-plan/output-manifest.json"}
-        ),
+        "artifact_members": sorted(evidence.OUTER | {"rare-disease-plan/output-manifest.json"}),
         "discovery": {
             "minimum_run_id": 123,
             "created_since": "2026-12-20T00:00:00Z",
@@ -73,6 +71,7 @@ def profile_fixture():
 def review_fixture(profile, *, sources=None, notices=None, members=None):
     def invented(names):
         return [{"path": name, "bytes": 1, "sha256": "1" * 64} for name in names]
+
     seed = profile["seed"]
     return {
         "status": "approved_public_metadata_profile",
@@ -89,9 +88,16 @@ def review_fixture(profile, *, sources=None, notices=None, members=None):
             ),
         },
         "seed": {
-            **{key: seed[key] for key in (
-                "run_id", "run_attempt", "source_revision", "artifact_id", "artifact_name"
-            )},
+            **{
+                key: seed[key]
+                for key in (
+                    "run_id",
+                    "run_attempt",
+                    "source_revision",
+                    "artifact_id",
+                    "artifact_name",
+                )
+            },
             "archive_bytes": seed["size_bytes"],
             "archive_sha256": seed["sha256"],
             "output_manifest": {"sha256": seed["output_manifest_sha256"]},
@@ -184,7 +190,9 @@ class ProfileAndProviderTests(unittest.TestCase):
         self.assertEqual(actual["status"], "approved_public_metadata")
         self.assertEqual(len(actual["artifact_members"]), 61)
         self.assertEqual(len(actual["source_paths"]), 62)
-        self.assertEqual(evidence.read_profile(evidence.canonical(profile_fixture())), profile_fixture())
+        self.assertEqual(
+            evidence.read_profile(evidence.canonical(profile_fixture())), profile_fixture()
+        )
 
     def test_json_rejects_duplicate_nested_keys_nonfinite_arrays_and_oversized_documents(self):
         for raw in (
@@ -192,8 +200,8 @@ class ProfileAndProviderTests(unittest.TestCase):
             b'{"nested":{"x":1,"x":2}}',
             b'{"x":NaN}',
             b'{"x":Infinity}',
-            b'[]',
-            b'null',
+            b"[]",
+            b"null",
         ):
             with self.subTest(raw=raw), self.assertRaises(evidence.pub.ReleaseError):
                 evidence.document(raw)
@@ -263,7 +271,10 @@ class ProfileAndProviderTests(unittest.TestCase):
         for index, mutate in enumerate(mutations):
             candidate = profile_fixture()
             mutate(candidate)
-            with self.subTest(case=index), self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+            with (
+                self.subTest(case=index),
+                self.assertRaises((ValueError, evidence.pub.ReleaseError)),
+            ):
                 evidence.read_profile(evidence.canonical(candidate))
 
     def test_attribution_already_in_frozen_sources_is_retained_once(self):
@@ -312,10 +323,12 @@ class ProfileAndProviderTests(unittest.TestCase):
             provider_run(id=125, conclusion="failure"),
             provider_run(),
         ]
+
         def response(endpoint):
             if endpoint == "actions/runs/124/attempts/1":
                 return provider_run(id=124, run_attempt=1, conclusion="failure")
             return {"total_count": 4, "workflow_runs": runs}
+
         exclusions = []
         with patch.object(evidence, "read_api", side_effect=response) as read:
             result = evidence.discover_runs(profile_fixture(), exclusions=exclusions)
@@ -340,8 +353,9 @@ class ProfileAndProviderTests(unittest.TestCase):
             {"total_count": 1, "workflow_runs": [provider_run(event="pull_request")]},
         )
         for listing in invalid:
-            with self.subTest(listing=listing), patch.object(
-                evidence, "read_api", return_value=listing
+            with (
+                self.subTest(listing=listing),
+                patch.object(evidence, "read_api", return_value=listing),
             ):
                 with self.assertRaises(evidence.pub.ReleaseError):
                     evidence.discover_runs(profile_fixture())
@@ -403,8 +417,9 @@ class ProfileAndProviderTests(unittest.TestCase):
             row["workflow_run"][key] = value
             invalid.append({"total_count": 1, "artifacts": [row]})
         for listing in invalid:
-            with self.subTest(listing=listing), patch.object(
-                evidence, "read_api", return_value=listing
+            with (
+                self.subTest(listing=listing),
+                patch.object(evidence, "read_api", return_value=listing),
             ):
                 with self.assertRaises(evidence.pub.ReleaseError):
                     evidence.source_artifact(provider_run(), profile)
@@ -419,9 +434,7 @@ class ProfileAndProviderTests(unittest.TestCase):
             ["gh", "api", "repos/edithatogo/rare-venomics/actions/runs"],
         )
         self.assertEqual(execute.call_args.kwargs["timeout"], 30)
-        with patch.object(
-            evidence.subprocess, "check_output", return_value=b'{"x":1,"x":2}'
-        ):
+        with patch.object(evidence.subprocess, "check_output", return_value=b'{"x":1,"x":2}'):
             with self.assertRaises(evidence.pub.ReleaseError):
                 evidence.read_api("actions/runs")
 
@@ -431,8 +444,16 @@ class SourcePinAndArchiveTests(unittest.TestCase):
         first, second = b"invented public metadata", b"# Invented source; never executed.\n"
         frozen = {
             "source_files": [
-                {"path": "research/fixture.json", "bytes": len(first), "sha256": evidence.digest(first)},
-                {"path": "scripts/fixture.py", "bytes": len(second), "sha256": evidence.digest(second)},
+                {
+                    "path": "research/fixture.json",
+                    "bytes": len(first),
+                    "sha256": evidence.digest(first),
+                },
+                {
+                    "path": "scripts/fixture.py",
+                    "bytes": len(second),
+                    "sha256": evidence.digest(second),
+                },
             ]
         }
         code = {
@@ -452,9 +473,10 @@ class SourcePinAndArchiveTests(unittest.TestCase):
         frozen, code = self.pins()
         pins = evidence.source_pins(frozen, code, profile_fixture())
         self.assertEqual(list(pins), ["research/fixture.json", "scripts/fixture.py"])
-        self.assertEqual(pins["scripts/fixture.py"], {
-            key: value for key, value in code["code"]["files"][0].items() if key != "path"
-        })
+        self.assertEqual(
+            pins["scripts/fixture.py"],
+            {key: value for key, value in code["code"]["files"][0].items() if key != "path"},
+        )
 
     def test_disagreeing_size_hash_unknown_path_or_missing_source_cannot_enter_union(self):
         for kind in ("size", "hash", "unknown", "missing", "empty", "traversal", "bad-digest"):
@@ -473,7 +495,10 @@ class SourcePinAndArchiveTests(unittest.TestCase):
                 frozen["source_files"][0]["path"] = "../outside"
             else:
                 frozen["source_files"][0]["sha256"] = "unverified"
-            with self.subTest(kind=kind), self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+            with (
+                self.subTest(kind=kind),
+                self.assertRaises((ValueError, evidence.pub.ReleaseError)),
+            ):
                 evidence.source_pins(frozen, code, profile_fixture())
 
     def test_metadata_size_limits_apply_to_unique_source_union(self):
@@ -509,7 +534,9 @@ class SourcePinAndArchiveTests(unittest.TestCase):
                 self.assertEqual((root / "bundle" / name).read_bytes(), raw)
             with self.assertRaises(evidence.pub.ReleaseError):
                 evidence.extract_archive(
-                    root / "artifact.zip", root / "bundle", source,
+                    root / "artifact.zip",
+                    root / "bundle",
+                    source,
                     {"artifact_members": list(files)},
                 )
 
@@ -520,11 +547,13 @@ class SourcePinAndArchiveTests(unittest.TestCase):
             ({"Public.json": b"{}", "public.json": b"{}"}, ["Public.json", "public.json"], None),
             ({"../public.json": b"{}"}, ["../public.json"], None),
             (
-                {"public.json": b"{}"}, ["public.json"],
+                {"public.json": b"{}"},
+                ["public.json"],
                 lambda info: setattr(info, "external_attr", (stat.S_IFLNK | 0o777) << 16),
             ),
             (
-                {"public.json": b"{}"}, ["public.json"],
+                {"public.json": b"{}"},
+                ["public.json"],
                 lambda info: setattr(info, "external_attr", (stat.S_IFDIR | 0o755) << 16),
             ),
         )
@@ -561,7 +590,10 @@ class SourcePinAndArchiveTests(unittest.TestCase):
         for name, bound in (("MAX_MEMBER", 4), ("MAX_UNPACKED", 9)):
             with self.subTest(bound=name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                with patch.object(evidence, name, bound), self.assertRaises(evidence.pub.ReleaseError):
+                with (
+                    patch.object(evidence, name, bound),
+                    self.assertRaises(evidence.pub.ReleaseError),
+                ):
                     self.extract(root, make_zip(files), files)
                 self.assertFalse((root / "bundle").exists())
         with tempfile.TemporaryDirectory() as directory:
@@ -623,16 +655,18 @@ class OfflineHub:
         records = []
         for name in paths:
             if name in self.files:
-                records.append(RepoFile(
-                    path=name,
-                    size=len(self.files[name]),
-                    oid="f" * 40,
-                    lfs={
-                        "oid": evidence.digest(self.files[name]),
-                        "size": len(self.files[name]),
-                        "pointerSize": 132,
-                    },
-                ))
+                records.append(
+                    RepoFile(
+                        path=name,
+                        size=len(self.files[name]),
+                        oid="f" * 40,
+                        lfs={
+                            "oid": evidence.digest(self.files[name]),
+                            "size": len(self.files[name]),
+                            "pointerSize": 132,
+                        },
+                    )
+                )
             elif any(path.startswith(name + "/") for path in self.files):
                 records.append(types.SimpleNamespace(path=name))
         return records
@@ -673,9 +707,11 @@ class PublicBundleFixture(unittest.TestCase):
             "releases": [
                 {
                     **evidence.pipeline.input_receipt(plan, registered[name], HUB_PARENT, PRODUCER),
-                    "remote_objects": observations(evidence.pipeline.expectations(
-                        plan, registered[name], evidence.ROOT / "unused-source-cache"
-                    )),
+                    "remote_objects": observations(
+                        evidence.pipeline.expectations(
+                            plan, registered[name], evidence.ROOT / "unused-source-cache"
+                        )
+                    ),
                 }
                 for name in sorted(releases)
             ],
@@ -733,6 +769,12 @@ class PublicBundleFixture(unittest.TestCase):
         )
         cls.additional_source_paths = {release.path for release in plan.releases}
         cls.additional_source_paths.update(selected_notices)
+        cls.additional_source_paths.update(
+            obj["source_path"]
+            for name in releases
+            for obj in registered[name].manifest["objects"]
+            if obj["kind"] in {"metadata", "retained_artifact"}
+        )
         cls.review = review_fixture(
             cls.profile,
             sources=cls.frozen["source_files"],
@@ -840,14 +882,14 @@ class PublicBundleFixture(unittest.TestCase):
         self.assertEqual(repo, "edithatogo/rare-omics-atlas")
         self.assertEqual(parent, self.hub.revision)
         self.assertEqual(release, "rare-disease-planning-" + PUBLISHER)
-        self.assertEqual(
-            {item.path_in_repo for item in additions} & set(self.hub.files), set()
+        self.assertEqual({item.path_in_repo for item in additions} & set(self.hub.files), set())
+        self.commits.append(
+            {
+                "parent": parent,
+                "additions": evidence.payload_inventory(additions),
+                "all_payloads": evidence.payload_inventory(all_payloads),
+            }
         )
-        self.commits.append({
-            "parent": parent,
-            "additions": evidence.payload_inventory(additions),
-            "all_payloads": evidence.payload_inventory(all_payloads),
-        })
         for item in additions:
             raw = item.content.read_bytes() if isinstance(item.content, Path) else item.content
             self.assertEqual((len(raw), evidence.digest(raw)), (item.size_bytes, item.sha256))
@@ -856,36 +898,47 @@ class PublicBundleFixture(unittest.TestCase):
         receipt.update(
             status="published_verified",
             hub_commit=HUB_COMMIT,
-            remote_objects=evidence.pub.verify_remote(
-                self.hub, repo, HUB_COMMIT, all_payloads
-            ),
+            remote_objects=evidence.pub.verify_remote(self.hub, repo, HUB_COMMIT, all_payloads),
         )
 
     def preserve(self, *, upload=False, expected=None, **patches):
         receipt = {"scientific_admission": False}
         with (
-            patch.object(evidence, "require_source", side_effect=patches.get("source_guard")) as guard,
+            patch.object(
+                evidence, "require_source", side_effect=patches.get("source_guard")
+            ) as guard,
             patch.object(evidence, "read_api", side_effect=patches.get("api", self.api_response)),
             patch.object(evidence, "git", side_effect=self.offline_git),
             patch.object(evidence.subprocess, "check_output", side_effect=git_identity),
             patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
             patch.object(
-                evidence.replay, "download_artifact",
+                evidence.replay,
+                "download_artifact",
                 side_effect=patches.get("download", self.download),
             ),
-            patch.object(evidence.gate, "wait_for_strict", return_value={"status": "success"}) as strict,
             patch.object(
-                evidence.pub, "commit_verified_payloads",
+                evidence.gate, "wait_for_strict", return_value={"status": "success"}
+            ) as strict,
+            patch.object(
+                evidence.pub,
+                "commit_verified_payloads",
                 side_effect=patches.get("commit", self.commit),
             ) as commit,
             patch.object(
-                evidence.pub, "public_download",
+                evidence.pub,
+                "public_download",
                 side_effect=patches.get("public_download", self.public_download),
             ),
         ):
             evidence.preserve(
-                self.root, self.work, PUBLISHER, upload, receipt,
-                expected_dry_run=expected, read_client=self.hub, write_client=self.hub,
+                self.root,
+                self.work,
+                PUBLISHER,
+                upload,
+                receipt,
+                expected_dry_run=expected,
+                read_client=self.hub,
+                write_client=self.hub,
             )
         return receipt, guard.call_count, strict.call_count, commit.call_count
 
@@ -937,7 +990,8 @@ class BundleReceivingTests(PublicBundleFixture):
                 manifest = evidence.read_json(run / "output-manifest.json")
                 manifest["objects"] = [
                     evidence.batch.file_pin(run, item["path"])
-                    if item["path"] == "result.json" else item
+                    if item["path"] == "result.json"
+                    else item
                     for item in manifest["objects"]
                 ]
                 write_json(run / "output-manifest.json", manifest)
@@ -1004,15 +1058,17 @@ class BundleReceivingTests(PublicBundleFixture):
                 self.root, self.work, self.source, self.frozen, self.manifest, self.profile
             )
         executor.assert_called_once_with(max_workers=4)
-        self.assertEqual([row["path"] for row in rows], sorted(
-            set(self.profile["source_paths"] + self.profile["notice_paths"])
-        ))
+        self.assertEqual(
+            [row["path"] for row in rows],
+            sorted(set(self.profile["source_paths"] + self.profile["notice_paths"])),
+        )
         with zipfile.ZipFile(self.work / "source-context.zip") as archive:
             self.assertEqual(archive.namelist(), [row["path"] for row in rows])
             for row in rows:
                 raw = archive.read(row["path"])
-                self.assertEqual((len(raw), evidence.digest(raw)),
-                                 (row["size_bytes"], row["sha256"]))
+                self.assertEqual(
+                    (len(raw), evidence.digest(raw)), (row["size_bytes"], row["sha256"])
+                )
         self.assertFalse((self.work / "producer-source").exists())
         self.assertEqual(self.git_calls[-1][1][:3], ("worktree", "remove", "--force"))
 
@@ -1035,7 +1091,13 @@ class BundleReceivingTests(PublicBundleFixture):
         self.offline_git(self.root, "worktree", "remove", "--force", str(checkout))
 
     def test_closed_inventory_rejects_unreviewed_fields_and_incomplete_scope(self):
-        for kind in ("whole-extra", "combined-extra", "missing-release", "missing-cohort", "private"):
+        for kind in (
+            "whole-extra",
+            "combined-extra",
+            "missing-release",
+            "missing-cohort",
+            "private",
+        ):
             with self.subTest(kind=kind):
                 folder = self.copy_bundle(kind)
                 whole_path = folder / "rare-disease-hub-inventory.json.whole-release.json"
@@ -1052,7 +1114,8 @@ class BundleReceivingTests(PublicBundleFixture):
                     cohorts[0]["private_identity"] = "must not be retained"
                 write_json(whole_path, whole)
                 inventory = {
-                    **whole, "cohort_inputs": cohorts,
+                    **whole,
+                    "cohort_inputs": cohorts,
                     "whole_release_receipt_sha256": evidence.digest(whole_path.read_bytes()),
                 }
                 if kind == "combined-extra":
@@ -1064,8 +1127,11 @@ class BundleReceivingTests(PublicBundleFixture):
     def test_reviewed_rights_pin_cannot_be_rebound_as_mutable_code(self):
         self.work.mkdir()
         changed = copy.deepcopy(self.review)
-        rights = next(row for row in changed["preservation_contract"]["source_files"]
-                      if row["path"] == "research/registries/dataset-rights.json")
+        rights = next(
+            row
+            for row in changed["preservation_contract"]["source_files"]
+            if row["path"] == "research/registries/dataset-rights.json"
+        )
         rights["sha256"] = "0" * 64
         write_json(self.root / self.profile["review"]["path"], changed)
         self.profile["review"]["sha256"] = evidence.digest(evidence.canonical(changed))
@@ -1086,11 +1152,13 @@ class BundleReceivingTests(PublicBundleFixture):
             with self.subTest(kind=kind):
                 work = self.base / kind
                 work.mkdir()
+
                 def change(checkout, kind=kind):
                     if kind == "source":
                         (checkout / self.profile["source_paths"][0]).write_bytes(b"changed")
                     else:
                         (checkout / "LICENSE").unlink()
+
                 self.source_change = change
                 with (
                     patch.object(evidence, "git", side_effect=self.offline_git),
@@ -1108,8 +1176,9 @@ class BundleReceivingTests(PublicBundleFixture):
 class PublicationBoundaryTests(PublicBundleFixture):
     def test_dry_run_has_no_writer_and_keeps_complete_original_and_source_inventory(self):
         receipt, guards, strict, commits = self.preserve()
-        self.assertEqual((receipt["status"], guards, strict, commits),
-                         ("dry_run_verified", 1, 0, 0))
+        self.assertEqual(
+            (receipt["status"], guards, strict, commits), ("dry_run_verified", 1, 0, 0)
+        )
         self.assertEqual(len(receipt["objects"]), 5)
         self.assertEqual(receipt["verified_runs"], 1)
         self.assertFalse(receipt["scientific_admission"])
@@ -1122,15 +1191,24 @@ class PublicationBoundaryTests(PublicBundleFixture):
     def test_upload_reuses_guarded_publisher_and_full_immutable_receiving(self):
         dry = self.dry_receipt()
         receipt, guards, strict, commits = self.preserve(upload=True, expected=dry)
-        self.assertEqual((receipt["status"], guards, strict, commits),
-                         ("published_verified", 3, 2, 1))
+        self.assertEqual(
+            (receipt["status"], guards, strict, commits), ("published_verified", 3, 2, 1)
+        )
         self.assertEqual(self.commits[0]["parent"], HUB_PARENT)
         self.assertEqual(len(self.commits[0]["additions"]), 5)
-        self.assertEqual(receipt["immutable_planning_readback"], {
-            "status": "verified", "hub_revision": HUB_COMMIT,
-            "verified_runs": 1, "verified_objects": 5, "scientific_admission": False,
-        })
-        archive = next(raw for name, raw in self.hub.files.items() if name.endswith("/artifact.zip"))
+        self.assertEqual(
+            receipt["immutable_planning_readback"],
+            {
+                "status": "verified",
+                "hub_revision": HUB_COMMIT,
+                "verified_runs": 1,
+                "verified_objects": 5,
+                "scientific_admission": False,
+            },
+        )
+        archive = next(
+            raw for name, raw in self.hub.files.items() if name.endswith("/artifact.zip")
+        )
         self.assertEqual(archive, self.zipped)
         record = next(
             evidence.document(raw)
@@ -1156,8 +1234,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
         dry = self.dry_receipt()
         self.preserve(upload=True, expected=dry)
         receipt, _, strict, commits = self.preserve(upload=True, expected=dry)
-        self.assertEqual((receipt["status"], strict, commits),
-                         ("already_published_verified", 1, 0))
+        self.assertEqual((receipt["status"], strict, commits), ("already_published_verified", 1, 0))
         self.assertEqual(len(self.commits), 1)
         self.assertEqual(len(receipt["remote_objects"]), 5)
         self.assertEqual(receipt["immutable_planning_readback"]["hub_revision"], HUB_COMMIT)
@@ -1203,11 +1280,13 @@ class PublicationBoundaryTests(PublicBundleFixture):
 
     def test_provider_change_since_dry_receiving_stops_before_a_writer(self):
         dry = self.dry_receipt()
+
         def changed(endpoint):
             response = self.api_response(endpoint)
             if "artifacts?" in endpoint:
                 response["artifacts"][0]["digest"] = "sha256:" + "9" * 64
             return response
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(upload=True, expected=dry, api=changed)
         self.assertEqual(self.commits, [])
@@ -1218,21 +1297,25 @@ class PublicationBoundaryTests(PublicBundleFixture):
             self.download(source, destination)
             with destination.open("ab") as stream:
                 stream.write(b"changed")
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(download=corrupt_download)
         self.assertFalse(self.work.exists())
         dry = self.dry_receipt()
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(
-                upload=True, expected=dry,
+                upload=True,
+                expected=dry,
                 commit=evidence.pub.ReleaseError("parent advanced"),
             )
         self.assertEqual(self.commits, [])
         self.assertFalse(self.work.exists())
+
         def corrupt_readback(repo, path, revision):
             cached = self.public_download(repo, path, revision)
             cached.write_bytes(b"wrong")
             return cached
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(upload=True, expected=dry, public_download=corrupt_readback)
         self.assertEqual(len(self.commits), 1)
@@ -1248,7 +1331,9 @@ class PublicationBoundaryTests(PublicBundleFixture):
             self.preserve()
         self.assertFalse(self.work.exists())
         self.hub.private = False
-        with patch.object(evidence.shutil, "disk_usage", return_value=types.SimpleNamespace(free=0)):
+        with patch.object(
+            evidence.shutil, "disk_usage", return_value=types.SimpleNamespace(free=0)
+        ):
             with self.assertRaises(evidence.pub.ReleaseError):
                 self.preserve()
         self.assertEqual(self.commits, [])
@@ -1257,18 +1342,21 @@ class PublicationBoundaryTests(PublicBundleFixture):
         dry = self.dry_receipt()
         self.preserve(upload=True, expected=dry)
         previous_downloads = len(self.transfers)
+
         def expired(endpoint):
             response = self.api_response(endpoint)
             if "artifacts?" in endpoint:
                 response["artifacts"][0]["expired"] = True
             return response
+
         receipt, _, strict, commits = self.preserve(api=expired)
         self.assertEqual((strict, commits, len(self.transfers)), (0, 0, previous_downloads))
         self.assertFalse(receipt["coverage_complete"])
         self.assertEqual(receipt["verified_runs"], 1)
-        self.assertEqual(receipt["retained_recoveries"], {
-            "123-1": {"hub_revision": HUB_COMMIT, "provider_status": "requalification_required"}
-        })
+        self.assertEqual(
+            receipt["retained_recoveries"],
+            {"123-1": {"hub_revision": HUB_COMMIT, "provider_status": "requalification_required"}},
+        )
         self.assertEqual(receipt["exclusions"][0]["reason"], "provider_requalification_required")
         self.assertEqual(receipt["exclusions"][0]["retention"], "immutable_copy_available")
         write_json(dry, receipt)
@@ -1285,22 +1373,21 @@ class PublicationBoundaryTests(PublicBundleFixture):
         changed_archive = self.zipped + b"invented alternate carrier"
         changed_hash = evidence.digest(changed_archive)
         self.hub.files = {
-            path.replace(original_hash, changed_hash): raw
-            for path, raw in self.hub.files.items()
+            path.replace(original_hash, changed_hash): raw for path, raw in self.hub.files.items()
         }
         archive_path = next(path for path in self.hub.files if path.endswith("/artifact.zip"))
         self.hub.files[archive_path] = changed_archive
         record_path = next(path for path in self.hub.files if path.endswith("/verification.json"))
         record = evidence.document(self.hub.files[record_path])
-        record["source_artifact"].update(
-            size_bytes=len(changed_archive), sha256=changed_hash
-        )
+        record["source_artifact"].update(size_bytes=len(changed_archive), sha256=changed_hash)
         self.hub.files[record_path] = evidence.canonical(record)
+
         def expired(endpoint):
             response = self.api_response(endpoint)
             if "artifacts?" in endpoint:
                 response["artifacts"][0]["expired"] = True
             return response
+
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "reviewed seed artifact changed"):
             self.preserve(api=expired)
         self.assertEqual(len(self.commits), 1)
@@ -1316,10 +1403,12 @@ class PublicationBoundaryTests(PublicBundleFixture):
         evidence.batch.build_index([run_dir], folder / "rare-disease-summary-index.json")
         future_files = {
             path.relative_to(folder).as_posix(): path.read_bytes()
-            for path in folder.rglob("*") if path.is_file()
+            for path in folder.rglob("*")
+            if path.is_file()
         }
         future_zip = make_zip(future_files)
         expired_identity = False
+
         def response(endpoint):
             if endpoint.startswith("actions/workflows/"):
                 return {"total_count": 2, "workflow_runs": [provider_run(), future]}
@@ -1327,7 +1416,8 @@ class PublicationBoundaryTests(PublicBundleFixture):
                 return future
             if endpoint == "actions/runs/124/artifacts?per_page=100":
                 row = provider_artifact(
-                    self.profile, future,
+                    self.profile,
+                    future,
                     id=458 if expired_identity else 457,
                     size_in_bytes=len(future_zip),
                     digest="sha256:" + evidence.digest(future_zip),
@@ -1335,11 +1425,13 @@ class PublicationBoundaryTests(PublicBundleFixture):
                 )
                 return {"total_count": 1, "artifacts": [row]}
             return self.api_response(endpoint)
+
         def download(source, destination):
             if source["artifact_id"] == 457:
                 destination.write_bytes(future_zip)
             else:
                 self.download(source, destination)
+
         receipt, _, _, _ = self.preserve(api=response, download=download)
         dry = self.base / "two-public-runs.json"
         write_json(dry, receipt)
@@ -1349,9 +1441,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
         self.assertEqual(published["verified_runs"], 2)
         self.assertTrue(published["coverage_complete"])
         expired_identity = True
-        with self.assertRaisesRegex(
-            evidence.pub.ReleaseError, "expired provider identity differs"
-        ):
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "expired provider identity differs"):
             self.preserve(api=response, download=download)
         self.assertEqual(len(self.commits), 1)
         self.assertFalse(self.work.exists())
@@ -1362,6 +1452,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
             if "artifacts?" in endpoint:
                 response["artifacts"][0]["expired"] = True
             return response
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(api=expired)
         self.assertEqual(self.transfers, [])
@@ -1371,11 +1462,13 @@ class PublicationBoundaryTests(PublicBundleFixture):
     def test_retained_identity_ambiguity_and_corrupted_source_companion_fail_closed(self):
         dry = self.dry_receipt()
         self.preserve(upload=True, expected=dry)
+
         def expired(endpoint):
             response = self.api_response(endpoint)
             if "artifacts?" in endpoint:
                 response["artifacts"][0]["expired"] = True
             return response
+
         verification = next(name for name in self.hub.files if name.endswith("/verification.json"))
         ambiguous = verification.replace(evidence.digest(self.zipped), "9" * 64)
         self.hub.files[ambiguous] = self.hub.files[verification]
@@ -1391,6 +1484,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
 
     def test_postcommit_reads_complete_zip_bytes_even_when_member_contents_are_unchanged(self):
         dry = self.dry_receipt()
+
         def changed_header(repo, path, revision):
             cached = self.public_download(repo, path, revision)
             if path.endswith("/source-context.zip"):
@@ -1398,6 +1492,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
                 raw[10] ^= 1
                 cached.write_bytes(raw)
             return cached
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(upload=True, expected=dry, public_download=changed_header)
         self.assertEqual(len(self.commits), 1)
@@ -1410,28 +1505,35 @@ class PublicationBoundaryTests(PublicBundleFixture):
         manifest["mode"] = "private-status"
         modified["rare-disease-plan/output-manifest.json"] = evidence.canonical(manifest)
         private_zip = make_zip(modified)
+
         def response(endpoint):
             if endpoint.startswith("actions/workflows/"):
                 return {"total_count": 2, "workflow_runs": [provider_run(), future]}
             if endpoint == "actions/runs/124/artifacts?per_page=100":
                 row = provider_artifact(
-                    self.profile, future, id=457, size_in_bytes=len(private_zip),
+                    self.profile,
+                    future,
+                    id=457,
+                    size_in_bytes=len(private_zip),
                     digest="sha256:" + evidence.digest(private_zip),
                 )
                 return {"total_count": 1, "artifacts": [row]}
             return self.api_response(endpoint)
+
         def download(source, destination):
             if source["artifact_id"] == 457:
                 destination.write_bytes(private_zip)
             else:
                 self.download(source, destination)
+
         receipt, _, _, commits = self.preserve(api=response, download=download)
         self.assertEqual(commits, 0)
         self.assertEqual([row["run_id"] for row in receipt["selection"]], [123])
         self.assertEqual(receipt["verified_runs"], 1)
         self.assertFalse(receipt["coverage_complete"])
-        self.assertEqual(receipt["exclusions"][0]["reason"],
-                         "producer_mode_outside_public_planning_profile")
+        self.assertEqual(
+            receipt["exclusions"][0]["reason"], "producer_mode_outside_public_planning_profile"
+        )
         self.assertEqual(receipt["exclusions"][0]["retention"], "not_permitted_by_profile")
 
     def test_absent_reviewed_seed_cannot_claim_a_complete_empty_retention(self):
@@ -1439,6 +1541,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
             if endpoint.startswith("actions/workflows/"):
                 return {"total_count": 0, "workflow_runs": []}
             raise AssertionError(endpoint)
+
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(api=empty)
         self.assertEqual(self.commits, [])
@@ -1465,9 +1568,11 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             "GITHUB_REPOSITORY_ID": "1467227964",
         }
         self.enterContext(patch.object(evidence, "ROOT", self.root))
-        self.enterContext(patch.object(evidence, "__file__", str(
-            self.root / "tools/hf-release/rare_disease_evidence.py"
-        )))
+        self.enterContext(
+            patch.object(
+                evidence, "__file__", str(self.root / "tools/hf-release/rare_disease_evidence.py")
+            )
+        )
         for module, name in (
             (evidence.pub, "tools/hf-release/publisher.py"),
             (evidence.pipeline, "tools/hf-release/pipeline.py"),
@@ -1480,19 +1585,24 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             self.enterContext(patch.object(module, "__file__", str(self.root / name)))
         self.enterContext(patch.dict(os.environ, self.environment))
         self.calls = []
+
         def checkout(command, **kwargs):
             self.calls.append((command, kwargs))
             return PUBLISHER if "rev-parse" in command else ""
+
         self.enterContext(patch.object(evidence.subprocess, "check_output", side_effect=checkout))
-        self.api = self.enterContext(patch.object(
-            evidence, "read_api",
-            return_value={
-                "id": 1467227964,
-                "full_name": "edithatogo/rare-venomics",
-                "private": False,
-                "visibility": "public",
-            },
-        ))
+        self.api = self.enterContext(
+            patch.object(
+                evidence,
+                "read_api",
+                return_value={
+                    "id": 1467227964,
+                    "full_name": "edithatogo/rare-venomics",
+                    "private": False,
+                    "visibility": "public",
+                },
+            )
+        )
         self.context = self.enterContext(patch.object(evidence.gate, "require_context"))
         self.current = self.enterContext(patch.object(evidence.gate, "require_current_source"))
 
@@ -1509,7 +1619,9 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             self.assertEqual(options["timeout"], 60)
             self.assertEqual(options["stderr"], subprocess.PIPE)
         self.assertTrue(any("ls-files" in command for command, _ in self.calls))
-        self.assertTrue(any("diff" in command and "--quiet" in command for command, _ in self.calls))
+        self.assertTrue(
+            any("diff" in command and "--quiet" in command for command, _ in self.calls)
+        )
 
     def test_wrong_root_module_runner_source_or_private_repository_cannot_authorize_upload(self):
         with self.assertRaises(evidence.pub.ReleaseError):
@@ -1571,9 +1683,7 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
                 patch.object(evidence.pub, "public_download") as download,
             ):
                 with self.assertRaises(evidence.pub.ReleaseError):
-                    evidence.bound_hub_file(
-                        hub, HUB_PARENT, path, limit, expected_size=expected
-                    )
+                    evidence.bound_hub_file(hub, HUB_PARENT, path, limit, expected_size=expected)
                 download.assert_not_called()
 
     def test_target_requires_existing_public_immutable_hub(self):
@@ -1589,20 +1699,28 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
 
     def arguments(self, receipt):
         return [
-            "--source-revision", PUBLISHER,
-            "--work", str(self.base / "ephemeral"),
-            "--receipt", str(receipt),
+            "--source-revision",
+            PUBLISHER,
+            "--work",
+            str(self.base / "ephemeral"),
+            "--receipt",
+            str(receipt),
         ]
 
     def test_cli_success_and_failure_receipts_never_expose_arbitrary_exception_details(self):
-        for name, error in (("success", None), ("failure", RuntimeError("private request details"))):
+        for name, error in (
+            ("success", None),
+            ("failure", RuntimeError("private request details")),
+        ):
             path = self.base / f"{name}.json"
+
             def preserve(*args, error=error, **kwargs):
                 if error is not None:
                     raise error
                 args[4].update(status="dry_run_verified")
                 self.assertFalse(args[3])
                 self.assertIsNone(kwargs["expected_dry_run"])
+
             with patch.object(evidence, "preserve", side_effect=preserve):
                 self.assertEqual(evidence.main(self.arguments(path)), int(error is not None))
             raw = path.read_text()
@@ -1634,9 +1752,10 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
         path = self.base / "publication.json"
         dry = self.base / "dry.json"
         with patch.object(evidence, "preserve") as preserve:
-            self.assertEqual(evidence.main([
-                *self.arguments(path), "--upload", "--expected-dry-run", str(dry)
-            ]), 0)
+            self.assertEqual(
+                evidence.main([*self.arguments(path), "--upload", "--expected-dry-run", str(dry)]),
+                0,
+            )
         self.assertTrue(preserve.call_args.args[3])
         self.assertEqual(preserve.call_args.kwargs["expected_dry_run"], dry)
 
@@ -1988,7 +2107,9 @@ class OfflineCoverageTests(unittest.TestCase):
 
         # Already-published upload path
         for item in payloads:
-            hub.files[item.path_in_repo] = archive_bytes if item.path_in_repo.endswith("/artifact.zip") else comp_bytes
+            hub.files[item.path_in_repo] = (
+                archive_bytes if item.path_in_repo.endswith("/artifact.zip") else comp_bytes
+            )
         pub_receipt = {}
         with (
             patch.object(evidence, "require_source"),
@@ -2059,7 +2180,9 @@ class OfflineCoverageTests(unittest.TestCase):
         plan_dir = bundle / "rare-disease-plan"
         plan_dir.mkdir(parents=True)
         inv_path = bundle / "rare-disease-hub-inventory.json"
-        write_json(inv_path, {"source_revision": PRODUCER, "hub_revision": HUB_PARENT, "cohort_inputs": []})
+        write_json(
+            inv_path, {"source_revision": PRODUCER, "hub_revision": HUB_PARENT, "cohort_inputs": []}
+        )
         frozen_base = {
             "source_revision": PRODUCER,
             "catalogue": {"path": "research/catalogue.json", "sha256": "a" * 64},
@@ -2070,7 +2193,11 @@ class OfflineCoverageTests(unittest.TestCase):
         expected_frozen = {
             **frozen_base,
             "arrivals": {},
-            "cohort_inventory": {"source_revision": PRODUCER, "hub_revision": HUB_PARENT, "cohort_inputs": []},
+            "cohort_inventory": {
+                "source_revision": PRODUCER,
+                "hub_revision": HUB_PARENT,
+                "cohort_inputs": [],
+            },
             "cohort_arrivals": {},
             "inventory_receipt_sha256": evidence.digest(inv_path.read_bytes()),
         }
@@ -2109,7 +2236,9 @@ class OfflineCoverageTests(unittest.TestCase):
             patch.object(evidence.orchestration, "arrival_states", return_value={}),
             patch.object(evidence.orchestration, "STUDIES", {"t1": ["s1"]}),
             patch.object(evidence.orchestration, "study_inputs", return_value={}),
-            patch.object(evidence.orchestration, "disposition", return_value={"reason_codes": ["r2"]}),
+            patch.object(
+                evidence.orchestration, "disposition", return_value={"reason_codes": ["r2"]}
+            ),
             patch.object(evidence.batch, "finish_manifest", side_effect=fake_finish),
         ):
             evidence.verify_canonical_run(self.base, work, expected_frozen, manifest)

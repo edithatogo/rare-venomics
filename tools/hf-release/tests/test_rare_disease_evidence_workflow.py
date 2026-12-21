@@ -122,9 +122,7 @@ class HostedRareDiseaseWorkflow(shell.WorkflowShellFixture):
         self.assertEqual(
             receipts, [self.evidence / "dry-run.json", self.evidence / "publication.json"]
         )
-        self.assertEqual(
-            self.option(publish["arguments"], "--expected-dry-run"), str(receipts[0])
-        )
+        self.assertEqual(self.option(publish["arguments"], "--expected-dry-run"), str(receipts[0]))
         self.assertTrue(
             all(not receipt.is_relative_to(path) for receipt in receipts for path in paths)
         )
