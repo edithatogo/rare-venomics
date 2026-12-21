@@ -53,7 +53,7 @@ jobs:
           test "$checkout_revision" = "$GITHUB_SHA"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Build and verify Layered Hybrid GraphRAG snapshot
         run: |
@@ -157,11 +157,11 @@ jobs:
       - name: Set up isolated encoder Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: '3.12.16'
+          python-version: '3.15.3'
       - name: Set up pinned projection tooling
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Retain exact source and locked model identity
         id: source
