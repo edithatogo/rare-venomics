@@ -82,7 +82,7 @@ jobs:
       - name: Set up optional runtime Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.15.3'
+          python-version: '3.12.16'
       - name: Run offline contracts without optional dependencies
         run: >-
           python -m unittest
