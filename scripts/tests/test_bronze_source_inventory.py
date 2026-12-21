@@ -189,6 +189,9 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             self.assertIsNone(row["files"][0]["source_checksum_algorithm"])
             self.assertEqual(row["files"][0]["source_checksum"], "f" * 40)
             self.assertEqual(row["source_license_label"], "CC0")
+            self.assertEqual(len(row["metadata_responses"]), 2)
+            self.assertNotIn("failure_stage", row)
+            self.assertNotIn("error_code", row)
         other = [row for key, row in rows.items() if key not in inv.PRIDE_IDS]
         self.assertTrue(all(row["status"] == "not_enumerated_by_this_adapter" for row in other))
         self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
@@ -204,6 +207,8 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertEqual(rows[inv.PRIDE_IDS[0]]["status"], "complete_primary_response_enumerated")
         self.assertFalse(rows[inv.PRIDE_IDS[0]]["checkpoint_files_complete"]["datasets"])
         self.assertEqual(rows[inv.PRIDE_IDS[1]]["status"], "provider_attempt_failed")
+        self.assertEqual(rows[inv.PRIDE_IDS[1]]["failure_stage"], "provider_attempt")
+        self.assertEqual(rows[inv.PRIDE_IDS[1]]["error_code"], "native_provider_attempt_failed")
         self.assertEqual(rows[inv.PRIDE_IDS[2]]["status"], "not_observed_in_checkpoint")
         self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
 
@@ -254,7 +259,39 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             raise AssertionError(change)
         rows = self.receive()
         self.assertEqual(rows[inv.PRIDE_IDS[0]]["status"], "complete_primary_response_enumerated")
-        self.assertEqual(rows[accession]["status"], "metadata_qualification_failed")
+        failed = rows[accession]
+        self.assertEqual(failed["status"], "metadata_qualification_failed")
+        expected = {
+            "project": ("source_structure", "project_accession_mismatch", 2),
+            "paginated": ("source_structure", "source_response_shape_mismatch", 2),
+            "membership": ("file_projection", "file_membership_shape_mismatch", 2),
+            "duplicate-file": ("file_projection", "source_object_duplicate", 2),
+            "size": ("file_projection", "file_size_invalid", 2),
+            "checksum": ("file_projection", "file_checksum_invalid", 2),
+            "locations": ("file_projection", "file_metadata_shape_mismatch", 2),
+            "native": ("file_projection", "native_file_projection_mismatch", 2),
+            "count": ("native_projection", "native_denominator_or_request_mismatch", 2),
+            "duplicate-source": ("source_checkpoint", "source_checkpoint_duplicate", 0),
+            "redirect": ("file_response", "response_identity_mismatch", 1),
+            "duplicate-response": ("file_response", "response_missing_or_duplicate", 1),
+            "cache-reused": ("file_response", "response_identity_mismatch", 1),
+            "hash": ("file_response", "response_hash_mismatch", 1),
+            "bytes": ("file_response", "response_size_mismatch", 1),
+            "request-binding": ("native_projection", "native_denominator_or_request_mismatch", 2),
+        }
+        stage, code, response_count = expected[change]
+        self.assertEqual((failed["failure_stage"], failed["error_code"]), (stage, code))
+        responses = failed.get("metadata_responses", [])
+        self.assertEqual(len(responses), response_count)
+        for response in responses:
+            request = next(row for row in self.requests if row["url"] == response["source_url"])
+            self.assertEqual(response["sha256"], request["sha256"])
+            self.assertEqual(response["size_bytes"], request["bytes"])
+            self.assertFalse(response["redirect_observed"])
+            self.assertFalse(response["cache_reused"])
+        self.assertIsNone(failed["source_file_count"])
+        self.assertEqual(failed["files"], [])
+        self.assertEqual(len(rows), 18)
         self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
 
     def test_changed_or_ambiguous_source_is_rejected_without_losing_other_sources(self):
@@ -278,6 +315,139 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         ):
             with self.subTest(change=change):
                 self.bad_case(change)
+
+    def test_decode_failures_retain_only_verified_response_identity_and_closed_codes(self):
+        marker = SYNTHETIC_OPAQUE_MARKER.encode()
+        cases = (
+            (b'{"' + marker + b'":', "metadata_json_invalid"),
+            (b"\xff" + marker, "metadata_encoding_invalid"),
+            (b'{"a":1,"a":2}', "metadata_duplicate_key"),
+            (b'{"a":NaN}', "metadata_nonfinite_value"),
+        )
+        accession = inv.PRIDE_IDS[0]
+        for files in (False, True):
+            for raw, code in cases:
+                with self.subTest(files=files, code=code):
+                    self.datasets.clear()
+                    self.files.clear()
+                    self.requests.clear()
+                    self.fixture(accession)
+                    request = next(
+                        row for row in self.requests if row["url"] == inv.endpoint(accession, files)
+                    )
+                    (self.work / "cache" / request["cache_object"]).write_bytes(raw)
+                    request.update(bytes=len(raw), sha256=inv.acquisition.digest(raw))
+                    row = self.receive()[accession]
+                    self.assertEqual(row["status"], "metadata_qualification_failed")
+                    self.assertEqual(
+                        row["failure_stage"], "file_response" if files else "project_response"
+                    )
+                    self.assertEqual(row["error_code"], code)
+                    responses = row["metadata_responses"]
+                    self.assertEqual(len(responses), 2 if files else 1)
+                    self.assertEqual(responses[-1]["sha256"], inv.acquisition.digest(raw))
+                    self.assertEqual(responses[-1]["size_bytes"], len(raw))
+                    self.assertEqual(row["files"], [])
+                    self.assertIsNone(row["source_file_count"])
+                    self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(row).decode())
+
+    def test_failed_project_hash_does_not_claim_unverified_response_receiving(self):
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        self.requests[0]["sha256"] = "0" * 64
+        row = self.receive()[accession]
+        self.assertEqual(row["status"], "metadata_qualification_failed")
+        self.assertEqual(row["failure_stage"], "project_response")
+        self.assertEqual(row["error_code"], "response_hash_mismatch")
+        self.assertEqual(row["metadata_responses"], [])
+        self.assertIsNone(row["source_file_count"])
+
+    def test_unowned_error_text_cannot_impersonate_a_projection_validator(self):
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        with patch.object(
+            inv, "file_projection", side_effect=ValueError("declared checksum shape differs")
+        ):
+            row = self.receive()[accession]
+        self.assertEqual(row["status"], "metadata_qualification_failed")
+        self.assertEqual(row["failure_stage"], "file_projection")
+        self.assertEqual(row["error_code"], "unexpected_error")
+        self.assertEqual(len(row["metadata_responses"]), 2)
+        self.assertEqual(row["files"], [])
+        self.assertNotIn("declared checksum shape differs", inv.encoded(row).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(row).decode())
+
+    def test_unknown_diagnostic_stage_and_code_are_closed(self):
+        error = inv.InventoryValidationError(SYNTHETIC_OPAQUE_MARKER)
+        self.assertEqual(
+            inv.failure_fields(error, SYNTHETIC_OPAQUE_MARKER),
+            {"failure_stage": "unknown", "error_code": "unexpected_error"},
+        )
+        error.error_code = SYNTHETIC_OPAQUE_MARKER
+        self.assertEqual(
+            inv.failure_fields(error, "file_projection"),
+            {"failure_stage": "file_projection", "error_code": "unexpected_error"},
+        )
+
+    def checksum_row(self, source_checksum, native_checksum):
+        self.datasets.clear()
+        self.files.clear()
+        self.requests.clear()
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        self.change_response(
+            accession, True, lambda value: value[0].update(checksum=source_checksum)
+        )
+        self.files[-1]["source_checksum"] = native_checksum
+        return self.receive()[accession]
+
+    def test_empty_null_and_hex_checksums_preserve_declared_values_and_holds(self):
+        for checksum, declared in (("", False), (None, False), ("A" * 40, True), ("f" * 128, True)):
+            with self.subTest(checksum=checksum):
+                row = self.checksum_row(checksum, checksum)
+                self.assertEqual(row["status"], "complete_primary_response_enumerated")
+                self.assertEqual(row["source_file_count"], 1)
+                item = row["files"][0]
+                self.assertEqual(item["source_checksum"], checksum)
+                self.assertIs(item["source_checksum_declared"], declared)
+                self.assertIsNone(item["source_checksum_algorithm"])
+                self.assertFalse(item["download_verified"])
+                self.assertFalse(item["filename_and_locations_disclosed"])
+                for key in (
+                    "full_source_backup_complete",
+                    "rights_review_complete",
+                    "scientific_admission",
+                    "payloads_downloaded",
+                ):
+                    self.assertFalse(row[key])
+                self.assertEqual(len(row["metadata_responses"]), 2)
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(row).decode())
+
+    def test_missing_checksum_still_requires_exact_native_literal_agreement(self):
+        for source_checksum, native_checksum in (
+            ("", None),
+            (None, ""),
+            ("", "a" * 40),
+            ("a" * 40, ""),
+        ):
+            with self.subTest(source_checksum=source_checksum, native_checksum=native_checksum):
+                row = self.checksum_row(source_checksum, native_checksum)
+                self.assertEqual(row["status"], "metadata_qualification_failed")
+                self.assertEqual(row["failure_stage"], "file_projection")
+                self.assertEqual(row["error_code"], "native_file_projection_mismatch")
+                self.assertEqual(row["files"], [])
+                self.assertIsNone(row["source_file_count"])
+                self.assertEqual(len(row["metadata_responses"]), 2)
+
+    def test_missing_checksum_does_not_admit_whitespace_nonhex_or_oversized_values(self):
+        for checksum in (" ", "\t", "\n", " f", "f ", "not-hex", "f" * 129, 0, False, [], {}):
+            with self.subTest(checksum=checksum):
+                row = self.checksum_row(checksum, checksum)
+                self.assertEqual(row["status"], "metadata_qualification_failed")
+                self.assertEqual(row["failure_stage"], "file_projection")
+                self.assertEqual(row["error_code"], "file_checksum_invalid")
+                self.assertEqual(row["files"], [])
+                self.assertIsNone(row["source_file_count"])
 
     def test_shared_project_membership_matches_native_without_new_requests(self):
         accession = inv.PRIDE_IDS[0]
@@ -525,11 +695,42 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertNotIn(
             SYNTHETIC_OPAQUE_MARKER, destination.read_text() + stdout.getvalue() + stderr.getvalue()
         )
+        observed = json.loads(destination.read_bytes())
+        self.assertEqual(observed["failure_stage"], "native_inventory")
+        self.assertEqual(observed["error_code"], "unexpected_error")
         original = destination.read_bytes()
         with patch.object(inv, "require_source") as guard:
             self.assertEqual(inv.main(command), 1)
             guard.assert_not_called()
         self.assertEqual(destination.read_bytes(), original)
+
+    def test_input_validation_failure_is_closed_and_precedes_native_execution(self):
+        destination = self.base / "input-failure.json"
+        command = [
+            "--source-revision",
+            REVISION,
+            "--work-dir",
+            str(self.work),
+            "--receipt",
+            str(destination),
+        ]
+        with (
+            patch.object(inv, "require_source"),
+            patch.object(
+                inv,
+                "load_input",
+                side_effect=inv.InventoryValidationError("fixed metadata input differs"),
+            ),
+            patch.object(inv, "enumerate_sources") as native,
+        ):
+            self.assertEqual(inv.main(command), 1)
+        native.assert_not_called()
+        observed = json.loads(destination.read_bytes())
+        self.assertEqual(observed["status"], "failed")
+        self.assertEqual(observed["failure"], "fixed_metadata_boundary_failed")
+        self.assertEqual(observed["failure_stage"], "input_contract")
+        self.assertEqual(observed["error_code"], "input_contract_mismatch")
+        self.assertFalse(self.work.exists())
 
     def test_receipt_work_symlink_race_and_size_bounds(self):
         destination = self.base / "receipt.json"

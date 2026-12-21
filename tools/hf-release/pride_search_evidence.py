@@ -13,6 +13,7 @@ import sys
 import time
 from pathlib import Path, PureWindowsPath
 from typing import Any, cast
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 
 import huggingface_hub.constants as hf_constants
@@ -344,10 +345,13 @@ def select_search(raw: bytes) -> tuple[str, str, Record]:
 def provider_digest(raw: bytes, selected_name: str) -> str:
     verify_bytes(raw, "checksum_list_size_bytes", "checksum_list_sha256")
     matches: list[str] = []
-    for line in raw.decode("utf-8").splitlines():
+    for index, line in enumerate(raw.decode("utf-8").splitlines()):
         if not line.strip():
             continue
         require(len(line) <= 4096, "checksum metadata line exceeds bound")
+        if index == 0 and line == "#Checksum File":
+            continue
+        require(not line.lstrip().startswith("#"), "checksum metadata header differs")
         first = re.fullmatch(r"([0-9a-fA-F]{40})\s+\*?(.+)", line)
         last = re.fullmatch(r"(.+?)\s+([0-9a-fA-F]{40})", line)
         require((first is None) != (last is None), "checksum metadata shape is ambiguous")
@@ -572,21 +576,27 @@ def external_path(path: Path) -> Path:
 
 
 def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Record) -> None:
+    receipt["stage"] = "source_validation"
     require_source(root, revision, upload)
     receipt["source_bindings"] = {
         path: acquisition.digest(pub.local_path(root, path).read_bytes()) for path in CODE
     }
+    receipt["stage"] = "contract_validation"
     contract, contract_raw = read_contract(root)
     receipt["selector_contract_sha256"] = acquisition.digest(contract_raw)
     receipt["review_decision"] = contract["review"]["decision"]
     if upload:
         # The actual held contract stops before auth, Strict wait or source transfer.
+        receipt["stage"] = "publication_review"
         require_approval(root, contract)
+    receipt["stage"] = "temporary_work"
     work = external_path(work)
     require_cache(work)
     if upload:
+        receipt["stage"] = "strict_wait"
         receipt["strict_gate"] = gate.wait_for_strict(revision)
         require_source(root, revision, True)
+    receipt["stage"] = "temporary_work"
     work = external_path(work)
     require_cache(work)
     work.mkdir(mode=0o700)
@@ -594,6 +604,7 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
     try:
         require_cache(work)
         metadata = work / "private-metadata.json"
+        receipt["stage"] = "metadata_download"
         download(
             METADATA_URL,
             metadata,
@@ -601,8 +612,10 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             SOURCE["metadata_sha256"],
             acquisition.digest(contract_raw),
         )
+        receipt["stage"] = "metadata_selection"
         name, url, selection = select_search(metadata.read_bytes())
         checksum = work / "private-checksum-list.txt"
+        receipt["stage"] = "checksum_download"
         download(
             CHECKSUM_URL,
             checksum,
@@ -610,8 +623,10 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             SOURCE["checksum_list_sha256"],
             acquisition.digest(contract_raw),
         )
+        receipt["stage"] = "checksum_selection"
         expected_sha1 = provider_digest(checksum.read_bytes(), name)
         payload = work / PAYLOAD_NAME
+        receipt["stage"] = "payload_download"
         download(
             url,
             payload,
@@ -619,14 +634,17 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             SOURCE["payload_sha256"],
             acquisition.digest(contract_raw),
         )
+        receipt["stage"] = "payload_digest"
         sha1 = hashlib.sha1(usedforsecurity=False)
         with payload.open("rb") as stream:
             for block in iter(lambda: stream.read(pub.CHUNK), b""):
                 sha1.update(block)
         require(sha1.hexdigest() == expected_sha1, "computed selected-object SHA-1 differs")
+        receipt["stage"] = "release_preparation"
         manifest, manifest_raw, payloads = prepare_release(
             root, work, revision, contract, contract_raw
         )
+        receipt["stage"] = "source_recheck"
         require_source(root, revision, upload)
         receipt.update(
             status="dry_run_verified",
@@ -644,14 +662,19 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
             ],
         )
         if upload:
+            receipt["stage"] = "publication"
             publish(root, work, revision, contract, manifest, manifest_raw, payloads, receipt)
     finally:
         try:
             shutil.rmtree(work)
+        except Exception:
+            receipt["stage"] = "cleanup"
+            raise
         finally:
             complete = not work.exists() and not work.is_symlink()
             receipt["temporary_bytes_cleanup_complete"] = complete
             if not complete:
+                receipt["stage"] = "cleanup"
                 receipt["publication_verified"] = False
         require(complete, "SEARCH temporary cleanup is incomplete")
 
@@ -665,6 +688,25 @@ def write_receipt(path: Path, work: Path, receipt: Record) -> None:
     path = external_path(path)
     with path.open("xb") as stream:
         stream.write(raw)
+
+
+def failure_code(error: Exception) -> str:
+    """Return only fixed categories, never provider messages or exception names."""
+    if isinstance(error, (TimeoutError, subprocess.TimeoutExpired)):
+        return "operation_timed_out"
+    if isinstance(error, HTTPError):
+        return "http_response_rejected"
+    if isinstance(error, URLError):
+        return "transport_failed"
+    if isinstance(error, (gate.GateError, subprocess.SubprocessError)):
+        return "source_check_failed"
+    if isinstance(error, pub.ReleaseError):
+        return "contract_rejected"
+    if isinstance(error, OSError):
+        return "io_failed"
+    if isinstance(error, ValueError):
+        return "value_rejected"
+    return "unexpected_failure"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -690,17 +732,22 @@ def main(argv: list[str] | None = None) -> int:
         "filename_and_locations_disclosed": False,
         "raw_category_objects_downloaded": 0,
         "temporary_bytes_cleanup_complete": None,
+        "stage": "argument_paths",
     }
     try:
         destination = external_path(args.receipt)
         work = external_path(args.work_dir)
         require(not destination.is_relative_to(work), "SEARCH receipt is inside ephemeral work")
         preserve(ROOT, work, args.source_revision, args.upload, receipt)
+        receipt["stage"] = "complete"
         code = 0
-    except Exception:
+    except Exception as error:
         # Even third-party exceptions may quote the private source URL or native path.
         receipt.update(
-            status="failed", failure="opaque_search_boundary_failed", publication_verified=False
+            status="failed",
+            failure="opaque_search_boundary_failed",
+            failure_code=failure_code(error),
+            publication_verified=False,
         )
         if receipt.get("hub_commit") is not None:
             receipt["publication"] = True
