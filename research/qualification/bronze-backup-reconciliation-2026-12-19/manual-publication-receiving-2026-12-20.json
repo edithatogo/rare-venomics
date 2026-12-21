@@ -1,0 +1,1466 @@
+{
+  "schema_version": 1,
+  "record_type": "manual_publication_receiving",
+  "observation_date_utc": "2026-12-20",
+  "receiving_document_base_revision": "f73ad8e0154237f93c9fb655e123488fe0b2d347",
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "execution_source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "execution_source_git_tree": "b1bbc4effd0c74910adb652c926f6084a77ec423",
+  "scope": "Observed manual reference qualification, additional performance canary preservation, Silver and Graph publication, and failed Gold pre-publication qualification.",
+  "all_priorities_complete": false,
+  "scientific_admission": false,
+  "evidence_handling": {
+    "receiving_scope": "Provider metadata archives received into bounded memory, provider SHA-256 and complete ZIP CRC checked, selected JSON records parsed.",
+    "local_repository_execution": false,
+    "local_scientific_execution": false,
+    "local_dataset_retention": false,
+    "raw_datasets_embedded": false,
+    "embedding_vectors_embedded": false,
+    "matrix_rows_embedded": false,
+    "private_locations_embedded": false,
+    "credentials_or_signed_urls_embedded": false,
+    "full_runtime_sboms_embedded": false,
+    "receipt_representation": "original_sha256 and original_size_bytes identify the exact original ZIP member bytes. complete_parsed_json preserves all parsed field values but not original whitespace. selected_safe_metadata_projection explicitly omits listed fields and is not represented as the original byte sequence.",
+    "hosted_verification_scope": "Full-byte dataset and publication readback statements below are observations from source-bound completed hosted workflow receipts; the receiving session downloaded metadata evidence only."
+  },
+  "strict_authority": {
+    "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+    "workflow_id": 426826710,
+    "workflow_path": ".github/workflows/ci.yml",
+    "run_id": 50522831169,
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50522831169",
+    "binding": "Exact authority appears in the retained manual gate receipts or the retained publication receipt's strict_gate. Gold has a separately received gate artifact despite its subsequent dry qualification failure."
+  },
+  "manual_publication_chain": [
+    {
+      "target": "hosted-performance",
+      "run_id": 50564217935,
+      "hub_parent_commit": "f939bfc7e865b58faacd405f26c4bfcac0c0a048",
+      "hub_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+      "objects": 4,
+      "bytes": 24116
+    },
+    {
+      "target": "hosted-silver",
+      "run_id": 50564610729,
+      "hub_parent_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+      "hub_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+      "objects": 8,
+      "bytes": 66793
+    },
+    {
+      "target": "hosted-graph",
+      "run_id": 50564947793,
+      "hub_parent_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+      "hub_commit": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+      "objects": 9,
+      "bytes": 8281274
+    }
+  ],
+  "reference_check": {
+    "workflow_run": {
+      "run_id": 50563599272,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50563599272",
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "workflow_id": 426746416,
+      "event": "workflow_dispatch",
+      "target": "hosted-reference-check",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at_utc": "2026-12-20T01:12:41Z",
+      "provider_completed_update_at_utc": "2026-12-20T01:13:32Z",
+      "target_job_id": 156019578516,
+      "strict_gate_job_id": 156019483144
+    },
+    "observed_status": "dry_run_verified",
+    "publication_attempted": false,
+    "published_objects": 0,
+    "proposed_objects": 6,
+    "rights_decision": "rights_hold",
+    "public_review_checks_passed": false,
+    "production_accepted": false,
+    "scientific_admission": false,
+    "whole_archive_publication": false,
+    "carrier_identity": {
+      "artifact_id": 16289190101,
+      "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+      "member_count": 102,
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_attempt": 1,
+      "run_id": 48306234909,
+      "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+      "size_bytes": 53089906,
+      "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+      "workflow_path": ".github/workflows/native-reference.yml"
+    },
+    "derivative_qualification": {
+      "gene_pair_rows": 344498,
+      "denominator_rows": 408966,
+      "schema_verified": true,
+      "native_notices_verified": true
+    },
+    "interpretation": {
+      "public_payload_count": "Six proposed objects were qualified; this is not a count of published objects.",
+      "resource_digests": "serialized_rds_sha256 values are declarations in the original carrier metadata. This run does not establish fresh byte qualification of those serialized RDS resources.",
+      "rights": "Exact artifact and derivative identity does not resolve the resource redistribution hold."
+    },
+    "evidence_artifact": {
+      "artifact_id": 17340625582,
+      "size_bytes": 1812,
+      "sha256": "faf511f1e14f5f62f80d483a7e950edaee1dbb236280ac29b6247d50f69354ee",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 2,
+      "expanded_archive_bytes": 3729,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17340625582"
+    },
+    "receipts": [
+      {
+        "artifact_member": "reference-members.json",
+        "original_size_bytes": 3381,
+        "original_sha256": "0d7b65868914aa20a095e4bba7b798cfef136c5d628108fded7bd85439f92467",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "consumer_stages": [],
+          "hub_parent_commit": "f939bfc7e865b58faacd405f26c4bfcac0c0a048",
+          "manifest_sha256": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+          "member_checks": {
+            "denominator_rows": 408966,
+            "gene_pair_rows": 344498,
+            "native_notices_verified": true,
+            "schema_verified": true,
+            "source_resources": [
+              {
+                "EHID": "EH8552",
+                "Title": "idatSignature",
+                "serialized_rds_sha256": "8157347b59594c06bc33f06302b60f3f183f0dbda9c8e994cfadfb67803b405f"
+              },
+              {
+                "EHID": "EH7317",
+                "Title": "HM450.address",
+                "serialized_rds_sha256": "0c8ee2cb6305d5f4c9be1f3e31aeba432153d579cbf2349fba6e13dbe5c2fc71"
+              },
+              {
+                "EHID": "EH3677",
+                "Title": "HM450.probeInfo",
+                "serialized_rds_sha256": "4b860b55b9302e64cf37d5cc38fc2682f7b860bd4670f923dd7c9f90f32f1c7b"
+              },
+              {
+                "EHID": "EH7319",
+                "Title": "KYCG.HM450.Mask.20220123",
+                "serialized_rds_sha256": "89e7956fdeaf251bddfd6b6b0d771e5546af0f0173b9d166ef345ca3daf9c8c5"
+              }
+            ],
+            "whole_archive_publication": false
+          },
+          "objects": [
+            {
+              "path_in_repo": "bronze/reference/hm450/2026-12-19-native-reference-members/annotation-native-gene-pairs.tsv",
+              "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+              "size_bytes": 12397886
+            },
+            {
+              "path_in_repo": "bronze/reference/hm450/2026-12-19-native-reference-members/technical-cohort-qc-denominator.txt",
+              "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+              "size_bytes": 4498626
+            },
+            {
+              "path_in_repo": "releases/2026-12-19-native-reference-members/NOTICE.md",
+              "sha256": "abc40127d6075ae88dc71cae07aea103ecea87b83c9798c21010aa858796307c",
+              "size_bytes": 3206
+            },
+            {
+              "path_in_repo": "releases/2026-12-19-native-reference-members/source-review.json",
+              "sha256": "ff0fbb0ffd22bfd9aeaf9a4092d366f9e379a599ac03a69b9717cbfed749c3f5",
+              "size_bytes": 5500
+            },
+            {
+              "path_in_repo": "releases/2026-12-19-native-reference-members/manifest.json",
+              "sha256": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+              "size_bytes": 2899
+            },
+            {
+              "path_in_repo": "releases/2026-12-19-native-reference-members/provenance.json",
+              "sha256": "9e65b82c72bb35bdbe744302e10ac149a9eac32f314d590605f9e2cf70dfdc2e",
+              "size_bytes": 1831
+            }
+          ],
+          "production_accepted": false,
+          "public_payload_count": 6,
+          "public_review_checks_passed": false,
+          "release_id": "2026-12-19-native-reference-members",
+          "review_decision": "rights_hold",
+          "schema_version": 1,
+          "scientific_admission": false,
+          "source_artifact": {
+            "artifact_id": 16289190101,
+            "artifact_name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+            "member_count": 102,
+            "repository": "edithatogo/rare-venomics",
+            "repository_id": 1467227964,
+            "run_attempt": 1,
+            "run_id": 48306234909,
+            "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+            "size_bytes": 53089906,
+            "source_revision": "dbb85da7dc597812ff1b22da594122394c9297d5",
+            "workflow_path": ".github/workflows/native-reference.yml"
+          },
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "dry_run_verified",
+          "whole_archive_publication": false
+        }
+      },
+      {
+        "artifact_member": "strict-gate.json",
+        "original_size_bytes": 348,
+        "original_sha256": "37b35daec70ec9bcdcff2c781788c851ae9050f24f2c150e6859a18f866ce0b8",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "schema_version": 1,
+          "status": "passed",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "strict_workflow_id": 426826710,
+          "strict_run_id": 50522831169,
+          "strict_run_attempt": 1,
+          "strict_status": "completed",
+          "strict_conclusion": "success",
+          "polls": 1,
+          "elapsed_seconds": 0.822,
+          "scientific_admission": false
+        }
+      }
+    ]
+  },
+  "performance_canary": {
+    "workflow_run": {
+      "run_id": 50564217935,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50564217935",
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "workflow_id": 426746416,
+      "event": "workflow_dispatch",
+      "target": "hosted-performance",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at_utc": "2026-12-20T01:19:13Z",
+      "provider_completed_update_at_utc": "2026-12-20T01:21:17Z",
+      "target_job_id": 156021520288,
+      "strict_gate_job_id": 156021430903
+    },
+    "observed_status": "published_verified",
+    "hub_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+    "hub_parent_commit": "f939bfc7e865b58faacd405f26c4bfcac0c0a048",
+    "original_artifacts": 1,
+    "published_objects": 4,
+    "published_bytes": 24116,
+    "preserved_original_artifact": {
+      "artifact_id": 17315891712,
+      "size_bytes": 17072,
+      "sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+      "run_id": 50502417641,
+      "run_attempt": 1,
+      "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef"
+    },
+    "verification": {
+      "initial_methods": {
+        "lfs_sha256": {
+          "objects": 1,
+          "bytes": 17072
+        },
+        "download_sha256": {
+          "objects": 3,
+          "bytes": 7044
+        }
+      },
+      "separate_immutable_readback_status": "downloaded_verified",
+      "separate_actual_object_bytes_verified": 4,
+      "separate_actual_bytes_verified": 24116,
+      "hub_revision": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+      "interpretation": "The initial archive check used LFS metadata. The separate immutable-readback step subsequently downloaded and hashed all four objects, including the original 17,072-byte canary."
+    },
+    "performance_acceptance": false,
+    "scientific_admission": false,
+    "evidence_artifact": {
+      "artifact_id": 17339609364,
+      "size_bytes": 61248,
+      "sha256": "7010f5a8f89b32b477301db8a9d06e2ba50e5ca7e73cba72c694078aeab5d076",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 24,
+      "expanded_archive_bytes": 480620,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17339609364"
+    },
+    "receipts": [
+      {
+        "artifact_member": "publication.json",
+        "original_size_bytes": 3610,
+        "original_sha256": "528399f10b2da85aecf819dc94ad0707b7c1a4502ef2cab08a5500c39f608270",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "hub_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+          "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+          "hub_parent_commit": "f939bfc7e865b58faacd405f26c4bfcac0c0a048",
+          "objects": [
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/artifact.zip",
+              "sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+              "size_bytes": 17072
+            },
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/provider.json",
+              "sha256": "7a0dbd7f92c65a151c0a144c190fef218f25dc0ff6eb8b6a14d2e127a6e3262a",
+              "size_bytes": 1102
+            },
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/preservation/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/verification.json",
+              "sha256": "cc6fd1ca27d3966abe9ed69fa25ffb998313a85fdf81f5f9f6ee579c9094ce5d",
+              "size_bytes": 4395
+            },
+            {
+              "path_in_repo": "evidence/performance/plans/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/performance-evidence.json",
+              "sha256": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+              "size_bytes": 1547
+            }
+          ],
+          "original_artifacts": 1,
+          "performance_acceptance": false,
+          "plan_sha256": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+          "remote_objects": [
+            {
+              "local_sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+              "observed_hash": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/artifact.zip",
+              "size_bytes": 17072,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "7a0dbd7f92c65a151c0a144c190fef218f25dc0ff6eb8b6a14d2e127a6e3262a",
+              "observed_hash": "7a0dbd7f92c65a151c0a144c190fef218f25dc0ff6eb8b6a14d2e127a6e3262a",
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/provider.json",
+              "size_bytes": 1102,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "cc6fd1ca27d3966abe9ed69fa25ffb998313a85fdf81f5f9f6ee579c9094ce5d",
+              "observed_hash": "cc6fd1ca27d3966abe9ed69fa25ffb998313a85fdf81f5f9f6ee579c9094ce5d",
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/preservation/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/verification.json",
+              "size_bytes": 4395,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+              "observed_hash": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+              "path_in_repo": "evidence/performance/plans/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/performance-evidence.json",
+              "size_bytes": 1547,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            }
+          ],
+          "schema_version": 1,
+          "scientific_admission": false,
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "published_verified",
+          "verifier_revision": "613422dc046d858c39866e61bea6dcab67ebdd7f"
+        }
+      },
+      {
+        "artifact_member": "immutable-readback.json",
+        "original_size_bytes": 1470,
+        "original_sha256": "a8aafa017c4ad7891f2ebb1e6e1397889053bbbb6c2b8b6156ba4b9627d0dcc6",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "hub_revision": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+          "objects": [
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/artifact.zip",
+              "sha256": "f10295b72f0ad919571941b359fef744cea539d627cab0477aec9f00278e89ce",
+              "size_bytes": 17072
+            },
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/provider.json",
+              "sha256": "7a0dbd7f92c65a151c0a144c190fef218f25dc0ff6eb8b6a14d2e127a6e3262a",
+              "size_bytes": 1102
+            },
+            {
+              "path_in_repo": "evidence/performance/edithatogo--rare-venomics/54cb5d777e10d3448d691fe15fff978f0874abef/50502417641-1/17315891712/preservation/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/verification.json",
+              "sha256": "cc6fd1ca27d3966abe9ed69fa25ffb998313a85fdf81f5f9f6ee579c9094ce5d",
+              "size_bytes": 4395
+            },
+            {
+              "path_in_repo": "evidence/performance/plans/d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a/performance-evidence.json",
+              "sha256": "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+              "size_bytes": 1547
+            }
+          ],
+          "original_artifacts": 1,
+          "performance_acceptance": false,
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "schema_version": 1,
+          "scientific_admission": false,
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "downloaded_verified"
+        }
+      },
+      {
+        "artifact_member": "strict-gate.json",
+        "original_size_bytes": 348,
+        "original_sha256": "a0040a4c3f8cbfba0fe1543ef3c20d1cdcb5acebf7440c582b818dc26bf7076a",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "schema_version": 1,
+          "status": "passed",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "strict_workflow_id": 426826710,
+          "strict_run_id": 50522831169,
+          "strict_run_attempt": 1,
+          "strict_status": "completed",
+          "strict_conclusion": "success",
+          "polls": 1,
+          "elapsed_seconds": 2.488,
+          "scientific_admission": false
+        }
+      }
+    ],
+    "dry_run_receipt_identity": {
+      "artifact_member": "dry-run.json",
+      "original_size_bytes": 1580,
+      "original_sha256": "bb3e0322c6790df7c0c742eb1c0e13687e199d81961a54e5b674cccfccff7615",
+      "dry_and_publication_object_sets_equal": true
+    }
+  },
+  "silver": {
+    "workflow_run": {
+      "run_id": 50564610729,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50564610729",
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "workflow_id": 426746416,
+      "event": "workflow_dispatch",
+      "target": "hosted-silver",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at_utc": "2026-12-20T01:23:20Z",
+      "provider_completed_update_at_utc": "2026-12-20T01:25:59Z",
+      "target_job_id": 156022742992,
+      "strict_gate_job_id": 156022657290
+    },
+    "observed_status": "published_verified",
+    "hub_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+    "hub_parent_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+    "release_id": "silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075",
+    "normalization_id": "0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f",
+    "published_objects": 8,
+    "published_bytes": 66793,
+    "family_objects": 6,
+    "family_bytes": 60367,
+    "verification": {
+      "initial_methods": {
+        "lfs_sha256": {
+          "objects": 3,
+          "bytes": 7241
+        },
+        "download_sha256": {
+          "objects": 5,
+          "bytes": 59552
+        }
+      },
+      "separate_actual_family_object_bytes_verified": 6,
+      "separate_actual_family_bytes_verified": 60367,
+      "initial_full_download_release_metadata_objects": 2,
+      "combined_full_byte_coverage_objects": 8,
+      "hub_revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+      "joined_rows": 12,
+      "row_limit": 13,
+      "publication_verified": true,
+      "remote_read_verified": true,
+      "interpretation": "The initial remote_objects list records three LFS metadata checks for Parquet and five full downloads. Separate hosted remote qualification downloaded and hashed all six family objects; the two release metadata objects had already been full-download verified. The separate readback count remains six."
+    },
+    "biological_mapping": "held_no_reviewed_ontology_mapping",
+    "scientific_admission": false,
+    "evidence_artifact": {
+      "artifact_id": 17340995763,
+      "size_bytes": 2118578,
+      "sha256": "4e710c5032b9899654d2da783872825ef1f6e2acee2c6caf651fd7c727c94b41",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 25,
+      "expanded_archive_bytes": 8431395,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17340995763"
+    },
+    "receipts": [
+      {
+        "artifact_member": "publication.json",
+        "original_size_bytes": 11012,
+        "original_sha256": "102f171a8851c0dbbac1e3ff70d40b594a526725f3b7dbcdbaa2883beccb9716",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "hub_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+          "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/ad10e775599ae7c85226275ada3f26692ff28bec",
+          "hub_parent_commit": "5e10e673eaca9670af91b2c89f3f19e6cb2326be",
+          "normalization_id": "0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f",
+          "objects": [
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/features.parquet",
+              "sha256": "8b3362d66acb0d04ee16a605e529b24c3c99e69610eea2955a30cb9209b83a6c",
+              "size_bytes": 1997
+            },
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/sample_metadata.parquet",
+              "sha256": "4b0e8de9d977b5c804c405641e3aab425d3c5c3aa9673c66e89cbcfeab3c855b",
+              "size_bytes": 2067
+            },
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/feature_entity_map.parquet",
+              "sha256": "58b603850329f85b03cdfdcc5a46944cd9a9af7a53b88d2f7f5c57b51c892c57",
+              "size_bytes": 3177
+            },
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/source-cells.csv",
+              "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+              "size_bytes": 46195
+            },
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/NOTICE.md",
+              "sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+              "size_bytes": 3612
+            },
+            {
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/normalization.json",
+              "sha256": "f98ba3b5ea60ef3d4b05fbbea9784ab01e7f3bb1df5da8c510483541bf5cf1c7",
+              "size_bytes": 3319
+            },
+            {
+              "path_in_repo": "releases/silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075/manifest.json",
+              "sha256": "30aa36d986d7333c251b15e9c2ecd70614daec29fc76841d9681825430c1df6c",
+              "size_bytes": 3809
+            },
+            {
+              "path_in_repo": "releases/silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075/provenance.json",
+              "sha256": "6ff03dae16d76dd9c1cb1f64fd5a7369e4b4782760e2d3dd9e1da6029ab039cc",
+              "size_bytes": 2617
+            }
+          ],
+          "release_id": "silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075",
+          "remote_objects": [
+            {
+              "local_sha256": "8b3362d66acb0d04ee16a605e529b24c3c99e69610eea2955a30cb9209b83a6c",
+              "observed_hash": "8b3362d66acb0d04ee16a605e529b24c3c99e69610eea2955a30cb9209b83a6c",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/features.parquet",
+              "size_bytes": 1997,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "4b0e8de9d977b5c804c405641e3aab425d3c5c3aa9673c66e89cbcfeab3c855b",
+              "observed_hash": "4b0e8de9d977b5c804c405641e3aab425d3c5c3aa9673c66e89cbcfeab3c855b",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/sample_metadata.parquet",
+              "size_bytes": 2067,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "58b603850329f85b03cdfdcc5a46944cd9a9af7a53b88d2f7f5c57b51c892c57",
+              "observed_hash": "58b603850329f85b03cdfdcc5a46944cd9a9af7a53b88d2f7f5c57b51c892c57",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/feature_entity_map.parquet",
+              "size_bytes": 3177,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+              "observed_hash": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/source-cells.csv",
+              "size_bytes": 46195,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+              "observed_hash": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/NOTICE.md",
+              "size_bytes": 3612,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "f98ba3b5ea60ef3d4b05fbbea9784ab01e7f3bb1df5da8c510483541bf5cf1c7",
+              "observed_hash": "f98ba3b5ea60ef3d4b05fbbea9784ab01e7f3bb1df5da8c510483541bf5cf1c7",
+              "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/normalization.json",
+              "size_bytes": 3319,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "30aa36d986d7333c251b15e9c2ecd70614daec29fc76841d9681825430c1df6c",
+              "observed_hash": "30aa36d986d7333c251b15e9c2ecd70614daec29fc76841d9681825430c1df6c",
+              "path_in_repo": "releases/silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075/manifest.json",
+              "size_bytes": 3809,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "6ff03dae16d76dd9c1cb1f64fd5a7369e4b4782760e2d3dd9e1da6029ab039cc",
+              "observed_hash": "6ff03dae16d76dd9c1cb1f64fd5a7369e4b4782760e2d3dd9e1da6029ab039cc",
+              "path_in_repo": "releases/silver-aihw-0f6c3f189dbb6072e680be8a6fd3b075/provenance.json",
+              "size_bytes": 2617,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            }
+          ],
+          "remote_qualification": {
+            "actual_object_bytes_verified": 6,
+            "biological_mapping": "held_no_reviewed_ontology_mapping",
+            "duckdb_query": "SELECT phenotype_id, count, denominator, entity_id, mapping_status\n    FROM features JOIN sample_metadata USING (dataset_id, cohort_id)\n    JOIN feature_entity_map USING (dataset_id, phenotype_id)\n    ORDER BY phenotype_id LIMIT 13",
+            "duckdb_remote_urls": {
+              "feature_entity_map": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/ad10e775599ae7c85226275ada3f26692ff28bec/silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/feature_entity_map.parquet",
+              "features": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/ad10e775599ae7c85226275ada3f26692ff28bec/silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/features.parquet",
+              "sample_metadata": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/ad10e775599ae7c85226275ada3f26692ff28bec/silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/sample_metadata.parquet"
+            },
+            "hub_revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+            "joined_rows": 12,
+            "normalization_id": "0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f",
+            "objects": [
+              {
+                "local_sha256": "8b3362d66acb0d04ee16a605e529b24c3c99e69610eea2955a30cb9209b83a6c",
+                "observed_hash": "8b3362d66acb0d04ee16a605e529b24c3c99e69610eea2955a30cb9209b83a6c",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/features.parquet",
+                "size_bytes": 1997,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "4b0e8de9d977b5c804c405641e3aab425d3c5c3aa9673c66e89cbcfeab3c855b",
+                "observed_hash": "4b0e8de9d977b5c804c405641e3aab425d3c5c3aa9673c66e89cbcfeab3c855b",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/sample_metadata.parquet",
+                "size_bytes": 2067,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "58b603850329f85b03cdfdcc5a46944cd9a9af7a53b88d2f7f5c57b51c892c57",
+                "observed_hash": "58b603850329f85b03cdfdcc5a46944cd9a9af7a53b88d2f7f5c57b51c892c57",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/feature_entity_map.parquet",
+                "size_bytes": 3177,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+                "observed_hash": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/source-cells.csv",
+                "size_bytes": 46195,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+                "observed_hash": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/NOTICE.md",
+                "size_bytes": 3612,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "f98ba3b5ea60ef3d4b05fbbea9784ab01e7f3bb1df5da8c510483541bf5cf1c7",
+                "observed_hash": "f98ba3b5ea60ef3d4b05fbbea9784ab01e7f3bb1df5da8c510483541bf5cf1c7",
+                "path_in_repo": "silver/clinical_aggregate/aihw_animals_2021_22/0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f/normalization.json",
+                "size_bytes": 3319,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              }
+            ],
+            "publication_verified": true,
+            "remote_read_verified": true,
+            "row_limit": 13,
+            "schema_version": 1,
+            "scientific_admission": false,
+            "scope": "received_public_aggregate_format_projection"
+          },
+          "schema_version": 1,
+          "scientific_admission": false,
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "published_verified",
+          "strict_gate": {
+            "elapsed_seconds": 0.863,
+            "polls": 1,
+            "schema_version": 1,
+            "scientific_admission": false,
+            "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+            "status": "passed",
+            "strict_conclusion": "success",
+            "strict_run_attempt": 1,
+            "strict_run_id": 50522831169,
+            "strict_status": "completed",
+            "strict_workflow_id": 426826710
+          }
+        }
+      }
+    ],
+    "dry_run_receipt_identity": {
+      "artifact_member": "dry-run.json",
+      "original_size_bytes": 2497,
+      "original_sha256": "0bccfeb76aa397df97816e2b03dc9ac59b9b16320bdb7de4ba61366ef5299795",
+      "dry_and_publication_object_sets_equal": true
+    }
+  },
+  "graph": {
+    "workflow_run": {
+      "run_id": 50564947793,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50564947793",
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "workflow_id": 426746416,
+      "event": "workflow_dispatch",
+      "target": "hosted-graph",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at_utc": "2026-12-20T01:27:06Z",
+      "provider_completed_update_at_utc": "2026-12-20T01:31:53Z",
+      "target_job_id": 156023809511,
+      "strict_gate_job_id": 156023729330
+    },
+    "observed_status": "published_verified",
+    "hub_commit": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+    "hub_parent_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+    "release_id": "graphrag-75698e66f5fff6191d8cb3222c5ae96b",
+    "snapshot_id": "75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8",
+    "published_objects": 9,
+    "published_bytes": 8281274,
+    "verification": {
+      "initial_methods": {
+        "download_sha256": {
+          "objects": 5,
+          "bytes": 6605793
+        },
+        "lfs_sha256": {
+          "objects": 4,
+          "bytes": 1675481
+        }
+      },
+      "separate_actual_object_bytes_verified": 9,
+      "separate_actual_bytes_verified": 8281274,
+      "hub_revision": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+      "joined_rows": 707,
+      "node_vector_rows": 707,
+      "row_limit": 2049,
+      "publication_verified": true,
+      "remote_read_verified": true,
+      "interpretation": "Four initial Parquet checks used LFS metadata. Separate immutable remote qualification downloaded and hashed all nine published objects before bounded typed queries."
+    },
+    "encoder_observations": {
+      "document_rows": 707,
+      "query_rows": 3,
+      "tokens_before_truncation": 40604,
+      "tokens_after_truncation": 40604,
+      "truncated_chunks": 0,
+      "cold_asset_misses": 6,
+      "warm_asset_hits": 6,
+      "warm_offline": true,
+      "maximum_absolute_replay_difference": 0,
+      "scope": "same_model_cold_offline_replay_not_relevance_quality"
+    },
+    "qualification_step_outcomes": {
+      "cold": "success",
+      "encoder_inventory": "success",
+      "encoder_scan": "success",
+      "inputs": "success",
+      "install": "success",
+      "projection_inventory": "success",
+      "projection_scan": "success",
+      "publish": "success",
+      "qualify": "success",
+      "runtime": "success",
+      "source": "success",
+      "warm": "success"
+    },
+    "independent_retrieval_qualified": false,
+    "numerical_reference_qualified": false,
+    "scientific_admission": false,
+    "clinical_admission": false,
+    "evidence_artifact": {
+      "artifact_id": 17341295586,
+      "size_bytes": 2633841,
+      "sha256": "4f79f284827f0053313323dbe8a7b9f8f1fade3571f3f01b421601923cfc50eb",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 51,
+      "expanded_archive_bytes": 10303587,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17341295586"
+    },
+    "receipts": [
+      {
+        "artifact_member": "publication.json",
+        "original_size_bytes": 22639,
+        "original_sha256": "81482f2283b391ad81d21014f258446501a95605b64740365b3e9481b090db1e",
+        "retained_form": "selected_safe_metadata_projection",
+        "original_member_bytes_embedded": false,
+        "omitted_json_paths": [
+          "encoder_qualification.query_index_parity",
+          "encoder_qualification.cold_observations",
+          "encoder_qualification.warm_observations"
+        ],
+        "record": {
+          "encoder_qualification": {
+            "cold_receipt_sha256": "33063f8c92a448f58466a3aa1c255a048cc6ff9f44548514248849117ad15bad",
+            "warm_receipt_sha256": "a8260ca1af0b9b1ad280990ace339b7187ae6949d42275854353ae97af7c8321",
+            "maximum_absolute_replay_difference": 0,
+            "quality_qualified": false,
+            "query_index_parity_scope": "same_model_cold_offline_replay_not_relevance_quality",
+            "scientific_admission": false
+          },
+          "hub_commit": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+          "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+          "hub_parent_commit": "ad10e775599ae7c85226275ada3f26692ff28bec",
+          "objects": [
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/graph.json",
+              "sha256": "7760d5a7e0c39f7f8a731d179d1a66b7ad09e07f2223bb4c6c9d55b2e3f1bb83",
+              "size_bytes": 6557840
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/nodes.parquet",
+              "sha256": "184e889c453a6a8bae8cdefbb3081478a9071bf8871a47c523f0c3abf60229ec",
+              "size_bytes": 28035
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/edges.parquet",
+              "sha256": "0451404dd14f9e19ca1e57cdfa529a9b5d079b738cb54b6153354d26950606c6",
+              "size_bytes": 9054
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/lexical-index.parquet",
+              "sha256": "10e545ebae7195e942a2fabb5b3b1eff482a8a6b153787d0bffae4027e60195f",
+              "size_bytes": 11355
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/dense-index.parquet",
+              "sha256": "35623bfdf598c0bbaf02a752e2213d57859a7f9c600cebcca844de809965731c",
+              "size_bytes": 1627037
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/embedding.json",
+              "sha256": "9b25f0bcace89ee104a0925c4fa901acde734329724f2c3b94f8be545b7b9e09",
+              "size_bytes": 26583
+            },
+            {
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/NOTICE.md",
+              "sha256": "8a2c9257f2967d611fa81246a77146333f0dd4aedec9b4ace6b95d8289e866f6",
+              "size_bytes": 14340
+            },
+            {
+              "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/manifest.json",
+              "sha256": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+              "size_bytes": 4425
+            },
+            {
+              "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/provenance.json",
+              "sha256": "f95fd368c541ef895a06dd3e7cee1081b04c956e2bc403e3f2940d1b79022724",
+              "size_bytes": 2605
+            }
+          ],
+          "release_id": "graphrag-75698e66f5fff6191d8cb3222c5ae96b",
+          "remote_objects": [
+            {
+              "local_sha256": "7760d5a7e0c39f7f8a731d179d1a66b7ad09e07f2223bb4c6c9d55b2e3f1bb83",
+              "observed_hash": "7760d5a7e0c39f7f8a731d179d1a66b7ad09e07f2223bb4c6c9d55b2e3f1bb83",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/graph.json",
+              "size_bytes": 6557840,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "184e889c453a6a8bae8cdefbb3081478a9071bf8871a47c523f0c3abf60229ec",
+              "observed_hash": "184e889c453a6a8bae8cdefbb3081478a9071bf8871a47c523f0c3abf60229ec",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/nodes.parquet",
+              "size_bytes": 28035,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "0451404dd14f9e19ca1e57cdfa529a9b5d079b738cb54b6153354d26950606c6",
+              "observed_hash": "0451404dd14f9e19ca1e57cdfa529a9b5d079b738cb54b6153354d26950606c6",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/edges.parquet",
+              "size_bytes": 9054,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "10e545ebae7195e942a2fabb5b3b1eff482a8a6b153787d0bffae4027e60195f",
+              "observed_hash": "10e545ebae7195e942a2fabb5b3b1eff482a8a6b153787d0bffae4027e60195f",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/lexical-index.parquet",
+              "size_bytes": 11355,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "35623bfdf598c0bbaf02a752e2213d57859a7f9c600cebcca844de809965731c",
+              "observed_hash": "35623bfdf598c0bbaf02a752e2213d57859a7f9c600cebcca844de809965731c",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/dense-index.parquet",
+              "size_bytes": 1627037,
+              "status": "verified",
+              "verification_method": "lfs_sha256"
+            },
+            {
+              "local_sha256": "9b25f0bcace89ee104a0925c4fa901acde734329724f2c3b94f8be545b7b9e09",
+              "observed_hash": "9b25f0bcace89ee104a0925c4fa901acde734329724f2c3b94f8be545b7b9e09",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/embedding.json",
+              "size_bytes": 26583,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "8a2c9257f2967d611fa81246a77146333f0dd4aedec9b4ace6b95d8289e866f6",
+              "observed_hash": "8a2c9257f2967d611fa81246a77146333f0dd4aedec9b4ace6b95d8289e866f6",
+              "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/NOTICE.md",
+              "size_bytes": 14340,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+              "observed_hash": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+              "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/manifest.json",
+              "size_bytes": 4425,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "f95fd368c541ef895a06dd3e7cee1081b04c956e2bc403e3f2940d1b79022724",
+              "observed_hash": "f95fd368c541ef895a06dd3e7cee1081b04c956e2bc403e3f2940d1b79022724",
+              "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/provenance.json",
+              "size_bytes": 2605,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            }
+          ],
+          "remote_qualification": {
+            "actual_object_bytes_verified": 9,
+            "duckdb_query": "SELECT n.node_id, d.vector FROM nodes AS n JOIN dense_index AS d USING (node_id) ORDER BY n.node_id LIMIT 2049",
+            "duckdb_remote_urls": {
+              "dense_index": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/6e95481050dbf7e88dbe535d02ec7ed688b11dcd/graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/dense-index.parquet",
+              "nodes": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/6e95481050dbf7e88dbe535d02ec7ed688b11dcd/graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/nodes.parquet"
+            },
+            "hub_revision": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+            "independent_retrieval_qualified": false,
+            "joined_rows": 707,
+            "node_vector_rows": 707,
+            "numerical_reference_qualified": false,
+            "objects": [
+              {
+                "local_sha256": "7760d5a7e0c39f7f8a731d179d1a66b7ad09e07f2223bb4c6c9d55b2e3f1bb83",
+                "observed_hash": "7760d5a7e0c39f7f8a731d179d1a66b7ad09e07f2223bb4c6c9d55b2e3f1bb83",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/graph.json",
+                "size_bytes": 6557840,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "184e889c453a6a8bae8cdefbb3081478a9071bf8871a47c523f0c3abf60229ec",
+                "observed_hash": "184e889c453a6a8bae8cdefbb3081478a9071bf8871a47c523f0c3abf60229ec",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/nodes.parquet",
+                "size_bytes": 28035,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "0451404dd14f9e19ca1e57cdfa529a9b5d079b738cb54b6153354d26950606c6",
+                "observed_hash": "0451404dd14f9e19ca1e57cdfa529a9b5d079b738cb54b6153354d26950606c6",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/edges.parquet",
+                "size_bytes": 9054,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "10e545ebae7195e942a2fabb5b3b1eff482a8a6b153787d0bffae4027e60195f",
+                "observed_hash": "10e545ebae7195e942a2fabb5b3b1eff482a8a6b153787d0bffae4027e60195f",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/lexical-index.parquet",
+                "size_bytes": 11355,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "35623bfdf598c0bbaf02a752e2213d57859a7f9c600cebcca844de809965731c",
+                "observed_hash": "35623bfdf598c0bbaf02a752e2213d57859a7f9c600cebcca844de809965731c",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/dense-index.parquet",
+                "size_bytes": 1627037,
+                "status": "verified",
+                "verification_method": "lfs_sha256"
+              },
+              {
+                "local_sha256": "9b25f0bcace89ee104a0925c4fa901acde734329724f2c3b94f8be545b7b9e09",
+                "observed_hash": "9b25f0bcace89ee104a0925c4fa901acde734329724f2c3b94f8be545b7b9e09",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/embedding.json",
+                "size_bytes": 26583,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "8a2c9257f2967d611fa81246a77146333f0dd4aedec9b4ace6b95d8289e866f6",
+                "observed_hash": "8a2c9257f2967d611fa81246a77146333f0dd4aedec9b4ace6b95d8289e866f6",
+                "path_in_repo": "graphrag/75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8/NOTICE.md",
+                "size_bytes": 14340,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+                "observed_hash": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+                "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/manifest.json",
+                "size_bytes": 4425,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              },
+              {
+                "local_sha256": "f95fd368c541ef895a06dd3e7cee1081b04c956e2bc403e3f2940d1b79022724",
+                "observed_hash": "f95fd368c541ef895a06dd3e7cee1081b04c956e2bc403e3f2940d1b79022724",
+                "path_in_repo": "releases/graphrag-75698e66f5fff6191d8cb3222c5ae96b/provenance.json",
+                "size_bytes": 2605,
+                "status": "verified",
+                "verification_method": "download_sha256"
+              }
+            ],
+            "publication_payload_sha256": "6533558fa5e8dd6b4e5cc6ef16faacd7d03349aa5ffeb0c3333c85601a1bbcca",
+            "publication_verified": true,
+            "remote_read_verified": true,
+            "row_limit": 2049,
+            "schema_version": 1,
+            "scientific_admission": false,
+            "snapshot_id": "75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8"
+          },
+          "schema_version": 1,
+          "scientific_admission": false,
+          "snapshot_id": "75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "published_verified",
+          "strict_gate": {
+            "elapsed_seconds": 0.651,
+            "polls": 1,
+            "schema_version": 1,
+            "scientific_admission": false,
+            "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+            "status": "passed",
+            "strict_conclusion": "success",
+            "strict_run_attempt": 1,
+            "strict_run_id": 50522831169,
+            "strict_status": "completed",
+            "strict_workflow_id": 426826710
+          }
+        }
+      },
+      {
+        "artifact_member": "qualification.json",
+        "original_size_bytes": 7768,
+        "original_sha256": "e73d3816beba98fbb088e8b56a1a3a6b57d19ec1aa866690f0ac2736aad2bb55",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "actual_object_bytes_verified": 9,
+          "clinical_admission": false,
+          "encoder_receipts": {
+            "cold": {
+              "actual_file_bytes": 8256229,
+              "actual_file_sha256": "242b53e11e5b297b6a3a665d4e824d94e6a936ea3a596231c1e056ad36f73b06",
+              "corpus_sha256": "06531f085220d28fa770d17dcb6f988a61610c7e4e8611dc6bef66c95ff2e669",
+              "diagnostics": {
+                "cache": {
+                  "assets": [
+                    {
+                      "hit": false,
+                      "name": "onnx/model_int8.onnx",
+                      "sha256": "accb5b9e914356d01190c9f208ac822b345b24daeee4aa0fb345dfcc89a871d5",
+                      "size_bytes": 34057273
+                    },
+                    {
+                      "hit": false,
+                      "name": "tokenizer.json",
+                      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+                      "size_bytes": 711396
+                    },
+                    {
+                      "hit": false,
+                      "name": "LICENSE",
+                      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+                      "size_bytes": 11358
+                    },
+                    {
+                      "hit": false,
+                      "name": "LICENSE-BGE-MIT.txt",
+                      "sha256": "717538de4d6bd844f8e3e0b17acc07d7a56840270857b57421818c2120c07c9f",
+                      "size_bytes": 1256
+                    },
+                    {
+                      "hit": false,
+                      "name": "NOTICE.md",
+                      "sha256": "df1a6fedd1ff4d1e9042151d971beaa2eaf58a49e9f75849b97aa315516c330c",
+                      "size_bytes": 1306
+                    },
+                    {
+                      "hit": false,
+                      "name": "PROVENANCE.json",
+                      "sha256": "a57ad15afcb7aff61c24c68ec48e0af18b00b0bd7113a0ee4641e9acaf63e953",
+                      "size_bytes": 6166
+                    }
+                  ],
+                  "offline": false
+                },
+                "document_chunks": 707,
+                "elapsed_seconds": 8.373526261000052,
+                "inference_seconds": 7.221406831999957,
+                "maximum_original_chunk_tokens": 81,
+                "peak_rss_bytes": 196415488,
+                "peak_rss_scope": "process_high_water_mark",
+                "query_chunks": 3,
+                "runtime_identity": {
+                  "architecture": "x86_64",
+                  "platform": "linux",
+                  "python": "3.12.16"
+                },
+                "runtime_versions": {
+                  "PyYAML": "6.0.5",
+                  "anyio": "4.16.0",
+                  "click": "8.5.1",
+                  "filelock": "4.6.1",
+                  "flatbuffers": "26.12.11",
+                  "fsspec": "2026.9.0",
+                  "h11": "0.16.0",
+                  "hf-xet": "1.8.2",
+                  "httpcore2": "2.18.1",
+                  "httpx2": "2.18.1",
+                  "huggingface_hub": "2.7.0",
+                  "idna": "3.22",
+                  "numpy": "2.5.5",
+                  "onnxruntime": "1.32.0",
+                  "packaging": "26.4",
+                  "protobuf": "7.37.0",
+                  "tokenizers": "1.0.0",
+                  "tqdm": "4.70.2",
+                  "truststore": "0.10.5",
+                  "typing_extensions": "4.16.0"
+                },
+                "tokens_after_truncation": 40604,
+                "tokens_before_truncation": 40604,
+                "truncated_chunks": 0
+              },
+              "document_rows": 707,
+              "quality_qualified": false,
+              "queries_sha256": "6add25c71a07eac3e1ae693300db127187f00da720082d614d4c16d04a7bf121",
+              "query_rows": 3,
+              "receipt_sha256": "33063f8c92a448f58466a3aa1c255a048cc6ff9f44548514248849117ad15bad",
+              "status": "bounded_observation",
+              "vectors_retained_in_this_receipt": false
+            },
+            "warm": {
+              "actual_file_bytes": 8256222,
+              "actual_file_sha256": "cd53e8348ee5599461c0e745b80a53e0537db022056ddd1699db772accc9942e",
+              "corpus_sha256": "06531f085220d28fa770d17dcb6f988a61610c7e4e8611dc6bef66c95ff2e669",
+              "diagnostics": {
+                "cache": {
+                  "assets": [
+                    {
+                      "hit": true,
+                      "name": "onnx/model_int8.onnx",
+                      "sha256": "accb5b9e914356d01190c9f208ac822b345b24daeee4aa0fb345dfcc89a871d5",
+                      "size_bytes": 34057273
+                    },
+                    {
+                      "hit": true,
+                      "name": "tokenizer.json",
+                      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+                      "size_bytes": 711396
+                    },
+                    {
+                      "hit": true,
+                      "name": "LICENSE",
+                      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+                      "size_bytes": 11358
+                    },
+                    {
+                      "hit": true,
+                      "name": "LICENSE-BGE-MIT.txt",
+                      "sha256": "717538de4d6bd844f8e3e0b17acc07d7a56840270857b57421818c2120c07c9f",
+                      "size_bytes": 1256
+                    },
+                    {
+                      "hit": true,
+                      "name": "NOTICE.md",
+                      "sha256": "df1a6fedd1ff4d1e9042151d971beaa2eaf58a49e9f75849b97aa315516c330c",
+                      "size_bytes": 1306
+                    },
+                    {
+                      "hit": true,
+                      "name": "PROVENANCE.json",
+                      "sha256": "a57ad15afcb7aff61c24c68ec48e0af18b00b0bd7113a0ee4641e9acaf63e953",
+                      "size_bytes": 6166
+                    }
+                  ],
+                  "offline": true
+                },
+                "document_chunks": 707,
+                "elapsed_seconds": 7.720114891000094,
+                "inference_seconds": 7.238108311000133,
+                "maximum_original_chunk_tokens": 81,
+                "peak_rss_bytes": 191868928,
+                "peak_rss_scope": "process_high_water_mark",
+                "query_chunks": 3,
+                "runtime_identity": {
+                  "architecture": "x86_64",
+                  "platform": "linux",
+                  "python": "3.12.16"
+                },
+                "runtime_versions": {
+                  "PyYAML": "6.0.5",
+                  "anyio": "4.16.0",
+                  "click": "8.5.1",
+                  "filelock": "4.6.1",
+                  "flatbuffers": "26.12.11",
+                  "fsspec": "2026.9.0",
+                  "h11": "0.16.0",
+                  "hf-xet": "1.8.2",
+                  "httpcore2": "2.18.1",
+                  "httpx2": "2.18.1",
+                  "huggingface_hub": "2.7.0",
+                  "idna": "3.22",
+                  "numpy": "2.5.5",
+                  "onnxruntime": "1.32.0",
+                  "packaging": "26.4",
+                  "protobuf": "7.37.0",
+                  "tokenizers": "1.0.0",
+                  "tqdm": "4.70.2",
+                  "truststore": "0.10.5",
+                  "typing_extensions": "4.16.0"
+                },
+                "tokens_after_truncation": 40604,
+                "tokens_before_truncation": 40604,
+                "truncated_chunks": 0
+              },
+              "document_rows": 707,
+              "quality_qualified": false,
+              "queries_sha256": "6add25c71a07eac3e1ae693300db127187f00da720082d614d4c16d04a7bf121",
+              "query_rows": 3,
+              "receipt_sha256": "a8260ca1af0b9b1ad280990ace339b7187ae6949d42275854353ae97af7c8321",
+              "status": "bounded_observation",
+              "vectors_retained_in_this_receipt": false
+            }
+          },
+          "hub_revision": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+          "independent_retrieval_qualified": false,
+          "joined_rows": 707,
+          "numerical_reference_qualified": false,
+          "publication": true,
+          "publication_receipt_bytes": 22639,
+          "publication_receipt_sha256": "81482f2283b391ad81d21014f258446501a95605b64740365b3e9481b090db1e",
+          "publication_status": "published_verified",
+          "record_type": "biomedical_graph_publication_qualification",
+          "remote_read_verified": true,
+          "run_attempt": "1",
+          "run_id": "50564947793",
+          "schema_version": 1,
+          "scientific_admission": false,
+          "snapshot_id": "75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "status": "publication_verified",
+          "step_outcomes": {
+            "cold": "success",
+            "encoder_inventory": "success",
+            "encoder_scan": "success",
+            "inputs": "success",
+            "install": "success",
+            "projection_inventory": "success",
+            "projection_scan": "success",
+            "publish": "success",
+            "qualify": "success",
+            "runtime": "success",
+            "source": "success",
+            "warm": "success"
+          }
+        }
+      }
+    ],
+    "dry_run_receipt_identity": {
+      "artifact_member": "dry-run.json",
+      "original_size_bytes": 13383,
+      "original_sha256": "075cb256098d614ab6794d1b102873b1dd7402a2e6b618f83a4a3cf9b876613a",
+      "dry_and_publication_object_sets_equal": true
+    }
+  },
+  "gold": {
+    "workflow_run": {
+      "run_id": 50565454444,
+      "run_attempt": 1,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50565454444",
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "workflow_id": 426746416,
+      "event": "workflow_dispatch",
+      "target": "hosted-gold",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at_utc": "2026-12-20T01:32:42Z",
+      "provider_completed_update_at_utc": "2026-12-20T01:35:08Z",
+      "target_job_id": 156025377633,
+      "strict_gate_job_id": 156025285713
+    },
+    "requested_orchestration_run_id": 50564028948,
+    "observed_status": "failed",
+    "failed_phase": "Qualify the exact provider artifact and complete Gold family without publication",
+    "runtime_audit_and_enforced_scan": "success",
+    "provider_export_qualification_completed": false,
+    "publication_attempted": false,
+    "published_objects": 0,
+    "publication_receipt_present": false,
+    "scientific_admission": false,
+    "result_scope": "existing_frozen_families_only",
+    "log_observation": {
+      "job_id": 156025377633,
+      "observed_at_utc": "2026-12-20T01:35:04.5720717Z",
+      "message": "fatal: path 'research/analyses/venomics-first-results-2026-12-11/v01/n1.json' exists on disk, but not in 'ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3'"
+    },
+    "diagnosis": {
+      "observed_checkout_fetch_depth": 1,
+      "cause": "Historical frozen Git objects required by provider revalidation were unavailable in the shallow checkout.",
+      "historical_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+      "historical_tree": "d14cec5703178fe4b16fab84459e806c0dd8d80f",
+      "official_tree_comparison": [
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json",
+          "historical_blob": "fa6f173b8543449564530c042efa9e3d37158df0",
+          "current_blob": "fa6f173b8543449564530c042efa9e3d37158df0",
+          "identical": true
+        },
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/t06/n1.json",
+          "historical_blob": "131608ebe8a5c29149bb1babfb6f0b97a7c447b1",
+          "current_blob": "131608ebe8a5c29149bb1babfb6f0b97a7c447b1",
+          "identical": true
+        },
+        {
+          "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+          "historical_blob": "45b0890bd28b5317a30bf67d09ebf3bab4edf4f4",
+          "current_blob": "45b0890bd28b5317a30bf67d09ebf3bab4edf4f4",
+          "identical": true
+        }
+      ],
+      "official_ancestry_comparison": {
+        "comparison_url": "https://github.com/edithatogo/rare-venomics/compare/ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3...d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+        "base_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+        "head_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+        "status": "ahead",
+        "ahead_by": 301,
+        "behind_by": 0,
+        "merge_base_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3"
+      },
+      "required_repair": "Fetch the existing source history for hosted-gold while preserving exact frozen revision and blob identities.",
+      "future_publication_authority": "After a workflow-source repair, obtain a fresh corresponding exact-source orchestrator result before publishing Gold. The successful d4fe orchestrator result must retain its original source identity."
+    },
+    "evidence_artifact": {
+      "artifact_id": 17341190882,
+      "size_bytes": 2098582,
+      "sha256": "278a63ec988aec7547e59b49e747faaade6c3202f86f01a1d246af65771f1df0",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 24,
+      "expanded_archive_bytes": 8354147,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17341190882"
+    },
+    "strict_gate_evidence_artifact": {
+      "artifact_id": 17340868064,
+      "size_bytes": 370,
+      "sha256": "10c41a0abc9255f94a2bd644642607daf173271abfc92450acac372a457c45a1",
+      "complete_provider_digest_match": true,
+      "complete_zip_crc_verified": true,
+      "archive_member_count": 1,
+      "expanded_archive_bytes": 348,
+      "archive_payload_embedded": false,
+      "artifact_api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17340868064"
+    },
+    "receipts": [
+      {
+        "artifact_member": "dry-run.json",
+        "original_size_bytes": 164,
+        "original_sha256": "961e5625aeaf8219d92c1f42a29922c262176081add098fee6ff6bb1d2cf0bf7",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "failure_type": "ValueError",
+          "result_scope": "existing_frozen_families_only",
+          "schema_version": 1,
+          "scientific_admission": false,
+          "status": "failed"
+        }
+      },
+      {
+        "artifact_member": "publisher-strict-gate.json",
+        "original_size_bytes": 348,
+        "original_sha256": "3ad55fbfd53393195b68d1007453278edd8e8ab7167deb82619a0a56cbc5f3cb",
+        "retained_form": "complete_parsed_json",
+        "original_member_bytes_embedded": false,
+        "record": {
+          "schema_version": 1,
+          "status": "passed",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "strict_workflow_id": 426826710,
+          "strict_run_id": 50522831169,
+          "strict_run_attempt": 1,
+          "strict_status": "completed",
+          "strict_conclusion": "success",
+          "polls": 1,
+          "elapsed_seconds": 0.939,
+          "scientific_admission": false
+        }
+      },
+      {
+        "artifact_member": "runtime.json",
+        "original_size_bytes": 2933,
+        "original_sha256": "9dcc6ccef850759feebf6811e9aa10f7e72383962ffb513709cb0c2f8bd618e4",
+        "retained_form": "selected_safe_metadata_projection",
+        "original_member_bytes_embedded": false,
+        "omitted_json_paths": [
+          "audited_installation_paths",
+          "packages"
+        ],
+        "record": {
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+          "scientific_admission": false
+        }
+      }
+    ]
+  },
+  "remaining_limits": [
+    "Reference redistribution rights remain held; no reference publication is recorded.",
+    "The additional canary's verified preservation does not establish performance acceptance or calendar maturity.",
+    "Silver biological mapping remains held without a reviewed ontology mapping.",
+    "Graph replay and remote-query checks do not establish independent retrieval relevance, numerical-reference qualification, scientific admission or clinical admission.",
+    "Gold failed before publication and needs a source-preserving history repair plus a fresh exact-source orchestration/publication sequence.",
+    "This receipt does not claim completion of the entire Bronze backup, every requested priority, external certification or scientific study admission."
+  ]
+}
