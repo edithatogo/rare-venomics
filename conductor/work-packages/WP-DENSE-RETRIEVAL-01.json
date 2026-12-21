@@ -1,7 +1,7 @@
 {
   "id": "WP-DENSE-RETRIEVAL-01",
   "objective": "Qualify optional, source-bound dense retrieval of existing public Conductor packages and advisory candidates on free standard public CPU runners, compare it with lexical retrieval, and provide bounded scores for the existing advisory reranker without granting labels, readiness or execution authority.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A05.advanced_verification",
     "A07.operational_maturity"
@@ -42,12 +42,28 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+      "sha256": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+      "source_sha": "5ac61e315634720a8fe4c9a89c194829c9ab0cee"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+      "sha256": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+      "source_sha": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7"
+    }
+  ],
   "exclusions": [
     "No private clinical text, raw source API cache, unapproved literature redistribution or patient/specimen inference enters the public corpus.",
     "No label writes, issue closure, model-triggered execution, paid service or scientific milestone promotion.",
     "Development queries derived from package objectives are not an independent holdout; model execution and fake-backend tests do not establish production quality.",
     "Optional runtime qualification is separately receivable from the observer received in PR #367 and does not duplicate its policy or routing authority.",
-    "The shared direct encoder, its tests, model-lock maintenance and this coordination record transfer atomically to WP-T08-MEDALLION-CONTRACTS-01 for the reviewed biomedical snapshot continuation. The existing optional package corpus/retrieval work and independent quality/reference holds remain active here; PR371 history is preserved."
+    "Historical 19 December transfer: the shared direct encoder, its tests, model-lock maintenance and this coordination record transferred atomically to WP-T08-MEDALLION-CONTRACTS-01 for the reviewed biomedical snapshot continuation. That ownership remains valid. The optional package corpus/retrieval and independent quality/reference work continued here until the source-bound 20 December reconciliation below; PR371 history is preserved.",
+    "The original bounded pilot is received at d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7 after exact tested/received tree equality, actual installed-hook and protected PR checks, receiving Strict, 40 focused controls per model job, and cold/offline-warm MiniLM/BGE execution. These are historical source-bound observations; later shared encoder changes require their own qualification.",
+    "Reconciled with the substantive advisory adapter in WP-A07-ADVISORY-RERANKER-01 on 20 December. Release this received package's implementation reservations to that active continuation. Retain all original acceptance wording and writer history. Independent task quality, model-reference equivalence, production routing, calibrated labels and parent A05/A07 milestones remain unqualified there; T08 retains shared encoder ownership.",
+    "The separate historical hosted-pipeline release failure is preserved in receiving.json and is not counted as a dense-model pass or an all-workflows-success claim."
   ]
 }

@@ -59,8 +59,15 @@ applied only to an already truncated lexical list. Integration into that
 pipeline and any allowed issue-label writer require their own recorded
 qualification. Label automation is disabled in this increment.
 
-The package remains active until actual candidate and receiving-main evidence
-is recorded. Initial setup attempts were interrupted by workspace reclamation;
+The bounded original pilot was received in PR #371 at
+`d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7`. The
+[receiving reconciliation](../advisory-reranker-2026-12-17/receiving.json)
+records the exact native-hook tree, successful receiving checks and actual
+model results. The optional advisory adapter and independent task-quality
+work continue in `WP-A07-ADVISORY-RERANKER-01`; shared encoder changes remain
+with `WP-T08-MEDALLION-CONTRACTS-01`.
+
+Initial setup attempts were interrupted by workspace reclamation;
 the first frozen baseline also failed before checks because the temporary
 clone lacked `origin/main`. Those attempts are not successful verification.
 A resumed clean baseline completed 12 checks before the executor disconnected
@@ -69,3 +76,29 @@ comparison base is retained for subsequent verification. The authorised API
 staging route requires the existing hosted native installed-hook replay and
 full Strict/privacy/dependency/coverage checks on the actual current-base tree.
 No scientific or assurance milestone is promoted by these files.
+
+## Observed receiving comparison
+
+These observations belong to the received PR #371 tree, before later shared
+encoder changes. Thirteen package-derived queries were judged and two were
+unjudged. Both models reproduced the cold-run vectors exactly with an offline
+cache; that replay is distinct from authoritative reference equivalence.
+
+| Method | Recall at five | Mean reciprocal rank |
+| --- | ---: | ---: |
+| Lexical baseline | 0.769231 | 0.494872 |
+| MiniLM dense | 0.846154 | 0.756410 |
+| MiniLM hybrid | 1.000000 | 0.761538 |
+| BGE dense | 1.000000 | 0.814103 |
+| BGE hybrid | 1.000000 | 0.858974 |
+
+The single cold runs took approximately 7.66 seconds for MiniLM and
+15.69 seconds for BGE. MiniLM truncated 11 chunks; BGE truncated none.
+The receipt retains exact durations, process peak memory, token counts and
+artifact identities. These measurements do not establish sustained performance,
+held-out quality or a production model choice.
+
+The advisory continuation uses the explicit
+`development_advisory_snapshots` scope for its synthetic issue/PR/CI cases.
+The original `development_queries_from_public_packages` scope remains
+unchanged. Neither scope admits live routing, labels or scientific inference.
