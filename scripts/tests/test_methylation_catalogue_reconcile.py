@@ -600,6 +600,17 @@ class CandidateReviewTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "source links differ"),
             ):
                 validate_candidate_review(review, self.report)
+        review = copy.deepcopy(self.review)
+        review["candidates"][9]["derivative_of"] = [
+            p for p in review["candidates"][9]["derivative_of"] if p != "GSE42861"
+        ]
+        review["candidates"][9]["source_files"] = [
+            f
+            for f in review["candidates"][9]["source_files"]
+            if f["filename"] != "GSE207605_GSE42861.csv.gz"
+        ]
+        with self.assertRaisesRegex(ValueError, "source links differ"):
+            validate_candidate_review(review, self.report)
 
     def test_nonfinite_review_does_not_leave_an_empty_output(self):
         with tempfile.TemporaryDirectory() as directory:

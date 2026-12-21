@@ -49,6 +49,29 @@ CANDIDATE_ACCESSIONS = frozenset(
         "GSE207605",
     }
 )
+DERIVATIVE_PARENTS = frozenset(
+    {
+        "GSE55763",
+        "GSE84727",
+        "GSE154566",
+        "GSE51032",
+        "GSE87648",
+        "GSE157131",
+        "GSE73103",
+        "GSE105018",
+        "GSE147221",
+        "GSE72680",
+        "GSE64495",
+        "GSE103657",
+        "GSE42861",
+        "GSE72775",
+        "GSE40279",
+        "GSE69270",
+        "GSE41169",
+        "GSE36054",
+        "GSE30870",
+    }
+)
 SOURCE_PATHS = (
     "research/datasets.md",
     "research/analyses.md",
@@ -725,7 +748,10 @@ def validate_candidate_review(review: dict[str, Any], report: dict[str, Any]) ->
                 for f in existing[accession]["files"]
             ):
                 raise ValueError("Candidate cannot override existing Hub object identity")
-        if parents and filenames != {f"{accession}_{parent}.csv.gz" for parent in parents}:
+        if parents and (
+            frozenset(parents) != DERIVATIVE_PARENTS
+            or filenames != {f"{accession}_{parent}.csv.gz" for parent in parents}
+        ):
             raise ValueError("Derivative source links differ from listed feature files")
         if bool(channels) != any(f["layer"] == "raw" for f in files):
             raise ValueError("Source-listed IDAT channels disagree with raw file classification")
