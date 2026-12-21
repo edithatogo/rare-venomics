@@ -81,7 +81,7 @@ jobs:
       - name: Install pinned uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Run credential-free controls, generate plan, and verify bundled launcher
         shell: bash
@@ -144,7 +144,7 @@ jobs:
       - name: Install pinned uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Verify opt-in Colab ADC secret presence
         shell: bash

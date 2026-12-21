@@ -52,7 +52,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Wait for successful Strict CI on exact current main
         env:
@@ -186,7 +186,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Receive this run's immutable catalogue artifact
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7
@@ -305,7 +305,7 @@ jobs:
           mkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Prepare the locked client and pinned evidence validator
         id: environment
@@ -582,7 +582,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         if: steps.activation.outputs.publish == 'true'
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Qualify the locked publisher and exact release without Hub credentials
         if: steps.activation.outputs.publish == 'true'
@@ -676,7 +676,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         if: steps.activation.outputs.publish == 'true'
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Qualify the exact metadata plan and resolved publisher runtime
         if: steps.activation.outputs.publish == 'true'
@@ -827,7 +827,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Receive only the successful producer's exact same-run artifact
         env:
@@ -932,7 +932,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         if: steps.estate-gate.outputs.publish == 'true'
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Prepare the exact previously reviewed single-row change without credentials
         if: steps.estate-gate.outputs.publish == 'true'
@@ -1081,7 +1081,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Recheck exact current-main authority
         env:
@@ -1284,7 +1284,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Inventory and audit the actual pinned projection environment
         shell: bash
@@ -1412,7 +1412,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Require exact current-main authority before carrier inspection
         env:
@@ -1485,7 +1485,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Inventory and audit the actual pinned Gold receiving environment
         shell: bash
@@ -1629,7 +1629,7 @@ jobs:
       - name: Set up pinned projection tooling
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Retain exact source and locked model identity
         id: source

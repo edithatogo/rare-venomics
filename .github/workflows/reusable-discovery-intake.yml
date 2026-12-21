@@ -73,7 +73,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Audit dataset backup inventory and plan batch
         run: |
@@ -152,7 +152,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Inspect fixed originals and retain only bounded evidence
         shell: bash
@@ -199,7 +199,7 @@ jobs:
           test "$bronze_current_main_revision" = "$GITHUB_SHA"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Install the pinned native catalogue toolchain
         run: rustup toolchain install 1.95.0 --profile minimal
@@ -248,7 +248,7 @@ jobs:
           test "$bronze_current_main_revision" = "$GITHUB_SHA"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Qualify the exact selected object with private transport metadata
         env:
@@ -299,7 +299,7 @@ jobs:
           test "$bronze_current_main_revision" = "$GITHUB_SHA"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Receive only fixed project run and file metadata
         shell: bash
@@ -346,7 +346,7 @@ jobs:
           test "$bronze_current_main_revision" = "$GITHUB_SHA"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
           enable-cache: false
       - name: Receive only the fixed historical announcement inventory
         shell: bash

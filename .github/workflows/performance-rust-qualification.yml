@@ -110,7 +110,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.14.0'
+          version: '0.13.15'
       - name: Check the publisher adapter with the existing strict type checker
         run: |
           set -euo pipefail
