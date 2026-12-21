@@ -1,0 +1,133 @@
+{
+  "id": "WP-T07-PERFORMANCE-RUST-01",
+  "objective": "Complete the remaining performance engineering and P1 Rust migration programme through independently qualified numerical, profiling, evidence, robustness, portability, consumer rollout, update/rollback and observed maturity gates.",
+  "status": "active",
+  "milestones": [
+    "T00.strict_code",
+    "A05.advanced_verification",
+    "A07.operational_maturity",
+    "T07.technical_preprocessing",
+    "T07.consumer_contract"
+  ],
+  "integrator": "root",
+  "branch": "impl/t07-performance-completion-20261219",
+  "pull_request": 427,
+  "acceptance": [
+    "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
+    "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
+    "Implement the actual missMethyl-compatible mapping, bias/weight, tail and complete-family receiving slice under explicit source licences. Preserve raw native tails and original tolerance; independently test any Rust replacement before accepting its supported domain.",
+    "Execute Python, R and native diagnostics and representative uninstrumented paired workloads with predeclared resource, order, output and noise contracts. Retain all observations and failures; profiling cannot establish a speed claim.",
+    "Execute the existing authoritative central schema validator, verify artifact/source closure, receive durable eligible evidence through the existing trusted publisher, and execute the inherited protocol in a separately owned second actual consumer.",
+    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window.",
+    "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+    "research/performance-engineering.md",
+    "research/rust-migration-programme.md",
+    "research/sesame-parity-repair-plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/native-methylaid-qc.yml",
+        ".github/workflows/performance-rust-qualification.yml",
+        ".github/workflows/rare-disease-foundations.yml",
+        "conductor/archive/README.md",
+        "conductor/archive/t07_performance_rust_increment1_20261219/index.md",
+        "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+        "conductor/archive/t07_performance_rust_increment1_20261219/work-package.json",
+        "conductor/performance-harness.json",
+        "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "research/contracts/performance-workloads-v1.json",
+        "research/performance-engineering.md",
+        "research/rust-migration-programme.md",
+        "scripts/performance_profile.py",
+        "scripts/tests/performance_harness_canary.py",
+        "scripts/tests/performance_reference_profile.R",
+        "scripts/tests/replay_technical_array_repair.py",
+        "scripts/tests/test_a02_supply_chain_audit.py",
+        "scripts/tests/test_performance_harness_canary.py",
+        "scripts/tests/test_performance_profile.py",
+        "scripts/tests/test_replay_technical_array_repair.py",
+        "tools/sesame-rs/Cargo.lock",
+        "tools/sesame-rs/Cargo.toml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        ".github/opengrep-reviewed-findings.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "tools/sesame-rs/crates/meth-io/src/lib.rs",
+        "tools/sesame-rs/crates/meth-preprocess/src/export.rs"
+      ]
+    },
+    {
+      "owner": "qc_completion",
+      "paths": [
+        "research/contracts/meth-qc-array-v1.json",
+        "tools/sesame-rs/crates/meth-qc/",
+        "scripts/a04_a06_fair_release_audit.py",
+        "scripts/tests/test_a04_a06_fair_release_audit.py",
+        "REUSE.toml",
+        "LICENSES/GPL-2.0-only.txt",
+        "LICENSES/GPL-3.0-or-later.txt",
+        "scripts/a04_reuse_spdx_audit.py",
+        "scripts/tests/test_a04_reuse_spdx_audit.py"
+      ]
+    },
+    {
+      "owner": "enrichment_completion",
+      "paths": [
+        "scripts/tests/meth_enrichment_reference.R",
+        "scripts/tests/test_meth_enrichment_contract.py",
+        "tools/sesame-rs/crates/meth-enrichment/"
+      ]
+    },
+    {
+      "owner": "harness_completion",
+      "paths": [
+        "tools/hf-release/performance_evidence.py",
+        "tools/hf-release/tests/test_performance_evidence.py",
+        "research/experiments/performance-evidence.json",
+        "scripts/publish_limma_replay_evidence.py",
+        "scripts/tests/test_publish_limma_replay_evidence.py",
+        ".github/workflows/publish-hf.yml"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+      "sha256": "e8065b67fc64cc7f75a48cbb5b1baaf057c1df4068eb65d22468d6c34b3f9946",
+      "source_sha": "0df8a5bbb70efa5b5294ab573cfeba1685f43119"
+    },
+    {
+      "kind": "receiving",
+      "path": "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+      "sha256": "e8065b67fc64cc7f75a48cbb5b1baaf057c1df4068eb65d22468d6c34b3f9946",
+      "source_sha": "ff44489bd3746b5c1d309917ae843317ded02a13"
+    }
+  ],
+  "exclusions": [
+    "All repository tests and workflows run on free standard public GitHub Actions runners; zero local repository or dataset retention, no new spend, credentials or runner registrations.",
+    "Preserve scientific source/use rights, exact full families, native reference pins, prior failures and the canonical dependency graph. A numerical or engineering pass does not grant scientific admission.",
+    "PR423 reference linkage and PR426 modular Conductor/lifecycle changes were received before this integration. Preserve their current-main bytes. PR425 retains Bronze registry/publisher.py and pipeline.json ownership; no overlap with this bounded performance adapter.",
+    "Root is the sole integrator for this package. Contributors return disjoint unreferenced Git commits; central F04 and limma consumers retain separate repository receiving boundaries.",
+    "Shared measurement and evidence policy belongs to repository-standards. Native references and fallback remain available until each candidate's exact supported scope is independently qualified.",
+    "Prior PR424 paths are released except the explicit successor reservations. The archived source/evidence records preserve its acceptance; no unreceived parent scope is marked complete.",
+    "Observation-dependent maturity remains open until actual dated runs meet the frozen window; do not fabricate sustained evidence or select the window after seeing outcomes.",
+    "Existing Assurance/root serially transfers only the publisher workflow and this narrow metadata handoff; its actual runtime, source, dependency, strict-gate and immutable receiving controls remain required.",
+    "19 December 2026 PR423 current-main integration: PR424 head 0df8a5bbb70efa5b5294ab573cfeba1685f43119 and receiving main ff44489bd3746b5c1d309917ae843317ded02a13 share tree 82cb69efebbd5042c626d7e1c231dadb30db56ee; receiving Strict run 50448145806/job155659897769 passed all 44 checks and all ten receiving push workflows completed successfully. Release only conductor/work-packages/WP-ASSURANCE-01.json and this package metadata record serially to WP-RD-ORCHESTRATION-01/root for the bounded native-reference workflow handoff. Preserve every other writer reservation, the active T07 status, PR424 identity, historical evidence, numerical tolerances and broader performance/Rust/scientific acceptance conditions; this transfer records no new method or scientific acceptance.",
+    "After PR423 merge, the two temporary metadata reservations return from WP-RD-ORCHESTRATION-01 to this root integrator; edit its metadata only for this handback. Preserve every other reservation and the active scientific parent.",
+    "The T09 root-owned OpenGrep inventory reservation transfers serially for one new scanned source-file identity. Preserve all existing reviewed finding objects and fail on any additional finding; no suppression or scanner-policy change.",
+    "The Rust 1.100.1 qualification reveals a new constant-chunk lint in the existing IDAT reader. Use stable fixed-size chunk views at the same validated boundaries, preserving exact remainder, indexing and error behavior; both compiler versions and the complete parser tests must pass. No lint suppression or scientific change.",
+    "Writer reservations use the central context engine's literal directory-prefix syntax; the two Rust crate subtrees retain the same scoped owners without unsupported wildcard paths.",
+    "Current-base integration incorporates PR425 main 1d1bd0969b2911c4ca4125cbffc24bd1497f3d5e through merge 90038dcf9071ced30d6300e0b374d9479d308f22. Preserve all Bronze changes and exact OpenGrep dispositions. The T09-held Assurance/RD/T09 metadata reservations return serially to this integrator; RD returns its temporary T07 metadata reservation. Repair only the two missing JSON separators introduced where concurrent exclusion-list additions were merged. No whole pre425 record is restored."
+  ]
+}

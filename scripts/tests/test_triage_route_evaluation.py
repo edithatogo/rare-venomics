@@ -44,6 +44,7 @@ class RoutingEvaluationTests(unittest.TestCase):
         self.issues = self.directory / "issues.json"
         self.cases_path = self.directory / "cases.json"
         self.predictions_path = self.directory / "predictions.json"
+        self.reference_path = self.directory / "reference.json"
         self.output = self.directory / "output"
 
     @staticmethod
@@ -568,6 +569,435 @@ class RoutingEvaluationTests(unittest.TestCase):
         with patch.object(sys, "argv", arguments), self.assertRaises(SystemExit) as exited:
             runpy.run_path(routing.__file__, run_name="__main__")
         self.assertEqual(0, exited.exception.code)
+
+    def reference(self, manifest):
+        return {
+            "schema_version": 1,
+            "repository": routing.REPOSITORY,
+            "repository_id": routing.REPOSITORY_ID,
+            "scope": "current_open_issue_pr_snapshot",
+            "cases_sha256": routing.digest(manifest),
+            "policy_sha256": manifest["policy_sha256"],
+            "frozen_at": "2026-12-18T00:00:00Z",
+            "temporal_cutoffs": {
+                "development_end": "2026-12-12T23:59:59Z",
+                "calibration_end": "2026-12-15T23:59:59Z",
+            },
+            "provenance": {
+                "annotation_method": "synthetic_control",
+                "independent_review_claimed": False,
+                "human_review_claimed": False,
+                "candidate_predictions_seen": False,
+                "baseline_code_seen": True,
+                "implementation_participation": True,
+            },
+            "records": [
+                {
+                    **{
+                        key: case[key]
+                        for key in (
+                            "case_id",
+                            "input_sha256",
+                            "source_input_sha256",
+                            "updated_at",
+                        )
+                    },
+                    "family_id": f"family-{case['case_id']}",
+                    "split": (
+                        "development"
+                        if case["updated_at"] <= "2026-12-12T23:59:59Z"
+                        else "calibration"
+                        if case["updated_at"] <= "2026-12-15T23:59:59Z"
+                        else "held_out"
+                    ),
+                    "annotation_status": "adjudicated",
+                    "expected_route": "documentation",
+                }
+                for case in manifest["cases"]
+            ],
+        }
+
+    def evaluated(self, manifest, rows, reference=None):
+        self.write(self.predictions_path, self.envelope(manifest, rows))
+        self.write(self.reference_path, reference or self.reference(manifest))
+        return routing.evaluate(self.cases_path, self.predictions_path, self.reference_path)
+
+    def test_reference_comparison_separates_rules_residuals_and_whole_cohort(self):
+        items = [
+            self.item(1, "README correction", "", updated_at="2026-12-10T00:00:00Z"),
+            self.item(2, updated_at="2026-12-12T00:00:00Z"),
+            self.item(3, updated_at="2026-12-14T00:00:00Z"),
+            self.item(4, updated_at="2026-12-16T00:00:00Z"),
+            self.item(5),
+            self.item(6),
+        ]
+        manifest, _ = self.prepared(items)
+        reference = self.reference(manifest)
+        expected = (
+            "documentation",
+            "scientific_method_review",
+            "documentation",
+            "other",
+            "source_provenance_review",
+            None,
+        )
+        for row, route in zip(reference["records"], expected, strict=True):
+            row["expected_route"] = route
+            row["annotation_status"] = "unresolved" if route is None else "adjudicated"
+        reference["records"][1]["family_id"] = reference["records"][0]["family_id"]
+        rows = [
+            self.prediction(manifest["cases"][1], "scientific_method_review"),
+            self.prediction(manifest["cases"][2], status="timeout"),
+            self.prediction(manifest["cases"][3], "other"),
+            self.prediction(manifest["cases"][4], "documentation"),
+            self.prediction(manifest["cases"][5], "scientific_method_review"),
+        ]
+        result = self.evaluated(manifest, rows, reference)
+        overall = result["overall"]
+        self.assertEqual(5, overall["family_count"])
+        self.assertEqual(6, overall["rules_all"]["eligible_count"])
+        self.assertEqual(5, overall["model_residual"]["eligible_count"])
+        self.assertEqual(2, overall["rules_all"]["reference_agreement"]["numerator"])
+        combined = overall["combined_all"]
+        self.assertEqual(5, combined["adjudicated_count"])
+        self.assertEqual(1, combined["unresolved_count"])
+        self.assertEqual(1, combined["missing_count"])
+        self.assertEqual(1, combined["abstained_count"])
+        self.assertEqual(4, combined["suggested_count"])
+        self.assertEqual(
+            {"numerator": 3, "denominator": 6, "rate": 0.5}, combined["cohort_agreement"]
+        )
+        self.assertEqual(3 / 5, combined["reference_agreement"]["rate"])
+        self.assertEqual(0.5, combined["per_route"]["documentation"]["precision"]["rate"])
+        self.assertEqual(0.5, combined["per_route"]["documentation"]["recall"]["rate"])
+        self.assertEqual(
+            1,
+            combined["per_route"]["scientific_method_review"]["unresolved_reference_predictions"],
+        )
+        self.assertEqual(1, combined["confusion"]["documentation"]["missing"])
+        self.assertEqual(1, combined["confusion"]["source_provenance_review"]["documentation"])
+        self.assertEqual(
+            {"improved": 1, "regressed": 0, "unchanged": 4, "unresolved": 1},
+            overall["paired_reference_agreement"],
+        )
+        self.assertEqual(
+            [2, 1, 3],
+            [
+                result["by_split"][split]["rules_all"]["eligible_count"]
+                for split in routing.REFERENCE_SPLITS
+            ],
+        )
+        self.assertEqual(
+            hashlib.sha256(self.reference_path.read_bytes()).hexdigest(),
+            result["reference_sha256"],
+        )
+        self.assertEqual(routing.digest(manifest), result["cases_sha256"])
+
+    def test_declared_review_and_held_out_membership_do_not_verify_independence(self):
+        manifest, _ = self.prepared()
+        reference = self.reference(manifest)
+        reference["provenance"] = {
+            "annotation_method": "mixed_review",
+            "independent_review_claimed": True,
+            "human_review_claimed": True,
+            "candidate_predictions_seen": False,
+            "baseline_code_seen": False,
+            "implementation_participation": False,
+        }
+        result = self.evaluated(manifest, [self.prediction(manifest["cases"][0])], reference)
+        self.assertTrue(result["declared_provenance"]["human_review_claimed"])
+        self.assertTrue(result["reference_comparison_performed"])
+        for key in (
+            "independence_verified",
+            "reference_freeze_verified",
+            "held_out_performance_verified",
+            "model_execution_verified",
+            "resources_evaluated",
+            "label_activation_authorized",
+            "writes_performed",
+            "scientific_acceptance",
+            "closed_items_evaluated",
+        ):
+            self.assertIs(False, result[key], key)
+        self.assertEqual("not_established", result["qualification_status"])
+        self.assertEqual([], result["labels_applied"])
+        self.assertEqual([], result["status_transitions"])
+        self.assertEqual("snapshot_updated_at_not_original_triage_time", result["temporal_basis"])
+
+    def test_reference_rejects_stale_identity_unknown_fields_and_wrong_types(self):
+        manifest, _ = self.prepared()
+        reference = self.reference(manifest)
+        observation = self.observed(manifest, [])
+        for key, value in (
+            ("schema_version", True),
+            ("repository", "foreign/repository"),
+            ("repository_id", True),
+            ("scope", "historical_replay"),
+            ("cases_sha256", "0" * 64),
+            ("policy_sha256", "0" * 64),
+            ("extra", "untrusted-literal-sentinel"),
+            ("frozen_at", "yesterday"),
+        ):
+            with self.subTest(key=key), self.assertRaises(routing.RoutingError):
+                routing._reference(reference | {key: value}, observation)
+        for key, value in (
+            ("input_sha256", "0" * 64),
+            ("source_input_sha256", "0" * 64),
+            ("updated_at", "2026-12-17T00:00:01Z"),
+            ("case_id", "issue-999"),
+            ("case_id", []),
+            ("annotation_status", "approved"),
+            ("annotation_status", []),
+            ("expected_route", "execute_workflow"),
+            ("expected_route", []),
+            ("expected_route", None),
+            ("family_id", "prose with spaces"),
+            ("family_id", []),
+            ("split", "development"),
+            ("note", "untrusted-literal-sentinel"),
+        ):
+            changed = copy.deepcopy(reference)
+            changed["records"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(routing.RoutingError):
+                routing._reference(changed, observation)
+        changed = copy.deepcopy(reference)
+        changed["records"][0]["annotation_status"] = "unresolved"
+        with self.assertRaisesRegex(routing.RoutingError, "invalid_reference_annotation"):
+            routing._reference(changed, observation)
+
+    def test_reference_requires_every_case_once_and_a_nonempty_cohort(self):
+        manifest, _ = self.prepared([self.item(1), self.item(2)])
+        reference = self.reference(manifest)
+        observation = self.observed(manifest, [])
+        for rows in (
+            [],
+            reference["records"][:1],
+            reference["records"] + [reference["records"][0]],
+            [reference["records"][0], reference["records"][0]],
+        ):
+            with self.subTest(rows=rows), self.assertRaises(routing.RoutingError):
+                routing._reference(reference | {"records": rows}, observation)
+        empty, _ = self.prepared([])
+        with self.assertRaisesRegex(routing.RoutingError, "reference_case_count_mismatch"):
+            self.evaluated(empty, [])
+
+    def test_reference_rejects_family_leakage_and_misordered_temporal_boundaries(self):
+        manifest, _ = self.prepared(
+            [
+                self.item(1, updated_at="2026-12-12T23:59:59Z"),
+                self.item(2, updated_at="2026-12-15T23:59:59Z"),
+                self.item(3),
+            ]
+        )
+        reference = self.reference(manifest)
+        observation = self.observed(manifest, [])
+        self.assertEqual(
+            ["development", "calibration", "held_out"],
+            [row["split"] for row in reference["records"]],
+        )
+        routing._reference(reference, observation)
+        changed = copy.deepcopy(reference)
+        changed["records"][1]["family_id"] = changed["records"][0]["family_id"]
+        with self.assertRaisesRegex(routing.RoutingError, "reference_family_crosses_split"):
+            routing._reference(changed, observation)
+        for cutoffs in (
+            {},
+            {"development_end": "2026-12-16T00:00:00Z", "calibration_end": "2026-12-15T00:00:00Z"},
+            {"development_end": "2026-12-15T00:00:00Z", "calibration_end": "2026-12-15T00:00:00Z"},
+            {"development_end": "2026-12-12T00:00:00Z", "calibration_end": "2026-12-19T00:00:00Z"},
+        ):
+            with self.subTest(cutoffs=cutoffs), self.assertRaises(routing.RoutingError):
+                routing._reference(reference | {"temporal_cutoffs": cutoffs}, observation)
+        with self.assertRaisesRegex(routing.RoutingError, "invalid_reference_split"):
+            routing._reference(reference | {"frozen_at": "2026-12-16T00:00:00Z"}, observation)
+
+    def test_reference_provenance_is_typed_and_exposed_predictions_are_not_held_out(self):
+        manifest, _ = self.prepared()
+        reference = self.reference(manifest)
+        observation = self.observed(manifest, [])
+        for changes in (
+            {"annotation_method": "unknown"},
+            {"annotation_method": []},
+            {"human_review_claimed": 1},
+            {"extra": "untrusted-literal-sentinel"},
+            {"candidate_predictions_seen": True},
+        ):
+            changed = copy.deepcopy(reference)
+            changed["provenance"].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(routing.RoutingError):
+                routing._reference(changed, observation)
+        development, _ = self.prepared([self.item(updated_at="2026-12-10T00:00:00Z")])
+        exposed = self.reference(development)
+        exposed["provenance"]["candidate_predictions_seen"] = True
+        result = self.evaluated(development, [], exposed)
+        self.assertTrue(result["declared_provenance"]["candidate_predictions_seen"])
+        self.assertFalse(result["held_out_performance_verified"])
+
+    def test_reference_metrics_retain_all_abstention_missing_and_unresolved_cases(self):
+        manifest, _ = self.prepared([self.item(index) for index in range(1, 4)])
+        reference = self.reference(manifest)
+        reference["records"][1]["expected_route"] = "other"
+        reference["records"][2].update(annotation_status="unresolved", expected_route=None)
+        result = self.evaluated(
+            manifest,
+            [self.prediction(case, "other") for case in manifest["cases"]],
+            reference,
+        )
+        model = result["overall"]["model_residual"]
+        self.assertEqual(3, model["abstained_count"])
+        self.assertEqual(0, model["suggested_count"])
+        self.assertEqual(
+            {"numerator": 1, "denominator": 3, "rate": 1 / 3}, model["cohort_agreement"]
+        )
+        self.assertEqual(2, model["reference_agreement"]["denominator"])
+        self.assertIsNone(model["per_route"]["documentation"]["precision"]["rate"])
+        self.assertEqual(0.0, model["per_route"]["documentation"]["recall"]["rate"])
+        self.assertIsNone(model["per_route"]["ci_diagnostics"]["recall"]["rate"])
+        missing = self.evaluated(manifest, [], reference)
+        self.assertEqual(3, missing["overall"]["model_residual"]["missing_count"])
+        self.assertEqual(3, missing["observation_counts"]["missing_predictions"])
+        self.assertEqual(
+            {"improved": 0, "regressed": 1, "unchanged": 1, "unresolved": 1},
+            missing["overall"]["paired_reference_agreement"],
+        )
+        self.assertEqual(0.0, missing["overall"]["combined_all"]["cohort_agreement"]["rate"])
+
+    def test_reference_empty_residual_and_splits_do_not_invent_defined_rates(self):
+        manifest, _ = self.prepared([self.item(title="README correction", body="")])
+        result = self.evaluated(manifest, [])
+        self.assertEqual(1, result["overall"]["combined_all"]["reference_agreement"]["numerator"])
+        self.assertEqual(0, result["overall"]["model_residual"]["eligible_count"])
+        self.assertIsNone(result["overall"]["model_residual"]["reference_agreement"]["rate"])
+        self.assertEqual(0, result["by_split"]["development"]["family_count"])
+        calibration = result["by_split"]["calibration"]["rules_all"]
+        self.assertIsNone(calibration["cohort_agreement"]["rate"])
+
+    def test_evaluate_cli_writes_controlled_reports_and_retains_prediction_failure(self):
+        sentinel = "untrusted-literal-sentinel"
+        manifest, requests = self.prepared([self.item(title=sentinel, body=sentinel)])
+        self.write(self.reference_path, self.reference(manifest))
+        arguments = [
+            "evaluate",
+            "--cases",
+            str(self.cases_path),
+            "--predictions",
+            str(self.predictions_path),
+            "--reference",
+            str(self.reference_path),
+            "--output-dir",
+            str(self.output),
+        ]
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            self.assertEqual(1, routing.main(arguments))
+        self.assertEqual("", stdout.getvalue() + stderr.getvalue())
+        self.assertEqual(1, len(requests["cases"]))
+        self.write(
+            self.predictions_path,
+            self.envelope(manifest, [self.prediction(manifest["cases"][0])]),
+        )
+        self.assertEqual(0, routing.main(arguments))
+        for filename in ("routing-evaluation.json", "routing-evaluation.md"):
+            self.assertNotIn(sentinel, (self.output / filename).read_text())
+        self.assertNotIn(sentinel, stdout.getvalue() + stderr.getvalue())
+        result = json.loads((self.output / "routing-evaluation.json").read_text())
+        self.assertFalse(result["independence_verified"])
+        self.reference_path.write_text('{"records": [], "records": []}')
+        with redirect_stderr(stderr):
+            self.assertEqual(1, routing.main(arguments))
+        self.assertNotIn(sentinel, stderr.getvalue())
+
+    def evaluation_arguments(self, inputs=None, output=None):
+        paths = inputs or {
+            "cases": self.cases_path,
+            "predictions": self.predictions_path,
+            "reference": self.reference_path,
+        }
+        arguments = ["evaluate", "--output-dir", str(output or self.output)]
+        for name in ("cases", "predictions", "reference"):
+            arguments.extend([f"--{name}", str(paths[name])])
+        return arguments
+
+    def test_evaluation_refuses_each_input_output_alias_without_partial_writes(self):
+        manifest, _ = self.prepared()
+        self.evaluated(manifest, [self.prediction(manifest["cases"][0])])
+        original = {
+            "cases": self.cases_path,
+            "predictions": self.predictions_path,
+            "reference": self.reference_path,
+        }
+        expected = {name: path.read_bytes() for name, path in original.items()}
+        filenames = ("routing-evaluation.json", "routing-evaluation.md")
+        for kind in ("same_path", "hardlink", "symlink"):
+            for name in original:
+                for filename in filenames:
+                    with self.subTest(kind=kind, input=name, target=filename):
+                        output = self.directory / f"{kind}-{name}-{filename}"
+                        output.mkdir()
+                        target = output / filename
+                        inputs = dict(original)
+                        if kind == "same_path":
+                            target.write_bytes(expected[name])
+                            inputs[name] = target
+                        elif kind == "hardlink":
+                            target.hardlink_to(original[name])
+                        else:
+                            target.symlink_to(original[name])
+                        stderr = io.StringIO()
+                        with redirect_stderr(stderr):
+                            self.assertEqual(
+                                1, routing.main(self.evaluation_arguments(inputs, output))
+                            )
+                        self.assertEqual(
+                            "Routing observation unavailable: invalid or inaccessible input.\n",
+                            stderr.getvalue(),
+                        )
+                        self.assertEqual(expected[name], target.read_bytes())
+                        for key, path in inputs.items():
+                            self.assertEqual(expected[key], path.read_bytes())
+                        other = filenames[1] if filename == filenames[0] else filenames[0]
+                        self.assertFalse((output / other).exists())
+        for name, path in original.items():
+            self.assertEqual(expected[name], path.read_bytes())
+
+    def test_evaluation_refuses_mutually_aliased_outputs_and_samefile_errors(self):
+        manifest, _ = self.prepared()
+        self.evaluated(manifest, [self.prediction(manifest["cases"][0])])
+        inputs = (self.cases_path, self.predictions_path, self.reference_path)
+        expected = [path.read_bytes() for path in inputs]
+        self.output.mkdir()
+        json_target = self.output / "routing-evaluation.json"
+        markdown_target = self.output / "routing-evaluation.md"
+        json_target.write_bytes(b"unchanged prior output\n")
+        markdown_target.hardlink_to(json_target)
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            self.assertEqual(1, routing.main(self.evaluation_arguments()))
+        self.assertEqual(b"unchanged prior output\n", json_target.read_bytes())
+        self.assertEqual(b"unchanged prior output\n", markdown_target.read_bytes())
+        fresh = self.directory / "fresh-output"
+        with (
+            patch.object(Path, "samefile", side_effect=OSError("untrusted-literal-sentinel")),
+            redirect_stderr(stderr),
+        ):
+            self.assertEqual(1, routing.main(self.evaluation_arguments(output=fresh)))
+        self.assertFalse(fresh.exists())
+        self.assertNotIn("untrusted-literal-sentinel", stderr.getvalue())
+        self.assertEqual(expected, [path.read_bytes() for path in inputs])
+
+    def test_evaluation_refuses_input_aliases_before_parsing_or_writing(self):
+        manifest, _ = self.prepared()
+        self.evaluated(manifest, [self.prediction(manifest["cases"][0])])
+        paths = [self.cases_path, self.predictions_path, self.reference_path]
+        for index, left in enumerate(paths):
+            for right in paths[index + 1 :]:
+                alias = self.directory / f"alias-{left.name}-{right.name}"
+                alias.hardlink_to(left)
+                inputs = [alias if path == right else path for path in paths]
+                with self.assertRaisesRegex(routing.RoutingError, "aliased_evaluation_paths"):
+                    routing._evaluation_output_preflight(*inputs, self.output)
+                self.assertEqual(left.read_bytes(), alias.read_bytes())
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

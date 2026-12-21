@@ -81,6 +81,24 @@ assumed independent. Dataset DOIs and source-reported relationships remain
 distinct from publication PMIDs/DOIs. A DataCite relation mentioning a GEO
 accession does not become a primary GEO dataset identity.
 
+DataCite relationship arrays retain at most the first 128 entries in the source's
+order after the producer validates every returned entry. For a reported array,
+`related_identifiers_total` records its original length and
+`related_identifiers_truncated` records whether the projection omits entries.
+The receiver requires both markers together, validates their types and agreement
+with the retained count, and preserves them in each catalogue row's
+`source_metadata`. A truncated projection has
+`relationship_status: source_reported_incomplete_unverified`; complete linkage
+interpretation remains held. An exhausted dataset query can still be complete,
+and an otherwise matching row can remain a metadata discovery candidate.
+
+A false truncation marker describes only the received source array. It does not
+verify the relationships or assert complete biological linkage. Historical
+exports without the marker pair remain accepted without an invented total or
+completeness claim. An absent or null source array is distinct from an explicitly
+reported empty array, whose markers are zero and false. The exact source export
+and these projected markers remain within the same immutable snapshot.
+
 `reported_sample_count` retains the unit `source_samples`. It is not an
 independent participant count. Organism, platform, assay and source query
 translation remain unverified source assertions. Missingness stays explicit.

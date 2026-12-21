@@ -6,8 +6,19 @@ on:
       - '.github/workflows/advisory-triage.yml'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
+      - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
+      - 'scripts/dense_retrieval.py'
+      - 'scripts/dense_encoder.py'
+      - 'scripts/tests/test_dense_retrieval.py'
+      - 'scripts/tests/test_dense_encoder.py'
+      - 'scripts/repo_context.py'
+      - 'scripts/work_package_receiving_audit.py'
+      - 'conductor/work-packages.json'
+      - 'conductor/context-engine.json'
+      - 'tools/dense-retrieval/model-lock.json'
       - 'conductor/triage-candidates.json'
       - 'conductor/work-packages/*.json'
       - 'tools/triage-reranker/**'
@@ -19,8 +30,19 @@ on:
       - '.github/workflows/advisory-triage.yml'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
+      - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
+      - 'scripts/dense_retrieval.py'
+      - 'scripts/dense_encoder.py'
+      - 'scripts/tests/test_dense_retrieval.py'
+      - 'scripts/tests/test_dense_encoder.py'
+      - 'scripts/repo_context.py'
+      - 'scripts/work_package_receiving_audit.py'
+      - 'conductor/work-packages.json'
+      - 'conductor/context-engine.json'
+      - 'tools/dense-retrieval/model-lock.json'
       - 'conductor/triage-candidates.json'
       - 'conductor/work-packages/*.json'
       - 'tools/triage-reranker/**'
@@ -47,11 +69,11 @@ jobs:
       PYTHONWARNINGS: error
       PIP_DISABLE_PIP_VERSION_CHECK: '1'
       PIP_INDEX_URL: https://pypi.org/simple
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
-        with:
-          egress-policy: audit
       - name: Check out candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -66,6 +88,9 @@ jobs:
           python -m unittest
           scripts.tests.test_advisory_triage
           scripts.tests.test_advisory_reranker
+          scripts.tests.test_advisory_reference_evaluation
+          scripts.tests.test_dense_retrieval
+          scripts.tests.test_dense_encoder
       - name: Initialise diagnostic output
         run: |
           python - <<'PY'
@@ -73,6 +98,7 @@ jobs:
           import json
           import os
           import platform
+          import subprocess
           from pathlib import Path
 
           directory = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
@@ -82,9 +108,31 @@ jobs:
               "schema_version": 1,
               "stage": "before_dependency_install",
               "workflow_revision": os.environ["GITHUB_SHA"],
+              "source_commit": subprocess.check_output(
+                  ["git", "rev-parse", "HEAD"], text=True
+              ).strip(),
+              "source_tree": subprocess.check_output(
+                  ["git", "rev-parse", "HEAD^{tree}"], text=True
+              ).strip(),
               "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "python": platform.python_version(),
+              "source_sha256": {
+                  path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                  for path in (
+                      ".github/workflows/advisory-triage.yml",
+                      "scripts/advisory_triage.py",
+                      "scripts/advisory_reranker.py",
+                      "scripts/advisory_reference_evaluation.py",
+                      "scripts/dense_retrieval.py",
+                      "scripts/dense_encoder.py",
+                      "tools/dense-retrieval/model-lock.json",
+                      "tools/triage-reranker/model-lock.json",
+                      "conductor/triage-candidates.json",
+                      "research/qualification/advisory-reranker-2026-12-17/cases.json",
+                      "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+                  )
+              },
               "requirements_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
           }
           (directory / "bootstrap.json").write_text(json.dumps(record, indent=2) + "\n")
@@ -108,31 +156,147 @@ jobs:
             --snapshot research/qualification/advisory-reranker-2026-12-17/cases.json \
             --catalogue conductor/triage-candidates.json \
             --repo-root . --top-k 10 \
-            --output "$RUNNER_TEMP/advisory-triage-out/request.json"
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-request.json"
           python scripts/advisory_triage.py finish \
-            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
-            --output "$RUNNER_TEMP/advisory-triage-out/lexical.json"
+            --request "$RUNNER_TEMP/advisory-triage-out/baseline-request.json" \
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-lexical.json"
       - name: Run immutable optional CPU reranker
         run: |
           "$RUNNER_TEMP/advisory-triage-venv/bin/python" scripts/advisory_reranker.py \
-            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
+            --request "$RUNNER_TEMP/advisory-triage-out/baseline-request.json" \
             --model-lock tools/triage-reranker/model-lock.json \
             --cache-dir "$RUNNER_TEMP/advisory-triage-model" \
-            --output "$RUNNER_TEMP/advisory-triage-out/scores.json"
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-scores.json"
           python scripts/advisory_triage.py finish \
-            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
-            --scores "$RUNNER_TEMP/advisory-triage-out/scores.json" \
-            --output "$RUNNER_TEMP/advisory-triage-out/reranked.json"
+            --request "$RUNNER_TEMP/advisory-triage-out/baseline-request.json" \
+            --scores "$RUNNER_TEMP/advisory-triage-out/baseline-scores.json" \
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-reranked.json"
       - name: Evaluate development cases and negative controls
         run: |
           python scripts/advisory_triage.py evaluate \
-            --report "$RUNNER_TEMP/advisory-triage-out/lexical.json" \
+            --report "$RUNNER_TEMP/advisory-triage-out/baseline-lexical.json" \
             --expectations research/qualification/advisory-reranker-2026-12-17/expectations.json \
-            --output "$RUNNER_TEMP/advisory-triage-out/lexical-evaluation.json"
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-lexical-evaluation.json"
           python scripts/advisory_triage.py evaluate \
-            --report "$RUNNER_TEMP/advisory-triage-out/reranked.json" \
+            --report "$RUNNER_TEMP/advisory-triage-out/baseline-reranked.json" \
             --expectations research/qualification/advisory-reranker-2026-12-17/expectations.json \
-            --output "$RUNNER_TEMP/advisory-triage-out/reranked-evaluation.json"
+            --output "$RUNNER_TEMP/advisory-triage-out/baseline-reranked-evaluation.json"
+      - name: Prepare source-bound advisory dense inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/advisory-triage-out"
+          python scripts/advisory_triage.py dense-inputs \
+            --snapshot research/qualification/advisory-reranker-2026-12-17/cases.json \
+            --catalogue conductor/triage-candidates.json --repo-root . \
+            --corpus-output "$output/dense-corpus.json" \
+            --queries-output "$output/dense-queries.json"
+          # This fixed development comparison requires actual model inputs.
+          test -s "$output/dense-corpus.json"
+          test -s "$output/dense-queries.json"
+      - name: Encode pinned BGE cold and offline warm runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          runtime="$RUNNER_TEMP/advisory-triage-venv/bin/python"
+          output="$RUNNER_TEMP/advisory-triage-out"
+          "$runtime" scripts/dense_encoder.py \
+            --corpus "$output/dense-corpus.json" --queries "$output/dense-queries.json" \
+            --cache-dir "$RUNNER_TEMP/advisory-dense-model" --model bge-small \
+            --output "$output/dense-embeddings-cold.json"
+          "$runtime" scripts/dense_encoder.py \
+            --corpus "$output/dense-corpus.json" --queries "$output/dense-queries.json" \
+            --cache-dir "$RUNNER_TEMP/advisory-dense-model" --model bge-small --offline \
+            --output "$output/dense-embeddings-warm.json"
+      - name: Verify complete dense receipts and offline cache replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          import dense_retrieval as dense
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
+          corpus = dense.read_json(output / "dense-corpus.json")
+          queries = dense.read_json(output / "dense-queries.json")
+          cold = dense.read_json(output / "dense-embeddings-cold.json")
+          warm = dense.read_json(output / "dense-embeddings-warm.json")
+          for receipt in (cold, warm):
+              dense.retrieve(corpus, queries, receipt, top_k=len(corpus["documents"]))
+          for field in ("corpus_sha256", "queries_sha256", "embedding_spec"):
+              if cold[field] != warm[field]:
+                  raise SystemExit("Cold/warm source or model identities differ")
+          differences = []
+          for group in ("documents", "queries"):
+              if [row["id"] for row in cold[group]] != [row["id"] for row in warm[group]]:
+                  raise SystemExit("Cold/warm record identities differ")
+              for left, right in zip(cold[group], warm[group], strict=True):
+                  differences.extend(
+                      abs(a - b) for a, b in zip(left["vector"], right["vector"], strict=True)
+                  )
+          maximum = max(differences, default=0.0)
+          cache = warm["diagnostics"]["cache"]
+          cached = bool(cache["assets"]) and all(asset["hit"] is True for asset in cache["assets"])
+          replay = {
+              "cold_receipt_sha256": cold["receipt_sha256"],
+              "warm_receipt_sha256": warm["receipt_sha256"],
+              "corpus_sha256": corpus["corpus_sha256"],
+              "queries_sha256": queries["queries_sha256"],
+              "document_count": len(corpus["documents"]),
+              "semantic_query_count": len(queries["items"]),
+              "maximum_absolute_vector_difference": maximum,
+              "tolerance": 1e-6,
+              "all_warm_assets_cached": cached,
+              "offline_warm_requested": cache["offline"] is True,
+              "within_tolerance": maximum <= 1e-6,
+              "numerical_reference_qualified": False,
+              "independent_quality_qualified": False,
+          }
+          dense.write_json(output / "dense-cache-replay.json", replay)
+          if not cached or cache["offline"] is not True or maximum > 1e-6:
+              raise SystemExit("Offline dense cache replay failed")
+          PY
+      - name: Prepare hybrid shortlist with separate lexical ordering
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/advisory-triage-out"
+          python scripts/advisory_triage.py prepare \
+            --snapshot research/qualification/advisory-reranker-2026-12-17/cases.json \
+            --catalogue conductor/triage-candidates.json --repo-root . --top-k 10 \
+            --dense-embeddings "$output/dense-embeddings-cold.json" \
+            --output "$output/hybrid-request.json"
+          python scripts/advisory_triage.py finish \
+            --request "$output/hybrid-request.json" \
+            --output "$output/hybrid-lexical.json"
+      - name: Rerank hybrid candidates with the existing offline cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/advisory-triage-out"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" scripts/advisory_reranker.py \
+            --request "$output/hybrid-request.json" \
+            --model-lock tools/triage-reranker/model-lock.json \
+            --cache-dir "$RUNNER_TEMP/advisory-triage-model" --offline \
+            --output "$output/hybrid-scores.json"
+          python scripts/advisory_triage.py finish \
+            --request "$output/hybrid-request.json" --scores "$output/hybrid-scores.json" \
+            --output "$output/hybrid-reranked.json"
+      - name: Evaluate hybrid candidates with unchanged development expectations
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/advisory-triage-out"
+          for method in lexical reranked; do
+            python scripts/advisory_triage.py evaluate \
+              --report "$output/hybrid-$method.json" \
+              --expectations research/qualification/advisory-reranker-2026-12-17/expectations.json \
+              --output "$output/hybrid-$method-evaluation.json"
+          done
       - name: Publish measured development summary
         run: |
           python - <<'PY'
@@ -142,25 +306,62 @@ jobs:
           from pathlib import Path
 
           directory = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
-          names = ["lexical-evaluation.json", "reranked-evaluation.json", "scores.json"]
+          evaluation_names = [
+              "baseline-lexical-evaluation.json",
+              "baseline-reranked-evaluation.json",
+              "hybrid-lexical-evaluation.json",
+              "hybrid-reranked-evaluation.json",
+          ]
+          names = evaluation_names + [
+              "baseline-request.json", "hybrid-request.json",
+              "baseline-scores.json", "hybrid-scores.json",
+              "dense-embeddings-cold.json", "dense-embeddings-warm.json",
+              "dense-cache-replay.json", "bootstrap.json",
+          ]
           reports = {name: json.loads((directory / name).read_text()) for name in names}
           summary = {
-              "scope": "development fixtures; no label-writing qualification",
+              "scope": "committed development fixtures; no label-writing qualification",
               "workflow_revision": os.environ["GITHUB_SHA"],
+              "source_commit": reports["bootstrap.json"]["source_commit"],
+              "source_tree": reports["bootstrap.json"]["source_tree"],
               "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
-              "metrics": {name: reports[name]["metrics"] for name in names[:2]},
-              "runtime": reports["scores.json"]["metadata"],
+              "comparison_scope": {
+                  "baseline": "original deterministic and lexical candidate selection",
+                  "hybrid": "full-corpus dense and lexical selection before per-kind truncation",
+                  "hybrid_lexical": "lexical ordering within hybrid-selected candidates",
+              },
+              "metrics": {name: reports[name]["metrics"] for name in evaluation_names},
+              "requests": {
+                  kind: {
+                      "request_sha256": reports[kind + "-request.json"]["request_sha256"],
+                      "pair_count": reports[kind + "-request.json"]["pair_count"],
+                  }
+                  for kind in ("baseline", "hybrid")
+              },
+              "runtime": reports["baseline-scores.json"]["metadata"],
+              "hybrid_reranker_runtime": reports["hybrid-scores.json"]["metadata"],
+              "dense_encoder": {
+                  "cold": reports["dense-embeddings-cold.json"]["diagnostics"],
+                  "warm": reports["dense-embeddings-warm.json"]["diagnostics"],
+                  "cache_replay": reports["dense-cache-replay.json"],
+              },
+              "independent_quality_qualified": False,
+              "numerical_reference_qualified": False,
+              "label_writes_enabled": False,
               "artifacts": {
                   path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                   for path in sorted(directory.glob("*.json"))
               },
           }
           payload = json.dumps(summary, indent=2, sort_keys=True)
+          (directory / "summary.json").write_text(payload + "\n")
           print(payload)
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as handle:
               handle.write("# Advisory development comparison\n\n")
               handle.write("Synthetic development cases; no automatic decisions.\n\n")
+              handle.write("The original baseline and hybrid shortlist remain separate. ")
+              handle.write("Hybrid lexical scores rank only the hybrid-selected candidates.\n\n")
               handle.write("```json\n" + payload + "\n```\n")
           PY
       - name: Retain actual outputs, including partial failed runs

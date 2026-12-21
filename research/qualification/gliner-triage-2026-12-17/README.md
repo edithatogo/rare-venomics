@@ -22,8 +22,10 @@ avoid the upstream model-ID loader's separate tokenizer-revision path.
 
 The [workflow](../../../.github/workflows/a07-gliner-shadow.yml) uses a free
 standard Ubuntu runner, read permissions, two CPU threads and a 15-minute
-limit. PR and receiving-main executions evaluate the reference. The existing
-A07 weekly schedule and manual gliner-shadow mode call it in observe mode.
+limit. Relevant-change PR and receiving-main executions evaluate the reference.
+The A07 caller provides observation through explicit manual `gliner-shadow`
+mode on trusted `main`; the deterministic weekly observer remains active.
+The dedicated workflow retains its manual `observe` and `evaluate` choices.
 There is no additional schedule, paid service, GPU request or model API.
 
 ## Input and output boundary
@@ -81,7 +83,9 @@ committed. Span quality has no adjudicated reference in this pilot.
 Preparation used PR367 head 543315ea9301c46a44371f154f4f2eee1b636953.
 It then merged at 667667dccb4d8f0466f816364540aaa9dd173aba. Both trees were
 verified identical: b222c79197bca5f940366bcbd4d918ac3adc373c.
-This continuation targets main and needs its own receiving evidence.
+The original GLiNER continuation subsequently received through
+[PR #374][pilot-receiving]. Its bounded acceptance and the current candidate's
+separate gates are recorded below.
 
 Required pre-edit baseline attempts failed because native tooling and initial
 context-engine setup were missing; the limma checkout also encountered a TLS
@@ -89,8 +93,8 @@ trust failure. The native hook and exact scanner were installed. Subsequently
 the execution environment disconnected and changed its available filesystem.
 The contribution was reconstructed and staged using the authorised API route.
 Earlier local passes apply only to their tested bytes and do not qualify
-reconstructed content. Actual installed-hook replay on the exact current-base
-merge tree and full hosted checks remain required.
+reconstructed content. At that checkpoint, actual installed-hook replay on the
+exact current-base merge tree and full hosted checks were still required.
 
 Resolution, installation, inference, quality measurement, protected receiving
 and scientific admission are separate outcomes. Use actual run receipts and
@@ -99,6 +103,9 @@ A07 milestone remain open. Only title classification/extraction enters this
 pilot; other planned semantic capabilities retain their existing gates.
 
 ## Current qualification observations
+
+This section retains the 17 December preparation and failed local attempts.
+Later receiving and diagnostic execution are recorded below.
 
 The [adapter receipt](adapter-qualification.json) records 20 passing tests on
 Python 3.12.16 and 3.15.2, clean Ruff/Pyright checks, 332/333 covered statements
@@ -136,5 +143,99 @@ A Rust compiler process was killed, and the executor went offline before a
 complete result could be recovered. The repaired candidate was then preserved
 through the authorised API staging route.
 
-Full current-base native-hook and hosted checks, completed model comparison
-and receiving-main verification remain required before delivery.
+At the end of that preparation, full current-base native-hook and hosted checks,
+completed model comparison and receiving-main verification remained outstanding.
+
+## 20 December — hosted result and score diagnostics
+
+The [18 December hosted evaluation][completed-comparison] completed model
+inference at source `d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. Its receipt
+binds the model assets, runtime lock, source and input digests. All 20 titles
+were processed; the same 19 adjudicated development cases were scored and
+PR360 remained excluded. The model abstained on all 19 at the unchanged 0.8
+advisory threshold. The rule baseline exactly matched 17 of 19, with micro F1
+0.972222. These observations supersede the earlier incomplete-comparison status;
+the SIGKILL attempts and failed native-hook observations remain retained.
+
+Measured CPU execution used 11.037385 seconds for model loading and
+13.866065 seconds for inference plus projection. Process-wide maximum RSS was
+1,107,732 KiB. These measurements are for that execution, not a general
+performance or operational-accuracy claim. Human review and held-out validation
+remain absent, and entity accuracy remains unevaluated.
+
+Inspection of the exact [GLiNER2 2.2.0 decoder][classification-decoder] identified
+a diagnostic loss. Its multi-label decoder returns a highest-scoring fallback
+when nothing reaches the requested cutoff, but the prior runtime discarded
+that score before reporting. The all-abstention result therefore did not retain
+the score distribution needed to distinguish plausible explanations. The
+current call uses the supported classification API and a classification-capable
+checkpoint; no loader or model-architecture defect was established.
+
+This continuation changes only score retention. A zero decoder cutoff requests
+the complete allowlisted score vector; the [processor][classification-processor]
+does not encode that cutoff in the schema tokens. Runtime projection rejects
+missing, duplicated, unknown or invalid scores. The existing adapter retains
+`label_scores` and still applies 0.8 to derive `suggested_labels`. Expected
+annotations, model assets, runtime lock, entity threshold, source-text limits
+and no-write authority are unchanged.
+
+Regression cases cover complete scores including 0.0, 0.79, 0.8 and 1.0;
+incomplete output; unchanged advisory thresholding; malformed scores; and
+source-free projection. These are software controls, not new quality evidence.
+The exact combined candidate still requires current-base native-hook, hosted
+and receiving checks; earlier runs qualify only their bound source. The executed
+score-retention result is recorded below. Do not fit thresholds on this exposed
+development set and describe the result as held-out validation.
+
+[completed-comparison]: https://github.com/edithatogo/rare-venomics/actions/runs/50251385895/job/154987347044
+[classification-decoder]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/inference/runtime.py
+[classification-processor]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/processor.py
+
+## 20 December — receiving and operational scope
+
+[PR #374][pilot-receiving] merged on 18 December at
+`d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. Its final head
+`e8b224fcd3f447b6fbeb6d6532be5763d38174dc` and receiving commit have the
+same tree, `2afdfdd4c2a9bdc3ccf3c0764a9a47db1650ef82`. Actual
+[installed-hook replay][native-receiving] passed 44/44 full Strict checks,
+with no failed or inapplicable checks. [Receiving-main Strict CI][main-strict]
+and the model evaluation above passed. This receives the bounded software and
+runtime; wider A05/A07, scientific and actual-device acceptance remain separate.
+
+GLiNER's only exact label-set match was the intended abstention. Its micro F1
+was 0 and precision was undefined because it emitted no labels. The receiving
+report contained 26 entity spans across 14 cases. Post-hoc inspection found
+semantic typing errors, including track, version and assurance tokens typed as
+work-package identifiers. These observations are neither independent entity
+gold nor an entity error-rate estimate.
+
+The [20 December live observation][live-observation] ran manually on main
+`d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a`. It covered 10 returned open
+items, including PRs #439 and #443, and emitted zero labels and 12 entity spans.
+Writes and automatic-label admission were false. Snapshot provenance, freshness
+and completeness remain explicitly unverified. This establishes the live
+input/report path, not accuracy, complete provider coverage or a natural
+schedule receipt.
+
+The [first candidate diagnostic run][diagnostic-run] evaluated PR #447 head
+`c2740afb3f2f856f2084dc1cf34846ba551d22d3` through tested merge
+`4e05bda0155993890b08eb9e2f337722ad6aa07b`. Verified artifact
+`17341014243` retained 20 complete 17-label vectors: 340 scores, maximum
+0.7751841545, none reaching 0.8. All 19 scored cases still abstained.
+This qualifies diagnostic completeness on that source; it does not qualify
+model utility or receive the current combined candidate.
+
+The A07 caller now omits periodic GLiNER observation while retaining manual
+`gliner-shadow` on trusted `main`. Neither the frozen comparison nor the
+live observation supplied label suggestions. The deterministic weekly observer
+continues, as do relevant-change GLiNER qualification and the standalone
+workflow's manual modes. No model asset, decision threshold, frozen annotation
+or label writer changes accompany this operating decision. Independent
+grouped/temporal labels and entity gold remain required for quality acceptance.
+All original JSON receipts and failed observations remain intact.
+
+[pilot-receiving]: https://github.com/edithatogo/rare-venomics/pull/374
+[native-receiving]: https://github.com/edithatogo/rare-venomics/actions/runs/50250329864
+[main-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/50251386007
+[live-observation]: https://github.com/edithatogo/rare-venomics/actions/runs/50565014927
+[diagnostic-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50566485430

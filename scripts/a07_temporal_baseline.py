@@ -166,19 +166,37 @@ def _scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return metrics
 
 
-def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
-    """Backtest fixed Beta(1,1) rules after the earliest 70% of commit groups."""
+def benchmark_snapshot(
+    snapshot: object,
+    *,
+    evaluation_start: str | None = None,
+    evaluation_end: str | None = None,
+) -> dict[str, Any]:
+    """Backtest fixed rules with legacy 70% warmup or a caller-selected UTC window."""
     summary, runs = _validated_runs(snapshot)
+    cutoff: datetime | None = None
+    end: datetime | None = None
+    if evaluation_start is not None or evaluation_end is not None:
+        if evaluation_start is None or evaluation_end is None:
+            raise ValueError("evaluation-start and evaluation-end must be supplied together")
+        cutoff = health.parse_iso_utc(evaluation_start, "evaluation-start")
+        end = health.parse_iso_utc(evaluation_end, "evaluation-end")
+        observed = health.parse_iso_utc(summary["observed_at_utc"], "observed_at")
+        if not cutoff < end <= observed:
+            raise ValueError("Evaluation window requires start < end <= observed_at")
+    # Post-end siblings must not change earlier commit prediction times or purges.
+    analysis_runs = [run for run in runs if end is None or run.created < end]
     groups: dict[str, list[Run]] = defaultdict(list)
-    for run in runs:
+    for run in analysis_runs:
         groups[run.head_sha].append(run)
     prediction_times = {head: min(run.created for run in group) for head, group in groups.items()}
-    ordered_heads = sorted(groups, key=lambda head: (prediction_times[head], head))
-    cutoff = (
-        prediction_times[ordered_heads[len(ordered_heads) * 7 // 10]]
-        if len(ordered_heads) >= 2
-        else None
-    )
+    if end is None:
+        ordered_heads = sorted(groups, key=lambda head: (prediction_times[head], head))
+        cutoff = (
+            prediction_times[ordered_heads[len(ordered_heads) * 7 // 10]]
+            if len(ordered_heads) >= 2
+            else None
+        )
     partitions: dict[str, str] = {}
     for head, group in groups.items():
         if cutoff is None:
@@ -194,12 +212,16 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
     excluded: list[dict[str, Any]] = []
     for run in sorted(runs, key=lambda item: item.run_id):
         reason: str | None = None
-        if partitions[run.head_sha] == "purged":
+        if end is not None and run.created >= end:
+            reason = "outside_window"
+        elif partitions[run.head_sha] == "purged":
             reason = "boundary_commit_group"
         elif run.attempt != 1:
             reason = "latest_rerun_attempt"
         elif run.status != "completed":
             reason = "not_completed"
+        elif end is not None and run.updated > end:
+            reason = "label_after_window"
         elif run.conclusion not in {"success", *DECISIVE_FAILURES}:
             reason = f"nondecisive_{run.conclusion}"
         if reason is None:
@@ -279,7 +301,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
             if (row["workflow_path"], row["workflow_id"]) == (path, workflow_id)
         ]
         per_workflow.append({"path": path, "workflow_id": workflow_id, **_scores(rows)})
-    return {
+    receipt: dict[str, Any] = {
         "schema_version": 1,
         "work_package": "WP-A07-TEMPORAL-BASELINE-01",
         "milestone": "A07.operational_maturity",
@@ -342,10 +364,44 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
         "qualifies_neural_world_model": False,
         "limitations": list(LIMITATIONS),
     }
+    if end is not None:
+        receipt["work_package"] = "WP-A07-FIXED-WINDOW-01"
+        receipt["protocol"].update(
+            {
+                "kind": "prequential_fixed_rules_in_explicit_window",
+                "cutoff_changes_with_snapshot": False,
+                "window_selection": "caller_supplied; preregistration not established",
+                "prediction_interval": "evaluation_start <= prediction_time < evaluation_end",
+                "label_endpoint": "updated_at <= evaluation_end",
+            }
+        )
+        receipt["split"].update(
+            {
+                "requested_warmup_fraction": None,
+                "evaluation_start_utc": receipt["split"]["cutoff_utc"],
+                "evaluation_end_utc": end.isoformat(),
+                "source_commit_group_count": len({run.head_sha for run in runs}),
+                "analysis_commit_group_count": len(groups),
+                "analysis_run_count": len(analysis_runs),
+            }
+        )
+        receipt["limitations"].extend(
+            [
+                "Caller-selected dates do not establish preregistration or prospective utility.",
+                "Unrelated post-end additions preserve analysis, not full capture summaries.",
+                "Later captures may alter prior runs or attempts; fixed dates cannot recover them.",
+            ]
+        )
+    return receipt
 
 
 def run_benchmark(
-    snapshot_path: Path, expected_sha256: str, source_revision: str
+    snapshot_path: Path,
+    expected_sha256: str,
+    source_revision: str,
+    *,
+    evaluation_start: str | None = None,
+    evaluation_end: str | None = None,
 ) -> dict[str, Any]:
     """Read bounded, hash-bound input and bind the executed local implementation."""
     if health.HEX_SHA_64_RE.fullmatch(expected_sha256) is None:
@@ -362,7 +418,11 @@ def run_benchmark(
     actual = hashlib.sha256(raw).hexdigest()
     if actual != expected_sha256.lower():
         raise ValueError("Snapshot SHA-256 mismatch")
-    receipt = benchmark_snapshot(health.load_strict_json_bytes(raw, "snapshot"))
+    receipt = benchmark_snapshot(
+        health.load_strict_json_bytes(raw, "snapshot"),
+        evaluation_start=evaluation_start,
+        evaluation_end=evaluation_end,
+    )
     receipt["source_base_revision"] = source_revision
     receipt["snapshot_input"] = {
         "bytes": len(raw),
@@ -381,12 +441,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--expected-sha256", required=True)
     parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--evaluation-start")
+    parser.add_argument("--evaluation-end")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args(argv)
     try:
         snapshot_path = cast(Path, args.snapshot)
-        receipt = run_benchmark(snapshot_path, args.expected_sha256, args.source_revision)
+        receipt = run_benchmark(
+            snapshot_path,
+            args.expected_sha256,
+            args.source_revision,
+            evaluation_start=args.evaluation_start,
+            evaluation_end=args.evaluation_end,
+        )
         payload = health.dump_strict_json(receipt)
         if args.output is None:
             sys.stdout.write(payload)
