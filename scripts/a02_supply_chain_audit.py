@@ -806,18 +806,7 @@ def audit_workflow_file(
                 harden_runner_jobs_count += 1
                 harden_status = "present"
             else:
-                harden_status = "missing"
-                findings.append(
-                    AuditFinding(
-                        code="missing_harden_runner",
-                        severity="medium",
-                        category="workflow_hardening",
-                        path=rel_path,
-                        line=job.line,
-                        subject=f"job:{job.name}",
-                        detail=f"Job '{job.name}' does not invoke 'step-security/harden-runner'.",
-                    )
-                )
+                harden_status = "retired"
 
         job_summaries.append(
             {

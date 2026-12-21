@@ -584,6 +584,307 @@ def report(cases: Path, predictions: Path) -> dict[str, Any]:
     }
 
 
+REFERENCE_SPLITS = ("development", "calibration", "held_out")
+REFERENCE_METHODS = {"agent_review", "human_review", "mixed_review", "synthetic_control"}
+REFERENCE_FLAGS = {
+    "independent_review_claimed",
+    "human_review_claimed",
+    "candidate_predictions_seen",
+    "baseline_code_seen",
+    "implementation_participation",
+}
+
+
+def _reference(
+    value: object, observation: dict[str, Any]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Validate declared annotations; their provenance is not authenticated here."""
+    reference = _object(value)
+    if (
+        set(reference)
+        != {
+            "schema_version",
+            "repository",
+            "repository_id",
+            "scope",
+            "cases_sha256",
+            "policy_sha256",
+            "frozen_at",
+            "temporal_cutoffs",
+            "provenance",
+            "records",
+        }
+        or type(reference.get("schema_version")) is not int
+        or reference["schema_version"] != 1
+        or reference.get("repository") != REPOSITORY
+        or type(reference.get("repository_id")) is not int
+        or reference["repository_id"] != REPOSITORY_ID
+        or reference.get("scope") != "current_open_issue_pr_snapshot"
+        or reference.get("cases_sha256") != observation["cases_sha256"]
+        or reference.get("policy_sha256") != observation["policy_sha256"]
+    ):
+        raise RoutingError("invalid_reference_identity")
+    frozen = _time(reference["frozen_at"])
+    cutoffs = _object(reference["temporal_cutoffs"])
+    if set(cutoffs) != {"development_end", "calibration_end"}:
+        raise RoutingError("invalid_reference_cutoffs")
+    development = _time(cutoffs["development_end"])
+    calibration = _time(cutoffs["calibration_end"])
+    if not development < calibration <= frozen:
+        raise RoutingError("invalid_reference_temporal_order")
+    provenance = _object(reference["provenance"])
+    if (
+        set(provenance) != {"annotation_method", *REFERENCE_FLAGS}
+        or not isinstance(provenance.get("annotation_method"), str)
+        or provenance["annotation_method"] not in REFERENCE_METHODS
+        or any(type(provenance.get(key)) is not bool for key in REFERENCE_FLAGS)
+    ):
+        raise RoutingError("invalid_reference_provenance")
+    cases = {row["case_id"]: row for row in observation["cases"]}
+    records = [_object(row) for row in _rows(reference["records"])]
+    if not records or len(records) != len(cases):
+        raise RoutingError("reference_case_count_mismatch")
+    seen: set[str] = set()
+    families: dict[str, str] = {}
+    for row in records:
+        if set(row) != {
+            "case_id",
+            "input_sha256",
+            "source_input_sha256",
+            "updated_at",
+            "family_id",
+            "split",
+            "annotation_status",
+            "expected_route",
+        }:
+            raise RoutingError("invalid_reference_fields")
+        case_id = row["case_id"]
+        if not isinstance(case_id, str) or case_id not in cases or case_id in seen:
+            raise RoutingError("invalid_reference_case")
+        seen.add(case_id)
+        case = cases[case_id]
+        if any(
+            row[key] != case[key] for key in ("input_sha256", "source_input_sha256", "updated_at")
+        ):
+            raise RoutingError("stale_reference_case")
+        updated = _time(row["updated_at"])
+        split = (
+            "development"
+            if updated <= development
+            else "calibration"
+            if updated <= calibration
+            else "held_out"
+        )
+        if row["split"] != split or updated > frozen:
+            raise RoutingError("invalid_reference_split")
+        family = row["family_id"]
+        if not isinstance(family, str) or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}", family
+        ):
+            raise RoutingError("invalid_reference_family")
+        if family in families and families[family] != split:
+            raise RoutingError("reference_family_crosses_split")
+        families[family] = split
+        status, expected = row["annotation_status"], row["expected_route"]
+        if (
+            status not in ("adjudicated", "unresolved")
+            or (
+                status == "adjudicated"
+                and (not isinstance(expected, str) or expected not in ROUTES)
+            )
+            or (status == "unresolved" and expected is not None)
+        ):
+            raise RoutingError("invalid_reference_annotation")
+        if split == "held_out" and provenance["candidate_predictions_seen"]:
+            raise RoutingError("held_out_reference_exposed")
+    return reference, records
+
+
+def _agreement(numerator: int, denominator: int) -> dict[str, int | float | None]:
+    return {
+        "numerator": numerator,
+        "denominator": denominator,
+        "rate": numerator / denominator if denominator else None,
+    }
+
+
+def _route_metrics(
+    records: list[dict[str, Any]], predictions: dict[str, str | None]
+) -> dict[str, Any]:
+    """Keep unresolved references and missing predictions in cohort accounting."""
+    confusion: dict[str, dict[str, int]] = {
+        route: dict.fromkeys((*ROUTES, "missing"), 0) for route in (*ROUTES, "unresolved")
+    }
+    for row in records:
+        expected = row["expected_route"] or "unresolved"
+        actual = predictions[row["case_id"]]
+        confusion[expected][actual or "missing"] += 1
+    resolved = sum(row["annotation_status"] == "adjudicated" for row in records)
+    correct = sum(confusion[route][route] for route in ROUTES)
+    per_route: dict[str, Any] = {}
+    for route in ROUTES:
+        tp = confusion[route][route]
+        fp = sum(confusion[expected][route] for expected in ROUTES if expected != route)
+        fn = sum(confusion[route].values()) - tp
+        per_route[route] = {
+            "support": tp + fn,
+            "true_positive": tp,
+            "false_positive": fp,
+            "false_negative": fn,
+            "unresolved_reference_predictions": confusion["unresolved"][route],
+            "precision": _agreement(tp, tp + fp),
+            "recall": _agreement(tp, tp + fn),
+        }
+    observed = [predictions[row["case_id"]] for row in records]
+    return {
+        "eligible_count": len(records),
+        "adjudicated_count": resolved,
+        "unresolved_count": len(records) - resolved,
+        "missing_count": observed.count(None),
+        "abstained_count": observed.count("other"),
+        "suggested_count": sum(value is not None and value != "other" for value in observed),
+        "reference_agreement": _agreement(correct, resolved),
+        "cohort_agreement": _agreement(correct, len(records)),
+        "per_route": per_route,
+        "confusion": confusion,
+    }
+
+
+def evaluate(cases: Path, predictions: Path, reference_path: Path) -> dict[str, Any]:
+    """Compare exact snapshots with declared references without qualifying label writes."""
+    observation = report(cases, predictions)
+    raw, reference_hash = _load(reference_path)
+    reference, records = _reference(raw, observation)
+    observed = {row["case_id"]: row for row in observation["cases"]}
+    rules = {case_id: row["deterministic_route"] for case_id, row in observed.items()}
+    model = {
+        case_id: (
+            row["candidate_route"]
+            if row["status"] in {"advisory_candidate", "held_model_abstention"}
+            else None
+        )
+        for case_id, row in observed.items()
+    }
+    combined = {
+        case_id: rules[case_id] if row["status"] == "deterministic" else model[case_id]
+        for case_id, row in observed.items()
+    }
+
+    def summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        residual = [row for row in rows if observed[row["case_id"]]["eligible_model"]]
+        paired = {"improved": 0, "regressed": 0, "unchanged": 0, "unresolved": 0}
+        for row in rows:
+            if row["annotation_status"] == "unresolved":
+                paired["unresolved"] += 1
+                continue
+            case_id, expected = row["case_id"], row["expected_route"]
+            before, after = rules[case_id] == expected, combined[case_id] == expected
+            disposition = (
+                "improved" if after > before else "regressed" if after < before else "unchanged"
+            )
+            paired[disposition] += 1
+        return {
+            "family_count": len({row["family_id"] for row in rows}),
+            "rules_all": _route_metrics(rows, rules),
+            "model_residual": _route_metrics(residual, model),
+            "combined_all": _route_metrics(rows, combined),
+            "paired_reference_agreement": paired,
+        }
+
+    return {
+        "schema_version": 1,
+        "repository": REPOSITORY,
+        "repository_id": REPOSITORY_ID,
+        "mode": "observe_only",
+        "scope": reference["scope"],
+        "source": observation["source"],
+        "evaluator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "cases_sha256": observation["cases_sha256"],
+        "policy_sha256": observation["policy_sha256"],
+        "predictions_sha256": observation["predictions_sha256"],
+        "reference_sha256": reference_hash,
+        "reference_frozen_at": reference["frozen_at"],
+        "reference_freeze_verified": False,
+        "snapshot_freshness": observation["snapshot_freshness"],
+        "collection_status": observation["collection_status"],
+        "declared_provenance": reference["provenance"],
+        "temporal_cutoffs": reference["temporal_cutoffs"],
+        "temporal_basis": "snapshot_updated_at_not_original_triage_time",
+        "closed_items_evaluated": False,
+        "overall": summary(records),
+        "by_split": {
+            split: summary([row for row in records if row["split"] == split])
+            for split in REFERENCE_SPLITS
+        },
+        "observation_counts": observation["counts"],
+        "metric_scope": "agreement_with_declared_annotations_not_verified_ground_truth",
+        "precision_recall_scope": "adjudicated_references_only_unresolved_counts_retained",
+        "reference_comparison_performed": True,
+        "independence_verified": False,
+        "held_out_performance_verified": False,
+        "model_execution_verified": False,
+        "resources_evaluated": False,
+        "qualification_status": "not_established",
+        "label_activation_authorized": False,
+        "writes_performed": False,
+        "labels_applied": [],
+        "scientific_acceptance": False,
+        "status_transitions": [],
+    }
+
+
+def _evaluation_output_preflight(
+    cases: Path, predictions: Path, reference: Path, output: Path
+) -> None:
+    """Reject aliased documents before either report can replace an input."""
+    output = _plain(output)
+    paths = [
+        _plain(path)
+        for path in (
+            cases,
+            predictions,
+            reference,
+            output / "routing-evaluation.json",
+            output / "routing-evaluation.md",
+        )
+    ]
+    for index, left in enumerate(paths):
+        for right in paths[index + 1 :]:
+            if left == right:
+                raise RoutingError("aliased_evaluation_paths")
+            try:
+                left.stat()
+                right.stat()
+            except FileNotFoundError:
+                continue
+            if left.samefile(right):
+                raise RoutingError("aliased_evaluation_paths")
+
+
+def render_evaluation_markdown(evaluation: dict[str, Any]) -> str:
+    lines = [
+        "# Routing reference comparison",
+        "",
+        "Agreement uses declared annotations; independent validation is not established.",
+        "Current snapshot times do not establish original triage-time inputs.",
+        "Missing predictions and unresolved references remain in cohort accounting.",
+        "No label application or scientific acceptance is authorised.",
+        "",
+        "| Split | Method | Eligible | Adjudicated | Missing | Abstained | Agreements |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    groups = {"all": evaluation["overall"], **evaluation["by_split"]}
+    for split, group in groups.items():
+        for method in ("rules_all", "model_residual", "combined_all"):
+            row = group[method]
+            lines.append(
+                f"| {split} | {method} | {row['eligible_count']} | "
+                f"{row['adjudicated_count']} | {row['missing_count']} | "
+                f"{row['abstained_count']} | {row['reference_agreement']['numerator']} |"
+            )
+    return "\n".join(lines) + "\n"
+
+
 def render_markdown(observation: dict[str, Any]) -> str:
     counts = observation["counts"]
     lines = [
@@ -622,10 +923,13 @@ def main(argv: list[str] | None = None) -> int:
     prepare_parser.add_argument("--source-revision", required=True)
     prepare_parser.add_argument("--issues", type=Path, required=True)
     prepare_parser.add_argument("--output-dir", type=Path, required=True)
-    report_parser = commands.add_parser("report")
-    report_parser.add_argument("--cases", type=Path, required=True)
-    report_parser.add_argument("--predictions", type=Path, required=True)
-    report_parser.add_argument("--output-dir", type=Path, required=True)
+    for name in ("report", "evaluate"):
+        report_parser = commands.add_parser(name)
+        report_parser.add_argument("--cases", type=Path, required=True)
+        report_parser.add_argument("--predictions", type=Path, required=True)
+        report_parser.add_argument("--output-dir", type=Path, required=True)
+        if name == "evaluate":
+            report_parser.add_argument("--reference", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
@@ -637,10 +941,23 @@ def main(argv: list[str] | None = None) -> int:
             _write(output, "cases.json", canonical(manifest) + b"\n")
             _write(output, "requests.json", canonical(requests) + b"\n")
             return 0
-        observation = report(args.cases, args.predictions)
-        _write(args.output_dir, "routing-observation.json", canonical(observation) + b"\n")
-        _write(args.output_dir, "routing-observation.md", render_markdown(observation).encode())
-        counts = observation["counts"]
+        if args.command == "evaluate":
+            _evaluation_output_preflight(
+                args.cases, args.predictions, args.reference, args.output_dir
+            )
+            evaluation = evaluate(args.cases, args.predictions, args.reference)
+            _write(args.output_dir, "routing-evaluation.json", canonical(evaluation) + b"\n")
+            _write(
+                args.output_dir,
+                "routing-evaluation.md",
+                render_evaluation_markdown(evaluation).encode(),
+            )
+            counts = evaluation["observation_counts"]
+        else:
+            observation = report(args.cases, args.predictions)
+            _write(args.output_dir, "routing-observation.json", canonical(observation) + b"\n")
+            _write(args.output_dir, "routing-observation.md", render_markdown(observation).encode())
+            counts = observation["counts"]
         return int(
             any(
                 counts[key]

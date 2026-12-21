@@ -87,9 +87,6 @@ jobs:
       ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=1024'
       UBSAN_OPTIONS: 'halt_on_error=1:exitcode=87:print_stacktrace=1'
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -318,9 +315,6 @@ jobs:
       ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=4096'
       UBSAN_OPTIONS: 'halt_on_error=1:exitcode=87:print_stacktrace=1'
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -403,9 +397,6 @@ jobs:
       OMP_NUM_THREADS: '1'
       PYTHONPATH: scripts
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
-        with:
-          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false

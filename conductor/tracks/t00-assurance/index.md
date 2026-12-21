@@ -119,13 +119,19 @@ existing authority; broader A01–A08 work remains open.
 
 ## 17 December — GLiNER shadow contribution
 
-Continue the existing decision-support evaluation stage with the
-[bounded GLiNER title pilot][gliner-pilot]. It reuses the observer label
-vocabulary and title rules, with a separate pinned CPU runtime and controlled
-receipts. The existing weekly A07 schedule and manual mode provide observation;
-PR and receiving runs exercise the development reference. No new milestone or
-scientific admission follows. Automatic labels remain unimplemented pending
-independent grouped validation and accepted writer controls.
+The [bounded GLiNER title pilot][gliner-pilot] is received through
+[PR #374](https://github.com/edithatogo/rare-venomics/pull/374). Its pinned CPU
+runtime and comparison mechanism passed hosted verification. At the unchanged
+0.8 threshold, the frozen classifier abstained on all 19 scored development
+cases and all 10 later live items. Retained scores permit post-hoc ranking
+analysis; calibrated label decisions and entity accuracy remain unqualified.
+
+This continuation removes GLiNER from periodic A07 observation and retains
+A07's trusted-main `gliner-shadow` manual choice. The weekly deterministic
+observer continues; the dedicated GLiNER workflow retains its manual modes
+and relevant-change PR/main qualification of the unchanged reference.
+Wider model validation, automatic labels and A05/A07 completion retain
+their existing acceptance criteria.
 
 [gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
 

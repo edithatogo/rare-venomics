@@ -20,8 +20,9 @@ options(warn=1,digits=17)
 Sys.setenv(OMP_NUM_THREADS="1",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1")
 start <- proc.time()
 sha256 <- function(path) {
-    value <- system2("sha256sum",shQuote(path),stdout=TRUE,stderr=TRUE)
-    stopifnot(length(value)==1L,grepl("^[0-9a-f]{64} ",value))
+    value <- system2("sha256sum",shQuote(path),stdout=TRUE,stderr=TRUE,timeout=60)
+    stopifnot(is.null(attr(value,"status")),length(value)==1L,
+        grepl("^[0-9a-f]{64} ",value))
     substr(value,1L,64L)
 }
 fmt <- function(x) sprintf("%.17g",x)
@@ -347,6 +348,73 @@ metadata <- c(schema="meth-enrichment-exchange-v1",platform="450K",build="hg19",
     original_source_qualified=if(length(source_failures)) "false" else "true",
     scientific_admission="false")
 emit(data.frame(key=names(metadata),value=unname(metadata)),"metadata.tsv")
+# Retain source descriptions and database provenance, separately from payloads.
+# Missing source dates remain missing; package versions are not source dates.
+# Only seven original DESCRIPTION files are copied. Annotation/SQLite payloads
+# stay in the installed runtime; the inventory contains package-relative paths.
+annotation_package <- "IlluminaHumanMethylation450kanno.ilmn12.hg19"
+annotation_directory <- system.file("data",package=annotation_package,mustWork=TRUE)
+annotation_files <- sort(list.files(annotation_directory,all.files=TRUE,no..=TRUE))
+stopifnot(length(annotation_files)>0L,length(annotation_files)<=64L,
+    all(grepl("^[A-Za-z0-9][A-Za-z0-9_.-]*$",annotation_files)))
+database_objects <- list(GO.db=GO.db::GO.db,org.Hs.eg.db=org.Hs.eg.db::org.Hs.eg.db)
+database_files <- c(GO.db="GO.sqlite",org.Hs.eg.db="org.Hs.eg.sqlite")
+native_inputs <- data.frame(package=names(pins),version=unname(pins),
+    role="description",relative_path="DESCRIPTION")
+native_inputs <- rbind(native_inputs,
+    data.frame(package=annotation_package,version=unname(pins[[annotation_package]]),
+        role="annotation_data",relative_path=file.path("data",annotation_files)),
+    data.frame(package=names(database_files),version=unname(pins[names(database_files)]),
+        role="annotation_database",relative_path=file.path("extdata",database_files)))
+native_paths <- vapply(seq_len(nrow(native_inputs)),function(i)
+    system.file(native_inputs$relative_path[i],package=native_inputs$package[i],
+        mustWork=TRUE),character(1))
+native_sizes <- vapply(native_paths,function(path) {
+    size <- file.info(path)$size
+    stopifnot(file_test("-f",path),identical(Sys.readlink(path),""),
+        is.finite(size),size>0,size<=512*1024^2)
+    size
+},numeric(1))
+stopifnot(sum(native_sizes)<=1024^3,
+    all(native_sizes[native_inputs$role=="description"]<=64*1024),
+    !anyDuplicated(native_inputs[,c("package","relative_path")]))
+native_inputs$size_bytes <- format(native_sizes,scientific=FALSE,trim=TRUE)
+native_inputs$sha256 <- vapply(native_paths,sha256,character(1))
+emit(native_inputs,"native-installed-inputs.tsv")
+stopifnot(file.info(file.path(output,"native-installed-inputs.tsv"))$size<=64*1024)
+for(i in which(native_inputs$role=="description")) {
+    destination <- file.path(output,paste0("native-package-",native_inputs$package[i],
+        "-DESCRIPTION"))
+    stopifnot(!file.exists(destination),
+        file.copy(native_paths[i],destination,overwrite=FALSE,
+            copy.mode=FALSE,copy.date=FALSE),
+        file.info(destination)$size==native_sizes[i],
+        identical(sha256(destination),native_inputs$sha256[i]))
+}
+for(package in names(database_objects)) {
+    database <- database_objects[[package]]
+    expected <- system.file(file.path("extdata",database_files[[package]]),
+        package=package,mustWork=TRUE)
+    stopifnot(identical(normalizePath(AnnotationDbi::dbfile(database),mustWork=TRUE),
+        normalizePath(expected,mustWork=TRUE)))
+    details <- AnnotationDbi::metadata(database)
+    stopifnot(is.data.frame(details),identical(names(details),c("name","value")),
+        nrow(details)>0L,nrow(details)<=256L,
+        is.character(details$name),is.character(details$value),
+        !anyNA(details$name),all(nzchar(details$name)),!anyDuplicated(details$name),
+        all(nchar(details$name,type="bytes")<=128L),
+        !any(grepl("[[:cntrl:]]",details$name)))
+    values <- details$value[!is.na(details$value)]
+    stopifnot(all(nchar(values,type="bytes")<=8192L),
+        !any(grepl("[[:cntrl:]]",values)))
+    # Account for the header, separators, and the existing explicit NA spelling.
+    encoded_values <- ifelse(is.na(details$value),"NA",details$value)
+    stopifnot(11+sum(nchar(details$name,type="bytes")+
+        nchar(encoded_values,type="bytes")+2)<=64*1024)
+    name <- paste0("native-database-",package,"-metadata.tsv")
+    emit(details,name)
+    stopifnot(file.info(file.path(output,name))$size<=64*1024)
+}
 files <- sort(list.files(output,full.names=TRUE))
 files <- files[basename(files)!="sha256sums.txt"]
 hashes <- vapply(files,sha256,character(1))

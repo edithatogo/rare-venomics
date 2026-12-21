@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "review_id": "a07-dense-adapter-2026-12-20",
+  "candidate_revision": "da38ea5d13b314f1c9fced9f7b8101f7082b97cd",
+  "candidate_tree": "e5ec602f14fa4d3a623aa2854a89d62e59c457ec",
+  "base_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "scope": "Optional source-bound dense retrieval before advisory shortlist selection, existing workflow integration and historical pilot receiving reconciliation.",
+  "execution_mode": "Actual separate read-only agent contexts; static source and provider evidence review. No local repository execution. Authors did not independently review their own contributions.",
+  "reviewers": [
+    {
+      "agent": "retrieval_adapter_review",
+      "role_ids": [
+        "R05"
+      ],
+      "reviewed": [
+        "scripts/advisory_triage.py",
+        "scripts/tests/test_advisory_triage.py",
+        "scripts/dense_retrieval.py",
+        "scripts/tests/test_dense_retrieval.py"
+      ],
+      "authored_excluded": [
+        ".github/workflows/advisory-triage.yml"
+      ],
+      "model": "Inherited session model; exact runtime identifier not separately exposed."
+    },
+    {
+      "agent": "retrieval_receiving_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "reviewed": [
+        ".github/workflows/advisory-triage.yml",
+        "scripts/dense_retrieval.py",
+        "scripts/tests/test_dense_retrieval.py",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
+        "conductor/tracks/t00-advisory-reranker/plan.md",
+        "conductor/tracks/t00-assurance/dense-retrieval.md",
+        "research/qualification/advisory-reranker-2026-12-17/README.md",
+        "research/qualification/dense-retrieval-2026-12-17/README.md"
+      ],
+      "authored_excluded": [
+        "research/qualification/advisory-reranker-2026-12-17/receiving.json"
+      ],
+      "model": "Inherited session model; exact runtime identifier not separately exposed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SOURCE-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Bind complete current inputs before dense selection.",
+      "evidence": [
+        "6fa8e3a2227928c007528a4ec14edf08d22c9c38"
+      ],
+      "observation": "The current corpus and whole snapshot are reconstructed and sealed. Existing dense validation checks complete vector coverage, dimensions and source identities before per-kind fusion.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Observe the actual integrated tests and model workflow.",
+      "status": "resolved"
+    },
+    {
+      "id": "POLICY-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Retain read-only free CPU and advisory boundaries.",
+      "evidence": [
+        "a0ff202bcfedf6816e0e78112783c4636982adb4"
+      ],
+      "observation": "Existing public Ubuntu runner, 15-minute bound, read-only permissions, immutable assets and shared runtime remain. Original and hybrid comparisons have separate request and result identities.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Retain settings and observe exact-candidate execution.",
+      "status": "resolved"
+    },
+    {
+      "id": "SCOPE-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Preserve explicit development scopes and reject contradictory reports.",
+      "evidence": [
+        "d61fa42ac86a963885bdb2f6b76d7858548cef8d",
+        "d01c7974438b8835a82f62efc17479ff8e8b2b8e"
+      ],
+      "observation": "Both permitted development scopes propagate; a resealed report with a contradictory query scope is rejected. No numerical or encoder implementation changed.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Observe the new scope controls in hosted tests.",
+      "status": "resolved"
+    },
+    {
+      "id": "TEST-PAIR-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Exercise the hybrid-only aggregate pair limit.",
+      "evidence": [
+        "a19f1180937b06036d1e4d332c578858271799fa",
+        "77814b7a7c638abf6a1d512b1429fe7966834cb4"
+      ],
+      "observation": "The first assertion could fail on stale inputs or an already oversized baseline. The reviewed repair uses fresh vectors, proves the three-pair baseline fits, and requires the hybrid to fail the exact pair-limit error.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Source repair independently re-reviewed; actual test execution remains required.",
+      "status": "resolved"
+    },
+    {
+      "id": "DOC-GATE-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Keep changed Markdown within the current health contract.",
+      "evidence": [
+        "fa8d724a837e3da9d33e15d34c465bf15bbb73ac",
+        "7dfb257bbcb3e29d502ad5ecf30675b34d2c45bb"
+      ],
+      "observation": "A 103-character prose line was wrapped. The reviewer verified the repair; all changed Markdown lines were also checked in memory against the 80-character bound.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Observe hosted Markdown and spelling qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "DOC-OWNER-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Distinguish received pilot ownership from active continuation.",
+      "evidence": [
+        "61694593c8ee2ea3a5e4b77892dd368774a6d9de",
+        "d0afcc22c98f20e896477f5721ab107f4bbaabc5",
+        "2947f438244c51e768089d3d977966ae4c9f5706"
+      ],
+      "observation": "Historical DENSE statements were dated explicitly. A07 remains active; T08 keeps the shared encoder and metadata reservation. Original acceptance wording and writer history are retained.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Source repair independently re-reviewed.",
+      "status": "resolved"
+    },
+    {
+      "id": "DOC-SCOPE-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Describe lexical prerequisites at the original baseline scope.",
+      "evidence": [
+        "8dc73114d592a023c2def914ef569f638cfd618d",
+        "58e315871a5384c9b6100f1ef795ccbd70ef92c1"
+      ],
+      "observation": "The baseline-only lexical prerequisite is now explicitly separated from optional embedding-based retrieval.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Source repair independently re-reviewed.",
+      "status": "resolved"
+    },
+    {
+      "id": "EXECUTION-01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Qualify the new complete candidate through actual hosted gates.",
+      "evidence": [],
+      "observation": "Historical pilot success and static review do not establish adapter execution, formatting, types, patch coverage, native-hook replay or receiving-main success.",
+      "interpretation": "Bounded engineering review; does not qualify model effectiveness or scientific admission.",
+      "recommended_action": "Run the existing hosted gates and record their exact identities in the PR/CI record before acceptance.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "Changing actor, app, source, paths or references changes the query snapshot identity even when title/text stay unchanged.",
+    "Supplying partial cold/warm vectors cannot pass merely through zip-prefix comparison: both receipts first pass complete dense validation.",
+    "Renovate rows never enter dense query inputs and retain no reranker pairs.",
+    "A baseline reranker receipt cannot score a hybrid request because its request digest differs.",
+    "Relabeling and resealing a report cannot override the separately bound query scope.",
+    "A successful development result cannot establish production precision; every output retains explicit independent-quality and action-policy holds."
+  ],
+  "strongest_alternative_explanation": "Apparent retrieval benefit may arise from hand-written development fixtures, corpus wording or a changed candidate set. The original lexical baseline remains separate and default; independent task quality and calibration remain unestablished.",
+  "attempted_falsification": {
+    "mode": "Static source tracing and negative-control inspection, not executed tests",
+    "checks": [
+      "Source and snapshot substitution",
+      "Partial, duplicate, invalid or nonfinite vectors",
+      "Deterministic-rule disagreement with dense rankings",
+      "All-skipped and empty workloads",
+      "Hybrid-only pair overflow",
+      "Scope relabeling",
+      "Misreporting conditional lexical ranking as the original baseline",
+      "Promoting cache repeatability into reference equivalence"
+    ]
+  },
+  "decision_impact": "Four narrow findings were repaired and independently re-reviewed. No production source blocker remains, but mandatory integrated execution and receiving gates remain held until observed.",
+  "decision": {
+    "source_review": "no_remaining_blocker",
+    "historical_dense_pilot": "received_at_recorded_revision",
+    "new_adapter": "unaccepted_pending_hosted_and_receiving_evidence",
+    "a07_maturity": false,
+    "independent_quality_qualified": false,
+    "numerical_reference_qualified": false,
+    "label_writes_enabled": false,
+    "scientific_admission": false
+  },
+  "limitations": [
+    "No project code was executed locally; all new candidate tests and model execution require free hosted jobs.",
+    "Reviews used separate agent contexts, not independent human peer review.",
+    "The receiving receipt author did not independently review that file; the integrator inspected its structured claims and retained provider evidence.",
+    "Clinical, epidemiological and assay admission roles are not applicable to this engineering-only synthetic development increment.",
+    "Source review covers listed exact blobs; later changes require affected re-review."
+  ],
+  "evidence": {
+    "candidate_blobs": {
+      "scripts/advisory_triage.py": "6fa8e3a2227928c007528a4ec14edf08d22c9c38",
+      "scripts/tests/test_advisory_triage.py": "77814b7a7c638abf6a1d512b1429fe7966834cb4",
+      "scripts/dense_retrieval.py": "d61fa42ac86a963885bdb2f6b76d7858548cef8d",
+      "scripts/tests/test_dense_retrieval.py": "d01c7974438b8835a82f62efc17479ff8e8b2b8e",
+      ".github/workflows/advisory-triage.yml": "a0ff202bcfedf6816e0e78112783c4636982adb4",
+      "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json": "3a41dd555d159bc81dd67a24fc77aa22baec16c3",
+      "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json": "d0afcc22c98f20e896477f5721ab107f4bbaabc5",
+      "conductor/tracks/t00-advisory-reranker/plan.md": "798e883aa6a00be04ee913f4796c12faad51a16e",
+      "conductor/tracks/t00-assurance/dense-retrieval.md": "2947f438244c51e768089d3d977966ae4c9f5706",
+      "research/qualification/advisory-reranker-2026-12-17/README.md": "58e315871a5384c9b6100f1ef795ccbd70ef92c1",
+      "research/qualification/advisory-reranker-2026-12-17/receiving.json": "fb360cb13bffb3809fa14a9947ed682b38c30379",
+      "research/qualification/dense-retrieval-2026-12-17/README.md": "7dfb257bbcb3e29d502ad5ecf30675b34d2c45bb"
+    },
+    "historical_and_baseline_receipt": "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+    "historical_receipt_sha256": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+    "baseline_strict_run": 50522831169,
+    "baseline_strict_job": 155891789471,
+    "baseline_development_run": 50522831216
+  }
+}

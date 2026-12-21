@@ -539,6 +539,24 @@ class TriageGlinerTests(unittest.TestCase):
             payload["predictions"][0]["labels"][0]["label"], predictions[0]["suggested_labels"]
         )
 
+    def test_complete_score_vector_keeps_the_original_suggestion_threshold(self):
+        labels = sorted(self.contract["label_descriptions"])
+        scores = dict.fromkeys(labels, 0.0)
+        scores.update({labels[0]: 0.79, labels[1]: 0.8, labels[2]: 1.0})
+        payload = self.payload()
+        payload["predictions"][0]["labels"] = [
+            {"label": label, "score": scores[label]} for label in reversed(labels)
+        ]
+        predictions, _ = subject.validate_predictions(payload, self.cases(), self.contract)
+        self.assertEqual(
+            predictions[0]["label_scores"],
+            [{"label": label, "score": scores[label]} for label in labels],
+        )
+        self.assertEqual(predictions[0]["suggested_labels"], labels[1:3])
+        self.assertEqual(self.contract["thresholds"]["label"], 0.8)
+        self.assertNotIn(self.rows[0]["title"], json.dumps(predictions))
+        self.assertNotIn("Réplay", json.dumps(predictions))
+
     def test_runtime_metadata_and_asset_receipts_are_bounded(self):
         changes = [
             {"device": "cuda"},

@@ -229,6 +229,21 @@ class ManifestTests(IntakeFixture):
 
 
 class LiteralMetricsTests(unittest.TestCase):
+    def test_attached_signs_identifiers_and_unit_continuations_are_not_exact_literals(self):
+        for observed, expected in (
+            ("-0.005", "0.005"),
+            ("+0.005", "0.005"),
+            ("−12.50", "12.50"),
+            ("0.005%", "0.005"),
+            ("mg/mL/h", "mg/mL"),
+            ("ng/mL/day", "ng/mL"),
+            ("prefix-SYN-001", "SYN-001"),
+            ("SYN-001-extra", "SYN-001"),
+        ):
+            with self.subTest(observed=observed):
+                self.assertEqual(intake.literal_metrics(observed, [expected])["matched"], 0)
+        self.assertEqual(intake.literal_metrics("(0.005); mg/mL", ["0.005", "mg/mL"])["matched"], 2)
+
     def test_exact_literals_keep_decimal_precision_case_and_units(self):
         expected = ["SYN-001", "0.005", "12.50", "mg/mL", "μg/mL"]
         result = intake.literal_metrics("SYN-001 0.0050 12.5 mg/ml ug/mL", expected)
@@ -684,7 +699,7 @@ class RoutingTests(IntakeFixture):
             self.assertEqual(page, 4)
             return raster
 
-        def recognize_snapshot(source, backend, runtime, cache, work, page):
+        def recognize_snapshot(source, backend, runtime, cache, work, page, tesseract_psm=3):
             if page == 1:
                 self.assertNotEqual(source, self.root / "scan.png")
                 self.assertEqual(source.read_bytes(), (self.root / "scan.png").read_bytes())
@@ -705,8 +720,10 @@ class RoutingTests(IntakeFixture):
         self.assertEqual(render.call_args.args[1], 4)
         self.assertEqual(model.call_count, 2)
         self.assertEqual(model.call_args_list[0].args[0], raster)
-        self.assertEqual(model.call_args_list[0].args[-1], 4)
-        self.assertEqual(model.call_args_list[1].args[-1], 1)
+        self.assertEqual(model.call_args_list[0].args[5], 4)
+        self.assertEqual(model.call_args_list[1].args[5], 1)
+        self.assertEqual(model.call_args_list[0].args[-1], 3)
+        self.assertEqual(model.call_args_list[1].args[-1], 3)
         self.assertEqual(result["status"], "complete")
         self.assertEqual(
             [row["pages"][0]["status"] for row in result["sources"]],
@@ -1039,6 +1056,486 @@ class FixtureAndCliTests(IntakeFixture):
             ):
                 intake.main(arguments)
             self.assertEqual(raised.exception.code, 2)
+
+
+class SyntheticAcceptanceTests(IntakeFixture):
+    """Receipt acceptance regressions; mocked extraction is never neural execution."""
+
+    @staticmethod
+    def table():
+        rows = [
+            ["Specimen", "Abundance", "Unit"],
+            ["SYN-001", "0.005", "mg/mL"],
+            ["SYN-002", "12.50", "ng/mL"],
+        ]
+        return {
+            "page": 1,
+            "bbox": [0, 0, 1, 1],
+            "coordinate_system": "normalized_top_left",
+            "num_rows": 3,
+            "num_cols": 3,
+            "cells": [
+                {
+                    "text": text,
+                    "start_row": row,
+                    "end_row": row + 1,
+                    "start_col": column,
+                    "end_col": column + 1,
+                    "row_span": 1,
+                    "col_span": 1,
+                    "bbox": None,
+                    "coordinate_system": "normalized_top_left",
+                    "column_header": row == 0,
+                    "row_header": False,
+                }
+                for row, values in enumerate(rows)
+                for column, text in enumerate(values)
+            ],
+        }
+
+    def attempt(self, backend="native", text=None, tables=None, tesseract_psm=3):
+        """Use the real intake envelope with an explicitly synthetic model double."""
+        with mock.patch.object(intake, "render_page", side_effect=FixtureAndCliTests.mock_raster):
+            fixture = intake.fixture(self.destination())
+        manifest = Path(fixture["manifest_path"])
+        native = self.extraction(" ".join(intake.LITERALS))
+        native["execution"] = {
+            "exit_code": 0,
+            "reason": "complete",
+            "elapsed_seconds": 0.01,
+        }
+
+        def fake_model(source, selected_backend, *_args, **_kwargs):
+            input_hash = intake.sha256(source)
+            identity = {"input_sha256": input_hash}
+            if selected_backend == "docling":
+                identity["ocr"] = {"psm": tesseract_psm}
+            return {
+                "schema_version": 1,
+                "backend": selected_backend,
+                "status": "complete",
+                "text": " ".join(intake.LITERALS) if text is None else text,
+                "regions": [],
+                "tables": (
+                    ([self.table()] if selected_backend == "docling" else [])
+                    if tables is None
+                    else tables
+                ),
+                "model_identity": identity,
+                "input_sha256": input_hash,
+                "error": None,
+                "metrics": {
+                    "truncated": False,
+                    "tokens": None,
+                    "elapsed_seconds": 0.02,
+                    "peak_rss_kib": 100,
+                },
+                "execution": {"exit_code": 0, "reason": "complete", "elapsed_seconds": 0.03},
+                "adequacy": "requires_source_review",
+            }
+
+        output = self.destination()
+        with (
+            mock.patch.object(intake, "native_page", return_value=native),
+            mock.patch.object(intake, "model_page", side_effect=fake_model),
+        ):
+            intake.qualify(
+                manifest,
+                fixture["sha256"],
+                output,
+                backend,
+                Path(sys.executable),
+                self.root / "unused-model-cache",
+                tesseract_psm=tesseract_psm,
+            )
+        return manifest, fixture["sha256"], output / "receipt.json"
+
+    def evaluate(self, attempt, backend="native", tesseract_psm=3, output=None):
+        manifest, manifest_sha, receipt = attempt
+        return intake.evaluate_synthetic(
+            manifest,
+            manifest_sha,
+            receipt,
+            intake.sha256(receipt),
+            self.destination().with_suffix(".json") if output is None else output,
+            backend,
+            tesseract_psm,
+        )
+
+    @staticmethod
+    def alter(attempt, change):
+        receipt = attempt[2]
+        value = intake.read_json(receipt)
+        change(value)
+        intake.write_json(receipt, value)
+
+    @staticmethod
+    def raster(value):
+        return next(
+            source["pages"][0]
+            for source in value["sources"]
+            if source["source"]["id"] == "scan-png"
+        )
+
+    def assert_failed_quality(self, result):
+        self.assertEqual(result["status"], "failed")
+        self.assertIs(result["accepted"], False)
+        self.assertTrue(result["failed_checks"])
+        self.assertTrue(any(check["passed"] is False for check in result["checks"]))
+        self.assertIs(result["scientific_qualification"], False)
+        self.assertEqual(result["issue_actions"], [])
+
+    def test_native_abstention_and_optional_model_acceptance_are_separate(self):
+        for backend, psm in (("native", 3), ("docling", 3), ("docling", 11), ("paddle", 3)):
+            with self.subTest(backend=backend, psm=psm):
+                attempt = self.attempt(backend, tesseract_psm=psm)
+                output = self.destination().with_suffix(".json")
+                result = self.evaluate(attempt, backend, psm, output)
+                self.assertEqual(result, intake.read_json(output))
+                self.assertEqual(result["schema_version"], 1)
+                self.assertEqual(result["purpose"], "document-intake-synthetic-acceptance")
+                self.assertEqual(result["status"], "passed")
+                self.assertIs(result["accepted"], True)
+                self.assertEqual(result["failed_checks"], [])
+                self.assertIs(result["scientific_qualification"], False)
+                self.assertEqual(result["issue_actions"], [])
+                controls = {control["id"]: control for control in result["controls"]}
+                self.assertEqual(set(controls), {"native-pdf", "scan-png", "native-csv"})
+                self.assertEqual(controls["native-pdf"]["literal_metrics"]["matched"], 6)
+                if backend != "native":
+                    self.assertEqual(controls["scan-png"]["literal_metrics"]["matched"], 6)
+
+    def test_signed_values_and_extended_units_do_not_pass_text_only_acceptance(self):
+        for text in (
+            "SYN-001 -0.005 mg/mL SYN-002 12.50 ng/mL",
+            "SYN-001 0.005 mg/mL/h SYN-002 12.50 ng/mL/day",
+        ):
+            with self.subTest(text=text):
+                attempt = self.attempt("paddle", text=text)
+                self.assert_failed_quality(self.evaluate(attempt, "paddle"))
+
+    def test_observed_isyn_prefix_failure_is_rejected_without_rewriting_evidence(self):
+        attempt = self.attempt("docling", text="ISYN-001 0.005 mg/mL ISYN-002 12.50 ng/mL")
+        original = attempt[2].read_bytes()
+        result = self.evaluate(attempt, "docling")
+        self.assert_failed_quality(result)
+        scan = next(control for control in result["controls"] if control["id"] == "scan-png")
+        self.assertEqual(scan["literal_metrics"]["matched"], 4)
+        self.assertEqual(scan["literal_metrics"]["missing"], ["SYN-001", "SYN-002"])
+        self.assertEqual(attempt[2].read_bytes(), original)
+
+    def test_forged_perfect_counts_do_not_hide_empty_or_inexact_text(self):
+        for text in ("", "SYN-001 0.005 mg/mL SYN-002 12.5 ng/mL"):
+            with self.subTest(text=text):
+                attempt = self.attempt("docling", text=text)
+                self.alter(
+                    attempt,
+                    lambda value: self.raster(value).update(
+                        literal_metrics=intake.literal_metrics(
+                            " ".join(intake.LITERALS), intake.LITERALS
+                        )
+                    ),
+                )
+                self.assert_failed_quality(self.evaluate(attempt, "docling"))
+
+    def test_valid_backend_failure_and_truncation_remain_failed_assessments(self):
+        for failure in ("truncated", "failed"):
+            with self.subTest(failure=failure):
+                attempt = self.attempt("docling")
+
+                def change(value, failure=failure):
+                    scan = self.raster(value)
+                    if failure == "truncated":
+                        scan["extraction"]["metrics"]["truncated"] = True
+                    else:
+                        scan.clear()
+                        scan.update(page=1, status="failed", failure={"reason": "timeout"})
+                        value["sources"][1]["status"] = "failed"
+                        value.update(status="failed", failed_sources=1)
+
+                self.alter(attempt, change)
+                original = attempt[2].read_bytes()
+                self.assert_failed_quality(self.evaluate(attempt, "docling"))
+                self.assertEqual(attempt[2].read_bytes(), original)
+
+    def test_model_abstention_is_not_accepted_as_native_abstention(self):
+        attempt = self.attempt("docling")
+
+        def change(value):
+            scan = self.raster(value)
+            scan.clear()
+            scan.update(page=1, status="ocr_required", abstention="no_ocr_backend_selected")
+            value.update(status="completed_with_abstention", abstained_pages=1)
+
+        self.alter(attempt, change)
+        self.assert_failed_quality(self.evaluate(attempt, "docling"))
+
+    def test_source_code_backend_and_page_identity_changes_are_invalid(self):
+        changes = (
+            lambda value: value.update(manifest_sha256="0" * 64),
+            lambda value: value.update(code_sha256="0" * 64),
+            lambda value: value.update(backend="paddle"),
+            lambda value: value["sources"][0]["source"].update(sha256="0" * 64),
+            lambda value: value["sources"].pop(),
+            lambda value: value["sources"].append(copy.deepcopy(value["sources"][0])),
+            lambda value: self.raster(value).update(page=2),
+            lambda value: self.raster(value)["extraction"].update(input_sha256="0" * 64),
+            lambda value: self.raster(value)["extraction"]["model_identity"].update(
+                input_sha256="0" * 64
+            ),
+            lambda value: self.raster(value)["extraction"]["model_identity"]["ocr"].update(psm=11),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(change=index):
+                attempt = self.attempt("docling")
+                self.alter(attempt, change)
+                with self.assertRaises(ValueError):
+                    self.evaluate(attempt, "docling")
+
+    def test_boolean_schema_counts_and_authority_changes_are_invalid(self):
+        for key, value in (
+            ("schema_version", True),
+            ("failed_sources", False),
+            ("abstained_pages", False),
+            ("scientific_qualification", True),
+            ("issue_actions", ["label"]),
+        ):
+            with self.subTest(key=key):
+                attempt = self.attempt("docling")
+                self.alter(attempt, lambda data, key=key, value=value: data.update({key: value}))
+                with self.assertRaises(ValueError):
+                    self.evaluate(attempt, "docling")
+
+    def test_manifest_and_receipt_pins_cannot_be_replaced_by_valid_json(self):
+        manifest, manifest_sha, receipt = self.attempt("docling")
+        for source_pin, receipt_pin in (
+            ("0" * 64, intake.sha256(receipt)),
+            (manifest_sha, "0" * 64),
+        ):
+            with self.subTest(source_pin=source_pin, receipt_pin=receipt_pin):
+                with self.assertRaises(ValueError):
+                    intake.evaluate_synthetic(
+                        manifest,
+                        source_pin,
+                        receipt,
+                        receipt_pin,
+                        self.destination().with_suffix(".json"),
+                        "docling",
+                    )
+
+    def test_table_cells_and_header_markers_have_separate_outcomes(self):
+        table = self.table()
+        exact = intake.synthetic_table_metrics([table])
+        self.assertEqual(exact["status"], "scored")
+        self.assertIs(exact["structure_matched"], True)
+        self.assertEqual(exact["cells_expected"], 9)
+        self.assertEqual(exact["cells_matched"], 9)
+        self.assertEqual(exact["headers_expected"], 3)
+        self.assertEqual(exact["headers_matched"], 3)
+        self.assertIs(exact["header_flags_accepted"], True)
+        self.assertIs(exact["cell_relationships_accepted"], True)
+        for cell in table["cells"]:
+            cell["column_header"] = False
+        result = intake.synthetic_table_metrics([table])
+        self.assertEqual(result["cells_matched"], 9)
+        self.assertIs(result["cell_relationships_accepted"], True)
+        self.assertEqual(result["headers_matched"], 0)
+        self.assertIs(result["header_flags_accepted"], False)
+        self.assertIs(
+            self.evaluate(self.attempt("docling", tables=[table]), "docling")["accepted"], True
+        )
+
+    def test_swapped_numeric_cells_fail_despite_complete_literal_recovery(self):
+        table = self.table()
+        table["cells"][4]["text"], table["cells"][7]["text"] = (
+            table["cells"][7]["text"],
+            table["cells"][4]["text"],
+        )
+        measured = intake.synthetic_table_metrics([table])
+        self.assertEqual(measured["cells_matched"], 7)
+        self.assertIs(measured["cell_relationships_accepted"], False)
+        self.assert_failed_quality(
+            self.evaluate(self.attempt("docling", tables=[table]), "docling")
+        )
+
+    def test_missing_duplicate_or_malformed_table_cells_never_pass(self):
+        unmeasured = intake.synthetic_table_metrics([])
+        self.assertEqual(unmeasured["status"], "unmeasured")
+        self.assertIs(unmeasured["cell_relationships_accepted"], False)
+        self.assert_failed_quality(self.evaluate(self.attempt("docling", tables=[]), "docling"))
+        duplicate = self.table()
+        duplicate["cells"][-1] = copy.deepcopy(duplicate["cells"][0])
+        malformed = self.table()
+        malformed["cells"][4]["end_col"] = 20
+        for table in (duplicate, malformed):
+            with self.subTest(table=table):
+                measured = intake.synthetic_table_metrics([table])
+                self.assertIs(measured["cell_relationships_accepted"], False)
+
+    def test_existing_evaluation_cannot_be_overwritten(self):
+        attempt = self.attempt()
+        output = self.destination().with_suffix(".json")
+        output.write_text("existing assessment", encoding="utf-8")
+        with self.assertRaises((ValueError, OSError)):
+            self.evaluate(attempt, output=output)
+        self.assertEqual(output.read_text(), "existing assessment")
+
+    def test_evaluation_requires_the_complete_unchanged_synthetic_reference(self):
+        changes = (
+            lambda value: value["sources"].pop(),
+            lambda value: value["sources"][0].update(id="substitute-pdf"),
+            lambda value: value["sources"][0].update(reference_literals=intake.LITERALS[:-1]),
+            lambda value: value["sources"][0].update(eligibility="approved-public"),
+            lambda value: value["sources"][0].update(pages=[1, 2]),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(change=index):
+                manifest, _, receipt = self.attempt("docling")
+                value = intake.read_json(manifest)
+                change(value)
+                intake.write_json(manifest, value)
+                attempt = (manifest, intake.sha256(manifest), receipt)
+                output = self.destination().with_suffix(".json")
+                with self.assertRaisesRegex(ValueError, "controls|identity or reference"):
+                    self.evaluate(attempt, "docling", output=output)
+                self.assertFalse(output.exists())
+
+    def test_malformed_source_and_page_envelopes_cannot_be_scored(self):
+        changes = (
+            lambda value: value.update(sources={}),
+            lambda value: value["sources"].__setitem__(0, None),
+            lambda value: value["sources"][0].update(source=[]),
+            lambda value: value["sources"].__setitem__(2, copy.deepcopy(value["sources"][0])),
+            lambda value: value["sources"][0]["source"].update(id="unknown-document"),
+            lambda value: value["sources"][0].update(pages=[]),
+            lambda value: value["sources"][0].update(pages=[None]),
+            lambda value: value["sources"][0].update(pages=[{"page": True}]),
+            lambda value: value["sources"][0].update(pages=[{"page": 1}, {"page": 1}]),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(change=index):
+                attempt = self.attempt("docling")
+                self.alter(attempt, change)
+                original = attempt[2].read_bytes()
+                output = self.destination().with_suffix(".json")
+                with self.assertRaises(ValueError):
+                    self.evaluate(attempt, "docling", output=output)
+                self.assertFalse(output.exists())
+                self.assertEqual(attempt[2].read_bytes(), original)
+
+    def test_malformed_extraction_metadata_is_not_a_quality_measurement(self):
+        changes = (
+            lambda value: value.update(tesseract_psm=11),
+            lambda value: self.raster(value).update(extraction=[]),
+            lambda value: self.raster(value)["extraction"].update(text=6),
+            lambda value: self.raster(value)["extraction"].update(execution=[]),
+            lambda value: self.raster(value)["extraction"].update(model_identity=None),
+            lambda value: self.raster(value)["extraction"].update(metrics=[]),
+            lambda value: self.raster(value)["extraction"]["model_identity"].update(ocr=[]),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(change=index):
+                attempt = self.attempt("docling")
+                self.alter(attempt, change)
+                output = self.destination().with_suffix(".json")
+                with self.assertRaises(ValueError):
+                    self.evaluate(attempt, "docling", output=output)
+                self.assertFalse(output.exists())
+
+    def test_empty_and_oversized_receipts_are_rejected_before_scoring(self):
+        for empty in (True, False):
+            with self.subTest(empty=empty):
+                attempt = self.attempt("docling")
+                if empty:
+                    attempt[2].write_bytes(b"")
+                    limit = intake.MAX_BYTES
+                else:
+                    limit = attempt[2].stat().st_size - 1
+                    manifest = intake.read_json(attempt[0])
+                    self.assertGreater(limit, max(row["size_bytes"] for row in manifest["sources"]))
+                with (
+                    mock.patch.object(intake, "MAX_BYTES", limit),
+                    self.assertRaisesRegex(ValueError, "receipt exceeds byte limit"),
+                ):
+                    self.evaluate(attempt, "docling")
+
+    def test_public_entry_points_reject_unsupported_backend_and_psm(self):
+        attempt = self.attempt()
+        manifest, manifest_sha, receipt = attempt
+        for backend, psm in (("unknown", 3), ("native", 6), ("docling", True), ("paddle", 3.0)):
+            with self.subTest(backend=backend, psm=psm):
+                output = self.destination()
+                with self.assertRaises(ValueError):
+                    intake.qualify(
+                        manifest,
+                        manifest_sha,
+                        output,
+                        backend,
+                        Path(sys.executable),
+                        self.root / "unused-cache",
+                        psm,
+                    )
+                self.assertFalse(output.exists())
+                assessment = self.destination().with_suffix(".json")
+                with self.assertRaises(ValueError):
+                    intake.evaluate_synthetic(
+                        manifest,
+                        manifest_sha,
+                        receipt,
+                        intake.sha256(receipt),
+                        assessment,
+                        backend,
+                        psm,
+                    )
+                self.assertFalse(assessment.exists())
+
+    def test_table_metric_requires_an_object_on_the_original_page(self):
+        for tables in (
+            None,
+            {},
+            [None],
+            [dict(self.table(), page=True)],
+            [dict(self.table(), page=2)],
+        ):
+            with self.subTest(tables=tables):
+                result = intake.synthetic_table_metrics(tables)
+                self.assertEqual(result["status"], "invalid")
+                self.assertIs(result["structure_matched"], False)
+                self.assertIs(result["cell_relationships_accepted"], False)
+                self.assertIs(result["header_flags_accepted"], False)
+
+    def test_report_only_changes_quality_exit_status_but_never_invalid_identity(self):
+        attempt = self.attempt("docling", text="ISYN-001 0.005 mg/mL ISYN-002 12.50 ng/mL")
+        manifest, manifest_sha, receipt = attempt
+        for report_only, expected_code in ((False, 1), (True, 0)):
+            with self.subTest(report_only=report_only):
+                output = self.destination().with_suffix(".json")
+                arguments = [
+                    "evaluate-synthetic",
+                    "--manifest",
+                    str(manifest),
+                    "--manifest-sha256",
+                    manifest_sha,
+                    "--receipt",
+                    str(receipt),
+                    "--receipt-sha256",
+                    intake.sha256(receipt),
+                    "--output",
+                    str(output),
+                    "--backend",
+                    "docling",
+                    "--tesseract-psm",
+                    "3",
+                ]
+                if report_only:
+                    arguments.append("--report-only")
+                code, _, _ = FixtureAndCliTests.invoke(arguments)
+                self.assertEqual(code, expected_code)
+                self.assert_failed_quality(intake.read_json(output))
+        arguments[arguments.index("--receipt-sha256") + 1] = "0" * 64
+        arguments[arguments.index("--output") + 1] = str(self.destination().with_suffix(".json"))
+        code, _, _ = FixtureAndCliTests.invoke(arguments)
+        self.assertEqual(code, 1)
 
 
 if __name__ == "__main__":
