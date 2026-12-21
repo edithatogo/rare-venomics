@@ -89,3 +89,29 @@ Use only free standard public CPU execution and USD 0 external-service cost.
 [receiving]: ../a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json
 [baseline]: https://github.com/edithatogo/rare-venomics/actions/runs/50522831169
 [review]: review.json
+
+## 21 December: remaining repository-health repair
+
+The preparation statements above describe the original candidate. Later
+[qualification and receiving observations][continuation] retain their exact
+sources and supersede the earlier queued execution status.
+
+PR451 merged the reviewed implementation. Its final PR Strict run and later
+main baseline each passed all 44 checks and all 26 temporal tests. The exact
+merge's receiving Strict run was cancelled before execution, and its tree
+differed from the pre-merge native-hook candidate. The record preserves these
+distinctions; later integration testing does not rewrite the earlier evidence.
+
+The original universal-health job failed on an 81-character table row in the
+temporal plan. That row remained unchanged on the inspected main. This repair
+shortens only its label to "History availability"; the strict availability
+rule is unchanged. No lint exclusion or implementation change is introduced.
+
+The existing work package stays active for this concrete qualification repair.
+The repository-assurance workflow was also observed as manually disabled.
+Require its actual authorized execution and universal-health success, alongside
+the other current-base gates, before acceptance.
+Keep subsequent receiving observations with the follow-up PR, and reconcile
+this package with the next substantive increment.
+
+[continuation]: continuation-2026-12-21.json
