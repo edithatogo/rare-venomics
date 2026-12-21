@@ -256,6 +256,154 @@ class ReceiverTests(unittest.TestCase):
             self.assertIn(receipt["snapshot_id"], row["path_in_repo"])
         self.assertEqual(self.receive(), receipt)
 
+    def test_legacy_relationship_projection_retains_exact_catalogue_bytes(self):
+        self.receive()
+        expected = {
+            "record_id": "record-2",
+            "source_receipt_id": "receipt-2",
+            "request_id": "datacite-methylation",
+            "provider_id": "datacite",
+            "native_id": "10.1234/methylation",
+            "kind": "dataset",
+            "source": "datacite",
+            "accession": "10.1234/methylation",
+            "title": "Methylation study metadata",
+            "subjects": [],
+            "assay_labels": [],
+            "taxonomy_ids": [],
+            "urls": [],
+            "related_identifiers": [
+                {"relation_type": "References", "identifier_type": "PMID", "identifier": "123"}
+            ],
+            "source_metadata": {},
+            "version": "2",
+            "relationship_status": "source_reported_unverified",
+            "rights_status": "unverified",
+            "file_availability": "unverified",
+            "selection": "held",
+            "reasons": ["taxonomy_unreported"],
+            "matched_terms": ["methylation"],
+            "scientific_admission": False,
+        }
+        raw = (self.output / "catalogue.jsonl").read_bytes().splitlines(keepends=True)[2]
+        self.assertEqual(raw, receiver.canonical(expected) + b"\n")
+
+    def test_bounded_relationship_projection_preserves_markers_order_and_discovery(self):
+        for total in (0, 1, 128, 129):
+            with self.subTest(total=total):
+                self.collection, self.export, self.profile = inputs()
+                self.profile.update(taxonomy_ids=[], organism_labels=[])
+                retained = min(total, 128)
+                relations = [
+                    {
+                        "relation_type": "IsSupplementTo",
+                        "identifier_type": "URL",
+                        "identifier": f"https://example.org/GSE{index + 1}",
+                    }
+                    for index in range(retained)
+                ]
+                self.export["records"][2]["provider_metadata"].update(
+                    related_identifiers=relations,
+                    related_identifiers_total=total,
+                    related_identifiers_truncated=total > retained,
+                )
+                self.output = self.root / f"relationships-{total}"
+                receipt = self.receive()
+                row = self.rows()[2]
+                self.assertEqual(row["related_identifiers"], relations)
+                self.assertEqual(
+                    row["source_metadata"],
+                    {
+                        "related_identifiers_total": total,
+                        "related_identifiers_truncated": total > retained,
+                    },
+                )
+                self.assertEqual(
+                    row["relationship_status"],
+                    "source_reported_incomplete_unverified"
+                    if total > retained
+                    else "source_reported_unverified",
+                )
+                self.assertEqual(row["selection"], "candidate")
+                self.assertEqual(row["reasons"], [])
+                self.assertIs(row["scientific_admission"], False)
+                self.assertEqual(
+                    receipt["source_counts"], {"complete": 3, "partial": 0, "failed": 0}
+                )
+                self.assertIs(receipt["payload_acquisition"], False)
+                accessions = json.loads((self.output / "accessions.json").read_bytes())
+                self.assertEqual(accessions["geo"], ["GSE12345"])
+                self.assertEqual(accessions["pride"], ["PXD012345"])
+                self.assertEqual(
+                    (self.output / "source-export.json").read_bytes(),
+                    self.export_path.read_bytes(),
+                )
+                self.assertEqual(self.receive(), receipt)
+
+    def test_rejects_invalid_relationship_projection_markers(self):
+        cases = [
+            {"related_identifiers_total": 1},
+            {"related_identifiers_truncated": False},
+            {"related_identifiers_total": -1, "related_identifiers_truncated": False},
+            {"related_identifiers_total": True, "related_identifiers_truncated": False},
+            {"related_identifiers_total": False, "related_identifiers_truncated": False},
+            {"related_identifiers_total": "1", "related_identifiers_truncated": False},
+            {"related_identifiers_total": 1.0, "related_identifiers_truncated": False},
+            {"related_identifiers_total": None, "related_identifiers_truncated": False},
+            {"related_identifiers_total": 2**64, "related_identifiers_truncated": True},
+            {"related_identifiers_total": 1, "related_identifiers_truncated": "false"},
+            {"related_identifiers_total": 1, "related_identifiers_truncated": 0},
+            {"related_identifiers_total": 1, "related_identifiers_truncated": None},
+            {"related_identifiers_total": 0, "related_identifiers_truncated": False},
+            {"related_identifiers_total": 2, "related_identifiers_truncated": False},
+            {"related_identifiers_total": 129, "related_identifiers_truncated": True},
+            {"related_identifiers_total": 1, "related_identifiers_truncated": True},
+        ]
+        for index, markers in enumerate(cases):
+            with self.subTest(case=index):
+                self.collection, self.export, self.profile = inputs()
+                self.export["records"][2]["provider_metadata"].update(markers)
+                with self.assertRaises(ValueError):
+                    self.receive()
+                self.assertFalse(self.output.exists())
+
+        for retained, total, truncated in (
+            (128, 129, False),
+            (128, 128, True),
+            (129, 129, False),
+        ):
+            with self.subTest(retained=retained, total=total, truncated=truncated):
+                self.collection, self.export, self.profile = inputs()
+                metadata = self.export["records"][2]["provider_metadata"]
+                metadata.update(
+                    related_identifiers=metadata["related_identifiers"] * retained,
+                    related_identifiers_total=total,
+                    related_identifiers_truncated=truncated,
+                )
+                with self.assertRaises(ValueError):
+                    self.receive()
+                self.assertFalse(self.output.exists())
+
+        self.collection, self.export, self.profile = inputs()
+        metadata = self.export["records"][2]["provider_metadata"]
+        metadata.pop("related_identifiers")
+        metadata.update(related_identifiers_total=0, related_identifiers_truncated=False)
+        with self.assertRaises(ValueError):
+            self.receive()
+        self.assertFalse(self.output.exists())
+
+    def test_relationship_projection_markers_reject_other_providers(self):
+        for index in (0, 1):
+            with self.subTest(provider=index):
+                self.collection, self.export, self.profile = inputs()
+                self.export["records"][index]["provider_metadata"].update(
+                    related_identifiers_total=1,
+                    related_identifiers_truncated=False,
+                )
+                with self.assertRaisesRegex(ValueError, "require DataCite"):
+                    self.receive()
+                self.assertFalse(self.output.exists())
+
     def test_same_dataset_observations_survive_without_claiming_independence(self):
         repeated = copy.deepcopy(self.export["records"][0])
         repeated["source_receipt_id"] = "receipt-1"

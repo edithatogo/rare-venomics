@@ -94,8 +94,8 @@ Its two real 20-case evaluation attempts ended in SIGKILL without a report.
 The second attempt matched the hosted thread settings and recorded child
 maximum RSS of 1,085,492 KiB. The exact kill cause is unconfirmed: cgroup
 memory events were unavailable. These observations do not establish completed
-inference or a model memory requirement. The successful standard hosted CPU
-run and development comparison remain outstanding.
+inference or a model memory requirement. The later hosted run and frozen
+comparison below supersede that execution hold; the original failures remain.
 
 ## Inference and public output
 
@@ -103,8 +103,8 @@ The worker validates the contract's title byte limit, case count, label and
 entity allowlists and score thresholds. It loads the verified snapshot with
 offline Hub/Transformers settings, CPU standard attention, no compilation or
 FP16 quantization, and evaluation mode. It uses at most two Torch CPU threads.
-Local replays also set OMP_NUM_THREADS=2, MKL_NUM_THREADS=2 and
-TOKENIZERS_PARALLELISM=false before starting Python, matching the hosted job.
+The hosted job sets OMP_NUM_THREADS=2, MKL_NUM_THREADS=2 and
+TOKENIZERS_PARALLELISM=false before starting Python.
 
 Before each model call, it runs the library's actual full processor transform
 without truncation. Both the combined schema-plus-title input IDs and the
@@ -134,8 +134,9 @@ inference and projection. max_rss_kib is Linux process-wide maximum resident
 memory, including earlier work in that process; it is not incremental model
 RAM. The Python version, checked GLiNER version, CPU device and case count are
 reported. These measurements establish engineering behavior only.
-Advisory thresholds remain uncalibrated until the reviewed real-case
-comparison is accepted. The runtime grants no label-writing, issue-closing,
+Advisory thresholds remain uncalibrated; the exposed development comparison
+does not qualify label accuracy. The runtime grants no label-writing,
+issue-closing,
 scientific admission or clinical authority.
 
 [model-tree]: https://huggingface.co/fastino/gliner2.5-small-v1/tree/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b
@@ -146,3 +147,65 @@ scientific admission or clinical authority.
 [tokenizer-loader]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/models/base.py
 [processor]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/processor.py
 [pointer]: https://huggingface.co/fastino/gliner2.5-small-v1/raw/0f9bfda3394fe71b6e2cd479b98d08eca5ba6f0b/model.safetensors
+
+## 20 December — preserve scores before advisory filtering
+
+The [18 December hosted comparison][hosted-comparison] completed on a free
+standard CPU runner at source
+`d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. It evaluated 20 titles,
+with 19 scored cases and one unresolved case excluded. Model loading took
+11.037385 seconds and inference plus projection took 13.866065 seconds.
+Process-wide maximum RSS was 1,107,732 KiB. The model abstained on every scored
+case at the unchanged 0.8 advisory threshold; the rule baseline exactly matched
+17 of 19. This supersedes the earlier unexecuted-model status while preserving
+the failed attempts. It is an exposed development comparison, not independent
+human review or held-out qualification.
+
+The pinned [upstream decoder][score-decoder] returns its highest-scoring label
+when no label reaches its multi-label cutoff. The earlier runtime then removed
+that below-threshold score, so the report could not explain the abstentions.
+The [upstream processor][score-processor] does not include the decoder cutoff
+in the model-facing schema tokens. The current diagnostic continuation requests
+all classification scores with a zero decoder cutoff, validates the complete
+configured vocabulary and preserves the scores in the existing report.
+
+The advisory threshold remains 0.8. The downstream adapter alone derives
+`suggested_labels` from the retained `label_scores`. Zero is an output-selection
+setting, not an acceptance threshold. Model weights, runtime lock, title bounds,
+entity threshold and no-write authority remain unchanged. Missing, duplicated,
+unknown or invalid classification scores fail closed. No expected annotations
+are passed to inference.
+
+At initial preparation, a fresh hosted run was required to inspect the complete
+score vectors and determine the next diagnostic step. The previous comparison
+did not establish why the scores failed the cutoff, calibrate a lower
+threshold, or qualify automatic labels.
+
+[hosted-comparison]: https://github.com/edithatogo/rare-venomics/actions/runs/50251385895/job/154987347044
+[score-decoder]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/inference/runtime.py
+[score-processor]: https://github.com/fastino-ai/GLiNER2/blob/ed9963f2463609634e42116ba2b137d2bbfede04/gliner2/processor.py
+
+## 20 December — receiving and manual observation
+
+[PR #374][pilot-receiving] received the original software and CPU runtime.
+Actual installed-hook replay passed all 44 full Strict checks, followed by
+successful receiving-main Strict and model runs. The [qualification
+record][qualification] retains their source identities, live observations
+and the original failures.
+
+The [candidate diagnostic run][diagnostic-run] at tested merge
+`4e05bda0155993890b08eb9e2f337722ad6aa07b` retained all 340 classification
+scores across 20 titles, with maximum 0.7751841545 and none reaching 0.8.
+All 19 scored development cases still abstained. This establishes diagnostic
+completeness on that source, not useful labels or calibrated confidence.
+
+The A07 caller limits GLiNER observation to explicit manual `gliner-shadow`
+runs on trusted `main`. The deterministic weekly observer continues.
+The dedicated GLiNER workflow retains relevant-change PR/main evaluation
+and its manual `observe` and `evaluate` modes. Current-candidate native-hook,
+hosted and receiving checks remain required; prior runs qualify their own
+source. Independent label and entity quality remain unaccepted.
+
+[pilot-receiving]: https://github.com/edithatogo/rare-venomics/pull/374
+[diagnostic-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50566485430
+[qualification]: ../../research/qualification/gliner-triage-2026-12-17/README.md

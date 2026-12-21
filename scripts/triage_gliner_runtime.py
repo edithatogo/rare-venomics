@@ -347,8 +347,9 @@ def _project(raw: Any, title: str, index: int, contract: dict[str, Any]) -> dict
         if name in seen_labels:
             raise RuntimeFailure("invalid_model_output")
         seen_labels.add(name)
-        if score >= contract["thresholds"]["label"]:
-            labels[name] = score
+        labels[name] = score
+    if seen_labels != set(contract["label_descriptions"]):
+        raise RuntimeFailure("invalid_model_output")
     raw_entities = result.get("entities")
     if not isinstance(raw_entities, dict):
         raise RuntimeFailure("invalid_model_output")
@@ -407,7 +408,9 @@ def predict(titles: list[str], model_dir: Path | str, contract: dict[str, Any]) 
                     "triage_labels",
                     contract["label_descriptions"],
                     multi_label=True,
-                    cls_threshold=contract["thresholds"]["label"],
+                    # Preserve the complete score vector for diagnosis. The
+                    # adapter applies the unchanged advisory threshold.
+                    cls_threshold=0.0,
                 )
             )
             predictions: list[dict[str, Any]] = []

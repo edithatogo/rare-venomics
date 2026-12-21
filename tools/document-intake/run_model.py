@@ -186,7 +186,20 @@ def tesseract_identity() -> dict[str, Any]:
     return {"version": version, "language": "eng", "traineddata_sha256": sha256_file(data_path)}
 
 
-def run_docling(path: Path, artifacts: Path, spec: dict[str, Any]) -> dict[str, Any]:
+def tesseract_configuration(psm: int) -> dict[str, Any]:
+    # Preserve the pinned Docling 2.159.1 defaults while varying only PSM.
+    return {
+        "psm": psm,
+        "mode": "full_page",
+        "scale": 3.0,
+        "embed_render_dpi": True,
+        "render_dpi": 216.0,
+    }
+
+
+def run_docling(
+    path: Path, artifacts: Path, spec: dict[str, Any], *, tesseract_psm: int = 3
+) -> dict[str, Any]:
     from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.object_detection_engine_options import (
@@ -214,7 +227,14 @@ def run_docling(path: Path, artifacts: Path, spec: dict[str, Any]) -> dict[str, 
     options.accelerator_options = AcceleratorOptions(device=AcceleratorDevice.CPU, num_threads=2)
     options.layout_options = layout
     options.do_ocr = True
-    options.ocr_options = TesseractCliOcrOptions(lang=["eng"], mode=OcrMode.FULL_PAGE)
+    configuration = tesseract_configuration(tesseract_psm)
+    options.ocr_options = TesseractCliOcrOptions(
+        lang=["eng"],
+        mode=OcrMode.FULL_PAGE,
+        psm=configuration["psm"],
+        scale=configuration["scale"],
+        embed_render_dpi=configuration["embed_render_dpi"],
+    )
     options.do_table_structure = True
     options.table_structure_options = TableStructureOptions(
         mode=TableFormerMode.ACCURATE, do_cell_matching=True
@@ -297,13 +317,17 @@ def run_paddle(image: Any, artifacts: Path, spec: dict[str, Any]) -> dict[str, A
 
     torch.set_num_threads(2)
     model_path = artifacts / spec["models"][0]["directory"]
-    model = AutoModelForImageTextToText.from_pretrained(
-        model_path,
-        dtype=torch.float32,
-        local_files_only=True,
-        trust_remote_code=False,
-        use_safetensors=True,
-    ).to("cpu").eval()
+    model = (
+        AutoModelForImageTextToText.from_pretrained(
+            model_path,
+            dtype=torch.float32,
+            local_files_only=True,
+            trust_remote_code=False,
+            use_safetensors=True,
+        )
+        .to("cpu")
+        .eval()
+    )
     processor = AutoProcessor.from_pretrained(
         model_path, local_files_only=True, trust_remote_code=False
     )
@@ -332,10 +356,8 @@ def run_paddle(image: Any, artifacts: Path, spec: dict[str, Any]) -> dict[str, A
         },
     ).to("cpu")
     with torch.inference_mode():
-        outputs = model.generate(
-            **inputs, do_sample=False, max_new_tokens=spec["max_new_tokens"]
-        )
-    generated = outputs[0, inputs["input_ids"].shape[-1]:].tolist()
+        outputs = model.generate(**inputs, do_sample=False, max_new_tokens=spec["max_new_tokens"])
+    generated = outputs[0, inputs["input_ids"].shape[-1] :].tolist()
     tokens = len(generated)
     eos = processor.tokenizer.eos_token_id
     ended = bool(generated) and generated[-1] == eos
@@ -366,7 +388,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--cache-dir", type=Path, required=True)
-    parser.add_argument("--prepare", action="store_true", help="Download pinned model files and exit")
+    parser.add_argument(
+        "--prepare", action="store_true", help="Download pinned model files and exit"
+    )
+    parser.add_argument(
+        "--tesseract-psm",
+        type=int,
+        choices=(3, 11),
+        default=3,
+        help="Docling Tesseract segmentation: 3 is baseline; 11 is an unqualified challenger",
+    )
     args = parser.parse_args(argv)
     if not args.prepare and (args.input is None or args.output is None):
         parser.error("--input and --output are required for inference")
@@ -386,17 +417,25 @@ def main(argv: list[str] | None = None) -> int:
     try:
         spec, lock_hash = load_lock(args.backend)
         payload["model_identity"] = model_identity(args.backend, spec, lock_hash)
+        if args.backend == "docling":
+            payload["model_identity"]["ocr"] = tesseract_configuration(args.tesseract_psm)
         root = cache_root(args.cache_dir.resolve(), args.backend, lock_hash)
         if args.prepare:
             prepare(root, spec, lock_hash)
-            payload["prepared_assets"] = json.loads((root / "prepared.json").read_text(encoding="utf-8"))
-            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(root / "prepared.json")
+            payload["prepared_assets"] = json.loads(
+                (root / "prepared.json").read_text(encoding="utf-8")
+            )
+            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(
+                root / "prepared.json"
+            )
             payload["model_identity"]["phase"] = "preparation"
             payload["status"] = "complete"
         else:
             configure_offline()
             verify_prepared(root, spec, lock_hash)
-            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(root / "prepared.json")
+            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(
+                root / "prepared.json"
+            )
             image = open_png(args.input.resolve())
             try:
                 payload["model_identity"]["input_sha256"] = sha256_file(args.input)
@@ -404,12 +443,17 @@ def main(argv: list[str] | None = None) -> int:
                 packages = ("torch", "torchvision", "transformers", "huggingface-hub")
                 if args.backend == "docling":
                     packages += ("docling-slim", "docling-core", "docling-ibm-models")
-                    payload["model_identity"]["ocr"] = tesseract_identity()
+                    payload["model_identity"]["ocr"].update(tesseract_identity())
                 payload["model_identity"]["package_versions"] = {
                     name: importlib.metadata.version(name) for name in packages
                 }
                 if args.backend == "docling":
-                    extraction = run_docling(args.input.resolve(), root / "artifacts", spec)
+                    extraction = run_docling(
+                        args.input.resolve(),
+                        root / "artifacts",
+                        spec,
+                        tesseract_psm=args.tesseract_psm,
+                    )
                 else:
                     extraction = run_paddle(image, root / "artifacts", spec)
                 for field in ("text", "regions", "tables"):
@@ -433,7 +477,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.output is not None:
         write_json(args.output, payload)
-    print(json.dumps({"backend": args.backend, "status": payload["status"], "error": payload["error"]}))
+    print(
+        json.dumps(
+            {"backend": args.backend, "status": payload["status"], "error": payload["error"]}
+        )
+    )
     return 0 if payload["status"] == "complete" else 1
 
 

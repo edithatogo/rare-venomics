@@ -108,3 +108,30 @@ Keep WP-ASSURANCE-01 and wider A01–A08 work open.
 See [candidate.json](candidate.json), [review.md](review.md) and
 [review.json](review.json) for source identities, actual focused checks,
 independent failure controls, repaired findings and incomplete acceptance.
+
+## 20 December — live execution and frozen-reference comparison
+
+The [continuation intake](continuation-2026-12-20.json) records the first actual
+trusted-main routing run, 50564906620. Runtime installation, audit and input
+preparation passed, but model initialization failed before any embedding call.
+All ten cases remain represented: three deterministic routes, four unavailable
+model residuals and three truncation holds. The original failed run is retained.
+
+Source review found tokenizer calls absent from the pinned 1.0 API. The
+continuation reuses the existing dense encoder's specification/compile pattern,
+keeps token truncation explicit and adds finite diagnostic reasons without
+provider messages or source text. Model/runtime identities and resource limits
+are unchanged. Actual repaired-source execution remains a separate gate.
+
+The same evaluator now accepts a frozen reference through `evaluate`, with
+exact case/policy binding, family/time splits and explicit annotation provenance.
+See the [reference protocol](evaluation-protocol.md). It compares rules on all
+cases, the model only on eligible residuals and combined outcomes, retaining
+missing predictions, unresolved annotations and undefined rates. Its reports
+cannot authenticate independence or enable labels.
+
+The pre-change full Strict receipt on main d4fe6e4 passed all 44 checks.
+Those results qualify the baseline only. The integrated continuation requires
+its own independent review, native-hook replay, full hosted checks and
+receiving observations. The independent real-case benchmark and separate
+advisory label writer remain incomplete.

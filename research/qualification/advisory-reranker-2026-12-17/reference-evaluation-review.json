@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-A07-ADVISORY-RERANKER-01",
+  "pull_request": 445,
+  "scope": "Source review of the bounded advisory reference comparison continuation; no real-task qualification",
+  "predecessor_head": "87c66c5f1526c0ba97c28065470903f8f43c6d12",
+  "initial_source_commit": "c6f0f86a57507407717a9b7a34a98394b9d0b7c4",
+  "initial_source_tree": "b0caec5968eb68d76a91eda98d60a3c3e1592f30",
+  "integration_review_commit": "0b39e23f050ff5df7f2cbb0b8a266569d66dd3f0",
+  "integration_review_tree": "d9ee1ca46dcce0a979a83e74f88b4b709e444042",
+  "actual_reviews": [
+    {
+      "reviewer": "workflow_fit/evaluation_ownership",
+      "role": "read_only_code_reviewer",
+      "authored_changed_source": false,
+      "reviewed_commit": "c6f0f86a57507407717a9b7a34a98394b9d0b7c4",
+      "result": "Three validation findings requiring repair before source acceptance",
+      "execution_performed": false
+    },
+    {
+      "reviewer": "issue_triage_review",
+      "role": "read_only_protocol_and_integration_reviewer",
+      "authored_changed_source": false,
+      "reviewed_commit": "0b39e23f050ff5df7f2cbb0b8a266569d66dd3f0",
+      "result": "No blocking finding in protocol, package/plan additions or exact six-line workflow extension; initial evaluator still conditional on code repairs",
+      "execution_performed": false
+    },
+    {
+      "reviewer": "workflow_fit/evaluation_ownership",
+      "role": "read_only_repaired_code_reviewer",
+      "authored_changed_source": false,
+      "reviewed_commit": "0623d15a6a98de74289b73139860fe8ec4b38fd1",
+      "reviewed_tree": "19bfccd7f22fc064c5ce598d1e6741a0dd27f8c1",
+      "result": "Exact repaired evaluator/test blobs checked; R1-R3 resolved and R4 inspected without a new finding. No additional source repair requested.",
+      "execution_performed": false
+    }
+  ],
+  "review_provenance": {
+    "actual_separate_agent_reviews": true,
+    "simulated_review": false,
+    "same_assistant_model_family": true,
+    "exact_model_build": "unavailable",
+    "human_approval_claimed": false
+  },
+  "required_execution": [
+    "Actual installed native pre-commit-hook commit replay on the exact current-base merge tree.",
+    "Full current 44-check Strict verification, privacy/dependency/provider checks and unchanged patch-coverage requirement.",
+    "Existing free public advisory job, including the new offline reference contract tests and unchanged actual model comparisons.",
+    "Protected ordinary merge after all current receiving prerequisites, changed-blob verification and receiving-main checks."
+  ],
+  "execution_at_source_review": {
+    "repository_code_run_locally": false,
+    "new_tests_executed": false,
+    "lint_or_typecheck_executed": false,
+    "source_review_only": true
+  },
+  "retained_limits": [
+    "No independently adjudicated real-task reference is added. All new test inputs are synthetic controls.",
+    "Reference declarations, current-text timestamps and supplied catalogue/package digests do not authenticate annotations, historical source text or a prior freeze.",
+    "Snapshot update-time partitions are not original-triage chronological validation.",
+    "Missing outputs remain missing; complete-positive denominator means count zero observed hits while reporting missingness.",
+    "Model scores are not calibrated probabilities and the existing no-action policy is not a measured selective classifier.",
+    "No label writing, coding-agent dispatch, closure, readiness promotion or scientific acceptance."
+  ],
+  "repaired_author_commit": "0623d15a6a98de74289b73139860fe8ec4b38fd1",
+  "repaired_author_tree": "19bfccd7f22fc064c5ce598d1e6741a0dd27f8c1",
+  "integrated_source_commit": "c5f2208f478db41a080b126eb9d364dc9a64dc5d",
+  "integrated_source_tree": "c9e15570ddd91b3220d6fc81d0ad42e1910a7bba",
+  "reviewed_blobs": [
+    {
+      "path": ".github/workflows/advisory-triage.yml",
+      "git_blob": "37904f7d5c85f43d26353f822c2c804bbfa646b6",
+      "sha256": "22a84e3df0b7cd384c019855f706b442b6c905d7e591926465edbf3c67c2b431",
+      "bytes": 18437
+    },
+    {
+      "path": "conductor/tracks/t00-advisory-reranker/plan.md",
+      "git_blob": "bcd9d2f38ebdb930eeebb97a756a74194103fa4d",
+      "sha256": "cae40d1e34a11d93ab112e0e1382f910be641708fe8b2fa3d00662ade5ec006b",
+      "bytes": 5584
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+      "git_blob": "987925444e172ab1cf1877305f7323ef48073ac7",
+      "sha256": "2befa73397e755b7cae92d797b327302c6f20749dfbc68e40857a651f911ba0c",
+      "bytes": 12956
+    },
+    {
+      "path": "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+      "git_blob": "a5f290764ee515159c423d6562bf61b6fb9e5433",
+      "sha256": "d9caf755caff2eaf3d0a9cc3f684bc713f3457340163b46c4c6ea43a4bc6da6e",
+      "bytes": 9408
+    },
+    {
+      "path": "scripts/advisory_reference_evaluation.py",
+      "git_blob": "b85559c04c06f944e25b0fd0cd2844b7c5e64271",
+      "sha256": "1695c358b9f1ea9808d4743f3e8e56f0c623e6d333ea61e2b95c583b3d476300",
+      "line_count": 642
+    },
+    {
+      "path": "scripts/tests/test_advisory_reference_evaluation.py",
+      "git_blob": "99685012738dc6d05a543a9b139f95750e6f33a9",
+      "sha256": "51802df76cfa408b5c12df437b29addd27ed9f4ec80645e9fdcbc6e82d91e7ac",
+      "line_count": 666
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "reviewer": "workflow_fit/evaluation_ownership",
+      "finding": "Repeated observations of one source entity could claim different families across partitions.",
+      "repair": "Normalize accepted GitHub source aliases and require one declared family per source entity; retain family-to-partition isolation.",
+      "status": "repaired_and_independently_reviewed"
+    },
+    {
+      "id": "R2",
+      "reviewer": "workflow_fit/evaluation_ownership",
+      "finding": "Malformed catalogue candidates absent from every shortlist could enter the positive denominator.",
+      "repair": "Apply existing candidate payload bounds to the full supplied catalogue; regressions rebind hashes to reach the actual payload guard.",
+      "status": "repaired_and_independently_reviewed"
+    },
+    {
+      "id": "R3",
+      "reviewer": "workflow_fit/evaluation_ownership",
+      "finding": "Package candidate payloads could contradict one another across method requests while retaining supplied package digests.",
+      "repair": "Require consistent title/text/labels/paths/references/status per package ID across occurrences; retain unverified original package bytes.",
+      "status": "repaired_and_independently_reviewed"
+    },
+    {
+      "id": "R4",
+      "reviewer": "workflow_fit",
+      "finding": "A resealed method could change per-candidate deterministic rule evidence or lexical scores.",
+      "repair": "Require rule evidence to agree with bound case rules and overlapping case/candidate lexical evidence to agree across methods; dense/model scores may differ.",
+      "status": "repaired_and_independently_reviewed"
+    }
+  ],
+  "regression_scope": [
+    "Retrieval misses versus changed ranking; unequal relevance-set macro arithmetic.",
+    "Complete positive/none/unresolved support, missing request/score accounting, deterministic and empty-work controls.",
+    "Source aliases and family leakage, full-catalogue validation after digest rebinding, package and deterministic evidence consistency.",
+    "Malformed/incomplete/duplicate/nonfinite scores; unchanged no-action and qualification fields despite supplied receipt metadata.",
+    "Input identity, bounds, CLI exclusive output and input preservation."
+  ],
+  "synthetic_test_definition_count": 23,
+  "disposition": {
+    "blocking_source_findings": 0,
+    "source_review": "complete",
+    "hosted_qualification": "pending",
+    "receiving_main": "pending",
+    "real_task_quality": "not_established"
+  },
+  "binding_scope": "The integrated source commit identifies final production/test and reviewed root documentation/workflow before attaching this nonbehavioral review record and its manifest evidence entry.",
+  "current_base_repair": {
+    "observed_at_utc": "2026-12-20T17:16:15Z",
+    "prior_head": "18ba63204a32a4b3195f5458f158fd305ef2e343",
+    "current_main": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+    "current_main_tree": "d88629dfa0c91074626d67a875a5c178d6d860e6",
+    "source_commit": "26af923859e84bf36f8139ed2bad60a9f601ae79",
+    "source_tree": "d5537e4b34e9febe9af31583bd7dc5d8fdc2eda0",
+    "scope": "Compose received main with the unchanged dense/reference continuation; repair only the native Ruff block and two Markdown table rows.",
+    "privacy_prerequisite": {
+      "pull_request": 449,
+      "head": "177e8797cf78435efbe4aeeff1f86a8fada3401e",
+      "receiving_commit": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+      "reviewed_and_received_tree": "705b25a5f54b30883c47301541cca0e61230bc79",
+      "native_run": 50576194204,
+      "receiving_strict_run": 50581309718,
+      "receiving_workflow_runs": [
+        50581309718,
+        50581309730,
+        50581309759,
+        50581309768,
+        50581309743,
+        50581309744,
+        50581309937,
+        50581309800
+      ],
+      "observed_receiving_conclusion": "All eight workflows succeeded; native and receiving Strict each report all 44 checks passed."
+    },
+    "baseline": {
+      "commit": "682c55dec6a9929eed90ffb8bf2cc15cf0313836",
+      "strict_run": 50632713891,
+      "strict_job": 156234976925,
+      "conclusion": "success",
+      "reported_passed_checks": 44,
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep"
+    },
+    "prior_head_execution": {
+      "commit": "18ba63204a32a4b3195f5458f158fd305ef2e343",
+      "tested_merge": "01a513e3dda6aa927163f4c90bdb85d429222cf2",
+      "strict_run": 50577851086,
+      "strict_job": 156064147709,
+      "failed_components": [
+        "python-format",
+        "history-secrets"
+      ],
+      "observed_privacy_revision": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+      "history_match_details_recounted": false,
+      "shared_harness": {
+        "tests_run": 2816,
+        "skipped": 5,
+        "conclusion": "success"
+      },
+      "patch_coverage": {
+        "reported_percent": 98,
+        "changed_executable_lines": 421,
+        "uncovered_lines": 6,
+        "conclusion": "success"
+      },
+      "assurance_run": 50577851261,
+      "assurance_failed_job": 156064148227,
+      "assurance_failures": "Two MD013 line-length findings in protocol table rows 24 and 25.",
+      "advisory_run": 50577851115,
+      "advisory_job": 156064147695,
+      "advisory_conclusion": "success",
+      "focused_tests_run": 116,
+      "advisory_scope": "Observed committed development fixtures, source-bound dense cold/offline-warm replay and cached reranking; not independent real-task qualification.",
+      "strict_artifact": {
+        "id": 17348082570,
+        "sha256": "baf38e42f518582919f614c1da8674a0e37caba4a8d7f1e4425f79f7ad43cc2e",
+        "content_downloaded_for_this_review": false
+      },
+      "attribution": "These outcomes belong to the prior head and do not qualify the repaired current-base candidate."
+    },
+    "changed_source_bindings": [
+      {
+        "path": "scripts/advisory_reference_evaluation.py",
+        "prior_git_blob": "b85559c04c06f944e25b0fd0cd2844b7c5e64271",
+        "git_blob": "b61ec2dd61d7fe4fda3de268cd38fb50f63e751a",
+        "sha256": "d760297c1dd8935ed198f719a1b959eea4daec7e6832a60ccaf50034041ffac6",
+        "change": "Exact native Ruff formatting diff; no logical change. Bounded workflow_fit contributor /root/dense_current_failures authored this path only."
+      },
+      {
+        "path": ".github/workflows/advisory-triage.yml",
+        "prior_git_blob": "37904f7d5c85f43d26353f822c2c804bbfa646b6",
+        "git_blob": "48bc4cfd95a61257dc5649e7a13b58e720d44821",
+        "sha256": "a328b2c91c39b7eef26e3cf72ca67e0ef23f9f1ef3b4374546a8c640b13182ac",
+        "change": "Compose the already received main workflow change; retain reference tests, source identities, read-only permissions, 3.12.16 runtime and immutable py312 lock."
+      },
+      {
+        "path": "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "prior_git_blob": "a5f290764ee515159c423d6562bf61b6fb9e5433",
+        "git_blob": "7e081c75be5bcf517a7f14b2ac0d7426733a5901",
+        "sha256": "8a827903222d74cbd384d80b4ddd32f28bdee85bf9df9f16c0f6fba5b2faa688",
+        "change": "Shorten two table rows; retain exhaustive-inventory, positive, explicit-none and unresolved semantics."
+      }
+    ],
+    "independent_source_review": {
+      "reviewer": "/root/dense_current_integration",
+      "authored_changed_source": false,
+      "actual_separate_agent": true,
+      "simulated": false,
+      "human_review_claimed": false,
+      "reviewed_commit": "26af923859e84bf36f8139ed2bad60a9f601ae79",
+      "reviewed_tree": "d5537e4b34e9febe9af31583bd7dc5d8fdc2eda0",
+      "result": "The exact 17-path overlay preserves 14 prior blobs and changes only the three declared source/doc/workflow blobs. Two-parent integration preserves received main. No new source blocker; current evidence hashes must be refreshed before final staging.",
+      "repository_code_executed": false
+    },
+    "ownership": {
+      "integrator": "root",
+      "source_writer": "workflow_fit via bounded /root/dense_current_failures contribution",
+      "root_paths": [
+        ".github/workflows/advisory-triage.yml",
+        "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json"
+      ],
+      "current_main_package_records": 104,
+      "active_main_packages": 15,
+      "active_main_reservations": 433,
+      "candidate_paths": 17,
+      "overlapping_unreceived_pr": 454,
+      "overlap_disposition": "PR454 optional Python update remains with its existing owner. It is not imported into this candidate; the existing py312 lock and 3.12.16 runtime remain paired."
+    },
+    "execution_boundary": {
+      "repository_code_run_locally": false,
+      "new_current_base_execution": "pending",
+      "actual_native_hook": "required",
+      "current_required_and_applicable_checks": "required",
+      "protected_receiving": "pending",
+      "real_task_quality": "not_established",
+      "label_writes_enabled": false
+    },
+    "binding_scope": "The source commit binds only the three changed source/doc/workflow blobs before the appended review and evidence-hash metadata. Original review identities and failure records remain historical. The final manifest is not bound here, avoiding a hash cycle."
+  }
+}

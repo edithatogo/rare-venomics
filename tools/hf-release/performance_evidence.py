@@ -1,4 +1,4 @@
-"""Preserve fixed synthetic performance evidence through the existing trusted publisher."""
+"""Preserve fixed qualification evidence through the existing trusted publisher."""
 
 from __future__ import annotations
 
@@ -32,6 +32,111 @@ PIN = "conductor/performance-harness.json"
 MAX_ARCHIVE = 8 * 1024 * 1024
 MAX_MEMBER = 2 * 1024 * 1024
 MAX_UNPACKED = 16 * 1024 * 1024
+NATIVE_FORMAT = "rv_p1_reference_v1"
+NATIVE_PURPOSE = "native_reference_evidence_preservation"
+NATIVE_DIRECTORY = "research/qualification/t07-native-reference-attribution-2026-12-20"
+NATIVE_COMPANION = NATIVE_DIRECTORY + "/archive-companion.json"
+NATIVE_NOTICE = NATIVE_DIRECTORY + "/NOTICE.md"
+NATIVE_EXPORTER = "scripts/tests/meth_enrichment_reference.R"
+NATIVE_EXPORTER_SHA256 = "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389"
+NATIVE_ORIGINAL_GENERATOR_SHA256 = (
+    "b123172103c3a4b7ae98fae187ab4f5e8d941da916b6e627ac37cb8d2496992e"
+)
+NATIVE_MAX_ARCHIVE = 16 * 1024 * 1024
+NATIVE_MAX_UNPACKED = 80 * 1024 * 1024
+NATIVE_MAX_MEMBER = 56 * 1024 * 1024
+NATIVE_METADATA_MAX = 64 * 1024
+NATIVE_SOURCE = {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "workflow_path": ".github/workflows/performance-rust-qualification.yml",
+    "workflow_id": 460198081,
+    "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "run_id": 50502417613,
+    "run_attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "artifact_id": 17315793746,
+    "artifact_name": "performance-rust-qualification-54cb5d777e10d3448d691fe15fff978f0874abef",
+    "size_bytes": 9739595,
+    "sha256": "240462da13233675eea550b81d35a0b5e8bc80b692e03e0ccc94d44ce019fbd7",
+}
+NATIVE_MEMBER_COUNT = 137
+# Canonical sorted JSON identities bind the exact original inventories, including
+# its six named empty diagnostics. They cannot expand another format's bounds.
+NATIVE_SIZES_SHA256 = "ad3516c0ba935b9d74c49d02e62554262df03393e982f2990288c61a1e40e1b8"
+NATIVE_HASHES_SHA256 = "e9553b96d725cd47941d78c5dd8524b91aa3021237d9a6741c3f754db9f452fe"
+NATIVE_PREFIX = "reference-qualification/meth-enrichment/"
+NATIVE_METADATA = (
+    NATIVE_PREFIX + "native-package-missMethyl-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-BiasedUrn-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-limma-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-minfi-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-GO.db-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-org.Hs.eg.db-DESCRIPTION",
+    NATIVE_PREFIX + "native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
+    NATIVE_PREFIX + "native-database-GO.db-metadata.tsv",
+    NATIVE_PREFIX + "native-database-org.Hs.eg.db-metadata.tsv",
+    NATIVE_PREFIX + "native-installed-inputs.tsv",
+)
+NATIVE_LINKAGE = (
+    NATIVE_PREFIX + "native-function-estimatePWF.R",
+    NATIVE_PREFIX + "native-function-getFlatAnnotation.R",
+    NATIVE_PREFIX + "native-function-getMappedEntrezIDs.R",
+    NATIVE_PREFIX + "native-function-gometh.R",
+    NATIVE_PREFIX + "native-function-gsameth.R",
+    NATIVE_PREFIX + "native-function-tricubeMovingAverage.R",
+    NATIVE_PREFIX + "native-function-pWNCHypergeo.R",
+    NATIVE_PREFIX + "native-function-dWNCHypergeo.R",
+    NATIVE_PREFIX + "annotation-aliases.tsv",
+    NATIVE_PREFIX + "cpg-universe.tsv",
+    NATIVE_PREFIX + "cpg-gene-pairs.tsv",
+    NATIVE_PREFIX + "gene-universe.tsv",
+    NATIVE_PREFIX + "native-tested-annotation.rds",
+    NATIVE_PREFIX + "set-index.tsv",
+    NATIVE_PREFIX + "set-membership.tsv",
+    NATIVE_PREFIX + "set-intermediates.tsv",
+    NATIVE_PREFIX + "independent-GO-native.tsv",
+    NATIVE_PREFIX + "independent-Reactome-native.tsv",
+    NATIVE_PREFIX + "native-tail-audit.tsv",
+    NATIVE_PREFIX + "native-tail-convergence.tsv",
+    NATIVE_PREFIX + "pwf-cases.tsv",
+    NATIVE_PREFIX + "urn-cases.tsv",
+    NATIVE_PREFIX + "packages.tsv",
+)
+NATIVE_LICENCES = {
+    "LICENSES/Apache-2.0.txt": (
+        11358,
+        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    ),
+    "LICENSES/GPL-2.0-only.txt": (
+        17337,
+        "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+    ),
+    "LICENSES/GPL-2.0-or-later.txt": (
+        17337,
+        "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3",
+    ),
+    "LICENSES/GPL-3.0-only.txt": (
+        34674,
+        "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+    ),
+    "LICENSES/Artistic-2.0.txt": (
+        8764,
+        "bae466ac8d7100c304fe76632ccc627203a3897d3f7166f3cce00fb9df8c2074",
+    ),
+    "LICENSES/CC-BY-4.0.txt": (
+        17023,
+        "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744",
+    ),
+    "LICENSES/CC0-1.0.txt": (
+        7048,
+        "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    ),
+}
+NATIVE_COMPANION_FILES = (NATIVE_COMPANION, NATIVE_NOTICE, *NATIVE_LICENCES)
+NATIVE_TRACKED_FILES = (*NATIVE_COMPANION_FILES, NATIVE_EXPORTER)
+
 RV_FILES = {
     "artifact-hashes.json",
     "attempt.json",
@@ -221,6 +326,417 @@ def allowed_members(source: Record) -> set[str]:
     )
 
 
+def archive_limits(source: Record) -> tuple[int, int, int]:
+    if source.get("format") == NATIVE_FORMAT:
+        return NATIVE_MAX_ARCHIVE, NATIVE_MAX_MEMBER, NATIVE_MAX_UNPACKED
+    return MAX_ARCHIVE, MAX_MEMBER, MAX_UNPACKED
+
+
+def require_nonzero_hex(value: Any, size: int) -> str:
+    result = pipeline.hex_value(value, size)
+    require(bool(result.strip("0")), "zero evidence identity")
+    return result
+
+
+def companion_pin(value: Any, expected_path: str, limit: int) -> Record:
+    require(
+        type(value) is dict
+        and set(value) == {"path", "size_bytes", "sha256"}
+        and value["path"] == expected_path
+        and type(value["size_bytes"]) is int
+        and 0 < value["size_bytes"] <= limit,
+        "companion file identity differs",
+    )
+    require_nonzero_hex(value["sha256"], 64)
+    return cast(Record, value)
+
+
+def companion_bytes(root: Path, item: Record) -> bytes:
+    path = pub.local_path(root, item["path"])
+    require(path.is_file(), "companion source is not an ordinary file")
+    with path.open("rb") as stream:
+        raw = stream.read(item["size_bytes"] + 1)
+    require(
+        len(raw) == item["size_bytes"] and pipeline.digest(raw) == item["sha256"],
+        "companion source hash or size differs",
+    )
+    return raw
+
+
+def require_companion_tracking(root: Path) -> None:
+    # git diff alone cannot reject an untracked file. Every copied sidecar must
+    # independently belong to the reviewed source checkout.
+    subprocess.run(
+        ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *NATIVE_TRACKED_FILES],
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+
+
+def received_metadata_bytes(item: Any, expected_path: str) -> bytes:
+    require(
+        type(item) is dict
+        and set(item) == {"path", "size_bytes", "sha256", "received", "raw_utf8"}
+        and item["path"] == expected_path
+        and item["received"] is True
+        and type(item["size_bytes"]) is int
+        and 0 < item["size_bytes"] <= NATIVE_METADATA_MAX
+        and type(item["raw_utf8"]) is str
+        and "\x00" not in item["raw_utf8"],
+        "later source metadata is incomplete or oversized",
+    )
+    raw = cast(str, item["raw_utf8"]).encode("utf-8")
+    require(
+        len(raw) == item["size_bytes"]
+        and pipeline.digest(raw) == require_nonzero_hex(item["sha256"], 64),
+        "later source metadata bytes differ",
+    )
+    return raw
+
+
+def native_member_identities(record: Record, source: Record) -> Record:
+    entries = pipeline.records(record["member_attribution"])
+    identities: Record = {}
+    mapping: Record = {}
+    components = record["components"]
+    changes = record["mechanical_changes"]
+    require(type(components) is dict and type(changes) is dict, "missing source attribution map")
+    for item in entries:
+        name = str(pub.relative_path(item["path"]))
+        require(name not in identities, "duplicate native member attribution")
+        require(
+            item["original_member_unchanged"] is True
+            and type(item["size_bytes"]) is int
+            and item["size_bytes"] == source["zip_members"].get(name)
+            and type(item["crc32"]) is str
+            and re.fullmatch(r"[0-9a-f]{8}", item["crc32"]) is not None,
+            "native member attribution differs",
+        )
+        group = item["attribution_group"]
+        require(type(group) is str and bool(group), "missing source attribution group")
+        for key, allowed in (
+            ("content_source_components", components),
+            ("method_or_provenance_components", components),
+            ("mechanical_change_ids", changes),
+        ):
+            values = item[key]
+            require(
+                type(values) is list
+                and (bool(values) or key == "method_or_provenance_components")
+                and all(type(value) is str and value in allowed for value in values)
+                and len(values) == len(set(cast(list[str], values))),
+                "missing or unknown source-specific attribution",
+            )
+        totals = mapping.setdefault(group, {"member_count": 0, "size_bytes": 0})
+        totals["member_count"] += 1
+        totals["size_bytes"] += item["size_bytes"]
+        identities[name] = {
+            "size_bytes": item["size_bytes"],
+            "sha256": require_nonzero_hex(item["sha256"], 64),
+            "crc32": item["crc32"],
+        }
+    require(
+        len(identities) == NATIVE_MEMBER_COUNT
+        and mapping == record["mapping_summary"]
+        and pipeline.digest(canonical(identities)) == NATIVE_HASHES_SHA256,
+        "native member hash inventory differs",
+    )
+    return identities
+
+
+def native_companion(root: Path, source: Record) -> tuple[Record, dict[str, bytes]]:
+    pin = companion_pin(source["attribution_companion"], NATIVE_COMPANION, MAX_MEMBER)
+    raw = companion_bytes(root, pin)
+    record = document(raw)
+    require(
+        type(record.get("schema_version")) is int
+        and record["schema_version"] == 1
+        and record.get("record_type") == "native_reference_archive_attribution_companion"
+        and record.get("owner_work_package") == "WP-T07-PERFORMANCE-RUST-01"
+        and type(record.get("companion_author")) is str
+        and bool(record["companion_author"].strip())
+        and record.get("status") == "source_attribution_reviewed_for_preservation"
+        and all(
+            record.get(key) is True
+            for key in (
+                "reviewed_for_publication",
+                "redistribution_qualified",
+                "publication_eligible",
+            )
+        )
+        and all(
+            record.get(key) is False
+            for key in (
+                "publication_performed",
+                "scientific_admission",
+                "sample_admission",
+                "performance_acceptance",
+                "production_default_changed",
+            )
+        ),
+        "native companion remains held or makes an admission claim",
+    )
+    original = record["original_artifact"]
+    require(
+        type(original) is dict
+        and all(
+            type(original.get(key)) is type(value) and original[key] == value
+            for key, value in NATIVE_SOURCE.items()
+        )
+        and original.get("member_count") == NATIVE_MEMBER_COUNT
+        and type(original.get("member_count")) is int
+        and original.get("zip_members") == source["zip_members"]
+        and type(original.get("expanded_size_bytes")) is int
+        and original["expanded_size_bytes"] == sum(source["zip_members"].values()),
+        "native companion original archive differs",
+    )
+    identities = native_member_identities(record, source)
+    historical = record["historical_database_provenance"]
+    historical_change = record["mechanical_changes"]["go_membership_derivation"]
+    require(
+        historical["status"] == "not_recorded_by_original_worker"
+        and set(historical["databases"]) == {"GO.db", "org.Hs.eg.db"}
+        and all(
+            item["package_version"] == "3.22.0"
+            and all(
+                item[key] is None
+                for key in (
+                    "historical_sqlite_sha256",
+                    "historical_database_metadata",
+                    "historical_upstream_source_dates",
+                )
+            )
+            for item in historical["databases"].values()
+        )
+        and record["components"]["gene-ontology"]["historical_upstream_release_date"] is None
+        and record["components"]["gene-ontology"]["historical_upstream_release_identifier"] is None
+        and historical_change["historical_upstream_release_date"] is None,
+        "later observations cannot recover historical database identity or dates",
+    )
+    later = record["later_source_closure"]
+    require(
+        later["status"] == "received_later_installation_metadata"
+        and later["expected_exporter_source_path"] == "scripts/tests/meth_enrichment_reference.R"
+        and all(
+            type(later.get("received_" + key)) is type(NATIVE_SOURCE[key])
+            and later["received_" + key] == NATIVE_SOURCE[key]
+            for key in ("repository", "repository_id", "workflow_path", "workflow_id")
+        )
+        and later["received_event"] == "push"
+        and later["received_head_branch"] == "main"
+        and later["received_conclusion"] == "success",
+        "later installed-source receiving identity differs",
+    )
+    later_revision = require_nonzero_hex(later["received_source_revision"], 40)
+    require_nonzero_hex(later["received_archive_sha256"], 64)
+    require(
+        later_revision != source["source_revision"]
+        and later["received_provider_head_revision"] == later_revision
+        and later["received_checkout_revision"] == later_revision
+        and later["received_exporter_sha256"] == NATIVE_EXPORTER_SHA256
+        and all(
+            type(later[key]) is int and later[key] > 0
+            for key in ("received_run_id", "received_run_attempt", "received_artifact_id")
+        )
+        and later["received_run_id"] != source["run_id"]
+        and later["received_artifact_id"] != source["artifact_id"],
+        "later source receiving cannot be relabelled as the original worker",
+    )
+    metadata = pipeline.records(later["received_metadata"])
+    require(
+        [item["path"] for item in metadata] == list(NATIVE_METADATA)
+        and later["metadata_roles"]
+        == {
+            "original_installed_descriptions": list(NATIVE_METADATA[:7]),
+            "annotation_database_metadata": list(NATIVE_METADATA[7:9]),
+            "installed_input_inventory": NATIVE_METADATA[9],
+        },
+        "later source metadata inventory differs",
+    )
+    for item in metadata:
+        received_metadata_bytes(item, item["path"])
+    generator_raw = received_metadata_bytes(
+        later["received_generator_metadata"], NATIVE_PREFIX + "metadata.tsv"
+    )
+    manifest_raw = received_metadata_bytes(
+        later["received_manifest"], NATIVE_PREFIX + "sha256sums.txt"
+    )
+    generator_lines = generator_raw.decode("utf-8").splitlines()
+    require(generator_lines[0] == "key\tvalue", "later generator metadata header differs")
+    generator: dict[str, str] = {}
+    for line in generator_lines[1:]:
+        fields = line.split("\t")
+        require(
+            len(fields) == 2 and bool(fields[0]) and fields[0] not in generator,
+            "later generator metadata row differs",
+        )
+        generator[fields[0]] = fields[1]
+    require(
+        generator.get("schema") == "meth-enrichment-exchange-v1"
+        and generator.get("generator_sha256") == NATIVE_EXPORTER_SHA256
+        and generator.get("scientific_admission") == "false",
+        "later generator identity or admission differs",
+    )
+    exporter = pub.local_path(root, NATIVE_EXPORTER)
+    require(exporter.is_file(), "tracked exporter is not an ordinary file")
+    with exporter.open("rb") as stream:
+        exporter_raw = stream.read(MAX_MEMBER + 1)
+    require(
+        0 < len(exporter_raw) <= MAX_MEMBER
+        and pipeline.digest(exporter_raw) == NATIVE_EXPORTER_SHA256,
+        "received exporter differs from the tracked current source",
+    )
+    declarations = record["source_declaration_basis"]
+    require(
+        declarations["generator_source_revision"] == source["source_revision"]
+        and declarations["generator_source_path"] == NATIVE_EXPORTER
+        and declarations["generator_sha256_recorded_by_original_worker"]
+        == NATIVE_ORIGINAL_GENERATOR_SHA256,
+        "later exporter identity cannot replace the original declaration",
+    )
+    manifest: dict[str, str] = {}
+    for line in manifest_raw.decode("utf-8").splitlines():
+        fields = line.split("  ")
+        require(len(fields) == 2, "later source manifest row differs")
+        digest, name = fields
+        path = pub.relative_path(name)
+        require(len(path.parts) == 1 and name not in manifest, "later source manifest name differs")
+        manifest[name] = require_nonzero_hex(digest, 64)
+    require(0 < len(manifest) <= 128, "later source manifest is empty or oversized")
+    for item in [*metadata, later["received_generator_metadata"]]:
+        require(
+            manifest.get(item["path"].removeprefix(NATIVE_PREFIX)) == item["sha256"],
+            "later source metadata is not bound by its received manifest",
+        )
+    linkage = record["original_byte_linkage"]
+    require(
+        linkage["status"] == "verified_tested_exports_only"
+        and linkage["source_package_declarations_match"] is True
+        and linkage["all_required_export_bytes_match"] is True
+        and linkage["reviewed_source_revision"] == later_revision
+        and linkage["source_dates_inferred_from_package_versions"] is False
+        and linkage["historical_database_hashes_inferred_from_export_matches"] is False,
+        "original export linkage is incomplete or exceeds its scope",
+    )
+    linked = pipeline.records(linkage["required_original_members"])
+    require(
+        [item["path"] for item in linked] == list(NATIVE_LINKAGE),
+        "original export linkage inventory differs",
+    )
+    for item in linked:
+        identity = identities[item["path"]]
+        require(
+            type(item["original_size_bytes"]) is int
+            and type(item["later_size_bytes"]) is int
+            and item["original_size_bytes"] == item["later_size_bytes"] == identity["size_bytes"]
+            and item["original_sha256"] == item["later_sha256"] == identity["sha256"]
+            and item["byte_identical"] is True
+            and manifest.get(item["path"].removeprefix(NATIVE_PREFIX)) == item["later_sha256"],
+            "original exported bytes do not match the separately received installation",
+        )
+    review = record["preservation_licence_review"]
+    require(
+        review["status"] == "accepted_source_specific_preservation"
+        and review["decision"] == "eligible_unchanged_original_archive_with_companion",
+        "source-specific preservation review is incomplete",
+    )
+    require_nonzero_hex(review["evidence_revision"], 40)
+    for reviewer in (review["reviewer"], linkage["independent_reviewer"]):
+        require(
+            type(reviewer) is str
+            and bool(reviewer.strip())
+            and len(reviewer.encode("utf-8")) <= 256
+            and reviewer != record["companion_author"]
+            and not any(ord(character) < 32 for character in reviewer),
+            "independent source review identity is missing",
+        )
+    proposal = record["deferred_profile_proposal"]
+    require(
+        proposal["name"] == NATIVE_FORMAT
+        and proposal["implemented"] is True
+        and all(
+            type(proposal[key]) is int and proposal[key] == value
+            for key, value in (
+                ("archive_max_bytes", NATIVE_MAX_ARCHIVE),
+                ("expanded_max_bytes", NATIVE_MAX_UNPACKED),
+                ("member_max_bytes", NATIVE_MAX_MEMBER),
+            )
+        )
+        and proposal["companion_separate_from_original_zip"] is True
+        and proposal["existing_rv_canary_caps_unchanged"] is True
+        and proposal["research_envelope_validation"] == "not_applicable_native_reference_diagnostic"
+        and proposal["measurement_complete"] is False
+        and proposal["publisher_path"] == "tools/hf-release/performance_evidence.py",
+        "native profile authority or limits differ",
+    )
+    material = {NATIVE_COMPANION: raw}
+    notice = companion_pin(record["companion_notice"], NATIVE_NOTICE, NATIVE_METADATA_MAX)
+    material[NATIVE_NOTICE] = companion_bytes(root, notice)
+    licences = pipeline.records(record["licence_text_inventory"])
+    require(
+        [item["path"] for item in licences] == list(NATIVE_LICENCES),
+        "native full-licence inventory differs",
+    )
+    for item in licences:
+        name = item["path"]
+        size, digest = NATIVE_LICENCES[name]
+        require(
+            type(item["size_bytes"]) is int
+            and (item["size_bytes"], item["sha256"]) == (size, digest)
+            and item.get("text_bytes_unchanged", True) is True,
+            "native full-licence text identity differs",
+        )
+        material[name] = companion_bytes(root, item)
+    require_companion_tracking(root)
+    return record, material
+
+
+def verify_native_bundle(bundle: Path, source: Record, companion: Record) -> Record:
+    # Structural ZIP/CRC verification remains replay.validate_archive's job.
+    # This additional pass binds every retained member to the reviewed hashes.
+    require(source["format"] == NATIVE_FORMAT, "unexpected native-reference format")
+    identities = native_member_identities(companion, source)
+    for name, item in identities.items():
+        pub.verify_file(
+            pub.local_path(bundle, name),
+            {
+                "path_in_repo": name,
+                "size_bytes": item["size_bytes"],
+                "sha256": item["sha256"],
+                "redistribution_basis": "Reviewed source-specific native-reference companion",
+            },
+        )
+    return {
+        "schema_version": 1,
+        "stage": "native_reference_preservation_verification",
+        "source_artifact": source,
+        "attribution_companion": source["attribution_companion"],
+        "original_worker_schema_verification": "not_applicable",
+        "original_bytes_modified": False,
+        "checks": [
+            {
+                "check": "complete_original_member_hash_inventory",
+                "member_count": NATIVE_MEMBER_COUNT,
+                "inventory_sha256": NATIVE_HASHES_SHA256,
+            }
+        ],
+        "research_envelope_validation": "not_applicable_native_reference_diagnostic",
+        "research_envelope_verifier_executed": False,
+        "measurement_complete": False,
+        "historical_full_database_identity_recovered": False,
+        "scientific_admission": False,
+        "sample_admission": False,
+        "performance_acceptance": False,
+        "production_default_changed": False,
+    }
+
+
+def require_upload_context(revision: str) -> None:
+    gate.require_context(revision)
+    gate.require_current_source(revision, time.monotonic() + 30)
+
+
 def read_plan(raw: bytes) -> Record:
     plan = document(raw)
     require(
@@ -236,13 +752,15 @@ def read_plan(raw: bytes) -> Record:
         and type(plan["schema_version"]) is int
         and plan["schema_version"] == 1
         and plan["repo_id"] == pub.HUB_REPOSITORY
-        and plan["purpose"] == "synthetic_performance_evidence_preservation"
+        and plan["purpose"] in ("synthetic_performance_evidence_preservation", NATIVE_PURPOSE)
         and plan["scientific_admission"] is False
         and plan["performance_acceptance"] is False,
         "performance preservation boundary differs",
     )
     sources = pipeline.records(plan["artifacts"])
     require(0 < len(sources) <= 8, "invalid evidence artifact count")
+    native_mode = plan["purpose"] == NATIVE_PURPOSE
+    require(not native_mode or len(sources) == 1, "native preservation requires its single archive")
     seen: set[tuple[str, int]] = set()
     fields = {
         "repository",
@@ -264,8 +782,11 @@ def read_plan(raw: bytes) -> Record:
         "zip_members",
     }
     for source in sources:
+        native = source.get("format") == NATIVE_FORMAT
+        require(native == native_mode, "native and synthetic evidence purposes cannot be mixed")
+        selected_fields = fields | ({"attribution_companion"} if native else set[str]())
         require(
-            fields <= set(source) <= fields | {"event", "created_at"},
+            selected_fields <= set(source) <= selected_fields | {"event", "created_at"},
             "unknown or missing artifact field",
         )
         event = source_event(source)
@@ -278,13 +799,15 @@ def read_plan(raw: bytes) -> Record:
             "size_bytes",
         ):
             require(type(source[key]) is int and source[key] > 0, "invalid artifact integer")
-        require(source["size_bytes"] <= MAX_ARCHIVE, "artifact exceeds preservation bound")
+        archive_limit, member_limit_bytes, unpacked_limit = archive_limits(source)
+        require(source["size_bytes"] <= archive_limit, "artifact exceeds preservation bound")
         for key, size in (("source_revision", 40), ("sha256", 64)):
             pipeline.hex_value(source[key], size)
             require(bool(source[key].strip("0")), "zero artifact identity")
         require(
             source["record_state"] in ("complete", "failed_partial")
-            and source["worker_schema_verification"] in ("not_executed", "executed", "unavailable")
+            and source["worker_schema_verification"]
+            in (("not_applicable",) if native else ("not_executed", "executed", "unavailable"))
             and source["conclusion"] in ("success", "failure", "cancelled", "timed_out"),
             "invalid original disposition",
         )
@@ -293,7 +816,19 @@ def read_plan(raw: bytes) -> Record:
             or source["record_state"] == "failed_partial",
             "complete evidence cannot lack an original disposition",
         )
-        if source["format"] == "rv_canary_v1":
+        if native:
+            require(
+                all(
+                    type(source.get(key)) is type(value) and source[key] == value
+                    for key, value in NATIVE_SOURCE.items()
+                )
+                and source["block"] is None
+                and source["record_state"] == "complete"
+                and source["worker_schema_verification"] == "not_applicable",
+                "native-reference original producer differs",
+            )
+            companion_pin(source["attribution_companion"], NATIVE_COMPANION, MAX_MEMBER)
+        elif source["format"] == "rv_canary_v1":
             require(
                 event == "push"
                 and source["repository"] == gate.REPOSITORY
@@ -331,34 +866,47 @@ def read_plan(raw: bytes) -> Record:
         require(identity not in seen, "duplicate artifact identity")
         seen.add(identity)
         raw_members = source["zip_members"]
-        member_limit = MAX_WINDOW_MEMBERS if source["format"] == "lm_window_v1" else 128
+        member_limit = (
+            NATIVE_MEMBER_COUNT
+            if native
+            else MAX_WINDOW_MEMBERS
+            if source["format"] == "lm_window_v1"
+            else 128
+        )
         require(
             type(raw_members) is dict and 0 < len(raw_members) <= member_limit,
             "invalid member inventory",
         )
-        permitted = allowed_members(source)
-        require(set(raw_members) <= permitted, "unreviewed archive filename")
         members = cast(dict[str, Any], raw_members)
-        if source["record_state"] == "complete":
-            require(set(members) == permitted, "incomplete original evidence bundle")
-        else:
+        if native:
             require(
-                "receipt.json" in members
-                or "failure.json" in members
-                or any(name.endswith("/failure.json") for name in members),
-                "failed original lacks an outcome",
+                len(members) == NATIVE_MEMBER_COUNT
+                and pipeline.digest(canonical(members)) == NATIVE_SIZES_SHA256,
+                "native-reference original member inventory differs",
             )
+        else:
+            permitted = allowed_members(source)
+            require(set(raw_members) <= permitted, "unreviewed archive filename")
+            if source["record_state"] == "complete":
+                require(set(members) == permitted, "incomplete original evidence bundle")
+            else:
+                require(
+                    "receipt.json" in members
+                    or "failure.json" in members
+                    or any(name.endswith("/failure.json") for name in members),
+                    "failed original lacks an outcome",
+                )
         for name, size in members.items():
             pub.relative_path(name)
             empty_diagnostic = source["format"] == "lm_window_v1" and (
                 name == f"{WINDOW_HISTORY}/artifact-requests.tsv" or name.endswith("/download.log")
             )
-            minimum = 0 if empty_diagnostic else 1
+            minimum = 0 if empty_diagnostic or native else 1
             require(
-                type(size) is int and minimum <= size <= MAX_MEMBER,
+                type(size) is int and minimum <= size <= member_limit_bytes,
                 "invalid member size",
             )
-        require(sum(members.values()) <= MAX_UNPACKED, "unpacked evidence exceeds bound")
+        require(sum(members.values()) <= unpacked_limit, "unpacked evidence exceeds bound")
     return plan
 
 
@@ -399,8 +947,7 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
         timeout=30,
     )
     if upload:
-        gate.require_context(revision)
-        gate.require_current_source(revision, time.monotonic() + 30)
+        require_upload_context(revision)
 
 
 def validate_run(value: Record, source: Record) -> None:
@@ -747,6 +1294,7 @@ def validate_window(bundle: Path, source: Record) -> None:
 
 
 def validate_contents(bundle: Path, source: Record) -> list[tuple[str, str, str, str]]:
+    require(source["format"] != NATIVE_FORMAT, "native references need companion verification")
     records = [row for row in record_paths(source) if row[0] in source["zip_members"]]
     if source["record_state"] == "complete":
         require(len(records) == len(record_paths(source)), "missing research envelope")
@@ -963,10 +1511,20 @@ def preserve(
 ) -> None:
     from huggingface_hub import HfApi
 
-    require_source(root, revision, upload)
+    # The first check is local only. A held native companion must fail before
+    # Strict/provider queries or construction of any Hub client.
+    require_source(root, revision, False)
     raw_plan = pub.local_path(root, PLAN).read_bytes()
     plan = read_plan(raw_plan)
-    pin = inherited_verifier(root, verifier)
+    native = plan["purpose"] == NATIVE_PURPOSE
+    companion: Record = {}
+    material: dict[str, bytes] = {}
+    if native:
+        companion, material = native_companion(root, plan["artifacts"][0])
+    if upload:
+        require_upload_context(revision)
+    pin: Record = {} if native else inherited_verifier(root, verifier)
+    namespace = "native-reference" if native else "performance"
     require(not work.exists() and not work.is_symlink(), "existing evidence work needs inspection")
     work.mkdir(parents=True, mode=0o700, exist_ok=False)
     api = api if api is not None else HfApi(token=False)
@@ -976,7 +1534,7 @@ def preserve(
     payloads: list[pub.Payload] = []
     for source in plan["artifacts"]:
         prefix = (
-            f"evidence/performance/{source['repository'].replace('/', '--')}/"
+            f"evidence/{namespace}/{source['repository'].replace('/', '--')}/"
             f"{source['source_revision']}/{source['run_id']}-{source['run_attempt']}/"
             f"{source['artifact_id']}"
         )
@@ -1036,7 +1594,11 @@ def preserve(
                 "path_in_repo": artifact.path_in_repo,
                 "size_bytes": source["size_bytes"],
                 "sha256": source["sha256"],
-                "redistribution_basis": "Public invented qualification data",
+                "redistribution_basis": (
+                    "Reviewed source-specific native-reference companion"
+                    if native
+                    else "Public invented qualification data"
+                ),
             },
         )
         replay.validate_archive(archive, archived_source(source))
@@ -1048,7 +1610,16 @@ def preserve(
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 with destination.open("xb") as handle:
                     handle.write(zipped.read(name))
-        checked = verify_bundle(bundle, source, verifier, python, pin)
+        checked = (
+            verify_native_bundle(bundle, source, companion)
+            if native
+            else verify_bundle(bundle, source, verifier, python, pin)
+        )
+        if native:
+            payloads.extend(
+                pub.bytes_payload(f"{prefix}/attribution/{revision}/{name}", raw)
+                for name, raw in material.items()
+            )
         checked["publisher_source_revision"] = revision
         payloads.extend(
             [
@@ -1062,7 +1633,7 @@ def preserve(
         )
     payloads.append(
         pub.bytes_payload(
-            f"evidence/performance/plans/{revision}/performance-evidence.json", raw_plan
+            f"evidence/{namespace}/plans/{revision}/performance-evidence.json", raw_plan
         )
     )
     receipt.update(
@@ -1070,7 +1641,7 @@ def preserve(
         source_revision=revision,
         plan_sha256=pipeline.digest(raw_plan),
         hub_parent_commit=parent,
-        verifier_revision=pin["revision"],
+        verifier_revision=None if native else pin["revision"],
         original_artifacts=len(plan["artifacts"]),
         objects=[
             {
@@ -1094,13 +1665,19 @@ def preserve(
     if existing:
         pub.verify_remote(api, pub.HUB_REPOSITORY, parent, existing)
     additions = [item for item in payloads if item.path_in_repo not in present]
+    # Recheck the complete tracked sidecar snapshot before the final source and
+    # compare-and-swap gates. Embedded metadata remains byte-preserving JSON.
+    if native:
+        _current_companion, current_material = native_companion(root, plan["artifacts"][0])
+        require(current_material == material, "native companion changed before publication")
     require_source(root, revision, True)
-    inherited_verifier(root, verifier)
+    if not native:
+        inherited_verifier(root, verifier)
     if additions:
         pub.commit_verified_payloads(
             HfApi(),
             pub.HUB_REPOSITORY,
-            "performance-evidence-" + revision,
+            namespace + "-evidence-" + revision,
             parent,
             additions,
             payloads,

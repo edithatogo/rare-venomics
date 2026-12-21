@@ -2,7 +2,8 @@
 
 Owner direction: 17 December 2026. This bounded contribution belongs to
 `A07.operational_maturity` and `A05.advanced_verification`. It does not update
-milestone readiness. The [work package][p] owns its exact paths;
+milestone readiness. The [baseline package][p] is received. The
+[fixed-window continuation][w] now owns the comparator, tests and this plan;
 `WP-ASSURANCE-01` continues to own the live observer and scheduled workflow.
 
 ## Purpose and receiving boundary
@@ -95,6 +96,49 @@ The [qualification record][q] contains actual execution and review
 evidence. Engineering acceptance does not complete A07, admit a scientific
 cohort or qualify a neural world model.
 
+## 20 December continuation: explicit evaluation window
+
+The [PR372 receiving record][r] verifies the original bounded implementation,
+its actual native hook, full hosted checks and receiving main. The historical
+local failures remain evidence. A07 and A05 remain in progress.
+
+The existing comparator is the consumer for an optional explicit-window mode.
+Its default 70% cutoff moves when later commit groups are appended. Fixed dates
+allow the same historical interval to be compared across a larger capture
+without changing the accepted default or adding a forecasting service.
+
+Supply `--evaluation-start` and `--evaluation-end` together. Both need explicit
+timezones and are normalized to UTC. Require start < end <= capture time.
+Validate the whole snapshot first, including rows outside the analysis window.
+
+| Boundary | Explicit-window rule |
+| --- | --- |
+| Group inputs | Only rows created before end contribute to commit groups |
+| Prediction interval | Start inclusive; end exclusive |
+| Warmup | Earlier groups, with the existing whole-group start-boundary purge |
+| Label horizon | Completed decisive first-attempt labels updated by end |
+| Later observations | Excluded from scoring and history with explicit reasons |
+| Historical availability | Outcome update strictly before each prediction time |
+| Empty support | Insufficient-data receipt and null scores |
+
+Filtering post-end rows before grouping also protects an old commit from a
+newly appended post-end sibling. Tests cover that counterexample separately
+from appending unrelated future commits. Full capture counts and excluded rows
+can change; invariance applies to the retained analysis cohort, predictions,
+histories, transitions and scores.
+
+Fixed dates do not prove preregistration or reconstruct historical observations.
+The same retained rows must remain unchanged. A later capture can replace a
+run with a new attempt, omit an earlier outcome or revise its update time.
+Those changes need a new analysis and cannot be repaired by fixed dates.
+Explicit-window outputs remain exploratory and prequential.
+
+The [continuation qualification record][q2] defines its validation boundary.
+Reuse existing Strict CI discovery and free standard public CPU runners.
+No shared observer, routing workflow, collector or schedule changes belong
+to this increment. Under the current hosted-only policy, examples execute
+in an ephemeral GitHub runner; do not create or retain local checkouts/data.
+
 ## Conditional next increment
 
 First improve the existing metadata collection if a real operational consumer
@@ -142,3 +186,7 @@ question-specific admission and existing analysis controls.
 [q]: ../../../research/qualification/a07-temporal-baseline-2026-12-17/README.md
 [5]: ../t05-multiomics/world-model-evaluation.md
 [6]: ../t06-toxin/dynamics-evaluation.md
+
+[w]: ../../work-packages/WP-A07-FIXED-WINDOW-01.json
+[r]: ../../../research/qualification/a07-temporal-baseline-2026-12-17/receiving-2026-12-20.json
+[q2]: ../../../research/qualification/a07-fixed-window-2026-12-20/README.md

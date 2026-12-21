@@ -25,6 +25,13 @@ uv run --project tools/document-intake --frozen --extra docling python \
 ```
 
 Replace both `docling` selections with `paddle` for the optional recognizer.
+Docling also accepts `--tesseract-psm 3` (the unchanged default) or
+`--tesseract-psm 11` (the bounded sparse-text challenger). Both use full-page
+OCR, scale 3.0 and embedded rendering DPI. The result records the actual PSM
+and 216 DPI in `model_identity.ocr`; the same values reach Docling's options.
+The synthetic workflow compares both modes against identical raster bytes.
+No identifier is repaired using its reference answer.
+
 Model preparation is a separate network phase. It downloads only the exact
 files and commit revisions in [model-lock.json](model-lock.json), without an
 authentication token, and records each file's SHA-256 and byte size. Inference

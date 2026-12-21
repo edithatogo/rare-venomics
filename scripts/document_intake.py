@@ -28,6 +28,11 @@ MAX_OUTPUT = 2 * 1024 * 1024
 MAX_PAGES = 5
 STRUCTURED = {".csv", ".tsv", ".json", ".xml", ".xlsx"}
 LITERALS = ["SYN-001", "SYN-002", "0.005", "12.50", "mg/mL", "ng/mL"]
+SYNTHETIC_TABLE = [
+    ["Specimen", "Abundance", "Unit"],
+    ["SYN-001", "0.005", "mg/mL"],
+    ["SYN-002", "12.50", "ng/mL"],
+]
 
 
 def sha256(path: Path) -> str:
@@ -176,7 +181,11 @@ def literal_metrics(text: str, expected: list[str]) -> Record | None:
     """Exact literal presence only, never row association or table accuracy."""
     if not expected:
         return None
-    matched = [s for s in expected if re.search(r"(?<![\w.])" + re.escape(s) + r"(?![\w.])", text)]
+    matched = [
+        s
+        for s in expected
+        if re.search(r"(?<![\w.+/%−-])" + re.escape(s) + r"(?![\w.+/%−-])", text)
+    ]
     return {
         "metric": "exact_literal_presence",
         "expected": len(expected),
@@ -285,7 +294,13 @@ def render_page(source: Path, page: int, work: Path) -> Path:
 
 
 def model_page(
-    source: Path, backend: str, runtime_python: Path, cache: Path, work: Path, page: int
+    source: Path,
+    backend: str,
+    runtime_python: Path,
+    cache: Path,
+    work: Path,
+    page: int,
+    tesseract_psm: int = 3,
 ) -> Record:
     output = work / "model.json"
     command = [
@@ -300,6 +315,8 @@ def model_page(
         "--cache-dir",
         str(cache),
     ]
+    if backend == "docling":
+        command.extend(["--tesseract-psm", str(tesseract_psm)])
     try:
         execution = execute(command, work, (output,), timeout=600)
     except ExecutionError as exc:
@@ -412,9 +429,12 @@ def qualify(
     backend: str = "native",
     runtime_python: Path | None = None,
     cache: Path | None = None,
+    tesseract_psm: int = 3,
 ) -> Record:
     if backend not in ("native", "docling", "paddle"):
         raise ValueError("unsupported extraction backend")
+    if type(tesseract_psm) is not int or tesseract_psm not in (3, 11):
+        raise ValueError("unsupported Tesseract page segmentation mode")
     if backend != "native" and (runtime_python is None or cache is None):
         raise ValueError("OCR requires its separate runtime and prepared model cache")
     _, sources = load_manifest(manifest_path, manifest_sha)
@@ -436,6 +456,8 @@ def qualify(
             "ocr_process_seconds": 600,
         },
     }
+    if backend == "docling":
+        receipt["tesseract_psm"] = tesseract_psm
     results: list[Record] = []
     for source_row in sources:
         source = local_path(manifest_path.parent, source_row["path"])
@@ -471,7 +493,9 @@ def qualify(
                             render_page(snapshot, page, work) if native is not None else snapshot
                         )
                         assert runtime_python is not None and cache is not None
-                        model = model_page(image, backend, runtime_python, cache, work, page)
+                        model = model_page(
+                            image, backend, runtime_python, cache, work, page, tesseract_psm
+                        )
                         item.update(status="ocr_extracted", extraction=model)
                     if "extraction" in item:
                         item["literal_metrics"] = literal_metrics(
@@ -494,6 +518,258 @@ def qualify(
     )
     write_json(output / "receipt.json", receipt)
     return receipt
+
+
+def synthetic_table_metrics(tables: object) -> Record:
+    """Score unchanged cell positions and report header flags independently."""
+    result: Record = {
+        "status": "unmeasured" if tables == [] else "invalid",
+        "structure_matched": False,
+        "cells_expected": 9,
+        "cells_matched": 0,
+        "headers_expected": 3,
+        "headers_matched": 0,
+        "cell_relationships_accepted": False,
+        "header_flags_accepted": False,
+    }
+    if not isinstance(tables, list) or len(cast(list[object], tables)) != 1:
+        return result
+    value = cast(list[object], tables)[0]
+    if not isinstance(value, dict):
+        return result
+    table = cast(Record, value)
+    if type(table.get("page")) is not int or table.get("page") != 1:
+        return result
+    try:
+        validate_region(table, require_text=False)
+        validate_table(table)
+    except ValueError:
+        return result
+    cells = cast(list[Record], table["cells"])
+    positions: dict[tuple[int, int], Record] = {}
+    structure = table["num_rows"] == 3 and table["num_cols"] == 3 and len(cells) == 9
+    for cell in cells:
+        position = (cell["start_row"], cell["start_col"])
+        if position in positions or cell["row_span"] != 1 or cell["col_span"] != 1:
+            structure = False
+        positions[position] = cell
+    result["structure_matched"] = structure
+    mismatches: list[Record] = []
+    correct_flags = 0
+    for row, values in enumerate(SYNTHETIC_TABLE):
+        for column, expected in enumerate(values):
+            cell = positions.get((row, column), {})
+            observed = cell.get("text")
+            if observed == expected:
+                result["cells_matched"] += 1
+                if row == 0 and cell.get("column_header") is True:
+                    result["headers_matched"] += 1
+            else:
+                mismatches.append(
+                    {"row": row, "column": column, "expected": expected, "observed": observed}
+                )
+            correct_flags += cell.get("column_header") is (row == 0)
+    result.update(
+        status="scored",
+        mismatches=mismatches,
+        cell_relationships_accepted=structure and result["cells_matched"] == 9,
+        header_flags_accepted=structure and correct_flags == 9,
+    )
+    return result
+
+
+def evaluate_synthetic(
+    manifest_path: Path,
+    manifest_sha: str,
+    receipt_path: Path,
+    receipt_sha: str,
+    output: Path,
+    backend: str = "native",
+    tesseract_psm: int = 3,
+) -> Record:
+    """Require literal/cell recovery; a completed model process is insufficient."""
+    if backend not in ("native", "docling", "paddle"):
+        raise ValueError("unsupported extraction backend")
+    if type(tesseract_psm) is not int or tesseract_psm not in (3, 11):
+        raise ValueError("unsupported Tesseract page segmentation mode")
+    _, sources = load_manifest(manifest_path, manifest_sha)
+    expected = {"native-pdf": "native.pdf", "scan-png": "scan.png", "native-csv": "native.csv"}
+    if {source["id"] for source in sources} != set(expected):
+        raise ValueError("synthetic evaluation requires all three fixed controls")
+    for source in sources:
+        if (
+            source["path"] != expected[source["id"]]
+            or source["eligibility"] != "synthetic"
+            or source["pages"] != [1]
+            or source["reference_literals"] != ([] if source["id"] == "native-csv" else LITERALS)
+        ):
+            raise ValueError("synthetic control identity or reference changed")
+    size = receipt_path.stat().st_size
+    if not 0 < size <= MAX_BYTES:
+        raise ValueError("synthetic receipt exceeds byte limit")
+    verify_artifact(receipt_path, size, receipt_sha)
+    receipt = read_json(receipt_path)
+    if (
+        type(receipt.get("schema_version")) is not int
+        or receipt.get("schema_version") != 1
+        or receipt.get("purpose") != "document-intake-advisory"
+        or receipt.get("backend") != backend
+        or receipt.get("manifest_sha256") != manifest_sha
+        or receipt.get("code_sha256") != sha256(Path(__file__))
+        or receipt.get("scientific_qualification") is not False
+        or receipt.get("issue_actions") != []
+        or any(type(receipt.get(k)) is not int for k in ("failed_sources", "abstained_pages"))
+    ):
+        raise ValueError("synthetic receipt identity, counters or scope is invalid")
+    if backend == "docling" and (
+        type(receipt.get("tesseract_psm")) is not int
+        or receipt.get("tesseract_psm") != tesseract_psm
+    ):
+        raise ValueError("synthetic receipt has a different OCR configuration")
+    values = receipt.get("sources")
+    if not isinstance(values, list) or len(cast(list[object], values)) != 3:
+        raise ValueError("synthetic receipt source inventory is incomplete")
+    by_id: dict[str, Record] = {}
+    for value in cast(list[object], values):
+        if not isinstance(value, dict):
+            raise ValueError("synthetic receipt source is invalid")
+        value = cast(Record, value)
+        if not isinstance(value.get("source"), dict):
+            raise ValueError("synthetic receipt source is invalid")
+        identifier = value["source"].get("id")
+        if not isinstance(identifier, str) or identifier not in expected or identifier in by_id:
+            raise ValueError("synthetic receipt has a duplicate or unexpected source")
+        by_id[identifier] = value
+    checks: list[Record] = []
+    controls: list[Record] = []
+
+    def check(name: str, condition: bool) -> None:
+        checks.append({"name": name, "passed": condition})
+
+    check("no_failed_sources", receipt["failed_sources"] == 0)
+    abstentions = 1 if backend == "native" else 0
+    check("expected_abstentions", receipt["abstained_pages"] == abstentions)
+    check(
+        "execution_status",
+        receipt.get("status") == ("completed_with_abstention" if abstentions else "complete"),
+    )
+    for source in sources:
+        identifier = source["id"]
+        row = by_id[identifier]
+        if json.dumps(row["source"], sort_keys=True) != json.dumps(source, sort_keys=True):
+            raise ValueError("synthetic receipt source does not match the pinned manifest")
+        control: Record = {"id": identifier, "literal_metrics": None}
+        controls.append(control)
+        if identifier == "native-csv":
+            check(
+                "native-csv.route",
+                row.get("status") == "native_handler"
+                and row.get("pages") == []
+                and row.get("routing_signals") == ["use_existing_native_reader"],
+            )
+            continue
+        pages = row.get("pages")
+        if not isinstance(pages, list) or len(cast(list[object], pages)) != 1:
+            raise ValueError("synthetic receipt must contain one selected page per document")
+        page = cast(list[object], pages)[0]
+        if not isinstance(page, dict):
+            raise ValueError("synthetic receipt page is invalid")
+        page = cast(Record, page)
+        if type(page.get("page")) is not int or page.get("page") != 1:
+            raise ValueError("synthetic receipt page identity is invalid")
+        check(f"{identifier}.processed", row.get("status") == "processed")
+        if identifier == "scan-png" and backend == "native":
+            check(
+                "scan-png.expected_abstention",
+                page.get("status") == "ocr_required"
+                and page.get("abstention") == "no_ocr_backend_selected"
+                and "extraction" not in page,
+            )
+            continue
+        is_ocr = identifier == "scan-png"
+        check(
+            f"{identifier}.route",
+            page.get("status") == ("ocr_extracted" if is_ocr else "native_extracted"),
+        )
+        extraction = page.get("extraction", {})
+        if not isinstance(extraction, dict):
+            raise ValueError("synthetic extraction must be an object")
+        extraction = cast(Record, extraction)
+        text = extraction.get("text", "")
+        if not isinstance(text, str):
+            raise ValueError("synthetic extraction text must be a string")
+        metrics = literal_metrics(text, LITERALS)
+        assert metrics is not None
+        control["literal_metrics"] = metrics
+        check(f"{identifier}.literal_recovery", metrics["matched"] == len(LITERALS))
+        check(
+            f"{identifier}.reported_metrics",
+            json.dumps(page.get("literal_metrics"), sort_keys=True)
+            == json.dumps(metrics, sort_keys=True),
+        )
+        execution = extraction.get("execution", {})
+        if not isinstance(execution, dict):
+            raise ValueError("synthetic execution metadata must be an object")
+        execution = cast(Record, execution)
+        check(
+            f"{identifier}.execution",
+            type(execution.get("exit_code")) is int
+            and execution.get("exit_code") == 0
+            and execution.get("reason") == "complete",
+        )
+        if is_ocr and extraction:
+            identity, runtime_metrics = extraction.get("model_identity"), extraction.get("metrics")
+            if not isinstance(identity, dict) or not isinstance(runtime_metrics, dict):
+                raise ValueError("synthetic OCR identity and runtime metrics are required")
+            identity, runtime_metrics = cast(Record, identity), cast(Record, runtime_metrics)
+            if (
+                type(extraction.get("schema_version")) is not int
+                or extraction.get("schema_version") != 1
+                or extraction.get("backend") != backend
+                or extraction.get("input_sha256") != source["sha256"]
+                or identity.get("input_sha256") != source["sha256"]
+            ):
+                raise ValueError("synthetic OCR output identity does not match its source")
+            check("scan-png.complete", extraction.get("status") == "complete")
+            check(
+                "scan-png.untruncated",
+                runtime_metrics.get("truncated") is False
+                and extraction.get("truncated", False) is False,
+            )
+            if backend == "docling":
+                ocr = identity.get("ocr", {})
+                if not isinstance(ocr, dict):
+                    raise ValueError("synthetic OCR configuration must be an object")
+                ocr = cast(Record, ocr)
+                if type(ocr.get("psm")) is not int or ocr.get("psm") != tesseract_psm:
+                    raise ValueError("synthetic OCR output has a different segmentation mode")
+                table_metrics = synthetic_table_metrics(extraction.get("tables"))
+                control["table_metrics"] = table_metrics
+                check("scan-png.cell_relationships", table_metrics["cell_relationships_accepted"])
+    failed = [item["name"] for item in checks if not item["passed"]]
+    result: Record = {
+        "schema_version": 1,
+        "purpose": "document-intake-synthetic-acceptance",
+        "status": "failed" if failed else "passed",
+        "accepted": not failed,
+        "acceptance_scope": "fixed_synthetic_literals_and_docling_cell_positions_only",
+        "backend": backend,
+        "manifest_sha256": manifest_sha,
+        "receipt_sha256": receipt_sha,
+        "code_sha256": sha256(Path(__file__)),
+        "checks": checks,
+        "failed_checks": failed,
+        "controls": controls,
+        "header_flags_are_separately_scored": backend == "docling",
+        "invented_content_beyond_references_scored": False,
+        "model_execution_verified": False,
+        "real_document_accuracy_qualified": False,
+        "scientific_qualification": False,
+        "issue_actions": [],
+    }
+    with output.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    return result
 
 
 def synthetic_pdf() -> bytes:
@@ -577,11 +853,45 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--backend", choices=("native", "docling", "paddle"), default="native")
     run.add_argument("--runtime-python", type=Path)
     run.add_argument("--cache-dir", type=Path)
+    run.add_argument("--tesseract-psm", type=int, choices=(3, 11), default=3)
+    evaluate = commands.add_parser("evaluate-synthetic")
+    evaluate.add_argument("--manifest", type=Path, required=True)
+    evaluate.add_argument("--manifest-sha256", required=True)
+    evaluate.add_argument("--receipt", type=Path, required=True)
+    evaluate.add_argument("--receipt-sha256", required=True)
+    evaluate.add_argument("--output", type=Path, required=True)
+    evaluate.add_argument("--backend", choices=("native", "docling", "paddle"), default="native")
+    evaluate.add_argument("--tesseract-psm", type=int, choices=(3, 11), default=3)
+    evaluate.add_argument(
+        "--report-only",
+        action="store_true",
+        help="Retain an observational comparison; never grants acceptance",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "fixture":
             print(json.dumps(fixture(args.output_dir.resolve())))
             return 0
+        if args.command == "evaluate-synthetic":
+            result = evaluate_synthetic(
+                args.manifest.absolute(),
+                args.manifest_sha256,
+                args.receipt.absolute(),
+                args.receipt_sha256,
+                args.output.absolute(),
+                args.backend,
+                args.tesseract_psm,
+            )
+            print(
+                json.dumps(
+                    {
+                        "status": result["status"],
+                        "accepted": result["accepted"],
+                        "failed_checks": result["failed_checks"],
+                    }
+                )
+            )
+            return 0 if result["accepted"] or args.report_only else 1
         result = qualify(
             args.manifest.absolute(),
             args.manifest_sha256,
@@ -589,6 +899,7 @@ def main(argv: list[str] | None = None) -> int:
             args.backend,
             args.runtime_python,
             args.cache_dir,
+            args.tesseract_psm,
         )
         print(
             json.dumps(

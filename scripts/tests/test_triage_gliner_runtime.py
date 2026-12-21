@@ -257,16 +257,53 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
         self.assertIsNone(self.model.processor.transform_record.call_args.kwargs["max_len"])
         self.assertEqual(self.model.extract.call_args.kwargs["max_len"], 4096)
 
-    def test_unicode_spans_are_character_offsets_and_scores_are_thresholded(self):
+    def test_unicode_spans_and_entity_threshold_preserve_label_scores(self):
         self.title = "Fix 🧪Tool crash"
         self.raw["entities"]["software_tool"][0].update(text="🧪Tool", start=4, end=9)
         self.raw["triage_labels"][0]["confidence"] = 0.79
         report = self.predict()
         entity = report["predictions"][0]["entities"][0]
         self.assertEqual(entity["text_sha256"], hashlib.sha256("🧪Tool".encode()).hexdigest())
-        self.assertEqual(report["predictions"][0]["labels"], [])
+        self.assertEqual(
+            report["predictions"][0]["labels"],
+            [{"label": "kind:maintenance", "score": 0.79}],
+        )
         self.raw["entities"]["software_tool"][0]["confidence"] = 0.49
         self.assertEqual(self.predict()["predictions"][0]["entities"], [])
+
+    def test_complete_label_scores_survive_without_admission_filtering(self):
+        scores = {
+            "area:t00": 0.0,
+            "kind:documentation": 0.79,
+            "kind:maintenance": 0.8,
+            "kind:qualification": 1.0,
+        }
+        self.contract["label_descriptions"] = dict.fromkeys(scores, "Description")
+        self.raw["triage_labels"] = [
+            {"label": name, "confidence": score} for name, score in reversed(list(scores.items()))
+        ]
+        report = self.predict()
+        self.assertEqual(
+            report["predictions"][0]["labels"],
+            [{"label": name, "score": scores[name]} for name in sorted(scores)],
+        )
+        self.assertEqual(self.contract["thresholds"]["label"], 0.8)
+        self.model.create_schema.return_value.classification.assert_called_once_with(
+            "triage_labels",
+            self.contract["label_descriptions"],
+            multi_label=True,
+            cls_threshold=0.0,
+        )
+        self.assertNotIn(self.title, json.dumps(report))
+        self.assertNotIn("TestTool", json.dumps(report))
+
+    def test_missing_classification_scores_fail_closed(self):
+        self.contract["label_descriptions"]["kind:documentation"] = "Documentation change"
+        for labels in ([], self.raw["triage_labels"]):
+            self.model.extract.return_value = {"triage_labels": labels, "entities": {}}
+            with self.subTest(label_count=len(labels)):
+                with self.assertRaisesRegex(runtime.RuntimeFailure, "invalid_model_output"):
+                    self.predict()
 
     def test_actual_schema_tokenization_must_fit_without_truncation(self):
         for field in ("input_ids", "start_token_idx"):
@@ -313,9 +350,10 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
             {"triage_labels": [{"label": "outside", "confidence": 0.9}], "entities": {}},
             {"triage_labels": ["SOURCE_SECRET"], "entities": {}},
             {"triage_labels": self.raw["triage_labels"] * 2, "entities": {}},
-            {"triage_labels": [], "entities": []},
-            {"triage_labels": [], "entities": {"outside": []}},
-            {"triage_labels": [], "entities": {"software_tool": [None]}},
+            {"triage_labels": [], "entities": {}},
+            {"triage_labels": self.raw["triage_labels"], "entities": []},
+            {"triage_labels": self.raw["triage_labels"], "entities": {"outside": []}},
+            {"triage_labels": self.raw["triage_labels"], "entities": {"software_tool": [None]}},
         )
         for value in variants:
             self.model.extract.return_value = value
@@ -329,7 +367,7 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
                 with self.assertRaises(runtime.RuntimeFailure):
                     self.predict()
 
-    def test_duplicate_labels_are_rejected_before_confidence_filtering(self):
+    def test_duplicate_labels_are_rejected_at_every_score(self):
         for first, second in ((0.79, 0.79), (0.79, 0.9), (0.9, 0.9)):
             self.model.extract.return_value = {
                 "triage_labels": [

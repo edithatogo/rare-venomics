@@ -1,0 +1,443 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-venomics-decision-support-continuation-r05-r06-20261220",
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "workflow_contract": "research/contracts/agentic-panel-review-v2.json",
+  "workflow_contract_git_blob_sha1": "21962fd1bf29b8194bd88aa2a5a09d2df4962865",
+  "candidate_revision": "c2740afb3f2f856f2084dc1cf34846ba551d22d3",
+  "candidate_tree": "75172bae617304bfb07fc553ef0b66b2d612d03f",
+  "base_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "package": "WP-ASSURANCE-01",
+  "scope": "Bounded engineering continuation: pinned-tokenizer routing repair, finite failure diagnostics, complete GLiNER classification-score retention at unchanged advisory thresholds, frozen seven-route reference evaluation, and source-bound evidence/documentation. No automatic labels, scientific admission or empirical quality acceptance.",
+  "execution_mode": "Actual separate-agent read-only source cross-reviews using GitHub connector evidence. Each reviewer applied R05/R06 engineering roles within the session-declared model. Reviewers also implemented disjoint components; each independent review excludes that reviewer's own implementation. No human expert panel, distinct-model independence, local project execution or changed-candidate test success is claimed.",
+  "reviewers": [
+    {
+      "id": "routing_execution_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_label": "GPT-6 Astra Pro as declared by session",
+      "runtime_model_build": "unknown_not_exposed",
+      "separate_agent_context": true,
+      "human_expert": false,
+      "distinct_model_independence": false,
+      "independently_reviewed": [
+        "GLiNER runtime, regression tests and documentation",
+        "Integrator operating contract, T00 plan, routing README, evaluation protocol and continuation evidence",
+        "Retained pre-change Strict and failed first-routing artifacts"
+      ],
+      "implementation_participation": "Authored routing runtime/test repair; not counted as independent review of that repair."
+    },
+    {
+      "id": "gliner_diagnosis",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_label": "GPT-6 Astra Pro as declared by session",
+      "runtime_model_build": "unknown_not_exposed",
+      "separate_agent_context": true,
+      "human_expert": false,
+      "distinct_model_independence": false,
+      "independently_reviewed": [
+        "Routing runtime/test repair, including R05-01 amendment",
+        "Seven-route evaluator and regression tests, including alias preservation amendment"
+      ],
+      "implementation_participation": "Authored GLiNER repair; not counted as independent review of that repair."
+    }
+  ],
+  "scientific_checks": {
+    "R01": "not_applicable: no molecular, phenotype or clinical admission",
+    "R02": "not_applicable: no clinical epidemiological inference",
+    "R03": "not_applicable: no assay processing or measurement admission",
+    "R04": "not_applicable to scientific analysis; software metric accounting is reviewed, but empirical adequacy, calibration and held-out performance remain unqualified"
+  },
+  "evidence": {
+    "reviewed_git_blobs": [
+      {
+        "path": "scripts/triage_route_model.py",
+        "git_blob_sha1": "b361ed6095d2f2cdc3e8a1f46638296ce0d725cf",
+        "reviewer": "gliner_diagnosis"
+      },
+      {
+        "path": "scripts/tests/test_triage_route_model.py",
+        "git_blob_sha1": "b50e5fc6165b6e787fedd0224fb4651a673ac954",
+        "reviewer": "gliner_diagnosis"
+      },
+      {
+        "path": "scripts/triage_gliner_runtime.py",
+        "git_blob_sha1": "1f5c79964c60d7c796215b3a814c6b642de27e1a",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "scripts/tests/test_triage_gliner_runtime.py",
+        "git_blob_sha1": "2434c0af0cb3f7897b2937d72a3f23e05bdce182",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "scripts/tests/test_triage_gliner.py",
+        "git_blob_sha1": "6118cc9a312e40d6cb9abcc27522d48b5796f5d7",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "tools/triage-gliner/README.md",
+        "git_blob_sha1": "3a103d9217fe46867bf274836bd4d04d8528b78d",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+        "git_blob_sha1": "3208753e9b8613357e1f04d60535acbd6657f46e",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "research/repository-decision-support.md",
+        "git_blob_sha1": "e70a3d21cb9b932fed200a9ad70b6f8f7f30e288",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/plan.md",
+        "git_blob_sha1": "ff9e2711b775ad895175bc652dc5e8690343ec08",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "research/qualification/repository-routing-2026-12-17/README.md",
+        "git_blob_sha1": "06b49ec4615b04297cc4a191f6a24c20d6bb2ed4",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md",
+        "git_blob_sha1": "6a8821ee722a34b1a01191e12ea0771d70113c9f",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "research/qualification/repository-routing-2026-12-17/continuation-2026-12-20.json",
+        "git_blob_sha1": "eb80d8e722929018f2efeeb452863ecccc9f624e",
+        "reviewer": "routing_execution_review"
+      },
+      {
+        "path": "scripts/triage_route_evaluation.py",
+        "git_blob_sha1": "a75db0d0a0682b5bfc078745a22609f1dcb7d889",
+        "reviewer": "gliner_diagnosis"
+      },
+      {
+        "path": "scripts/tests/test_triage_route_evaluation.py",
+        "git_blob_sha1": "a28df9907b98580a08fb4afe2526f395af7bce16",
+        "reviewer": "gliner_diagnosis"
+      }
+    ],
+    "upstream_interfaces": [
+      {
+        "repository": "huggingface/tokenizers",
+        "revision": "e052d36970e84c51e8e7763688c0ef089f849b52",
+        "version": "1.0.0",
+        "path": "bindings/python/python/tokenizers/tokenizers.pyi",
+        "git_blob_sha1": "add1f26d55702d74b9a7bed85b08ea0e97535418",
+        "observation": "Tokenizer specification exposes Truncation plus compile; CompiledTokenizer.encode supports explicit padding=None/truncation=None. Legacy enable_truncation and Encoding.overflowing are absent."
+      },
+      {
+        "repository": "fastino-ai/GLiNER2",
+        "revision": "ed9963f2463609634e42116ba2b137d2bbfede04",
+        "version": "2.2.0",
+        "paths": [
+          "gliner2/inference/runtime.py",
+          "gliner2/processor.py"
+        ],
+        "observation": "Multi-label decoder includes each score >= cutoff; zero retains exact-zero values. The processor does not encode the decoder cutoff in model-facing schema tokens."
+      }
+    ],
+    "pre_change_verification": {
+      "workflow_run_id": 50522831169,
+      "job_id": 155891789471,
+      "artifact_id": 17323882360,
+      "artifact_size_bytes": 582960,
+      "artifact_sha256": "393af5f5c98a24567e36e93f356ed11a2d0aa9d0329a9172f52408b3116d45ab",
+      "receipt_sha256": "02be5d0f59b23156b1542bff35041643eed97ecaff5c05d92e3d03aec7d991ea",
+      "profile": "strict",
+      "scope": "full",
+      "outcome": "passed",
+      "checks": 44,
+      "passed_checks": 44,
+      "dirty_paths": [],
+      "elapsed_seconds": 499.477,
+      "inspection": "Exact-source receipt and archive verified in bounded memory; no local project execution or retention",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/ci",
+      "qualification_boundary": "Pre-change baseline only; does not qualify changed candidate."
+    },
+    "initial_live_routing": {
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "workflow_run_id": 50564906620,
+      "job_id": 156023593039,
+      "artifact_id": 17340314701,
+      "artifact_size_bytes": 3951,
+      "artifact_sha256": "78edaf762067bfc081e76ffea02e4f62212895c9f4a80c4a918ac3966ff01c96",
+      "conclusion": "failure",
+      "runtime_status": "unavailable",
+      "model_calls": 0,
+      "total_cases": 10,
+      "deterministic_cases": 3,
+      "residual_cases": 4,
+      "unavailable_residual_cases": 4,
+      "truncated_cases": 3,
+      "elapsed_ms": 970.115,
+      "peak_rss_kib": 77848,
+      "controlled_diagnostic": "model_unavailable",
+      "interpretation": "The original report does not identify the exact exception. Source review found calls absent from the pinned tokenizers 1.0 API; changed-source execution remains required.",
+      "upstream_source_revision": "e052d36970e84c51e8e7763688c0ef089f849b52",
+      "members": [
+        "model-execution.json",
+        "routing-observation.json",
+        "routing-observation.md"
+      ],
+      "collection_status": "reported_page_complete",
+      "snapshot_freshness": "not_rechecked",
+      "failed_model_step_exit_code": 1,
+      "failed_report_step_exit_code": 1,
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "runtime": {
+        "python": "3.12.16",
+        "tokenizers": "1.0.0",
+        "onnxruntime": "1.32.0",
+        "numpy": "2.5.5",
+        "provider": "CPUExecutionProvider",
+        "embedding_dimensions": 384,
+        "max_tokens": 512
+      },
+      "command": "ulimit -v 4194304; timeout --signal=TERM --kill-after=10s 420s tools/triage-routing/.venv/bin/python scripts/triage_route_model.py --requests \"$RUNNER_TEMP/routing-inputs/prepared/requests.json\" --routes conductor/triage-routes.json --models conductor/triage-models.json --output \"$RUNNER_TEMP/routing-inputs/predictions.json\" --cache-dir \"$RUNNER_TEMP/routing-model-cache\"",
+      "qualification_boundary": "Failed prior-source observation; no successful routing model call, accuracy result or calibrated routing claim."
+    },
+    "prior_gliner_development": {
+      "source_revision": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+      "workflow_run_id": 50251385895,
+      "job_id": 154987347044,
+      "input_case_count": 20,
+      "scored_case_count": 19,
+      "unresolved_case_count": 1,
+      "model_abstained_case_count": 19,
+      "baseline_exact_match_count": 17,
+      "baseline_micro_f1": 0.972222,
+      "model_load_seconds": 11.037385,
+      "inference_and_projection_seconds": 13.866065,
+      "peak_rss_kib": 1107732,
+      "human_review_performed": false,
+      "held_out_validation": false,
+      "automatic_label_admission": false,
+      "diagnostic_gap": "The runtime removed below-threshold classifier scores before the existing adapter could retain them.",
+      "advisory_label_threshold": 0.8,
+      "upstream_decoder_revision": "ed9963f2463609634e42116ba2b137d2bbfede04",
+      "review_scope": "Source and retained-result consistency review; the previous execution is not validation of changed complete-score code."
+    },
+    "changed_candidate_execution": {
+      "commands_run_by_reviewers": [],
+      "hosted_regression_checks": "pending; integrator reports candidate checks starting, no result recorded",
+      "native_hook_replay": "pending",
+      "routing_model_execution": "pending",
+      "gliner_complete_score_execution": "pending",
+      "receiving_main": "pending",
+      "local_project_execution": false,
+      "local_repository_or_dataset_retention": false
+    },
+    "review_method": "Immutable GitHub blob/source inspection and bounded in-memory engineering ZIP/JSON inspection. No raw issue title/body corpus, model cache or project checkout was retained locally.",
+    "lineage": "Earlier review.json/review.md and failed execution receipts remain unchanged.",
+    "candidate_blob_identity_check": {
+      "method": "GitHub fetch_file at candidate revision",
+      "matched_reviewed_blobs": 14,
+      "mismatches": [],
+      "execution": "Actual connector reads; no project execution"
+    },
+    "integration_metadata_inspected": [
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "git_blob_sha1": "60ff6c2fb6067341080011bc6214b927276d8d1a",
+        "scope": "Serial ownership/receiving clause only; not a complete work-package registry revalidation"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "git_blob_sha1": "06913a3739a0bfb298661667388b1d8cd876596e",
+        "scope": "Proposed handoff expressly preserves incoming PR443 metadata and requires receiving or explicit writer release before merge"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "ROUTE-CONT-R05-001",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Compatibility with pinned tokenizers runtime",
+      "evidence": [
+        "Failed run 50564906620/job 156023593039",
+        "Pinned tokenizers 1.0 stub e052d36970e84c51e8e7763688c0ef089f849b52",
+        "Repair blob b361ed6095d2f2cdc3e8a1f46638296ce0d725cf"
+      ],
+      "observation": "The prior runtime used removed tokenizer methods. The repair configures Truncation, compiles the tokenizer, compares uncapped and bounded encodings, and emits only finite controlled failure stage/reason values.",
+      "interpretation": "Actual source incompatibility is repaired and independently source-reviewed; the failed artifact did not expose its exact exception, and successful changed-source native execution is not yet observed.",
+      "recommended_action": "Keep original failure and execute the repaired source through existing hosted gates and manual trusted-main route.",
+      "status": "held",
+      "repair_status": "implemented_and_statically_rechecked_only",
+      "execution_recheck": "pending"
+    },
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Faithful exact-token-limit regression fixture",
+      "evidence": [
+        "Original test blob 01472dbeaaee6cfae277ad73f16b4845ff5aa389",
+        "Replacement test blob b50e5fc6165b6e787fedd0224fb4651a673ac954",
+        "Independent gliner_diagnosis replacement-blob source re-review"
+      ],
+      "observation": "The original 512-token test left attention-mask and token-type lengths at three. The amendment sets all arrays to 512 and makes the session fake require equal input batch/token dimensions and batch size one.",
+      "interpretation": "The specific test-fidelity finding is resolved by static repair/review; no hosted pass is inferred.",
+      "recommended_action": "Execute the amended test on the exact candidate and retain its outcome.",
+      "status": "resolved",
+      "resolution_scope": "static_source_review_only",
+      "execution_recheck": "pending"
+    },
+    {
+      "id": "EVAL-CONT-R05-001",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Preserve frozen reference and evaluation input files",
+      "evidence": [
+        "Original evaluator blob 4ead186319439111b59e46a0535718408ed0d78b",
+        "Original evaluator test blob 96eadc4159d7b0799f2012fd6e80c9ef99ff0183",
+        "Repaired evaluator blob a75db0d0a0682b5bfc078745a22609f1dcb7d889",
+        "Repaired tests blob a28df9907b98580a08fb4afe2526f395af7bce16",
+        "Independent gliner_diagnosis final source re-review"
+      ],
+      "observation": "Independent review identified a P2 path-alias defect: an evaluation output filename could alias the reference, case manifest or predictions and overwrite an input. The repair checks all five document paths before evaluation or either write, rejects symlink/indirect paths and equal/existing same-file aliases across every path pair, and preserves input bytes on failure.",
+      "interpretation": "The P2 finding is resolved by independent static repair/review. Regression source covers 18 input/output alias combinations, mutually hardlinked outputs and input/input aliases with no partial report; these tests have not been executed by the reviewers.",
+      "recommended_action": "Retain the guard and execute all alias-preservation regression cases on the exact candidate before receiving.",
+      "status": "resolved",
+      "repair_status": "implemented_and_statically_rechecked_only",
+      "execution_recheck": "pending"
+    },
+    {
+      "id": "GLINER-CONT-R05-001",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Preserve complete diagnostic scores without weakening acceptance or disclosure",
+      "evidence": [
+        "GLiNER runtime/test blobs in the reviewed inventory",
+        "Pinned decoder and processor at ed9963f2463609634e42116ba2b137d2bbfede04",
+        "Unchanged scripts/triage_gliner.py downstream validation at base revision"
+      ],
+      "observation": "The only production changes retain scores, require exactly the configured label vocabulary and request decoder cutoff zero. Unknown, duplicate, missing, nonfinite, Boolean and out-of-range scores fail closed. The adapter retains the 0.8 advisory threshold and entity threshold remains 0.5. Outputs remain controlled labels/scores and verified hashed spans.",
+      "interpretation": "No blocking source finding. Completeness is structural within the bound runtime; it is not calibration, correctness or an observed complete-vector model result.",
+      "recommended_action": "Retain source-free projection and execute fresh complete-score diagnostics before any further model or threshold intervention.",
+      "status": "resolved",
+      "resolution_scope": "static_source_review_only",
+      "execution_recheck": "pending"
+    },
+    {
+      "id": "CONT-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Evidence, scope and qualification claims",
+      "evidence": [
+        "Five integrator documentation/evidence blobs in the reviewed inventory",
+        "Actual retained baseline and routing artifact inspection"
+      ],
+      "observation": "Identifiers, artifact hashes, 44-check baseline and failed-route counts/resources agree with retained evidence. The protocol retains current-open scope, requires a separate contract for closed historical replay, distinguishes seven routes from 17 labels and leaves real-case acceptance criteria unfitted.",
+      "interpretation": "No blocking documentation mismatch; declarations do not authenticate freeze timing, annotation independence or candidate qualification.",
+      "recommended_action": "Keep failed, missing, unresolved and zero-support outcomes visible and preserve separate label-writer acceptance.",
+      "status": "resolved",
+      "resolution_scope": "static_source_and_retained_evidence_review_only"
+    },
+    {
+      "id": "CONT-R06-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Exact-candidate execution and receiving",
+      "evidence": [
+        "Changed-candidate execution fields in this review",
+        "Repository native-hook/Strict/receiving contract"
+      ],
+      "observation": "The 44-check receipt applies to the pre-change base. The changed combined candidate has no execution result in this review.",
+      "interpretation": "Source review cannot waive installed-hook replay, complete hosted checks, actual model execution or receiving identity.",
+      "recommended_action": "Keep candidate acceptance pending until exact-source gates and receiving checks are observed.",
+      "status": "held"
+    },
+    {
+      "id": "CONT-R06-003",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Serial manifest ownership before integration",
+      "evidence": [
+        "Candidate Assurance manifest 60ff6c2fb6067341080011bc6214b927276d8d1a",
+        "Candidate T09 manifest 06913a3739a0bfb298661667388b1d8cd876596e",
+        "AGENTS.md one-writer and current-main receiving rules"
+      ],
+      "observation": "Draft PR447 contains a proposed serial metadata handoff. The exact candidate manifests expressly identify incoming PR443 metadata and require its receiving or explicit writer release before merge. This review does not establish that the hold has been released.",
+      "interpretation": "Preparing the isolated candidate does not release serial ownership or receive PR443. Overlapping incoming metadata must be preserved before integration.",
+      "recommended_action": "Before receiving PR447, verify PR443 receiving or explicit writer release, preserve its incoming metadata, rebind the exact current-base candidate and rerun affected qualification.",
+      "status": "held",
+      "verification_scope": "Actual candidate manifest clauses inspected; ownership release and PR443 receiving not established"
+    },
+    {
+      "id": "CONT-R06-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Real-case utility, calibration and automatic labels",
+      "evidence": [
+        "Evaluation protocol and prior exposed GLiNER development result",
+        "Failed first routing execution with zero model calls"
+      ],
+      "observation": "There is no independently accepted seven-route cohort, held-out performance result or per-label writer qualification. GLiNER's earlier development run abstained on all 19 scored cases; the routing run did not execute an embedding.",
+      "interpretation": "Software controls, complete vectors and reference declarations do not establish useful model decisions or automatic-label authority.",
+      "recommended_action": "Keep independent evaluation and narrow writer acceptance separate; preserve no-write mode and open parent milestones.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "check": "Tokenizer mocks can accept removed interfaces or impossible tensor shapes",
+      "reviewer": "gliner_diagnosis",
+      "execution": "Actual independent static interface and fixture review; no new model execution",
+      "outcome": "Removed tokenizers API and R05-01 fixture mismatch documented; replacement is API-shaped and dimension-consistent by source inspection; execution remains pending."
+    },
+    {
+      "check": "Zero decoder cutoff could weaken suggestions or invent vector completeness",
+      "reviewer": "routing_execution_review",
+      "execution": "Actual independent source trace through pinned decoder, processor, runtime projection and unchanged adapter; new regressions inspected, not executed",
+      "outcome": "Zero affects score retention; 0.8 suggestion threshold remains. Exact label-set validation fails closed. Actual changed-source score vectors remain pending."
+    },
+    {
+      "check": "Evaluation output could destroy a frozen input through a path alias",
+      "reviewer": "gliner_diagnosis",
+      "execution": "Actual independent static CLI path tracing",
+      "outcome": "P2 input/output alias finding repaired in a75db0d0a0682b5bfc078745a22609f1dcb7d889 and independently re-reviewed. Guard precedes evaluation and writes; all five document paths are checked. Hosted regression execution remains pending."
+    },
+    {
+      "check": "Reference declarations could be mistaken for verified independence or held-out performance",
+      "reviewer": "routing_execution_review",
+      "execution": "Actual independent protocol/evidence source review",
+      "outcome": "Current-open scope and exposed/synthetic distinctions retained; independence and admission remain unverified, and no automatic labels are enabled."
+    },
+    {
+      "check": "Passing baseline could be misattributed to the changed candidate or failed run omitted",
+      "reviewer": "routing_execution_review",
+      "execution": "Actual bounded-memory retained ZIP/JSON inspection and source review",
+      "outcome": "Base-only 44-check pass and failed routing artifact retained separately; all ten route cases remain accounted for."
+    }
+  ],
+  "strongest_alternative_explanation": "The deterministic rules may remain the best operational choice. A nearest-cosine route or fuller GLiNER score vector can appear informative without improving decisions or reducing correction burden. Exposure to the small development reference can inflate apparent agreement; incomplete interfaces and permissive mocks can hide native-runtime defects.",
+  "attempted_falsification": "Separate reviewers inspected removed pinned APIs, tensor-shape consistency, decoder-threshold boundaries, incomplete/invalid score controls, raw-text projection, input/output alias preservation and reference-independence claims. These were source-based counterexample checks plus actual prior-artifact verification, not newly executed candidate regressions or independent accuracy experiments.",
+  "decision_impact": "Supports the bounded design and static repairs at their exact reviewed blobs. Does not establish changed-candidate test success, native inference, useful routing, calibrated confidence, human review, held-out performance, label activation or scientific promotion.",
+  "decision": "No remaining blocking source finding in the 14 reviewed code/test/documentation blobs. R05-01 and evaluator P2 are resolved by static repair and independent source re-review only. Exact-candidate native-hook/hosted gates, changed-source model execution, PR443 serial ownership/receiving and PR447 current-base receiving remain mandatory holds. No empirical or automatic-label acceptance.",
+  "limitations": [
+    "Actual separate-agent contexts used the same session-declared model family; runtime model build and model diversity were not independently exposed.",
+    "Reviewers implemented disjoint components; only cross-component review is counted as independent.",
+    "All changed-candidate repairs in this receipt are source-reviewed only until hosted regression and native execution evidence exists.",
+    "Current-open snapshot bindings do not reconstruct historical triage-time text or prove live provider freshness.",
+    "Structural complete-score validation does not establish calibrated probabilities or model utility.",
+    "Reference declarations cannot authenticate independence, freeze time or annotation truth.",
+    "PR443 serial ownership/receiving hold remains explicit; this receipt grants no competing write permission.",
+    "No new local project execution, repository clone, raw corpus or model-cache retention occurred."
+  ],
+  "pull_request": 447,
+  "candidate_binding": "All 14 independently reviewed code/test/documentation blobs were re-fetched at this exact candidate revision and matched their reviewed Git identities. This review is bound to that source; subsequent metadata/receipt commits and current-base reconciliation still require exact-source gates and receiving checks."
+}
