@@ -1641,5 +1641,479 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
         self.assertEqual(preserve.call_args.kwargs["expected_dry_run"], dry)
 
 
+class OfflineCoverageTests(unittest.TestCase):
+    """Fast deterministic unit tests covering validation, retention, and archive paths."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name).resolve()
+        self.profile = profile_fixture()
+        self.raw_profile = evidence.canonical(self.profile)
+        self.source = {
+            "repository": "edithatogo/rare-venomics",
+            "repository_id": 1467227964,
+            "run_id": 123,
+            "run_attempt": 1,
+            "head_revision": PRODUCER,
+            "checkout_revision": PRODUCER,
+            "sha256": self.profile["seed"]["sha256"],
+            "artifact_name": "rare-disease-plan-123-1",
+            "artifact_id": 456,
+            "size_bytes": self.profile["seed"]["size_bytes"],
+            "source_path": "artifact.zip",
+            "zip_members": {},
+        }
+
+    def test_verify_source_archive_accepts_exact_and_rejects_mismatches(self):
+        archive = self.base / "source-context.zip"
+        payload = b"hello world\n"
+        digest = evidence.digest(payload)
+        expected = [{"path": "LICENSE", "size_bytes": len(payload), "sha256": digest}]
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_STORED) as zf:
+            info = zipfile.ZipInfo("LICENSE", date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            zf.writestr(info, payload)
+        evidence.verify_source_archive(archive, expected)
+
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_source_archive(
+                archive, [{"path": "LICENSE", "size_bytes": len(payload), "sha256": "0" * 64}]
+            )
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_source_archive(
+                archive, [{"path": "OTHER", "size_bytes": len(payload), "sha256": digest}]
+            )
+        link = self.base / "link.zip"
+        link.symlink_to(archive)
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.verify_source_archive(link, expected)
+
+    def test_payload_inventory_extracts_exact_descriptors(self):
+        payload = evidence.pub.bytes_payload("evidence/a.json", b"{}\n")
+        self.assertEqual(
+            evidence.payload_inventory([payload]),
+            [
+                {
+                    "path_in_repo": "evidence/a.json",
+                    "size_bytes": 3,
+                    "sha256": evidence.digest(b"{}\n"),
+                }
+            ],
+        )
+
+    def test_discover_runs_records_non_success_exclusions(self):
+        seed_run = provider_run(id=123, run_attempt=2)
+        failed_attempt = {
+            **provider_run(id=123, run_attempt=1),
+            "status": "completed",
+            "conclusion": "failure",
+        }
+        exclusions = []
+
+        def fake_api(endpoint):
+            if endpoint.startswith("actions/workflows/"):
+                return {"total_count": 1, "workflow_runs": [seed_run]}
+            if endpoint == "actions/runs/123/attempts/1":
+                return failed_attempt
+            raise AssertionError(endpoint)
+
+        profile = copy.deepcopy(self.profile)
+        profile["seed"]["run_attempt"] = 2
+        with patch.object(evidence, "read_api", side_effect=fake_api):
+            runs = evidence.discover_runs(profile, exclusions=exclusions)
+        self.assertEqual([(r["id"], r["run_attempt"]) for r in runs], [(123, 2)])
+        self.assertEqual(len(exclusions), 1)
+        self.assertEqual(exclusions[0]["reason"], "producer_not_completed_successfully")
+
+    def test_retained_source_returns_none_when_absent_and_validates_when_present(self):
+        run = provider_run(id=123, run_attempt=1)
+        hub = OfflineHub()
+        self.assertIsNone(
+            evidence.retained_source(hub, HUB_PARENT, run, self.profile, self.raw_profile)
+        )
+
+        prefix = f"evidence/rare-disease/123-1/{self.source['sha256']}"
+        ver_path = f"{prefix}/preservation/{PUBLISHER}/verification.json"
+        record = {
+            "profile_id": evidence.PROFILE_ID,
+            "profile_sha256": evidence.digest(self.raw_profile),
+            "scope": "public_planning_only",
+            "scientific_admission": False,
+            "publisher_revision": PUBLISHER,
+            "source_artifact": self.source,
+        }
+        ver_bytes = evidence.canonical(record)
+        ver_file = self.base / "verification.json"
+        ver_file.write_bytes(ver_bytes)
+        hub.files[ver_path] = ver_bytes
+        hub.files[f"{prefix}/artifact.zip"] = b"x" * self.source["size_bytes"]
+        hub.files[f"{prefix}/source-context.zip"] = b"y" * 16
+
+        with (
+            patch.object(evidence.pub, "public_download", return_value=ver_file),
+            patch.object(evidence, "git", return_value=""),
+            patch.object(evidence, "ROOT", self.base),
+        ):
+            recovered = evidence.retained_source(
+                hub, HUB_PARENT, run, self.profile, self.raw_profile
+            )
+        self.assertEqual(recovered, self.source)
+
+    def test_receive_run_retained_and_private_mode_hold(self):
+        work = self.base / "work-private"
+        archive = self.base / "cached.zip"
+        manifest_bytes = evidence.canonical({"mode": "private-status"})
+        archive.write_bytes(b"z" * self.source["size_bytes"])
+        src = copy.deepcopy(self.source)
+        src["sha256"] = evidence.digest(archive.read_bytes())
+        prof = copy.deepcopy(self.profile)
+        prof["seed"]["sha256"] = src["sha256"]
+
+        def fake_extract(arch, bundle, source, profile):
+            (bundle / "rare-disease-plan").mkdir(parents=True)
+            (bundle / "rare-disease-plan/output-manifest.json").write_bytes(manifest_bytes)
+
+        with (
+            patch.object(evidence.pub, "public_download", return_value=archive),
+            patch.object(evidence, "extract_archive", side_effect=fake_extract),
+        ):
+            with self.assertRaises(evidence.PlanningHeld):
+                evidence.receive_run(
+                    self.base,
+                    work,
+                    src,
+                    prof,
+                    PUBLISHER,
+                    evidence.canonical(prof),
+                    retained_revision=HUB_PARENT,
+                )
+
+    def test_receive_run_dry_and_retained_companion_success(self):
+        work = self.base / "work-ok"
+        archive = self.base / "ok.zip"
+        archive.write_bytes(b"a" * self.source["size_bytes"])
+        src = copy.deepcopy(self.source)
+        src["sha256"] = evidence.digest(archive.read_bytes())
+        prof = copy.deepcopy(self.profile)
+        prof["seed"]["sha256"] = src["sha256"]
+        prof["artifact_members"] = ["rare-disease-plan/output-manifest.json"]
+        manifest_bytes = evidence.canonical({"mode": "dry-run"})
+        companion = work / "source-context.zip"
+        review_path = self.base / prof["review"]["path"]
+        review_path.parent.mkdir(parents=True, exist_ok=True)
+        review_bytes = evidence.canonical(
+            {
+                "preservation_contract": {
+                    "original_member_records": [
+                        {
+                            "path": "rare-disease-plan/output-manifest.json",
+                            "bytes": len(manifest_bytes),
+                            "sha256": evidence.digest(manifest_bytes),
+                        }
+                    ]
+                }
+            }
+        )
+        review_path.write_bytes(review_bytes)
+        prof["review"]["sha256"] = evidence.digest(review_bytes)
+        source_file_bytes = b"license text\n"
+        source_files = [
+            {
+                "path": "LICENSE",
+                "size_bytes": len(source_file_bytes),
+                "sha256": evidence.digest(source_file_bytes),
+            }
+        ]
+
+        def fake_extract(arch, bundle, source, profile):
+            (bundle / "rare-disease-plan").mkdir(parents=True)
+            (bundle / "rare-disease-plan/output-manifest.json").write_bytes(manifest_bytes)
+
+        def fake_receive_source(root, work_dir, source, frozen, manifest, profile):
+            with zipfile.ZipFile(work_dir / "source-context.zip", "w", zipfile.ZIP_STORED) as zf:
+                info = zipfile.ZipInfo("LICENSE", date_time=(1980, 1, 1, 0, 0, 0))
+                info.external_attr = (stat.S_IFREG | 0o644) << 16
+                zf.writestr(info, source_file_bytes)
+            return source_files
+
+        def fake_download(repo, path, rev):
+            if path.endswith("/artifact.zip"):
+                return archive
+            return companion
+
+        with (
+            patch.object(evidence.pub, "public_download", side_effect=fake_download),
+            patch.object(evidence, "extract_archive", side_effect=fake_extract),
+            patch.object(evidence, "validate_bundle", return_value=({}, {})),
+            patch.object(evidence, "receive_source", side_effect=fake_receive_source),
+        ):
+            payloads, record = evidence.receive_run(
+                self.base,
+                work,
+                src,
+                prof,
+                PUBLISHER,
+                evidence.canonical(prof),
+                retained_revision=HUB_PARENT,
+            )
+        self.assertEqual(len(payloads), 5)
+        self.assertEqual(record["source_files"], source_files)
+        self.assertFalse(record["scientific_admission"])
+
+    def test_validate_inventories_accepts_verified_and_failed_releases(self):
+        bundle = self.base / "bundle"
+        bundle.mkdir()
+        plan_sha = "a" * 64
+        analysis_id = "b" * 64
+        whole = {
+            "schema_version": 1,
+            "record_type": "pipeline_inventory",
+            "command": "inventory-inputs",
+            "status": "complete",
+            "source_revision": PRODUCER,
+            "plan_sha256": plan_sha,
+            "hub_revision": HUB_PARENT,
+            "releases": [
+                {
+                    "release_id": "rel-1",
+                    "status": "failed",
+                    "failure_type": "HTTPError",
+                    "http_status": 503,
+                }
+            ],
+            "known_outputs": [
+                {
+                    "analysis_id": analysis_id,
+                    "hub_revision": HUB_PARENT,
+                    "manifest_sha256": "c" * 64,
+                    "source_revision": PRODUCER,
+                    "run_id": "run-1",
+                    "status": "published_verified",
+                    "prefix": f"gold/experiments/exp-1/{analysis_id}",
+                    "plan_sha256": plan_sha,
+                    "input_receipts_sha256": "d" * 64,
+                    "completion_eligible": True,
+                    "outcome": "complete",
+                }
+            ],
+        }
+        whole_path = bundle / "rare-disease-hub-inventory.json.whole-release.json"
+        write_json(whole_path, whole)
+        inv = {
+            **whole,
+            "cohort_inputs": [],
+            "whole_release_receipt_sha256": evidence.digest(whole_path.read_bytes()),
+        }
+        write_json(bundle / "rare-disease-hub-inventory.json", inv)
+        fake_plan = types.SimpleNamespace(
+            sha256=plan_sha,
+            value={"experiment_id": "exp-1"},
+            releases=[types.SimpleNamespace(id="rel-1", revision=HUB_PARENT)],
+        )
+        frozen = {
+            "source_revision": PRODUCER,
+            "releases": ["rel-1"],
+            "cohorts": [],
+        }
+        with (
+            patch.object(evidence.pipeline, "read_plan", return_value=fake_plan),
+            patch.object(evidence.cohort_inputs, "plan_selections", return_value={}),
+            patch.object(evidence.cohort_inputs, "verify_selected_receipts", return_value={}),
+        ):
+            observed = evidence.validate_inventories(self.base, bundle, frozen)
+        self.assertEqual(observed, {})
+
+    def test_preserve_dry_run_upload_and_already_published_paths(self):
+        root = self.base / "repo"
+        root.mkdir()
+        prof = copy.deepcopy(self.profile)
+        prof_path = root / evidence.PROFILE
+        write_json(prof_path, prof)
+        hub = OfflineHub()
+        archive_file = self.base / "art.zip"
+        archive_bytes = b"A" * 64
+        archive_file.write_bytes(archive_bytes)
+        src = {
+            **self.source,
+            "size_bytes": len(archive_bytes),
+            "sha256": evidence.digest(archive_bytes),
+        }
+        prof["seed"]["size_bytes"] = len(archive_bytes)
+        prof["seed"]["sha256"] = src["sha256"]
+        write_json(prof_path, prof)
+        comp_file = self.base / "comp.zip"
+        comp_bytes = b"C" * 32
+        comp_file.write_bytes(comp_bytes)
+        prefix = f"evidence/rare-disease/123-1/{src['sha256']}"
+        payloads = [
+            evidence.pub.Payload(
+                prefix + "/artifact.zip",
+                archive_file,
+                len(archive_bytes),
+                evidence.digest(archive_bytes),
+                None,
+            ),
+            evidence.pub.Payload(
+                prefix + "/source-context.zip",
+                comp_file,
+                len(comp_bytes),
+                evidence.digest(comp_bytes),
+                None,
+            ),
+        ]
+        rec = {"source_artifact": src, "source_files": []}
+        run = provider_run(id=123, run_attempt=1)
+        dry_file = self.base / "dry.json"
+        dry_receipt = {}
+
+        def fake_dl(repo, path, rev):
+            return archive_file if path.endswith("/artifact.zip") else comp_file
+
+        with (
+            patch.object(evidence, "require_source"),
+            patch.object(evidence, "discover_runs", return_value=[run]),
+            patch.object(evidence, "source_artifact", return_value=src),
+            patch.object(evidence, "receive_run", return_value=(payloads, rec)),
+            patch.object(
+                evidence.shutil, "disk_usage", return_value=types.SimpleNamespace(free=10**12)
+            ),
+        ):
+            evidence.preserve(
+                root, self.base / "w1", PUBLISHER, False, dry_receipt, read_client=hub
+            )
+        self.assertEqual(dry_receipt["status"], "dry_run_verified")
+        self.assertEqual(dry_receipt["verified_runs"], 1)
+        write_json(dry_file, dry_receipt)
+
+        # Already-published upload path
+        for item in payloads:
+            hub.files[item.path_in_repo] = archive_bytes if item.path_in_repo.endswith("/artifact.zip") else comp_bytes
+        pub_receipt = {}
+        with (
+            patch.object(evidence, "require_source"),
+            patch.object(evidence, "read_api", return_value=run),
+            patch.object(evidence, "source_artifact", return_value=src),
+            patch.object(evidence, "receive_run", return_value=(payloads, rec)),
+            patch.object(evidence.gate, "wait_for_strict", return_value={"status": "passed"}),
+            patch.object(evidence.pub, "verify_remote", return_value=[]),
+            patch.object(evidence.pub, "public_download", side_effect=fake_dl),
+            patch.object(evidence, "extract_archive"),
+            patch.object(evidence, "validate_bundle"),
+            patch.object(evidence, "verify_source_archive"),
+            patch.object(
+                evidence.shutil, "disk_usage", return_value=types.SimpleNamespace(free=10**12)
+            ),
+        ):
+            evidence.preserve(
+                root,
+                self.base / "w2",
+                PUBLISHER,
+                True,
+                pub_receipt,
+                expected_dry_run=dry_file,
+                read_client=hub,
+                write_client=hub,
+            )
+        self.assertEqual(pub_receipt["status"], "already_published_verified")
+        self.assertEqual(pub_receipt["immutable_planning_readback"]["status"], "verified")
+
+        # Fresh commit upload path
+        hub_fresh = OfflineHub()
+        fresh_receipt = {}
+
+        def fake_commit(writer, repo, msg, parent, additions, all_payloads, out_receipt):
+            out_receipt.update(status="published_verified", hub_commit=HUB_COMMIT)
+
+        with (
+            patch.object(evidence, "require_source"),
+            patch.object(evidence, "read_api", return_value=run),
+            patch.object(evidence, "source_artifact", return_value=src),
+            patch.object(evidence, "receive_run", return_value=(payloads, rec)),
+            patch.object(evidence.gate, "wait_for_strict", return_value={"status": "passed"}),
+            patch.object(evidence.pub, "commit_verified_payloads", side_effect=fake_commit),
+            patch.object(evidence.pub, "public_download", side_effect=fake_dl),
+            patch.object(evidence, "extract_archive"),
+            patch.object(evidence, "validate_bundle"),
+            patch.object(evidence, "verify_source_archive"),
+            patch.object(
+                evidence.shutil, "disk_usage", return_value=types.SimpleNamespace(free=10**12)
+            ),
+        ):
+            evidence.preserve(
+                root,
+                self.base / "w3",
+                PUBLISHER,
+                True,
+                fresh_receipt,
+                expected_dry_run=dry_file,
+                read_client=hub_fresh,
+                write_client=hub_fresh,
+            )
+        self.assertEqual(fresh_receipt["status"], "published_verified")
+        self.assertEqual(fresh_receipt["immutable_planning_readback"]["verified_runs"], 1)
+
+    def test_verify_canonical_run_matches_expected_bytes(self):
+        work = self.base / "canon-work"
+        bundle = work / "bundle"
+        plan_dir = bundle / "rare-disease-plan"
+        plan_dir.mkdir(parents=True)
+        inv_path = bundle / "rare-disease-hub-inventory.json"
+        write_json(inv_path, {"source_revision": PRODUCER, "hub_revision": HUB_PARENT, "cohort_inputs": []})
+        frozen_base = {
+            "source_revision": PRODUCER,
+            "catalogue": {"path": "research/catalogue.json", "sha256": "a" * 64},
+            "releases": ["rel-1"],
+            "evidence_designs": {"s1": {"reasons": ["r1"]}},
+            "freeze_id": "pending",
+        }
+        expected_frozen = {
+            **frozen_base,
+            "arrivals": {},
+            "cohort_inventory": {"source_revision": PRODUCER, "hub_revision": HUB_PARENT, "cohort_inputs": []},
+            "cohort_arrivals": {},
+            "inventory_receipt_sha256": evidence.digest(inv_path.read_bytes()),
+        }
+        expected_frozen["freeze_id"] = evidence.orchestration.pipeline.digest(
+            evidence.orchestration.pipeline.canonical(
+                {k: v for k, v in expected_frozen.items() if k != "freeze_id"}
+            )
+        )
+        manifest = {"run_id": "rd-plan-123-1"}
+
+        def fake_orch_run(checkout, generated, **kwargs):
+            generated.mkdir(parents=True, exist_ok=True)
+            write_json(generated / "frozen-inventory.json", frozen_base)
+            write_json(generated / "preprocessing.json", {})
+            write_json(generated / "benchmark.json", {})
+            write_json(generated / "run.json", {})
+            write_json(generated / "result.json", {})
+            write_json(generated / "output-manifest.json", {})
+            write_json(generated / "t1.inputs.json", {})
+            write_json(generated / "t1.receipt.json", {})
+
+        def fake_finalize(checkout, generated, run_id):
+            return {"studies": [{"study_id": "s1"}], "orchestration": {}}
+
+        def fake_finish(generated, meta):
+            write_json(generated / "output-manifest.json", meta)
+            # Mirror generated into bundle/rare-disease-plan so byte comparison passes
+            for p in generated.rglob("*"):
+                if p.is_file():
+                    (plan_dir / p.relative_to(generated)).write_bytes(p.read_bytes())
+
+        with (
+            patch.object(evidence.orchestration, "run", side_effect=fake_orch_run),
+            patch.object(evidence.batch, "finalize_orchestration", side_effect=fake_finalize),
+            patch.object(evidence, "validate_inventories", return_value={}),
+            patch.object(evidence.orchestration, "arrival_states", return_value={}),
+            patch.object(evidence.orchestration, "STUDIES", {"t1": ["s1"]}),
+            patch.object(evidence.orchestration, "study_inputs", return_value={}),
+            patch.object(evidence.orchestration, "disposition", return_value={"reason_codes": ["r2"]}),
+            patch.object(evidence.batch, "finish_manifest", side_effect=fake_finish),
+        ):
+            evidence.verify_canonical_run(self.base, work, expected_frozen, manifest)
+
+
 if __name__ == "__main__":
     unittest.main()
