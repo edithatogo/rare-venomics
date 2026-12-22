@@ -67,6 +67,15 @@ def selections(
     require(bool(cohort_releases), "no cohort inputs selected")
     plan = transport.read_plan(root, PLAN)
     transport.assert_checkout(plan, source_revision)
+    return plan_selections(plan, hub_revision, cohort_releases)
+
+
+def plan_selections(
+    plan: transport.Plan, hub_revision: str, cohort_releases: dict[str, str]
+) -> dict[str, Selection]:
+    """Select registered metadata only; the caller establishes its source authority."""
+    transport.hex_value(hub_revision, 40)
+    require(bool(cohort_releases), "no cohort inputs selected")
     releases = {release.id: release for release in plan.releases}
     expected_by_release: dict[str, list[pub.Payload]] = {}
     result: dict[str, Selection] = {}
@@ -274,6 +283,21 @@ def verify_receipts(
 ) -> dict[str, Record]:
     """Validate frozen cohort receipts without treating them as whole releases."""
     selected = selections(root, hub_revision, cohort_releases, source_revision)
+    return verify_selected_receipts(
+        selected, hub_revision, records, source_revision=source_revision
+    )
+
+
+def verify_selected_receipts(
+    selected: dict[str, Selection],
+    hub_revision: str,
+    records: list[Record],
+    *,
+    source_revision: str,
+) -> dict[str, Record]:
+    """Verify frozen observations without transport or a second source authority."""
+    transport.hex_value(hub_revision, 40)
+    transport.hex_value(source_revision, 40)
     result: dict[str, Record] = {}
     controls: dict[str, object] = {}
     shared_failures: set[str] = set()

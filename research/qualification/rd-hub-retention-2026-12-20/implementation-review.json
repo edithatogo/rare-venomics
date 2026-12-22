@@ -1,0 +1,441 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-disease-hub-retention-2026-12-20-r05-r06-static",
+  "status": "static_received_hosted_pending",
+  "candidate_revision": "92867ddb8cbc69b97eca29fc0907fa3ed588fafb",
+  "candidate_revision_role": "Draft PR context before final repairs; this review accepts only the explicit Git-object overlay listed below, not an unobserved integrated tree or CI result.",
+  "candidate_source_baseline": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+  "candidate_overlay": {
+    "adapter_helper_tree": "c33a89a1bd4175161d2e189e4f923767435b4e38",
+    "reviewed_blobs": [
+      {
+        "role": "adapter",
+        "path": "tools/hf-release/rare_disease_evidence.py",
+        "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+        "bytes": 54708,
+        "sha256": "b46c80a1617d912782ad6d27cc8f65bea82f1b97a72c5cd1b0a2c66819e92c7a"
+      },
+      {
+        "role": "helper",
+        "path": "scripts/cohort_input_inventory.py",
+        "git_blob": "536b56e04c5c79ae72eee6fa51f6a1f3f7bb2b9c",
+        "bytes": 15040,
+        "sha256": "bbe98d4259f34be542810b5fec4881c06f139b678cbff5ccd76644f25b4c23ca"
+      },
+      {
+        "role": "workflow",
+        "path": ".github/workflows/publish-hf.yml",
+        "git_blob": "16030a38b8067cce4d1f8a6ea417ba26e32ab84e",
+        "bytes": 109461,
+        "sha256": "437007e9bbba734054fa5e76bd366ae725d23b9310b6b9901fdc452c9036a8a0"
+      }
+    ],
+    "integrated_candidate_and_receiving_main": "pending"
+  },
+  "review_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "scope": "R05/R06 engineering review of finite public study-planning retention through the existing hosted-to-Hub publisher; no new scientific analyses, cohort admission, sample-linkage decisions or private-data publication.",
+  "execution_mode": "actual_separate_read_only_agent_context_static_review",
+  "reviewers": [
+    {
+      "reviewer_id": "/root/graph_remaining_audit",
+      "model_identity_exposed": "GPT-6 Astra Pro",
+      "independent_of": [
+        "/root/publisher_remaining_audit (adapter/helper author)",
+        "/root/design_remaining_audit (test author)",
+        "/root (integrator/workflow author)"
+      ],
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "role_count_is_not_reviewer_count": true,
+      "actual_reviewer_contexts": 1,
+      "code_author": false,
+      "review_artifact_author": true,
+      "method": "Read original Git blobs and exact public seed metadata in RAM; inspect source and dataflow; verify declared hashes; re-read repaired paths. No local checkout or execution of repository code."
+    }
+  ],
+  "not_applicable_roles": [
+    {
+      "role_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "status": "not_applicable",
+      "reason": "No clinical, longitudinal, assay or inferential result is being admitted. These roles are not counted as scientific passes."
+    }
+  ],
+  "profile_authority": {
+    "profile_id": "rare_disease_public_planning_v1",
+    "scope": "public_planning_only",
+    "canonical_review": {
+      "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review.json",
+      "git_blob": "5c29a8f176a37fdc42173c326d9f1d886e5ec1e8",
+      "bytes": 44169,
+      "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837"
+    },
+    "unchanged_predecessor": {
+      "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review-v1.json",
+      "git_blob": "66145c961f43ba3e86c59777e73e17e3a81dec00",
+      "bytes": 39640,
+      "sha256": "37a33e7e1bb595178bcc6a23c6f4476d74effcc1ff8537c320773fc7b01c3f48"
+    },
+    "artifact_members": 61,
+    "frozen_source_paths": 62,
+    "frozen_source_bytes": 3984465,
+    "source_companion_members": 71,
+    "source_companion_original_bytes": 4024077,
+    "permitted_control_paths": [
+      "conductor/dependencies.json",
+      "conductor/tracks/t01-sources/plan.md",
+      "conductor/tracks/t02-kabuki/plan.md",
+      "conductor/tracks/t03-comparison/spec.md",
+      "conductor/tracks/t04-hierarchical/spec.md",
+      "conductor/tracks/t05-multiomics/spec.md",
+      "research/analyses.md",
+      "research/datasets.md",
+      "research/experiment-publication-plan.md",
+      "research/experiments/pipeline.json",
+      "research/study-evidence/studies.json"
+    ],
+    "rights_boundary": "Project code licensing does not grant blanket third-party data rights. Include LICENSE and the ten source-specific notice paths bound by the public profile. Data/source-disposition/rights/protocol bytes remain pinned; restricted/native-fit/unknown-layout families are excluded."
+  },
+  "findings": [
+    {
+      "id": "RD-RET-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Canonical receiving must preserve the existing source authority and reject unused metadata fields.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "validate_inventories",
+            "verify_canonical_run",
+            "receive_source",
+            "require_source"
+          ]
+        },
+        {
+          "path": "scripts/cohort_input_inventory.py",
+          "git_blob": "536b56e04c5c79ae72eee6fa51f6a1f3f7bb2b9c",
+          "functions": [
+            "selections",
+            "plan_selections",
+            "verify_receipts",
+            "verify_selected_receipts"
+          ]
+        }
+      ],
+      "observation": "The initial 9bb94ff610de7adfbdc8956a8f16d151c77afd81 candidate applied a checkout-bound verifier to a historical worktree and validated only selected fields. The final adapter generates a no-inventory dry-run template through current trusted imports, validates the closed transport schemas, composes only checked observations with pure helpers, and compares all 58 internal output files byte for byte.",
+      "interpretation": "Static receiving now has a complete canonical output comparison without importing or executing historical producer modules. This is not evidence that hosted execution passed.",
+      "recommended_action": "Retain the unchanged original checkout guard, pure helper split and exact canonical byte comparison; exercise through hosted receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "A public profile approval must bind the finite path sets, reviewed seed and future-run rights boundary.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "read_profile",
+            "require_source",
+            "reviewed_contract",
+            "mutable_code_path",
+            "receive_source"
+          ]
+        },
+        {
+          "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review.json",
+          "git_blob": "5c29a8f176a37fdc42173c326d9f1d886e5ec1e8",
+          "bytes": 44169,
+          "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837"
+        }
+      ],
+      "observation": "The initial review check accepted status and member count without binding the exact layout. The final source guard checks all 61 member paths, 62 source paths, notices, 11 explicitly permitted control paths and seed identity against the hash-bound independent V2 approval. Source receiving pins data, rights, notices and protocols to approved bytes; permitted controls and code must still be exact producer Git bytes and reproduce the current canonical output.",
+      "interpretation": "A different same-sized path family cannot reuse this review. The scope is finite public planning; a new data family, new path layout or changed data/rights bytes requires a new review.",
+      "recommended_action": "Keep V1 unchanged at its historical path and the canonical V2 hash binding. Do not describe this profile as approval of every future analysis or restricted input.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Expiry of temporary Actions artifacts must not invalidate an already preserved exact Hub copy.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "retained_source",
+            "receive_run",
+            "preserve"
+          ]
+        }
+      ],
+      "observation": "The initial adapter required an Actions artifact download on every cycle. Final retained_source recovers only from an immutable Hub revision with one carrier identity, a matching profile, an ancestor publisher revision and exact run/head binding; receive_run re-verifies original archive bytes, source closure and canonical outputs. Provider requalification remains an explicit exclusion and coverage_complete remains false.",
+      "interpretation": "Retained provenance and fresh provider qualification are separate. Missing or expired provider data is not converted into scientific or transport requalification success.",
+      "recommended_action": "Retain provider holds, immutable recovery identities and exact byte checks; an unavailable provider with no valid retained object remains unavailable.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "A retained seed carrier must have the original reviewed identity, and a known expired provider identity must agree with recovery.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "ProviderUnavailable",
+            "validate_seed",
+            "source_artifact",
+            "retained_source",
+            "preserve"
+          ]
+        },
+        {
+          "repair_blob": "7ad1ca42d9cfb3231d4ec32c3319499ee79690d2"
+        }
+      ],
+      "observation": "In 1e384d1dae24632887038407cac6cee0a5bd4717 and 8d2dbff39a7bac0e4b4aadcbdb133632ce92f20f, the fallback did not repeat the exact seed carrier check and an expired provider's known identity was discarded. The 7ad1ca42d9cfb3231d4ec32c3319499ee79690d2 repair, retained in the final candidate, shares validate_seed across live and recovered sources and carries expired provider source metadata through ProviderUnavailable for equality checking before recovery.",
+      "interpretation": "Matching member bytes alone cannot establish the identity of the original ZIP carrier. The final branch now enforces carrier identity and rejects disagreement with available provider evidence.",
+      "recommended_action": "Keep both identity predicates and their hosted regressions; a mismatch must not become an availability hold.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-05",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Final retention verification must read actual payload bytes rather than relying only on LFS metadata.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "receive_source",
+            "verify_source_archive",
+            "preserve"
+          ]
+        }
+      ],
+      "observation": "The initial remote verification could accept LFS metadata without reading the source-context carrier. Final publication downloads and hashes all five per-run payloads at the resulting immutable Hub revision, then checks every original archive member and every source companion member. The source companion uses fixed ZIP_STORED entries, timestamps and regular-file modes.",
+      "interpretation": "Both original and companion whole-container identity and member identity are covered by the production path. Actual successful readback has not yet been observed for this candidate.",
+      "recommended_action": "Require a successful hosted immutable_planning_readback receipt before claiming durable preservation.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-06",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Publisher authority and provider selection must remain bound through the final write.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "require_source",
+            "source_artifact",
+            "payload_inventory",
+            "preserve"
+          ]
+        },
+        {
+          "path": "tools/hf-release/publisher.py",
+          "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+          "functions": [
+            "commit_verified_payloads",
+            "verify_remote"
+          ]
+        }
+      ],
+      "observation": "The final adapter compares upload selection and payload inventories with the preceding dry receipt, rechecks live provider identity, waits for Strict, and rechecks current protected-main authority after existing-object reads immediately before additions are committed. Existing paths are verified; differing bytes fail, while missing objects may be added through the existing optimistic-parent publisher.",
+      "interpretation": "The implementation preserves the existing publisher's authority and concurrency boundary. A partial family is not treated as complete; final verification covers the complete requested family after additions.",
+      "recommended_action": "Keep final current-source checks and complete readback. No source status or engineering result may release scientific holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-07",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Run discovery must retain reviewed historical attempts and state incomplete coverage.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "validate_run",
+            "discover_runs",
+            "source_artifact",
+            "preserve"
+          ]
+        }
+      ],
+      "observation": "The final discovery enumerates prior attempts as well as the latest attempt, requires the exact reviewed seed attempt and validates successful workflow_dispatch main runs in the same public repository/workflow. Failed or incomplete attempts are excluded explicitly. The reviewed capacity is at most 100 runs/attempts; exceeding it fails closed.",
+      "interpretation": "Rerunning the seed does not erase attempt 1 from receiving. This bounded profile does not promise indefinite discovery beyond its capacity.",
+      "recommended_action": "Preserve exact attempt identities and explicit exclusions. Any capacity extension requires a concrete reviewed change.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-08",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Immutable recovery downloads must be bounded before transfer.",
+      "evidence": [
+        {
+          "path": "tools/hf-release/rare_disease_evidence.py",
+          "git_blob": "9742d73a0f7054d04a5da0e589c9dc5862c2227a",
+          "functions": [
+            "bound_hub_file",
+            "retained_source",
+            "receive_run"
+          ]
+        }
+      ],
+      "observation": "The 7ad1ca42d9cfb3231d4ec32c3319499ee79690d2 candidate enforced size after downloading retained metadata and ZIPs. The final 9742d73a0f7054d04a5da0e589c9dc5862c2227a candidate checks exact-revision metadata for one regular RepoFile at the expected path before transfer: verification JSON at MAX_MEMBER, original carrier at MAX_ARCHIVE and exact expected size, source companion at MAX_SOURCE plus ZIP overhead. All later byte/hash checks remain.",
+      "interpretation": "The advertised receiving resource limits apply before these retained transfers. This static observation is not a load-test result.",
+      "recommended_action": "Retain the immutable metadata preflight and post-download identity checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-09",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The new workflow route must reuse the trusted publisher and preserve existing branches.",
+      "evidence": [
+        {
+          "path": ".github/workflows/publish-hf.yml",
+          "git_blob": "16030a38b8067cce4d1f8a6ea417ba26e32ab84e",
+          "comparison_base": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+        }
+      ],
+      "observation": "The reviewed workflow 16030a38b8067cce4d1f8a6ea417ba26e32ab84e adds the hosted-rare-disease route, exact-source full-history checkout, existing Strict gate, dry then upload receipt binding, scoped HF credentials, always-uploaded evidence and cleanup. Removing the two target-list extensions and appended job reproduced the d4fe workflow body in the static comparison.",
+      "interpretation": "No separate scheduler or alternative upload service is introduced. PR444's later independent Gold fetch-depth fix is outside this blob and must be retained when the integrator receives current main.",
+      "recommended_action": "Preserve the independent shared-workflow change during serial integration and rerun required hosted gates on the final receiving tree.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RET-10",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Hosted validation and actual retention must be observed before operational acceptance.",
+      "evidence": [
+        {
+          "pull_request": "https://github.com/edithatogo/rare-venomics/pull/448",
+          "draft_head_observed_by_integrator": "92867ddb8cbc69b97eca29fc0907fa3ed588fafb",
+          "execution_observed_by_this_reviewer": false
+        }
+      ],
+      "observation": "No final hosted unit-test, Strict, native-hook, publisher execution, current-main receiving or immutable-Hub readback result has been observed by this reviewer for the final reviewed overlay. No local tests or native analysis were run in this reviewer context.",
+      "interpretation": "Static repairs are received, but CI, operational publication and scientific acceptance remain separate unfulfilled gates.",
+      "recommended_action": "Run the repository-required hosted checks against the integrated candidate, receive exact current main, then execute the approved publisher route and inspect immutable readback evidence. Add actual outcome evidence in a later receipt rather than rewriting this review as if those actions had occurred.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "RD-RET-01",
+    "RD-RET-02",
+    "RD-RET-03",
+    "RD-RET-04",
+    "RD-RET-05",
+    "RD-RET-06",
+    "RD-RET-07",
+    "RD-RET-08"
+  ],
+  "strongest_alternative_explanation": "A successful archive upload could preserve a stale or different carrier, an incomplete source closure or self-reported observations while being mistaken for fresh provider qualification or scientific completion. The reviewed receiver separates these claims and leaves unobserved execution held.",
+  "attempted_falsification": {
+    "mode": "static source and provenance challenge only",
+    "actual_checks": [
+      "Traced the initial historical-checkout verifier mismatch and rechecked the pure canonical reconstruction repair.",
+      "Compared finite review scope with all archive/source/notices/control path bindings.",
+      "Challenged original-carrier identity when a same-member retained archive or expired provider could otherwise be substituted; re-read the shared seed and preserved-provider-identity fix.",
+      "Traced Actions expiry to immutable-Hub fallback and verified separate provider holds.",
+      "Traced all five final payload downloads and both ZIP member checks, including LFS-backed container reads.",
+      "Checked the last current-source guard, dry/upload selection equality and existing-object collision behavior.",
+      "Checked explicit failed/incomplete attempts, preserved seed attempt 1 and finite-capacity handling.",
+      "Checked immutable-revision metadata size preflight before restored transfers."
+    ],
+    "not_executed": [
+      "No synthetic failure cases were executed in this reviewer context.",
+      "No local repository tests, scientific kernels, old producer code or matrix downloads.",
+      "No publisher upload or post-merge receiving by this reviewer."
+    ]
+  },
+  "decision": {
+    "status": "static_received_hosted_pending",
+    "static_findings_resolved": [
+      "RD-RET-01",
+      "RD-RET-02",
+      "RD-RET-03",
+      "RD-RET-04",
+      "RD-RET-05",
+      "RD-RET-06",
+      "RD-RET-07",
+      "RD-RET-08",
+      "RD-RET-09"
+    ],
+    "held_findings": [
+      "RD-RET-10"
+    ],
+    "scientific_admission": false,
+    "clinical_or_biological_inference": false,
+    "operational_retention_verified": false,
+    "ci_pass_claimed": false,
+    "approval_scope": "Exact reviewed static implementation overlay may proceed to hosted validation and current-main receiving under the repository's existing gates."
+  },
+  "decision_impact": "The review closes the observed static implementation defects and preserves explicit holds for hosted execution, final source integration and actual immutable retention. It grants no new scientific, identity, cohort, QC or rights approval.",
+  "limitations": [
+    "One actual independent agent reviewed two engineering scopes; this is not two independent reviewers.",
+    "The final overlay has not yet been observed as a completed hosted run or received main tree.",
+    "No model coefficients, native fits, biological replication, post-QC rank or cohort eligibility were assessed or promoted.",
+    "The 61-member/62-source public planning layout is finite; unknown layouts and data families require review, and the 100-run/attempt discovery bound remains explicit.",
+    "Whole matrices remain at immutable governed file references. The receiver's metadata/source preservation is not new acquisition or permission to redistribute underlying source datasets.",
+    "Two earlier canonical metadata objects remain unrecovered within the separately reported bounded storage/Hub search; this retention implementation does not fabricate or replace them."
+  ],
+  "evidence": {
+    "review_contract": {
+      "path": "research/contracts/agentic-panel-review-v2.json",
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a"
+    },
+    "seed": {
+      "run_id": 50565030576,
+      "run_attempt": 1,
+      "workflow_id": 458961521,
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "artifact_id": 17341066182,
+      "artifact_name": "rare-disease-plan-50565030576-1",
+      "archive_bytes": 251041,
+      "archive_sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+      "output_manifest_sha256": "a665e49dcc6ba38fd6917d0409ad3d964e4ed63fbf7eda2ac9a9fe52385f5119",
+      "raw_frozen_inventory_sha256": "6014b3aedc3ecc3ad74c0e5f7e694cce4a05d7287c4a0895a5e19caeab9177b0",
+      "semantic_freeze_id": "4a48730121c6233ad24c39b5ddd5dcfa6f635c021b208e8fd467a74b9f0cd6e2",
+      "all_57_manifested_object_bytes_checked": true,
+      "seed_source_closure_verification_by_publisher": "required; not claimed by the independent profile review",
+      "scientific_admission": false
+    },
+    "candidate_history": [
+      "9bb94ff610de7adfbdc8956a8f16d151c77afd81",
+      "242aaedaf4a4e07db9cd4540ae9114f6d3c23a98",
+      "1e384d1dae24632887038407cac6cee0a5bd4717",
+      "8d2dbff39a7bac0e4b4aadcbdb133632ce92f20f",
+      "7ad1ca42d9cfb3231d4ec32c3319499ee79690d2",
+      "9742d73a0f7054d04a5da0e589c9dc5862c2227a"
+    ],
+    "required_future_evidence": [
+      "Integrated exact candidate tree and applicable current-main identity.",
+      "Hosted tests and required Strict/native-hook outcomes for that tree.",
+      "Exact hosted publisher command/runtime/lockfile and dry/upload receipts.",
+      "Immutable Hub commit plus actual readback hashes and member inventories for every preserved run.",
+      "Readable qualification summary preserving finding IDs and held outcome."
+    ]
+  }
+}
