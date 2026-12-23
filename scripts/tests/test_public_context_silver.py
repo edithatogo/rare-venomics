@@ -1,0 +1,78 @@
+"""Synthetic contract cases for the fixed public-context Silver receiver."""
+
+from __future__ import annotations
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+MODULE = (
+    Path(__file__).resolve().parents[2]
+    / "research/qualification/public-context-silver-2026-12-23/qualify.py"
+)
+SPEC = importlib.util.spec_from_file_location("public_context_silver", MODULE)
+assert SPEC is not None and SPEC.loader is not None
+receiver = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(receiver)
+
+POP = b"sa3_code_2021,mesh_block_count,persons_2021,dwellings_2021\n10001,10,0,2\n"
+SEIFA_HEADER = (
+    "geography_code,geography_name,geography_vintage,population_reference_year,"
+    "included_population,excluded_population,total_population_in_source,"
+    "included_population_fraction,population_in_sa1_irsd_below_900,"
+    "share_below_900_in_included_population,status,measure_type,geography_type\n"
+)
+MEASURE = "distribution_of_area_scores_not_individual_disadvantage"
+SEIFA = (
+    SEIFA_HEADER + f"10001,Example,ASGS2021,2021,8,2,10,0.8,4,0.5,observed,{MEASURE},SA3\n"
+).encode()
+
+
+class TestPublicContextSilver(unittest.TestCase):
+    def test_population_keeps_code_year_and_observed_zero(self):
+        row = receiver.normalize("population", POP)[0]
+        self.assertEqual(row["geography_code"], "10001")
+        self.assertEqual(row["geography_vintage"], "ASGS2021")
+        self.assertEqual(row["population_reference_year"], 2021)
+        self.assertEqual(row["persons_2021"], 0)
+
+    def test_population_rejects_duplicate_negative_and_ragged_rows(self):
+        for bad in (
+            POP + b"10001,10,0,2\n",
+            POP.replace(b",0,2", b",-1,2"),
+            POP.replace(b",0,2", b",0"),
+            POP.replace(b"10001", b"10000"),
+            POP.replace(b"persons_2021", b"population"),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                receiver.normalize("population", bad)
+
+    def test_seifa_preserves_source_denominators(self):
+        row = receiver.normalize("seifa", SEIFA)[0]
+        self.assertEqual(row["included_population"], 8)
+        self.assertEqual(row["excluded_population"], 2)
+        self.assertEqual(row["total_population_in_source"], 10)
+        self.assertEqual(row["share_below_900_in_included_population"], 0.5)
+
+    def test_seifa_keeps_missing_share_distinct_from_zero(self):
+        raw = (
+            SEIFA_HEADER
+            + f"10001,Example,ASGS2021,2021,0,0,0,,0,,no_scored_population,{MEASURE},SA3\n"
+        ).encode()
+        row = receiver.normalize("seifa", raw)[0]
+        self.assertIsNone(row["included_population_fraction"])
+        self.assertIsNone(row["share_below_900_in_included_population"])
+
+    def test_seifa_rejects_inconsistent_counts_fractions_and_vintage(self):
+        for bad in (
+            SEIFA.replace(b",8,2,10,", b",8,2,11,"),
+            SEIFA.replace(b",0.8,", b",0.9,"),
+            SEIFA.replace(b",0.5,", b",nan,"),
+            SEIFA.replace(b",0.5,", b",,"),
+            SEIFA.replace(b"ASGS2021", b"ASGS2026"),
+            SEIFA.replace(b",SA3", b",STATE"),
+            SEIFA.replace(b",observed,", b",no_scored_population,"),
+            SEIFA.replace(b",4,0.5,", b",9,0.5,"),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                receiver.normalize("seifa", bad)
