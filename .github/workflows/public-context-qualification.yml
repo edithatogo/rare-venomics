@@ -15,6 +15,12 @@ on:
       replay-sha256:
         description: Exact aggregate replay byte identity
         value: ${{ jobs.aggregate-replay.outputs.replay-sha256 }}
+      platinum-artifact-id:
+        description: Public service-planning synthesis qualification artifact
+        value: ${{ jobs.platinum-synthesis.outputs.artifact-id }}
+      platinum-manifest-sha256:
+        description: Exact synthesis manifest byte identity
+        value: ${{ jobs.platinum-synthesis.outputs.manifest-sha256 }}
   pull_request:
     paths:
       - 'research/qualification/public-context-silver-2026-12-23/**'
@@ -176,5 +182,69 @@ jobs:
         with:
           name: public-aggregate-replay-${{ github.run_attempt }}
           path: ${{ runner.temp }}/public-aggregate-replay/
+          if-no-files-found: error
+          retention-days: 14
+
+  platinum-synthesis:
+    needs: [summarize, aggregate-replay]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      manifest-sha256: ${{ steps.seal.outputs.manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive same-run public source-support summary
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.summarize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/platinum-support-input
+      - name: Receive same-run public aggregate replay
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.aggregate-replay.outputs.artifact-id }}
+          path: ${{ runner.temp }}/platinum-replay-input
+      - name: Qualify bounded service-planning synthesis
+        env:
+          SUPPORT_SHA256: ${{ needs.summarize.outputs.summary-sha256 }}
+          REPLAY_SHA256: ${{ needs.aggregate-replay.outputs.replay-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python research/qualification/public-context-silver-2026-12-23/platinum_synthesis.py \
+            --support-summary "$RUNNER_TEMP/platinum-support-input/source-support-summary.json" \
+            --support-sha256 "$SUPPORT_SHA256" \
+            --aggregate-replay "$RUNNER_TEMP/platinum-replay-input/aggregate-replay.json" \
+            --replay-sha256 "$REPLAY_SHA256" \
+            --output-dir "$RUNNER_TEMP/public-platinum-candidate"
+      - name: Seal and verify complete candidate family
+        id: seal
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/public-platinum-candidate"
+          test -f "$root/manifest.json" && test ! -L "$root/manifest.json"
+          test "$(find "$root" -maxdepth 1 -type f | wc -l)" -eq 3
+          test "$(jq '.files | length' "$root/manifest.json")" -eq 2
+          for name in evidence-register.json evidence-brief.md; do
+            test -f "$root/$name" && test ! -L "$root/$name"
+            expected="$(jq -er --arg name "$name" '.files[] | select(.path == $name) | .sha256' "$root/manifest.json")"
+            [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+            printf '%s  %s\n' "$expected" "$root/$name" | sha256sum --check --strict
+          done
+          digest="$(sha256sum "$root/manifest.json" | cut -d ' ' -f 1)"
+          echo "manifest-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-platinum-candidate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-platinum-candidate/
           if-no-files-found: error
           retention-days: 14
