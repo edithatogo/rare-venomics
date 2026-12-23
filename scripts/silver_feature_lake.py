@@ -95,6 +95,66 @@ def load_silver_schemas(root: Path = ROOT) -> dict[str, Any]:
         for table in ("required_columns", "sample_metadata_columns", "feature_map_columns"):
             if table in spec:
                 table_types(spec, table, schemas)
+    if "area_context" in schemas:
+        raw_area: object = schemas["area_context"]
+        if not isinstance(raw_area, dict):
+            raise ValueError("Invalid held area-context contract")
+        area = cast(dict[str, Any], raw_area)
+        raw_tables: object = area.get("tables")
+        if (
+            area.get("dataset_id") != "abs_sa3_2021"
+            or area.get("scope") != "public_derived_area_context_only"
+            or area.get("geography_type") != "SA3"
+            or area.get("geography_vintage") != "ASGS2021"
+            or area.get("population_reference_year") != 2021
+            or area.get("different_denominator_support_preserved") is not True
+            or any(
+                area.get(key) is not False
+                for key in (
+                    "joined_tables",
+                    "current_erp_or_clinical_denominator",
+                    "publication_verified",
+                    "scientific_admission",
+                )
+            )
+            or not isinstance(raw_tables, dict)
+        ):
+            raise ValueError("Invalid held area-context contract")
+        area_tables = cast(dict[str, Any], raw_tables)
+        if set(area_tables) != {"population", "seifa"}:
+            raise ValueError("Invalid held area-context contract")
+        for name, raw_table in area_tables.items():
+            if not isinstance(raw_table, dict):
+                raise ValueError("Invalid area-context table descriptor")
+            table = cast(dict[str, Any], raw_table)
+            raw_columns: object = table.get("column_types")
+            raw_nullable: object = table.get("nullable_columns")
+            if (
+                not isinstance(raw_columns, dict)
+                or not isinstance(raw_nullable, list)
+                or table.get("output") != f"{name}.parquet"
+                or any(
+                    type(table.get(key)) is not int or table[key] <= 0
+                    for key in ("source_bytes", "output_bytes", "rows")
+                )
+                or any(
+                    not isinstance(table.get(key), str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", table[key])
+                    for key in ("source_sha256", "output_sha256")
+                )
+            ):
+                raise ValueError("Invalid area-context table descriptor")
+            columns = cast(dict[str, str], raw_columns)
+            if columns.get("geography_code") != "string":
+                raise ValueError("Invalid area-context geography code")
+            table_types(
+                {
+                    "columns": list(columns),
+                    "nullable_columns": {"columns": cast(list[object], raw_nullable)},
+                },
+                "columns",
+                {"column_types": columns},
+            )
     return schemas
 
 
@@ -434,6 +494,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
         "table_count": len(tables),
         "modality_counts": modality_counts,
         "tables": tables,
+        "area_context": schemas.get("area_context"),
         "unresolved_datasets": sorted(unresolved_datasets),
         "zero_local_retention": True,
     }
