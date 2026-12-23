@@ -98,6 +98,8 @@ dated reproducible census, not a promise to find every future deposit.
 
 ## 3. Capability tranches and receiving gates
 
+The [public-context Silver receiving candidate](../../../research/qualification/public-context-silver-2026-12-23/README.md) extends the existing received AIHW slice with two fixed, source-linked public ABS-derived reference tables. Actual hosted materialization and publication remain separate incumbent T08 receiving steps.
+
 These are deliverable groupings, not new milestone IDs or status claims.
 Use the canonical [dependencies](../../dependencies.json) and existing active
 packages; their owners integrate changes to reserved paths. Independent,
