@@ -76,3 +76,52 @@ class TestPublicContextSilver(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 receiver.normalize("seifa", bad)
+
+    def test_support_summary_keeps_sources_and_nulls_separate(self):
+        population = receiver.normalize("population", POP)
+        seifa = receiver.normalize("seifa", SEIFA)
+        self.assertEqual(
+            receiver.summarize_rows("population", population),
+            {
+                "rows": 1,
+                "source_totals": {
+                    "mesh_block_count": 10,
+                    "persons_2021": 0,
+                    "dwellings_2021": 2,
+                },
+                "observed_zero_counts": {
+                    "mesh_block_count": 0,
+                    "persons_2021": 1,
+                    "dwellings_2021": 0,
+                },
+                "null_fractions": {},
+            },
+        )
+        support = receiver.summarize_rows("seifa", seifa)
+        self.assertEqual(support["source_totals"]["total_population_in_source"], 10)
+        self.assertEqual(support["source_totals"]["included_population"], 8)
+        self.assertEqual(support["null_fractions"]["included_population_fraction"], 0)
+
+    def test_support_summary_rejects_invalid_grain_and_counts(self):
+        row = receiver.normalize("population", POP)[0]
+        for bad in (
+            [],
+            [row, row],
+            [{**row, "geography_vintage": "ASGS2026"}],
+            [{**row, "persons_2021": -1}],
+            [{**row, "persons_2021": True}],
+            [{**row, "geography_type": "STATE"}],
+            [{**row, "population_reference_year": 2026}],
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                receiver.summarize_rows("population", bad)
+
+    def test_support_summary_counts_undefined_fractions_not_as_zeros(self):
+        raw = (
+            SEIFA_HEADER
+            + f"10001,Example,ASGS2021,2021,0,0,0,,0,,no_scored_population,{MEASURE},SA3\n"
+        ).encode()
+        support = receiver.summarize_rows("seifa", receiver.normalize("seifa", raw))
+        self.assertEqual(support["null_fractions"]["included_population_fraction"], 1)
+        self.assertEqual(support["null_fractions"]["share_below_900_in_included_population"], 1)
+        self.assertEqual(support["observed_zero_counts"]["included_population"], 1)
