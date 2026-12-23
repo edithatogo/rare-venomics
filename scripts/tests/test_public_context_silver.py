@@ -181,3 +181,93 @@ class TestPublicAggregateReplay(unittest.TestCase):
         for bad in (rows[:-1], rows[:-1] + [rows[0]], [{**rows[0], "count": 2}, *rows[1:]]):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 mod.verify_partition(bad)
+
+
+class TestPublicPlatinumCandidate(unittest.TestCase):
+    @staticmethod
+    def module():
+        path = MODULE.with_name("platinum_synthesis.py")
+        spec = importlib.util.spec_from_file_location("public_platinum_synthesis", path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    @staticmethod
+    def fixture():
+        source = {
+            "financial_year": "2021-22",
+            "venomous_administrative_case_total": 12,
+            "population_rates_recomputed": False,
+            "suppressed_cells_reconstructed": False,
+            "suppression_literal": "n.p. ",
+            "Table6": [],
+            "Table7": [],
+            "Table7_C_to_H_meaning": [],
+            "published_value_representation": "source literals",
+        }
+        gold = {
+            "aihw_projection_sha256": "a" * 64,
+            "private_rows_exported": False,
+            "australia": source,
+            "avip_separate_denominator_audit": {
+                "reference_years": [2002, 2020],
+                "unit": "published_NHMD_hospital_separation_aggregate_not_unique_person",
+                "table1_cohort_total": 25,
+                "table2_age_sum": 25,
+                "table2_sex_sum": 25,
+                "table3_caption_rate_vs_columns_count_mismatch": True,
+                "table3_remoteness_residual_against_overall_total": 2,
+                "table3_state_residual_against_overall_total": 1,
+                "table4_A_residual_against_overall_total": 3,
+                "new_population_rates_or_trend_models_fitted": False,
+                "residuals_are_unexplained_source_denominator_differences_not_imputed_missing_people": True,
+            },
+        }
+        replay = {
+            "clinical": {
+                "source": {"sha256": "a" * 64},
+                "financial_year": "2021-22",
+                "exclusive_category_denominator": 12,
+                "unique_people_estimated": False,
+            },
+            "epidemiology": {
+                "age_and_remoteness_strata": [],
+                "animal_categories": [],
+                "published_category_column_meanings": [],
+                "published_value_representation": "source literals",
+                "suppression_literal": "n.p. ",
+                "population_rates_recomputed": False,
+                "suppressed_cells_reconstructed": False,
+                "population_context_joined": False,
+            },
+        }
+        return gold, replay
+
+    def test_historical_synthesis_never_pools_overlapping_sources(self):
+        mod = self.module()
+        gold, replay = self.fixture()
+        evidence = mod.historical_evidence(gold, replay)
+        self.assertEqual(evidence["aihw"]["published_total"], 12)
+        self.assertEqual(evidence["avip"]["table1_cohort_total"], 25)
+        self.assertFalse(evidence["independent_cohorts_established"])
+        self.assertFalse(evidence["pooled_total_calculated"])
+        self.assertEqual(evidence["avip"]["table3_state_residual_against_overall_total"], 1)
+
+    def test_historical_synthesis_refuses_incompatible_replay(self):
+        mod = self.module()
+        gold, replay = self.fixture()
+        replay["clinical"]["exclusive_category_denominator"] = 13
+        with self.assertRaises(ValueError):
+            mod.historical_evidence(gold, replay)
+
+    def test_historical_synthesis_refuses_reconstructed_or_trend_values(self):
+        mod = self.module()
+        gold, replay = self.fixture()
+        gold["avip_separate_denominator_audit"]["new_population_rates_or_trend_models_fitted"] = True
+        with self.assertRaises(ValueError):
+            mod.historical_evidence(gold, replay)
+        gold, replay = self.fixture()
+        replay["epidemiology"]["suppressed_cells_reconstructed"] = True
+        with self.assertRaises(ValueError):
+            mod.historical_evidence(gold, replay)
