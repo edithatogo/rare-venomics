@@ -9,6 +9,12 @@ on:
       summary-sha256:
         description: Exact summary byte identity
         value: ${{ jobs.summarize.outputs.summary-sha256 }}
+      replay-artifact-id:
+        description: Public aggregate replay and synthetic funding qualification
+        value: ${{ jobs.aggregate-replay.outputs.artifact-id }}
+      replay-sha256:
+        description: Exact aggregate replay byte identity
+        value: ${{ jobs.aggregate-replay.outputs.replay-sha256 }}
   pull_request:
     paths:
       - 'research/qualification/public-context-silver-2026-12-23/**'
@@ -112,5 +118,63 @@ jobs:
         with:
           name: public-context-summary-${{ github.run_attempt }}
           path: ${{ runner.temp }}/public-context-summary/
+          if-no-files-found: error
+          retention-days: 14
+
+  aggregate-replay:
+    needs: summarize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      replay-sha256: ${{ steps.seal.outputs.replay-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive the same-run public source-support summary
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.summarize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/public-context-summary-input
+      - name: Receive fixed public Dapane price reference
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 --max-filesize 4096 \
+            --output "$RUNNER_TEMP/dapane-pricing-constants.json" \
+            'https://raw.githubusercontent.com/edithatogo/dapane/41a34e1be3136ad714675aee0d82bdf015ee13ab/providers/mchs/nwau_py/data/pricing_constants.json'
+          test "$(git hash-object --no-filters "$RUNNER_TEMP/dapane-pricing-constants.json")" = \
+            '90172c3fe820ae86fd2a83f2e7917395d95c3cad'
+      - name: Replay published aggregates and qualify illustrative funding quotes
+        env:
+          SUPPORT_SHA256: ${{ needs.summarize.outputs.summary-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python research/qualification/public-context-silver-2026-12-23/aggregate_replay.py \
+            --support-summary "$RUNNER_TEMP/public-context-summary-input/source-support-summary.json" \
+            --support-sha256 "$SUPPORT_SHA256" \
+            --pricing-input "$RUNNER_TEMP/dapane-pricing-constants.json" \
+            --output-dir "$RUNNER_TEMP/public-aggregate-replay"
+      - name: Seal exact aggregate replay
+        id: seal
+        run: |
+          set -euo pipefail
+          replay="$RUNNER_TEMP/public-aggregate-replay/aggregate-replay.json"
+          test -f "$replay" && test ! -L "$replay"
+          digest="$(sha256sum "$replay" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "replay-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-aggregate-replay-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-aggregate-replay/
           if-no-files-found: error
           retention-days: 14
