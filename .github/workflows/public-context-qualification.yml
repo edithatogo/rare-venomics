@@ -1,0 +1,116 @@
+name: Public context analytical qualification
+
+on:
+  workflow_call:
+    outputs:
+      artifact-id:
+        description: Same-run public source-support summary artifact
+        value: ${{ jobs.summarize.outputs.artifact-id }}
+      summary-sha256:
+        description: Exact summary byte identity
+        value: ${{ jobs.summarize.outputs.summary-sha256 }}
+  pull_request:
+    paths:
+      - 'research/qualification/public-context-silver-2026-12-23/**'
+      - 'scripts/tests/test_public_context_silver.py'
+      - '.github/workflows/public-context-qualification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  normalize:
+    if: github.repository == 'edithatogo/rare-venomics' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      receipt-sha256: ${{ steps.seal.outputs.receipt-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Run synthetic source and summary controls
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m unittest discover -s scripts/tests -p test_public_context_silver.py -v
+      - name: Materialize the two fixed public source tables
+        id: qualify
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/public-context-silver-2026-12-23/qualify.py \
+            --output-dir "$RUNNER_TEMP/public-context-silver"
+      - name: Seal the exact producer receipt
+        id: seal
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/public-context-silver/normalization.json"
+          test -f "$receipt" && test ! -L "$receipt"
+          digest="$(sha256sum "$receipt" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "receipt-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-context-silver-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-context-silver/
+          if-no-files-found: error
+          retention-days: 14
+
+  summarize:
+    needs: normalize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      summary-sha256: ${{ steps.seal.outputs.summary-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's exact normalization artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.normalize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/public-context-input
+      - name: Validate the handoff and summarize separate source support
+        env:
+          RECEIPT_SHA256: ${{ needs.normalize.outputs.receipt-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/public-context-silver-2026-12-23/qualify.py \
+            --input-dir "$RUNNER_TEMP/public-context-input" \
+            --receipt-sha256 "$RECEIPT_SHA256" \
+            --output-dir "$RUNNER_TEMP/public-context-summary"
+      - name: Seal the engineering summary
+        id: seal
+        run: |
+          set -euo pipefail
+          summary="$RUNNER_TEMP/public-context-summary/source-support-summary.json"
+          test -f "$summary" && test ! -L "$summary"
+          digest="$(sha256sum "$summary" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "summary-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-context-summary-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-context-summary/
+          if-no-files-found: error
+          retention-days: 14
