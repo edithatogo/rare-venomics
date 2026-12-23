@@ -264,7 +264,9 @@ class TestPublicPlatinumCandidate(unittest.TestCase):
     def test_historical_synthesis_refuses_reconstructed_or_trend_values(self):
         mod = self.module()
         gold, replay = self.fixture()
-        gold["avip_separate_denominator_audit"]["new_population_rates_or_trend_models_fitted"] = True
+        gold["avip_separate_denominator_audit"]["new_population_rates_or_trend_models_fitted"] = (
+            True
+        )
         with self.assertRaises(ValueError):
             mod.historical_evidence(gold, replay)
         gold, replay = self.fixture()
