@@ -1,0 +1,238 @@
+# Open-data toxinology and toxicology capability roadmap
+
+Owner direction: 23 December 2026 (Australia/Brisbane). Planning audit base:
+[052ce446c0d07c45549a8b1f6213e207909a643c](https://github.com/edithatogo/rare-venomics/commit/052ce446c0d07c45549a8b1f6213e207909a643c).
+This is an additive capability plan, not another readiness ledger, scientific
+protocol or claim of execution. Apply Ponytail (full): extend existing owners,
+contracts and hosted workflows; no duplicate catalogue, engine or publisher.
+
+## 1. Scope and admission
+
+Start with Irukandji syndrome, associated taxa and Australian marine
+envenomation. Expand the same capabilities to other marine/terrestrial
+envenomation, clinical poisoning, environmental exposure and public-health
+burden, with relevant international comparators. Define each discovery census
+by provider, topic, taxonomic aliases, geography, time, version and cutoff.
+
+**Public/open only for new work.** Require legitimate ordinary public access
+without privileged accounts, individual application, custodian permission or
+private routes, plus a verified compatible research-use basis. Public
+availability, open licensing, noncommercial terms and redistribution are
+distinct. Mirror only exact objects with verified public redistribution
+rights. Eligible public but non-redistributable sources may remain
+source-linked with lawful ordinary public retrieval; no private mirror as a
+workaround. If reuse itself is unclear, hold. Private, controlled, request-only,
+confidential and unreleased payloads are excluded: no requests, downloads,
+ingestion, analysis or new consumer linkage. Record only lawfully public
+metadata and the exclusion reason. Preserve immutable historical receipts and
+frozen results without reopening them or selecting private inputs for this
+extension. Do not infer that prior owner authority makes a dataset open.
+
+Public clinical material still requires privacy review, safe aggregation,
+source-specific ethics and disclosure controls. Exclude identifying narratives,
+row keys, identifying combinations and small-cell disclosure from release or
+retrieval indexes. Biomedical work is observational, descriptive and clinical:
+no toxin design, optimisation, functional enhancement, new experimental
+perturbations or unsafe aggregation. No sequence or assay payload is selected
+merely because it is public; apply existing domain safety and relevance gates.
+
+All discovery, acquisition, normalisation, quantitative analyses, validation
+and artifact generation for this extension run on eligible GitHub Actions
+runners. Reuse existing reviewed workflow calls and resource budgets; no local
+analysis, private compute or external compute dispatch. Hugging Face stores
+eligible immutable artifacts through the existing trusted publisher and actual
+readback. No blanket publication, clinical deployment, paid compute or
+third-party contact is authorised by this plan.
+
+## 2. Source completeness audit and discovery
+
+Preserve the following starting evidence without repeating completed work:
+
+- [V01 source register](../v01-toxinology/sources.md) and
+  [12 December qualification](../../../research/qualification/venomics-evidence-resolution-2026-12-12/README.md):
+  original October 2017 CSV and historical WFS (265 keys), expanded November
+  2018 CSV (1,081 keys), and CSIRO IPT versions 1.0, 1.10 and 1.11 (same
+  expanded keys). Source records are not unique cases, people or independent
+  cohorts. The underlying unreleased database and forecasting input, native
+  historical workbook and unknown linkage retain their distinct dispositions.
+- [13 December clinical inventory](../../../research/analyses/irukandji-clinical-information-2026-12-13/README.md):
+  1,013 source-classified sting rows, 51-field codebook, and 17-field literal
+  audit. Public aggregate evidence release only; do not re-ingest private
+  clinical profiles or count all rows as confirmed Irukandji.
+- [V02 source census](../../../research/qualification/v02-data-inclusion-2026-12-14/README.md):
+  nine historical entries and thirteen later source families; explicitly not
+  exhaustive. Selected originals and source references differ from complete
+  file inventories. Existing private source material is not a new input.
+- [18-source envenomation coverage](../../../research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json):
+  retain denominator, pending/held dispositions and original receipts.
+  The incumbent T09 package owns its completion. Do not restart it.
+- [Clinical release receiving](../../../research/qualification/dependency-refresh-2026-12-13/pr257-clinical-receiving.json):
+  41 remote objects at Hub revision 48f963be2bcfd961a115c208ee531a1db8f0a3cc.
+  Retain the overall workflow failure despite the verified bounded release.
+  Current independent full-Hub census remains a future hosted task.
+
+Priority discovery leads (not newly verified acquisitions):
+
+| Domain | Public sources to census |
+| --- | --- |
+| CSIRO and marine data | CSIRO Data Access Portal and marine IPT, eAtlas, AODN/IMOS, Research Data Australia, Keesingia gigas sightings/strandings, Jellyfish Database Initiative, public forecasting artifacts |
+| Biodiversity/ecology | ALA, OBIS, GBIF, WoRMS, museum/university repositories; accepted names, synonyms and uncertain identifications; AIMS and Bureau of Meteorology environmental summaries |
+| Clinical/surveillance | Open article tables and supplements, AIHW, ABS, public state injury/ED and lifesaving aggregate reports, public poison-information surveillance and official clinical guidelines |
+| Biomedical context | Publicly licensed observational study tables, public article/metadata repositories, accession discovery and existing qualified reference metadata; no unrestricted molecular payload sweep |
+| Economic/population | ABS population, geography and SEIFA; AIHW utilisation, IHACPA public cost and pricing releases, MBS/PBS, public workforce, transport/retrieval and published utility/cost estimates |
+| Research discovery | DataCite, Crossref, PubMed, Europe PMC, institutional repositories and existing Searchright provider/catalogue contracts |
+
+Resolve aliases and scope by primary provider, not search-result count.
+Include negative searches, failed providers, pagination and cutoff coverage.
+For each dataset record stable identifier, canonical provider/version,
+original and derived representation relationships, geography/time/unit,
+inventory denominator (unknown if unavailable), access and licence evidence,
+reuse and redistribution, disclosure risk, rights-compatible consumer,
+expected/received objects, hashes and immutable release identity or hold.
+Retain explicit excluded-private, rights-held, unavailable, duplicate,
+source-linked-public and verified-mirrored dispositions. Count datasets,
+versions, files and biological units separately. Completeness is relative to a
+dated reproducible census, not a promise to find every future deposit.
+
+## 3. Capability tranches and receiving gates
+
+These are deliverable groupings, not new milestone IDs or status claims.
+Use the canonical [dependencies](../../dependencies.json) and existing active
+packages; their owners integrate changes to reserved paths. Independent,
+already-admitted studies retain their existing scoped prerequisites.
+
+| Order | Existing owner/milestone | Minimum receiving output |
+| --- | --- | --- |
+| P0 discovery | T08.api_catalogue; V01.source_metadata; V02.source_feasibility; T06.toxicology_sources | Dated provider/alias census, explicit public-only eligibility and completeness ledger |
+| P0 preservation | T09.complete_dataset_backup; T09.hf_publication | Existing exact-byte manifest, source rights, immutable eligible Hub readback, all gaps reconciled; public source-linked inputs separately counted |
+| P1 harmonisation | T08.silver_feature_lake; V01.clinical_source_qc; V02.animal_evidence | Typed source-bound tables, mapping uncertainty, units, overlap/QC, safe projections and hosted DuckDB/Parquet query receipts |
+| P1 evidence retrieval | T08.layered_hybrid_graphrag; T01.ontology_context | Qualified provenance/entity/context graph, cited retrieval evaluation and immutable snapshots |
+| P1 analysis | T00.modular_workflows; T08.factorial_analysis_pipeline; V01/V02/T06 science owners | Compatible cells only, frozen study contracts, exact-input hosted execution, full uncertainty and negative results |
+| P2 synthesis | Existing Gold, N0–N3 and publication owners | Cross-study synthesis and conditional Platinum products with reproducible source-to-result lineage |
+
+Keep separate source, byte, method, scientific, disclosure and publication
+gates. The fixed 18-source package and active T08 medallion package remain the
+incumbents; do not add competing registry writers or retarget their branches.
+Use actual role-separated agent-panel reviews (source/rights, domain science,
+statistics/economics, reproducibility/privacy as applicable), retain dissent,
+reviewed identities and repairs; never fabricate review or waive existing gates.
+
+## 4. Scientific and decision analysis families
+
+For each family define question, population, observation unit, estimand,
+source support, comparators, design, methods, uncertainty, missingness,
+multiplicity and validation before admission. Factorial planning enumerates
+compatible cells, not every possible pair. Mark non-estimable/held cells and
+report full families. Exploratory outputs are not confirmatory evidence.
+
+| Family and owner | Planned analyses subject to public-data feasibility |
+| --- | --- |
+| V01 clinical | Syndrome/diagnostic certainty, symptoms, chronology, clinical course, care pathways, utilisation, outcomes and documentation uncertainty; source-stratified descriptive analysis and evidence synthesis; prognostic validation or comparative treatment assessment only with independent eligible observations and credible confounding control |
+| V01 epidemiology | Ascertainment/overlap, seasonal and secular trends, geographic and environmental associations, age/sex strata, rate standardisation and uncertainty, bias/missingness and sensitivity analysis; incidence only with defensible numerator, denominator and coverage; aggregate analysis where person/event identity is unavailable |
+| V02 ecology and biomedical | Observational taxon distributions, reporting/sampling bias, specimen and life-stage provenance, non-sensitive descriptive summaries of existing qualified measurements and clinical literature; distinguish observational ecology from culprit identification, verified event linkage from mere spatial/temporal coincidence |
+| T06 host response | Existing qualified public clinical and observational host-response evidence; descriptive phenotypic and pathway context, source heterogeneity and independent replication when supported; no inferred individual susceptibility or new mechanistic intervention claims |
+| V01 economic / burden | Resource use and cost-of-illness from compatible public aggregates; direct medical costs, retrieval/transport, workforce and societal costs where evidenced; cost year, currency, perspective and unit definitions; incidence/prevalence-based burden, DALY/QALY estimates only with defensible duration, disability/utility and population evidence |
+| V01 health services and policy | Budget impact, service capacity, equity and remoteness, access scenarios, prevention and clinical-service evaluations using public aggregates; scenario and probabilistic sensitivity, structural uncertainty, external validation and value-of-information where parameters support them |
+| Cross-stream synthesis | Systematic/scoping reviews, evidence maps, meta-analysis or narrative synthesis as appropriate, overlap-safe estimates, heterogeneity and transportability; publication-quality evidence tables with traceable claims |
+
+Use aggregate geographic linkage at compatible vintages; never infer
+individual residence/exposure or causality from area-level relationships.
+Hospital separation, ED attendance, retrieval, encounter, incident, person,
+observation, assay and publication are distinct units. Fee schedules, prices,
+funding weights and actual economic costs are distinct. Do not impute
+unobserved care quantities, outcomes or rates as facts. Label scenario inputs
+and assumptions. For decision models report calibration/validation, parameter
+source, ranges, correlation, sensitivity and alternative structures. Use
+established methods appropriate to each scientific question.
+
+## 5. Reuse the repository estate before implementing
+
+The following public repositories were confirmed by connected GitHub
+inspection; their README scope is not a production qualification. Prefer a
+pinned published interface and a named consumer; obtain actual producer and
+receiver verification, licence compatibility, numeric/semantic parity and
+source evidence. Reuse a simple export or method before adding runtime coupling.
+
+| Existing repository | Candidate reuse and boundary |
+| --- | --- |
+| [searchright](https://github.com/edithatogo/searchright) | Existing discovery/catalogue integration; reproducible literature searches, export IDs, prior-art and bibliometrics |
+| [sourceright](https://github.com/edithatogo/sourceright), [citeweft](https://github.com/edithatogo/citeweft) | Citation identity and evidence spans; qualify against deterministic public-document baseline, no invented clinical assertions |
+| [standards_check](https://github.com/edithatogo/standards_check) | Canonical StandardFlow successor, applicable reporting packs (PRISMA, STROBE/RECORD, CHEERS as supported), not legacy duplicate renderer |
+| [rareburden-commons](https://github.com/edithatogo/rareburden-commons) | Public aggregate burden, hierarchy and overlap-safe aggregation, parameter uncertainty, GATHER and provenance; qualify toxinology semantics separately |
+| [digitalequity](https://github.com/edithatogo/digitalequity) | Public ABS/SEIFA geography, population, area-level access and denominator contracts; no individual linkage or unqualified transfer of causal estimates |
+| [global-medicines-atlas](https://github.com/edithatogo/global-medicines-atlas), [reimbursement-atlas](https://github.com/edithatogo/reimbursement-atlas) | Current public medicines and reimbursement exports, including public MBS/PBS where qualified; do not treat listed fees or prices as observed resource costs |
+| [NationalWeightedActivityUnitWrapper.jl](https://github.com/edithatogo/NationalWeightedActivityUnitWrapper.jl), [dapane](https://github.com/edithatogo/dapane) | Existing NWAU command boundary and successor routing; qualify exact public pricing year/inputs and accepted provider before use; no duplicate calculator or private parameters |
+| [microcosting_healthworkforce](https://github.com/edithatogo/microcosting_healthworkforce) | Publicly reusable, dated workforce unit-cost method only; exclude nonpublic inputs and validate applicable conditions |
+| [careops-sim](https://github.com/edithatogo/careops-sim) | Conditional aggregate service-capacity and DES scenario model; no clinical simulation claim or individual data; compare simple spreadsheet/analytical baseline first |
+| [limma-rust](https://github.com/edithatogo/limma-rust) | Existing qualified numerical boundary only for supported, relevant already-approved statistical methods; no unqualified method extension |
+| [repository-standards](https://github.com/edithatogo/repository-standards) | Canonical Conductor, CI, governance, medallion profiles, release and provenance; propose shared improvements upstream rather than fork |
+
+Private clinical registry/simulation projects and private datasets are out
+of scope as sources and dependencies; only public documentation or publicly
+released interfaces can be considered later. No other repository is changed
+by this package. Record real integration gaps at producer owners after
+a representative consumer fails or a capability is proven missing.
+
+## 6. Medallion and retrieval decision
+
+Retain [existing medallion layout](../../../research/medallion-layout.md)
+and [T08 specification](spec.md).
+
+- Bronze: immutable eligible public originals or exact source references,
+  provider identities, licences, checksum and receiving evidence.
+- Silver: typed, versioned harmonised clinical, occurrence, environmental,
+  study, assay-context, utilisation, cost and denominator tables with domain
+  contracts, provenance and linkage uncertainty.
+- Gold: study-specific validated tables, estimands, effects/uncertainty,
+  complete families, diagnostics and frozen protocol/receipts.
+- Platinum: **conditional logical publication/synthesis profile**, not a new
+  database, mandatory pipeline stage or duplicated Gold. Use when a named
+  consumer requires reusable cross-study evidence tables, burden estimates,
+  economic or service decision-model outputs, evidence-to-policy summaries,
+  or publication packages beyond Gold. Require versioned contributing Gold
+  identities, overlap-safe synthesis, parameter/assumption registry, review,
+  uncertainty, scope/rights, full lineage, stable schemas and immutable
+  readback. A single-study report can stay Gold; an ordinary export is not
+  Platinum. Start with a manifest and small tables under the existing Hub
+  layout only after one real qualifying consumer. No new Hub repository.
+  No automatic publication or clinical/policy recommendation from synthesis.
+
+Use existing T08 Layer 0 provenance, Layer 1 entity anchors, Layer 2 study
+context, and Layer 3 qualified Gold result links. Add pointers to accepted
+Platinum outputs only if the first real consumer requires them. The graph
+links datasets, publications, taxa, phenotype/clinical concepts, geography
+and economic parameters with evidence, uncertainty, validity period and
+typed relationship provenance. Keep observed source edges distinct from
+inferred or curated associations, unknowns, and explicit non-links. Do not
+index sensitive source-level data or dense numerical matrices.
+
+Start with existing immutable Parquet/JSON graph, DuckDB SQL/joins and BM25.
+Retain the existing graph-before-factorial-scaling gate. Qualify explicit
+graph traversal for multi-hop questions; add dense semantic retrieval or
+hybrid GraphRAG only if representative cited queries outperform the simpler
+baseline materially on correctness, coverage, precision/recall, citation
+support, latency, cost, maintenance, reproducibility and disclosure risk.
+Compare lexical, SQL, graph and hybrid variants with held-out source-linked
+queries and abstention. No mandatory embedding/LLM invocation, graph service,
+vector database or new index framework. Quantitative jobs read the exact
+immutable data, never RAG-generated numeric summaries. Graph changes only
+invalidate dependent analyses when relevant input identity changes.
+
+Retain immutable file/manifest storage. Iceberg/DuckLake are conditional
+only for demonstrated transactional table update, multiwriter, incremental
+evolution or large-table management needs; not for ordinary reproducibility
+or read-mostly releases. Keep independently reproducible standard file exports.
+No storage migration or infrastructure is warranted by this plan alone.
+
+## 7. Review and handoff
+
+First execute the bounded public-source census under the incumbent T09/T08
+owners; reconcile eligibility and immutable readback before adding new
+consumers. In parallel, prepare Silver contracts and economic parameter
+schemas against metadata and invented fixtures only. Do not promote any
+existing scientific milestone or claim a new analysis from this roadmap.
+For each subsequent candidate require actual applicable native-hook and
+hosted/provider checks, current-base agent-panel review, protected receiving
+and exact source/run/artifact evidence. Link accepted outputs to the canonical
+dependency graph through its existing integrator. Archive only bounded
+received work. No duplicated status register or speculative service.
