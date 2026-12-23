@@ -98,6 +98,79 @@ source-linked-public and verified-mirrored dispositions. Count datasets,
 versions, files and biological units separately. Completeness is relative to a
 dated reproducible census, not a promise to find every future deposit.
 
+## 2a. Comparative animal genomic evidence coverage — 24 December 2026
+
+Owner-directed continuation of the P0 discovery capability, not a new track,
+scientific protocol, or claim of search execution. Audit base: Rare Venomics
+`755e2154a5b6e86a6c0bb412cd496f5c7d017a06`; observed upstream Searchright
+`78d0e298332a44691247454224cf648eb6b2edf0`. Existing receiver profile
+`human-methylation-candidates` and its 18-query rare-disease subscription
+remain unchanged. PR389 established reusable Searchright receiving; PR450
+records a verified metadata snapshot with ten completed and eight failed
+requests, not exhaustive coverage. The existing V02 catalogue and 23 December
+public-source census are bounded starting evidence, not complete genomic
+inventories. Preserve their source dispositions and historical rights decisions.
+
+### Scope and success criterion
+
+Start with Australian marine and terrestrial biodiversity relevant to clinical
+envenomation, then consider international comparative evidence where a named
+descriptive clinical or biodiversity question warrants it. Define the
+geographic scope, accepted taxonomic context and synonyms from authoritative
+taxonomy, inclusion criteria and versioned cutoff before evaluating coverage.
+Track published study-level evidence and non-sensitive aggregate repository
+coverage, not a comprehensive aggregation of venom-associated molecular
+sequences, toxin gene/variant annotations, functional activity measurements or
+downloadable molecular payloads. No unrestricted molecular search, accession
+harvest, sequence/function linking, toxin ranking, payload mirror, automated
+acquisition or new model training is authorised by this planning increment.
+Separately proposed molecular work must have an independently assessed,
+specific legitimate scientific consumer and applicable domain-safety, source,
+rights, method and N0/N1 admission; public availability alone is insufficient.
+Do not convert an exclusion or unresolved provider into a successful zero.
+
+Completeness means accounted-for coverage of the reviewed, finite metadata
+scope as of its cutoff, not every extant or future animal dataset. Report
+eligible, excluded, unavailable, partial, failed and unassessed coverage
+separately; never claim that study counts equal unique datasets, specimens,
+animals or independent cohorts. Preserve source-reported versus adjudicated
+taxonomy and distinguish Australian occurrence, study locality and specimen
+provenance. Review relevance, scope, privacy, safety, rights and publication
+separately; hold ambiguity. Retain prior accepted evidence without reopening
+private or controlled sources.
+
+### Ownership and capability sequence
+
+| Turn grouping | Incumbent owner | Deliverable and receiving checkpoint |
+| --- | --- | --- |
+| 1 | V02 with T08 | Reconcile prior study-level inventory and existing coverage receipts; write a bounded clinical/biodiversity evidence question, scope and exclusion register. No live search or molecular-source expansion. |
+| 2 | Searchright upstream with T08 | Inventory generic existing public catalogue/bibliographic capabilities, their documented coverage and limitations; reconcile producer revision and failed requests. Reuse supported provider contracts; defer unsupported capabilities, do not add a domain-specific harvesting adapter. |
+| 3 | T08 | Specify and review a study-level metadata-only receiving contract and aggregate coverage report using existing receipts and inert fixtures. Preserve the human methylation profile; no new automatic subscription or molecular identifiers/payloads. |
+| 4 | T08 with V02 | Qualify the finite reviewed evidence scope on eligible GitHub Actions using existing supported discovery mechanisms only after scope and safety review; retain negative/failed/partial outcomes and adjudicated aggregate counts. No sequence retrieval or operational molecular catalogue. |
+| 5 | V02 with T09 | Reconcile duplicate published evidence, uncertain taxonomic/specimen claims and rights; preserve eligible reviewed non-sensitive summaries with exact existing manifest and immutable Hub readback. Do not mirror raw data. |
+| 6 | T08 Silver | Use existing typed metadata/aggregate contracts and installed hosted runtime; qualify grain, missingness, provenance, replay and query correctness. No new schema or database unless demonstrated necessary. |
+| 7 | T08 retrieval, only if justified | Compare ordinary structured and lexical retrieval against any existing graph alternative on representative safe clinical/biodiversity evidence questions. Require verified edges and citations, no molecular-function graph or inferred links. |
+| 8 | Root integrator | Reconcile actual receipts, independently scoped agent-panel findings, current-base native-hook/hosted checks and protected receiving-main verification; report bounded coverage, residual gaps and next approved question. |
+
+These groupings are proposed turn-sized capability checkpoints, not separate
+PRs, fixed time estimates, actual agent assignments or new milestone IDs.
+Multiple compatible turns can share a single candidate. A turn may stop on
+a genuine prerequisite; no acceptance without evidence. For each turn return
+current base/head, path ownership, exact reviewed inputs and outputs, actual
+checks, unresolved dispositions and one next safe action. The root integrator
+serialises all shared path changes and merges; read-only preparation may
+overlap. Do not start a new worker or competing package for an incumbent
+reservation.
+
+Use existing `WP-T08-SEARCHRIGHT-CATALOGUE-01` for the producer/receiver
+boundary; `WP-T09-ENVENOMATION-INTAKE-01` for its already selected finite
+source inventory; `WP-T08-MEDALLION-CONTRACTS-01` for typed Silver and
+retrieval qualification. V02 owns scientific scope; V01 owns human clinical
+events. This roadmap package owns planning only. Recheck the actual producer
+and consumer revisions, open PRs and writer reservations before implementing.
+No new top-level track, workflow, scheduler, publisher, graph engine,
+credential, paid service or scientific status transition is proposed.
+
 ## 3. Capability tranches and receiving gates
 
 The [public-context Silver receiving candidate][public-context] extends the
@@ -443,6 +516,56 @@ readback for this extension run through approved GitHub Actions workflows.
   explicit provider holds, but label the census partial until required
   coverage is resolved. No change to canonical milestone readiness from
   this plan alone.
+
+## 10. Hosted archive-first execution and interpretation — 24 December 2026
+
+The owner-approved follow-through is one shared evidence lifecycle with
+separate scope and admission boundaries. The distinct host methylation and
+comparative animal study-level evidence plans in sections 9 and 2a retain
+their original limits; neither grants authority to expand the other. The
+latter remains non-sensitive aggregate and study-level metadata only.
+Apply the public-only observational boundary, source-specific rights and
+privacy review, and the exclusions in section 1 before any receiving action.
+The next concrete delivery is a reviewed, finite metadata/aggregate evidence
+increment, not a bulk payload acquisition or automated analysis campaign.
+
+| Handoff | Current owner | Required evidence before progression |
+| --- | --- | --- |
+| Discovery and screening | T08/Searchright with T06 or V02 | Reviewed finite scope and provider coverage; exact revision-bound outcomes, including failures, exclusions and unknowns. |
+| Archive | T09 | Existing trusted-main publisher and approved exact manifest; source-specific eligibility and rights, immutable receipt and verified readback. Source-linked and archived remain distinct. |
+| Pipeline receiving | T08 with applicable T01/T07/T06 owners | Existing typed Silver and registered consumer contracts; qualified fixture controls, provenance, missingness and applicable method/admission evidence. |
+| Hosted execution | T00/T08 with scientific owner | Existing eligible descriptive/observational aggregate analysis interface; frozen question, input identities and exact hosted run/output receipts. Retain null, failed and held outcomes. |
+| Interpretation | T06 or V02/V01 with role-separated panel | Inspect complete verified aggregate outputs, bias, uncertainty, applicability and limitations. Record dissent and N2 separately; no automatic scientific, clinical or publication acceptance. |
+
+Use the existing `catalogue-source-refresh.yml`, `publish-hf.yml`,
+`research/experiments/pipeline.json` and applicable existing modular
+Silver/analysis interfaces, through their incumbent writers. The current
+Hugging Face atlas is `edithatogo/rare-omics-atlas`. All execution and
+readback for this extension occur on approved GitHub Actions runners; no
+local data processing or new service, scheduler, account setting, credential
+or publisher. Successful transfer or synthetic qualification does not imply
+scientific readiness. Do not activate a consumer until its independently
+reviewed scope, inputs, rights, privacy, method and N0/N1 gates are satisfied.
+No toxin optimisation, sequence/function linking, new perturbation,
+individual susceptibility prediction or unrestricted molecular payload
+collection. Preserve the complete analysis family and all non-inference
+boundaries. Eligible reviewed result preservation and public release remain
+distinct from computation and interpretation.
+
+### Root integration checkpoint
+
+PR [463][host-plan-pr] and PR [464][comparative-plan-pr] originally modified
+the same two roadmap/package paths. This candidate consolidates both
+planning scopes without changing the dependency graph, existing active
+implementation reservations, or frozen inputs. Retain prior PR460,
+the original candidate revisions and both owner-refinement comments as
+historical evidence. The actual consolidated head requires fresh applicable
+native-hook/hosted checks, independent role-separated review and protected
+receiving-main verification. No plan, candidate CI or historical result
+substitutes for live discovery, transfer or scientific evidence.
+
+[host-plan-pr]: https://github.com/edithatogo/rare-venomics/pull/463
+[comparative-plan-pr]: https://github.com/edithatogo/rare-venomics/pull/464
 
 [sr-contract]: https://github.com/edithatogo/searchright/blob/78d0e298332a44691247454224cf648eb6b2edf0/docs/dataset-collection.md
 [sr-track]: https://github.com/edithatogo/searchright/blob/78d0e298332a44691247454224cf648eb6b2edf0/conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
