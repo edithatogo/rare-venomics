@@ -125,3 +125,59 @@ class TestPublicContextSilver(unittest.TestCase):
         self.assertEqual(support["null_fractions"]["included_population_fraction"], 1)
         self.assertEqual(support["null_fractions"]["share_below_900_in_included_population"], 1)
         self.assertEqual(support["observed_zero_counts"]["included_population"], 1)
+
+
+class TestPublicAggregateReplay(unittest.TestCase):
+    @staticmethod
+    def module():
+        path = MODULE.with_name("aggregate_replay.py")
+        spec = importlib.util.spec_from_file_location("public_aggregate_replay", path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_notional_price_retains_years_and_synthetic_units(self):
+        mod = self.module()
+        quotes = {
+            "2025": {
+                "value": 7258,
+                "source_url": mod.SOURCE_URLS["2025"],
+            },
+            "2026": {
+                "value": 7418,
+                "source_url": mod.SOURCE_URLS["2026"],
+            },
+        }
+        rows = mod.notional_quotes(quotes)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]["notional_funding_aud"], "3629.00")
+        self.assertEqual(rows[-1]["notional_funding_aud"], "14836.00")
+        self.assertTrue(all(row["synthetic_activity"] is True for row in rows))
+        self.assertTrue(all(row["observed_cost"] is False for row in rows))
+
+    def test_notional_price_rejects_changed_or_mixed_source(self):
+        mod = self.module()
+        valid = {
+            "2025": {"value": 7258, "source_url": mod.SOURCE_URLS["2025"]},
+            "2026": {"value": 7418, "source_url": mod.SOURCE_URLS["2026"]},
+        }
+        for bad in (
+            {"2025": valid["2025"]},
+            {**valid, "2026": {"value": True, "source_url": mod.SOURCE_URLS["2026"]}},
+            {**valid, "2026": {"value": 7258, "source_url": mod.SOURCE_URLS["2026"]}},
+            {**valid, "2026": {"value": 7418, "source_url": mod.SOURCE_URLS["2025"]}},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                mod.notional_quotes(bad)
+
+    def test_aggregate_partition_rejects_missing_and_duplicate_categories(self):
+        mod = self.module()
+        rows = [
+            {"phenotype_id": f"AIHW:Table7:C{i}", "count": 1, "denominator": 12}
+            for i in mod.CATEGORY_ROWS
+        ]
+        self.assertEqual(mod.verify_partition(rows), 12)
+        for bad in (rows[:-1], rows[:-1] + [rows[0]], [{**rows[0], "count": 2}, *rows[1:]]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                mod.verify_partition(bad)
