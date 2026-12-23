@@ -239,3 +239,30 @@ record is not cleared by this selected historical N2 scope. No new
 lakehouse, storage repository or scheduler is warranted.
 
 [aggregate-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51343106531
+
+## Observed Platinum qualification and infrastructure decision
+
+The [four-stage hosted run][platinum-qualification] at candidate
+`a01cb255b3bb2d06dec685c8fb00fd7daf54093b` passed normalization,
+summarization, aggregate replay and Platinum synthesis. The final
+job 158624837229 passed the candidate generator and exact complete
+family sealing. Provider-reported artifact
+`public-platinum-candidate-1` (17667014623) contains 3,767 compressed
+bytes, archive SHA-256
+`f24185a301c3eb9ce3ad82f4990979b1a315d821d43efa7715a52a7c309788c9`.
+This is observed job success and provider archive metadata, not
+a separate archive-byte readback or production publication.
+The prior candidate's Strict run 51343106575 was cancelled, and the
+successful qualification head's Strict run 51344586344 was still
+running at observation. Its separate FAIR advisory failed.
+
+The [measured adoption gate][infrastructure-decision] retains the
+current stack and the exact run's artifact sizes and observed log
+spans. The result demonstrates a small successful hosted workload;
+it does not qualify future large-scale resource budgets. No additional
+infrastructure, migration or paid compute is justified by this evidence.
+Production Platinum acceptance, actual agent-panel review, protected
+receiving and existing trusted immutable Hub publication remain open.
+
+[platinum-qualification]: https://github.com/edithatogo/rare-venomics/actions/runs/51344586462
+[infrastructure-decision]: ../../../conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md#7-measured-infrastructure-adoption-gate
