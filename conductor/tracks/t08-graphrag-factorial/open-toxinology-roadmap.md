@@ -317,6 +317,136 @@ and exact source/run/artifact evidence. Link accepted outputs to the canonical
 dependency graph through its existing integrator. Archive only bounded
 received work. No duplicated status register or speculative service.
 
+## 9. P0 public host methylation discovery — 24 December 2026
+
+Owner direction: systematically identify publicly discoverable DNA methylation
+datasets relevant to clinical intoxication (including environmental exposure)
+and envenomation. This is a metadata-first observational evidence census,
+not a new experiment, unrestricted molecular payload sweep, or susceptibility
+prediction programme. Apply section 1, existing domain safety and disclosure
+gates, and public-only eligibility. No toxin design, optimisation, functional
+enhancement, new perturbation experiments or individual susceptibility
+inference. Keep ineligible and unknown records as minimal public metadata
+with reasons. A comprehensive census is relative to its reviewed scope,
+providers, search protocol, cutoff and documented residual coverage.
+
+### Existing contracts and ownership
+
+- Searchright Track 20 owns the shared dataset collection contract; Tracks
+  03/04, 06, 11 and 38 own runtime/connectors, identity, source selection and
+  live qualification respectively. See its
+  [collection contract][sr-contract] and [producer work package][sr-track].
+- Rare Venomics `WP-T08-SEARCHRIGHT-CATALOGUE-01` owns collection/filter
+  profiles, the existing receiver, native enrichment and publication
+  integration. `T08.api_catalogue` and `T09.metadata_publication` are the
+  immediate receiving boundaries. Preserve the 18-query rare-disease
+  subscription and its immutable results; do not replace that profile.
+- Root coordinates this roadmap through `WP-OPEN-TOXICOLOGY-ROADMAP-01`.
+  The existing `WP-T09-ENVENOMATION-INTAKE-01` retains the fixed 18-source
+  inventory and its unresolved dispositions. Link overlaps rather than
+  add denominators or restart its work. `T06.toxicology_sources` owns
+  clinical/observational relevance; V01/V02 supply clinical and nonhuman
+  observational context. T01/T07 own existing methylation contracts and
+  methods, not a second discovery implementation.
+- Reuse `catalogue-source-refresh.yml`, the native catalogue, the trusted
+  `publish-hf.yml` and T08 medallion contracts. Keep one integrator and one
+  writer per path. No new provider runtime, publisher, scheduler, dependency
+  graph or independent readiness ledger. Root receives all shared paths
+  through their incumbent owners.
+
+### Protocol and provider coverage
+
+Freeze a dated versioned protocol before any hosted search. Define clinical
+envenomation, poisoning/intoxication and environmental exposure as separate
+broad discovery strata; distinguish acute and chronic exposure, human
+clinical, existing nonhuman observational and adjacent non-eligible studies.
+Use general clinical terminology and controlled vocabulary aliases, record
+their versions, and keep uncertain exposure context held. Include source-
+declared DNA methylation/methylome, bisulfite sequencing, methylation-array
+and other DNA methylation assay descriptors. Distinguish RNA or histone
+methylation, methyltransferase expression, unrelated transcriptomics and
+proteomics from measured DNA methylation. Do not equate a title match or
+source label with an eligible assay. Include both broad metadata discovery
+with modality screening and provider-native assay-field searches where
+supported. Record the actual translation and exclusions for each provider;
+do not assume equivalent indexing.
+
+| Coverage tier | Source | Qualification decision |
+| --- | --- | --- |
+| A | GEO DataSets, OmicsDI, DataCite | Existing collection adapters; qualify exact live producer and receiver revision, preserve provider-specific failures. |
+| B | BioStudies/ArrayExpress, SRA/BioProject, ENA | Primary metadata discovery; assess actual supported API and reuse existing provider/identity contracts. Add only missing approved adapters after contract and live checks. |
+| C | EWAS Catalog, EWAS Data Hub and relevant public epigenomic catalogues | Assess public availability, terms, study-level linkage and data versus association-only records; source-linked metadata where appropriate. |
+| D | Zenodo, Figshare and institutional deposits | First use DataCite coverage; add native discovery only for demonstrated gaps and lawful metadata access. |
+| E | PubMed, Europe PMC and Crossref | Existing scholarly discovery route where qualified; reconcile publications, dataset accessions and public supplement references. No claim that papers themselves contain methylation datasets. |
+
+Maintain a reviewed provider-by-scope coverage matrix. For each search retain
+native query, profile/version, producer and consumer revisions, source
+timestamp/cutoff, request identity, pagination/count outcome, record/export
+digest, retry/budget limits, failures and zero-result status. Use bounded
+profile partitions and native provider policies; existing collection limits
+include 32 requests, and the current Rare Venomics receiver bounds exports to
+32 MiB and 10,000 observations. Do not silently truncate, raise ceilings,
+bypass rate limits or treat exit zero as complete. Where a provider is
+unsupported, blocked, rights-held or inconsistent, preserve the gap. Extend
+upstream only when needed; do not implement another downstream provider loop.
+
+### Capability tranches and turn-sized handoffs
+
+These are planning slices under existing milestones, not additional
+milestone IDs. Turn counts are estimates for a focused extra-high reasoning
+session with approved access, not guarantees of runtime or model capacity.
+A turn ends at the next verifiable artifact, independent review/receiving
+gate or external hold. Recheck current main, open PRs, path reservations
+and exact prior receipts at every continuation.
+
+| Slice | Incumbent owner | Output and acceptance | Indicative turns |
+| --- | --- | --- | --- |
+| M0 Protocol | T08 + T06, root integrator | Reviewed scope, vocabulary version, provider census, public-only rules, search/screening and completion contract; preserve historic profile. | 1 |
+| M1 Producer readiness | Searchright Track 20 with 03/04/06/11/38 | Current exact source/CI and previously held OmicsDI/DataCite outcomes reconciled; supported adapters distinguished from advisory sources; protected producer receiving or explicit hold. | 1–2 |
+| M2 Core subscription | T08.api_catalogue | Disjoint versioned metadata-only profile(s), deterministic fixture checks, receiver compatibility, bounded batch plan; existing rare-disease subscription unchanged. Protected receiving before hosted execution. | 1–2 |
+| M3 Core hosted census | T08.api_catalogue + Searchright | GitHub Actions execution of the reviewed core batches; exact source outcomes and immutable exports, partial/failure ledger, native accession enrichment queue. | 1–3 |
+| M4 Coverage extension | Searchright Track 20/04/11 and T08 | Provider gap review; reuse qualified scholarly and catalogue routes; bounded additive adapter packages only for demonstrated gaps, each with focused tests, live receipt and receiving pin. | 1–3 per missing adapter or integration |
+| M5 Screening and reconciliation | T08 + T06, T01/V01/V02 consultation | Each candidate receives measured-modality, relevance, access/rights and duplication disposition. Verify primary study identity and publication/dataset/version relationships; distinguish samples, assays, subjects and cohorts; do not infer independent recruitment. | 1–3 initially; repeat bounded review batches |
+| M6 Preservation and catalogue | T09.metadata_publication, T09.complete_dataset_backup, T08.silver_feature_lake | Exact metadata export and reviewed profiles archived using the existing trusted publisher; source-linked or separately approved original-object dispositions; immutable readback and typed catalogue replay. | 2–4 initially; source-dependent |
+| M7 Coverage closure | T08/T06/T09 | Dated coverage report; all planned strata/providers reconciled, failed/partial/unsupported and unknown coverage explicit, role-separated panel review and receiving evidence. Repeat only changed or unresolved partitions on later refresh. | 1–2 |
+
+M0 and M1 may proceed in parallel on disjoint paths; M2 waits for applicable
+producer compatibility, M3 for protected profile receiving, M5 can screen
+completed batches while M4 fills separate coverage gaps, and M6 follows
+source-level review. Root serialises overlapping integration. Preserve failed
+gates, actual versus simulated review and dissent. No local data processing:
+all live searches, validation, candidate materialisation, archival and
+readback for this extension run through approved GitHub Actions workflows.
+
+### Definition of completion
+
+- Every declared provider/scope partition has an exact run outcome or
+  documented unresolved hold; complete requires exhaustion and consistent
+  source counts, not merely a successful workflow. Audit known eligible
+  historical seeds and explain missed seeds, overlap and coverage limitations.
+- Every observation has a traceable source receipt and screening disposition.
+  Keep original observations alongside reconciled study/version/accession
+  identities; no deletion inferred from failed searches or duplicate cohorts
+  inferred from accession overlap. Counts are separate by provider records,
+  unique accessions, reviewed datasets, and biological units when known.
+- Metadata archival and original-file preservation are different gates.
+  Retain only approved public metadata and eligible reviewed source objects;
+  public-source-linked, rights-held, excluded, unavailable and mirrored remain
+  distinct. No new raw payload selection merely because metadata matched.
+- Confirm exact immutable Hub revision and readback through existing T09
+  publication; reconcile the existing Silver catalogue rather than create a
+  parallel one. Later scientific use requires independent source, ethics,
+  method, biological-unit and N0/N1 admission under the appropriate track.
+- Publish a dated coverage and disposition report (no blanket publication
+  authority); quantify unresolved coverage rather than assert all worldwide
+  deposits have been found. The discovery capability can be received with
+  explicit provider holds, but label the census partial until required
+  coverage is resolved. No change to canonical milestone readiness from
+  this plan alone.
+
+[sr-contract]: https://github.com/edithatogo/searchright/blob/78d0e298332a44691247454224cf648eb6b2edf0/docs/dataset-collection.md
+[sr-track]: https://github.com/edithatogo/searchright/blob/78d0e298332a44691247454224cf648eb6b2edf0/conductor/tracks/20-broader-discovery/dataset-collection-20261218.md
+
 [public-census]: public-source-census-2026-12-23.json
 [public-context]: ../../../research/qualification/public-context-silver-2026-12-23/README.md
 
