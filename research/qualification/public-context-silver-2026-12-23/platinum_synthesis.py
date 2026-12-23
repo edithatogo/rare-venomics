@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -13,6 +14,11 @@ ROOT = Path(__file__).resolve().parents[3]
 GOLD_REPO = "edithatogo/rare-omics-atlas"
 GOLD_REVISION = "b3d44791001b18ffc4a49cf7193ef63daf1d9c86"
 GOLD_RELEASE = "releases/2026-12-11-venomics-first-results"
+ADMINISTRATIVE_ADDENDUM = (
+    "research/qualification/venomics-curation-2026-12-11/v01/administrative-unit-addendum.md"
+)
+ADMINISTRATIVE_ADDENDUM_BLOB = "b98631101cf7423ec32e54b20fec98d08f5b3348"
+ADMINISTRATIVE_ADDENDUM_REVISION = "052ce446c0d07c45549a8b1f6213e207909a643c"
 GOLD_OBJECTS = {
     "results": (
         "gold/venomics/2026-12-11-first-results/v01/results.json",
@@ -85,7 +91,12 @@ def historical_evidence(gold, replay):
             "reference_period": aihw["financial_year"],
             "published_total": aihw["venomous_administrative_case_total"],
             "unit": "published_injury_hospitalisation_cases",
-            "scope": "AIHW venomous administrative case partition, not unique people",
+            "display_label": "AIHW estimated injury hospitalisation cases",
+            "scope": (
+                "Selected nominal external-cause administrative category, including bee allergy; "
+                "estimated index cases in public and private hospitals, "
+                "not raw separations, unique people or confirmed envenomation"
+            ),
             "source": "https://www.aihw.gov.au/reports/injury/contact-with-animals/data",
             "suppression_literal": aihw["suppression_literal"],
             "population_rates_recomputed": False,
@@ -93,6 +104,13 @@ def historical_evidence(gold, replay):
         "avip": {
             "reference_years": avip["reference_years"],
             "unit": avip["unit"],
+            "display_label": (
+                "AVIP reported acute-care hospitalisation cases (transfer separations excluded)"
+            ),
+            "scope": (
+                "Public-hospital acute-care cases with the article table selection; "
+                "source definitions differ from AIHW and do not identify unique people"
+            ),
             "source": "https://doi.org/10.1371/journal.pntd.0013763",
             **{key: avip[key] for key in AVIP_COUNTS},
             "table3_caption_rate_vs_columns_count_mismatch": True,
@@ -102,6 +120,50 @@ def historical_evidence(gold, replay):
         "independent_cohorts_established": False,
         "pooled_total_calculated": False,
         "trend_estimated": False,
+    }
+
+
+def reviewed_administrative_context(raw, historical):
+    """Preserve reviewed historical source literals, not a fresh source estimate."""
+    if not 0 < len(raw) <= 65536:
+        raise ValueError("administrative addendum size differs")
+    header = f"blob {len(raw)}".encode() + bytes([0])
+    if (
+        hashlib.sha1(header + raw, usedforsecurity=False).hexdigest()
+        != ADMINISTRATIVE_ADDENDUM_BLOB
+    ):
+        raise ValueError("reviewed administrative addendum identity differs")
+    if (
+        historical["aihw"]["published_total"] != 2887
+        or historical["avip"]["table1_cohort_total"] != 10763
+    ):
+        raise ValueError("reviewed administrative source denominators differ")
+    # These are separately reported literals from the pinned reviewed addendum.
+    # Do not recalculate or resolve a source disagreement.
+    return {
+        "source": {
+            "repository": "edithatogo/rare-venomics",
+            "revision": ADMINISTRATIVE_ADDENDUM_REVISION,
+            "path": ADMINISTRATIVE_ADDENDUM,
+            "git_blob": ADMINISTRATIVE_ADDENDUM_BLOB,
+            "sha256": hashlib.sha256(raw).hexdigest(),
+        },
+        "aihw": {
+            "workbook_venomous_total": 2887,
+            "workbook_venomous_selector": "Table6 E20; Table9 D7",
+            "narrative_venomous_total": 2867,
+            "workbook_poisoning_or_toxic_effect": 2173,
+            "workbook_poisoning_selector": "Table9 D4 within the venomous external-cause group",
+            "narrative_poisoning_or_toxic_effect": 2293,
+            "disagreements_resolved": False,
+            "narrative_values_are_historical_reviewed_observations": True,
+            "diagnosis_and_external_cause_definitions_interchangeable": False,
+        },
+        "avip": {
+            "scope": "Public acute care; transfer separations excluded",
+            "table_selection_and_narrative_equivalent_established": False,
+            "unallocated_residuals_reconstructed": False,
+        },
     }
 
 
@@ -156,7 +218,7 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
         SOURCE_URLS,
         notional_quotes,
     )
-    from qualify import HUB, REVISION, hosted_output, sha256
+    from qualify import HUB, REVISION, hosted_output, read_bounded, sha256
 
     runner, output, revision = hosted_output(output)
     support = read_handoff(
@@ -216,6 +278,9 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
                 selected[key] = json.loads(raw)
     require_n2(selected["n2"])
     historical = historical_evidence(selected["results"], replay)
+    administrative_context = reviewed_administrative_context(
+        read_bounded(ROOT / ADMINISTRATIVE_ADDENDUM, 65536), historical
+    )
 
     result = {
         "schema_version": 1,
@@ -243,6 +308,7 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
             "pricing_source_sha256": economics["source_sha256"],
         },
         "historical_evidence": historical,
+        "reviewed_administrative_context": administrative_context,
         "population_context": {
             "geography_vintage": "ASGS2021",
             "reference_year": 2021,
@@ -286,10 +352,16 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
         "",
         "Historical public evidence (separate source definitions and periods):",
         "",
-        f"- AIHW 2021-22: {historical['aihw']['published_total']} published venomous "
-        "injury hospitalisation cases.",
-        f"- AVIP 2002-2020: {historical['avip']['table1_cohort_total']} published "
-        "hospital separations (Table 1).",
+        f"- AIHW 2021-22: {historical['aihw']['published_total']} estimated index injury "
+        "hospitalisation cases in the selected administrative category, including bee allergy.",
+        f"  The historical narrative reported "
+        f"{administrative_context['aihw']['narrative_venomous_total']}; the disagreement is unresolved.",
+        f"  Workbook poisoning/toxic-effect subtotal "
+        f"{administrative_context['aihw']['workbook_poisoning_or_toxic_effect']} versus "
+        f"narrative {administrative_context['aihw']['narrative_poisoning_or_toxic_effect']}; "
+        "distinct source definitions are not interchangeable.",
+        f"- AVIP 2002-2020: {historical['avip']['table1_cohort_total']} reported public "
+        "acute-care hospitalisation cases (Table 1; transfer separations excluded).",
         "- Both sources use NHMD; neither count is unique people. No pooling or trend.",
         "",
         "Population and SEIFA remain separate 2021 context. Funding scenarios are "
