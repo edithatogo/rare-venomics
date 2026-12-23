@@ -233,7 +233,78 @@ evolution or large-table management needs; not for ordinary reproducibility
 or read-mostly releases. Keep independently reproducible standard file exports.
 No storage migration or infrastructure is warranted by this plan alone.
 
-## 7. Review and handoff
+## 7. Measured infrastructure adoption gate
+
+Decision, 23 December 2026: retain the current stack. Do not introduce
+additional infrastructure on the basis of catalogue size, speculative
+future growth, layer naming or a failed source/scientific gate.
+Use the existing GitHub Actions, immutable Hugging Face manifests,
+Parquet, DuckDB, pinned retrieval and trusted publication path.
+The first Platinum candidate requires no additional service.
+
+The [four-stage hosted qualification run][platinum-run] at candidate
+`a01cb255b3bb2d06dec685c8fb00fd7daf54093b` passed all four jobs.
+Provider-reported compressed artifact identities and observed log spans:
+
+| Job | Artifact ID | ZIP bytes | First-to-last job log span (s) |
+| --- | ---: | ---: | ---: |
+| normalize | 17668425424 | 21879 | 11.234 |
+| summarize | 17668130562 | 866 | 11.359 |
+| aggregate-replay | 17667526498 | 3084 | 10.693 |
+| platinum-synthesis | 17667014623 | 3767 | 12.080 |
+
+The logged interval spans approximately 62 seconds from first job log
+to final job log, including inter-job gaps but excluding any initial
+queue. Each job has an existing ten-minute timeout. This is one
+successful small hosted qualification, not a repeated benchmark,
+percentile latency, compute-only timing, memory/disk measurement,
+billing estimate or proof of capacity for future whole-source workloads.
+The Hub reports 51,157,689,121 bytes of storage across all revisions
+at `b3d44791001b18ffc4a49cf7193ef63daf1d9c86`; that is not an active
+table size, measured query working set, or proof of a storage limit.
+The [existing publication receiving record][manual-receiving] verifies
+a nine-object graph snapshot (8,281,274 bytes; 707 node/vector rows)
+and the bounded AIHW Silver family. The preserved synthetic performance
+canary does not establish performance acceptance. Generic Gold
+publication failure and the independent relevance hold remain distinct.
+
+### Evidence required before a technology change
+
+| Candidate | Trigger for evaluation, not automatic adoption |
+| --- | --- |
+| Iceberg, DuckLake or another transactional table format | A named consumer repeatedly needs atomic row/table updates, concurrent commits, incremental evolution or large-table maintenance that immutable files plus the existing single writer cannot meet. Measure update frequency, writer contention/conflicts, rewrite amplification, bytes scanned and recovery. |
+| Persistent SQL service or managed warehouse | Repeated interactive or concurrent demand cannot meet an agreed latency, throughput or resource budget using indexed/partitioned Parquet, DuckDB and cached immutable exports. Measure actual concurrency, query mix, scan bytes, cold/warm latency and maintenance cost. |
+| Graph/vector database or additional retrieval model | An independently judged public-safe retrieval workload materially benefits over existing exact/SQL, BM25, traversal and pinned hybrid options. Measure relevance, citation support, false links, abstention, index/refresh cost, latency and reproducibility. Adjacency alone is not a benefit. |
+| Distributed compute, GPU or larger runner | A frozen admitted workload repeatedly exceeds a reviewed standard-runner time, memory or disk budget after profiling, batching, shard sizing and reuse. Compare scientifically equivalent whole-family outputs and actual end-to-end resource/cost evidence; paid compute requires separate authority. |
+| Additional scheduler, queue or orchestration service | Measured backlog, recovery, workflow constraints or throughput cannot be addressed with existing Actions concurrency, artifact handoffs and bounded retry/reconciliation. Distinguish provider queue delay, source failure and compute time. |
+| New storage service, repository or permanent serving endpoint | Demonstrated rights/availability, durability, access or service-level need not met by the existing eligible immutable Hub/release route. Verify actual terms, object limits, access and transfer requirements; no private mirror workaround. |
+
+Use the existing [T07 performance plan][performance-plan] and central
+F04 measurement contract rather than establish another benchmark engine.
+For each named workload, agree the service/resource budget and material
+benefit threshold before comparison; freeze source, rights, inputs,
+method, output oracle, software/runtime and workload size. Record
+cold/setup/network and warm compute separately, wall time, peak process
+and child RSS with scope, disk and transfer bytes, retries/failures,
+concurrency and cost when measurable. Unobserved metrics remain unknown.
+Use matched hosted repetitions and uncertainty; keep complete families,
+failed and null observations. Prefer a single bounded optimisation
+experiment, such as pruning scans, removing copies, caching exact
+identities or changing batch size, before a new engine.
+
+Evaluate the simplest adequate existing baseline and then at most
+one justified challenger at a time. The proposed upgrade must resolve
+the measured deficit materially, preserve output equivalence, provenance,
+rights, privacy, reproducibility and independent review, and fit
+maintenance and cost budgets. Include an export/rollback route and
+owner. A hard requirement such as transaction semantics still needs a
+concrete consumer and a demonstrated test; do not wait for data loss.
+Otherwise retain the baseline or defer. Missing evidence is not a
+permission to deploy, spend, bypass protection or run outside GitHub
+Actions. New clinical/scientific acceptance is never inferred from
+infrastructure performance.
+
+## 8. Review and handoff
 
 First execute the bounded public-source census under the incumbent T09/T08
 owners; reconcile eligibility and immutable readback before adding new
@@ -248,3 +319,7 @@ received work. No duplicated status register or speculative service.
 
 [public-census]: public-source-census-2026-12-23.json
 [public-context]: ../../../research/qualification/public-context-silver-2026-12-23/README.md
+
+[platinum-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51344586462
+[manual-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/manual-publication-receiving-2026-12-20.json
+[performance-plan]: ../t07-backend-qualification/performance-and-rust-plan.md
