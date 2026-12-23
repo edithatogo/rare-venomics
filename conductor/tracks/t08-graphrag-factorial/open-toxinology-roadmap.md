@@ -46,6 +46,8 @@ third-party contact is authorised by this plan.
 
 ## 2. Source completeness audit and discovery
 
+See the [23 December bounded public-source metadata census](public-source-census-2026-12-23.json). Its candidate dispositions and unresolved provider enumeration are not source-admission or preservation decisions.
+
 Preserve the following starting evidence without repeating completed work:
 
 - [V01 source register](../v01-toxinology/sources.md) and
