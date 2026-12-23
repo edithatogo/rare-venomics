@@ -9,6 +9,8 @@ scaling automated factorial analyses.
 
 - [Specification and architectural contract](spec.md)
 - [Four-phase execution plan](plan.md)
+- [Open-data toxinology and toxicology capability roadmap](open-toxinology-roadmap.md)
+  (V01/V02/T06 discovery, analytics, economic synthesis and conditional Platinum)
 - [Machine-readable milestone graph](../../dependencies.json)
 - [Cross-stream capability crosswalk](../../capability-crosswalk.md)
 - [Effective policy](../../policy/current.md)
