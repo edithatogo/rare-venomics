@@ -125,3 +125,59 @@ registered by this qualification. Once the incumbent accepts this
 slice it can call this workflow from the existing orchestrator, rather
 than duplicating its implementation. The trusted publisher remains the
 sole publication route.
+
+## Observed hosted normalization and next aggregate replay
+
+The [23 December hosted run][context-run] at PR head
+`48a8f00d62ee1e69b70052b13ecbd1a503ed1d9f` completed both jobs:
+normalization (158590505754) and summarization (158590852438). The provider
+reported these distinct artifact archives:
+
+| Artifact | ID | Bytes | Provider archive SHA-256 |
+| --- | --- | ---: | --- |
+| public-context-silver-1 | 17662098597 | 21878 | 5092785b4732c13b43d4058a1c925385d9cdddb67674b5adfc08e69ce3e51a25 |
+| public-context-summary-1 | 17663620928 | 865 | ada9f2a61d8fe328f80c945dce70a051fbc7580d3a9e557f5ddf036ee041aac2 |
+
+These are provider-reported archive identities and actual job outcomes,
+not a separate full artifact download/byte verification. The independent
+[Strict run][strict-run] failed its native-hook contracts step; the FAIR
+advisory run 51334699725 also failed. Two Markdown prose violations in
+the roadmap were corrected in the candidate without changing the
+contracts or suppressing the historical failures. Fresh full checks,
+review and protected receiving are still needed.
+
+The third reusable hosted job adds a bounded analytical replay, not a
+new frozen scientific consumer. It receives the same-run source-support
+summary by artifact ID and verifies its exact receipt hash. It reuses
+the existing qualified AIHW aggregate reader and complete 12-category
+partition. It preserves the published age/remoteness and category
+counts, percentages and rates as exact source literals; it does not
+recompute population rates, reconstruct suppressed cells, or count
+unique people. No join is performed with the 2021 population or SEIFA.
+
+The economic module receives only the fixed public pricing constants
+file from [Dapane at its immutable revision][dapane-pin]. Its expected
+Git blob identity is `90172c3fe820ae86fd2a83f2e7917395d95c3cad`.
+The 2025–26 and 2026–27 NEP values are corroborated by the respective
+[IHACPA 2025 announcement][nep25] and [2026 announcement][nep26].
+Each value is a funding benchmark in AUD per NWAU of that edition,
+not an observed economic cost. The six illustrative scenarios use
+only hypothetical weighted activity (0.5, 1 and 2 NWAU per edition).
+They are not applied to any observed envenomation counts or people.
+No actual payment, cost-of-illness, effectiveness, or inflation
+comparison is inferred. Upstream code is not executed.
+
+The added source-support and replay artifacts are separately sealed
+in the same Actions run. Synthetic contract tests cover complete
+category partitions, changed price editions, source identity and
+arithmetic. New scientific analyses require separate V01 source and
+N0/N1 admission, compatible denominators, qualified costs and resource
+quantities, uncertainty, a frozen estimand and actual hosted receiving.
+No new scientific acceptance, public Hub transfer or milestone promotion
+follows from the replay.
+
+[context-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51334699606
+[strict-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51334699614
+[dapane-pin]: https://github.com/edithatogo/dapane/blob/41a34e1be3136ad714675aee0d82bdf015ee13ab/providers/mchs/nwau_py/data/pricing_constants.json
+[nep25]: https://www.ihacpa.gov.au/news/ihacpa-releases-national-efficient-price-and-national-efficient-cost-determinations-2025-26
+[nep26]: https://www.ihacpa.gov.au/news/ihacpa-releases-2026-27-national-efficient-price-and-national-efficient-cost-determinations-public-hospitals
