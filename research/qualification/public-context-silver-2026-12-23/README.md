@@ -181,3 +181,61 @@ follows from the replay.
 [dapane-pin]: https://github.com/edithatogo/dapane/blob/41a34e1be3136ad714675aee0d82bdf015ee13ab/providers/mchs/nwau_py/data/pricing_constants.json
 [nep25]: https://www.ihacpa.gov.au/news/ihacpa-releases-national-efficient-price-and-national-efficient-cost-determinations-2025-26
 [nep26]: https://www.ihacpa.gov.au/news/ihacpa-releases-2026-27-national-efficient-price-and-national-efficient-cost-determinations-public-hospitals
+
+## First Platinum synthesis qualification
+
+The [expanded hosted run][aggregate-run] at source
+`6740e53d0e2f8212e906f76d3d308251efa91eb8` completed normalization,
+summarization and aggregate replay successfully. Its provider-reported
+archive identities were:
+
+| Artifact | ID | Bytes | Provider archive SHA-256 |
+| --- | --- | ---: | --- |
+| public-context-silver-1 | 17666967685 | 21879 | 5e24e0349590959e049c8bbb6bbf3f3c7a452866c18f7d9434117b45f14c3e30 |
+| public-context-summary-1 | 17667395950 | 866 | a1ffdd969782b9c2ae00025dcb901edfb1cbf0aeaafbe9ab4929814df85dab14 |
+| public-aggregate-replay-1 | 17666637437 | 3079 | fe1ebaee5f86354e862c10a43d0955ab00b2ff907172413d6946e46a4d4d3126 |
+
+These are job outcomes and provider archive metadata, not independently
+downloaded archive-byte verification. The separate FAIR advisory failed;
+full Strict receiving was still pending at inspection.
+
+The named first Platinum consumer is V01 public aggregate hospital
+service-planning research. The product is the Australian envenomation
+service-planning evidence and parameter register. It integrates only
+the accepted historical public Australian aggregate result scopes in
+the 11 December Gold V01 release, public ABS-derived context and
+separate synthetic funding scenarios. The Gold bytes, N2 record and
+source notice are pinned at immutable Hub revision
+`b3d44791001b18ffc4a49cf7193ef63daf1d9c86`.
+The receiver validates complete selected object identities and the
+bounded N2 acceptance and reconciles the selected AIHW values to the
+same-run replay. No private clinical input or new individual analysis
+is selected. AVIP and AIHW share NHMD provenance; their published
+counts remain separate, not an independent-cohort pooled total.
+
+The fourth read-only hosted job receives exact same-run support and
+replay artifacts and produces a three-file qualification candidate:
+
+- `evidence-register.json`: source-specific historical evidence,
+  lineage, context, hypothetical funding, limitations and decision holds.
+- `evidence-brief.md`: human-readable interpretation and scope.
+- `manifest.json`: exact selected output bytes and SHA-256.
+
+The consumer can use the register to identify what public evidence is
+available and what inputs are still needed for service planning.
+Local demand, incidence/trend, cost-of-illness and cost-effectiveness
+remain explicitly held. No synthetic funding scenario is applied to
+observed historical cases. No fresh scientific inference, production
+Platinum acceptance, policy recommendation or publication is claimed.
+This is an engineering qualification candidate for the existing
+trusted publisher, not an additional release path.
+
+Production receiving still requires the actual fourth-job artifact,
+independent panel review of source, economic and overlap semantics,
+full applicable native-hook/Strict/provider gates, and immutable
+publication/readback via the existing incumbent publisher. The
+generic Gold indexing/publication failure in the 20 December receiving
+record is not cleared by this selected historical N2 scope. No new
+lakehouse, storage repository or scheduler is warranted.
+
+[aggregate-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51343106531
