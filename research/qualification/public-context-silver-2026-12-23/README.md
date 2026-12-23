@@ -87,3 +87,41 @@ Retain source-linked or held dispositions and the existing 18-source
 inventory; do not add a generic loader, indiscriminate molecular source
 processing or speculative platform. Qualify one actual receiving consumer
 at a time under the same shared T08 owner.
+
+## Modular hosted qualification continuation
+
+The [public context qualification workflow](../../../.github/workflows/public-context-qualification.yml)
+is a reusable, read-only GitHub Actions producer/consumer qualification.
+It has a path-filtered same-repository pull-request trigger so the new
+source-specific contract can be exercised without changing the incumbent
+orchestrator. It has no schedule, dispatch trigger, publication role or
+credential-bearing job. It is not a competing production scheduler.
+
+The first job runs the synthetic tests, reads the two fixed eligible
+public inputs with the existing downloader, verifies their hashes, and
+materializes the separate typed Parquet tables. Its artifact contains
+only the two tables and normalization receipt. The second job receives
+that same-run artifact by ID and verifies the receipt SHA-256, source
+revision, adapter identity, source pins, exact inventory, file sizes,
+hashes, typed schema and row counts. It emits a separately sealed
+source-support summary. Both jobs use GitHub-hosted Ubuntu and the
+existing pinned Python/Arrow/DuckDB versions; no local execution.
+
+The summary reports per-table source count totals, counts of observed
+zeros and null fractions. It does not join the populations, calculate
+clinical incidence or infer disadvantage at the individual level.
+Output is engineering qualification evidence, not Gold scientific
+results. Actual successful hosted execution remains a separate
+observation; failures remain visible in the corresponding Actions run.
+No real publication is performed by this workflow.
+
+For wider modular analytics, keep the current factorial metadata runner
+and separately frozen scientific consumer runner. The existing graph
+and full Silver prerequisites still gate scaling. New clinical,
+epidemiological and economic consumers require named source-specific
+grain, units, eligibility, uncertainty, frozen estimand and approved
+method/receiving contracts; no new scientific consumer is automatically
+registered by this qualification. Once the incumbent accepts this
+slice it can call this workflow from the existing orchestrator, rather
+than duplicating its implementation. The trusted publisher remains the
+sole publication route.
