@@ -306,3 +306,16 @@ class TestPublicPlatinumCandidate(unittest.TestCase):
         historical["aihw"]["published_total"] = 12
         with self.assertRaises(ValueError):
             mod.reviewed_administrative_context(raw, historical)
+
+    def test_avip_retains_exposure_selection_and_competing_definitions(self):
+        mod = self.module()
+        gold, replay = self.fixture()
+        avip = mod.historical_evidence(gold, replay)["avip"]
+        self.assertIn("external cause X20", avip["table_selection"])
+        self.assertIn("venomous snakes and lizards", avip["table_selection"])
+        self.assertIn("principal diagnosis", avip["definition_uncertainty"])
+        self.assertIn("T63.0", avip["definition_uncertainty"])
+        self.assertIn("not validated snake-only", avip["definition_uncertainty"])
+        brief = mod.avip_brief(avip)
+        self.assertIn(avip["table_selection"], brief)
+        self.assertIn(avip["definition_uncertainty"], brief)
