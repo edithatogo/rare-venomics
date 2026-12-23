@@ -156,7 +156,7 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
         SOURCE_URLS,
         notional_quotes,
     )
-    from qualify import HUB, REVISION, hosted_output, read_bounded, sha256
+    from qualify import HUB, REVISION, hosted_output, sha256
 
     runner, output, revision = hosted_output(output)
     support = read_handoff(
@@ -204,7 +204,12 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
         from publisher import public_download
 
         for key, (path, size, digest) in GOLD_OBJECTS.items():
-            raw = read_bounded(public_download(GOLD_REPO, path, GOLD_REVISION), size)
+            # The official Hub cache can use symlinks to its content-addressed
+            # blobs. Use the existing bounded public readback pattern instead
+            # of the separate no-symlink guard for same-run artifact inputs.
+            cached = public_download(GOLD_REPO, path, GOLD_REVISION)
+            with cached.open("rb") as stream:
+                raw = stream.read(size + 1)
             if len(raw) != size or sha256(raw) != digest:
                 raise ValueError("published Gold source bytes differ")
             if key != "notice":
