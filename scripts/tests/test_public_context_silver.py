@@ -273,3 +273,36 @@ class TestPublicPlatinumCandidate(unittest.TestCase):
         replay["epidemiology"]["suppressed_cells_reconstructed"] = True
         with self.assertRaises(ValueError):
             mod.historical_evidence(gold, replay)
+
+    def test_source_specific_administrative_units_are_explicit(self):
+        mod = self.module()
+        gold, replay = self.fixture()
+        evidence = mod.historical_evidence(gold, replay)
+        self.assertEqual(
+            evidence["aihw"]["display_label"], "AIHW estimated injury hospitalisation cases"
+        )
+        self.assertEqual(
+            evidence["avip"]["display_label"],
+            "AVIP reported acute-care hospitalisation cases (transfer separations excluded)",
+        )
+
+    def test_reviewed_source_disagreements_are_retained_without_reconciliation(self):
+        mod = self.module()
+        raw = (MODULE.parents[3] / mod.ADMINISTRATIVE_ADDENDUM).read_bytes()
+        historical = {
+            "aihw": {"published_total": 2887},
+            "avip": {"table1_cohort_total": 10763},
+        }
+        context = mod.reviewed_administrative_context(raw, historical)
+        self.assertEqual(context["aihw"]["workbook_venomous_total"], 2887)
+        self.assertEqual(context["aihw"]["narrative_venomous_total"], 2867)
+        self.assertEqual(context["aihw"]["workbook_poisoning_or_toxic_effect"], 2173)
+        self.assertEqual(context["aihw"]["narrative_poisoning_or_toxic_effect"], 2293)
+        self.assertFalse(context["aihw"]["disagreements_resolved"])
+        self.assertEqual(context["source"]["git_blob"], mod.ADMINISTRATIVE_ADDENDUM_BLOB)
+
+        with self.assertRaises(ValueError):
+            mod.reviewed_administrative_context(raw + b"changed", historical)
+        historical["aihw"]["published_total"] = 12
+        with self.assertRaises(ValueError):
+            mod.reviewed_administrative_context(raw, historical)
