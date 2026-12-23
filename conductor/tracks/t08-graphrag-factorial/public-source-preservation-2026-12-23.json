@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "record_type": "live_public_hub_preservation_metadata_reconciliation",
+  "observed_on": "2026-12-23",
+  "timezone": "Australia/Brisbane",
+  "source_base_revision": "052ce446c0d07c45549a8b1f6213e207909a643c",
+  "scope": "Read-only public Hub metadata and existing source manifest reconciliation. No dataset payload downloaded, copied, analysed or published. No new scientific admission, rights approval, or source completeness asserted.",
+  "canonical_archive": {
+    "repository": "edithatogo/rare-omics-atlas",
+    "revision": "b3d44791001b18ffc4a49cf7193ef63daf1d9c86",
+    "visibility": "public",
+    "gated": false,
+    "provider_used_storage_bytes_all_revisions": 51157689121,
+    "release_directories": 103,
+    "complete_directory_listing": true,
+    "registered_input_releases": 48,
+    "publish_targets": 41,
+    "publish_target_directories_present": 41,
+    "reuse_targets": 7,
+    "reuse_target_directories_present": 6,
+    "historical_reuse_alias": {
+      "id": "2026-11-22-metadata-subset",
+      "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "note": "Staging manifest uses root and existing paths, not an identically named release directory; directory absence alone is not missing payload. Historical root content may have evolved; exact historical byte readback not repeated."
+    },
+    "source_registry": "research/experiments/pipeline.json",
+    "selected_manifest_observations": [
+      {
+        "release_id": "2026-11-25-v01",
+        "objects": 4,
+        "paths_present": 4,
+        "expected_sizes_match": 4,
+        "pinned_git_blob_count": 0,
+        "matching_git_blob_count": 0,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-10-v01-aihw-animals",
+        "objects": 3,
+        "paths_present": 3,
+        "expected_sizes_match": 3,
+        "pinned_git_blob_count": 0,
+        "matching_git_blob_count": 0,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "objects": 15,
+        "paths_present": 15,
+        "expected_sizes_match": 15,
+        "pinned_git_blob_count": 0,
+        "matching_git_blob_count": 0,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-12-venomics-source-followthrough",
+        "objects": 25,
+        "paths_present": 25,
+        "expected_sizes_match": 25,
+        "pinned_git_blob_count": 0,
+        "matching_git_blob_count": 0,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-12-venomics-evidence-resolution",
+        "objects": 48,
+        "paths_present": 48,
+        "expected_sizes_match": 48,
+        "pinned_git_blob_count": 0,
+        "matching_git_blob_count": 0,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-13-venomics-clinical-completion",
+        "objects": 51,
+        "paths_present": 51,
+        "expected_sizes_match": 51,
+        "pinned_git_blob_count": 51,
+        "matching_git_blob_count": 51,
+        "manifest_git_blob_matches": true
+      },
+      {
+        "release_id": "2026-12-13-irukandji-clinical-information",
+        "objects": 39,
+        "paths_present": 39,
+        "expected_sizes_match": 39,
+        "pinned_git_blob_count": 39,
+        "matching_git_blob_count": 39,
+        "manifest_git_blob_matches": true
+      }
+    ],
+    "selected_manifest_object_count": 185,
+    "selected_manifest_objects_present_and_size_matched": 185,
+    "selected_pinned_git_blob_count": 90,
+    "selected_matching_git_blob_count": 90,
+    "independent_full_payload_sha256_recomputed": false,
+    "full_registry_object_inventory_complete": false,
+    "fixed_envenomation_inventory": {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "source_records": 18,
+      "complete": 0,
+      "pending": 17,
+      "rights_hold": 1,
+      "registered_selected_objects": 5,
+      "present_and_size_matched": 5,
+      "whole_source_completion": false
+    }
+  },
+  "public_estate_reuse": [
+    {
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "visibility": "public",
+      "manifest": "manifest.json",
+      "manifest_blob": "ee39bdaa45e6729ee41fdd1ce342f4a9a7eeb5b5",
+      "manifest_files": 28,
+      "paths_present": 28,
+      "expected_sizes_match": 28,
+      "source_licence": "CC BY 4.0 with attribution and product exceptions",
+      "original_abs_assets_listed": 5,
+      "original_abs_assets_mirrored": 0,
+      "consumer_scope": "Potential source-linked reuse of derived 2021 Census/ASGS geography and SEIFA only; current ERP, individual clinical or exposure denominators, source originals and scientific admission remain unresolved. No duplicate mirror.",
+      "candidate_objects": [
+        {
+          "path": "geography/national/sa3_meshblock_population_2021.csv",
+          "bytes": 7701,
+          "sha256_from_manifest": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+          "git_blob_observed": "6a6e781aadbdb895725eb83fe620185fbf13a457"
+        },
+        {
+          "path": "geography/fnq/sa3_meshblock_population_2021.csv",
+          "bytes": 192,
+          "sha256_from_manifest": "5c13909369ddf63d9481c5cfd1d60261d67653d95f6e40ca72128dc50783762d",
+          "git_blob_observed": "bbd8e93383b484f6847de8cee27986d6acf4fb5f"
+        },
+        {
+          "path": "seifa/national/seifa_profiles.csv",
+          "bytes": 54684,
+          "sha256_from_manifest": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+          "git_blob_observed": "cb06c926fd446c1f93879dafd35c73237f63342a"
+        },
+        {
+          "path": "seifa/fnq/seifa_profiles.csv",
+          "bytes": 1297,
+          "sha256_from_manifest": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+          "git_blob_observed": "7b9c826831c8250833a47c4db3c9e1ba9db7cd3c"
+        }
+      ],
+      "named_consumer_qualified": false
+    },
+    {
+      "repository": "edithatogo/global-medicines-atlas-catalogue",
+      "revision": "b0ee765f5134a19044dbb8167f08f34aa53db42d",
+      "visibility": "public",
+      "listing_files": 64,
+      "complete_listing": true,
+      "archive_manifest": "inventory/archival-manifest.json",
+      "archive_manifest_blob": "952e9ebc00f274eb96504519cd4dddd11e121597",
+      "manifest_source_count": 172,
+      "manifest_public_no_credential_count": 154,
+      "manifest_credential_restricted_count": 18,
+      "manifest_live_payload_source_count": 11,
+      "manifest_skipped_source_count": 151,
+      "consumer_scope": "Catalogue and source-rights reference only. Counts are as declared, not an exhaustive source audit or verification of current MBS/PBS schedules. Representative fixtures do not establish live coverage. No restricted inputs selected.",
+      "named_consumer_qualified": false
+    }
+  ],
+  "existing_publisher": {
+    "workflow": ".github/workflows/publish-hf.yml",
+    "main_push_run": {
+      "id": 51080932304,
+      "conclusion": "success",
+      "hosted_pipeline": "success",
+      "hosted_v01": "success",
+      "hosted_catalogue": "success"
+    },
+    "scheduled_runs": [
+      {
+        "id": 51194897453,
+        "conclusion": "failure",
+        "strict_gate": "success",
+        "hosted_pipeline": "success",
+        "hosted_catalogue": "success",
+        "hosted_rare_disease": "failure",
+        "failed_step": "Receive public study artifacts and every frozen source input"
+      },
+      {
+        "id": 51262696421,
+        "conclusion": "failure",
+        "strict_gate": "success",
+        "hosted_pipeline": "success",
+        "hosted_catalogue": "success",
+        "hosted_rare_disease": "failure",
+        "failed_step": "Receive public study artifacts and every frozen source input"
+      }
+    ],
+    "new_workflow_dispatch_observed": false,
+    "reason": "Current connector exposes read and rerun actions but no new workflow dispatch. New candidate inputs still require exact asset/rights qualification and incumbent protected receiving. Do not replay unrelated failure, bypass trusted publisher or upload directly."
+  },
+  "completion": {
+    "bounded_read_only_hub_reconciliation": "complete",
+    "all_registered_original_payloads_verified": false,
+    "systematic_public_provider_census": "incomplete",
+    "new_source_payloads_preserved": 0,
+    "eligible_original_preservation_complete": false,
+    "scientific_admission": false
+  },
+  "next_owner": "WP-T09-ENVENOMATION-INTAKE-01 and existing T08/T09 owners; no takeover of reserved pipeline, registry, workflow or shared dependency paths",
+  "next": "Qualify exact public aggregate source objects and licence/redistribution basis, preserve originals via incumbent reviewed manifest and trusted-main GitHub Actions, verify full immutable SHA-256 receiving, retain source-linked or held dispositions where required. Existing public references may be reused only through named receiving contracts. Keep fixed18-source denominator and all holds."
+}
