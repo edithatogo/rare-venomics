@@ -46,7 +46,9 @@ third-party contact is authorised by this plan.
 
 ## 2. Source completeness audit and discovery
 
-See the [23 December bounded public-source metadata census](public-source-census-2026-12-23.json). Its candidate dispositions and unresolved provider enumeration are not source-admission or preservation decisions.
+See the [23 December bounded public-source metadata census][public-census].
+Its candidate dispositions and unresolved provider enumeration are not
+source-admission or preservation decisions.
 
 Preserve the following starting evidence without repeating completed work:
 
@@ -98,7 +100,10 @@ dated reproducible census, not a promise to find every future deposit.
 
 ## 3. Capability tranches and receiving gates
 
-The [public-context Silver receiving candidate](../../../research/qualification/public-context-silver-2026-12-23/README.md) extends the existing received AIHW slice with two fixed, source-linked public ABS-derived reference tables. Actual hosted materialization and publication remain separate incumbent T08 receiving steps.
+The [public-context Silver receiving candidate][public-context] extends the
+existing received AIHW slice with two fixed, source-linked public ABS-derived
+reference tables. Actual hosted materialization and publication remain
+separate incumbent T08 receiving steps.
 
 These are deliverable groupings, not new milestone IDs or status claims.
 Use the canonical [dependencies](../../dependencies.json) and existing active
@@ -240,3 +245,6 @@ hosted/provider checks, current-base agent-panel review, protected receiving
 and exact source/run/artifact evidence. Link accepted outputs to the canonical
 dependency graph through its existing integrator. Archive only bounded
 received work. No duplicated status register or speculative service.
+
+[public-census]: public-source-census-2026-12-23.json
+[public-context]: ../../../research/qualification/public-context-silver-2026-12-23/README.md
