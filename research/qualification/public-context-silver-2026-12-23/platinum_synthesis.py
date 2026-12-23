@@ -108,8 +108,17 @@ def historical_evidence(gold, replay):
                 "AVIP reported acute-care hospitalisation cases (transfer separations excluded)"
             ),
             "scope": (
-                "Public-hospital acute-care cases with the article table selection; "
+                "Public-hospital acute-care cases, not all venomous-animal cases; "
                 "source definitions differ from AIHW and do not identify unique people"
+            ),
+            "table_selection": (
+                "Tables 1-3: external cause X20 (contact with venomous snakes and lizards)."
+            ),
+            "definition_uncertainty": (
+                "The abstract and results describe X20 as a principal diagnosis alongside "
+                "T63.0; Table 4 uses T63.0 as the principal-diagnosis toxic-effect criterion. "
+                "The definitions are not established as equivalent; these are coded cases, "
+                "not validated snake-only identifications."
             ),
             "source": "https://doi.org/10.1371/journal.pntd.0013763",
             **{key: avip[key] for key in AVIP_COUNTS},
@@ -121,6 +130,16 @@ def historical_evidence(gold, replay):
         "pooled_total_calculated": False,
         "trend_estimated": False,
     }
+
+
+def avip_brief(avip):
+    """Use the same source definitions in the brief and the evidence register."""
+    return (
+        f"- AVIP 2002-2020: {avip['table1_cohort_total']} reported public "
+        "acute-care hospitalisation cases (Table 1; transfer separations excluded).\n"
+        f"  {avip['table_selection']}\n"
+        f"  {avip['definition_uncertainty']}"
+    )
 
 
 def reviewed_administrative_context(raw, historical):
@@ -360,8 +379,7 @@ def generate(output, support_path, support_sha, replay_path, replay_sha):
         f"{administrative_context['aihw']['workbook_poisoning_or_toxic_effect']} versus "
         f"narrative {administrative_context['aihw']['narrative_poisoning_or_toxic_effect']}; "
         "distinct source definitions are not interchangeable.",
-        f"- AVIP 2002-2020: {historical['avip']['table1_cohort_total']} reported public "
-        "acute-care hospitalisation cases (Table 1; transfer separations excluded).",
+        avip_brief(historical["avip"]),
         "- Both sources use NHMD; neither count is unique people. No pooling or trend.",
         "",
         "Population and SEIFA remain separate 2021 context. Funding scenarios are "
