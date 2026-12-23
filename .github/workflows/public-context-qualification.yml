@@ -1,0 +1,250 @@
+name: Public context analytical qualification
+
+on:
+  workflow_call:
+    outputs:
+      artifact-id:
+        description: Same-run public source-support summary artifact
+        value: ${{ jobs.summarize.outputs.artifact-id }}
+      summary-sha256:
+        description: Exact summary byte identity
+        value: ${{ jobs.summarize.outputs.summary-sha256 }}
+      replay-artifact-id:
+        description: Public aggregate replay and synthetic funding qualification
+        value: ${{ jobs.aggregate-replay.outputs.artifact-id }}
+      replay-sha256:
+        description: Exact aggregate replay byte identity
+        value: ${{ jobs.aggregate-replay.outputs.replay-sha256 }}
+      platinum-artifact-id:
+        description: Public service-planning synthesis qualification artifact
+        value: ${{ jobs.platinum-synthesis.outputs.artifact-id }}
+      platinum-manifest-sha256:
+        description: Exact synthesis manifest byte identity
+        value: ${{ jobs.platinum-synthesis.outputs.manifest-sha256 }}
+  pull_request:
+    paths:
+      - 'research/qualification/public-context-silver-2026-12-23/**'
+      - 'scripts/tests/test_public_context_silver.py'
+      - '.github/workflows/public-context-qualification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  normalize:
+    if: github.repository == 'edithatogo/rare-venomics' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      receipt-sha256: ${{ steps.seal.outputs.receipt-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Run synthetic source and summary controls
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m unittest discover -s scripts/tests -p test_public_context_silver.py -v
+      - name: Materialize the two fixed public source tables
+        id: qualify
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/public-context-silver-2026-12-23/qualify.py \
+            --output-dir "$RUNNER_TEMP/public-context-silver"
+      - name: Seal the exact producer receipt
+        id: seal
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/public-context-silver/normalization.json"
+          test -f "$receipt" && test ! -L "$receipt"
+          digest="$(sha256sum "$receipt" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "receipt-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-context-silver-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-context-silver/
+          if-no-files-found: error
+          retention-days: 14
+
+  summarize:
+    needs: normalize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      summary-sha256: ${{ steps.seal.outputs.summary-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's exact normalization artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.normalize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/public-context-input
+      - name: Validate the handoff and summarize separate source support
+        env:
+          RECEIPT_SHA256: ${{ needs.normalize.outputs.receipt-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/public-context-silver-2026-12-23/qualify.py \
+            --input-dir "$RUNNER_TEMP/public-context-input" \
+            --receipt-sha256 "$RECEIPT_SHA256" \
+            --output-dir "$RUNNER_TEMP/public-context-summary"
+      - name: Seal the engineering summary
+        id: seal
+        run: |
+          set -euo pipefail
+          summary="$RUNNER_TEMP/public-context-summary/source-support-summary.json"
+          test -f "$summary" && test ! -L "$summary"
+          digest="$(sha256sum "$summary" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "summary-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-context-summary-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-context-summary/
+          if-no-files-found: error
+          retention-days: 14
+
+  aggregate-replay:
+    needs: summarize
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      replay-sha256: ${{ steps.seal.outputs.replay-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive the same-run public source-support summary
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.summarize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/public-context-summary-input
+      - name: Receive fixed public Dapane price reference
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 20 --max-filesize 4096 \
+            --output "$RUNNER_TEMP/dapane-pricing-constants.json" \
+            'https://raw.githubusercontent.com/edithatogo/dapane/41a34e1be3136ad714675aee0d82bdf015ee13ab/providers/mchs/nwau_py/data/pricing_constants.json'
+          test "$(git hash-object --no-filters "$RUNNER_TEMP/dapane-pricing-constants.json")" = \
+            '90172c3fe820ae86fd2a83f2e7917395d95c3cad'
+      - name: Replay published aggregates and qualify illustrative funding quotes
+        env:
+          SUPPORT_SHA256: ${{ needs.summarize.outputs.summary-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python research/qualification/public-context-silver-2026-12-23/aggregate_replay.py \
+            --support-summary "$RUNNER_TEMP/public-context-summary-input/source-support-summary.json" \
+            --support-sha256 "$SUPPORT_SHA256" \
+            --pricing-input "$RUNNER_TEMP/dapane-pricing-constants.json" \
+            --output-dir "$RUNNER_TEMP/public-aggregate-replay"
+      - name: Seal exact aggregate replay
+        id: seal
+        run: |
+          set -euo pipefail
+          replay="$RUNNER_TEMP/public-aggregate-replay/aggregate-replay.json"
+          test -f "$replay" && test ! -L "$replay"
+          digest="$(sha256sum "$replay" | cut -d ' ' -f 1)"
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          echo "replay-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-aggregate-replay-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-aggregate-replay/
+          if-no-files-found: error
+          retention-days: 14
+
+  platinum-synthesis:
+    needs: [summarize, aggregate-replay]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      manifest-sha256: ${{ steps.seal.outputs.manifest-sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive same-run public source-support summary
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.summarize.outputs.artifact-id }}
+          path: ${{ runner.temp }}/platinum-support-input
+      - name: Receive same-run public aggregate replay
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.aggregate-replay.outputs.artifact-id }}
+          path: ${{ runner.temp }}/platinum-replay-input
+      - name: Qualify bounded service-planning synthesis
+        env:
+          SUPPORT_SHA256: ${{ needs.summarize.outputs.summary-sha256 }}
+          REPLAY_SHA256: ${{ needs.aggregate-replay.outputs.replay-sha256 }}
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python research/qualification/public-context-silver-2026-12-23/platinum_synthesis.py \
+            --support-summary "$RUNNER_TEMP/platinum-support-input/source-support-summary.json" \
+            --support-sha256 "$SUPPORT_SHA256" \
+            --aggregate-replay "$RUNNER_TEMP/platinum-replay-input/aggregate-replay.json" \
+            --replay-sha256 "$REPLAY_SHA256" \
+            --output-dir "$RUNNER_TEMP/public-platinum-candidate"
+      - name: Seal and verify complete candidate family
+        id: seal
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/public-platinum-candidate"
+          test -f "$root/manifest.json" && test ! -L "$root/manifest.json"
+          test "$(find "$root" -maxdepth 1 -type f | wc -l)" -eq 3
+          test "$(jq '.files | length' "$root/manifest.json")" -eq 2
+          for name in evidence-register.json evidence-brief.md; do
+            test -f "$root/$name" && test ! -L "$root/$name"
+            expected="$(jq -er --arg name "$name" '.files[] | select(.path == $name) | .sha256' "$root/manifest.json")"
+            [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+            printf '%s  %s\n' "$expected" "$root/$name" | sha256sum --check --strict
+          done
+          digest="$(sha256sum "$root/manifest.json" | cut -d ' ' -f 1)"
+          echo "manifest-sha256=$digest" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        id: upload
+        with:
+          name: public-platinum-candidate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-platinum-candidate/
+          if-no-files-found: error
+          retention-days: 14
