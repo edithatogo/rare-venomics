@@ -596,6 +596,81 @@ class CaptureTests(unittest.TestCase):
                 self.assertEqual(json.loads((output / "assessment.json").read_text()), result)
 
 
+class PreassessmentFailureTests(unittest.TestCase):
+    def test_failure_receipt_has_no_assessment_or_tool_verification(self) -> None:
+        for stage in ("setup_uv", "install_cli", "environment_check", "qualify_cli"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as folder:
+                base = Path(folder)
+                root = base / "repo"
+                root.mkdir()
+                output = base / "result"
+                bindings = [{"path": "README.md", "present": False}]
+                with (
+                    patch.object(fair, "source_bindings", return_value=bindings),
+                    patch.object(
+                        fair, "verified_tool_source", side_effect=AssertionError("not verified")
+                    ),
+                    patch.object(
+                        fair, "observe_cli", side_effect=AssertionError("not assessed")
+                    ),
+                    patch.dict(fair.os.environ, {"FAIR_GITHUB_TOKEN": "invented-token"}),
+                ):
+                    result = fair.record_preassessment_failure(root, SHA, output, stage)
+                self.assertEqual(result["status"], "operational_failure")
+                self.assertEqual(result["execution_outcome"], "preassessment_failed")
+                self.assertEqual(result["failed_stage"], stage)
+                self.assertEqual(result["source_files"], bindings)
+                self.assertEqual(result["source_revision"], SHA)
+                self.assertFalse(result["assessment_executed"])
+                self.assertFalse(result["owner_acceptance"])
+                for field in (
+                    "raw_exit_code",
+                    "categories",
+                    "calculated_parts",
+                    "badge_call_to_action",
+                    "tool_version",
+                    "tool_source_identity",
+                ):
+                    self.assertIsNone(result[field])
+                self.assertEqual(
+                    json.loads((output / "assessment.json").read_text()), result
+                )
+                self.assertNotIn("invented-token", json.dumps(result))
+                self.assertEqual(
+                    sorted(path.name for path in output.iterdir()), ["assessment.json"]
+                )
+
+    def test_failure_receipt_rejects_invalid_stage_source_and_output(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            root = base / "repo"
+            root.mkdir()
+            output = base / "result"
+            with (
+                patch.object(fair, "source_bindings", return_value=[]),
+                self.assertRaises(ValueError),
+            ):
+                fair.record_preassessment_failure(root, SHA, output, "arbitrary")
+            self.assertFalse(output.exists())
+            with (
+                patch.object(fair, "source_bindings", side_effect=ValueError("wrong source")),
+                self.assertRaises(ValueError),
+            ):
+                fair.record_preassessment_failure(root, SHA, output, "environment_check")
+            self.assertFalse(output.exists())
+            with patch.object(fair, "source_bindings", return_value=[]):
+                for invalid in (base, root / "result"):
+                    with self.subTest(output=invalid), self.assertRaises(ValueError):
+                        fair.record_preassessment_failure(
+                            root, SHA, invalid, "environment_check"
+                        )
+                fair.record_preassessment_failure(root, SHA, output, "environment_check")
+                first = (output / "assessment.json").read_bytes()
+                with self.assertRaises(ValueError):
+                    fair.record_preassessment_failure(root, SHA, output, "install_cli")
+                self.assertEqual((output / "assessment.json").read_bytes(), first)
+
+
 def run_pinned_upstream_regressions() -> None:
     """Exercise the real installed CLI and its HTTPError-catching mixins offline.
 
