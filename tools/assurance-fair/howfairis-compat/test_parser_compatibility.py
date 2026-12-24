@@ -4,6 +4,7 @@ import importlib.metadata as metadata
 import unittest
 import warnings
 
+from howfairis.__version__ import __version__
 from howfairis.compliance import Compliance
 from howfairis.readme import Readme
 from howfairis.readme_format import ReadmeFormat
@@ -13,6 +14,7 @@ class ParserCompatibilityTests(unittest.TestCase):
     def test_exact_distribution_declares_the_target_dependency(self) -> None:
         self.assertEqual(metadata.version("docutils"), "0.23.1")
         self.assertEqual(metadata.version("howfairis"), "0.14.2+rv.1")
+        self.assertEqual(__version__, metadata.version("howfairis"))
         requirements = {
             item.replace(" ", "").lower()
             for item in metadata.requires("howfairis") or ()
