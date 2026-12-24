@@ -1,0 +1,54 @@
+diff --git a/setup.py b/setup.py
+--- a/setup.py
++++ b/setup.py
+@@ -12,5 +12,5 @@
+         "console_scripts": ["howfairis=howfairis.cli.cli:cli"],
+     },
+-    version="0.14.2",
++    version="0.14.2+rv.1",
+     description="Python package to analyze compliance with fair-software.eu recommendations",
+     long_description=readme + "\n\n",
+@@ -47,5 +47,5 @@
+         "click == 7.*",
+         "colorama == 0.*",
+-        "docutils == 0.16.*",
++        "docutils == 0.23.1",
+         "pygments == 2.*",
+         "ratelimit == 2.*",
+diff --git a/howfairis/readme.py b/howfairis/readme.py
+--- a/howfairis/readme.py
++++ b/howfairis/readme.py
+@@ -1,6 +1,7 @@
+ import re
+ from typing import Optional
+-from docutils.frontend import OptionParser
+-from docutils.nodes import GenericNodeVisitor
++from docutils.frontend import get_default_settings
++from docutils.nodes import GenericNodeVisitor
++from docutils.nodes import SkipNode
+ from docutils.nodes import Text
+ from docutils.parsers.rst import Parser
+@@ -61,10 +62,10 @@
+ 
+             def default_visit(self, node):
+-                if node.tagname == "comment":
+-                    return
+-                if isinstance(node, Text) and node.parent.tagname != "comment":
+-                    text.append(node.parent.rawsource)
+-                elif len(node.children) == 0:
+-                    text.append(node.rawsource)
++                if node.tagname == "comment":
++                    raise SkipNode
++                if isinstance(node, Text) and node.parent.tagname != "comment":
++                    text.append(node.parent.rawsource)
++                elif len(node.children) == 0 and hasattr(node, "rawsource"):
++                    text.append(node.rawsource)
+ 
+             def default_departure(self, node):
+@@ -72,5 +73,5 @@
+ 
+         parser = Parser()
+-        settings = OptionParser(components=[Parser]).get_default_values()
++        settings = get_default_settings(Parser)
+         doc = new_document("", settings=settings)
+         parser.parse(self.text, doc)
