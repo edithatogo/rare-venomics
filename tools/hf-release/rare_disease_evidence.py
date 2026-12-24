@@ -1450,6 +1450,8 @@ def preserve(
         try:
             shutil.rmtree(work)
         except Exception:
+            if not completed:
+                receipt["prior_failure_stage"] = receipt["failure_stage"]
             receipt["failure_stage"] = "workspace_cleanup"
             raise
         if completed:
