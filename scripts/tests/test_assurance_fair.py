@@ -596,6 +596,235 @@ class CaptureTests(unittest.TestCase):
                 self.assertEqual(json.loads((output / "assessment.json").read_text()), result)
 
 
+class PreassessmentFailureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        environment = patch.dict(
+            fair.os.environ,
+            {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+                "GITHUB_REPOSITORY_ID": str(fair.REPOSITORY_ID),
+                "GITHUB_RUN_ID": "123456789",
+                "GITHUB_RUN_ATTEMPT": "2",
+                "GITHUB_JOB": "howfairis",
+            },
+            clear=True,
+        )
+        environment.start()
+        self.addCleanup(environment.stop)
+
+    def test_failure_receipt_has_no_assessment_or_tool_verification(self) -> None:
+        for stage in ("setup_uv", "install_cli", "environment_check", "qualify_cli"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as folder:
+                base = Path(folder)
+                root = base / "repo"
+                root.mkdir()
+                output = base / "result"
+                bindings = [{"path": "README.md", "present": False}]
+                with (
+                    patch.object(fair, "source_bindings", return_value=bindings),
+                    patch.object(
+                        fair, "verified_tool_source", side_effect=AssertionError("not verified")
+                    ),
+                    patch.object(
+                        fair, "observe_cli", side_effect=AssertionError("not assessed")
+                    ),
+                    patch.dict(fair.os.environ, {"FAIR_GITHUB_TOKEN": "invented-token"}),
+                ):
+                    result = fair.record_preassessment_failure(root, SHA, output, stage)
+                self.assertEqual(result["status"], "operational_failure")
+                self.assertEqual(result["execution_outcome"], "preassessment_failed")
+                self.assertEqual(result["failed_stage"], stage)
+                self.assertEqual(
+                    result["workflow_execution"],
+                    {
+                        "repository_id": fair.REPOSITORY_ID,
+                        "run_id": "123456789",
+                        "run_attempt": 2,
+                        "job_key": "howfairis",
+                        "identity_source": "github_actions_runner_environment",
+                    },
+                )
+                self.assertEqual(result["source_files"], bindings)
+                self.assertEqual(result["source_revision"], SHA)
+                self.assertFalse(result["assessment_executed"])
+                self.assertFalse(result["owner_acceptance"])
+                for field in (
+                    "raw_exit_code",
+                    "categories",
+                    "calculated_parts",
+                    "badge_call_to_action",
+                    "tool_version",
+                    "tool_source_identity",
+                ):
+                    self.assertIsNone(result[field])
+                self.assertEqual(
+                    json.loads((output / "assessment.json").read_text()), result
+                )
+                self.assertNotIn("invented-token", json.dumps(result))
+                self.assertEqual(
+                    sorted(path.name for path in output.iterdir()), ["assessment.json"]
+                )
+
+    def test_failure_receipt_rejects_invalid_stage_source_and_output(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            root = base / "repo"
+            root.mkdir()
+            output = base / "result"
+            with (
+                patch.object(fair, "source_bindings", return_value=[]),
+                self.assertRaises(ValueError),
+            ):
+                fair.record_preassessment_failure(root, SHA, output, "arbitrary")
+            self.assertFalse(output.exists())
+            with (
+                patch.object(fair, "source_bindings", side_effect=ValueError("wrong source")),
+                self.assertRaises(ValueError),
+            ):
+                fair.record_preassessment_failure(root, SHA, output, "environment_check")
+            self.assertFalse(output.exists())
+            with patch.object(fair, "source_bindings", return_value=[]):
+                for invalid in (base, root / "result"):
+                    with self.subTest(output=invalid), self.assertRaises(ValueError):
+                        fair.record_preassessment_failure(
+                            root, SHA, invalid, "environment_check"
+                        )
+                fair.record_preassessment_failure(root, SHA, output, "environment_check")
+                first = (output / "assessment.json").read_bytes()
+                with self.assertRaises(ValueError):
+                    fair.record_preassessment_failure(root, SHA, output, "install_cli")
+                self.assertEqual((output / "assessment.json").read_bytes(), first)
+
+    def test_failure_receipt_requires_valid_workflow_execution_identity(self) -> None:
+        for key, value in (
+            ("GITHUB_ACTIONS", ""),
+            ("GITHUB_REPOSITORY", "example/other"),
+            ("GITHUB_REPOSITORY_ID", "1"),
+            ("GITHUB_RUN_ID", ""),
+            ("GITHUB_RUN_ID", "0"),
+            ("GITHUB_RUN_ID", "not-a-run"),
+            ("GITHUB_RUN_ATTEMPT", "0"),
+            ("GITHUB_RUN_ATTEMPT", "2.0"),
+            ("GITHUB_JOB", "other"),
+        ):
+            with (
+                self.subTest(key=key, value=value),
+                tempfile.TemporaryDirectory() as folder,
+                patch.dict(fair.os.environ, {key: value}),
+            ):
+                base = Path(folder)
+                root = base / "repo"
+                root.mkdir()
+                output = base / "result"
+                with (
+                    patch.object(fair, "source_bindings", return_value=[]),
+                    self.assertRaises(ValueError),
+                ):
+                    fair.record_preassessment_failure(root, SHA, output, "environment_check")
+                self.assertFalse(output.exists())
+
+
+    def test_capture_preflight_rejection_retains_no_assessment(self) -> None:
+        for version, identity_error in (
+            ("0.0.0", None),
+            (fair.TOOL_VERSION, ValueError("private-detail")),
+            (fair.TOOL_VERSION, OSError("private-detail")),
+        ):
+            with (
+                self.subTest(version=version, error=type(identity_error).__name__),
+                tempfile.TemporaryDirectory() as folder,
+            ):
+                base = Path(folder)
+                root = base / "repo"
+                root.mkdir()
+                output = base / "result"
+                bindings = [{"path": "README.md", "present": False}]
+                with (
+                    patch.object(fair, "source_bindings", return_value=bindings),
+                    patch.object(fair.importlib.metadata, "version", return_value=version),
+                    patch.object(fair, "verified_tool_source", side_effect=identity_error),
+                    patch.object(fair.subprocess, "run") as launch,
+                ):
+                    result = fair.run(root, SHA, output, retain_preflight_failure=True)
+                launch.assert_not_called()
+                self.assertEqual(result["status"], "operational_failure")
+                self.assertEqual(result["execution_outcome"], "capture_preflight_failed")
+                self.assertEqual(result["failed_stage"], "capture_preflight")
+                self.assertEqual(result["workflow_step_outcome"], "failure")
+                self.assertEqual(result["source_files"], bindings)
+                self.assertEqual(result["workflow_execution"]["run_id"], "123456789")
+                self.assertFalse(result["assessment_executed"])
+                for field in (
+                    "categories",
+                    "calculated_parts",
+                    "raw_exit_code",
+                    "tool_version",
+                    "tool_source_identity",
+                    "badge_call_to_action",
+                ):
+                    self.assertIsNone(result[field])
+                self.assertEqual(list(output.iterdir()), [output / "assessment.json"])
+                self.assertEqual(json.loads((output / "assessment.json").read_text()), result)
+                self.assertNotIn("private-detail", json.dumps(result))
+
+    def test_capture_preflight_cli_preserves_failing_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            root = base / "repo"
+            root.mkdir()
+            output = base / "result"
+            argv = [
+                "assurance_fair.py",
+                "--root",
+                str(root),
+                "--source-revision",
+                SHA,
+                "--out",
+                str(output),
+            ]
+            with (
+                patch.object(fair.sys, "argv", argv),
+                patch.object(fair, "source_bindings", return_value=[]),
+                patch.object(fair.importlib.metadata, "version", return_value="0.0.0"),
+                patch.object(fair.subprocess, "run") as launch,
+                contextlib.redirect_stdout(io.StringIO()),
+                self.assertRaises(SystemExit) as raised,
+            ):
+                fair.main()
+            self.assertEqual(raised.exception.code, 1)
+            launch.assert_not_called()
+            self.assertEqual(
+                json.loads((output / "assessment.json").read_text())["execution_outcome"],
+                "capture_preflight_failed",
+            )
+
+    def test_preflight_does_not_overwrite_or_accept_invalid_source(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            root = base / "repo"
+            root.mkdir()
+            output = base / "result"
+            with (
+                patch.object(fair, "source_bindings", side_effect=ValueError("wrong source")),
+                self.assertRaises(ValueError),
+            ):
+                fair.run(root, SHA, output, retain_preflight_failure=True)
+            self.assertFalse(output.exists())
+            output.mkdir()
+            retained = output / "assessment.json"
+            retained.write_bytes(b"prior evidence")
+            with self.assertRaises(ValueError):
+                fair.run(root, SHA, output, retain_preflight_failure=True)
+            self.assertEqual(retained.read_bytes(), b"prior evidence")
+            with (
+                patch.object(fair, "source_bindings", return_value=[]),
+                self.assertRaises(ValueError),
+            ):
+                fair.record_preassessment_failure(root, SHA, base / "new", "capture_preflight")
+            self.assertFalse((base / "new").exists())
+
+
 def run_pinned_upstream_regressions() -> None:
     """Exercise the real installed CLI and its HTTPError-catching mixins offline.
 

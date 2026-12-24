@@ -33,6 +33,7 @@ TOOL_CHECKLIST_SHA256 = "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac33272
 CATEGORIES = ("repository", "license", "registry", "citation", "checklist")
 SOURCE_FILES = ("README.md", "LICENSE", "CITATION.cff", "codemeta.json", ".howfairis.yml")
 HTTP_EVIDENCE = "http-evidence.json"
+PREASSESSMENT_STAGES = ("setup_uv", "install_cli", "environment_check", "qualify_cli")
 Record = dict[str, Any]
 
 
@@ -357,16 +358,110 @@ def verified_tool_source() -> Record:
     }
 
 
-def run(root: Path, revision: str, output: Path) -> Record:
+def workflow_execution_identity() -> Record:
+    """Capture non-secret runner identifiers; provider readback must corroborate them."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    if (
+        os.environ.get("GITHUB_ACTIONS") != "true"
+        or os.environ.get("GITHUB_REPOSITORY") != "edithatogo/rare-venomics"
+        or os.environ.get("GITHUB_REPOSITORY_ID") != str(REPOSITORY_ID)
+        or os.environ.get("GITHUB_JOB") != "howfairis"
+        or re.fullmatch(r"[1-9][0-9]{0,19}", run_id) is None
+        or re.fullmatch(r"[1-9][0-9]{0,9}", attempt) is None
+    ):
+        raise ValueError("missing or invalid FAIR workflow execution identity")
+    return {
+        "repository_id": REPOSITORY_ID,
+        "run_id": run_id,
+        "run_attempt": int(attempt),
+        "job_key": "howfairis",
+        "identity_source": "github_actions_runner_environment",
+    }
+
+
+def record_preassessment_failure(root: Path, revision: str, output: Path, stage: str) -> Record:
+    """Retain a failed workflow prerequisite without invoking or scoring the CLI."""
+    if stage not in PREASSESSMENT_STAGES:
+        raise ValueError("unknown FAIR prerequisite stage")
+    root = root.resolve()
+    output = output.absolute()
+    if output.resolve() != output or output.is_relative_to(root) or output.exists():
+        raise ValueError("output must be a new regular directory outside the checkout")
+    bindings = source_bindings(root, revision)
+    return _write_preassessment_failure(revision, output, stage, bindings)
+
+
+def _write_preassessment_failure(
+    revision: str, output: Path, stage: str, bindings: list[Record]
+) -> Record:
+    """Write only after source and output guards; never overwrite prior evidence."""
+    workflow_execution = workflow_execution_identity()
+    capture_preflight = stage == "capture_preflight"
+    result: Record = {
+        "schema_version": 1,
+        "status": "operational_failure",
+        "workflow_execution": workflow_execution,
+        "source_revision": revision,
+        "repository": REPOSITORY,
+        "tool": "howfairis",
+        "tool_version": None,
+        "tool_source_identity": None,
+        "expected_tool_version": TOOL_VERSION,
+        "expected_tool_source_revision": TOOL_SOURCE_REVISION,
+        "execution_method": (
+            "capture_preflight_failure_receipt"
+            if capture_preflight
+            else "workflow_preassessment_failure_receipt"
+        ),
+        "execution_outcome": (
+            "capture_preflight_failed" if capture_preflight else "preassessment_failed"
+        ),
+        "failed_stage": stage,
+        "workflow_step_outcome": "failure",
+        "assessment_executed": False,
+        "raw_exit_code": None,
+        "categories": None,
+        "calculated_parts": None,
+        "possible_parts": len(CATEGORIES),
+        "badge_call_to_action": None,
+        "errors": [
+            "capture preflight rejected the installed tool"
+            if capture_preflight
+            else f"preassessment workflow step failed: {stage}"
+        ],
+        "source_files": bindings,
+        "completed_at_utc": datetime.now(UTC).isoformat(),
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "artifacts": [],
+        "certification": False,
+        "registry_acceptance": False,
+        "owner_acceptance": False,
+    }
+    output.mkdir(parents=True)
+    (output / "assessment.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+
+def run(
+    root: Path, revision: str, output: Path, *, retain_preflight_failure: bool = False
+) -> Record:
     """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
     output = output.absolute()
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
         raise ValueError("output must be a new regular directory outside the checkout")
     bindings = source_bindings(root, revision)
-    if importlib.metadata.version("howfairis") != TOOL_VERSION:
-        raise ValueError("howfairis version differs from the qualified pin")
-    tool_source = verified_tool_source()
+    try:
+        if importlib.metadata.version("howfairis") != TOOL_VERSION:
+            raise ValueError("howfairis version differs from the qualified pin")
+        tool_source = verified_tool_source()
+    except (ValueError, OSError, importlib.metadata.PackageNotFoundError):
+        if not retain_preflight_failure:
+            raise
+        # No CLI has been launched at this point. A valid checkout and workflow
+        # identity are still mandatory, and output creation remains exclusive.
+        return _write_preassessment_failure(revision, output, "capture_preflight", bindings)
     output.mkdir(parents=True)
     command = [
         sys.executable,
@@ -499,8 +594,20 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--preassessment-failure", choices=PREASSESSMENT_STAGES)
     args = parser.parse_args()
-    result = run(args.root, args.source_revision, args.out)
+    if args.preassessment_failure is not None:
+        result = record_preassessment_failure(
+            args.root, args.source_revision, args.out, args.preassessment_failure
+        )
+        print(json.dumps({"status": result["status"], "failed_stage": result["failed_stage"]}))
+        return
+    result = run(
+        args.root,
+        args.source_revision,
+        args.out,
+        retain_preflight_failure=os.environ.get("GITHUB_ACTIONS") == "true",
+    )
     print(
         json.dumps(
             {k: result[k] for k in ("status", "raw_exit_code", "categories", "calculated_parts")}
