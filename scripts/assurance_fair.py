@@ -389,7 +389,15 @@ def record_preassessment_failure(root: Path, revision: str, output: Path, stage:
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
         raise ValueError("output must be a new regular directory outside the checkout")
     bindings = source_bindings(root, revision)
+    return _write_preassessment_failure(revision, output, stage, bindings)
+
+
+def _write_preassessment_failure(
+    revision: str, output: Path, stage: str, bindings: list[Record]
+) -> Record:
+    """Write only after source and output guards; never overwrite prior evidence."""
     workflow_execution = workflow_execution_identity()
+    capture_preflight = stage == "capture_preflight"
     result: Record = {
         "schema_version": 1,
         "status": "operational_failure",
@@ -401,8 +409,14 @@ def record_preassessment_failure(root: Path, revision: str, output: Path, stage:
         "tool_source_identity": None,
         "expected_tool_version": TOOL_VERSION,
         "expected_tool_source_revision": TOOL_SOURCE_REVISION,
-        "execution_method": "workflow_preassessment_failure_receipt",
-        "execution_outcome": "preassessment_failed",
+        "execution_method": (
+            "capture_preflight_failure_receipt"
+            if capture_preflight
+            else "workflow_preassessment_failure_receipt"
+        ),
+        "execution_outcome": (
+            "capture_preflight_failed" if capture_preflight else "preassessment_failed"
+        ),
         "failed_stage": stage,
         "workflow_step_outcome": "failure",
         "assessment_executed": False,
@@ -411,7 +425,11 @@ def record_preassessment_failure(root: Path, revision: str, output: Path, stage:
         "calculated_parts": None,
         "possible_parts": len(CATEGORIES),
         "badge_call_to_action": None,
-        "errors": [f"preassessment workflow step failed: {stage}"],
+        "errors": [
+            "capture preflight rejected the installed tool"
+            if capture_preflight
+            else f"preassessment workflow step failed: {stage}"
+        ],
         "source_files": bindings,
         "completed_at_utc": datetime.now(UTC).isoformat(),
         "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -425,16 +443,25 @@ def record_preassessment_failure(root: Path, revision: str, output: Path, stage:
     return result
 
 
-def run(root: Path, revision: str, output: Path) -> Record:
+def run(
+    root: Path, revision: str, output: Path, *, retain_preflight_failure: bool = False
+) -> Record:
     """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
     output = output.absolute()
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
         raise ValueError("output must be a new regular directory outside the checkout")
     bindings = source_bindings(root, revision)
-    if importlib.metadata.version("howfairis") != TOOL_VERSION:
-        raise ValueError("howfairis version differs from the qualified pin")
-    tool_source = verified_tool_source()
+    try:
+        if importlib.metadata.version("howfairis") != TOOL_VERSION:
+            raise ValueError("howfairis version differs from the qualified pin")
+        tool_source = verified_tool_source()
+    except (ValueError, OSError, importlib.metadata.PackageNotFoundError):
+        if not retain_preflight_failure:
+            raise
+        # No CLI has been launched at this point. A valid checkout and workflow
+        # identity are still mandatory, and output creation remains exclusive.
+        return _write_preassessment_failure(revision, output, "capture_preflight", bindings)
     output.mkdir(parents=True)
     command = [
         sys.executable,
@@ -575,7 +602,12 @@ def main() -> None:
         )
         print(json.dumps({"status": result["status"], "failed_stage": result["failed_stage"]}))
         return
-    result = run(args.root, args.source_revision, args.out)
+    result = run(
+        args.root,
+        args.source_revision,
+        args.out,
+        retain_preflight_failure=os.environ.get("GITHUB_ACTIONS") == "true",
+    )
     print(
         json.dumps(
             {k: result[k] for k in ("status", "raw_exit_code", "categories", "calculated_parts")}
