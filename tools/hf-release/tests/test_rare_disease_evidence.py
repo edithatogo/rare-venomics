@@ -1782,9 +1782,7 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             patch.object(evidence, "read_profile", return_value=self.profile),
             patch.object(evidence, "require_source"),
             patch.object(evidence, "target", return_value=HUB_PARENT),
-            patch.object(
-                evidence, "discover_runs", return_value=[{"id": 123, "run_attempt": 1}]
-            ),
+            patch.object(evidence, "discover_runs", return_value=[{"id": 123, "run_attempt": 1}]),
             patch.object(
                 evidence,
                 "source_artifact",
