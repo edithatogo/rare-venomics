@@ -36,6 +36,11 @@ jobs:
           uv run --no-project --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
             python research/qualification/silver-contracts-2026-12-19/qualify.py \
             > artifacts/medallion/silver-qualification.json
+      - name: Verify invented glycomics typed Parquet and DuckDB joins
+        run: |
+          uv run --no-project --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/silver-contracts-2026-12-19/qualify_glycomics.py \
+            > artifacts/medallion/glycomics-qualification.json
       - name: Generate and qualify received AIHW aggregate Silver tables
         env:
           SILVER_SOURCE_REVISION: ${{ github.sha }}
@@ -55,6 +60,7 @@ jobs:
           path: |
             artifacts/medallion/silver-plan.json
             artifacts/medallion/silver-qualification.json
+            artifacts/medallion/glycomics-qualification.json
             artifacts/medallion/aihw-silver-qualification.json
             artifacts/medallion/aihw-silver/
           if-no-files-found: error
