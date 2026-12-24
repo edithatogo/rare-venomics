@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "source_overlay_built_not_runtime_qualified",
+  "upstream": {
+    "repository": "fair-software/howfairis",
+    "commit": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+    "git_tree_sha1": "8b3fb5a315f21b0e2cfcf22fff1b77d1deba98a3",
+    "git_tree_entries": 248,
+    "git_blob_entries": 202,
+    "tree_object_identities_recomputed": true,
+    "unchanged_file_bytes_downloaded": false,
+    "previously_recorded_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+    "archive_bytes_verified_in_this_turn": false
+  },
+  "patch": {
+    "commit": "b556d2cc126e2c7a9bfa708d2a224a9293c687ee",
+    "path": "tools/assurance-fair/howfairis-compat/howfairis-docutils.patch",
+    "git_blob_sha1": "327924b575b55d6bc7c744caf71821001cc3e76b",
+    "sha256": "279d1227e95cc2ada09dbf868722c3df38400b77d15000104f47f2ee01aea48b"
+  },
+  "derived_upstream_git_tree_sha1": "b9b53e2abf279970477abb6b7d7f2a492400aa55",
+  "files": [
+    {
+      "path": "setup.py",
+      "applied_hunks": 2,
+      "original_git_blob_sha1": "e7fe930a6e8b6818a2eb1518d24f055819b22c67",
+      "original_sha256": "9629c8a3d548218c47a7a752aff6512a9498b65a8d084fdbbdefc416fa55ac79",
+      "derived_git_blob_sha1": "a068263561dd0f23e03eca90e3750dcccb48bc88",
+      "derived_sha256": "914c5b59107cbe2303b947cfb25c7bd71d60a2ab39b79402da0611acfe6701fc",
+      "size_bytes": 2253
+    },
+    {
+      "path": "howfairis/readme.py",
+      "applied_hunks": 3,
+      "original_git_blob_sha1": "829f63b8edc0f593078d14592b9bf3f615a8c94a",
+      "original_sha256": "698440058acd669487b68fe6edaf17be1fe8945172f987a267f8dedcd6071b07",
+      "derived_git_blob_sha1": "5fdc3f589574f6a028af1966c27e08a0ef4454b7",
+      "derived_sha256": "ee4835a3b6b4c41a12e70c8753ca5dc07a094bd157786032faf6e177d250a218",
+      "size_bytes": 4817
+    }
+  ],
+  "license_and_notice": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "NOTICE",
+      "git_blob_sha1": "599ef9f17ad4f8b99eccd3f8e217bedf3cd54283",
+      "sha256": "5c41ab929b7e8a658bedac09229837de8a57177d07be6de9bd64827e2609f02e",
+      "size_bytes": 84
+    }
+  ],
+  "hash_known_answer_tests": "SHA-1 abc, SHA-256 abc and empty passed",
+  "wheel": null,
+  "sdist": null,
+  "build_backend_executed": false,
+  "dependency_install_or_runtime_qualification": false,
+  "notes": "Exact base Git tree metadata and changed file preimages verified; the source overlay is a reconstruction recipe, not a complete source archive, wheel, or installed distribution."
+}
