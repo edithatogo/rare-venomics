@@ -220,6 +220,39 @@ def validate_silver_record(
     if "count" in record and record["count"] > record["denominator"]:
         raise ValueError("Count exceeds denominator")
 
+    if modality == "glycomics" and table == "required_columns":
+        status = record["observation_status"]
+        value = record["glycan_value"]
+        if status == "observed":
+            if value is None or value < 0:
+                raise ValueError("Observed glycan quantity must be nonnegative")
+        elif (
+            status not in ("below_quantification", "not_detected", "not_reported")
+            or value is not None
+        ):
+            raise ValueError("Invalid glycan observation status or quantity")
+    if modality == "glycomics" and table == "feature_map_columns":
+        resolution = record["glycan_resolution"]
+        composition = record["glycan_composition"]
+        structure = record["glycan_structure"]
+        structure_format = record["glycan_structure_format"]
+        if resolution == "composition_only":
+            valid = composition is not None and structure is None and structure_format is None
+        elif resolution == "structure_reported":
+            valid = structure is not None and structure_format is not None
+        elif resolution == "unresolved":
+            valid = composition is None and structure is None and structure_format is None
+        else:
+            valid = False
+        if not valid:
+            raise ValueError("Glycan resolution disagrees with source evidence")
+        # ponytail: hold identifier mappings until a real mapping consumer is qualified.
+        if (
+            record["mapping_status"] not in ("unmapped", "ambiguous")
+            or record["entity_id"] is not None
+        ):
+            raise ValueError("Glycan entity mapping requires separate qualification")
+
 
 def pinned_feature_query(modality: str, dataset_id: str, revision: str) -> str:
     """Render a bounded preview at an explicit Hub commit. The caller verifies admission."""
