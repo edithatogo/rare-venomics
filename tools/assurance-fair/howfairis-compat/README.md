@@ -89,3 +89,7 @@ parser qualification, a reproducibility guarantee or a FAIR assessment.
 The source archive, exact runtime, actual backend execution and regression
 receipts are still required. Do not change the live lock or identity checks
 on the basis of this unexecuted driver.
+
+## First actual qualification, 25 December
+
+PR #468 run 51684682963, job 159768241923, built the derivative using the pinned backend; all four builder and four parser regressions and the 18-package environment check passed. The independently downloaded and verified artifact 17806729971 establishes the exact wheel and sdist digests in `qualified-build.json`. The legacy assessment still failed on its old dependency combination, but its unscored failure artifact 17808532648 was successfully retained and verified. The receiving candidate requires each fresh build to match the verified wheel bytes, retains the other 16 dependency pins, verifies installed local-wheel and three module identities, and executes the original native assessment and independent receiving gates. No assessment acceptance is inferred from the first build.

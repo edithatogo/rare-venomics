@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "actual_build_and_parser_qualified_not_assessment_accepted",
+  "source_revision": "c39725339936c9457e064820031744f7d87faee3",
+  "base_revision": "aa4c19250ebbff5c903de7ead54bafd7ea9d36f1",
+  "workflow_run_id": 51684682963,
+  "workflow_job_id": 159768241923,
+  "run_attempt": 1,
+  "artifact": {
+    "id": 17806729971,
+    "size_bytes": 68816,
+    "sha256": "1fc6323a7a092036d87ea0a04aa9dc90a0da0d538ac53956fb197de701c4267d",
+    "independent_archive_byte_readback": true
+  },
+  "upstream": {
+    "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+    "archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244"
+  },
+  "derived_tree": "d2efa9fc7774c446202e3612bae893d000362688",
+  "source_receipt_sha256": "52798d005e1f40bf4ad0c84a9dfd22fbcd2a8060bcb7832390d695e9f917a08a",
+  "build_receipt_sha256": "e86065e90c9ebefa21ed9ca8f9bb2ec1560ba940ef0ea46a65d0fb95d990af23",
+  "python_version": "3.12.16",
+  "setuptools_version": "84.2.1",
+  "packages": {
+    "wheel": {
+      "filename": "howfairis-0.14.2+rv.1-py3-none-any.whl",
+      "size_bytes": 39206,
+      "sha256": "f2562f691868e55a51566538064fecfaf2c113868e359badeccff3b681918981",
+      "unique_zip_members": 58
+    },
+    "sdist": {
+      "filename": "howfairis-0.14.2+rv.1.tar.gz",
+      "size_bytes": 31921,
+      "sha256": "c6535f76ba74c5eb24e9e73b76394f1737ff161ecca78847075ff0773441c991",
+      "unique_tar_members": 81
+    }
+  },
+  "module_sha256": {
+    "howfairis/readme.py": "ee4835a3b6b4c41a12e70c8753ca5dc07a094bd157786032faf6e177d250a218",
+    "howfairis/__version__.py": "a652c0ebc3b7d8ce1724fb2f84aa37a8ca2f0edfc8389f004a38a3914c741465",
+    "howfairis/mixins/checklist_mixin.py": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9"
+  },
+  "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "notice_sha256": "5c41ab929b7e8a658bedac09229837de8a57177d07be6de9bd64827e2609f02e",
+  "actual_tests": {
+    "builder": {
+      "passed": 4,
+      "sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    "parser": {
+      "passed": 4,
+      "sha256": "03e2ce7efb78ca7222db4c9a68781f9953dd3bd674b491cc52a8a4986d74e6f4"
+    },
+    "dependency_check": {
+      "compatible": true,
+      "packages": 18,
+      "sha256": "bb28723ff84370589f203572ca1939a88e23242622ad94e4c013c2453864448e"
+    }
+  },
+  "legacy_failure": {
+    "job_id": 159768242198,
+    "stage": "environment_check",
+    "assessment_executed": false,
+    "calculated_parts": null,
+    "artifact_id": 17808532648,
+    "artifact_sha256": "dba6f4e389f9be3e6b2d350cf76a393584428e9a514e97b731e015b7972f510b",
+    "receipt_sha256": "b7631bcb9e47396d81579b3e1e6dffbdc469e014edf00508a79785d42eecc1dc",
+    "readback_verified": true
+  },
+  "native_assessment_executed": false,
+  "independent_review_complete": false
+}
