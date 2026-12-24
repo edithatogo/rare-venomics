@@ -99,6 +99,46 @@ class TestSilverFeatureLake(unittest.TestCase):
             ):
                 sfl.load_silver_schemas(ROOT)
 
+    def test_area_context_preserves_historical_schema_compatibility(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        del schemas["area_context"]
+        with mock.patch.object(sfl, "_load_json_object", return_value=schemas):
+            self.assertEqual(sfl.load_silver_schemas(ROOT), schemas)
+
+    def test_area_context_rejects_incomplete_or_nonrecord_catalogue(self) -> None:
+        for invalid in (None, []):
+            schemas = sfl.load_silver_schemas(ROOT)
+            schemas["area_context"] = invalid
+            with (
+                self.subTest(invalid=invalid),
+                mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+                self.assertRaisesRegex(ValueError, "held area-context"),
+            ):
+                sfl.load_silver_schemas(ROOT)
+        schemas = sfl.load_silver_schemas(ROOT)
+        del schemas["area_context"]["tables"]["seifa"]
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "held area-context"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+
+    def test_area_context_requires_table_records_and_string_geography(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        schemas["area_context"]["tables"]["population"] = []
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "area-context table descriptor"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+        schemas = sfl.load_silver_schemas(ROOT)
+        schemas["area_context"]["tables"]["population"]["column_types"]["geography_code"] = "int64"
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "area-context geography code"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+
     def test_validate_silver_record_happy_and_error_paths(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)
         valid_rec = {
