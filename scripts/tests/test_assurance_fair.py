@@ -597,6 +597,22 @@ class CaptureTests(unittest.TestCase):
 
 
 class PreassessmentFailureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        environment = patch.dict(
+            fair.os.environ,
+            {
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+                "GITHUB_REPOSITORY_ID": str(fair.REPOSITORY_ID),
+                "GITHUB_RUN_ID": "123456789",
+                "GITHUB_RUN_ATTEMPT": "2",
+                "GITHUB_JOB": "howfairis",
+            },
+            clear=True,
+        )
+        environment.start()
+        self.addCleanup(environment.stop)
+
     def test_failure_receipt_has_no_assessment_or_tool_verification(self) -> None:
         for stage in ("setup_uv", "install_cli", "environment_check", "qualify_cli"):
             with self.subTest(stage=stage), tempfile.TemporaryDirectory() as folder:
@@ -619,6 +635,16 @@ class PreassessmentFailureTests(unittest.TestCase):
                 self.assertEqual(result["status"], "operational_failure")
                 self.assertEqual(result["execution_outcome"], "preassessment_failed")
                 self.assertEqual(result["failed_stage"], stage)
+                self.assertEqual(
+                    result["workflow_execution"],
+                    {
+                        "repository_id": fair.REPOSITORY_ID,
+                        "run_id": "123456789",
+                        "run_attempt": 2,
+                        "job_key": "howfairis",
+                        "identity_source": "github_actions_runner_environment",
+                    },
+                )
                 self.assertEqual(result["source_files"], bindings)
                 self.assertEqual(result["source_revision"], SHA)
                 self.assertFalse(result["assessment_executed"])
@@ -669,6 +695,34 @@ class PreassessmentFailureTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     fair.record_preassessment_failure(root, SHA, output, "install_cli")
                 self.assertEqual((output / "assessment.json").read_bytes(), first)
+
+    def test_failure_receipt_requires_valid_workflow_execution_identity(self) -> None:
+        for key, value in (
+            ("GITHUB_ACTIONS", ""),
+            ("GITHUB_REPOSITORY", "example/other"),
+            ("GITHUB_REPOSITORY_ID", "1"),
+            ("GITHUB_RUN_ID", ""),
+            ("GITHUB_RUN_ID", "0"),
+            ("GITHUB_RUN_ID", "not-a-run"),
+            ("GITHUB_RUN_ATTEMPT", "0"),
+            ("GITHUB_RUN_ATTEMPT", "2.0"),
+            ("GITHUB_JOB", "other"),
+        ):
+            with (
+                self.subTest(key=key, value=value),
+                tempfile.TemporaryDirectory() as folder,
+                patch.dict(fair.os.environ, {key: value}),
+            ):
+                base = Path(folder)
+                root = base / "repo"
+                root.mkdir()
+                output = base / "result"
+                with (
+                    patch.object(fair, "source_bindings", return_value=[]),
+                    self.assertRaises(ValueError),
+                ):
+                    fair.record_preassessment_failure(root, SHA, output, "environment_check")
+                self.assertFalse(output.exists())
 
 
 def run_pinned_upstream_regressions() -> None:
