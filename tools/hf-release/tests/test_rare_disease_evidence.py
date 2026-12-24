@@ -1754,7 +1754,8 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
                     evidence, "discover_runs", return_value=[{"id": 123, "run_attempt": 1}]
                 ),
                 patch.object(
-                    evidence, "source_artifact",
+                    evidence,
+                    "source_artifact",
                     return_value={"artifact_id": 456, "run_id": 123, "run_attempt": 1},
                 ),
                 patch.object(evidence, "receive_run"),
@@ -1772,6 +1773,38 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
                 self.assertFalse(result["scientific_admission"])
                 self.assertNotIn("private details", raw)
                 self.assertFalse((self.base / "ephemeral").exists())
+
+    def test_cli_cleanup_failure_retains_failure_stage(self):
+        write_json(self.root / evidence.PROFILE, self.profile)
+        path = self.base / "cleanup-failure.json"
+        with (
+            patch("huggingface_hub.HfApi", return_value=OfflineHub()),
+            patch.object(evidence, "read_profile", return_value=self.profile),
+            patch.object(evidence, "require_source"),
+            patch.object(evidence, "target", return_value=HUB_PARENT),
+            patch.object(
+                evidence, "discover_runs", return_value=[{"id": 123, "run_attempt": 1}]
+            ),
+            patch.object(
+                evidence,
+                "source_artifact",
+                return_value={"artifact_id": 456, "run_id": 123, "run_attempt": 1},
+            ),
+            patch.object(evidence, "receive_run", return_value=([], {})),
+            patch.object(
+                evidence.shutil, "rmtree", side_effect=OSError("private cleanup details")
+            ) as cleanup,
+        ):
+            self.assertEqual(evidence.main(self.arguments(path)), 1)
+        cleanup.assert_called_once_with(self.base / "ephemeral")
+        raw = path.read_text()
+        receipt = json.loads(raw)
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(receipt["failure_stage"], "workspace_cleanup")
+        self.assertEqual(receipt["failure_type"], "OSError")
+        self.assertFalse(receipt["scientific_admission"])
+        self.assertNotIn("private cleanup details", raw)
+        self.assertTrue((self.base / "ephemeral").is_dir())
 
     def test_cli_receipt_must_be_new_external_regular_path(self):
         existing = self.base / "existing.json"
