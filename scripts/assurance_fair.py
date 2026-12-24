@@ -358,6 +358,28 @@ def verified_tool_source() -> Record:
     }
 
 
+def workflow_execution_identity() -> Record:
+    """Capture non-secret runner identifiers; provider readback must corroborate them."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    if (
+        os.environ.get("GITHUB_ACTIONS") != "true"
+        or os.environ.get("GITHUB_REPOSITORY") != "edithatogo/rare-venomics"
+        or os.environ.get("GITHUB_REPOSITORY_ID") != str(REPOSITORY_ID)
+        or os.environ.get("GITHUB_JOB") != "howfairis"
+        or re.fullmatch(r"[1-9][0-9]{0,19}", run_id) is None
+        or re.fullmatch(r"[1-9][0-9]{0,9}", attempt) is None
+    ):
+        raise ValueError("missing or invalid FAIR workflow execution identity")
+    return {
+        "repository_id": REPOSITORY_ID,
+        "run_id": run_id,
+        "run_attempt": int(attempt),
+        "job_key": "howfairis",
+        "identity_source": "github_actions_runner_environment",
+    }
+
+
 def record_preassessment_failure(root: Path, revision: str, output: Path, stage: str) -> Record:
     """Retain a failed workflow prerequisite without invoking or scoring the CLI."""
     if stage not in PREASSESSMENT_STAGES:
@@ -367,9 +389,11 @@ def record_preassessment_failure(root: Path, revision: str, output: Path, stage:
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
         raise ValueError("output must be a new regular directory outside the checkout")
     bindings = source_bindings(root, revision)
+    workflow_execution = workflow_execution_identity()
     result: Record = {
         "schema_version": 1,
         "status": "operational_failure",
+        "workflow_execution": workflow_execution,
         "source_revision": revision,
         "repository": REPOSITORY,
         "tool": "howfairis",
