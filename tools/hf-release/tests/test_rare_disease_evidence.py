@@ -1181,6 +1181,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
         )
         self.assertEqual(len(receipt["objects"]), 5)
         self.assertEqual(receipt["verified_runs"], 1)
+        self.assertNotIn("failure_stage", receipt)
         self.assertFalse(receipt["scientific_admission"])
         self.assertFalse(receipt["original_bytes_modified"])
         self.assertEqual(receipt["selection"][0]["sha256"], evidence.digest(self.zipped))
@@ -1194,6 +1195,7 @@ class PublicationBoundaryTests(PublicBundleFixture):
         self.assertEqual(
             (receipt["status"], guards, strict, commits), ("published_verified", 3, 2, 1)
         )
+        self.assertNotIn("failure_stage", receipt)
         self.assertEqual(self.commits[0]["parent"], HUB_PARENT)
         self.assertEqual(len(self.commits[0]["additions"]), 5)
         self.assertEqual(
@@ -1730,6 +1732,46 @@ class SourceAuthorityAndCliTests(unittest.TestCase):
             self.assertEqual(receipt["status"], "failed" if error else "dry_run_verified")
             if error is not None:
                 self.assertEqual(receipt["failure_type"], "RuntimeError")
+
+    def test_cli_failure_receipt_reports_finite_processing_stage(self):
+        write_json(self.root / evidence.PROFILE, self.profile)
+        cases = (
+            ("read_profile", "profile_validation"),
+            ("require_source", "source_validation"),
+            ("target", "destination_preflight"),
+            ("discover_runs", "run_selection"),
+            ("source_artifact", "artifact_selection"),
+            ("receive_run", "bundle_validation"),
+        )
+        for helper, stage in cases:
+            with (
+                self.subTest(helper=helper),
+                patch("huggingface_hub.HfApi", return_value=OfflineHub()),
+                patch.object(evidence, "read_profile", return_value=self.profile),
+                patch.object(evidence, "require_source"),
+                patch.object(evidence, "target", return_value=HUB_PARENT),
+                patch.object(
+                    evidence, "discover_runs", return_value=[{"id": 123, "run_attempt": 1}]
+                ),
+                patch.object(
+                    evidence, "source_artifact",
+                    return_value={"artifact_id": 456, "run_id": 123, "run_attempt": 1},
+                ),
+                patch.object(evidence, "receive_run"),
+                patch.object(
+                    evidence, helper, side_effect=evidence.pub.ReleaseError("private details")
+                ),
+            ):
+                path = self.base / f"{helper}.json"
+                self.assertEqual(evidence.main(self.arguments(path)), 1)
+                raw = path.read_text()
+                result = json.loads(raw)
+                self.assertEqual(result["status"], "failed")
+                self.assertEqual(result["failure_stage"], stage)
+                self.assertEqual(result["failure_type"], "ReleaseError")
+                self.assertFalse(result["scientific_admission"])
+                self.assertNotIn("private details", raw)
+                self.assertFalse((self.base / "ephemeral").exists())
 
     def test_cli_receipt_must_be_new_external_regular_path(self):
         existing = self.base / "existing.json"
