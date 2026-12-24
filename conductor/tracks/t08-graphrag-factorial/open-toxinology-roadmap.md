@@ -564,6 +564,94 @@ native-hook/hosted checks, independent role-separated review and protected
 receiving-main verification. No plan, candidate CI or historical result
 substitutes for live discovery, transfer or scientific evidence.
 
+## 11. Rare Omics Atlas lifecycle and Ponytail delivery — 24 December 2026
+
+Owner direction: Rare Venomics is a general, continuously versioned
+multi-omics research platform. Methylation is its initial qualified modality,
+not its scope limit. The following shared capability increments apply first
+to independently eligible benign rare-disease sources. Existing host and
+comparative study-level observational boundaries in sections 9–10 do not
+expand. Preserve the fixed 18-source denominator and all source-specific
+rights, privacy, linkage, method and scientific admission gates.
+
+Use the [T08 specification](spec.md), [T08 plan](plan.md), existing T09
+publisher and T00 workflow spine. Root coordinates the incumbent package
+owners; these are acceptance slices, not new tracks or readiness IDs.
+
+| Slice | Existing owner | Smallest independently verifiable deliverable |
+| --- | --- | --- |
+| RV-A1 | T01 / T08 catalogue | Manual accession or provider URL and Searchright use one reviewed registration and existing manifest path. Preserve provider revision, file selection, rights, aliases, duplicates and held dispositions. |
+| RV-A2 | T09 | Existing hosted-pipeline push/schedule/manual routes archive eligible exact originals to the current Hub; verify immutable bytes and retain failures. One reviewed registration must not require bespoke workflow code. |
+| RV-A3 | T07 / T08 | Bind actual verified Bronze arrival to the existing modality adapter, QC and typed Silver materialisation. Use native matrices and existing Parquet/DuckDB contracts. |
+| RV-A4 | T01 / T07 / T08 | Add first-class glycomics via a small reviewed processed rare-disease reference, then other needed modalities. Preserve measured composition versus resolved structure, uncertainty, assay, units, specimen and glycan identifiers; do not force gene-only mapping. |
+| RV-A5 | T08 | Publish an immutable quantitative atlas and evidence graph snapshot with verified file identities, typed entity links and complete provenance. |
+| RV-A6 | T02–T05 / T08 | Declare an approved method, version, parameters and whole-eligible-atlas or subset selector; freeze its resolved cohort/feature set, comparability, linkage, exclusions and required grain. Extend beyond pairwise where qualified. |
+| RV-A7 | T00 / T08 | Reuse the existing planner, runner and sole publisher. Advance compatible ready work on reviewed arrival or schedule; use immutable inputs and relevant method/annotation identities to skip unchanged work. Preserve complete result families and all held or failed outcomes. |
+| RV-A8 | T02–T05 / T08 | Qualify reusable rare-disease effect synthesis, pathway enrichment and observational network/module analyses; add multi-view methods only when suitable inputs and validation support them. |
+
+### Fastest route to useful automation
+
+1. Finish the incumbent Silver and discovery receiving candidates before
+   modifying their reserved implementation paths. Use the existing
+   registration, source dispositions and trusted publisher, not another
+   intake queue, upload service or scheduler.
+2. Demonstrate one small reviewed public rare-disease URL-to-Bronze-to-Silver
+   cycle with actual hosted execution and immutable Hub readback. Prefer
+   existing processed inputs and qualified adapters to new raw workflows.
+3. Reuse existing graph and scientific consumer contracts for an admitted
+   subset analysis; persist the result family and exact input/output identity.
+   Demonstrate no unnecessary rerun for unchanged inputs and selective
+   invalidation when an applicable source or method changes.
+4. Qualify a differently formatted eligible reference, prioritising
+   glycomics. Add genomic variation, other epigenomics, metabolomics,
+   lipidomics, glycoproteomics and single-cell/spatial representations as
+   justified by named consumers. Do not build a universal parser.
+5. Scale the approved subset and whole-eligible-atlas planner only after
+   those receipts. Quantitative analyses consume the native/typed files,
+   not inferred or LLM-generated graph values. Use study-specific controls,
+   effect estimates and uncertainties where cohorts are unpaired.
+
+GitHub Actions remains the event, governance and compute boundary and
+Hugging Face is durable storage. The graph supports selection and context;
+scientific acceptance remains independent. URL submission or graph adjacency
+is not authority to fetch, redistribute, pair specimens or execute analyses.
+No additional private data, raw venom-related payload scope, toxin design,
+functional enhancement, perturbation or clinical deployment is authorised.
+
+### Conditional scientific executor: Nextflow and nf-core
+
+Retain the [7 December orchestration decision][atlas-orchestration] and its
+measured adoption criteria. Native Actions and existing qualified CLIs are
+the default. If a maintained, version-pinned nf-core workflow genuinely
+replaces bespoke multi-step processing for a benign rare-disease consumer,
+evaluate Nextflow as the single challenger instead of automatically piloting
+Snakemake first. Array methylation and sequencing methylation are different
+workloads; existing frozen methods remain the reference, and a candidate
+must be appropriate to the actual platform.
+
+Use a bounded synthetic or benign public-reference comparison on GitHub
+Actions with no paid compute. Compare whole-output semantics, method
+compatibility, actual wall time, selective reruns, restart behavior,
+held/failure propagation, resource use and maintenance cost. Preserve the
+existing immutable result index as cross-run authority; an ephemeral
+Nextflow work directory is not durable resume. Require actual receipts,
+review and rollback before adoption. No new scheduler, hosted orchestration
+service or dependency installation is approved by this planning change.
+Do not move discovery, rights, cohort selection or Hub publication into
+Nextflow. Do not replace a qualified method without its own acceptance.
+
+### Receiving and ownership
+
+Root incorporates these increments through incumbent T08/T09/T00 and
+scientific owners after their current protected receiving. The existing
+[T08 implementation handoff][atlas-implementation] retains its active scope.
+No canonical milestone status is changed by this specification. Fresh
+applicable installed-hook, hosted checks, actual independent role-separated
+review and protected receiving are required for the exact candidate.
+
+[atlas-orchestration]: ../../../research/acquisition-orchestration-2026-12-07.md
+[atlas-implementation]: https://github.com/edithatogo/rare-venomics/pull/462#issuecomment-8015449513
+
 [host-plan-pr]: https://github.com/edithatogo/rare-venomics/pull/463
 [comparative-plan-pr]: https://github.com/edithatogo/rare-venomics/pull/464
 
