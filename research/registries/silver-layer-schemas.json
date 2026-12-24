@@ -36,7 +36,15 @@
     "source_sheet": "string",
     "source_cell": "string",
     "source_label": "string",
-    "source_sha256": "string"
+    "source_sha256": "string",
+    "glycan_feature_id": "string",
+    "glycan_value": "float64",
+    "glycan_unit": "string",
+    "observation_status": "string",
+    "glycan_composition": "string",
+    "glycan_structure": "string",
+    "glycan_structure_format": "string",
+    "glycan_resolution": "string"
   },
   "modalities": {
     "methylation": {
@@ -161,6 +169,57 @@
         "edition",
         "guideline_url"
       ],
+      "embed_raw_matrix_in_graph": false
+    },
+    "glycomics": {
+      "required_columns": [
+        "dataset_id",
+        "sample_id",
+        "glycan_feature_id",
+        "glycan_value",
+        "glycan_unit",
+        "observation_status"
+      ],
+      "feature_id_column": "glycan_feature_id",
+      "anchor_entity_type": "glycan",
+      "sample_metadata_columns": [
+        "dataset_id",
+        "sample_id",
+        "tissue",
+        "condition",
+        "platform",
+        "batch"
+      ],
+      "feature_map_columns": [
+        "dataset_id",
+        "glycan_feature_id",
+        "source_label",
+        "glycan_composition",
+        "glycan_structure",
+        "glycan_structure_format",
+        "glycan_resolution",
+        "entity_id",
+        "mapping_status"
+      ],
+      "nullable_columns": {
+        "required_columns": [
+          "glycan_value"
+        ],
+        "sample_metadata_columns": [
+          "tissue",
+          "condition",
+          "batch"
+        ],
+        "feature_map_columns": [
+          "glycan_composition",
+          "glycan_structure",
+          "glycan_structure_format",
+          "entity_id"
+        ]
+      },
+      "units": {
+        "glycan_value": "source_declared_glycan_unit"
+      },
       "embed_raw_matrix_in_graph": false
     }
   },

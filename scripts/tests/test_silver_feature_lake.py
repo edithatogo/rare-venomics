@@ -97,18 +97,14 @@ class TestSilverFeatureLake(unittest.TestCase):
             "glycan_resolution": "unresolved",
             "mapping_status": "ambiguous",
         }
-        sfl.validate_silver_record(
-            "glycomics", unresolved, schemas, table="feature_map_columns"
-        )
+        sfl.validate_silver_record("glycomics", unresolved, schemas, table="feature_map_columns")
         reported = {
             **row,
             "glycan_resolution": "structure_reported",
             "glycan_structure": "invented source structure",
             "glycan_structure_format": "source_literal",
         }
-        sfl.validate_silver_record(
-            "glycomics", reported, schemas, table="feature_map_columns"
-        )
+        sfl.validate_silver_record("glycomics", reported, schemas, table="feature_map_columns")
         for changes in (
             {"glycan_composition": None},
             {"glycan_structure": "invented structure"},
@@ -278,7 +274,13 @@ class TestSilverFeatureLake(unittest.TestCase):
         self.assertEqual(normalized["suppression_literals_preserved"], 25)
         self.assertFalse(normalized["publication_verified"])
         self.assertFalse(normalized["scientific_admission"])
-        self.assertEqual(len(normalized["other_modalities"]), 4)
+        self.assertEqual(
+            normalized["other_modalities"],
+            {
+                name: "held_no_selected_source_contract"
+                for name in ("expression", "glycomics", "methylation", "pgx_reference", "proteomics")
+            },
+        )
         tables = normalized["tables"]
         features, mappings = tables["features"], tables["feature_entity_map"]
         self.assertEqual(len(features), 12)
