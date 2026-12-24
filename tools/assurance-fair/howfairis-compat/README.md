@@ -58,3 +58,34 @@ In the existing approved assurance lane:
 
 The live requirements, workflow, wrapper, acceptance policy and scientific
 or release gates are unchanged by this patch contribution.
+
+## Executable build preparation (not yet run)
+
+The existing detached series now also aligns the runtime CLI version with the
+local distribution version. The original upstream citation and notices remain
+historical upstream metadata. The updated source receipt binds all three
+patched files to the reconstructed Git tree. The previous receipt remains in
+its original commit.
+
+In the approved pinned Python 3.12.16 environment, install only the existing
+hash-locked `tools/assurance-fair/build-requirements.txt` through the existing
+build route. The owner supplies the exact upstream archive from the existing
+lock. No download or dependency installation is performed by the new driver.
+
+```sh
+python tools/assurance-fair/howfairis-compat/test_build_derivative.py
+python tools/assurance-fair/howfairis-compat/build_derivative.py \
+  --archive /path/to/verified-upstream.tar.gz \
+  --out /path/to/new-build-output
+```
+
+The driver verifies the original archive digest and complete extracted Git
+tree, checks each overlay preimage/postimage, verifies the derived tree, invokes
+the actual pinned setuptools backend in separate source copies, checks both
+package metadata and retained source/licence members, and verifies output
+SHA-256 readback. It retains a build receipt only on successful completion;
+any failure stays a failure. A build receipt is not dependency installation,
+parser qualification, a reproducibility guarantee or a FAIR assessment.
+The source archive, exact runtime, actual backend execution and regression
+receipts are still required. Do not change the live lock or identity checks
+on the basis of this unexecuted driver.

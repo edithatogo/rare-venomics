@@ -52,3 +52,9 @@ diff --git a/howfairis/readme.py b/howfairis/readme.py
 +        settings = get_default_settings(Parser)
          doc = new_document("", settings=settings)
          parser.parse(self.text, doc)
+diff --git a/howfairis/__version__.py b/howfairis/__version__.py
+--- a/howfairis/__version__.py
++++ b/howfairis/__version__.py
+@@ -1 +1 @@
+-__version__ = "0.14.2"
++__version__ = "0.14.2+rv.1"

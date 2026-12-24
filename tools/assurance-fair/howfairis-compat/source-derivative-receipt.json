@@ -13,12 +13,12 @@
     "archive_bytes_verified_in_this_turn": false
   },
   "patch": {
-    "commit": "b556d2cc126e2c7a9bfa708d2a224a9293c687ee",
     "path": "tools/assurance-fair/howfairis-compat/howfairis-docutils.patch",
-    "git_blob_sha1": "327924b575b55d6bc7c744caf71821001cc3e76b",
-    "sha256": "279d1227e95cc2ada09dbf868722c3df38400b77d15000104f47f2ee01aea48b"
+    "prior_patch_commit": "b556d2cc126e2c7a9bfa708d2a224a9293c687ee",
+    "git_blob_sha1": "9dbb5addc3b8ed59373354c2e06bb4227b10ceff",
+    "sha256": "0ebf5a8b3da590873d5421a4c3a8a412000465c65ff052a1424730f042eb34b2"
   },
-  "derived_upstream_git_tree_sha1": "b9b53e2abf279970477abb6b7d7f2a492400aa55",
+  "derived_upstream_git_tree_sha1": "d2efa9fc7774c446202e3612bae893d000362688",
   "files": [
     {
       "path": "setup.py",
@@ -37,6 +37,15 @@
       "derived_git_blob_sha1": "5fdc3f589574f6a028af1966c27e08a0ef4454b7",
       "derived_sha256": "ee4835a3b6b4c41a12e70c8753ca5dc07a094bd157786032faf6e177d250a218",
       "size_bytes": 4817
+    },
+    {
+      "path": "howfairis/__version__.py",
+      "applied_hunks": 1,
+      "original_git_blob_sha1": "745162e731f5d4d1970b1ff0603726ea6ad2f775",
+      "original_sha256": "851de8ee3fd38b905a8546498c878391310bd3d72c798045253204d16121f27c",
+      "derived_git_blob_sha1": "84c7b2ab515d9e94dba46882d3116278fa790bfd",
+      "derived_sha256": "a652c0ebc3b7d8ce1724fb2f84aa37a8ca2f0edfc8389f004a38a3914c741465",
+      "size_bytes": 28
     }
   ],
   "license_and_notice": [
@@ -58,5 +67,6 @@
   "sdist": null,
   "build_backend_executed": false,
   "dependency_install_or_runtime_qualification": false,
-  "notes": "Exact base Git tree metadata and changed file preimages verified; the source overlay is a reconstruction recipe, not a complete source archive, wheel, or installed distribution."
+  "notes": "Reconstructed Git tree metadata, exact changed file preimages and retained source overlay. Added CLI version identity to match distribution. Not a complete source archive, sdist, wheel, installed distribution or runtime qualification.",
+  "prior_source_receipt_commit": "a802dfb39f25b1db3c9ee2f15540be91c88f6956"
 }
