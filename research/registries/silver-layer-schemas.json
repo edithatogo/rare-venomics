@@ -164,6 +164,81 @@
       "embed_raw_matrix_in_graph": false
     }
   },
+  "area_context": {
+    "dataset_id": "abs_sa3_2021",
+    "scope": "public_derived_area_context_only",
+    "source_repository": "edithatogo/digitalequity-public-data",
+    "hub_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+    "producer_manifest_git_blob": "ee39bdaa45e6729ee41fdd1ce342f4a9a7eeb5b5",
+    "license": "CC BY 4.0 with ABS attribution and source-specific exceptions",
+    "attribution": "Australian Bureau of Statistics; Digital Equity derived public tables.",
+    "terms": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "geography_type": "SA3",
+    "geography_vintage": "ASGS2021",
+    "population_reference_year": 2021,
+    "qualification": {
+      "source_revision": "3a2f573256869ead33c09e5dd9eb66baaf292592",
+      "received_main": "755e2154a5b6e86a6c0bb412cd496f5c7d017a06",
+      "run_id": 51430523869,
+      "artifact_id": 17702668295,
+      "archive_sha256": "b8d1ba996ae6dfd693506c1b9a6ba05b2d59a51ae93a3c940f3918810d1ac8aa",
+      "normalization_sha256": "8682f40ddc6f5d74bdc5e3c5d6f25b19da3c12aa4d70101a9485fb6f725ef5f0"
+    },
+    "tables": {
+      "population": {
+        "source_path": "geography/national/sa3_meshblock_population_2021.csv",
+        "source_bytes": 7701,
+        "source_sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+        "rows": 340,
+        "column_types": {
+          "geography_code": "string",
+          "geography_vintage": "string",
+          "population_reference_year": "int64",
+          "geography_type": "string",
+          "mesh_block_count": "int64",
+          "persons_2021": "int64",
+          "dwellings_2021": "int64"
+        },
+        "nullable_columns": [],
+        "output": "population.parquet",
+        "output_bytes": 6942,
+        "output_sha256": "9fe4929500be8b01785c57d4a868d3695cff87fbca9f5451a622fd6518692423"
+      },
+      "seifa": {
+        "source_path": "seifa/national/seifa_profiles.csv",
+        "source_bytes": 54684,
+        "source_sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+        "rows": 340,
+        "column_types": {
+          "geography_code": "string",
+          "geography_name": "string",
+          "geography_vintage": "string",
+          "population_reference_year": "int64",
+          "included_population": "int64",
+          "excluded_population": "int64",
+          "total_population_in_source": "int64",
+          "included_population_fraction": "float64",
+          "population_in_sa1_irsd_below_900": "int64",
+          "share_below_900_in_included_population": "float64",
+          "status": "string",
+          "measure_type": "string",
+          "geography_type": "string"
+        },
+        "nullable_columns": [
+          "included_population_fraction",
+          "share_below_900_in_included_population"
+        ],
+        "output": "seifa.parquet",
+        "output_bytes": 19162,
+        "output_sha256": "9b1aa422e7103bb70cf1190d682d6962727d84ea2c4e69e4bb7bcc6e705144cb"
+      }
+    },
+    "different_denominator_support_preserved": true,
+    "joined_tables": false,
+    "current_erp_or_clinical_denominator": false,
+    "publication_verified": false,
+    "scientific_admission": false
+  },
   "anchor_ontologies": {
     "gene": [
       "HGNC",

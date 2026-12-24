@@ -45,6 +45,100 @@ class TestSilverFeatureLake(unittest.TestCase):
         pxd003403 = [t for t in plan["tables"] if t["dataset_id"] == "pxd003403"]
         self.assertEqual([t["modality"] for t in pxd003403], ["proteomics"])
 
+    def test_area_context_catalogue_keeps_independent_held_tables(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        plan = sfl.plan_silver_layers(ROOT)
+        area = plan["area_context"]
+        self.assertEqual(area, schemas["area_context"])
+        self.assertEqual(area["dataset_id"], "abs_sa3_2021")
+        self.assertEqual(area["geography_vintage"], "ASGS2021")
+        self.assertEqual(area["population_reference_year"], 2021)
+        self.assertEqual(set(area["tables"]), {"population", "seifa"})
+        self.assertTrue(area["different_denominator_support_preserved"])
+        self.assertFalse(area["joined_tables"])
+        self.assertFalse(area["current_erp_or_clinical_denominator"])
+        self.assertFalse(area["publication_verified"])
+        self.assertFalse(area["scientific_admission"])
+        self.assertEqual(area["tables"]["population"]["rows"], 340)
+        self.assertEqual(area["tables"]["seifa"]["rows"], 340)
+        self.assertEqual(area["tables"]["population"]["nullable_columns"], [])
+        self.assertEqual(
+            area["tables"]["seifa"]["nullable_columns"],
+            ["included_population_fraction", "share_below_900_in_included_population"],
+        )
+        self.assertTrue(all(t["dataset_id"] != "abs_sa3_2021" for t in plan["tables"]))
+
+    def test_area_context_cannot_grant_publication_or_scientific_admission(self) -> None:
+        for key in (
+            "joined_tables",
+            "current_erp_or_clinical_denominator",
+            "publication_verified",
+            "scientific_admission",
+        ):
+            schemas = sfl.load_silver_schemas(ROOT)
+            schemas["area_context"][key] = True
+            with (
+                self.subTest(key=key),
+                mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+                self.assertRaisesRegex(ValueError, "held area-context"),
+            ):
+                sfl.load_silver_schemas(ROOT)
+
+    def test_area_context_rejects_malformed_table_metadata(self) -> None:
+        for key, bad in (
+            ("output_sha256", "unverified"),
+            ("rows", True),
+            ("nullable_columns", ["missing_column"]),
+        ):
+            schemas = sfl.load_silver_schemas(ROOT)
+            schemas["area_context"]["tables"]["population"][key] = bad
+            with (
+                self.subTest(key=key),
+                mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+                self.assertRaises(ValueError),
+            ):
+                sfl.load_silver_schemas(ROOT)
+
+    def test_area_context_preserves_historical_schema_compatibility(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        del schemas["area_context"]
+        with mock.patch.object(sfl, "_load_json_object", return_value=schemas):
+            self.assertEqual(sfl.load_silver_schemas(ROOT), schemas)
+
+    def test_area_context_rejects_incomplete_or_nonrecord_catalogue(self) -> None:
+        for invalid in (None, []):
+            schemas = sfl.load_silver_schemas(ROOT)
+            schemas["area_context"] = invalid
+            with (
+                self.subTest(invalid=invalid),
+                mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+                self.assertRaisesRegex(ValueError, "held area-context"),
+            ):
+                sfl.load_silver_schemas(ROOT)
+        schemas = sfl.load_silver_schemas(ROOT)
+        del schemas["area_context"]["tables"]["seifa"]
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "held area-context"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+
+    def test_area_context_requires_table_records_and_string_geography(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        schemas["area_context"]["tables"]["population"] = []
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "area-context table descriptor"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+        schemas = sfl.load_silver_schemas(ROOT)
+        schemas["area_context"]["tables"]["population"]["column_types"]["geography_code"] = "int64"
+        with (
+            mock.patch.object(sfl, "_load_json_object", return_value=schemas),
+            self.assertRaisesRegex(ValueError, "area-context geography code"),
+        ):
+            sfl.load_silver_schemas(ROOT)
+
     def test_validate_silver_record_happy_and_error_paths(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)
         valid_rec = {
