@@ -278,7 +278,13 @@ class TestSilverFeatureLake(unittest.TestCase):
             normalized["other_modalities"],
             {
                 name: "held_no_selected_source_contract"
-                for name in ("expression", "glycomics", "methylation", "pgx_reference", "proteomics")
+                for name in (
+                    "expression",
+                    "glycomics",
+                    "methylation",
+                    "pgx_reference",
+                    "proteomics",
+                )
             },
         )
         tables = normalized["tables"]
