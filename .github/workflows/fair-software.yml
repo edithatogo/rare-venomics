@@ -22,11 +22,13 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           submodules: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - id: setup_uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
           enable-cache: false
       - name: Install the isolated hash-locked FAIR CLI and build backend
+        id: install_cli
         shell: bash
         run: |
           set -euo pipefail
@@ -37,8 +39,12 @@ jobs:
           uv --no-cache pip install --python "$RUNNER_TEMP/assurance-fair/bin/python" \
             --index-url https://pypi.org/simple --require-hashes --no-deps --no-build-isolation \
             --requirements tools/assurance-fair/requirements.txt
-          uv pip check --python "$RUNNER_TEMP/assurance-fair/bin/python"
+      - name: Check isolated FAIR dependency compatibility
+        id: environment_check
+        shell: bash
+        run: uv pip check --python "$RUNNER_TEMP/assurance-fair/bin/python"
       - name: Qualify the pinned CLI against actual swallowed HTTP failures
+        id: qualify_cli
         shell: bash
         run: >-
           "$RUNNER_TEMP/assurance-fair/bin/python" scripts/tests/test_assurance_fair.py
@@ -52,6 +58,20 @@ jobs:
           "$RUNNER_TEMP/assurance-fair/bin/python" scripts/assurance_fair.py
           --root . --source-revision "$SOURCE_REVISION"
           --out "$RUNNER_TEMP/fair-assessment"
+      - name: Record failed prerequisite without assessing FAIR recommendations
+        if: >-
+          ${{ !cancelled() &&
+          (steps.setup_uv.outcome == 'failure' || steps.install_cli.outcome == 'failure' ||
+          steps.environment_check.outcome == 'failure' || steps.qualify_cli.outcome == 'failure') }}
+        shell: bash
+        env:
+          FAILED_STAGE: >-
+            ${{ steps.setup_uv.outcome == 'failure' && 'setup_uv' ||
+            steps.install_cli.outcome == 'failure' && 'install_cli' ||
+            steps.environment_check.outcome == 'failure' && 'environment_check' || 'qualify_cli' }}
+        run: >-
+          python3 scripts/assurance_fair.py --root . --source-revision "$SOURCE_REVISION"
+          --out "$RUNNER_TEMP/fair-assessment" --preassessment-failure "$FAILED_STAGE"
       - name: Preserve completed advisory findings or actual operational failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

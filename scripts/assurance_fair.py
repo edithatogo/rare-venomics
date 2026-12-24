@@ -33,6 +33,7 @@ TOOL_CHECKLIST_SHA256 = "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac33272
 CATEGORIES = ("repository", "license", "registry", "citation", "checklist")
 SOURCE_FILES = ("README.md", "LICENSE", "CITATION.cff", "codemeta.json", ".howfairis.yml")
 HTTP_EVIDENCE = "http-evidence.json"
+PREASSESSMENT_STAGES = ("setup_uv", "install_cli", "environment_check", "qualify_cli")
 Record = dict[str, Any]
 
 
@@ -357,6 +358,49 @@ def verified_tool_source() -> Record:
     }
 
 
+def record_preassessment_failure(root: Path, revision: str, output: Path, stage: str) -> Record:
+    """Retain a failed workflow prerequisite without invoking or scoring the CLI."""
+    if stage not in PREASSESSMENT_STAGES:
+        raise ValueError("unknown FAIR prerequisite stage")
+    root = root.resolve()
+    output = output.absolute()
+    if output.resolve() != output or output.is_relative_to(root) or output.exists():
+        raise ValueError("output must be a new regular directory outside the checkout")
+    bindings = source_bindings(root, revision)
+    result: Record = {
+        "schema_version": 1,
+        "status": "operational_failure",
+        "source_revision": revision,
+        "repository": REPOSITORY,
+        "tool": "howfairis",
+        "tool_version": None,
+        "tool_source_identity": None,
+        "expected_tool_version": TOOL_VERSION,
+        "expected_tool_source_revision": TOOL_SOURCE_REVISION,
+        "execution_method": "workflow_preassessment_failure_receipt",
+        "execution_outcome": "preassessment_failed",
+        "failed_stage": stage,
+        "workflow_step_outcome": "failure",
+        "assessment_executed": False,
+        "raw_exit_code": None,
+        "categories": None,
+        "calculated_parts": None,
+        "possible_parts": len(CATEGORIES),
+        "badge_call_to_action": None,
+        "errors": [f"preassessment workflow step failed: {stage}"],
+        "source_files": bindings,
+        "completed_at_utc": datetime.now(UTC).isoformat(),
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "artifacts": [],
+        "certification": False,
+        "registry_acceptance": False,
+        "owner_acceptance": False,
+    }
+    output.mkdir(parents=True)
+    (output / "assessment.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+
 def run(root: Path, revision: str, output: Path) -> Record:
     """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
@@ -499,7 +543,14 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--preassessment-failure", choices=PREASSESSMENT_STAGES)
     args = parser.parse_args()
+    if args.preassessment_failure is not None:
+        result = record_preassessment_failure(
+            args.root, args.source_revision, args.out, args.preassessment_failure
+        )
+        print(json.dumps({"status": result["status"], "failed_stage": result["failed_stage"]}))
+        return
     result = run(args.root, args.source_revision, args.out)
     print(
         json.dumps(
