@@ -485,7 +485,6 @@ def project(record: Record, source: Record, profile: Record) -> Record:
     }
 
 
-
 def resolve_registration_reference(
     reference: Record, reviewed: Record, disposition: Record, registration: Record
 ) -> Record:

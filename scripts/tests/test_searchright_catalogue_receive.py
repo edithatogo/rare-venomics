@@ -756,7 +756,6 @@ class ReviewedRegistrationReferenceTests(unittest.TestCase):
         self.assertEqual(result["rights_registry_pointer"], "/datasets/0")
         self.assertFalse(result["acquisition_authorised"])
 
-
     def test_reviewed_alias_resolves_without_second_registration(self):
         result = self.resolve({"kind": "accession", "value": "reviewed-alias"})
         self.assertEqual(result["decision"], "existing_registration")
