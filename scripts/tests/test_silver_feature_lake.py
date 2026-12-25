@@ -85,7 +85,12 @@ class TestSilverFeatureLake(unittest.TestCase):
             root = Path(tmp)
             self.assertIsNone(sfl.received_public_aggregate(root))
             path = root / receipt
-            path.parent.mkdir(parents=True)
+            path.mkdir(parents=True)
+            with self.assertRaisesRegex(
+                ValueError, "Invalid retained public aggregate receipt identity"
+            ):
+                sfl.received_public_aggregate(root)
+            path.rmdir()
             shutil.copyfile(ROOT / receipt, path)
             self.assertEqual(
                 sfl.received_public_aggregate(root), sfl.received_public_aggregate(ROOT)
