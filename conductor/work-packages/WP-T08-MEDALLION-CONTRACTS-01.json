@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Reconcile every approved Bronze input and its publication evidence at immutable revisions through the existing trusted publisher. Retain the distinction between verified files, source-level gaps, rights decisions and scientific admission.",
+  "objective": "Reconcile every approved Bronze input and its publication evidence at immutable revisions through the existing trusted publisher. Retain the distinction between verified files, source-level gaps, rights decisions and scientific admission. Complete immutable readback for the approved public planning archive on the same trusted workflow.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/t09-bronze-archive-reconciliation-20261225",
+  "branch": "fix/t08-planning-archive-cache-20261225",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -32,7 +32,8 @@
     "Receive the exact historically published AIHW aggregate into the Silver plan by a byte-pinned existing receiving receipt, exposing immutable normalization-specific table URIs and historical publication/remote-read verification without claiming fresh execution, scientific admission or mapping acceptance. Preserve all unmaterialized descriptors and area-context holds. Require actual test-first RED, current-base hosted GREEN, independent review and protected receiving.",
     "Require the producer's canonical run IDs on every known output in public planning receipts. Reject malformed IDs and retain the complete archive, source, profile, current-main, dry-run selection and immutable readback gates.",
     "Reconcile both Actions receipts for every release against the reviewed input plan. Reject missing, duplicate, mismatched or failed transfers, and distinguish repeated paths at separate revisions from shared files at one revision.",
-    "Report core, additional, fixed external source and versioned reference coverage separately. Keep every incomplete file inventory and rights hold visible even on successful transfer. No new search, acquisition, inclusion or scientific policy."
+    "Report core, additional, fixed external source and versioned reference coverage separately. Keep every incomplete file inventory and rights hold visible even on successful transfer. No new search, acquisition, inclusion or scientific policy.",
+    "Use regular files for the planning job's temporary Hub snapshots on dry and upload paths. Preserve the existing refusal of linked sources, provider and byte checks, revision binding, permissions, parent checks and no-overwrite policy. Require an actual hosted replay with successful immutable readback before claiming retention."
   ],
   "context": [
     "AGENTS.md",
@@ -118,7 +119,9 @@
         "research/qualification/rd-hub-retention-2026-12-20/known-output-review-2026-12-25.json",
         "scripts/bronze_reconcile.py",
         "scripts/tests/test_bronze_reconcile.py",
-        "research/qualification/bronze-infrastructure-2026-12-25/"
+        "research/qualification/bronze-infrastructure-2026-12-25/",
+        "tools/hf-release/tests/test_rare_disease_evidence_workflow.py",
+        "research/qualification/rd-hub-retention-2026-12-20/archive-cache-review-2026-12-25.json"
       ]
     },
     {
@@ -130,8 +133,7 @@
     {
       "owner": "design_remaining_audit",
       "paths": [
-        "tools/hf-release/tests/test_rare_disease_evidence.py",
-        "tools/hf-release/tests/test_rare_disease_evidence_workflow.py"
+        "tools/hf-release/tests/test_rare_disease_evidence.py"
       ]
     },
     {
@@ -181,6 +183,16 @@
       "kind": "implementation",
       "path": "research/qualification/bronze-infrastructure-2026-12-25/review.json",
       "sha256": "16e57e4951dbbe6540d42842ad92110ffe48805d6c5878282520efe5ce7dc3c3"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
+      "sha256": "34f9b06c65c7ec7a8e3ff6f56521d4436997e6b0f6fdacf6524eef0417724c89"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/rd-hub-retention-2026-12-20/archive-cache-review-2026-12-25.json",
+      "sha256": "981a3aebb0f190bb602fc812be1bc9fd78bf961460804feca76732e3db73d5a2"
     }
   ],
   "exclusions": [
@@ -209,7 +221,8 @@
     "24 December 2026: resume this existing package under the sole root integrator from received main 755e2154a5b6e86a6c0bb412cd496f5c7d017a06; serially receive only scripts/tests/test_silver_feature_lake.py and this package-record reservation from T09/root. PR448 historical receiving remains unchanged. Register the already materialized two public derived area-context tables as held catalogue descriptors only, with no new original-source acquisition, scientific admission, clinical join, publication or publisher change. Preserve the existing five modalities and all verification gates.",
     "PR462's bounded area-context descriptor was received at 0b291040788d0f3ee2e51160d227e7fbe37ed81a with exact changed-file identities and successful receiving-main Strict 51589246803; distinct publisher 51589246748 failed. PR467 is the serial successor for the held generic glycomics storage contract and invented fixtures only. PR466 retains its existing separate diagnostic-only owner reservations. No publication, real source registration, acquisition, mapping activation or scientific admission; retain existing evidence and package status.",
     "PR467's synthetic-only glycomics increment received at 2138e0a44202d93f038ba28750c0b7e351745b3a with successful receiving-main Strict 51685231347. PR470 is its bounded successor for the already-published public aggregate descriptor only; original hosted publication 50564610729 and immutable receipt retained. Current main cd50f4d490fdb6e13d56f516781aa03f0728d90e. Do not modify original release or receiving receipt, source rights, scientific gates, planned table promotion, GraphRAG graph contents, or publisher behavior. Separate #469 registration remains reserved.",
-    "25 December 2026. PR470 was received on debadffcb0d15615ac5e0d1d19384250dd418aa9 with identical reviewed and receiving Git tree 83f6fe1f0e5a249f4af2c9fb762d18c81e101224 and successful Strict 51726683639. PR472 then received the independent public planning ID repair at 554c6ae85783b0433f296b8405eab85a19fe1689 with identical reviewed and receiving Git tree 85bee436779f0db14553ede1d9d824697652995d and successful Strict 51745297152. Retain its source, tests and review unchanged. The successor verifies Bronze storage only. T09 retains all dataset, source review and search scope. No readiness change."
+    "25 December 2026. PR470 was received on debadffcb0d15615ac5e0d1d19384250dd418aa9 with identical reviewed and receiving Git tree 83f6fe1f0e5a249f4af2c9fb762d18c81e101224 and successful Strict 51726683639. PR472 then received the independent public planning ID repair at 554c6ae85783b0433f296b8405eab85a19fe1689 with identical reviewed and receiving Git tree 85bee436779f0db14553ede1d9d824697652995d and successful Strict 51745297152. Retain its source, tests and review unchanged. The successor verifies Bronze storage only. T09 retains all dataset, source review and search scope. No readiness change.",
+    "PR474 was received at a06f9005f49c7abe31deed29f531380f8199cb8e with identical Git tree b63704101f4c15afff9f6816909550cc189524ea, successful Strict 51748553186 and automatic publication 51748553111. The receipt reconciled all 35 Bronze releases. Run 51751839413 separately failed during public planning readback after writing five objects. The sole integrator now takes the inactive design_remaining_audit reservation for the planning workflow test only. Preserve all other owners and the existing failure evidence. No change to approved inputs, search, data, permissions, scientific admission or milestone readiness."
   ],
   "pull_request": null
 }

@@ -1,0 +1,165 @@
+{
+  "schema_version": 2,
+  "review_id": "planning-archive-cache-2026-12-25",
+  "candidate_revision": "5e4ee09462be09f56387fae9e1bb499bb64af834",
+  "candidate_kind": "Git tree before review documents and work-package evidence pins",
+  "base_revision": "a06f9005f49c7abe31deed29f531380f8199cb8e",
+  "scope": "Regular snapshot files in the existing hosted public planning archive job. No change to archive sources, clinical or scientific policy, permissions, trigger, selection, destination or receipt semantics.",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "integration_review",
+      "scope": "Pinned SDK, workflow environment and regression"
+    },
+    {
+      "role_id": "R06",
+      "context": "archive_review",
+      "scope": "Authority, byte verification, retention and recovery"
+    }
+  ],
+  "evidence": [
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "e2e997b4071cbb1847021543113c566472218cca5e8bf4e50fb6bb8feb0d6096"
+    },
+    {
+      "path": "tools/hf-release/tests/test_rare_disease_evidence_workflow.py",
+      "sha256": "3f0c49c171d8cadf050c12a091476b4f4476e3090b0ecd24660e6657cf27a93f"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada"
+    },
+    {
+      "path": "tools/hf-release/rare_disease_evidence.py",
+      "sha256": "a4408b2d1a909b9d270685a1f8c1f0d90fca15667e8f4ddd488d48754faa8714"
+    },
+    {
+      "path": "tools/hf-release/uv.lock",
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    }
+  ],
+  "observed": {
+    "prior_attempt": {
+      "source_revision": "a06f9005f49c7abe31deed29f531380f8199cb8e",
+      "run_id": 51751839413,
+      "artifact_id": 17833919890,
+      "artifact_sha256": "e3c4be9d336e62c9d79dbe243ee20f6897e81bdd9bac02dfbb48c90a7839141d",
+      "receipts_sha256": {
+        "dry-run.json": "c34da5177d2a8c7b57b7097e44e02120fd33de4e27f77a92adfb2f60b9cf0568",
+        "publication.json": "cd64a4aac189bf95f71b209c5a6c7cde2f33668aa7a03dd4bbedf7810785d329"
+      },
+      "scope": "public_planning_only",
+      "hub_commit": "97d4c36415c5475ed416b27fef7e5b71b64fd750",
+      "dry_run_matches": true,
+      "status": "failed",
+      "failure_stage": "immutable_readback",
+      "failure_type": "ReleaseError",
+      "excluded_runs": 0,
+      "remote_observations": {
+        "artifact.zip": {
+          "size_bytes": 251041,
+          "sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+          "method": "lfs_sha256"
+        },
+        "source-context.zip": {
+          "size_bytes": 4036255,
+          "sha256": "cc31c28b119f1d32e1a1c5b2de5ec62c01b8a2ff85ef6411a415936afcdcfca8",
+          "method": "lfs_sha256"
+        },
+        "verification.json": {
+          "size_bytes": 29486,
+          "sha256": "3857d4d555d5cb72529184ca4e24781769c1ca38b39a2854af3e3f5d0dc0c4d7",
+          "method": "download_sha256"
+        },
+        "profile.json": {
+          "size_bytes": 8793,
+          "sha256": "1bd7a3509182af7b2443ec664ab95b431aeb129fe2bbf2f1e3b2dd2c01ea7789",
+          "method": "download_sha256"
+        },
+        "review.json": {
+          "size_bytes": 44169,
+          "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837",
+          "method": "download_sha256"
+        }
+      }
+    },
+    "offline": {
+      "client": "huggingface-hub 2.4.0",
+      "synthetic_regression": "tools/hf-release/tests/test_rare_disease_evidence_workflow.py::HostedRareDiseaseWorkflow.test_planning_snapshot_passes_the_unmodified_regular_file_verifier",
+      "before_tree": "a1e0c83c346d97902fbf6d6fcd9870c81824290e",
+      "before": "ReleaseError from publisher.verify_file on the first cached snapshot",
+      "after": "Cold and warm snapshots passed the same verifier with one mocked HTTP transfer.",
+      "extended_check": "The integrator used the pinned client with simulated metadata and HTTP in seven existing offline publication boundary cases. All passed with 49 snapshot reads across five object types, 28 cold and 21 warm. No remote transfer."
+    }
+  },
+  "findings": [
+    {
+      "id": "R05-C01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Verify cold and warm snapshot compatibility with the pinned Hub client.",
+      "evidence": [
+        "tools/hf-release/tests/test_rare_disease_evidence_workflow.py:211-247",
+        "tools/hf-release/uv.lock:532-533",
+        "tools/hf-release/publisher.py:516-539,718-725"
+      ],
+      "observation": "Setting the switch to zero reproduced ReleaseError. With the switch enabled the reviewer observed regular files on mocked HTTP and Xet paths, a fresh interpreter reused the cache, and wrong hashes and lengths failed.",
+      "interpretation": "The pinned client can produce snapshots that preserve the current receiving contract.",
+      "recommended_action": "Keep the client regression with the workflow setting.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-C02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Limit the setting to this job and its ephemeral cache.",
+      "evidence": [
+        ".github/workflows/publish-hf.yml:2067-2086,2129-2166"
+      ],
+      "observation": "A fresh temporary cache is used for both invocations. There is no restore. The reviewer verified that an existing symlink remained rejected.",
+      "interpretation": "The setting changes how the client creates new snapshots. Prior cache contents, gates, permissions and publisher logic are untouched.",
+      "recommended_action": "Retain the job-local cache and unconditional cleanup.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-C1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Keep both planning paths compatible with the unmodified regular-file verifier.",
+      "evidence": [
+        ".github/workflows/publish-hf.yml:2067-2086",
+        "tools/hf-release/tests/test_rare_disease_evidence_workflow.py:211-247",
+        "tools/hf-release/publisher.py:516-539"
+      ],
+      "observation": "The reviewer reproduced the baseline exception and passed all 10 offline workflow tests with the change. Independent cache hits with a changed length, equal-length corruption and a symlink each failed verification.",
+      "interpretation": "Regular files restore compatibility without allowing linked or mismatched input.",
+      "recommended_action": "Keep the switch local to the job and retain the strict checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-C2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Preserve original archive identity and require complete readback.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py:1236-1278,1337-1352,1387-1448",
+        ".github/workflows/publish-hf.yml:2150-2166"
+      ],
+      "observation": "A new publisher revision can add three scoped receipts after verifying occupied paths. Provider recovery keeps its exclusions. The receiver checks all objects and both ZIPs.",
+      "interpretation": "The failed run cannot establish complete retention.",
+      "recommended_action": "Require protected checks, receiving-main Strict, identical dry and upload selections and verified readback for every selected object and run. Keep exclusions explicit.",
+      "status": "held"
+    }
+  ],
+  "attempted_falsification": "Run the same cold and warm synthetic snapshot regression on the former and corrected workflow using the pinned client. Keep the receiver and its regular-file guard unchanged. Check expired-provider recovery, partial and occupied paths, ZIP drift and post-commit failure. Both reviewers independently tested altered bytes or size, linked paths and the switch turned off.",
+  "strongest_alternative_explanation": "The failed hosted receipt identifies a stage and an exception class only. A byte mismatch or another check during that stage could produce the same class. A synthetic reproduction cannot certify historical remote bytes.",
+  "adversarial_findings": "Valid LFS metadata and matching JSON downloads did not establish that both ZIPs passed immutable receiving. Cached links remained incompatible with the regular-file verifier.",
+  "decision_impact": "Retain the failed attempt. Keep complete immutable receiving as a separate current-main requirement.",
+  "decision": "Qualify the job-only cache setting subject to verified current-base checks and receiving. No archive acceptance from local tests.",
+  "limitations": [
+    "R01 through R04 do not apply to storage configuration. No new clinical or scientific review.",
+    "Only synthetic bytes and offline transport doubles were used for local checks. The previous attempt is a failed hosted observation. Original GitHub artifacts and their expiration remain separate from Hub retention."
+  ]
+}

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import test_gold_workflow as shell
@@ -205,6 +207,44 @@ class HostedRareDiseaseWorkflow(shell.WorkflowShellFixture):
                 for index, step in enumerate(self.steps):
                     if boundary.field(step, "if", 8) == "always()":
                         self.assertIn(index, enabled)
+
+    def test_planning_snapshot_passes_the_unmodified_regular_file_verifier(self):
+        # The SDK reads the cache policy at import. Start a clean interpreter and
+        # fake only the network so the pinned client builds its real snapshot.
+        flag = "HF_HUB_DISABLE_SYMLINKS"
+        header = self.job.split("    steps:\n", 1)[0].split("    env:\n", 1)[1]
+        setting = boundary.field(header, flag, 6).strip("'\"")
+        for step in (self.dry, self.publish):
+            self.assertNotIn(flag, shell.step_environment(step))
+        probe = """
+from unittest.mock import patch
+from huggingface_hub import file_download as hub
+import publisher as pub
+
+revision = "a" * 40
+data = b"synthetic archive bytes"
+item = pub.bytes_payload("evidence/rare-disease/example.zip", data)
+meta = hub.HfFileMetadata(revision, item.sha256, "https://example.invalid/file", len(data), None)
+with (
+    patch.object(hub, "get_hf_file_metadata", return_value=meta),
+    patch.object(hub, "http_get", side_effect=lambda url, stream, **kw: stream.write(data)) as get,
+):
+    for _ in range(2):
+        path = pub.public_download(pub.HUB_REPOSITORY, item.path_in_repo, revision)
+        pub.verify_file(path, vars(item))
+    get.assert_called_once()
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", probe],
+            cwd=shell.ROOT / "tools/hf-release",
+            env={flag: setting, "HF_HOME": str(self.work / "hub-cache"), "HF_HUB_OFFLINE": "1"},
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(setting, "1")
 
     def test_initialized_cache_and_cleanup_stay_in_one_ephemeral_root(self):
         initialize = shell.step_block(self.job, "Initialize ephemeral study retention paths")
