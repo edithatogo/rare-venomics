@@ -3,7 +3,7 @@
   "hub_repository": "edithatogo/rare-omics-atlas",
   "pipeline_manifest": "research/experiments/pipeline.json",
   "source_dispositions": "research/experiments/source-dispositions.json",
-  "envenomation_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+  "envenomation_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
   "external_snapshots": {
     "cpic_corpus": {
       "current_pin": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
@@ -15,7 +15,17 @@
         "pin": "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
         "release_id": "2026-12-19-cpic-diplotypes",
         "scientific_acceptance": false,
-        "publication_status": "pending_trusted_readback"
+        "publication_status": "selected_files_verified",
+        "trusted_readback": {
+          "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51769026525",
+          "run_attempt": 1,
+          "artifact_id": 17842986098,
+          "artifact_digest": "sha256:38a8b3c01aabf455b6ffe1dc27195830d8955c72464c91e6815f25bc59b3f6b6",
+          "reconciliation_sha256": "62d23337155d2fb33ca566e6887de40754345e2b4ea11ae69091bcb2fae7bad8",
+          "hub_revision": "6881f160fd01f244bf6f830c8d5d495b9978321f",
+          "verified": 15,
+          "held": 1
+        }
       }
     }
   },

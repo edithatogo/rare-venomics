@@ -35,7 +35,7 @@ HUB_PARENT = "d" * 40
 HUB_COMMIT = "e" * 40
 CATALOGUE = (
     evidence.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json"
 )
 
 
@@ -952,6 +952,85 @@ class PublicBundleFixture(unittest.TestCase):
 
 
 class BundleReceivingTests(PublicBundleFixture):
+    def test_catalogue_amendment_preserves_historical_and_exact_successor_only(self):
+        root = evidence.ROOT
+        profile = evidence.read_profile((root / evidence.PROFILE).read_bytes())
+        contract = evidence.reviewed_contract(root, profile)
+        original = {"source_files": contract["source_files"]}
+        old = evidence.source_pins(
+            original,
+            {
+                "code": {
+                    "files": [
+                        dict(
+                            original["source_files"][0],
+                            size_bytes=original["source_files"][0]["bytes"],
+                        )
+                    ]
+                }
+            },
+            profile,
+        )
+        self.assertEqual(set(old), set(profile["source_paths"]))
+        pins = evidence.source_pins(self.frozen, self.manifest, profile)
+        successor = CATALOGUE.relative_to(root).as_posix()
+        predecessor = CATALOGUE.with_name("reconciliation-cpic.json").relative_to(root).as_posix()
+        self.assertEqual(set(old) - set(pins), {predecessor})
+        self.assertEqual(set(pins) - set(old), {successor})
+        for name in [
+            successor,
+            "research/experiments/pipeline.json",
+            "research/study-evidence/studies.json",
+        ]:
+            changed = copy.deepcopy(self.frozen)
+            manifest = copy.deepcopy(self.manifest)
+            for item in changed["source_files"] + manifest["code"]["files"]:
+                if item["path"] == name:
+                    item["sha256"] = "f" * 64
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(evidence.pub.ReleaseError, "catalogue"),
+            ):
+                evidence.source_pins(changed, manifest, profile)
+        both = copy.deepcopy(self.frozen)
+        both["source_files"].append(
+            next(item for item in contract["source_files"] if item["path"] == predecessor)
+        )
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "profile"):
+            evidence.source_pins(both, self.manifest, profile)
+        with (
+            patch.object(evidence, "CATALOGUE_REVIEW_SHA256", "0" * 64),
+            self.assertRaisesRegex(evidence.pub.ReleaseError, "amendment"),
+        ):
+            evidence.source_pins(self.frozen, self.manifest, profile)
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "amendment"):
+            evidence.source_pins(self.frozen, self.manifest, dict(profile, status="changed"))
+
+    def test_successor_receipt_includes_exact_amendment_and_preserves_seed_profile(self):
+        root = evidence.ROOT
+        raw = (root / evidence.PROFILE).read_bytes()
+        profile = evidence.read_profile(raw)
+        self.additional_source_paths = self.additional_source_paths | set(profile["notice_paths"])
+        with (
+            patch.object(evidence, "git", side_effect=self.offline_git),
+            patch.object(evidence.subprocess, "check_output", side_effect=git_identity),
+            patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
+            patch.object(evidence.replay, "download_artifact", side_effect=self.download),
+        ):
+            payloads, record = evidence.receive_run(
+                root, self.work, self.source, profile, PUBLISHER, raw
+            )
+        self.assertEqual(record["profile_sha256"], evidence.digest(raw))
+        self.assertEqual(
+            record["catalogue_amendment"], evidence.read_json(root / evidence.CATALOGUE_REVIEW)
+        )
+        self.assertEqual(len(payloads), 5)
+        self.assertFalse(record["scientific_admission"])
+        self.assertEqual(
+            evidence.validate_bundle(self.work / "bundle", self.source, profile),
+            (self.manifest, self.frozen),
+        )
+
     def test_actual_current_receiver_accepts_all_public_held_exports_and_three_outer_sidecars(self):
         folder = self.copy_bundle()
         manifest, frozen = evidence.validate_bundle(folder, self.source, self.profile)

@@ -35,6 +35,11 @@ import studies_orchestrator as orchestration  # noqa: E402
 Record = dict[str, Any]
 PROFILE = "research/experiments/rare-disease-evidence.json"
 PROFILE_ID = "rare_disease_public_planning_v1"
+CATALOGUE_REVIEW = "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-profile.json"
+CATALOGUE_REVIEW_SHA256 = "4b324b76271091832088633808c516d807d5458b4c6e8ec4b390d4090345e28a"
+SUCCESSOR_CATALOGUE = (
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json"
+)
 WORKFLOW_ID = 458961521
 WORKFLOW_PATH = ".github/workflows/rare-disease-orchestration.yml"
 MAX_ARCHIVE = 4 * 1024 * 1024
@@ -229,6 +234,8 @@ def require_source(root: Path, revision: str, profile: Record, upload: bool) -> 
                 *batch.CODE_PATHS,
                 *batch.ENVIRONMENT_PATHS,
                 PROFILE,
+                CATALOGUE_REVIEW,
+                SUCCESSOR_CATALOGUE,
                 profile["review"]["path"],
                 *profile["source_paths"],
                 *profile["notice_paths"],
@@ -495,6 +502,18 @@ def extract_archive(archive: Path, bundle: Path, source: Record, profile: Record
                 handle.write(zipped.read(member))
 
 
+def catalogue_amendment(profile: Record) -> Record:
+    """Keep the historical profile intact and bind the one independently reviewed replacement."""
+    raw = pub.local_path(ROOT, CATALOGUE_REVIEW).read_bytes()
+    require(digest(raw) == CATALOGUE_REVIEW_SHA256, "catalogue amendment changed")
+    review = document(raw)
+    require(
+        digest(canonical(profile)) == review["base_profile_canonical_sha256"],
+        "catalogue amendment belongs to a different profile",
+    )
+    return review
+
+
 def source_pins(frozen: Record, manifest: Record, profile: Record) -> dict[str, Record]:
     pins: dict[str, Record] = {}
     for rows, size_key in (
@@ -517,7 +536,16 @@ def source_pins(frozen: Record, manifest: Record, profile: Record) -> dict[str, 
             item = {"size_bytes": size, "sha256": row["sha256"]}
             require(name not in pins or pins[name] == item, "conflicting frozen source identity")
             pins[name] = item
-    require(set(pins) == set(profile["source_paths"]), "frozen source profile changed")
+    expected = set(profile["source_paths"])
+    if SUCCESSOR_CATALOGUE in pins and SUCCESSOR_CATALOGUE not in expected:
+        review = catalogue_amendment(profile)
+        require(
+            all(pins.get(path) == item for path, item in review["required_pins"].items()),
+            "catalogue or associated control bytes differ from the amendment",
+        )
+        expected.remove(review["supersedes_path"])
+        expected.add(SUCCESSOR_CATALOGUE)
+    require(set(pins) == expected, "frozen source profile changed")
     require(
         sum(item["size_bytes"] for item in pins.values()) <= MAX_SOURCE,
         "frozen source inventory exceeds bound",
@@ -863,6 +891,14 @@ def receive_source(
             for row in contract["source_files"] + contract["required_notices"]
         }
 
+        if SUCCESSOR_CATALOGUE in pins and SUCCESSOR_CATALOGUE not in approved:
+            review = catalogue_amendment(profile)
+            require(
+                approved.pop(review["supersedes_path"]) == review["previous_identity"],
+                "catalogue amendment predecessor changed",
+            )
+            approved[SUCCESSOR_CATALOGUE] = review["required_pins"][SUCCESSOR_CATALOGUE]
+
         def receive(name: str) -> tuple[str, bytes, Record]:
             path = pub.local_path(checkout, name)
             require(path.is_file() and not path.is_symlink(), "source member is not regular")
@@ -1126,6 +1162,10 @@ def receive_run(
         "external_input_scope": "existing immutable Hub references; no new source acquisition",
         "redistribution_basis": profile["redistribution_basis"],
     }
+    if SUCCESSOR_CATALOGUE not in profile["source_paths"] and any(
+        row["path"] == SUCCESSOR_CATALOGUE for row in source_files
+    ):
+        record["catalogue_amendment"] = catalogue_amendment(profile)
     companion = work / "source-context.zip"
     if retained_revision is not None:
         cached = pub.public_download(

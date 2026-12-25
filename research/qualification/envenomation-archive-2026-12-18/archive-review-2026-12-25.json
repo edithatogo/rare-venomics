@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-supplement-archive-2026-12-25",
+  "candidate_revision": "fb8127b53e9ff5ab4a69fbd4e046c49e451b372c",
+  "candidate_revision_scope": "Parent commit plus the listed SHA-256 identities. The review record, coverage note and their final work package references are added after the review to avoid a circular digest.",
+  "scope": "Storage only for the three ZIPs and notice, prior receipt preservation, catalogue compatibility and coverage dispositions. No new consumer or scientific promotion.",
+  "execution_mode": "Independent read-only agent contexts. The root integrator independently verified the reviewed hashes and combined the reports.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/archive_coverage",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/archive_engineering",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/archive_rights",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "R02-1",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Selection and source denominators",
+      "evidence": [
+        "research/registries/dataset-backup-inventory.json",
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+        "research/releases/2026-12-25-pmc-supplements/manifest.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+        "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/tests/test_envenomation_archive.py",
+        "scripts/tests/test_dataset_backup_inventory.py"
+      ],
+      "observation": "The single new release has no consumers. Three ZIPs total 5,576,168 bytes plus 2,829 notice bytes. All 19 member counts and hosted attachment hashes align. The resulting eight original files span seven sources and four storage-only releases. All 18 whole-source expected counts remain null.",
+      "interpretation": "The selected files can be archived independently. Unknown inventories and the rights hold remain.",
+      "recommended_action": "Report the real publisher outcome separately from the incomplete source-level gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-2",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "The CPIC receipt covers only selected workbooks",
+      "evidence": [
+        "research/registries/dataset-backup-inventory.json",
+        "https://github.com/edithatogo/rare-venomics/actions/runs/51769026525"
+      ],
+      "observation": "The selected release, edition, pin, Hub revision, attempt, artifact and reconciliation digests agree. Fifteen workbooks were verified and one remains held.",
+      "interpretation": "The pending scientific decision and existing pin are unchanged.",
+      "recommended_action": "Keep the excluded object separate.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-1",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Public attachment rights, credit and identity",
+      "evidence": [
+        "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+        "research/releases/2026-12-25-pmc-supplements/manifest.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+        "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+        "tools/hf-release/publisher.py"
+      ],
+      "observation": "Each literal BioStudies URL returned one file with matching metadata SHA-256. The versioned PMC attachment, DOI, article credits, MDPI supplementary material grant and licence agree. All 26 authors are credited. The other 15 source records are unchanged.",
+      "interpretation": "The three intact, attributed packages fit the reviewed CC BY 4.0 scope. No contrary notice was found in the inspected metadata.",
+      "recommended_action": "Keep the publisher byte checks, notice, separate source rights and immutable receiving gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-1",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Historical recovery and single catalogue replacement",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py",
+        "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "tools/hf-release/envenomation_archive.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-profile.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-receiving.json",
+        ".github/workflows/rare-disease-orchestration.yml"
+      ],
+      "observation": "The original 62 source paths and ten notices match the seed. Rebuilding the historical source companion returned 4,036,255 bytes and SHA-256 cc31c28b119f1d32e1a1c5b2de5ec62c01b8a2ff85ef6411a415936afcdcfca8, matching the retained identity. The new set replaces only the reviewed catalogue. The code entry point, prior profile, prior review and stage definitions are unchanged.",
+      "interpretation": "Keep the current receiver and require the exact successor triple. Alternate source combinations remain outside approval.",
+      "recommended_action": "Verify the complete corrected candidate through the native hook and trusted main workflow. Preserve the original planning seed unchanged.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-2",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Exact operational publisher dependency",
+      "evidence": [
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "tools/hf-release/publisher.py",
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+      ],
+      "observation": "The first full candidate run detected the superseded operational publisher digest. Independent source comparison reduced the publisher change to the three reviewed URLs. After rebinding, all eleven code and seven support pins and the two operational entries agree.",
+      "interpretation": "Only the current publisher identity can advance. Its baseline identity, historical output families, stage controls and workflow implementations stay unchanged.",
+      "recommended_action": "Use the exact digest for both existing operational dependency records and the metadata verifier. Re-run the existing gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Preserve historical approval scope",
+      "evidence": [
+        "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+      ],
+      "observation": "The independent reviewer compared both records excluding only the updated current digests and dated note. Earlier reviewer identities, source revisions, before values, original freezes and outputs are unchanged.",
+      "interpretation": "The earlier reviewers remain accountable only for their own revisions. This dated review covers the three URL additions and their exact operational digests.",
+      "recommended_action": "Preserve the explicit before and after identities. Require fresh main readback for any transfer.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R02 rejected all 15 malformed cases. Missing or stale receipts earned no credit. One wrong hash affected only that source.",
+    "R05 rejected 12 planning mutations and 10 archive mutations. A changed provider identity or raw seed profile failed historical recovery. A code-only catalogue alias would conflict with the frozen approval. The replacement now requires its separately reviewed, digest-bound amendment.",
+    "R06 checked all literal BioStudies URLs against the provider digests and the public article, versioned media and licence records. An initial malformed reviewer URL failed. The exact recorded locators each returned HTTP 200 and the expected hash.",
+    "R05 and R06 independently verified the five-file repair and the whole 28-file source set. Removing only the three new URL lines restores the original publisher exactly. The earlier publisher and review remain identifiable at the base revision."
+  ],
+  "strongest_alternative_explanation": "A complete list of published ZIP members could be mistaken for the full underlying raw and processed dataset. Independent third-party rights may also exist within an attachment. Neither claim is made.",
+  "attempted_falsification": [
+    "Changed release ID, source path, SHA-256, size, denominator, consumer, batch bound and mode. Tried extra and missing originals.",
+    "Tested mixed catalogue versions, an extra source, widened controls, changed pins and historical seed substitution.",
+    "Cross-checked publication DOI, author credits, licence and publisher exceptions. Compared all 15 unchanged source records."
+  ],
+  "repairs": [
+    "Member inspection attempt one was incomplete. The exact second attempt verified all 19 members. Both attempts remain referenced in the source review.",
+    "Tests first demonstrated missing selection support and rejection of the new catalogue. The historical reader remains unchanged for the old path. An initial negative test mutated only one of two copies of a control pin and hit the existing conflict check. The revised test changes both copies to exercise the amendment itself. The two focused tests passed.",
+    "The metadata paths are verified as tracked inputs separately from executable module identities. All eleven receiver authority and CLI tests passed.",
+    "The staged privacy guard flagged public BioStudies identifiers under the ambiguous field accession. The three new rows use biostudies_id. Only field names and dependent hashes changed. Independent delta reviews confirmed this. The original staged policy passed on the repair with no blocking findings. The installed hook remains required on the complete candidate.",
+    "The previous review did not cover the new publisher digest. In a temporary worktree, the updated exact pins passed 27 binding tests, 14 immutable metadata readback tests and the publisher metadata receipt test. The worktree was removed. Full candidate and hosted checks remain separate."
+  ],
+  "decision_impact": "Accept the bounded manifest and exact planning amendment for trusted receiving. A public transfer still requires a verified hosted run on main. Keep issue 398 and the complete backup milestone open.",
+  "decision": "approve_for_trusted_receiving",
+  "limitations": [
+    "The review covers public metadata, existing hosted byte observations and synthetic tests. No fresh ZIP download or embedded document review was performed here.",
+    "All 18 source totals remain unknown. The baseline readback predates these three ZIPs. No claim of new upload, complete archive or scientific admission is made by this review."
+  ],
+  "evidence": {
+    "files": [
+      {
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "33008a51bac622a427e228aebf03f43fa47706f96583405b35eedc250c527e5b"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "sha256": "e4b93055e19804d6b6e0e8fdde097ad5150358d7eddaeccc78dcfdb2a9a8beb6"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "b63f1065d5a49f714a58fbefe9bd51f9e653e95388ab15b1da884dd6b88e8858"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "sha256": "84f9a96c4208e1360b59e960e0e46350d6d7d4be75ab4f94ae6c56c4fe88b76a"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "sha256": "24390e223550e4d42f6193f831b7b364b3a64076774e9444dec7b0c9eebd1164"
+      },
+      {
+        "path": "research/experiments/rare-disease-orchestration.md",
+        "sha256": "3d20b7c1f9f6c342f91eeb80d718be803d1466ecf218263fcb5df0c6269fedcd"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-profile.json",
+        "sha256": "4b324b76271091832088633808c516d807d5458b4c6e8ec4b390d4090345e28a"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-receiving.json",
+        "sha256": "4ef145b3b2aeaebfbada429ebb824cc16870ab8139fc065f724d2a8ef5aa3a18"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json",
+        "sha256": "7cd2a4baebbc18aa7467f23ab90c54089fd113d6954d957ed78bb3f9079b82fc"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+        "sha256": "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+        "sha256": "128d2ce87c2430af8f0d53067bbf01a9426526c05208dfa8c9a85ac02ebf275b"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "sha256": "4c955f3fd0373e59c459d65c8d7c1f94491ca937c8624a231346e10254bcb8dc"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "sha256": "55708063d438d346e8302e5d2faecff42a66dc3bbfec850847dd76aa75170220"
+      },
+      {
+        "path": "research/registries/dataset-backup-inventory.json",
+        "sha256": "05641613d94857b0c5d215c6d5b66857b8d0df1f14e37ea79154abf089d406bd"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "sha256": "9eb40978931d48d672b0078d12ad6f632e3ee50a89a0bcd79febf1a63bb745bf"
+      },
+      {
+        "path": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+        "sha256": "8745beeace4838a77d020cf7f1a04640be694cc39e8474ebdc6ee6e71da184b9"
+      },
+      {
+        "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+        "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+      },
+      {
+        "path": "research/study-evidence/studies.json",
+        "sha256": "54e1da0eeffe907ec67bd293ea795540a3e2e5e77c89d5d35847f168c22d2684"
+      },
+      {
+        "path": "scripts/tests/test_dataset_backup_inventory.py",
+        "sha256": "638dd4b9fd1ab05a4c906bb969eccbe8816e2848753f62ea4c73ce1d0a6eed5d"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_batch.py",
+        "sha256": "04c9712a69bae1dfc5c4a2c078c9ecc0d30fce270c187b38dd4914a45c1189ec"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_graph.py",
+        "sha256": "42b4496723c50524a8d58fd0b0b08b0ee6eaf89f1f5093afa3e4d4f3095acc53"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_integration.py",
+        "sha256": "8e2047fb8977bdf6c127e9652b0eb8e927a013013c20a2b1658285d0e736a3a6"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "sha256": "fb32251922ff25c6cac2614a8903bdb3f35c7efe2746cbc339e1f3dcde4ec003"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "sha256": "4fdb7f92f36477d401214ead75d8bf17b1ccad0abb612a4741f26703bc643883"
+      },
+      {
+        "path": "tools/hf-release/rare_disease_evidence.py",
+        "sha256": "d6194a58255d28f07419ac9c9606f77cd7e61df52f872905b18030119445444c"
+      },
+      {
+        "path": "tools/hf-release/tests/test_envenomation_archive.py",
+        "sha256": "ed419bd50c65b8122cf47034f5929669fa7fb1682dd1132a6cbd83efa24c7e5c"
+      },
+      {
+        "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "sha256": "0378e764b8936fe20efc4f1462a455e281fed23c023fe30c7b5aac385598443e"
+      }
+    ],
+    "sha256_of_sorted_sha256sum_lines": "f2251bed93aba7588938f26274c6c0b3290895edecab4bb70418b723dddb7823",
+    "coverage_note": {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+      "sha256": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c"
+    },
+    "baseline": {
+      "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51769026525",
+      "attempt": 1,
+      "source_revision": "fb8127b53e9ff5ab4a69fbd4e046c49e451b372c",
+      "artifact_id": 17842986098,
+      "artifact_digest": "sha256:38a8b3c01aabf455b6ffe1dc27195830d8955c72464c91e6815f25bc59b3f6b6",
+      "reconciliation_sha256": "62d23337155d2fb33ca566e6887de40754345e2b4ea11ae69091bcb2fae7bad8",
+      "exact_replay": true
+    },
+    "pre_change_checks": 44,
+    "pre_change_status": "passed",
+    "commands": [
+      "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "python -m unittest discover -s tools/hf-release/tests -p test_envenomation_archive.py",
+      "python -m unittest discover -s tools/hf-release/tests -p test_rare_disease_evidence.py -k catalogue_amendment -k successor_receipt",
+      "python -m unittest discover -s scripts/tests -p test_dataset_backup_inventory.py",
+      "python -m unittest discover -s scripts/tests -p test_venomics_requalification.py",
+      "python -m unittest discover -s tools/hf-release/tests -p test_metadata_verification.py",
+      "python -m unittest discover -s tools/hf-release/tests -p test_publisher.py -k MetadataVerifierReceiptContract"
+    ],
+    "qualified_inputs": [
+      {
+        "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+        "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+        "sha256": "128d2ce87c2430af8f0d53067bbf01a9426526c05208dfa8c9a85ac02ebf275b"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+      }
+    ],
+    "previous_catalogue": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+      "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+    },
+    "base_profile": {
+      "path": "research/experiments/rare-disease-evidence.json",
+      "sha256": "1bd7a3509182af7b2443ec664ab95b431aeb129fe2bbf2f1e3b2dd2c01ea7789"
+    },
+    "base_review": {
+      "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review.json",
+      "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837"
+    },
+    "initial_review_sha256_of_sorted_lines": "58bc56c8c3bef3bd6da8f343699e57680b8ab8786d4cbb4854864d6765c63e86",
+    "pre_review_package_replay": "Remove only the final two links to archive-review-2026-12-25.json and coverage-2026-12-25.md to reproduce the reviewed package digest. The sorted hash list uses sha256sum on relative paths.",
+    "post_privacy_review_sha256_of_sorted_lines": "e1d20d7b7ef30a163879e3f70f9fe373b8def4234331c7f693c273431f22bef1",
+    "additional_focused_tests_passed": 42
+  },
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

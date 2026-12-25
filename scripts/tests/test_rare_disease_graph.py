@@ -19,7 +19,7 @@ from test_study_evidence_graph import edge, fixture, node
 
 CATALOGUE = (
     graph.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json"
 )
 
 

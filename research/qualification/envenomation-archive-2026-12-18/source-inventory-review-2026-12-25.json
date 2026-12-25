@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "review_id": "pmc-supplement-archive-2026-12-25",
+  "observed_on": "2026-12-25",
+  "source_revision": "fb8127b53e9ff5ab4a69fbd4e046c49e451b372c",
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "scope": "Three published supplements in the existing 18-source inventory. The other 15 source decisions are unchanged.",
+  "supersedes_for_selected_supplements": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+    "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+  },
+  "previous_coverage": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+    "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+  },
+  "initial_byte_qualification": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pmc-supplement-byte-receiving.json",
+    "sha256": "7a43c0629aa55b63dd5a39e956d288e897d75ef92b3efbb5ac27250f8f5e2d7e"
+  },
+  "inspection_ledger": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pmc-supplement-member-ledger.json",
+    "sha256": "08c9e40d8bf3ddcbcb426c924e5c79eaab94dc702fd64c9a1455d7fadda3946a"
+  },
+  "inspection": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+    "sha256": "128d2ce87c2430af8f0d53067bbf01a9426526c05208dfa8c9a85ac02ebf275b"
+  },
+  "attempts": [
+    {
+      "run_id": 51732303010,
+      "run_attempt": 1,
+      "source_revision": "debadffcb0d15615ac5e0d1d19384250dd418aa9",
+      "run_conclusion": "failure",
+      "job_id": 159923961721,
+      "job_conclusion": "failure",
+      "artifact_id": 17827882157,
+      "artifact_sha256": "07014e157e50099851be5e1c59e02544ac86394af820f892d2c0b64108f617bb",
+      "artifact_size_bytes": 2392,
+      "file": "inspection.json",
+      "sha256": "e1bd24e73b991044b5d8cbf3ccf74aa0646e684ac166a4294618e96bac1e7a62",
+      "verified_objects": 2,
+      "status": "incomplete"
+    },
+    {
+      "run_id": 51732303010,
+      "run_attempt": 2,
+      "source_revision": "debadffcb0d15615ac5e0d1d19384250dd418aa9",
+      "run_conclusion": "success",
+      "job_id": 159927398084,
+      "job_conclusion": "success",
+      "artifact_id": 17827713252,
+      "artifact_sha256": "b75745d6a762f80fce65d2d6ebac53e0c18d2a7acd3416c2b28f173c1f2e18bf",
+      "artifact_size_bytes": 2681,
+      "file": "inspection.json",
+      "sha256": "128d2ce87c2430af8f0d53067bbf01a9426526c05208dfa8c9a85ac02ebf275b",
+      "verified_objects": 3,
+      "status": "all_members_verified"
+    }
+  ],
+  "manifest": {
+    "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+    "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+  },
+  "notice": {
+    "path": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+    "sha256": "8745beeace4838a77d020cf7f1a04640be694cc39e8474ebdc6ee6e71da184b9"
+  },
+  "qualification": {
+    "reviewer": "/root/archive_rights",
+    "role": "R06",
+    "review_type": "independent_read_only_agent",
+    "reviewed_material": "GitHub inspection metadata, versioned PMC listings, article credits, publisher terms, declared DOI licences and notice candidates",
+    "publisher_scope": "https://www.mdpi.com/openaccess",
+    "exceptions": "https://www.mdpi.com/authors/rights",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "decision": "The publisher expressly includes supplementary material. Article notices, version-of-record licences and exact PMC attachment listings support preservation of the intact credited packages. No contrary credit or scope exception was identified in the reviewed material.",
+    "limitations": "The inspection verified 19 members and found no standalone notice candidates. Embedded document contents were not reviewed. No separate permission for extracted members, underlying raw deposits or scientific uses is inferred.",
+    "required_checks": "The publisher must verify each PMC object against the hosted BioStudies SHA-256 and size and the PMC-declared MD5 before writing. Immutable Hub readback is a separate receipt."
+  },
+  "objects": [
+    {
+      "source_id": "PMC8473211",
+      "pmcid": "PMC8473211",
+      "doi": "10.3390/toxins13090654",
+      "name": "toxins-13-00654-s001.zip",
+      "original_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8473211/toxins-13-00654-s001.zip",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8473211.1/toxins-13-00654-s001.zip",
+      "size_bytes": 1985647,
+      "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "md5": "83ab1eb252899f20f6c73fb4557d7bff",
+      "member_count": 10,
+      "pmc_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8473211.1/PMC8473211.1.json",
+        "sha256": "0e9bddeb747fc7427b3010659add8bb696478dd0b73b47e83c86f7505836d9c8",
+        "size_bytes": 1847
+      },
+      "pmc_version": 1,
+      "pmc_license_code": "CC BY",
+      "crossref_url": "https://api.crossref.org/works/10.3390/toxins13090654",
+      "version_of_record_license": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Keep venom extracellular-vesicle and mouse plasma extracellular-vesicle materials distinct; not human.",
+      "attribution": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+      "public_redistribution": "unchanged_attributed_published_supplement_only"
+    },
+    {
+      "source_id": "PMC9503785",
+      "pmcid": "PMC9503785",
+      "doi": "10.3390/toxins14090613",
+      "name": "toxins-14-00613-s001.zip",
+      "original_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9503785/toxins-14-00613-s001.zip",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9503785.1/toxins-14-00613-s001.zip",
+      "size_bytes": 1338636,
+      "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+      "md5": "cf138567464176925f03792880b80ffb",
+      "member_count": 5,
+      "pmc_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9503785.1/PMC9503785.1.json",
+        "sha256": "87d969dd033009db1cf4028c73bcf4aa2f674939d299cb3527abf5f32fec0ba5",
+        "size_bytes": 1574
+      },
+      "pmc_version": 1,
+      "pmc_license_code": "CC BY",
+      "crossref_url": "https://api.crossref.org/works/10.3390/toxins14090613",
+      "version_of_record_license": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Mouse plasma host-response proteomics; this selection does not include MassIVE raw measurements.",
+      "attribution": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+      "public_redistribution": "unchanged_attributed_published_supplement_only"
+    },
+    {
+      "source_id": "MTBLS5430",
+      "pmcid": "PMC9610966",
+      "doi": "10.3390/toxins14100657",
+      "name": "toxins-14-00657-s001.zip",
+      "original_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9610966/toxins-14-00657-s001.zip",
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9610966.1/toxins-14-00657-s001.zip",
+      "size_bytes": 2251885,
+      "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+      "md5": "8303222f55d608bb709a4748bd3a7e9c",
+      "member_count": 4,
+      "pmc_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9610966.1/PMC9610966.1.json",
+        "sha256": "ef29b0a6f38cc66e4f198c81457b5d68b9224c969d272b9f727d6b13c27c99ee",
+        "size_bytes": 2007
+      },
+      "pmc_version": 1,
+      "pmc_license_code": "CC BY",
+      "crossref_url": "https://api.crossref.org/works/10.3390/toxins14100657",
+      "version_of_record_license": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Mouse host-response metabolomics and lipidomics; no human cohort or raw deposit expansion.",
+      "attribution": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+      "public_redistribution": "unchanged_attributed_published_supplement_only"
+    }
+  ],
+  "source_coverage": [
+    {
+      "source_id": "PMC8473211",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+        "raw_data": "not_applicable_no_verified_raw_deposit"
+      },
+      "unresolved": "The BioStudies supplement is accounted for. The article does not establish a complete raw or processed inventory. Preserve the entire ZIP including its five packaging sidecars."
+    },
+    {
+      "source_id": "PMC9503785",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+          "size_bytes": 1338636,
+          "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The published supplement is accounted for. The separate MassIVE deposit MSV000089455 needs its own full inventory and redistribution decision."
+    },
+    {
+      "source_id": "MTBLS5430",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+          "size_bytes": 2251885,
+          "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+        "raw_data": "not_verified"
+      },
+      "unresolved": "The published supplement for PMC9610966 is accounted for. The separate MetaboLights deposit needs its own full inventory and redistribution decision."
+    }
+  ],
+  "published_supplement_inventories": [
+    {
+      "source_id": "PMC8473211",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC8473211",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+      "metadata_response_sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-13-00654-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The BioStudies supplement is accounted for. The article does not establish a complete raw or processed inventory. Preserve the entire ZIP including its five packaging sidecars.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC9503785",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9503785",
+      "metadata_response_sha256": "4f07e56b8e123c1bdfe43a84dd716f0bd24b6c19a2c54260797a02717aa411e9",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-14-00613-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+          "size_bytes": 1338636,
+          "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The published supplement is accounted for. The separate MassIVE deposit MSV000089455 needs its own full inventory and redistribution decision.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "MTBLS5430",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC9610966",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9610966",
+      "metadata_response_sha256": "e62b68cdbc6a2bec740c9bfb52853d9132f9ece09789441453d8ef640df55752",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-14-00657-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+          "size_bytes": 2251885,
+          "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The published supplement for PMC9610966 is accounted for. The separate MetaboLights deposit needs its own full inventory and redistribution decision.",
+      "source_level_completion": false
+    }
+  ],
+  "reviewed_pending_supplements": [],
+  "consumer_stages": [],
+  "all_18_sources_fully_archived": false,
+  "scientific_admission": false
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_source_receiving",
+  "source_revision": "fb8127b53e9ff5ab4a69fbd4e046c49e451b372c",
+  "source_revision_scope": "Parent Git revision before the new storage-only release. The two changed control files are independently pinned below.",
+  "source_tree": "88a649b0c3d4bb08d6bf3e2623d94feb2ccf0a56",
+  "retained_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "unchanged": true
+  },
+  "previous_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+    "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb",
+    "unchanged": true
+  },
+  "current_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json",
+    "sha256": "7cd2a4baebbc18aa7467f23ab90c54089fd113d6954d957ed78bb3f9079b82fc"
+  },
+  "changed_source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "24390e223550e4d42f6193f831b7b364b3a64076774e9444dec7b0c9eebd1164",
+      "previous_sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013"
+    }
+  ],
+  "generator": {
+    "path": "scripts/methylation_catalogue_reconcile.py",
+    "sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+    "previous_sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+    "change": "PR 446 added separate candidate review validation. The retained observation replay uses reconcile without new candidates."
+  },
+  "study_registry": {
+    "path": "research/study-evidence/studies.json",
+    "sha256": "54e1da0eeffe907ec67bd293ea795540a3e2e5e77c89d5d35847f168c22d2684"
+  },
+  "added_manifest": {
+    "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+    "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+  },
+  "counts": {
+    "accessions": 11,
+    "exact_file_tuples": 20,
+    "skip_exact": 20
+  },
+  "other_catalogue_content_unchanged": true,
+  "study_definitions_unchanged": true,
+  "fresh_network_observation": false,
+  "payload_downloads": false,
+  "scientific_admission": false,
+  "publication_performed": false,
+  "generator_entrypoint": "scripts/methylation_catalogue_reconcile.py:reconcile(root, snapshot)",
+  "method": "Use the retained public metadata and set only source_revision to the parent revision. Recompute source bindings from the candidate tree. Preserve the observation revision, date and digest. The sole changed binding is the pipeline manifest. All accession and object records match the prior report."
+}

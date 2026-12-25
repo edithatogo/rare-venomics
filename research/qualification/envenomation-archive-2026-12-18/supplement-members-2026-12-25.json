@@ -1,0 +1,240 @@
+{
+  "completed_at_utc": "2026-12-25T05:39:27.386874+00:00",
+  "consumer_stages": [],
+  "identity": {
+    "batch_id": "pmc-supplements-initial-byte-qualification",
+    "batch_sha256": "87165506bac8ac80b92e45ac11011725b03ef9e8af0c6e82c757a3577de791bb",
+    "byte_receiving_sha256": "7a43c0629aa55b63dd5a39e956d288e897d75ef92b3efbb5ac27250f8f5e2d7e",
+    "code_sha256": "1d14841db968aedf71e8cd0b86d3f293446ccd2521717895a43c721c3444958b",
+    "ledger": "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
+    "ledger_sha256": "a7d7da5074093aac084296fdd105696944107ee3153ac4989e4561886785eb5b",
+    "member_inspector_sha256": "491113bb2b6ce6ba6f3aaf4937bfcf3b9a740b93115537fbb9a79c5a1437854f",
+    "member_ledger_sha256": "08c9e40d8bf3ddcbcb426c924e5c79eaab94dc702fd64c9a1455d7fadda3946a",
+    "selection": [
+      "toxins-13-00654-s001.zip",
+      "toxins-14-00613-s001.zip",
+      "toxins-14-00657-s001.zip"
+    ],
+    "source_revision": "debadffcb0d15615ac5e0d1d19384250dd418aa9"
+  },
+  "inspection_id": "pmc-supplement-exact-member-inspection-2026-12-19",
+  "objects": [
+    {
+      "article_to_member_licence_inference": false,
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/211/S-EPMC8473211/Files/toxins-13-00654-s001.zip",
+      "expected_bytes": 1985647,
+      "expected_sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "format_check": {
+        "files": 10,
+        "kind": "complete_zip_crc",
+        "member_names_retained": true,
+        "member_notices_reviewed": false,
+        "members": 10,
+        "rows_inspected": false,
+        "uncompressed_bytes": 2021318
+      },
+      "member_inventory_complete": true,
+      "member_notices_reviewed": false,
+      "members": [
+        {
+          "name": "Supplemental Data S1 Venom Composition .xlsx",
+          "sha256": "7249198959bcd0c9348b7869208ffb8aeea809bb23fe8cded3e365e35aab46ea",
+          "size_bytes": 708738,
+          "type": "file"
+        },
+        {
+          "name": "Supplemental Data S2 Venom EV Composition.xlsx",
+          "sha256": "4be4cae3a99d76a91c52e3059fde56fff8622bf6cb354c7b6063a1ceda93a002",
+          "size_bytes": 273912,
+          "type": "file"
+        },
+        {
+          "name": "Supplemental Data S3 Heatmap .xlsx",
+          "sha256": "66129e6da1a2f39806fad571c5bcf96d16f21b4bba3f47146d6b25a509ef38f1",
+          "size_bytes": 126595,
+          "type": "file"
+        },
+        {
+          "name": "Supplemental Data S4 Plasma EV Quant.xlsx",
+          "sha256": "7aba426d74f605a44758f4ba07028f91a968716cbce760920d9765a3f042b825",
+          "size_bytes": 655054,
+          "type": "file"
+        },
+        {
+          "name": "Supplemental Data S5 Biomarkers.xlsx",
+          "sha256": "2dc2d90070fdee726ae5bd19af70d118be2e095abb513bb1c872b892432a3e28",
+          "size_bytes": 255019,
+          "type": "file"
+        },
+        {
+          "name": "__MACOSX/._Supplemental Data S1 Venom Composition .xlsx",
+          "sha256": "4689d93039813fc87ae42827849f1baea0f16a79cb7d9d32415e0f2af29d1f99",
+          "size_bytes": 344,
+          "type": "file"
+        },
+        {
+          "name": "__MACOSX/._Supplemental Data S2 Venom EV Composition.xlsx",
+          "sha256": "fcfd0fcd387b10e51e21fab1ed459aecc2d7dfa6fd47a5eb288321d75edae013",
+          "size_bytes": 344,
+          "type": "file"
+        },
+        {
+          "name": "__MACOSX/._Supplemental Data S3 Heatmap .xlsx",
+          "sha256": "5a94495d654648b262a9e56b302fef5f3b9448e41657c119b5bc57739e6992c7",
+          "size_bytes": 344,
+          "type": "file"
+        },
+        {
+          "name": "__MACOSX/._Supplemental Data S4 Plasma EV Quant.xlsx",
+          "sha256": "a5ac6cde98ebab4c6b17216e7ba529ebaa935a4bb7e05a0fa079db37f7e4beef",
+          "size_bytes": 344,
+          "type": "file"
+        },
+        {
+          "name": "__MACOSX/._Supplemental Data S5 Biomarkers.xlsx",
+          "sha256": "ed39f052f832a28b9fc90be60f22b6dca13bf41c7907bd7a41dfbb055849ec90",
+          "size_bytes": 624,
+          "type": "file"
+        }
+      ],
+      "name": "toxins-13-00654-s001.zip",
+      "notice_candidates": [],
+      "notice_evidence_scope": "bounded literal excerpts only; independent review remains pending",
+      "observed_bytes": 1985647,
+      "observed_sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "pmcid": "PMC8473211",
+      "public_redistribution_approved": false,
+      "rights_status": "pending_source_specific_review",
+      "scientific_admission": false,
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8473211/toxins-13-00654-s001.zip",
+      "status": "members_verified"
+    },
+    {
+      "article_to_member_licence_inference": false,
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/785/S-EPMC9503785/Files/toxins-14-00613-s001.zip",
+      "expected_bytes": 1338636,
+      "expected_sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+      "format_check": {
+        "files": 5,
+        "kind": "complete_zip_crc",
+        "member_names_retained": true,
+        "member_notices_reviewed": false,
+        "members": 5,
+        "rows_inspected": false,
+        "uncompressed_bytes": 1388890
+      },
+      "member_inventory_complete": true,
+      "member_notices_reviewed": false,
+      "members": [
+        {
+          "name": "Supplementary Material Figure S1.pdf",
+          "sha256": "c9ec2bdcacf2604d14f09a20b37d54552c3558e9b36619380c78627084be216d",
+          "size_bytes": 104972,
+          "type": "file"
+        },
+        {
+          "name": "Supplementary Material Figure S2.pdf",
+          "sha256": "d030e346e472a6122ad9fb9e42529f7afb6e5e74530b27378d406e9ae374889a",
+          "size_bytes": 81309,
+          "type": "file"
+        },
+        {
+          "name": "Supplementary Material Table S1.xlsx",
+          "sha256": "32086c6fa6c2851cb42dfa6c38ce95cf4059b148abc7665b7b7f743854fb33c2",
+          "size_bytes": 189103,
+          "type": "file"
+        },
+        {
+          "name": "Supplementary Material Table S2.xlsx",
+          "sha256": "d3747ff8e6ad877641db534e2f053ab891de7ccfebfbad700f2a1e9dc0d86277",
+          "size_bytes": 23658,
+          "type": "file"
+        },
+        {
+          "name": "Supplementary Material Table S3.xlsx",
+          "sha256": "f33e684a6163b3e9f77197fd2ced0532c81f4457622d0a1be37af1efc3916c53",
+          "size_bytes": 989848,
+          "type": "file"
+        }
+      ],
+      "name": "toxins-14-00613-s001.zip",
+      "notice_candidates": [],
+      "notice_evidence_scope": "bounded literal excerpts only; independent review remains pending",
+      "observed_bytes": 1338636,
+      "observed_sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+      "pmcid": "PMC9503785",
+      "public_redistribution_approved": false,
+      "rights_status": "pending_source_specific_review",
+      "scientific_admission": false,
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9503785/toxins-14-00613-s001.zip",
+      "status": "members_verified"
+    },
+    {
+      "article_to_member_licence_inference": false,
+      "effective_url": "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/966/S-EPMC9610966/Files/toxins-14-00657-s001.zip",
+      "expected_bytes": 2251885,
+      "expected_sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+      "format_check": {
+        "files": 4,
+        "kind": "complete_zip_crc",
+        "member_names_retained": true,
+        "member_notices_reviewed": false,
+        "members": 4,
+        "rows_inspected": false,
+        "uncompressed_bytes": 2298541
+      },
+      "member_inventory_complete": true,
+      "member_notices_reviewed": false,
+      "members": [
+        {
+          "name": "Supplementary figure S1.jpg",
+          "sha256": "28c1c3e0d9a272ea2a32eca19abbadfa7c53b06c4960a02a758881ef8e669f85",
+          "size_bytes": 153867,
+          "type": "file"
+        },
+        {
+          "name": "Supplementary figure S2.jpg",
+          "sha256": "c3561611d8524ef094471d10617128db2c1a438454f91f06296675d202bdbe1c",
+          "size_bytes": 182212,
+          "type": "file"
+        },
+        {
+          "name": "Supporting_Table_S1.xlsx",
+          "sha256": "dc4ba12d1149264386639c272f0645fa9eafc8546ec953ea0c027b48eac520b2",
+          "size_bytes": 606646,
+          "type": "file"
+        },
+        {
+          "name": "Supporting_Table_S2.xlsx",
+          "sha256": "5ed54c0ea74089b4481120bb0c5e6b939a7cc01481e229ea7bd847bda63d39ee",
+          "size_bytes": 1355816,
+          "type": "file"
+        }
+      ],
+      "name": "toxins-14-00657-s001.zip",
+      "notice_candidates": [],
+      "notice_evidence_scope": "bounded literal excerpts only; independent review remains pending",
+      "observed_bytes": 2251885,
+      "observed_sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+      "pmcid": "PMC9610966",
+      "public_redistribution_approved": false,
+      "rights_status": "pending_source_specific_review",
+      "scientific_admission": false,
+      "source_url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9610966/toxins-14-00657-s001.zip",
+      "status": "members_verified"
+    }
+  ],
+  "production_accepted": false,
+  "publication": false,
+  "raw_retained": false,
+  "rights_status": "pending_source_specific_review",
+  "rows_inspected": false,
+  "run_attempt": "2",
+  "run_id": "51732303010",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_revision": "debadffcb0d15615ac5e0d1d19384250dd418aa9",
+  "started_at_utc": "2026-12-25T05:39:11.178449+00:00",
+  "status": "all_members_verified",
+  "verified_objects": 3
+}
