@@ -124,3 +124,35 @@ publication and complete immutable readback.
 
 [rd-id-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51737574808
 [rd-id-review]: known-output-review-2026-12-25.json
+
+## Planning archive readback, 25 December 2026
+
+[Run 51751839413][cache-run] verified the dry run and wrote five objects at
+`97d4c36415c5475ed416b27fef7e5b71b64fd750`. All three JSON downloads and
+both ZIP metadata hashes matched. The next step failed with `ReleaseError`
+during `immutable_readback`. Keep that attempt failed. Verifying ZIP metadata
+alone does not prove that the archived files can be read.
+
+The [offline regression][cache-test] reproduced a failure at the regular-file
+check. The pinned Hub client normally links snapshot paths to cached files on
+Linux. The receiver rejects linked inputs. The `hosted-rare-disease` job now
+sets `HF_HUB_DISABLE_SYMLINKS=1` before the client starts, so both dry and
+upload processes use regular files in the job's temporary cache. Cleanup and
+the original file and archive checks stay in place. The setting applies on
+the existing schedule and manual target only.
+
+For receiving, compare `dry-run.json` and `publication.json` from a successful
+current-main run. Require the same selection, profile and object inventory,
+a verified `immutable_planning_readback` at the reported Hub revision, and
+unchanged hashes for both ZIPs from the prior attempt. A different publisher
+commit has its own three evidence paths. Occupied paths must match before
+any addition. A recovered copy retains the original provider's qualification
+hold. This archive contains only approved public planning records.
+
+The [independent review][cache-review] records the cold and warm tests
+(R05-C01, R05-C02), changed bytes and links (R06-C1) and the separate
+hosted acceptance check (R06-C2).
+
+[cache-review]: archive-cache-review-2026-12-25.json
+[cache-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51751839413
+[cache-test]: ../../../tools/hf-release/tests/test_rare_disease_evidence_workflow.py
