@@ -22,41 +22,136 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           submodules: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      - id: setup_uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Install the isolated hash-locked FAIR CLI and build backend
+      - name: Build and install the isolated hash-locked FAIR derivative
+        id: install_cli
         shell: bash
         run: |
           set -euo pipefail
+          mkdir "$RUNNER_TEMP/fair-derivative-qualification"
           uv venv "$RUNNER_TEMP/assurance-fair" --python 3.12.16
           uv --no-cache pip install --python "$RUNNER_TEMP/assurance-fair/bin/python" \
             --index-url https://pypi.org/simple --require-hashes --no-deps --only-binary :all: \
             --requirements tools/assurance-fair/build-requirements.txt
+          "$RUNNER_TEMP/assurance-fair/bin/python" \
+            tools/assurance-fair/howfairis-compat/test_build_derivative.py \
+            2>&1 | tee "$RUNNER_TEMP/fair-derivative-qualification/builder-tests.log"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            --max-time 120 \
+            https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz \
+            --output "$RUNNER_TEMP/fair-original.tar.gz"
+          "$RUNNER_TEMP/assurance-fair/bin/python" \
+            tools/assurance-fair/howfairis-compat/build_derivative.py \
+            --archive "$RUNNER_TEMP/fair-original.tar.gz" \
+            --out "$RUNNER_TEMP/fair-derivative-qualification/packages" \
+            2>&1 | tee "$RUNNER_TEMP/fair-derivative-qualification/build.log"
+          "$RUNNER_TEMP/assurance-fair/bin/python" - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          from scripts.assurance_fair import (
+              TOOL_ARCHIVE_SHA256,
+              TOOL_SOURCE_RECEIPT_SHA256,
+              TOOL_WHEEL_FILENAME,
+              TOOL_WHEEL_SHA256,
+              TOOL_WHEEL_SIZE,
+          )
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          packages = temp / "fair-derivative-qualification" / "packages"
+          receipt = json.loads((packages / "build-receipt.json").read_text())
+          wheel_record = receipt["packages"]["wheel"]
+          wheel = packages / TOOL_WHEEL_FILENAME
+          if (
+              receipt["status"] != "packages_built_and_readback_verified"
+              or receipt["upstream_archive_sha256"] != TOOL_ARCHIVE_SHA256
+              or receipt["source_receipt_sha256"] != TOOL_SOURCE_RECEIPT_SHA256
+              or wheel_record["filename"] != TOOL_WHEEL_FILENAME
+              or wheel_record["sha256"] != TOOL_WHEEL_SHA256
+              or wheel_record["size_bytes"] != TOOL_WHEEL_SIZE
+              or wheel.stat().st_size != TOOL_WHEEL_SIZE
+              or hashlib.sha256(wheel.read_bytes()).hexdigest() != TOOL_WHEEL_SHA256
+          ):
+              raise ValueError("fresh derivative differs from independently verified build")
+          dependencies = Path("tools/assurance-fair/requirements.txt").read_text()
+          if any(line.lower().startswith("howfairis") for line in dependencies.splitlines()):
+              raise ValueError("unexpected competing howfairis pin")
+          locked_wheel = f"howfairis @ {wheel.resolve().as_uri()} --hash=sha256:{TOOL_WHEEL_SHA256}"
+          (temp / "fair-runtime-requirements.txt").write_text(
+              dependencies.rstrip() + "\n" + locked_wheel + "\n"
+          )
+          PY
           uv --no-cache pip install --python "$RUNNER_TEMP/assurance-fair/bin/python" \
             --index-url https://pypi.org/simple --require-hashes --no-deps --no-build-isolation \
-            --requirements tools/assurance-fair/requirements.txt
-          uv pip check --python "$RUNNER_TEMP/assurance-fair/bin/python"
-      - name: Qualify the pinned CLI against actual swallowed HTTP failures
+            --requirements "$RUNNER_TEMP/fair-runtime-requirements.txt"
+      - name: Check isolated FAIR dependency compatibility
+        id: environment_check
         shell: bash
-        run: >-
-          "$RUNNER_TEMP/assurance-fair/bin/python" scripts/tests/test_assurance_fair.py
-          --pinned-upstream
+        run: |
+          set -euo pipefail
+          uv pip check --python "$RUNNER_TEMP/assurance-fair/bin/python" \
+            2>&1 | tee "$RUNNER_TEMP/fair-derivative-qualification/environment-check.log"
+      - name: Qualify the pinned CLI against actual parser and native assessment regressions
+        id: qualify_cli
+        shell: bash
+        env:
+          FAIR_DERIVATIVE_WHEEL: ${{ runner.temp }}/fair-derivative-qualification/packages/howfairis-0.14.2+rv.1-py3-none-any.whl
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/assurance-fair/bin/python" \
+            tools/assurance-fair/howfairis-compat/test_parser_compatibility.py \
+            2>&1 | tee "$RUNNER_TEMP/fair-derivative-qualification/parser-tests.log"
+          "$RUNNER_TEMP/assurance-fair/bin/python" - <<'PY'
+          import json
+          from scripts.assurance_fair import verified_tool_source
+          print(json.dumps(verified_tool_source(), sort_keys=True))
+          PY
+          "$RUNNER_TEMP/assurance-fair/bin/python" scripts/tests/test_assurance_fair.py \
+            --pinned-upstream \
+            2>&1 | tee "$RUNNER_TEMP/fair-derivative-qualification/native-tests.log"
       - name: Capture the exact public source assessment and original CLI disposition
         shell: bash
         env:
+          FAIR_DERIVATIVE_WHEEL: ${{ runner.temp }}/fair-derivative-qualification/packages/howfairis-0.14.2+rv.1-py3-none-any.whl
           # Existing job token; contents: read. Never sent to raw or external URLs.
           FAIR_GITHUB_TOKEN: ${{ github.token }}
         run: >-
           "$RUNNER_TEMP/assurance-fair/bin/python" scripts/assurance_fair.py
           --root . --source-revision "$SOURCE_REVISION"
           --out "$RUNNER_TEMP/fair-assessment"
+      - name: Record failed prerequisite without assessing FAIR recommendations
+        if: >-
+          ${{ !cancelled() &&
+          (steps.setup_uv.outcome == 'failure' || steps.install_cli.outcome == 'failure' ||
+          steps.environment_check.outcome == 'failure' || steps.qualify_cli.outcome == 'failure') }}
+        shell: bash
+        env:
+          FAILED_STAGE: >-
+            ${{ steps.setup_uv.outcome == 'failure' && 'setup_uv' ||
+            steps.install_cli.outcome == 'failure' && 'install_cli' ||
+            steps.environment_check.outcome == 'failure' && 'environment_check' || 'qualify_cli' }}
+        run: >-
+          python3 scripts/assurance_fair.py --root . --source-revision "$SOURCE_REVISION"
+          --out "$RUNNER_TEMP/fair-assessment" --preassessment-failure "$FAILED_STAGE"
       - name: Preserve completed advisory findings or actual operational failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: fair-assessment-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/fair-assessment
+          if-no-files-found: error
+          retention-days: 30
+      - name: Retain actual derivative qualification artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: fair-derivative-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fair-derivative-qualification
           if-no-files-found: error
           retention-days: 30
