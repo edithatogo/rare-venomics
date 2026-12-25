@@ -401,6 +401,53 @@ def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:
     return inferred
 
 
+def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
+    """Expose the exact historically verified public aggregate, not a fresh run."""
+    receipt_path = (
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+        "manual-publication-receiving-2026-12-20.json"
+    )
+    path = root / receipt_path
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Invalid retained public aggregate receipt identity")
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != "f5c193ef6fa293ea98976c0bf36bdb65be17a195676ba38d6664ec023061bb9b":
+        raise ValueError("Changed retained public aggregate receipt identity")
+    # Only the exact immutable, previously received record is accepted here.
+    silver = json.loads(raw)["silver"]
+    publication = silver["receipts"][0]["record"]
+    revision = silver["hub_commit"]
+    normalization = silver["normalization_id"]
+    prefix = (
+        f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/silver/"
+        f"clinical_aggregate/{AIHW_DATASET}/{normalization}"
+    )
+    return {
+        "dataset_id": AIHW_DATASET,
+        "modality": "clinical_aggregate",
+        "status": "historical_publication_verified",
+        "hub_revision": revision,
+        "normalization_id": normalization,
+        "publication_run_id": silver["workflow_run"]["run_id"],
+        "publication_verified": silver["verification"]["publication_verified"],
+        "remote_read_verified": silver["verification"]["remote_read_verified"],
+        "scientific_admission": False,
+        "biological_mapping": silver["biological_mapping"],
+        "joined_rows": silver["verification"]["joined_rows"],
+        "objects": publication["objects"],
+        "table_uris": {
+            name: f"{prefix}/{name}.parquet"
+            for name in ("features", "sample_metadata", "feature_entity_map")
+        },
+        "receipt_path": receipt_path,
+        "receipt_sha256": digest,
+        "fresh_execution": False,
+    }
+
+
 def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
     """Build deterministic Silver feature lake table descriptors and DuckDB HF URIs."""
     schemas = load_silver_schemas(root)
@@ -528,6 +575,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
         "modality_counts": modality_counts,
         "tables": tables,
         "area_context": schemas.get("area_context"),
+        "received_public_aggregate": received_public_aggregate(root),
         "unresolved_datasets": sorted(unresolved_datasets),
         "zero_local_retention": True,
     }

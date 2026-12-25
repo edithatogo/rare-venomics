@@ -45,6 +45,62 @@ class TestSilverFeatureLake(unittest.TestCase):
         pxd003403 = [t for t in plan["tables"] if t["dataset_id"] == "pxd003403"]
         self.assertEqual([t["modality"] for t in pxd003403], ["proteomics"])
 
+    def test_received_public_aggregate_has_exact_materialized_reference(self) -> None:
+        plan = sfl.plan_silver_layers(ROOT)
+        ref = plan["received_public_aggregate"]
+        self.assertEqual(ref["dataset_id"], sfl.AIHW_DATASET)
+        self.assertEqual(ref["modality"], "clinical_aggregate")
+        self.assertEqual(ref["status"], "historical_publication_verified")
+        revision = "ad10e775599ae7c85226275ada3f26692ff28bec"
+        normalization = "0f6c3f189dbb6072e680be8a6fd3b075af228741fb7bee9407c02d903d4e909f"
+        self.assertEqual(ref["hub_revision"], revision)
+        self.assertEqual(ref["normalization_id"], normalization)
+        self.assertEqual(ref["publication_run_id"], 50564610729)
+        self.assertTrue(ref["publication_verified"])
+        self.assertTrue(ref["remote_read_verified"])
+        self.assertFalse(ref["scientific_admission"])
+        self.assertEqual(ref["biological_mapping"], "held_no_reviewed_ontology_mapping")
+        self.assertEqual(ref["joined_rows"], 12)
+        self.assertEqual(len(ref["objects"]), 8)
+        prefix = (
+            f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/silver/"
+            f"clinical_aggregate/{sfl.AIHW_DATASET}/{normalization}"
+        )
+        self.assertEqual(
+            ref["table_uris"],
+            {
+                name: f"{prefix}/{name}.parquet"
+                for name in ("features", "sample_metadata", "feature_entity_map")
+            },
+        )
+        self.assertTrue(all(not t["publication_verified"] for t in plan["tables"]))
+        self.assertTrue(all(not t["scientific_admission"] for t in plan["tables"]))
+
+    def test_received_public_aggregate_requires_exact_retained_receipt(self) -> None:
+        receipt = (
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+            "manual-publication-receiving-2026-12-20.json"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertIsNone(sfl.received_public_aggregate(root))
+            path = root / receipt
+            path.mkdir(parents=True)
+            with self.assertRaisesRegex(
+                ValueError, "Invalid retained public aggregate receipt identity"
+            ):
+                sfl.received_public_aggregate(root)
+            path.rmdir()
+            shutil.copyfile(ROOT / receipt, path)
+            self.assertEqual(
+                sfl.received_public_aggregate(root), sfl.received_public_aggregate(ROOT)
+            )
+            changed = json.loads(path.read_text(encoding="utf-8"))
+            changed["silver"]["scientific_admission"] = True
+            path.write_text(json.dumps(changed), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "receipt identity"):
+                sfl.received_public_aggregate(root)
+
     def test_glycomics_contract_preserves_zero_and_missing_values(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)
         spec = schemas["modalities"]["glycomics"]
