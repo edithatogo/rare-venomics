@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "public_planning_only",
+  "base_profile": {
+    "path": "research/experiments/rare-disease-evidence.json",
+    "sha256": "1bd7a3509182af7b2443ec664ab95b431aeb129fe2bbf2f1e3b2dd2c01ea7789"
+  },
+  "base_profile_canonical_sha256": "d33ea496682c27befeba7af46c5d1f6f6698d7ce0a2030cc2c43144eab85f61e",
+  "base_review": {
+    "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review.json",
+    "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837"
+  },
+  "supersedes_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+  "previous_identity": {
+    "size_bytes": 66263,
+    "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+  },
+  "required_pins": {
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json": {
+      "size_bytes": 66270,
+      "sha256": "7cd2a4baebbc18aa7467f23ab90c54089fd113d6954d957ed78bb3f9079b82fc"
+    },
+    "research/experiments/pipeline.json": {
+      "size_bytes": 34872,
+      "sha256": "24390e223550e4d42f6193f831b7b364b3a64076774e9444dec7b0c9eebd1164"
+    },
+    "research/study-evidence/studies.json": {
+      "size_bytes": 24031,
+      "sha256": "54e1da0eeffe907ec67bd293ea795540a3e2e5e77c89d5d35847f168c22d2684"
+    }
+  },
+  "catalogue_replay": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-receiving.json",
+    "sha256": "4ef145b3b2aeaebfbada429ebb824cc16870ab8139fc065f724d2a8ef5aa3a18"
+  },
+  "reviewed_scope": "Only the exact successor catalogue can replace its predecessor. Its exact pipeline and study registry pins must appear together. Every other reviewed path, source byte rule, notice, seed and member requirement still applies. Original runs retain their original contract.",
+  "public_basis": "The public metadata replay keeps all 11 accessions, 20 file identities and all study definitions unchanged. The pipeline gains one storage-only release and no new consumer. No source ZIP, new release payload or extracted member enters this planning profile.",
+  "source_paths": 62,
+  "artifact_members": 61,
+  "scientific_admission": false
+}

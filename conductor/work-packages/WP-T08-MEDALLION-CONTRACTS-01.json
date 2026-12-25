@@ -33,7 +33,9 @@
     "Require the producer's canonical run IDs on every known output in public planning receipts. Reject malformed IDs and retain the complete archive, source, profile, current-main, dry-run selection and immutable readback gates.",
     "Reconcile both Actions receipts for every release against the reviewed input plan. Reject missing, duplicate, mismatched or failed transfers, and distinguish repeated paths at separate revisions from shared files at one revision.",
     "Report core, additional, fixed external source and versioned reference coverage separately. Keep every incomplete file inventory and rights hold visible even on successful transfer. No new search, acquisition, inclusion or scientific policy.",
-    "Use regular files for the planning job's temporary Hub snapshots on dry and upload paths. Preserve the existing refusal of linked sources, provider and byte checks, revision binding, permissions, parent checks and no-overwrite policy. Require an actual hosted replay with successful immutable readback before claiming retention."
+    "Use regular files for the planning job's temporary Hub snapshots on dry and upload paths. Preserve the existing refusal of linked sources, provider and byte checks, revision binding, permissions, parent checks and no-overwrite policy. Require an actual hosted replay with successful immutable readback before claiming retention.",
+    "Serial handoff to WP-T09-ENVENOMATION-INTAKE-01 for the exact public catalogue successor in the planning receiver and its tests. Existing public profile and original evidence remain unchanged.",
+    "The T09 integrator also owns the two binding records for the shared publisher URL change. All execution logic and the original scientific record stay frozen."
   ],
   "context": [
     "AGENTS.md",
@@ -77,8 +79,6 @@
         "research/qualification/silver-contracts-2026-12-19/qualify.py",
         "research/qualification/venomics-rerun-2026-12-19/README.md",
         "research/qualification/venomics-rerun-2026-12-19/dependency-review.json",
-        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
-        "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
         "research/registries/discovery-intake-latest.json",
         "research/registries/silver-layer-schemas.json",
         "scripts/dense_encoder.py",
@@ -114,7 +114,6 @@
         "research/experiments/rare-disease-evidence.json",
         "research/qualification/rd-hub-retention-2026-12-20/README.md",
         "scripts/tests/test_silver_feature_lake.py",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "research/qualification/silver-contracts-2026-12-19/qualify_glycomics.py",
         "research/qualification/rd-hub-retention-2026-12-20/known-output-review-2026-12-25.json",
         "scripts/bronze_reconcile.py",
@@ -122,18 +121,6 @@
         "research/qualification/bronze-infrastructure-2026-12-25/",
         "tools/hf-release/tests/test_rare_disease_evidence_workflow.py",
         "research/qualification/rd-hub-retention-2026-12-20/archive-cache-review-2026-12-25.json"
-      ]
-    },
-    {
-      "owner": "publisher_remaining_audit",
-      "paths": [
-        "tools/hf-release/rare_disease_evidence.py"
-      ]
-    },
-    {
-      "owner": "design_remaining_audit",
-      "paths": [
-        "tools/hf-release/tests/test_rare_disease_evidence.py"
       ]
     },
     {

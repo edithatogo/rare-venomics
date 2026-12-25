@@ -11,7 +11,7 @@ from typing import Any
 
 Record = dict[str, Any]
 CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
-COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json"
+COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json"
 BATCH_LIMIT = 4_000_000_000
 SOURCE_KINDS = {"source_archive", "external_source"}
 
@@ -101,12 +101,19 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         inventory = row.get("inventory", {})
         complete = inventory.get("complete")
         expected = inventory.get("expected_files")
-        known = len(sources[source_id]["archive_objects"])
+        registered = {obj["path_in_repo"] for obj in sources[source_id]["archive_objects"]}
+        selected = {obj["path_in_repo"] for obj in row["files"]}
+        if ("selected_files" in original or selected - registered) and (
+            original.get("selected_files") != row["files"]
+        ):
+            raise ValueError("file selection differs from the source review")
+        known = len(registered | selected)
         if (
             type(complete) is not bool
             or complete is not original.get("full_source_inventory_complete")
             or type(inventory.get("known_registered_files")) is not int
             or inventory["known_registered_files"] != known
+            or original.get("known_registered_originals", known) != known
             or inventory.get("unresolved") != original.get("unresolved")
             or inventory.get("rights_scope") != original.get("rights_scope")
             or (not complete and expected is not None)

@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Complete the fixed-source Bronze metadata receiver and opaque exact-identity PRIDE SEARCH acquisition, preserving the existing reference/member inspection, original 18-source denominator, source-specific rights and sole trusted publisher; retain separately reviewed synthetic performance evidence through that same publisher. Receive the fixed PXD040300/IPX0005955000 historical ProteomeXchange announcement as opaque metadata while keeping current-project completeness and payload rights unknown.",
+  "objective": "Preserve three unchanged and attributed published ZIPs via the existing trusted publisher. Bind their exact identities to the 18-source inventory, preserve prior receipts and verify all registered objects on the Hub.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "impl/t09-bronze-source-inventory-20261219",
+  "branch": "archive/t09-public-supplements-20261225",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -35,7 +35,10 @@
     "Receive only the fixed PRJNA855360/SRP384752 ENA metadata report using its documented complete-report query, finite bounds, exact header and aligned file-location/MD5/size lists. Preserve original metadata response identity and opaque file projections; report historical25-run differences explicitly without inferring independent biological samples, payload completeness, redistribution permission or scientific admission. This additional default-off manual receiver performs no sequence download or publication.",
     "When the unchanged central OpenGrep job fails, receive a bounded identity-only diagnostic from the same source, exact pinned scanner, unchanged p/python registry selector and full source scope. Require declared scan coverage, original source bytes, native positive/negative controls and temporary-report cleanup. Preserve failures and review each actual finding independently; no matching snippet, raw report, acceptance override or automatic disposition is published.",
     "Preserve the exact original eight-artifact performance plan at research/experiments/performance-evidence-history/2026-12-19-original-eight.json and select only the separately reviewed main54 synthetic canary in the active plan. Reuse the unchanged complete-archive rv_canary_v1 validator, exact provider/source/native-verifier identities, current-main Strict, scoped publisher, CAS/no-overwrite and full immutable readback. Preserve completed_inconclusive and every false admission/acceptance flag. A qualified plan is not a publication receipt or performance acceptance.",
-    "Receive only the exact PXD040300.0-1 ProteomeCentral HTTPS announcement for the existing PXD040300/IPX0005955000 consumer. Validate the observed format, repository, date, aliases and full historical announcement list of 33 unique files (32 RAW and 1 SEARCH); keep the requested revision distinct from absent response version fields. Preserve actual hosted response byte identity, bounded opaque projection and explicit unknown sizes/checksums/current-project completeness/rights. Use existing acquisition/XML/work-directory controls and a default-off manual main-only read-only job; never request declared HTTP payload locators, publish data, or promote scientific/full-backup readiness from this metadata increment."
+    "Receive only the exact PXD040300.0-1 ProteomeCentral HTTPS announcement for the existing PXD040300/IPX0005955000 consumer. Validate the observed format, repository, date, aliases and full historical announcement list of 33 unique files (32 RAW and 1 SEARCH); keep the requested revision distinct from absent response version fields. Preserve actual hosted response byte identity, bounded opaque projection and explicit unknown sizes/checksums/current-project completeness/rights. Use existing acquisition/XML/work-directory controls and a default-off manual main-only read-only job; never request declared HTTP payload locators, publish data, or promote scientific/full-backup readiness from this metadata increment.",
+    "Archive exactly the three 25 December reviewed ZIPs and NOTICE.md with zero new consumers. Verify their size and SHA-256 on an immutable Hub revision. Keep all unresolved source denominators, raw deposits and third-party rights decisions separate.",
+    "Preserve historical catalogue and planning receipts. Check the new storage-only binding against the retained observation and unchanged study definitions.",
+    "Keep the historical publisher baseline and both original scientific freezes intact. Refresh only the operational publisher digest and matching review references after independent review of the three exact archive URLs."
   ],
   "context": [
     "AGENTS.md",
@@ -57,7 +60,9 @@
     "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
     "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
     "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-implementation-review.json",
-    "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json"
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json",
+    "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+    "research/experiments/rare-disease-evidence.json"
   ],
   "writers": [
     {
@@ -115,7 +120,15 @@
         "research/experiments/performance-evidence-history/2026-12-19-original-eight.json",
         "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
         "scripts/proteomexchange_source_inventory.py",
-        "scripts/tests/test_proteomexchange_source_inventory.py"
+        "scripts/tests/test_proteomexchange_source_inventory.py",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "research/releases/2026-12-25-pmc-supplements/",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "tools/hf-release/rare_disease_evidence.py",
+        "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json"
       ]
     }
   ],
@@ -326,6 +339,66 @@
       "kind": "implementation",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json",
       "sha256": "d6ab2669cb80b80cef7142e78938196d189032d8c28f0bf498bccf625c120949"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+      "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-25-pmc-supplements/NOTICE.md",
+      "sha256": "8745beeace4838a77d020cf7f1a04640be694cc39e8474ebdc6ee6e71da184b9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/supplement-members-2026-12-25.json",
+      "sha256": "128d2ce87c2430af8f0d53067bbf01a9426526c05208dfa8c9a85ac02ebf275b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+      "sha256": "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-receiving.json",
+      "sha256": "4ef145b3b2aeaebfbada429ebb824cc16870ab8139fc065f724d2a8ef5aa3a18"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-profile.json",
+      "sha256": "4b324b76271091832088633808c516d807d5458b4c6e8ec4b390d4090345e28a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "sha256": "9eb40978931d48d672b0078d12ad6f632e3ee50a89a0bcd79febf1a63bb745bf"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "sha256": "55708063d438d346e8302e5d2faecff42a66dc3bbfec850847dd76aa75170220"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "sha256": "4c955f3fd0373e59c459d65c8d7c1f94491ca937c8624a231346e10254bcb8dc"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/archive-review-2026-12-25.json",
+      "sha256": "bbf6ffb9e8c7f49b85db5936555bd5f50e470776af96d51675caedb0d9677c7a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+      "sha256": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c"
     }
   ],
   "exclusions": [
@@ -367,5 +440,5 @@
     "20 December proposed serial metadata handoff: the received T09 PR442 is the current main baseline. PR443 separately edits this package record for its P1 continuation, so the triage candidate must retain that incoming metadata and wait for its receiving or explicit writer release before merging. Only this package-record edit reservation and WP-ASSURANCE-01.json return to the existing Assurance/root integrator for the bounded triage diagnostic/reference-evaluation continuation. Every other T09 reservation, active status, source/right/publication hold, acceptance condition and scientific milestone remains unchanged. No competing T09 branch is edited by this proposal.",
     "24 December 2026: owner-directed serial return of scripts/tests/test_silver_feature_lake.py and the T08 package-record edit reservation to WP-T08-MEDALLION-CONTRACTS-01/root for its bounded public area-context catalogue continuation on received main 755e2154a5b6e86a6c0bb412cd496f5c7d017a06. Preserve all other T09 paths, original evidence, source inventory and admission holds."
   ],
-  "pull_request": 442
+  "pull_request": null
 }

@@ -11,7 +11,7 @@
     "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
     "scripts/venomics_requalification.py": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
     "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
-    "tools/hf-release/publisher.py": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+    "tools/hf-release/publisher.py": "4fdb7f92f36477d401214ead75d8bf17b1ccad0abb612a4741f26703bc643883",
     "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
     "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
   },
@@ -51,5 +51,21 @@
   "tests_observed": false,
   "numerical_execution_observed": false,
   "human_peer_review": false,
-  "receiving_integrator": "/root"
+  "receiving_integrator": "/root",
+  "publisher_review_2026_12_25": {
+    "scope": "Only the exact three supplementary source URL additions for storage. All baseline identities, consumers, workflow definitions for these two lanes and original outputs remain unchanged.",
+    "parent_revision": "fb8127b53e9ff5ab4a69fbd4e046c49e451b372c",
+    "previous_review_sha256": "0bf0139c1403589744c221e7d8cbf3b9f36e9da5afaae44976a47460dd23412d",
+    "previous_bindings_sha256": "1b14161795c74b9b4196acaa6d251d157cef0af888b922f4a7f3ef76e288a90c",
+    "previous_publisher_sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+    "current_publisher_sha256": "4fdb7f92f36477d401214ead75d8bf17b1ccad0abb612a4741f26703bc643883",
+    "manifest": {
+      "path": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+      "sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+    },
+    "review_record": "research/qualification/envenomation-archive-2026-12-18/archive-review-2026-12-25.json",
+    "review_type": "Independent source comparison of the publisher change for byte identity only. Prior reviewer statements apply to their own recorded revisions.",
+    "scientific_admission": false,
+    "numerical_execution_observed": false
+  }
 }
