@@ -178,12 +178,12 @@ registered immutable releases, then freeze and evaluate the existing graph:
 
 ```sh
 catalogue=research/qualification/bronze-backup-reconciliation-2026-12-19
-catalogue_sha=7cd2a4baebbc18aa7467f23ab90c54089fd113d6954d957ed78bb3f9079b82fc
+catalogue_sha=b370d2dedee99fb725b92652184ac107483fa40df097d0bfd7fb264cfe1b39e4
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py inventory --out /tmp/rd-inventory.json
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --hub-inventory /tmp/rd-inventory.json \
-  --catalogue "$catalogue/reconciliation-supplements.json" \
+  --catalogue "$catalogue/reconciliation-storage.json" \
   --catalogue-sha256 "$catalogue_sha" \
   --out /tmp/rd-dry-run
 ```

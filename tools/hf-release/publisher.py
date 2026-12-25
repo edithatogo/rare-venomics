@@ -120,6 +120,7 @@ CPIC_WORKBOOK_SOURCES = (
     CPIC_TABLE_PREFIX + "ABCG2_Diplotype_Phenotype_Table.xlsx",
     CPIC_TABLE_PREFIX + "G6PD_Diplotype_Phenotype_Table.xlsx",
     CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
+    CPIC_TABLE_PREFIX + "MT-RNR1_Diplotype_Phenotype_Table.xlsx",
 )
 # Exact same reviewed workbook names at the separately pinned edition.
 CPIC_WORKBOOK_SOURCES_20261211 = tuple(

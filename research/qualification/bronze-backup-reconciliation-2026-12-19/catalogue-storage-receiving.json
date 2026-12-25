@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_source_receiving",
+  "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "source_revision_scope": "Current main before adding the two dated public reference workbooks. Only the reviewed storage manifest changes the set of release inputs.",
+  "source_tree": "bf325d1528b1c8ec6218f6a1d39497cb172a562b",
+  "retained_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "unchanged": true
+  },
+  "previous_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json",
+    "sha256": "7cd2a4baebbc18aa7467f23ab90c54089fd113d6954d957ed78bb3f9079b82fc",
+    "unchanged": true
+  },
+  "current_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-storage.json",
+    "sha256": "b370d2dedee99fb725b92652184ac107483fa40df097d0bfd7fb264cfe1b39e4"
+  },
+  "changed_source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4",
+      "previous_sha256": "24390e223550e4d42f6193f831b7b364b3a64076774e9444dec7b0c9eebd1164"
+    }
+  ],
+  "generator": {
+    "path": "scripts/methylation_catalogue_reconcile.py",
+    "sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+    "previous_sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+    "change": "The generator is unchanged."
+  },
+  "study_registry": {
+    "path": "research/study-evidence/studies.json",
+    "sha256": "123d1a18dc512bdf2995bc2a84e7b62f61f679658c083562bf18958cc7330c7e"
+  },
+  "added_manifest": {
+    "path": "research/releases/2026-12-25-cpic-storage/manifest.json",
+    "sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+  },
+  "counts": {
+    "accessions": 11,
+    "exact_file_tuples": 20,
+    "skip_exact": 20
+  },
+  "other_catalogue_content_unchanged": true,
+  "study_definitions_unchanged": true,
+  "fresh_network_observation": false,
+  "payload_downloads": false,
+  "scientific_admission": false,
+  "publication_performed": false,
+  "generator_entrypoint": "scripts/methylation_catalogue_reconcile.py:reconcile(root, snapshot)",
+  "method": "Use the retained public metadata and set only source_revision to the parent revision. Recompute source bindings from the candidate tree. Preserve the observation revision, date and digest. The sole changed binding is the pipeline manifest. All accession and object records match the prior report."
+}

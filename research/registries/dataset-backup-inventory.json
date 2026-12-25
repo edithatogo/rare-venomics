@@ -26,6 +26,14 @@
           "verified": 15,
           "held": 1
         }
+      },
+      "storage_supplement": {
+        "release_id": "2026-12-25-cpic-storage",
+        "evidence": {
+          "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json",
+          "sha256": "dcb3f54a47b09b5536122fcfaf69b01679b3594bb59c10536c8e2693adf8f9c8"
+        },
+        "scientific_acceptance": false
       }
     }
   },
@@ -44,5 +52,133 @@
       "expression",
       "pgx_reference"
     ]
+  },
+  "disposition_index": {
+    "sha256": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e",
+    "core_count": 29,
+    "additional_count": 50,
+    "additional_releases": [
+      {
+        "id": "2026-12-11-venomics-first-results",
+        "manifest": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+        "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+        "mode": "reuse",
+        "revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+        "registered_objects": 23,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-11-venomics-curation",
+        "manifest": "research/releases/2026-12-11-venomics-curation/manifest.json",
+        "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+        "mode": "publish",
+        "registered_objects": 164,
+        "bronze_objects": 91
+      },
+      {
+        "id": "2026-12-11-t06-early-vit-originals",
+        "manifest": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+        "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+        "mode": "publish",
+        "registered_objects": 32,
+        "bronze_objects": 3
+      },
+      {
+        "id": "2026-12-11-venomics-vit-results",
+        "manifest": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+        "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+        "mode": "publish",
+        "registered_objects": 38,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-12-venomics-source-followthrough",
+        "manifest": "research/releases/2026-12-12-venomics-source-followthrough/manifest.json",
+        "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+        "mode": "publish",
+        "registered_objects": 25,
+        "bronze_objects": 3
+      },
+      {
+        "id": "2026-12-12-venomics-evidence-resolution",
+        "manifest": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+        "mode": "publish",
+        "registered_objects": 48,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-venomics-clinical-completion",
+        "manifest": "research/releases/2026-12-13-venomics-clinical-completion/manifest.json",
+        "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+        "mode": "publish",
+        "registered_objects": 51,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-pgx-source-adjudication",
+        "manifest": "research/releases/2026-12-13-pgx-source-adjudication/manifest.json",
+        "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+        "mode": "publish",
+        "registered_objects": 23,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-v02-molecular-reference",
+        "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+        "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+        "mode": "publish",
+        "registered_objects": 10,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-venom-source-contracts",
+        "manifest": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+        "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+        "mode": "publish",
+        "registered_objects": 22,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-v02-crotalus-source",
+        "manifest": "research/releases/2026-12-13-v02-crotalus-source/manifest.json",
+        "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+        "mode": "publish",
+        "registered_objects": 21,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-13-irukandji-clinical-information",
+        "manifest": "research/releases/2026-12-13-irukandji-clinical-information/manifest.json",
+        "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+        "mode": "publish",
+        "registered_objects": 39,
+        "bronze_objects": 0
+      },
+      {
+        "id": "2026-12-25-pmc-supplements",
+        "manifest": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+        "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+        "mode": "publish",
+        "registered_objects": 4,
+        "bronze_objects": 3
+      },
+      {
+        "id": "2026-12-25-cpic-storage",
+        "manifest": "research/releases/2026-12-25-cpic-storage/manifest.json",
+        "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab",
+        "mode": "publish",
+        "registered_objects": 3,
+        "bronze_objects": 2
+      }
+    ]
+  },
+  "provider_listings": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+    "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+  },
+  "article_listings": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+    "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
   }
 }

@@ -170,6 +170,21 @@ class ArchiveTests(unittest.TestCase):
             )["complete"]
         )
 
+    def test_pending_inventory_does_not_mask_missing_or_unverified_transfers(self):
+        plan = gate.plan_archive(
+            CATALOGUE, [{**COVERAGE[0], "state": "pending"}], {"raw-1": RELEASE}
+        )
+        for receipts in ([], [receipt(status="unavailable")], [receipt(remote_objects=[])]):
+            result = gate.reconcile(plan, receipts, REVISION)
+            self.assertEqual(result["sources"][0]["status"], "transfer_failed")
+            self.assertEqual(result["sources"][0]["inventory_state"], "pending")
+            self.assertFalse(result["complete"])
+        with self.assertRaises(ValueError):
+            gate.reconcile(plan, [receipt()], "0" * 40)
+        for state in ("rights_hold", "source_unavailable"):
+            with self.assertRaises(ValueError):
+                gate.plan_archive(CATALOGUE, [{**COVERAGE[0], "state": state}], {"raw-1": RELEASE})
+
     def test_duplicate_and_unknown_reviews_rejected(self):
         for rows in (COVERAGE + COVERAGE, [{**COVERAGE[0], "source_id": "B"}]):
             with self.assertRaises(ValueError):
@@ -274,6 +289,8 @@ class ArchiveTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()),
             ):
                 self.assertEqual(gate.main(args), 0)
+                with self.assertRaises(ValueError):
+                    gate.main([*args, "--hosted-releases"])
                 self.assertEqual(gate.main([*args, "--inventory", str(inventory)]), 1)
                 manifest = json.dumps(RELEASE).encode()
                 plan.releases = [
@@ -347,6 +364,19 @@ class SourceBoundCoverageTests(unittest.TestCase):
             for release in registered.releases
         }
         plan = gate.plan_archive(json.loads(raw), rows, releases)
+        manifests = {r.id: pipeline.digest(r.content) for r in registered.releases}
+        self.assertEqual(gate.hosted_selection(plan, manifests), sorted(gate.HOSTED_MANIFESTS))
+        self.assertEqual(len(gate.hosted_selection(plan, manifests)), 4)
+        with self.assertRaises(ValueError):
+            gate.hosted_selection(plan, {**manifests, plan["release_ids"][0]: "f" * 64})
+        for changed in (
+            {**plan, "release_ids": []},
+            {**plan, "release_ids": plan["release_ids"][1:]},
+            {**plan, "release_ids": [*plan["release_ids"], "unrelated"]},
+            {**plan, "sources": plan["sources"][:-1]},
+        ):
+            with self.assertRaises(ValueError):
+                gate.hosted_selection(changed, manifests)
         by_release = {}
         for source in plan["sources"]:
             for obj in source["files"]:

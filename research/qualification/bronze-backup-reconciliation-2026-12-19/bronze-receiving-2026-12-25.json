@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_prior_transfer_receiving",
+  "scope": "The immutable main baseline before adding record 1405723. Counts are scoped to the registered input plan.",
+  "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "plan": {
+    "path": "research/experiments/pipeline.json",
+    "sha256": "24390e223550e4d42f6193f831b7b364b3a64076774e9444dec7b0c9eebd1164"
+  },
+  "observed_run": {
+    "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51777934994",
+    "attempt": 1,
+    "artifact_id": 17848422392,
+    "artifact_digest": "sha256:7877a23ddacd880dc65ee6149677297e7d34ad58e90f1a29b60e55434f661341",
+    "reconciliation_sha256": "bf2602d41d12905203824f603728343566b630b549306bbb4c001483d60ebfe9",
+    "exact_replay": true,
+    "object_checks": {
+      "download_sha256": 629,
+      "lfs_sha256": 178
+    }
+  },
+  "transfer": {
+    "registered": 49,
+    "verified_releases": 49,
+    "published": 1,
+    "existing": 41,
+    "reused": 7,
+    "distinct_objects": 807,
+    "distinct_bytes": 51270169709,
+    "verified_distinct_objects": 807,
+    "verified_distinct_bytes": 51270169709,
+    "inventory_revision": "caeb045b86046164aea8dbaea16d6afbc7509180",
+    "bronze": {
+      "declared_entries": 328,
+      "distinct_bytes": 51250419706,
+      "distinct_objects": 326,
+      "distinct_paths": 323,
+      "registered": 36,
+      "repeated_entries": 2,
+      "verified_distinct_bytes": 51250419706,
+      "verified_distinct_objects": 326,
+      "verified_entries": 328,
+      "verified_releases": 36
+    }
+  },
+  "fixed_sources": {
+    "registered": 18,
+    "qualified_files": 8,
+    "verified_files": 8,
+    "partially_archived": 7,
+    "inventory_pending": 10,
+    "rights_hold": 1,
+    "unknown_source_totals": 18
+  },
+  "reference_retention": {
+    "prior_review": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-member-retention-review.json",
+      "sha256": "e342af27b08ccb98a04a93b5b092c84b10b5bb5a4cb46afc0e5fb975bb32f8fd"
+    },
+    "artifact_id": 16289190101,
+    "archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "expires_at": "2026-12-23T13:16:03Z",
+    "checked_on": "2026-12-25",
+    "artifact_metadata_http_status": 404,
+    "remaining_run_artifacts": 0,
+    "private_preservation_previously_recorded": true,
+    "current_private_readback": null,
+    "public_disposition": "rights_hold",
+    "exact_members": 2,
+    "replacement_carrier_accepted": false
+  },
+  "whole_archive_complete": false,
+  "scientific_admission": false
+}

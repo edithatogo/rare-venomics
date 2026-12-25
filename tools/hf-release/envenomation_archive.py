@@ -13,6 +13,14 @@ Record = dict[str, Any]
 CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
 COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json"
 BATCH_LIMIT = 4_000_000_000
+# The manual publisher may select only these reviewed, preservation-only manifests.
+# This also pins any notice and metadata in the batches, not just original files.
+HOSTED_MANIFESTS = {
+    "2026-12-08-plos-supplements": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+    "2026-12-08-skin-supplement": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+    "2026-12-18-envenomation-omics-intake": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
+    "2026-12-25-pmc-supplements": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+}
 SOURCE_KINDS = {"source_archive", "external_source"}
 
 
@@ -174,6 +182,8 @@ def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, 
             if path in files and files[path] != obj:
                 raise ValueError("review changes a known original")
             files[path] = obj
+        if files and state in {"rights_hold", "source_unavailable"}:
+            raise ValueError("held original cannot enter the archive selection")
         for path, obj in files.items():
             rid = obj["release_id"]
             if rid not in releases:
@@ -204,9 +214,22 @@ def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, 
     return {"release_ids": sorted(selected), "sources": planned, "scientific_admission": False}
 
 
+def hosted_selection(selected: Record, manifests: dict[str, str]) -> list[str]:
+    """Refuse an empty, expanded, stale or partial selection before requesting a write."""
+    ids = sorted(HOSTED_MANIFESTS)
+    if (
+        not ids
+        or selected["release_ids"] != ids
+        or len(selected["sources"]) != 18
+        or any(manifests.get(rid) != HOSTED_MANIFESTS[rid] for rid in ids)
+    ):
+        raise ValueError("archive selection differs from the approved hosted batch")
+    return ids
+
+
 def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
     """Require the existing publisher's exact immutable object readback for each file."""
-    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+    if revision == "0" * 40 or not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("archive verification requires an immutable Hub revision")
     by_release = unique(receipts, "release_id")
     if by_release.keys() - set(plan["release_ids"]):
@@ -226,14 +249,18 @@ def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
             )
             if (
                 remote.get("status") == "verified"
-                and remote.get("size_bytes") == obj["size_bytes"]
+                and type(remote.get("size_bytes")) is int
+                and remote["size_bytes"] == obj["size_bytes"]
                 and remote.get("observed_hash") == obj["sha256"]
             ):
                 verified += 1
         count = len(source["files"])
         state = source["state"]
-        if state == "complete":
-            status = "fully_archived" if count and verified == count else "transfer_failed"
+        if verified != count:
+            # An intended file failed even if the whole-source denominator is still open.
+            status = "transfer_failed"
+        elif state == "complete":
+            status = "fully_archived" if count else "transfer_failed"
         elif state == "pending":
             status = "partially_archived" if verified else "inventory_pending"
         else:
@@ -241,6 +268,7 @@ def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
         item = {
             "source_id": source["source_id"],
             "status": status,
+            "inventory_state": state,
             "qualified_files": count,
             "verified_files": verified,
         }
@@ -274,7 +302,9 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("--inventory", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--inventory", type=Path)
+    mode.add_argument("--hosted-releases", action="store_true")
     parser.add_argument("--source-revision", required=True)
     args = parser.parse_args(argv)
     root = args.root.resolve()
@@ -310,6 +340,10 @@ def main(argv: list[str] | None = None) -> int:
             for r in plan.releases
         },
     )
+    if args.hosted_releases:
+        ids = hosted_selection(selected, {r.id: pipeline.digest(r.content) for r in plan.releases})
+        print(json.dumps(ids, separators=(",", ":")))
+        return 0
     if args.inventory is None:
         print(json.dumps(selected, indent=2))
         return 0

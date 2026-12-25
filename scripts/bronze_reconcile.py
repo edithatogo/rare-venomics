@@ -6,6 +6,7 @@ import argparse
 import subprocess
 import sys
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
@@ -224,12 +225,14 @@ def reference_snapshot(
         raise ValueError("invalid reference snapshot scope")
     seen: set[int] = set()
     selected: dict[int, tuple[str, int, str]] = {}
+    held_ids: list[int] = []
     for row in files:
         key = row["id"]
         if type(key) is not int or key in seen:
             raise ValueError("invalid or repeated reference ID")
         seen.add(key)
         if row["status"] == "held_reference_identity":
+            held_ids.append(key)
             continue
         if (
             row["status"] != "reference_bytes_observed_not_admitted"
@@ -270,13 +273,16 @@ def reference_snapshot(
         "release_id": matches[0],
         "declared": len(files),
         "held": held,
+        "held_ids": held_ids,
         "selected": len(selected),
         "verified": len(selected) if matches[0] in verified else 0,
         "scientific_acceptance": False,
     }
 
 
-def disposition_rows(plan: Plan, doc: Record, pins: dict[str, str], verified: set[str]) -> Record:
+def disposition_rows(
+    plan: Plan, doc: Record, pins: dict[str, str], verified: set[str], supplement: Record
+) -> Record:
     """Account for registry rows without equating a selection with an entire source."""
     registered = {release.id: release for release in plan.releases}
     frozen = index(doc["registered_releases"], "id")
@@ -391,13 +397,260 @@ def disposition_rows(plan: Plan, doc: Record, pins: dict[str, str], verified: se
         }:
             raise ValueError("unknown or contradictory additional disposition")
         additional.append({"source_id": key, "scope": scope, "release_id": rid, "state": state})
-    if not additional:
-        raise ValueError("missing additional source register")
+    if not additional or not readback.same(
+        [len(core), len(additional)], [supplement["core_count"], supplement["additional_count"]]
+    ):
+        raise ValueError("source register denominator differs")
+    # Retain historical evidence verbatim. Every later release must have its
+    # own reviewed identity and counts, including releases without Bronze files.
+    extensions = index(supplement["additional_releases"], "id")
+    if extensions.keys() != registered.keys() - frozen.keys():
+        raise ValueError("release disposition supplement has omissions or overlaps")
+    for rid, item in extensions.items():
+        row = current[rid]
+        objects = registered[rid].manifest["objects"]
+        expected = {
+            name: row[name]
+            for name in ("id", "manifest", "manifest_sha256", "mode", "revision")
+            if name in row
+        }
+        expected.update(
+            registered_objects=len(objects),
+            bronze_objects=sum(o["path_in_repo"].startswith("bronze/") for o in objects),
+        )
+        if not readback.same(item, expected):
+            raise ValueError("additional release disposition differs from the reviewed plan")
     return {
         "core": core,
         "additional": additional,
         "historical_publish_now_reused": sorted(now_reused),
-        "releases_outside_disposition_index": sorted(registered.keys() - frozen.keys()),
+        "historical_release_count": len(frozen),
+        "supplemental_releases": sorted(extensions),
+        "releases_outside_disposition_index": sorted(
+            registered.keys() - frozen.keys() - extensions.keys()
+        ),
+    }
+
+
+def fixed_selection(plan: Plan, pins: dict[str, str]) -> Record:
+    catalogue_raw = pinned(plan.root, external.CATALOGUE_PATH, pins)
+    raw = pinned(plan.root, external.COVERAGE_PATH, pins)
+    coverage, evidence = external.read_coverage(plan.root, catalogue_raw, raw)
+    for path in evidence:
+        pinned(plan.root, path, pins)
+    catalogue = pipeline.load_json(catalogue_raw)
+    if len(coverage) != 18:
+        raise ValueError("fixed source denominator changed")
+    return external.plan_archive(
+        catalogue,
+        coverage,
+        {
+            r.id: {"objects": r.manifest["objects"], "consumers": r.consumers, "mode": r.mode}
+            for r in plan.releases
+        },
+    )
+
+
+def fixed_coverage(
+    selected: Record, observed: dict[str, Record], verified: set[str], head: str
+) -> Record:
+    fixed = external.reconcile(
+        selected, [observed[rid] for rid in selected["release_ids"] if rid in verified], head
+    )
+    # Preserve an explicit unknown denominator. No free-text fields are copied.
+    for entry in fixed["sources"]:
+        info = entry.pop("inventory")
+        entry["expected_files"] = info["expected_files"]
+    fixed["qualified_transfers_complete"] = bool(selected["release_ids"]) and all(
+        r["verified_files"] == r["qualified_files"] for r in fixed["sources"]
+    )
+    return fixed
+
+
+def add_provider_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str]) -> None:
+    """Attach the reviewed projections separately, never as source totals or rights."""
+    doc = checked_document(root, ref["path"], pins)
+    if (
+        pins[ref["path"]] != ref["sha256"]
+        or doc["record_type"] != "bronze_provider_observations"
+        or doc["run_id"] != 51791614965
+        or doc["source_catalogue_sha256"] != pins[external.CATALOGUE_PATH]
+        or doc["scientific_admission"] is not False
+        or doc["publication"] is not False
+        or doc["full_source_backup_complete"] is not False
+    ):
+        raise ValueError("provider receipt does not match the fixed source register")
+    sources = index(fixed["sources"], "source_id")
+    records = index(
+        [
+            row
+            for obs in pipeline.records(doc["observations"])
+            for row in pipeline.records(obs["records"])
+        ],
+        "source_id",
+    )
+    if len(records) != 9 or not records.keys() <= sources.keys():
+        raise ValueError("unknown or absent provider source")
+    for key, item in records.items():
+        if (
+            item["complete_source_inventory"] is not False
+            or type(item["declared_files"]) is not int
+            or item["declared_files"] <= 0
+        ):
+            raise ValueError("listing cannot establish whole-source coverage")
+        sources[key]["provider_listing"] = {
+            k: item[k]
+            for k in (
+                "scope",
+                "declared_files",
+                "declared_bytes",
+                "files_missing_size",
+                "files_missing_checksum",
+                "projection_sha256",
+            )
+        }
+    fixed["provider_listing_count"] = len(records)
+
+
+def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str]) -> None:
+    """Account for public declarations without extending the transfer selection."""
+    doc = checked_document(root, ref["path"], pins)
+    sources = index(fixed["sources"], "source_id")
+    listings = index(doc["records"], "source_id")
+    catalogue = index(checked_document(root, external.CATALOGUE_PATH, pins)["records"], "source_id")
+    if (
+        pins[ref["path"]] != ref["sha256"]
+        or doc["record_type"] != "bronze_article_listing_review"
+        or doc["source_catalogue_sha256"] != pins[external.CATALOGUE_PATH]
+        or doc["complete_source_inventory"] is not False
+        or doc["scientific_admission"] is not False
+        or not readback.same([doc["attachment_downloads"], doc["publications"]], [0, 0])
+        or listings.keys() != sources.keys()
+        or catalogue.keys() != sources.keys()
+    ):
+        raise ValueError("article listings do not match the fixed register")
+    for key, item in listings.items():
+        row = sources[key]
+        n = row["qualified_files"]
+        state = item["status"]
+        if not readback.same(item["previously_qualified"], n):
+            raise ValueError("registered attachment count changed")
+        row["article_listing"] = {"status": state}
+        pmc = catalogue[key].get("pmcid")
+        doi = catalogue[key].get("doi")
+        if not pmc:
+            allowed = {"source_id", "previously_qualified", "status"}
+            expected = "no_article_identifier_in_catalogue"
+            if doi:
+                allowed.update({"doi_metadata_url", "response_sha256"})
+                expected = "no_pmc_identifier_in_matching_doi_record"
+            if n or item.keys() != allowed or state != expected:
+                raise ValueError("unmatched article must not supply any media counts")
+            continue
+        total = item["non_image_media"]
+        types: Record = item["extensions"]
+        if not isinstance(item["extensions"], dict):
+            raise ValueError("invalid article media grouping")
+        excluded = item["image_files_excluded"]
+        if (
+            state != "non_image_media_listed"
+            or item["article_version"] != f"{pmc}.1"
+            or item["doi"] != doi
+            or type(total) is not int
+            or total < n
+            or type(excluded) is not int
+            or excluded < 0
+            or not readback.same(item["media_count"], total + excluded)
+            or not types
+            or not types.keys() <= {".docx", ".xlsx", ".zip", ".pdf"}
+            or any(type(count) is not int or count <= 0 for count in types.values())
+            or sum(types.values()) != total
+            or not readback.same(item["md5_declared"], total)
+            or not readback.same(item["registered_source_paths_and_sizes_matched"], n)
+            or not readback.same(item["unqualified_media_count"], total - n)
+        ):
+            raise ValueError("article media and qualified subset disagree")
+        row["article_listing"].update(non_image_media=total, unqualified_media=total - n)
+    fixed["article_media_declared"] = sum(
+        r["article_listing"].get("non_image_media", 0) for r in sources.values()
+    )
+    fixed["article_media_unqualified"] = sum(
+        r["article_listing"].get("unqualified_media", 0) for r in sources.values()
+    )
+    # The reviewed 25 December crosswalk may only change with a new census.
+    if (
+        sum("non_image_media" in r["article_listing"] for r in sources.values()),
+        fixed["article_media_declared"],
+        fixed["article_media_unqualified"],
+    ) != (12, 47, 39):
+        raise ValueError("reviewed article inventory totals changed")
+
+
+def storage_coverage(
+    plan: Plan, spec: Record, snapshots: Record, pins: dict[str, str], verified: set[str]
+) -> Record:
+    """Match both dated originals against the hosted evidence and historical holds."""
+    ref = spec["evidence"]
+    evidence = checked_document(plan.root, ref["path"], pins)
+    releases = {r.id: r for r in plan.releases}
+    release = releases[spec["release_id"]]
+    if (
+        pins[ref["path"]] != ref["sha256"]
+        or evidence["record_type"] != "cpic_storage_observation"
+        or evidence["scientific_admission"] is not False
+        or evidence["published_by_qualification"] is not False
+        or not readback.same(evidence["provider_record"]["id"], 1405723)
+        or evidence["provider_record"]["status"] != "storage_pair_observed"
+        or spec["scientific_acceptance"] is not False
+        or set(snapshots) != {"current", "pending"}
+        or release.mode != "publish"
+        or release.consumers
+        or release.manifest.get("source_receipt") != ref["path"]
+    ):
+        raise ValueError("invalid storage supplement")
+    observed = index(evidence["files"], "edition")
+    selected = index(
+        [o for o in release.manifest["objects"] if o["kind"] in external.SOURCE_KINDS],
+        "source_report_date",
+    )
+    if selected.keys() != observed.keys() or set(observed) != {"2026-10-26", "2026-12-11"}:
+        raise ValueError("wrong storage editions")
+    rows: dict[str, Record] = {}
+    for snapshot in snapshots.values():
+        date = snapshot["edition"]
+        file = selected[date]
+        item = observed[date]
+        filename = "MT-RNR1_Diplotype_Phenotype_Table.xlsx"
+        url = f"https://files.cpicpgx.org/data/report/{date}/diplotype_phenotype/{filename}"
+        if (
+            snapshot["held_ids"] != [1405723]
+            or snapshot["declared"] != 16
+            or file["kind"] != "external_source"
+            or file["path_in_repo"] != f"bronze/reference/cpic/diplotypes/{date}/{filename}"
+            or file["source_url"] != url
+            or item["url"] != url
+            or not readback.same(file["source_record_id"], 1405723)
+            or not readback.same(item["size_bytes"], file["size_bytes"])
+            or item["sha256"] != file["sha256"]
+            or not readback.same(item["embedded_assets"], 0)
+            or item["status"] != "reference_bytes_observed_not_admitted"
+        ):
+            raise ValueError("supplement does not resolve the exact held workbook")
+        rows[date] = {
+            "declared": snapshot["declared"],
+            "verified": snapshot["verified"] + int(release.id in verified),
+        }
+    if len(rows) != 2:
+        raise ValueError("duplicate storage edition")
+    total = sum(row["declared"] for row in rows.values())
+    count = sum(row["verified"] for row in rows.values())
+    return {
+        "release_id": release.id,
+        "editions": rows,
+        "declared": total,
+        "verified": count,
+        "complete": count == total,
+        "scientific_admission": False,
     }
 
 
@@ -409,34 +662,18 @@ def source_coverage(
     if (
         inputs["pipeline_manifest"] != CONFIG
         or inputs["hub_repository"] != pub.HUB_REPOSITORY
+        or inputs["envenomation_coverage"] != external.COVERAGE_PATH
         or inputs["source_dispositions"] != "research/experiments/source-dispositions.json"
     ):
         raise ValueError("backup registry does not match this plan")
     doc = checked_document(plan.root, inputs["source_dispositions"], pins)
-    rows = disposition_rows(plan, doc, pins, verified)
-    catalogue_raw = pinned(plan.root, external.CATALOGUE_PATH, pins)
-    raw = pinned(plan.root, inputs["envenomation_coverage"], pins)
-    coverage, evidence = external.read_coverage(plan.root, catalogue_raw, raw)
-    for path in evidence:
-        pinned(plan.root, path, pins)
-    catalogue = pipeline.load_json(catalogue_raw)
-    if len(coverage) != 18:
-        raise ValueError("fixed source denominator changed")
-    selected = external.plan_archive(
-        catalogue,
-        coverage,
-        {
-            r.id: {"objects": r.manifest["objects"], "consumers": r.consumers, "mode": r.mode}
-            for r in plan.releases
-        },
-    )
-    fixed = external.reconcile(
-        selected, [observed[rid] for rid in selected["release_ids"] if rid in verified], head
-    )
-    # Preserve an explicit unknown denominator. No free-text fields are copied.
-    for entry in fixed["sources"]:
-        info = entry.pop("inventory")
-        entry["expected_files"] = info["expected_files"]
+    if pins[inputs["source_dispositions"]] != inputs["disposition_index"]["sha256"]:
+        raise ValueError("historical source dispositions changed")
+    rows = disposition_rows(plan, doc, pins, verified, inputs["disposition_index"])
+    selected = fixed_selection(plan, pins)
+    fixed = fixed_coverage(selected, observed, verified, head)
+    add_provider_listings(plan.root, inputs["provider_listings"], fixed, pins)
+    article_listings(plan.root, inputs["article_listings"], fixed, pins)
     if set(inputs["external_snapshots"]) != {"cpic_corpus"}:
         raise ValueError("unaccounted external snapshot")
     specs = inputs["external_snapshots"]["cpic_corpus"]
@@ -455,21 +692,34 @@ def source_coverage(
         cpic["pending"] = reference_snapshot(
             plan, pending["pin"], pending["edition"], pins, verified, pending["release_id"]
         )
+    storage = storage_coverage(plan, specs["storage_supplement"], cpic, pins, verified)
     members = reference_members(plan.root, pins)
+    # These counts overlap. A reference-only link or a pending denominator
+    # is never evidence of a complete source, even after a clean transfer.
+    blockers = {
+        "core_without_original_selection": sum(r["state"] == "unselected" for r in rows["core"]),
+        "additional_unselected": sum(r["state"] == "unselected" for r in rows["additional"]),
+        "additional_reference_only": sum(
+            r["state"] == "reference_only" for r in rows["additional"]
+        ),
+        "fixed_sources_incomplete": sum(r["status"] != "fully_archived" for r in fixed["sources"]),
+        "unqualified_article_media": fixed["article_media_unqualified"],
+        "unknown_fixed_file_totals": sum(r["expected_files"] is None for r in fixed["sources"]),
+        "reference_members_unresolved": (
+            0 if members["public_disposition"] == "accepted_exact_members" else members["declared"]
+        ),
+        "cpic_storage_outstanding": storage["declared"] - storage["verified"],
+        "registered_releases_outstanding": len(plan.releases) - len(verified),
+    }
     return {
         **rows,
         "reference_members": members,
         "fixed_sources": fixed,
         "cpic": cpic,
+        "cpic_storage": storage,
         "input_sha256": pins,
-        "status": "incomplete"
-        if not fixed["complete"]
-        or members["public_disposition"] != "accepted_exact_members"
-        or rows["releases_outside_disposition_index"]
-        or any(s["held"] for s in cpic.values())
-        or len(verified) != len(plan.releases)
-        or any(r["state"] == "unselected" for r in rows["core"] + rows["additional"])
-        else "review_required",
+        "outstanding": blockers,
+        "status": "incomplete" if any(blockers.values()) else "review_required",
         "whole_archive_complete": False,
         "scientific_admission": False,
     }
@@ -486,13 +736,26 @@ def release_rows(rows: object) -> dict[str, Record]:
     return result
 
 
-def reconcile(plan: Plan, source: str, publication: Record, inventory: Record) -> Record:
+def reconcile(
+    plan: Plan, source: str, publication: Record, inventory: Record, *, archive_only: bool = False
+) -> Record:
     """Reject missing/extra releases and count only fully attested releases."""
+    pins: dict[str, str] = {}
+    selected: Record | None = None
+    if archive_only:
+        selected = fixed_selection(plan, pins)
+        chosen = external.hosted_selection(
+            selected, {r.id: pipeline.digest(r.content) for r in plan.releases}
+        )
+        # Restrict the denominator while preserving the full pinned plan identity.
+        plan = replace(plan, releases=[r for r in plan.releases if r.id in chosen])
     ids = {release.id for release in plan.releases}
     result: Record = {
         "schema_version": 1,
         "record_type": "bronze_reconciliation",
-        "verification_scope": "registered_input_transfers",
+        "verification_scope": "reviewed_archive_batch"
+        if archive_only
+        else "registered_input_transfers",
         "whole_archive_complete": False,
         "status": "held",
         "dataset_repo_id": pub.HUB_REPOSITORY,
@@ -579,10 +842,26 @@ def reconcile(plan: Plan, source: str, publication: Record, inventory: Record) -
         releases=releases,
     )
     try:
-        result["coverage"] = source_coverage(plan, head, observed, verified)
+        if selected is None:
+            report: Record = source_coverage(plan, head, observed, verified)
+        else:
+            fixed = fixed_coverage(selected, observed, verified, head)
+            report = {
+                "fixed_sources": fixed,
+                "input_sha256": pins,
+                "status": "review_required" if fixed["complete"] else "incomplete",
+                "whole_archive_complete": False,
+                "scientific_admission": False,
+            }
+        result["coverage"] = report
+        if not report["fixed_sources"]["qualified_transfers_complete"]:
+            result["status"] = "held"
     except (OSError, KeyError, TypeError, ValueError) as exc:
         # Keep independent readback counts even if a source crosswalk is invalid.
         result.update(status="held", failure_stage="source_coverage", error_type=type(exc).__name__)
+    result["bronze"]["transfer_complete"] = (
+        result["status"] == "verified" and result["bronze"]["distinct_objects"] > 0
+    )
     return result
 
 
@@ -609,6 +888,8 @@ def check_tracked(root: Path, pins: dict[str, str]) -> None:
 
 def summary(result: Record) -> None:
     print("### Bronze archive\n")
+    if result["verification_scope"] == "reviewed_archive_batch":
+        print("**Scope limited to the reviewed preservation batch.**\n")
     if "verified_releases" not in result:
         print("**Held** — missing, invalid or unbound evidence.\n")
         return
@@ -646,6 +927,25 @@ def summary(result: Record) -> None:
     print(
         f"\n**Source coverage {coverage['status']}**. These groups overlap and must not be added.\n"
     )
+    sources = coverage["fixed_sources"]["sources"]
+    print(
+        f"- Fixed register of {len(sources)} sources. "
+        f"Source–file references verified {sum(r['verified_files'] for r in sources)}/{sum(r['qualified_files'] for r in sources)}. "
+        f"Unknown file totals {sum(r['expected_files'] is None for r in sources)}. "
+        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}."
+    )
+    if result["verification_scope"] == "reviewed_archive_batch":
+        print("\nNo whole-source completion or scientific admission is inferred.")
+        return
+    print(
+        f"- Disposition coverage includes {coverage['historical_release_count']} historical and {len(coverage['supplemental_releases'])} later registrations."
+    )
+    print(
+        f"- Provider listings observed for {coverage['fixed_sources']['provider_listing_count']} sources. The listings do not establish redistribution rights or complete file totals."
+    )
+    print(
+        f"- The article register lists {coverage['fixed_sources']['article_media_declared']} non-image media entries. {coverage['fixed_sources']['article_media_unqualified']} are outside the approved selection."
+    )
     core, additional = coverage["core"], coverage["additional"]
     print(
         f"- Core selections verified {sum(r['state'] == 'selection_verified' for r in core)}/{len(core)}. "
@@ -662,12 +962,9 @@ def summary(result: Record) -> None:
         f"Reference only {sum(r['state'] == 'reference_only' for r in additional)}, "
         f"unselected {sum(r['state'] == 'unselected' for r in additional)}."
     )
-    sources = coverage["fixed_sources"]["sources"]
+    storage = coverage["cpic_storage"]
     print(
-        f"- Fixed register of {len(sources)} sources. "
-        f"Source–file references verified {sum(r['verified_files'] for r in sources)}/{sum(r['qualified_files'] for r in sources)}. "
-        f"Unknown file totals {sum(r['expected_files'] is None for r in sources)}. "
-        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}."
+        f"- CPIC storage verified {storage['verified']}/{storage['declared']} dated workbooks. Historical selections below remain unchanged."
     )
     for name, snap in coverage["cpic"].items():
         print(
@@ -686,12 +983,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--run-id", type=int, required=True)
     parser.add_argument("--run-attempt", type=int, required=True)
+    parser.add_argument("--scope", choices=("registered", "archive"), default="registered")
     args = parser.parse_args(argv)
+    archive_only = args.scope == "archive"
     directory = args.receipts.absolute()
     result: Record = {
         "schema_version": 1,
         "record_type": "bronze_reconciliation",
-        "verification_scope": "registered_input_transfers",
+        "verification_scope": "reviewed_archive_batch"
+        if archive_only
+        else "registered_input_transfers",
         "whole_archive_complete": False,
         "status": "held",
         "scientific_admission": False,
@@ -717,6 +1018,7 @@ def main(argv: list[str] | None = None) -> int:
             args.source_revision,
             pipeline.load_json(publication),
             pipeline.load_json(inventory),
+            archive_only=archive_only,
         )
         stage = "checkout"
         if "coverage" in report:

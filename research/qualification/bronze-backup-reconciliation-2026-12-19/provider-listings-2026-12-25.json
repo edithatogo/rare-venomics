@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only administrative inventory of public provider metadata. These projected file counts can overlap and do not count qualified originals. No underlying data files were transferred.",
+  "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51791614965",
+  "run_id": 51791614965,
+  "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "run_attempt": 1,
+  "record_type": "bronze_provider_observations",
+  "source_catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+  "previous_attempt": {
+    "run": 50563490135,
+    "outcome": "Metadata observation failed for ENA and was partial for the native catalogue. The separate historical announcement was received."
+  },
+  "full_source_backup_complete": false,
+  "publication": false,
+  "scientific_admission": false,
+  "observations": [
+    {
+      "kind": "bronze",
+      "status": "fixed_native_subset_enumerated",
+      "artifact_id": 17850522824,
+      "artifact_digest": "sha256:3f7e600e344cac5a2a3ab2eb540b390eba600323f0689ed9ad9e60d660f319d7",
+      "receipt_member": "bronze-source-inventory-receipt.json",
+      "receipt_sha256": "95e9a5c6253bd6d05a6b0f0d4d319c949d1b0eeff12c2f9df946d982de604db5",
+      "observed_utc": "2026-12-25T13:24:50.357529+00:00",
+      "records": [
+        {
+          "source_id": "PXD041548",
+          "scope": "primary_provider_listing",
+          "declared_files": 61,
+          "declared_bytes": 52750107582,
+          "files_missing_size": 0,
+          "files_missing_checksum": 61,
+          "projection_sha256": "d35cd9b58902d9c6ef5e605538236229e143cfcba43bba53fac2411798f44539",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD016503",
+          "scope": "primary_provider_listing",
+          "declared_files": 12,
+          "declared_bytes": 1900055265,
+          "files_missing_size": 0,
+          "files_missing_checksum": 0,
+          "projection_sha256": "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD021561",
+          "scope": "primary_provider_listing",
+          "declared_files": 32,
+          "declared_bytes": 5325685220,
+          "files_missing_size": 0,
+          "files_missing_checksum": 1,
+          "projection_sha256": "595235fc2046820ed77cd558a177cf2f45be0f4181d09e6b6f72ea30221e36eb",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD021060",
+          "scope": "primary_provider_listing",
+          "declared_files": 33,
+          "declared_bytes": 25685631568,
+          "files_missing_size": 0,
+          "files_missing_checksum": 1,
+          "projection_sha256": "ee64ac2ee0ceb67922e47329891ff583e65c5b410d265e43c6ebfaca07bfe2a2",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD056368",
+          "scope": "primary_provider_listing",
+          "declared_files": 35,
+          "declared_bytes": 5704471862,
+          "files_missing_size": 0,
+          "files_missing_checksum": 35,
+          "projection_sha256": "6d2484f70a7031f5b1373014c719e8c649100870d1b0defd28e35ff2d807e872",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD066016",
+          "scope": "primary_provider_listing",
+          "declared_files": 27,
+          "declared_bytes": 28222763663,
+          "files_missing_size": 0,
+          "files_missing_checksum": 27,
+          "projection_sha256": "001fd3c29903482f64af8b10d1a484bf0e4585e58b96f5261005ddd1e787f565",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        },
+        {
+          "source_id": "PXD073641",
+          "scope": "primary_provider_listing",
+          "declared_files": 41,
+          "declared_bytes": 11323823414,
+          "files_missing_size": 0,
+          "files_missing_checksum": 41,
+          "projection_sha256": "4f18f3da6337fc676b60cbca1ebd005d7c48c673a116dedbe84c3934d04b2bf3",
+          "provider_licence_label": null,
+          "complete_source_inventory": false,
+          "remaining": "Provider listing only. File-level disclosure, redistribution, full source inventory and content verification remain open."
+        }
+      ]
+    },
+    {
+      "kind": "ena",
+      "status": "metadata_received",
+      "artifact_id": 17850827125,
+      "artifact_digest": "sha256:19e5d082f4ad7ba828d2065c3278c6fa2b3fca2159885f1394120b8332044f70",
+      "receipt_member": "ena-source-inventory-receipt.json",
+      "receipt_sha256": "d37343b3c6dabe672ee259e7d7bd1741882fc3eeaee9d973bcc7b3637ae53a6a",
+      "observed_utc": "2026-12-25T13:22:20.764526+00:00",
+      "records": [
+        {
+          "source_id": "PRJNA855360",
+          "scope": "public_run_catalogue",
+          "technical_runs": 25,
+          "declared_files": 50,
+          "declared_bytes": 105343115459,
+          "files_missing_size": 0,
+          "files_missing_checksum": 0,
+          "projection_sha256": "3bce9b0ecd29d8d394dc7c4b7817dd0b3b0bc6bb890ab593979b9679563cef84",
+          "complete_source_inventory": false,
+          "remaining": "Run declarations only. Analysis inventory, rights and disclosure remain open. No human reads were fetched."
+        }
+      ]
+    },
+    {
+      "kind": "proteomexchange",
+      "status": "announcement_metadata_received",
+      "artifact_id": 17849904070,
+      "artifact_digest": "sha256:838b67f9a9f8d180ee539792e7a49750190d1d53241463b982543d7737dac539",
+      "receipt_member": "proteomexchange-source-inventory-receipt.json",
+      "receipt_sha256": "c9f13f96b5eaa2bd5ad594ff71ff282929215ffc6b0ff1b31e4ceb39b0d7c4ea",
+      "observed_utc": "2026-12-25T13:22:32.188021+00:00",
+      "records": [
+        {
+          "source_id": "PXD040300",
+          "scope": "historical_announcement",
+          "declared_files": 33,
+          "declared_bytes": null,
+          "files_missing_size": 33,
+          "files_missing_checksum": 33,
+          "projection_sha256": "7b4979a71f4a94ada834aea479887db4c5f5f814ec73ebcc9ffb9b06d2fe1ffd",
+          "complete_source_inventory": false,
+          "remaining": "This historical list does not establish the current repository inventory or redistribution rights."
+        }
+      ]
+    }
+  ]
+}

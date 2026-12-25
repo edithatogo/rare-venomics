@@ -19,4 +19,16 @@ for mutation in '. + [.[0]]' '.[0].id=0' '.[0].id="1"' '.[0].type=null' '[]' '{i
     exit 1
   fi
 done
-printf '%s\n' '16 invented catalogue checks passed'
+# The only additional identity is one fixed storage-only CPIC record.
+cat > "$work/storage.json" <<'JSON'
+[{"id":1405723,"entityids":["MT-RNR1"],"type":"DIPLOTYPE_PHENOTYPE","filename":"MT-RNR1_Diplotype_Phenotype_Table.xlsx","url":"https://files.cpicpgx.org/data/report/2026-12-11/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx","latest_change":"2026-12-11T11:02:02.87803"}]
+JSON
+catalogue "$work/storage.json" | jq -e '.[0].status=="eligible_storage_only" and .[0].gene=="MT-RNR1"' >/dev/null
+for mutation in '.[0].entityids=["MT-RNR2"]' '.[0].id=1405724' '.[0].entityids=["MT-RNR1","OTHER"]' \
+    '.[0].filename="OTHER.xlsx"' '.[0].url += "?alias=1"' '.[0].latest_change=null' \
+    '.[0].url |= sub("2026-12-11";"2026-10-26")' '.[0].url |= sub("files.cpicpgx.org";"other.example")' \
+    '.[0] |= (tostring | gsub("MT-RNR1";"ABCD") | fromjson)'; do
+  jq "$mutation" "$work/storage.json" > "$work/changed.json"
+  catalogue "$work/changed.json" | jq -e '.[0].status=="held_reference_identity" and (.[0]|has("url")|not)' >/dev/null
+done
+printf '%s\n' 'Catalogue and fixed storage identity checks passed'

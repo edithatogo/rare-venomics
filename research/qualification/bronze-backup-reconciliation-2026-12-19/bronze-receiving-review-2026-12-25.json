@@ -1,0 +1,596 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-bronze-receiving-2026-12-25",
+  "candidate_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "candidate_revision_scope": "The initial 42-file panel scope is retained in evidence.files. The joint review records the subsequent integration with PR 478. Administrative receipts, guide and plan updates and this panel record follow that review. Their own evidence hashes are held by the work package.",
+  "scope": "Bronze storage of the two dated CPIC® files and a notice, scoped preservation job, disposition crosswalk, article and provider metadata, and offline preservation of the existing scientific and planning boundaries. The joint review includes the producer-revision fix and additional metadata evidence.",
+  "execution_mode": "Three actual independent agents in separate read-only contexts. Root integrated the repairs and verified their evidence. No simulated reviewer or clinical evaluation.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/archive_coverage",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/archive_engineering",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/archive_rights",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "decision": "approve_for_trusted_receiving",
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "findings": [
+    {
+      "id": "R05-1",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Correct storage queue classification",
+      "evidence": [
+        "scripts/pgx_cpic_catalogue.jq",
+        "scripts/pgx_cpic_corpus.sh",
+        "scripts/tests/test_pgx_cpic_corpus.sh"
+      ],
+      "observation": "A numerically equal decimal form of the provider ID could take the wrong serialised-ID branch. The repaired queue uses the reviewed purpose and keeps both observations under one ID.",
+      "interpretation": "Each endpoint needs its own size and workbook checks. A verified file cannot hide failure of its companion.",
+      "recommended_action": "Retain the decimal case, exact sizes and negative archive tests. R05 repeated both suites and 19 additional malformed receipt cases.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-1",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Qualification receipt agreement",
+      "evidence": [
+        "scripts/pgx_cpic_storage.jq",
+        ".github/workflows/t06-cpic-source.yml",
+        "scripts/tests/test_pgx_cpic_catalogue.sh"
+      ],
+      "observation": "A previous outer status accepted a contradictory child outcome or absent hash. The separate predicate checks every field of both records. R02 rejected 56 malformed cases and three alterations to the prior reference set.",
+      "interpretation": "Storage evidence must bind both dated objects while preserving all 15 scientific input identities.",
+      "recommended_action": "Keep the qualification step separate from the original replay. The hosted qualification receipt was independently checked.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-1",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Eligibility of the exact files",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json",
+        "research/releases/2026-12-25-cpic-storage/manifest.json",
+        "research/releases/2026-12-25-cpic-storage/NOTICE.md",
+        "https://github.com/cpicpgx/cpic-data/blob/5ee5faf059211ff4636573aedda0eafc94deb1fc/LICENSE.md"
+      ],
+      "observation": "The hosted job observed two different source hashes and sizes for record 1405723. Both files had 11 ZIP members with no listed embedded assets. The dated static October endpoint provides no historical API replay. R06 matched the GitHub artifact, new release, official licence and dated URLs.",
+      "interpretation": "CC0 covers these two curated reference tables. Structural validation does not prove ownership or grant rights to branding, third parties or unrelated content.",
+      "recommended_action": "Credit CPIC® and ClinPGx, retain the two dated links, API version, access date and current-guidance caveat. The approved notice identifies the qualification job explicitly.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-2",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Receiving command and target isolation",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+        ".github/workflows/publish-hf.yml",
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/tests/test_envenomation_archive.py"
+      ],
+      "observation": "Two literal backslashes split the documented shell command. After correction the command passes the expected arguments. R05 checked 16 shell cases, both CLI selections and four exact preservation manifests.",
+      "interpretation": "The manual route selects four releases with eight originals, no consumers and no analysis. The full registered route also checks the two CPIC additions.",
+      "recommended_action": "Use single shell continuations and keep the two targets distinct. R05 checked the corrected command, R02 verified the final line wrapping.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-3",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Immutable source planning and historical replay",
+      "evidence": [
+        "research/experiments/pipeline.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-supplements-profile.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-profile.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-receiving.json",
+        "tools/hf-release/rare_disease_evidence.py",
+        "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "research/qualification/venomics-rerun-2026-12-19/independent-review.json"
+      ],
+      "observation": "All three approved 62-path planning profiles passed. Ten mixed or altered pin combinations failed. The retained seed companion was reproduced. The only new publisher file name is bound to the two existing CPIC date prefixes.",
+      "interpretation": "The revised controls preserve the old plans, source identities, notices, execution bindings and stage selections.",
+      "recommended_action": "Check each successor only against its own immutable control set. Keep historical profiles and approvals unchanged.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-2",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Registered and qualified denominators",
+      "evidence": [
+        "research/registries/dataset-backup-inventory.json",
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json"
+      ],
+      "observation": "The historical index has 36 release identities. Fourteen reviewed extensions account for the remainder of the 50-release plan. R02 repeated 42 malformed or missing-receipt checks and verified all nine hosted metadata projections.",
+      "interpretation": "Full receipt simulation covers 810 distinct objects with 328 in Bronze. The scoped batch covers eight Bronze objects. These are expectations until observed on the Hub.",
+      "recommended_action": "Reject omissions, overlaps, conflicting evidence and partial transfers. Preserve source-level unknowns even when every registered input verifies.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-3",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Article listing consistency after a hypothetical metadata update",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "The digest gate rejected modified files. Mocking a future rebind could still change a listed record into an unmatched one or inflate a pair of counts. The repair checks article identifiers, missing metadata, extensions, excluded images, declarations and the fixed 12/47/39 split.",
+      "interpretation": "A provider listing can help locate inventory gaps without adding an eligible object. The 39 unqualified entries include documents and cannot be counted as distinct datasets.",
+      "recommended_action": "R02 repeated 23 tests including 13 new cases. Both counterexamples and 27 additional contradictions correctly held after repair.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Limits of evidence and archive completeness",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-member-retention-review.json"
+      ],
+      "observation": "The 18 whole-source denominators are unknown. Neither the article records nor provider listings prove disclosure clearance or file-specific permission. The original private-reference carrier expired and lacks current independent readback.",
+      "interpretation": "The earlier private preservation record and the rights hold for both exact members remain distinct. Whole-source acceptance is unresolved.",
+      "recommended_action": "Keep the unqualified attachments, restricted inputs and both reference members out of the release. Require complete inventories and governed readback for further claims.",
+      "status": "held"
+    },
+    {
+      "id": "R05-4",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Historical planning input revision",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py",
+        "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "scripts/studies_orchestrator.py",
+        "scripts/rare_disease_batch.py",
+        "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md"
+      ],
+      "observation": "A change to the current plans broke historical validation during the scheduled dry run. The same public archive passed the combined replay.",
+      "interpretation": "The current verifier must receive the producer files for both initial checks and immutable readback.",
+      "recommended_action": "Adopt the original producer fix from PR 478. Require separate live verification.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-3",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Publisher listing scope and authority",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-catalogue-review-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json"
+      ],
+      "observation": "The first query set omitted three records whose DOI appeared only in a lookup URL. A review against the catalogue extended coverage to all 16 DOIs and identified two additional noncommercial labels.",
+      "interpretation": "The new metadata does not establish any new transfer eligibility. Both historical reference members remain held.",
+      "recommended_action": "Retain the corrected counts. Keep metadata matches, original permissions and immutable readback separate.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "Numerically identical IDs did not always produce the same acquisition checks. The producer now uses queue purpose.",
+    "A successful outer observation masked a failed child in an earlier design. Both immutable observations are now required.",
+    "Scoped and full receipts cannot be exchanged. Missing, changed or duplicate objects keep their release held while valid independent transfers retain credit.",
+    "Article record counts are tied to their projected fields even after a hypothetical rebind. The non-image total cannot silently become a source denominator.",
+    "The producer projection remains bound during initial verification and readback when the publisher changes. A changed producer plan still fails.",
+    "Counting only explicit DOI fields omitted three articles. The catalogue and the lookup URLs agree on the expanded set of 16."
+  ],
+  "strongest_alternative_explanation": "A successful hosted job could verify every selected object while leaving unknown or restricted originals outside the selection. This is why the full source gate remains open.",
+  "attempted_falsification": "Independent tests changed catalogue IDs, provider hashes, source and release omissions, scoped receipts, archive status, extension totals and historical controls. The reviewers also compared the actual hosted artifact and unchanged prior registrations to the proposed input manifest.",
+  "decision_impact": "Eligible for trusted main transfer with the normal strict gate. The 18-source census and private reference evidence remain unresolved. Do not advance downstream scientific milestones.",
+  "repairs": [
+    {
+      "label": "qualify",
+      "tree": "7e6b40e9c292efb66de6a8a899774b6d6b5484fd",
+      "index_sha256": "bc39a3d166020db69727e83c2bf82b1facf0e1df7a45f3d853c1cea0f9f5cdb4"
+    },
+    {
+      "label": "qualify2",
+      "tree": "252ed6e850741584e98dfaa57ce1ff26edec1bef",
+      "index_sha256": "bd1013ffbbda41ee7abca167af2f60da3c16a81b838a31b78d201709cbca9f00"
+    },
+    {
+      "label": "qualify3",
+      "tree": "101a4d14a88fe84282ca414e004733523c87f073",
+      "index_sha256": "aea227de93dc8f31c3e6536eef092930235360bfcbdb9a48098f6a82280619af"
+    },
+    {
+      "label": "actual1",
+      "tree": "19bc61d3114fc3d5e2fd0f44bd37f4db7600eafb",
+      "index_sha256": "a8d55f63c7c85c6b659c346288904559e2145a83d939dd9d64bba018fb7d80ee"
+    },
+    {
+      "label": "actual2",
+      "tree": "a4048994b0edd280543d7392c947d7e750f9f64e",
+      "index_sha256": "c0c513cac0459523d8231f42410cfc31315291c463ed24a6eb1264b7a6cbf269"
+    },
+    {
+      "label": "actual3",
+      "tree": "8177e117eabfd2c5fa0323891b90287a12aee017",
+      "index_sha256": "9ef706346dbfca8c5c1914af00ed33bbd208e7054d3e14becb80d9c15b013bde"
+    },
+    {
+      "label": "joint",
+      "tree": "0c5e65f19e9d651e073a6a0ff5aea0595017bc23",
+      "index_sha256": "198363821157b1dd3c336294d0b0cdabd8dbb1719617555372f89868cd302d48"
+    }
+  ],
+  "evidence": {
+    "baseline": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+    "pre_change_checks": 44,
+    "pre_change_status": "passed",
+    "qualification_revision": "bc786f142ae72014b48f2d2044a0bd43b9841652",
+    "qualification_merge": "36dd4cc38b003b7266aa84ed6ebaa9470e848a82",
+    "qualification_run": "https://github.com/edithatogo/rare-venomics/actions/runs/51796186579",
+    "artifact_id": 17851659999,
+    "receipt_sha256": "e011ecc8752783971a5a022db62413a28ccc420a8c6b5e842429373c9ec2daaf",
+    "candidate_tree": "8177e117eabfd2c5fa0323891b90287a12aee017",
+    "sha256_of_sorted_sha256sum_lines": "9ef706346dbfca8c5c1914af00ed33bbd208e7054d3e14becb80d9c15b013bde",
+    "files": [
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "88cbfe894fdc1065e43d062dcc97c330b44d4e2c9d2d7ec264604e3b9293f3ef"
+      },
+      {
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "0826c1cd70ddc9c4179647c26d1f97388aa2cf4398e3c0e5310273660fed3982"
+      },
+      {
+        "path": ".github/workflows/t06-cpic-source.yml",
+        "sha256": "05f9ed72c38e952a02fe06aa35d9a974daec605b217d33ecb21392e5f989423a"
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "sha256": "74e091475f87ba84be16f60ab64f50701a3f8eebe51b9e5c766e336e5f4b3279"
+      },
+      {
+        "path": "conductor/tracks.md",
+        "sha256": "acfecd401501560a05f5aa48b9180936ddb23117af585768b2ad8e8c367cd3ee"
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "1b480fb3f34c8763f06e7b460c0a4403fb8b2c949159015806d0117ce1eac41a"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "fb4d0371a217b50fe3bb5e7b3873f1ed3a4b4d99d9600696df44cdf2ae114cc4"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "sha256": "9d8e557f23c25621c916470ecb6cd13cade8f6cb09b8c28a637847f054b187a8"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4"
+      },
+      {
+        "path": "research/experiments/rare-disease-orchestration.md",
+        "sha256": "fb389cf3cb8e7c635525740da5628e4fe89f0d13f9cc4f81705ec604566e3337"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+        "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.json",
+        "sha256": "0533e3331a0ba8c7aeab53688299d8ed96feaf368210d90954d5d5eb40f4179d"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+        "sha256": "66428b0dc20caea2d2b5b11903b9428dcc9ae1b03c577c0eef38641094c31e90"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-profile.json",
+        "sha256": "6df3f18d48d6971bfa5d667b42242f74e58088a2265c85c752335e2ec1f17182"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-receiving.json",
+        "sha256": "4e5765715b0a96fc98e2d061e6371f668882091686b2ffa9b6b3f182adc7a422"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json",
+        "sha256": "dcb3f54a47b09b5536122fcfaf69b01679b3594bb59c10536c8e2693adf8f9c8"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+        "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-storage.json",
+        "sha256": "b370d2dedee99fb725b92652184ac107483fa40df097d0bfd7fb264cfe1b39e4"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/README.md",
+        "sha256": "2a7023a285bfc704b1bcf3e87083cb07637e04a8d772d9a08de0381f756065f9"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "sha256": "0b0a2f47d5015699107528508bbdd5c69ffe5a09e3b97eeaf82d0c4fde0732f6"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "sha256": "e6fc97d4aff4f7ebe3cab2cec3af9b1b777cb87c7679ae4c29a4e866d67a9672"
+      },
+      {
+        "path": "research/registries/dataset-backup-inventory.json",
+        "sha256": "dbc2d2af21036db4f4a51264c833539e252529bc2cbf9914883f5f918e50f359"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "sha256": "cf01c42dc571affec92dfa80b82d08541269ade7774ee4b80d9afdac8c53a302"
+      },
+      {
+        "path": "research/releases/2026-12-25-cpic-storage/NOTICE.md",
+        "sha256": "e301f1da558df69e924f440ae8c4d380411e3a3b083fa1e246dd009ada4e6e23"
+      },
+      {
+        "path": "research/releases/2026-12-25-cpic-storage/manifest.json",
+        "sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+      },
+      {
+        "path": "research/study-evidence/studies.json",
+        "sha256": "123d1a18dc512bdf2995bc2a84e7b62f61f679658c083562bf18958cc7330c7e"
+      },
+      {
+        "path": "scripts/bronze_reconcile.py",
+        "sha256": "95ffa08f520a523e5626087962eeb84f046a468ecedcd2a387f60bf77ac3c2bf"
+      },
+      {
+        "path": "scripts/pgx_cpic_catalogue.jq",
+        "sha256": "80dab9374953c70d6c213170611010a8eb97c55d63301f8b93e94031f9b43a1c"
+      },
+      {
+        "path": "scripts/pgx_cpic_corpus.sh",
+        "sha256": "534a643ea44b82340cd0b3b317522eae736225395981f88bb4081a9c061cf987"
+      },
+      {
+        "path": "scripts/pgx_cpic_storage.jq",
+        "sha256": "0c0d149926bc992018a6b99e23f0309a627f76149505a214025127797ecaa875"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "sha256": "c7bff4a4cf7ed7b77a882a760e6fffac6538706f3578ca87bf3597201159e108"
+      },
+      {
+        "path": "scripts/tests/test_pgx_cpic_catalogue.sh",
+        "sha256": "65a368d83cb0d4be7e881a5777b48f818cca4cd0a26912d350fe339c99380c23"
+      },
+      {
+        "path": "scripts/tests/test_pgx_cpic_corpus.sh",
+        "sha256": "e3ef2f05c1f3abffbe81fef56367dff821b1635fd7cf0e2046bafc7e30794155"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_batch.py",
+        "sha256": "6c41f62044479b12a25110395e5ce5011d198aecd198cf08c1d4817861021ed6"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_graph.py",
+        "sha256": "48c916e0a9ceaf6f3f0d1f7a7cfe1b9f60e48e05bf5e3a86018efca8eb621026"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_integration.py",
+        "sha256": "c05959be50d62a300ffc0f9dfdf6c0ac27fe49659ff28b943b12ecfc194959c5"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "sha256": "b58114db4316fc2606c085dd89e0e43de6ef23f11d99b85c73ea98c288632183"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "sha256": "a728818af70082ae2068b27f070b373ec48b64f57d2581c15f897f43518ea223"
+      },
+      {
+        "path": "tools/hf-release/rare_disease_evidence.py",
+        "sha256": "d5be205e35a5950ffa475c17c25271f7538a2e3c7cf4e3b275698daacbf1fecb"
+      },
+      {
+        "path": "tools/hf-release/tests/test_envenomation_archive.py",
+        "sha256": "7512012d6af035e1364a09161926c23b40bf74578863b3b5962228b1deed0ecf"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "sha256": "b447ec7e36eec2a2520ff859af81ea6c816c97e9b15c30ad5a060ae01f9b7aab"
+      },
+      {
+        "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "sha256": "e3cc97065c2649e9568521b43b8b7fe18ffc184a13cf98d221fe6220a406b386"
+      }
+    ],
+    "commands": [
+      "bash scripts/tests/test_pgx_cpic_catalogue.sh",
+      "bash scripts/tests/test_pgx_cpic_corpus.sh",
+      "python -m unittest discover -s scripts/tests -p test_bronze_reconcile.py",
+      "python -m unittest discover -s tools/hf-release/tests -p test_envenomation_archive.py",
+      "python scripts/check_contracts.py",
+      "python scripts/repo_context.py validate",
+      "python scripts/work_package_receiving_audit.py --check",
+      "python -m pyright",
+      "actionlint -shellcheck=",
+      "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "python -m unittest discover -s scripts/tests -p test_discovery_auto_pr.py"
+    ],
+    "release_manifest": {
+      "path": "research/releases/2026-12-25-cpic-storage/manifest.json",
+      "sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+    },
+    "article_listings": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    "notice": {
+      "path": "research/releases/2026-12-25-cpic-storage/NOTICE.md",
+      "sha256": "e301f1da558df69e924f440ae8c4d380411e3a3b083fa1e246dd009ada4e6e23"
+    },
+    "prior_run": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.json",
+      "sha256": "0533e3331a0ba8c7aeab53688299d8ed96feaf368210d90954d5d5eb40f4179d"
+    },
+    "metadata_run": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+      "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+    }
+  },
+  "limitations": [
+    "No private object or unapproved source payload was retrieved. The previously observed private copy was not reverified.",
+    "Shared code, plan validation and the client test suite remain prerequisites for the manual batch. Other releases are excluded from its transfer list.",
+    "The root checked administrative article metadata. Reviewers checked the ledger and local crosswalk without independently fetching each listing. No file-specific permission is inferred.",
+    "Hosted qualification is not a Hub transfer receipt. Full and targeted receiving runs on main are separate gates.",
+    "The previous local alternative was not published. The accepted integration needs the new trusted-main publisher and a separate hosted planning check."
+  ],
+  "integration_review": {
+    "prior_panel_tree": "d34b63c8ab1037e74774bcf5c32e1baa6689a706",
+    "producer_pr": 478,
+    "producer_head": "07dd9cad278f6b38bf95cf7604925c9c87e49571",
+    "producer_tree": "a346c5362c6134a3b3ce32a5f9a7528e253042d6",
+    "joint_tree": "0c5e65f19e9d651e073a6a0ff5aea0595017bc23",
+    "sha256_of_joint_delta_from_producer": "198363821157b1dd3c336294d0b0cdabd8dbb1719617555372f89868cd302d48",
+    "joint_bronze_files": 44,
+    "delta_from_first_panel": [
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "9875335eeb67bf44335629456e40d27e323cbbf419f1b84b3a2f783d998902c7"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "sha256": "26031233d3a239c81385587c0fd7df5434f88e5b3a03ae774c4c58dc0c3d6984"
+      },
+      {
+        "path": "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
+        "sha256": "efa87e4abbe0329d4aaf14281c44af1b9a28734d61a10c316024025d605ff6cc"
+      },
+      {
+        "path": "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
+        "sha256": "a2e966e274d4466eab7591b7e79ccc308e6ffd015f8f2a5e2e3b17c2f313b238"
+      },
+      {
+        "path": "scripts/rare_disease_batch.py",
+        "sha256": "a024b573ac7e4027e1ac3c129b31352169b88a8466ffc4206bb7920551d27c3e"
+      },
+      {
+        "path": "scripts/studies_orchestrator.py",
+        "sha256": "e43fd0e1c96b282b2c99d4cd7e6081dcc4ecffcd4b62a58d4b8c1118f3b340c2"
+      },
+      {
+        "path": "tools/hf-release/rare_disease_evidence.py",
+        "sha256": "cb800f2bbef545399c6fc9d5260afb6439f9febabeae87f73ea508477404c8fe"
+      },
+      {
+        "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "sha256": "cb21d1b94332627b9e24b9ac6ceb9dd52b6ba1fb4a60350600e4294c2d2c1af9"
+      }
+    ],
+    "scheduled_failure": {
+      "run_id": 51795783091,
+      "attempt": 1,
+      "job_id": 160134288533,
+      "artifact_id": 17853761808,
+      "artifact_digest": "sha256:e76c7b81d860695312631c1a20ba602267c7cbccf333e9ea6cb17c9720183f55",
+      "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+      "failure_stage": "bundle_validation",
+      "publication_attempted": false
+    },
+    "local_replay": {
+      "producer_run": 50565030576,
+      "producer_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "artifact_id": 17341066182,
+      "artifact_sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+      "verified_members": 61,
+      "source_and_notice_files": 71,
+      "payloads": 5,
+      "published": false,
+      "scientific_admission": false
+    },
+    "integration": "Adopt the independently proposed producer checkout and regression tests from PR 478. Retire the overlapping local alternative. Preserve the Bronze catalogue changes and both earlier profiles.",
+    "reviewers": [
+      {
+        "role_id": "R02",
+        "agent": "/root/archive_coverage",
+        "actual": true,
+        "read_only": true,
+        "decision": "approve",
+        "observation": "All 44 paths matched. Producer checks and two regression tests retained. Nine offline tests and four negative probes passed. No change to eligibility or whole-source coverage."
+      },
+      {
+        "role_id": "R05",
+        "agent": "/root/archive_engineering",
+        "actual": true,
+        "read_only": true,
+        "decision": "approve",
+        "observation": "All 44 paths matched. Both receiving boundaries retain the original inputs and current trusted code. Three catalogue sets passed and seven mixed sets failed. No competing writer."
+      },
+      {
+        "role_id": "R06",
+        "agent": "/root/archive_rights",
+        "actual": true,
+        "read_only": true,
+        "decision": "approve_corrected_metadata_only",
+        "observation": "Identified three omitted DOIs in the initial publisher scope. Rechecked the expanded 16-DOI census, two noncommercial declarations, the reference naming discrepancy and both continuing rights holds. No new publication basis."
+      }
+    ],
+    "administrative_evidence": [
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json",
+        "sha256": "6d50a0ce1ff19ba65f6233c48414e4c5c73a5fd2eb1fb4e16540cc3b93fc0184"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-catalogue-review-2026-12-25.json",
+        "sha256": "8f03e539d5ae3a24fda2b2c3957a6a8d549b03c2573d952fbeeaaa70030c0f15"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/scheduled-discovery-receiving-2026-12-25.json",
+        "sha256": "09a37d323653aac252491099464abdc073a6a8db8a82f6950da73b17dd107b83"
+      }
+    ],
+    "manual_limit": "The catalogue review checks public metadata. R06 received the corrected aggregate evidence offline. The scheduled intake report proves that the writer ran at its own revision. None of these checks establishes live publication on a new main revision.",
+    "excluded_export_observation": {
+      "scope": "Four-file incremental review of the default-off CPIC export measurement on manual main dispatch. No payload inspected by reviewers.",
+      "base_tree": "301eefff16dae86e8b158933497f5108690c8187",
+      "first_tree": "dd73b843322dda4712748b92416adfb976ee093d",
+      "reviewed_tree": "96157dd047a0b38ab4b0ee22444498170db913b4",
+      "digest_index_sha256": "af3b8fa3398e05de5a923165297f5fcb46b349ace5062835e32fa15bde84bed9",
+      "reviewers": [
+        {
+          "role": "R05",
+          "mode": "independent read-only agent",
+          "finding": "Workflow test discovery failed without PYTHONPATH. The test now imports through the adjacent scripts path. All three isolated tests passed after the repair.",
+          "attempted_falsification": "Synthetic exact-size gzip produced one aggregate receipt. HTTP 302, oversized, truncated and CRC-altered test inputs failed without retained bytes.",
+          "decision": "Approve bounded manual observation after repair."
+        },
+        {
+          "role": "R06",
+          "mode": "independent read-only agent",
+          "finding": "The other four jobs still use their existing dispatch conditions. Only the new step is aggregate-only. Existing workbook terms do not cover the whole distribution.",
+          "attempted_falsification": "Checked PR, non-main and implicit dispatch, the excluded locator, output boundaries, unchanged release gates and limited receipt retention.",
+          "decision": "Approve aggregate observation only."
+        }
+      ],
+      "release_approved": false,
+      "scientific_admission": false
+    }
+  }
+}

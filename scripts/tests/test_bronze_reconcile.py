@@ -179,7 +179,20 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(any(x["state"] == "unselected" for x in coverage["additional"]))
         self.assertEqual(len(coverage["fixed_sources"]["sources"]), 18)
         self.assertFalse(coverage["fixed_sources"]["complete"])
-        self.assertTrue(coverage["releases_outside_disposition_index"])
+        self.assertTrue(bronze["transfer_complete"])
+        self.assertEqual(coverage["releases_outside_disposition_index"], [])
+        frozen = json.loads(
+            (archive.ROOT / "research/experiments/source-dispositions.json").read_bytes()
+        )
+        historical = {r["id"] for r in frozen["registered_releases"]}
+        self.assertEqual(coverage["historical_release_count"], len(historical))
+        self.assertEqual(
+            set(coverage["supplemental_releases"]), {r.id for r in self.plan.releases} - historical
+        )
+        self.assertIn("2026-12-25-cpic-storage", coverage["supplemental_releases"])
+        self.assertEqual(coverage["outstanding"]["registered_releases_outstanding"], 0)
+        self.assertEqual(coverage["outstanding"]["unknown_fixed_file_totals"], 18)
+        self.assertEqual(coverage["outstanding"]["reference_members_unresolved"], 2)
         for snap in coverage["cpic"].values():
             self.assertEqual(snap["verified"], snap["selected"])
             self.assertEqual(snap["selected"] + snap["held"], snap["declared"])
@@ -404,6 +417,7 @@ class ArchiveTests(unittest.TestCase):
                 metadata_release=self.plan.releases[self.published].id
             ),
             lambda d: d["additional_sources"].clear(),
+            lambda d: d["additional_sources"].pop(),
             lambda d: selection(d).update(release_id="wrong"),
             lambda d: selection(d).update(selected_original_files=True),
             lambda d: selection(d).update(selected_original_bytes=0),
@@ -480,6 +494,243 @@ class ArchiveTests(unittest.TestCase):
         with patch.object(archive.external, "read_coverage", return_value=([], [])):
             self.assertEqual(self.check(self.receipts)["status"], "held")
 
+    def test_complete_dispositions_require_the_historical_and_supplemental_rows(self):
+        def supplement(d):
+            return d["disposition_index"]["additional_releases"]
+
+        for change in (
+            lambda d: d["disposition_index"].update(sha256="a" * 64),
+            lambda d: d["disposition_index"].update(additional_count=True),
+            lambda d: supplement(d).pop(),
+            lambda d: supplement(d).append(supplement(d)[0]),
+            lambda d: supplement(d)[0].update(manifest_sha256="0" * 64),
+            lambda d: supplement(d)[0].update(bronze_objects=False),
+            lambda d: next(row for row in supplement(d) if row["mode"] == "reuse").update(
+                revision="f" * 40
+            ),
+            lambda d: d.update(envenomation_coverage="wrong"),
+            lambda d: d["provider_listings"].update(sha256="a" * 64),
+        ):
+            self.check_crosswalk_failure(archive.inventory_registry.INVENTORY_PATH, change)
+
+    def test_provider_declarations_never_supply_missing_totals_or_rights(self):
+        fixed = self.check(self.receipts)["coverage"]["fixed_sources"]
+        rows = [r for r in fixed["sources"] if "provider_listing" in r]
+        self.assertEqual(len(rows), fixed["provider_listing_count"])
+        self.assertEqual(len(rows), 9)
+        self.assertTrue(all(r["expected_files"] is None for r in rows))
+        self.assertFalse(fixed["complete"])
+        self.assertTrue(fixed["qualified_transfers_complete"])
+        listings = [r["provider_listing"] for r in rows]
+        for scope, count, files in [
+            ("primary_provider_listing", 7, 241),
+            ("public_run_catalogue", 1, 50),
+            ("historical_announcement", 1, 33),
+        ]:
+            selected = [o for o in listings if o["scope"] == scope]
+            self.assertEqual(len(selected), count)
+            self.assertEqual(sum(o["declared_files"] for o in selected), files)
+        for change in (
+            lambda d: d.update(scientific_admission=True),
+            lambda d: d.update(publication=True),
+            lambda d: d.update(source_catalogue_sha256="0" * 64),
+            lambda d: d["observations"].pop(),
+            lambda d: d["observations"][0]["records"][0].update(complete_source_inventory=True),
+            lambda d: d["observations"][0]["records"][0].update(source_id="unknown"),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+                change,
+            )
+
+    def test_article_metadata_does_not_change_the_transfer_denominator(self):
+        report = self.check(self.receipts)
+        fixed = report["coverage"]["fixed_sources"]
+        self.assertEqual(
+            (fixed["article_media_declared"], fixed["article_media_unqualified"]), (47, 39)
+        )
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
+        self.assertEqual(
+            sum("non_image_media" in r["article_listing"] for r in fixed["sources"]), 12
+        )
+        self.assertFalse(fixed["complete"])
+        self.assertTrue(all(r["expected_files"] is None for r in fixed["sources"]))
+
+        def outside(d):
+            return next(
+                item
+                for item in d["records"]
+                if not item["previously_qualified"] and "extensions" in item
+            )
+
+        def inflate(d):
+            item = outside(d)
+            item.update(
+                non_image_media=500,
+                unqualified_media_count=500,
+                extensions={".docx": 500},
+                md5_declared=500,
+                media_count=500 + item["image_files_excluded"],
+            )
+
+        for change in (
+            lambda d: outside(d).update(status="no_article_identifier_in_catalogue"),
+            lambda d: outside(d).update(non_image_media=500, unqualified_media_count=500),
+            lambda d: outside(d)["extensions"].update({".png": 1}),
+            lambda d: outside(d).update(extensions=[]),
+            lambda d: outside(d).update(extensions={".zip": True}),
+            lambda d: outside(d).update(extensions={".xlsx": 444}),
+            lambda d: outside(d).update(media_count=0),
+            lambda d: outside(d).update(image_files_excluded=-1),
+            lambda d: outside(d).update(article_version="wrong"),
+            lambda d: outside(d).update(doi="wrong"),
+            lambda d: outside(d).update(md5_declared=0),
+            lambda d: next(r for r in d["records"] if "doi_metadata_url" in r).update(
+                media_count=0
+            ),
+            inflate,
+            lambda d: d.update(complete_source_inventory=True),
+            lambda d: d.update(attachment_downloads=False),
+            lambda d: d["records"].pop(),
+            lambda d: d["records"][0].update(previously_qualified=True),
+            lambda d: d["records"][0].update(unqualified_media_count=10),
+            lambda d: d["records"][0].update(non_image_media=True),
+            lambda d: d["records"][0].update(registered_source_paths_and_sizes_matched=0),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+                change,
+            )
+
+    def test_storage_completion_is_per_edition_and_never_changes_scientific_pins(self):
+        coverage = self.check(self.receipts)["coverage"]
+        storage = coverage["cpic_storage"]
+        self.assertTrue(storage["complete"])
+        self.assertFalse(storage["scientific_admission"])
+        self.assertEqual((storage["verified"], storage["declared"]), (32, 32))
+        for snapshot in coverage["cpic"].values():
+            self.assertEqual(snapshot["held_ids"], [1405723])
+            self.assertEqual(snapshot["selected"], 15)
+            self.assertEqual(
+                storage["editions"][snapshot["edition"]], {"verified": 16, "declared": 16}
+            )
+        pair = copy.deepcopy(self.receipts)
+        row = next(o for o in pair[1]["releases"] if o["release_id"] == storage["release_id"])
+        row["remote_objects"][0]["observed_hash"] = "a" * 64
+        report = self.check(pair)
+        self.assertFalse(report["bronze"]["transfer_complete"])
+        held = report["coverage"]["cpic_storage"]
+        self.assertFalse(held["complete"])
+        self.assertEqual(held["verified"], 30)
+        self.assertEqual(report["coverage"]["outstanding"]["cpic_storage_outstanding"], 2)
+        self.assertEqual(report["coverage"]["cpic"], coverage["cpic"])
+        for change in (
+            lambda d: d.update(scientific_admission=True),
+            lambda d: d.update(published_by_qualification=True),
+            lambda d: d["files"].pop(),
+            lambda d: d["files"][0].update(edition=d["files"][1]["edition"]),
+            lambda d: d["files"][0].update(embedded_assets=True),
+            lambda d: d["files"][1].update(sha256="f" * 64),
+            lambda d: d["files"][0].update(url=d["files"][1]["url"]),
+            lambda d: d["provider_record"].update(id=1405722),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json",
+                change,
+            )
+        for change in (
+            lambda d: d["external_snapshots"]["cpic_corpus"]["storage_supplement"].update(
+                scientific_acceptance=True
+            ),
+            lambda d: d["external_snapshots"]["cpic_corpus"].pop("storage_supplement"),
+            lambda d: d["external_snapshots"]["cpic_corpus"]["storage_supplement"][
+                "evidence"
+            ].update(sha256="a" * 64),
+        ):
+            self.check_crosswalk_failure(archive.inventory_registry.INVENTORY_PATH, change)
+
+    def test_archive_batch_readback_keeps_independent_successes_and_unknown_totals(self):
+        def targeted(pair):
+            return archive.reconcile(self.plan, SOURCE, *pair, archive_only=True)
+
+        ids = set(archive.external.HOSTED_MANIFESTS)
+        receipts = copy.deepcopy(self.receipts)
+        for doc in receipts:
+            doc["releases"] = [r for r in doc["releases"] if r["release_id"] in ids]
+        result = targeted(receipts)
+        self.assertEqual(result["verification_scope"], "reviewed_archive_batch")
+        self.assertEqual(result["registered"], 4)
+        self.assertEqual(result["verified_releases"], 4)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["plan_sha256"], self.plan.sha256)
+        self.assertTrue(result["bronze"]["transfer_complete"])
+        self.assertFalse(result["whole_archive_complete"])
+        self.assertNotIn("core", result["coverage"])
+        fixed = result["coverage"]["fixed_sources"]
+        self.assertTrue(fixed["qualified_transfers_complete"])
+        self.assertFalse(fixed["complete"])
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
+        self.assertEqual(sum(r["status"] == "partially_archived" for r in fixed["sources"]), 7)
+        self.assertEqual(sum(r["status"] == "rights_hold" for r in fixed["sources"]), 1)
+        self.assertEqual(sum(r["status"] == "inventory_pending" for r in fixed["sources"]), 10)
+        self.assertEqual(targeted(self.receipts)["status"], "held")
+        self.assertEqual(self.check(receipts)["status"], "held")
+        with contextlib.redirect_stdout(io.StringIO()) as stream:
+            archive.summary(result)
+        self.assertIn("Scope limited", stream.getvalue())
+        self.assertNotIn("Core selections", stream.getvalue())
+        for side in [0, 1]:
+            for failure in ("missing", "duplicate", "unavailable", "failed", "wrong"):
+                pair = copy.deepcopy(receipts)
+                entries = pair[side]["releases"]
+                if failure == "missing":
+                    entries.pop()
+                elif failure == "duplicate":
+                    entries.append(entries[-1])
+                elif failure == "wrong":
+                    entries[-1]["manifest_sha256"] = "f" * 64
+                else:
+                    entries[-1]["status"] = failure
+                held = targeted(pair)
+                self.assertEqual(held["status"], "held")
+                self.assertEqual(held["verified_releases"], 3)
+                self.assertFalse(held["bronze"]["transfer_complete"])
+                short = held["coverage"]["fixed_sources"]
+                self.assertFalse(short["qualified_transfers_complete"])
+                self.assertTrue(any(r["status"] == "transfer_failed" for r in short["sources"]))
+                self.assertTrue(any(r["verified_files"] for r in short["sources"]))
+        self.assertTrue(targeted(receipts)["bronze"]["transfer_complete"])
+
+    def test_archive_workflow_never_expands_an_empty_selection_or_runs_consumers(self):
+        workflow = (archive.ROOT / ".github/workflows/publish-hf.yml").read_text()
+        before, other = workflow.split("\n  hosted-pipeline:\n")
+        job = other.split("\n  hosted-v01:\n")[0]
+        self.assertIn("options: [hosted-pipeline, hosted-archive,", before)
+        self.assertIn(
+            "inputs.target == 'hosted-archive'", before.split("  catalogue-discovery:")[0]
+        )
+        self.assertNotIn("hosted-archive", before.split("  catalogue-discovery:")[1])
+        self.assertIn(
+            "github.event_name == 'workflow_dispatch' && (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive')",
+            job,
+        )
+        self.assertIn("envenomation_archive.py", job)
+        self.assertIn("--hosted-releases", job)
+        self.assertIn('--scope "$BRONZE_SCOPE"', job)
+        self.assertIn("--discard-verified-source-cache", job)
+        self.assertEqual(
+            job.count("ARCHIVE_RELEASES: ${{ steps.environment.outputs.releases }}"), 2
+        )
+        self.assertEqual(job.count("flags=$(jq -er"), 2)
+        self.assertEqual(job.count('mapfile -t selection <<< "$flags"'), 2)
+        self.assertEqual(job.count('test "$BRONZE_SCOPE" = registered'), 2)
+        self.assertEqual(job.count("inputs.target != 'hosted-archive'"), 5)
+        for command in ("publish-inputs", "inventory-inputs"):
+            self.assertIn("pipeline.py " + command + ' "$' + '{selection[@]}"', job)
+        for step in ("receive", "analysis", "outputs"):
+            block = job.split("id: " + step + "\n")[1].split("      - name:")[0]
+            self.assertIn("inputs.target != 'hosted-archive'", block)
+
     def test_publisher_preserves_early_receipt_and_fails_on_bad_evidence(self):
         workflow = (archive.ROOT / ".github/workflows/publish-hf.yml").read_text()
         lane = workflow.split("\n  hosted-pipeline:\n")[1].split("\n  hosted-v01:\n")[0]
@@ -545,6 +796,10 @@ class ArchiveTests(unittest.TestCase):
             self.assertIn("pinned objects", log.getvalue())
             self.assertIn("held", log.getvalue())
             checkout.assert_called_with(self.plan, SOURCE)
+            self.assertEqual(archive.main([*args, "--scope", "archive"]), 1)
+            self.assertEqual(
+                json.loads(result.read_bytes())["verification_scope"], "reviewed_archive_batch"
+            )
             tracked.assert_called()
             self.assertEqual(archive.main([*args[:-1], "0"]), 1)
             self.assertNotIn("source_revision", json.loads(result.read_bytes()))

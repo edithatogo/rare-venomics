@@ -18,7 +18,7 @@ on:
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-archive, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
       gold_run_id:
         description: Successful current-main medallion run for hosted-gold only
         required: false
@@ -38,7 +38,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -269,7 +269,7 @@ jobs:
       github.repository_id == '1467227964' &&
       github.repository == 'edithatogo/rare-venomics' &&
       github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'workflow_dispatch' && inputs.target == 'hosted-pipeline') ||
+      ((github.event_name == 'workflow_dispatch' && (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive')) ||
       github.event_name == 'schedule' ||
       github.event_name == 'push')
     runs-on: ubuntu-24.04
@@ -282,6 +282,7 @@ jobs:
       SOURCE_REVISION: ${{ github.sha }}
       HF_HUB_DISABLE_TELEMETRY: '1'
       PIPELINE_CONFIG: research/experiments/pipeline.json
+      BRONZE_SCOPE: ${{ inputs.target == 'hosted-archive' && 'archive' || 'registered' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -320,17 +321,30 @@ jobs:
           uv venv --python 3.15.2 "$PIPELINE_WORK/evidence-env"
           uv pip install --python "$PIPELINE_WORK/evidence-env/bin/python" --only-binary=:all: fastjsonschema==2.21.2
           uv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v
+          if [[ "$BRONZE_SCOPE" == archive ]]; then
+            releases=$(uv run --project tools/hf-release --frozen python tools/hf-release/envenomation_archive.py \
+              --source-revision "$SOURCE_REVISION" --hosted-releases)
+            printf 'releases=%s\n' "$releases" >> "$GITHUB_OUTPUT"
+          fi
       - name: Acquire and publish registered eligible input releases
         id: inputs
         continue-on-error: true
         env:
+          ARCHIVE_RELEASES: ${{ steps.environment.outputs.releases }}
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
         shell: bash
         run: |
           set -euo pipefail
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
-          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
+          selection=()
+          if [[ "$BRONZE_SCOPE" == archive ]]; then
+            flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")
+            mapfile -t selection <<< "$flags"
+          else
+            test "$BRONZE_SCOPE" = registered
+          fi
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs "${selection[@]}" \
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --data-root "$PIPELINE_WORK/source-cache" --fetch-sources --upload \
             --discard-verified-source-cache \
@@ -338,11 +352,19 @@ jobs:
       - name: Inventory approved releases at immutable Hub revisions
         id: inventory
         env:
+          ARCHIVE_RELEASES: ${{ steps.environment.outputs.releases }}
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
         run: |
           set -euo pipefail
-          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py inventory-inputs \
+          selection=()
+          if [[ "$BRONZE_SCOPE" == archive ]]; then
+            flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")
+            mapfile -t selection <<< "$flags"
+          else
+            test "$BRONZE_SCOPE" = registered
+          fi
+          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py inventory-inputs "${selection[@]}" \
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --receipt "$PIPELINE_WORK/receipts/inventory.json"
       - name: Reconcile Bronze storage and source coverage
@@ -353,7 +375,7 @@ jobs:
         run: |
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bronze_reconcile.py \
-            --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \
+            --scope "$BRONZE_SCOPE" --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \
             --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve Bronze receipts before downstream processing
         id: bronze_artifact
@@ -370,6 +392,7 @@ jobs:
           retention-days: 90
       - name: Receive only inputs for the fixed executable adapters
         id: receive
+        if: inputs.target != 'hosted-archive'
         continue-on-error: true
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
@@ -389,6 +412,7 @@ jobs:
           exit "$failed"
       - name: Execute ready cells and retain all factorial dispositions
         id: analysis
+        if: inputs.target != 'hosted-archive'
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
         shell: bash
@@ -408,7 +432,7 @@ jobs:
             --evidence-python "$PIPELINE_WORK/evidence-env/bin/python"
       - name: Publish the validated result and interpretation bundle
         id: outputs
-        if: always() && steps.environment.outcome == 'success' && steps.inventory.outcome == 'success'
+        if: always() && inputs.target != 'hosted-archive' && steps.environment.outcome == 'success' && steps.inventory.outcome == 'success'
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
@@ -433,7 +457,7 @@ jobs:
             --receipt "$PIPELINE_WORK/receipts/output-publication.json"
       - name: Preserve exact expanded catalogue artifact using existing publisher
         # Independent reviewed preservation; analysis inventory failure must not block it.
-        if: always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
+        if: always() && inputs.target != 'hosted-archive' && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
@@ -523,7 +547,7 @@ jobs:
               pub.write_receipt(receipt_path, receipt)
           PY
       - name: Preserve exact synthetic replay artifacts using existing publisher
-        if: always() && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
+        if: always() && inputs.target != 'hosted-archive' && steps.environment.outcome == 'success' && steps.inputs.outcome == 'success'
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
