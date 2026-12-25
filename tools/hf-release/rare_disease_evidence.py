@@ -1181,11 +1181,14 @@ def preserve(
     read_client: Any = None,
     write_client: Any = None,
 ) -> None:
+    receipt["failure_stage"] = "profile_validation"
     from huggingface_hub import HfApi
 
     raw_profile = pub.local_path(root, PROFILE).read_bytes()
     profile = read_profile(raw_profile)
+    receipt["failure_stage"] = "source_validation"
     require_source(root, revision, profile, upload)
+    receipt["failure_stage"] = "workspace_preflight"
     require(not work.exists() and not work.is_symlink(), "planning work already exists")
     require(not work.resolve().is_relative_to(root.resolve()), "planning work overlaps source")
     pub.local_path(work.absolute().parent, work.name)
@@ -1193,8 +1196,10 @@ def preserve(
         shutil.disk_usage(work.parent).free >= 4 * (MAX_UNPACKED + MAX_SOURCE),
         "insufficient temporary planning space",
     )
+    receipt["failure_stage"] = "destination_preflight"
     reader = read_client if read_client is not None else HfApi(token=False)
     parent = target(reader)
+    receipt["failure_stage"] = "run_selection"
     expected: Record | None = None
     exclusions: list[Record] = []
     recoveries: Record = {}
@@ -1223,6 +1228,7 @@ def preserve(
         exclusions = list(expected.get("exclusions", []))
     else:
         runs = discover_runs(profile, exclusions=exclusions)
+    receipt["failure_stage"] = "artifact_selection"
     selection: list[Record] = []
     for run in runs:
         key = f"{run['id']}-{run['run_attempt']}"
@@ -1282,10 +1288,13 @@ def preserve(
             ],
             "provider changed since dry receiving",
         )
+    receipt["failure_stage"] = "workspace_preparation"
     work.mkdir(mode=0o700)
     payloads: list[pub.Payload] = []
     records: list[Record] = []
+    completed = False
     try:
+        receipt["failure_stage"] = "bundle_validation"
         received: list[Record] = []
         for source in selection:
             key = f"{source['run_id']}-{source['run_attempt']}"
@@ -1313,6 +1322,7 @@ def preserve(
             payloads.extend(items)
             records.append(record)
             received.append(source)
+        receipt["failure_stage"] = "selection_reconciliation"
         selection = received
         require(
             any(
@@ -1345,7 +1355,9 @@ def preserve(
                 "payloads changed since dry receiving",
             )
         if not upload or not payloads:
+            completed = True
             return
+        receipt["failure_stage"] = "publication_preflight"
         receipt["strict_gate"] = gate.wait_for_strict(revision)
         require_source(root, revision, profile, True)
         for source in selection:
@@ -1362,6 +1374,7 @@ def preserve(
                 == {key: value for key, value in source.items() if key != "zip_members"},
                 "provider changed before preservation",
             )
+        receipt["failure_stage"] = "destination_reconciliation"
         writer = write_client if write_client is not None else HfApi()
         parent = target(writer)
         present = writer.get_paths_info(
@@ -1375,6 +1388,7 @@ def preserve(
         if existing:
             pub.verify_remote(writer, pub.HUB_REPOSITORY, parent, existing)
         additions = [item for item in payloads if item.path_in_repo not in present_paths]
+        receipt["failure_stage"] = "publication"
         if additions:
             receipt["strict_gate"] = gate.wait_for_strict(revision)
             require_source(root, revision, profile, True)
@@ -1393,6 +1407,7 @@ def preserve(
                 hub_verified_revision=parent,
                 remote_objects=pub.verify_remote(writer, pub.HUB_REPOSITORY, parent, payloads),
             )
+        receipt["failure_stage"] = "immutable_readback"
         remote_revision = receipt.get("hub_commit") or receipt.get("hub_verified_revision")
         pipeline.hex_value(remote_revision, 40)
         remote = work / "remote"
@@ -1430,8 +1445,17 @@ def preserve(
             "scientific_admission": False,
             "verified_objects": len(downloaded),
         }
+        completed = True
     finally:
-        shutil.rmtree(work)
+        try:
+            shutil.rmtree(work)
+        except Exception:
+            if not completed:
+                receipt["prior_failure_stage"] = receipt["failure_stage"]
+            receipt["failure_stage"] = "workspace_cleanup"
+            raise
+        if completed:
+            receipt.pop("failure_stage", None)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1465,6 +1489,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     except Exception as exc:
         receipt.update(status="failed", failure_type=type(exc).__name__)
+        receipt.setdefault("failure_stage", "unclassified")
         return 1
     finally:
         pub.write_receipt(path, receipt)
