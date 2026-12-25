@@ -68,6 +68,27 @@ holds cannot be converted into acceptance.
 [tesseract-quality]: https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html
 [privacy-adoption]: https://github.com/edithatogo/rare-venomics/pull/449
 
+## 25 December — sparse-text rendering
+
+The [20 December run][run] after PR #452 read both identifiers
+with an extra leading I at 216 DPI in both modes. The [local review][review]
+covers the same synthetic raster and the original scoring requirements.
+
+| Local profile | Literals | Cells | Header flags |
+| --- | --- | --- | --- |
+| PSM 3 at 216 DPI | 4/6 | 7/9 | 2/3 |
+| PSM 11 at 400 DPI | 6/6 | 9/9 | 2/3 |
+
+R05-01 and R06-01 reproduced both scores and challenged the settings and
+cell identities. R05-02 and R06-02 corrected the runtime documentation.
+The larger render can cost more memory, but the measurement excludes
+Tesseract's memory. R06-03 leaves hosted acceptance to the candidate and
+receiving runs. We selected the resolution on this fixture. These results
+give no estimate of accuracy on other documents.
+
+[run]: https://github.com/edithatogo/rare-venomics/actions/runs/50624402778
+[review]: render-review-2026-12-25.json
+
 ## Existing owners and baseline
 
 The [capability crosswalk][crosswalk] assigns document extraction to T01
