@@ -18,21 +18,28 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 REPOSITORY = "https://github.com/edithatogo/rare-venomics"
 REPOSITORY_API = "https://api.github.com/repos/edithatogo/rare-venomics"
 REPOSITORY_ID = 1467227964
-TOOL_VERSION = "0.14.2"
+TOOL_VERSION = "0.14.2+rv.1"
 TOOL_SOURCE_REVISION = "e0282bbc28ab065d27f1afe62c9c5d8d876be032"
 TOOL_SOURCE_URL = (
     "https://github.com/fair-software/howfairis/archive/" + TOOL_SOURCE_REVISION + ".tar.gz"
 )
 TOOL_ARCHIVE_SHA256 = "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244"
 TOOL_CHECKLIST_SHA256 = "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9"
+TOOL_WHEEL_FILENAME = "howfairis-0.14.2+rv.1-py3-none-any.whl"
+TOOL_WHEEL_SIZE = 39206
+TOOL_WHEEL_SHA256 = "f2562f691868e55a51566538064fecfaf2c113868e359badeccff3b681918981"
+TOOL_SOURCE_RECEIPT_SHA256 = "52798d005e1f40bf4ad0c84a9dfd22fbcd2a8060bcb7832390d695e9f917a08a"
+TOOL_README_SHA256 = "ee4835a3b6b4c41a12e70c8753ca5dc07a094bd157786032faf6e177d250a218"
+TOOL_VERSION_MODULE_SHA256 = "a652c0ebc3b7d8ce1724fb2f84aa37a8ca2f0edfc8389f004a38a3914c741465"
 CATEGORIES = ("repository", "license", "registry", "citation", "checklist")
 SOURCE_FILES = ("README.md", "LICENSE", "CITATION.cff", "codemeta.json", ".howfairis.yml")
 HTTP_EVIDENCE = "http-evidence.json"
+PREASSESSMENT_STAGES = ("setup_uv", "install_cli", "environment_check", "qualify_cli")
 Record = dict[str, Any]
 
 
@@ -314,8 +321,10 @@ def source_bindings(root: Path, revision: str) -> list[Record]:
 
 
 def verified_tool_source() -> Record:
-    """Bind the installed same-version fix to its direct URL and changed module."""
+    """Bind the installed derivative to independently verified wheel and module bytes."""
     distribution = importlib.metadata.distribution("howfairis")
+    if distribution.version != TOOL_VERSION:
+        raise ValueError("howfairis installed distribution version differs")
     raw = distribution.read_text("direct_url.json")
     if raw is None or len(raw) > 8192:
         raise ValueError("howfairis direct-source installation metadata is missing or oversized")
@@ -323,9 +332,30 @@ def verified_tool_source() -> Record:
     if not isinstance(data, dict):
         raise ValueError("howfairis direct-source installation metadata is invalid")
     metadata = cast(Record, data)
+    wheel = Path(os.environ.get("FAIR_DERIVATIVE_WHEEL", ""))
+    if (
+        not wheel.is_absolute()
+        or wheel.name != TOOL_WHEEL_FILENAME
+        or wheel.is_symlink()
+        or not wheel.is_file()
+        or wheel.stat().st_size != TOOL_WHEEL_SIZE
+    ):
+        raise ValueError("howfairis derivative wheel is not the expected regular file")
+    if hashlib.sha256(wheel.read_bytes()).hexdigest() != TOOL_WHEEL_SHA256:
+        raise ValueError("howfairis derivative wheel digest differs")
+    url = metadata.get("url")
     archive = metadata.get("archive_info")
-    if metadata.get("url") != TOOL_SOURCE_URL or not isinstance(archive, dict):
-        raise ValueError("howfairis installed source differs from the qualified upstream fix")
+    if not isinstance(url, str) or not isinstance(archive, dict):
+        raise ValueError("howfairis installed derivative source metadata is invalid")
+    parsed = urlsplit(url)
+    if (
+        parsed.scheme != "file"
+        or parsed.netloc
+        or parsed.query
+        or parsed.fragment
+        or Path(unquote(parsed.path)) != wheel.resolve()
+    ):
+        raise ValueError("howfairis installed source differs from the qualified wheel")
     archive = cast(Record, archive)
     hashes = archive.get("hashes", {})
     if not isinstance(hashes, dict):
@@ -333,40 +363,146 @@ def verified_tool_source() -> Record:
     hashes = cast(Record, hashes)
     declared_hash = hashes.get("sha256")
     legacy_hash = archive.get("hash")
-    if ("sha256" in hashes and declared_hash != TOOL_ARCHIVE_SHA256) or (
-        "hash" in archive and legacy_hash != "sha256=" + TOOL_ARCHIVE_SHA256
+    if ("sha256" in hashes and declared_hash != TOOL_WHEEL_SHA256) or (
+        "hash" in archive and legacy_hash != "sha256=" + TOOL_WHEEL_SHA256
     ):
-        raise ValueError("howfairis installation archive digest differs")
-    module = Path(str(distribution.locate_file("howfairis/mixins/checklist_mixin.py")))
-    if module.is_symlink() or not module.is_file() or module.stat().st_size > 64 * 1024:
-        raise ValueError("howfairis checklist module is not a bounded regular file")
-    if hashlib.sha256(module.read_bytes()).hexdigest() != TOOL_CHECKLIST_SHA256:
-        raise ValueError("howfairis checklist module differs from the qualified upstream fix")
+        raise ValueError("howfairis installation wheel digest differs")
+    modules = {
+        "howfairis/mixins/checklist_mixin.py": TOOL_CHECKLIST_SHA256,
+        "howfairis/readme.py": TOOL_README_SHA256,
+        "howfairis/__version__.py": TOOL_VERSION_MODULE_SHA256,
+    }
+    for name, expected in modules.items():
+        module = Path(str(distribution.locate_file(name)))
+        if module.is_symlink() or not module.is_file() or module.stat().st_size > 64 * 1024:
+            raise ValueError("howfairis installed module is not a bounded regular file")
+        if hashlib.sha256(module.read_bytes()).hexdigest() != expected:
+            raise ValueError("howfairis installed module differs from the qualified derivative")
     return {
         "revision": TOOL_SOURCE_REVISION,
-        "direct_source_url": TOOL_SOURCE_URL,
+        "upstream_source_url": TOOL_SOURCE_URL,
+        "upstream_archive_sha256": TOOL_ARCHIVE_SHA256,
+        "source_derivative_receipt_sha256": TOOL_SOURCE_RECEIPT_SHA256,
+        "installation_origin": "verified_local_wheel",
+        "wheel_filename": TOOL_WHEEL_FILENAME,
+        "wheel_sha256": TOOL_WHEEL_SHA256,
+        "wheel_size_bytes": TOOL_WHEEL_SIZE,
         "checklist_module_sha256": TOOL_CHECKLIST_SHA256,
+        "module_sha256": modules,
         "archive_hash_present_in_installation_metadata": (
             declared_hash is not None or legacy_hash is not None
         ),
-        "expected_archive_sha256": TOOL_ARCHIVE_SHA256,
         "scope": (
-            "Installed direct-source URL and changed checklist module verified; "
-            "whole-archive integrity is enforced by the workflow's hash-locked installation."
+            "Exact wheel bytes, local installation origin and three installed module hashes "
+            "verified; upstream archive identity is retained separately."
         ),
     }
 
 
-def run(root: Path, revision: str, output: Path) -> Record:
+def workflow_execution_identity() -> Record:
+    """Capture non-secret runner identifiers; provider readback must corroborate them."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    if (
+        os.environ.get("GITHUB_ACTIONS") != "true"
+        or os.environ.get("GITHUB_REPOSITORY") != "edithatogo/rare-venomics"
+        or os.environ.get("GITHUB_REPOSITORY_ID") != str(REPOSITORY_ID)
+        or os.environ.get("GITHUB_JOB") != "howfairis"
+        or re.fullmatch(r"[1-9][0-9]{0,19}", run_id) is None
+        or re.fullmatch(r"[1-9][0-9]{0,9}", attempt) is None
+    ):
+        raise ValueError("missing or invalid FAIR workflow execution identity")
+    return {
+        "repository_id": REPOSITORY_ID,
+        "run_id": run_id,
+        "run_attempt": int(attempt),
+        "job_key": "howfairis",
+        "identity_source": "github_actions_runner_environment",
+    }
+
+
+def record_preassessment_failure(root: Path, revision: str, output: Path, stage: str) -> Record:
+    """Retain a failed workflow prerequisite without invoking or scoring the CLI."""
+    if stage not in PREASSESSMENT_STAGES:
+        raise ValueError("unknown FAIR prerequisite stage")
+    root = root.resolve()
+    output = output.absolute()
+    if output.resolve() != output or output.is_relative_to(root) or output.exists():
+        raise ValueError("output must be a new regular directory outside the checkout")
+    bindings = source_bindings(root, revision)
+    return _write_preassessment_failure(revision, output, stage, bindings)
+
+
+def _write_preassessment_failure(
+    revision: str, output: Path, stage: str, bindings: list[Record]
+) -> Record:
+    """Write only after source and output guards; never overwrite prior evidence."""
+    workflow_execution = workflow_execution_identity()
+    capture_preflight = stage == "capture_preflight"
+    result: Record = {
+        "schema_version": 1,
+        "status": "operational_failure",
+        "workflow_execution": workflow_execution,
+        "source_revision": revision,
+        "repository": REPOSITORY,
+        "tool": "howfairis",
+        "tool_version": None,
+        "tool_source_identity": None,
+        "expected_tool_version": TOOL_VERSION,
+        "expected_tool_source_revision": TOOL_SOURCE_REVISION,
+        "execution_method": (
+            "capture_preflight_failure_receipt"
+            if capture_preflight
+            else "workflow_preassessment_failure_receipt"
+        ),
+        "execution_outcome": (
+            "capture_preflight_failed" if capture_preflight else "preassessment_failed"
+        ),
+        "failed_stage": stage,
+        "workflow_step_outcome": "failure",
+        "assessment_executed": False,
+        "raw_exit_code": None,
+        "categories": None,
+        "calculated_parts": None,
+        "possible_parts": len(CATEGORIES),
+        "badge_call_to_action": None,
+        "errors": [
+            "capture preflight rejected the installed tool"
+            if capture_preflight
+            else f"preassessment workflow step failed: {stage}"
+        ],
+        "source_files": bindings,
+        "completed_at_utc": datetime.now(UTC).isoformat(),
+        "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "artifacts": [],
+        "certification": False,
+        "registry_acceptance": False,
+        "owner_acceptance": False,
+    }
+    output.mkdir(parents=True)
+    (output / "assessment.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+
+def run(
+    root: Path, revision: str, output: Path, *, retain_preflight_failure: bool = False
+) -> Record:
     """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
     output = output.absolute()
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
         raise ValueError("output must be a new regular directory outside the checkout")
     bindings = source_bindings(root, revision)
-    if importlib.metadata.version("howfairis") != TOOL_VERSION:
-        raise ValueError("howfairis version differs from the qualified pin")
-    tool_source = verified_tool_source()
+    try:
+        if importlib.metadata.version("howfairis") != TOOL_VERSION:
+            raise ValueError("howfairis version differs from the qualified pin")
+        tool_source = verified_tool_source()
+    except (ValueError, OSError, importlib.metadata.PackageNotFoundError):
+        if not retain_preflight_failure:
+            raise
+        # No CLI has been launched at this point. A valid checkout and workflow
+        # identity are still mandatory, and output creation remains exclusive.
+        return _write_preassessment_failure(revision, output, "capture_preflight", bindings)
     output.mkdir(parents=True)
     command = [
         sys.executable,
@@ -499,8 +635,20 @@ def main() -> None:
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--preassessment-failure", choices=PREASSESSMENT_STAGES)
     args = parser.parse_args()
-    result = run(args.root, args.source_revision, args.out)
+    if args.preassessment_failure is not None:
+        result = record_preassessment_failure(
+            args.root, args.source_revision, args.out, args.preassessment_failure
+        )
+        print(json.dumps({"status": result["status"], "failed_stage": result["failed_stage"]}))
+        return
+    result = run(
+        args.root,
+        args.source_revision,
+        args.out,
+        retain_preflight_failure=os.environ.get("GITHUB_ACTIONS") == "true",
+    )
     print(
         json.dumps(
             {k: result[k] for k in ("status", "raw_exit_code", "categories", "calculated_parts")}

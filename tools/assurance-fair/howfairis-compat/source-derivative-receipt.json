@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "source_overlay_built_not_runtime_qualified",
+  "upstream": {
+    "repository": "fair-software/howfairis",
+    "commit": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+    "git_tree_sha1": "8b3fb5a315f21b0e2cfcf22fff1b77d1deba98a3",
+    "git_tree_entries": 248,
+    "git_blob_entries": 202,
+    "tree_object_identities_recomputed": true,
+    "unchanged_file_bytes_downloaded": false,
+    "previously_recorded_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+    "archive_bytes_verified_in_this_turn": false
+  },
+  "patch": {
+    "path": "tools/assurance-fair/howfairis-compat/howfairis-docutils.patch",
+    "prior_patch_commit": "b556d2cc126e2c7a9bfa708d2a224a9293c687ee",
+    "git_blob_sha1": "9dbb5addc3b8ed59373354c2e06bb4227b10ceff",
+    "sha256": "0ebf5a8b3da590873d5421a4c3a8a412000465c65ff052a1424730f042eb34b2"
+  },
+  "derived_upstream_git_tree_sha1": "d2efa9fc7774c446202e3612bae893d000362688",
+  "files": [
+    {
+      "path": "setup.py",
+      "applied_hunks": 2,
+      "original_git_blob_sha1": "e7fe930a6e8b6818a2eb1518d24f055819b22c67",
+      "original_sha256": "9629c8a3d548218c47a7a752aff6512a9498b65a8d084fdbbdefc416fa55ac79",
+      "derived_git_blob_sha1": "a068263561dd0f23e03eca90e3750dcccb48bc88",
+      "derived_sha256": "914c5b59107cbe2303b947cfb25c7bd71d60a2ab39b79402da0611acfe6701fc",
+      "size_bytes": 2253
+    },
+    {
+      "path": "howfairis/readme.py",
+      "applied_hunks": 3,
+      "original_git_blob_sha1": "829f63b8edc0f593078d14592b9bf3f615a8c94a",
+      "original_sha256": "698440058acd669487b68fe6edaf17be1fe8945172f987a267f8dedcd6071b07",
+      "derived_git_blob_sha1": "5fdc3f589574f6a028af1966c27e08a0ef4454b7",
+      "derived_sha256": "ee4835a3b6b4c41a12e70c8753ca5dc07a094bd157786032faf6e177d250a218",
+      "size_bytes": 4817
+    },
+    {
+      "path": "howfairis/__version__.py",
+      "applied_hunks": 1,
+      "original_git_blob_sha1": "745162e731f5d4d1970b1ff0603726ea6ad2f775",
+      "original_sha256": "851de8ee3fd38b905a8546498c878391310bd3d72c798045253204d16121f27c",
+      "derived_git_blob_sha1": "84c7b2ab515d9e94dba46882d3116278fa790bfd",
+      "derived_sha256": "a652c0ebc3b7d8ce1724fb2f84aa37a8ca2f0edfc8389f004a38a3914c741465",
+      "size_bytes": 28
+    }
+  ],
+  "license_and_notice": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "NOTICE",
+      "git_blob_sha1": "599ef9f17ad4f8b99eccd3f8e217bedf3cd54283",
+      "sha256": "5c41ab929b7e8a658bedac09229837de8a57177d07be6de9bd64827e2609f02e",
+      "size_bytes": 84
+    }
+  ],
+  "hash_known_answer_tests": "SHA-1 abc, SHA-256 abc and empty passed",
+  "wheel": null,
+  "sdist": null,
+  "build_backend_executed": false,
+  "dependency_install_or_runtime_qualification": false,
+  "notes": "Reconstructed Git tree metadata, exact changed file preimages and retained source overlay. Added CLI version identity to match distribution. Not a complete source archive, sdist, wheel, installed distribution or runtime qualification.",
+  "prior_source_receipt_commit": "a802dfb39f25b1db3c9ee2f15540be91c88f6956"
+}
