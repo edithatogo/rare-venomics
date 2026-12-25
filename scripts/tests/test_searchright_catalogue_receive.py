@@ -725,9 +725,7 @@ class ReviewedRegistrationReferenceTests(unittest.TestCase):
         )
 
     def test_unreviewed_url_is_held_not_used_as_a_source(self):
-        result = self.resolve(
-            {"kind": "provider_url", "value": "https://example.invalid/other"}
-        )
+        result = self.resolve({"kind": "provider_url", "value": "https://example.invalid/other"})
         self.assertEqual(result["decision"], "held")
         self.assertIsNone(result["registration"])
         self.assertFalse(result["acquisition_authorised"])

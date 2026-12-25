@@ -7,8 +7,8 @@
     "T09.metadata_publication"
   ],
   "integrator": "root",
-  "branch": "fix/t08-datacite-relationships-20261220",
-  "pull_request": 450,
+  "branch": "impl/t08-rv-a1-reviewed-registration-20261225",
+  "pull_request": null,
   "acceptance": [
     "Exact versioned Searchright export bytes and full producer revision bind to the tracked collection and filter profiles; every approved request has exactly one outcome and every returned observation matches its source receipt count before filtering.",
     "Metadata candidate filtering retains explicit exclusions, unknown taxonomy, incomplete queries, failures, source-reported relations and counts without asserting participant independence, molecular eligibility, rights clearance or scientific admission.",
@@ -17,6 +17,8 @@
     "Focused positive and adversarial controls, complete native verification and installed-hook replay, independent review, hosted protected checks and receiving-main evidence qualify this bounded increment. Fixture checks do not establish live source coverage or Hub transfer.",
     "Recognize the valid no-ref self-repository workflow call in the CII pinning inventory while retaining malformed and external-reference findings; the native-hook real-repository invariant must inspect the actual candidate working-tree criteria as well as immutable history.",
     "A DataCite relationship projection validates the complete returned array at the producer, retains at most its first 128 relationships in source order and carries paired total/truncation markers. Receiving preserves those markers and legacy marker-free catalogue bytes, distinguishes dataset-query completeness from relationship completeness, rejects contradictory projections and never promotes related identifiers to primary accessions."
+,
+    "RV-A1: qualify a read-only reviewed rare-disease registration reference resolver over the existing provider identity, rights disposition and pinned manifest registration. Manual accession, exact reviewed provider URL and received Searchright metadata converge only when the same reviewed identity and edition agree. Preserve duplicate references and aliases, hold unknown or mismatched identity, edition or rights, and require actual hosted RED and GREEN, independent review and protected receiving. A separate reviewed source-bound canary is required; no acquisition or scientific authority follows from the resolver."
   ],
   "context": [
     "AGENTS.md",
@@ -61,12 +63,12 @@
   "evidence": [
     {
       "kind": "implementation",
-      "path": "scripts/searchright_catalogue_receive.py",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/prior-source-rv-a1-2026-12-25/searchright_catalogue_receive.py.txt",
       "sha256": "63cb7e3d212fb89ed907504ede5c1ce2b34775013a7bb2931f0f5f7526b4f9ac"
     },
     {
       "kind": "implementation",
-      "path": "scripts/tests/test_searchright_catalogue_receive.py",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/prior-source-rv-a1-2026-12-25/test_searchright_catalogue_receive.py.txt",
       "sha256": "9a81d4d226160ef13e1007de271212934f86f1cf69bb093ca673d60e387c702b"
     },
     {
@@ -237,6 +239,7 @@
     "19 December 2026: preserve the exact previously received implementation bytes under research/qualification/performance-rust-2026-12-19/prior-source/ as mutable runtime paths advance in WP-T07-PERFORMANCE-RUST-01. Original evidence hashes, acceptance/receiving sources, status and scientific holds are unchanged; this historical pointer does not qualify the new implementation.",
     "For the substantive T08 runtime-SBOM continuation after PR431 receiving, transfer only pyproject.toml serially from WP-T08-SEARCHRIGHT-CATALOGUE-01/root to WP-T08-MEDALLION-CONTRACTS-01/root. Add the exact new .github/actions/publisher-runtime-sbom/inventory.py helper to existing Ruff and strict Pyright inclusion and its action directory to existing branch coverage. Preserve every prior include, threshold, dependency, Searchright implementation, catalogue evidence and active parent status.",
 "20 December 2026: PR449 preserves the exact pre-adoption scripts/hooks.py blob d25dbccad2bdf4c2eec8e2f6e1ad3de2f3ab72dd from main d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a at research/qualification/privacy-producer-adoption-2026-12-20/prior-source/hooks.py.txt. Redirect only that historical implementation evidence path while retaining its original hash, acceptance, execution receipts, status and all active catalogue reservations. WP-T08-MEDALLION-CONTRACTS-01/root retains this package-record reservation; root integrates the narrow pointer repair serially through that owner in PR449. WP-ASSURANCE-PRIVACY-ADOPTION-01 reserves the new snapshot and separately binds the new live hook, without a duplicate metadata writer. The historical snapshot grants no acceptance to the changed implementation.",
-    "20 December 2026 substantive source-recovery continuation: retain the existing WP-T08-MEDALLION-CONTRACTS-01/root reservation for this package record. Root integrates this narrow metadata update serially under that reservation; the observed open PR #448 does not modify this record. No publisher workflow, medallion implementation, scientific milestone, historical receipt or other owner's source path changes. The receiver source/test/documentation and publisher-test contributions are received by the existing sole integrator. Prior PR #389/#393 delivery and their immutable Hub snapshots remain historical evidence; this continuation requires its own current-base native-hook, protected checks, accepted producer pin, receiving-main and immutable readback evidence."
+    "20 December 2026 substantive source-recovery continuation: retain the existing WP-T08-MEDALLION-CONTRACTS-01/root reservation for this package record. Root integrates this narrow metadata update serially under that reservation; the observed open PR #448 does not modify this record. No publisher workflow, medallion implementation, scientific milestone, historical receipt or other owner's source path changes. The receiver source/test/documentation and publisher-test contributions are received by the existing sole integrator. Prior PR #389/#393 delivery and their immutable Hub snapshots remain historical evidence; this continuation requires its own current-base native-hook, protected checks, accepted producer pin, receiving-main and immutable readback evidence.",
+    "25 December owner-directed serial continuation: prior received PR450 and all execution evidence remain historical. Root integrates the existing T08 contributor test and implementation through this single successor; WP-T08-MEDALLION-CONTRACTS-01/root retains this package-record reservation. Preserve exact prior source and test blobs at the historical evidence paths, with unchanged hashes. T09 retains all pipeline and source-disposition reservations, and the fixed 18-source denominator remains unchanged. No change to Searchright query coverage, acquisition or publisher privileges, clinical or biological scope, or scientific readiness. This candidate is a test-first reference-resolution increment only until fresh current-base verification and independent receiving."
   ]
 }
