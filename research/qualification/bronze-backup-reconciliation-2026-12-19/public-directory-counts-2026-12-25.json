@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "record_type": "supplemental_public_catalogue_counts",
+  "observation_date": "2026-12-25",
+  "prior_sources": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json",
+      "sha256": "d6ab2669cb80b80cef7142e78938196d189032d8c28f0bf498bccf625c120949"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-observations.json",
+      "sha256": "945b5a615bee69df41ac6c6a98a1bcf681347e2fb480bcb2f3d313278b933783"
+    }
+  ],
+  "scope": "Fixed public catalogue declarations only. This does not change historical receipts, input manifests, whole-source denominators or scientific admission.",
+  "documentation": {
+    "massive": "https://ccms-ucsd.github.io/MassIVEDocumentation/api/",
+    "metabolights": "https://ebi-metabolights.github.io/guides/Files/"
+  },
+  "method": {
+    "massive": "Check accession aliases via public PROXI metadata and an accession search over HTTPS with an exact match on both returned identifiers. Match one public catalogue result and compare only the selected aggregate fields in two observations. No size unit conversion.",
+    "metabolights": "Check only public directory indexes over HTTPS at the three recorded accessions. Follow direct child directories on the same origin with no redirects. Check each returned index title, table structure, one parent, four sorting links, link uniqueness per page and counts. Exclude navigation and directory entries. Preserve no filenames or contact fields.",
+    "listing_index_hash": "SHA-256 of compact JSON for the ordered breadth-first list of [depth, page SHA-256, visible file link count, direct child directory count]. Only summaries and digests are retained. These do not authenticate any payload.",
+    "scope_limit": "No file payloads or private interfaces. A directory may include multiple representations, system-generated files or supporting material. A successful index walk does not prove a complete deposit."
+  },
+  "massive": {
+    "source_id": "PXD057613",
+    "provider_id": "MSV000096324",
+    "started_utc": "2026-12-25T15:18:18+00:00",
+    "finished_utc": "2026-12-25T15:18:19+00:00",
+    "proxi_response_sha256": "23dbfcb5a80e7e825af39b5162a449095624b9e6fe137b5a2e4974198f110f89",
+    "dataset_query_response_sha256": "c2314f6deecf5a4e91e5e1e42dba742f210366d4cd40dd467105414d600c5008",
+    "matched_rows": 1,
+    "catalogue_visibility": "Public",
+    "provider_file_count": 8,
+    "provider_fileSizeKB": "5466051.9833984375",
+    "exact_total_bytes": null,
+    "file_list_received": false,
+    "complete_source_inventory": false,
+    "publication_approved": false,
+    "followup": {
+      "started_utc": "2026-12-25T15:19:07+00:00",
+      "finished_utc": "2026-12-25T15:19:09+00:00",
+      "dataset_query_response_sha256": "487ef0e52febf2d2dab6628e164c6735013a217d580ca91b25ca849a97d43422",
+      "proxi_response_sha256": "23dbfcb5a80e7e825af39b5162a449095624b9e6fe137b5a2e4974198f110f89",
+      "selected_fields_match": true
+    },
+    "limit": "Both HTTPS records bind the same project identifiers. The ID search returned a single public row twice. Response hashes differ while the selected fields agree. The provider count and its original size string are declarations only. No file list or exact byte total was recovered."
+  },
+  "metabolights": [
+    {
+      "source_id": "MTBLS9306",
+      "started_utc": "2026-12-25T15:18:19+00:00",
+      "finished_utc": "2026-12-25T15:18:34+00:00",
+      "root_http_status": 200,
+      "root_index_sha256": "6b5e9b952a7d75fc786ef3a3594899d1f467fbe3c854f70800d26146a29e25b4",
+      "listing_index_hash": "9fb298370a805442ac4f2e44d50d29a52e15f0c092e1b74f76ba66261b05cc50",
+      "listing_pages": 11,
+      "child_directory_links": 10,
+      "visible_file_links": 93,
+      "observed_index_walk_complete": true,
+      "unvisited_pages": 0,
+      "failed_index_pages": {},
+      "exact_total_bytes": null,
+      "complete_source_inventory": false,
+      "publication_approved": false,
+      "followup": {
+        "started_utc": "2026-12-25T15:19:09+00:00",
+        "finished_utc": "2026-12-25T15:19:22+00:00",
+        "root_http_status": 200,
+        "listing_index_hash": "9fb298370a805442ac4f2e44d50d29a52e15f0c092e1b74f76ba66261b05cc50",
+        "visible_file_links": 93
+      },
+      "prior_secondary_path_count": 70,
+      "scope_limit": "The earlier OmicsDI list and this directory index have different counts. Their versions and scope are not bound. No missing-file count follows."
+    },
+    {
+      "source_id": "MTBLS5430",
+      "started_utc": "2026-12-25T15:18:34+00:00",
+      "finished_utc": "2026-12-25T15:18:46+00:00",
+      "root_http_status": 200,
+      "root_index_sha256": "c666ac33ecd7643248cfc708dc111e41e624930fa50bf599f75fc8049b2f5896",
+      "listing_index_hash": "79f62662ae19c01918690ddc67476e24a56bb8911ad97c6cb483facfc3b45460",
+      "listing_pages": 15,
+      "child_directory_links": 14,
+      "visible_file_links": 209,
+      "observed_index_walk_complete": true,
+      "unvisited_pages": 0,
+      "failed_index_pages": {},
+      "exact_total_bytes": null,
+      "complete_source_inventory": false,
+      "publication_approved": false,
+      "transient_error": {
+        "started_utc": "2026-12-25T15:19:22+00:00",
+        "finished_utc": "2026-12-25T15:19:28+00:00",
+        "http_status": 503
+      },
+      "followup": {
+        "started_utc": "2026-12-25T15:20:44+00:00",
+        "finished_utc": "2026-12-25T15:20:57+00:00",
+        "root_http_status": 200,
+        "listing_index_hash": "79f62662ae19c01918690ddc67476e24a56bb8911ad97c6cb483facfc3b45460",
+        "visible_file_links": 209
+      },
+      "scope_limit": "Visible directory entries can include unclassified and supporting files. No overlap with the article supplement is assumed."
+    },
+    {
+      "source_id": "MTBLS11304",
+      "started_utc": "2026-12-25T15:18:46+00:00",
+      "finished_utc": "2026-12-25T15:18:47+00:00",
+      "root_http_status": 404,
+      "root_index_sha256": null,
+      "listing_index_hash": null,
+      "listing_pages": 0,
+      "child_directory_links": null,
+      "visible_file_links": null,
+      "observed_index_walk_complete": false,
+      "unvisited_pages": 0,
+      "failed_index_pages": {
+        "404": 1
+      },
+      "exact_total_bytes": null,
+      "complete_source_inventory": false,
+      "publication_approved": false,
+      "transient_error": {
+        "started_utc": "2026-12-25T15:19:28+00:00",
+        "finished_utc": "2026-12-25T15:19:34+00:00",
+        "http_status": 503
+      },
+      "followup": {
+        "started_utc": "2026-12-25T15:20:57+00:00",
+        "finished_utc": "2026-12-25T15:20:57+00:00",
+        "root_http_status": 404,
+        "listing_index_hash": null,
+        "visible_file_links": null
+      },
+      "companion_to": "PXD056368",
+      "scope_limit": "The directory checks returned 404, 503 and 404. No absence, access denial or zero-file inference is warranted."
+    }
+  ],
+  "file_payload_downloads": 0,
+  "newly_qualified_files": 0,
+  "publication": false,
+  "whole_archive_complete": false,
+  "scientific_admission": false
+}

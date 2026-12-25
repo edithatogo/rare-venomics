@@ -543,6 +543,102 @@ class ArchiveTests(unittest.TestCase):
                 change,
             )
 
+    def test_catalogue_counts_are_not_transfer_or_denominator_credit(self):
+        report = self.check(self.receipts)
+        coverage = report["coverage"]
+        fixed = coverage["fixed_sources"]
+        observations = fixed["supplemental_catalogues"]
+        self.assertEqual(observations["MSV000096324"]["declared_files"], 8)
+        self.assertEqual(observations["MSV000096324"]["source_id"], "PXD057613")
+        self.assertEqual(observations["MTBLS9306"]["visible_file_links"], 93)
+        self.assertEqual(observations["MTBLS5430"]["visible_file_links"], 209)
+        self.assertIsNone(observations["MTBLS11304"]["visible_file_links"])
+        self.assertEqual(observations["MTBLS11304"]["source_id"], "PXD056368")
+        self.assertEqual(len(fixed["sources"]), 18)
+        self.assertTrue(all(s["expected_files"] is None for s in fixed["sources"]))
+        self.assertEqual(sum(s["verified_files"] for s in fixed["sources"]), 8)
+        self.assertFalse(fixed["complete"])
+        self.assertEqual(coverage["outstanding"]["unknown_fixed_file_totals"], 18)
+        self.assertEqual(report["registered"], 50)
+        self.assertNotIn("scope_limit", json.dumps(observations))
+        text = io.StringIO()
+        with contextlib.redirect_stdout(text):
+            archive.summary(report)
+        self.assertIn("Visible file links in directory indexes", text.getvalue())
+        self.assertIn("MTBLS11304 unknown", text.getvalue())
+
+    def test_public_catalogue_receipt_requires_matching_identity_and_separate_scope(self):
+        self.check_crosswalk_failure(
+            archive.inventory_registry.INVENTORY_PATH,
+            lambda d: d["supplemental_catalogues"].update(sha256="0" * 64),
+        )
+        for change in (
+            lambda d: d.update(publication=True),
+            lambda d: d.update(newly_qualified_files=1),
+            lambda d: d.update(prior_sources=[]),
+            lambda d: d["prior_sources"][0].update(sha256="f" * 64),
+            lambda d: d["massive"].update(file_list_received=True),
+            lambda d: d["massive"].update(provider_id="other"),
+            lambda d: d["massive"].update(provider_file_count=True),
+            lambda d: d["massive"]["followup"].update(selected_fields_match=False),
+            lambda d: d["metabolights"].pop(),
+            lambda d: d["metabolights"][1].update(complete_source_inventory=True),
+            lambda d: d["metabolights"][0].update(publication_approved=True),
+            lambda d: d["metabolights"][1].update(visible_file_links=0),
+            lambda d: d["metabolights"][0]["followup"].update(listing_index_hash="1" * 64),
+            lambda d: d["metabolights"][1].update(unvisited_pages=1),
+            lambda d: d["metabolights"][2].update(visible_file_links=0),
+            lambda d: d["metabolights"][2].update(companion_to="PXD016503"),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+                "public-directory-counts-2026-12-25.json",
+                change,
+            )
+
+    def test_official_export_observation_remains_excluded(self):
+        def alter_measurement(doc):
+            doc["measurements"]["size_bytes"] = -4
+            raw = (json.dumps(doc["measurements"], indent=2) + "\n").encode()
+            doc["receipt_sha256"] = pipeline.digest(raw)
+
+        coverage = self.check(self.receipts)["coverage"]
+        observation = coverage["cpic_export"]
+        self.assertEqual(observation["status"], "observed_pending_review")
+        self.assertEqual(observation["size_bytes"], 3_862_754)
+        self.assertEqual(observation["run_id"], 51808172263)
+        self.assertFalse(observation["publication"])
+        historical = archive.index(coverage["additional"], "source_id")["CPIC_SQL_database_dump"]
+        self.assertEqual(historical["state"], "unselected")
+        self.assertIsNone(historical["release_id"])
+        self.assertEqual(coverage["outstanding"]["additional_unselected"], 8)
+        self.assertEqual(coverage["cpic_storage"]["verified"], 32)
+        self.check_crosswalk_failure(
+            archive.inventory_registry.INVENTORY_PATH,
+            lambda d: d["cpic_export"].update(sha256="a" * 64),
+        )
+        for change in (
+            alter_measurement,
+            lambda d: d.update(run_attempt=2),
+            lambda d: d.update(artifact_member="other.json"),
+            lambda d: d.update(artifact_digest="sha256:" + "a" * 64),
+            lambda d: d.update(transfer_credit=True),
+            lambda d: d.update(publication_approved=True),
+            lambda d: d.update(event="pull_request"),
+            lambda d: d.update(source_manifest="research/experiments/pipeline.json"),
+            lambda d: d["measurements"].update(sql_executed=True),
+            lambda d: d["measurements"].update(scientific_admission=True),
+            lambda d: d["measurements"].update(publication=True),
+            lambda d: d["measurements"].update(manifest_sha256="e" * 64),
+            lambda d: d["measurements"].update(source_tag="v0.0.0"),
+            lambda d: d["measurements"].update(status="approved"),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+                "cpic-export-observation-2026-12-25.json",
+                change,
+            )
+
     def test_article_metadata_does_not_change_the_transfer_denominator(self):
         report = self.check(self.receipts)
         fixed = report["coverage"]["fixed_sources"]

@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-bronze-public-counts-2026-12-25",
+  "candidate_revision": "724309d67c29c946fa95f82836003403cd5ab09e",
+  "candidate_revision_scope": "Main receiving parent for the five public evidence and reporting paths listed below. The two Python paths changed after the initial review. The final file list records SHA-256 after the repairs.",
+  "scope": "Add aggregate catalogue counts and an observation of the excluded CPIC database to the existing Bronze reconciliation. Preserve the original release plan and the separate whole-source test.",
+  "execution_mode": "Three actual, independently scoped, read-only agents. The integrator received the public metadata and the hosted receipt. Reviewers had no private access and evaluated aggregate evidence only.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/archive_coverage",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/archive_engineering",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/archive_rights",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "decision": "Accept the public observations and their reporting controls. Continue to hold the excluded files and the parent backup milestone.",
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "findings": [
+    {
+      "id": "R02-1",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Returned identity and scope of provider counts",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/public-directory-counts-2026-12-25.json"
+      ],
+      "observation": "Two observed walks agreed at 93 and 209 visible links. The other index remained unavailable. The separate catalogue declared eight files in each of two observations.",
+      "interpretation": "The public search matched returned IDs. This does not establish server-side exact search semantics or the scope of complete deposits.",
+      "recommended_action": "Keep the unavailable count unknown and describe the returned identifier match.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-1",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Reject a different receipt after a metadata refresh",
+      "evidence": [
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/public-directory-counts-2026-12-25.json"
+      ],
+      "observation": "Four deliberately altered fixtures could pass with regenerated metadata pins. The final review rejected the altered attempt, different artifact member, negative size with an updated receipt digest and empty prior-source list. All 29 independent negative cases passed.",
+      "interpretation": "The original pins bound the observed files. The repair also protects the input identities during a later metadata refresh.",
+      "recommended_action": "Bind both historical paths and the exact hosted observation independently.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-1",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Public disclosure boundary and link semantics",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/public-directory-counts-2026-12-25.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+        "research/registries/dataset-backup-inventory.json",
+        "scripts/bronze_reconcile.py"
+      ],
+      "observation": "The public observations contain no data payloads, private locations or contact details. File links can be confused with child directories.",
+      "interpretation": "The public record supports administrative coverage only.",
+      "recommended_action": "Use explicit file-link wording and keep all unreviewed sources excluded.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "One server search returned different response hashes. A returned accession pair and the selected count matched in both observations.",
+    "A refreshed metadata pin alone could have hidden a change of receipt or a negative size.",
+    "A public aggregate count could be mistaken for a complete deposit or redistribution permission."
+  ],
+  "strongest_alternative_explanation": "Two public indexes may describe different versions or include supporting files. Differences in entry counts cannot establish a missing-file count.",
+  "attempted_falsification": [
+    "Compare repeated public catalogue observations, failures, prior-source digests and aliases. Reject zero imputation for a missing index.",
+    "Change the attempt, receipt member, measured size and prior-source list with refreshed fixture pins. Check that coverage remains separate from a transfer.",
+    "Check for source rows, private paths, contact fields and changes in transfer authority."
+  ],
+  "decision_impact": "The same 50 inputs and four preservation releases remain selected. The database and unqualified directory entries gain no transfer credit.",
+  "repairs": [
+    "Identify exact returned ID matches without claiming exact server-side search.",
+    "Bind the hosted receipt and both prior source documents. Distinguish file links from child directory links in the summary."
+  ],
+  "evidence": {
+    "files": [
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+        "sha256": "50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/public-directory-counts-2026-12-25.json",
+        "sha256": "68f51ad5e9cfae9064c01bb997f45a065bfc31e1f9fba2ac14a3f48a39c62233"
+      },
+      {
+        "path": "research/registries/dataset-backup-inventory.json",
+        "sha256": "d94e20864199320be43576ab36da48ae9ade7fd6681c0e930f54a2266554e512"
+      },
+      {
+        "path": "scripts/bronze_reconcile.py",
+        "sha256": "e8bbed6b26935b96a05c308d90b609c1916565a3812a492e8433922ed53fbe08"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "sha256": "30bbbb7899f2a015aa42400e6ab340a65ccacd3ee4e68b2df365025d0ada0693"
+      }
+    ],
+    "prior_counts_sha256": "bd2199a58a281b467b9fa15849d16a4c37f39d038a6b0a4320e97df750173e85",
+    "first_index_sha256": "984af3689abd51a5b41846a442c248cc2c586c54c61967f9c34276f2e3b0cd09",
+    "reviewed_index_sha256": "6b0061bee521dbd06ac6a3223aff817517771abbe6733082081efe6b1321b5a8",
+    "index_rule": "Git path order. Each line contains lowercase SHA-256, two spaces, a repository-relative path and LF.",
+    "cpic_export_run": 51808172263,
+    "discovery_run": 51808151455,
+    "independent_negative_tests": 29
+  },
+  "limitations": [
+    "The historical number of visible file paths is not a deposit inventory. The companion directory count is unknown after two 404 responses and one 503.",
+    "The export hashes are observations. No reviewed distribution licence or disclosure clearance was established. No private readback was performed.",
+    "This review concerns storage evidence only. It makes no scientific, clinical, method or study admission decision."
+  ]
+}

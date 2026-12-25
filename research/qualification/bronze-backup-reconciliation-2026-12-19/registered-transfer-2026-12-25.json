@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "record_type": "verified_registered_bronze_receiving",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "724309d67c29c946fa95f82836003403cd5ab09e",
+  "source_tree": "e594ae5ff22426311198d9b1d0a1f46dd8cdf5d5",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/477",
+  "registered_plan_sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "strict_ci": {
+    "id": 51808123213,
+    "event": "push",
+    "run_attempt": 1,
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/51808123213",
+    "updated_at": "2026-12-25T15:51:22Z",
+    "check_count": 44,
+    "verified_tree_sha256": "220fceae377285d04d0f968b74c1b30f464492ca52366cb1fa3abd82f9bbce76"
+  },
+  "registered": {
+    "id": 51808123291,
+    "event": "push",
+    "run_attempt": 1,
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/51808123291",
+    "updated_at": "2026-12-25T16:03:34Z",
+    "artifact_id": 17858646264,
+    "artifact_digest": "sha256:86456716684545e9823298d166ca95caca9a02910a383eed0185b120aff3abf5",
+    "reconciliation_sha256": "fe668c1cd4aa09585848d9c612a7959e464355481a2ee6ac28bd6c12368177b7",
+    "inventory_sha256": "47ea0ed2c1ef7c4a6af0ded01b033868089bca6d41f3a4ca3a43b5dbc37aed9f",
+    "publication_sha256": "75498954e4c11ed01b4a5717dc03958d36bd603c57ca223dedcf3695fb0749e4",
+    "object_checks": {
+      "download_sha256": 632,
+      "lfs_sha256": 178
+    },
+    "exact_replay": true,
+    "independent_census_exit": 1,
+    "census_complete": false,
+    "transfer": {
+      "verification_scope": "registered_input_transfers",
+      "registered": 50,
+      "verified_releases": 50,
+      "published": 1,
+      "existing": 42,
+      "reused": 7,
+      "declared_entries": 812,
+      "verified_entries": 812,
+      "repeated_entries": 2,
+      "verified_distinct_objects": 810,
+      "verified_distinct_bytes": 51270182366,
+      "inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+      "bronze": {
+        "declared_entries": 330,
+        "distinct_bytes": 51250430579,
+        "distinct_objects": 328,
+        "distinct_paths": 325,
+        "registered": 37,
+        "repeated_entries": 2,
+        "transfer_complete": true,
+        "verified_distinct_bytes": 51250430579,
+        "verified_distinct_objects": 328,
+        "verified_entries": 330,
+        "verified_releases": 37
+      }
+    },
+    "hub_metadata_recheck": {
+      "distinct_files": 810,
+      "size_checks": 810,
+      "lfs_sha256_checks": 178,
+      "revisions": [
+        "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+        "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+        "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "6a06925be55689c2f6e4992dfc2975b851f617ad",
+        "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+        "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+        "d942d13b421aa25b50903229aee1a19f8ecf4926",
+        "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+      ],
+      "tuple_index_sha256": "8f8aed14aa737d23961c592fa7c2fd49bbeda6c2d5aec6f5d40d5ac84a1fac1d",
+      "tuple_index_rule": "SHA-256 of ASCII compact JSON for sorted rows [immutable revision, repository path, size in bytes, SHA-256]. No trailing newline."
+    }
+  },
+  "archive_only": {
+    "id": 51811530651,
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/51811530651",
+    "updated_at": "2026-12-25T16:11:29Z",
+    "artifact_id": 17858842259,
+    "artifact_digest": "sha256:11001679426705de5f1806e668b5095ec2189d3c1ddd5722d2fb45fb73f73d5e",
+    "reconciliation_sha256": "c537c7070f3978968e5dee8bbf60a4151e1c8b91ca5b786539c5970dc583eeda",
+    "inventory_sha256": "405ff884061ad7fe3089b572b092be400a3104071bcf146880afca35113f39d8",
+    "publication_sha256": "374549223d3318df6d9a37d7d0bb028be1bb6d6fc8316dd93c80ed3c763b953d",
+    "object_checks": {
+      "lfs_sha256": 8,
+      "download_sha256": 8
+    },
+    "exact_replay": true,
+    "independent_census_exit": 1,
+    "census_complete": false,
+    "transfer": {
+      "verification_scope": "reviewed_archive_batch",
+      "registered": 4,
+      "verified_releases": 4,
+      "published": 0,
+      "existing": 4,
+      "reused": 0,
+      "declared_entries": 16,
+      "verified_entries": 16,
+      "repeated_entries": 0,
+      "verified_distinct_objects": 16,
+      "verified_distinct_bytes": 8264269,
+      "inventory_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648",
+      "bronze": {
+        "declared_entries": 8,
+        "distinct_bytes": 8194697,
+        "distinct_objects": 8,
+        "distinct_paths": 8,
+        "registered": 4,
+        "repeated_entries": 0,
+        "transfer_complete": true,
+        "verified_distinct_bytes": 8194697,
+        "verified_distinct_objects": 8,
+        "verified_entries": 8,
+        "verified_releases": 4
+      }
+    },
+    "hub_metadata_recheck": {
+      "distinct_files": 16,
+      "size_checks": 16,
+      "lfs_sha256_checks": 8,
+      "revisions": [
+        "43b50c8f49257ac8e3080fa850ea131ee1574648"
+      ],
+      "tuple_index_sha256": "b205273fb5b6a779154a4d9ee4d3259b7d3ecbe0cf751fa6163aa3b53960be26",
+      "tuple_index_rule": "SHA-256 of ASCII compact JSON for sorted rows [immutable revision, repository path, size in bytes, SHA-256]. No trailing newline."
+    }
+  },
+  "archive_comparison": {
+    "matching_manifests": [
+      {
+        "release_id": "2026-12-08-skin-supplement",
+        "objects": 2,
+        "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+        "registered_publication_revision": "b74c2adbda126197c9590a995afc45ce2a617b77",
+        "registered_inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "batch_publication_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648",
+        "batch_inventory_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648"
+      },
+      {
+        "release_id": "2026-12-08-plos-supplements",
+        "objects": 3,
+        "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+        "registered_publication_revision": "b74c2adbda126197c9590a995afc45ce2a617b77",
+        "registered_inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "batch_publication_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648",
+        "batch_inventory_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648"
+      },
+      {
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "objects": 7,
+        "manifest_sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
+        "registered_publication_revision": "b74c2adbda126197c9590a995afc45ce2a617b77",
+        "registered_inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "batch_publication_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648",
+        "batch_inventory_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648"
+      },
+      {
+        "release_id": "2026-12-25-pmc-supplements",
+        "objects": 4,
+        "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+        "registered_publication_revision": "b74c2adbda126197c9590a995afc45ce2a617b77",
+        "registered_inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "batch_publication_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648",
+        "batch_inventory_revision": "43b50c8f49257ac8e3080fa850ea131ee1574648"
+      }
+    ],
+    "matched_objects": 16,
+    "matched_originals": 8,
+    "matched_original_bytes": 8194697,
+    "new_credit_beyond_full_plan": 0
+  },
+  "storage_addition": {
+    "release_id": "2026-12-25-cpic-storage",
+    "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab",
+    "status": "published",
+    "revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+    "publication_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+    "objects": 3,
+    "comparison_to_prior_inventory": {
+      "prior_run_id": 51777934994,
+      "prior_inventory_revision": "caeb045b86046164aea8dbaea16d6afbc7509180",
+      "prior_content_identity_fields": [
+        "release_ids",
+        "path_in_repo",
+        "size_bytes",
+        "sha256"
+      ],
+      "prior_identities_preserved": 807,
+      "same_revision": 51,
+      "checked_at_new_revision": 756,
+      "distinct_prior_paths": 794,
+      "scope": "The content comparison across runs includes release membership, path, size and SHA-256. The distinct count within a single inventory uses its immutable revision and path."
+    },
+    "verified_workbooks": 2,
+    "workbook_bytes": 10873,
+    "verified_notices": 1,
+    "storage_workbooks": 32,
+    "verified_across_two_scientific_selections": 30,
+    "cache_cleanup": {
+      "status": "complete",
+      "newly_fetched_files": 2,
+      "newly_fetched_bytes": 10873,
+      "removed_files": 2,
+      "removed_bytes": 10873,
+      "retained": []
+    }
+  },
+  "controls": {
+    "verified_manifest_and_provenance_pairs": 49,
+    "publisher_and_manifest_identities_match_source": true,
+    "legacy_manifest_objects": 13,
+    "canonical_manifests": 53,
+    "distinct_earlier_receipts_outside_plan": 3
+  },
+  "discovery": {
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "job_id": 160166690851,
+    "run_id": 51808151455,
+    "attempt": 1,
+    "source_revision": "724309d67c29c946fa95f82836003403cd5ab09e",
+    "artifact_id": 17856974754,
+    "artifact_digest": "sha256:d80a9bc5a786f0e831bfc4b12ad2aaeb3dfb3da3d70e8451c1080073eef4e3d5",
+    "exact_replay": true,
+    "scientific_admission": false,
+    "files": [
+      {
+        "path": "discovery-audit.json",
+        "sha256": "647266f518d4aada4e75dfa9e88b310f47d352b530a73a170b3128a8f84f3eee"
+      },
+      {
+        "path": "backup-plan.json",
+        "sha256": "53d0eb8136871199a789fa1577734cb5e75c68a6afeecbe38ff036e6145e9d93"
+      },
+      {
+        "path": "discovery-intake-report.json",
+        "sha256": "9f7a5e78ca713a4e750dab0c7e8db8686e34e9b1dc26a74fbb9210d15808af15"
+      }
+    ],
+    "registered": 50,
+    "publish": 43,
+    "reuse": 7,
+    "without_consumer": 47,
+    "unresolved_sources": 18,
+    "zero_local_retention": true
+  },
+  "planning": {
+    "run": 51812522189,
+    "attempt": 1,
+    "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51812522189",
+    "artifact_id": 17859515418,
+    "artifact_digest": "sha256:b5c7800ad59a8a145bd925a567c28b7b4a47d3a716e9817b0062b395e792fb44",
+    "publication_sha256": "794e3692b0439e9f1fc27a0b18c3945ea2411011edd31a9f9e75db53609d4bf0",
+    "dry_run_sha256": "22f6995feccda559fed08dd1970915e45f4ff46395d066e36725c2e9f902995e",
+    "seed_run_id": 50565030576,
+    "seed_artifact_id": 17341066182,
+    "seed_sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+    "seed_members": 61,
+    "same_selection": true,
+    "immutable_readback": {
+      "hub_revision": "3a3abf7be7cc39a46024450ee8d5a9c9af06cca4",
+      "scientific_admission": false,
+      "status": "verified",
+      "verified_objects": 5,
+      "verified_runs": 1
+    },
+    "scope": "Public planning evidence only. Excluded from input and Bronze file totals."
+  },
+  "coverage": {
+    "core": {
+      "selection_verified": 25,
+      "unselected": 4
+    },
+    "additional": {
+      "reference_only": 2,
+      "release_verified": 40,
+      "unselected": 8
+    },
+    "fixed_sources": {
+      "inventory_pending": 10,
+      "partially_archived": 7,
+      "rights_hold": 1
+    },
+    "outstanding": {
+      "additional_reference_only": 2,
+      "additional_unselected": 8,
+      "core_without_original_selection": 4,
+      "cpic_storage_outstanding": 0,
+      "fixed_sources_incomplete": 18,
+      "reference_members_unresolved": 2,
+      "registered_releases_outstanding": 0,
+      "unknown_fixed_file_totals": 18,
+      "unqualified_article_media": 39
+    },
+    "reference_members": {
+      "declared": 2,
+      "private_readback": null,
+      "public_disposition": "rights_hold"
+    },
+    "scope": "Counts overlap. An article, a directory link or a provider declaration does not count as a mirrored file."
+  },
+  "whole_archive_complete": false,
+  "scientific_admission": false
+}

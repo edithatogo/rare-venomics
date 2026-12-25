@@ -53,8 +53,11 @@ scientific and external certification acceptance remain distinct.
   and the eight reviewed supplements were included.
 - [x] Receive [provider listings](https://github.com/edithatogo/rare-venomics/actions/runs/51791614965)
   for nine fixed sources. Keep their counts separate from complete inventories.
-- [ ] Confirm immutable readback for the two newly qualified dated workbooks
-  and the notice. Preserve both prior snapshot registrations and scientific pins.
+- [x] Confirm immutable readback of both additional workbooks and their
+  notice in the [50-release transfer][bronze-verified]. All 32 dated
+  workbooks are present. Each original scientific selection still uses 15.
+- [x] Verify all eight approved supplements in one archive-only run.
+  The full plan includes the same eight objects.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
   Track missing and failed transfers independently of whole-source coverage.
@@ -186,3 +189,4 @@ continuation. Continue measuring the immutable Parquet baseline before
 proposing Iceberg, DuckLake, array storage or distributed execution.
 
 [bronze-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md
+[bronze-verified]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md
