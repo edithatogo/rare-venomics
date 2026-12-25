@@ -485,6 +485,236 @@ def project(record: Record, source: Record, profile: Record) -> Record:
     }
 
 
+def resolve_registration_reference(
+    reference: Record, reviewed: Record, disposition: Record, registration: Record
+) -> Record:
+    """Resolve references against one existing reviewed registration, without side effects."""
+    result: Record = {
+        "decision": "held",
+        "reason": "review_identity_incomplete",
+        "registration": None,
+        "provider_revision": reviewed.get("version"),
+        "provider_revision_kind": reviewed.get("revision_kind", "provider_version"),
+        "aliases": [],
+        "canonical_identity": None,
+        "reference_kind": reference.get("kind"),
+        "rights_registry_pointer": disposition.get("rights_registry_pointer"),
+        "observation_identity": None,
+        "acquisition_authorised": False,
+        "scientific_admission": False,
+    }
+    try:
+        provider = label(reviewed["provider_id"])
+        accession = label(reviewed["accession"])
+        version = label(reviewed["version"])
+        url = label(reviewed["source_url"])
+        aliases = labels(reviewed["aliases"])
+        result["aliases"] = aliases
+        if result["provider_revision_kind"] not in ("provider_version", "source_last_update_date"):
+            return result
+        kind = reference.get("kind")
+        matches = False
+        if kind == "accession":
+            matches = reference.get("value") in [accession, *aliases]
+        elif kind == "provider_url":
+            matches = reference.get("value") == url
+        elif kind == "searchright":
+            observation = mapping(reference["observation"])
+            result["observation_identity"] = [
+                label(observation["source_receipt_id"]),
+                label(observation["record_id"]),
+            ]
+            revision = observation.get("version")
+            if result["provider_revision_kind"] == "source_last_update_date":
+                revision = mapping(observation.get("source_metadata", {})).get(
+                    "metadata_updated_at"
+                )
+            matches = (
+                observation.get("source") == provider
+                and observation.get("accession") == accession
+                and revision == version
+                and observation.get("selection") == "candidate"
+                and observation.get("rights_status") == "unverified"
+                and observation.get("file_availability") == "unverified"
+                and observation.get("scientific_admission") is False
+            )
+        if not matches:
+            result["reason"] = "reference_not_exactly_reviewed"
+            return result
+        originals = mapping(disposition["originals"])
+        if (
+            disposition.get("accession") != accession
+            or disposition.get("source_url") != url
+            or re.fullmatch(
+                r"/datasets/(0|[1-9][0-9]*)", str(disposition.get("rights_registry_pointer"))
+            )
+            is None
+            or originals.get("selection") != "registered_publish"
+            or originals.get("release_id") != registration.get("id")
+            or registration.get("mode") != "publish"
+        ):
+            result["reason"] = "existing_reviewed_selection_unavailable"
+            return result
+        identifier(registration["id"])
+        label(registration["manifest"])
+        sha(registration["manifest_sha256"])
+    except (ValueError, KeyError, TypeError):
+        return result
+    result.update(
+        decision="existing_registration",
+        reason="reviewed_identity_and_manifest_registration_match",
+        registration=dict(registration),
+        canonical_identity=[provider, accession, result["provider_revision_kind"], version],
+    )
+    return result
+
+
+def _one_accession(rows: object, accession: str, key: str = "accession") -> Record:
+    selected = [mapping(row) for row in sequence(rows) if mapping(row).get(key) == accession]
+    require(len(selected) == 1, "reviewed identity absent or ambiguous")
+    return selected[0]
+
+
+def resolve_registered_rare_disease_reference(
+    reference: Record,
+    accession: str,
+    evidence_sha256: str,
+    *,
+    repository_root: Path = ROOT,
+) -> Record:
+    """Replay the existing reviewed processed rare-disease registration, metadata only.
+
+    This first adapter is bounded to the previously reviewed processed-source
+    qualification. A different source family needs its own reviewed adapter.
+    Provider URLs are reference strings, never fetch destinations.
+    """
+    root = repository_root
+    require(re.fullmatch(r"GSE[1-9][0-9]*", accession) is not None, "unsupported accession")
+    dispositions, disposition_raw = load(
+        regular(root, "research/experiments/source-dispositions.json")
+    )
+    disposition = _one_accession(dispositions["datasets"], accession)
+    originals = mapping(disposition["originals"])
+    evidence_path = "research/qualification/processed-source-qualification-2026-12-10.json"
+    require(
+        originals.get("qualification_evidence") == evidence_path
+        and originals.get("selection") == "registered_publish",
+        "source is outside the reviewed processed selection",
+    )
+    evidence, evidence_raw = load(regular(root, evidence_path))
+    require(digest(evidence_raw) == sha(evidence_sha256), "source review digest differs")
+    require(
+        evidence.get("scientific_admission") is False
+        and evidence.get("candidate_release_id") == originals.get("release_id"),
+        "review scope or release differs",
+    )
+    rights_pin = mapping(dispositions["rights_registry"])
+    rights, rights_raw = load(regular(root, "research/registries/dataset-rights.json"))
+    require(
+        rights_pin.get("path") == "research/registries/dataset-rights.json"
+        and digest(rights_raw) == sha(rights_pin["sha256"]),
+        "rights registry pin differs",
+    )
+    rights_row = _one_accession(rights["datasets"], accession)
+    rights_rows = [mapping(row) for row in sequence(rights["datasets"])]
+    require(
+        disposition.get("rights_registry_pointer") == f"/datasets/{rights_rows.index(rights_row)}"
+        and rights_row.get("source_url") == disposition.get("source_url")
+        and rights_row.get("source_specific_prohibition_found") is False,
+        "reviewed rights identity differs",
+    )
+    series = _one_accession(evidence["source_series_receipts"], accession)
+    facts = mapping(series["factual_projection"])
+    require(
+        series.get("status") == 200 and facts.get("Series_geo_accession") == [accession],
+        "provider record differs",
+    )
+    versions = labels(facts["Series_last_update_date"])
+    require(len(versions) == 1, "provider record edition is ambiguous")
+    reviewed: Record = {
+        "provider_id": "geo",
+        "accession": accession,
+        "version": versions[0],
+        "revision_kind": "source_last_update_date",
+        "source_url": rights_row["source_url"],
+        "aliases": [],
+    }
+    pipeline, pipeline_raw = load(regular(root, "research/experiments/pipeline.json"))
+    registration = _one_accession(
+        pipeline["input_releases"], label(originals["release_id"]), key="id"
+    )
+    result = resolve_registration_reference(reference, reviewed, disposition, registration)
+    result["file_selection"] = []
+    if result["decision"] != "existing_registration":
+        return result
+    manifest, manifest_raw = load(regular(root, text(registration["manifest"])))
+    require(
+        digest(manifest_raw) == sha(registration["manifest_sha256"])
+        and manifest.get("release_id") == registration.get("id"),
+        "existing manifest identity differs",
+    )
+    selected = [
+        mapping(row)
+        for row in sequence(manifest["objects"])
+        if mapping(row).get("source_record") == accession
+    ]
+    received = [
+        mapping(row)
+        for row in sequence(evidence["objects"])
+        if mapping(row).get("accession") == accession
+    ]
+    received_by_url = {label(row["source_url"]): row for row in received}
+    require(
+        len(selected)
+        == len(received)
+        == len(received_by_url)
+        == originals.get("selected_original_files")
+        and bool(selected)
+        and {label(row["source_url"]) for row in selected} == received_by_url.keys(),
+        "selected file inventory differs",
+    )
+    file_selection: list[Record] = []
+    for item in selected:
+        source = received_by_url[label(item["source_url"])]
+        size = item["size_bytes"]
+        checksum = sha(item["sha256"])
+        require(
+            item.get("kind") == "external_source"
+            and type(size) is int
+            and size > 0
+            and source.get("size_bytes") == size
+            and source.get("sha256") == checksum
+            and source.get("status") == "acquired_exact_original"
+            and source.get("scientific_admission") is False
+            and bool(label(item["redistribution_basis"])),
+            "selected original differs from reviewed receiving",
+        )
+        file_selection.append(
+            {
+                "path_in_repo": item["path_in_repo"],
+                "size_bytes": size,
+                "sha256": checksum,
+                "source_record": accession,
+                "source_url": item["source_url"],
+            }
+        )
+    require(
+        len({label(item["path_in_repo"]) for item in file_selection}) == len(file_selection)
+        and sum(int(str(item["size_bytes"])) for item in file_selection)
+        == originals.get("selected_original_bytes"),
+        "selected file count or bytes differs",
+    )
+    result.update(
+        file_selection=file_selection,
+        provider_record_sha256=sha(series["sha256"]),
+        source_evidence_sha256=evidence_sha256,
+        rights_registry_sha256=digest(rights_raw),
+        source_dispositions_sha256=digest(disposition_raw),
+        pipeline_sha256=digest(pipeline_raw),
+    )
+    return result
+
+
 def receive(
     export_path: Path,
     export_sha256: str,

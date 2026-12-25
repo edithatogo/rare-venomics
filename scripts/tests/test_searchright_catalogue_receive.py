@@ -658,5 +658,231 @@ class ReceiverTests(unittest.TestCase):
             self.assertFalse(self.output.exists(), "invalid input must not create an archive")
 
 
+class ReviewedRegistrationReferenceTests(unittest.TestCase):
+    """RV-A1: invented identity-only fixtures; no acquisition or publication."""
+
+    def setUp(self):
+        self.url = "https://example.invalid/datasets/rare-disease-reference"
+        self.reviewed = {
+            "provider_id": "geo",
+            "accession": "GSE12345",
+            "version": "reviewed-edition-1",
+            "source_url": self.url,
+            "aliases": ["reviewed-alias"],
+        }
+        self.disposition = {
+            "accession": "GSE12345",
+            "source_url": self.url,
+            "rights_registry_pointer": "/datasets/0",
+            "originals": {
+                "selection": "registered_publish",
+                "release_id": "invented-reference",
+                "reason": "Invented reviewed selection",
+            },
+        }
+        self.registration = {
+            "id": "invented-reference",
+            "manifest": "research/releases/invented-reference/manifest.json",
+            "manifest_sha256": "c" * 64,
+            "mode": "publish",
+            "consumer_stages": [],
+        }
+        self.observation = {
+            "source": "geo",
+            "accession": "GSE12345",
+            "version": "reviewed-edition-1",
+            "source_receipt_id": "invented-receipt",
+            "record_id": "invented-observation",
+            "selection": "candidate",
+            "rights_status": "unverified",
+            "file_availability": "unverified",
+            "scientific_admission": False,
+        }
+
+    def resolve(self, reference):
+        return receiver.resolve_registration_reference(
+            reference, self.reviewed, self.disposition, self.registration
+        )
+
+    def test_three_reference_origins_resolve_same_existing_registration(self):
+        references = [
+            {"kind": "accession", "value": "GSE12345"},
+            {"kind": "provider_url", "value": self.url},
+            {"kind": "searchright", "observation": self.observation},
+        ]
+        results = [self.resolve(reference) for reference in references]
+        for result in results:
+            self.assertEqual(result["decision"], "existing_registration")
+            self.assertEqual(result["registration"], self.registration)
+            self.assertEqual(result["provider_revision"], "reviewed-edition-1")
+            self.assertEqual(result["aliases"], ["reviewed-alias"])
+            self.assertEqual(result["rights_registry_pointer"], "/datasets/0")
+            self.assertFalse(result["acquisition_authorised"])
+            self.assertFalse(result["scientific_admission"])
+        self.assertEqual(
+            results[2]["observation_identity"],
+            ["invented-receipt", "invented-observation"],
+        )
+
+    def test_unreviewed_url_is_held_not_used_as_a_source(self):
+        result = self.resolve({"kind": "provider_url", "value": "https://example.invalid/other"})
+        self.assertEqual(result["decision"], "held")
+        self.assertIsNone(result["registration"])
+        self.assertFalse(result["acquisition_authorised"])
+
+    def test_incomplete_or_different_revision_observation_stays_held(self):
+        for change in (
+            {"selection": "held"},
+            {"selection": "excluded"},
+            {"version": None},
+            {"version": "different-edition"},
+        ):
+            with self.subTest(change=change):
+                observation = {**self.observation, **change}
+                result = self.resolve({"kind": "searchright", "observation": observation})
+                self.assertEqual(result["decision"], "held")
+                self.assertIsNone(result["registration"])
+                self.assertFalse(result["acquisition_authorised"])
+                self.assertFalse(result["scientific_admission"])
+
+    def test_held_source_disposition_cannot_supply_manifest_registration(self):
+        self.disposition["originals"] = {
+            "selection": "rights_hold",
+            "reason": "Invented unresolved redistribution",
+        }
+        result = self.resolve({"kind": "accession", "value": "GSE12345"})
+        self.assertEqual(result["decision"], "held")
+        self.assertIsNone(result["registration"])
+        self.assertEqual(result["rights_registry_pointer"], "/datasets/0")
+        self.assertFalse(result["acquisition_authorised"])
+
+    def test_reviewed_alias_resolves_without_second_registration(self):
+        result = self.resolve({"kind": "accession", "value": "reviewed-alias"})
+        self.assertEqual(result["decision"], "existing_registration")
+        self.assertEqual(result["registration"], self.registration)
+
+    def test_mismatched_source_or_review_identity_stays_held(self):
+        for change in (
+            {"source": "other"},
+            {"accession": "GSE54321"},
+            {"rights_status": "cleared"},
+            {"file_availability": "verified"},
+            {"scientific_admission": True},
+            {"source_receipt_id": ""},
+            {"record_id": None},
+        ):
+            with self.subTest(change=change):
+                result = self.resolve(
+                    {"kind": "searchright", "observation": {**self.observation, **change}}
+                )
+                self.assertEqual(result["decision"], "held")
+                self.assertIsNone(result["registration"])
+        for reference in (
+            {"kind": "unknown", "value": "GSE12345"},
+            {"kind": "accession", "value": "GSE54321"},
+        ):
+            with self.subTest(reference=reference):
+                self.assertEqual(self.resolve(reference)["decision"], "held")
+
+    def test_mismatched_disposition_or_registration_stays_held(self):
+        for row, change in (
+            (self.disposition, {"accession": "GSE54321"}),
+            (self.disposition, {"source_url": "https://example.invalid/other"}),
+            (self.disposition, {"rights_registry_pointer": None}),
+            (self.disposition, {"rights_registry_pointer": "invalid"}),
+            (self.registration, {"id": "other"}),
+            (self.registration, {"mode": "reuse"}),
+            (self.registration, {"manifest_sha256": "not a digest"}),
+            (self.reviewed, {"version": None}),
+            (self.reviewed, {"revision_kind": "unknown"}),
+        ):
+            with self.subTest(change=change):
+                saved = dict(row)
+                try:
+                    row.update(change)
+                    result = self.resolve({"kind": "accession", "value": "GSE12345"})
+                    self.assertEqual(result["decision"], "held")
+                    self.assertIsNone(result["registration"])
+                finally:
+                    row.clear()
+                    row.update(saved)
+
+
+class ExistingRareDiseaseRegistrationCanaryTests(unittest.TestCase):
+    """Use only previously reviewed public metadata and exact registered manifest pins."""
+
+    ACCESSION = "GSE191274"
+    URL = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274"
+    EVIDENCE_SHA256 = "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+
+    def resolve(self, reference, evidence_sha256=EVIDENCE_SHA256):
+        return receiver.resolve_registered_rare_disease_reference(
+            reference,
+            self.ACCESSION,
+            evidence_sha256,
+            repository_root=receiver.ROOT,
+        )
+
+    def test_real_reviewed_accession_and_url_reuse_existing_manifest(self):
+        by_accession = self.resolve({"kind": "accession", "value": self.ACCESSION})
+        by_url = self.resolve({"kind": "provider_url", "value": self.URL})
+        for result in (by_accession, by_url):
+            self.assertEqual(result["decision"], "existing_registration")
+            self.assertEqual(result["provider_revision"], "Jun 28 2022")
+            self.assertEqual(result["provider_revision_kind"], "source_last_update_date")
+            self.assertEqual(result["rights_registry_pointer"], "/datasets/5")
+            self.assertEqual(
+                result["registration"]["id"], "2026-12-10-rare-disease-processed-originals"
+            )
+            self.assertEqual(
+                result["registration"]["manifest_sha256"],
+                "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+            )
+            self.assertEqual(result["file_selection"][0]["size_bytes"], 4175499)
+            self.assertEqual(
+                result["file_selection"][0]["sha256"],
+                "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+            )
+            self.assertEqual(len(result["file_selection"]), 1)
+            self.assertFalse(result["acquisition_authorised"])
+            self.assertFalse(result["scientific_admission"])
+        self.assertEqual(by_accession["registration"], by_url["registration"])
+        self.assertEqual(by_accession["file_selection"], by_url["file_selection"])
+
+    def test_unmatched_reference_has_no_manifest_or_file_selection(self):
+        result = self.resolve({"kind": "provider_url", "value": "https://example.invalid"})
+        self.assertEqual(result["decision"], "held")
+        self.assertIsNone(result["registration"])
+        self.assertEqual(result["file_selection"], [])
+
+    def test_changed_review_evidence_does_not_resolve(self):
+        with self.assertRaises(ValueError):
+            self.resolve({"kind": "accession", "value": self.ACCESSION}, "f" * 64)
+
+    def test_invented_searchright_observation_matches_only_reviewed_source_edition(self):
+        observation = {
+            "source": "geo",
+            "accession": self.ACCESSION,
+            "version": None,
+            "source_metadata": {"metadata_updated_at": "Jun 28 2022"},
+            "source_receipt_id": "invented-source-receipt",
+            "record_id": "invented-observation",
+            "selection": "candidate",
+            "rights_status": "unverified",
+            "file_availability": "unverified",
+            "scientific_admission": False,
+        }
+        result = self.resolve({"kind": "searchright", "observation": observation})
+        manual = self.resolve({"kind": "accession", "value": self.ACCESSION})
+        self.assertEqual(result["canonical_identity"], manual["canonical_identity"])
+        self.assertEqual(result["registration"], manual["registration"])
+        self.assertEqual(result["file_selection"], manual["file_selection"])
+        observation["source_metadata"] = {"metadata_updated_at": "different edition"}
+        held = self.resolve({"kind": "searchright", "observation": observation})
+        self.assertEqual(held["decision"], "held")
+        self.assertIsNone(held["registration"])
+        self.assertEqual(held["file_selection"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
