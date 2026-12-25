@@ -127,10 +127,10 @@ class ModelBoundaryTests(unittest.TestCase):
             "tokens": None,
             "truncated": False,
         }
-        for arguments, expected_psm in (
-            ([], 3),
-            (["--tesseract-psm", "3"], 3),
-            (["--tesseract-psm", "11"], 11),
+        for arguments, expected_psm, expected_dpi in (
+            ([], 3, 216),
+            (["--tesseract-psm", "3"], 3, 216),
+            (["--tesseract-psm", "11"], 11, 400),
         ):
             with self.subTest(arguments=arguments):
                 output = self.root / f"result-{expected_psm}-{len(arguments)}.json"
@@ -180,9 +180,9 @@ class ModelBoundaryTests(unittest.TestCase):
                         **identity,
                         "psm": expected_psm,
                         "mode": "full_page",
-                        "scale": 3.0,
+                        "scale": expected_dpi / 72,
                         "embed_render_dpi": True,
-                        "render_dpi": 216.0,
+                        "render_dpi": expected_dpi,
                     },
                 )
 

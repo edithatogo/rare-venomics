@@ -1109,7 +1109,14 @@ class SyntheticAcceptanceTests(IntakeFixture):
             input_hash = intake.sha256(source)
             identity = {"input_sha256": input_hash}
             if selected_backend == "docling":
-                identity["ocr"] = {"psm": tesseract_psm}
+                dpi = 400 if tesseract_psm == 11 else 216
+                identity["ocr"] = {
+                    "psm": tesseract_psm,
+                    "mode": "full_page",
+                    "scale": dpi / 72,
+                    "embed_render_dpi": True,
+                    "render_dpi": dpi,
+                }
             return {
                 "schema_version": 1,
                 "backend": selected_backend,
@@ -1291,6 +1298,24 @@ class SyntheticAcceptanceTests(IntakeFixture):
                 self.alter(attempt, change)
                 with self.assertRaises(ValueError):
                     self.evaluate(attempt, "docling")
+
+    def test_sparse_ocr_rejects_stale_or_inconsistent_render_settings(self):
+        for settings in (
+            {"render_dpi": 216, "scale": 3},
+            {"scale": 3},
+            {"render_dpi": 216},
+            {"mode": "auto"},
+            {"embed_render_dpi": False},
+        ):
+            with self.subTest(settings=settings):
+                attempt = self.attempt("docling", tesseract_psm=11)
+
+                def change(value, settings=settings):
+                    self.raster(value)["extraction"]["model_identity"]["ocr"].update(settings)
+
+                self.alter(attempt, change)
+                with self.assertRaisesRegex(ValueError, "render"):
+                    self.evaluate(attempt, "docling", tesseract_psm=11)
 
     def test_boolean_schema_counts_and_authority_changes_are_invalid(self):
         for key, value in (

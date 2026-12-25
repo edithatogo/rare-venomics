@@ -25,12 +25,17 @@ uv run --project tools/document-intake --frozen --extra docling python \
 ```
 
 Replace both `docling` selections with `paddle` for the optional recognizer.
-Docling also accepts `--tesseract-psm 3` (the unchanged default) or
-`--tesseract-psm 11` (the bounded sparse-text challenger). Both use full-page
-OCR, scale 3.0 and embedded rendering DPI. The result records the actual PSM
-and 216 DPI in `model_identity.ocr`; the same values reach Docling's options.
-The synthetic workflow compares both modes against identical raster bytes.
-No identifier is repaired using its reference answer.
+Docling uses full-page Tesseract OCR. The default `--tesseract-psm 3`
+renders at 216 DPI. The sparse-text comparison (`--tesseract-psm 11`)
+renders at 400 DPI to help distinguish characters near table borders.
+Both use the same input bytes. The larger render can increase memory use
+and processing time. This comparison changes both resolution and
+segmentation, so it cannot isolate the effect of segmentation alone.
+
+The runtime records the mode, scale (DPI divided by 72) and embedded DPI
+in `model_identity.ocr`. Synthetic evaluation verifies these settings
+before accepting a result. It never uses the reference answers to
+correct extracted text.
 
 Model preparation is a separate network phase. It downloads only the exact
 files and commit revisions in [model-lock.json](model-lock.json), without an

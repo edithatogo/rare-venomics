@@ -187,13 +187,14 @@ def tesseract_identity() -> dict[str, Any]:
 
 
 def tesseract_configuration(psm: int) -> dict[str, Any]:
-    # Preserve the pinned Docling 2.159.1 defaults while varying only PSM.
+    # Render sparse text at higher resolution to separate glyphs from table rules.
+    dpi = 400.0 if psm == 11 else 216.0
     return {
         "psm": psm,
         "mode": "full_page",
-        "scale": 3.0,
+        "scale": dpi / 72,
         "embed_render_dpi": True,
-        "render_dpi": 216.0,
+        "render_dpi": dpi,
     }
 
 

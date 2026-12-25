@@ -743,6 +743,14 @@ def evaluate_synthetic(
                 ocr = cast(Record, ocr)
                 if type(ocr.get("psm")) is not int or ocr.get("psm") != tesseract_psm:
                     raise ValueError("synthetic OCR output has a different segmentation mode")
+                expected_dpi = 400 if tesseract_psm == 11 else 216
+                if (
+                    ocr.get("mode") != "full_page"
+                    or ocr.get("embed_render_dpi") is not True
+                    or ocr.get("render_dpi") != expected_dpi
+                    or ocr.get("scale") != expected_dpi / 72
+                ):
+                    raise ValueError("synthetic OCR output has different render settings")
                 table_metrics = synthetic_table_metrics(extraction.get("tables"))
                 control["table_metrics"] = table_metrics
                 check("scan-png.cell_relationships", table_metrics["cell_relationships_accepted"])

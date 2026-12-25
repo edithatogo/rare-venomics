@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "review_id": "document-intake-render-2026-12-25",
+  "candidate_revision": {
+    "base": "debadffcb0d15615ac5e0d1d19384250dd418aa9",
+    "files_sha256": {
+      "scripts/document_intake.py": "50b301e090380fd73fadf909f98631b66751f012b9f42188f592383bda462901",
+      "scripts/tests/test_document_intake.py": "ccf3569c3be8c8d6dd82a594de27654536b7f42518013f2190acf375192c568e",
+      "tools/document-intake/run_model.py": "9ab1ded9dc386fb044996ee5d4e03053dfaa6d58b6c6f57e46c88f0ffa0e174e",
+      "tools/document-intake/test_run_model.py": "c3bfbf3cbccf1121932748bd75cda9688b7cc991ea051ee19fce7482c73427c5"
+    }
+  },
+  "scope": "Fixed synthetic document only. No real sources, publication or scientific admission.",
+  "execution_mode": "Two separate read-only agent contexts independently replayed scoring. Neither ran fresh inference. No human review claimed.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "ocr_engineering"
+    },
+    {
+      "role_id": "R06",
+      "context": "ocr_evidence"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Literal and cell gate",
+      "evidence": "Local comparison, both profiles",
+      "observation": "All four code and test files matched the reviewed patch. Both scores replayed exactly.",
+      "interpretation": "The failed default stays observable.",
+      "recommended_action": "Retain both results.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Input and asset identity",
+      "evidence": "Local comparison, input and model digests",
+      "observation": "The manifest and raster matched the earlier hosted inputs. The reviewer verified five prepared files.",
+      "interpretation": "Both profiles consumed the same input.",
+      "recommended_action": "Keep header flags separate from the cell gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Order of checks",
+      "evidence": "scripts/document_intake.py and tools/document-intake/README.md",
+      "observation": "Literal scoring precedes the configuration check.",
+      "interpretation": "The check governs acceptance.",
+      "recommended_action": "Correct the documented order. The updated text describes verification before acceptance.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Resource claim",
+      "evidence": "tools/document-intake/README.md and local model metrics",
+      "observation": "Python peak RSS fell from 1211916 to 1137256 KiB. Child RSS was unavailable.",
+      "interpretation": "Total memory growth is unmeasured.",
+      "recommended_action": "Describe increased memory as possible. The runtime guide now does so.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Transfer to hosted execution",
+      "evidence": "Local comparison and earlier hosted run 50624402778",
+      "observation": "Both profiles matched two of three header flags. The sparse output dropped the final footnote period.",
+      "interpretation": "The gate only tests fixed literals and cell positions.",
+      "recommended_action": "Verify the candidate and main using Document intake qualification.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": "A prefixed identifier or shifted value fails the gate even when the OCR process succeeds.",
+  "attempted_falsification": "Both reviewers rejected stale or missing render settings. R05 also tested missing and duplicate cells. R06 swapped the two identifiers and observed seven matching cells.",
+  "strongest_alternative_explanation": "The result may depend on this raster, engine build and joint segmentation and resolution choice.",
+  "decision_impact": "Retain the default profile and require exact recovery by the sparse profile.",
+  "decision": "Local synthetic comparison passed for the selected profile. Hosted outcomes belong to the PR and main run records.",
+  "limitations": [
+    "Resolution selected on one fixture. No independent accuracy estimate.",
+    "Header flags and incidental text remain outside the gate."
+  ],
+  "evidence": {
+    "prior_pr": 452,
+    "prior_main_run": 50624402778,
+    "prior_main_artifact": 17367930900,
+    "manifest_sha256": "27494345fc2b8f47ca6cc512de5ca47468427875efaf843d291dceecd632ebb1",
+    "raster_sha256": "8e877936ba2c4c1fba172b7cade18ff8ba363ec0d9e348173b12019633bf9f6e",
+    "runtime": "Python 3.12.14 with tools/document-intake/uv.lock, Ubuntu 24.04 Poppler 24.02.0 and Tesseract 5.3.4",
+    "model_lock_sha256": "e6b7833a1c939f4867c3690e9dfa9c946b700a98fa869a09523052a9e2247bc3",
+    "prepared_manifest_sha256": "48283a7caf69391c4e9da82045a80d44cb5149fbb00bc8fd6e99baec7b3cb334",
+    "protocol": "scripts/document_intake.py qualify and evaluate-synthetic with Docling, --tesseract-psm 3 and 11, --report-only for 3 only. Same manifest and prepared model files. Six literals, nine positioned cells and three separate header flags.",
+    "local_comparison": [
+      {
+        "psm": 3,
+        "dpi": 216.0,
+        "receipt_sha256": "469dc494a763ab480ec41c9c6c5668f5c6b64bdbccd5f3d66e1863767f0031cd",
+        "evaluation_sha256": "f8fc9d70b27e0a9d305d9622b7d666b70f81fe1a6f34ad6fb8c3a973e6bacc52",
+        "passed": false,
+        "failed_checks": [
+          "scan-png.literal_recovery",
+          "scan-png.cell_relationships"
+        ],
+        "literals": 4,
+        "cells": 7,
+        "header_flags": 2
+      },
+      {
+        "psm": 11,
+        "dpi": 400.0,
+        "receipt_sha256": "23f87b815ccdce2a2ccef949d4597e2db9b88452876a742045745bdb176da3d5",
+        "evaluation_sha256": "d344fb85df0792986cb69121b3ce863682b3f30f5e561e78c9b918764c288534",
+        "passed": true,
+        "failed_checks": [],
+        "literals": 6,
+        "cells": 9,
+        "header_flags": 2
+      }
+    ],
+    "focused_tests": {
+      "document_intake": 79,
+      "runtime": 6
+    }
+  }
+}
