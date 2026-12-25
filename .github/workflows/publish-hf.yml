@@ -67,7 +67,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: publisher-strict-gate-${{ github.sha }}-${{ github.run_id }}
+          name: publisher-strict-gate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/publisher-strict-gate.json
           if-no-files-found: warn
           retention-days: 14
@@ -345,6 +345,29 @@ jobs:
           uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py inventory-inputs \
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --receipt "$PIPELINE_WORK/receipts/inventory.json"
+      - name: Reconcile Bronze storage and source coverage
+        id: bronze
+        if: always() && steps.environment.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bronze_reconcile.py \
+            --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve Bronze receipts before downstream processing
+        id: bronze_artifact
+        continue-on-error: true
+        if: always() && steps.environment.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: bronze-reconciliation-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/atlas-pipeline/receipts/bronze-reconciliation.json
+            ${{ runner.temp }}/atlas-pipeline/receipts/input-publication.json
+            ${{ runner.temp }}/atlas-pipeline/receipts/inventory.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Receive only inputs for the fixed executable adapters
         id: receive
         continue-on-error: true
@@ -516,14 +539,17 @@ jobs:
         if: always() && steps.gate.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: hf-experiment-pipeline-${{ github.sha }}-${{ github.run_id }}
+          name: hf-experiment-pipeline-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/atlas-pipeline/receipts/*.json
             ${{ runner.temp }}/atlas-pipeline/output
           if-no-files-found: error
           retention-days: 14
       - name: Preserve partial-release failure as the workflow outcome
-        if: always() && (steps.inputs.outcome == 'failure' || steps.receive.outcome == 'failure')
+        if: >-
+          always() && (steps.inputs.outcome == 'failure' ||
+          steps.bronze.outcome != 'success' || steps.bronze_artifact.outcome != 'success' ||
+          steps.receive.outcome == 'failure')
         run: exit 1
 
   # oidc-v01-initial-activation-2026-12
