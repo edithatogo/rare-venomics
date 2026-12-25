@@ -2090,7 +2090,7 @@ class OfflineCoverageTests(unittest.TestCase):
         self.assertEqual(record["source_files"], source_files)
         self.assertFalse(record["scientific_admission"])
 
-    def test_validate_inventories_accepts_verified_and_failed_releases(self):
+    def test_validate_inventories_requires_canonical_known_output_ids(self):
         bundle = self.base / "bundle"
         bundle.mkdir()
         plan_sha = "a" * 64
@@ -2117,7 +2117,7 @@ class OfflineCoverageTests(unittest.TestCase):
                     "hub_revision": HUB_PARENT,
                     "manifest_sha256": "c" * 64,
                     "source_revision": PRODUCER,
-                    "run_id": "run-1",
+                    "run_id": "sha256:" + "0123456789abcdef" * 4,
                     "status": "published_verified",
                     "prefix": f"gold/experiments/exp-1/{analysis_id}",
                     "plan_sha256": plan_sha,
@@ -2128,13 +2128,7 @@ class OfflineCoverageTests(unittest.TestCase):
             ],
         }
         whole_path = bundle / "rare-disease-hub-inventory.json.whole-release.json"
-        write_json(whole_path, whole)
-        inv = {
-            **whole,
-            "cohort_inputs": [],
-            "whole_release_receipt_sha256": evidence.digest(whole_path.read_bytes()),
-        }
-        write_json(bundle / "rare-disease-hub-inventory.json", inv)
+
         fake_plan = types.SimpleNamespace(
             sha256=plan_sha,
             value={"experiment_id": "exp-1"},
@@ -2145,13 +2139,38 @@ class OfflineCoverageTests(unittest.TestCase):
             "releases": ["rel-1"],
             "cohorts": [],
         }
+
+        def receive():
+            write_json(whole_path, whole)
+            inv = {
+                **whole,
+                "cohort_inputs": [],
+                "whole_release_receipt_sha256": evidence.digest(whole_path.read_bytes()),
+            }
+            write_json(bundle / "rare-disease-hub-inventory.json", inv)
+            return evidence.validate_inventories(self.base, bundle, frozen)
+
         with (
             patch.object(evidence.pipeline, "read_plan", return_value=fake_plan),
             patch.object(evidence.cohort_inputs, "plan_selections", return_value={}),
             patch.object(evidence.cohort_inputs, "verify_selected_receipts", return_value={}),
         ):
-            observed = evidence.validate_inventories(self.base, bundle, frozen)
-        self.assertEqual(observed, {})
+            self.assertEqual(receive(), {})
+            for invalid in (
+                "run-1",
+                "e" * 64,
+                "sha256:" + "e" * 63,
+                "sha256:" + "e" * 65,
+                "sha256:" + "E" * 64,
+                "sha256:" + "g" * 64,
+                "sha512:" + "e" * 64,
+                "sha256:" + "e" * 64 + "\n",
+                None,
+            ):
+                with self.subTest(run_id=invalid):
+                    whole["known_outputs"][0]["run_id"] = invalid
+                    with self.assertRaisesRegex(evidence.pub.ReleaseError, "known output"):
+                        receive()
 
     def test_preserve_dry_run_upload_and_already_published_paths(self):
         root = self.base / "repo"
