@@ -22,7 +22,7 @@ replace the checker. It uses the documented
 deprecated OptionParser path, skips entire comment subtrees, and avoids
 assuming that every leaf node has rawsource. Visible-node reconstruction
 otherwise remains unchanged. The documented API was inspected at
-https://github.com/docutils/docutils/blob/2cfdc3fa4004522c20f582f7365e8f774b36d903/docutils/docs/dev/hacking.rst .
+the [pinned Docutils documentation][docutils-api].
 That mirror revision is not evidence that the exact locked wheel has
 executed successfully.
 
@@ -92,4 +92,16 @@ on the basis of this unexecuted driver.
 
 ## First actual qualification, 25 December
 
-PR #468 run 51684682963, job 159768241923, built the derivative using the pinned backend; all four builder and four parser regressions and the 18-package environment check passed. The independently downloaded and verified artifact 17806729971 establishes the exact wheel and sdist digests in `qualified-build.json`. The legacy assessment still failed on its old dependency combination, but its unscored failure artifact 17808532648 was successfully retained and verified. The receiving candidate requires each fresh build to match the verified wheel bytes, retains the other 16 dependency pins, verifies installed local-wheel and three module identities, and executes the original native assessment and independent receiving gates. No assessment acceptance is inferred from the first build.
+PR #468 run 51684682963, job 159768241923, built the derivative using the pinned
+backend; all four builder and four parser regressions and the 18-package
+environment check passed. The independently downloaded and verified artifact
+17806729971 establishes the exact wheel and sdist digests in
+`qualified-build.json`. The legacy assessment still failed on its old dependency
+combination, but its unscored failure artifact 17808532648 was successfully
+retained and verified. The receiving candidate requires each fresh build to
+match the verified wheel bytes, retains the other 16 dependency pins, verifies
+installed local-wheel and three module identities, and executes the original
+native assessment and independent receiving gates. No assessment acceptance is
+inferred from the first build.
+
+[docutils-api]: https://github.com/docutils/docutils/blob/2cfdc3fa4004522c20f582f7365e8f774b36d903/docutils/docs/dev/hacking.rst

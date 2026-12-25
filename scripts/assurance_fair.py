@@ -398,6 +398,7 @@ def verified_tool_source() -> Record:
         ),
     }
 
+
 def workflow_execution_identity() -> Record:
     """Capture non-secret runner identifiers; provider readback must corroborate them."""
     run_id = os.environ.get("GITHUB_RUN_ID", "")

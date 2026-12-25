@@ -354,9 +354,7 @@ class ToolSourceTests(unittest.TestCase):
             locate_file=lambda name: self.modules[name],
         )
         mocks = [
-            patch.object(
-                fair.importlib.metadata, "distribution", return_value=self.distribution
-            ),
+            patch.object(fair.importlib.metadata, "distribution", return_value=self.distribution),
             patch.dict(fair.os.environ, {"FAIR_DERIVATIVE_WHEEL": str(self.wheel)}),
             patch.object(fair, "TOOL_WHEEL_SHA256", self.wheel_digest, create=True),
             patch.object(fair, "TOOL_WHEEL_SIZE", len(self.wheel_bytes), create=True),
@@ -473,6 +471,7 @@ class ToolSourceTests(unittest.TestCase):
             fair.run(root, SHA, output)
         launch.assert_not_called()
         self.assertFalse(output.exists())
+
 
 class CaptureTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -687,9 +686,7 @@ class PreassessmentFailureTests(unittest.TestCase):
                     patch.object(
                         fair, "verified_tool_source", side_effect=AssertionError("not verified")
                     ),
-                    patch.object(
-                        fair, "observe_cli", side_effect=AssertionError("not assessed")
-                    ),
+                    patch.object(fair, "observe_cli", side_effect=AssertionError("not assessed")),
                     patch.dict(fair.os.environ, {"FAIR_GITHUB_TOKEN": "invented-token"}),
                 ):
                     result = fair.record_preassessment_failure(root, SHA, output, stage)
@@ -719,9 +716,7 @@ class PreassessmentFailureTests(unittest.TestCase):
                     "tool_source_identity",
                 ):
                     self.assertIsNone(result[field])
-                self.assertEqual(
-                    json.loads((output / "assessment.json").read_text()), result
-                )
+                self.assertEqual(json.loads((output / "assessment.json").read_text()), result)
                 self.assertNotIn("invented-token", json.dumps(result))
                 self.assertEqual(
                     sorted(path.name for path in output.iterdir()), ["assessment.json"]
@@ -748,9 +743,7 @@ class PreassessmentFailureTests(unittest.TestCase):
             with patch.object(fair, "source_bindings", return_value=[]):
                 for invalid in (base, root / "result"):
                     with self.subTest(output=invalid), self.assertRaises(ValueError):
-                        fair.record_preassessment_failure(
-                            root, SHA, invalid, "environment_check"
-                        )
+                        fair.record_preassessment_failure(root, SHA, invalid, "environment_check")
                 fair.record_preassessment_failure(root, SHA, output, "environment_check")
                 first = (output / "assessment.json").read_bytes()
                 with self.assertRaises(ValueError):
@@ -784,7 +777,6 @@ class PreassessmentFailureTests(unittest.TestCase):
                 ):
                     fair.record_preassessment_failure(root, SHA, output, "environment_check")
                 self.assertFalse(output.exists())
-
 
     def test_capture_preflight_rejection_retains_no_assessment(self) -> None:
         for version, identity_error in (
