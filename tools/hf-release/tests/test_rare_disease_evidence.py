@@ -1133,9 +1133,7 @@ class BundleReceivingTests(PublicBundleFixture):
                 evidence, "ThreadPoolExecutor", wraps=evidence.ThreadPoolExecutor
             ) as executor,
         ):
-            rows = evidence.receive_source(
-                self.root, self.work, self.source, self.frozen, self.manifest, self.profile
-            )
+            rows = evidence.receive_source(self.root, self.work, self.source, self.profile)
         executor.assert_called_once_with(max_workers=4)
         self.assertEqual(
             [row["path"] for row in rows],
@@ -1205,6 +1203,7 @@ class BundleReceivingTests(PublicBundleFixture):
 
     def test_reviewed_rights_pin_cannot_be_rebound_as_mutable_code(self):
         self.work.mkdir()
+        shutil.copytree(self.baseline, self.work / "bundle")
         changed = copy.deepcopy(self.review)
         rights = next(
             row
@@ -1220,9 +1219,7 @@ class BundleReceivingTests(PublicBundleFixture):
             patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
         ):
             with self.assertRaises(evidence.pub.ReleaseError):
-                evidence.receive_source(
-                    self.root, self.work, self.source, self.frozen, self.manifest, self.profile
-                )
+                evidence.receive_source(self.root, self.work, self.source, self.profile)
         self.assertFalse((self.work / "source-context.zip").exists())
         self.assertFalse((self.work / "producer-source").exists())
 
@@ -1231,6 +1228,7 @@ class BundleReceivingTests(PublicBundleFixture):
             with self.subTest(kind=kind):
                 work = self.base / kind
                 work.mkdir()
+                shutil.copytree(self.baseline, work / "bundle")
 
                 def change(checkout, kind=kind):
                     if kind == "source":
@@ -1245,14 +1243,52 @@ class BundleReceivingTests(PublicBundleFixture):
                     patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
                 ):
                     with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
-                        evidence.receive_source(
-                            self.root, work, self.source, self.frozen, self.manifest, self.profile
-                        )
+                        evidence.receive_source(self.root, work, self.source, self.profile)
                 self.assertFalse((work / "source-context.zip").exists())
                 self.assertFalse((work / "producer-source").exists())
 
 
 class PublicationBoundaryTests(PublicBundleFixture):
+    def test_archive_uses_producer_files_after_the_publisher_projection_changes(self):
+        # Only the publisher sees changed metadata. The producer fixture,
+        # bundle, file pins and every verifier are the originals.
+        graph = evidence.batch.graph_api
+        regular = graph.ep.regular
+        plan = graph.sources.PLAN
+        changed = self.base / "changed-plan.json"
+        changed.write_bytes(regular(evidence.ROOT, plan).read_bytes() + b"\n")
+
+        def publisher_drift(root, name):
+            if root == evidence.ROOT and name == plan:
+                return changed
+            return regular(root, name)
+
+        with patch.object(graph.ep, "regular", side_effect=publisher_drift):
+            with self.assertRaisesRegex(ValueError, "typed graph source projection differs"):
+                evidence.validate_bundle(self.copy_bundle(), self.source, self.profile)
+            dry = self.dry_receipt()
+            received, _, _, commits = self.preserve(upload=True, expected=dry)
+
+        self.assertEqual(commits, 1)
+        self.assertEqual(received["immutable_planning_readback"]["verified_objects"], 5)
+        self.assertFalse(received["scientific_admission"])
+        self.assertFalse(self.work.exists())
+
+    def test_archive_rejects_changed_producer_projection_during_immutable_readback(self):
+        dry = self.dry_receipt()
+
+        def change_on_readback(checkout):
+            if checkout.is_relative_to(self.work / "remote"):
+                with (checkout / evidence.batch.graph_api.sources.PLAN).open("ab") as output:
+                    output.write(b"\n")
+
+        self.source_change = change_on_readback
+        with self.assertRaisesRegex(ValueError, "typed graph source projection differs"):
+            self.preserve(upload=True, expected=dry)
+        self.assertEqual(len(self.commits), 1)
+        self.assertEqual(self.git_calls[-1][1][:3], ("worktree", "remove", "--force"))
+        self.assertFalse(self.work.exists())
+
     def test_dry_run_has_no_writer_and_keeps_complete_original_and_source_inventory(self):
         receipt, guards, strict, commits = self.preserve()
         self.assertEqual(
@@ -2138,7 +2174,7 @@ class OfflineCoverageTests(unittest.TestCase):
             (bundle / "rare-disease-plan").mkdir(parents=True)
             (bundle / "rare-disease-plan/output-manifest.json").write_bytes(manifest_bytes)
 
-        def fake_receive_source(root, work_dir, source, frozen, manifest, profile):
+        def fake_receive_source(root, work_dir, source, profile):
             with zipfile.ZipFile(work_dir / "source-context.zip", "w", zipfile.ZIP_STORED) as zf:
                 info = zipfile.ZipInfo("LICENSE", date_time=(1980, 1, 1, 0, 0, 0))
                 info.external_attr = (stat.S_IFREG | 0o644) << 16
@@ -2153,7 +2189,6 @@ class OfflineCoverageTests(unittest.TestCase):
         with (
             patch.object(evidence.pub, "public_download", side_effect=fake_download),
             patch.object(evidence, "extract_archive", side_effect=fake_extract),
-            patch.object(evidence, "validate_bundle", return_value=({}, {})),
             patch.object(evidence, "receive_source", side_effect=fake_receive_source),
         ):
             payloads, record = evidence.receive_run(
@@ -2328,6 +2363,7 @@ class OfflineCoverageTests(unittest.TestCase):
             patch.object(evidence.pub, "verify_remote", return_value=[]),
             patch.object(evidence.pub, "public_download", side_effect=fake_dl),
             patch.object(evidence, "extract_archive"),
+            patch.object(evidence, "git", return_value=""),
             patch.object(evidence, "validate_bundle"),
             patch.object(evidence, "verify_source_archive"),
             patch.object(
@@ -2363,6 +2399,7 @@ class OfflineCoverageTests(unittest.TestCase):
             patch.object(evidence.pub, "commit_verified_payloads", side_effect=fake_commit),
             patch.object(evidence.pub, "public_download", side_effect=fake_dl),
             patch.object(evidence, "extract_archive"),
+            patch.object(evidence, "git", return_value=""),
             patch.object(evidence, "validate_bundle"),
             patch.object(evidence, "verify_source_archive"),
             patch.object(
@@ -2430,7 +2467,8 @@ class OfflineCoverageTests(unittest.TestCase):
         def fake_finalize(checkout, generated, run_id):
             return {"studies": [{"study_id": "s1"}], "orchestration": {}}
 
-        def fake_finish(generated, meta):
+        def fake_finish(generated, meta, *, projection_root):
+            self.assertEqual(projection_root, self.base)
             write_json(generated / "output-manifest.json", meta)
             # Mirror generated into bundle/rare-disease-plan so byte comparison passes
             for p in generated.rglob("*"):
