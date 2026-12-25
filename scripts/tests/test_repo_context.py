@@ -8,8 +8,10 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from http.client import HTTPMessage
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import repo_context
@@ -130,6 +132,82 @@ class ContextAdapterTests(unittest.TestCase):
         observed = repo_context.changed_paths(self.root, "HEAD")
         self.assertIn("elsewhere/original.txt", observed)
         self.assertIn("owned/renamed.txt", observed)
+
+    @staticmethod
+    def http_error(code=503, retry_after=None):
+        headers = HTTPMessage()
+        if retry_after is not None:
+            headers["Retry-After"] = retry_after
+        return HTTPError("https://example.invalid", code, "unavailable", headers, io.BytesIO())
+
+    def test_engine_retries_the_same_pinned_get_after_temporary_503(self):
+        errors = [self.http_error(), self.http_error(retry_after="4")]
+        with (
+            patch.object(
+                repo_context, "urlopen", side_effect=[*errors, io.BytesIO(self.payload)]
+            ) as get,
+            patch("time.sleep") as sleep,
+        ):
+            target = repo_context.install_engine(self.root)
+        self.assertEqual(target.read_bytes(), self.payload)
+        url = (
+            "https://raw.githubusercontent.com/edithatogo/repository-standards/"
+            + self.lock["revision"]
+            + "/scripts/work_packages.py"
+        )
+        self.assertEqual(get.call_args_list, [call(url, timeout=30)] * 3)
+        self.assertEqual(sleep.call_args_list, [call(1), call(4)])
+        self.assertTrue(all(error.closed for error in errors))
+
+    def test_engine_stops_after_three_503s_or_an_unsupported_response(self):
+        for code, wait, attempts in [
+            (503, None, 3),
+            (404, None, 1),
+            (503, "6", 1),
+            (503, "later", 1),
+        ]:
+            errors = [self.http_error(code, wait) for _ in range(attempts)]
+            with (
+                self.subTest(code=code, wait=wait),
+                patch.object(repo_context, "urlopen", side_effect=errors) as get,
+                patch("time.sleep") as sleep,
+            ):
+                with self.assertRaises(HTTPError) as raised:
+                    repo_context.install_engine(self.root)
+                self.assertIs(raised.exception, errors[-1])
+                self.assertTrue(all(error.closed for error in errors))
+                self.assertEqual(get.call_count, attempts)
+                self.assertEqual(sleep.call_args_list, [call(1), call(2)][: attempts - 1])
+                self.assertFalse(repo_context.cache_path(self.root, self.lock).exists())
+
+    def test_engine_refuses_ambiguous_retry_after_headers(self):
+        error = self.http_error(retry_after="5")
+        error.headers["Retry-After"] = "120"
+        with (
+            patch.object(
+                repo_context, "urlopen", side_effect=[error, io.BytesIO(self.payload)]
+            ) as get,
+            patch("time.sleep") as sleep,
+            self.assertRaises(HTTPError),
+        ):
+            repo_context.install_engine(self.root)
+        get.assert_called_once()
+        sleep.assert_not_called()
+        self.assertTrue(error.closed)
+        self.assertFalse(repo_context.cache_path(self.root, self.lock).exists())
+
+    def test_engine_never_retries_or_caches_changed_bytes_after_a_503(self):
+        changed = io.BytesIO(b"x" * len(self.payload))
+        with (
+            patch.object(repo_context, "urlopen", side_effect=[self.http_error(), changed]) as get,
+            patch("time.sleep") as sleep,
+            self.assertRaisesRegex(ValueError, "bytes differ"),
+        ):
+            repo_context.install_engine(self.root)
+        self.assertEqual(get.call_count, 2)
+        sleep.assert_called_once_with(1)
+        self.assertTrue(changed.closed)
+        self.assertFalse(repo_context.cache_path(self.root, self.lock).exists())
 
     def test_changed_or_oversized_download_never_installed(self):
         for payload in [b"changed", b"x" * (repo_context.MAX_ENGINE_BYTES + 1)]:

@@ -1,0 +1,64 @@
+{
+  "id": "WP-T00-BRONZE-BOOTSTRAP-01",
+  "objective": "Keep automatic Bronze publication eligible through short service outages when Strict CI installs the pinned work-package engine. Preserve every verification gate.",
+  "status": "active",
+  "milestones": [
+    "T00.context",
+    "T00.strict_code",
+    "T00.hosted_ci",
+    "T09.complete_dataset_backup"
+  ],
+  "integrator": "root",
+  "branch": "fix/bronze-strict-bootstrap-20261225",
+  "pull_request": null,
+  "acceptance": [
+    "Reproduce the HTTP 503 that stopped main Strict 51815920203 and blocked publisher 51815920212 on their first attempts. Preserve the original outcomes and the successful second attempts.",
+    "Retry only the identical locked engine GET after HTTP 503. Permit at most two retries, respect bounded provider waits and stop on an unsupported wait, a different HTTP error or failed byte verification. Check offline cache integrity as before.",
+    "Verify the exact candidate with the installed native hook, protected checks and receiving-main Strict. Confirm the automatic publisher and reconcile the resulting Bronze receipts."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/tracks/t00-governance/plan.md",
+    "conductor/tracks/t00-work-packages/spec.md",
+    "conductor/tracks/t08-graphrag-factorial/plan.md",
+    "conductor/context-engine.json",
+    "research/ci-plan.md",
+    "scripts/bootstrap.py",
+    "scripts/repo_context.py",
+    "scripts/tests/test_repo_context.py",
+    "scripts/publisher_strict_gate.py",
+    ".github/workflows/ci.yml",
+    ".github/workflows/publish-hf.yml",
+    "research/qualification/bronze-bootstrap-2026-12-25/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/repo_context.py",
+        "scripts/tests/test_repo_context.py",
+        "conductor/work-packages/WP-T00-BRONZE-BOOTSTRAP-01.json",
+        "research/qualification/bronze-bootstrap-2026-12-25/README.md",
+        "research/qualification/bronze-bootstrap-2026-12-25/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "path": "research/qualification/bronze-bootstrap-2026-12-25/README.md",
+      "kind": "implementation",
+      "sha256": "3cceb899cb0425f266782a4ba244bdad12952614fe7718f479894a96cf48a42b"
+    },
+    {
+      "path": "research/qualification/bronze-bootstrap-2026-12-25/review.json",
+      "kind": "implementation",
+      "sha256": "b59334d8e0825a3d8acea7c3d65c95c608588913e26098c3dd9407cf50309c1d"
+    }
+  ],
+  "exclusions": [
+    "The pinned adapter is a shared T00 prerequisite with an independent rollback boundary. WP-MAINT-01 is received. Preserve its historical record and the active T08 and T09 reservations. This package changes only the consumer download, its tests and evidence.",
+    "Preserve the engine source, repository, path, lock, digest, size limit, cache, permissions and current-main Strict requirement. No workflow rerun logic, publication retries, source registrations, search, dataset decisions, clinical work or milestone edits."
+  ]
+}

@@ -11,8 +11,10 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
 from pathlib import Path
 from typing import Any, TypedDict, cast
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,8 +82,24 @@ def install_engine(root: Path) -> Path:
     url = (
         f"https://raw.githubusercontent.com/{lock['repository']}/{lock['revision']}/{lock['path']}"
     )
-    with urlopen(url, timeout=30) as response:
-        payload = verified_bytes(response.read(MAX_ENGINE_BYTES + 1), lock)
+    retries = 0
+    while True:
+        try:
+            with urlopen(url, timeout=30) as response:
+                payload = verified_bytes(response.read(MAX_ENGINE_BYTES + 1), lock)
+            break
+        except HTTPError as error:
+            error.close()
+            if error.code != 503 or retries == 2:
+                raise
+            # Do not retry early on a long or unrecognised provider wait.
+            waits = error.headers.get_all("Retry-After", ["0"])
+            if len(waits) != 1 or not re.fullmatch(r"[0-5]", waits[0]):
+                raise
+            retries += 1
+            delay = max(retries, int(waits[0]))
+            print(f"Context engine HTTP 503. Retrying in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as directory:
         temporary = Path(directory) / "work_packages.py"

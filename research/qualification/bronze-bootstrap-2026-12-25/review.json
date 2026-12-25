@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "review_id": "bronze-bootstrap-2026-12-25",
+  "candidate_revision": "7d059d28236b8c96e5ae6b50537e101cbd6a4558",
+  "candidate_kind": "Git tree of the two reviewed code and test files before qualification and package records",
+  "base_revision": "8c47811b28248688fcd992cd0e7f7a2512c56ac4",
+  "scope": "Read-only installation of one pinned prerequisite for automatic Bronze publication. No change to the publisher, its gate, dataset inventory or permissions.",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "integration_review",
+      "scope": "Pinned HTTP transport, bootstrap integration and focused tests"
+    },
+    {
+      "role_id": "R06",
+      "context": "archive_review",
+      "scope": "Error handling, pin and cache invariants, separation of publication authority"
+    }
+  ],
+  "observed": {
+    "prior_http_503": [
+      {
+        "run_id": 51777903462,
+        "attempt": 1,
+        "job_id": 160070292016,
+        "revision": "e102818729d14e35bcbb0793c377ce47c5b64edd"
+      },
+      {
+        "run_id": 51815920203,
+        "attempt": 1,
+        "job_id": 160191460996,
+        "revision": "8c47811b28248688fcd992cd0e7f7a2512c56ac4"
+      }
+    ],
+    "prior_publisher": {
+      "run_id": 51815920212,
+      "first_attempt": {
+        "gate": "failure",
+        "gate_job_id": 160191461257,
+        "hosted_pipeline": "skipped"
+      },
+      "second_attempt": {
+        "gate": "success",
+        "strict_attempt": 2,
+        "hosted_pipeline": "success",
+        "bronze_artifact_id": 17861975383,
+        "verified_bronze_releases": 37
+      }
+    },
+    "test_first": "8edba6fd649040e1a39df542129a0c4fe27b8e9e",
+    "first_fix": "68cf176a49191c5a2530b051f2b468cb687e21a7",
+    "duplicate_header_regression": "9bf784153a08e49be8a6aab884e7ec6156551a4e",
+    "focused": {
+      "context": 17,
+      "hosted_bootstrap": 6,
+      "failed": 0
+    },
+    "new_download": {
+      "verified_bytes": 24519,
+      "sha256": "b1fb81aed5acad32d2f351aaae32aec0bfcb05435deb6aaf48f71e8ed4e0f746",
+      "cold_requests": 1,
+      "warm_requests": 0
+    },
+    "local_http_cases": [
+      {
+        "scenario": "recover",
+        "statuses": [
+          503,
+          503,
+          200
+        ],
+        "result": "verified",
+        "installed": true
+      },
+      {
+        "scenario": "stop",
+        "statuses": [
+          503,
+          503,
+          503
+        ],
+        "result": "HTTP 503",
+        "installed": false
+      },
+      {
+        "scenario": "blocked",
+        "statuses": [
+          403
+        ],
+        "result": "HTTP 403",
+        "installed": false
+      },
+      {
+        "scenario": "missing",
+        "statuses": [
+          404
+        ],
+        "result": "HTTP 404",
+        "installed": false
+      },
+      {
+        "scenario": "wait",
+        "statuses": [
+          503
+        ],
+        "result": "HTTP 503",
+        "installed": false
+      },
+      {
+        "scenario": "duplicate",
+        "statuses": [
+          503
+        ],
+        "result": "HTTP 503",
+        "installed": false
+      },
+      {
+        "scenario": "date",
+        "statuses": [
+          503
+        ],
+        "result": "HTTP 503",
+        "installed": false
+      },
+      {
+        "scenario": "wrong",
+        "statuses": [
+          503,
+          200
+        ],
+        "result": "ValueError",
+        "installed": false
+      },
+      {
+        "scenario": "large",
+        "statuses": [
+          200
+        ],
+        "result": "ValueError",
+        "installed": false
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "R05-CI01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Preserve the pinned GET and Strict checks.",
+      "evidence": [
+        ".github/workflows/ci.yml:56-57",
+        "scripts/bootstrap.py:177",
+        "scripts/repo_context.py:74-108"
+      ],
+      "observation": "The reviewer passed all 23 offline cases on the repaired tree. Repeated requests used the same URL, 30-second timeout and bounded waits. Non-503 responses, timeouts and unsupported waits stopped.",
+      "interpretation": "The existing installer can recover a brief 503 without changing acceptance.",
+      "recommended_action": "Retain the three-request ceiling and fixed source.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-CI02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Reject conflicting retry instructions.",
+      "evidence": [
+        "scripts/repo_context.py:95-100",
+        "scripts/tests/test_repo_context.py:183-197"
+      ],
+      "observation": "Two fields with values 1 and 60 caused the first repair to retry after one second. On recheck, repeated and comma-combined values, including mixed-case duplicates on the second attempt, stopped further requests and cache writes.",
+      "interpretation": "Reading only the first field could retry too early.",
+      "recommended_action": "Read all values and require exactly one supported value when supplied.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-HTTP1",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Respect the provider delay in full.",
+      "evidence": [
+        "scripts/repo_context.py:91-102",
+        "scripts/tests/test_repo_context.py:183-197"
+      ],
+      "observation": "The reviewer independently reproduced the failure with delays of 5 and 120. The regression failed on the intermediate tree and all 17 context tests passed on the repaired tree. Duplicate and ambiguous waits stopped before sleep or installation.",
+      "interpretation": "The final check closes unsupported responses without retrying.",
+      "recommended_action": "Keep the duplicate-header regression.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-HTTP2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Install only verified bytes, including after recovery.",
+      "evidence": [
+        "scripts/repo_context.py:60-108",
+        "scripts/tests/test_repo_context.py:143-212"
+      ],
+      "observation": "The base failed after one synthetic 503. A valid pinned reply could succeed on retry. Persistent errors, wrong sizes and same-size changes failed without installing a file. The reviewer rechecked the unchanged pin and cache gates after the repair.",
+      "interpretation": "Only a fully verified engine can pass to the next stage.",
+      "recommended_action": "Preserve the size, digest, atomic cache and offline checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-HTTP3",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Distinguish transport recovery from hosted acceptance.",
+      "evidence": [
+        "scripts/bootstrap.py:177",
+        "scripts/publisher_strict_gate.py:41-112",
+        "GitHub Actions 51815920212, attempts 1 and 2"
+      ],
+      "observation": "The reviewers used offline fixtures. The integrator observed a prior publisher attempt skipped after failed Strict and a successful rerun on the same source.",
+      "interpretation": "The old rerun is historical evidence only.",
+      "recommended_action": "Require protected checks, receiving-main Strict and a verified automatic Bronze run before declaring delivery.",
+      "status": "held"
+    }
+  ],
+  "attempted_falsification": "Run the new tests on the former implementation, then inject duplicate headers on the initial fix. Exercise standard HTTP handling against a loopback server in fresh directories. Verify the locked download and a cache hit separately.",
+  "adversarial_findings": "Both reviewers independently found a short first delay could mask a second longer delay. Both rechecked the repair. Neither found a remaining blocker.",
+  "strongest_alternative_explanation": "An extended provider outage would still block CI. Success on a later rerun cannot show that the original failures would have cleared within two retries.",
+  "decision_impact": "Bound the retry to HTTP 503 on this single read and fail on conflicting or unsupported waits. Require unchanged verification and protected receiving.",
+  "decision": "Proceed to protected checks with the duplicate-header issue resolved. Preserve prior failures and require actual receiving evidence.",
+  "limitations": [
+    "Local fault sequences used synthetic errors and the pinned public tool. The fresh upstream fetch succeeded immediately and did not reproduce a live outage.",
+    "R01 through R04 are outside this infrastructure-only change. No dataset coverage, rights or scientific conclusion."
+  ],
+  "evidence": [
+    {
+      "path": "scripts/repo_context.py",
+      "sha256": "391097389724d9e00c0c917ac0a384c1da4cd0172c9f57f92676941a7fad1ad8"
+    },
+    {
+      "path": "scripts/tests/test_repo_context.py",
+      "sha256": "50e1aa9c6629809cf721b8955caa7f1b737e619371b543e315e261996a52a41e"
+    },
+    {
+      "path": "scripts/bootstrap.py",
+      "sha256": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c"
+    },
+    {
+      "path": "conductor/context-engine.json",
+      "sha256": "848ba696b6de928536274994230559177b785a5a94aacad41b24f4d605b5e0ba"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "f88c97f85bb57730951aa32031c2aaa8c0ff549c7a0e129f2d29cc3a8bea9b69"
+    },
+    {
+      "path": "scripts/publisher_strict_gate.py",
+      "sha256": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "88cbfe894fdc1065e43d062dcc97c330b44d4e2c9d2d7ec264604e3b9293f3ef"
+    }
+  ]
+}
