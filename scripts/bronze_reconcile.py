@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from collections import Counter
@@ -586,6 +587,132 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
         raise ValueError("reviewed article inventory totals changed")
 
 
+def supplemental_catalogues(root: Path, ref: Record, fixed: Record, pins: dict[str, str]) -> Record:
+    """Keep directory link counts and a dataset-level declaration outside the file census."""
+    doc = checked_document(root, ref["path"], pins)
+    if (
+        pins[ref["path"]] != ref["sha256"]
+        or doc["record_type"] != "supplemental_public_catalogue_counts"
+        or doc["publication"] is not False
+        or doc["whole_archive_complete"] is not False
+        or doc["scientific_admission"] is not False
+        or not readback.same([doc["file_payload_downloads"], doc["newly_qualified_files"]], [0, 0])
+    ):
+        raise ValueError("unexpected public count receipt or transfer claim")
+    prior_by_path = index(doc["prior_sources"], "path")
+    folder = "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+    if prior_by_path.keys() != {
+        folder + "primary-provider-contracts-review.json",
+        folder + "source-metadata-observations.json",
+    }:
+        raise ValueError("missing or unexpected historical catalogue evidence")
+    for prior in prior_by_path.values():
+        if pipeline.digest(pinned(root, prior["path"], pins)) != prior["sha256"]:
+            raise ValueError("historical catalogue evidence changed")
+    m = doc["massive"]
+    directories = index(doc["metabolights"], "source_id")
+    parents = {"MTBLS9306": "MTBLS9306", "MTBLS5430": "MTBLS5430", "MTBLS11304": "PXD056368"}
+    sources = index(fixed["sources"], "source_id")
+    if (
+        directories.keys() != parents.keys()
+        or not (set(parents.values()) | {"PXD057613"}) <= sources.keys()
+        or directories["MTBLS11304"]["companion_to"] != parents["MTBLS11304"]
+        or (m["source_id"], m["provider_id"]) != ("PXD057613", "MSV000096324")
+        or m["file_list_received"] is not False
+        or m["followup"]["selected_fields_match"] is not True
+        or not readback.same([m["matched_rows"], m["provider_file_count"]], [1, 8])
+    ):
+        raise ValueError("unexpected catalogue ID, alias, count or scope")
+    for entry in [m, *directories.values()]:
+        if (
+            entry["publication_approved"] is not False
+            or entry["complete_source_inventory"] is not False
+            or entry["exact_total_bytes"] is not None
+        ):
+            raise ValueError("declaration cannot supply a file inventory or permission")
+    out: Record = {
+        m["provider_id"]: {"source_id": m["source_id"], "declared_files": m["provider_file_count"]}
+    }
+    # Bind the two observed walks and the unavailable companion to this dated review.
+    for key, pages, links in [
+        ("MTBLS9306", 11, 93),
+        ("MTBLS5430", 15, 209),
+        ("MTBLS11304", 0, None),
+    ]:
+        row = directories[key]
+        again = row["followup"]
+        status = 200 if pages else 404
+        digest = pipeline.hex_value(row["listing_index_hash"]) if pages else None
+        if (
+            row["observed_index_walk_complete"] is not bool(pages)
+            or not readback.same(
+                [row["listing_pages"], row["child_directory_links"], row["unvisited_pages"]],
+                [pages, pages - 1 if pages else None, 0],
+            )
+            or not readback.same(row["failed_index_pages"], {} if pages else {"404": 1})
+            or not all(
+                readback.same(
+                    [v["root_http_status"], v["visible_file_links"], v["listing_index_hash"]],
+                    [status, links, digest],
+                )
+                for v in (row, again)
+            )
+        ):
+            raise ValueError("directory observations differ or a missing count was imputed")
+        out[key] = {"source_id": parents[key], "visible_file_links": links}
+    return out
+
+
+def cpic_export_observation(
+    root: Path, ref: Record, additional: object, pins: dict[str, str]
+) -> Record:
+    """The hosted measurement refines an old transport failure. The selection stays closed."""
+    doc = checked_document(root, ref["path"], pins)
+    row = index(additional, "source_id")["CPIC_SQL_database_dump"]
+    sample = doc["measurements"]
+    manifest_path = "research/releases/2026-12-06-cpic-change-history/source-manifest.json"
+    manifest = checked_document(root, manifest_path, pins)
+    if (
+        pins[ref["path"]] != ref["sha256"]
+        or doc["record_type"] != "cpic_export_aggregate_observation"
+        or doc["repository"] != "edithatogo/rare-venomics"
+        or doc["workflow"] != ".github/workflows/t06-cpic-source.yml"
+        or doc["event"] != "workflow_dispatch"
+        or not readback.same(
+            [doc["run_id"], doc["run_attempt"], doc["job_id"], doc["artifact_id"]],
+            [51808172263, 1, 160166759598, 17857705296],
+        )
+        or doc["artifact_member"] != "cpic-export.json"
+        or doc["artifact_digest"]
+        != "sha256:5a370e5a3a8f20de84f40a22a1b3d9637f8dc113c487660d66fb22abd1621f67"
+        or doc["receipt_sha256"]
+        != "558bb779d69e0a769301cac16c27515efbfc72f19a89e45237d2e3dbfd3f2cb6"
+        or doc["source_manifest"] != manifest_path
+        or sample["manifest_sha256"] != pins[manifest_path]
+        or sample["source_tag"] != manifest["source_tag"]
+        or sample["status"] != "observed_pending_review"
+        or pipeline.digest((json.dumps(sample, indent=2) + "\n").encode()) != doc["receipt_sha256"]
+    ):
+        raise ValueError("database measurement differs from the hosted receipt")
+    if (
+        row["state"] != "unselected"
+        or row["release_id"] is not None
+        or doc["publication_approved"] is not False
+        or not readback.same(doc["transfer_credit"], 0)
+        or any(
+            sample[k] is not False for k in ("scientific_admission", "sql_executed", "publication")
+        )
+    ):
+        raise ValueError("database measurement cannot authorize publication")
+    return {
+        "run_id": doc["run_id"],
+        "status": sample["status"],
+        "size_bytes": sample["size_bytes"],
+        "observed_sha256": pipeline.hex_value(sample["sha256"]),
+        "publication": False,
+    }
+
+
 def storage_coverage(
     plan: Plan, spec: Record, snapshots: Record, pins: dict[str, str], verified: set[str]
 ) -> Record:
@@ -674,6 +801,10 @@ def source_coverage(
     fixed = fixed_coverage(selected, observed, verified, head)
     add_provider_listings(plan.root, inputs["provider_listings"], fixed, pins)
     article_listings(plan.root, inputs["article_listings"], fixed, pins)
+    fixed["supplemental_catalogues"] = supplemental_catalogues(
+        plan.root, inputs["supplemental_catalogues"], fixed, pins
+    )
+    export = cpic_export_observation(plan.root, inputs["cpic_export"], rows["additional"], pins)
     if set(inputs["external_snapshots"]) != {"cpic_corpus"}:
         raise ValueError("unaccounted external snapshot")
     specs = inputs["external_snapshots"]["cpic_corpus"]
@@ -717,6 +848,7 @@ def source_coverage(
         "fixed_sources": fixed,
         "cpic": cpic,
         "cpic_storage": storage,
+        "cpic_export": export,
         "input_sha256": pins,
         "outstanding": blockers,
         "status": "incomplete" if any(blockers.values()) else "review_required",
@@ -945,6 +1077,18 @@ def summary(result: Record) -> None:
     )
     print(
         f"- The article register lists {coverage['fixed_sources']['article_media_declared']} non-image media entries. {coverage['fixed_sources']['article_media_unqualified']} are outside the approved selection."
+    )
+    counts = coverage["fixed_sources"]["supplemental_catalogues"]
+    links = ", ".join(
+        f"{key} {rec['visible_file_links'] if rec['visible_file_links'] is not None else 'unknown'}"
+        for key, rec in counts.items()
+        if "visible_file_links" in rec
+    )
+    print(
+        f"- Visible file links in directory indexes for {links}. MassIVE declared {counts['MSV000096324']['declared_files']} files. These counts add no transfer credit."
+    )
+    print(
+        f"- CPIC database measured in run {coverage['cpic_export']['run_id']}. It remains excluded pending review."
     )
     core, additional = coverage["core"], coverage["additional"]
     print(
