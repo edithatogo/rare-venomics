@@ -790,10 +790,12 @@ class ReviewedRegistrationReferenceTests(unittest.TestCase):
             (self.disposition, {"accession": "GSE54321"}),
             (self.disposition, {"source_url": "https://example.invalid/other"}),
             (self.disposition, {"rights_registry_pointer": None}),
+            (self.disposition, {"rights_registry_pointer": "invalid"}),
             (self.registration, {"id": "other"}),
             (self.registration, {"mode": "reuse"}),
             (self.registration, {"manifest_sha256": "not a digest"}),
             (self.reviewed, {"version": None}),
+            (self.reviewed, {"revision_kind": "unknown"}),
         ):
             with self.subTest(change=change):
                 saved = dict(row)
@@ -857,6 +859,30 @@ class ExistingRareDiseaseRegistrationCanaryTests(unittest.TestCase):
     def test_changed_review_evidence_does_not_resolve(self):
         with self.assertRaises(ValueError):
             self.resolve({"kind": "accession", "value": self.ACCESSION}, "f" * 64)
+
+    def test_invented_searchright_observation_matches_only_reviewed_source_edition(self):
+        observation = {
+            "source": "geo",
+            "accession": self.ACCESSION,
+            "version": None,
+            "source_metadata": {"metadata_updated_at": "Jun 28 2022"},
+            "source_receipt_id": "invented-source-receipt",
+            "record_id": "invented-observation",
+            "selection": "candidate",
+            "rights_status": "unverified",
+            "file_availability": "unverified",
+            "scientific_admission": False,
+        }
+        result = self.resolve({"kind": "searchright", "observation": observation})
+        manual = self.resolve({"kind": "accession", "value": self.ACCESSION})
+        self.assertEqual(result["canonical_identity"], manual["canonical_identity"])
+        self.assertEqual(result["registration"], manual["registration"])
+        self.assertEqual(result["file_selection"], manual["file_selection"])
+        observation["source_metadata"] = {"metadata_updated_at": "different edition"}
+        held = self.resolve({"kind": "searchright", "observation": observation})
+        self.assertEqual(held["decision"], "held")
+        self.assertIsNone(held["registration"])
+        self.assertEqual(held["file_selection"], [])
 
 
 if __name__ == "__main__":

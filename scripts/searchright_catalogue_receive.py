@@ -497,6 +497,8 @@ def resolve_registration_reference(
         "provider_revision": reviewed.get("version"),
         "provider_revision_kind": reviewed.get("revision_kind", "provider_version"),
         "aliases": [],
+        "canonical_identity": None,
+        "reference_kind": reference.get("kind"),
         "rights_registry_pointer": disposition.get("rights_registry_pointer"),
         "observation_identity": None,
         "acquisition_authorised": False,
@@ -509,6 +511,8 @@ def resolve_registration_reference(
         url = label(reviewed["source_url"])
         aliases = labels(reviewed["aliases"])
         result["aliases"] = aliases
+        if result["provider_revision_kind"] not in ("provider_version", "source_last_update_date"):
+            return result
         kind = reference.get("kind")
         matches = False
         if kind == "accession":
@@ -542,7 +546,10 @@ def resolve_registration_reference(
         if (
             disposition.get("accession") != accession
             or disposition.get("source_url") != url
-            or not isinstance(disposition.get("rights_registry_pointer"), str)
+            or re.fullmatch(
+                r"/datasets/(0|[1-9][0-9]*)", str(disposition.get("rights_registry_pointer"))
+            )
+            is None
             or originals.get("selection") != "registered_publish"
             or originals.get("release_id") != registration.get("id")
             or registration.get("mode") != "publish"
@@ -558,6 +565,7 @@ def resolve_registration_reference(
         decision="existing_registration",
         reason="reviewed_identity_and_manifest_registration_match",
         registration=dict(registration),
+        canonical_identity=[provider, accession, result["provider_revision_kind"], version],
     )
     return result
 
@@ -658,9 +666,12 @@ def resolve_registered_rare_disease_reference(
     ]
     received_by_url = {label(row["source_url"]): row for row in received}
     require(
-        len(selected) == len(received) == len(received_by_url)
+        len(selected)
+        == len(received)
+        == len(received_by_url)
         == originals.get("selected_original_files")
-        and bool(selected),
+        and bool(selected)
+        and {label(row["source_url"]) for row in selected} == received_by_url.keys(),
         "selected file inventory differs",
     )
     file_selection: list[Record] = []
@@ -680,7 +691,13 @@ def resolve_registered_rare_disease_reference(
             "selected original differs from reviewed receiving",
         )
         file_selection.append(
-            {"path_in_repo": item["path_in_repo"], "size_bytes": size, "sha256": checksum}
+            {
+                "path_in_repo": item["path_in_repo"],
+                "size_bytes": size,
+                "sha256": checksum,
+                "source_record": accession,
+                "source_url": item["source_url"],
+            }
         )
     require(
         len({label(item["path_in_repo"]) for item in file_selection}) == len(file_selection)
