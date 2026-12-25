@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "review_id": "planning-archive-producer-revision-2026-12-25",
+  "candidate_revision": "dc636517409c9150a446304a4816b41504170916",
+  "candidate_kind": "Git tree before review documents and work-package evidence pins",
+  "base_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "scope": "Verify the approved public planning archive against its producer files under the current trusted publisher. Preserve source selection, authority, private boundaries and acceptance gates.",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "integration_review",
+      "scope": "Producer data binding and current verifier across all public archive checks"
+    },
+    {
+      "role_id": "R06",
+      "context": "archive_review",
+      "scope": "Archive authority, immutable readback, preservation and cleanup"
+    }
+  ],
+  "observed": {
+    "offline": {
+      "before_tree": "afa6943493652bd52cdc8e2d105748f8c6c48d89",
+      "before": "Publisher-only drift rejected the valid archive. A changed producer fixture on readback went undetected.",
+      "after": "Both regressions and all 81 focused tests passed on the corrected code tree.",
+      "verified_public_replay": {
+        "producer_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+        "run_id": 50565030576,
+        "run_attempt": 1,
+        "artifact_id": 17341066182,
+        "artifact_bytes": 251041,
+        "artifact_sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+        "artifact_members": 61,
+        "companion_sha256": "cc31c28b119f1d32e1a1c5b2de5ec62c01b8a2ff85ef6411a415936afcdcfca8",
+        "companion_members": 71,
+        "payload_count": 5,
+        "previous_verified_hosted_run": 51757743265,
+        "upload": false
+      }
+    },
+    "prior_attempt": {
+      "id": 51795783091,
+      "artifact_id": 17853761808,
+      "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+      "archive_sha256": "e76c7b81d860695312631c1a20ba602267c7cbccf333e9ea6cb17c9720183f55",
+      "dry_run_sha256": "b0da601ae14367ff540e4a164e9c1dd32d0ecefb9fbc65104850327e281cd1e1",
+      "status": "failed",
+      "failure_stage": "bundle_validation",
+      "failure_type": "ValueError",
+      "publication_receipt_present": false
+    },
+    "same_schedule_bronze": {
+      "artifact_id": 17852944648,
+      "artifact_sha256": "cbb3a73c82011fd9f066ebeb6b197bf1ac7c99001b8584c761f391c00ffdefd2",
+      "registered": 36,
+      "verified_entries": 328,
+      "distinct_paths": 323,
+      "distinct_objects": 326,
+      "repeated_entries": 2,
+      "verified_distinct_bytes": 51250419706
+    }
+  },
+  "findings": [
+    {
+      "id": "R05-A01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Use one producer revision for original bundle checks, regeneration, both seals and immutable readback.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py:558-564,778-785,836-844,893-900,1490-1491",
+        "scripts/rare_disease_batch.py:242,284,620",
+        "scripts/studies_orchestrator.py:246-247,283",
+        "tools/hf-release/tests/test_rare_disease_evidence.py:1251-1289"
+      ],
+      "observation": "The reviewer traced producer files through each public check while verifier imports stayed current. The integrator observed the two projection regressions fail before repair and pass afterwards.",
+      "interpretation": "Publisher catalogue changes can no longer substitute new projection files during this replay.",
+      "recommended_action": "Retain root propagation and both projection regressions.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-A02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Reject malformed or unrelated producer revisions and clean up on failure.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py:879-901,1490-1493"
+      ],
+      "observation": "The reviewer exercised four offline cases and synthetic probes. Invalid revisions and failed ancestry stopped before checkout. Fresh and repeat paths used the expected root and injected failures removed the checkout.",
+      "interpretation": "The helper maintains the ancestry and lifetime constraints.",
+      "recommended_action": "Keep checkout validation and unconditional cleanup together.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-P1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Preserve all authority and byte checks when receiving a historical archive.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py:879-950,1490-1493",
+        "scripts/rare_disease_batch.py:284,620",
+        "scripts/studies_orchestrator.py:246-247,283"
+      ],
+      "observation": "The reviewer confirmed full ancestor binding, current imports and unchanged source, rights and canonical comparisons. Four offline tests and synthetic rejection and cleanup checks passed.",
+      "interpretation": "The repair changes the projection data location while keeping current verification rules.",
+      "recommended_action": "Keep historical code out of the import path and reject any changed producer data.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-P2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Preserve occupied paths and parent-bound publication.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py:1431-1499",
+        "tools/hf-release/publisher.py:848-867"
+      ],
+      "observation": "Existing paths are checked before additions. A publication remains parent-bound and every selected object and the companion are reread.",
+      "interpretation": "Publication scope and overwrite protections remain unchanged.",
+      "recommended_action": "Preserve the full readback before recording success.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-P3",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Verify recovery through the actual trusted publisher.",
+      "evidence": [
+        "GitHub Actions 51795783091, artifact 17853761808",
+        "GitHub Actions 51795783091, artifact 17852944648"
+      ],
+      "observation": "The scheduled Bronze transfer passed and the public planning check failed in dry validation. Both reviewers confined live transport checks to synthetic doubles.",
+      "interpretation": "The hosted outcome remains open at review time.",
+      "recommended_action": "Preserve the failure. Require successful receiving-main checks, matching dry and upload inventories and complete immutable readback. Verify the schedule independently.",
+      "status": "held"
+    }
+  ],
+  "attempted_falsification": "Vary only the publisher projection, then only the producer fixture on immutable readback. Exercise malformed revisions, ancestry rejection, failed validation, new and repeated publication and cleanup. Replay the exact previously approved public ZIP with current code.",
+  "adversarial_findings": "The former paths rejected a valid historical projection and missed the simulated readback change to producer files. Both targeted failures reversed with the fix. Independent reviewers reported no blocking disagreement.",
+  "strongest_alternative_explanation": "The failure receipt contains the exception type and stage only. A different validation check could also raise ValueError. The local reproduction isolates a real cause for the pinned public archive but cannot establish a hosted recovery.",
+  "decision_impact": "Keep the original failed attempt and the separate successful Bronze receipt. Require a new hosted result before accepting remote retention.",
+  "decision": "Proceed to protected checks on the reviewed code. Hosted recovery remains a separate gate.",
+  "limitations": [
+    "R01 through R04 are outside this engineering repair. No clinical, analytical or scientific decision.",
+    "Reviewers inspected the projection regressions statically and used offline doubles for their independent probes. The integrator ran the focused suite and the local replay of the approved public archive. No independent reviewer accessed live remote data."
+  ],
+  "evidence": [
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "a024b573ac7e4027e1ac3c129b31352169b88a8466ffc4206bb7920551d27c3e"
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "e43fd0e1c96b282b2c99d4cd7e6081dcc4ecffcd4b62a58d4b8c1118f3b340c2"
+    },
+    {
+      "path": "tools/hf-release/rare_disease_evidence.py",
+      "sha256": "33de3de3e1638b2e8509cbcd632efaa9e38b859de97a252a6e437c58b59984d7"
+    },
+    {
+      "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+      "sha256": "3f41026da74f4c6efb1508c7ce7a0aad18d180d17a965776b4925ebe4816b556"
+    }
+  ]
+}

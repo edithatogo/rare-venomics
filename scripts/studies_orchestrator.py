@@ -280,7 +280,8 @@ def catalogue_evidence(
         "evidence_graph": graph,
         "evidence_definitions": definitions,
         "evidence_designs": {
-            stage["id"]: evidence.prepare_study(graph, stage) for stage in definitions["stages"]
+            stage["id"]: evidence.prepare_study(graph, stage, root=root)
+            for stage in definitions["stages"]
         },
         "catalogue_cohorts": states,
     }

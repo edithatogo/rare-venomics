@@ -213,7 +213,13 @@ def retain_design(output: Path, result: Record) -> None:
         )
 
 
-def finish_manifest(output: Path, metadata: Record, *, private_root: Path | None = None) -> Record:
+def finish_manifest(
+    output: Path,
+    metadata: Record,
+    *,
+    private_root: Path | None = None,
+    projection_root: Path = ROOT,
+) -> Record:
     ep.require(not (output / "output-manifest.json").exists(), "run already sealed")
     objects = [
         file_pin(output, path.relative_to(output).as_posix())
@@ -233,7 +239,7 @@ def finish_manifest(output: Path, metadata: Record, *, private_root: Path | None
     else:
         write_json(output, "output-manifest.json", manifest)
     # Reopen every retained file. A successful write is not a clean readback.
-    verify_run(output, private_root=private_root)
+    verify_run(output, private_root=private_root, projection_root=projection_root)
     return manifest
 
 
@@ -263,7 +269,9 @@ def verify_objects(output: Path, manifest: Record) -> dict[str, Record]:
     return expected
 
 
-def verify_run(output: Path, *, private_root: Path | None = None) -> Record:
+def verify_run(
+    output: Path, *, private_root: Path | None = None, projection_root: Path = ROOT
+) -> Record:
     manifest, _ = read_json(ep.regular(output, "output-manifest.json"))
     if manifest.get("mode") == "private-replay":
         import kabuki_replay_outputs
@@ -272,7 +280,8 @@ def verify_run(output: Path, *, private_root: Path | None = None) -> Record:
         return kabuki_replay_outputs.verify(output, manifest, root=private_root or ROOT)
     expected = verify_objects(output, manifest)
     graph, _ = read_json(ep.regular(output, "graph.json"))
-    graph_api.validate_graph(graph)
+    # Historical public projections use the producer's data with this verifier.
+    graph_api.validate_graph(graph, root=projection_root)
     inventory, inventory_raw = read_json(ep.regular(output, "input-inventory.json"))
     ep.require(
         graph["inventory_sha256"] == ep.digest(inventory_raw)
@@ -608,6 +617,7 @@ def finalize_orchestration(root: Path, output: Path, run_id: str) -> Record:
                 "uploaded": False,
             },
         },
+        projection_root=root,
     )
 
 

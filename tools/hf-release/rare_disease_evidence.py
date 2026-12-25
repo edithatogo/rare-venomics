@@ -17,7 +17,9 @@ import subprocess
 import sys
 import time
 import zipfile
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, cast
 from urllib.parse import urlencode
@@ -553,11 +555,13 @@ def source_pins(frozen: Record, manifest: Record, profile: Record) -> dict[str, 
     return dict(sorted(pins.items()))
 
 
-def validate_bundle(bundle: Path, source: Record, profile: Record) -> tuple[Record, Record]:
+def validate_bundle(
+    bundle: Path, source: Record, profile: Record, *, projection_root: Path = ROOT
+) -> tuple[Record, Record]:
     run_dir = bundle / "rare-disease-plan"
     candidate = read_json(pub.local_path(run_dir, "output-manifest.json"))
     require(candidate.get("mode") == "dry-run", "only public dry runs may be preserved")
-    manifest = batch.verify_run(run_dir)
+    manifest = batch.verify_run(run_dir, projection_root=projection_root)
     frozen = read_json(pub.local_path(run_dir, "frozen-inventory.json"))
     graph = read_json(pub.local_path(run_dir, "graph.json"))
     require(
@@ -836,6 +840,7 @@ def verify_canonical_run(checkout: Path, work: Path, frozen: Record, manifest: R
             for key, value in template.items()
             if key not in {"schema_version", "record_type", "objects"}
         },
+        projection_root=checkout,
     )
     actual = bundle / "rare-disease-plan"
     expected_paths = {
@@ -871,15 +876,24 @@ def mutable_code_path(name: str) -> bool:
     }
 
 
-def receive_source(
-    root: Path, work: Path, source: Record, frozen: Record, manifest: Record, profile: Record
-) -> list[Record]:
-    revision = source["head_revision"]
+@contextmanager
+def producer_checkout(root: Path, work: Path, source: Record) -> Iterator[Path]:
+    """Use the verified producer revision as data only, including during readback."""
+    revision = pipeline.hex_value(source["head_revision"], 40)
     git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     checkout = work / "producer-source"
     git(root, "worktree", "add", "--detach", str(checkout), revision)
     try:
-        # Both functions are current trusted imports; no code in checkout is executed.
+        yield checkout
+    finally:
+        git(root, "worktree", "remove", "--force", str(checkout))
+
+
+def receive_source(root: Path, work: Path, source: Record, profile: Record) -> list[Record]:
+    with producer_checkout(root, work, source) as checkout:
+        manifest, frozen = validate_bundle(
+            work / "bundle", source, profile, projection_root=checkout
+        )
         require(
             batch.source_identity(checkout) == manifest["code"],
             "recorded producer code differs from its canonical Git source",
@@ -934,8 +948,6 @@ def receive_source(
                 info.external_attr = (stat.S_IFREG | 0o644) << 16
                 archive.writestr(info, raw)
         return [item for _, _, item in received]
-    finally:
-        git(root, "worktree", "remove", "--force", str(checkout))
 
 
 def target(api: Any) -> str:
@@ -1120,8 +1132,7 @@ def receive_run(
         "private-replay",
     }:
         raise PlanningHeld("producer_mode_outside_public_planning_profile")
-    manifest, frozen = validate_bundle(bundle, source, profile)
-    source_files = receive_source(root, work, source, frozen, manifest, profile)
+    source_files = receive_source(root, work, source, profile)
     members = [
         {
             "path": name,
@@ -1476,7 +1487,8 @@ def preserve(
             )
             destination = remote / str(number)
             extract_archive(cached, destination, dict(source), profile)
-            validate_bundle(destination, source, profile)
+            with producer_checkout(root, remote, source) as checkout:
+                validate_bundle(destination, source, profile, projection_root=checkout)
             companion = downloaded[prefix + "/source-context.zip"]
             verify_source_archive(companion, record["source_files"])
         receipt["immutable_planning_readback"] = {
