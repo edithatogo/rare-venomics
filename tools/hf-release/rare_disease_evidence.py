@@ -687,7 +687,8 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
             and row["status"] == "published_verified"
             and type(row["completion_eligible"]) is bool
             and row["outcome"] == ("complete" if row["completion_eligible"] else "failed")
-            and bool(re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", row["run_id"])),
+            and isinstance(row["run_id"], str)
+            and bool(re.fullmatch(r"sha256:[0-9a-f]{64}", row["run_id"])),
             "known output contains unreviewed fields",
         )
         for key in ("analysis_id", "manifest_sha256", "plan_sha256", "input_receipts_sha256"):

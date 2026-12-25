@@ -9,7 +9,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "test/received-public-silver-catalogue-20261225",
+  "branch": "fix/reconcile-public-planning-receipts",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -28,7 +28,8 @@
     "Automatically select only completed successful main-branch public planning runs within the reviewed finite source/member profile on the existing publisher schedule, with an explicit manual target. Reconcile the complete bounded provider list, retain failures, bind upload to its exact dry-run selection, and reject unsupported inputs, private content, conflicting occupied destinations and stale authority without overwriting; a partially retained family is not complete until every expected object verifies.",
     "Receive the bounded area-context catalogue contribution for the two exact public Digital Equity ABS-derived tables already qualified in PR460. Retain separate source population support, types, nulls and exact output identities. Require actual hosted regression and complete Strict CI, independent applicable review and protected receiving; the catalogue entry cannot grant publication or scientific admission.",
     "RV-A4 successor only: receive the held glycomics scalar and feature mapping contracts after incumbent area-context receiving. Qualify the exact test-first and implementation candidates on GitHub Actions, including a separate synthetic typed Parquet and DuckDB receipt preserving zero, null, source units, structural-resolution and mapping holds and composite dataset/sample/feature joins. Preserve the existing AIHW generator, approved release families, five earlier modalities, sole publisher, source rights and scientific admission. No real-source registration, mapping activation, publication or analysis authority from the synthetic receipt.",
-    "Receive the exact historically published AIHW aggregate into the Silver plan by a byte-pinned existing receiving receipt, exposing immutable normalization-specific table URIs and historical publication/remote-read verification without claiming fresh execution, scientific admission or mapping acceptance. Preserve all unmaterialized descriptors and area-context holds. Require actual test-first RED, current-base hosted GREEN, independent review and protected receiving."
+    "Receive the exact historically published AIHW aggregate into the Silver plan by a byte-pinned existing receiving receipt, exposing immutable normalization-specific table URIs and historical publication/remote-read verification without claiming fresh execution, scientific admission or mapping acceptance. Preserve all unmaterialized descriptors and area-context holds. Require actual test-first RED, current-base hosted GREEN, independent review and protected receiving.",
+    "Require the producer's canonical run IDs on every known output in public planning receipts. Reject malformed IDs and retain the complete archive, source, profile, current-main, dry-run selection and immutable readback gates."
   ],
   "context": [
     "AGENTS.md",
@@ -107,7 +108,8 @@
         "research/qualification/rd-hub-retention-2026-12-20/README.md",
         "scripts/tests/test_silver_feature_lake.py",
         "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "research/qualification/silver-contracts-2026-12-19/qualify_glycomics.py"
+        "research/qualification/silver-contracts-2026-12-19/qualify_glycomics.py",
+        "research/qualification/rd-hub-retention-2026-12-20/known-output-review-2026-12-25.json"
       ]
     },
     {
@@ -150,6 +152,11 @@
       "path": "tools/hf-release/silver_release.py",
       "sha256": "1ec7f29226e62458412ed1a9b30ed2cffd8165d23630ece4f3adcf604f6fb5f6",
       "source_sha": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rd-hub-retention-2026-12-20/known-output-review-2026-12-25.json",
+      "sha256": "dbaa59e860fc96dbf213b3d8bd40d2c5c6be32d621e148db3cf312d2d455c299"
     }
   ],
   "exclusions": [
@@ -179,5 +186,5 @@
     "PR462's bounded area-context descriptor was received at 0b291040788d0f3ee2e51160d227e7fbe37ed81a with exact changed-file identities and successful receiving-main Strict 51589246803; distinct publisher 51589246748 failed. PR467 is the serial successor for the held generic glycomics storage contract and invented fixtures only. PR466 retains its existing separate diagnostic-only owner reservations. No publication, real source registration, acquisition, mapping activation or scientific admission; retain existing evidence and package status.",
     "PR467's synthetic-only glycomics increment received at 2138e0a44202d93f038ba28750c0b7e351745b3a with successful receiving-main Strict 51685231347. PR470 is its bounded successor for the already-published public aggregate descriptor only; original hosted publication 50564610729 and immutable receipt retained. Current main cd50f4d490fdb6e13d56f516781aa03f0728d90e. Do not modify original release or receiving receipt, source rights, scientific gates, planned table promotion, GraphRAG graph contents, or publisher behavior. Separate #469 registration remains reserved."
   ],
-  "pull_request": 470
+  "pull_request": null
 }

@@ -107,3 +107,20 @@ change and are not counted as scientific passes.
 
 Static receiving does not establish the final execution result. Actual hosted
 run links and immutable publication receipts remain the acceptance evidence.
+
+## Known output IDs, 25 December 2026
+
+[Scheduled run 51737574808][rd-id-run] stopped during bundle validation before
+upload. All 43 known outputs in the approved archive use the producer's
+`sha256:` prefix and 64 lowercase hexadecimal characters. The receiver
+rejected the colon. The old test used a plain ID that the producer cannot emit.
+
+The [independent review][rd-id-review] records the producer comparison
+(R05-ID-01) and malformed receipt checks (R06-ID-01). The corrected receiver
+verified all 61 archive members and 71 source and notice files in a local
+replay. A valid ID format alone proves neither identity nor eligibility for
+reuse. Retention still requires a hosted dry run, the same selection at
+publication and complete immutable readback.
+
+[rd-id-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51737574808
+[rd-id-review]: known-output-review-2026-12-25.json

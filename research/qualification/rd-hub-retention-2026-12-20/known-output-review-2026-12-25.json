@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "review_id": "planning-known-output-2026-12-25",
+  "candidate_revision": {
+    "base": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+    "files_sha256": {
+      "tools/hf-release/rare_disease_evidence.py": "a4408b2d1a909b9d270685a1f8c1f0d90fca15667e8f4ddd488d48754faa8714",
+      "tools/hf-release/tests/test_rare_disease_evidence.py": "e2076484e81883af14fdf147a6690f788a24f99bae21b7483d058ef42e99b822"
+    }
+  },
+  "scope": "Public planning metadata transport. No scientific analysis, publication or change of approved source scope.",
+  "execution_mode": "Two independent read-only agent contexts checked the exact diff with invented records. The integrator separately verified the approved public archive in ephemeral storage.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "ocr_engineering"
+    },
+    {
+      "role_id": "R06",
+      "context": "ocr_evidence"
+    }
+  ],
+  "observed": {
+    "failed_run": 51737574808,
+    "failure_stage": "bundle_validation",
+    "failure_type": "ReleaseError",
+    "public_seed": {
+      "run_id": 50565030576,
+      "run_attempt": 1,
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "artifact_id": 17341066182,
+      "artifact_name": "rare-disease-plan-50565030576-1",
+      "size_bytes": 251041,
+      "sha256": "452d79fb8ec3c0d51eb07c770a6607178e32f510edfb6c687bece86e3ffd3268",
+      "output_manifest_sha256": "a665e49dcc6ba38fd6917d0409ad3d964e4ed63fbf7eda2ac9a9fe52385f5119"
+    },
+    "known_outputs": 43,
+    "original_receiver": "Rejected a canonical producer ID and accepted the test-only plain ID.",
+    "corrected_receiver": {
+      "members": 61,
+      "source_and_notice_files": 71,
+      "payloads": 5,
+      "native_analysis_executed": false,
+      "upload_attempted": false
+    },
+    "regression": "tools/hf-release/tests/test_rare_disease_evidence.py::OfflineCoverageTests.test_validate_inventories_requires_canonical_known_output_ids"
+  },
+  "findings": [
+    {
+      "id": "R05-ID-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Match the canonical run ID produced and consumed by the pipeline.",
+      "evidence": [
+        "scripts/experiment_pipeline.py:738,1130-1135",
+        "tools/hf-release/pipeline.py:599-602,668-678",
+        "tools/hf-release/rare_disease_evidence.py:669-701",
+        "tools/hf-release/tests/test_rare_disease_evidence.py:2093-2174"
+      ],
+      "observation": "The original character class excluded the colon. The reviewer tested four valid and 29 invalid examples, a missing ID, a malformed last item and the 100-row limit.",
+      "interpretation": "Only the known output ID has this format. The planning manifest and numeric Actions IDs keep their own formats.",
+      "recommended_action": "Enforce the full producer format and retain semantic verification.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-ID-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Keep the approved metadata transport boundary closed.",
+      "evidence": [
+        "tools/hf-release/rare_disease_evidence.py::validate_inventories",
+        "tools/hf-release/rare_disease_evidence.py::preserve",
+        "research/experiments/rare-disease-evidence.json"
+      ],
+      "observation": "The reviewer rejected 14 malformed IDs, a contradictory outcome, a changed prefix, unexpected fields, unverified status, a mismatched receipt digest and 101 rows.",
+      "interpretation": "The change leaves source selection, scope, upload authority and immutable readback intact.",
+      "recommended_action": "Verify the hosted publisher and its complete readback on main.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": "A zero digest and duplicate rows can satisfy the isolated format check. This check cannot establish identity, uniqueness or eligibility for reuse.",
+  "attempted_falsification": "The regression recomputes the outer receipt digest for each input. It failed on the prior receiver and passed with one canonical and nine malformed examples after the change.",
+  "strongest_alternative_explanation": "The format error could mask a subsequent provider or publication failure. The approved ZIP passed the full receiving path locally, without exercising the writer.",
+  "decision_impact": "Support the bounded transport correction. Require hosted verification and immutable readback before claiming retention. No scientific admission."
+}
