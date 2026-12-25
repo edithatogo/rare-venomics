@@ -47,14 +47,22 @@ scientific and external certification acceptance remain distinct.
   source-specific rights, and receive any eligible durable CI-readable release.
   A replacement transport carrier is not the original archive; regenerated
   or redacted bytes cannot silently replace historical pins.
-- [ ] Complete source inventory and rights checks for the 18 pending
-  envenomation sources (`envenomation-archive-2026-12-18/coverage.json`) and
-  qualify the `2026-12-11` CPIC storage increment without altering immutable
-  historical `2026-12-06` scientific pins.
-- [ ] Run the existing `publish-hf.yml` (`hosted-pipeline`) for reviewed eligible
-  inputs, then reconcile immutable readback against the complete source/file
-  denominator. Keep missing, held, failed and duplicate dispositions explicit;
-  a count of registered releases alone does not prove complete dataset backup.
+- [x] Verify the [49 registered inputs on 25 December](https://github.com/edithatogo/rare-venomics/actions/runs/51777934994).
+  Of these, 36 releases contain 326 distinct objects under `bronze/` at their
+  respective revisions. The 15 selected files in each earlier CPIC snapshot
+  and the eight reviewed supplements were included.
+- [x] Receive [provider listings](https://github.com/edithatogo/rare-venomics/actions/runs/51791614965)
+  for nine fixed sources. Keep their counts separate from complete inventories.
+- [ ] Confirm immutable readback for the two newly qualified dated workbooks
+  and the notice. Preserve both prior snapshot registrations and scientific pins.
+- [ ] Resolve the remaining inventory and rights checks for the 18 fixed
+  sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
+  Track missing and failed transfers independently of whole-source coverage.
+  Use [the receiving guide][bronze-receiving] for
+  the scoped `hosted-archive` and full `hosted-pipeline` checks.
+- [ ] Reconcile the complete file inventory and the two private reference
+  members before completing this milestone. A verified registered batch
+  provides evidence only for its selected objects.
 
 ## Phase 2 — Silver lake and GraphRAG (`T08.silver_feature_lake`, `T08.layered_hybrid_graphrag`)
 
@@ -92,10 +100,9 @@ scientific and external certification acceptance remain distinct.
   Reuse the producer graph rather than rebuild it for each shard. Keep the
   metadata-only dry-run boundary, reject stale or corrupted payloads, and
   retain append-only retry artifacts. No forced branch resets.
-- [ ] Qualify scheduled discovery writer execution independently of shell
-  fixtures and read-only PR runs. Recover report-only orphan branches without
-  resetting them, preserve existing intake PRs across main advances, reject
-  ambiguous multiple candidates, and retain API failures.
+- [x] Verify a scheduled discovery write and its merged report independently
+  of the manual run. Check branch recovery, advancing main, ambiguous PRs
+  and failed API calls separately in the existing 14 shell fixtures.
 - [ ] Consolidate other redundant single-purpose workflows only after matching
   triggers, permissions, source pins, resource budgets and acceptance gates.
   Keep the trusted Hub publisher and independent scientific/privacy lanes
@@ -106,11 +113,16 @@ with exact-tree native-hook and 44-command receiving verification. The manual
 [discovery run 50478920377][discovery-writer] also exercised the real same-run
 handoffs for the two original metadata-only shard-zero tranches and opened
 [bot-authored PR433][discovery-pr] after the
-owner enabled the required repository setting. This proves the actual writer
-path and manual invocation; a scheduled invocation remains a separate pending
-observation. The broader workflow milestone and remaining consolidation stay
-open in the canonical dependency graph.
+owner enabled the required repository setting. On 22 December the
+[scheduled writer][schedule-run] created [PR459][schedule-pr]. Its report
+matched both the original artifact and the merged file byte for byte.
+The [receipt][schedule-proof] applies to the producer revision. The separate
+shell tests cover recovery cases that the live run did not exercise.
+The broader workflow milestone remains open in the dependency graph.
 
+[schedule-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51063605079
+[schedule-pr]: https://github.com/edithatogo/rare-venomics/pull/459
+[schedule-proof]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/scheduled-discovery-receiving-2026-12-25.json
 [modular-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/modular-lifecycle-receiving.json
 [discovery-writer]: https://github.com/edithatogo/rare-venomics/actions/runs/50478920377
 [discovery-pr]: https://github.com/edithatogo/rare-venomics/pull/433
@@ -172,3 +184,5 @@ existing QC, source, independence, design, N1 and method gates.
 No storage/compute extension has a demonstrated workload requirement in this
 continuation. Continue measuring the immutable Parquet baseline before
 proposing Iceberg, DuckLake, array storage or distributed execution.
+
+[bronze-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md

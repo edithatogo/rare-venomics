@@ -31,6 +31,15 @@ case "$url" in
     cp "$FIXTURE/valid.xlsx" "$out"; printf 200 ;;
   https://files.cpicpgx.org/data/report/2000-01-01/diplotype_phenotype/NUDT15_Diplotype_Phenotype_Table.xlsx)
     printf bad > "$out"; printf 200 ;;
+  https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx)
+    if [[ "${STORAGE_FAILURE:-}" == transfer ]]; then exit 22; fi
+    cp "$FIXTURE/older.xlsx" "$out"
+    if [[ "${STORAGE_FAILURE:-}" == asset ]]; then cp "$FIXTURE/asset.xlsx" "$out"; fi
+    if [[ "${STORAGE_FAILURE:-}" == size ]]; then printf 'x' >> "$out"; fi
+    if [[ "${STORAGE_FAILURE:-}" == structure ]]; then rm -f "$out"; truncate -s 5436 "$out"; fi
+    printf 200 ;;
+  https://files.cpicpgx.org/data/report/2026-12-11/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx)
+    cp "$FIXTURE/current.xlsx" "$out"; printf 200 ;;
   *) exit 99 ;;
 esac
 MOCK
@@ -58,4 +67,57 @@ jq -e '.pin_edition=="2026-12-11" and .profile_counts.held_unpinned_source==1 an
 if bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" unreviewed-edition >/dev/null 2>&1; then
   printf '%s\n' 'Unexpected pin-edition acceptance' >&2; exit 1
 fi
-printf '%s\n' '7 invented transport and edition cases passed'
+# Include both fixed source dates for one storage-only identity. No clinical replay.
+cat > "$work/last.json" <<'JSON'
+[{"id":1405723,"entityids":["MT-RNR1"],"type":"DIPLOTYPE_PHENOTYPE","filename":"MT-RNR1_Diplotype_Phenotype_Table.xlsx","url":"https://files.cpicpgx.org/data/report/2026-12-11/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx","latest_change":"2026-12-11T11:02:02.87803"}]
+JSON
+python3 - "$work" <<'PYTEST'
+import sys, zipfile
+from pathlib import Path
+work = Path(sys.argv[1])
+for name, size in (("older.xlsx", 5436), ("current.xlsx", 5437), ("asset.xlsx", 5436)):
+    data = (work / "valid.xlsx").read_bytes()
+    target = work / name
+    target.write_bytes(data)
+    if name == "asset.xlsx":
+        with zipfile.ZipFile(target, "a") as book:
+            book.writestr("xl/media/figure.png", b"fixture")
+    before = target.stat().st_size
+    with zipfile.ZipFile(target, "a") as book:
+        book.comment = b"x" * (size - before)
+    assert target.stat().st_size == size
+PYTEST
+bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" 2026-12-11 >/dev/null
+jq -e --arg first "$(sha256sum "$work/older.xlsx" | cut -d ' ' -f 1)" --arg last "$(sha256sum "$work/current.xlsx" | cut -d ' ' -f 1)" '
+  .catalogue_count==201 and .attempted==3 and .status_counts.reference_bytes_observed_not_admitted==1
+  and .publication==false and .scientific_acceptance==false and
+  (.files[-1] | .id==1405723 and .status=="storage_pair_observed" and
+   (has("source_profile")|not) and (has("native_reference_replay")|not) and
+   all(.storage_observations[]; .embedded_assets==0) and
+   [.storage_observations[].edition]==["2026-10-26","2026-12-11"] and
+   [.storage_observations[].sha256]==[$first,$last] and
+   [.storage_observations[].size_bytes]==[5436,5437])' "$work/receipt.json" >/dev/null
+storage_pair() { jq -e -f "$root/scripts/pgx_cpic_storage.jq" "$1" >/dev/null; }
+storage_pair "$work/receipt.json"
+for mutation in '.files += [.files[-1]]' '.files[-1].source_profile={}' \
+    '.files[-1].storage_observations |= reverse' '.files[-1].storage_observations[1].status="held_transfer"' \
+    '.files[-1].storage_observations[1].sha256=null' '.files[-1].storage_observations[0].embedded_assets=1' \
+    '.files[-1].storage_observations[0].sha256 += "\n"' '.files[-1].storage_observations[0].url += "?other"' \
+    '.files[-1].storage_observations[0].reference_fidelity={}'; do
+  jq "$mutation" "$work/receipt.json" > "$work/changed.json"
+  if storage_pair "$work/changed.json"; then
+    printf 'Unexpected storage evidence acceptance: %s\n' "$mutation" >&2
+    exit 1
+  fi
+done
+# jq can preserve an integral JSON number's decimal spelling. It must not
+# change object scope, the storage size guard or the absence of profile fields.
+sed -i 's/"id":1405723,/"id":1405723.0,/' "$work/last.json"
+for failure in transfer size structure asset; do
+  STORAGE_FAILURE="$failure" bash "$root/scripts/pgx_cpic_corpus.sh" "$work/receipt.json" 2026-12-11 >/dev/null
+  jq -e '.files[-1] | .status=="held_storage_pair" and (.storage_observations|length)==2
+    and all(.storage_observations[]; (has("source_profile") or has("reference_fidelity") or has("native_reference_replay"))|not)
+    and (.storage_observations[0].status|startswith("held_"))
+    and .storage_observations[1].status=="reference_bytes_observed_not_admitted"' "$work/receipt.json" >/dev/null
+done
+printf '%s\n' 'Transport, edition and independent storage checks passed'

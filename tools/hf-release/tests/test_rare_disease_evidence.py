@@ -35,7 +35,7 @@ HUB_PARENT = "d" * 40
 HUB_COMMIT = "e" * 40
 CATALOGUE = (
     evidence.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-supplements.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-storage.json"
 )
 
 
@@ -998,8 +998,38 @@ class BundleReceivingTests(PublicBundleFixture):
         )
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "profile"):
             evidence.source_pins(both, self.manifest, profile)
+        # Reconstruct only the previous approved control triple. Mixed
+        # editions, duplicate replacements and an altered review must fail.
+        earlier = (
+            CATALOGUE.with_name("reconciliation-supplements.json").relative_to(root).as_posix()
+        )
+        path, _ = evidence.CATALOGUE_REVIEWS[earlier]
+        previous = evidence.read_json(root / path)["required_pins"]
+        prior = copy.deepcopy(self.frozen)
+        prior_manifest = copy.deepcopy(self.manifest)
+        for row in prior["source_files"] + prior_manifest["code"]["files"]:
+            if row["path"] == successor:
+                row["path"] = earlier
+            if row["path"] in previous:
+                pin = previous[row["path"]]
+                row["bytes" if "bytes" in row else "size_bytes"] = pin["size_bytes"]
+                row["sha256"] = pin["sha256"]
+        historical = evidence.source_pins(prior, prior_manifest, profile)
+        self.assertEqual(set(historical) - set(old), {earlier})
+        self.assertTrue(all(historical[key] == value for key, value in previous.items()))
+        mixed = copy.deepcopy(self.frozen)
+        mixed["source_files"].append(next(r for r in prior["source_files"] if r["path"] == earlier))
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "mixed catalogue"):
+            evidence.source_pins(mixed, self.manifest, profile)
+        mismatch = copy.deepcopy(prior)
+        next(r for r in mismatch["source_files"] if r["path"] == earlier)["path"] = successor
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "catalogue"):
+            evidence.source_pins(mismatch, prior_manifest, profile)
         with (
-            patch.object(evidence, "CATALOGUE_REVIEW_SHA256", "0" * 64),
+            patch.dict(
+                evidence.CATALOGUE_REVIEWS,
+                {successor: (evidence.CATALOGUE_REVIEWS[successor][0], "0" * 64)},
+            ),
             self.assertRaisesRegex(evidence.pub.ReleaseError, "amendment"),
         ):
             evidence.source_pins(self.frozen, self.manifest, profile)
@@ -1022,7 +1052,10 @@ class BundleReceivingTests(PublicBundleFixture):
             )
         self.assertEqual(record["profile_sha256"], evidence.digest(raw))
         self.assertEqual(
-            record["catalogue_amendment"], evidence.read_json(root / evidence.CATALOGUE_REVIEW)
+            record["catalogue_amendment"],
+            evidence.read_json(
+                root / evidence.CATALOGUE_REVIEWS[CATALOGUE.relative_to(root).as_posix()][0]
+            ),
         )
         self.assertEqual(len(payloads), 5)
         self.assertFalse(record["scientific_admission"])

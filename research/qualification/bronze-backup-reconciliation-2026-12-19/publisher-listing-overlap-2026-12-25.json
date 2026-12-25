@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_publisher_listing_overlap",
+  "verified_at": "2026-12-25T14:53:27+00:00",
+  "article_register": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+    "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+  },
+  "scope": "Public Figshare catalogue and explicit version metadata for all 16 fixed records with article DOIs. Other provider listings and the set of approved source files stay unchanged.",
+  "method": "Exact parent DOI match using resource_doi. Each query returned fewer than 100 items. Exclude figure records, match version, declared licence, file size and extension, then compare the computed MD5 declared by the provider with the PubMed Central metadata. Use multisets within a single source. No content downloads.",
+  "limits": "Catalogue absence cannot rule out another deposit. A provider MD5 declaration is not a locally verified SHA-256. Article-level terms and file-level licence labels cannot replace identity, disclosure and attribution review.",
+  "no_catalogue_doi": [
+    "PXD040300",
+    "PXD057613"
+  ],
+  "exact_parent_dois": 16,
+  "parents_with_records": 5,
+  "records": 45,
+  "figure_records_excluded": 18,
+  "non_figure_files": 27,
+  "article_matches": 22,
+  "unmatched_figshare_files": 3,
+  "uncompared_files": 2,
+  "previously_qualified_matches": 2,
+  "new_publication_approvals": 0,
+  "publication_enabled": false,
+  "whole_archive_complete": false,
+  "scientific_admission": false,
+  "records_by_parent": [
+    {
+      "source_id": "PMC6563188",
+      "utc": "2026-12-25T14:38:27+00:00",
+      "doi": "10.3390/toxins11050246",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins11050246&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PMC8618272",
+      "utc": "2026-12-25T14:38:28+00:00",
+      "doi": "10.3390/toxins13110800",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins13110800&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PXD041548",
+      "utc": "2026-12-25T14:38:28+00:00",
+      "doi": "10.1371/journal.pntd.0012072",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1371%2Fjournal.pntd.0012072&page_size=100",
+      "response_sha256": "14a6596e36963ac7635252dfd0dd668ec858c365d7f28590e794c4d8dca66fb7",
+      "records": 10,
+      "figures_excluded": 6,
+      "declared_files": 4,
+      "declared_bytes": 1203068,
+      "licences": {
+        "CC BY 4.0": 4
+      },
+      "extensions": {
+        ".xls": 2,
+        ".xlsx": 2
+      },
+      "article_files": 3,
+      "article_bytes": 1234773,
+      "size_extension_matches": 2,
+      "declared_md5_size_extension_matches": 2,
+      "already_qualified_matches": 2,
+      "version_receipts": [
+        {
+          "record": 25491610,
+          "version": 1,
+          "metadata_sha256": "d0a7e5a96222c9ca6ba99eaf2fa731affdf846d240956bfcb2c9570f70d90309"
+        },
+        {
+          "record": 25491607,
+          "version": 1,
+          "metadata_sha256": "815a824c0f92c8f3221c3d30ffc6f682e2df14276d850133344f513645c92efe"
+        },
+        {
+          "record": 25491586,
+          "version": 1,
+          "metadata_sha256": "02932adc8fcb7e812926210b4b9a12851fcd441da1266f5e39cb713771fe14aa"
+        },
+        {
+          "record": 25491583,
+          "version": 1,
+          "metadata_sha256": "8d8ac180105a58782008b2a7156c08f370bf9ec4710aff2495d62819e9c1264f"
+        }
+      ]
+    },
+    {
+      "source_id": "PRJNA855360",
+      "utc": "2026-12-25T14:38:29+00:00",
+      "doi": "10.3390/toxins16060276",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins16060276&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "MTBLS9306",
+      "utc": "2026-12-25T14:38:29+00:00",
+      "doi": "10.3389/fphar.2023.1324418",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3389%2Ffphar.2023.1324418&page_size=100",
+      "response_sha256": "23314bce2776430049d271e9993dab992f4f8ce3047bddb7ab67bba36ed7a162",
+      "records": 4,
+      "figures_excluded": 0,
+      "declared_files": 4,
+      "declared_bytes": 9755582,
+      "licences": {
+        "CC BY 4.0": 4
+      },
+      "extensions": {
+        ".xlsx": 3,
+        ".docx": 1
+      },
+      "article_files": 4,
+      "article_bytes": 9755582,
+      "size_extension_matches": 4,
+      "declared_md5_size_extension_matches": 4,
+      "version_receipts": [
+        {
+          "record": 25061174,
+          "version": 1,
+          "metadata_sha256": "5322abd6b92a8b70a2c1dc90f61ff2885c642e0194fa18aaab50927d9d56e7e6"
+        },
+        {
+          "record": 25061168,
+          "version": 1,
+          "metadata_sha256": "259fb1f6c6d283e990099dca18627febfac20724016ca1de678ead666b18d7f1"
+        },
+        {
+          "record": 25061171,
+          "version": 1,
+          "metadata_sha256": "c5ffa0dd3a298f810e65ab274f8040ede1881474d525307f88e2693154594529"
+        },
+        {
+          "record": 25061165,
+          "version": 1,
+          "metadata_sha256": "08b29e4d9c8f62b7986accde2465bbc919fca5c780d744baefe0a5d9fcfbd93e"
+        }
+      ]
+    },
+    {
+      "source_id": "MTBLS5430",
+      "utc": "2026-12-25T14:38:29+00:00",
+      "doi": "10.3390/toxins14100657",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins14100657&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PMC8473211",
+      "utc": "2026-12-25T14:38:30+00:00",
+      "doi": "10.3390/toxins13090654",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins13090654&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PMC9503785",
+      "utc": "2026-12-25T14:38:31+00:00",
+      "doi": "10.3390/toxins14090613",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins14090613&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PXD021060",
+      "utc": "2026-12-25T14:38:31+00:00",
+      "doi": "10.1371/journal.pntd.0009247",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1371%2Fjournal.pntd.0009247&page_size=100",
+      "response_sha256": "caeabcdc9391fe4431f2330dfa1744c1b90fb9e1bd4acec94e5f8a6034ae5c49",
+      "records": 21,
+      "figures_excluded": 7,
+      "declared_files": 14,
+      "declared_bytes": 4867199,
+      "licences": {
+        "CC BY 4.0": 14
+      },
+      "extensions": {
+        ".xls": 1,
+        ".zip": 1,
+        ".docx": 12
+      },
+      "article_files": 13,
+      "article_bytes": 4861567,
+      "size_extension_matches": 13,
+      "declared_md5_size_extension_matches": 13,
+      "version_receipts": [
+        {
+          "record": 14309028,
+          "version": 1,
+          "metadata_sha256": "27738d8de8e947b7c4b4dc739935dee731b074727fd22704d58161484967a735"
+        },
+        {
+          "record": 14309004,
+          "version": 1,
+          "metadata_sha256": "51e80bbe1e5fd3ea7bde16542a8a4e21692a2e1a1211718e088d64ef2ad2e72b"
+        },
+        {
+          "record": 14309001,
+          "version": 1,
+          "metadata_sha256": "e25929307ca206eb2597694f7eddee9f7e95bd4bbccc39570c68dc0cc00c6ad5"
+        },
+        {
+          "record": 14308998,
+          "version": 1,
+          "metadata_sha256": "b9fba916ba6b4ed51c2f17722d207790a0449e98f5b796eaf87c6e3a07b0fef0"
+        },
+        {
+          "record": 14308995,
+          "version": 1,
+          "metadata_sha256": "82ad60695b4b5866681cd10b383cc527e69752801e0b008b2823075a907ca56f"
+        },
+        {
+          "record": 14308992,
+          "version": 1,
+          "metadata_sha256": "4f25e9569ed8fed5bdec6184e8aa21e93311da522d3e201fa04c1d61bf1292bc"
+        },
+        {
+          "record": 14308989,
+          "version": 1,
+          "metadata_sha256": "3878f0174909d9da2465f06bba3411304669d25f9a18ba3567fbd915e2e6e2c3"
+        },
+        {
+          "record": 14308986,
+          "version": 1,
+          "metadata_sha256": "b3c18eebdc448099f62bc810339c6b564e83880adac9a75b971c11320a8dd963"
+        },
+        {
+          "record": 14308983,
+          "version": 1,
+          "metadata_sha256": "427fa9913532bd154454f0b184cc913ead7ef9ab777d1f655c5042e84f3661a3"
+        },
+        {
+          "record": 14308980,
+          "version": 1,
+          "metadata_sha256": "3378a9c5c812f96bbdf6a08710e517541d71a231946417186198ea5402f2a5d7"
+        },
+        {
+          "record": 14308977,
+          "version": 1,
+          "metadata_sha256": "ffa189843e2239693aa16490de03f9500555b5798acf80ca29c7d3fe72794900"
+        },
+        {
+          "record": 14308974,
+          "version": 1,
+          "metadata_sha256": "8d54415a9f6ee6dbc3cab24ff4686bdf09010963d3aa308aa5b273eb6e1a9ebd"
+        },
+        {
+          "record": 14308971,
+          "version": 1,
+          "metadata_sha256": "886689c2c3adc1369cb3549aaff46212c9bbbd902eccdc06e74ebda589276a5a"
+        },
+        {
+          "record": 14308968,
+          "version": 1,
+          "metadata_sha256": "3bec88841f1a5edfac67147403009addcfff9935d21777185feb65c92bf89c90"
+        }
+      ]
+    },
+    {
+      "source_id": "PXD056368",
+      "utc": "2026-12-25T14:38:31+00:00",
+      "doi": "10.1002/ece3.73724",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1002%2Fece3.73724&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PXD066016",
+      "utc": "2026-12-25T14:38:32+00:00",
+      "doi": "10.1002/ece3.74629",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1002%2Fece3.74629&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PMC13480627",
+      "utc": "2026-12-25T14:38:32+00:00",
+      "doi": "10.1371/journal.pntd.0014640",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1371%2Fjournal.pntd.0014640&page_size=100",
+      "response_sha256": "2ae78adab71aca3550201f0497865400fca26c80283b7bb67365046d526663ba",
+      "records": 8,
+      "figures_excluded": 5,
+      "declared_files": 3,
+      "declared_bytes": 1448094,
+      "licences": {
+        "CC BY 4.0": 3
+      },
+      "extensions": {
+        ".pdf": 1,
+        ".xlsx": 2
+      },
+      "article_files": 3,
+      "article_bytes": 1448094,
+      "size_extension_matches": 3,
+      "declared_md5_size_extension_matches": 3,
+      "version_receipts": [
+        {
+          "record": 33212522,
+          "version": 1,
+          "metadata_sha256": "6316519d63c19c4070121435aec9f97df28b8c97bccff28dc60bcea0c56a9174"
+        },
+        {
+          "record": 33212519,
+          "version": 1,
+          "metadata_sha256": "128890eff09595cd9ba9f0bc61e276586e6f3c449516696237a17db370aa4229"
+        },
+        {
+          "record": 33212516,
+          "version": 1,
+          "metadata_sha256": "c2a3af9baf6473a467ed7bfd9a47a5c64f18e4d6026f24355afe86f63ec89753"
+        }
+      ]
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "utc": "2026-12-25T14:38:32+00:00",
+      "doi": "10.1021/pr101208f",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Fpr101208f&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PXD016503",
+      "utc": "2026-12-25T14:52:29+00:00",
+      "doi": "10.1016/j.jprot.2020.103680",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1016%2Fj.jprot.2020.103680&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    },
+    {
+      "source_id": "PXD021561",
+      "utc": "2026-12-25T14:52:30+00:00",
+      "doi": "10.1021/acs.jproteome.0c00737",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facs.jproteome.0c00737&page_size=100",
+      "response_sha256": "5f7e3b1be8fce2a779c143232e132333f9f9290b4fe1f39582797b43efe9c395",
+      "records": 2,
+      "figures_excluded": 0,
+      "declared_files": 2,
+      "declared_bytes": 1424704,
+      "licences": {
+        "CC BY-NC 4.0": 2
+      },
+      "extensions": {
+        ".xlsx": 1,
+        ".pdf": 1
+      },
+      "article_files": null,
+      "article_bytes": null,
+      "size_extension_matches": null,
+      "declared_md5_size_extension_matches": null,
+      "comparison": "No matching PMC article identifier in the linked register. Both records have a noncommercial licence label and require separate review.",
+      "version_receipts": [
+        {
+          "record": 13526342,
+          "version": 1,
+          "metadata_sha256": "48d8b8c21db458b1cc28b446743f7987061ff434d1fe510ee86831a3a77c168f"
+        },
+        {
+          "record": 13526339,
+          "version": 1,
+          "metadata_sha256": "65b1268f24c06f2dfe8f794124cbf30223bd1689f1476248c98b52460d131510"
+        }
+      ]
+    },
+    {
+      "source_id": "PXD073641",
+      "utc": "2026-12-25T14:52:31+00:00",
+      "doi": "10.1016/j.actatropica.2026.108065",
+      "query": "https://api.figshare.com/v2/articles?resource_doi=10.1016%2Fj.actatropica.2026.108065&page_size=100",
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "records": 0
+    }
+  ]
+}

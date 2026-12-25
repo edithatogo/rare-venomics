@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "public_planning_only",
+  "base_profile": {
+    "path": "research/experiments/rare-disease-evidence.json",
+    "sha256": "1bd7a3509182af7b2443ec664ab95b431aeb129fe2bbf2f1e3b2dd2c01ea7789"
+  },
+  "base_profile_canonical_sha256": "d33ea496682c27befeba7af46c5d1f6f6698d7ce0a2030cc2c43144eab85f61e",
+  "base_review": {
+    "path": "research/qualification/rd-hub-retention-2026-12-20/public-profile-review.json",
+    "sha256": "1d0f5f583b68fcc1240bef30253350ea6e4f494454303241dd909b7830443837"
+  },
+  "supersedes_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+  "previous_identity": {
+    "size_bytes": 66263,
+    "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+  },
+  "required_pins": {
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-storage.json": {
+      "size_bytes": 66266,
+      "sha256": "b370d2dedee99fb725b92652184ac107483fa40df097d0bfd7fb264cfe1b39e4"
+    },
+    "research/experiments/pipeline.json": {
+      "size_bytes": 35203,
+      "sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4"
+    },
+    "research/study-evidence/studies.json": {
+      "size_bytes": 24031,
+      "sha256": "123d1a18dc512bdf2995bc2a84e7b62f61f679658c083562bf18958cc7330c7e"
+    }
+  },
+  "catalogue_replay": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-receiving.json",
+    "sha256": "4e5765715b0a96fc98e2d061e6371f668882091686b2ffa9b6b3f182adc7a422"
+  },
+  "reviewed_scope": "Only the exact successor catalogue can replace its predecessor. Its exact pipeline and study registry pins must appear together. Every other reviewed path, source byte rule, notice, seed and member requirement still applies. Original runs retain their original contract.",
+  "public_basis": "All 11 accessions, 20 file identities and study definitions remain unchanged. This update binds the exact controls after adding the two dated workbooks to storage. The planning profile excludes workbook bytes, private data and new consumers.",
+  "source_paths": 62,
+  "artifact_members": 61,
+  "scientific_admission": false
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "record_type": "cpic_storage_observation",
+  "source_revision": "36dd4cc38b003b7266aa84ed6ebaa9470e848a82",
+  "head_revision": "bc786f142ae72014b48f2d2044a0bd43b9841652",
+  "base_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "source_tree": "101a4d14a88fe84282ca414e004733523c87f073",
+  "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51796186579",
+  "workflow_path": ".github/workflows/t06-cpic-source.yml",
+  "event": "pull_request",
+  "pull_request": 477,
+  "run_attempt": 1,
+  "job_id": 160128684666,
+  "job_conclusion": "success",
+  "artifact_id": 17851659999,
+  "artifact_digest": "sha256:cdb0b4f55da86cb8d1bb7e2ed2c4303e814c6858e8ea2fec85498242f3be07df",
+  "artifact_bytes": 15824,
+  "receipt_member": "t06-cpic-corpus.json",
+  "receipt_sha256": "e011ecc8752783971a5a022db62413a28ccc420a8c6b5e842429373c9ec2daaf",
+  "received_at": "2026-12-25T14:05:26Z",
+  "provider_api": "https://api.cpicpgx.org/v1/file_status",
+  "live_database_version_unverified": true,
+  "provider_record": {
+    "id": 1405723,
+    "type": "DIPLOTYPE_PHENOTYPE",
+    "gene": "MT-RNR1",
+    "filename": "MT-RNR1_Diplotype_Phenotype_Table.xlsx",
+    "url": "https://files.cpicpgx.org/data/report/2026-12-11/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx",
+    "latest_change": "2026-12-11T11:02:02.87803",
+    "status": "storage_pair_observed"
+  },
+  "provider_identity_query": "https://api.cpicpgx.org/v1/file_status?select=id,entityids,type,filename,url,latest_change&id=eq.1405723&limit=1",
+  "provider_identity_response_sha256": "75012a8b0b61894500a353844dd290cfdc7237db15ee3b9e65cbeaf72737d521",
+  "catalogue_rows": 785,
+  "unmodified_pins": [
+    {
+      "path": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
+      "sha256": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777"
+    },
+    {
+      "path": "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+      "sha256": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5"
+    }
+  ],
+  "prior_edition_files_rechecked": 15,
+  "prior_edition_rechecked": "2026-12-11",
+  "files": [
+    {
+      "edition": "2026-10-26",
+      "url": "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx",
+      "status": "reference_bytes_observed_not_admitted",
+      "size_bytes": 5436,
+      "sha256": "fe2fc90eaa9eb00c15575f7e631241dca86f7c30d5d6b69a98dc870ea4812bcd",
+      "embedded_assets": 0,
+      "zip_members": 11,
+      "uncompressed_bytes": 14638
+    },
+    {
+      "edition": "2026-12-11",
+      "url": "https://files.cpicpgx.org/data/report/2026-12-11/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx",
+      "status": "reference_bytes_observed_not_admitted",
+      "size_bytes": 5437,
+      "sha256": "08aa9feaa4b39d2d49824d36dea3c16c07ab6d6dcd36d5fb0db98892dd16495e",
+      "embedded_assets": 0,
+      "zip_members": 11,
+      "uncompressed_bytes": 14639
+    }
+  ],
+  "scope": "Two static source files for one held provider ID. The current catalogue binds the December URL. October uses a separate dated endpoint. Its historical API was not replayed. No other catalogue type or scientific input is added.",
+  "licence": {
+    "terms": "https://github.com/cpicpgx/cpic-data/blob/5ee5faf059211ff4636573aedda0eafc94deb1fc/LICENSE.md",
+    "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3",
+    "reviewed": "2026-12-25",
+    "coverage": "CC0-1.0 for this curated CPIC® reference content only. No grant is inferred for third parties, logos, other ClinPGx material or restricted data. Structural checks exclude embedded media, drawings and packaged objects. They cannot prove ownership."
+  },
+  "published_by_qualification": false,
+  "scientific_admission": false
+}

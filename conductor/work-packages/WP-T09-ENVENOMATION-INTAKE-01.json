@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Preserve three unchanged and attributed published ZIPs via the existing trusted publisher. Bind their exact identities to the 18-source inventory, preserve prior receipts and verify all registered objects on the Hub.",
+  "objective": "Complete the reviewed Bronze input inventory and immutable readback. Resolve the held CPIC storage identity in both editions, record the hosted provider inventories and reconcile release and source coverage without altering scientific pins or rights.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "archive/t09-public-supplements-20261225",
+  "branch": "archive/bronze-receiving-20261225",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -38,7 +38,15 @@
     "Receive only the exact PXD040300.0-1 ProteomeCentral HTTPS announcement for the existing PXD040300/IPX0005955000 consumer. Validate the observed format, repository, date, aliases and full historical announcement list of 33 unique files (32 RAW and 1 SEARCH); keep the requested revision distinct from absent response version fields. Preserve actual hosted response byte identity, bounded opaque projection and explicit unknown sizes/checksums/current-project completeness/rights. Use existing acquisition/XML/work-directory controls and a default-off manual main-only read-only job; never request declared HTTP payload locators, publish data, or promote scientific/full-backup readiness from this metadata increment.",
     "Archive exactly the three 25 December reviewed ZIPs and NOTICE.md with zero new consumers. Verify their size and SHA-256 on an immutable Hub revision. Keep all unresolved source denominators, raw deposits and third-party rights decisions separate.",
     "Preserve historical catalogue and planning receipts. Check the new storage-only binding against the retained observation and unchanged study definitions.",
-    "Keep the historical publisher baseline and both original scientific freezes intact. Refresh only the operational publisher digest and matching review references after independent review of the three exact archive URLs."
+    "Keep the historical publisher baseline and both original scientific freezes intact. Refresh only the operational publisher digest and matching review references after independent review of the three exact archive URLs.",
+    "Receive two dated storage-only workbook identities for provider record 1405723 from the existing hosted CPIC job. Bind the exact provider identity and archive structure without adding to the 15-file clinical replay, changing existing pins or treating a filename as a licence.",
+    "Keep the verified 25 December transfer and the new public metadata observations distinct from source completeness. Reconcile omissions, holds, missing evidence and transfer failures independently and keep incomplete source totals unknown.",
+    "Use the existing publisher and strict current-main verification for eligible additions. Require immutable Hub readback and separate source completeness before claiming the full archive.",
+    "Receive the T08 Bronze reconciler, tests, release workflow and track plan under the same root integrator. The manual hosted-archive target selects only the four exact preservation manifests and skips all consumers, other publication routes and analysis. Require identical scoped inputs and readback, full evidence retention and an explicit failure for any missing qualified file.",
+    "Bind every registered release to the historical disposition index or an exact additional disposition. Reject a removed row, a changed source inventory or a mixed planning profile. The 18 whole-source totals remain open until there is independent evidence.",
+    "Record Bronze work in progress on its existing milestone. Keep downstream scientific readiness unchanged. Qualify the archive target on current main using the existing trusted publisher.",
+    "Receive the public planning fix from PR 478 without changing its producer checkout, public graph verifier or scope. Apply the new exact catalogue amendment alongside the two existing profiles, retain the original provider hashes and verify the trusted hosted result.",
+    "Measure the pre-existing CPIC database export exclusion separately on trusted main using the manual reference workflow. Verify a single size-bounded gzip stream, retain hashes and aggregate markers only, and execute no SQL. This evidence cannot enable publication or alter the approved workbook set."
   ],
   "context": [
     "AGENTS.md",
@@ -128,7 +136,20 @@
         "tools/hf-release/rare_disease_evidence.py",
         "tools/hf-release/tests/test_rare_disease_evidence.py",
         "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
-        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json"
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "scripts/pgx_cpic_catalogue.jq",
+        "scripts/pgx_cpic_corpus.sh",
+        "scripts/tests/test_pgx_cpic_catalogue.sh",
+        "scripts/tests/test_pgx_cpic_corpus.sh",
+        ".github/workflows/t06-cpic-source.yml",
+        "scripts/pgx_cpic_storage.jq",
+        ".github/workflows/publish-hf.yml",
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "research/releases/2026-12-25-cpic-storage/",
+        "scripts/pgx_cpic_export.py",
+        "scripts/tests/test_pgx_cpic_export.py"
       ]
     }
   ],
@@ -281,7 +302,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/envenomation-archive-2026-12-18/README.md",
-      "sha256": "3c0d16d443630b4b537f445b4665b5aa6bd13348ee365a5bc423ac5cc316adc0"
+      "sha256": "2a7023a285bfc704b1bcf3e87083cb07637e04a8d772d9a08de0381f756065f9"
     },
     {
       "kind": "implementation",
@@ -378,17 +399,17 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
-      "sha256": "9eb40978931d48d672b0078d12ad6f632e3ee50a89a0bcd79febf1a63bb745bf"
+      "sha256": "cf01c42dc571affec92dfa80b82d08541269ade7774ee4b80d9afdac8c53a302"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
-      "sha256": "55708063d438d346e8302e5d2faecff42a66dc3bbfec850847dd76aa75170220"
+      "sha256": "e6fc97d4aff4f7ebe3cab2cec3af9b1b777cb87c7679ae4c29a4e866d67a9672"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
-      "sha256": "4c955f3fd0373e59c459d65c8d7c1f94491ca937c8624a231346e10254bcb8dc"
+      "sha256": "0b0a2f47d5015699107528508bbdd5c69ffe5a09e3b97eeaf82d0c4fde0732f6"
     },
     {
       "kind": "implementation",
@@ -399,6 +420,131 @@
       "kind": "implementation",
       "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
       "sha256": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/pgx_cpic_catalogue.jq",
+      "sha256": "80dab9374953c70d6c213170611010a8eb97c55d63301f8b93e94031f9b43a1c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/pgx_cpic_corpus.sh",
+      "sha256": "534a643ea44b82340cd0b3b317522eae736225395981f88bb4081a9c061cf987"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_pgx_cpic_catalogue.sh",
+      "sha256": "65a368d83cb0d4be7e881a5777b48f818cca4cd0a26912d350fe339c99380c23"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_pgx_cpic_corpus.sh",
+      "sha256": "e3ef2f05c1f3abffbe81fef56367dff821b1635fd7cf0e2046bafc7e30794155"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t06-cpic-source.yml",
+      "sha256": "bfa163d25da69aadd61eddcd5a9089046631e4409ad39447f9bad3285385fff7"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/pgx_cpic_storage.jq",
+      "sha256": "0c0d149926bc992018a6b99e23f0309a627f76149505a214025127797ecaa875"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-25-cpic-storage/manifest.json",
+      "sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-25-cpic-storage/NOTICE.md",
+      "sha256": "e301f1da558df69e924f440ae8c4d380411e3a3b083fa1e246dd009ada4e6e23"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-receiving.json",
+      "sha256": "4e5765715b0a96fc98e2d061e6371f668882091686b2ffa9b6b3f182adc7a422"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-storage.json",
+      "sha256": "b370d2dedee99fb725b92652184ac107483fa40df097d0bfd7fb264cfe1b39e4"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-profile.json",
+      "sha256": "6df3f18d48d6971bfa5d667b42242f74e58088a2265c85c752335e2ec1f17182"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "sha256": "4c4ba84242454290c08aaa298c83ac2aea40cc120c720eb6b62ab53f6d4f9108"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.json",
+      "sha256": "0533e3331a0ba8c7aeab53688299d8ed96feaf368210d90954d5d5eb40f4179d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+      "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json",
+      "sha256": "dcb3f54a47b09b5536122fcfaf69b01679b3594bb59c10536c8e2693adf8f9c8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-review-2026-12-25.json",
+      "sha256": "13e31cf7a1414894c30a051801792283acdfbbfa28d48b7f31a8e1cca6fef855"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-panel-2026-12-25.md",
+      "sha256": "f277abfffac36ce81af9d9e9f50f403d0bcb79b4da2523afa73740f96646b57d"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/rare_disease_evidence.py",
+      "sha256": "cb800f2bbef545399c6fc9d5260afb6439f9febabeae87f73ea508477404c8fe"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+      "sha256": "cb21d1b94332627b9e24b9ac6ceb9dd52b6ba1fb4a60350600e4294c2d2c1af9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json",
+      "sha256": "6d50a0ce1ff19ba65f6233c48414e4c5c73a5fd2eb1fb4e16540cc3b93fc0184"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-catalogue-review-2026-12-25.json",
+      "sha256": "8f03e539d5ae3a24fda2b2c3957a6a8d549b03c2573d952fbeeaaa70030c0f15"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/scheduled-discovery-receiving-2026-12-25.json",
+      "sha256": "09a37d323653aac252491099464abdc073a6a8db8a82f6950da73b17dd107b83"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/pgx_cpic_export.py",
+      "sha256": "0e467803db8996679a73d728d9e1118004a9416201c49efda619238fc9a158f5"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_pgx_cpic_export.py",
+      "sha256": "b39af1ca7788798a49481b5e3d5b54fc8b7fb254c00009f52162e10bd3904419"
     }
   ],
   "exclusions": [
@@ -438,7 +584,8 @@
     "The subsequent P1 strict type pass identified eight diagnostics in three already runtime-validated adapter expressions. Independently reviewed type-only repair ed3224e14c3371cfa020ad8fe99e16adaa1e2ecf adds two casts after the existing guards and an explicit typed empty set. The current production adapter is blob07fc8c6a87b25eecb5e572c7f1986be69556de2e, SHA256 66d301f9e46513a8c20a910b59c171ce46fee104585d86c23cb41b3734c3bb8a; rebind only that scanner source identity. The preceding source inventory had already passed the actual ten-file, three-reviewed-finding, zero-analysis-error scan at f8513426. Preserve every runtime validation and finding disposition; require fresh full P1, Strict and assurance qualification for the repaired source.",
     "Serially transfer only conductor/work-packages/WP-RD-ORCHESTRATION-01.json from WP-T09-ENVENOMATION-INTAKE-01/root to WP-T07-PERFORMANCE-RUST-01/preservation_gate for the bounded historical spelling-evidence repair. Reserve the previously unowned research/qualification/study-pipeline-2026-12-18/retained-typos-before-t07-2026-12-20.toml.txt path to the same writer. Deterministic receiving run50564392252 correctly rejected the stale active-file binding. Preserve the original accepted configuration bytes and evidence SHA256 at the retained path; change only that one evidence locator. Keep both packages' active status, every milestone, all other reservations and the approved canary plan unchanged. Root remains the sole branch integrator; fresh combined-source receiving is required.",
     "20 December proposed serial metadata handoff: the received T09 PR442 is the current main baseline. PR443 separately edits this package record for its P1 continuation, so the triage candidate must retain that incoming metadata and wait for its receiving or explicit writer release before merging. Only this package-record edit reservation and WP-ASSURANCE-01.json return to the existing Assurance/root integrator for the bounded triage diagnostic/reference-evaluation continuation. Every other T09 reservation, active status, source/right/publication hold, acceptance condition and scientific milestone remains unchanged. No competing T09 branch is edited by this proposal.",
-    "24 December 2026: owner-directed serial return of scripts/tests/test_silver_feature_lake.py and the T08 package-record edit reservation to WP-T08-MEDALLION-CONTRACTS-01/root for its bounded public area-context catalogue continuation on received main 755e2154a5b6e86a6c0bb412cd496f5c7d017a06. Preserve all other T09 paths, original evidence, source inventory and admission holds."
+    "24 December 2026: owner-directed serial return of scripts/tests/test_silver_feature_lake.py and the T08 package-record edit reservation to WP-T08-MEDALLION-CONTRACTS-01/root for its bounded public area-context catalogue continuation on received main 755e2154a5b6e86a6c0bb412cd496f5c7d017a06. Preserve all other T09 paths, original evidence, source inventory and admission holds.",
+    "This receiving increment neither replaces historical releases or reference pins nor authorises restricted inputs, private redistribution, new experiments, consumers or downstream analysis."
   ],
-  "pull_request": null
+  "pull_request": 477
 }

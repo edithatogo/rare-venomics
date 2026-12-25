@@ -42,35 +42,57 @@ test "$(jq 'length' "$work/catalogue.json")" -eq "$total"
 jq -e -f "$root/scripts/pgx_cpic_catalogue.jq" "$work/catalogue.json" > "$work/selection.json"
 jq --argjson count "$total" --slurpfile files "$work/selection.json" '.status="catalogue_complete_at_retrieval" | .catalogue_count=$count | .files=$files[0]' "$receipt" > "$work/receipt.json"
 mv "$work/receipt.json" "$receipt"
+# Keep a single catalogue row and separate dated observations. The earlier
+# public file is a reviewed static endpoint, not a replay of the October API.
+jq -c '.[] |
+  if .status=="eligible_reference_workbook" then .
+  elif .status=="eligible_storage_only" then
+    {id,status,edition:"2026-10-26",expected_bytes:5436,
+     url:"https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/MT-RNR1_Diplotype_Phenotype_Table.xlsx"},
+    {id,status,edition:"2026-12-11",expected_bytes:5437,url}
+  else empty end' "$work/selection.json" > "$work/queue.jsonl"
+
+record_workbook() {
+  jq --argjson item "$item" --slurpfile result "$work/file.json" '
+    (.files[] | select(.id==$item.id)) |=
+      if $item.status=="eligible_storage_only" then
+        .storage_observations += [($item | {edition,url}) + $result[0]]
+        | .status = (if (.storage_observations|length)==2 and
+              all(.storage_observations[]; .status=="reference_bytes_observed_not_admitted")
+            then "storage_pair_observed" else "held_storage_pair" end)
+      else . + $result[0] end' "$receipt" > "$work/receipt.json"
+  mv "$work/receipt.json" "$receipt"
+}
+
 # ponytail: sequential bounded downloads; expand only for a measured source budget need.
 bytes=0
 attempted=0
 while IFS= read -r item; do
-  id=$(jq -er '.id' <<< "$item")
+  purpose=$(jq -er '.status' <<< "$item")
   url=$(jq -er '.url' <<< "$item")
   if (( attempted >= 128 || bytes >= 33554432 - 2097152 )); then
-    jq --argjson id "$id" '(.files[]|select(.id==$id)).status="held_batch_budget"' "$receipt" > "$work/receipt.json"
-    mv "$work/receipt.json" "$receipt"
+    printf '%s\n' '{"status":"held_batch_budget"}' > "$work/file.json"
+    record_workbook
     continue
   fi
   attempted=$((attempted + 1))
   path="$work/source.xlsx"
   rm -f "$path" "$work/literal-reference.json" "$work/fidelity.json" "$work/native-replay.json"
   if ! http=$(curl --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 60 --max-filesize 2097152 --output "$path" --write-out '%{http_code}' "$url") || [[ $http != 200 ]]; then
-    jq --argjson id "$id" '(.files[]|select(.id==$id)).status="held_transfer"' "$receipt" > "$work/receipt.json"
-    mv "$work/receipt.json" "$receipt"
+    printf '%s\n' '{"status":"held_transfer"}' > "$work/file.json"
+    record_workbook
     continue
   fi
   size=$(wc -c < "$path")
   bytes=$((bytes + size))
-  python3 - "$path" "$work/file.json" <<'PY'
+  python3 - "$path" "$work/file.json" "$purpose" <<'PY'
 import hashlib
 import json
 import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
-source, output = map(Path, sys.argv[1:])
+source, output = map(Path, sys.argv[1:3])
 data = source.read_bytes()
 result = {"status": "held_workbook_structure", "size_bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 try:
@@ -87,11 +109,27 @@ try:
                 any(name.startswith("xl/worksheets/sheet") and name.endswith(".xml") for name in names) and
                 book.testzip() is None):
             raise ValueError("workbook archive contract")
+        if sys.argv[3] == "eligible_storage_only":
+            result["embedded_assets"] = sum(
+                name.lower().startswith(("xl/media/", "xl/embeddings/", "xl/drawings/"))
+                for name in names
+            )
+            if result["embedded_assets"]:
+                raise ValueError("separate embedded asset review required")
         result.update(status="reference_bytes_observed_not_admitted", zip_members=len(entries), uncompressed_bytes=expanded)
 except (zipfile.BadZipFile, ValueError, RuntimeError, OSError) as exc:
     result["structure_hold"] = type(exc).__name__
 output.write_text(json.dumps(result), encoding="utf-8")
 PY
+  if [[ "$purpose" == eligible_storage_only ]]; then
+    if [[ "$size" != "$(jq -er '.expected_bytes' <<< "$item")" ]]; then
+      jq '.status="held_storage_size"' "$work/file.json" > "$work/size.json"
+      mv "$work/size.json" "$work/file.json"
+    fi
+    record_workbook
+    continue
+  fi
+  id=$(jq -er '.id' <<< "$item")
   if jq -e '.status == "reference_bytes_observed_not_admitted"' "$work/file.json" >/dev/null; then
     if jq -e --argjson item "$item" --slurpfile result "$work/file.json" '
       any(.files[]; .id == $item.id and .gene == $item.gene and .url == $item.url and
@@ -188,9 +226,8 @@ PYPROFILE
       mv "$work/profile.json" "$work/file.json"
     fi
   fi
-  jq --argjson id "$id" --slurpfile result "$work/file.json" '(.files[]|select(.id==$id)) += $result[0]' "$receipt" > "$work/receipt.json"
-  mv "$work/receipt.json" "$receipt"
-done < <(jq -c '.[] | select(.status=="eligible_reference_workbook")' "$work/selection.json")
+  record_workbook
+done < "$work/queue.jsonl"
 jq --argjson attempted "$attempted" --argjson bytes "$bytes" '.status="corpus_acquisition_observed" | .attempted=$attempted | .downloaded_bytes=$bytes | .status_counts=(.files|group_by(.status)|map({key:.[0].status,value:length})|from_entries) | .profile_counts=([.files[]|.source_profile.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .fidelity_counts=([.files[]|.reference_fidelity.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries) | .native_replay_counts=([.files[]|.native_reference_replay.status // empty]|group_by(.)|map({key:.[0],value:length})|from_entries)' "$receipt" > "$work/receipt.json"
 mv "$work/receipt.json" "$receipt"
 jq '{status,catalogue_count,attempted,downloaded_bytes,status_counts,profile_counts,fidelity_counts,native_replay_counts}' "$receipt"

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_reference_catalogue_review",
+  "observed_at": "2026-12-25T14:47:30+00:00",
+  "source_records": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json",
+      "sha256": "ff0fbb0ffd22bfd9aeaf9a4092d366f9e379a599ac03a69b9717cbfed749c3f5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
+      "sha256": "458e96b70f85754ad86ac93de00ae1d6282919a367bd9cd496707281dcdd2297"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-member-retention-review.json",
+      "sha256": "e342af27b08ccb98a04a93b5b092c84b10b5bb5a4cb46afc0e5fb975bb32f8fd"
+    }
+  ],
+  "catalogue": {
+    "url": "https://experimenthub.bioconductor.org/metadata/experimenthub.sqlite3",
+    "sha256": "41bdddb0a21b1e026f03e9dd0209297f5055f397fef6b3ad0e98b52c792e459e",
+    "metadata_timestamp": "2026-11-16 13:38:18.000000",
+    "queried_at": "2026-12-25T14:46:18+00:00",
+    "checks": "Checked both exact IDs and corresponding case-insensitive historical paths. No licence field in the public resource or input-source schema. No redistribution terms identified in the two resource descriptions."
+  },
+  "observations": [
+    {
+      "ehid": "EH7317",
+      "provider": "Illumina Inc",
+      "source_version": "23-Jan-2022",
+      "review_path": "sesameData/v1.13.1/HM450.address.rda",
+      "catalogue_path": "sesameData/v1.13.1/HM450.address.rda",
+      "path_case_identical": true,
+      "catalogue_description_sha256": "19b44389f2726bb7d5fe8e748391adb5f3daf3480e655e5d54042245c601a491",
+      "source_md5_supplied": false,
+      "declared_size_bytes": null,
+      "serialized_bytes_verified": false,
+      "redistribution_terms_bound": false
+    },
+    {
+      "ehid": "EH7319",
+      "provider": "ZhouLab",
+      "source_version": "23-Jan-2022",
+      "review_path": "sesameData/v1.13.1/KYCG.HM450.Mask.20220123.rda",
+      "catalogue_path": "sesameData/v1.13.1/KYCG.HM450.mask.20220123.rda",
+      "path_case_identical": false,
+      "catalogue_description_sha256": "41ddc75bd93bdcc1e962e8e59a1c07d8fcc0140f32387fc6e4cb715f12499f29",
+      "source_md5_supplied": false,
+      "declared_size_bytes": null,
+      "serialized_bytes_verified": false,
+      "redistribution_terms_bound": false
+    }
+  ],
+  "packages": [
+    {
+      "repository": "bioc/sesameData",
+      "revision": "851657bc328e6c640fde671b4f7446586ef882c5",
+      "version": "1.28.0",
+      "package_licence": "Artistic-2.0",
+      "description_sha256": "089de939bfc4482c89da9b2bc74b454d51fb0de4a6a857dee935f381cff247cb",
+      "readme_sha256": "151b78d5e6d7956d8f68633276ce5d275776ae06ea794fcf9486c3cae5e35d21",
+      "metadata_sha256": "0cf74f1db0692675cc351cecafefb96b5d820a1a4002bb4f1a586e1d7caf1662",
+      "resource_licence_field": false,
+      "matching_edition_rows": [
+        {
+          "ehid": "EH7317",
+          "catalogue_title_matches_review": true,
+          "path": "sesameData/v1.13.1/HM450.address.rda",
+          "provider": "Illumina Inc",
+          "source_version": "23-Jan-2022"
+        },
+        {
+          "ehid": "EH7319",
+          "catalogue_title_matches_review": true,
+          "path": "sesameData/v1.13.1/KYCG.HM450.Mask.20220123.rda",
+          "provider": "ZhouLab",
+          "source_version": "23-Jan-2022"
+        }
+      ]
+    },
+    {
+      "repository": "bioc/sesameData",
+      "revision": "7b7c57189194b3011c13e34b479eca9a4b4d807f",
+      "version": "1.33.0",
+      "package_licence": "Artistic-2.0",
+      "description_sha256": "f175a0fced21fc02792930d527f60497112fdf035e3791f519d453d2fe76ef2b",
+      "readme_sha256": "a0a50d921d56900809852117acc1a78128d3a37c97a7ad919e40e87432364c44",
+      "metadata_sha256": "8edc8d6157bb3e86ebc4d70a78ba7cac8fc1ceffc8012ebde8c5737b45449e27",
+      "resource_licence_field": false,
+      "matching_edition_rows": [
+        {
+          "ehid": "EH7317",
+          "catalogue_title_matches_review": true,
+          "path": "sesameData/v1.13.1/HM450.address.rda",
+          "provider": "Illumina Inc",
+          "source_version": "23-Jan-2022"
+        }
+      ]
+    }
+  ],
+  "prior_artifact": {
+    "run_id": 48306234909,
+    "artifact_id": 16289190101,
+    "expired_at": "2026-12-23T13:16:03Z",
+    "artifact_metadata_http": 404,
+    "remaining_run_artifacts": 0,
+    "historical_private_preservation_recorded": true,
+    "private_readback": null
+  },
+  "decision": "Retain the two public holds. The recorded and catalogue paths for EH7319 differ in case. No alternate spelling or later edition can be assumed to reproduce the original bytes. The package licence does not establish a redistribution grant for both resources or these derivatives.",
+  "remaining": "Require the applicable terms, verified identities and an updated private receipt for the exact archive and both members. Do not include private paths or payloads in public evidence.",
+  "source_payloads_fetched": 0,
+  "private_locations_included": false,
+  "publication_enabled": false,
+  "scientific_admission": false
+}

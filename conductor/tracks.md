@@ -328,7 +328,7 @@ Prerequisites: `T09.complete_dataset_backup`.
 
 ## `T09.complete_dataset_backup`
 
-Recorded status: planned.
+Recorded status: in_progress.
 
 Prerequisites: `T08.api_catalogue`, `T09.hf_publication`.
 

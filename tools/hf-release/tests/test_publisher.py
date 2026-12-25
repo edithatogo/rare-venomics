@@ -58,12 +58,15 @@ class Contracts(unittest.TestCase):
             "ABCG2",
             "G6PD",
             "NAT2",
+            "MT-RNR1",
         )
         for gene in names:
             suffix = f"{gene}_Diplotype_Phenotype_Table.xlsx"
             for prefix in (old, new):
                 publisher.validate_external_source(prefix + suffix)
         for url in (
+            old + "MTRNR1_Diplotype_Phenotype_Table.xlsx",
+            new + "MT-RNR1_Diplotype_Phenotype_Table.xlsx?other=1",
             new + "unreviewed_Diplotype_Phenotype_Table.xlsx",
             new + "CYP3A5_Diplotype_Phenotype_Table.xlsx?other=1",
             new.replace("2026-12-11", "2026-12-12") + "CYP3A5_Diplotype_Phenotype_Table.xlsx",
