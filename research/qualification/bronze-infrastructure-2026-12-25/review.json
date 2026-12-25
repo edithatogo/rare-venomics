@@ -1,0 +1,258 @@
+{
+  "schema_version": 2,
+  "review_id": "bronze-infrastructure-2026-12-25",
+  "candidate_revision": "5e8681406c1508485d2822b3d972907480a3e847",
+  "candidate_kind": "Git tree before adding review documents and their work-package hashes",
+  "base_revision": "554c6ae85783b0433f296b8405eab85a19fe1689",
+  "implementation_review_tree": "4ddf416ea0c1002796f6aec8d0434bc408108508",
+  "first_review_tree": "4779e537695d9bcfe4b9730740db7315c1fb5651",
+  "scope": "Trusted publisher receipt reconciliation, Bronze path counts, automatic retention of run evidence and failure isolation. Public planning repair received separately through PR 472.",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "context": "protocol_review",
+      "scope": "Denominator, missingness and overclaim challenge"
+    },
+    {
+      "role_id": "R05",
+      "context": "integration_review",
+      "scope": "Publisher and workflow integration"
+    },
+    {
+      "role_id": "R06",
+      "context": "archive_review",
+      "scope": "Evidence identity, immutable pins and reproducibility"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "scripts/bronze_reconcile.py",
+      "sha256": "2b251dbd8111a14e53852fb5ac9bd1ecbf07dda76398a0155644c665b839a20a"
+    },
+    {
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "sha256": "9ffd66045dc9523cd388520c9ac991ca4aef8ce4ead59afe5c98181a1bd271c9"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "c9c9ed578ca4e9a46b87c138cfbca2e548752d50c5cb0e5d8a0ad953c4cf77d7"
+    },
+    {
+      "path": "research/qualification/bronze-infrastructure-2026-12-25/replay.json",
+      "sha256": "5226c0673d93fcde0555e497963fa872261bb25861cd87d2676a9925811247ec"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R02-B01",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Core metadata binding",
+      "evidence": [
+        "scripts/bronze_reconcile.py:315-323",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "An unrelated registered release could earn metadata credit. All 47 alternative pointers failed the recheck.",
+      "interpretation": "Membership in a plan alone cannot identify the shared public catalogue.",
+      "recommended_action": "Require the designated frozen metadata release and metadata-only manifest.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-B02",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Additional register denominator",
+      "evidence": [
+        "scripts/bronze_reconcile.py:394-395,658-664",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "An empty register originally passed. The recheck rejected it. Removing one row changed 40/50 links over 31 releases to 39/49 over 30 releases.",
+      "interpretation": "The current register supports counting links. Several links can share one release.",
+      "recommended_action": "Label the current register explicitly and report distinct releases. Do not infer historical completeness.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-B03",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Contradictory success evidence",
+      "evidence": [
+        "scripts/bronze_reconcile.py:37-43,94-141",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "Seven contradictions including a failure marker alongside success now held one release and retained 47 independent verifications.",
+      "interpretation": "A contradictory success cannot support transfer credit, even when independent inventory fields match.",
+      "recommended_action": "Match the inventory shape and bounded publisher fields. Reject contradictory success.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-B04",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Missing shared metadata",
+      "evidence": [
+        "scripts/bronze_reconcile.py:649-664",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "Failed and unavailable metadata both showed 0/29 metadata links alongside 25/29 original selections. All unavailable showed 25 and 40 held transfers.",
+      "interpretation": "One metadata release underpins all core links independently of transfer of the originals.",
+      "recommended_action": "Display metadata and each held group separately.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-B05",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Missing releases and overlapping paths",
+      "evidence": [
+        "scripts/bronze_reconcile.py:144-176,490-581",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "The first review removed each of 48 receipts on both sides. All 96 cases held. Totals agreed with an independent calculation and 18 unknown totals stayed unknown.",
+      "interpretation": "Per-release failures must leave unrelated evidence available.",
+      "recommended_action": "Keep pinned-object and source denominators separate.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-B01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Failure isolation for early evidence upload",
+      "evidence": [
+        ".github/workflows/publish-hf.yml:348-371,548-553",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "An early artifact failure originally suppressed independent consumers. Both early steps now continue on error and the final gate inspects both outcomes. Static inspection and targeted regression passed.",
+      "interpretation": "A failed upload should fail the job without suppressing otherwise eligible work.",
+      "recommended_action": "Preserve downstream eligibility and propagate both adverse outcomes.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-B02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "New publication versus parent inventory",
+      "evidence": [
+        "scripts/bronze_reconcile.py:122-140,538",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "A synthetic new publication could verify against the pre-upload parent. The repaired validator held that pair and accepted both the new commit and a later head. Incomplete cleanup and changed hashes held.",
+      "interpretation": "Immutable parent contents cannot already verify the files that prompted a new commit.",
+      "recommended_action": "Reject an inventory on the immutable parent of a new addition or replacement.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B1",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Shared objects within the fixed register",
+      "evidence": [
+        "scripts/bronze_reconcile.py:665-672",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "Two administrative sources referencing the same file produced two links. Recheck confirmed explicit source–file reference units.",
+      "interpretation": "Two references to a file establish only one physical object at the same pin.",
+      "recommended_action": "Keep link counts distinct from unique objects.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "New commit observations and provenance",
+      "evidence": [
+        "scripts/bronze_reconcile.py:46-88",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "An earlier prototype trusted a publication status without checking its observations. The reviewed code held missing and changed observations.",
+      "interpretation": "An upload status alone cannot attest the files in the new commit.",
+      "recommended_action": "Validate additions, generated paths and readback. Rely on prior publisher verification for reused provenance.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B3",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Large-object hash evidence",
+      "evidence": [
+        "scripts/cohort_input_inventory.py:222-240",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "The prototype accepted direct downloads over the existing small-file threshold. The reviewed code and regression now require LFS evidence there.",
+      "interpretation": "Only LFS observations support this class of large object under the publisher contract.",
+      "recommended_action": "Reuse the strict observation validator.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B4",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Start, publication and inventory revisions",
+      "evidence": [
+        "scripts/bronze_reconcile.py:530-577",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "The initial label implied that the publication start revision contained new bytes. Recheck confirmed separate pins. Six offline tests and 16 duplicate/order cases passed. Three synthetic Bronze entries represented one path, two pinned objects and one repeated entry.",
+      "interpretation": "Start and finish pins can differ, even for the same plan.",
+      "recommended_action": "Report the start revision separately from the actual verified release and inventory revisions.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Attempt identity and artifact scope",
+      "evidence": [
+        ".github/workflows/publish-hf.yml:348-371,538-553",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "The upload is attempt-specific and limited to three receipts. The requested retention is 90 days. The existing credential scope is unchanged.",
+      "interpretation": "Per-attempt artifacts avoid treating a previous attempt as the current record.",
+      "recommended_action": "Verify the artifact on the receiving run.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-B03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Integration after PR 472",
+      "evidence": [
+        "554c6ae85783b0433f296b8405eab85a19fe1689",
+        "5e8681406c1508485d2822b3d972907480a3e847",
+        "4ddf416ea0c1002796f6aec8d0434bc408108508"
+      ],
+      "observation": "A read-only Git comparison confirmed the receiver, tests, approval profile and review records were unchanged relative to the updated base. The Bronze implementation files and direct dependencies matched the reviewed tree. The package retained PR 472 acceptance and evidence.",
+      "interpretation": "The separately received planning repair remains independent of the Bronze change.",
+      "recommended_action": "Qualify the updated integrated candidate on main.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R02-B01",
+    "R02-B02",
+    "R02-B03",
+    "R02-B04",
+    "R05-B01",
+    "R05-B02",
+    "R06-B1",
+    "R06-B2",
+    "R06-B3",
+    "R06-B4"
+  ],
+  "strongest_alternative_explanation": "A successful release count can include repeated paths, conflicting receipt evidence or storage of only a selected subset. Metadata links can conceal a missing original. A successful synthetic run alone cannot establish hosted retention.",
+  "attempted_falsification": [
+    "Substituted metadata targets, dropped each side of release evidence and contradicted success with failure fields.",
+    "Reused one path across revisions and multiple source rows. Repeated receipts in both orders.",
+    "Supplied pre-publication inventory, malformed hash evidence and a missing early artifact outcome."
+  ],
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "decision_impact": "All affected findings rechecked after repair. The reviewed Bronze script, tests, workflow and 11 coverage control hashes were compared at integration after PR 472. Keep transfer, source completeness, redistribution and scientific admission decisions independent.",
+  "limitations": [
+    "Three read-only agent contexts performed software review and synthetic administrative checks. This is internal review. No independent hosted execution by the reviewers.",
+    "The integrator separately replayed earlier Actions evidence. Receiving still requires the actual installed-hook candidate, protected checks and immutable main receipts.",
+    "R01, R03, R04 and N0 through N3 were outside this engineering increment. No scientific, clinical or dataset decision changed. No private retention inspected."
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

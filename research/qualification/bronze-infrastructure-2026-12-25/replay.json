@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_infrastructure_replay",
+  "scope": "Offline receipt verification only. GitHub ZIP digests checked before reading administrative evidence. No provider or dataset payload retrieval.",
+  "implementation_tree": "5e8681406c1508485d2822b3d972907480a3e847",
+  "repository": "edithatogo/rare-venomics",
+  "workflow": ".github/workflows/publish-hf.yml",
+  "historical_new_publication": {
+    "run_id": 50469859169,
+    "run_attempt": 1,
+    "artifact_id": 17303367495,
+    "artifact_sha256": "8a3282d49a99d9e124d5a95807e8736ee0471b8a4e5ad66819c5cf9bb356e7ef",
+    "source_revision": "1d1bd0969b2911c4ca4125cbffc24bd1497f3d5e",
+    "plan_sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013",
+    "receipts_sha256": {
+      "input-publication.json": "db837eb0c559cba927fe8fc0ce98fcfe4cebd49ab09d8d5067f6eb36eadf7e48",
+      "inventory.json": "bb8ef0bbc4af7692a02b43c57a30220d78cc7bdda0bbf6e57855900c22948522"
+    },
+    "method": "Run check_publication and check_inventory on all releases from the identical registered plan with the original producer revision. Omit crosswalk replay because the backup register subsequently changed.",
+    "publication_start_revision": "f316473bed40f321e6aebf436d56af722a88fc40",
+    "inventory_revision": "782ca9f11fc8ee58624b8d5670c340fa7d12913d",
+    "verified_releases": 48,
+    "existing": 40,
+    "published": 1,
+    "reused": 7
+  },
+  "qualification": {
+    "original_baseline": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+    "original_baseline_checks_passed": 44,
+    "base_revision": "554c6ae85783b0433f296b8405eab85a19fe1689",
+    "base_pr": 472,
+    "base_tree": "85bee436779f0db14553ede1d9d824697652995d",
+    "hosted_base_verification": {
+      "run_id": 51745297152,
+      "artifact_id": 17832632876,
+      "artifact_sha256": "ef68ae9c8fc114812fda8732f9e09f83d266e03efb01a29541c8ba9198595e5f",
+      "receipt_sha256": "bc1e88252885e99b57935e4ab2397934a56cbb0205c02dd0c82fb95541e6bfdd",
+      "passed": 44,
+      "dirty_paths": []
+    },
+    "python": "3.15.2",
+    "uv": "0.13.15",
+    "bronze_tests_passed": 17,
+    "publisher_gate_tests_passed": 17,
+    "synthetic_perturbations": {
+      "missing": 96,
+      "duplicate": 96,
+      "failed": 96,
+      "unavailable": 96,
+      "shuffled": 12
+    },
+    "test_first_failures": [
+      "No distinct-object counts in the initial report",
+      "The first implementation accepted contradictory success fields and an impossible preimage inventory",
+      "A duplicate release initially discarded sibling results"
+    ],
+    "limit": "The new code was reviewed and tested before integration. Only the receiving run can establish hosted execution on the merged source."
+  },
+  "pre_integration_receipts": {
+    "run_id": 51739791095,
+    "run_attempt": 1,
+    "artifact_id": 17832001222,
+    "artifact_sha256": "11ca59fc8417479bd4127219bbe717b61df986840b6acbde188206eadbcdc2f9",
+    "method": "Call reconcile with the original plan, matching source and two parsed publisher receipts. Check pipeline.assert_checkout against a847f97. Hash its full return serialized by json.dumps with indent=2 and sort_keys=True followed by LF. This excludes CLI run metadata and outer hashes.",
+    "aggregate": {
+      "bronze": {
+        "declared_entries": 325,
+        "distinct_bytes": 51244843538,
+        "distinct_objects": 323,
+        "distinct_paths": 320,
+        "registered": 35,
+        "repeated_entries": 2,
+        "verified_distinct_bytes": 51244843538,
+        "verified_distinct_objects": 323,
+        "verified_entries": 325,
+        "verified_releases": 35
+      },
+      "coverage": {
+        "additional_states": {
+          "reference_only": 2,
+          "release_verified": 40,
+          "unselected": 8
+        },
+        "additional_verified_distinct_releases": 31,
+        "core_metadata_verified": 29,
+        "core_states": {
+          "selection_verified": 25,
+          "unselected": 4
+        },
+        "cpic": {
+          "current": {
+            "declared": 16,
+            "edition": "2026-10-26",
+            "held": 1,
+            "scientific_acceptance": false,
+            "selected": 15,
+            "verified": 15
+          },
+          "pending": {
+            "declared": 16,
+            "edition": "2026-12-11",
+            "held": 1,
+            "scientific_acceptance": false,
+            "selected": 15,
+            "verified": 15
+          }
+        },
+        "current_releases_outside_historical_index": 12,
+        "fixed_source_file_links": 5,
+        "fixed_states": {
+          "inventory_pending": 13,
+          "partially_archived": 4,
+          "rights_hold": 1
+        },
+        "fixed_verified_source_file_links": 5,
+        "held_separate_reference_members": 2,
+        "historical_publish_now_reused": 1,
+        "input_sha256": {
+          "research/experiments/source-dispositions.json": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e",
+          "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-NOTICE.md": "abc40127d6075ae88dc71cae07aea103ecea87b83c9798c21010aa858796307c",
+          "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json": "ff0fbb0ffd22bfd9aeaf9a4092d366f9e379a599ac03a69b9717cbfed749c3f5",
+          "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members.json": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+          "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+          "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd",
+          "research/registries/dataset-backup-inventory.json": "55725703307794e4969bf7a148097ad6803c68923c51af1cc722d2a090d9ac68",
+          "research/registries/dataset-rights.json": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+          "research/registries/t06-cpic-corpus-pins-2026-12-06.json": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777",
+          "research/registries/t06-cpic-corpus-pins-2026-12-19.json": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5",
+          "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+        },
+        "status": "incomplete",
+        "unknown_fixed_file_totals": 18
+      },
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "declared_entries": 805,
+      "distinct_bytes": 51264590712,
+      "distinct_objects": 803,
+      "distinct_paths": 790,
+      "existing": 41,
+      "inventory_revision": "29b2b92dbb7fd45aa4bbfbc6c33257ce58f65581",
+      "missing_inventory": [],
+      "missing_publication": [],
+      "object_kinds": {
+        "external_source": 250,
+        "metadata": 431,
+        "retained_artifact": 101,
+        "source_archive": 23
+      },
+      "plan_sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013",
+      "publication_start_revision": "29b2b92dbb7fd45aa4bbfbc6c33257ce58f65581",
+      "published": 0,
+      "receipts_sha256": {
+        "input-publication.json": "22b585c0150b95c5ee26a61239a4571f207a1229a0413330a06396a78952b10a",
+        "inventory.json": "5d4f7a11bbbb863a0e606e472825f62b33b1bc70727aa62971495830da05c77e"
+      },
+      "reconciliation_return_sha256": "f43b84951d50c2b9ded5325388d05ce6f5ef524f5c2adfde0f8cc16bed14799d",
+      "record_type": "bronze_reconciliation",
+      "registered": 48,
+      "registered_status": "verified",
+      "repeated_entries": 2,
+      "reused": 7,
+      "schema_version": 1,
+      "scientific_admission": false,
+      "source_revision": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+      "status": "verified",
+      "unexpected_inventory": 0,
+      "unexpected_publication": 0,
+      "verification_scope": "registered_input_transfers",
+      "verified_distinct_bytes": 51264590712,
+      "verified_distinct_objects": 803,
+      "verified_entries": 805,
+      "verified_releases": 48,
+      "whole_archive_complete": false
+    }
+  }
+}
