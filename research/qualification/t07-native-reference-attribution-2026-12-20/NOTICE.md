@@ -3,8 +3,9 @@
 ## State and exact original
 
 This is a source-attribution companion for the unchanged original P1 archive.
-It is held pending hosted source-metadata receiving, exact exported-byte
-comparison, and independent source-specific preservation review.
+Later hosted source metadata and all 23 exported-byte comparisons were received
+on 27 December 2026. All compared exports match. Independent verification and
+source-specific preservation review remain pending on this candidate.
 `reviewed_for_publication`, `redistribution_qualified` and
 `publication_eligible` are false in `archive-companion.json`.
 This contribution neither invokes a publisher nor records durable retention.
@@ -113,8 +114,9 @@ The 450K annotation package credits **Kasper Daniel Hansen**. Its documentation
 identifies Illumina version-1.2 annotation/manifest inputs and author-produced
 annotation additions. The subset and derived mapping files retain that
 provenance. This package declaration is not a grant over arbitrary raw vendor
-material. Exact installed DESCRIPTION bytes and the native data inventory
-are pending later hosted receiving.
+material. Exact installed DESCRIPTION bytes and the native data inventory from the later
+successful main producer are now embedded in the JSON, with their byte sizes
+and SHA256 values. These describe the later installation.
 
 minfi credits **Kasper Daniel Hansen, Martin Aryee and Rafael A. Irizarry**,
 with the contributors identified by its original DESCRIPTION. The
@@ -188,7 +190,11 @@ branding.
 ## Mechanical changes and complete coverage
 
 The original worker serialized installed R functions using
-`deparse(function, control="all")` and `writeLines(..., useBytes=TRUE)`.
+`deparse(function, control="all")` and `writeLines(..., useBytes=TRUE)` during
+run 50502417613 at source `54cb5d777e10d3448d691fe15fff978f0874abef`.
+The provider records artifact creation at 2026-12-19 15:28:03 UTC; this
+identifies the original extraction event without inventing an exact per-function
+timestamp.
 Those serializations are not byte-for-byte copies of the upstream source
 files; function names, original source paths, authored attributions and terms
 are supplied separately here. No function is renamed, removed or rewritten
@@ -217,35 +223,64 @@ applicable source component.
 
 ## Later evidence and historical limits
 
-The pending hosted exporter adds seven original installed DESCRIPTION copies,
-two AnnotationDbi metadata tables and one size/SHA256 inventory: ten new files.
-The companion separately receives two existing boundary files, metadata.tsv
-and sha256sums.txt, for twelve embedded closure records in total. The exporter
-copies no new annotation or SQLite payload. The filenames and empty receiving
-slots are explicit in the JSON. Each raw UTF-8 slot, when populated, must
-reproduce the complete received file bytes and match its size/SHA256.
+On 27 December 2026, bounded in-memory receiving verified the complete original
+ZIP and all 137 member sizes, CRC32 values and SHA256 values against the existing
+inventory. The original 16 MiB ZIP, 80 MiB expanded and 56 MiB member limits
+remain unchanged.
 
-Ready preservation requires a successful main-push producer. The provider
-head, actual checkout and received source revision must be separately recorded
-and equal. The exporter SHA256 must match both the current tracked
-scripts/tests/meth_enrichment_reference.R and generator_sha256 in the preserved
-metadata.tsv. The preserved sha256sums.txt must bind metadata.tsv, all ten
-new metadata files and all 23 compared exports. The R source is a tracked
-dependency; the published companion sidecar set remains nine files. PR
-evidence may be recorded while held, including differing provider/checkout
-revisions, without satisfying this main-push readiness condition.
+The separate later source is successful main-push
+[run 50599410143](https://github.com/edithatogo/rare-venomics/actions/runs/50599410143),
+attempt 1, source `d8677ac367e10e359c8a64f4a0078760747292ce`, artifact
+**17356686936**. Its complete ZIP is 11,080,139 bytes, SHA256
+`0782849fc56f773e3dee89853a1ff18d57a40b53f70ca48c0c7f882f40f7d159`.
+Provider head, retained checkout revision and received source revision agree.
+The actual producer workflow and exporter Git blobs are recorded in the JSON.
 
-The pending comparison covers 23 original function, annotation, membership,
-native result and test-grid members. Any match establishes only that the later
-observed pinned-package installation produced those same exported bytes.
-It does not establish the original worker's unrecorded full SQLite hashes or
-actual original source dates. Later metadata belongs to its later source
-revision/run/artifact and must remain in that separate namespace.
+The companion receives seven original installed DESCRIPTION copies, two
+AnnotationDbi metadata tables and one installed-input size/SHA256 inventory.
+Two boundary files, `metadata.tsv` and `sha256sums.txt`, make twelve complete
+raw UTF-8 records. Every record reproduces the received bytes without newline
+normalization and has a verified size/SHA256. The received manifest binds all
+38 listed source outputs, including the metadata and all 23 compared exports.
+The original and later `packages.tsv` bytes agree, and all seven received
+package version/licence declarations match the existing component declarations.
 
-Historical reproducibility and preservation/licence sufficiency are different
-questions. This companion leaves both the historical gaps and the pending
-source-specific preservation decision visible. It neither invents missing
-history nor treats an unrecorded historical date as an automatic legal
+The later exporter SHA256 is
+`b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389`.
+It agrees with the tracked exporter at the producer revision, the unchanged
+exporter at receiving base `4d112ab5495779fd88fc3541e9d4f30688ae5345`,
+and `generator_sha256` in the received metadata. The original exporter remains
+separately pinned to its original revision and hash.
+
+The whole later archive has 153 members and 90,862,637 expanded bytes.
+Receiving streamed its 44 native-reference folder members and one checkout
+record: 45 members, 64,464,436 expanded bytes. Unrelated later members remain
+bound by the whole-ZIP hash; they were not individually decompressed or
+CRC-checked. The first attempt stopped after applying the original archive's
+80 MiB expanded cap to the entire later P1 bundle. The JSON preserves that
+inspection-scope mismatch and the successful bounded follow-up. It is not a
+failed numerical qualification. No extraction, repository execution, local
+repository/dataset retention or publisher invocation occurred.
+
+All 23 original function, annotation, membership, native-result and test-grid
+exports have matching byte sizes and SHA256 values. Their exact ordered results
+are recorded in the JSON; independent comparison review remains pending.
+These matches establish only that the later observed installation produced the
+same tested exports. They do not establish the original worker's unrecorded
+full SQLite hashes or actual original source dates. Later database metadata and
+source dates remain exclusively under the later run/artifact/source namespace.
+
+The official annotation manual also describes UCSC islands and added dbSNP
+annotations obtained through UCSC Common SNP tables. The exact retained-field
+and source-notice review is recorded as pending, not as a demonstrated licence
+conflict. The original exporter retained all default annotation columns while
+selecting rows; package source descriptions must be linked to the fields that
+were actually retained before a positive preservation decision.
+
+Historical reproducibility and preservation/licence sufficiency remain
+separate questions. Historical nulls are preserved; the source-specific review
+has not yet made a publication-eligibility decision. Missing original dates
+are not replaced with later dates and are not themselves an automatic legal
 prohibition.
 
 ## Licence text provenance and receiving boundary
@@ -260,9 +295,9 @@ each component's terms; a text filename does not change an upstream grant.
 
 A future publisher must preserve the original ZIP unchanged and bind the
 separate companion and required licence texts in its complete immutable
-readback. This companion update is for atomic integration with dormant
-rv_p1_reference_v1 support and its tests in the existing publisher. Its
-implemented flag describes that combined candidate. The active publication
+readback. The dormant `rv_p1_reference_v1` adapter and its tests are already received in
+the existing publisher. This update receives source evidence into its companion;
+it does not activate a native publication plan. The active publication
 plan remains unchanged; all publication/review eligibility flags remain false.
 All scientific, sample, performance and production-default admission flags
 remain false. Licence/source preservation does not resolve numerical
