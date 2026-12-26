@@ -53,7 +53,8 @@ The inspected upstream [VenomSeq code][rx-upstream] is old. Its [main module
 imports][rx-upstream-imports] include packages omitted by the [package
 declaration][rx-upstream-setup], and its [test file][rx-upstream-tests] checks a
 placeholder function. These are static source findings; the inspection did
-not execute an installation or establish a runtime failure. Its age therefore does not itself
+not execute an installation or establish a runtime failure.
+Its age therefore does not itself
 identify an installed dependency to replace in this repository. An exact-name
 search did not establish an existing public `VenomSeq-rs`; treat the name as a
 proposal and recheck upstream availability before selecting a dependency.
@@ -486,7 +487,8 @@ scope after a change without launching unrelated analyses.
 ### Nextflow and existing workflow ownership
 
 Reuse [the existing Nextflow boundary][oc-nextflow] and
-[WP-T00-NEXTFLOW-01][oc-nextflow-package]. The received scope covers two existing synthetic Silver commands and their
+[WP-T00-NEXTFLOW-01][oc-nextflow-package].
+The received scope covers two existing synthetic Silver commands and their
 direct-command comparisons on a standard GitHub Actions runner. It establishes
 no production migration, durable resume, scientific admission or completion of
 the broader modular-workflow milestone.
