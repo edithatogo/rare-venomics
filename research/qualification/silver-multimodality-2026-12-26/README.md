@@ -55,3 +55,46 @@ peptide/UniProt Silver tables were created.
   non-model taxon/protein crosswalks.
 - Disposition record:
   [proteomics-disposition.json](proteomics-disposition.json)
+
+## 4. Public Silver receipts in the graph
+
+The [publication record](publication-receiving-2026-12-26.json) identifies
+the expression and CPIC releases. The Silver plan now lists them with the
+AIHW aggregate and GSE299394 cell lines. The 25 planned descriptors keep
+their previous status. Only the four received records supply published
+table addresses.
+
+Layer 0 stores one record per publication. The expression record points to
+one source manifest. The first two CPIC manifests each select 15 workbooks.
+The storage manifest adds one per edition, bringing each to 16 and the
+total to 32. The first CPIC release ID in sorted order holds the record.
+The other two point to it. The graph checks all three manifest digests
+and counts the publication once. This choice gives no source priority.
+
+### How to verify a run
+
+Use the same run and attempt for the Silver plan and graph archives.
+Check the producing jobs, checkout and archive digests before opening them.
+
+1. Compare the four publication IDs, object digests, immutable revisions
+   and table URIs in `silver-plan.json` with the graph's Layer 0 records.
+   Keep the 50-row factual source index separate from the cell-line tables.
+2. In the graph archive, check `silver-range-check.json` against the
+   metadata snapshot. For a pull request this is `graphrag-snapshot.json`.
+   After the main workflow adds historical results, use
+   `graphrag-metadata-snapshot.json`. The input graph revision must still
+   agree with the final snapshot.
+3. Expect 13 distinct address hashes, 13 HTTP 206 responses and a DuckDB
+   count for each table. The [reader](receive_plan.py) checks the address
+   set before any request. The 52 bytes cover the explicit four-byte
+   prefixes only. DuckDB can answer from a footer or fetch a whole small
+   file. The receipt supplies no total for that traffic.
+
+The reader runs on same-repository pull requests to main and on the main
+schedule or manual run. A caught reader exception stops the job before
+upload. The reader logs only the exception class and a false verification
+flag. Setup failure or cancellation may leave no receipt. A missing or
+failed receipt gives no credit. The checks leave row integrity, joins and
+biological interpretation to their separate reviews. The
+[implementation review](receipt-review.json) records offline tests,
+earlier publication evidence and remaining holds.

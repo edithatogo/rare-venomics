@@ -158,13 +158,21 @@ def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
     # Layer 0 — Provenance
     l0_nodes: list[dict[str, Any]] = []
     l0_edges: list[dict[str, Any]] = []
-    received = {
-        ref["source_release_id"]: ref
-        for ref in (silver_plan["received_public_aggregate"], silver_plan["received_methylation"])
-        if ref is not None
-    }
-    if len(received) != 2:
-        raise ValueError("Missing reviewed Silver publication receipt")
+    # One copy per publication. The first source ID is a storage convention,
+    # not a ranking of contributors to the same public projection.
+    by_source: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    for key in sfl.PUBLICATION_KEYS:
+        ref = silver_plan.get(key)
+        if not ref:
+            raise ValueError("Missing reviewed Silver publication receipt")
+        manifests = ref.get("source_manifests")
+        if manifests is None:
+            manifests = {ref["source_release_id"]: ref["source_manifest_sha256"]}
+        anchor = min(manifests)
+        for source, digest in manifests.items():
+            if source in by_source:
+                raise ValueError("Duplicated Silver source release")
+            by_source[source] = (anchor, digest, ref)
     for rel in releases:
         rel_id = cast(str, rel["id"])
         l0_nodes.append(
@@ -179,19 +187,26 @@ def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
                 "summary": f"HF release {rel_id} mode {rel['mode']} milestone {rel['owner_milestone']}",
             }
         )
-        # Keep received public projections on their original Bronze releases.
-        if rel_id in received:
-            ref = received.pop(rel_id)
-            if rel["manifest_sha256"] != ref["source_manifest_sha256"]:
-                raise ValueError("Silver source manifest differs from its retained receipt")
-            l0_nodes[-1]["received_silver"] = ref
-            scope = (
-                "AIHW Silver public aggregate"
-                if ref["modality"] == "clinical_aggregate"
-                else "GSE299394 Silver cell line and factual file index"
-            )
+        if rel_id not in by_source:
+            continue
+        anchor, digest, ref = by_source.pop(rel_id)
+        if (
+            rel["manifest_sha256"] != digest
+            or rel["manifest"] != f"research/releases/{rel_id}/manifest.json"
+        ):
+            raise ValueError("Silver source manifest differs from its retained receipt")
+        if rel_id != anchor:
+            l0_nodes[-1]["received_silver_anchor"] = f"release:{anchor}"
+            continue
+        l0_nodes[-1]["received_silver"] = ref
+        # Preserve the frozen catalogue text. New evidence changes provenance only.
+        labels = {
+            "clinical_aggregate": "AIHW Silver public aggregate",
+            "methylation": "GSE299394 Silver cell line and factual file index",
+        }
+        if scope := labels.get(ref["modality"]):
             l0_nodes[-1]["summary"] += f" {scope} with verified historical readback"
-    if received:
+    if by_source:
         raise ValueError("Silver source release absent from the pipeline")
     for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
         ds_id = cast(str, tbl["dataset_id"])
@@ -653,7 +668,7 @@ def merge_historical_results(
 def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
     labels: set[str] = set()
     if any(
-        "received_silver" in node
+        "received_silver" in node or "received_silver_anchor" in node
         for layer in INPUT_LAYERS[1:]
         for node in snapshot["layers"][layer]["nodes"]
     ):
@@ -666,7 +681,9 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
                 "Silver dataset identity or release provenance differs from the catalogue"
             )
     elif any(
-        "received_silver" in n or n.get("kind") in ("silver_dataset", "hf_release", "hf_hub")
+        "received_silver" in n
+        or "received_silver_anchor" in n
+        or n.get("kind") in ("silver_dataset", "hf_release", "hf_hub")
         for n in provenance["nodes"]
     ):
         raise ValueError("Silver provenance uses an unexpected Hub repository")

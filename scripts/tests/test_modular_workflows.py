@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import os
@@ -104,6 +105,20 @@ class TestModularWorkflows(unittest.TestCase):
 
         discovery = workflow("reusable-discovery-intake.yml")
         graph = workflow("reusable-graphrag-build.yml")
+        steps = yaml.safe_load(graph)["jobs"]["graphrag-build"]["steps"]
+        names = [s.get("name") for s in steps]
+        position = names.index("Verify reviewed Silver addresses on the public graph")
+        self.assertLess(names.index("Build and verify Layered Hybrid GraphRAG snapshot"), position)
+        self.assertLess(
+            position, names.index("Receive the two fixed complete historical result families")
+        )
+        reader = steps[position]
+        self.assertIn("github.event.pull_request.head.repo.id == 1467227964", reader["if"])
+        self.assertIn("github.ref == 'refs/heads/main'", reader["if"])
+        self.assertNotIn("secrets.", str(reader))
+        self.assertIn("test_receive_plan.py", reader["run"])
+        self.assertIn("artifacts/medallion/silver-range-check.json", reader["run"])
+        self.assertIn("duckdb==2.0.1", reader["run"])
         analysis = workflow("reusable-analysis-tranche.yml")
         orchestrator = workflow("medallion-graphrag-orchestrator.yml")
         for producer in (discovery, graph):
@@ -233,6 +248,25 @@ class TestModularWorkflows(unittest.TestCase):
         orch = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text(
             encoding="utf-8"
         )
+        doc = yaml.safe_load(orch)
+        paths = doc.get("on", doc.get(True))["pull_request"]["paths"]
+        inputs = {
+            "research/experiments/pipeline.json",
+            "scripts/graphrag_snapshot.py",
+            "scripts/layered_hybrid_graphrag.py",
+            "scripts/silver_feature_lake.py",
+        }
+        for ref in lhg.sfl.received_publications(ROOT).values():
+            assert ref is not None
+            inputs.add(ref["receipt_path"])
+            if "normalization_path" in ref:
+                inputs.add(ref["normalization_path"])
+                inputs.update(
+                    f"research/releases/{key}/manifest.json" for key in ref["source_manifests"]
+                )
+        for path in sorted(inputs):
+            with self.subTest(path=path):
+                self.assertTrue(any(fnmatch.fnmatchcase(path, pattern) for pattern in paths))
         for reusable in (
             "$/" + ".github/workflows/reusable-discovery-intake.yml",
             "$/" + ".github/workflows/reusable-silver-normalize.yml",
