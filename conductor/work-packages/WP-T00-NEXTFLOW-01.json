@@ -1,0 +1,60 @@
+{
+  "id": "WP-T00-NEXTFLOW-01",
+  "objective": "Set up a version-pinned, read-only Nextflow executor on standard GitHub Actions and qualify the two existing synthetic Silver checks against their direct commands.",
+  "status": "active",
+  "milestones": [
+    "T00.modular_workflows"
+  ],
+  "integrator": "root",
+  "branch": "feat/t00-nextflow-qualification-20261226",
+  "pull_request": null,
+  "acceptance": [
+    "Use the identical two synthetic CLI entry points, versioned dependencies and whole JSON outputs on the exact checkout. Keep the existing native jobs and result index authoritative.",
+    "Require offline execution after verified setup, selective invalidation, unchanged cache reuse, explicit held and failed attempts, restart after failure, measured time and resource observations, and byte-for-byte agreement.",
+    "Retain only bounded synthetic evidence and exact source and runtime identities. Require independent engineering review, the installed native hook, hosted qualification on the PR and receiving main, and the existing protected checks.",
+    "Keep the incumbent T00 lifecycle receipt intact. This separate optional runtime has its own deployment, evidence and rollback boundary with no changes to current publication or analysis workflows.",
+    "Reconcile the previous T00 prerequisite on its protected receiving tree and retain the cross-stream check of registered Bronze transfers. Release its own reservation only, without closing the wider backup milestone."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+    "research/acquisition-orchestration-2026-12-07.md",
+    ".github/workflows/reusable-silver-normalize.yml",
+    "research/qualification/silver-contracts-2026-12-19/qualify.py",
+    "research/qualification/silver-contracts-2026-12-19/qualify_glycomics.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/nextflow-qualification.yml",
+        "research/local-development.md",
+        "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
+        "research/qualification/nextflow-2026-12-26/",
+        "scripts/nextflow_qualification.py",
+        "scripts/tests/test_nextflow_qualification.py",
+        "tools/nextflow/",
+        "conductor/work-packages/WP-T00-BRONZE-BOOTSTRAP-01.json",
+        "research/qualification/bronze-bootstrap-2026-12-25/receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/nextflow-2026-12-26/README.md",
+      "sha256": "20de19acf0834bef8285f253eedef839a6c28b757545cb2e28c198e9c16864f2"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/nextflow-2026-12-26/review.json",
+      "sha256": "180f1b40bd567069856955853800beafd1e00a0e53a4b9e1d0e4cf6e29614637"
+    }
+  ],
+  "exclusions": [
+    "No provider requests for data, research inputs, search, rights, Hub writes, private inputs, paid services, new scheduler or change to the sole publisher.",
+    "No production migration, new scientific method or selection, milestone promotion, nf-core study or durable resume claim. Preserve host and comparative data boundaries."
+  ]
+}

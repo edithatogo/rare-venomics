@@ -1,7 +1,7 @@
 {
   "id": "WP-T00-BRONZE-BOOTSTRAP-01",
   "objective": "Keep automatic Bronze publication eligible through short service outages when Strict CI installs the pinned work-package engine. Preserve every verification gate.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.context",
     "T00.strict_code",
@@ -10,7 +10,7 @@
   ],
   "integrator": "root",
   "branch": "fix/bronze-strict-bootstrap-20261225",
-  "pull_request": null,
+  "pull_request": 480,
   "acceptance": [
     "Reproduce the HTTP 503 that stopped main Strict 51815920203 and blocked publisher 51815920212 on their first attempts. Preserve the original outcomes and the successful second attempts.",
     "Retry only the identical locked engine GET after HTTP 503. Permit at most two retries, respect bounded provider waits and stop on an unsupported wait, a different HTTP error or failed byte verification. Check offline cache integrity as before.",
@@ -55,10 +55,23 @@
       "path": "research/qualification/bronze-bootstrap-2026-12-25/review.json",
       "kind": "implementation",
       "sha256": "b59334d8e0825a3d8acea7c3d65c95c608588913e26098c3dd9407cf50309c1d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-bootstrap-2026-12-25/receiving.json",
+      "sha256": "9478a4b6a1aea4c6622a7d15e7248781d21b35d9a879eb11ba4718f48ef5c6a0",
+      "source_sha": "44de1f2334dc3640fba594e7883637114e8888c8"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/bronze-bootstrap-2026-12-25/receiving.json",
+      "sha256": "9478a4b6a1aea4c6622a7d15e7248781d21b35d9a879eb11ba4718f48ef5c6a0",
+      "source_sha": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c"
     }
   ],
   "exclusions": [
     "The pinned adapter is a shared T00 prerequisite with an independent rollback boundary. WP-MAINT-01 is received. Preserve its historical record and the active T08 and T09 reservations. This package changes only the consumer download, its tests and evidence.",
-    "Preserve the engine source, repository, path, lock, digest, size limit, cache, permissions and current-main Strict requirement. No workflow rerun logic, publication retries, source registrations, search, dataset decisions, clinical work or milestone edits."
+    "Preserve the engine source, repository, path, lock, digest, size limit, cache, permissions and current-main Strict requirement. No workflow rerun logic, publication retries, source registrations, search, dataset decisions, clinical work or milestone edits.",
+    "Received on PR 480. Preserve the earlier writer paths as history. WP-T00-NEXTFLOW-01 owns this record and its read-only receiving evidence for closeout. The broader T09 backup and other owners' reservations remain unchanged."
   ]
 }

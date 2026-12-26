@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "review_id": "nextflow-executor-2026-12-26",
+  "scope": "Pre-integration qualification of the optional read-only Nextflow synthetic comparison, plus reconciliation of the preceding T00 prerequisite.",
+  "candidate_revision": "7a95d653589ea507512bea5e8952f0563542ee33",
+  "candidate_kind": "Git tree before the review record and its package digests. The reviewed paths are bound individually below.",
+  "base_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "nf_runtime_review",
+      "scope": "Execution contracts, cache, traces and runtime comparison"
+    },
+    {
+      "role_id": "R06",
+      "context": "nf_receiving_review",
+      "scope": "Provenance, failure evidence, transfer scope and authorization boundaries"
+    }
+  ],
+  "tests": {
+    "first_test_tree": "fd0a4467473bedd25c4c35d2c719ab9601599bb7",
+    "malformed_receipts_tree": "4579ce580ad9e2499dce28106e3d2433d2b49e49",
+    "initial_review_tree": "84b1881da58818220538f10ecfdfbbe7b7f5cdb4",
+    "first_installed_hook": {
+      "tree": "dc6486bc1ba668945f73a9f589208be3ba00a9b6",
+      "failure": "The source archive test rejected a changed root README. Restored the pinned file, moved the run-guide link to research/local-development.md and rechecked the unmodified release manifest."
+    },
+    "superseded_installed_hook": {
+      "tree": "4b89e9381dc493c6da8765f247960692c7ff5aae",
+      "status": "interrupted",
+      "reason": "Rechecked R06-NF06 before rerunning the complete hook."
+    },
+    "review_regression_tree": "f0ed534a8d1dfe49b3693d6dc8bddf3510ad6ac4",
+    "prior_regression_failures": 9,
+    "prior_regression_errors": 3,
+    "rechecked_implementation_tree": "5adbcc81e280e075c3a15dbe6c47b33534360a63",
+    "rollback_guide_tree": "f84e3937491f90891fc8434b11a244b5519d5927",
+    "focused_passed": 14,
+    "driver_coverage_percent_rounded": 98,
+    "local_input_scope": "stand-ins only",
+    "local_trace_order": [
+      "cold",
+      "warm",
+      "held",
+      "stale",
+      "mismatch",
+      "restart"
+    ],
+    "local_task_outcomes": [
+      "both completed",
+      "both cached",
+      "second held (42)",
+      "second rejected (43)",
+      "only second recomputed, bad comparison (44)",
+      "both cached, fresh comparison succeeded"
+    ],
+    "local_report_sha256": "d577cfc74390536f3dbf435646eb4e74121f61025aa8edd7c44724dc7cf1e757",
+    "reviewer_limit": "The reviewers independently checked local traces and output hashes. The integrator ran the tests and measured coverage."
+  },
+  "findings": [
+    {
+      "id": "R05-NF01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Attempt evidence",
+      "evidence": "exception tests",
+      "observation": "The first version recorded only returned process statuses.",
+      "interpretation": "A timeout could disappear.",
+      "recommended_action": "Keep the bounded error, wall time, null exit and controls.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-NF01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Failure accounting",
+      "evidence": "exception tests",
+      "observation": "Launch errors and timeouts occurred before record insertion.",
+      "interpretation": "An attempted run could appear unattempted.",
+      "recommended_action": "Catch both exceptions and verify the saved failed report.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-NF02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Trace completeness",
+      "evidence": "trace and cache tests",
+      "observation": "The original code ignored malformed metrics and hashes.",
+      "interpretation": "Task outcomes alone could mask a stale cache hit.",
+      "recommended_action": "Validate raw columns and match task identities across trials.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-NF02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Restart identity",
+      "evidence": "trace and cache tests",
+      "observation": "The initial simulated trace reused the same ID after renewal.",
+      "interpretation": "A cache hit must match the last successful task for that branch.",
+      "recommended_action": "Check the new task ID and require a fresh comparison.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-NF03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Execution scope",
+      "evidence": "dummy trials and PR acceptance",
+      "observation": "An earlier comparison was reused on the first dummy restart. The repaired comparison ran fresh.",
+      "interpretation": "Same-job recovery is demonstrated only with stand-ins here.",
+      "recommended_action": "Verify complete outputs and timings on Actions before reporting hosted execution.",
+      "status": "held"
+    },
+    {
+      "id": "R06-NF03",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Receiving main",
+      "evidence": "PR and receiving-main acceptance",
+      "observation": "The stand-in receipt is explicitly local. The PR and receiving commit do not exist at this review point.",
+      "interpretation": "No hosted acceptance follows from the local run.",
+      "recommended_action": "Require matching installed hook, hosted checks, receiving tree and actual CLI artifacts.",
+      "status": "held"
+    },
+    {
+      "id": "R06-NF04",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Rollback",
+      "evidence": "rollback paragraph",
+      "observation": "The earlier rollback omitted the driver and test module.",
+      "interpretation": "Deleting only the runtime would leave stale imports and links.",
+      "recommended_action": "Remove all active references together.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-NF05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Prior T00 closure",
+      "evidence": "prior receiving record",
+      "observation": "PR 480 has matching protected and receiving trees and verified automatic transfers.",
+      "interpretation": "This establishes the agreed bootstrap scope only.",
+      "recommended_action": "Preserve original transfer holds and release only the prior bounded reservation.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-NF06",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Historical guide link",
+      "evidence": "qualification README",
+      "observation": "Retiring the implementation could break a relative link from the preserved qualification record.",
+      "interpretation": "The current link should be removable independently of the record.",
+      "recommended_action": "Name the guide path at the reviewed revision in the evidence.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R05-NF01",
+    "R06-NF01",
+    "R05-NF02",
+    "R06-NF02",
+    "R05-NF03",
+    "R06-NF03"
+  ],
+  "strongest_alternative_explanation": "Two stand-ins can agree even if the real commands fail. A stale comparison can conceal an unsuccessful restart.",
+  "attempted_falsification": "Injected missing, contradictory and malformed trace evidence, stale cached task identities, incomplete tables, timeouts and launch failures. Used real Nextflow with dummy commands to exercise same-size, same-mtime control changes and a mismatched comparison.",
+  "decision_impact": "Both reviewers verified the failure and cache repairs. No change to production execution, permissions or scientific admission.",
+  "decision": "Submit the bounded implementation for protected verification. Actual PR, main and hosted execution receipts are separate acceptance evidence.",
+  "limitations": [
+    "R01 through R04 are inapplicable to executor engineering. No cohort, scientific or biological execution was evaluated.",
+    "Offline mode does not attest network isolation. Cache reuse is restricted to a job. Heap and task resource observations cannot be extrapolated to data workloads."
+  ],
+  "evidence": [
+    {
+      "path": ".github/workflows/nextflow-qualification.yml",
+      "sha256": "9bf79d8c926c26b0ea9a5632a2966982385e9b7c10c2a6f99b52248dbdf98029"
+    },
+    {
+      "path": "scripts/nextflow_qualification.py",
+      "sha256": "a32b61ee3a23f50a92c372bc3237b5f6489fada1cc915fe4c48f36aef16c6c32"
+    },
+    {
+      "path": "scripts/tests/test_nextflow_qualification.py",
+      "sha256": "80e69f807e5144f8a8e8faf8c811267699d115d659d7b74522fa205f973310c1"
+    },
+    {
+      "path": "tools/nextflow/main.nf",
+      "sha256": "7b991a8640e77f5562f10be47aa46223a09605318fa3da6d753045a47dd39c46"
+    },
+    {
+      "path": "tools/nextflow/nextflow.config",
+      "sha256": "4c202ea81daab7aae0dc6b7c00679e2107e65ac3d8655f7d342067dbd14fa232"
+    },
+    {
+      "path": "tools/nextflow/requirements.txt",
+      "sha256": "6a5c3b4ef09612c75cd4ccaaba80d46af739e4f4058347f788c5adf8ff5c7cfd"
+    },
+    {
+      "path": "tools/nextflow/setup.sh",
+      "sha256": "9e283dcc7691f0ce061d4207c0557dba1fab75dcd8cca2e1c9e2bf648d1c74f7"
+    },
+    {
+      "path": "tools/nextflow/README.md",
+      "sha256": "eaf02603c69538cc223ae70218560e9d118e2e73435954cb8033d9b3b2a0e197"
+    },
+    {
+      "path": "research/local-development.md",
+      "sha256": "44dc81dab85b3077c0f87c59621a239d5a934d5b29b2921b80dd7bb09c1e170e"
+    },
+    {
+      "path": "conductor/work-packages/WP-T00-BRONZE-BOOTSTRAP-01.json",
+      "sha256": "0f8cbc2e9871da98bc41c135573956cd51d4503c5a9f59eec1fe13d150f6409f"
+    },
+    {
+      "path": "research/qualification/bronze-bootstrap-2026-12-25/receiving.json",
+      "sha256": "9478a4b6a1aea4c6622a7d15e7248781d21b35d9a879eb11ba4718f48ef5c6a0"
+    }
+  ]
+}

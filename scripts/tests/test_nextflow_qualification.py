@@ -1,0 +1,347 @@
+"""Exercise the Nextflow receiver without installing it or reading any dataset."""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import nextflow_qualification as nf
+
+SHA = "a" * 40
+FRESH = "COMPLETED\t0"
+HIT = "CACHED\t0"
+# Simulated observations are independent of the receiver's expected matrix.
+TRIALS = {
+    "cold": (FRESH, FRESH, FRESH),
+    "warm": (HIT, HIT, FRESH),
+    "held": (HIT, "FAILED\t42", None),
+    "stale": (HIT, "FAILED\t43", None),
+    "mismatch": (HIT, FRESH, "FAILED\t44"),
+    "restart": (HIT, HIT, FRESH),
+}
+
+
+def sample(name):
+    return {
+        "scope": f"synthetic_{name}_only",
+        "source_revision": SHA,
+        "tables": {
+            name: {"sha256": "1" * 64, "rows": rows}
+            for name, rows in zip(
+                ("features", "sample_metadata", "feature_entity_map"),
+                (2, 2, 3) if name == "methylation" else (4, 2, 4),
+                strict=True,
+            )
+        },
+        "joined_rows": 2 if name == "methylation" else 4,
+        "scientific_admission": False,
+        "remote_read_verified": False,
+        "publication" if name == "methylation" else "publication_verified": False,
+        "pyarrow": "26.0.1",
+        "duckdb": "2.0.1",
+    }
+
+
+def trace(trial):
+    lines = ["process\ttag\tstatus\texit\thash\tduration\trealtime\tpeak_rss"]
+    for idx, ((task, tag), state) in enumerate(
+        zip(
+            [
+                ("QUALIFY_TABLES", "methylation"),
+                ("QUALIFY_TABLES", "glycomics"),
+                ("RECONCILE", "-"),
+            ],
+            TRIALS[trial],
+            strict=True,
+        )
+    ):
+        if state:
+            suffix = "00"
+            if tag == "glycomics":
+                suffix = {"held": "01", "stale": "02", "mismatch": "03", "restart": "03"}.get(
+                    trial, "00"
+                )
+            lines.append(f"{task}\t{tag}\t{state}\t0{idx}/face{suffix}\t110\t100\t1024")
+    return "\n".join(lines) + "\n"
+
+
+class Qualification(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.work = Path(directory.name)
+        self.out = self.work / "evidence"
+        self.out.mkdir()
+        self.reference = {"a.json": b"one\n", "checks.sha256": b"test\n"}
+        self.calls = []
+
+    def test_trace_requires_every_task_and_exact_failure(self):
+        for name, state in TRIALS.items():
+            with self.subTest(name=name):
+                raw = trace(name)
+                path = self.work / "trace.tsv"
+                path.write_text(raw)
+                code = int("FAILED" in raw)
+                nf.check_trace(path, name, code)
+                for bad, rc in (
+                    (raw, 1 - code),
+                    (raw.replace("hash", "status"), code),
+                    (raw.replace("00/face00", ""), code),
+                    (raw.replace("\t100\t", "\tNaN\t"), code),
+                    (raw.replace("peak_rss", ""), code),
+                    (raw.replace("1024", "1024\twrong"), code),
+                    (raw.replace("methylation", "unknown"), code),
+                    (raw.replace("glycomics", "methylation"), code),
+                    ("\n".join(raw.splitlines()[:-1]), code),
+                    (raw + raw.splitlines()[1] + "\n", code),
+                    (raw.replace(state[1], "FAILED\t9"), code),
+                ):
+                    path.write_text(bad)
+                    with self.assertRaises(ValueError):
+                        nf.check_trace(path, name, rc)
+
+    def test_output_set_and_content_are_exact_even_on_resume(self):
+        directory = self.work / "result"
+        nf.check_outputs(directory, None)
+        verified = directory / "verified"
+        verified.mkdir(parents=True)
+        for name, data in self.reference.items():
+            (verified / name).write_bytes(data)
+        nf.check_outputs(directory, self.reference)
+        with self.assertRaises(ValueError):
+            nf.check_outputs(directory, None)
+        for change in ("missing", "extra", "wrong", "symlink"):
+            with self.subTest(change=change):
+                p = verified / "a.json"
+                p.unlink()
+                if change == "extra":
+                    p.write_bytes(b"one\n")
+                    (verified / "extra").touch()
+                if change == "wrong":
+                    p.write_bytes(b"two\n")
+                if change == "symlink":
+                    (self.work / "linked").write_bytes(b"one\n")
+                    p.symlink_to(self.work / "linked")
+                with self.assertRaises(ValueError):
+                    nf.check_outputs(directory, self.reference)
+                p.unlink(missing_ok=True)
+                (verified / "extra").unlink(missing_ok=True)
+                p.write_bytes(b"one\n")
+
+    def test_only_the_two_frozen_synthetic_contracts(self):
+        for name in ("methylation", "glycomics"):
+            row = sample(name)
+            nf.check_native(name, row, SHA)
+            for key in row:
+                if key == "source_revision" and name == "methylation":
+                    continue
+                with self.subTest(name=name, key=key), self.assertRaises(ValueError):
+                    nf.check_native(name, {**row, key: None}, SHA)
+
+    def test_incomplete_or_malformed_table_receipt(self):
+        for key, value in [("rows", 1), ("rows", 2.0), ("sha256", "missing")]:
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                row = sample("methylation")
+                row["tables"]["sample_metadata"][key] = value
+                nf.check_native("methylation", row, SHA)
+
+    def test_isolated_runtime(self):
+        good = ("version 26.10.9 build 15737", "Temurin-21.0.13.1+2", "3.15.2", "true")
+        for name in ("nextflow", "jre.tar.gz"):
+            (self.work / name).write_bytes(b"sample")
+        for idx in range(5):
+            args = list(good)
+            if idx < 4:
+                args[idx] = "wrong"
+            with (
+                patch.dict(
+                    os.environ, {"JAVA_HOME": str(self.work / "jre"), "NXF_OFFLINE": args[3]}
+                ),
+                patch.object(subprocess, "check_output", side_effect=args[:2]),
+                patch.object(nf.platform, "python_version", return_value=args[2]),
+            ):
+                if idx < 4:
+                    with self.assertRaises(ValueError):
+                        nf.runtime()
+                else:
+                    result = nf.runtime()
+                    self.assertEqual(result["sha256"]["nextflow"], nf.digest(b"sample"))
+                    self.assertEqual(result["java"], good[1])
+
+    def test_measure_captures_only_successful_output(self):
+        target = self.work / "out"
+        nf.measure([sys.executable, "-c", "print(23)"], self.work, target)
+        self.assertEqual(target.read_text(), "23\n")
+
+    def test_measure_records_nonzero_attempt(self):
+        m = nf.measure([sys.executable, "-c", "raise SystemExit(23)"], self.work)
+        self.assertEqual(m["exit"], 23)
+        self.assertGreater(m["wall_ms"], 0)
+
+    def simulated(self, cmd, work, output=None):
+        self.calls.append(cmd)
+        if output is not None:
+            key = "glycomics" if "glycomics" in cmd[-1] else "methylation"
+            output.write_text(json.dumps(sample(key)))
+            return {"exit": 0, "wall_ms": 1}
+        path = Path(cmd[cmd.index("-with-trace") + 1])
+        name = path.stem
+        self.assertEqual("-resume" in cmd, name != "cold")
+        self.assertIn("-offline", cmd)
+        path.write_text(trace(name))
+        gate = (work / "glycomics.sha256").read_text()
+        baseline = (work / "reference.sha256").read_bytes()
+        if name == "cold":
+            self.gate, self.baseline = gate, baseline
+        self.assertEqual("HELD" in gate, name == "held")
+        self.assertEqual("0" * 64 in gate, name == "stale")
+        self.assertEqual(baseline != self.baseline, name == "mismatch")
+        if name in ("mismatch", "restart"):
+            self.assertNotEqual(gate, self.gate)
+            self.assertEqual(len(gate), len(self.gate))
+        if "FAILED" in trace(name):
+            return {"exit": 1, "wall_ms": 5}
+        destination = Path(cmd[cmd.index("-output-dir") + 1]) / "verified"
+        destination.mkdir(parents=True)
+        for line in baseline.decode().splitlines():
+            _, filename = line.split("  ")
+            (destination / filename).write_bytes((self.out / "native" / filename).read_bytes())
+        (destination / "checks.sha256").write_bytes(baseline)
+        return {"exit": 0, "wall_ms": 5}
+
+    def test_whole_experiment(self):
+        with patch.object(nf, "measure", side_effect=self.simulated):
+            nf.qualify(self.work, self.out, {"source_revision": SHA})
+        self.assertEqual(len(self.calls), 8)
+        outcome = json.loads((self.out / "report.json").read_text())
+        self.assertEqual(outcome["status"], "verified")
+        self.assertFalse(outcome["scientific_admission"])
+        self.assertEqual(set(outcome["trials"]), set(TRIALS))
+        self.assertEqual(outcome["trials"]["stale"]["exit"], 1)
+        self.assertEqual((self.out / "verified" / "checks.sha256").read_bytes(), self.baseline)
+
+    def test_bad_native_exit_is_retained_before_attempting_nextflow(self):
+        with patch.object(nf, "measure", return_value={"exit": 1}) as run:
+            with self.assertRaises(ValueError):
+                nf.qualify(self.work, self.out, {"source_revision": SHA})
+        run.assert_called_once()
+        self.assertEqual(json.loads((self.out / "report.json").read_text())["status"], "failed")
+        self.assertFalse((self.out / "verified").exists())
+
+    def test_broken_cache_lineage_rejects_the_run(self):
+        for name, old, new in [
+            ("warm", "00/face00", "00/123456"),
+            ("mismatch", "01/face03", "01/face00"),
+            ("restart", "01/face03", "01/face02"),
+        ]:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
+                work = Path(temp)
+                out = work / "evidence"
+                out.mkdir()
+                self.out = out
+
+                def tamper(trial, original=trace, name=name, old=old, new=new):
+                    text = original(trial)
+                    return text.replace(old, new) if name == trial else text
+
+                with (
+                    patch.object(nf, "measure", side_effect=self.simulated),
+                    patch(__name__ + ".trace", side_effect=tamper),
+                    self.assertRaisesRegex(ValueError, "cache"),
+                ):
+                    nf.qualify(work, out, {"source_revision": SHA})
+                self.assertEqual(json.loads((out / "report.json").read_text())["status"], "failed")
+
+    def test_timeout_and_launch_error_keep_bounded_evidence(self):
+        for exc in [OSError("private detail"), subprocess.TimeoutExpired("private detail", 180)]:
+            with self.subTest(error=type(exc).__name__), tempfile.TemporaryDirectory() as temp:
+                work = Path(temp)
+                out = work / "evidence"
+                out.mkdir()
+                with (
+                    patch.object(subprocess, "run", side_effect=exc),
+                    self.assertRaises(ValueError),
+                ):
+                    nf.qualify(work, out, {"source_revision": SHA})
+                text = (out / "report.json").read_text()
+                self.assertNotIn("private detail", text)
+                row = json.loads(text)["native"]["methylation"]
+                self.assertIsNone(row["exit"])
+                self.assertIn("wall_ms", row)
+                self.assertEqual(row["error_type"], type(exc).__name__)
+
+    def test_nextflow_timeout_keeps_its_controls(self):
+        real = nf.measure
+
+        def interrupt(cmd, work, output=None):
+            if output is not None:
+                return self.simulated(cmd, work, output)
+            with patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired(cmd, 180)):
+                return real(cmd, work)
+
+        with patch.object(nf, "measure", side_effect=interrupt), self.assertRaises(ValueError):
+            nf.qualify(self.work, self.out, {"source_revision": SHA})
+        record = json.loads((self.out / "report.json").read_text())
+        self.assertEqual(record["trials"]["cold"]["error_type"], "TimeoutExpired")
+        self.assertIn("control_sha256", record["trials"]["cold"])
+        self.assertEqual(record["status"], "failed")
+
+    def test_hosted_identity(self):
+        sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=nf.ROOT, text=True).strip()
+        event = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_SHA": sha,
+            "GITHUB_RUN_ID": "31",
+            "GITHUB_RUN_ATTEMPT": "2",
+        }
+        with patch.dict(os.environ, event):
+            with patch.object(nf, "runtime", return_value={"nextflow": "test"}):
+                identity = nf.identity()
+            self.assertEqual(identity["source_revision"], sha)
+            self.assertEqual(identity["run_id"], 31)
+            self.assertEqual(identity["run_attempt"], 2)
+            for key, value in {
+                "GITHUB_ACTIONS": "false",
+                "GITHUB_SHA": "0" * 40,
+                "GITHUB_RUN_ID": "0",
+                "GITHUB_RUN_ATTEMPT": "-1",
+            }.items():
+                with patch.dict(os.environ, {key: value}), self.assertRaises(ValueError):
+                    nf.identity()
+
+    def test_workflow_separates_qualification_from_publication(self):
+        text = (nf.ROOT / ".github/workflows/nextflow-qualification.yml").read_text()
+        for term in [
+            "contents: read",
+            "persist-credentials: false",
+            "-offline",
+            "NXF_OFFLINE",
+            "timeout-minutes:",
+            "github.event.pull_request.head.repo.id",
+            "github.sha",
+            "github.run_attempt",
+            "if-no-files-found: error",
+        ]:
+            self.assertIn(term, text)
+        for term in [
+            "id-token",
+            "secrets.",
+            "HF_TOKEN",
+            "schedule:",
+            "pull_request_target",
+            "actions/cache",
+            "continue-on-error",
+            "--upload",
+            "--fetch-sources",
+        ]:
+            self.assertNotIn(term, text)
+        for line in text.splitlines():
+            if "uses:" in line:
+                self.assertRegex(line, r"@[a-f0-9]{40}\b")
