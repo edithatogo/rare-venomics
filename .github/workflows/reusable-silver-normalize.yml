@@ -31,6 +31,27 @@ jobs:
       - name: Plan Silver Parquet feature lake
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/silver_feature_lake.py plan --out artifacts/medallion/silver-plan.json
+      - name: Resolve the received methylation objects and run the shape fixtures
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/methylation_silver.py > artifacts/medallion/methylation-silver-plan.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s research/qualification/methylation-silver-2026-12-26 -p 'test_inspect_tables.py'
+      - name: Check bounded public matrix layouts without retaining labels or values
+        id: methylation-layout
+        if: >-
+          github.repository_id == '1467227964' &&
+          github.repository == 'edithatogo/rare-venomics' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') ||
+          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/methylation-silver-2026-12-26/inspect_tables.py \
+            > artifacts/medallion/methylation-silver-shapes.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: failure() && steps.methylation-layout.outcome == 'failure'
+        with:
+          name: methylation-layout-failure-${{ github.run_attempt }}
+          path: artifacts/medallion/methylation-silver-shapes.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify synthetic typed Parquet and DuckDB joins
         run: |
           uv run --no-project --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
@@ -59,6 +80,8 @@ jobs:
           name: medallion-silver-plan-${{ github.run_attempt }}
           path: |
             artifacts/medallion/silver-plan.json
+            artifacts/medallion/methylation-silver-plan.json
+            artifacts/medallion/methylation-silver-shapes.json
             artifacts/medallion/silver-qualification.json
             artifacts/medallion/glycomics-qualification.json
             artifacts/medallion/aihw-silver-qualification.json

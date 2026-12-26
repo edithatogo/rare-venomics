@@ -1,13 +1,13 @@
 {
   "id": "WP-T00-NEXTFLOW-01",
   "objective": "Set up a version-pinned, read-only Nextflow executor on standard GitHub Actions and qualify the two existing synthetic Silver checks against their direct commands.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.modular_workflows"
   ],
   "integrator": "root",
   "branch": "feat/t00-nextflow-qualification-20261226",
-  "pull_request": null,
+  "pull_request": 481,
   "acceptance": [
     "Use the identical two synthetic CLI entry points, versioned dependencies and whole JSON outputs on the exact checkout. Keep the existing native jobs and result index authoritative.",
     "Require offline execution after verified setup, selective invalidation, unchanged cache reuse, explicit held and failed attempts, restart after failure, measured time and resource observations, and byte-for-byte agreement.",
@@ -51,10 +51,23 @@
       "kind": "implementation",
       "path": "research/qualification/nextflow-2026-12-26/review.json",
       "sha256": "180f1b40bd567069856955853800beafd1e00a0e53a4b9e1d0e4cf6e29614637"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/nextflow-2026-12-26/receiving.json",
+      "sha256": "7431d348b8d6b8dfee4727a3f4a65d0c2ed3f28575cfc5d0c438ad99e9e19d93",
+      "source_sha": "1379c17e9d3dcb888194f2081957af5bdd4e74e9"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/nextflow-2026-12-26/receiving.json",
+      "sha256": "7431d348b8d6b8dfee4727a3f4a65d0c2ed3f28575cfc5d0c438ad99e9e19d93",
+      "source_sha": "29a9ef3d03b362a8caa3d451d8e85f90756407d5"
     }
   ],
   "exclusions": [
     "No provider requests for data, research inputs, search, rights, Hub writes, private inputs, paid services, new scheduler or change to the sole publisher.",
-    "No production migration, new scientific method or selection, milestone promotion, nf-core study or durable resume claim. Preserve host and comparative data boundaries."
+    "No production migration, new scientific method or selection, milestone promotion, nf-core study or durable resume claim. Preserve host and comparative data boundaries.",
+    "Received on PR 481. Preserve the prior paths as history and release the reservation. WP-T08-MEDALLION-CONTRACTS-01 carries this record and the read-only receipt. No change to the Nextflow qualification or scientific scope."
   ]
 }
