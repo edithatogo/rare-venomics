@@ -43,6 +43,24 @@ class TestMethylationSilver(unittest.TestCase):
             self.assertEqual(s["state"], "pending" if s["format"] == "array_matrix" else "held")
             self.assertTrue(s["source_url"].startswith("https://ftp.ncbi.nlm.nih.gov/"))
 
+    def test_raw_archives_have_exact_prior_technical_counts_only(self) -> None:
+        sources = ms.plan()["objects"]
+        archives = {
+            s["accession"]: s["archive_evidence"] for s in sources if s["format"] == "array_raw"
+        }
+        self.assertEqual(len(archives), 20)
+        self.assertEqual(sum(e["idat_members"] for e in archives.values()), 2964)
+        self.assertEqual(archives["GSE218186"]["idat_members"], 124)
+        self.assertEqual(archives["GSE299394"]["idat_members"], 34)
+        self.assertEqual(archives["GSE132181"]["idat_members"], 784)
+        self.assertTrue(
+            all(e["idat_members"] > 0 and len(e["receipt_sha256"]) == 64 for e in archives.values())
+        )
+        self.assertTrue(
+            all(not o["archive_evidence"] for o in sources if o["format"] != "array_raw")
+        )
+        self.assertNotIn("GSE152427", archives)
+
     def test_memberships_are_not_people_or_biological_links(self) -> None:
         records = ms.plan()["series"]
         self.assertEqual(len(records), 25)
@@ -132,3 +150,19 @@ class TestMethylationSilver(unittest.TestCase):
         self.assertNotIn("secrets.", workflow)
         self.assertNotIn("contents: write", workflow)
         self.assertNotIn("runner.temp }}/*", workflow)
+        self.assertIn("qualify_methylation == true", workflow)
+        self.assertIn("contents: read", workflow)
+        self.assertIn("max-parallel: 3", workflow)
+        self.assertIn("git diff --quiet HEAD^1 HEAD", workflow)
+        self.assertIn("needs.silver-normalize.outputs.methylation == 'true'", workflow)
+        self.assertIn("path: ${{ runner.temp }}/methylation-${{ matrix.shard }}.json", workflow)
+        self.assertNotIn("path: ${{ runner.temp }}/\n", workflow)
+        shards = set(
+            next(line for line in workflow.splitlines() if line.strip().startswith("shard: ["))
+            .split("[")[1][:-1]
+            .split(", ")
+        )
+        self.assertEqual(
+            shards,
+            {s["profile"]["shard"] for s in ms.plan()["objects"] if s["format"] == "array_matrix"},
+        )

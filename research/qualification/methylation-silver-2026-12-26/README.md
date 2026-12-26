@@ -36,3 +36,38 @@ synthetic and aggregate checks separately.
 
 No release, analysis, new experiment, method approval, novelty claim, protocol
 freeze or participant disclosure follows from this step.
+
+## Numerical table qualification
+
+[Hosted layout evidence][layout] from PR 484 covered all 24 distinct matrix
+objects at the selected revision. The registry identifies the exact artifact,
+checkout and receipt. It specifies separators, channel order, header width,
+known repeated labels and the extra source fields for each file. The file
+suffix alone cannot select a parser.
+
+On a relevant same-repository PR, or a Medallion main dispatch with
+`qualify_methylation` selected, six fixed jobs read immutable public files
+in disposable runner storage. The largest three tables each have their own
+job. Each receipt includes the source identity and byte counts, digests for
+the three generated files, technical counts, runtime and memory information,
+and the outcome for each input. A failed object fails its job. Reconciliation
+must include every matrix. No participant Parquet files leave the job.
+
+The reader checks full compressed bytes before parsing. It checks full gzip
+integrity and measures expanded sizes and digests, enforcing the earlier
+expanded identities where available. A second pass compares every typed
+Parquet row group with the source, including keys, nulls and binary64 values.
+The full DuckDB join checks the dataset and both technical axes. Numeric
+qualification preserves source beta fractions, M-values, detection values,
+signal channels, beta-prime and unspecified numerical measurements separately.
+No intensity conversion, imputation or statistical exclusion is applied.
+
+Technical keys are local to a file. A key identifies exact one-based source
+columns in the data rows. A shared header after removing channel markers
+can bind fields within one matrix. Unresolved fields keep separate keys.
+No linkage follows from co-occurrence, order, array count or equal dimensions.
+Every probe retains its literal suffix. The entity map records unmapped probes
+and leaves genes and genome builds null. A single catalogue platform is a
+series annotation. Multiple or unknown platforms stay null.
+
+[layout]: https://github.com/edithatogo/rare-venomics/actions/runs/51914967013

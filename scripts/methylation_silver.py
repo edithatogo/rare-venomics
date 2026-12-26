@@ -14,7 +14,7 @@ REGISTRY = "research/registries/methylation-silver.json"
 BRONZE = "research/qualification/methylation-silver-2026-12-26/bronze.json"
 PIPELINE = "research/experiments/pipeline.json"
 BRONZE_SHA256 = "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e"
-REGISTRY_SHA256 = "630aed8cc123f38275131c4d05361fd4b97381df1e5a362431df02f7f3c81f45"
+REGISTRY_SHA256 = "02aff3e4cab397947f9d8423108cfa5bd077dacff4cd2fb1f20e321d38fd0cb0"
 HUB = "edithatogo/rare-omics-atlas"
 Row = dict[str, Any]
 
@@ -88,12 +88,53 @@ def catalogue(root: Path, releases: list[Row], profiles: Row) -> dict[str, Row]:
     }
 
 
+def archive_index(root: Path) -> dict[str, Row]:
+    """Use accession-independent compressed hashes. Counts never imply sample pairing."""
+    indexed: dict[str, Row] = {}
+
+    def read(name: str, sha: str, key: str) -> list[Row]:
+        path = f"research/qualification/{name}.json"
+        items: list[Row] = json.loads(pinned(root / path, sha))[key]
+        return [dict(item, receipt=path, receipt_sha256=sha) for item in items]
+
+    def add(item: Row, count: int, tier: str) -> None:
+        indexed[item["sha256"]] = {
+            "receipt": item["receipt"],
+            "receipt_sha256": item["receipt_sha256"],
+            "idat_members": count,
+            "tier": tier,
+        }
+
+    for r in read(
+        "initial-source-receipt",
+        "15bc7c85b2bee788b880da7f432dcf481dfc069fd7e0b92867b16904bd158cc8",
+        "archives",
+    ):
+        add(r, r["idat_members"], "idat_headers")
+    for r in read(
+        "bronze-methylation-receiving-2026-12-08",
+        "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e",
+        "files",
+    ):
+        if r["format"].get("idat"):
+            add(r, r["format"]["idat"], "tar_headers")
+    for r in read(
+        "array-chromatin-source-qualification-2026-12-10",
+        "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271",
+        "actual_results",
+    ):
+        if r["file"] == "GSE299394_RAW.tar":
+            add(r, r["format_receipt"]["kind_counts"]["idat"], "member_crc")
+    return indexed
+
+
 def plan(root: Path = ROOT) -> Row:
     """No data fetch, publication authority, person linkage or graph activation."""
     receipt = json.loads(pinned(root / BRONZE, BRONZE_SHA256))
     profiles = json.loads(pinned(root / REGISTRY, REGISTRY_SHA256))
     releases = json.loads((root / PIPELINE).read_bytes())["input_releases"]
     known = catalogue(root, releases, profiles)
+    archives = archive_index(root)
     series: dict[str, Row] = {}
     objects: list[Row] = []
     for release_id, expected in profiles["releases"].items():
@@ -146,6 +187,9 @@ def plan(root: Path = ROOT) -> Row:
                         )
                     },
                     "profile": profiles["tables"].get(filename),
+                    "archive_evidence": archives[item["sha256"]]
+                    if source_format == "array_raw"
+                    else None,
                     "state": "pending" if source_format == "array_matrix" else "held",
                     "publication_verified": False,
                 }
