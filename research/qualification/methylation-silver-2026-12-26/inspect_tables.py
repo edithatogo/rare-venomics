@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import collections
 import csv
+import hashlib
 import json
 import math
 import os
@@ -12,6 +13,7 @@ import sys
 import time
 import urllib.request
 import zlib
+from http.client import IncompleteRead
 from pathlib import Path
 
 from huggingface_hub import HfApi, hf_hub_url
@@ -87,6 +89,56 @@ def shape(data):
         "geo_tokens": sum(bool(re.search(r"\bGSM\d+\b", x)) for x in labels),
         "paired_labels": len(labels) > 1 and len(labels) % 2 == 1 and labels[1::2] == labels[2::2],
     }
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def receive(item, revision, path):
+    """Only an exact object, in full, at the selected immutable revision."""
+    if path.exists() or path.is_symlink():
+        raise ValueError("occupied_destination")
+    size = item["size_bytes"]
+    request = urllib.request.Request(
+        source_url(item, revision), headers={"Accept-Encoding": "identity"}
+    )
+    with urllib.request.urlopen(request, timeout=120) as response:
+        if (
+            response.status != 200
+            or int(response.headers.get("Content-Length", size)) != size
+            or response.headers.get("Content-Encoding", "identity") != "identity"
+        ):
+            raise ValueError("response_identity")
+        with path.open("xb") as stream:
+            try:
+                digest = hashlib.sha256()
+                remaining = size
+                while chunk := response.read(min(4 * 1024**2, remaining + 1)):
+                    remaining -= len(chunk)
+                    if remaining < 0:
+                        raise ValueError("oversize")
+                    stream.write(chunk)
+                    digest.update(chunk)
+                if remaining:
+                    raise IncompleteRead(b"", remaining)
+                if digest.hexdigest() != item["sha256"]:
+                    raise ValueError("source_identity")
+            except Exception:
+                path.unlink()
+                raise
+
+
+def fetch(item, revision, path):
+    for attempt in range(1, 4):
+        try:
+            receive(item, revision, path)
+            return attempt
+        except (OSError, IncompleteRead):
+            if attempt == 3 or path.exists():
+                raise
+            time.sleep(2 ** (attempt - 1))
 
 
 def prefix(url, size, limit=512 * 1024):

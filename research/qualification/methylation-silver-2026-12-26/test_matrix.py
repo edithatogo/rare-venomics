@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import matrix
 import pyarrow.parquet as pq
@@ -154,6 +155,25 @@ class TestProjection(unittest.TestCase):
         self.assertEqual(
             pq.read_table(self.out / "sample_metadata.parquet")["source_columns"].to_pylist(), [[5]]
         )
+
+    def test_all_parquet_blocks_are_joined_under_the_bound(self):
+        with patch.object(matrix, "JOIN_ROWS", 1):
+            stats = self.run_matrix(self.write(), block_size=24)
+        self.assertEqual(stats["joined_rows"], 6)
+        self.assertEqual(stats["join_batches"], 6)
+        self.assertEqual(stats["largest_join"], 1)
+        with pq.ParquetFile(self.out / matrix.TABLES[0]) as file:
+            self.assertGreater(file.num_row_groups, 1)
+
+    def test_crossed_map_blocks_and_missing_keys_fail_join(self):
+        item = self.write()
+        stats = self.run_matrix(item, block_size=24)
+        path = self.out / matrix.TABLES[2]
+        mapping = pq.read_table(path)
+        for bad in (mapping.take([1, 0, 2]), mapping.slice(0, 2)):
+            pq.write_table(bad, path)
+            with self.assertRaisesRegex(ValueError, "join_cardinality"):
+                matrix.verify(self.source, self.out, item, ["GPL_TEST"], 24, stats)
 
     def test_role_swap_rejected_even_when_keys_match(self):
         with self.assertRaises(ValueError):

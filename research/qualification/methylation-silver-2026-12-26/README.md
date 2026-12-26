@@ -65,9 +65,15 @@ The reader checks full compressed bytes before parsing. It checks full gzip
 integrity and measures expanded sizes and digests, enforcing the earlier
 expanded identities where available. A second pass compares every typed
 Parquet row group with the source, including keys, nulls and binary64 values.
-The full DuckDB join checks the dataset and both technical axes. Numeric
-qualification preserves source beta fractions, M-values, detection values,
-signal channels, beta-prime and unspecified numerical measurements separately.
+DuckDB joins every Parquet row using the dataset, source and both technical
+axes. The initial [full run][first-full] hit the engine memory limit on
+large tables. Each join now covers at most 262,144 keys against the reloaded
+sample table and the matching slice of the probe map. The verifier checks
+each batch and the sum over all row groups. It independently requires that
+the full probe axis is unique and equal to the source axis. Receipts include
+the number of batches and largest join. Numeric qualification preserves
+source beta fractions, M-values, detection values, signal channels, beta-prime
+and unspecified numerical measurements separately.
 No intensity conversion, imputation or statistical exclusion is applied.
 
 Technical keys are local to a file. A key identifies exact one-based source
@@ -78,4 +84,54 @@ Every probe retains its literal suffix. The entity map records unmapped probes
 and leaves genes and genome builds null. A single catalogue platform is a
 series annotation. Multiple or unknown platforms stay null.
 
+[first-full]: https://github.com/edithatogo/rare-venomics/actions/runs/51917246046
 [layout]: https://github.com/edithatogo/rare-venomics/actions/runs/51914967013
+
+## Disclosure and independent receiving
+
+The release decision for this increment allows reviewed non-participant
+tables and disclosure-safe metadata only. All 23 other matrix projections
+remain in runner scratch until verified and deleted. Shard artifacts contain
+only fixed technical fields. Even on failure, raw labels, probes, messages,
+cells and signed URLs must stay out. The receiver binds each of six unique
+provider artifact IDs to its exact payload SHA-256, checkout, run, attempt,
+pinned inputs, runtime and complete set of files. Counts must reconcile across
+the source positions, measurement roles, probes, output rows and DuckDB join.
+A missing or failed shard cannot contribute a partial success.
+
+Every object has a numerical scope. For a matrix, the plan lists each
+measurement role with its source unit. The file index uses ordered, parallel
+`source_channels` and `channel_units` lists. Raw and sequencing entries
+leave both null. In a matrix, the reported null count for a channel covers
+only its source cells. A null column position indicates an absent channel.
+The source SHA-256 anchors the original lexical representation.
+
+One additional check runs against the GSE299394 cell-line tables before
+cleanup. It requires 17 distinct pairs, all 34 source columns, an allowed
+probe vocabulary and exact sample and unmapped-feature fields. It rejects
+custom Parquet or Arrow metadata, including nested field metadata. It builds
+and rereads the 50-row file index and checks a bounded DuckDB join. The
+preflight records only technical counts, a query checksum and five file
+identities. A disclosure hold leaves the technical result visible. A passing
+preflight confers no publishing authority. See the [notice](NOTICE.md).
+
+For read-only requalification on protected main, use the existing workflow.
+
+```sh
+gh workflow run medallion-graphrag-orchestrator.yml \
+  --ref main -f qualify_methylation=true
+```
+
+Read the `methylation-summary-<attempt>` artifact with all six referenced
+receipts. Repeat a complete attempt after any missing shard. The routine
+planning path does not download the matrices. The following local checks
+use invented values and committed public file metadata.
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python -m unittest scripts.tests.test_methylation_silver
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+  python -m unittest discover -s \
+    research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'
+```

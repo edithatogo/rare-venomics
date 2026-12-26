@@ -15,26 +15,13 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.csv as arrow_csv
 import pyarrow.parquet as pq
-from inspect_tables import category
+from inspect_tables import category, ms
 
 TABLES = ("features.parquet", "sample_metadata.parquet", "feature_entity_map.parquet")
-UNITS = {
-    "beta_value": "fraction",
-    "detection_p_value": "probability",
-    "m_value": "source_M",
-    "signal_a": "source_intensity",
-    "signal_b": "source_intensity",
-    "signal_methylated": "source_intensity",
-    "signal_unmethylated": "source_intensity",
-    "signal": "source_intensity",
-    "beta_prime": "source_beta_prime",
-    "reported_value": "source_unspecified",
-}
 SEPARATORS = {"tab": "\t", "comma": ","}
-NULLS = ["", "NA", "NaN", "NAN", "nan", "N/A", "NULL", "null", "#N/A", "."]
 MAX_LINE = 1024 * 1024
 BLOCK = 4 * 1024 * 1024
-MAX_EXPANDED = 32 * 1024**3
+MAX_EXPANDED = ms.MAX_EXPANDED
 
 
 class ProjectionError(ValueError):
@@ -65,10 +52,6 @@ def channel_key(label, channel):
     return re.sub(pattern, "", label, count=1)
 
 
-def channels_of(profile):
-    return profile["channels"] + (["reported_value"] if "neutral_exception" in profile else [])
-
-
 def separate_columns(labels, indices, profile):
     """A role is independent of whether a file also supplies a unique technical key."""
     allowed = profile["header_classes"]
@@ -89,7 +72,7 @@ def separate_columns(labels, indices, profile):
                 raise ProjectionError("channel_order")
     require(neutral == exception.get("count", 0), "ambiguous_count")
     return [
-        [i if k == entries[i] else None for k in range(len(channels_of(profile)))]
+        [i if k == entries[i] else None for k in range(len(ms.channels_of(profile)))]
         for i in range(len(labels))
     ]
 
@@ -99,7 +82,7 @@ def groups(labels, profile):
     channels = profile["channels"]
     layout = profile["layout"]
     width = len(channels)
-    require(0 < width == len(set(channels)) and set(channels) <= set(UNITS), "unknown_channels")
+    require(0 < width == len(set(channels)) and set(channels) <= set(ms.UNITS), "unknown_channels")
     require(len(labels) == profile["columns"], "header_width")
     offset = profile.get("auxiliary_columns", 0)
     labels = labels[int(profile["corner"]) + offset :]
@@ -209,7 +192,7 @@ def parse(data, names, delimiter):
         column_types={
             name: pa.float64() if name.startswith("v") else pa.string() for name in names
         },
-        null_values=NULLS,
+        null_values=ms.NULLS,
         strings_can_be_null=False,
     )
     return arrow_csv.read_csv(
@@ -246,7 +229,7 @@ def features(table, item, sample_ids, columns):
         "beta_value": pa.nulls(obs, pa.float64()),
         "gene_symbol": pa.nulls(obs, pa.string()),
     }
-    for j, name in enumerate(channels_of(item["profile"])):
+    for j, name in enumerate(ms.channels_of(item["profile"])):
         array = pa.concat_arrays(
             [
                 pa.nulls(table.num_rows, pa.float64())
@@ -334,20 +317,33 @@ def blocks(source, item, platforms, block_size, stats, *, raw=False):
         stats.update(expanded_bytes=total, expanded_sha256=digest.hexdigest())
 
 
-def sql_check(db, paths):
-    for name, path in zip(TABLES, paths, strict=True):
-        db.read_parquet(str(path)).create_view(name.removesuffix(".parquet"))
-    return db.execute("""
-        SELECT count(*) FROM features
-        JOIN sample_metadata USING (dataset_id, source_sha256, sample_id)
-        JOIN feature_entity_map USING (dataset_id, source_sha256, probe_id)
-    """).fetchone()[0]
+JOIN_ROWS = ms.MAX_JOIN_ROWS
+
+
+def sql_check(db, values, mapping, stats):
+    """Join bounded slices of the actual Parquet row group with its two axes."""
+    db.register("feature_entity_map", mapping.select(["dataset_id", "source_sha256", "probe_id"]))
+    keys = values.select(["dataset_id", "source_sha256", "sample_id", "probe_id"])
+    for offset in range(0, len(keys), JOIN_ROWS):
+        batch = keys.slice(offset, JOIN_ROWS)
+        db.register("features", batch)
+        count = db.execute("""
+            SELECT count(*) FROM features
+            JOIN sample_metadata USING (dataset_id, source_sha256, sample_id)
+            JOIN feature_entity_map USING (dataset_id, source_sha256, probe_id)
+        """).fetchall()[0][0]
+        require(count == len(batch), "join_cardinality")
+        stats["joined_rows"] += count
+        stats["join_batches"] += 1
+        stats["largest_join"] = max(stats["largest_join"], count)
+        db.unregister("features")
+    db.unregister("feature_entity_map")
 
 
 def compare_block(values, metadata, raw, item):
     """Independently address source columns from the stored technical keys."""
     width = len(raw)
-    channels = channels_of(item["profile"])
+    channels = ms.channels_of(item["profile"])
     expected_names = list(
         dict.fromkeys(
             [
@@ -400,27 +396,39 @@ def compare_block(values, metadata, raw, item):
 def verify(source, out, item, platforms, block_size, stats):
     """Reparse each source block and compare every field, key, null and float."""
     details = {}
+    stats.update(joined_rows=0, join_batches=0, largest_join=0)
     with (
         closing(blocks(source, item, platforms, block_size, details, raw=True)) as incoming,
         pq.ParquetFile(out / TABLES[0]) as stored,
+        duckdb.connect(
+            config={"threads": 2, "memory_limit": "2GB", "temp_directory": str(out / "spill")}
+        ) as db,
     ):
-        metadata = next(incoming)
-        require(metadata.equals(pq.read_table(out / TABLES[1])), "sample_roundtrip")
+        metadata = pq.read_table(out / TABLES[1])
+        require(next(incoming).equals(metadata), "sample_roundtrip")
+        mapping = pq.read_table(out / TABLES[2])
+        db.register(
+            "sample_metadata", metadata.select(["dataset_id", "source_sha256", "sample_id"])
+        )
         probes = []
+        offset = 0
         for i, raw in enumerate(incoming):
-            compare_block(stored.read_row_group(i), metadata, raw, item)
+            values = stored.read_row_group(i)
+            compare_block(values, metadata, raw, item)
+            sql_check(db, values, mapping.slice(offset, len(raw)), stats)
+            del values
+            offset += len(raw)
             probes.append(raw.select([n for n in raw.column_names if not n.startswith("v")]))
         require(stored.num_row_groups == len(probes), "unexpected_row_groups")
-        mapping = feature_map(item, probes)
-        require(mapping.equals(pq.read_table(out / TABLES[2])), "map_roundtrip")
+        require(
+            feature_map(item, probes).equals(mapping) and offset == len(mapping), "map_roundtrip"
+        )
         require(all(stats[k] == v for k, v in details.items()), "changed_source")
-    with duckdb.connect(
-        config={"threads": 2, "memory_limit": "2GB", "temp_directory": str(out / "spill")}
-    ) as db:
-        joined = sql_check(db, [out / file for file in TABLES])
-        require(joined == len(metadata) * len(mapping) == stats["features"], "join_cardinality")
+        require(
+            stats["joined_rows"] == len(metadata) * len(mapping) == stats["features"],
+            "join_cardinality",
+        )
         stats.update(
-            joined_rows=joined,
             probes=len(mapping),
             samples=len(metadata),
             probe_classes=probe_classes(mapping["probe_id"]),
@@ -439,7 +447,7 @@ def convert(source: Path, out: Path, item: dict, platforms: list[str], *, block_
         require(
             hashlib.file_digest(f, "sha256").hexdigest() == item["sha256"], "compressed_identity"
         )
-    channels = channels_of(item["profile"])
+    channels = ms.channels_of(item["profile"])
     stats = {"features": 0, "nulls": {k: 0 for k in channels}, "scientific_admission": False}
     out.mkdir(mode=0o700)
     try:
