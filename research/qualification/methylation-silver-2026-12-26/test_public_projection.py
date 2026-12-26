@@ -2,6 +2,7 @@
 
 import gzip
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -101,6 +102,17 @@ class TestPublicProjection(unittest.TestCase):
                 with self.subTest(name=name), self.assertRaisesRegex(ValueError, "public_metadata"):
                     projection.disclosure_check(tables, item, stats)
             pq.write_table(original, path)
+
+    def test_index_reproduces_the_hosted_release_identity(self):
+        profile = json.loads(Path(__file__).with_name("normalization.json").read_bytes())
+        expected = profile["files"][projection.INDEX]
+        path = self.work / projection.INDEX
+        table = projection.source_index(self.plan)
+        pq.write_table(table, path, compression="zstd")
+        projection.check_metadata(path)
+        self.assertTrue(pq.read_table(path).equals(table))
+        self.assertEqual(path.stat().st_size, expected["size_bytes"])
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected["sha256"])
 
     def test_index_is_factual_and_complete(self):
         index = projection.source_index(self.plan)

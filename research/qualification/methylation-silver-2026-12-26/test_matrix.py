@@ -175,6 +175,16 @@ class TestProjection(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "join_cardinality"):
                 matrix.verify(self.source, self.out, item, ["GPL_TEST"], 24, stats)
 
+    def test_duplicate_map_key_cannot_compensate_for_lost_key(self):
+        item = self.write()
+        stats = self.run_matrix(item)
+        path = self.out / matrix.TABLES[2]
+        mapping = pq.read_table(path)
+        pq.write_table(mapping.take([0, 0, 2]), path)
+        with self.assertRaisesRegex(ValueError, "map_roundtrip"):
+            matrix.verify(self.source, self.out, item, ["GPL_TEST"], matrix.BLOCK, stats)
+        self.assertEqual(stats["joined_rows"], 6)
+
     def test_role_swap_rejected_even_when_keys_match(self):
         with self.assertRaises(ValueError):
             self.run_matrix(

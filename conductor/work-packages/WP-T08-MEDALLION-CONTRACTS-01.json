@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive the eligible methylation Silver increment from verified Bronze. Distinguish measured values, other source channels, raw archives and unresolved sample or feature relationships. Retain the prior Silver and archive contracts.",
+  "objective": "Receive PR 484 methylation conversion evidence and publish only the reviewed, content-addressed GSE299394 engineered-cell Silver tables and factual 50-file index. Preserve all study and participant holds.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/t08-methylation-silver-20261226",
+  "branch": "feat/t08-reviewed-methylation-release-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -41,7 +41,8 @@
     "Account for all 50 methylation measurement objects at their received Bronze identities. Bind exact releases, notices, source and catalogue evidence. Keep sequencing and raw formats separate and preserve selection, platform, rights and institutional limits.",
     "Use the existing hosted read-only Silver workflow for source qualification and bounded typed conversion. Verify complete source bytes before promotion, retain source units, explicit missingness and mapping holds, and test Parquet contents with actual DuckDB joins. Retain only aggregate technical receipts for participant sources.",
     "Publish only a separately reviewed non-participant projection through the existing trusted OIDC writer. Require current-main Strict, runtime verification, exact source and derivation identities, no replacement, complete immutable byte verification and actual remote queries. Distinguish the working plan from received tables and scientific admission.",
-    "Carry the independently protected PR 481 Nextflow receipt and release its reservation. Leave production, scientific and other stream decisions with their existing owners."
+    "Carry the independently protected PR 481 Nextflow receipt and release its reservation. Leave production, scientific and other stream decisions with their existing owners.",
+    "Require a successful exact six-job replay of the PR 484 technical qualification on the merged revision, with byte-identical projections and a separate disclosure check. The only numerical source eligible for the existing protected publisher is GSE299394. Require unchanged derivation code, a fixed normalization profile, a successful dry comparison, complete immutable readback and an actual remote DuckDB join. Expose received addresses only after delivery."
   ],
   "context": [
     "AGENTS.md",
@@ -130,12 +131,20 @@
         "scripts/rare_disease_batch.py",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
         "research/qualification/nextflow-2026-12-26/receiving.json",
         "research/qualification/methylation-silver-2026-12-26/",
         "research/registries/methylation-silver.json",
         "scripts/methylation_silver.py",
-        "scripts/tests/test_methylation_silver.py"
+        "scripts/tests/test_methylation_silver.py",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        ".github/workflows/publish-hf.yml",
+        "tools/hf-release/tests/test_silver_workflow.py",
+        ".github/opengrep-reviewed-findings.json",
+        "tools/hf-release/methylation_release.py",
+        "tools/hf-release/tests/test_methylation_release.py",
+        "tools/hf-release/tests/test_pride_search_evidence.py"
       ]
     },
     {
@@ -219,12 +228,37 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "a882447d39e0fbb0d5be569f723094d38fdcec7ca6a5302841af6b26883d553d"
+      "sha256": "5f9eb01929816813481bee5c5359969266379e16e9802029476f98c42197ddf5"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/NOTICE.md",
       "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
+      "sha256": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/normalization.json",
+      "sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json",
+      "sha256": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/review.md",
+      "sha256": "1ba8c561962f246b50734517cbe8cb938601104ebc3a74b9830e33a4dcc44a4f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/review.json",
+      "sha256": "cb69f71b2b2f2d987db047a89e414b5e3810e649bb1ef8634d0072ffe831f2ab"
     }
   ],
   "exclusions": [
@@ -261,7 +295,10 @@
     "On 25 December root hands the Bronze reconciler, its tests, the publisher workflow and this track plan to WP-T09-ENVENOMATION-INTAKE-01 for the serial receiving increment. Other T08 ownership is unchanged.",
     "On 26 December 2026 root transfers tools/hf-release/tests/test_silver_workflow.py to WP-T09-ENVENOMATION-INTAKE-01 for the read-only reference comparison contract. No other test ownership changes.",
     "Root resumes the T08 record after the PR 483 handoff, with a serial edit to the T09 record by its incumbent integrator. No changes to search, acquisition, registration, participant disclosure, the synthetic oracle, or the existing AIHW target. No new biological preprocessing, linkage, inference, milestone promotion or clinical use.",
-    "After PR 484, root returns this record and the T09 work record to WP-T09-ENVENOMATION-INTAKE-01 for the serial Bronze handoff. The Silver implementation, registration and receiving decisions stay with T08."
+    "After PR 484, root returns this record and the T09 work record to WP-T09-ENVENOMATION-INTAKE-01 for the serial Bronze handoff. The Silver implementation, registration and receiving decisions stay with T08.",
+    "T08/root resumes both work records from T09/root after PR 485 for this serial increment. Receive publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory for the fixed reviewed projection under the existing Silver job. Preserve current-main Strict, runtime controls, guarded-parent checks and no overwrite. Leave the Bronze recovery workflow, checkpoint and acquisition decisions unchanged.",
+    "PR 484 entered main before its final checks completed. This follow-up requires actual receiving before publication. Extend the same T08 package after the read-only increment, keeping acquisition, participant tables, raw and sequencing methods, clinical annotation, gene inference and scientific decisions outside this handoff.",
+    "A full staged verification failed when an unclosed synthetic HTTP response emitted a warning in a later test. Receive only test_pride_search_evidence.py from T09 for fixture cleanup and verify the entire suite again. No search, source or production change."
   ],
   "pull_request": null
 }

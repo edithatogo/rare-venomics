@@ -1055,7 +1055,10 @@ class PrideSearchEvidenceTests(unittest.TestCase):
                 "operation_timed_out",
             ),
             (
-                search.HTTPError(self.url, 403, SYNTHETIC_OPAQUE_MARKER, None, None),
+                # HTTPError owns a response stream even for an invented 403.
+                self.enterContext(
+                    search.HTTPError(self.url, 403, SYNTHETIC_OPAQUE_MARKER, None, None)
+                ),
                 "http_response_rejected",
             ),
             (search.URLError(self.url), "transport_failed"),

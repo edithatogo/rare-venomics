@@ -1,0 +1,842 @@
+{
+  "schema_version": 2,
+  "review_id": "methylation-silver-2026-12-26",
+  "scope": "Engineering receipt, typed source representation, disclosure and publication controls for the 50 reviewed measurement files. No new study, method, scientific result or participant release.",
+  "execution_mode": "Separate read-only agent contexts with root integration. Internal review only. Model build identifiers were not independently exposed.",
+  "reviewers": [
+    {
+      "role_id": "R03",
+      "agent": "/root/silver_contracts",
+      "scope": "Source role assignment, axis fidelity, missingness and technical contract"
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/silver_integration",
+      "scope": "Pipeline and publisher integration, provenance, receipt identity, counterexamples"
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/silver_governance",
+      "scope": "Reverse trace, rights and disclosure checks, hosted boundaries and temporary outputs"
+    }
+  ],
+  "not_applicable": [
+    "R01",
+    "R02",
+    "R04"
+  ],
+  "admission": "No effect estimate, biological linkage, clinical eligibility determination, population inference, novelty claim or protocol freeze. Clinical, epidemiological and statistical review would be required for the corresponding scientific claims.",
+  "strongest_alternative_explanation": "A perfectly reproducible conversion may preserve a misleading label, a technical replicate or a biased source. An exact join can be arithmetically correct without establishing a participant relationship, an intended clinical unit or a mapped gene.",
+  "limitations": [
+    "All technical comparisons share the parser and header classification. The second traversal independently addresses source columns, but cannot certify submitter semantics.",
+    "Raw and sequencing files are indexed under separate method holds. A subset of selected results cannot establish a complete assay universe.",
+    "Participant measurements remain transient. No assay metadata, participant crosswalks, entity inference or individual values are eligible for this release."
+  ],
+  "scientific_admission": false,
+  "participant_publication": false,
+  "candidate_revision": "fa39a80b28dfc903ed6c2a6d452b3cdecf9f7588",
+  "findings": [
+    {
+      "id": "R03-MS01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Source meaning",
+      "evidence": [
+        "../../registries/methylation-silver.json",
+        "inspect_tables.py",
+        "matrix.py"
+      ],
+      "observation": "Among five tables across six primary series, only GSE116300 and GSE218186 explicitly provide beta matrices. Prior header-only receipts did not establish numerical meaning.",
+      "interpretation": "A file size or a beta label is insufficient for normalization.",
+      "recommended_action": "Check full source identity and structure and preserve all other channel types separately.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Membership counts",
+      "evidence": [
+        "../methylation-catalogue-2026-12-18/README.md",
+        "../../../scripts/tests/test_methylation_silver.py"
+      ],
+      "observation": "Four catalogue hashes matched. There are 527 assay memberships for the six primary series and 1,039 for the 18 core series.",
+      "interpretation": "These are recorded memberships. They cannot count unique individuals or justify linkage.",
+      "recommended_action": "Use file-local technical keys, preserve null person counts and avoid assigning a single platform to mixed series.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS03",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Measurement denominator",
+      "evidence": [
+        "bronze.json",
+        "../../../scripts/methylation_silver.py"
+      ],
+      "observation": "The register has 44 array objects across 23 series and six sequencing-related objects. Seven array series have only raw archives.",
+      "interpretation": "GSE152427 has a reference-only raw archive. Selected results in GSE199836 do not establish complete measurement coverage.",
+      "recommended_action": "Exclude unselected objects and keep raw and sequencing holds visible.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS04",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Release authority",
+      "evidence": [
+        "NOTICE.md",
+        "public_projection.py",
+        "normalization.json",
+        "verified-matrices.json",
+        "../../releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md"
+      ],
+      "observation": "GSE299394 has 17 catalogued assays and 34 IDAT entries. A different technical comparison retained private outputs.",
+      "interpretation": "Neither fact supplies release authority.",
+      "recommended_action": "Require a source- and destination-specific disclosure decision and technical review.",
+      "status": "resolved",
+      "initial_status": "held",
+      "recheck": "The owner restricted publication to reviewed non-participant Silver and disclosure-safe metadata. R03 checked the engineered-cell source notice, full qualifying evidence, fixed destination, unit lists and only admissible numerical identity. R06 confirmed the same scope."
+    },
+    {
+      "id": "R03-MS05",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Header roles",
+      "evidence": [
+        "matrix.py",
+        "test_matrix.py",
+        "../../registries/methylation-silver.json"
+      ],
+      "observation": "The first fallback could accept reversed channel roles when pairing failed.",
+      "interpretation": "Separating columns cannot repair an incorrect measurement name.",
+      "recommended_action": "Validate roles against the source profile before pairing. Retain one unconfirmed GSE125367 field as unspecified.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "R03 rejected all 62 reversed pairs. Crossed keys retained all 124 separate columns and all 44 neutral positions stayed unspecified."
+    },
+    {
+      "id": "R03-MS06",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Identifier validity",
+      "evidence": [
+        "matrix.py",
+        "test_matrix.py"
+      ],
+      "observation": "Some literal missing markers passed the initial probe syntax check.",
+      "interpretation": "A placeholder could become an artificial key.",
+      "recommended_action": "Reject missing-like tokens before writing while preserving distinct suffixes.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "R03 tested missing markers and nine malformed axes or fields. The converter rejected each invalid case."
+    },
+    {
+      "id": "R03-MS07",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Join identity",
+      "evidence": [
+        "matrix.py",
+        "test_matrix.py",
+        "public_projection.py"
+      ],
+      "observation": "An accession can have multiple files with repeated markers and source positions.",
+      "interpretation": "An accession-only join can inflate row counts.",
+      "recommended_action": "Join each axis using the accession, full source digest and its local key.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "R03 challenged source scope with a digest matching only its prefix. The full digest and both axes now participate in the join."
+    },
+    {
+      "id": "R03-MS08",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Projection compatibility",
+      "evidence": [
+        "README.md",
+        "../../../scripts/methylation_silver.py",
+        "../../registries/silver-layer-schemas.json"
+      ],
+      "observation": "The canonical synthetic schema requires resolved entities. A faithful source projection has unmapped markers, structural nulls and unavailable participant annotations.",
+      "interpretation": "Canonical scientific readiness cannot follow from a successful technical join.",
+      "recommended_action": "Name a separate technical profile and preserve the canonical validator unchanged.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS09",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Bounded transport",
+      "evidence": [
+        "inspect_tables.py",
+        "test_qualify.py",
+        "matrix.py"
+      ],
+      "observation": "Five invented wrong responses failed. Simulated interruptions allowed exact recovery and three truncated reads ended in rejection with no incomplete destination.",
+      "interpretation": "A transient error can be retried. A digest mismatch is terminal.",
+      "recommended_action": "Preserve byte verification and bounded retries.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS10",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Independent map equality",
+      "evidence": [
+        "matrix.py",
+        "test_matrix.py"
+      ],
+      "observation": "Across three uneven groups and eleven limits, SQL row counts could remain correct when a repeated map key replaced a missing key. Complete equality rejected this and ten other malformed cases.",
+      "interpretation": "A count is necessary but insufficient for the two axes.",
+      "recommended_action": "Retain the independent mapping comparison and exercise the count-preserving substitution on actual Arrow tables.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS11",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Unit alignment",
+      "evidence": [
+        "../../../scripts/methylation_silver.py",
+        "public_projection.py",
+        "test_public_projection.py"
+      ],
+      "observation": "All 50 object and notice identities matched. All 24 source channel lists and unit lists aligned. The other 26 objects retain null lists.",
+      "interpretation": "These are original units and disposition metadata.",
+      "recommended_action": "Keep the single unresolved signal unspecified and all non-matrix units null.",
+      "status": "resolved"
+    },
+    {
+      "id": "R03-MS12",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Resource bounds",
+      "evidence": [
+        "matrix.py",
+        "public_projection.py",
+        "../../../.github/workflows/reusable-silver-normalize.yml",
+        "verified-matrices.json",
+        "conversion-receiving.json"
+      ],
+      "observation": "Three large technical joins raised OutOfMemoryException on the first full attempt. The replacement limits feature batches but also loads row groups and both metadata axes. The grouped cell-line query has a different workload.",
+      "interpretation": "Passing synthetic cases cannot establish hosted memory headroom.",
+      "recommended_action": "Receive all six actual jobs and the complete grouped preflight on the pinned runtime.",
+      "status": "resolved",
+      "initial_status": "held",
+      "recheck": "R03 independently matched both hosted summaries and all 72 Parquet file identities. All three failed inputs passed twice. The largest observed process peak on main was 2,715,388 KiB. This evidence applies to the fixed input set and runtime."
+    },
+    {
+      "id": "R05-B01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Serial Bronze handoff",
+      "evidence": [
+        "../../../conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "../../../conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "../bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md"
+      ],
+      "observation": "A separate recovery candidate made changes to both shared package records. The original Silver commit had already passed all 44 local checks on the PR 484 base.",
+      "interpretation": "The work records require a serial handoff. The conversion and publishing code are unchanged across this handoff.",
+      "recommended_action": "Preserve the checkpoint, recovery logic and all Silver outputs. Recheck on the new protected base.",
+      "status": "resolved",
+      "recheck": "R05 compared all 23 paths. All six recovery files and 15 release files matched, including modes. Both ownership records agreed and all 14 affected pins matched. The integrator reproduced the identical combined tree after PR 485 landed."
+    },
+    {
+      "id": "R05-P01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Occupied family replay",
+      "evidence": [
+        "../../../tools/hf-release/methylation_release.py",
+        "../../../tools/hf-release/tests/test_methylation_release.py",
+        "../../../.github/workflows/publish-hf.yml"
+      ],
+      "observation": "Changing just the producer revision changed provenance for an otherwise identical family.",
+      "interpretation": "Recomputing historical provenance with current main can turn verified reuse into a conflict.",
+      "recommended_action": "Check exact earlier producer and provenance separately from current-main authority. Reject changed or partially occupied families.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The receiver checks original ancestry, profile equality and the prior publisher identity against exact provenance. R05 tested matching current and earlier producers and four altered records in memory."
+    },
+    {
+      "id": "R05-P02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Evidence for public files",
+      "evidence": [
+        "qualify.py",
+        "public_projection.py",
+        "test_public_projection.py",
+        "verified-matrices.json",
+        "conversion-receiving.json",
+        "normalization.json"
+      ],
+      "observation": "A technical run can succeed with separate unpaired fields. It initially lacked the fourth Parquet identity and a 17-key query.",
+      "interpretation": "Those receipts cannot support a decision about publication.",
+      "recommended_action": "Check the actual temporary tables, read back the index and retain all identities and the grouped query digest independently of technical success.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The hosted core job emits a separate scope-checked result. R05 matched the three numerical objects, factual index, notice and grouped query to the retained profile on both revisions."
+    },
+    {
+      "id": "R05-P03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Receipt minimization",
+      "evidence": [
+        "qualify.py",
+        "test_qualify.py",
+        "../../../scripts/methylation_silver.py",
+        "../../../scripts/tests/test_methylation_silver.py"
+      ],
+      "observation": "Invented extra fields, duplicate keys, fractional byte counts and oversized expansions escaped the original receipt checks. No disclosure was observed.",
+      "interpretation": "Unconstrained future output could escape via always-run upload.",
+      "recommended_action": "Validate the allowed technical fields at creation and receiving. Reject duplicate keys and check integer types, bounds and nested identities.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The producer and receiver now require exact fields, counts and limits on both success and failure. R05 repeated all four classes of malformed input and confirmed rejection."
+    },
+    {
+      "id": "R05-P04",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Metadata failure",
+      "evidence": [
+        "qualify.py",
+        "test_qualify.py"
+      ],
+      "observation": "Initial metadata failure could leave a zero-byte redirected receipt.",
+      "interpretation": "Such a file cannot account for failed inputs.",
+      "recommended_action": "Produce one fixed failure disposition per selected input with no external error text.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "An injected metadata exception returned both invented failed dispositions with no exception text. R05 checked the resulting fields."
+    },
+    {
+      "id": "R05-P05",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Dry receipt identity",
+      "evidence": [
+        "../../../tools/hf-release/methylation_release.py",
+        "../../../tools/hf-release/tests/test_methylation_release.py"
+      ],
+      "observation": "An early handoff accepted duplicate keys, extra fields, numeric lookalikes for booleans and an occupied status for an empty destination.",
+      "interpretation": "Regenerated files stayed fixed, but the check did not prove exact agreement with the original dry run.",
+      "recommended_action": "Regenerate every field for the observed destination and compare the complete canonical receipt bytes before invoking the writer.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The writer now compares exact canonical bytes against the fresh dry result including occupied-family readback. R05 rejected 44 altered receipts before the Strict check or writer. Three valid cases passed, and neither occupied case wrote any files."
+    },
+    {
+      "id": "R05-P06",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Lifetime of the synthetic HTTP failure",
+      "evidence": [
+        "../../../tools/hf-release/tests/test_pride_search_evidence.py"
+      ],
+      "observation": "The first full release verification failed in the publisher suite. An earlier mock HTTP error kept its response open. The runtime emitted a warning containing its synthetic marker during a later test.",
+      "interpretation": "Late fixture cleanup made the existing privacy assertion depend on garbage collection. The warning contained only invented text.",
+      "recommended_action": "Register the mock response with the test case and retain the original privacy checks, exception handling and all source operations.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The integrator observed four late warnings in four reproductions before repair. All twelve mock responses closed after repair without late warnings. All 41 PRIDE fixture tests passed. R05 independently verified the syntax tree and teardown behavior."
+    },
+    {
+      "id": "R06-C01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Bronze coverage",
+      "evidence": [
+        "bronze.json",
+        "../../../scripts/methylation_silver.py",
+        "../../../scripts/tests/test_methylation_silver.py"
+      ],
+      "observation": "The reviewed 25 series contain 24 matrices, 20 raw archives with 2,964 IDAT members and six sequencing-related files.",
+      "interpretation": "The denominator counts objects and membership records. It cannot establish people or independent observations.",
+      "recommended_action": "Bind the complete path, size, release and digest set and retain the archive inspection tiers.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-C02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Scope of the source review",
+      "evidence": [
+        "../cross-measurement-integration-2026-12-08.md#L98-L104",
+        "../../../conductor/tracks/t01-sources/plan.md#L658-L681",
+        "NOTICE.md"
+      ],
+      "observation": "Seven series fall outside the original 29-accession statement. Their separate public notices cover the facts in the index. Four contribute nine files to transient integrity checks.",
+      "interpretation": "The earlier unsubmitted P1 draft does not grant authority. Format checks on already public files do not admit a human analysis.",
+      "recommended_action": "Keep covered and additional sources distinct. Exclude controlled inputs, linkage and human study admission.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-C03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Published diagnostic scope",
+      "evidence": [
+        "inspect_tables.py",
+        "qualify.py",
+        "test_qualify.py",
+        "../../../.github/workflows/reusable-silver-normalize.yml"
+      ],
+      "observation": "The layout evidence contained structural categories. Hosted upload paths select individual technical receipts. Original sample labels and source measurements were absent from the observed evidence.",
+      "interpretation": "The observed scope was appropriate. An exact field contract is needed for future changes as identified under R05-P03.",
+      "recommended_action": "Keep error messages, labels, raw cells, signed URLs and temporary files outside artifacts.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-C04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Non-participant release",
+      "evidence": [
+        "public_projection.py",
+        "test_public_projection.py",
+        "NOTICE.md",
+        "normalization.json",
+        "verified-matrices.json",
+        "../../../tools/hf-release/methylation_release.py"
+      ],
+      "observation": "The GSE299394 prefix showed two groups of 17 columns. Permissive technical marker syntax cannot establish the public content of a full matrix.",
+      "interpretation": "This source alone is a candidate for numerical release. Eligibility requires complete vocabulary and key checks, notice and a destination-specific decision.",
+      "recommended_action": "Require an exact non-participant file, approved typed fields, 17 verified pairs, zero unknown probe forms, no annotations or sample labels, and immutable byte checks.",
+      "status": "resolved",
+      "initial_status": "held",
+      "recheck": "R06 rechecked the five expected preflight identities, the full 818,992 cg probes with zero other classes and exact 17 pairs. The profile limits output to the eight fixed files under the specified public release. Publication requires separate live confirmation."
+    },
+    {
+      "id": "R06-C05",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Spill files",
+      "evidence": [
+        "matrix.py",
+        "public_projection.py",
+        "test_qualify.py"
+      ],
+      "observation": "The first join used a default DuckDB temporary directory.",
+      "interpretation": "Temporary output could outlive cleanup of a single object.",
+      "recommended_action": "Confine spill files to the temporary workspace and verify cleanup on success and failure.",
+      "status": "resolved",
+      "initial_status": "open",
+      "recheck": "The join and preflight now put spills under the per-object temporary directory. R06 checked cleanup and the explicit paths on the release candidate."
+    },
+    {
+      "id": "R06-D01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Failure disposition after occupied readback",
+      "evidence": [
+        "../../../tools/hf-release/methylation_release.py",
+        "../../../tools/hf-release/tests/test_methylation_release.py"
+      ],
+      "observation": "A verified destination may be read before a supplied dry receipt is rejected.",
+      "interpretation": "The final status must pass even when an earlier subcheck succeeded.",
+      "recommended_action": "Use the top-level result and all receiving evidence together.",
+      "status": "resolved",
+      "recheck": "R06 verified that the repaired writer retains the eight-file scope, excludes supplied exception text and rejects altered inputs before any upload."
+    },
+    {
+      "id": "R06-R01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source file locators",
+      "evidence": [
+        "NOTICE.md",
+        "public_projection.py",
+        "test_public_projection.py"
+      ],
+      "observation": "Two GSE199836 file locators retain a submitter-provided exclusion label in existing public filenames.",
+      "interpretation": "These are original file-level facts. The index adds no person attributes, links or observations.",
+      "recommended_action": "Retain the source notices and avoid any anonymity claim.",
+      "status": "resolved",
+      "recheck": "R06 compared the original Wave 2 provenance with the source-index fields."
+    },
+    {
+      "id": "R06-R02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Release selection",
+      "evidence": [
+        "normalization.json",
+        "verified-matrices.json",
+        "conversion-receiving.json"
+      ],
+      "observation": "The five preflight object digests were disjoint from all 69 table digests for the other matrices.",
+      "interpretation": "The file selection agrees with the owner restriction. Neither arithmetic nor disjoint hashes alone determine sensitivity.",
+      "recommended_action": "Keep the same fixed scope and check disclosure alongside identities.",
+      "status": "resolved",
+      "recheck": "R06 separately checked the nine input identities, normalization code, six retained shard digests, 24 table records and the main summary digest."
+    },
+    {
+      "id": "R06-R03",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Actual publication claim",
+      "evidence": [
+        "../../../.github/workflows/publish-hf.yml",
+        "../../../tools/hf-release/methylation_release.py"
+      ],
+      "observation": "The review candidate contains a public preflight and conversion receipts. It has no receiving result at an immutable Silver revision.",
+      "interpretation": "Eligibility for protected publication leaves the transfer claim unverified.",
+      "recommended_action": "Require current-main Strict, the guarded upload or exact replay, eight immutable byte checks and the remote grouped query. Record receiving separately.",
+      "status": "held"
+    }
+  ],
+  "decision": "Accept this exact technical conversion and the bounded non-participant release candidate for protected verification. Only the GSE299394 engineered-cell projection and factual file index are eligible. The publication claim remains held until current-main checks, the protected writer and complete immutable receiving pass. No participant derivative, assay linkage or scientific method is approved here.",
+  "evidence": {
+    "source_revision": "626303cb1085811d42dd88779771602447f9468d",
+    "candidate_type": "Git tree immediately before the final review amendment and its two work package hashes",
+    "reviews": [
+      {
+        "role_id": "R03",
+        "stage": "conversion",
+        "outcome": "Held incorrect header-role fallback, missing key handling, incomplete source scoping and the contract distinction. Initial catalogue assessment used the base tree.",
+        "method": "Source review and synthetic counterexamples."
+      },
+      {
+        "role_id": "R06",
+        "stage": "conversion",
+        "outcome": "The 50-object trace and disclosure-limited hosted checks were acceptable. Release required full vocabulary, field and notice review. DuckDB scratch placement required repair.",
+        "method": "Independent inspection of the 17-file index, minimized layout evidence, notices and hosted paths. No source measurements."
+      },
+      {
+        "role_id": "R03",
+        "stage": "role-check",
+        "outcome": "All 62 inverted role pairs failed. Crossed keys kept all 124 columns separate. All 44 neutral positions stayed unspecified. Missing identifiers and nine malformed field or axis fixtures failed.",
+        "method": "Exact extracted role functions and lightweight table stand-ins. No hosted or native engine execution by this reviewer."
+      },
+      {
+        "role_id": "R05",
+        "stage": "publisher-review",
+        "outcome": "Held the absent immutable profile and release evidence. Observed replay drift, missing preflight, unrestricted receipt fields and the metadata failure path.",
+        "method": "Read-only review of a temporary candidate with 25 files. Invented metadata, four isolated workflow tests and synthetic provenance replay. No external calls or uploads."
+      },
+      {
+        "role_id": "R03",
+        "stage": "bounded-join",
+        "outcome": "Accepted the repaired join and unit contracts for hosted testing. Held capacity pending actual execution.",
+        "method": "20-file review. Tested eleven batch limits, three uneven groups, a count-preserving duplicate key and ten further malformed inputs with in-memory stand-ins and SQLite. Mocked interrupted reads."
+      },
+      {
+        "role_id": "R03",
+        "stage": "release-review",
+        "outcome": "Accepted the bounded technical release and source units. The earlier failure history contains three failed jobs. All three passed twice. No production transfer claim.",
+        "method": "Read-only reconstruction of 12 minimized job receipts, two summaries and all 72 identities. Checked seven source substitutions and seven malformed receipt cases. Used a stand-in for index construction."
+      },
+      {
+        "role_id": "R06",
+        "stage": "release-review",
+        "outcome": "Accepted the fixed disclosure scope only. Retain a separate hold on any statement of publication.",
+        "method": "Matched all 14 blobs, nine input and six derivation identities, source policies and trace. Tested held-file overlap and reconstructed the main summary from the retained evidence. No live calls."
+      },
+      {
+        "role_id": "R05",
+        "stage": "release-review",
+        "outcome": "Confirmed all four earlier repairs. Held the binding of the dry receipt after invented changed fields reached a mock publishing boundary.",
+        "method": "Checked all 14 indexed blobs and references, the six-shard record, summary and output identities. Used in-memory provenance, receipt and exception tests, plus four workflow checks. No live calls."
+      },
+      {
+        "role_id": "R06",
+        "stage": "release-dry-repair",
+        "method": "Checked all 14 indexed identities and traced duplicate keys, altered type and destination evidence to the failure path. No provider calls.",
+        "outcome": "The same disclosure approval applies. Continue to require a successful overall receipt for transfer."
+      },
+      {
+        "role_id": "R05",
+        "stage": "release-dry-repair",
+        "method": "Matched all 14 indexed identities and the three changed paths. Tested the actual receipt and replay code in memory with invented controls and mock I/O. Exercised 12 empty and 32 occupied altered receipts across two producer revisions.",
+        "outcome": "Resolved the dry-receipt hold. Accepted three exact cases and rejected all 44 changes as well as partial inventories, altered producer evidence and changed remote query results."
+      },
+      {
+        "role_id": "R05",
+        "stage": "release-fixture",
+        "method": "Verified all 17 indexed identities and compared the three changed paths against the failed hook tree. Removing the single context-manager wrapper yielded the original test syntax tree. Repeated the 403 and forced collection on Python 3.15.2.",
+        "outcome": "The response was open while the same error was raised and closed at teardown. No late warning. No production or privacy assertion change."
+      },
+      {
+        "role_id": "R05",
+        "stage": "serial-485",
+        "method": "Static read-only comparison of the earlier Silver commit, PR 485 source and combined candidate. Checked the index, ownership, file modes, source digests and review evidence pins.",
+        "outcome": "The serial handoff preserves the original release and six recovery files. Current-base verification and receiving are separate."
+      }
+    ],
+    "indexes": {
+      "conversion": {
+        "stage": "conversion",
+        "tree": "5ee4d53e78bca69eb57b7510451cd0a2b62f7df8",
+        "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "files": 17,
+        "index_sha256": "83c057ac5aa20358439bf84c86cff32ad2c92a340e7dc9d20688ffd0946835ad"
+      },
+      "role-check": {
+        "stage": "role-check",
+        "tree": "6602a424dc62848d06209a0e63bffcac52b796ea",
+        "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "files": 17,
+        "index_sha256": "c589e0e7befa0800cb520aff11ccfc34125e805b6b315cb9136e05d041382b80"
+      },
+      "publisher-review": {
+        "stage": "publisher-review",
+        "tree": "d2934d9ca4a9de640e431da3aa8a5abd47b034c6",
+        "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "files": 25,
+        "index_sha256": "2e95f04194495b6344bb82f0879a5ea718decc9fecdfcb85559001bb8a2cec6c"
+      },
+      "bounded-join": {
+        "stage": "bounded-join",
+        "tree": "17dea5408b2fd3bd19f076229c09b7b89ff57d76",
+        "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "files": 20,
+        "index_sha256": "fec52accd823368d68948856aebb3a9341655c21b288a87cfd547c5f8b45a3dc",
+        "indexed_files": {
+          ".github/workflows/medallion-graphrag-orchestrator.yml": "a084857b0df88ab3a165554367775f9a966ce410a0aaac8b9dc8490dd863abba",
+          ".github/workflows/reusable-silver-normalize.yml": "f9707f81b44c080f3e7b22ef63ea7fffdb013e50255bee5f075d44a89b77dcbb",
+          "conductor/work-packages/WP-T00-NEXTFLOW-01.json": "59ccd190c41d4c1d3918a77adace2694b7f0e8bd6ad08b910c45828e2f4eaabf",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "c382d3d013eadced0509b51cd8eab33356a3776f0a09ceaa3ea13859fd3ee368",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "c1e97a3dc2fd0389dcbd51553edfb03a05c15c5b32da51d496b35af342292e2b",
+          "research/qualification/methylation-silver-2026-12-26/NOTICE.md": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "a882447d39e0fbb0d5be569f723094d38fdcec7ca6a5302841af6b26883d553d",
+          "research/qualification/methylation-silver-2026-12-26/bronze.json": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+          "research/qualification/methylation-silver-2026-12-26/inspect_tables.py": "f12cc2294840002da67fceb9e8989702e3d8830c870b92012896ca8d624bc95f",
+          "research/qualification/methylation-silver-2026-12-26/matrix.py": "cd2286d538c24e64bd9ec77db5137415b1ee03c2dbaa224afb4d38d105aeaa0b",
+          "research/qualification/methylation-silver-2026-12-26/public_projection.py": "f7f8ddecfaef846b5e27022a355c8bf62ece460affac02dbf1347b409bb67285",
+          "research/qualification/methylation-silver-2026-12-26/qualify.py": "0c899dee00c3fe2306680094dfba10caa66827d6e17c4dfae5c934af1354ef03",
+          "research/qualification/methylation-silver-2026-12-26/test_inspect_tables.py": "2bae6cf2362156be1708cbeb24c96328f3dc5a050374e84b4ecadbf5d5795f09",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "52ddaf945d53761e0429d39ada8cf0cfaaa0b8be19a9cc187d97582787a0bc55",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "215b9fb618d3ad44e066fa9b112bdfa07dc1694b335b74e81b69497fa615f391",
+          "research/qualification/methylation-silver-2026-12-26/test_qualify.py": "247f1a5d5721a2942c9b0f56a3cd1110eacfe60624f042161303bdf8adf7ed2e",
+          "research/qualification/nextflow-2026-12-26/receiving.json": "7431d348b8d6b8dfee4727a3f4a65d0c2ed3f28575cfc5d0c438ad99e9e19d93",
+          "research/registries/methylation-silver.json": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+          "scripts/methylation_silver.py": "e88986297b496cea521a7afffa181611ae43f92704f65ece0e405334fdf48524",
+          "scripts/tests/test_methylation_silver.py": "26c5cf2263c7e97e243c55ba916b89e97e362a60ce741de583207edb6e91ddc8"
+        }
+      },
+      "release-review": {
+        "stage": "release-review",
+        "tree": "545cd054a6585e194c02b888227697471b9a68a9",
+        "base": "626303cb1085811d42dd88779771602447f9468d",
+        "files": 14,
+        "index_sha256": "6efb8dceb056e6872f03813a2dfca535eeb32aa34b1168238e680be678fe1825",
+        "indexed_files": {
+          ".github/opengrep-reviewed-findings.json": "1b96ffda60dd5cc863fc38f3464e1beb019c2e4a2eb204b39833a3389ecddae5",
+          ".github/workflows/publish-hf.yml": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "e0adc1e4ec7d5d3bfbe36eb0c75f8306d5ef785ac014132a6248dc329c5f0bb9",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "97b007bd59835ee3dce33e380d274bb1b83c437925836e23cd605e38678a7b5a",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "74362b6595ba5c6a682d1e7e808d24770964facfadc16463d1228d993526b1f2",
+          "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+          "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "56c017bbdaefc7f69a28a484e7fa7c5e12e46c99d59e0bd4e990e1e15a93af53",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "ab98eee28be17a0a57bf310831c3cd6b160915b97eb4e8edf09fc2c7bc6dd52f",
+          "research/qualification/methylation-silver-2026-12-26/verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+          "scripts/tests/test_methylation_silver.py": "2cf84f48ce9e6732f6695e787b53de43792c4c22ca83ac5f41718efbc87d183c",
+          "tools/hf-release/methylation_release.py": "2dd532cea4b3f74995553755b819618cae44b842d3bac02ee8780021ba68dc58",
+          "tools/hf-release/tests/test_methylation_release.py": "494b33b089d085d7b95eb3f0a01e055358998e7fcdaa15e643cc12d64b1e6d56",
+          "tools/hf-release/tests/test_silver_workflow.py": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+        }
+      },
+      "release-dry-repair": {
+        "stage": "release-dry-repair",
+        "tree": "a46afce7d83fefa58f4a1162516bd8b10f608596",
+        "base": "626303cb1085811d42dd88779771602447f9468d",
+        "files": 14,
+        "index_sha256": "e6b396b28a427e7a715ddcb315a95f49a760a6f4445a7012baec124d05a08201",
+        "indexed_files": {
+          ".github/opengrep-reviewed-findings.json": "f921667ef39e806fb0642917f0245492b5387b27364c0aeefb4054f8364b3662",
+          ".github/workflows/publish-hf.yml": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "e0adc1e4ec7d5d3bfbe36eb0c75f8306d5ef785ac014132a6248dc329c5f0bb9",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "97b007bd59835ee3dce33e380d274bb1b83c437925836e23cd605e38678a7b5a",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "74362b6595ba5c6a682d1e7e808d24770964facfadc16463d1228d993526b1f2",
+          "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+          "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "56c017bbdaefc7f69a28a484e7fa7c5e12e46c99d59e0bd4e990e1e15a93af53",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "ab98eee28be17a0a57bf310831c3cd6b160915b97eb4e8edf09fc2c7bc6dd52f",
+          "research/qualification/methylation-silver-2026-12-26/verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+          "scripts/tests/test_methylation_silver.py": "2cf84f48ce9e6732f6695e787b53de43792c4c22ca83ac5f41718efbc87d183c",
+          "tools/hf-release/methylation_release.py": "79505764dba84d51fe551b14e23921b3a146896fea04f51a39b6283da29d69bf",
+          "tools/hf-release/tests/test_methylation_release.py": "890e5541580f30fb4367e64fc736a350a7d4bf98a481c469b6349c4763434b3f",
+          "tools/hf-release/tests/test_silver_workflow.py": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+        }
+      },
+      "release-fixture": {
+        "stage": "release-fixture",
+        "tree": "22ecf82a2390fa3cbf0145a0af8aa8dc1a9753a1",
+        "base": "626303cb1085811d42dd88779771602447f9468d",
+        "files": 17,
+        "index_sha256": "ff2f5967239d9bfcb794ad4170c67f0c51e1e65c15debf6617df854ba7c8baaa",
+        "indexed_files": {
+          ".github/opengrep-reviewed-findings.json": "f921667ef39e806fb0642917f0245492b5387b27364c0aeefb4054f8364b3662",
+          ".github/workflows/publish-hf.yml": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "dcd72bac9b4f2b4005483bfa187c09c2dc46da1714612a1838be1eebb1d65ac9",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "35813f1bcff227784f7adc5b88cca4da228ff5343bd1a254aa2a372fb88104e8",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "5f9eb01929816813481bee5c5359969266379e16e9802029476f98c42197ddf5",
+          "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+          "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+          "research/qualification/methylation-silver-2026-12-26/review.json": "e04e8ecb4bb6b016d6a8a3c350f3427a648c83ef759293613d83e622e5bbdeaa",
+          "research/qualification/methylation-silver-2026-12-26/review.md": "90280a7eb2ab53e5534edd0026e582e7283cfbab39f0dbeb2bf10b0450e3aaa1",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "56c017bbdaefc7f69a28a484e7fa7c5e12e46c99d59e0bd4e990e1e15a93af53",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "ab98eee28be17a0a57bf310831c3cd6b160915b97eb4e8edf09fc2c7bc6dd52f",
+          "research/qualification/methylation-silver-2026-12-26/verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+          "scripts/tests/test_methylation_silver.py": "2cf84f48ce9e6732f6695e787b53de43792c4c22ca83ac5f41718efbc87d183c",
+          "tools/hf-release/methylation_release.py": "79505764dba84d51fe551b14e23921b3a146896fea04f51a39b6283da29d69bf",
+          "tools/hf-release/tests/test_methylation_release.py": "890e5541580f30fb4367e64fc736a350a7d4bf98a481c469b6349c4763434b3f",
+          "tools/hf-release/tests/test_pride_search_evidence.py": "cd08bd4ec58deb39d573a8474b9256e86c78477664cfe630fd8ff0a860ab1ef0",
+          "tools/hf-release/tests/test_silver_workflow.py": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+        }
+      },
+      "serial-485": {
+        "stage": "serial-485",
+        "tree": "fa39a80b28dfc903ed6c2a6d452b3cdecf9f7588",
+        "base": "0469a6a4d554c0ed861d86cc8e7473ac06c29444",
+        "files": 17,
+        "index_sha256": "a616043adaf9e567697010c2a3660ad66753f7abef020eb41c450d2f52931cdd",
+        "indexed_files": {
+          ".github/opengrep-reviewed-findings.json": "f921667ef39e806fb0642917f0245492b5387b27364c0aeefb4054f8364b3662",
+          ".github/workflows/publish-hf.yml": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "fafe120e038eb61dd64557e2117cac99180722342609aa8f5297dd7f5f721eec",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "de2b17087b609349acd0bc9a5078dff06962257c76a9d3b49819c9c97b48392c",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "5f9eb01929816813481bee5c5359969266379e16e9802029476f98c42197ddf5",
+          "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+          "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+          "research/qualification/methylation-silver-2026-12-26/review.json": "5bd038636fadf46f63ba7fa87cbbdfc9bb3dbf007f7e532b3c780e292ca5f9bc",
+          "research/qualification/methylation-silver-2026-12-26/review.md": "375148b291ca6c630cbfaf2e691e73bae2ea21aa4133e38a36164d5fc5bc979f",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "56c017bbdaefc7f69a28a484e7fa7c5e12e46c99d59e0bd4e990e1e15a93af53",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "ab98eee28be17a0a57bf310831c3cd6b160915b97eb4e8edf09fc2c7bc6dd52f",
+          "research/qualification/methylation-silver-2026-12-26/verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+          "scripts/tests/test_methylation_silver.py": "2cf84f48ce9e6732f6695e787b53de43792c4c22ca83ac5f41718efbc87d183c",
+          "tools/hf-release/methylation_release.py": "79505764dba84d51fe551b14e23921b3a146896fea04f51a39b6283da29d69bf",
+          "tools/hf-release/tests/test_methylation_release.py": "890e5541580f30fb4367e64fc736a350a7d4bf98a481c469b6349c4763434b3f",
+          "tools/hf-release/tests/test_pride_search_evidence.py": "cd08bd4ec58deb39d573a8474b9256e86c78477664cfe630fd8ff0a860ab1ef0",
+          "tools/hf-release/tests/test_silver_workflow.py": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+        }
+      },
+      "serial-main": {
+        "stage": "serial-main",
+        "tree": "fa39a80b28dfc903ed6c2a6d452b3cdecf9f7588",
+        "base": "5f2a483e74a84334928e71ce64f747322e67205a",
+        "files": 17,
+        "index_sha256": "366add4fdc7b6d0ad5432d90f867d0a04a69655459d6fcfe9916231b68102495",
+        "indexed_files": {
+          ".github/opengrep-reviewed-findings.json": "f921667ef39e806fb0642917f0245492b5387b27364c0aeefb4054f8364b3662",
+          ".github/workflows/publish-hf.yml": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "fafe120e038eb61dd64557e2117cac99180722342609aa8f5297dd7f5f721eec",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "de2b17087b609349acd0bc9a5078dff06962257c76a9d3b49819c9c97b48392c",
+          "research/qualification/methylation-silver-2026-12-26/README.md": "5f9eb01929816813481bee5c5359969266379e16e9802029476f98c42197ddf5",
+          "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+          "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+          "research/qualification/methylation-silver-2026-12-26/review.json": "5bd038636fadf46f63ba7fa87cbbdfc9bb3dbf007f7e532b3c780e292ca5f9bc",
+          "research/qualification/methylation-silver-2026-12-26/review.md": "375148b291ca6c630cbfaf2e691e73bae2ea21aa4133e38a36164d5fc5bc979f",
+          "research/qualification/methylation-silver-2026-12-26/test_matrix.py": "56c017bbdaefc7f69a28a484e7fa7c5e12e46c99d59e0bd4e990e1e15a93af53",
+          "research/qualification/methylation-silver-2026-12-26/test_public_projection.py": "ab98eee28be17a0a57bf310831c3cd6b160915b97eb4e8edf09fc2c7bc6dd52f",
+          "research/qualification/methylation-silver-2026-12-26/verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+          "scripts/tests/test_methylation_silver.py": "2cf84f48ce9e6732f6695e787b53de43792c4c22ca83ac5f41718efbc87d183c",
+          "tools/hf-release/methylation_release.py": "79505764dba84d51fe551b14e23921b3a146896fea04f51a39b6283da29d69bf",
+          "tools/hf-release/tests/test_methylation_release.py": "890e5541580f30fb4367e64fc736a350a7d4bf98a481c469b6349c4763434b3f",
+          "tools/hf-release/tests/test_pride_search_evidence.py": "cd08bd4ec58deb39d573a8474b9256e86c78477664cfe630fd8ff0a860ab1ef0",
+          "tools/hf-release/tests/test_silver_workflow.py": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+        }
+      }
+    },
+    "prior_sources": [
+      "../methylation-catalogue-2026-12-18/README.md",
+      "../../experiments/source-dispositions.json",
+      "../../releases/2026-12-08-catalogue-refresh/"
+    ],
+    "retained_files": [
+      "bronze.json",
+      "verified-matrices.json",
+      "conversion-receiving.json",
+      "normalization.json",
+      "NOTICE.md",
+      "review.md"
+    ],
+    "fixture_repair": {
+      "failed_tree": "dd4ac706d590242dbe58dedc0d6f1a4bf8f35018",
+      "failed_check": "publisher-tests",
+      "failure": "One of 452 tests failed. Delayed disposal of an earlier mock HTTP error produced a warning with the invented marker during an unrelated stderr assertion.",
+      "tests": [
+        "test_checksum_failure_receipt_uses_only_fixed_stage_and_error_categories",
+        "test_cleanup_error_after_removal_retains_accurate_stage_without_private_values"
+      ],
+      "method": "Count the actual mocked HTTP response objects that were closed after the test pair. Force garbage collection and count late synthetic warnings. Preserve the failure assertion in each test.",
+      "before": {
+        "scope": "Invented HTTP failures only",
+        "check": "original",
+        "input_sha256": "409eca8c6875d850f071ce4cd9352ca06eaab65526df677ca3245bfcf2bb20a4",
+        "assertions_preserved": true,
+        "completed_tests": 8,
+        "issued": 4,
+        "closed_by_teardown": 0,
+        "late_warnings_with_synthetic_marker": 4
+      },
+      "after": {
+        "scope": "Invented HTTP failures only",
+        "check": "closed",
+        "input_sha256": "cd08bd4ec58deb39d573a8474b9256e86c78477664cfe630fd8ff0a860ab1ef0",
+        "assertions_preserved": true,
+        "completed_tests": 24,
+        "issued": 12,
+        "closed_by_teardown": 12,
+        "late_warnings_with_synthetic_marker": 0
+      }
+    },
+    "review_source_note": "Temporary trees identify intermediate engineering review stages. The release-fixture and serial stages include earlier versions of the review. Only this review amendment and the two corresponding package evidence digests changed after the final serial check. The merged conversion and its exact tree are recorded separately.",
+    "root_verification": "The integrator fetched the minimized provider archives, checked archive and member identities, reconstructed both summaries, compared observations and public-file identities and independently regenerated the factual index. The 69 other matrix table identities remain technical receipts only. Each hosted job used temporary storage.",
+    "retained_sha256": {
+      "bronze.json": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+      "verified-matrices.json": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+      "conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+      "normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+      "NOTICE.md": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+      "review.md": "1ba8c561962f246b50734517cbe8cb938601104ebc3a74b9830e33a4dcc44a4f"
+    }
+  },
+  "trace": {
+    "source_policy": "Each original object, manifest and notice is selected by the reviewed Bronze inventory and exact release hashes. No extra acquisition.",
+    "complete_family": "See verified-matrices.json. All 24 source tables have a technical result. Twenty raw archives and six sequence-related files have metadata only.",
+    "governance": "The owner limited public derivatives to reviewed non-participant tables and disclosure-safe metadata. No participant data release. No extension of the original institutional statement.",
+    "other_public_accessions": [
+      "GSE104812",
+      "GSE132181",
+      "GSE199836",
+      "GSE27097",
+      "GSE62219",
+      "GSE83334",
+      "GSE86832"
+    ],
+    "selection": "The technical coverage and the scientific sample are distinct. There is no newly admitted cohort or frozen study protocol.",
+    "commands": [
+      ".github/workflows/reusable-silver-normalize.yml",
+      ".github/workflows/publish-hf.yml"
+    ],
+    "runtime": "Python 3.15.2, PyArrow 26.0.1, DuckDB 2.0.1 and the frozen tools/hf-release environment. See the normalization profile for the input code and settings.",
+    "prior_failures": "Earlier hosted memory failures are retained alongside the successful replay. A local verification hit a transient HTTP 503 during advisory retrieval. A fresh online check and the full commit hook both passed."
+  },
+  "adversarial_findings": [
+    "R03-MS05",
+    "R03-MS06",
+    "R03-MS07",
+    "R03-MS12",
+    "R05-P01",
+    "R05-P02",
+    "R05-P03",
+    "R05-P05",
+    "R06-C04",
+    "R06-R03"
+  ],
+  "attempted_falsification": [
+    "Reversed and crossed measurement roles, varied neutral field position and replaced probe keys with missing markers.",
+    "Changed cells, nulls, source identities and positions. Replaced one map key with another, preserving SQL row count while losing a probe. Full map equality failed as required.",
+    "Tested missing, repeated and exchanged shards, private fields, duplicate input keys, fractional sizes and oversized expansions.",
+    "Tested hidden Parquet and Arrow metadata, disagreeing technical labels, incomplete occupied destinations, changed provenance, changed profile inputs and different query results.",
+    "Repeated nine altered dry receipt cases on empty and occupied fixtures. Exact regenerated bytes rejected all nine after repair."
+  ],
+  "decision_impact": "The release candidate can proceed to protected verification. Public receiving requires a successful publisher status, current-main Strict, complete remote byte checks and an identical grouped query. Source conversion, participant publication and scientific admission remain separate decisions.",
+  "review_notes": "The integrator normalized finding IDs and severities for the receipt. R03's first four observations had no original severity label. The integrator raised R05-P06 after the failed commit check. R05 reviewed the subsequent fixture repair. Independent reviewers used their stated tools. Engine-backed fixture tests and hosted result comparisons by root are identified separately."
+}

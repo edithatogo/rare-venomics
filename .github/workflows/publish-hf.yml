@@ -18,7 +18,7 @@ on:
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-archive, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-archive, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-methylation, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
       gold_run_id:
         description: Successful current-main medallion run for hosted-gold only
         required: false
@@ -38,7 +38,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -1306,7 +1306,7 @@ jobs:
       github.repository == 'edithatogo/rare-venomics' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
-      inputs.target == 'hosted-silver'
+      (inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -1330,6 +1330,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.sha }}
+          fetch-depth: ${{ inputs.target == 'hosted-methylation' && '0' || '1' }}
           persist-credentials: false
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
@@ -1391,6 +1392,7 @@ jobs:
           artifact-name: grype-silver-publication-${{ github.sha }}
           upload-artifact: 'false'
       - name: Qualify the exact six-object Silver family without publication
+        if: inputs.target == 'hosted-silver'
         shell: bash
         run: >-
           uv run --project tools/hf-release --frozen --python 3.15.2
@@ -1400,6 +1402,7 @@ jobs:
           --work "$SILVER_WORK/dry-output"
           --receipt "$SILVER_WORK/evidence/dry-run.json"
       - name: Publish through the existing guarded client and qualify immutable remote queries
+        if: inputs.target == 'hosted-silver'
         env:
           GH_TOKEN: ${{ github.token }}
           HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
@@ -1411,6 +1414,33 @@ jobs:
           --source-revision "$SOURCE_REVISION"
           --work "$SILVER_WORK/publish-output"
           --receipt "$SILVER_WORK/evidence/publication.json" --upload
+      - name: Qualify the pinned non-participant methylation tables
+        if: inputs.target == 'hosted-methylation'
+        env:
+          METHYLATION_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/methylation_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/dry-output"
+          --receipt "$SILVER_WORK/evidence/dry-run.json"
+      - name: Publish and verify only the approved methylation projection and file index
+        if: inputs.target == 'hosted-methylation'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+          METHYLATION_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/methylation_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/publish-output"
+          --receipt "$SILVER_WORK/evidence/publication.json"
+          --dry-receipt "$SILVER_WORK/evidence/dry-run.json" --upload
       - name: Retain source, runtime, immutable readback and failure evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
