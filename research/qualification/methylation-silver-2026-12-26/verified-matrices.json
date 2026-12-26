@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only hosted verification of all registered array matrices. No data retention outside runner scratch except bounded technical receipts. No participant publication or scientific approval.",
+  "repository": "edithatogo/rare-venomics",
+  "source_head": "8240e0578912315fc4d87e90b4ddd308fbe0d2ec",
+  "merge_tree": "17dea5408b2fd3bd19f076229c09b7b89ff57d76",
+  "input_sha256": {
+    "scripts/methylation_silver.py": "e88986297b496cea521a7afffa181611ae43f92704f65ece0e405334fdf48524",
+    "research/registries/methylation-silver.json": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+    "research/qualification/methylation-silver-2026-12-26/inspect_tables.py": "f12cc2294840002da67fceb9e8989702e3d8830c870b92012896ca8d624bc95f",
+    "research/qualification/methylation-silver-2026-12-26/matrix.py": "cd2286d538c24e64bd9ec77db5137415b1ee03c2dbaa224afb4d38d105aeaa0b",
+    "research/qualification/methylation-silver-2026-12-26/public_projection.py": "f7f8ddecfaef846b5e27022a355c8bf62ece460affac02dbf1347b409bb67285",
+    "research/qualification/methylation-silver-2026-12-26/bronze.json": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+    "research/qualification/methylation-silver-2026-12-26/qualify.py": "0c899dee00c3fe2306680094dfba10caa66827d6e17c4dfae5c934af1354ef03",
+    "research/qualification/methylation-silver-2026-12-26/NOTICE.md": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+    ".github/workflows/reusable-silver-normalize.yml": "f9707f81b44c080f3e7b22ef63ea7fffdb013e50255bee5f075d44a89b77dcbb"
+  },
+  "summary": {
+    "artifact_id": 17902624346,
+    "artifact_sha256": "25e15a60ad83cea5bd6ae98f8acd4d61d5fbc71d1f952dba35e42015c5da6134",
+    "file_sha256": "eb8929410d412f3acc721fa1222a7baf13d2183465a2d167db85faa0a444e2ac",
+    "receipt": {
+      "attempt": "1",
+      "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+      "features": 1657965144,
+      "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+      "join_batches": 9139,
+      "largest_join": 262144,
+      "matrix_count": 24,
+      "measurement_cells": 2619328282,
+      "missing_cells": 59606,
+      "public_preflight": {
+        "files": {
+          "NOTICE.md": {
+            "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+            "size_bytes": 3055
+          },
+          "feature_entity_map.parquet": {
+            "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+            "size_bytes": 3687744
+          },
+          "features.parquet": {
+            "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+            "size_bytes": 152473644
+          },
+          "sample_metadata.parquet": {
+            "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+            "size_bytes": 3190
+          },
+          "source_index.parquet": {
+            "sha256": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+            "size_bytes": 15537
+          }
+        },
+        "query": {
+          "joined_rows": 13922864,
+          "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+          "row_limit": 18,
+          "technical_keys": 17
+        },
+        "status": "verified"
+      },
+      "publication_verified": false,
+      "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+      "run_id": "51921864740",
+      "schema_version": 1,
+      "scientific_admission": false,
+      "series_count": 16,
+      "shards": {
+        "additional": {
+          "artifact_id": "17903141732",
+          "receipt_sha256": "6e6ddbfe8da87ace7168955a602000301ccce5f602c93f1f0d52741ad268d6d3"
+        },
+        "core": {
+          "artifact_id": "17901634848",
+          "receipt_sha256": "c6f07dee5672c428cdb510de2e836032ff7a8008a1181761ea11a631a8c6a75d"
+        },
+        "large-beta": {
+          "artifact_id": "17902442580",
+          "receipt_sha256": "e5ddaf04875077be36799cfac990c581592839e35503609fb32057c13fc27759"
+        },
+        "large-series": {
+          "artifact_id": "17902701063",
+          "receipt_sha256": "81108cae36d510845feac0ba593e62cb2f1fd6900e763c036de935197d517214"
+        },
+        "large-signal": {
+          "artifact_id": "17902772792",
+          "receipt_sha256": "fabd33c2427749f0e1ff019c54c4f1df57547b6ef8236ebd5ed1c7ed316406a0"
+        },
+        "primary": {
+          "artifact_id": "17902920690",
+          "receipt_sha256": "1ddcd82fae946c791719a9fb2d1ebd7e7a12a284efc4523c468f350d06d1e5bb"
+        }
+      },
+      "source_bytes": 9939356280,
+      "source_revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+      "technical_receipt_verified": true
+    }
+  },
+  "shards": [
+    {
+      "artifact_id": 17903141732,
+      "artifact_sha256": "645e78b60d432b8b60936effc7b3ae914b85db1fda5091ccaa478a4ca4eed68e",
+      "file_sha256": "6e6ddbfe8da87ace7168955a602000301ccce5f602c93f1f0d52741ad268d6d3",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 720336,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "additional",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 12981,
+            "expanded_bytes": 123068631,
+            "expanded_sha256": "d64767ba266f08bb6cf336459cebb2c328dbe1d53cdf55f414bf3e6cb21067a7",
+            "features": 13623532,
+            "filename": "GSE27097_Matrix_AllSampleDetection.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "ef4b04b3457cb7a75916289ee5da812c34e045df95883c6729bbeea617fd93e3",
+                "size_bytes": 161374
+              },
+              "features.parquet": {
+                "sha256": "8a4cf699cf4e76fab4061c9f09cc1d0942b5f1a95fd93bca56fe920d2696ff6c",
+                "size_bytes": 8374336
+              },
+              "sample_metadata.parquet": {
+                "sha256": "b9eff4d98d4b8c1d4525730026ba4ebfd21c0c07e99ae6adaaade326f90abd82",
+                "size_bytes": 5442
+              }
+            },
+            "free_bytes_after": 90366816256,
+            "free_bytes_before": 90378805248,
+            "join_batches": 59,
+            "joined_rows": 13623532,
+            "largest_join": 262144,
+            "measurement_cells": 13623532,
+            "measurement_columns": 494,
+            "nulls": {
+              "detection_p_value": 0
+            },
+            "probe_classes": {
+              "cg": 27578,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 27578,
+            "publication_verified": false,
+            "samples": 494,
+            "scientific_admission": false,
+            "source_bytes": 3390927,
+            "source_sha256": "f7e12c1898240d28e74538e47bd0e485cb2e6ad08333e42a242c70d10c8677d5",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 17095,
+            "expanded_bytes": 159538281,
+            "expanded_sha256": "931862f13db2e235228b7febc4f23c6f015bb999a547ecd32c54d7449b1be541",
+            "features": 13623532,
+            "filename": "GSE27097_Matrix_AllSampleSignal.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "a09dadb15d5785e78eeae7cfcfca0bce25730e0f77371eebbd9c58e31bf527e1",
+                "size_bytes": 161373
+              },
+              "features.parquet": {
+                "sha256": "94a479b8b23675a0d19675e8433e9c1edc922cf0aa1642211102512aee18b0b4",
+                "size_bytes": 106826114
+              },
+              "sample_metadata.parquet": {
+                "sha256": "79c35bd54ff3dbcd02d11b92f73fbed884359757fe1cb0b84b9675c52e21b0ca",
+                "size_bytes": 7042
+              }
+            },
+            "free_bytes_after": 90198618112,
+            "free_bytes_before": 90378760192,
+            "join_batches": 77,
+            "joined_rows": 13623532,
+            "largest_join": 262144,
+            "measurement_cells": 27247064,
+            "measurement_columns": 988,
+            "nulls": {
+              "signal_a": 0,
+              "signal_b": 0
+            },
+            "probe_classes": {
+              "cg": 27578,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 27578,
+            "publication_verified": false,
+            "samples": 494,
+            "scientific_admission": false,
+            "source_bytes": 73138162,
+            "source_sha256": "be443a2eef911899b802abeb1080d264309ef0d14b0797516697f3e8eb9199ed",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 14508,
+            "expanded_bytes": 142302907,
+            "expanded_sha256": "8ccb412d0b21ed9b01680d7a63b95de175734f370f067438b9a4a4f900b94ff2",
+            "features": 13623532,
+            "filename": "GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "af82130732b9248ce9809a50dc7e748526d45a21b812c7070868cf2a659273c9",
+                "size_bytes": 161374
+              },
+              "features.parquet": {
+                "sha256": "5803887169224cadb7f9342048dd7edaa72c39e5341d119c751d27c9910a9d7f",
+                "size_bytes": 114486716
+              },
+              "sample_metadata.parquet": {
+                "sha256": "d09c78c4fb7f09863a0ad264f16109159024330bf0dac87d6eb6e508cea9c22a",
+                "size_bytes": 5445
+              }
+            },
+            "free_bytes_after": 90207498240,
+            "free_bytes_before": 90378760192,
+            "join_batches": 68,
+            "joined_rows": 13623532,
+            "largest_join": 262144,
+            "measurement_cells": 13623532,
+            "measurement_columns": 494,
+            "nulls": {
+              "beta_value": 604
+            },
+            "probe_classes": {
+              "cg": 27578,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 27578,
+            "publication_verified": false,
+            "samples": 494,
+            "scientific_admission": false,
+            "source_bytes": 56597483,
+            "source_sha256": "f315b8f1def1af1c2ba5a3ec8c5bca2aad9d3d3a077d88f68062259e21fb0513",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 14323,
+            "expanded_bytes": 107808868,
+            "expanded_sha256": "488101bb79e4df44eb687a4d0b9959ce8a16f6291f63c397412e246167ed5920",
+            "features": 13623532,
+            "filename": "GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "285f4d446c13dd8d9d8416b1e1a646abc7ca2b2731e89016cbe344743e575376",
+                "size_bytes": 161375
+              },
+              "features.parquet": {
+                "sha256": "94254c66c1b984e9659a9750be6d77270b77157c5a0d37e1c4bc8a9edf78a5dc",
+                "size_bytes": 46291039
+              },
+              "sample_metadata.parquet": {
+                "sha256": "ba2619f0f25d473a32740975d16dcd71c74b254168677cc510c8befbe1c07da3",
+                "size_bytes": 5445
+              }
+            },
+            "free_bytes_after": 90295885824,
+            "free_bytes_before": 90378760192,
+            "join_batches": 77,
+            "joined_rows": 13623532,
+            "largest_join": 262144,
+            "measurement_cells": 13623532,
+            "measurement_columns": 494,
+            "nulls": {
+              "beta_prime": 162
+            },
+            "probe_classes": {
+              "cg": 27578,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 27578,
+            "publication_verified": false,
+            "samples": 494,
+            "scientific_admission": false,
+            "source_bytes": 36446195,
+            "source_sha256": "654a85e6bb1c00330d62696529cf6dbaa992ff1c590a2c27e5936fbe16cb70e2",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 28762,
+            "expanded_bytes": 403917615,
+            "expanded_sha256": "738433548dc45b95fd2e81ccd264771e2f777c9cb0ecad1248080d205f553bc3",
+            "features": 29134620,
+            "filename": "GSE62219_processed_DIPP.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "22fddef031e61b90e51fab97e3f18bfe7f3a46b58e94f53975ae3af2483ef368",
+                "size_bytes": 1815828
+              },
+              "features.parquet": {
+                "sha256": "affd05a0eae68e2351e02171f2352286c27d61871e9ee5bf973c255d62a23f07",
+                "size_bytes": 208941481
+              },
+              "sample_metadata.parquet": {
+                "sha256": "26c396525bef62efb8451523d355bb0b6da6e5af325adaf728a7985596c0d65b",
+                "size_bytes": 3460
+              }
+            },
+            "free_bytes_after": 90033098752,
+            "free_bytes_before": 90378801152,
+            "join_batches": 193,
+            "joined_rows": 29134620,
+            "largest_join": 262144,
+            "measurement_cells": 58269240,
+            "measurement_columns": 120,
+            "nulls": {
+              "detection_p_value": 0,
+              "reported_value": 0
+            },
+            "probe_classes": {
+              "cg": 482421,
+              "ch": 3091,
+              "other": 0,
+              "rs": 65
+            },
+            "probes": 485577,
+            "publication_verified": false,
+            "samples": 60,
+            "scientific_admission": false,
+            "source_bytes": 134930396,
+            "source_sha256": "a36d239dd18ddf655ecfb48412409f719dcf964841659cf318f9479b724c1c47",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 28971,
+            "expanded_bytes": 357857355,
+            "expanded_sha256": "f84373f200bdd2813dcf31b4635dc56adbbb01f18cda82900313021dc14c2e5c",
+            "features": 29134620,
+            "filename": "GSE62219_signal_intenstities_DIPP.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "7349d322a033102542a3b6b1ddfa462ac82b6a248a6a1133f835b4a838997c9b",
+                "size_bytes": 1815828
+              },
+              "features.parquet": {
+                "sha256": "d6a6481166c85501233e2ccdf047a541921045bbdcf1a9871199812c96f1f34f",
+                "size_bytes": 167207387
+              },
+              "sample_metadata.parquet": {
+                "sha256": "2e1640456ddc109c868bc082256819ce583af8886cd392a70958140f79e75f26",
+                "size_bytes": 3665
+              }
+            },
+            "free_bytes_after": 90067312640,
+            "free_bytes_before": 90378801152,
+            "join_batches": 171,
+            "joined_rows": 29134620,
+            "largest_join": 262144,
+            "measurement_cells": 87403860,
+            "measurement_columns": 180,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_a": 0,
+              "signal_b": 0
+            },
+            "probe_classes": {
+              "cg": 482421,
+              "ch": 3091,
+              "other": 0,
+              "rs": 65
+            },
+            "probes": 485577,
+            "publication_verified": false,
+            "samples": 60,
+            "scientific_admission": false,
+            "source_bytes": 142490097,
+            "source_sha256": "5cfecbfc395c7cac1a3c8583177e09e85fa322852d26c7f1b7103589f7fd699a",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 14610,
+            "expanded_bytes": 244305502,
+            "expanded_sha256": "c616c8e35b3cdedac4a993c35837ff7e491869b068c774ddaed283943ed715b1",
+            "features": 14565360,
+            "filename": "GSE83334_non_normalized.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "f349c5351f8a7b9f352ebb96ee5ebf919b9f6aebaae866d41edf402b69fb374f",
+                "size_bytes": 2131822
+              },
+              "features.parquet": {
+                "sha256": "79d44a2e3b733100505a611678f103869ce828c3495631aa5a25f352212528f6",
+                "size_bytes": 116099314
+              },
+              "sample_metadata.parquet": {
+                "sha256": "def258c045877712025e2db850b584782bf55d49273e8326ce978b67bd2e3b23",
+                "size_bytes": 3346
+              }
+            },
+            "free_bytes_after": 90163023872,
+            "free_bytes_before": 90378842112,
+            "join_batches": 59,
+            "joined_rows": 14565360,
+            "largest_join": 255150,
+            "measurement_cells": 43696080,
+            "measurement_columns": 90,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 482421,
+              "ch": 3091,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 485512,
+            "publication_verified": false,
+            "samples": 30,
+            "scientific_admission": false,
+            "source_bytes": 97572427,
+            "source_sha256": "32ed249a670601b982f8ab562e30a987c66e5ca827684f9f85bf3656267358c0",
+            "status": "verified",
+            "unpaired_columns": 0
+          }
+        ]
+      }
+    },
+    {
+      "artifact_id": 17901634848,
+      "artifact_sha256": "94a19498f4802bd7e7a90331bab8f12e27f5285d82f309ab9beb15b5ed8b3bbf",
+      "file_sha256": "c6f07dee5672c428cdb510de2e836032ff7a8008a1181761ea11a631a8c6a75d",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 2641112,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "core",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 14210,
+            "expanded_bytes": 297183389,
+            "expanded_sha256": "f07d036dbabd207b14ecd1c0b5a4da161c6c168e40ada0c904a6b53692b98a1c",
+            "features": 13922864,
+            "filename": "GSE299394_Sample_bVals_detP.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+                "size_bytes": 3687744
+              },
+              "features.parquet": {
+                "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+                "size_bytes": 152473644
+              },
+              "sample_metadata.parquet": {
+                "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+                "size_bytes": 3190
+              }
+            },
+            "free_bytes_after": 90093056000,
+            "free_bytes_before": 90373455872,
+            "join_batches": 71,
+            "joined_rows": 13922864,
+            "largest_join": 200736,
+            "measurement_cells": 27845728,
+            "measurement_columns": 34,
+            "nulls": {
+              "beta_value": 0,
+              "detection_p_value": 0
+            },
+            "probe_classes": {
+              "cg": 818992,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 818992,
+            "public_preflight": {
+              "files": {
+                "NOTICE.md": {
+                  "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+                  "size_bytes": 3055
+                },
+                "feature_entity_map.parquet": {
+                  "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+                  "size_bytes": 3687744
+                },
+                "features.parquet": {
+                  "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+                  "size_bytes": 152473644
+                },
+                "sample_metadata.parquet": {
+                  "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+                  "size_bytes": 3190
+                },
+                "source_index.parquet": {
+                  "sha256": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+                  "size_bytes": 15537
+                }
+              },
+              "query": {
+                "joined_rows": 13922864,
+                "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+                "row_limit": 18,
+                "technical_keys": 17
+              },
+              "status": "verified"
+            },
+            "publication_verified": false,
+            "samples": 17,
+            "scientific_admission": false,
+            "source_bytes": 124175852,
+            "source_sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 65732,
+            "expanded_bytes": 456963099,
+            "expanded_sha256": "398daa14f1053529d7f91968107f804200f8e62efb5960afd80ac0bfba3011c2",
+            "features": 114331800,
+            "filename": "GSE125367_Matrix_signal_intensities.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "c06453ee8c615bff2c59662139ecfe25f84742996281d5e8aa0c413f22f3f4d9",
+                "size_bytes": 3025162
+              },
+              "features.parquet": {
+                "sha256": "6224ad249cf6027cd1b13ccb8fd1470e79c880d93ec904b04cec9c6c5a03c14b",
+                "size_bytes": 326776039
+              },
+              "sample_metadata.parquet": {
+                "sha256": "71ca31f367b59500f7bbfd5b902472c61edf92a60a973c650821bd718729e501",
+                "size_bytes": 3714
+              }
+            },
+            "free_bytes_after": 89857810432,
+            "free_bytes_before": 90373427200,
+            "join_batches": 523,
+            "joined_rows": 114331800,
+            "largest_join": 262144,
+            "measurement_cells": 114331800,
+            "measurement_columns": 132,
+            "nulls": {
+              "detection_p_value": 0,
+              "reported_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 863159,
+              "ch": 2932,
+              "other": 0,
+              "rs": 59
+            },
+            "probes": 866150,
+            "publication_verified": false,
+            "samples": 132,
+            "scientific_admission": false,
+            "source_bytes": 185858732,
+            "source_sha256": "108cc1f1630fd3762697de5ed0a178cffad2c24dd864945c6da96af28d450a5e",
+            "status": "verified",
+            "unpaired_columns": 132
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 1807,
+            "expanded_bytes": 34409299,
+            "expanded_sha256": "69947e960cddcdcc9ab5186d6613502d5327fcdb30f4fe4abb1e2f6a9b836881",
+            "features": 2529513,
+            "filename": "GSE167230_Matrix_Beta_normalized.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "f4afac66a65356d855a9391901256daa222d7803e4b6708147dc98e1ebd5804c",
+                "size_bytes": 1629545
+              },
+              "features.parquet": {
+                "sha256": "9aad5ae59a28694bb305029ffd2547f097291a336a2beabf98113392211e136e",
+                "size_bytes": 27467533
+              },
+              "sample_metadata.parquet": {
+                "sha256": "ce2477ff82cd129247f05779af2dc6f11647fcf8d9503410aae24633418812b5",
+                "size_bytes": 3014
+              }
+            },
+            "free_bytes_after": 90330062848,
+            "free_bytes_before": 90373488640,
+            "join_batches": 17,
+            "joined_rows": 2529513,
+            "largest_join": 262144,
+            "measurement_cells": 2529513,
+            "measurement_columns": 7,
+            "nulls": {
+              "beta_value": 0
+            },
+            "probe_classes": {
+              "cg": 361359,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 361359,
+            "publication_verified": false,
+            "samples": 7,
+            "scientific_admission": false,
+            "source_bytes": 14317567,
+            "source_sha256": "548db98575315783861a6faba829e1e994df847a17608d93ebbd8a29ab25d024",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 5710,
+            "expanded_bytes": 75954960,
+            "expanded_sha256": "9d775562e7d244299eb0e3e6ef98b2677df52bb1eb13044e81a40373035ecedf",
+            "features": 10176480,
+            "filename": "GSE128801_average_beta_matrix.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "b48a78a5dbcf6c8af3027f7440d9a402ff21c2c539f4374cbaf9d794671f33e1",
+                "size_bytes": 1613922
+              },
+              "features.parquet": {
+                "sha256": "92bd2bf092873966c5b1153b049ab5bb677b23498ec2aab79fc7dc7e72bbf79e",
+                "size_bytes": 63405890
+              },
+              "sample_metadata.parquet": {
+                "sha256": "789661b61bd26976424714f43b726ff74f551151fce4a617b286e057987fce36",
+                "size_bytes": 3167
+              }
+            },
+            "free_bytes_after": 90279829504,
+            "free_bytes_before": 90373488640,
+            "join_batches": 55,
+            "joined_rows": 10176480,
+            "largest_join": 262144,
+            "measurement_cells": 10176480,
+            "measurement_columns": 24,
+            "nulls": {
+              "beta_value": 0,
+              "detection_p_value": 0
+            },
+            "probe_classes": {
+              "cg": 422875,
+              "ch": 1145,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 424020,
+            "publication_verified": false,
+            "samples": 24,
+            "scientific_admission": false,
+            "source_bytes": 28626658,
+            "source_sha256": "34c233f8b2c9dc381530a93791bd9b5c33844763cf3e36ff1e366073ca147b75",
+            "status": "verified",
+            "unpaired_columns": 24
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 4060,
+            "expanded_bytes": 77601963,
+            "expanded_sha256": "225a36a54029440bca23a7ea2e5d943e719b48a39e6dba78f824aba958b5a798",
+            "features": 5826924,
+            "filename": "GSE128801_signal_intensities_matrix.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "3fdc4914abc02b773bab1d8ec5356584c940888218787c8cb3d93b60d16281de",
+                "size_bytes": 1815881
+              },
+              "features.parquet": {
+                "sha256": "cdd3ed498c74bf07abde3b358fe7260ff1ac58eb31475877eda64c35795a7c3e",
+                "size_bytes": 37859910
+              },
+              "sample_metadata.parquet": {
+                "sha256": "a561516b704926923ddbcd1d290aab68885907e5931641fed8522e6799e3533b",
+                "size_bytes": 3175
+              }
+            },
+            "free_bytes_after": 90302631936,
+            "free_bytes_before": 90373488640,
+            "join_batches": 37,
+            "joined_rows": 5826924,
+            "largest_join": 262144,
+            "measurement_cells": 17480772,
+            "measurement_columns": 36,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 482421,
+              "ch": 3091,
+              "other": 0,
+              "rs": 65
+            },
+            "probes": 485577,
+            "publication_verified": false,
+            "samples": 12,
+            "scientific_admission": false,
+            "source_bytes": 31166025,
+            "source_sha256": "c30014ea91e3045c7605aa9cc72e317c2943c536fd5a1098399b0529147c6a20",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 9461,
+            "expanded_bytes": 288868785,
+            "expanded_sha256": "37ff8df6410900c4b4e8705f8c35e9474cf65968617d316344bbc2f1e0286a03",
+            "features": 13461484,
+            "filename": "GSE221644_matrix_processed.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "9ded9c8d6ef471416386934f1fa8f303acb0475df564bc6243c8ecb3f0a7aa5d",
+                "size_bytes": 3571197
+              },
+              "features.parquet": {
+                "sha256": "a9acd1e26ded89e2b5a59a5e824831984861bbda064ef7af2099f4081734bbe6",
+                "size_bytes": 148819885
+              },
+              "sample_metadata.parquet": {
+                "sha256": "00f06c2bcde353984d2237b170503121341004cc4e602f8c857593d5da39827e",
+                "size_bytes": 3190
+              }
+            },
+            "free_bytes_after": 90099113984,
+            "free_bytes_before": 90373488640,
+            "join_batches": 69,
+            "joined_rows": 13461484,
+            "largest_join": 200005,
+            "measurement_cells": 26922968,
+            "measurement_columns": 34,
+            "nulls": {
+              "detection_p_value": 0,
+              "reported_value": 0
+            },
+            "probe_classes": {
+              "cg": 791852,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 791852,
+            "publication_verified": false,
+            "samples": 17,
+            "scientific_admission": false,
+            "source_bytes": 121967918,
+            "source_sha256": "2908ac141336c81ff6c82af00007d0b5958b3a377087ad987abc9e3f7c0c7359",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 7786,
+            "expanded_bytes": 93435942,
+            "expanded_sha256": "f2ef07b799085815a325cf66269107af3a666a299c0fec71fd2b09e1419064d9",
+            "features": 14472630,
+            "filename": "GSE86829_hm450_processed.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "c5901a39224ac8008dab0b88f80ee1cf92fc44e7d87c850c0ff58af4a1eb620f",
+                "size_bytes": 1797701
+              },
+              "features.parquet": {
+                "sha256": "4d91287d63ae1c9cf5846cf4084e1c6f9b8492796422e7ff6aa20858526e734b",
+                "size_bytes": 88843294
+              },
+              "sample_metadata.parquet": {
+                "sha256": "804b819b259a567d42ea2d51025f0134adbceb8903f5f0f2de4400f5073b6e7c",
+                "size_bytes": 3199
+              }
+            },
+            "free_bytes_after": 90249150464,
+            "free_bytes_before": 90373488640,
+            "join_batches": 67,
+            "joined_rows": 14472630,
+            "largest_join": 262144,
+            "measurement_cells": 14472630,
+            "measurement_columns": 30,
+            "nulls": {
+              "detection_p_value": 0,
+              "reported_value": 9771
+            },
+            "probe_classes": {
+              "cg": 482421,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 482421,
+            "publication_verified": false,
+            "samples": 30,
+            "scientific_admission": false,
+            "source_bytes": 33684573,
+            "source_sha256": "4c199acc1558c2ee0e8f2df2eb7bd542f433c8c135497455ab4995b08199b717",
+            "status": "verified",
+            "unpaired_columns": 30
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 9442,
+            "expanded_bytes": 195695255,
+            "expanded_sha256": "1736fdc3a2560b244bd04a8ac46adbd3a313cdd803d2dfb1f44a90462434dec9",
+            "features": 14723547,
+            "filename": "GSE221644_matrix_signal_intensities.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "c81391246d0a0c49da447677d22066a8551d0275eb0c2d0056d10f17396a6ff9",
+                "size_bytes": 3929678
+              },
+              "features.parquet": {
+                "sha256": "06c3d93c6937ac0f4bfb7ded91a2fa48d7414177ddb43e1ac7fe7b2ac05fa357",
+                "size_bytes": 93005282
+              },
+              "sample_metadata.parquet": {
+                "sha256": "a3531275098a146df5b3c8217a1f6abe1ec6c13d8737d4143dfae5c78a098492",
+                "size_bytes": 3236
+              }
+            },
+            "free_bytes_after": 90197639168,
+            "free_bytes_before": 90373488640,
+            "join_batches": 93,
+            "joined_rows": 14723547,
+            "largest_join": 262144,
+            "measurement_cells": 44170641,
+            "measurement_columns": 51,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 863159,
+              "ch": 2932,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 866091,
+            "publication_verified": false,
+            "samples": 17,
+            "scientific_admission": false,
+            "source_bytes": 78898298,
+            "source_sha256": "2882c9151b8ff8b910abf47c538ef584450247ef9a6830c4f0b0e47cfad8b22a",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 13836,
+            "expanded_bytes": 166701134,
+            "expanded_sha256": "2cfcdf86fcfd16d1be84b2aec10ed2157a3cb6b608ec795f53686c5ee5fd5231",
+            "features": 25948050,
+            "filename": "GSE86831_epic_processed.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "e1627ce5b1576397e99e14ad8a0caf9649bd2df6da95bbcaf24a076af8f21e4a",
+                "size_bytes": 3015406
+              },
+              "features.parquet": {
+                "sha256": "f8c0cf018e1b5c58c58cfc86e6a324df1247dc5f9c29f98b4f2fb33f6ad8905e",
+                "size_bytes": 158910436
+              },
+              "sample_metadata.parquet": {
+                "sha256": "eee365c353699e51eb7d4e4a5b466836fc0d8a318fb3d664a4420ac4cc4e782f",
+                "size_bytes": 3202
+              }
+            },
+            "free_bytes_after": 90151641088,
+            "free_bytes_before": 90373488640,
+            "join_batches": 119,
+            "joined_rows": 25948050,
+            "largest_join": 262144,
+            "measurement_cells": 25948050,
+            "measurement_columns": 30,
+            "nulls": {
+              "detection_p_value": 0,
+              "reported_value": 39665
+            },
+            "probe_classes": {
+              "cg": 864935,
+              "ch": 0,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 864935,
+            "publication_verified": false,
+            "samples": 30,
+            "scientific_admission": false,
+            "source_bytes": 59905647,
+            "source_sha256": "637f1a0bbe66493b2ac77bbf2682579b06147c497594cc8af0af11dcd014da63",
+            "status": "verified",
+            "unpaired_columns": 30
+          }
+        ]
+      }
+    },
+    {
+      "artifact_id": 17902442580,
+      "artifact_sha256": "7fbd6dd60597b2ea21d71b5eaa6ba60461b37b2f50713e40e15ccc74b83a916d",
+      "file_sha256": "e5ddaf04875077be36799cfac990c581592839e35503609fb32057c13fc27759",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 1061636,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "large-beta",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 554252,
+            "expanded_bytes": 5594057212,
+            "expanded_sha256": "c4fcf137cc60b7599c387221e0bca52db89d8884ce3d81062b6bb02903b71346",
+            "features": 610328552,
+            "filename": "GSE132181_BetaValues.csv.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "396b6d4eb717c8ded2746a8b21a6c1113b10048787ac535dfa11d13264eeb72c",
+                "size_bytes": 2764301
+              },
+              "features.parquet": {
+                "sha256": "c2b4b9e25b5eeb0d56163b870fcd7ba6dbbf664f96ebdaedce1e1c991d86efa5",
+                "size_bytes": 2738164641
+              },
+              "sample_metadata.parquet": {
+                "sha256": "2dbb9ffc2aba983b5a3cd1fc126b0a335f398f58abc11025193bc0df0c589deb",
+                "size_bytes": 6901
+              }
+            },
+            "free_bytes_after": 88852647936,
+            "free_bytes_before": 93820301312,
+            "join_batches": 2873,
+            "joined_rows": 610328552,
+            "largest_join": 262144,
+            "measurement_cells": 610328552,
+            "measurement_columns": 778,
+            "nulls": {
+              "beta_value": 0,
+              "detection_p_value": 0
+            },
+            "probe_classes": {
+              "cg": 783243,
+              "ch": 1241,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 784484,
+            "publication_verified": false,
+            "samples": 778,
+            "scientific_admission": false,
+            "source_bytes": 2226632425,
+            "source_sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78",
+            "status": "verified",
+            "unpaired_columns": 778
+          }
+        ]
+      }
+    },
+    {
+      "artifact_id": 17902701063,
+      "artifact_sha256": "b0ac0093fb432dc5b5f201bb1f236232a1a439bf67b90cb33ee14870a3b41d98",
+      "file_sha256": "81108cae36d510845feac0ba593e62cb2f1fd6900e763c036de935197d517214",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 737512,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "large-series",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 178402,
+            "expanded_bytes": 4384385051,
+            "expanded_sha256": "67161715b44e886243c5c9d0c466f830b1063ed51a9b3c1c4ccd4d855b6cd01a",
+            "features": 241826360,
+            "filename": "GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "0466adeed1a05f71275cd412f5b399d84516d6278864222caad6648529dd8d6e",
+                "size_bytes": 10682500
+              },
+              "features.parquet": {
+                "sha256": "0848809c314ba3caabc73c30725dd68d20a4532b49b320f36428ad471ac412f2",
+                "size_bytes": 2132811561
+              },
+              "sample_metadata.parquet": {
+                "sha256": "339059535476475d36cef269bcb2bcc0261f5c66969e3c11e9bab3b086670caf",
+                "size_bytes": 4484
+              }
+            },
+            "free_bytes_after": 86281666560,
+            "free_bytes_before": 90375733248,
+            "join_batches": 1045,
+            "joined_rows": 241826360,
+            "largest_join": 234320,
+            "measurement_cells": 241826360,
+            "measurement_columns": 290,
+            "nulls": {
+              "beta_value": 9404
+            },
+            "probe_classes": {
+              "cg": 830960,
+              "ch": 2924,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 833884,
+            "publication_verified": false,
+            "samples": 290,
+            "scientific_admission": false,
+            "source_bytes": 1950493825,
+            "source_sha256": "a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333",
+            "status": "verified",
+            "unpaired_columns": 0
+          }
+        ]
+      }
+    },
+    {
+      "artifact_id": 17902772792,
+      "artifact_sha256": "6b31cff6330d1c23554000a7a27be4f7d4b167bc96b1c87bfa1228f7da517573",
+      "file_sha256": "fabd33c2427749f0e1ff019c54c4f1df57547b6ef8236ebd5ed1c7ed316406a0",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 674464,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "large-signal",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 532743,
+            "expanded_bytes": 10946880319,
+            "expanded_sha256": "ddde0acfb0a11700cfa5dfd1f04fdde84c745c5d6d9433eb09bbf1ad6a93fff9",
+            "features": 305164276,
+            "filename": "GSE132181_MethUnmeth.csv.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "9811eb2ef12f134bd48cabfeeef48075bf9e4bf7293fe051b7ecfcb928bfbdb8",
+                "size_bytes": 2764302
+              },
+              "features.parquet": {
+                "sha256": "c482ec7fc7830709be6bcea48bb760a0fd3bf5d62f3c4e180fa87db817e36450",
+                "size_bytes": 5777874679
+              },
+              "sample_metadata.parquet": {
+                "sha256": "b722d529321e79aa06b0348d5e1efcc4921066c3da847af2d8db842cfd1aacd2",
+                "size_bytes": 7719
+              }
+            },
+            "free_bytes_after": 84453527552,
+            "free_bytes_before": 93820317696,
+            "join_batches": 2606,
+            "joined_rows": 305164276,
+            "largest_join": 117478,
+            "measurement_cells": 915492828,
+            "measurement_columns": 1167,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 783243,
+              "ch": 1241,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 784484,
+            "publication_verified": false,
+            "samples": 389,
+            "scientific_admission": false,
+            "source_bytes": 3586062406,
+            "source_sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df",
+            "status": "verified",
+            "unpaired_columns": 0
+          }
+        ]
+      }
+    },
+    {
+      "artifact_id": 17902920690,
+      "artifact_sha256": "3227cda12eb4a1982eb1c3456cbc4083ff187428f0351f8f46aa536930bd0e8d",
+      "file_sha256": "1ddcd82fae946c791719a9fb2d1ebd7e7a12a284efc4523c468f350d06d1e5bb",
+      "receipt": {
+        "attempt": "1",
+        "bronze_receipt_sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e",
+        "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+        "participant_publication": false,
+        "process_max_rss_kib": 1212460,
+        "projection_profile": "methylation_source_observations_v1",
+        "registry_sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+        "revision": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "run_id": "51921864740",
+        "runtime": {
+          "duckdb": "2.0.1",
+          "pyarrow": "26.0.1",
+          "python": "3.15.2"
+        },
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shard": "primary",
+        "tables": [
+          {
+            "attempts": 1,
+            "elapsed_ms": 43070,
+            "expanded_bytes": 596145546,
+            "expanded_sha256": "23205bb530f94f5a58331beea6ad8362aaf7a806091cf8d07d254376953ed5a7",
+            "features": 49353963,
+            "filename": "GSE152427_Matrix_Signal_Intensities.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "83627e357306a3e151bbf0fcf65cea2dc24b1c342ad818c5ab27a7478f099bba",
+                "size_bytes": 3024229
+              },
+              "features.parquet": {
+                "sha256": "3df02fe47cb821c129862d55d9e61542b56324a6ebac74666dc9b561653b142a",
+                "size_bytes": 278233950
+              },
+              "sample_metadata.parquet": {
+                "sha256": "b8c18ec7b9d502d08533fa33a7f1e12264f8d70d762e2519ce61e182495de477",
+                "size_bytes": 3702
+              }
+            },
+            "free_bytes_after": 89853284352,
+            "free_bytes_before": 90378788864,
+            "join_batches": 285,
+            "joined_rows": 49353963,
+            "largest_join": 262144,
+            "measurement_cells": 148061889,
+            "measurement_columns": 171,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 862927,
+              "ch": 2932,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 865859,
+            "publication_verified": false,
+            "samples": 57,
+            "scientific_admission": false,
+            "source_bytes": 244254905,
+            "source_sha256": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 13751,
+            "expanded_bytes": 232776446,
+            "expanded_sha256": "1c4735818b4d82cfaf2fd4a98d31ad7ba2d7b55e46a844b079c74df9b97cc0a4",
+            "features": 18349402,
+            "filename": "GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "5d911d117fe4bc4a2919c97e7ef2fe06a3fa3adf7092dda70091cf9cd5a3c7ff",
+                "size_bytes": 2257034
+              },
+              "features.parquet": {
+                "sha256": "1f197b5e3f99ee687b5582799923704d3ddd39e5d79c1d389d3134cbae06909a",
+                "size_bytes": 184920584
+              },
+              "sample_metadata.parquet": {
+                "sha256": "828b2c30721753a3985c66ec643c146425d41198d3913c6deba316c15fe6652c",
+                "size_bytes": 3236
+              }
+            },
+            "free_bytes_after": 90087251968,
+            "free_bytes_before": 90378813440,
+            "join_batches": 111,
+            "joined_rows": 18349402,
+            "largest_join": 262144,
+            "measurement_cells": 18349402,
+            "measurement_columns": 38,
+            "nulls": {
+              "m_value": 0
+            },
+            "probe_classes": {
+              "cg": 479805,
+              "ch": 3074,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 482879,
+            "publication_verified": false,
+            "samples": 38,
+            "scientific_admission": false,
+            "source_bytes": 104368897,
+            "source_sha256": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 13330,
+            "expanded_bytes": 223960995,
+            "expanded_sha256": "585a62637a1c3ef991d7bc9964f9b38df7543cd4a6d3a6e91c08cca705df91c4",
+            "features": 18349402,
+            "filename": "GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "f611b54d39635a3ba10131f5bbc422bd71ba60d771e136182bb196c2480f7dcf",
+                "size_bytes": 2257035
+              },
+              "features.parquet": {
+                "sha256": "5ddd16c7ab5eb86bc8108730af3b48d547b5e338960ef95b677ae975d021aecd",
+                "size_bytes": 174827505
+              },
+              "sample_metadata.parquet": {
+                "sha256": "6b315a3c179a36bf44b5b1cb0a74bf9c56be4c63e2658c3edb7c90b7da8c6df5",
+                "size_bytes": 3239
+              }
+            },
+            "free_bytes_after": 90107310080,
+            "free_bytes_before": 90378813440,
+            "join_batches": 107,
+            "joined_rows": 18349402,
+            "largest_join": 262144,
+            "measurement_cells": 18349402,
+            "measurement_columns": 38,
+            "nulls": {
+              "beta_value": 0
+            },
+            "probe_classes": {
+              "cg": 479805,
+              "ch": 3074,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 482879,
+            "publication_verified": false,
+            "samples": 38,
+            "scientific_admission": false,
+            "source_bytes": 94401162,
+            "source_sha256": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+            "status": "verified",
+            "unpaired_columns": 0
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 14243,
+            "expanded_bytes": 94251782,
+            "expanded_sha256": "f90a53b52a92a324fae94c484d3eb5e3a1a2452397643a28b8a6e7f22f3a90b0",
+            "features": 18187911,
+            "filename": "GSE191276_Matrix_signal_intensities.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "9f3d2010ae18e45fed09e9c794e11fb6b979e598d21b36f28a186d5dbbb4f4d4",
+                "size_bytes": 3929677
+              },
+              "features.parquet": {
+                "sha256": "51633385f01c2a7bba594df849f86e5fe1c8b6b40e0577505d70215d41f67d66",
+                "size_bytes": 68021923
+              },
+              "sample_metadata.parquet": {
+                "sha256": "3136ce692871fef4ce2e928a93e2485fdc82b35724c27a7b86d5e6d392c87a83",
+                "size_bytes": 3171
+              }
+            },
+            "free_bytes_after": 90265006080,
+            "free_bytes_before": 90378813440,
+            "join_batches": 90,
+            "joined_rows": 18187911,
+            "largest_join": 262144,
+            "measurement_cells": 18187911,
+            "measurement_columns": 21,
+            "nulls": {
+              "detection_p_value": 0,
+              "signal_methylated": 0,
+              "signal_unmethylated": 0
+            },
+            "probe_classes": {
+              "cg": 863159,
+              "ch": 2932,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 866091,
+            "publication_verified": false,
+            "samples": 21,
+            "scientific_admission": false,
+            "source_bytes": 41838553,
+            "source_sha256": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+            "status": "verified",
+            "unpaired_columns": 21
+          },
+          {
+            "attempts": 1,
+            "elapsed_ms": 44574,
+            "expanded_bytes": 1116704864,
+            "expanded_sha256": "8ec6c87e142d3f1389d88da195defbcc17d843fccf66c4a38fe45b47923d796c",
+            "features": 53683258,
+            "filename": "GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+            "files": {
+              "feature_entity_map.parquet": {
+                "sha256": "864c735244ac3e4f105fc82306991ed9e21d957c839f98e7d1f5d4be650793e2",
+                "size_bytes": 3024244
+              },
+              "features.parquet": {
+                "sha256": "bc1a0e427d974514e8d5a8f89849b5f0ef3f6324fba9e0410736ffe8030885e2",
+                "size_bytes": 515554358
+              },
+              "sample_metadata.parquet": {
+                "sha256": "3e3fa9eb4ba9dd7b1977d2c46447201451bdbc684cb6067c6c5fc494fbc68d18",
+                "size_bytes": 3541
+              }
+            },
+            "free_bytes_after": 89392070656,
+            "free_bytes_before": 90378809344,
+            "join_batches": 267,
+            "joined_rows": 53683258,
+            "largest_join": 203050,
+            "measurement_cells": 107366516,
+            "measurement_columns": 124,
+            "nulls": {
+              "beta_value": 0,
+              "detection_p_value": 0
+            },
+            "probe_classes": {
+              "cg": 862927,
+              "ch": 2932,
+              "other": 0,
+              "rs": 0
+            },
+            "probes": 865859,
+            "publication_verified": false,
+            "samples": 62,
+            "scientific_admission": false,
+            "source_bytes": 468137150,
+            "source_sha256": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+            "status": "verified",
+            "unpaired_columns": 0
+          }
+        ]
+      }
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "run_id": 51917246046,
+      "attempt": 1,
+      "head": "85ac1b1d14030cd67906a89d9bc066380b59bbf3",
+      "revision": "1436b21f7563d538cae2de8b7f45caaf55f319cb",
+      "published": false,
+      "shards": [
+        {
+          "shard": "additional",
+          "artifact_id": 17902112738,
+          "artifact_sha256": "0d8694950d2468273fc5b9565c17f6bfe6c6120be7d2bc8b56dac7fb60dcc8f1",
+          "file_sha256": "f2906efeb366fb3e344be413128e7b41f70934c58b65638b97861ee0a6cdfc74",
+          "tables": [
+            {
+              "source_sha256": "f7e12c1898240d28e74538e47bd0e485cb2e6ad08333e42a242c70d10c8677d5",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "be443a2eef911899b802abeb1080d264309ef0d14b0797516697f3e8eb9199ed",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "f315b8f1def1af1c2ba5a3ec8c5bca2aad9d3d3a077d88f68062259e21fb0513",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "654a85e6bb1c00330d62696529cf6dbaa992ff1c590a2c27e5936fbe16cb70e2",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "a36d239dd18ddf655ecfb48412409f719dcf964841659cf318f9479b724c1c47",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "5cfecbfc395c7cac1a3c8583177e09e85fa322852d26c7f1b7103589f7fd699a",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "32ed249a670601b982f8ab562e30a987c66e5ca827684f9f85bf3656267358c0",
+              "status": "verified"
+            }
+          ]
+        },
+        {
+          "shard": "core",
+          "artifact_id": 17901909677,
+          "artifact_sha256": "0088acdfd3a448e7caa305004c7b59cd5294f89ea479d5aa2876a29d48e0a7f4",
+          "file_sha256": "e3ea82aafd4af73be69fd9b88a65021cbfb9eb38d840ae9fed79e5a9dc16c048",
+          "tables": [
+            {
+              "source_sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "108cc1f1630fd3762697de5ed0a178cffad2c24dd864945c6da96af28d450a5e",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "548db98575315783861a6faba829e1e994df847a17608d93ebbd8a29ab25d024",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "34c233f8b2c9dc381530a93791bd9b5c33844763cf3e36ff1e366073ca147b75",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "c30014ea91e3045c7605aa9cc72e317c2943c536fd5a1098399b0529147c6a20",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "2908ac141336c81ff6c82af00007d0b5958b3a377087ad987abc9e3f7c0c7359",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "4c199acc1558c2ee0e8f2df2eb7bd542f433c8c135497455ab4995b08199b717",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "2882c9151b8ff8b910abf47c538ef584450247ef9a6830c4f0b0e47cfad8b22a",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "637f1a0bbe66493b2ac77bbf2682579b06147c497594cc8af0af11dcd014da63",
+              "status": "verified"
+            }
+          ]
+        },
+        {
+          "shard": "large-beta",
+          "artifact_id": 17900654644,
+          "artifact_sha256": "8c6f05a1577d51e2e3de0ab00c9579488099005b1422c209f3201c08c278c26a",
+          "file_sha256": "42ff40a048d56573c1315ad90342a06bca67993af031946e7a5ab49d0759c4a4",
+          "tables": [
+            {
+              "source_sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78",
+              "status": "failed",
+              "failure_stage": "convert",
+              "failure_type": "OutOfMemoryException"
+            }
+          ]
+        },
+        {
+          "shard": "large-series",
+          "artifact_id": 17901101953,
+          "artifact_sha256": "81cf511b8b2930065bdf50d489cc3623cd1314aed17bfb18a9c9a0cc9e8e7e9b",
+          "file_sha256": "74aa8ce7d470a412f59bb4b0951e3c7c678a45e7fd5734c0292d600f71d877f1",
+          "tables": [
+            {
+              "source_sha256": "a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333",
+              "status": "failed",
+              "failure_stage": "convert",
+              "failure_type": "OutOfMemoryException"
+            }
+          ]
+        },
+        {
+          "shard": "large-signal",
+          "artifact_id": 17900988453,
+          "artifact_sha256": "2a8a2ff8d7ae3072612a45bb305e7ef96689c1770581a39eb0caf29573df5fb9",
+          "file_sha256": "cd8fed3e2696935d662f2547485cc29705dbd1727105e9075c3ce4b958a2cf49",
+          "tables": [
+            {
+              "source_sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df",
+              "status": "failed",
+              "failure_stage": "convert",
+              "failure_type": "OutOfMemoryException"
+            }
+          ]
+        },
+        {
+          "shard": "primary",
+          "artifact_id": 17902200124,
+          "artifact_sha256": "3744f558d3abe1e4283c337ac182e3400c3cdca21d20168828a5319641ca75b4",
+          "file_sha256": "04f827f95797db32b8d2e1bc714fc029d3b5882f361d920fa0f25100691a49ad",
+          "tables": [
+            {
+              "source_sha256": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+              "status": "verified"
+            },
+            {
+              "source_sha256": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+              "status": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recheck": {
+    "prior_run_id": 51917246046,
+    "new_run_id": 51921864740,
+    "matched_matrix_records": 21,
+    "matched_parquet_files": 63,
+    "comparable_record_sha256": "d7b2bc212e1953ebd8dd3554deaf070613728f6a720207ceb6796b601428efa8",
+    "previous_memory_failures_resolved": 3
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "scope": "Read-only Silver jobs and source comparison on the merged conversion. No release or scientific approval. Independent Medallion and publication jobs have their own status.",
+  "order_exception": "PR 484 merged before Strict and Codecov finished. Both later passed. The native hook replay and receiving run verified the same tree before publication work.",
+  "conversion": {
+    "pr": 484,
+    "head": "8240e0578912315fc4d87e90b4ddd308fbe0d2ec",
+    "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+    "revision": "626303cb1085811d42dd88779771602447f9468d",
+    "tree": "17dea5408b2fd3bd19f076229c09b7b89ff57d76",
+    "merged_at": "2026-12-26T08:50:37Z",
+    "required_checks": {
+      "strict-verification": {
+        "id": 160530783148,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T08:55:20Z"
+      },
+      "dependency-review": {
+        "id": 160530782806,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T08:38:54Z"
+      },
+      "privacy-and-secrets": {
+        "id": 160530782604,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T08:39:10Z"
+      },
+      "codecov/patch": {
+        "id": 62584801757,
+        "kind": "commit_status",
+        "state": "pass",
+        "completed_at": "2026-12-26T08:55:23Z"
+      }
+    },
+    "finished_after_merge": [
+      "strict-verification",
+      "codecov/patch"
+    ],
+    "changed_blobs_verified": 20,
+    "strict_pr": {
+      "id": 51921864726,
+      "pull_request": 484,
+      "source_revision": "8240e0578912315fc4d87e90b4ddd308fbe0d2ec",
+      "checks": 44,
+      "artifact_id": 17902677416,
+      "artifact_sha256": "f20184a40d5c3c514376a878ac2e40b31d44f184d2c9aec478f3407f4081ad50",
+      "receipt_sha256": "356c5ca1743cac3d470c16253ffe18e1a9038f2b629d5d51607dc34b1dfa0eef",
+      "source_tree_sha256": "2b6d52c66b8d44569d8534c4cfd21a1dea3366da9c80096cee7f0f4bf83ddc37",
+      "native_hook": {
+        "base": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "candidate": "23dea9979e4d52a74b1df51bb8ea392e02a72ee5",
+        "tree": "17dea5408b2fd3bd19f076229c09b7b89ff57d76",
+        "replay_commit": "fc6bf6d0e98325d05825b01616e7ed2ab03f240a",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "strict_push": {
+      "id": 51924200485,
+      "source_revision": "626303cb1085811d42dd88779771602447f9468d",
+      "checks": 44,
+      "artifact_id": 17903551476,
+      "artifact_sha256": "3d93435a5e42b1a856ba3a94c782400a9a99716b24a79984c2ac99995f6eed72",
+      "receipt_sha256": "2f46f7b064807398d0ec96f98b45ffe4209f16ba48a24d21847a0c99e49abffa",
+      "source_tree_sha256": "2b6d52c66b8d44569d8534c4cfd21a1dea3366da9c80096cee7f0f4bf83ddc37",
+      "status": "passed"
+    }
+  },
+  "pull_request_silver": {
+    "id": 51921864740,
+    "head": "8240e0578912315fc4d87e90b4ddd308fbe0d2ec",
+    "attempt": 1,
+    "event": "pull_request",
+    "workflow": ".github/workflows/medallion-graphrag-orchestrator.yml",
+    "job_prefix": "Silver feature lake plan / ",
+    "jobs": {
+      "Qualify typed Silver feature lake": {
+        "id": 160534350763,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:39:57Z"
+      },
+      "Verify methylation tables (additional)": {
+        "id": 160534694518,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:54:24Z"
+      },
+      "Verify methylation tables (core)": {
+        "id": 160534694512,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:51:45Z"
+      },
+      "Verify methylation tables (large-beta)": {
+        "id": 160534694501,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:50:45Z"
+      },
+      "Verify methylation tables (large-series)": {
+        "id": 160534694527,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:44:29Z"
+      },
+      "Verify methylation tables (large-signal)": {
+        "id": 160534694463,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:50:19Z"
+      },
+      "Verify methylation tables (primary)": {
+        "id": 160534694482,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:46:51Z"
+      },
+      "Reconcile all verified methylation objects": {
+        "id": 160539546505,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T08:55:15Z"
+      }
+    }
+  },
+  "main_silver": {
+    "id": 51924830776,
+    "head": "626303cb1085811d42dd88779771602447f9468d",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "workflow": ".github/workflows/medallion-graphrag-orchestrator.yml",
+    "job_prefix": "Silver feature lake plan / ",
+    "jobs": {
+      "Qualify typed Silver feature lake": {
+        "id": 160540644734,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:00:37Z"
+      },
+      "Verify methylation tables (additional)": {
+        "id": 160541579193,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:15:01Z"
+      },
+      "Verify methylation tables (core)": {
+        "id": 160541579208,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:14:40Z"
+      },
+      "Verify methylation tables (large-beta)": {
+        "id": 160541579146,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:16:26Z"
+      },
+      "Verify methylation tables (large-series)": {
+        "id": 160541579234,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:09:51Z"
+      },
+      "Verify methylation tables (large-signal)": {
+        "id": 160541579222,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:12:05Z"
+      },
+      "Verify methylation tables (primary)": {
+        "id": 160541579201,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:12:45Z"
+      },
+      "Reconcile all verified methylation objects": {
+        "id": 160547063986,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T09:16:40Z"
+      }
+    }
+  },
+  "independent_nextflow_synthetic": {
+    "run_id": 51924200547,
+    "revision": "626303cb1085811d42dd88779771602447f9468d",
+    "artifact_id": 17903375138,
+    "artifact_sha256": "684bc61ce92285be39669265d2fd4db062f2af66a2e60ba86aa48f6acdb2eb78",
+    "report_sha256": "4ca1f5543f2d072c7e92962283d714ae3bbf317bf5a845f3d7bcf86a9feaa708",
+    "synthetic_comparisons": {
+      "glycomics": "b71216b369dc6079b51d4495694357af261be7a171a6a7683a2bfe631049d58c",
+      "methylation": "fbaec0adf6a47c2c031e2cfdb65b69f8e7c552fb0119a6b8af3a5600cdf01f3e"
+    },
+    "scientific_admission": false
+  },
+  "retained_pr_receipts_sha256": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a",
+  "normalization_sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+  "comparison": {
+    "checkout": "626303cb1085811d42dd88779771602447f9468d",
+    "tree_source": "626303cb1085811d42dd88779771602447f9468d",
+    "run_id": 51924830776,
+    "attempt": "1",
+    "summary_artifact_id": 17904256031,
+    "archive_sha256": "a1c8e8fe813b201787e23f89695957f1e61491c01774cc10bde856ae2908b782",
+    "summary_sha256": "2642c5134ae50a0077995b4ad975befeb0ba32e69bee76874b20e288ac81d358",
+    "tables": 24,
+    "all_numerical_artifact_identities": 72,
+    "matched_observations_sha256": "480ae6f5611f72895c73dbc5335325160b5772565588db02198f906e882313fb",
+    "counts_and_hashes_equal": true
+  },
+  "main_shards": {
+    "additional": {
+      "artifact_id": 17903383347,
+      "artifact_sha256": "ea89c92253c1e2dc61dab4ab4e083edf6babf45c87c016e627b83a3d070f24fc",
+      "file_sha256": "ab6bc7cc73f8c7b7893dafd94849c01784781c19b8bcb296b5bb8aa8b3390c1d"
+    },
+    "core": {
+      "artifact_id": 17903886588,
+      "artifact_sha256": "398b025dfb91d3da38b3fa800501d2927589934552f3da62d56fb7776296131c",
+      "file_sha256": "a21201b639e0fbb585e03180009224e8ee1f91a95647897b2b6b40b7f73c116c"
+    },
+    "large-beta": {
+      "artifact_id": 17904315708,
+      "artifact_sha256": "7b71bf125b2b07781968804d394bc63cfabf4fa4413d81e5f0034026ebe1cb8e",
+      "file_sha256": "69fd614792eab85e7f444389cce47dffcd5b2bb3ee385fd629afc4a43b98cdb2"
+    },
+    "large-series": {
+      "artifact_id": 17903179454,
+      "artifact_sha256": "4a1dc061e98671d6942f75769c30e94cbe51805d1bbde4fef5c6c0a8614fcbb9",
+      "file_sha256": "de05ccee50da4f439d3b85dd773ea5cb2b4a39d45b5a86de6b84d2210e802dcf"
+    },
+    "large-signal": {
+      "artifact_id": 17902729198,
+      "artifact_sha256": "9101bfc88ab65c3237423a1db3fdd8dcbafc407f24b200a7aa76705fdfed7d77",
+      "file_sha256": "1ae8c2c6d730410e1a6370f1fe6e22b1dfd5e12632d9b02f905b706aa0bbd8d3"
+    },
+    "primary": {
+      "artifact_id": 17902958656,
+      "artifact_sha256": "87a5f3f1e83d78c1fabd0c311bae66baf8656485423e946dcd81b5bb718be249",
+      "file_sha256": "1f7af78eada864cb69b8abb4db2e283e88f67467e0d61a1c13b42fa14601d28d"
+    }
+  },
+  "excluded_table_fields": [
+    "attempts",
+    "free_bytes_before",
+    "free_bytes_after",
+    "elapsed_ms"
+  ],
+  "comparison_method": "For each run, compare all technical table records by compressed source SHA-256 after excluding the listed transfer and timing fields. Hash the resulting object as compact key-sorted Python JSON. Compare both summary payloads except run, attempt, checkout and shard references. Independently reconstruct each using the six actual provider artifacts.",
+  "publication_verified": false,
+  "participant_publication": false,
+  "scientific_admission": false
+}

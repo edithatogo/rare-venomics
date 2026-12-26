@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "profile": "methylation_source_observations_v1",
+  "scope": "GSE299394",
+  "material": "engineered cell line",
+  "source_sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+  "source_bytes": 124175852,
+  "source": {
+    "hub_repository": "edithatogo/rare-omics-atlas",
+    "hub_revision": "42f7d933dd0174238435f8d5727088e69a4681b9",
+    "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+    "path_in_repo": "bronze/geo/GSE299394/GSE299394_Sample_bVals_detP.txt.gz",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz",
+    "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+    "notice_sha256": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8"
+  },
+  "citation": {
+    "accession": "GSE299394",
+    "doi": "10.1186/s13072-025-00650-1",
+    "pmid": "41456056"
+  },
+  "participant_measurements": false,
+  "scientific_admission": false,
+  "contract": {
+    "sample_unit": "One pair of uniquely matching source columns after stripping the channel marker. No biological linkage.",
+    "sample_key": [
+      "dataset_id",
+      "source_sha256",
+      "sample_id"
+    ],
+    "probe_key": [
+      "dataset_id",
+      "source_sha256",
+      "probe_id"
+    ],
+    "key_encoding": "First 16 source digest digits, '-c' and the one-based first measurement column. Always join with the full source digest and dataset.",
+    "one_based_source_columns": {
+      "probe_id": [
+        1,
+        1
+      ],
+      "beta_value": [
+        2,
+        18
+      ],
+      "detection_p_value": [
+        19,
+        35
+      ]
+    },
+    "numeric_type": "binary64",
+    "channel_units": {
+      "beta_value": "fraction",
+      "detection_p_value": "probability"
+    },
+    "source_null_markers": [
+      "",
+      "NA",
+      "NaN",
+      "NAN",
+      "nan",
+      "N/A",
+      "NULL",
+      "null",
+      "#N/A",
+      "."
+    ],
+    "platform": "GPL21145",
+    "mapping_status": "unmapped",
+    "always_null": [
+      "tissue",
+      "condition",
+      "batch",
+      "gene_symbol",
+      "genome_build",
+      "entity_id"
+    ],
+    "processing": "Read source fractions and probabilities. Preserve missing values and literal probe suffixes. No imputation, filtering, intensity transformation, disease labels or gene inference.",
+    "index": "50 reviewed Bronze files across 25 series. Channel and unit lists share the same order. Technical counts do not count people. Only the exact named GSE299394 source has a numerical release.",
+    "rights": "Use NOTICE.md and the separate original notices referenced by source_index.parquet."
+  },
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "python": "3.15.2"
+  },
+  "derivation_sha256": {
+    "scripts/methylation_silver.py": "e88986297b496cea521a7afffa181611ae43f92704f65ece0e405334fdf48524",
+    "research/registries/methylation-silver.json": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e",
+    "research/qualification/methylation-silver-2026-12-26/inspect_tables.py": "f12cc2294840002da67fceb9e8989702e3d8830c870b92012896ca8d624bc95f",
+    "research/qualification/methylation-silver-2026-12-26/matrix.py": "cd2286d538c24e64bd9ec77db5137415b1ee03c2dbaa224afb4d38d105aeaa0b",
+    "research/qualification/methylation-silver-2026-12-26/public_projection.py": "f7f8ddecfaef846b5e27022a355c8bf62ece460affac02dbf1347b409bb67285",
+    "research/qualification/methylation-silver-2026-12-26/bronze.json": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e"
+  },
+  "features": 13922864,
+  "output_counts": {
+    "features": 13922864,
+    "nulls": {
+      "beta_value": 0,
+      "detection_p_value": 0
+    },
+    "scientific_admission": false,
+    "unpaired_columns": 0,
+    "measurement_columns": 34,
+    "measurement_cells": 27845728,
+    "expanded_bytes": 297183389,
+    "expanded_sha256": "f07d036dbabd207b14ecd1c0b5a4da161c6c168e40ada0c904a6b53692b98a1c",
+    "joined_rows": 13922864,
+    "join_batches": 71,
+    "largest_join": 200736,
+    "probes": 818992,
+    "samples": 17,
+    "probe_classes": {
+      "cg": 818992,
+      "ch": 0,
+      "other": 0,
+      "rs": 0
+    }
+  },
+  "query": {
+    "joined_rows": 13922864,
+    "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+    "row_limit": 18,
+    "technical_keys": 17
+  },
+  "files": {
+    "NOTICE.md": {
+      "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+      "size_bytes": 3055
+    },
+    "feature_entity_map.parquet": {
+      "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+      "size_bytes": 3687744
+    },
+    "features.parquet": {
+      "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+      "size_bytes": 152473644
+    },
+    "sample_metadata.parquet": {
+      "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+      "size_bytes": 3190
+    },
+    "source_index.parquet": {
+      "sha256": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+      "size_bytes": 15537
+    }
+  }
+}

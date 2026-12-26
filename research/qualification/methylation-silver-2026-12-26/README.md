@@ -135,3 +135,68 @@ uv run --project tools/hf-release --frozen --python 3.15.2 \
   python -m unittest discover -s \
     research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'
 ```
+
+## Hosted results
+
+[Read-only qualification][full] rechecked all 24 matrices across 16 series.
+The [retained evidence](verified-matrices.json) includes the first attempt's
+failures and exact provider identifiers. Source cells are counted before
+pairing. Joined rows preserve the channel positions.
+Peak memory is the process high-water mark, rounded to MiB.
+
+| Job | Files | Source cells | Joined rows | Nulls | Peak MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| additional | 7 | 257,486,840 | 127,328,728 | 766 | 703 |
+| core | 9 | 283,878,582 | 215,393,292 | 49,436 | 2,579 |
+| large-beta | 1 | 610,328,552 | 610,328,552 | 0 | 1,037 |
+| large-series | 1 | 241,826,360 | 241,826,360 | 9,404 | 720 |
+| large-signal | 1 | 915,492,828 | 305,164,276 | 0 | 659 |
+| primary | 5 | 310,315,120 | 157,923,936 | 0 | 1,184 |
+| Total | 24 | 2,619,328,282 | 1,657,965,144 | 59,606 | — |
+
+The full check used 9,139 joins. The largest contained 262,144 keys.
+A direct comparison with the first attempt checked the 21 successful
+source projections again, including all 63 Parquet identities. All three
+earlier memory failures required a new, successful run.
+
+There are seven raw-only series. GSE74432 and GSE97362 are primary.
+GSE104812, GSE120428, GSE66552, GSE92577 and GSE92579 are the others.
+The [technical review](review.md) records the scope of these holds.
+
+## Confirmation on main
+
+[PR 484][conversion] merged while Strict and Codecov were still running.
+Both subsequently passed. The [receiving record](conversion-receiving.json)
+binds the 20 changed files, both 44-check Strict results and the exact
+eight hosted Silver jobs on each revision. The [main replay][main] reproduced
+all 72 Parquet identities for the 24 source matrices. It also reproduced
+the independent public preflight, including the factual index, notice
+and grouped query. The Nextflow evidence covers synthetic comparisons only.
+
+[conversion]: https://github.com/edithatogo/rare-venomics/pull/484
+[main]: https://github.com/edithatogo/rare-venomics/actions/runs/51924830776
+
+[full]: https://github.com/edithatogo/rare-venomics/actions/runs/51921864740
+
+## Public release boundary
+
+The only numerical source in the [release profile](normalization.json)
+is the engineered cell line in GSE299394. Its 818,992 markers and 17
+technical keys yield 13,922,864 rows with two source fields per row.
+Only this source's three Parquet tables, the factual index, the notice,
+the profile and two publisher controls are eligible. The full release
+is capped at 512 MiB. Participant tables have no publishing path here.
+
+The existing protected [publisher](../../../.github/workflows/publish-hf.yml)
+accepts the fixed `hosted-methylation` target on current main. Its dry check
+and upload regenerate and verify exact identities independently. Source
+code digests, the full projection counts and a grouped query checksum
+must match the profile. A partial or changed destination stops the job.
+An identical release may reuse the original provenance after checking
+ancestry, profile identity and the original publisher digest.
+
+Publication requires a successful current-main Strict gate. The receiver
+checks all eight files at an immutable Hub revision, rereads the index
+and runs the grouped DuckDB join over HTTPS. A local preflight alone
+cannot establish receiving. Preserve the publication receipt with the
+actual Hub commit before advertising a queryable address.

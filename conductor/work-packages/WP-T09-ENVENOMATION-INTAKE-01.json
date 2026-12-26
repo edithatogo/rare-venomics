@@ -121,7 +121,6 @@
         "scripts/bronze_source_inventory.py",
         "scripts/tests/test_bronze_source_inventory.py",
         "tools/hf-release/pride_search_evidence.py",
-        "tools/hf-release/tests/test_pride_search_evidence.py",
         "scripts/ena_source_inventory.py",
         "scripts/tests/test_ena_source_inventory.py",
         ".github/workflows/repository-assurance.yml",
@@ -146,7 +145,6 @@
         "scripts/tests/test_pgx_cpic_corpus.sh",
         ".github/workflows/t06-cpic-source.yml",
         "scripts/pgx_cpic_storage.jq",
-        ".github/workflows/publish-hf.yml",
         "scripts/bronze_reconcile.py",
         "scripts/tests/test_bronze_reconcile.py",
         "conductor/tracks/t08-graphrag-factorial/plan.md",
@@ -156,12 +154,8 @@
         "research/registries/discovery-intake-latest.json",
         "scripts/bronze_study_check.py",
         "scripts/tests/test_bronze_study_check.py",
-        "tools/hf-release/tests/test_silver_workflow.py",
-        ".github/opengrep-reviewed-findings.json",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        ".github/workflows/rare-disease-foundations.yml",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+        ".github/workflows/rare-disease-foundations.yml"
       ]
     }
   ],
@@ -586,7 +580,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "ec05ade045ed834eb4f8ca68c89a1b757d327bfb5259b9847c4ecb6bfbf724f9"
+      "sha256": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca"
     },
     {
       "kind": "implementation",
@@ -651,7 +645,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_silver_workflow.py",
-      "sha256": "904d2dccc31598ebf23f6cc7222c6159fd6f4ac15909b0f2eb4ecb71f8542ae8"
+      "sha256": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
     },
     {
       "kind": "implementation",
@@ -777,7 +771,10 @@
     "Root receives the OpenGrep inventory from T07 and the publisher workflow test from T08 for this serial handoff. Preserve all reviewed findings and scanner controls. No private, restricted human or unreviewed source publication. No SQL execution, blanket approval, service changes, new consumers, analysis or study admission.",
     "The recovery changes the read-only study and CPIC checks, bounded study response handling and transport for one pinned technical dependency. It does not register publisher inputs, clear disclosure or rights holds, change historical files, run SQL or alter scientific scope.",
     "After PR 483, root returns the T08 work record to WP-T08-MEDALLION-CONTRACTS-01 for the methylation Silver increment. Keep T09 acquisition and held source scopes separate. The T08 integrator also holds this record during the serial publisher handoff.",
-    "After PR 484, root resumes the two work package records for the serial T09 handoff. The checkpoint and the continuation do not change eligibility, add a publisher input, approve a scientific use or modify the Silver work."
+    "After PR 484, root resumes the two work package records for the serial T09 handoff. The checkpoint and the continuation do not change eligibility, add a publisher input, approve a scientific use or modify the Silver work.",
+    "The T09 integrator returns both work records to T08 for the reviewed methylation Silver increment. Preserve every PR 485 checkpoint and continuation condition.",
+    "Following PR 485, root serially transfers publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory to the T08 integrator for one fixed non-participant projection. Preserve the pipeline, existing scan controls and all prior evidence. Only the existing T09 file pins follow the two edited files.",
+    "Root serially hands the PRIDE publisher test to T08 for closing an invented HTTP response in teardown. Keep every original assertion and leave the production integration and acquisition paths unchanged."
   ],
   "pull_request": null
 }

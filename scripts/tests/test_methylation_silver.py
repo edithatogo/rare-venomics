@@ -434,6 +434,141 @@ class TestMethylationSilver(unittest.TestCase):
         with self.assertRaises(ValueError):
             ms.main(["other"])
 
+    def test_retained_matrix_receipts_and_separate_public_preflight(self):
+        directory = ROOT / "research/qualification/methylation-silver-2026-12-26"
+        proof = json.loads(
+            (directory / "verified-matrices.json").read_bytes(), object_pairs_hook=ms.unique
+        )
+        profile = json.loads(
+            (directory / "normalization.json").read_bytes(), object_pairs_hook=ms.unique
+        )
+        report = proof["summary"]["receipt"]
+        self.assertEqual(proof["repository"], "edithatogo/rare-venomics")
+        self.assertEqual(len(proof["shards"]), 6)
+        self.assertEqual(len({s["artifact_id"] for s in proof["shards"]}), 6)
+        self.assertEqual(
+            ms.digest((json.dumps(report, sort_keys=True, indent=2) + "\n").encode()),
+            proof["summary"]["file_sha256"],
+        )
+        plan = ms.plan()
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            refs = {}
+            for part in proof["shards"]:
+                receipt = part["receipt"]
+                shard = receipt["shard"]
+                body = (json.dumps(receipt, sort_keys=True) + "\n").encode()
+                self.assertTrue(ms.is_digest(part["artifact_sha256"]))
+                self.assertEqual(ms.digest(body), part["file_sha256"])
+                refs[shard.replace("-", "_")] = f"{part['artifact_id']}:{ms.digest(body)}"
+                (folder / f"methylation-{shard}.json").write_bytes(body)
+            check = ms.receive(
+                plan,
+                json.dumps(refs),
+                folder,
+                report["source_revision"],
+                report["run_id"],
+                report["attempt"],
+            )
+        self.assertEqual(check, report)
+        self.assertFalse(check["publication_verified"])
+        self.assertFalse(check["scientific_admission"])
+        self.assertEqual(check["matrix_count"], 24)
+        self.assertEqual(check["series_count"], 16)
+        self.assertEqual(check["source_bytes"], 9_939_356_280)
+        self.assertLessEqual(check["largest_join"], 262144)
+        preflight = check["public_preflight"]
+        self.assertEqual(preflight["status"], "verified")
+        self.assertEqual(preflight["files"], profile["files"])
+        self.assertEqual(preflight["query"], profile["query"])
+        self.assertEqual(profile["source_sha256"], ms.PUBLIC_SOURCE)
+        self.assertFalse(profile["participant_measurements"])
+        self.assertFalse(profile["scientific_admission"])
+        self.assertEqual(profile["source"]["hub_revision"], plan["hub_revision"])
+        self.assertEqual(profile["runtime"], proof["shards"][0]["receipt"]["runtime"])
+        public = next(
+            r
+            for s in proof["shards"]
+            for r in s["receipt"]["tables"]
+            if r["source_sha256"] == ms.PUBLIC_SOURCE
+        )
+        self.assertEqual(profile["features"], public["features"])
+        for key, value in profile["output_counts"].items():
+            self.assertEqual(public[key], value)
+        for name, sha in profile["derivation_sha256"].items():
+            self.assertEqual(proof["input_sha256"][name], sha)
+            self.assertEqual(ms.digest((ROOT / name).read_bytes()), sha)
+        self.assertEqual(
+            profile["files"]["NOTICE.md"]["sha256"],
+            ms.digest((directory / "NOTICE.md").read_bytes()),
+        )
+
+    def test_receiving_matches_the_reviewed_head_and_files(self):
+        directory = ROOT / "research/qualification/methylation-silver-2026-12-26"
+        proof = json.loads(
+            (directory / "conversion-receiving.json").read_bytes(), object_pairs_hook=ms.unique
+        )
+        raw = (directory / "verified-matrices.json").read_bytes()
+        retained = json.loads(raw, object_pairs_hook=ms.unique)
+        self.assertEqual(proof["retained_pr_receipts_sha256"], ms.digest(raw))
+        self.assertEqual(
+            proof["normalization_sha256"],
+            ms.digest((directory / "normalization.json").read_bytes()),
+        )
+        conversion = proof["conversion"]
+        self.assertEqual(conversion["head"], retained["source_head"])
+        self.assertEqual(conversion["tree"], retained["merge_tree"])
+        self.assertEqual(conversion["strict_pr"]["native_hook"]["tree"], conversion["tree"])
+        self.assertEqual(
+            conversion["strict_pr"]["source_tree_sha256"],
+            conversion["strict_push"]["source_tree_sha256"],
+        )
+        self.assertEqual(conversion["strict_push"]["source_revision"], conversion["revision"])
+        for field in ("publication_verified", "participant_publication", "scientific_admission"):
+            self.assertIs(proof[field], False)
+        for scope, key in (("pull_request_silver", "head"), ("main_silver", "revision")):
+            report = proof[scope]
+            self.assertEqual(report["head"], conversion[key])
+            self.assertEqual(len(report["jobs"]), 8)
+            self.assertTrue(all(r["conclusion"] == "success" for r in report["jobs"].values()))
+        match = proof["comparison"]
+        self.assertIs(match["counts_and_hashes_equal"], True)
+        self.assertEqual(match["checkout"], conversion["revision"])
+        self.assertEqual(match["run_id"], proof["main_silver"]["id"])
+        omitted = set(proof["excluded_table_fields"])
+        self.assertEqual(
+            omitted, {"free_bytes_before", "free_bytes_after", "elapsed_ms", "attempts"}
+        )
+        tables = {
+            r["source_sha256"]: {k: v for k, v in r.items() if k not in omitted}
+            for s in retained["shards"]
+            for r in s["receipt"]["tables"]
+        }
+        self.assertEqual(len(tables), match["tables"])
+        self.assertEqual(
+            sum(len(r["files"]) for r in tables.values()),
+            match["all_numerical_artifact_identities"],
+        )
+        self.assertEqual(
+            ms.digest(json.dumps(tables, sort_keys=True, separators=(",", ":")).encode()),
+            match["matched_observations_sha256"],
+        )
+        summary = retained["summary"]["receipt"]
+        self.assertEqual(set(summary["shards"]), set(proof["main_shards"]))
+        summary.update(
+            run_id=str(match["run_id"]),
+            attempt=match["attempt"],
+            source_revision=match["checkout"],
+            shards={
+                name: {"artifact_id": str(v["artifact_id"]), "receipt_sha256": v["file_sha256"]}
+                for name, v in proof["main_shards"].items()
+            },
+        )
+        self.assertEqual(
+            ms.digest((json.dumps(summary, sort_keys=True, indent=2) + "\n").encode()),
+            match["summary_sha256"],
+        )
+
     def test_hosted_scope(self) -> None:
         workflow = (ROOT / ".github/workflows/reusable-silver-normalize.yml").read_text()
         self.assertIn("github.event.pull_request.head.repo.id == 1467227964", workflow)
