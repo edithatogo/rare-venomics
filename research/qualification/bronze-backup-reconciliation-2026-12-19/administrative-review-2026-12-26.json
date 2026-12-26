@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_administrative_source_review",
+  "observed_utc_date": "2026-12-26",
+  "base_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+  "issue": 398,
+  "scope": "Public project declarations, administrative counts and attribution scope. The receipt describes the registered baseline before any new hosted transfer.",
+  "limits": [
+    "Source counts and technical listings are separate. Null means unknown. Never add article and provider totals indiscriminately. No project label overrides a file-level restriction or grants disclosure approval.",
+    "Only the two reconciled current study revisions have full provider path and checksum inventories in this review. Provider declarations and HTTP HEAD establish no independent observation of the payload.",
+    "A failed or empty lookup cannot establish that a source is unavailable. No new permission, publication, payload receipt or analytical admission follows from this review."
+  ],
+  "bindings": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+      "sha256": "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+      "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json",
+      "sha256": "6d50a0ce1ff19ba65f6233c48414e4c5c73a5fd2eb1fb4e16540cc3b93fc0184"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json",
+      "sha256": "78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-review-2026-12-26.json",
+      "sha256": "1a135b97460e2aa87632affa936606cef22e49b0c857f53f4160e36fc433d50a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "aliases": [
+        "S-EPMC6563188"
+      ],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "One registered article ZIP accounts for all declared supplements. No authoritative statement closes the separate study inventory."
+    },
+    {
+      "source_id": "PMC8618272",
+      "aliases": [
+        "S-EPMC8618272"
+      ],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "One registered article ZIP accounts for all declared supplements. The publication checks did not establish whether separate originals exist."
+    },
+    {
+      "source_id": "PXD041548",
+      "aliases": [],
+      "status": "partially_archived",
+      "registered_supplements": 2,
+      "published_non_image_count": 3,
+      "additional_declared_media": 1,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Retain the two reviewed workbooks. The existing SEARCH hold, human disclosure review and third article attachment are unresolved.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 61,
+        "declared_bytes": 52750107582,
+        "files_missing_size": 0,
+        "files_missing_checksum": 61,
+        "projection_sha256": "d35cd9b58902d9c6ef5e605538236229e143cfcba43bba53fac2411798f44539"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:36+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD041548",
+        "status": 200,
+        "sha256": "2885ef97ac77b4cddd8402a8aec168284d7b0715ee3266d7c6c8af33bfdbe006",
+        "matched_accession": "PXD041548",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2024-03-18",
+        "submitted": "2023-04-14",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PRJNA855360",
+      "aliases": [
+        "SRP384752"
+      ],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Retain the verified supplement. Run declarations alone cannot establish the complete analysis inventory or grant donor disclosure and redistribution permission. Keep human reads off public runners and the Hub.",
+      "earlier_listing": {
+        "scope": "public_run_catalogue",
+        "declared_files": 50,
+        "declared_bytes": 105343115459,
+        "files_missing_size": 0,
+        "files_missing_checksum": 0,
+        "technical_runs": 25,
+        "projection_sha256": "3bce9b0ecd29d8d394dc7c4b7817dd0b3b0bc6bb890ab593979b9679563cef84"
+      }
+    },
+    {
+      "source_id": "MTBLS9306",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": 4,
+      "additional_declared_media": 4,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Current revision reconciled to both provider checksum lists. Include the four distinct article supplements in receipt checks. File-specific terms and disclosure remain open.",
+      "current_deposit": {
+        "provider_revision": 2,
+        "revision_timestamp": "2025-09-08T09:36:36.391566",
+        "count": 70,
+        "declared_bytes": 6383401400,
+        "distinct_provider_sha256": 64,
+        "declared_terms": "EMBL-EBI Terms of Use",
+        "provider_file_list_reconciled": true,
+        "accompanying_documents": 4,
+        "administrative_and_historical": 23
+      }
+    },
+    {
+      "source_id": "MTBLS5430",
+      "aliases": [],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Current revision reconciled to both provider checksum lists. Its existing article ZIP remains a separate object. Resolve file-specific terms and disclosure.",
+      "current_deposit": {
+        "provider_revision": 2,
+        "revision_timestamp": "2025-09-07T09:19:26.494780",
+        "count": 178,
+        "declared_bytes": 51492653451,
+        "distinct_provider_sha256": 178,
+        "declared_terms": "EMBL-EBI Terms of Use",
+        "provider_file_list_reconciled": true,
+        "accompanying_documents": 1,
+        "administrative_and_historical": 31
+      }
+    },
+    {
+      "source_id": "PMC8473211",
+      "aliases": [],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "The published supplementary ZIP is verified. The availability declaration says not applicable. It gives no count of separate originals and cannot close their inventory.",
+      "availability": {
+        "pmcid": "PMC8473211",
+        "doi": "10.3390/toxins13090654",
+        "article_version": "PMC8473211.1",
+        "archive_credit": 0,
+        "data_files_received": 0,
+        "complete_inventory": false,
+        "observed_at": "2026-12-26T01:30:38+00:00",
+        "availability_sections_found": 1,
+        "availability_phrase_count": 1,
+        "doi_match": true,
+        "pmc_match": true,
+        "source_sha256": "c09bb88134319fa6c2ea4ffbc8b90037b10212b5ab81017a426f1a0dc10e4abc",
+        "document_type": "public_versioned_jats",
+        "matched_sections": [
+          {
+            "normalized_statement_sha256": "a3014a36534d5612e7e04f74fc455b30bd0101d370991d349923efd6cc69ebc0",
+            "classification_flags": {
+              "contains_on_request_condition": false,
+              "mentions_article_or_supplement": false,
+              "not_applicable": true,
+              "contains_link": false,
+              "contains_all_data_declaration": false
+            },
+            "paragraphs": 1
+          }
+        ]
+      },
+      "other_catalogues": [
+        {
+          "observed": "2026-12-26T01:30:44+00:00",
+          "status": 200,
+          "url": "https://api.crossref.org/works/10.3390/toxins13090654",
+          "sha256": "a33e2cdbda8cfb496f5a642864454e9995e23a86f49f019a1093e6ebbd29a858",
+          "method": "crossref",
+          "matched_doi": true,
+          "relation_counts": {},
+          "licences": [
+            {
+              "content-version": "vor",
+              "URL": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ],
+          "publisher": "MDPI AG"
+        },
+        {
+          "observed": "2026-12-26T01:30:44+00:00",
+          "status": 200,
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.3390%2Ftoxins13090654&format=json&resultType=core",
+          "sha256": "728befa4d87c84de2c6f835f23383900703faf7cfa7e94de63a1fd6c9ae55756",
+          "method": "europe_pmc",
+          "matched_doi": true,
+          "signals": {
+            "license": "cc by",
+            "isOpenAccess": "Y",
+            "inPMC": "Y",
+            "hasSuppl": "Y",
+            "hasData": "Y",
+            "hasLabsLinks": "Y",
+            "hasTextMinedTerms": "Y"
+          }
+        },
+        {
+          "observed": "2026-12-26T01:30:44+00:00",
+          "status": 200,
+          "url": "https://api.openalex.org/works/https://doi.org/10.3390/toxins13090654",
+          "sha256": "3c2097ae9ae9b2a282aacf16bd78a770f97aa0f49d228f6b9f633d197c16c3d9",
+          "method": "openalex",
+          "matched_doi": true,
+          "open_status": "gold",
+          "has_full_text": true,
+          "locations": 5,
+          "oa_locations": 3,
+          "licences": [
+            "cc-by"
+          ]
+        },
+        {
+          "observed": "2026-12-26T01:30:45+00:00",
+          "status": 200,
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins13090654%22&page%5Bsize%5D=100",
+          "sha256": "6d9b32e2d0a31fb4581ae7e2c0b25ec1c423004bd13f3327714c79ef22127280",
+          "method": "datacite",
+          "relation_query_hits": 0
+        }
+      ]
+    },
+    {
+      "source_id": "PMC9503785",
+      "aliases": [
+        "MSV000089455"
+      ],
+      "status": "partially_archived",
+      "registered_supplements": 1,
+      "published_non_image_count": 1,
+      "additional_declared_media": 0,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "One registered article ZIP and a separate provider catalogue count. A catalogue count grants no file credit or redistribution rights.",
+      "availability": {
+        "pmcid": "PMC9503785",
+        "doi": "10.3390/toxins14090613",
+        "article_version": "PMC9503785.1",
+        "archive_credit": 0,
+        "data_files_received": 0,
+        "complete_inventory": false,
+        "observed_at": "2026-12-26T01:30:39+00:00",
+        "availability_sections_found": 1,
+        "availability_phrase_count": 1,
+        "doi_match": true,
+        "pmc_match": true,
+        "source_sha256": "377d675070b13f402644d09891e4febc05bd649f8017494656a7c8b145546764",
+        "document_type": "public_versioned_jats",
+        "matched_sections": [
+          {
+            "normalized_statement_sha256": "a418a5871e5b2f0e35b47783c700f8ce768ee22679d9aa878b5ee99caa6957ae",
+            "classification_flags": {
+              "contains_on_request_condition": false,
+              "mentions_article_or_supplement": true,
+              "not_applicable": false,
+              "contains_link": false,
+              "contains_all_data_declaration": false
+            },
+            "paragraphs": 1
+          }
+        ]
+      },
+      "provider_count": {
+        "project": {
+          "observed": "2026-12-26T01:28:19+00:00",
+          "url": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000089455",
+          "status": 200,
+          "sha256": "0e429d3b3e9d81ed7c3a092b13e0ece13d55c404e4c2484b078197bdb08f81bb",
+          "identifiers": {
+            "MS:1002487": "MSV000089455"
+          }
+        },
+        "dataset_query": {
+          "observed": "2026-12-26T01:28:19+00:00",
+          "url": "https://massive.ucsd.edu/ProteoSAFe/QueryDatasets?pageSize=30&offset=0&query=%7B%22title_input%22%3A%22MSV000089455%22%7D",
+          "status": 200,
+          "sha256": "a50bf7d94574bd115d3c8fbb828005bc6992575058c44bf82a0a31cbb3bf8642",
+          "matched_alias": "MSV000089455",
+          "visibility": "Public",
+          "catalogue_version": "1.3.2",
+          "file_count": 19,
+          "fileSizeKB_verbatim": "4.131758352246094E7",
+          "exact_total_bytes": null,
+          "licence_verified": false
+        }
+      }
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "aliases": [],
+      "status": "rights_hold",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "The exact DOI returned no related DataCite records and no matching Figshare record. Two OpenAlex locations marked open have no specific reusable licence. The Crossref record has no licence and Europe PMC reports no supplements. Retain the rights hold.",
+      "other_catalogues": [
+        {
+          "observed": "2026-12-26T01:30:30+00:00",
+          "status": 200,
+          "url": "https://api.crossref.org/works/10.1021/pr101208f",
+          "sha256": "4cd2c7fe7e67baaeec19ef6cb14916584926fdd24062bf35edd0071f4a95d4e7",
+          "method": "crossref",
+          "matched_doi": true,
+          "relation_counts": {},
+          "licences": [],
+          "publisher": "American Chemical Society (ACS)"
+        },
+        {
+          "observed": "2026-12-26T01:30:30+00:00",
+          "status": 200,
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1021%2Fpr101208f&format=json&resultType=core",
+          "sha256": "eff91d82b6ac0c7f02b0bd1c394d731b6fac6520e766b80f03b6ca0c1113c1b8",
+          "method": "europe_pmc",
+          "matched_doi": true,
+          "signals": {
+            "isOpenAccess": "N",
+            "inPMC": "N",
+            "hasSuppl": "N",
+            "hasData": "N",
+            "hasLabsLinks": "Y",
+            "hasTextMinedTerms": "Y"
+          }
+        },
+        {
+          "observed": "2026-12-26T01:30:32+00:00",
+          "status": 200,
+          "url": "https://api.openalex.org/works/https://doi.org/10.1021/pr101208f",
+          "sha256": "7e5970e88d7d6929e2612337d1403c6e9764001a9d2d073e4bbf9976dc96d38d",
+          "method": "openalex",
+          "matched_doi": true,
+          "open_status": "green",
+          "has_full_text": false,
+          "locations": 5,
+          "oa_locations": 2,
+          "licences": [
+            "other-oa"
+          ]
+        },
+        {
+          "observed": "2026-12-26T01:30:33+00:00",
+          "status": 200,
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1021%2Fpr101208f%22&page%5Bsize%5D=100",
+          "sha256": "57bb88d152c7da8966a9f4d922b79b2cc6ed956ee760846515c7237e5b49fee3",
+          "method": "datacite",
+          "relation_query_hits": 0
+        }
+      ]
+    },
+    {
+      "source_id": "PXD016503",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms verified. File-specific disclosure, integrity and publication coverage remain unconfirmed.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 12,
+        "declared_bytes": 1900055265,
+        "files_missing_size": 0,
+        "files_missing_checksum": 0,
+        "projection_sha256": "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:31+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503",
+        "status": 200,
+        "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+        "matched_accession": "PXD016503",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2020-02-17",
+        "submitted": "2019-11-28",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PXD021561",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms verified. One declaration lacks a native checksum. Publisher and project rights have distinct scope.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 32,
+        "declared_bytes": 5325685220,
+        "files_missing_size": 0,
+        "files_missing_checksum": 1,
+        "projection_sha256": "595235fc2046820ed77cd558a177cf2f45be0f4181d09e6b6f72ea30221e36eb"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:33+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561",
+        "status": 200,
+        "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1",
+        "matched_accession": "PXD021561",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2021-01-13",
+        "submitted": "2020-09-18",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PXD021060",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": 13,
+      "additional_declared_media": 13,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms verified. One declaration lacks a native checksum. The article attachment count cannot be added to the deposit without checking overlap.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 33,
+        "declared_bytes": 25685631568,
+        "files_missing_size": 0,
+        "files_missing_checksum": 1,
+        "projection_sha256": "ee64ac2ee0ceb67922e47329891ff583e65c5b410d265e43c6ebfaca07bfe2a2"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:32+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060",
+        "status": 200,
+        "sha256": "a8d115a84d31e2f46890748111ad682610b76aeb9f80cb2e10523377174757e6",
+        "matched_accession": "PXD021060",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2021-02-26",
+        "submitted": "2020-08-23",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PXD056368",
+      "aliases": [
+        "MTBLS11304"
+      ],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": 14,
+      "additional_declared_media": 14,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms cover one modality only. The public service returned HTTP 401 for the companion record. No authentication was attempted. Its membership and rights are unknown.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 35,
+        "declared_bytes": 5704471862,
+        "files_missing_size": 0,
+        "files_missing_checksum": 35,
+        "projection_sha256": "6d2484f70a7031f5b1373014c719e8c649100870d1b0defd28e35ff2d807e872"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:37+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD056368",
+        "status": 200,
+        "sha256": "7f3930cdfb75164a15b5e546729ce139f0543d91a1158899cbd2ab401a205082",
+        "matched_accession": "PXD056368",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2026-06-14",
+        "submitted": "2024-09-30",
+        "applies_to": "provider project declaration only"
+      },
+      "second_modality": {
+        "observed": "2026-12-26T01:11:46+00:00",
+        "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS11304",
+        "status": 401
+      }
+    },
+    {
+      "source_id": "PXD040300",
+      "aliases": [
+        "IPX0005955000"
+      ],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "The provider matched the cross-index accession and its project alias. Its count agrees with the historical announcement. Agreement on counts alone does not establish membership, size, checksums or rights.",
+      "earlier_listing": {
+        "scope": "historical_announcement",
+        "declared_files": 33,
+        "declared_bytes": null,
+        "files_missing_size": 33,
+        "files_missing_checksum": 33,
+        "projection_sha256": "7b4979a71f4a94ada834aea479887db4c5f5f814ec73ebcc9ffb9b06d2fe1ffd"
+      },
+      "provider_lookup": {
+        "observed": "2026-12-26T01:11:41+00:00",
+        "url": "https://www.iprox.cn/proxi/datasets/IPX0005955000",
+        "status": 200,
+        "sha256": "4bb27aa33250818df354aaf07aeeb6554cb519cc0954050f01aa4fa64582e51a",
+        "matched_accession": false,
+        "related_catalogues": [
+          {
+            "url": "https://api.datacite.org/dois?query=%22IPX0005955000%22&page%5Bsize%5D=1",
+            "observed": "2026-12-26T01:31:22+00:00",
+            "status": 200,
+            "sha256": "b26be0bbc54570f423b8073cae8e44ac186eebfb57f3ff7b31a769e43dac2570",
+            "total_results": 0
+          },
+          {
+            "url": "https://api.crossref.org/works?query.bibliographic=IPX0005955000&rows=0",
+            "observed": "2026-12-26T01:31:24+00:00",
+            "status": 200,
+            "sha256": "0e2dacc468d03256c2b27bb13c2612d664829ba56ae0402d0c7118fe7100513e",
+            "total_results": 0
+          }
+        ],
+        "alternative_project_key": {
+          "url": "https://www.iprox.cn/proxi/datasets/PXD040300",
+          "observed": "2026-12-26T01:31:13+00:00",
+          "status": 200,
+          "sha256": "637acc07939bfe7a6d45cfd1f721b0d2e47810ad4deb7f19c19bc008f6dd85b0",
+          "accession_matched": true,
+          "project_alias_matches": true,
+          "rights_fields": [],
+          "declared_count": 33
+        }
+      }
+    },
+    {
+      "source_id": "PXD066016",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": 4,
+      "additional_declared_media": 4,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms verified. The previous listing had no native checksums. Article media are separately unqualified.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 27,
+        "declared_bytes": 28222763663,
+        "files_missing_size": 0,
+        "files_missing_checksum": 27,
+        "projection_sha256": "001fd3c29903482f64af8b10d1a484bf0e4585e58b96f5261005ddd1e787f565"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:37+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016",
+        "status": 200,
+        "sha256": "d1dd07f626e8d377e69347ec8a6e777cc6989651f4bcc007c7adb4e7d664857d",
+        "matched_accession": "PXD066016",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2026-08-05",
+        "submitted": "2025-07-10",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PXD057613",
+      "aliases": [
+        "MSV000096324"
+      ],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "The two catalogue identifiers match one public record. A public listing and a rounded size do not establish exact membership or rights.",
+      "provider_count": {
+        "project": {
+          "observed": "2026-12-26T01:28:20+00:00",
+          "url": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000096324",
+          "status": 200,
+          "sha256": "23dbfcb5a80e7e825af39b5162a449095624b9e6fe137b5a2e4974198f110f89",
+          "identifiers": {
+            "MS:1001919": "PXD057613",
+            "MS:1002487": "MSV000096324"
+          }
+        },
+        "dataset_query": {
+          "observed": "2026-12-26T01:28:21+00:00",
+          "url": "https://massive.ucsd.edu/ProteoSAFe/QueryDatasets?pageSize=30&offset=0&query=%7B%22title_input%22%3A%22MSV000096324%22%7D",
+          "status": 200,
+          "sha256": "2bddd3174bd036e6d58eff7c77eb541a0fe8a69bd0a49e05ada8a5112c99f9a5",
+          "matched_alias": "MSV000096324",
+          "visibility": "Public",
+          "catalogue_version": "1.3.3",
+          "file_count": 8,
+          "fileSizeKB_verbatim": "5466051.9833984375",
+          "exact_total_bytes": null,
+          "licence_verified": false
+        }
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "aliases": [],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": null,
+      "additional_declared_media": null,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "Project terms verified. Retain the repository taxonomy discrepancy and the outstanding file checks.",
+      "earlier_listing": {
+        "scope": "primary_provider_listing",
+        "declared_files": 41,
+        "declared_bytes": 11323823414,
+        "files_missing_size": 0,
+        "files_missing_checksum": 41,
+        "projection_sha256": "4f18f3da6337fc676b60cbca1ebd005d7c48c673a116dedbe84c3934d04b2bf3"
+      },
+      "project_terms": {
+        "observed": "2026-12-26T01:11:38+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641",
+        "status": 200,
+        "sha256": "10519d8803a559be83cb8d3ade71b98382ce233ca71e8b54d58273151e36c352",
+        "matched_accession": "PXD073641",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2026-04-21",
+        "submitted": "2026-01-27",
+        "applies_to": "provider project declaration only"
+      }
+    },
+    {
+      "source_id": "PMC13480627",
+      "aliases": [
+        "IPX0018067000"
+      ],
+      "status": "inventory_pending",
+      "registered_supplements": 0,
+      "published_non_image_count": 3,
+      "additional_declared_media": 3,
+      "complete_source_inventory": false,
+      "whole_source_files": null,
+      "decision": "The article identifies the project. The provider response lacked the requested identity. The article supplied no PXD identifier. No complete project inventory or rights decision is established.",
+      "provider_lookup": {
+        "observed": "2026-12-26T01:11:44+00:00",
+        "url": "https://www.iprox.cn/proxi/datasets/IPX0018067000",
+        "status": 200,
+        "sha256": "4bb27aa33250818df354aaf07aeeb6554cb519cc0954050f01aa4fa64582e51a",
+        "matched_accession": false,
+        "related_catalogues": [
+          {
+            "url": "https://api.datacite.org/dois?query=%22IPX0018067000%22&page%5Bsize%5D=1",
+            "observed": "2026-12-26T01:31:27+00:00",
+            "status": 200,
+            "sha256": "00db653b6b2d876c3c3a5158c87017e834e005f869b2367305ccd6405799b078",
+            "total_results": 0
+          },
+          {
+            "url": "https://api.crossref.org/works?query.bibliographic=IPX0018067000&rows=0",
+            "observed": "2026-12-26T01:31:42+00:00",
+            "status": 200,
+            "sha256": "0e2dacc468d03256c2b27bb13c2612d664829ba56ae0402d0c7118fe7100513e",
+            "total_results": 0
+          }
+        ],
+        "article_identity": {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13480627.1/PMC13480627.1.xml",
+          "observed": "2026-12-26T01:32:03+00:00",
+          "status": 200,
+          "sha256": "459c107766bf14635899a9783409d70ab4de20ba4492f7cba5ea83a7035e4237",
+          "doi_match": true,
+          "publication_names_project": true,
+          "pxd_identifiers": 0
+        }
+      }
+    }
+  ],
+  "whole_archive_complete": false,
+  "new_transfer_credit": 0,
+  "scientific_admission": false
+}

@@ -64,3 +64,60 @@ class ExportMetadataTests(unittest.TestCase):
         for content in (DATA + FOOTER, HEADER + DATA, HEADER + FOOTER, HEADER + DATA[:-3] + FOOTER):
             with self.subTest(size=len(content)), self.assertRaises(ValueError):
                 observe(gzip.compress(content))
+
+    def test_pinned_profile_counts_no_values_and_no_sql(self):
+        content = (
+            HEADER
+            + (
+                b"CREATE TABLE example ();\n"
+                b"COPY public.audit (author, note, counter) FROM stdin;\n"
+                b"PRIVATE_EXAMPLE\tnoreply@example.invalid\t7\n"
+                b"\\N\tabsent@example\t8\n\\.\n"
+                b"COPY public.empty (id) FROM stdin;\n\\.\n"
+                b"-- not in a data section @\n"
+            )
+            + FOOTER
+        )
+        archive = gzip.compress(content)
+        with patch.object(export, "COMPRESSED_BYTES", len(archive)):
+            with self.assertRaises(ValueError):
+                export.inspect_export(archive, profile=True)
+            with (
+                patch.object(export, "COMPRESSED_SHA256", hashlib.sha256(archive).hexdigest()),
+                patch.object(export, "EXPANDED_SHA256", hashlib.sha256(content).hexdigest()),
+            ):
+                report = export.inspect_export(archive, profile=True)
+        self.assertEqual(report["at_signs_outside_copy"], 1)
+        self.assertEqual(
+            report["sections"][0],
+            dict(
+                table="public.audit",
+                columns=3,
+                rows=2,
+                administrative_columns=1,
+                populated_administrative_cells=1,
+                at_signs=2,
+                email_like_cells=1,
+            ),
+        )
+        self.assertEqual(report["sections"][1]["rows"], 0)
+        self.assertNotIn("PRIVATE_EXAMPLE", json.dumps(report))
+        self.assertNotIn("noreply", json.dumps(report))
+        self.assertNotIn("CREATE TABLE", json.dumps(report))
+        self.assertFalse(report["publication"])
+        self.assertFalse(report["sql_executed"])
+
+    def test_profile_rejects_malformed_structure(self):
+        section = b"COPY public.demo (id) FROM stdin;\n"
+        valid = section + b"1\n\\.\n"
+        for bad in (
+            b"",
+            b"\\.",
+            section,
+            valid * 2,
+            section + b"1\t2\n\\.\n",
+            section.replace(b"id", b"bad field"),
+            section.replace(b"demo", b"bad relation"),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                export.section_profile(bad)

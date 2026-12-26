@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-bronze-eligibility-2026-12-26",
+  "candidate_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+  "candidate_revision_scope": "Base on main. The two local trees identify the staged changes before and after corrections, before adding this record to the work package.",
+  "scope": "Administrative project and article dispositions and trusted read-only checks for two fixed public study editions, four supplements, one CPIC export and two reference members. No artifact permission or new publisher input.",
+  "execution_mode": "Three actual independent read-only agent contexts. All three verified the first index. Prior research by a reviewer did not count as independent corroboration of that reviewer’s own evidence. No provider, private or original file access during panel review.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/clinical_inventory_review",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/cpic_public_scope",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/reference_public_scope",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "decision": "Accept the corrected administrative register and read-only checks for main. Require actual hosted receipts and an independent file-specific decision before expanding publication.",
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "findings": [
+    {
+      "id": "R02-1",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Reconcile existing statuses",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "tools/hf-release/envenomation_archive.py"
+      ],
+      "observation": "The administrative register used different vocabulary for the ten unresolved records. Eighteen source IDs, eight prior receipts across seven records and 39 unqualified article entries reconcile.",
+      "interpretation": "A second status name would complicate comparison.",
+      "recommended_action": "Use inventory_pending for all ten and test the prior dispositions.",
+      "status": "resolved"
+    },
+    {
+      "id": "R02-2",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Notice indicators in XML",
+      "evidence": [
+        "scripts/bronze_study_check.py"
+      ],
+      "observation": "Synthetic split text and research-only phrasing escaped the initial marker checks. No approval was issued.",
+      "interpretation": "A marker screen supplies partial evidence only.",
+      "recommended_action": "Check joined XML runs, additional restriction wording, comments and hidden sheets. Keep disclosure approval false.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-1",
+      "role_id": "R05",
+      "severity": "medium",
+      "claim_or_check": "Per-file isolation",
+      "evidence": [
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "A simulated codec failure in the second of three documents stopped the initial check. A normal IO failure left a receipt for each object.",
+      "interpretation": "An unreadable document could prevent independent checks in the same group.",
+      "recommended_action": "Accept stored or DEFLATE entries only, contain decoder errors, remove temporary bytes and test verified, failed and verified in sequence.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-1",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Permission and identity boundaries",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "tools/hf-release/reference_evidence.py",
+        "scripts/pgx_cpic_export.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json"
+      ],
+      "observation": "The two provider terms, 248 lengths and four matching publisher declarations reproduce. The two conflicting secondary declarations remain visible. The SQL distribution has a separate identity. The two ZIP digests differ.",
+      "interpretation": "Provider declarations, release metadata and selected bytes cannot establish private retention or clear an entire distribution.",
+      "recommended_action": "Keep rights, disclosure, receipt and source coverage decisions separate.",
+      "status": "held_for_publication"
+    }
+  ],
+  "adversarial_findings": [
+    "The initial codec failure is the sole blocking panel finding on the first tree. The protocol continues to hold unreviewed originals even if every marker count is zero."
+  ],
+  "strongest_alternative_explanation": "A current provider listing, matching byte length or newer archive can describe a different edition. Equal counts do not prove unchanged membership, original-carrier possession or an applicable licence.",
+  "attempted_falsification": [
+    "R02 tried 14 mutations including human substitution, invented transfer credit, false grant and zero denominator. The independent checks detected all 14. R02 separately matched both provider path and digest sets and verified no overlap of their declared hashes with prior registered objects.",
+    "R05 confirmed 252 unique locator hashes in 17 groups, isolated malformed objects and tested five hosted-context mismatches. Four mutated CPIC receipt conditions failed the actual jq predicate on synthetic input.",
+    "R06 independently rehashed 17 evidence bindings, both checksum catalogues, lengths and versioned publisher records. The historical and comparison archives have different SHA-256 identities."
+  ],
+  "decision_impact": "Read-only prerequisite only. The earlier review objection concerns receipt isolation, with no effect on rights or transfer credit.",
+  "repairs": [
+    "Standardized pending states and tested all 18 dispositions.",
+    "Added joined-run and research-only notice indicators.",
+    "Restricted document compression and isolated decoder errors. An unsupported document still fails its check."
+  ],
+  "evidence": {
+    "initial_tree": "78e160edd6a86a859b91761f6f247931aed2012d",
+    "first_index_sha256": "1410b46c37471c05724072731d2dff38b3d732a6379a55c8992a7ba833bb5ff1",
+    "reviewed_tree": "7a97fec99023d6cc18462d2802de23e638788326",
+    "reviewed_index_sha256": "9f5e47b09b6c673f77b8cb95c33bda2db6ec48ed9fcb1466c2fc6e1cbf528414",
+    "index_rule": "Staged path order from git diff --cached --name-only. Each line contains lowercase SHA-256, two spaces, path and LF. The index includes the pre-review package. The file list here omits that package and the review itself.",
+    "pre_review_package_sha256": "28279e256593e042d6ff8492196db81a5a717f49d513534d9a6871d6e8a68dff",
+    "files": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "sha256": "8d7acdaab1c291fb076953e4dcd094cbf06acc9d4c572944dc9ea1e97ea267b4"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "ec05ade045ed834eb4f8ca68c89a1b757d327bfb5259b9847c4ecb6bfbf724f9"
+      },
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "sha256": "b0b5a9fb2de1f2c8f72d1d4f04bb7f7c72eabc6ae11a00e8cd827802473de327"
+      },
+      {
+        "path": ".github/workflows/t06-cpic-source.yml",
+        "sha256": "6ff52efc975f9f87e9d0a559a8761b4c61443f83a3f3d247ea344091ae2c9683"
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "e5369889cd85b014612e2aba3c02838f018590984861b9c0357ebe370bb5ad19"
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "sha256": "6c0d4fa3a37a021aea5ea8b4f11d4d08ce03fe53b7fec5c7aeca75ddadeea6b7"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "e07e2e1ab6fc3aef5e638e22a2b4df378e27220cfb1ad350c3a8ada1ebc56aec"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json",
+        "sha256": "78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-rights-2026-12-26.json",
+        "sha256": "fb9cedbeca4126b59a302b1491e5815506394fc435986e6f58e447acadb4fb91"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-review-2026-12-26.json",
+        "sha256": "1a135b97460e2aa87632affa936606cef22e49b0c857f53f4160e36fc433d50a"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+        "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-historical-site-review-2026-12-26.json",
+        "sha256": "d7a22fb2de13587dd87e373cf7a1631d527524534ca9a1668121b2c595b22148"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-provider-review-2026-12-26.json",
+        "sha256": "a32d620dfb0ea5fb4fce62effd77a8c696aced5c1825fae8ac467dc5837a97a0"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md",
+        "sha256": "bab6abaf3e60c44c0dfd27bf6ce17a552fabfc5b7c368a1ab7ff9c7dec7d8536"
+      },
+      {
+        "path": "scripts/bronze_study_check.py",
+        "sha256": "f86d73cc69bf449a539d856a06d0b403e5c3ea79392a9d99bca7ec5cb9a45e2a"
+      },
+      {
+        "path": "scripts/pgx_cpic_export.py",
+        "sha256": "bfc96fdc7eec1192ecddca48cb9b295975786c2898f17501a9ee7cec8e3be2ab"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "sha256": "28583c5aafc8644d0367b1717aae3491b90d78d6f3ee81bd8be2fbd4f7c33dbf"
+      },
+      {
+        "path": "scripts/tests/test_pgx_cpic_export.py",
+        "sha256": "7c5646a6701e2b6f9ead9ba02e9a72076a718bb113a6793800d02651be5c36a1"
+      },
+      {
+        "path": "tools/hf-release/reference_evidence.py",
+        "sha256": "78007caea79527c15449fc72180d64ee2a9be9dde1a5c89bfbd6c260eaf214c8"
+      },
+      {
+        "path": "tools/hf-release/tests/test_reference_evidence.py",
+        "sha256": "67244e65858da32209b288540e59d20317d8318a8f0f78fb70c94471bccb8f1a"
+      },
+      {
+        "path": "tools/hf-release/tests/test_silver_workflow.py",
+        "sha256": "904d2dccc31598ebf23f6cc7222c6159fd6f4ac15909b0f2eb4ecb71f8542ae8"
+      }
+    ],
+    "local_focused_tests": 84,
+    "local_diff_coverage": {
+      "executable_lines_and_branches": 275,
+      "missed": 7
+    },
+    "recheck": "R02 and R05 both verified the repaired index. R02 reproduced six isolated synthetic failures. R05 passed 41 synthetic tests, rejected LZMA, BZIP2 and Zstandard input, isolated DEFLATE failure and accepted stored and DEFLATE fixtures with split markers. Both retained all holds."
+  },
+  "limitations": [
+    "The hosted checks require receiving main. The review did not inspect original payloads.",
+    "226 opaque entries have no internal disclosure screen. Text and Office checks cannot grant publication approval.",
+    "No SQL execution, private ZIP readback, rights release, scientific admission or consumer change."
+  ]
+}

@@ -58,6 +58,9 @@ scientific and external certification acceptance remain distinct.
   workbooks are present. Each original scientific selection still uses 15.
 - [x] Verify all eight approved supplements in one archive-only run.
   The full plan includes the same eight objects.
+- [x] Reconcile both current MetaboLights directories to their checksum
+  catalogues and record [administrative decisions for all 18 sources](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md).
+  File declarations still need independent byte and disclosure checks.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
   Track missing and failed transfers independently of whole-source coverage.

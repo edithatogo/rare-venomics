@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "record_type": "clinical_publication_inventory_review",
+  "reviewed_on": "2026-12-26",
+  "source_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+  "repository_evidence": [
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+      "sha256": "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+      "sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6"
+    }
+  ],
+  "scheduled_readback": {
+    "workflow": "https://github.com/edithatogo/rare-venomics/actions/runs/51860965836",
+    "run": 51860965836,
+    "attempt": 1,
+    "reconciliation_sha256": "d78081c3479d3c9a793ba573610b42666d54ecb5a7ab90ac8bf6b318858667d1",
+    "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+    "artifact_digest": "sha256:44f557ac2ebd318310913f1e8db7f0c445f84315eb3b9b9232d7b26c5c015fb9"
+  },
+  "method": [
+    "Compared only public publication metadata and availability or licence declarations. The reviewed records are the first two clinical submissions in issue 398.",
+    "Bound each JATS media filename, the PMC media declaration, the complete PMC object listing, BioStudies file metadata, the registered manifest and the prior scheduled Hub receipt. Compared the declared sizes separately. The PMC checksum algorithm is explicit. No attachment was fetched or rehashed.",
+    "Inspected JATS section types and heading labels, publisher availability headings and typed data citations. Searched standard availability, deposit, request and repository indicators on JATS and MDPI pages. A negative text screen does not establish non-existence.",
+    "Checked linked DOI and publication identifiers through the catalogues shown in each record. PRIDE used only /search/projects keyword lookups. The plain /projects listing does not support the keyword parameter and is excluded. OpenAIRE failures supply no negative evidence.",
+    "SHA-256 values refer to response bodies as observed. A later live catalogue response can change. No scientific contents or attachments are included."
+  ],
+  "decision": "Both published supplement inventories reconcile to exactly one registered ZIP. No reviewed declaration or publication cross-reference establishes a complete raw and processed inventory or proves that a separate deposit is unavailable. Retain both verified attachments and leave both whole-source totals unknown.",
+  "remaining": "An explicit source-level file accounting or authoritative availability declaration must cover the underlying originals and derived files. Any additional record needs independent licence, disclosure and integrity review.",
+  "attachment_downloads": 0,
+  "new_transfer_credit": 0,
+  "scientific_admission": false,
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "doi": "10.3390/toxins11050246",
+      "pmid": "31052189",
+      "article_version": "PMC6563188.1",
+      "published_supplement": {
+        "licence": "CC-BY-4.0",
+        "attribution_required": true,
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "listed_non_image_files": 1,
+        "registered_files": 1,
+        "verified_files": 1,
+        "image_files_excluded": 4,
+        "attachment_format": "zip",
+        "size_bytes": 92224,
+        "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+        "hub_check": "lfs_sha256",
+        "native_checksum": {
+          "algorithm": "MD5",
+          "label": "md5",
+          "value": "287cc9322c687234763936a7aaabbd20",
+          "source": "PMC media_urls query parameter",
+          "recomputed": false
+        },
+        "filename_sha256": "c435b2f4ae5772e5fc1b3b8d1496f5cf74365fefe72ae1f75b87581dde26b496",
+        "matches": [
+          "JATS media href",
+          "BioStudies path",
+          "PMC media_urls basename",
+          "PMC object key basename",
+          "registered source URL basename"
+        ],
+        "registered_source_url_key_matches_listing": true
+      },
+      "availability": {
+        "jats_titled_sections": 0,
+        "jats_typed_sections": 0,
+        "jats_typed_dataset_references": 0,
+        "mdpi_titled_sections": 0,
+        "standard_declaration_indicator_hits": 0,
+        "explicit_no_deposit_statement_identified": false,
+        "explicit_restricted_access_statement_identified": false
+      },
+      "catalogue_checks": {
+        "biostudies_publication_results": [
+          "S-EPMC6563188"
+        ],
+        "crossref_relations": 0,
+        "datacite_related_doi": 0,
+        "datacite_related_pmid": 0,
+        "datacite_related_pmcid": 0,
+        "europe_pmc": {
+          "has_data": true,
+          "has_supplement": true,
+          "has_database_cross_references": false,
+          "automatically_extracted_reference_links": 102,
+          "altmetric_links": 1,
+          "biostudies_links": 1
+        },
+        "ncbi_elink_target_databases_returned": [
+          "medgen",
+          "pmc",
+          "pubmed"
+        ],
+        "pride_doi_keyword_results": 0,
+        "pride_pmid_keyword_results": 0,
+        "openaire": "both lookups returned HTTP 405"
+      },
+      "whole_source": {
+        "scope": "whole_source_raw_processed_and_supplements",
+        "expected_files": null,
+        "complete": false,
+        "status": "partially_archived",
+        "state": "pending"
+      },
+      "public_observations": [
+        {
+          "directory": "pmc-declarations",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.xml",
+          "observed_utc": "2026-12-26T01:06:01+00:00",
+          "http": 200,
+          "response_sha256": "9affbf121a1a58621bae74b108d37fc670494a79c10a5b72c9c932aa272bbc55"
+        },
+        {
+          "directory": "mdpi-declarations",
+          "url": "https://www.mdpi.com/2072-6651/11/5/246",
+          "observed_utc": "2026-12-26T01:06:02+00:00",
+          "http": 200,
+          "response_sha256": "548a8103309d0078f5c140069e7d137a6b22cedebe8fbcdbdc589706a3cf0284"
+        },
+        {
+          "directory": "pmc-media-metadata",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.json",
+          "observed_utc": "2026-12-26T01:08:16+00:00",
+          "http": 200,
+          "response_sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752"
+        },
+        {
+          "directory": "pmc-listing",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6563188.&max-keys=500",
+          "observed_utc": "2026-12-26T01:08:16+00:00",
+          "http": 200,
+          "response_sha256": "2db98f38784dfcd70863c1f7538d0fcb4d10b616c0aa09b5bade5a168e79c690"
+        },
+        {
+          "directory": "biostudies",
+          "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+          "observed_utc": "2026-12-26T01:04:49+00:00",
+          "http": 200,
+          "response_sha256": "3015ccd022a797d42cfb9ab36b270d6af4b11cc016d7fad2cf1c0e5f9ed9f7f9"
+        },
+        {
+          "directory": "crossref",
+          "url": "https://api.crossref.org/works/10.3390/toxins11050246",
+          "observed_utc": "2026-12-26T01:04:52+00:00",
+          "http": 200,
+          "response_sha256": "86b84bf506214f3c47b507eaed840de6efce5cc64bfaa0a92d54e39c8c20004f"
+        },
+        {
+          "directory": "biostudies-doi",
+          "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=%2210.3390%2Ftoxins11050246%22",
+          "observed_utc": "2026-12-26T01:06:35+00:00",
+          "http": 200,
+          "response_sha256": "181356bbab344525941717f710e2a21705713f72bc9c47595bd973d60cf5893c"
+        },
+        {
+          "directory": "europepmc-core",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31052189+AND+SRC%3AMED&resultType=core&format=json",
+          "observed_utc": "2026-12-26T01:04:51+00:00",
+          "http": 200,
+          "response_sha256": "d4d1e1c5cbbbabb3529b0414b6fd1588fe99f5f90586a32ba0a594ce98442a15"
+        },
+        {
+          "directory": "europepmc-datalinks",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/31052189/datalinks?format=json",
+          "observed_utc": "2026-12-26T01:05:27+00:00",
+          "http": 200,
+          "response_sha256": "f9efca66a231babefe9444cfdbe9ce90b91f2cccae5a1308cace32d85dd18fec"
+        },
+        {
+          "directory": "datacite-relations",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins11050246%22&page%5Bsize%5D=100",
+          "observed_utc": "2026-12-26T01:04:52+00:00",
+          "http": 200,
+          "response_sha256": "f4d88d494571becb8e1e55a8ce3d0386fac1d6a9f96d44d7aefe9ae8cd97a768"
+        },
+        {
+          "directory": "datacite-pmid",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2231052189%22&page%5Bsize%5D=2",
+          "observed_utc": "2026-12-26T01:06:37+00:00",
+          "http": 200,
+          "response_sha256": "6b15eac973b7c1575b11e526fbedf271c68672136ab864ea19f195cf27df8ec5"
+        },
+        {
+          "directory": "datacite-pmcid",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%22PMC6563188%22&page%5Bsize%5D=2",
+          "observed_utc": "2026-12-26T01:06:43+00:00",
+          "http": 200,
+          "response_sha256": "6cd899358a105e7792d2f61e27e1c502d1f45b8022cfa5694599047934c63cb7"
+        },
+        {
+          "directory": "pride-keyword-doi",
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/search/projects?keyword=10.3390%2Ftoxins11050246&pageSize=1&page=0",
+          "observed_utc": "2026-12-26T01:06:48+00:00",
+          "http": 200,
+          "response_sha256": "5984eac0c5c6d947241e29dd5671b81a1546cedf77e08d38438ac47029969afa"
+        },
+        {
+          "directory": "pride-keyword-pmid",
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/search/projects?keyword=31052189&pageSize=1&page=0",
+          "observed_utc": "2026-12-26T01:06:49+00:00",
+          "http": 200,
+          "response_sha256": "5984eac0c5c6d947241e29dd5671b81a1546cedf77e08d38438ac47029969afa"
+        },
+        {
+          "directory": "ncbi-links",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&id=31052189&db=all&cmd=neighbor&retmode=json",
+          "observed_utc": "2026-12-26T01:07:13+00:00",
+          "http": 200,
+          "response_sha256": "08600e87faaa9701ead3bccd1ada58769ae933f44da91f578cc8607e71b3ed98"
+        },
+        {
+          "directory": "openaire-datasets-doi",
+          "url": "https://api.openaire.eu/search/datasets?relDOI=10.3390%2Ftoxins11050246&format=json",
+          "observed_utc": "2026-12-26T01:06:36+00:00",
+          "http": 405
+        },
+        {
+          "directory": "openaire-products",
+          "url": "https://api.openaire.eu/graph/v1/researchProducts?doi=10.3390%2Ftoxins11050246&pageSize=1",
+          "observed_utc": "2026-12-26T01:07:15+00:00",
+          "http": 405
+        }
+      ]
+    },
+    {
+      "source_id": "PMC8618272",
+      "doi": "10.3390/toxins13110800",
+      "pmid": "34822585",
+      "article_version": "PMC8618272.1",
+      "published_supplement": {
+        "licence": "CC-BY-4.0",
+        "attribution_required": true,
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "listed_non_image_files": 1,
+        "registered_files": 1,
+        "verified_files": 1,
+        "image_files_excluded": 2,
+        "attachment_format": "zip",
+        "size_bytes": 62439,
+        "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+        "hub_check": "lfs_sha256",
+        "native_checksum": {
+          "algorithm": "MD5",
+          "label": "md5",
+          "value": "10fdf1f6244542f0e240fd61f338282b",
+          "source": "PMC media_urls query parameter",
+          "recomputed": false
+        },
+        "filename_sha256": "c7339da1800f22102d5283ef5f11118793422419340b3f6358c3847b31d47067",
+        "matches": [
+          "JATS media href",
+          "BioStudies path",
+          "PMC media_urls basename",
+          "PMC object key basename",
+          "registered source URL basename"
+        ],
+        "registered_source_url_key_matches_listing": true
+      },
+      "availability": {
+        "jats_titled_sections": 0,
+        "jats_typed_sections": 0,
+        "jats_typed_dataset_references": 0,
+        "mdpi_titled_sections": 0,
+        "standard_declaration_indicator_hits": 0,
+        "explicit_no_deposit_statement_identified": false,
+        "explicit_restricted_access_statement_identified": false
+      },
+      "catalogue_checks": {
+        "biostudies_publication_results": [
+          "S-EPMC8618272"
+        ],
+        "crossref_relations": 0,
+        "datacite_related_doi": 0,
+        "datacite_related_pmid": 0,
+        "datacite_related_pmcid": 0,
+        "europe_pmc": {
+          "has_data": true,
+          "has_supplement": true,
+          "has_database_cross_references": false,
+          "automatically_extracted_reference_links": 47,
+          "altmetric_links": 1,
+          "biostudies_links": 1
+        },
+        "ncbi_elink_target_databases_returned": [
+          "medgen",
+          "pmc",
+          "pubmed"
+        ],
+        "pride_doi_keyword_results": 0,
+        "pride_pmid_keyword_results": 0,
+        "openaire": "both lookups returned HTTP 405"
+      },
+      "whole_source": {
+        "scope": "whole_source_raw_processed_and_supplements",
+        "expected_files": null,
+        "complete": false,
+        "status": "partially_archived",
+        "state": "pending"
+      },
+      "public_observations": [
+        {
+          "directory": "pmc-declarations",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.xml",
+          "observed_utc": "2026-12-26T01:06:03+00:00",
+          "http": 200,
+          "response_sha256": "b376402e043041d956ae424836f38c419a04827ac5fac1fbef5e38f12dcac833"
+        },
+        {
+          "directory": "mdpi-declarations",
+          "url": "https://www.mdpi.com/2072-6651/13/11/800",
+          "observed_utc": "2026-12-26T01:06:04+00:00",
+          "http": 200,
+          "response_sha256": "db050535dd3decd87000d64b8b2c2d29cb7fda0ef29df99a401f5b4cd25be19f"
+        },
+        {
+          "directory": "pmc-media-metadata",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.json",
+          "observed_utc": "2026-12-26T01:08:17+00:00",
+          "http": 200,
+          "response_sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f"
+        },
+        {
+          "directory": "pmc-listing",
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8618272.&max-keys=500",
+          "observed_utc": "2026-12-26T01:08:17+00:00",
+          "http": 200,
+          "response_sha256": "cf9514bcf1773866da4069d7f9704c06dec41cc16e2e3e2fb0bd8de0d658ff0d"
+        },
+        {
+          "directory": "biostudies",
+          "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+          "observed_utc": "2026-12-26T01:04:56+00:00",
+          "http": 200,
+          "response_sha256": "cc84fd52755b442181dc09a2fdda070a44255d435b5b70fa0ad5925eaa4122a3"
+        },
+        {
+          "directory": "crossref",
+          "url": "https://api.crossref.org/works/10.3390/toxins13110800",
+          "observed_utc": "2026-12-26T01:04:58+00:00",
+          "http": 200,
+          "response_sha256": "89cb4a9bff6301b82466afb49f7fb970d9994ffb6c31218cc89c4ef8a41c6bab"
+        },
+        {
+          "directory": "biostudies-doi",
+          "url": "https://www.ebi.ac.uk/biostudies/api/v1/search?query=%2210.3390%2Ftoxins13110800%22",
+          "observed_utc": "2026-12-26T01:06:52+00:00",
+          "http": 200,
+          "response_sha256": "9d8439c71a81881efe5805b2de0964e24965e529c6af30624a78d113c60041dd"
+        },
+        {
+          "directory": "europepmc-core",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34822585+AND+SRC%3AMED&resultType=core&format=json",
+          "observed_utc": "2026-12-26T01:04:57+00:00",
+          "http": 200,
+          "response_sha256": "2892ae23f1ca724d1c1192748252b2bdfd80edc268d97cc743cca9aedf381420"
+        },
+        {
+          "directory": "europepmc-datalinks",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/MED/34822585/datalinks?format=json",
+          "observed_utc": "2026-12-26T01:05:28+00:00",
+          "http": 200,
+          "response_sha256": "41c37e3510d7705239cd1c447cf4948a941581384d30ad6e33a2c2308666b621"
+        },
+        {
+          "directory": "datacite-relations",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins13110800%22&page%5Bsize%5D=100",
+          "observed_utc": "2026-12-26T01:04:59+00:00",
+          "http": 200,
+          "response_sha256": "e26d7145f68d248cf4bedd5d3187f4f715a2aa7e8ec6a38e4a6658ac0c70fd47"
+        },
+        {
+          "directory": "datacite-pmid",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2234822585%22&page%5Bsize%5D=2",
+          "observed_utc": "2026-12-26T01:06:55+00:00",
+          "http": 200,
+          "response_sha256": "9c0674d044318df23eef5e663c0ec04eec0ad4f08decb777578705ec6a16da9a"
+        },
+        {
+          "directory": "datacite-pmcid",
+          "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%22PMC8618272%22&page%5Bsize%5D=2",
+          "observed_utc": "2026-12-26T01:07:01+00:00",
+          "http": 200,
+          "response_sha256": "c4b4340be810799e26b483ff1503d75855e51ec07a5eeaa54bf9da2be3fd0dd0"
+        },
+        {
+          "directory": "pride-keyword-doi",
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/search/projects?keyword=10.3390%2Ftoxins13110800&pageSize=1&page=0",
+          "observed_utc": "2026-12-26T01:06:50+00:00",
+          "http": 200,
+          "response_sha256": "5984eac0c5c6d947241e29dd5671b81a1546cedf77e08d38438ac47029969afa"
+        },
+        {
+          "directory": "pride-keyword-pmid",
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/search/projects?keyword=34822585&pageSize=1&page=0",
+          "observed_utc": "2026-12-26T01:06:50+00:00",
+          "http": 200,
+          "response_sha256": "5984eac0c5c6d947241e29dd5671b81a1546cedf77e08d38438ac47029969afa"
+        },
+        {
+          "directory": "ncbi-links",
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&id=34822585&db=all&cmd=neighbor&retmode=json",
+          "observed_utc": "2026-12-26T01:07:16+00:00",
+          "http": 200,
+          "response_sha256": "348a3e57538547b6a38b53891be61653592ef768eb1cb31df46942867385b21e"
+        },
+        {
+          "directory": "openaire-datasets-doi",
+          "url": "https://api.openaire.eu/search/datasets?relDOI=10.3390%2Ftoxins13110800&format=json",
+          "observed_utc": "2026-12-26T01:06:53+00:00",
+          "http": 405
+        },
+        {
+          "directory": "openaire-products",
+          "url": "https://api.openaire.eu/graph/v1/researchProducts?doi=10.3390%2Ftoxins13110800&pageSize=1",
+          "observed_utc": "2026-12-26T01:07:17+00:00",
+          "http": 405
+        }
+      ]
+    }
+  ]
+}

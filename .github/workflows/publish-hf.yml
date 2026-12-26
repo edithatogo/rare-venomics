@@ -1472,13 +1472,14 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2
           python scripts/publisher_strict_gate.py --source-revision "$SOURCE_REVISION"
           --receipt "$REFERENCE_WORK/evidence/strict-gate.json"
-      - name: Qualify the fixed carrier and selected reference members without publication
+      - name: Check the two historical hashes against the fixed later run without publication
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: >-
           uv run --project tools/hf-release --frozen --python 3.15.2
           python tools/hf-release/reference_evidence.py
+          --compare-run 50624402656
           --source-revision "$SOURCE_REVISION"
           --work "$REFERENCE_WORK/carrier-inspection"
           --receipt "$REFERENCE_WORK/evidence/reference-members.json"

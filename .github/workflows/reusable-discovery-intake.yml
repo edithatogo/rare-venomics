@@ -21,6 +21,11 @@ on:
 
   workflow_dispatch:
     inputs:
+      verify_public_study_files:
+        description: Verify fixed public nonhuman study files and return only bounded receipts
+        required: false
+        type: boolean
+        default: false
       inspect_proteomexchange_source_metadata:
         description: Receive the fixed historical ProteomeXchange announcement inventory
         required: false
@@ -363,5 +368,50 @@ jobs:
         with:
           name: proteomexchange-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/proteomexchange-source-inventory-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  public-study-check:
+    name: Verify public study file identities (batch ${{ matrix.batch }})
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.verify_public_study_files &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Check one pinned batch on the current main checkout
+        env:
+          BATCH: ${{ matrix.batch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/bronze_study_check.py --batch "$BATCH" \
+            --source-revision "$GITHUB_SHA" --receipt "$RUNNER_TEMP/study-receipt.json"
+      - name: Preserve only the file identity receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: study-check-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.batch }}
+          path: ${{ runner.temp }}/study-receipt.json
           if-no-files-found: error
           retention-days: 14
