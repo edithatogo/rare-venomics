@@ -11,6 +11,12 @@ F04 tracks. The [dependency graph][dependencies] remains the sole milestone
 readiness record. P01-P12, SR, QC and EN labels below identify work units, not
 new canonical milestones or a second acceptance ledger.
 
+Start with the [reconciled programme and owner mapping][rust-reconciled].
+The E1–E6 intake and reusable-omics catalogue feed the existing P01–P12
+programme; they are not separate implementation queues.
+
+[rust-reconciled]: #bounded-implementation-sequence-and-owner-mapping
+
 ## 26 December 2026: Rust expansion review intake
 
 ### Purpose and receiving boundary
@@ -126,6 +132,105 @@ empirical-Bayes fitting, probability-weighting estimation and complete-family
 multiplicity calculations need their own global or frozen-summary contracts,
 potentially multiple passes. Do not infer chunk independence for those methods.
 
+##### E1 decision — 27 December 2026
+
+**Demand assessment complete: retain the existing native whole-run route;
+defer a new Rust complete-run adapter.** This resolves E1's explicit
+demand-first review. It does not report the proposed Rust wrapper as
+implemented, qualify a new cohort or complete the wider T07 programme.
+
+The inspected source is `0ac670bfe6428c835e607bea0228f6930a729487`.
+Three separately scoped read-only agents examined demand/callers,
+computational contracts and ownership/receiving. No named production Rust
+consumer exceeding the current bounds was established. The strongest
+alternative is the existing native per-assay route, with a small producer
+adapter only if a later caller demonstrates a need.
+
+**Evidence and decision.**
+
+- The [Rust receiver][e1-array] retains both limits: 16 assays and 8,000,000
+  cells. Its calculation maps per-assay QC over the exact ordered axis.
+  The cell budget can constrain a batch below 16 assays. Reviewed callers
+  use [array_fixture][e1-fixture] for technical qualification; it declares
+  that it is not a production admission command.
+- The named larger workload already has an [actual native execution
+  record][e1-execution]: all 40 selected assays completed with exit zero and
+  no failed attempts on 10 December. Its 408,966 eligible measurement rows
+  per assay belong to the downstream probe-QC output, not the full
+  MethylAid detection denominator. This historical receipt is not a new
+  execution or Rust qualification.
+- [cohort_native_qc][e1-native] already dispatches the complete selection,
+  retains attempted-assay outcomes and output hashes, continues after
+  ordinary failures, and checks bound inputs/sources again.
+  [cohort_qc_orchestration][e1-orchestration] adds the 40-assay freeze,
+  22-plus-18 cohort grouping, two bounded workers, runtime/input identities,
+  complete cache validation and reuse. A completed cohort cache is renamed
+  into place only after receiving its full output.
+- The actual integration caller is
+  [studies_orchestrator.private_adapters][e1-caller]. The current
+  [execution guide][e1-route] retains
+  `approved_hosted_private_route_unavailable` for the private replay in
+  Actions. The historical private run/cache supplies no exception to the
+  current hosted-only and no-local-retention policy. A new Rust wrapper or
+  Nextflow task would not resolve that missing execution route.
+- Existing [native-wrapper tests][e1-native-tests] and
+  [orchestration tests][e1-orchestration-tests] cover all-40 dispatch,
+  partial failure, interruption, input/runtime drift and cache reuse.
+  Source inspection establishes these test definitions; this review does
+  not claim a fresh private-cohort run or new numerical results.
+
+**Limits retained.** The numerical Rust API returns a complete batch or an
+error, but that is not atomic filesystem publication. The fixture streams
+its files after calculation and can leave partial files on late I/O failure.
+The native wrapper writes JSON to an exclusively created file; it does not
+establish crash/power-loss atomicity. Its interruption receipt contains
+attempted assays; unattempted assays are derived from the full selection.
+Atomic promotion of a completed cohort cache does not remove those limits.
+
+The Rust array boundary implements the MethylAid detection/sample screen.
+The full native consumer also performs separate SeSAMe QCD, pOOBAH/noob,
+probe masks and exclusions. Larger Rust batches would not qualify
+replacement of that complete consumer. Preserve both denominators,
+all original thresholds and the existing scientific/adjudication evidence.
+
+**Reopening trigger.** A named eligible consumer must select the Rust method
+and demonstrate an unmet complete-run need. Before implementing its smallest
+adapter, freeze the exact input/reference identities and global assay order;
+choose partitions under assay, cell and decoded-byte budgets; distinguish
+sample-screen from full probe-QC outputs; specify failed and unattempted
+dispositions plus atomic completion semantics; and qualify the complete
+declared output family against the independent reference. Use the approved
+execution route and existing owner. Do not raise numerical limits, change
+backend defaults or infer broader platform/biological qualification.
+
+Root retains this one-file decision within
+`WP-T07-PERFORMANCE-RUST-01`. RD runtime owners retain the existing
+orchestration code; no code or package-record reservation transfers.
+`dependencies.json` is unchanged. E2 remains the next independent
+assessment, with its small same-language helper alternative preserved.
+
+The prior intake merged in [PR #489][e1-pr489]. Its first receiving
+[Strict run][e1-initial-strict] failed on two Markdown line lengths;
+[PR #491][e1-pr491] repaired only those line breaks. The inspected base has
+successful [Strict][e1-base-strict] and [assurance][e1-base-assurance] runs.
+Preserve the original failure. This new decision still requires its own
+exact-current-base review, installed-hook replay and receiving checks.
+
+[e1-array]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/tools/sesame-rs/crates/meth-qc/src/array.rs
+[e1-fixture]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/tools/sesame-rs/crates/meth-qc/examples/array_fixture.rs
+[e1-execution]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/research/qualification/t01-selected40-qc-execution-2026-12-10.json
+[e1-native]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/cohort_native_qc.py
+[e1-orchestration]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/cohort_qc_orchestration.py
+[e1-caller]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/studies_orchestrator.py
+[e1-route]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/research/experiments/rare-disease-orchestration.md
+[e1-native-tests]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/tests/test_cohort_native_qc.py
+[e1-orchestration-tests]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/tests/test_cohort_qc_orchestration.py
+[e1-pr489]: https://github.com/edithatogo/rare-venomics/pull/489
+[e1-initial-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/51962866465
+[e1-pr491]: https://github.com/edithatogo/rare-venomics/pull/491
+[e1-base-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/52006308942
+[e1-base-assurance]: https://github.com/edithatogo/rare-venomics/actions/runs/52006308956
+
 #### E2: Shared descriptive robustness after study-specific transformation
 
 The clearest current duplication is in the [four-donor host-response
@@ -158,6 +263,142 @@ The VenomSeq benchmark's rank, direction, MAE and RMSE summaries are a later
 possible consumer. Its prospective state is a weaker trigger than the two
 already implemented scientific consumers above.
 
+##### E2 decision — 27 December 2026
+
+**Assessment complete: retain the two frozen Python consumers; defer shared
+production extraction and a Rust port until a concrete need justifies their
+qualification cost.** This closes the next assessment recorded in the E1
+decision. It completes the bounded E2 decision, not a shared implementation
+or the wider T07 programme.
+
+Inspection used `8b0a395665fb1570ac08abc5fe0e59900b9c7a6a`. Three separate
+read-only agent contexts examined numerical contracts, validation/reuse and
+ownership/receiving. The initial arithmetic-only recommendation favoured a
+small Python helper. Tracing the frozen source and receipt contracts changed
+that recommendation: matching arithmetic alone does not justify disrupting
+the qualified execution routes. No defect, observed divergence, repeated
+correction burden, deployment constraint, measured bottleneck or new caller
+requiring this interface was established by this source audit.
+
+**Reusable boundary identified.** The [T06][e2-host] and [VIT][e2-vit]
+summaries share the following calculation after their different transforms:
+
+- Compute `statistics.fmean`, median, minimum, maximum and range.
+- Classify a value as zero when `abs(value) <= 1e-12`; count positive,
+  zero and negative inputs. Both signed threshold values are zero.
+- Compute each omission mean with a separate `statistics.fmean` over the
+  original ordered tuple with one element removed. Retain the minimum and
+  maximum omission means and the largest absolute shift from the full mean.
+- Report stability only when all omission means and the full mean have one
+  direction category. Report reversal only for a positive-to-negative or
+  negative-to-positive change. These flags are not complements: a transition
+  between zero and nonzero can make both false.
+
+A future helper must preserve dictionary/CSV field order and existing result
+types, the exact four-donor/eleven-person checks and their error messages,
+and the `donors` versus `people` labels. Keep study-specific transformations,
+feature eligibility, pairing, complete families and empty-family behaviour
+in the adapters. Preserve the current per-omission arithmetic: subtracting an
+omitted value from a floating total can change rounding and direction near
+zero. Optional private omission rows remain part of each study's complete
+output contract.
+
+**Alternatives and total cost.** These are source-based engineering
+judgements; no new timing or deployment experiment was performed.
+
+| Alternative | Present benefit and cost | Decision |
+| --- | --- | --- |
+| Retain both current Python summaries | Keeps the independent qualification and current execution identities; small, known duplication remains. | Choose now. |
+| Extract a small Python helper | Removes duplicate arithmetic without a new runtime or third-party dependency, but changes frozen numerical source and receipt provenance in both lanes. | First extraction option if a concrete need reopens E2. |
+| Add a bounded Rust implementation | May later provide a deployment, maintenance or performance benefit; also needs a qualified boundary, build/distribution path and both source closures. | No demonstrated advantage for these current summaries. |
+| Reuse an external package | The current code already reuses Python's standard-library statistics. Another package would still need the exact labels, omission semantics and source qualification. | No missing capability established. |
+| Add an unused prospective helper | Demonstrates an interface but leaves both active copies and adds another implementation to maintain. | Defer until an active caller is selected. |
+
+**Existing validation remains valuable within its recorded scope.** The
+[T06 tests][e2-host-tests] independently compute transformed means with
+70-digit Decimal arithmetic and exercise exact inclusion, complete families,
+axes and empty states. The [VIT tests][e2-vit-tests] use an independent
+Fraction oracle for the numeric summary fields and exercise pairing,
+directions, full feature families and export boundaries. The archived
+[VIT oracle][e2-vit-oracle] separately computes rational summaries and
+once-rounded binary64 direction behaviour; the [T06 review][e2-host-review]
+records its independent complete-family arithmetic.
+
+Those references remain independent. They are not automatic validation of
+new helper bytes. This audit read source and recorded evidence; it performed
+no fresh numerical qualification, source acquisition or scientific rerun.
+
+**Why a function-only refactor is insufficient.**
+
+1. Both original freezes bind the consumers and their numerical tests:
+   [first-results freeze][e2-host-freeze] and [VIT freeze][e2-vit-freeze].
+   The [first-results runner][e2-host-runner] and [VIT runner][e2-vit-runner]
+   check those bindings before acquiring inputs.
+2. The existing [requalification code][e2-requalification] accepts only the
+   exact separately reviewed execution changes. Neither numerical consumer
+   is in that finite set. Its [current-checkout tests][e2-requalification-tests]
+   exercise the real frozen readers and reject a compensating source entry.
+   A consumer-only extraction would correctly fail
+   `unreviewed_code_or_evidence_change`.
+3. The historical comparison requires every byte of all eight output files,
+   including the two consumer receipts. Each receipt records
+   `consumer_sha256`; refactoring a consumer changes that receipt even if
+   every scientific CSV byte stays identical. An imported helper would also
+   need its own exact source binding.
+4. Both [first-results][e2-host-workflow] and [VIT][e2-vit-workflow] workflows
+   trigger on main changes to their consumers. An unqualified extraction
+   would start those lanes and fail before acquisition. Expanding the old
+   execution-only allowlist or replacing historical receipt hashes would
+   misstate the existing acceptance contract.
+
+**Reopening trigger and required qualification.** Reopen for an active new
+consumer needing this exact calculation, an observed numerical divergence,
+repeated coordinated corrections, or a documented deployment/maintenance
+benefit sufficient to justify receiving. Keep the small Python helper as
+the initial extraction alternative; apply Rust preference only among choices
+that satisfy the actual contract and integration need.
+
+Before cutover, identify the exact new source closure, including the helper,
+both consumer adaptations and affected runners/tests. Use a separately dated
+source-compatibility review with the existing T06/T07 owners; preserve the
+original freezes, execution-only addendum, independent oracles and historical
+receipts. Specify scientific-output comparison separately from a finite,
+explicitly verified set of new provenance fields. Retain exact scientific
+CSV/schema and non-provenance result comparisons across both complete output
+families; never report whole-receipt byte identity when provenance differs.
+Keep a qualified historical replay/rollback route until the successor passes.
+
+Qualification must include independent numeric expectations, even/odd median
+cases, cancellation, both sides of the inclusive zero boundary, zero/nonzero
+omission transitions, invalid cardinalities/nonfinite inputs, exact field
+order/types and private/public omission consistency. Original references
+must not import the production helper. Run the applicable complete-family
+comparisons and exact-source checks in GitHub Actions, followed by independent
+review, installed-hook replay, required hosted gates and receiving-main
+verification. Numerical equivalence does not expand scientific admission.
+
+Root records this decision in the existing T07 plan and compatible PR.
+No implementation or package-record reservation transfers are needed.
+Numerical code, bound tests, workflows, freezes, addenda, historical outputs
+and canonical milestone states stay unchanged. The strongest alternative
+remains a small shared Python helper if a named future need outweighs the
+receiving cost; E2 is not scheduled again merely because duplication exists.
+
+[e2-host]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/venomics_t06_results.py
+[e2-vit]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/venomics_vit_results.py
+[e2-host-tests]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/tests/test_venomics_t06_results.py
+[e2-vit-tests]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/tests/test_venomics_vit_results.py
+[e2-vit-oracle]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/releases/2026-12-11-venomics-vit-results/reviews/independent-oracle.py
+[e2-host-review]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/releases/2026-12-11-venomics-first-results/reviews/t06-independent.json
+[e2-host-freeze]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/analyses/venomics-first-results-2026-12-11/freeze.json
+[e2-vit-freeze]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/analyses/venomics-vit-pilot-2026-12-11/freeze.json
+[e2-host-runner]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/venomics_first_results.py
+[e2-vit-runner]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/venomics_vit_run.py
+[e2-requalification]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/venomics_requalification.py
+[e2-requalification-tests]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/scripts/tests/test_venomics_requalification.py
+[e2-host-workflow]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/.github/workflows/venomics-first-results.yml
+[e2-vit-workflow]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/.github/workflows/venomics-vit-results.yml
+
 #### E3: Add narrowly typed measurement contracts when a caller needs them
 
 The existing [types][rx-types] already cover named axes, generic dense storage,
@@ -172,10 +413,16 @@ Preserve integer counts as integers and exact decisions where required.
 Avoid forcing expression summaries into methylation-specific QC or starting
 a universal omics matrix/inference framework.
 
-Retain the current named exchange files where they suffice. If a measured
-consumer requires Arrow/Parquet exchange, reuse an existing format engine and
-qualify axis order, nulls, values, masks and round trips. A new serialization
-format or mandatory database is not a prerequisite for this review.
+Retain the current named exchange files where they suffice. First inspect the
+T08 [expression][rust-expression] and [CPIC][rust-cpic] Silver implementations
+added after this intake's original source snapshot, together with the existing
+[schema registry][rust-silver-schema]. Extend their existing owner boundary
+only for a demonstrated gap. Their materialization and reference projections
+do not establish a new statistical method or scientific admission.
+
+If a measured consumer requires another Arrow/Parquet exchange, reuse an
+existing format engine and qualify axis order, nulls, values, masks and round
+trips. A new serialization format or mandatory database is not a prerequisite.
 
 #### E4: Extend enrichment qualification before adding another engine
 
@@ -488,10 +735,12 @@ scope after a change without launching unrelated analyses.
 
 Reuse [the existing Nextflow boundary][oc-nextflow] and
 [WP-T00-NEXTFLOW-01][oc-nextflow-package].
-The received scope covers two existing synthetic Silver commands and their
+The Nextflow receipt covers two existing synthetic Silver commands and their
 direct-command comparisons on a standard GitHub Actions runner. It establishes
-no production migration, durable resume, scientific admission or completion of
-the broader modular-workflow milestone.
+no production migration, durable resume or scientific admission. Separately,
+the canonical registry now records `T00.modular_workflows` complete for its
+received reusable-workflow architecture. Reuse that completed scope; a new
+consumer still needs its own method and execution qualification.
 
 The numerical/assay libraries remain independent of Nextflow channels,
 process state and executors. Use stable command-line and file/manifest
@@ -521,35 +770,129 @@ named admitted workload demonstrates a missing execution capability.
 
 ### Bounded implementation sequence and owner mapping
 
-The E1–E6 review remains the immediate task. Use this classification to assess
-those proposals; it does not create a second implementation queue.
+**Reconciled 27 December 2026, Australia/Brisbane**, against integration base
+`8b0a395665fb1570ac08abc5fe0e59900b9c7a6a`. This is the current routing
+decision for the existing Rust programme. E1–E6 identify candidate changes;
+the 13 foundational and 14 method areas identify discovery coverage. Neither
+defines another implementation queue or a set of approved dependencies.
 
-1. Reconcile current functions, callers, accepted scope and missing evidence in
-   the existing T07 plan. Retain the E2-before-E1 counterproposal above.
-2. At the first selected caller, specify only the missing semantic contract
-   and keep its current established backend/reference. T01/V01/V02 retain
-   source, subject/event/specimen identity and admission; T06/T07 retain their
-   actual scientific/method boundaries.
-3. Compare function-level reuse of the current crates, bixverse/edge-rs or
-   another suitable upstream against a small same-language change and a
-   bounded Rust extension. Include licences, compiler compatibility,
-   maintenance, deployment and measured resources.
-4. Implement at most the warranted coherent increment, with complete reference
-   comparisons and the evidence required by its claim. Numerical producer
-   changes remain with the existing limma owner; central measurement policy
-   remains with repository-standards F04.
-5. Extend the existing T00 workflow boundary only for an observed consumer
-   need. Keep T08 catalogue/Silver and T09 trusted publication responsibilities.
-   Extract a wider shared interface after a real second consumer demonstrates
-   matching semantics.
-6. Release only the supported method/recipe/options with exact evidence and
-   rollback. Existing source, N0/N1, qualification and observation holds remain
-   with their owners; this documentation changes no dependencies.json state.
+#### Reading order and source of authority
 
-The fresh reviewer should return a revised priority order, reuse/extend/defer
-disposition, strongest competing approach, smallest path scope, owner,
-acceptance evidence and unresolved prerequisites. A decision to retain the
-current architecture and add no Rust code is an acceptable result.
+1. The current scientific consumer and frozen method contract determine the
+   need. The [capability crosswalk][rust-crosswalk] identifies the existing
+   owner and first useful reuse boundary.
+2. [Canonical dependencies][rust-state] and exact source/input/run receipts
+   determine readiness. The scoped T07 milestones and
+   `T00.modular_workflows` are complete at this snapshot. The active
+   performance/Rust package and `A05.advanced_verification` /
+   `A07.operational_maturity` retain their unresolved scopes. A completed
+   native route is not evidence for every optional Rust replacement.
+3. This plan's P01–P12 work units provide the execution and qualification
+   framework. Apply the stages affected by the selected change; do not restart
+   every stage or treat every historical unchecked box as missing work.
+4. The [migration programme][migration], [original port roadmap][rust-roadmap],
+   [candidate audit][rust-audit], [workspace design][rust-workspace-design]
+   and [language policy][rust-language] retain their method requirements,
+   alternatives and dated evidence. Their old inventory or pending statements
+   do not override newer source and receiving records. Read the actual Cargo
+   manifests before treating an illustrative crate layout as implemented.
+
+This resolves the apparent conflict between older descriptions of QC,
+enrichment or references as planned/pending and their later bounded receiving.
+Keep the earlier observations and failures; do not rewrite them as if the
+later implementation had existed at the time. The current source inventory
+above and its receipts identify what can be reused. The five existing
+numerical crates and separate catalogue are not a six-crate backlog.
+
+Ponytail selection follows the actual need: retain a suitable existing
+function/backend, make the smallest useful change, reuse a suitable upstream
+component, or add a bounded Rust implementation for an unmet requirement.
+Apply Rust preference among scientifically suitable choices under the
+language policy. Correctness is mandatory; a concrete deployment or
+maintenance benefit may justify a change without a speed claim.
+
+#### Proposal-to-programme routing
+
+This table routes work, not status or path reservations. Each implementation
+must recheck the current package writers and live PRs before claiming paths.
+
+| Proposal | Existing work units | Existing owner and activation boundary |
+| --- | --- | --- |
+| E1: complete-run QC | P07, then applicable P09/P11 if reopened | The E1 demand decision retains the native route and defers a new Rust adapter. T07 reopens only for a named unmet consumer; RD keeps its orchestration implementation. |
+| E2: descriptive summaries | P01; relevant P03 measurement; P09/P11 | The E2 decision retains both frozen Python consumers and defers extraction until a concrete need justifies source/receipt requalification. T06 keeps study semantics; T07 receives any warranted shared boundary. P06 applies only to a performance claim. |
+| E3: measurement contracts | P01 and the selected consumer's P09/P11 | T07 retains types, I/O and method exchange; T08 retains catalogue/Silver schemas. A local checked type or existing file contract may suffice. |
+| E4: enrichment coverage | P08–P11 within their applicable scope | T07/meth-enrichment continues its existing mapping, bias, tails and family work. New platforms, regions or methods require a selected consumer and explicit scope. |
+| E5: specialist methods | P12 trigger, then P01 for an activated candidate | Existing numerical producers retain their methods. Limma stays with its external owner; T06/T07 retain the selected study/consumer boundary. No new method follows from catalogue availability. |
+| E6: workflow and wider methods | Existing T00 workflow lane; relevant P02/P10; P12 for later methods | T00 owns orchestration/Nextflow, T08 catalogue/Silver, T09 trusted publication and repository-standards F04 shared measurement policy. Reuse their received components. |
+
+The broader omics layers map onto those same responsibilities: measurement
+semantics and computational interfaces enter E3 only when needed; assay and
+statistical procedures enter their existing E1/E2/E4/E5 owners; recipes retain
+their study owners; execution/evidence reuse E6 and P02/P09–P12. A catalogue
+row is not an instruction to create a crate, install a backend or run a study.
+
+The older SeSAMe layout's `meth-bayes`, `meth-limma`, `meth-ml`,
+`meth-ffi` and `meth-cli` remain design candidates, not missing mandatory
+scaffolding. Preserve limma's numerical implementation and separately owned
+qualification. Shared algebra candidates such as faer do not authorize
+replacing its rank, tail or empirical-Bayes semantics. Assess a selected
+function from bixverse/edge-rs or another upstream only when it can meet the
+actual missing contract; do not adopt a broad facade by default.
+
+#### Immediate order and next bounded decision
+
+Continue ready, unresolved work already admitted to the existing T07 package.
+Use its receipts to distinguish supported-domain, full-consumer, release,
+update/rollback and observation gaps from code already implemented. Preserve
+the frozen limma observation window; a new document or synthetic rerun earns
+no observation day, genuine update cycle or scientific acceptance.
+
+The E1 demand decision above has now concluded **retain the native route;
+defer a new Rust adapter**. Preserve that assessment and its reopening
+criteria; do not schedule it again as unassessed work. Its documentation
+receiving is separate from implementation or scientific acceptance.
+
+**The E2 assessment above now concludes retain the two frozen Python
+consumers; defer extraction until its reopening criteria are met.** It
+preserves the earlier helper counterproposal and records why the complete
+source/receipt qualification cost changes the present decision. Do not
+schedule E2 again as unassessed work or count it as an implemented helper.
+
+E3 is a dependency only where the selected increment exposes a real contract
+gap. Check [the Silver publication receipt][rust-silver-receipt] before
+designing an expression or pharmacogenomic adapter: the VenomSeq raw-count
+and CPIC reference routes already have separate `published_verified` receipts,
+including immutable Hub revisions and complete remote checks. Reuse those
+T08/T09 routes. Their recorded `scientific_admission` and
+`participant_measurements` remain false. Publication does not supply an
+expression model, observed participant genotypes, clinical linkage or an N1
+freeze. E4 continues its existing programme where it completes current scope;
+wider enrichment, E5 and broad E6 methods stay conditional.
+
+The next bounded action is to continue a ready, unresolved increment within
+the existing P01–P12 programme. E3 activates only for a named measurement
+contract gap; its current Silver routes must be inspected first. E1 and E2
+retain their completed assessments and explicit reopening triggers. Select
+implementation paths only after checking ownership and the actual supported
+scope, and keep independent references independent.
+
+This order does not make an independent T06 improvement wait for every
+optional T07 maturity task, and no optional port delays an already qualified
+scientific route. A decision to add no Rust code is valid. Clinical/source
+admission, full families, tolerances, rollback and scientific N0/N1 remain
+with their existing owners. This reconciliation changes no dependency status,
+backend default, licence boundary or runtime implementation.
+
+[rust-crosswalk]: ../../capability-crosswalk.md
+[rust-state]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/conductor/dependencies.json
+[rust-roadmap]: ../../../research/rust-port-roadmap.md
+[rust-audit]: ../../../research/rust-candidate-audit.md
+[rust-workspace-design]: ../../../research/contracts/sesame-rs-workspace.md
+[rust-language]: ../../../research/language-dependency-triage.md
+[rust-expression]: ../../../scripts/expression_silver.py
+[rust-cpic]: ../../../scripts/cpic_silver.py
+[rust-silver-schema]: ../../../research/registries/silver-layer-schemas.json
+[rust-silver-receipt]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json
 
 ### Sources for the reusable-components brief
 
