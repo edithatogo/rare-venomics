@@ -342,7 +342,8 @@ each component's terms; a text filename does not change an upstream grant.
 
 A future publisher must preserve the original ZIP unchanged and bind the
 separate companion and required licence texts in its complete immutable
-readback. The dormant `rv_p1_reference_v1` adapter and its tests are already received in
+readback. The dormant `rv_p1_reference_v1` adapter and its tests are already
+received in
 the existing publisher. This update receives source evidence into its companion;
 it does not activate a native publication plan. The active publication
 plan remains unchanged. Preservation eligibility is recorded, while actual
