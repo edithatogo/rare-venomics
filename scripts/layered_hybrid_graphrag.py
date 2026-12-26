@@ -56,13 +56,13 @@ def _canonical_sha256(obj: Any) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def _tokenize(text: str) -> list[str]:
+def tokenize(text: str) -> list[str]:
     return _TOKEN_RE.findall(text.lower())
 
 
 def _dense_vector(text: str, dim: int = EMBED_DIM) -> list[float]:
     vec = [0.0] * dim
-    tokens = _tokenize(text)
+    tokens = tokenize(text)
     if not tokens:
         return vec
     for tok in tokens:
@@ -99,7 +99,7 @@ def _build_indices(
         for node in nodes:
             node_id = cast(str, node["id"])
             text = f"{node_id} {layer_name} {node.get('label', '')} {node.get('summary', '')}"
-            tokens = _tokenize(text)
+            tokens = tokenize(text)
             doc_lengths[node_id] = len(tokens)
             total_len += len(tokens)
             doc_count += 1
@@ -802,7 +802,7 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
     return len(errors) == 0, errors
 
 
-def _citations(layer: dict[str, Any], root: Path) -> dict[str, list[dict[str, Any]]]:
+def confirmed_citations(layer: dict[str, Any], root: Path) -> dict[str, list[dict[str, Any]]]:
     """A valid snapshot checksum alone does not establish source support."""
     study = _study_context(root)
     evidence = {row["id"]: row for row in study["evidence"]}
@@ -858,7 +858,7 @@ def hybrid_query(
     doc_count = max(1, int(bm25["doc_count"]))
     avgdl = max(1.0, float(bm25["avgdl"]))
 
-    citations = _citations(l2, evidence_root) if evidence_root is not None else None
+    citations = confirmed_citations(l2, evidence_root) if evidence_root is not None else None
     sources = {source["id"] for source in l2.get("evidence", [])}
     neighbors: dict[str, set[str]] = {}
     for lname in INPUT_LAYERS:
@@ -881,7 +881,7 @@ def hybrid_query(
             neighbors.setdefault(s, set()).add(t)
             neighbors.setdefault(t, set()).add(s)
 
-    q_tokens = _tokenize(query_text) if mode in ("lexical", "hybrid") else []
+    q_tokens = tokenize(query_text) if mode in ("lexical", "hybrid") else []
     identity = validate_dense_index(snapshot)
     q_vec = None
     if mode in ("identifier", "lexical"):

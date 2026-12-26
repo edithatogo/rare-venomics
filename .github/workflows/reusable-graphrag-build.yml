@@ -175,7 +175,7 @@ jobs:
           git rev-parse 'HEAD^{tree}' > "$GRAPH_WORK/evidence/source-tree.txt"
           sha256sum scripts/graphrag_snapshot.py scripts/dense_encoder.py \
             scripts/layered_hybrid_graphrag.py tools/hf-release/graph_release.py \
-            research/qualification/public-graphrag-relevance-2026-12-23/{cases.json,evaluate.py} \
+            research/qualification/public-graphrag-relevance-2026-12-23/{cases.json,confirmation.json,evaluate.py} \
             tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
             tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \
             tools/triage-reranker/requirements-linux-x64-py312.lock \
@@ -205,55 +205,16 @@ jobs:
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             --with pyarrow==26.0.1 --with duckdb==2.0.1 python - <<'PY'
-          import importlib.metadata
-          import json
           import os
+          import runpy
           import subprocess
           import sys
           from pathlib import Path
 
-          work = Path(os.environ["GRAPH_WORK"])
-          evidence = work / "evidence"
-          inventory_code = """
-          import importlib.metadata
-          import json
-          import sys
-          from pathlib import Path
-          print(json.dumps({
-              "python": sys.version.split()[0],
-              "packages": sorted((d.metadata["Name"], d.version)
-                                 for d in importlib.metadata.distributions()),
-              "paths": sorted({str(Path(p).resolve()) for p in sys.path
-                               if p.endswith("site-packages")}),
-          }))
-          """
-          model = json.loads(subprocess.check_output(
-              [str(work / "model-runtime/bin/python"), "-c", inventory_code],
-              text=True, timeout=30,
-          ))
-          projection = {
-              "python": sys.version.split()[0],
-              "packages": sorted((d.metadata["Name"], d.version)
-                                 for d in importlib.metadata.distributions()),
-              "paths": sorted({str(Path(p).resolve()) for p in sys.path
-                               if p.endswith("site-packages")}),
-          }
-          for name, observed, expected in (
-              ("encoder", model, "3.12.16"), ("projection", projection, "3.15.2")
-          ):
-              paths = observed["paths"]
-              if observed["python"] != expected or not 0 < len(paths) <= 16:
-                  raise ValueError("Actual runtime identity or dependency paths differ")
-              if not 0 < len(observed["packages"]) <= 256:
-                  raise ValueError("Installed runtime inventory exceeds its bound")
-              record = {
-                  **observed, "source_revision": os.environ["SOURCE_REVISION"],
-                  "scientific_admission": False,
-              }
-              raw = json.dumps(record, sort_keys=True, indent=2) + "\n"
-              if len(raw.encode()) > 131072:
-                  raise ValueError("Runtime record exceeds its bound")
-              (evidence / f"{name}-runtime.json").write_text(raw)
+          inventory = runpy.run_path(".github/actions/publisher-runtime-sbom/inventory.py")
+          evidence = Path(os.environ["GRAPH_WORK"]) / "evidence"
+          for name in ("encoder", "projection"):
+              paths = inventory["write_graph_runtime"](name, Path.cwd(), dict(os.environ))
               command = [
                   sys.executable, "-m", "pip_audit", "--strict", "--format", "cyclonedx-json",
                   "--output", str(evidence / f"{name}-runtime.cyclonedx.json"),
@@ -421,10 +382,9 @@ jobs:
                   raw = stream.read(maximum + 1)
               if len(raw) > maximum or len(raw) != path.stat().st_size:
                   raise ValueError("Receipt changed during its bounded read")
-              value = json.loads(raw)
-              if not isinstance(value, dict):
-                  raise ValueError("Receipt must be an object")
-              return raw, value
+              # A missing checkout must still produce the incomplete receipt above.
+              from scripts.dense_encoder import parse_json_object
+              return raw, parse_json_object(raw)
 
           metric_fields = (
               "truncated_chunks", "maximum_original_chunk_tokens",
@@ -466,11 +426,37 @@ jobs:
                   result["encoder_receipts"][phase] = {
                       "status": "unavailable", "failure_type": type(error).__name__,
                   }
+          def complete(report, methods, prefix, development, holdout):
+              rankings, summary = report.get("rankings"), report.get("summary")
+              counts = {"development": development, "holdout": holdout}
+              n = sum(development) + sum(holdout)
+              return (
+                  isinstance(rankings, dict)
+                  and set(rankings) == {f"{prefix}{i:02}" for i in range(1, n + 1)}
+                  and all(isinstance(row, dict) and set(row) == methods for row in rankings.values())
+                  and all(isinstance(r, dict) and set(r) == {"ids", "seconds", "citations"}
+                          and isinstance(r["ids"], list) and len(r["ids"]) <= 5
+                          and all(isinstance(key, str) and key.strip() for key in r["ids"])
+                          and len(set(r["ids"])) == len(r["ids"])
+                          and type(r["seconds"]) in (int, float) and 0 <= r["seconds"] < float("inf")
+                          and isinstance(r["citations"], list)
+                          for row in rankings.values() for r in row.values())
+                  and isinstance(summary, dict) and set(summary) == set(counts)
+                  and all(isinstance(row, dict) and set(row) == methods for row in summary.values())
+                  and all(isinstance(r, dict)
+                          and type(r.get("positive_queries")) is int and r["positive_queries"] == positive
+                          and type(r.get("no_answer_queries")) is int and r["no_answer_queries"] == negative
+                          for split, (positive, negative) in counts.items()
+                          for r in summary[split].values())
+              )
+
           try:
               _, dry = bounded(evidence / "dry-run.json", 1024 * 1024)
               raw_report, report = bounded(evidence / "catalogue-relevance.json", 131072)
               methods = {"identifier_sql", "file_traversal", "lexical", "dense", "hybrid"}
               cases = Path("research/qualification/public-graphrag-relevance-2026-12-23/cases.json")
+              confirmation = cases.with_name("confirmation.json")
+              extra = report.get("confirmation")
               report_sha = hashlib.sha256(raw_report).hexdigest()
               accepted = (
                   dry.get("status") in ("dry_run_verified", "already_published_verified")
@@ -488,21 +474,12 @@ jobs:
                   and report.get("clinical_admission") is False
                   and report.get("publication") is False
                   and report.get("default_changed") is False
-                  and isinstance(report.get("rankings"), dict)
-                  and set(report["rankings"]) == {f"q{i:02}" for i in range(1, 25)}
-                  and all(isinstance(row, dict) and set(row) == methods
-                          for row in report["rankings"].values())
-                  and all(isinstance(r, dict) and set(r) == {"ids", "seconds", "citations"}
-                          and isinstance(r["ids"], list) and len(r["ids"]) <= 5
-                          for row in report["rankings"].values() for r in row.values())
-                  and isinstance(report.get("summary"), dict)
-                  and set(report["summary"]) == {"development", "holdout"}
-                  and all(isinstance(row, dict) and set(row) == methods
-                          for row in report["summary"].values())
-                  and all(isinstance(r, dict) and r.get("positive_queries") == positive
-                          and r.get("no_answer_queries") == negative
-                          for split, positive, negative in (("development", 6, 0), ("holdout", 14, 4))
-                          for r in report["summary"][split].values())
+                  and type(report.get("hybrid_clears_prespecified_margin")) is bool
+                  and complete(report, methods, "q", (6, 0), (14, 4))
+                  and isinstance(extra, dict)
+                  and type(extra.get("meets_criteria")) is bool
+                  and extra.get("cases_sha256") == hashlib.sha256(confirmation.read_bytes()).hexdigest()
+                  and complete(extra, methods | {"conjunction"}, "c", (3, 1), (11, 5))
                   and all(value == "success" for value in outcomes.values())
                   and all(value["status"] == "bounded_observation"
                           for value in result["encoder_receipts"].values())

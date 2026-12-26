@@ -1,0 +1,355 @@
+{
+  "schema_version": 2,
+  "review_id": "t08-catalogue-confirmation-2026-12-26",
+  "candidate_revision": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "candidate_revision_scope": "Apply the 14 indexed paths to this review base to reproduce the implementation tree. The review records and coordination files are separate.",
+  "scope": "Public catalogue questions and software evidence only. No participant-level data, scientific interpretation or selection for publication.",
+  "execution_mode": "Two separate read-only Codex contexts using GPT-6. The exact model build was unavailable. Both reviewers independently checked synthetic controls and the file manifest. The integrator verified the earlier hosted results.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "677e5d40f863c7a7a4ea8b8c6918689160db9121f67358cba6ef14bfc14dec39",
+      "scope": "Ranking denominators, directed citations, frozen cases, timing and memory gates."
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "677e5d40f863c7a7a4ea8b8c6918689160db9121f67358cba6ef14bfc14dec39",
+      "scope": "Receipt structure, code identity, handoff, disclosure limits and workflow authority."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Count each distinct requested file for every relevant record.",
+      "evidence": [
+        "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
+        "scripts/tests/test_public_graphrag_relevance.py"
+      ],
+      "observation": "An earlier denominator counted requested files imprecisely. The repair counted six relevant citations across two invented records and three files, with repeated mentions counted once. Four genuine but irrelevant baseline citations earned no credit. Seven citation mutations failed.",
+      "interpretation": "A genuine edge alone cannot establish the other conditions in the question.",
+      "recommended_action": "Count unique directed pairs and report irrelevant citations separately. R05 verified the corrected denominator on the second tree and checked that the final change left scoring intact.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Keep adequate evidence for an unfavorable comparison.",
+      "evidence": [
+        ".github/workflows/reusable-graphrag-build.yml",
+        "scripts/tests/test_graphrag_workflow.py",
+        "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py"
+      ],
+      "observation": "The original comparison allowed a non-Boolean decision and insufficiently checked the shape of its timing and citation fields. R06 rejected 1,142 synthetic defects after repair. Another 42 checks covered scoring and inputs. R05 rejected 29 malformed variants and observed acceptance of a valid adverse score.",
+      "interpretation": "Requiring a favorable score would discard valid adverse evidence. Ill-formed reports should fail even when the scorer supplies a matching digest.",
+      "recommended_action": "Check both method sets, query identities, denominators, timing types, distinct hits and decision types. Keep both Boolean outcomes valid. Preserve the original margin and query set.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Reject ambiguous receipts.",
+      "evidence": [
+        ".github/workflows/reusable-graphrag-build.yml",
+        "scripts/tests/test_graphrag_workflow.py",
+        "scripts/dense_encoder.py"
+      ],
+      "observation": "A newly hashed report with a repeated decision key passed the former reader. The focused test reproduced this. R06 verified rejection of repeated query and nested decision keys after repair. R05 rejected seven duplicate-key fixtures including escaped names.",
+      "interpretation": "A digest identifies bytes but cannot disambiguate two values for one field.",
+      "recommended_action": "Use the existing strict object parser during the bounded read. Both reviewers confirmed that a missing checkout still permits an incomplete receipt. The integrator repeated the checks with CPython 3.12.16.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Keep the second comparison separate.",
+      "evidence": [
+        "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py"
+      ],
+      "observation": "The hybrid returned results on all four original negative questions. A separate author supplied the questions. Two independent readers agreed on all 20 relevance labels before evaluation. No model was run for this review.",
+      "interpretation": "The new method follows the first evaluation. Comparing it on the original set alone would reuse those observations for method selection.",
+      "recommended_action": "Use the 20 additional questions for the new rule. Retain all original failures, require every comparison to fit the shared budget, and leave the default unchanged.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-05",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Between-job numerical agreement.",
+      "evidence": [
+        "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+        "51952187726/160636099133",
+        "51956586385/160652089196"
+      ],
+      "observation": "The integrator observed matching aggregate quality scores and differing dense index checksums on one source tree. Six dense and two hybrid rankings changed. Both jobs reproduced their own vectors offline.",
+      "interpretation": "Matching aggregate quality scores do not demonstrate identical ranked results. The retrospective comparison did not isolate a cause.",
+      "recommended_action": "Preserve the exact snapshot and ranks with each run. Leave independent numerical and retrieval qualification open.",
+      "status": "held"
+    }
+  ],
+  "evidence": {
+    "implementation_tree": "9e560ff1696d918e717ced223e4f06192a1560da",
+    "file_manifest_sha256": "677e5d40f863c7a7a4ea8b8c6918689160db9121f67358cba6ef14bfc14dec39",
+    "index_rule": "UTF-8 lines in sorted path order, each containing lowercase SHA-256, two spaces, path and LF.",
+    "files": [
+      {
+        "path": ".github/actions/publisher-runtime-sbom/inventory.py",
+        "sha256": "030c21a677d24a77af121ddfd273fc0c3847af04ec538426c223356976d239b4"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "c0d63021d210d3485be9c29a1d0d16fa402efc7b9cb973cefa4227fac9041373"
+      },
+      {
+        "path": ".github/workflows/reusable-graphrag-build.yml",
+        "sha256": "85db9aa1f2ebc6a1e7b52d337b5a96a45db64217d9998194d30e2222e20eb910"
+      },
+      {
+        "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+        "sha256": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce"
+      },
+      {
+        "path": "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json",
+        "sha256": "0215bb4034acc43b2c75221ca34e91c8547d5104b03a6074bf177eec21075043"
+      },
+      {
+        "path": "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
+        "sha256": "ecb2a0d0b53f4ad8ef9ba3345c346e449168bc5fa56bbeecd644689710fb6446"
+      },
+      {
+        "path": "scripts/graphrag_snapshot.py",
+        "sha256": "904298cbb8b4a2ca5cbf4bf56b5878dbfbc4d8aa55c62f77036068326b633c3a"
+      },
+      {
+        "path": "scripts/layered_hybrid_graphrag.py",
+        "sha256": "8b116104e0b0c5f696a62988ea34857926e9ff7baf9c8137001c470cc14c65dd"
+      },
+      {
+        "path": "scripts/tests/test_graphrag_snapshot.py",
+        "sha256": "9cd193e535e75582269d8d62ed85816225e0433e3c7ce8fd38bff4e598331a44"
+      },
+      {
+        "path": "scripts/tests/test_graphrag_workflow.py",
+        "sha256": "479bc2c8721d9e3207b99943e0fb1a372f7dd8e8bb1e24790f5a8b680d61fef3"
+      },
+      {
+        "path": "scripts/tests/test_installed_runtime_sbom.py",
+        "sha256": "e5e482a82aa580562de0f26b85f2a0b2d83fae496639bf0c71752f8d0d50a242"
+      },
+      {
+        "path": "scripts/tests/test_public_graphrag_relevance.py",
+        "sha256": "edf5424d633dd96a8e8233b2c79b4b006b086c0bb51f98301db2ca1d2c078025"
+      },
+      {
+        "path": "software-release-manifest.json",
+        "sha256": "ce61230e147e4c7422131bf916c06b8be8a239ec80ae63042b261bff334d6223"
+      },
+      {
+        "path": "tools/hf-release/tests/test_graph_workflow.py",
+        "sha256": "4106e130fc94413229cf86cbad13491ac8673bf9e001130ae7c51871e831d384"
+      }
+    ],
+    "earlier_reviews": [
+      {
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "tree": "d18e2963464f50c016449372602f7eda83545a26",
+        "files": 13,
+        "manifest_sha256": "34cc51879a5140412e348d7bc74a883ce837a1e9f778782577420e94c205213c",
+        "result": "Repair the file denominators and receipt checks. Preserve the original 24 outcomes."
+      },
+      {
+        "base": "9f91f16c24ea70beeaa7f46f1d5477d913ca5f69",
+        "tree": "c5a9e2a76fe9c82445d197f191a804ab65dfdc8b",
+        "files": 14,
+        "manifest_sha256": "182636ed3a237d47a86360f89893bb656c29c4c807b9c2ba6c86b4bc237a9196",
+        "result": "Accepted with a repeated-key limitation. A new synthetic test reproduced the limitation and failed on this version."
+      },
+      {
+        "base": "9f91f16c24ea70beeaa7f46f1d5477d913ca5f69",
+        "tree": "92580978291b0e203490d5b8e02b58c1f81dff8a",
+        "files": 14,
+        "manifest_sha256": "06d3ea59dd139bf4043c26de4e223773989bde057fb656e4ec768109feed24da",
+        "result": "Both agents accepted the repeated-key repair. PR 492 subsequently added two Silver routes in the same workflow."
+      }
+    ],
+    "method": {
+      "original_text": "T08 follow-up to 51944780121, public administrative catalogue only. Prior questions, metrics and poor outcomes stay frozen. The existing model, encoder, graph and query default remain unchanged. No change in eligibility. No human or clinical validation claim.\nEvaluate a deterministic conjunction on the same 23 public descriptions and 37 directed, evidence-backed catalogue file links. A result must match every explicit release or cohort ID literally and every named file as a confirmed link. Omit those identifiers before tokenization. Retain all remaining exact catalogue tokens and all tokens containing digits. Ignore the connecting words and, with. Require every such token in the same candidate description. Abstain if neither a constraint nor a recognized term exists. Break ties by catalogue ID. No tuning or learned scores in this candidate. Unregistered wording, negation, synonyms and calendar language are limitations. Compare the same five baselines plus this candidate with the existing top-five scorer on 20 fresh questions (4 development, 16 held out). Use two independent judgments before execution. Keep reader disagreement and resolve it before accepting scores. Preserve all questions including negatives.\nReport the candidate as meeting its confirmatory check only if it has zero nonempty answers on negatives, zero unsupported citations, fewer no-answer failures than the existing hybrid and no lower recall, precision, reciprocal rank or count of requested cited links. Use the existing timeout and resource limits (180 seconds, 4 GiB). Report actual metrics regardless of outcome. Do not alter defaults, move examples after seeing outcomes, or claim general or clinical relevance. Use existing GitHub read-only workflow for learned execution only.\n",
+      "sha256": "08f347b0d5bec3d2ad806aa3f792153f306ba98d4d59b38bec31db87d8ab2b25",
+      "text_encoding": "UTF-8 with a final LF",
+      "applies_to": "confirmation.json only",
+      "order": [
+        "Freeze the method after run 51944780121.",
+        "Write a second set of questions without retrieval results.",
+        "Obtain two independent relevance judgments.",
+        "Freeze the questions and labels.",
+        "Implement and test with synthetic inputs.",
+        "Score both fixed sets in the existing read-only build job."
+      ],
+      "additional_rule_before_scoring": "Require zero irrelevant citations as well as zero unsupported citations for the new method. A real link does not establish that its record satisfies every constraint.",
+      "qualification": "Engineering comparison on fixed public catalogue descriptions. No change to the default ranker, data selection or admission gates."
+    },
+    "questions": {
+      "question_list_sha256": "ea8a2510e4d9d621dd0500060f2658aefdaac46fcc662efb05211bdcaa04519e",
+      "reconstruction": {
+        "indent": 2,
+        "ensure_ascii": false,
+        "final_lf": true
+      },
+      "previous_cases_sha256": "8a1eb97c2df52415a6886800634bf9df2d91583b84f327d20c2eed7760721daa",
+      "confirmation_sha256": "0215bb4034acc43b2c75221ca34e91c8547d5104b03a6074bf177eec21075043",
+      "candidate_list_sha256": "26d660cee5244c2e2237c890f325a8f5cbdc728fad941ad5e900266bf3e21203",
+      "records": 23,
+      "file_links": 37,
+      "author": "bronze_review",
+      "readers": [
+        "silver_review",
+        "graph_review"
+      ],
+      "independent_agreements": 20,
+      "disagreements": 0,
+      "human_judgments": false,
+      "development": {
+        "positives": 3,
+        "negatives": 1
+      },
+      "holdout": {
+        "positives": 11,
+        "negatives": 5
+      }
+    },
+    "prior_job_comparison": {
+      "tree": "6899f9284018649388a6a70d86195b76b016d06d",
+      "questions_sha256": "8a1eb97c2df52415a6886800634bf9df2d91583b84f327d20c2eed7760721daa",
+      "documents": 710,
+      "documents_sha256": "e0dbbdf063c20ee49d9697daf8c03279e6e3c82c284fd9bf22ba62e81edc631f",
+      "runtime_versions_sha256": "786eed90c62f9aef996f9a60872f5a46395138fa7595113e16e0790a7e3734ae",
+      "job_results": [
+        {
+          "run_id": 51952187726,
+          "job_id": 160636099133,
+          "revision": "c662e983124f71c8b67af756b1bf53bd4b0f2214",
+          "within_job_maximum_difference": 0.0,
+          "dense_index_sha256": "756e5d867d601c163bcb3eef757b5ad2c9229da6c87ceeb5393b76624e48dd6c",
+          "rankings_sha256": "b91773062e03831c8e5c6066ca8d2977b923fdfaa40610d8511e8ca397b05dbd"
+        },
+        {
+          "run_id": 51956586385,
+          "job_id": 160652089196,
+          "revision": "9571dc4e885f96c14c38b1b21ed569aad0936f66",
+          "within_job_maximum_difference": 0.0,
+          "dense_index_sha256": "e89a38375f93c51046fe71dd8ce71c4fcf675126e03f898e22e1e8beb5152732",
+          "rankings_sha256": "27905787d6da763c5c900a0c5c8062ded3fc305c7935787d45189a39001d6af1"
+        }
+      ],
+      "changed_rank_positions": {
+        "dense": [
+          {
+            "question": "q01",
+            "positions_changed": [
+              3,
+              5
+            ],
+            "membership_changed": false
+          },
+          {
+            "question": "q04",
+            "positions_changed": [
+              2,
+              3
+            ],
+            "membership_changed": false
+          },
+          {
+            "question": "q08",
+            "positions_changed": [
+              3,
+              5
+            ],
+            "membership_changed": false
+          },
+          {
+            "question": "q10",
+            "positions_changed": [
+              5
+            ],
+            "membership_changed": true
+          },
+          {
+            "question": "q13",
+            "positions_changed": [
+              3,
+              4
+            ],
+            "membership_changed": false
+          },
+          {
+            "question": "q23",
+            "positions_changed": [
+              4,
+              5
+            ],
+            "membership_changed": false
+          }
+        ],
+        "hybrid": [
+          {
+            "question": "q01",
+            "positions_changed": [
+              4,
+              5
+            ],
+            "membership_changed": false
+          },
+          {
+            "question": "q10",
+            "positions_changed": [
+              5
+            ],
+            "membership_changed": true
+          }
+        ]
+      },
+      "quality_metrics_equal": true,
+      "independent_numerics_qualified": false,
+      "cause": "Undetermined",
+      "scope": "Both graph jobs succeeded. The larger PR run was cancelled. This comparison is limited to the original 24 questions."
+    }
+  },
+  "checks": [
+    "The integrator ran 151 tests across runtime inventory, workflow handoff, synthetic ranking, graph snapshots and factorial scheduling. All passed. The three measured implementation modules covered all 27 changed executable lines.",
+    "R05 confirmed acceptance at 180 seconds and 4 GiB per process and rejection above either limit. Both reviewers checked the four public helper renames and the unchanged original question set.",
+    "The synthetic integration used four invented questions in each comparison and unit vectors. The CPython 3.12.16 finalizer accepted one valid receipt and retained incomplete outcomes for duplicate keys, a non-object and absent files.",
+    "The protected graph job and the runtime helper match the earlier seven-file review byte for byte. The qualification step remains read-only.",
+    "After PR 492 both reviewers rechecked the indexed change. The 13 other paths match the prior review. The publisher retains both Silver routes and every byte outside its graph job from the received base. These static checks gave no release or numerical credit."
+  ],
+  "adversarial_findings": [
+    "R05-01",
+    "R06-02",
+    "R06-03",
+    "R05-04",
+    "R05-05"
+  ],
+  "strongest_alternative_explanation": "Selection of explicit identifiers and exact catalogue terms can favor the conjunction on a small metadata set. An advantage here would not establish broad language understanding.",
+  "attempted_falsification": "Vary denominators, repeated mentions, missing and unsupported citations, result identities, decision types, time and memory boundaries, matching digests on ambiguous JSON and absent inputs. Compare two actual prior jobs from the same tree.",
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "decision_impact": "Permit the bounded software comparison for protected qualification. Keep the numerical agreement finding held. No retrieval default, admission or publication change.",
+  "limitations": [
+    "The second set uses the same 23 public descriptions. The two agent judges are not human reviewers.",
+    "The 20 added questions were not scored during this review. Only a hosted run can supply the observed comparison.",
+    "The rankings differ across two earlier jobs. Independent model numerics, clinical use and external relevance remain unqualified."
+  ],
+  "publication_approved_by_review": false,
+  "scientific_admission": false
+}

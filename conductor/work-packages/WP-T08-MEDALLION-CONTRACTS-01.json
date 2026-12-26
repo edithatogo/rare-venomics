@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify the published methylation tables from the exact Silver plan consumed by analysts. Use the previously reviewed GSE299394 addresses and factual file index without changing the plan, graph, data selection or publication scope.",
+  "objective": "Use one installed-runtime inventory in the two graph jobs. Preserve the independent permissions, release decisions and original catalogue comparison. Check a separately judged conjunction against five baselines on 20 additional public metadata questions. Exercise the six callers on changes to the shared workflow. Preserve failed metadata requests through bounded retries.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "chore/t00-modular-workflows-and-reconciliation-20261226",
+  "branch": "workflow/graph-runtime-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -56,7 +56,10 @@
     "All six Silver jobs passed in 51944106102 before cancellation. Its graph and final reconciliation did not run. Main run 51944780121 reconciled all 24 matrices and reproduced the same 72 table identities. Independent scoring verified the frozen catalogue rankings and citations on main. The main ranking digest is c73f43c86c4cd7316680b4c1bb068c1a1e96a2b4862397f89cd52d4efe73d521. The plan reconciled 41 metadata executions, 302 holds and 107 inapplicable cells. Both scientific families stayed held. No numerical, clinical or scientific acceptance follows.",
     "PR 490 merged at f4758747620c2c81dded6dc69242c0dc7aa4f744. All eight changed blobs matched. Earlier PR run 51962200077 verified the same 72 table identities. Job 160659112872 read the public release from the generated plan and reproduced 13,922,864 joined rows on 17 technical keys. Keep the query evidence bound to its actual revision.",
     "PR 492 merged at a97322e77e5b295cda967bfcc4a57fa911ea9ef4. All 20 paths matched the reviewed PR tree. PR run 51969971608 and main run 51973030833 each passed all 44 checks. Run 51969971754 matched the 72 methylation file identities and two additional offline plans. Keep actual publication and immutable receiving separate.",
-    "Consolidate the 6 unowned read-only Python qualification workflows behind reusable-python-qualification.yml with A02/A07/actionlint parity, receive verified CPIC pgx_reference (fa9721b8) and VenomSeq GSE126575 expression (d9069bf4) Silver publications on HF Hub alongside 26 December hosted-run receipts, reconcile the 4 eligible merged work packages to received while retaining active/held packages honestly, and mark T00.modular_workflows complete without promoting scientific milestones."
+    "Consolidate the 6 unowned read-only Python qualification workflows behind reusable-python-qualification.yml with A02/A07/actionlint parity, receive verified CPIC pgx_reference (fa9721b8) and VenomSeq GSE126575 expression (d9069bf4) Silver publications on HF Hub alongside 26 December hosted-run receipts, reconcile the 4 eligible merged work packages to received while retaining active/held packages honestly, and mark T00.modular_workflows complete without promoting scientific milestones.",
+    "Retain the 24 original cases and the result on all four original negatives. The separate comparison has four development and 16 held-out questions. Verify every rank, citation, denominator and decision against the fixed records. Require the combined time and per-process memory budgets. Do not promote a retrieval default from these observations.",
+    "Compare the actual encoder and projection environments with both installed runtime records. Require both jobs to use the same observer. Receive the immutable graph and index objects at their recorded Hub revision. Preserve the earlier between-job ranking differences and the open numerical qualification.",
+    "Verify the shared file in all six pull request filters and the five existing push filters. Retain the caller guards, time limits and publication boundaries. Receive each profile separately. Require one metadata run with 25 verified declarations and 40 bounded pages. Keep the prior failures, recovered attempts and any truncated pages visible."
   ],
   "context": [
     "AGENTS.md",
@@ -192,7 +195,13 @@
         "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
         "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
         "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
-        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json"
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "research/qualification/graphrag-snapshot-2026-12-19/runtime-inventory-review-2026-12-26.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/confirmation-review.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json",
+        "scripts/layered_hybrid_graphrag.py",
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
       ]
     },
     {
@@ -316,7 +325,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "84f9795ff48537e68b15bc675aed0b81ab42d59217f90b0dabe2868f7e91ecfa"
+      "sha256": "85db9aa1f2ebc6a1e7b52d337b5a96a45db64217d9998194d30e2222e20eb910"
     },
     {
       "kind": "implementation",
@@ -351,12 +360,12 @@
     {
       "kind": "implementation",
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "64eebf53da6a8d7147782c380578734fd6a8d691231b8364e0c796d646251191"
+      "sha256": "904298cbb8b4a2ca5cbf4bf56b5878dbfbc4d8aa55c62f77036068326b633c3a"
     },
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "6d6b5f60a0fa260ac6e0780594a7bcabac787d0e1a6762fbd30eacd1283f1f74"
+      "sha256": "8b116104e0b0c5f696a62988ea34857926e9ff7baf9c8137001c470cc14c65dd"
     },
     {
       "kind": "implementation",
@@ -376,7 +385,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_graphrag_snapshot.py",
-      "sha256": "f3f3c188b9e82e740e6c092a9d6eea3d06cbfa0963660f475e59ee32ca2cccc8"
+      "sha256": "9cd193e535e75582269d8d62ed85816225e0433e3c7ce8fd38bff4e598331a44"
     },
     {
       "kind": "implementation",
@@ -391,12 +400,12 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_modular_workflows.py",
-      "sha256": "eb15c5ef772f03b4e7b0008cc7f7367616868d3a0e678be8dcd12f687a81f1d6"
+      "sha256": "ecbdff412badb1f1d1afdff80a1c026c4e02bd8bc817e697a1a83b3f8ee94cc4"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_public_graphrag_relevance.py",
-      "sha256": "5bc466deda4db69822ff8ff2cc10db463e90f2d95324f6fbf933fb072a18745f"
+      "sha256": "edf5424d633dd96a8e8233b2c79b4b006b086c0bb51f98301db2ca1d2c078025"
     },
     {
       "kind": "implementation",
@@ -411,7 +420,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
-      "sha256": "213fd327f65e92d5a287b04cebed2d7e58e0ba45ecd2f286ae84bd468f9debbc"
+      "sha256": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce"
     },
     {
       "kind": "acceptance",
@@ -436,12 +445,12 @@
     {
       "kind": "implementation",
       "path": "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
-      "sha256": "84fe6a75b7ecc2f0fc40e2543d64a420258c33203179804447209a68b23f37c0"
+      "sha256": "ecb2a0d0b53f4ad8ef9ba3345c346e449168bc5fa56bbeecd644689710fb6446"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_graphrag_workflow.py",
-      "sha256": "24478a67b65325403e9b1a315bc91ab17bffacb589786021f62d841d1c093055"
+      "sha256": "479bc2c8721d9e3207b99943e0fb1a372f7dd8e8bb1e24790f5a8b680d61fef3"
     },
     {
       "kind": "implementation",
@@ -521,12 +530,112 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-python-qualification.yml",
-      "sha256": "fbcc46b864901b01f918ebc63b2c8638b224c8d384fd02f5f6966f27d27be60e"
+      "sha256": "276c44f787c6f055572c8fc833cb6ddf598740b32ead4d0499e90ba488a95a4f"
     },
     {
       "kind": "implementation",
       "path": ".github/actionlint.yaml",
       "sha256": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/actions/publisher-runtime-sbom/inventory.py",
+      "sha256": "030c21a677d24a77af121ddfd273fc0c3847af04ec538426c223356976d239b4"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "c0d63021d210d3485be9c29a1d0d16fa402efc7b9cb973cefa4227fac9041373"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+      "sha256": "4931999c186c84ab8f9d439d3bfb8cd15178dd903946f4d69f58e829c2703384"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t01-t07-qualification.yml",
+      "sha256": "af05a4071befb2f4eb25bf704a39419ef223e4601f45704eaa25cfb103c92597"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t02-selected40-bundle-check.yml",
+      "sha256": "388e5fa3fdbf2f901fb84701e79db835673cbe343394f8f66f32f2e1d5b667eb"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t03-t04-qualification.yml",
+      "sha256": "dcc40ef5fadd7db0608029961aeb0e55fd2f011386421625d4f9f40a432a8a21"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t05-v01-v02-qualification.yml",
+      "sha256": "8609f04dd5b77176e74ed1f2de8dd8ef4aa75dfbfb8ec10eea16c55b804cff17"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/t06-pgx-qualification.yml",
+      "sha256": "7eba646dad358f12cdbaf1762392190b46a801d72fc4f8054acb3066c29620a1"
+    },
+    {
+      "kind": "implementation",
+      "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+      "sha256": "362e724351568abba1eeec4876b51e1f10c47c97ab0f7f418b6757c90a640ed7"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/graphrag-snapshot-2026-12-19/README.md",
+      "sha256": "33cde0883f78ebc13e07dd3cd37949f9417e360e7aaec651b57e57627952ac0c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/graphrag-snapshot-2026-12-19/runtime-inventory-review-2026-12-26.json",
+      "sha256": "b7cdf7e94f4c05d31dae2b045a946333650495a028720f120c4c8b31cca19d09"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/modular-workflows-2026-12-26/metadata-retry-review.json",
+      "sha256": "48db59589873aa87ef923aaf7d07b069bdbd99f7d919851c2061c11e7f8a007e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/modular-workflows-2026-12-26/metadata-retry-review.md",
+      "sha256": "ef08ec08f1ac8944d7a774164eb3e621d4c5d9ba41d4c8fcfc2730ba5c5dfecb"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/confirmation-review.json",
+      "sha256": "a0e9edf0f17822463047b073cdbcdc463d4ef8944becf7566d58fb83f43e1cb0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json",
+      "sha256": "0215bb4034acc43b2c75221ca34e91c8547d5104b03a6074bf177eec21075043"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/lysosomal_metadata_preflight.py",
+      "sha256": "d748a8c75deb2c3faa66f791c0322e672f2fee1a07d26ac92ed1ffda166ee32a"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_installed_runtime_sbom.py",
+      "sha256": "e5e482a82aa580562de0f26b85f2a0b2d83fae496639bf0c71752f8d0d50a242"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_lysosomal_metadata_preflight.py",
+      "sha256": "3ad989d9e2c68d47dc76bf69c9f29a29574c20b8e3f89279af2f884a71105ca4"
+    },
+    {
+      "kind": "implementation",
+      "path": "software-release-manifest.json",
+      "sha256": "ce61230e147e4c7422131bf916c06b8be8a239ec80ae63042b261bff334d6223"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_graph_workflow.py",
+      "sha256": "4106e130fc94413229cf86cbad13491ac8673bf9e001130ae7c51871e831d384"
     }
   ],
   "exclusions": [
@@ -574,7 +683,8 @@
     "After PR 488, root receives the two work package records for this Silver increment. The six consumer, review and workflow files are byte-identical to the reviewed change on the PR 487 base. Preserve the T09 registration, OpenGrep inventory, graph, publication and source decisions.",
     "Rebased onto PR 488 (9571dc4e), PR 489 (d7f538c5), PR 490 (f4758747), and PR 491 (9f91f16c), preserving PR 490 methylation public-readback steps, receive.py, test_receive.py, and receiving-review evidence plus PR 488 Bronze updates and OpenGrep pins. Adds only the non-overlapping CPIC pgx_reference and VenomSeq GSE126575 expression Silver normalizers, publisher targets (hosted-cpic-silver, hosted-expression-silver), frozen-venv test doubles, and explicit proteomics hold disposition, while updating the two existing T09 file pins for publish-hf.yml and test_silver_workflow.py under the serial handoff. The single remaining pre-existing stale OpenGrep inventory entry (pride_search_evidence.py) is left visible and unchanged.",
     "After PR 492, root hands both package records and the declared publisher source inventory to T09. Preserve both new Silver routes and their source hashes. The inventory handoff changes no finding dispositions.",
-    "Package 2 (rebased onto PR 493 d566ee64, preserving all PR 493 acceptance, contact-review prose, and OpenGrep ownership with T09) integrates workflow consolidation (60 to 61 workflows, 8 reusable modules, 11 callers, 2 secret-ref workflows), 4 eligible WP reconciliations to received (plus honest active updates on WP-ASSURANCE-01), verified live HF receipts for VenomSeq GSE126575 (51975054632, d9069bf4) and CPIC pgx_reference (51977204997, fa9721b8) on a97322e7, 26 December hosted-run receipts, and T00.modular_workflows completion. Scientific milestones, proteomics, participant tables, and open issues #398/#416/#417/#418/#420 remain open."
+    "Package 2 (rebased onto PR 493 d566ee64, preserving all PR 493 acceptance, contact-review prose, and OpenGrep ownership with T09) integrates workflow consolidation (60 to 61 workflows, 8 reusable modules, 11 callers, 2 secret-ref workflows), 4 eligible WP reconciliations to received (plus honest active updates on WP-ASSURANCE-01), verified live HF receipts for VenomSeq GSE126575 (51975054632, d9069bf4) and CPIC pgx_reference (51977204997, fa9721b8) on a97322e7, 26 December hosted-run receipts, and T00.modular_workflows completion. Scientific milestones, proteomics, participant tables, and open issues #398/#416/#417/#418/#420 remain open.",
+    "After PR 494, root takes the layered graph script back from T09. The reviewed source inventory stays with T09. The six profiles remain read-only. No new source, model, retrieval default, scientific admission or publication permission."
   ],
-  "pull_request": 492
+  "pull_request": null
 }

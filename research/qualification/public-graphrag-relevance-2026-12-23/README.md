@@ -1,9 +1,9 @@
 # Public metadata GraphRAG qualification and relevance contract
 
-23 December 2026 (Australia/Brisbane). Source audit base
-`052ce446c0d07c45549a8b1f6213e207909a643c`. This is a bounded,
-read-only receiving reconciliation and synthetic development control,
-not a new learned relevance result or scientific admission.
+The original source audit on 23 December 2026 (Australia/Brisbane) used
+`052ce446c0d07c45549a8b1f6213e207909a643c`. This record also covers
+the later read-only public catalogue evaluation. All scores concern
+metadata lookup. They confer no scientific or clinical admission.
 
 ## Existing technical acceptance
 
@@ -131,6 +131,60 @@ a maximum high-water mark of 4 GiB for either process. The comparison
 excludes the existing graph build. Timings include the public graph checks
 in each ranked query. Preserve poor scores as observations. The engineering
 check neither selects a default nor qualifies a clinical retrieval system.
+
+## Separate catalogue confirmation
+
+The [first main evaluation](https://github.com/edithatogo/rare-venomics/actions/runs/51944780121/job/160618688412)
+recorded mean recall at five of 0.964 for hybrid search and 0.786 for BM25.
+Hybrid search returned results on all four negative questions. The
+prespecified limit was zero. Retain that result and the original 24
+questions. The search default stays unchanged.
+
+The [PR graph job](https://github.com/edithatogo/rare-venomics/actions/runs/51952187726/job/160636099133)
+and [main graph job](https://github.com/edithatogo/rare-venomics/actions/runs/51956586385/job/160652089196)
+for PR 488 used the same tree and 710 document texts. Both completed.
+The wider PR run was cancelled. Each graph job reproduced its own
+vectors offline. The node, edge and lexical Parquet checksums matched
+across jobs. The dense index checksums differed. Six dense rankings
+and two hybrid rankings changed, including a different fifth result
+for question 10 in both methods. The aggregate quality metrics and
+citations were unchanged. This comparison does not identify the cause.
+Keep the individual ranks and the exact snapshot with each result.
+
+The [second set](confirmation.json) uses the same 23 records and 37
+confirmed file links. An agent wrote 20 fresh questions. Two other agents
+independently agreed on all 20 sets of relevant records before scoring.
+Four development questions contain one negative. The 16 held out for
+comparison contain 11 positives and five negatives. No human judgments
+or new source data enter either set.
+
+The additional method checks whether a single record satisfies the
+request. It requires the exact named release or cohort and every requested
+directed file link. After removing those identifiers it keeps recognized
+catalogue tokens and all tokens containing digits. It drops the connecting
+words “and” and “with”. Every retained term must occur in the same
+description. Without an ID, link or recognized term the method returns
+no matches. Ties use ascending catalogue ID. It can miss paraphrases,
+ignore unfamiliar words and mishandle negation or calendar language.
+It makes no claim to handle unrestricted questions.
+
+Run the same five baselines and this deterministic comparison on all
+20 questions in the existing offline job. Encode only IDs and question
+text, with empty titles. The two sets share the same 180-second and
+4 GiB limits. The workflow checks their separate question identities,
+method sets, ranking counts and positive and negative denominators.
+An adverse score remains a valid observation.
+
+A directed link can be genuine while its source misses a second condition
+in the question. Count those citations separately and give them no
+relevance credit. Missing or unsupported links still fail validation.
+The additional method must return nothing on every held-out negative,
+make fewer such errors than hybrid search, have zero irrelevant or
+unsupported citations and at least match hybrid recall, precision, mean
+reciprocal rank and relevant link count. This threshold applies only to
+the second set. The zero-irrelevant-citations check is an additional
+restriction beyond the original method note. The [review](confirmation-review.json)
+records the question, method and implementation identities and limits.
 
 ## Remaining relevance qualification
 

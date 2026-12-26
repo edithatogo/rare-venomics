@@ -19,6 +19,88 @@ EVALUATION = ROOT / "research/qualification/public-graphrag-relevance-2026-12-23
 
 
 class TestCatalogueEvaluation(unittest.TestCase):
+    def test_confirmation_keeps_prior_questions_and_excludes_judgments_from_encoding(self):
+        audit = runpy.run_path(str(EVALUATION))
+        prior = audit["frozen"]()
+        extra = audit["confirmation"](prior)
+        questions = prior["cases"] + extra["cases"]
+        self.assertEqual(len({row["id"] for row in questions}), 44)
+        self.assertEqual(len({row["text"] for row in questions}), 44)
+        self.assertTrue(all(q["reader_a"] == q["reader_b"] for q in extra["cases"]))
+        _, queries = audit["inputs"](prior, "a" * 64, extra["cases"])
+        self.assertEqual(
+            queries["items"],
+            [{"id": q["id"], "title": "", "current_text": q["text"]} for q in questions],
+        )
+        with self.assertRaisesRegex(ValueError, "catalogue"):
+            audit["confirmation"]({**prior, "candidate_list_sha256": "a" * 64})
+        with patch.object(audit["dense"], "read_bounded", return_value=b"{}"):
+            with self.assertRaisesRegex(ValueError, "unreviewed"):
+                audit["confirmation"](prior)
+
+    def test_conjunction_requires_same_record_and_exact_directed_link(self):
+        audit = runpy.run_path(str(EVALUATION))
+        a, b = "cohort.GSE123", "cohort.GSE321"
+        f, other = "file." + "1" * 24, "file." + "2" * 24
+        terms = {b: {"green", "2026"}, a: {"blue", "2026"}}
+        links = {(a, f): ["A"], (b, other): ["B"]}
+        for query, expected in (
+            ("Which 2026 records?", [a, b]),
+            ("Blue with 2026", [a]),
+            ("green and blue", []),
+            ("blue 2025", []),
+            ("unknown", []),
+            (a, [a]),
+            (a + " " + b, []),
+            ("cohort.GSE999 blue", []),
+            (f, [a]),
+            (a + " " + f, [a]),
+            (b + " " + f, []),
+            (other + " blue", []),
+            (f + " " + other, []),
+        ):
+            with self.subTest(query=query):
+                self.assertEqual(audit["conjunction"](query, terms, links), expected)
+
+    def test_comparison_distinguishes_relevance_from_link_integrity(self):
+        audit = runpy.run_path(str(EVALUATION))
+        a, b = "cohort.GSE123", "cohort.GSE321"
+        file, other = "file." + "1" * 24, "file." + "2" * 24
+        terms = {a: {"green"}, b: {"blue"}}
+        links = {(a, file): ["A"], (b, file): ["B"], (b, other): ["C"]}
+        db = MagicMock()
+        db.execute.return_value.fetchall.return_value = []
+        cases = {"candidate_ids": [a, b], "cases": []}
+        rankings = {}
+        with patch.object(graph, "hybrid_query", return_value=[{"node_id": b}, {"node_id": a}]):
+            for q, query, answer, split in (
+                ("d", "green " + file, [1], "development"),
+                ("h", f"blue {file} {other} {file}", [2], "holdout"),
+                ("n", "blue green", [], "holdout"),
+            ):
+                cases["cases"].append(
+                    dict(id=q, text=query, reader_a=answer, reader_b=answer, split=split)
+                )
+                rankings[q] = audit["shortlist"]({}, db, query, [], None, {a, b}, links, terms)
+        scores = audit["score"](cases, rankings, links, confirm=True)["holdout"]
+        self.assertEqual(scores["file_traversal"]["cited_relevant_files"], 2)
+        self.assertEqual(scores["conjunction"]["requested_file_links"], 2)
+        self.assertEqual(scores["conjunction"]["cited_relevant_files"], 2)
+        self.assertEqual(scores["file_traversal"]["irrelevant_citations"], 1)
+        self.assertEqual(scores["conjunction"]["irrelevant_citations"], 0)
+        self.assertTrue(audit["passes_confirmation"](scores))
+        for field in ("no_answer_false_positives", "irrelevant_citations", "unsupported_citations"):
+            changed = copy.deepcopy(scores)
+            changed["conjunction"][field] = 1
+            self.assertFalse(audit["passes_confirmation"](changed))
+        for field in ("recall_at_5", "mrr_at_5", "precision_at_5", "cited_relevant_files"):
+            changed = copy.deepcopy(scores)
+            changed["conjunction"][field] = 0
+            self.assertFalse(audit["passes_confirmation"](changed))
+        with self.assertRaisesRegex(ValueError, "unsupported citation"):
+            rankings["h"]["file_traversal"]["citations"][0]["evidence"] = ["unknown"]
+            audit["score"](cases, rankings, links, confirm=True)
+
     def test_questions_exclude_judgments_and_match_the_frozen_public_subset(self):
         audit = runpy.run_path(str(EVALUATION))
         cases = audit["frozen"]()
@@ -33,10 +115,12 @@ class TestCatalogueEvaluation(unittest.TestCase):
         for item in queries["items"]:
             self.assertEqual(set(item), {"id", "title", "current_text"})
         snapshot = graph.build_layered_graphrag(ROOT)
-        self.assertEqual(len(audit["allowed_links"](snapshot, cases)), 37)
+        links, terms = audit["catalogue"](snapshot, cases)
+        self.assertEqual(len(links), 37)
+        self.assertEqual(list(terms), cases["candidate_ids"])
         cases["candidate_ids"].pop()
         with self.assertRaisesRegex(ValueError, "catalogue changed"):
-            audit["allowed_links"](snapshot, cases)
+            audit["catalogue"](snapshot, cases)
 
     def test_typed_links_and_negative_cases_have_separate_denominators(self):
         audit = runpy.run_path(str(EVALUATION))

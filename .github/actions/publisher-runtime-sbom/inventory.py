@@ -256,6 +256,20 @@ def observe(profile: str, root: Path, environment: dict[str, str]) -> Record:
     return observed
 
 
+def write_graph_runtime(profile: str, root: Path, environment: dict[str, str]) -> list[str]:
+    """Write the same bounded runtime record for graph qualification and publication."""
+    require(profile in ("encoder", "projection"), "unsupported graph runtime")
+    observed = observe(profile, root, environment)
+    record = {key: observed[key] for key in ("python", "packages", "paths")}
+    record.update(source_revision=environment["SOURCE_REVISION"], scientific_admission=False)
+    raw = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode()
+    require(len(raw) <= MAX_PROBE_BYTES, "runtime record exceeds bound")
+    evidence = Path(environment["GRAPH_WORK"]) / "evidence"
+    with (evidence / f"{profile}-runtime.json").open("xb") as output:
+        output.write(raw)
+    return cast(list[str], observed["paths"])
+
+
 def nodes(value: object) -> list[Record]:
     pending: list[tuple[object, int]] = [(value, 0)]
     result: list[Record] = []

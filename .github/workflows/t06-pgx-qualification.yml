@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t06-pgx-qualification.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t06_pgx_replay_qc.py
       - scripts/t06_complement_pgx_contract.py
       - scripts/t06_genotype_toxin_contract.py
@@ -17,6 +18,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t06-pgx-qualification.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t06_pgx_replay_qc.py
       - scripts/t06_complement_pgx_contract.py
       - scripts/t06_genotype_toxin_contract.py

@@ -588,6 +588,9 @@ class TestModularWorkflows(unittest.TestCase):
                 self.assertEqual(job["with"]["timeout_minutes"], timeout_minutes)
 
                 triggers = doc.get("on", doc.get(True))
+                self.assertIn(REUSABLE_PYTHON_QUALIFICATION, triggers["pull_request"]["paths"])
+                if profile != "t01-lysosomal-metadata":
+                    self.assertIn(REUSABLE_PYTHON_QUALIFICATION, triggers["push"]["paths"])
                 if rel_path.endswith("t01-lysosomal-metadata-search.yml"):
                     self.assertNotIn("push", triggers)
                     self.assertNotIn("concurrency", doc)
@@ -608,6 +611,9 @@ class TestModularWorkflows(unittest.TestCase):
         qualify_job = reusable["jobs"]["qualify"]
         self.assertEqual(qualify_job["permissions"], {"contents": "read"})
         self.assertEqual(qualify_job["timeout-minutes"], 30)
+        self.assertEqual(
+            qualify_job["steps"][-2]["timeout-minutes"], "${{ inputs.timeout_minutes }}"
+        )
         upload_step = qualify_job["steps"][-1]
         self.assertEqual(upload_step["if"], "always() && steps.profile.outcome == 'success'")
 

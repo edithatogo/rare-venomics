@@ -171,9 +171,9 @@ class GraphSnapshotTests(unittest.TestCase):
             __version__=snapshot.DUCKDB_VERSION, connect=lambda: self.database
         )
         libraries = mock.patch.object(
-            snapshot, "_libraries", return_value=(self.arrow, self.parquet, self.duckdb)
+            snapshot, "projection_libraries", return_value=(self.arrow, self.parquet, self.duckdb)
         )
-        self.real_libraries = snapshot._libraries
+        self.real_libraries = snapshot.projection_libraries
         libraries.start()
         self.addCleanup(libraries.stop)
 
@@ -617,7 +617,7 @@ class GraphSnapshotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "symlink"):
             snapshot.read_record(link)
         with self.assertRaisesRegex(ValueError, "bound"):
-            snapshot._write(self.work / "empty", b"")
+            snapshot.write_object(self.work / "empty", b"")
         with self.assertRaisesRegex(ValueError, "external"):
             snapshot.generate(
                 self.root, self.root / "untracked-graph-output", REVISION, self.cold, self.warm

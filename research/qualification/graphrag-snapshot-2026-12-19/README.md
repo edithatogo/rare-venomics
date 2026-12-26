@@ -30,6 +30,23 @@ CLS pooling already included. The adapter selects that output explicitly.
 It does not apply token pooling again or load remote Python code. It reuses
 the existing hash-locked Python 3.12 Linux CPU runtime.
 
+## Shared runtime evidence
+
+The [read-only graph build](../../../.github/workflows/reusable-graphrag-build.yml)
+and [trusted publisher](../../../.github/workflows/publish-hf.yml) use
+the same [runtime inventory](../../../.github/actions/publisher-runtime-sbom/inventory.py).
+Both record its source hash. The helper checks the isolated encoder first
+and the active projection environment second. Each receipt contains the
+Python version, installed packages, installation paths, source revision
+and a false scientific admission flag. Every validated installation path
+enters the existing audit, including an empty overlay directory.
+
+The [integration review](runtime-inventory-review-2026-12-26.json)
+compares the old and new records for both working directories. It covers
+software identity and failure handling. The qualification job still has
+read-only access. Only the separate publisher can upload on trusted main
+after its existing checks. No model score or research decision follows.
+
 ## Fixed execution and receiving
 
 Prepare the exact public graph texts from the received clean checkout:

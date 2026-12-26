@@ -180,7 +180,10 @@ def run(output: Path) -> int:
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "response"
 
+        retries_left = 16
+
         def get(url: str, row: Json, json_mode: bool = True) -> Any:
+            nonlocal retries_left
             parsed = urlsplit(url)
             if (
                 parsed.scheme != "https"
@@ -190,42 +193,47 @@ def run(output: Path) -> int:
                 or parsed.port is not None
             ):
                 raise ValueError("unapproved endpoint")
-            time.sleep(0.45)
-            path.unlink(missing_ok=True)
-            process = subprocess.run(
-                [
-                    "curl",
-                    "--silent",
-                    "--fail",
-                    "--noproxy",
-                    "*",
-                    "--proto",
-                    "=https",
-                    "--connect-timeout",
-                    "8",
-                    "--max-time",
-                    "20",
-                    "--max-filesize",
-                    str(MAX_BYTES),
-                    "--output",
-                    str(path),
-                    "--write-out",
-                    "%{http_code}",
-                    url,
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            status = process.stdout.strip()
-            receipt: Json = {
-                "url": url,
-                "http_status": status if re.fullmatch(r"[0-9]{3}", status) else None,
-                "curl_exit": process.returncode,
-            }
-            row["requests"].append(receipt)
-            if process.returncode or status != "200":
-                raise ValueError("source unavailable")
+            command = [
+                "curl",
+                "--silent",
+                "--fail",
+                "--noproxy",
+                "*",
+                "--proto",
+                "=https",
+                "--connect-timeout",
+                "8",
+                "--max-time",
+                "20",
+                "--max-filesize",
+                str(MAX_BYTES),
+                "--output",
+                str(path),
+                "--write-out",
+                "%{http_code}",
+                url,
+            ]
+            # A failed search can recover on the identical URL. Keep every failure.
+            attempt = 0
+            while True:
+                time.sleep(0.45 if attempt == 0 else 2 ** (attempt - 1))
+                path.unlink(missing_ok=True)
+                process = subprocess.run(command, capture_output=True, text=True, check=False)
+                status = process.stdout.strip()
+                receipt: Json = {
+                    "url": url,
+                    "http_status": status if re.fullmatch(r"[0-9]{3}", status) else None,
+                    "curl_exit": process.returncode,
+                }
+                row["requests"].append(receipt)
+                if process.returncode == 0 and status == "200":
+                    break
+                retry = (row.get("provider"), status) in {("omicsdi", "404"), ("ncbi-gds", "500")}
+                if process.returncode != 22 or not retry or attempt >= 3 or not retries_left:
+                    raise ValueError("source unavailable")
+                save()
+                retries_left -= 1
+                attempt += 1
             data = path.read_bytes()
             path.unlink()
             if len(data) >= MAX_BYTES:
