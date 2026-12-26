@@ -1,0 +1,171 @@
+{
+  "topic": "Scoped public evidence for v1.61.0 database export",
+  "observed_date_utc": "2026-12-26",
+  "source_manifest": {
+    "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json",
+    "sha256": "f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a"
+  },
+  "prior_receipt": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+    "sha256": "50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c",
+    "run_id": 51808172263,
+    "observed_gzip_sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+    "scope": "Observed by the prior Actions run. No response body was requested in this panel review."
+  },
+  "tag": {
+    "url": "https://api.github.com/repos/cpicpgx/cpic-data/git/ref/tags/v1.61.0",
+    "observed_utc": "2026-12-26T01:04:06+00:00",
+    "status": 200,
+    "bytes": 345,
+    "sha256": "2ee6e8dc353615611d48b379a593eec6b411de68498e709f8e3c674145f1c627",
+    "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+    "tag": "v1.61.0"
+  },
+  "release": {
+    "url": "https://api.github.com/repos/cpicpgx/cpic-data/releases/tags/v1.61.0",
+    "observed_utc": "2026-12-26T01:04:06+00:00",
+    "status": 200,
+    "bytes": 2891,
+    "sha256": "778a04e3ba30573a15a6fee9553f3af212ce5133e8152c8ddeeae4f71c01bcb4",
+    "id": 424815163,
+    "html_url": "https://github.com/cpicpgx/cpic-data/releases/tag/v1.61.0",
+    "published_at": "2026-10-26T21:58:05Z",
+    "updated_at": "2026-10-26T22:22:13Z",
+    "immutable": false,
+    "draft": false,
+    "prerelease": false,
+    "number_of_github_assets": 0,
+    "body_exact_export_link": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz"
+  },
+  "provider_head": {
+    "verb": "HEAD",
+    "url": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz",
+    "stamp": "2026-12-26T01:05:07+00:00",
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Content-Digest": null,
+      "Content-Length": "3862754",
+      "Content-MD5": null,
+      "Content-Type": "application/sql",
+      "Date": "Sat, 26 Dec 2026 01:05:09 GMT",
+      "Digest": null,
+      "ETag": "\"43fdee543c6ebdc83404a18cd45ddd73\"",
+      "Last-Modified": "Mon, 26 Oct 2026 22:21:49 GMT",
+      "Repr-Digest": null,
+      "X-Amz-Checksum-Sha256": null,
+      "X-Amz-Version-Id": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+      "X-Goog-Hash": null
+    },
+    "status": 200
+  },
+  "conditional_head": {
+    "stamp": "2026-12-26T01:05:19+00:00",
+    "method": "HEAD",
+    "request": {
+      "x-amz-checksum-mode": "ENABLED",
+      "If-Match": "\"43fdee543c6ebdc83404a18cd45ddd73\""
+    },
+    "status": 200,
+    "headers": {
+      "content-length": "3862754",
+      "last-modified": "Mon, 26 Oct 2026 22:21:49 GMT",
+      "x-amz-version-id": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+      "etag": "\"43fdee543c6ebdc83404a18cd45ddd73\""
+    }
+  },
+  "opaque_object_id": "Both HEAD observations agree on the object version and ETag. The ETag is not a declared checksum. No provider digest established.",
+  "pinned_terms": {
+    "url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/LICENSE.md",
+    "observed_utc": "2026-12-26T01:04:06+00:00",
+    "status": 200,
+    "bytes": 3234,
+    "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3",
+    "github_blob": "81c504256332202d6527205483ab3de8789a82cc",
+    "html_url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/LICENSE.md"
+  },
+  "later_terms": {
+    "url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/5ee5faf059211ff4636573aedda0eafc94deb1fc/LICENSE.md",
+    "observed_utc": "2026-12-26T01:05:44+00:00",
+    "status": 200,
+    "bytes": 3234,
+    "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3"
+  },
+  "rendered_policy": {
+    "url": "https://www.clinpgx.org/page/dataUsagePolicy",
+    "observed_utc": "2026-12-26T01:04:40+00:00",
+    "title": "Data Usage Policy",
+    "status": 200,
+    "displayed_last_modified": "11/06/2026",
+    "body_inner_text_utf8_stripped_sha256": "4ef222781a4f05330c2d8effa8e3a2aed7c4226b155041feeb7b9338b701bc54",
+    "first_policy_line": "Data Usage Policy",
+    "policy_section_utf8_bytes": 8759,
+    "policy_section_sha256": "1f7c15128cea0cd44cb00630a0066fbc0ce586f8d35be102c1a80ba9b037d5ba"
+  },
+  "rendered_policy_repeat": {
+    "url": "https://www.clinpgx.org/page/dataUsagePolicy",
+    "observed_utc": "2026-12-26T01:05:42+00:00",
+    "title": "Data Usage Policy",
+    "status": 200,
+    "displayed_last_modified": "11/06/2026",
+    "body_inner_text_utf8_stripped_sha256": "4ef222781a4f05330c2d8effa8e3a2aed7c4226b155041feeb7b9338b701bc54",
+    "first_policy_line": "Data Usage Policy",
+    "policy_section_utf8_bytes": 8759,
+    "policy_section_sha256": "1f7c15128cea0cd44cb00630a0066fbc0ce586f8d35be102c1a80ba9b037d5ba"
+  },
+  "rendered_cpic_terms": {
+    "url": "https://www.clinpgx.org/page/cpicLicensing",
+    "observed_utc": "2026-12-26T01:05:37+00:00",
+    "title": "Licensing and terms of use for CPIC content",
+    "status": 200,
+    "displayed_last_modified": "11/13/2025",
+    "body_inner_text_utf8_stripped_sha256": "4ba88ad9029d940eecf4988b27a1eaeb41ea5ade87ad25527cedee3da9b174a9",
+    "first_policy_line": "Licensing and terms of use for CPIC content",
+    "policy_section_utf8_bytes": 3243,
+    "policy_section_sha256": "a8958ec2e65ea7bed7968b5475fa467c59180dab90f3392cd718f6ac1143f900"
+  },
+  "render_method": "Public ClinPGx policy pages in clean headless Chromium. Strip outer whitespace from body.innerText. Take from first_policy_line through the displayed last modified date without trailing LF before the About ClinPGx footer. Hash UTF-8 with LF. Dynamic banners are excluded from the policy section.",
+  "distribution_documentation": {
+    "url": "https://raw.githubusercontent.com/wiki/cpicpgx/cpic-data/Home.md",
+    "observed_utc": "2026-12-26T01:05:08+00:00",
+    "status": 200,
+    "bytes": 21944,
+    "sha256": "c1e1b3b41958483e7494b8108563a6bb207c08be82636d4ac316c55702899991",
+    "sections": [
+      "License & Citation",
+      "Releases",
+      "Every DB export in every release includes all table definitions and data."
+    ]
+  },
+  "linked_terms": {
+    "cc0": {
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "observed_utc": "2026-12-26T01:05:44+00:00",
+      "status": 200,
+      "bytes": 33023,
+      "sha256": "8ee54734cec027a1425096df5f852aec68f4ed0680dbd2dbbe5ae18f0e27b3de"
+    },
+    "bysa": {
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+      "observed_utc": "2026-12-26T01:05:44+00:00",
+      "status": 200,
+      "bytes": 52445,
+      "sha256": "9e99bdab4fd31bb2247c586f8201da927548fe664cc92edfbce41d40e92997e5"
+    },
+    "hubterms": {
+      "url": "https://huggingface.co/terms-of-service",
+      "observed_utc": "2026-12-26T01:06:11+00:00",
+      "status": 200,
+      "bytes": 122072,
+      "sha256": "1714e13aefaf5c3063ac0992a6af377f3b9dd5390503fd2e2152da9ff46525a9"
+    }
+  },
+  "interpretation": [
+    "The CPIC License section extends terms to the database and API. CC0 covers CPIC curated content. Preserve primary source, relevant citations, current-guidance notice, version, date, URL, service-mark citation and disclaimer. The provider separately restricts logo and acronym reproduction.",
+    "ClinPGx/PharmGKB materials have CC BY-SA 4.0 terms including credit, links, change notice and share-alike obligations. The site terms also address research use, privacy and intent to sell. This does not relicense CPIC curated content or supply third-party rights.",
+    "The SQL export also includes structure and administrative material. The release link and an unchanged version identifier are useful source evidence but do not clear every byte. Separate whole-file disclosure and rights classification from attribution for the curated subset.",
+    "The Hub requires a right to publish and respects applicable open-source and Creative Commons licenses. Avoid a blanket CC0 label on mixed content. Do not infer a right to use a mark from a data license."
+  ],
+  "no_export_download": true,
+  "sql_executed": false,
+  "scope": "Independent terms and identity review only. No publication authorization or transfer credit."
+}

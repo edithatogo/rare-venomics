@@ -87,19 +87,30 @@ jobs:
           umask 077
           work=$(mktemp -d)
           trap 'rm -rf "$work"' EXIT
+          test "$GITHUB_REPOSITORY_ID" = 1467227964
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           manifest='research/releases/2026-12-06-cpic-change-history/source-manifest.json'
           pin=f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a
           printf '%s  %s\n' "$pin" "$manifest" | sha256sum --check
           url='https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz'
           jq -e --arg url "$url" '.source_tag == "v1.61.0" and [.excluded[].source] == [$url]' "$manifest" >/dev/null
-          code=$(curl --disable --fail --silent --show-error --proto '=https' --connect-timeout 15 --max-time 90 --retry 1 --max-filesize 3862754 --output "$work/archive.gz" --write-out '%{http_code}' "$url")
-          test "$code" = 200
+          version='mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj'
+          etag='43fdee543c6ebdc83404a18cd45ddd73'
+          code=$(curl --disable --fail --silent --show-error --proto '=https' \
+            --header "If-Match: \"$etag\"" --connect-timeout 15 --max-time 90 --retry 1 \
+            --max-filesize 3862754 --output "$work/archive.gz" \
+            --write-out '%{http_code} %header{x-amz-version-id} %header{etag}' "$url")
+          test "$code" = "200 $version \"$etag\""
           python3 -I scripts/pgx_cpic_export.py < "$work/archive.gz" > "$work/summary.json"
           hash=$(sha256sum "$work/archive.gz" | cut -d ' ' -f 1)
           rm "$work/archive.gz"
-          jq -e --arg revision "$GITHUB_SHA" --arg sha "$hash" --arg pin "$pin" '
-            select(.sha256 == $sha and .publication == false and .sql_executed == false)
-            | . + {source_revision:$revision, manifest_sha256:$pin, source_tag:"v1.61.0"}
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          jq -e --arg revision "$GITHUB_SHA" --arg sha "$hash" --arg pin "$pin" --arg version "$version" --arg etag "$etag" '
+            select(.schema_version == 2 and .sha256 == $sha and .publication == false and .sql_executed == false)
+            | select(.copy_sections == 24 and (.sections | length) == .copy_sections)
+            | . + {source_revision:$revision, manifest_sha256:$pin, source_tag:"v1.61.0", provider_version:$version, etag:$etag}
           ' "$work/summary.json" > "$RUNNER_TEMP/cpic-export.json"
       - name: Preserve only the database export measurements
         if: steps.export.outcome == 'success'

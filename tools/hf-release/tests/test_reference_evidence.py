@@ -325,6 +325,132 @@ class ReferenceEvidenceTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ref.pub.ReleaseError):
                 ref.validate_run({**self.producer(), **change})
 
+    def companion(self):
+        self.stack.enter_context(
+            patch.dict("os.environ", {"GITHUB_EVENT_NAME": "workflow_dispatch"})
+        )
+        self.stack.enter_context(patch.object(ref.gate, "require_context"))
+        self.current = self.stack.enter_context(patch.object(ref.gate, "require_current_source"))
+        alternative = {
+            **self.source,
+            "run_id": 12,
+            "artifact_id": 13,
+            "artifact_name": "later",
+            "source_revision": "d" * 40,
+            "expanded_bytes": sum(len(v) for v in self.contents.values()),
+        }
+        self.stack.enter_context(patch.object(ref, "COMPARISON", alternative))
+        self.stack.enter_context(
+            patch.object(ref, "RESOURCE_SHA256", digest(self.contents["reference-objects.tsv"]))
+        )
+        self.network()
+        self.run.return_value.stdout = encoded({**self.producer(), "id": 12, "head_sha": "d" * 40})
+        self.download.side_effect = lambda source, path: path.write_bytes(self.archive)
+        return alternative
+
+    def test_independent_comparison_reads_only_four_members_and_never_publishes(self):
+        other = self.companion()
+        self.accept_synthetic_review()
+        record = {}
+        names = []
+        read = zipfile.ZipFile.open
+
+        def watch(archive, name, *args, **kwargs):
+            names.append(name)
+            return read(archive, name, *args, **kwargs)
+
+        with patch.object(zipfile.ZipFile, "open", watch):
+            ref.compare(self.root, self.work, REVISION, record)
+        self.assertEqual(set(names), set(self.contents) - {"sample-private.txt"})
+        self.assertEqual(record["status"], "comparison_verified")
+        self.assertFalse(record["private_archive_verified"])
+        self.assertFalse(record["publication"])
+        self.assertEqual(record["compared_artifact"], other)
+        self.assertEqual(record["original_artifact_id"], self.source["artifact_id"])
+        self.assertEqual(record["member_checks"]["denominator_rows"], 3)
+        self.assertEqual(
+            [v["sha256"] for v in record["members"]],
+            [digest(self.contents[n]) for n in ref.MEMBERS],
+        )
+        self.assertEqual(self.download.call_args.args[0]["artifact_id"], 13)
+        self.assertEqual(self.download.call_args.args[0]["head_revision"], "d" * 40)
+        self.assertFalse(self.work.exists())
+        self.assertNotIn("SENTINEL", str(record))
+        self.api_factory.assert_not_called()
+        self.commit.assert_not_called()
+
+    def test_comparison_requires_exact_producer_inventory_and_resource_receipt(self):
+        other = self.companion()
+        for field, bad in (
+            ("source_revision", REVISION),
+            ("run_id", 3),
+            ("size_bytes", 1),
+            ("sha256", "f" * 64),
+            ("member_count", 1),
+            ("expanded_bytes", 1),
+        ):
+            with self.subTest(field=field), patch.dict(other, {field: bad}):
+                with self.assertRaises(ref.pub.ReleaseError):
+                    ref.compare(self.root, self.work, REVISION, {})
+                self.assertFalse(self.work.exists())
+        with (
+            patch.object(ref, "RESOURCE_SHA256", "f" * 64),
+            self.assertRaises(ref.pub.ReleaseError),
+        ):
+            ref.compare(self.root, self.work, REVISION, {})
+        self.assertFalse(self.work.exists())
+        self.work.mkdir()
+        owner = self.work / "owner"
+        owner.touch()
+        with self.assertRaises(ref.pub.ReleaseError):
+            ref.compare(self.root, self.work, REVISION, {})
+        self.assertTrue(owner.exists())
+        self.api_factory.assert_not_called()
+
+    def test_comparison_must_stay_on_manually_selected_current_main(self):
+        self.companion()
+        with (
+            patch.dict("os.environ", {"GITHUB_EVENT_NAME": "pull_request"}),
+            self.assertRaises(ref.pub.ReleaseError),
+        ):
+            ref.compare(self.root, self.work, REVISION, {})
+        self.download.assert_not_called()
+        self.current.side_effect = [None, ref.gate.GateError("stale main")]
+        receipt = {}
+        with self.assertRaises(ref.gate.GateError):
+            ref.compare(self.root, self.work, REVISION, receipt)
+        self.assertNotIn("status", receipt)
+        self.assertFalse(self.work.exists())
+        self.commit.assert_not_called()
+
+    def test_comparison_rejects_unsafe_unselected_entries(self):
+        other = self.companion()
+        self.contents["../escape"] = b"ignored"
+        self.archive = archive_bytes(self.contents)
+        other.update(
+            member_count=len(self.contents),
+            size_bytes=len(self.archive),
+            expanded_bytes=sum(len(v) for v in self.contents.values()),
+            sha256=digest(self.archive),
+        )
+        with self.assertRaises(ref.pub.ReleaseError):
+            ref.compare(self.root, self.work, REVISION, {})
+        self.assertFalse(self.work.exists())
+
+    def test_comparison_command_excludes_upload_and_unknown_producers(self):
+        self.companion()
+        out = self.base / "proof.json"
+        args = ["--source-revision", REVISION, "--work", str(self.work), "--receipt", str(out)]
+        for flags in (["--compare-run", "13"], ["--compare-run", "12", "--upload"]):
+            with patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
+                ref.main(args + flags)
+            self.assertFalse(out.exists())
+        with patch.object(ref, "ROOT", self.root):
+            self.assertEqual(ref.main(args + ["--compare-run", "12"]), 0)
+        self.assertEqual(json.loads(out.read_bytes())["status"], "comparison_verified")
+        self.api_factory.assert_not_called()
+        self.commit.assert_not_called()
+
     def test_only_two_exact_members_leave_carrier(self):
         archive = self.base / "carrier.zip"
         archive.write_bytes(self.archive)

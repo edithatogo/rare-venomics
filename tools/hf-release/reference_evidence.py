@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -53,6 +54,20 @@ SOURCE = {
     "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
     "member_count": 102,
 }
+# Comparison only. Neither the source contract nor its publication path accepts this ZIP.
+COMPARISON = {
+    **SOURCE,
+    "artifact_id": 17368109714,
+    "artifact_name": "native-reference-4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+    "run_id": 50624402656,
+    "source_revision": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+    "size_bytes": 88441473,
+    "sha256": "714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+    "member_count": 173,
+    "expanded_bytes": 876323082,
+}
+# Original reference-objects.tsv, recorded in native-resource-identity-receiving.json.
+RESOURCE_SHA256 = "30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d"
 NATIVE_NOTICES = (
     "package\tversion\tlicense\n"
     "sesameData\t1.28.0\tArtistic-2.0\n"
@@ -199,25 +214,27 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
         gate.require_current_source(revision, time.monotonic() + 30)
 
 
-def artifact_source() -> replay.Artifact:
+def artifact_source(record: Record | None = None) -> replay.Artifact:
+    record = SOURCE if record is None else record
     return cast(
         replay.Artifact,
         {
-            **SOURCE,
-            "head_revision": SOURCE["source_revision"],
-            "checkout_revision": SOURCE["source_revision"],
+            **record,
+            "head_revision": record["source_revision"],
+            "checkout_revision": record["source_revision"],
             "source_path": "private-carrier.zip",
             "zip_members": {},
         },
     )
 
 
-def validate_run(value: Record) -> None:
+def validate_run(value: Record, record: Record | None = None) -> None:
+    record = SOURCE if record is None else record
     expected = {
-        "id": SOURCE["run_id"],
-        "run_attempt": SOURCE["run_attempt"],
-        "path": SOURCE["workflow_path"],
-        "head_sha": SOURCE["source_revision"],
+        "id": record["run_id"],
+        "run_attempt": record["run_attempt"],
+        "path": record["workflow_path"],
+        "head_sha": record["source_revision"],
         "head_branch": "main",
         "event": "push",
         "status": "completed",
@@ -231,12 +248,13 @@ def validate_run(value: Record) -> None:
         "reference producer run differs",
     )
     for key in ("repository", "head_repository"):
-        repository = value.get(key)
+        candidate = value.get(key)
+        require(isinstance(candidate, dict), "reference producer repository differs")
+        repository = cast(Record, candidate)
         require(
-            isinstance(repository, dict)
-            and type(repository.get("id")) is int
-            and repository["id"] == SOURCE["repository_id"]
-            and repository.get("full_name") == SOURCE["repository"],
+            type(repository.get("id")) is int
+            and repository["id"] == record["repository_id"]
+            and repository.get("full_name") == record["repository"],
             "reference producer repository differs",
         )
 
@@ -280,17 +298,18 @@ def validate_fields(directory: Path) -> Record:
 
 
 def qualify(
-    archive: Path, directory: Path, manifest: pub.Manifest
+    archive: Path, directory: Path, manifest: pub.Manifest, *, comparison: bool = False
 ) -> tuple[list[pub.Payload], Record]:
-    source = artifact_source()
+    record = COMPARISON if comparison else SOURCE
+    source = artifact_source(record)
     pub.verify_file(
         archive,
         cast(
             pub.ObjectFields,
             {
                 "path_in_repo": "private-carrier.zip",
-                "size_bytes": SOURCE["size_bytes"],
-                "sha256": SOURCE["sha256"],
+                "size_bytes": record["size_bytes"],
+                "sha256": record["sha256"],
                 "redistribution_basis": "Private carrier inspection only; no archive publication",
             },
         ),
@@ -298,13 +317,30 @@ def qualify(
     with zipfile.ZipFile(archive) as zipped:
         items = zipped.infolist()
         require(
-            len(items) == SOURCE["member_count"]
-            and all(0 <= item.file_size <= MAX_MEMBER for item in items)
-            and sum(item.file_size for item in items) <= MAX_UNPACKED,
+            len(items) == record["member_count"]
+            and all(0 <= item.file_size <= MAX_MEMBER for item in items),
             "reference archive resource bound differs",
         )
         source["zip_members"] = {item.filename: item.file_size for item in items}
-    replay.validate_archive(archive, source)
+    expanded = sum(item.file_size for item in items)
+    if comparison:
+        # Verify the transport digest and the entire index. Never inflate unrelated files.
+        require(
+            expanded == record["expanded_bytes"] and len(source["zip_members"]) == len(items),
+            "comparison index differs",
+        )
+        for item in items:
+            pub.relative_path(item.filename)
+            require(
+                not item.is_dir()
+                and not stat.S_ISLNK(item.external_attr >> 16)
+                and not item.flag_bits & 1
+                and item.orig_filename == item.filename,
+                "unsafe comparison member",
+            )
+    else:
+        require(expanded <= MAX_UNPACKED, "reference archive expansion exceeds limit")
+        replay.validate_archive(archive, source)
     directory.mkdir()
     payloads: list[pub.Payload] = []
     with zipfile.ZipFile(archive) as zipped:
@@ -324,6 +360,11 @@ def qualify(
             )
             support[name] = zipped.read(name).decode("utf-8")
     require(support["annotation-source-notices.tsv"] == NATIVE_NOTICES, "native notices differ")
+    if comparison:
+        require(
+            pipeline.digest(support["reference-objects.tsv"].encode()) == RESOURCE_SHA256,
+            "comparison differs from the historical resource inventory",
+        )
     resources = list(csv.DictReader(support["reference-objects.tsv"].splitlines(), delimiter="\t"))
     require(
         bool(resources)
@@ -353,6 +394,82 @@ def qualify(
     }
 
 
+def require_empty_work(root: Path, work: Path) -> None:
+    require(
+        work.resolve() == work.absolute()
+        and not work.resolve().is_relative_to(root.resolve())
+        and not work.exists(),
+        "reference work requires a new external path",
+    )
+
+
+def receive_carrier(
+    work: Path, manifest: pub.Manifest, *, comparison: bool
+) -> tuple[list[pub.Payload], Record]:
+    record = COMPARISON if comparison else SOURCE
+    run = subprocess.run(
+        [
+            "gh",
+            "api",
+            f"repos/{gate.REPOSITORY}/actions/runs/{record['run_id']}"
+            f"/attempts/{record['run_attempt']}",
+        ],
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+    validate_run(pipeline.load_json(run.stdout), record)
+    archive = work / "private-carrier.zip"
+    replay.download_artifact(artifact_source(record), archive)
+    return qualify(archive, work / "selected", manifest, comparison=comparison)
+
+
+def require_comparison(root: Path, revision: str) -> None:
+    require_source(root, revision, False)
+    require(
+        os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch",
+        "reference comparison requires a manual run",
+    )
+    gate.require_context(revision)
+    gate.require_current_source(revision, time.monotonic() + 30)
+
+
+def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
+    """Check public producer evidence only. This route cannot build or commit a release."""
+    require_comparison(root, revision)
+    work = pub.local_path(work.absolute().parent, work.name)
+    require_empty_work(root, work)
+    raw = pub.local_path(root, MANIFEST_PATH).read_bytes()
+    manifest, review = read_contract(
+        raw,
+        pub.local_path(root, REVIEW_PATH).read_bytes(),
+        pub.local_path(root, NOTICE_PATH).read_bytes(),
+    )
+    receipt.update(
+        publication=False,
+        private_archive_verified=False,
+        original_artifact_id=SOURCE["artifact_id"],
+        compared_artifact=COMPARISON,
+        review_decision=review["decision"],
+        manifest_sha256=pipeline.digest(raw),
+    )
+    work.mkdir(mode=0o700)
+    try:
+        payloads, checks = receive_carrier(work, manifest, comparison=True)
+        require_comparison(root, revision)
+        receipt.update(
+            status="comparison_verified",
+            member_checks=checks,
+            resource_table_sha256=RESOURCE_SHA256,
+            members=[
+                {"name": Path(p.path_in_repo).name, "size_bytes": p.size_bytes, "sha256": p.sha256}
+                for p in payloads
+            ],
+        )
+    finally:
+        shutil.rmtree(work)
+
+
 def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Record) -> None:
     from huggingface_hub import HfApi
 
@@ -371,12 +488,7 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
     if upload:
         require_approval(review)
         receipt["strict_gate"] = gate.wait_for_strict(revision)
-    require(
-        work.resolve() == work.absolute()
-        and not work.resolve().is_relative_to(root.resolve())
-        and not work.exists(),
-        "reference work requires a new external path",
-    )
+    require_empty_work(root, work)
     public = HfApi(token=False)
     info = public.repo_info(pub.HUB_REPOSITORY, repo_type="dataset")
     require(info.private is False, "reference target is not the existing public dataset")
@@ -409,21 +521,7 @@ def preserve(root: Path, work: Path, revision: str, upload: bool, receipt: Recor
         return
     work.mkdir(mode=0o700)
     try:
-        run = subprocess.run(
-            [
-                "gh",
-                "api",
-                f"repos/{gate.REPOSITORY}/actions/runs/{SOURCE['run_id']}"
-                f"/attempts/{SOURCE['run_attempt']}",
-            ],
-            check=True,
-            capture_output=True,
-            timeout=30,
-        )
-        validate_run(pipeline.load_json(run.stdout))
-        archive = work / "private-carrier.zip"
-        replay.download_artifact(artifact_source(), archive)
-        payloads, checks = qualify(archive, work / "selected", manifest)
+        payloads, checks = receive_carrier(work, manifest, comparison=False)
         notice_obj = next(obj for obj in manifest["objects"] if obj["kind"] == "metadata")
         payloads += [pub.verify_file(pub.local_path(root, NOTICE_PATH), notice_obj), review_payload]
         payloads = pub.release_payloads(manifest, raw, payloads, revision)
@@ -474,7 +572,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--receipt", required=True, type=Path)
-    parser.add_argument("--upload", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--upload", action="store_true")
+    mode.add_argument("--compare-run", choices=[str(COMPARISON["run_id"])])
     args = parser.parse_args(argv)
     destination = receipt_path(args.receipt, args.work)
     receipt: Record = {
@@ -488,7 +588,10 @@ def main(argv: list[str] | None = None) -> int:
         "whole_archive_publication": False,
     }
     try:
-        preserve(ROOT, args.work, args.source_revision, args.upload, receipt)
+        if args.compare_run:
+            compare(ROOT, args.work, args.source_revision, receipt)
+        else:
+            preserve(ROOT, args.work, args.source_revision, args.upload, receipt)
         code = 0
     except Exception as error:
         receipt.update(status="failed", failure_type=type(error).__name__)

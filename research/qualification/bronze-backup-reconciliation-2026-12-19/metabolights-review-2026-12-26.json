@@ -1,0 +1,567 @@
+{
+  "record_type": "metabolights_public_release_and_redistribution_review",
+  "observed_utc": "2026-12-26",
+  "provider_policy": {
+    "url": "https://www.ebi.ac.uk/metabolights/datapolicy",
+    "version": "1.0.2",
+    "updated": "2026-09-25",
+    "retrieved_utc": "2026-12-26T01:11:57+00:00",
+    "status": 200,
+    "rendered_body_sha256": "2d1ee6b7f8ba7060a2ab3b072f13863ef9aaa2793d512e5811e37a6bebd61826",
+    "section_sha256": "dfd63addd827b5041cbf0865c56b9c713a38dabe6ff4441344f093cf35b8ade6",
+    "section_bytes": 6767,
+    "rendering": "Clean Chromium public view, body.innerText with outer whitespace removed, UTF-8 with LF. Policy section from Guidelines for submitted datasets to MetaboLights through Contact the MetaboLights team excluding footer and trailing blank lines.",
+    "clauses": [
+      "General Statements, free public access",
+      "General Statements, submitters are responsible for open sharing and access and benefit-sharing obligations",
+      "Dataset Licenses, earlier than April 2025 uses EMBL-EBI terms",
+      "Data Reuse Guidelines, credit dataset, publication and provenance"
+    ]
+  },
+  "ebi_terms": {
+    "url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "status": 200,
+    "retrieved_utc": "2026-12-26T01:10:58+00:00",
+    "sha256": "f0e32be0b599c81273f2197f5c2cf7a7d18ec2e8587e87ddd246b36b89100ab2",
+    "revised": "2026-10-14",
+    "clauses": [
+      "General",
+      "Data Resources and Tools",
+      "Data"
+    ]
+  },
+  "new_submission_guidance": {
+    "url": "https://ebi-metabolights.github.io/guides/Submission_Guide/",
+    "status": 200,
+    "retrieved_utc": "2026-12-26T01:11:13+00:00",
+    "sha256": "77638599f00bd4caebb31acb5f0c2b13971feb2eb1dd71096e15e60ffc5cb075",
+    "clause": "Study type, Contacts and Data Policy. Current submission choices of CC0 or CC BY 4.0 are not evidence of a legacy election."
+  },
+  "published_api_contract": {
+    "url": "https://www.ebi.ac.uk/metabolights/ws/api/spec.json",
+    "status": 200,
+    "retrieved_utc": "2026-12-26T01:11:13+00:00",
+    "sha256": "54b78d8e65ba456056c07128d329573379c6b9f49b3d3653f02ae05c9dc3d167"
+  },
+  "interpretation": [
+    "The open study status and the matching licence declarations on the announcement and MHD record for each accession affirm EMBL-EBI terms. The first submission, not a later revision or catalogue refresh, determines the historical cutoff.",
+    "EMBL-EBI imposes no additional restrictions on redistribution beyond owner terms, subject to its stated exceptions. Contributors retain ownership. Users remain responsible for copyright, rights of others, applicable privacy and access and benefit sharing.",
+    "A public administrative catalogue can retain study IDs, release dates, version, file identities, source links, dates and attribution. Do not mirror personal contact details from the source metadata.",
+    "The provider terms support redistribution of eligible intact public files when no contrary original-owner, third-party or disclosure restriction applies. Neither a blanket CC0 label nor the article licence applies to the entire deposit. Credit the dataset submitters and originating publication, cite the study link and version, retain attribution and terms, and check file-specific notices and disclosure.",
+    "The provider hash records and path values have not been verified against original file payloads in this review. Metadata-only evidence cannot count as an upload or as full source coverage."
+  ],
+  "scope": [
+    "The public announcement, MHD catalogue, named digest indexes, metadata revision indexes, public APIs and open directory indexes were read as metadata. No deposited payload, controlled record, sample file or archive was downloaded.",
+    "The directory count includes the current union of data and metadata checksum paths, two catalogues, three current control files and both historical metadata snapshots with their controls. Results in the announcement are a subset of the metadata hash list. Four extra data paths per deposit are in the published hash list and file API.",
+    "Names in complete checksum indexes are compared as exact strings to URL-decoded relative directory paths. Hash counts refer to distinct paths even if file content repeats. Path-pair index hashes use SHA-256 of compact ASCII JSON sorted [path, digest] rows without a trailing LF. For the directory index the path identifies each relative listing page including an empty root, and the digest is SHA-256 of that page.",
+    "Revision numbers and provider timestamps quote the changelog as supplied. Portal publication and submission timestamps are in Unix milliseconds and converted to UTC. The provider studySize value is reported as supplied, without inferring a complete byte census."
+  ],
+  "observed_retries": [
+    "During a preliminary metadata pass, one MTBLS9306 data checksum index request and one MTBLS5430 revision-01 hash directory index returned HTTP 503. Both were received successfully on later reads."
+  ],
+  "records": [
+    {
+      "accession": "MTBLS9306",
+      "started": "2026-12-26T01:16:50+00:00",
+      "sources": {
+        "portal": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/public/study/MTBLS9306",
+          "utc": "2026-12-26T01:16:50+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "b80e1208c65367539b25da32480bcb0ff1318673c432f123677573a0ad8ad470",
+          "metadata_bytes": 88522,
+          "attempts": [
+            200
+          ]
+        },
+        "announcement": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/MTBLS9306.announcement.json",
+          "utc": "2026-12-26T01:16:51+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "dbcae38b13539c0bde8232eb0308f6559a279883b83332c751466407a05d065e",
+          "metadata_bytes": 53141,
+          "attempts": [
+            200
+          ]
+        },
+        "mhd": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/MTBLS9306.mhd.json",
+          "utc": "2026-12-26T01:16:53+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "6c087ce55cb948db08016551beeb530d84ee9954d220e985f6dd7815363825de",
+          "metadata_bytes": 605994,
+          "attempts": [
+            200
+          ]
+        },
+        "data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:16:58+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "ac1717ecba3dbf43d5559f1bc5c53a05c945a21a3993571da0f1187a2d51d0c4",
+          "metadata_bytes": 7197,
+          "attempts": [
+            200
+          ]
+        },
+        "metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:16:59+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "737b4de9fd33f46292212b487ddbd302e245dba9723b6e9847b2124e399331d0",
+          "metadata_bytes": 766,
+          "attempts": [
+            200
+          ]
+        },
+        "files_scope": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9306/public-data-files?file_match=true&folder_match=false",
+          "utc": "2026-12-26T01:16:59+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "18e72d2bbfb95f189aa2070ae48d65553d8d07ce6501949feda2609c5fca049c",
+          "metadata_bytes": 3381,
+          "attempts": [
+            200
+          ]
+        },
+        "root_scope": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS9306/files/tree?include_sub_dir=true&include_internal_files=false&location=study",
+          "utc": "2026-12-26T01:17:00+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "dd62e5f4c4229a996e7d81d04d8ebac286fd3994c23977a17bbeffc38790c857",
+          "metadata_bytes": 2545,
+          "attempts": [
+            200
+          ]
+        },
+        "1_data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/METADATA_REVISIONS/MTBLS9306_01/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:17:00+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "ac1717ecba3dbf43d5559f1bc5c53a05c945a21a3993571da0f1187a2d51d0c4",
+          "metadata_bytes": 7197,
+          "attempts": [
+            200
+          ]
+        },
+        "1_metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/METADATA_REVISIONS/MTBLS9306_01/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:17:01+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "9712214b13efd6dd31050005e98e15cb936de37592fbc56ab59249768763e707",
+          "metadata_bytes": 766,
+          "attempts": [
+            200
+          ]
+        },
+        "2_data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/METADATA_REVISIONS/MTBLS9306_02/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:17:01+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "ac1717ecba3dbf43d5559f1bc5c53a05c945a21a3993571da0f1187a2d51d0c4",
+          "metadata_bytes": 7197,
+          "attempts": [
+            200
+          ]
+        },
+        "2_metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/METADATA_REVISIONS/MTBLS9306_02/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:17:02+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "737b4de9fd33f46292212b487ddbd302e245dba9723b6e9847b2124e399331d0",
+          "metadata_bytes": 766,
+          "attempts": [
+            200
+          ]
+        }
+      },
+      "portal": {
+        "studyIdentifier": "MTBLS9306",
+        "studyStatus": "PUBLIC",
+        "publicStudy": true,
+        "studySubmissionDate": 1704672000000,
+        "studyPublicReleaseDate": 1705536000000,
+        "revisionNumber": 2,
+        "revisionDatetime": "2025-09-08T09:36:36.391566",
+        "updateDate": 1776206812123,
+        "studySize": 7439368192
+      },
+      "dates": {
+        "studySubmissionDate": "2024-01-08T00:00:00.000Z",
+        "studyPublicReleaseDate": "2024-01-18T00:00:00.000Z",
+        "updateDate": "2026-04-14T22:46:52.123Z"
+      },
+      "policy": {
+        "license": "https://www.ebi.ac.uk/about/terms-of-use/",
+        "license_name": "EMBL-EBI Terms of Use",
+        "repository_revision": 2,
+        "repository_revision_datetime": "2025-09-08T09:36:36.391566",
+        "created_at": "2026-10-17T22:49:32.105288Z",
+        "submission_date": "2024-01-08T00:00:00",
+        "public_release_date": "2024-01-18T00:00:00",
+        "both_documents_agree": true,
+        "mhd_sha256_verified_against_announcement": "6c087ce55cb948db08016551beeb530d84ee9954d220e985f6dd7815363825de"
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "revision_datetime": "2024-01-18T00:00:00"
+        },
+        {
+          "revision": 2,
+          "revision_datetime": "2025-09-08T09:36:36.391566"
+        }
+      ],
+      "index": {
+        "root_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/",
+        "root_index_sha256": "6b5e9b952a7d75fc786ef3a3594899d1f467fbe3c854f70800d26146a29e25b4",
+        "listing_count": 11,
+        "path_count": 93,
+        "index_digest": "c5f700274565e97c2e9bfdc05d2e923de60130c23999ab85fd55decabb9372ca",
+        "utc": "2026-12-26T01:16:58+00:00"
+      },
+      "announcement_declared_counts": {
+        "repository_metadata_file_list": 4,
+        "raw_data_file_list": 60,
+        "result_file_list": 2
+      },
+      "checksum_catalogues": {
+        "data_names": 64,
+        "metadata_names": 6,
+        "disjoint": true,
+        "api_file_names_match_data": true,
+        "api_top_level_non_directories_match_metadata": true,
+        "current_sha256_entries": 70,
+        "current_distinct_sha256": 64,
+        "announced_data_names_covered": true,
+        "announcement_metadata_and_result_lists_cover_metadata": true,
+        "additional_data_names": 4,
+        "additional_by_extension": {
+          ".zip": 2,
+          ".xlsx": 2
+        },
+        "path_digest_pairs_sha256": "02a5e7f1c9344d4ed833a8695dcc98bcfdc5c6a65b4a3fcb528ae1cd57924e0b"
+      },
+      "historical": {
+        "1": {
+          "archived_metadata": 6,
+          "ancillary_inventory_files": 3,
+          "revision_vs_current_data": {
+            "common_paths": 64,
+            "matching_hashes": 64,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "revision_vs_current_metadata": {
+            "common_paths": 6,
+            "matching_hashes": 5,
+            "different_hashes": 1,
+            "left_only": 0,
+            "right_only": 0
+          }
+        },
+        "2": {
+          "archived_metadata": 6,
+          "ancillary_inventory_files": 3,
+          "revision_vs_current_data": {
+            "common_paths": 64,
+            "matching_hashes": 64,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "revision_vs_current_metadata": {
+            "common_paths": 6,
+            "matching_hashes": 6,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          }
+        }
+      },
+      "reconciliation": {
+        "current_file_entries": 70,
+        "current_ancillary_entries": 5,
+        "historical_metadata_and_ancillary_entries": 18,
+        "directory_files": 93,
+        "unexplained_entries": 0,
+        "unlisted_current_catalogue_paths": 0,
+        "observed_file_payload_sha256_count": 0,
+        "transfer_credit": 0,
+        "published": false
+      },
+      "completed": "2026-12-26T01:17:02+00:00",
+      "previous_index_matches": {
+        "root_body_sha256": true,
+        "listing_count": true,
+        "directory_files": true
+      },
+      "proof_sha256": "e85b0a0a429655fcaeccaaebb2cc030e9d1b3d845085fc42b8d510bf29f683f6"
+    },
+    {
+      "accession": "MTBLS5430",
+      "started": "2026-12-26T01:17:02+00:00",
+      "sources": {
+        "portal": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/public/study/MTBLS5430",
+          "utc": "2026-12-26T01:17:02+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "16b7a3f77b52bcda2613db65f38fb17637a7285eb40ddf6e7ff8aa225e3da29a",
+          "metadata_bytes": 194826,
+          "attempts": [
+            200
+          ]
+        },
+        "announcement": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/MTBLS5430.announcement.json",
+          "utc": "2026-12-26T01:17:03+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "8bfb4ca6b8e56eec7c7e803bf5c022a73fc0b49cddb38abbc7d248f06b562246",
+          "metadata_bytes": 219357,
+          "attempts": [
+            200
+          ]
+        },
+        "mhd": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/MTBLS5430.mhd.json",
+          "utc": "2026-12-26T01:17:04+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "e68911665403a4ef65535964a346c06c5ff54d4e3b6c7184dd1977d694e03770",
+          "metadata_bytes": 3835825,
+          "attempts": [
+            200
+          ]
+        },
+        "data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:17:13+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "7bc13de1f33ea7aad4d925ee919918803282707ab037b8736868e023c79701d4",
+          "metadata_bytes": 22842,
+          "attempts": [
+            200
+          ]
+        },
+        "metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:17:13+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "16102a48ae58d2ebbd38f032269eabca9e022d0e87e1dcac38f3c58dfd63b316",
+          "metadata_bytes": 1440,
+          "attempts": [
+            200
+          ]
+        },
+        "files_scope": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS5430/public-data-files?file_match=true&folder_match=false",
+          "utc": "2026-12-26T01:17:14+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "6e5e58bd8d930a5b001c95de451149f02af52272a77e7ec7b5e1ef1281078ed0",
+          "metadata_bytes": 12771,
+          "attempts": [
+            200
+          ]
+        },
+        "root_scope": {
+          "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS5430/files/tree?include_sub_dir=true&include_internal_files=false&location=study",
+          "utc": "2026-12-26T01:17:14+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "67b05f7aeeb2677074ee1add84763ab7566a2b2a73f2cdf9f3bf4d3045b9843f",
+          "metadata_bytes": 4313,
+          "attempts": [
+            200
+          ]
+        },
+        "1_data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/METADATA_REVISIONS/MTBLS5430_01/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:17:15+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "7bc13de1f33ea7aad4d925ee919918803282707ab037b8736868e023c79701d4",
+          "metadata_bytes": 22842,
+          "attempts": [
+            200
+          ]
+        },
+        "1_metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/METADATA_REVISIONS/MTBLS5430_01/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:17:15+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "de896d9ea051732945364d758e76925e93598c48287ec545886d75c0e5cb1386",
+          "metadata_bytes": 1440,
+          "attempts": [
+            200
+          ]
+        },
+        "2_data_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/METADATA_REVISIONS/MTBLS5430_02/HASHES/data_sha256.json",
+          "utc": "2026-12-26T01:17:15+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "7bc13de1f33ea7aad4d925ee919918803282707ab037b8736868e023c79701d4",
+          "metadata_bytes": 22842,
+          "attempts": [
+            200
+          ]
+        },
+        "2_metadata_catalogue": {
+          "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/METADATA_REVISIONS/MTBLS5430_02/HASHES/metadata_sha256.json",
+          "utc": "2026-12-26T01:17:16+00:00",
+          "status": 200,
+          "ct": "application/json",
+          "sha256": "16102a48ae58d2ebbd38f032269eabca9e022d0e87e1dcac38f3c58dfd63b316",
+          "metadata_bytes": 1440,
+          "attempts": [
+            200
+          ]
+        }
+      },
+      "portal": {
+        "studyIdentifier": "MTBLS5430",
+        "studyStatus": "PUBLIC",
+        "publicStudy": true,
+        "studySubmissionDate": 1658275200000,
+        "studyPublicReleaseDate": 1663718400000,
+        "revisionNumber": 2,
+        "revisionDatetime": "2025-09-07T09:19:26.494780",
+        "updateDate": 1776206576318,
+        "studySize": 62085701632
+      },
+      "dates": {
+        "studySubmissionDate": "2022-07-20T00:00:00.000Z",
+        "studyPublicReleaseDate": "2022-09-21T00:00:00.000Z",
+        "updateDate": "2026-04-14T22:42:56.318Z"
+      },
+      "policy": {
+        "license": "https://www.ebi.ac.uk/about/terms-of-use/",
+        "license_name": "EMBL-EBI Terms of Use",
+        "repository_revision": 2,
+        "repository_revision_datetime": "2025-09-07T09:19:26.494780",
+        "created_at": "2026-10-17T22:06:33.427967Z",
+        "submission_date": "2022-07-20T00:00:00",
+        "public_release_date": "2022-09-21T00:00:00",
+        "both_documents_agree": true,
+        "mhd_sha256_verified_against_announcement": "e68911665403a4ef65535964a346c06c5ff54d4e3b6c7184dd1977d694e03770"
+      },
+      "revision_history": [
+        {
+          "revision": 1,
+          "revision_datetime": "2022-09-21T00:00:00"
+        },
+        {
+          "revision": 2,
+          "revision_datetime": "2025-09-07T09:19:26.494780"
+        }
+      ],
+      "index": {
+        "root_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/",
+        "root_index_sha256": "c666ac33ecd7643248cfc708dc111e41e624930fa50bf599f75fc8049b2f5896",
+        "listing_count": 15,
+        "path_count": 209,
+        "index_digest": "a715b85353ca2517917b653b46821d36933b4d49113b86ef668122dd606f8136",
+        "utc": "2026-12-26T01:17:13+00:00"
+      },
+      "announcement_declared_counts": {
+        "repository_metadata_file_list": 6,
+        "raw_data_file_list": 164,
+        "result_file_list": 4
+      },
+      "checksum_catalogues": {
+        "data_names": 168,
+        "metadata_names": 10,
+        "disjoint": true,
+        "api_file_names_match_data": true,
+        "api_top_level_non_directories_match_metadata": true,
+        "current_sha256_entries": 178,
+        "current_distinct_sha256": 178,
+        "announced_data_names_covered": true,
+        "announcement_metadata_and_result_lists_cover_metadata": true,
+        "additional_data_names": 4,
+        "additional_by_extension": {
+          ".csv": 4
+        },
+        "path_digest_pairs_sha256": "182730c5ed527260af1e6d845252a6f1e22f6d84a938ddead90b5f197f4615fc"
+      },
+      "historical": {
+        "1": {
+          "archived_metadata": 10,
+          "ancillary_inventory_files": 3,
+          "revision_vs_current_data": {
+            "common_paths": 168,
+            "matching_hashes": 168,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "revision_vs_current_metadata": {
+            "common_paths": 10,
+            "matching_hashes": 9,
+            "different_hashes": 1,
+            "left_only": 0,
+            "right_only": 0
+          }
+        },
+        "2": {
+          "archived_metadata": 10,
+          "ancillary_inventory_files": 3,
+          "revision_vs_current_data": {
+            "common_paths": 168,
+            "matching_hashes": 168,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          },
+          "revision_vs_current_metadata": {
+            "common_paths": 10,
+            "matching_hashes": 10,
+            "different_hashes": 0,
+            "left_only": 0,
+            "right_only": 0
+          }
+        }
+      },
+      "reconciliation": {
+        "current_file_entries": 178,
+        "current_ancillary_entries": 5,
+        "historical_metadata_and_ancillary_entries": 26,
+        "directory_files": 209,
+        "unexplained_entries": 0,
+        "unlisted_current_catalogue_paths": 0,
+        "observed_file_payload_sha256_count": 0,
+        "transfer_credit": 0,
+        "published": false
+      },
+      "completed": "2026-12-26T01:17:16+00:00",
+      "previous_index_matches": {
+        "root_body_sha256": true,
+        "listing_count": true,
+        "directory_files": true
+      },
+      "proof_sha256": "603bd9eeb11d0edf711aab69242de815565f45ab233cd28ade1d25a0d251c643"
+    }
+  ],
+  "biological_payloads_downloaded": 0,
+  "redistribution_granted_by_review": false,
+  "transfer_credit": 0,
+  "scientific_admission": false
+}

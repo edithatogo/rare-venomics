@@ -488,7 +488,8 @@ class ReferenceWorkflowBoundaryTests(unittest.TestCase):
             self.assertEqual(len(arguments), 2 * len(options))
             expected = {"--source-revision", "--receipt"}
             if index == self.inspection:
-                expected.add("--work")
+                expected.update({"--work", "--compare-run"})
+                self.assertEqual(command[command.index("--compare-run") + 1], "50624402656")
                 self.assertEqual(
                     command[command.index("--work") + 1], "$REFERENCE_WORK/carrier-inspection"
                 )

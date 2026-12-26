@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_reference_public_metadata_review",
+  "reviewed_on": "2026-12-26",
+  "scope": "Public source metadata and terms only. No private readback, resource data, or derivative files were retrieved. Digests refer to the recorded response bodies and Git file contents.",
+  "provider_records": [
+    {
+      "ehid": "EH7317",
+      "title": "HM450.address",
+      "provider": "Illumina Inc",
+      "edition": "23-Jan-2022",
+      "rdatapath": "sesameData/v1.13.1/HM450.address.rda",
+      "record": {
+        "url": "https://experimenthub.bioconductor.org/ehid/EH7317",
+        "sha256": "8bbe36dfd35c5dd00aa616aca326f8cf5de9a1ccd371ce6073b9ded625614e39"
+      },
+      "record_status": {
+        "url": "https://experimenthub.bioconductor.org/recordstatus/EH7317",
+        "sha256": "591935b15b1c88e2d5f6be0a054604fcf36f0585a6f51098fa3803826fff278c",
+        "value": "Public"
+      },
+      "installed_catalogue_title": "HM450.address",
+      "installed_catalogue_path": "sesameData/v1.13.1/HM450.address.rda"
+    },
+    {
+      "ehid": "EH7319",
+      "title": "KYCG.HM450.mask.20220123",
+      "provider": "ZhouLab",
+      "edition": "23-Jan-2022",
+      "rdatapath": "sesameData/v1.13.1/KYCG.HM450.mask.20220123.rda",
+      "record": {
+        "url": "https://experimenthub.bioconductor.org/ehid/EH7319",
+        "sha256": "caccbf7d855bc2085d67dca4f20c71633efc0244d756894012fb2468033134dc"
+      },
+      "record_status": {
+        "url": "https://experimenthub.bioconductor.org/recordstatus/EH7319",
+        "sha256": "591935b15b1c88e2d5f6be0a054604fcf36f0585a6f51098fa3803826fff278c",
+        "value": "Public"
+      },
+      "installed_catalogue_title": "KYCG.HM450.Mask.20220123",
+      "installed_catalogue_path": "sesameData/v1.13.1/KYCG.HM450.Mask.20220123.rda"
+    }
+  ],
+  "provider_match": "Both live records match the 2022 catalogue on title, path, description, source date and provider. Both are public. Neither supplies a source size, MD5 value or redistribution terms.",
+  "package_catalogues": [
+    {
+      "url": "https://github.com/bioc/sesameData/blob/fdf280dab1504ef7ea13fe79bb880401198c08c1/inst/extdata/metadata.csv",
+      "sha256": "58d7b963cc26e76d8d89bf41698c65fd434d81437fff692dab952f3fbe0f9fc0",
+      "package_version": "1.13.28",
+      "address_line": 6,
+      "mask_line": 8
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/e6081db8b5f5306f900b9fa56d805f88a46c5cc1/inst/extdata/metadata.csv",
+      "sha256": "5fb2c81b2993204d58f6714477437e32ece27b4b70c2c502a1efd8f77ed838c6",
+      "package_version": "1.21.2",
+      "address_line": 34,
+      "mask_line": 52
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/5c5f3c1ee11c09e7231701a5d73106e5d8fd86d4/inst/extdata/metadata.csv",
+      "sha256": "3b428296319214b2194255020115eb3414c2c19643520d20f68178509178557c",
+      "package_version": "1.21.3",
+      "address_line": 39,
+      "mask_line": 57
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/851657bc328e6c640fde671b4f7446586ef882c5/inst/extdata/metadata.csv",
+      "sha256": "0cf74f1db0692675cc351cecafefb96b5d820a1a4002bb4f1a586e1d7caf1662",
+      "package_version": "1.28.0",
+      "address_line": 40,
+      "mask_line": 58
+    }
+  ],
+  "edition_history": "On the EH7319 row only Title and RDataPath changed from sesameData 1.21.2 to 1.21.3. Both changes capitalize mask. The same two case differences separate 1.13.28 and 1.28.0. On EH7317 only the description differs between those endpoints. This reconciles the historical catalogue spellings. It provides no independent evidence of byte equivalence.",
+  "terms_checks": [
+    {
+      "url": "https://github.com/bioc/HubPub/blob/10d8f34fdfc19e2b3dc2d413927efe982ed2e972/vignettes/CreateAHubPackage.Rmd",
+      "sha256": "e6c3267b238ea0319ca6acc69d158de8f064b05cc044ebc8becbe831a74749cb",
+      "location": "Bioconductor 3.15, lines 264–266",
+      "finding": "Hub data are hosted separately from the software package. The package licence alone does not identify the grant on either exact resource."
+    },
+    {
+      "url": "https://support.illumina.com/array/array_kits/infinium_humanmethylation450_beadchip_kit/downloads.html",
+      "sha256": "3336248a431010aa0b6fbd925a5779a32a5ba0a85ae8a3bf2de538cb23eae398",
+      "location": "HumanMethylation450 v1.2 manifest listing",
+      "finding": "The vendor lists downloadable manifests. The page does not identify a redistribution grant for EH7317."
+    },
+    {
+      "url": "https://www.illumina.com/company/legal.html",
+      "sha256": "9388ba6132f3b2ae86551f0460ee8f994f6559bf2adbc8cd1714999ddd7cf35d",
+      "location": "Site usage",
+      "finding": "The site terms restrict distribution and derivation of site materials. Their scope does not establish the terms of separately hosted ExperimentHub resources."
+    },
+    {
+      "url": "https://github.com/bioc/sesameData/blob/7b7c57189194b3011c13e34b479eca9a4b4d807f/inst/extdata/metadata.csv",
+      "sha256": "8edc8d6157bb3e86ebc4d70a78ba7cac8fc1ceffc8012ebde8c5737b45449e27",
+      "location": "Lines 2, 6, 34 and 71",
+      "finding": "A second HM450.address entry from ZhouLab, dated 8 October 2026, is distinct from the Illumina record dated 23 January 2022. The two later masks use dates 20240513 and 20261008."
+    }
+  ],
+  "zenodo_cc_by_4_0_version_checks": [
+    {
+      "url": "https://zenodo.org/api/records/17508949/versions",
+      "sha256": "212c9a0891b8925c3af7a3e1889424825537b094ca9327fda9283c6c41fde2a8",
+      "versions": [
+        {
+          "id": 17508949,
+          "date": "2025-11-02",
+          "hm450_members": [
+            "KYCG.HM450.Mask.20240513.rda"
+          ]
+        },
+        {
+          "id": 17626808,
+          "date": "2025-11-17",
+          "hm450_members": [
+            "KYCG.HM450.Mask.20240513.rda"
+          ]
+        },
+        {
+          "id": 17632460,
+          "date": "2025-11-17",
+          "hm450_members": []
+        },
+        {
+          "id": 18350703,
+          "date": "2026-01-23",
+          "hm450_members": []
+        }
+      ]
+    },
+    {
+      "url": "https://zenodo.org/api/records/23263026/versions",
+      "sha256": "de984564f93a90bd190926d198124bbf69330758ced0ae1b6b4432eeba9ac754",
+      "versions": [
+        {
+          "id": 23263026,
+          "date": "2026-10-09",
+          "hm450_members": [
+            "HM450.address.rda",
+            "KYCG.HM450.Mask.20261008.rds"
+          ]
+        }
+      ]
+    }
+  ],
+  "licence_scope": "All five Zenodo versions declare CC BY 4.0. Record 17508949 mentions the 20220123 workbook in the description but lists a 20240513 mask. Record 23263026 contains the later ZhouLab address file and mask. None establishes rights for the two historical resources or the exact derivatives.",
+  "members": [
+    {
+      "name": "annotation-native-gene-pairs.tsv",
+      "status": "rights_hold",
+      "resource_terms_established": false
+    },
+    {
+      "name": "technical-cohort-qc-denominator.txt",
+      "status": "rights_hold",
+      "resource_terms_established": false
+    }
+  ],
+  "disposition": "Both derivatives depend on the historical selection. Preserve both holds until terms covering the exact inputs or derivatives are established. Keep private retention and public release as separate decisions.",
+  "scientific_admission": false,
+  "transfer_credit": 0
+}
