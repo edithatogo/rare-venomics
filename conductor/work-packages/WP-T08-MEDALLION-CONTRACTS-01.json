@@ -130,14 +130,12 @@
         "scripts/rare_disease_batch.py",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
         "research/qualification/nextflow-2026-12-26/receiving.json",
         "research/qualification/methylation-silver-2026-12-26/",
         "research/registries/methylation-silver.json",
         "scripts/methylation_silver.py",
-        "scripts/tests/test_methylation_silver.py",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+        "scripts/tests/test_methylation_silver.py"
       ]
     },
     {
@@ -262,7 +260,8 @@
     "One T08 integration with the existing delegated reservations. WP-T09-ENVENOMATION-INTAKE-01/root retains the public planning adapter, its tests and this record, supplying only the historical archive repair. WP-RD-ORCHESTRATION-01/runtime_replay supplies the existing explicit root to its public projection call in scripts/studies_orchestrator.py. Scope these contributions separately by owner. T08/root owns the batch receiver and review below. Preserve PR477 and every other reservation.",
     "On 25 December root hands the Bronze reconciler, its tests, the publisher workflow and this track plan to WP-T09-ENVENOMATION-INTAKE-01 for the serial receiving increment. Other T08 ownership is unchanged.",
     "On 26 December 2026 root transfers tools/hf-release/tests/test_silver_workflow.py to WP-T09-ENVENOMATION-INTAKE-01 for the read-only reference comparison contract. No other test ownership changes.",
-    "Root resumes the T08 record after the PR 483 handoff, with a serial edit to the T09 record by its incumbent integrator. No changes to search, acquisition, registration, participant disclosure, the synthetic oracle, or the existing AIHW target. No new biological preprocessing, linkage, inference, milestone promotion or clinical use."
+    "Root resumes the T08 record after the PR 483 handoff, with a serial edit to the T09 record by its incumbent integrator. No changes to search, acquisition, registration, participant disclosure, the synthetic oracle, or the existing AIHW target. No new biological preprocessing, linkage, inference, milestone promotion or clinical use.",
+    "After PR 484, root returns this record and the T09 work record to WP-T09-ENVENOMATION-INTAKE-01 for the serial Bronze handoff. The Silver implementation, registration and receiving decisions stay with T08."
   ],
   "pull_request": null
 }

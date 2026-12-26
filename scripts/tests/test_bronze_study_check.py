@@ -5,6 +5,7 @@ import hashlib
 import http.client
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -18,6 +19,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import bronze_study_check as study
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,8 +51,7 @@ class StudyPlanTests(unittest.TestCase):
         inputs, job = workflow.split("\n  public-study-check:\n")
         self.assertNotIn("verify_public_study_files", inputs.split("  workflow_dispatch:")[0])
         self.assertNotIn("retry_public_study_files", inputs.split("  workflow_dispatch:")[0])
-        selected = study.recovery(plan)
-        keys = json.dumps([f"r{i}" for i in range(len(selected))], separators=(",", ":"))
+        self.assertNotIn("recovery_start", inputs.split("  workflow_dispatch:")[0])
         for value in [
             "github.event_name == 'workflow_dispatch'",
             "(inputs.verify_public_study_files || inputs.retry_public_study_files)",
@@ -63,9 +64,10 @@ class StudyPlanTests(unittest.TestCase):
             "ref: ${{ github.sha }}",
             "max-parallel: 2",
             "fail-fast: false",
-            "batch: ${{ fromJSON(inputs.retry_public_study_files && '"
-            + keys
-            + "' || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}",
+            "needs: discovery-intake",
+            "batch: ${{ fromJSON(!inputs.retry_public_study_files && "
+            "'[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]' "
+            "|| needs.discovery-intake.outputs.recovery-batches) }}",
             "path: ${{ runner.temp }}/study-receipt.json",
             "if-no-files-found: error",
             "retention-days: 14",
@@ -74,6 +76,100 @@ class StudyPlanTests(unittest.TestCase):
         for token in ["secrets.", "id-token", "write", "upload-folder", "actions/cache"]:
             self.assertNotIn(token, job)
         self.assertEqual(job.count("path:"), 1)
+
+    def test_recovery_matrix_accepts_only_a_suffix_of_the_original_job_keys(self):
+        workflow = yaml.safe_load((ROOT / study.pmc.WORKFLOW_PATH).read_text())
+        triggers = workflow.get("on") or workflow[True]  # YAML 1.1 parses on as true.
+        field = triggers["workflow_dispatch"]["inputs"]["recovery_start"]
+        self.assertEqual((field["type"], field["default"]), ("string", "0"))
+        intake = workflow["jobs"]["discovery-intake"]
+        self.assertEqual(
+            intake["outputs"]["recovery-batches"], "${{ steps.recovery.outputs.batches }}"
+        )
+        (step,) = [s for s in intake["steps"] if s.get("id") == "recovery"]
+        self.assertEqual(
+            step["if"],
+            "github.event_name == 'workflow_dispatch' && inputs.retry_public_study_files",
+        )
+        self.assertEqual(step["shell"], "python")
+        self.assertEqual(step["env"], {"START": "${{ inputs.recovery_start }}"})
+        self.assertNotIn("${{", step["run"])
+        keys = [f"r{i}" for i in range(len(study.recovery(study.plan())))]
+        self.assertEqual(len(keys), 159)
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "outputs"
+            for value in (
+                "0",
+                "85",
+                "158",
+                "159",
+                "999",
+                "-1",
+                "01",
+                "1.0",
+                "",
+                "0\nbatches=[]",
+                "r1",
+            ):
+                with self.subTest(start=value):
+                    output.unlink(missing_ok=True)
+                    result = subprocess.run(
+                        [sys.executable, "-I", "-c", step["run"]],
+                        env={"START": value, "GITHUB_OUTPUT": str(output)},
+                        cwd=folder,
+                        capture_output=True,
+                        timeout=10,
+                    )
+                    if value in ("0", "85", "158"):
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(
+                            output.read_text().splitlines(),
+                            ["batches=" + json.dumps(keys[int(value) :])],
+                        )
+                    else:
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertFalse(output.exists())
+
+    def test_recovery_checkpoint_leaves_every_missing_receipt_uncredited(self):
+        checkpoint = study.acq.record(
+            ROOT / study.pmc.DIRECTORY / "study-checkpoint-2026-12-26.json",
+            expected_digest="d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0",
+        )
+        self.assertEqual(checkpoint["prior_sha256"], study.PRIOR_DIGEST)
+        self.assertEqual(checkpoint["conclusion"], "cancelled")
+        self.assertEqual(checkpoint["transfer_credit"], 0)
+        self.assertFalse(checkpoint["whole_archive_complete"])
+        self.assertTrue(all(checkpoint[key] is False for key in study.PROHIBITED_FLAGS))
+        jobs = study.recovery(study.plan())
+        done = checkpoint["batches"]
+        missing = checkpoint["missing_receipts"]
+        start = checkpoint["start_index"]
+        self.assertEqual(start, len(done))
+        self.assertEqual(checkpoint["plan_length"], len(jobs))
+        self.assertEqual([p["batch"] for p in done + missing], list(range(len(jobs))))
+        self.assertEqual(len({p["job_id"] for p in done + missing}), len(jobs))
+        for source, packet in zip(jobs[:start], done, strict=True):
+            self.assertEqual(packet["conclusion"], "success")
+            report = packet["receipt"]
+            self.assertEqual(report["batch"], packet["batch"])
+            self.assertEqual(report["run_id"], checkpoint["run_id"])
+            self.assertEqual(report["batch_count"], len(jobs))
+            (row,) = report["attempts"]
+            self.assertEqual(row["locator_sha256"], study.acq.digest(source.url.encode()))
+            self.assertEqual(row["size_bytes"], source.expected_bytes)
+            self.assertEqual(row["sha256"], source.expected_sha256 or source.previous_sha256)
+            self.assertIs(row["independent_hash_match"], True)
+        for packet in missing:
+            self.assertIn(packet["conclusion"], ("failure", "cancelled"))
+            self.assertNotIn("artifact_id", packet)
+            self.assertNotIn("receipt", packet)
+        self.assertEqual(
+            [checkpoint["pending_unmatched_count"], checkpoint["pending_recheck_count"]],
+            [
+                sum(s.previous_sha256 is None for s in jobs[start:]),
+                sum(s.previous_sha256 is not None for s in jobs[start:]),
+            ],
+        )
 
     def test_source_review_accounts_for_the_fixed_register_without_granting_credit(self):
         path = ROOT / study.pmc.DIRECTORY / "administrative-review-2026-12-26.json"
