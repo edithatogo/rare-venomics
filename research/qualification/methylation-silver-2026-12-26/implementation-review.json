@@ -1,45 +1,45 @@
 {
   "schema_version": 2,
   "review_id": "t08-received-shards-and-graph-2026-12-26",
-  "candidate_revision": "fa881f06a95620b29ef6e4eea21bcb4716336dcd",
+  "candidate_revision": "0692d1e7831b7dba277955ff8dcedb47bfb4179f",
   "candidate_kind": "Git tree with implementation and tests before adding the review and updating package records",
   "base_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
   "receiving_base": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
-  "scope": "Technical Silver, same-run handoffs, graph provenance and complete factorial metadata accounting.",
+  "scope": "Technical Silver, exact published references, same-run handoffs, graph provenance and complete factorial metadata accounting.",
   "execution_mode": "actual_independent_agent_contexts",
   "reviewers": [
     {
       "role_id": "R05",
       "context": "silver_review",
-      "scope": "Rechecked both revisions of PR 484 and PR 486, table identity and independent source positions.",
-      "file_manifest_sha256": "41e42faf64336ad640e9dd36c4f66470f84e6705e1c3a5196285a006b84bb19e"
+      "scope": "Rechecked both revisions of PR 484 and PR 486, table identity and independent source positions and both publication receipts.",
+      "file_manifest_sha256": "9aeb4dcdb51487c417ca07639da32c95854dfb0f5bed5ec4d28ffdf841702d91"
     },
     {
       "role_id": "R06",
       "context": "silver_review",
-      "scope": "Handoff order, fixed profile, changes to receipt contents and explicit disclosure holds.",
-      "file_manifest_sha256": "41e42faf64336ad640e9dd36c4f66470f84e6705e1c3a5196285a006b84bb19e"
+      "scope": "Handoff order, fixed profile, changes to receipt contents and explicit disclosure holds. Checked readback limits and receipt substitution.",
+      "file_manifest_sha256": "9aeb4dcdb51487c417ca07639da32c95854dfb0f5bed5ec4d28ffdf841702d91"
     },
     {
       "role_id": "R02",
       "context": "graph_review",
-      "scope": "Rebuilt all 450 case identities and dispositions on the receiving base and challenged metadata reuse.",
-      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+      "scope": "Rebuilt all 450 case identities and dispositions on the receiving base and challenged metadata reuse, descriptor roles and omissions.",
+      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
     },
     {
       "role_id": "R05",
       "context": "graph_review",
-      "scope": "Graph indexing, held relationships and evidence correspondence. Rechecked the original dissent on incorrect retrieval evidence.",
-      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+      "scope": "Graph indexing, held relationships and evidence correspondence. Rechecked the original dissent on incorrect retrieval evidence and the new provenance defects.",
+      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
     },
     {
       "role_id": "R06",
       "context": "graph_review",
       "scope": "Cross-run binding, failed attempts, workflow handoff and absence of scientific permission.",
-      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
     }
   ],
-  "review_note": "Independent read-only reviews of two disjoint file sets. Rebuild each index with sha256sum in bytewise path order. Five Silver paths cover the reusable Silver workflow, the planner test and three qualification tests or modules. Fourteen graph paths cover all other implementation and test files. No scientific judgment was simulated.",
+  "review_note": "Independent read-only reviews of two disjoint file sets. Rebuild each index with sha256sum in bytewise path order. Eight Silver paths cover the Silver workflow, the feature lake and its test, the planner test and four qualification or publication files. Fourteen graph paths cover all other implementation and test files. No scientific judgment was simulated.",
   "evidence": [
     {
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
@@ -56,6 +56,10 @@
     {
       "path": "research/qualification/methylation-silver-2026-12-26/check_replay.py",
       "sha256": "a032a20531066996e7c2eadf55a540fe2106df0eab204b47502363bb16dacc08"
+    },
+    {
+      "path": "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
+      "sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
     },
     {
       "path": "research/qualification/methylation-silver-2026-12-26/test_replay.py",
@@ -75,19 +79,23 @@
     },
     {
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "38752299b75b2e6800cce5033c0139202322838ad1e8e90e04c71a933fc46a77"
+      "sha256": "8e0c433ef8f877b84781d90db554e507021df498bb6ead5bfdf91a4798862502"
     },
     {
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "480c6904c330bba750075de4376b9699b31ae5181dfaabc180b5eeb84a036874"
+      "sha256": "b415935d542887a1d45304fb0ea12e50a4e3728dfca5767ac41964f46e5586c7"
     },
     {
       "path": "scripts/scientific_tranche_pipeline.py",
       "sha256": "8aa054b6a13ad1c5c78047d599f3b0c374218b5a458fcd73460701b2af5c1d90"
     },
     {
+      "path": "scripts/silver_feature_lake.py",
+      "sha256": "98e02bfb521d86b4813990d2acbb15ef706c1ab76d7619f7d07ed1c970e07a9b"
+    },
+    {
       "path": "scripts/tests/test_factorial_pipeline.py",
-      "sha256": "11e9ec007d2e31cac280725562ec057279e4cf05aa4ac42599a689ac4b3eb256"
+      "sha256": "8a0810083eb8d443c58deb9e340bd8ba29c82a226ecdcc1eef7c04fb0d8b2814"
     },
     {
       "path": "scripts/tests/test_gold_result_index.py",
@@ -95,11 +103,11 @@
     },
     {
       "path": "scripts/tests/test_graphrag_snapshot.py",
-      "sha256": "bcc9d783962dc3eba4c6d5d6cb2279a275a22616ee28eece38d78284bfc49d28"
+      "sha256": "f3f3c188b9e82e740e6c092a9d6eea3d06cbfa0963660f475e59ee32ca2cccc8"
     },
     {
       "path": "scripts/tests/test_layered_hybrid_graphrag.py",
-      "sha256": "461efa5b67896b153207fee0a82170c4e0bea176581f32185c41402b503ce72e"
+      "sha256": "f72f0b7d04dedeca261440a27ed45fae86355a1342be874fea807b78b4597c95"
     },
     {
       "path": "scripts/tests/test_methylation_silver.py",
@@ -116,6 +124,10 @@
     {
       "path": "scripts/tests/test_scientific_tranche_pipeline.py",
       "sha256": "6dd3dd00b2534595fd280c8b8ef6a54031750c3853a8840cab1ced494861bad9"
+    },
+    {
+      "path": "scripts/tests/test_silver_feature_lake.py",
+      "sha256": "4ea757331a4ea6ab8ef2401abcb654a592bdf3a9109cc8079432ccd382b1469c"
     }
   ],
   "findings": [
@@ -164,7 +176,7 @@
         "scripts/tests/test_public_graphrag_relevance.py"
       ],
       "observation": "A resealed empty index passed before repair. New checks reject altered lexical and fallback indexes and 16 incorrect aggregate links. Earlier testing exposed a lexical comparison using an invalid zeroed index. Three independent BM25 checks passed after repair.",
-      "interpretation": "A seal alone cannot show that the index describes these nodes. The optional historical aggregate is checked on the actual build.",
+      "interpretation": "A seal alone cannot show that the index describes these nodes. The graph now checks both historical public references.",
       "recommended_action": "Rebuild indexes against the input nodes and compare lexical scores without changing the sealed graph.",
       "status": "resolved"
     },
@@ -268,6 +280,37 @@
       "interpretation": "Historical checks do not establish protected receiving of a changed implementation.",
       "recommended_action": "Require the installed native commit, exact hosted jobs and receiving-main results. Keep scientific and independent relevance gates separate.",
       "status": "held"
+    },
+    {
+      "id": "S3",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Public projection and factual index only",
+      "evidence": [
+        "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
+        "scripts/silver_feature_lake.py",
+        "scripts/tests/test_silver_feature_lake.py"
+      ],
+      "observation": "Both publisher runs matched the stored receipts. All four ZIPs (4,237,722 bytes), eight selected members, eight Git object identities, four control bodies and six derivation pins matched. Seventeen invalid or linked receipt cases were rejected. Missing evidence returned no reference.",
+      "interpretation": "Only the three pinned GSE299394 tables and separate index are addressable from this projection. The joined count refers to technical keys. The public release covers one engineered cell-line file.",
+      "recommended_action": "Retain both provider digests and restrict table addresses to the immutable readback. Give no credit to planned descriptors.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR8",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Source catalogue completeness after resealing",
+      "evidence": [
+        "scripts/layered_hybrid_graphrag.py",
+        "scripts/tests/test_layered_hybrid_graphrag.py",
+        "scripts/tests/test_factorial_pipeline.py",
+        "scripts/tests/test_graphrag_snapshot.py"
+      ],
+      "observation": "Independent review held the earlier graph. Removing either received release and rebuilding both indexes passed verification. Reclassifying one reference scheduled a 42nd case. After repair, 26 changed graphs and 22 receipt substitutions failed. The recheck matched 155 source files, 709 nodes, 683 edges, 7,273 postings and all 450 dispositions.",
+      "interpretation": "A new checksum alone can describe a different catalogue. Source roles and receipt completeness must be established independently of the supplied snapshot.",
+      "recommended_action": "Rebuild the complete public provenance layer from the registered catalogue. Reject changed source identities and alternative Hub claims before planning or retrieval.",
+      "status": "resolved"
     }
   ],
   "adversarial_findings": [
@@ -280,16 +323,18 @@
     "S2",
     "GR6",
     "GR7",
-    "H1"
+    "H1",
+    "S3",
+    "GR8"
   ],
   "strongest_alternative_explanation": "A complete-looking report may repeat a parser error, ignore a failed attempt, use a stale source or hide an omitted family. A membership check alone can conceal duplicate dimension rows.",
-  "attempted_falsification": "Replace table and handoff hashes together, alter source or query identities, use repeated rows, swap table order, count a reference as a dataset, reuse a prior session, change directed evidence and preserve later failures.",
+  "attempted_falsification": "Replace table and handoff hashes together, alter source or query identities, use repeated rows, swap table order, count a reference as a dataset, reuse a prior session, change directed evidence and preserve later failures. Remove a whole received release, promote a reference, substitute the Hub and reseal all affected indexes. Reproduce the publication and recheck separately.",
   "decision_impact": "Accept the repairs for hosted verification only. Preserve missing scientific or provider evidence as held.",
   "decision": "accept_engineering_candidate_subject_to_receiving",
   "limitations": [
     "No new raw, clinical, subject-level, mapping or scientific authority. No release authorized by this record.",
     "This is engineering evidence. R02 checked accounting only. There was no clinical review or new numerical, relevance or N0–N3 scientific determination.",
-    "The historical aggregate link is optional on unrelated snapshots. Its inclusion was checked on the actual metadata build.",
+    "The canonical public graph requires both retained receipts. The independent check verified saved Git metadata, pointer identities and four control bodies. The hosted publisher performed full byte and query verification.",
     "Receipt reconciliation checks technical attestations. It cannot re-read discarded participant Parquet files."
   ],
   "previous_failure_evidence": {
@@ -371,9 +416,9 @@
     "graph_metadata": {
       "edges": 683,
       "embedding_backend": "deterministic_hash_projection_v1",
-      "lexical_postings": 7261,
+      "lexical_postings": 7273,
       "nodes": 709,
-      "source_files": 154
+      "source_files": 155
     },
     "publication": false,
     "pyarrow": "26.0.1",
@@ -385,11 +430,11 @@
   },
   "checks": [
     "CPython 3.15.2, PyArrow 26.0.1, DuckDB 2.0.1",
-    "python -m unittest scripts.tests.test_methylation_silver",
+    "python -m unittest scripts.tests.test_methylation_silver scripts.tests.test_silver_feature_lake",
     "python -m unittest discover -s research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'",
     "python -m unittest scripts.tests.test_public_graphrag_relevance scripts.tests.test_layered_hybrid_graphrag scripts.tests.test_graphrag_snapshot scripts.tests.test_factorial_pipeline scripts.tests.test_gold_result_index scripts.tests.test_scientific_tranche_pipeline scripts.tests.test_modular_workflows",
     "actionlint .github/workflows/medallion-graphrag-orchestrator.yml .github/workflows/reusable-silver-normalize.yml .github/workflows/reusable-graphrag-build.yml",
-    "Ran the new handoff check against all four successful Silver job sets. The focused suites passed 40 qualification tests and 115 planner, graph, result and workflow tests."
+    "Ran the new handoff check against all four successful Silver job sets. The focused suites passed 40 qualification tests and 135 planner, graph, result and workflow tests."
   ],
   "ordered_comparison": {
     "cells_per_run": 450,
@@ -422,9 +467,9 @@
       "not_executed": 0,
       "skipped_cached": 0
     },
-    "disposition_sha256": "d39f4c7a4e21bbfec6f7d69edc73f6bac3a77f8e1479f3a142a9649ba4070698",
+    "disposition_sha256": "e3a71e926c41f153585ee01444dcc82f35a7602e99defdbf5b24b11f74640ca1",
     "evidence_records": 19,
-    "plan_sha256": "1e4c826e5718689709fcfd482897747dbd9114f12179758bcc6478a0e1a763e6",
+    "plan_sha256": "ae88f77291f450539aca939b2d7b23ba37ec155ddd149bf961ed8e1e140e552b",
     "prior_plan_sha256": "ef7af930cf7722db3dafce8ede46eb4f58cbb30bb063fcb091abbf31274054fc",
     "publication_verified": false,
     "replay": {
@@ -436,7 +481,7 @@
     "scientific_admission": false,
     "scope": "offline_metadata_only",
     "separate_shards": 8,
-    "snapshot_id": "7cabf63358a9bc90d2899b5d69c91e3f12015c2969e5bc09cc067e5341806a11",
+    "snapshot_id": "2535da4dce67ffd93fe23165971422e60811159d75848b5d23d3adbf2d9c1b27",
     "source_approved_directed_links": 625
   },
   "previous_checkpoint": {
@@ -863,6 +908,11 @@
       "cold_offline_receipt_sha256": "b027f903e57f0c260b36bb570b563bc87838d4c16e6a7ac26055ababad50efc0",
       "qualified_snapshot_id": "e27b9458efe6f612ed9c02936a9eea3f2caa9702dc5bf0a206ee609e73c47f17"
     },
-    "qualification_limits": "The PR workflow was cancelled after all eight Silver jobs. Graph and metadata acceptance here uses the separate run on main. The earlier three conversion failures remain recorded."
+    "qualification_limits": "The PR workflow was cancelled after all eight Silver jobs. Graph and metadata acceptance here uses the separate run on main. The earlier three conversion failures remain recorded.",
+    "publication": {
+      "path": "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
+      "sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
+    },
+    "immutable_hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb"
   }
 }

@@ -69,6 +69,13 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts.tests.test_layered_hybrid_graphrag scripts.tests.test_graphrag_snapshot
 ~~~
 
+Before ranking or planning, the public graph verifier reconstructs Layer 0
+from the pipeline and the Silver catalogue. It requires the earlier AIHW
+aggregate and [GSE299394 readback](../methylation-silver-2026-12-26/publication-receiving.json)
+on their exact source releases. Neither becomes a planned input. The
+reconstruction rejects a missing release or a reference relabelled as a
+dataset even if the search indexes and snapshot ID have been regenerated.
+
 The offline comparison matched 588 catalogue memberships and 37 file links
 to the 19 evidence records, including the study plan. The three encoder
 replay queries have no independent relevance judgments. The separate

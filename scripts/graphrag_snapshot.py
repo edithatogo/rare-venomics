@@ -133,9 +133,9 @@ def source_inventory(root: Path) -> list[Record]:
     names.update(row["current_pin"] for row in inventory["external_snapshots"].values())
     coverage = read_record(root / inventory["envenomation_coverage"])
     names.update(row["path"] for row in coverage["evidence_files"])
-    aggregate = graph.sfl.received_public_aggregate(root)
-    if aggregate:
-        names.add(aggregate["receipt_path"])
+    for ref in graph.sfl.received_publications(root).values():
+        if ref is not None:
+            names.add(ref["receipt_path"])
     studies = read_record(root / graph.sgs.PLAN)
     names.update(row["path"] for row in studies["evidence"])
     packages = root / "conductor/work-packages"

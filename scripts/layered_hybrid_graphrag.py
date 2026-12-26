@@ -24,7 +24,6 @@ from experiment_pipeline import reject_constant, unique  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_LAYERS = ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
-AIHW_RELEASE_ID = f"release:{Path(sfl.AIHW_RELEASE).name}"
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
 STUDY_PLAN_SHA256 = "123d1a18dc512bdf2995bc2a84e7b62f61f679658c083562bf18958cc7330c7e"
 QUERY_MODES = ("identifier", "lexical", "dense", "hybrid")
@@ -148,14 +147,9 @@ def _study_context(root: Path) -> dict[str, Any]:
     }
 
 
-def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
-    """Build the immutable 4-layer Hybrid GraphRAG snapshot (Layers 0-2 + Layer 3 schema)."""
-    backup_audit = dbi.audit_backup_inventory(root)
+def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
+    """Reconstruct Layer 0 from the current pipeline, catalogue and pinned receipts."""
     backup_plan = dbi.plan_backup_batch(root)
-    silver_plan = sfl.plan_silver_layers(root)
-    schemas = sfl.load_silver_schemas(root)
-    study = _study_context(root)
-
     pipeline_raw = json.loads(
         (root / "research/experiments/pipeline.json").read_text(encoding="utf-8")
     )
@@ -164,6 +158,13 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
     # Layer 0 — Provenance
     l0_nodes: list[dict[str, Any]] = []
     l0_edges: list[dict[str, Any]] = []
+    received = {
+        ref["source_release_id"]: ref
+        for ref in (silver_plan["received_public_aggregate"], silver_plan["received_methylation"])
+        if ref is not None
+    }
+    if len(received) != 2:
+        raise ValueError("Missing reviewed Silver publication receipt")
     for rel in releases:
         rel_id = cast(str, rel["id"])
         l0_nodes.append(
@@ -178,12 +179,20 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
                 "summary": f"HF release {rel_id} mode {rel['mode']} milestone {rel['owner_milestone']}",
             }
         )
-        # A historical aggregate belongs with its actual Bronze release, outside the planned datasets.
-        if l0_nodes[-1]["id"] == AIHW_RELEASE_ID and silver_plan["received_public_aggregate"]:
-            l0_nodes[-1]["received_silver"] = silver_plan["received_public_aggregate"]
-            l0_nodes[-1]["summary"] += (
-                " AIHW Silver public aggregate with verified historical readback"
+        # Keep received public projections on their original Bronze releases.
+        if rel_id in received:
+            ref = received.pop(rel_id)
+            if rel["manifest_sha256"] != ref["source_manifest_sha256"]:
+                raise ValueError("Silver source manifest differs from its retained receipt")
+            l0_nodes[-1]["received_silver"] = ref
+            scope = (
+                "AIHW Silver public aggregate"
+                if ref["modality"] == "clinical_aggregate"
+                else "GSE299394 Silver cell line and factual file index"
             )
+            l0_nodes[-1]["summary"] += f" {scope} with verified historical readback"
+    if received:
+        raise ValueError("Silver source release absent from the pipeline")
     for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
         ds_id = cast(str, tbl["dataset_id"])
         ds_node_id = f"dataset:{tbl['modality']}:{ds_id}"
@@ -205,20 +214,33 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
         l0_edges.append(
             {
                 "source": ds_node_id,
-                "target": f"hub:{backup_audit['hub_repository']}",
+                "target": f"hub:{backup_plan['hub_repository']}",
                 "relation": "planned_in",
             }
         )
     l0_nodes.append(
         {
-            "id": f"hub:{backup_audit['hub_repository']}",
+            "id": f"hub:{backup_plan['hub_repository']}",
             "kind": "hf_hub",
-            "label": backup_audit["hub_repository"],
+            "label": backup_plan["hub_repository"],
             "publish_count": len(backup_plan["publish_releases"]),
             "reuse_count": len(backup_plan["reuse_releases"]),
-            "summary": f"Hugging Face hub {backup_audit['hub_repository']} medallion archive",
+            "summary": f"Hugging Face hub {backup_plan['hub_repository']} medallion archive",
         }
     )
+
+    l0_nodes.sort(key=lambda n: n["id"])
+    l0_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
+    return {"nodes": l0_nodes, "edges": l0_edges}
+
+
+def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
+    """Build the immutable 4-layer Hybrid GraphRAG snapshot (Layers 0-2 + Layer 3 schema)."""
+    silver_plan = sfl.plan_silver_layers(root)
+    schemas = sfl.load_silver_schemas(root)
+    study = _study_context(root)
+
+    provenance = _provenance(root, silver_plan)
 
     # Layer 1 — Biological Anchors
     l1_anchors: dict[str, dict[str, Any]] = {}
@@ -281,21 +303,19 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
                 }
             )
 
-    l0_nodes.sort(key=lambda n: n["id"])
-    l0_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
     l1_nodes = sorted(l1_anchors.values(), key=lambda n: n["id"])
     l1_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
 
     bm25_index, dense_vectors = _build_indices(
         {
-            "layer_0_provenance": l0_nodes,
+            "layer_0_provenance": provenance["nodes"],
             "layer_1_biological_anchors": l1_nodes,
             "layer_2_study_context": study["nodes"],
         }
     )
 
     layers: dict[str, Any] = {
-        "layer_0_provenance": {"nodes": l0_nodes, "edges": l0_edges},
+        "layer_0_provenance": provenance,
         "layer_1_biological_anchors": {"nodes": l1_nodes, "edges": l1_edges},
         "layer_2_study_context": {
             **study,
@@ -313,7 +333,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
 
     core: dict[str, Any] = {
         "schema_version": 1,
-        "hub_repository": backup_audit["hub_repository"],
+        "hub_repository": silver_plan["hub_repository"],
         "layers": layers,
     }
     return {
@@ -638,18 +658,19 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
         for node in snapshot["layers"][layer]["nodes"]
     ):
         raise ValueError("Silver publication belongs only to Layer 0 provenance")
-    for node in snapshot["layers"]["layer_0_provenance"]["nodes"]:
-        if "received_silver" in node and (
-            node["id"] != AIHW_RELEASE_ID
-            or node.get("label") != AIHW_RELEASE_ID.removeprefix("release:")
-            or snapshot.get("hub_repository") != HUB_REPOSITORY
-            or node.get("kind") != "hf_release"
-            or node.get("manifest_sha256") != sfl.AIHW_MANIFEST_SHA256
-            or not node["received_silver"]
-            or _canonical_sha256(node["received_silver"])
-            != _canonical_sha256(sfl.received_public_aggregate())
-        ):
-            raise ValueError("Silver publication differs from the retained aggregate")
+    provenance = snapshot["layers"]["layer_0_provenance"]
+    if snapshot.get("hub_repository") == HUB_REPOSITORY:
+        expected = _provenance(ROOT, sfl.plan_silver_layers(ROOT))
+        if _canonical_sha256(provenance) != _canonical_sha256(expected):
+            raise ValueError(
+                "Silver dataset identity or release provenance differs from the catalogue"
+            )
+    elif any(
+        "received_silver" in n or n.get("kind") in ("silver_dataset", "hf_release", "hf_hub")
+        for n in provenance["nodes"]
+    ):
+        raise ValueError("Silver provenance uses an unexpected Hub repository")
+    for node in provenance["nodes"]:
         if node.get("kind") == "silver_dataset":
             label = _identifier(node, "label")
             if not label or label in labels or node.get("publication_verified") is not False:

@@ -26,10 +26,13 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertTrue(snap["zero_local_retention"])
         self.assertFalse(snap["scientific_admission"])
         sources = snap["layers"]["layer_0_provenance"]["nodes"]
-        (release,) = [node for node in sources if "received_silver" in node]
-        self.assertEqual(release["manifest_sha256"], lhg.sfl.AIHW_MANIFEST_SHA256)
-        self.assertEqual(release["received_silver"], lhg.sfl.received_public_aggregate(ROOT))
-        self.assertFalse(release["received_silver"]["scientific_admission"])
+        received = [node for node in sources if "received_silver" in node]
+        self.assertEqual(len(received), 2)
+        for ref in lhg.sfl.received_publications(ROOT).values():
+            (release,) = [n for n in received if n["id"] == f"release:{ref['source_release_id']}"]
+            self.assertEqual(release["manifest_sha256"], ref["source_manifest_sha256"])
+            self.assertEqual(release["received_silver"], ref)
+            self.assertFalse(release["received_silver"]["scientific_admission"])
         self.assertTrue(
             all(not n["publication_verified"] for n in sources if n["kind"] == "silver_dataset")
         )
@@ -114,7 +117,12 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertIn("receipts", errors())
         gold["receipts"].clear()
         provenance = snap["layers"]["layer_0_provenance"]
-        release = next(node for node in provenance["nodes"] if "received_silver" in node)
+        release, second = [node for node in provenance["nodes"] if "received_silver" in node]
+        swapped = second.pop("received_silver")
+        self.assertIn("Silver", errors())
+        second["received_silver"] = release["received_silver"]
+        self.assertIn("Silver", errors())
+        second["received_silver"] = swapped
         receipt = release["received_silver"]
         receipt["fresh_execution"] = True
         self.assertIn("Silver", errors())

@@ -101,6 +101,32 @@ class TestFactorialPipeline(unittest.TestCase):
             res["executed_count"] + conf_same["executed_count"],
         )
 
+    def test_resealed_graph_cannot_invent_a_dataset_or_omit_a_received_release(self):
+        cfg = fp.load_analysis_tranches(ROOT)
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        for index, node in enumerate(snapshot["layers"]["layer_0_provenance"]["nodes"]):
+            if "received_silver" not in node and node.get("descriptor_kind") != "stream_reference":
+                continue
+            changed = json.loads(json.dumps(snapshot))
+            layers = changed["layers"]
+            nodes = layers["layer_0_provenance"]["nodes"]
+            if "received_silver" in node:
+                del nodes[index]
+            else:
+                nodes[index]["descriptor_kind"] = "dataset"
+            study = layers["layer_2_study_context"]
+            study["bm25_index"], study["dense_vectors"] = lhg._build_indices(
+                {name: layers[name]["nodes"] for name in lhg.INPUT_LAYERS}
+            )
+            changed["snapshot_id"] = lhg._canonical_sha256(
+                {key: changed[key] for key in ("schema_version", "hub_repository", "layers")}
+            )
+            with (
+                self.subTest(node=node["id"]),
+                self.assertRaisesRegex(ValueError, "Silver dataset"),
+            ):
+                fp.plan_factorial_cells(changed, cfg)
+
     def test_plan_requires_at_least_one_dataset(self):
         snap = lhg.build_layered_graphrag(ROOT)
         for node in snap["layers"]["layer_0_provenance"]["nodes"]:

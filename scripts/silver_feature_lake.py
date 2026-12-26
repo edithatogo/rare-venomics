@@ -33,6 +33,10 @@ AIHW_NOTICE_SHA256 = "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f
 AIHW_HUB_REVISION = "c0c1c8816aa0f101a3cc147c472592c884ad8210"
 V01_READER_SHA256 = "944860b91f47516a9d41fd7d485fff81ea1b7426c5ffc0943c2a7019c64324e2"
 AIHW_DATASET = "aihw_animals_2021_22"
+METHYLATION_RECEIPT = (
+    "research/qualification/methylation-silver-2026-12-26/publication-receiving.json"
+)
+METHYLATION_RECEIPT_SHA256 = "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
 
 
 def _slug(value: str) -> str:
@@ -401,23 +405,33 @@ def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:
     return inferred
 
 
+def _retained_receipt(
+    root: Path, receipt_path: str, digest: str, label: str
+) -> dict[str, Any] | None:
+    path = root / receipt_path
+    if any((root / parent).is_symlink() for parent in Path(receipt_path).parents):
+        raise ValueError(f"Invalid retained {label} receipt identity")
+    if not path.exists() and not path.is_symlink():
+        return None
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Invalid retained {label} receipt identity")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f"Changed retained {label} receipt identity")
+    return json.loads(raw)
+
+
 def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
     """Expose the exact historically verified public aggregate, not a fresh run."""
     receipt_path = (
         "research/qualification/bronze-backup-reconciliation-2026-12-19/"
         "manual-publication-receiving-2026-12-20.json"
     )
-    path = root / receipt_path
-    if not path.exists() and not path.is_symlink():
+    digest = "f5c193ef6fa293ea98976c0bf36bdb65be17a195676ba38d6664ec023061bb9b"
+    record = _retained_receipt(root, receipt_path, digest, "public aggregate")
+    if record is None:
         return None
-    if path.is_symlink() or not path.is_file():
-        raise ValueError("Invalid retained public aggregate receipt identity")
-    raw = path.read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    if digest != "f5c193ef6fa293ea98976c0bf36bdb65be17a195676ba38d6664ec023061bb9b":
-        raise ValueError("Changed retained public aggregate receipt identity")
-    # Only the exact immutable, previously received record is accepted here.
-    silver = json.loads(raw)["silver"]
+    silver = record["silver"]
     publication = silver["receipts"][0]["record"]
     revision = silver["hub_commit"]
     normalization = silver["normalization_id"]
@@ -429,6 +443,8 @@ def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
         "dataset_id": AIHW_DATASET,
         "modality": "clinical_aggregate",
         "status": "historical_publication_verified",
+        "source_release_id": Path(AIHW_RELEASE).name,
+        "source_manifest_sha256": AIHW_MANIFEST_SHA256,
         "hub_revision": revision,
         "normalization_id": normalization,
         "publication_run_id": silver["workflow_run"]["run_id"],
@@ -445,6 +461,51 @@ def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
         "receipt_path": receipt_path,
         "receipt_sha256": digest,
         "fresh_execution": False,
+    }
+
+
+def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
+    """Return only the received cell-line tables and separate factual file index."""
+    record = _retained_receipt(root, METHYLATION_RECEIPT, METHYLATION_RECEIPT_SHA256, "methylation")
+    if record is None:
+        return None
+    publication = record["publication"]
+    verification = publication["remote_qualification"]
+    prefix = f"hf://datasets/{record['hub_repository']}@{publication['hub_commit']}/"
+    tables = {
+        Path(obj["path_in_repo"]).stem: prefix + obj["path_in_repo"]
+        for obj in publication["objects"]
+        if obj["path_in_repo"].endswith(".parquet")
+    }
+    return {
+        "dataset_id": "gse299394",
+        "modality": "methylation",
+        "status": "historical_publication_verified",
+        "source_release_id": record["source_release_id"],
+        "source_manifest_sha256": record["source_manifest_sha256"],
+        "hub_revision": publication["hub_commit"],
+        "normalization_id": publication["normalization_id"],
+        "publication_run_id": record["producer"]["run_id"],
+        "publication_verified": verification["publication_verified"],
+        "remote_read_verified": verification["remote_read_verified"],
+        "participant_measurements": publication["participant_measurements"],
+        "scientific_admission": False,
+        "joined_rows": verification["query"]["joined_rows"],
+        "technical_keys": verification["query"]["technical_keys"],
+        "objects": publication["objects"],
+        "source_index_uri": tables.pop("source_index"),
+        "table_uris": tables,
+        "receipt_path": METHYLATION_RECEIPT,
+        "receipt_sha256": METHYLATION_RECEIPT_SHA256,
+        "fresh_execution": False,
+    }
+
+
+def received_publications(root: Path = ROOT) -> dict[str, dict[str, Any] | None]:
+    """The two explicitly reviewed receipts are separate from all planned tables."""
+    return {
+        "received_public_aggregate": received_public_aggregate(root),
+        "received_methylation": received_methylation(root),
     }
 
 
@@ -575,7 +636,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
         "modality_counts": modality_counts,
         "tables": tables,
         "area_context": schemas.get("area_context"),
-        "received_public_aggregate": received_public_aggregate(root),
+        **received_publications(root),
         "unresolved_datasets": sorted(unresolved_datasets),
         "zero_local_retention": True,
     }

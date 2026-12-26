@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive the protected Silver checks for PR 486, compare each new matrix with the reviewed files and counts, and verify graph provenance, retrieval and all metadata case dispositions. Keep disclosure, publication, analytical and relevance decisions separate.",
+  "objective": "Receive the protected Silver checks and fixed public projection after PR 486, compare each new matrix with the reviewed files and counts, and verify graph provenance, retrieval and all metadata case dispositions. Keep disclosure, publication, analytical and relevance decisions separate.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -47,7 +47,8 @@
     "Compare exact identifier, lexical, vector and hybrid retrieval on sealed metadata. Suppress held relationships and support only directed citations tied to the exact public evidence. Human relevance, numerical admission and publication remain separate.",
     "Use the existing Silver receiver and the exact verified-matrices.json record for the 24 original source matrices and 72 output identities. Exclude elapsed time, transfer retries and resource observations from the comparison. Preserve failed and held outcomes and all original publication conditions.",
     "PR 486 received on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f with all 17 files matched. Silver jobs succeeded on 51931989803 before its cancellation. Main Strict 51932342225, medallion run 51932859606 and registered readback 51932342341 passed. Separate publishing evidence is required for remote addresses.",
-    "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open."
+    "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open.",
+    "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified."
   ],
   "context": [
     "AGENTS.md",
@@ -71,7 +72,8 @@
     "research/qualification/methylation-catalogue-2026-12-18/README.md",
     "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
     "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
-    "research/qualification/methylation-silver-2026-12-26/verified-matrices.json"
+    "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
+    "research/qualification/methylation-silver-2026-12-26/publication-receiving.json"
   ],
   "writers": [
     {
@@ -238,7 +240,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "1a2348d4f68b7d0f00373c15bd931feeaf804d4290da91bf80b49c31c6720f7b"
+      "sha256": "def0e1af57d9b604cfaff6b875e9417f92d50e75b5880ca6c2e974a465bbe4b1"
     },
     {
       "kind": "implementation",
@@ -313,12 +315,12 @@
     {
       "kind": "implementation",
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "38752299b75b2e6800cce5033c0139202322838ad1e8e90e04c71a933fc46a77"
+      "sha256": "8e0c433ef8f877b84781d90db554e507021df498bb6ead5bfdf91a4798862502"
     },
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "480c6904c330bba750075de4376b9699b31ae5181dfaabc180b5eeb84a036874"
+      "sha256": "b415935d542887a1d45304fb0ea12e50a4e3728dfca5767ac41964f46e5586c7"
     },
     {
       "kind": "implementation",
@@ -328,7 +330,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_factorial_pipeline.py",
-      "sha256": "11e9ec007d2e31cac280725562ec057279e4cf05aa4ac42599a689ac4b3eb256"
+      "sha256": "8a0810083eb8d443c58deb9e340bd8ba29c82a226ecdcc1eef7c04fb0d8b2814"
     },
     {
       "kind": "implementation",
@@ -338,12 +340,12 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_graphrag_snapshot.py",
-      "sha256": "bcc9d783962dc3eba4c6d5d6cb2279a275a22616ee28eece38d78284bfc49d28"
+      "sha256": "f3f3c188b9e82e740e6c092a9d6eea3d06cbfa0963660f475e59ee32ca2cccc8"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_layered_hybrid_graphrag.py",
-      "sha256": "461efa5b67896b153207fee0a82170c4e0bea176581f32185c41402b503ce72e"
+      "sha256": "f72f0b7d04dedeca261440a27ed45fae86355a1342be874fea807b78b4597c95"
     },
     {
       "kind": "implementation",
@@ -368,12 +370,27 @@
     {
       "kind": "acceptance",
       "path": "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
-      "sha256": "269a8d09ec9cdb7c7a161ff166680e8b4bfd5e91df6bcc0cb9b88e3da500cd43"
+      "sha256": "11b3a8ad113dc372c1ab5811be90acdd9e3c44076fd77f226385083b7b655538"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
-      "sha256": "2b5f7276f4d36e8287ba71fb158095499b7825d6f11c9d299c3397ec4a00943c"
+      "sha256": "50512aca5e04b390b09e3ed72c69a8b106720dec6bfae91be6d7a197a5afd1b9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
+      "sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/silver_feature_lake.py",
+      "sha256": "98e02bfb521d86b4813990d2acbb15ef706c1ab76d7619f7d07ed1c970e07a9b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_silver_feature_lake.py",
+      "sha256": "4ea757331a4ea6ab8ef2401abcb654a592bdf3a9109cc8079432ccd382b1469c"
     }
   ],
   "exclusions": [

@@ -201,6 +201,33 @@ and runs the grouped DuckDB join over HTTPS. A local preflight alone
 cannot establish receiving. Preserve the publication receipt with the
 actual Hub commit before advertising a queryable address.
 
+## Received public tables
+
+The [protected publisher](https://github.com/edithatogo/rare-venomics/actions/runs/51935104915)
+verified [eight objects at an immutable revision](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/e1ed5656abb5892102b2dc56f1bd9d7a497017cb).
+A [second run](https://github.com/edithatogo/rare-venomics/actions/runs/51935613170)
+verified the same release in place. Both ran from the merged PR 486 source
+and passed the same Strict gate. The 156,194,237 bytes cover three tables
+from one engineered cell-line file, the factual index of 50 files, the
+notice, normalization profile, manifest and provenance. The hosted reader
+checked every object and reproduced the grouped join of 13,922,864 rows
+across 17 technical keys. Participant measurements remain excluded.
+
+The [receiving record](publication-receiving.json) retains the original
+publication receipt, the fields omitted or changed on recheck, and the
+two pairs of provider artifact identities. For the second receipt, omit
+the listed fields from the first and apply the replacements. Serialize each
+as sorted JSON with two-space indentation and a trailing newline. Both
+digests must match their respective publication members. An independent
+review matched all eight paths, sizes and Git identities, including four
+LFS pointers, and checked the four downloaded control files by SHA-256.
+The full table readback and query ran on the hosted publisher.
+
+Use `scripts/silver_feature_lake.py plan` and select `received_methylation`.
+Its three `table_uris` use the pinned revision. The factual index is under
+`source_index_uri`. Planned descriptors remain unverified. This receipt
+confers no participant linkage, biological mapping or scientific admission.
+
 ## Reproducing the received tables
 
 [PR 486](https://github.com/edithatogo/rare-venomics/pull/486) landed at
@@ -231,6 +258,9 @@ results from receiving the changed code below.
   observations can vary. All table counts and byte identities must match.
   An explicit public hold remains a hold without dropping a valid technical
   measurement. A changed verified preflight fails.
+- **S3** covers the public reference above. Both publisher ZIP pairs and
+  all eight selected members matched. Seventeen altered or linked receipt
+  cases failed. Absent evidence exposes no table address.
 - **H1** remains open until the candidate has its own hosted and protected
   receiving results. The comparison grants no publication or analysis
   authority. The release profile and all six derivation inputs are unchanged.
@@ -249,6 +279,7 @@ for retrieval modes, evidence limits and the independent relevance work.
 | GR5 | Reuse identical download and verification steps. Check the matrix outcome against the expected work so a later failure cannot disappear. |
 | GR6 | Reject malformed, blank and duplicate evidence identities. The full catalogue check resolved 625 directed links to 19 evidence records. |
 | GR7 | Hold the two singleton stream references that lack datasets. Invalidate earlier case IDs when the execution contract changes. |
+| GR8 | Removing an entire received release or changing a reference into a dataset survived a new graph seal. Reconstruct Layer 0 from the source catalogue. The recheck rejected all 26 altered cases and 22 receipt substitutions. |
 
 | Metadata scope | Completed | Held | Inapplicable | Reused |
 | --- | ---: | ---: | ---: | ---: |

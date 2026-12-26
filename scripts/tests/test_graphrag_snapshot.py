@@ -53,7 +53,7 @@ def small_graph():
     layers["layer_3_gold_results"] = {"schema_version": 1, "edges": [], "receipts": []}
     result = {
         "schema_version": 1,
-        "hub_repository": snapshot.pub.HUB_REPOSITORY,
+        "hub_repository": "invented/public-fixture",
         "layers": layers,
         "graph_complete": True,
         "scientific_admission": False,
@@ -234,6 +234,7 @@ class GraphSnapshotTests(unittest.TestCase):
         self.assertIn(
             snapshot.graph.sfl.received_public_aggregate(self.root)["receipt_path"], paths
         )
+        self.assertIn(snapshot.graph.sfl.METHYLATION_RECEIPT, paths)
         self.assertIn(snapshot.graph.dbi.archive.CATALOGUE_PATH, paths)
         self.assertTrue(any(path.startswith("conductor/work-packages/") for path in paths))
         for row in actual:
