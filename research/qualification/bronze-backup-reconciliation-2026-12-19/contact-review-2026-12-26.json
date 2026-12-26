@@ -1,0 +1,400 @@
+{
+  "schema_version": 2,
+  "review_id": "bronze-contact-review-2026-12-26",
+  "candidate_revision": "9571dc4e885f96c14c38b1b21ed569aad0936f66",
+  "scope": "Rerun only the 20 text screens, keep unavailable states bound to evidence and refresh the previous discovery report from sealed output.",
+  "execution_mode": "Actual read-only agent reviews of the same indexed files. Local checks used synthetic inputs and existing public receipts. No source content or credentials passed to a reviewer. No investigator or human approval is implied.",
+  "reviewers": [
+    {
+      "agent": "/root/bronze_review",
+      "role_id": "R05",
+      "actual": true,
+      "read_only": true,
+      "model": "GPT-6 Codex, exact build unavailable",
+      "scope": "Reader, numeric suffixes, text positions and synthetic receipt handling. Used a substitute wrapper for the reporting fixture. No source payloads or independent byte totals."
+    },
+    {
+      "agent": "/root/graph_review",
+      "role_id": "R06",
+      "actual": true,
+      "read_only": true,
+      "model": "GPT-6 Codex, exact build unavailable",
+      "scope": "Independent disposition, discovery, workflow and row layout controls. Ran 28 tests on the repaired candidate. No source payloads or remote access."
+    }
+  ],
+  "evidence": {
+    "first_review": {
+      "tree": "05558371932444e826436c42036d550f383fc030",
+      "index_sha256": "55ae7813f0bd7182b0bc25221126366ff2c81a7e386b2af07e99407b80a09e81",
+      "decision": "repair_required"
+    },
+    "implementation_tree": "e007b63f5c277b11296f7f5685ee1a336dd9b518",
+    "index_sha256": "dc93e9a7fcf157049f3b9d01916bd142e0f87849f71fd8d1656ee54c72cec43d",
+    "index_rule": "UTF-8 sha256sum lines in path order with a final LF",
+    "files": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "sha256": "bdbe3a8d33a77b719068f26f6c7739ffc5f27eb0b00e8c20880dbf93024e0c43"
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "sha256": "b62aaf9c1a9378be0a94e097337bd5baba371fb971b76f1385bf55c9b1a393c3"
+      },
+      {
+        "path": "conductor/tracks.md",
+        "sha256": "c51eeb8e82cd5ee13efd44d7db18d991d536f3f70d7576977f154e104e60f1d3"
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "284a579512449b1d3455e37d71f1f54f99882f4ba35a96b4b79e8e8dd4146c2f"
+      },
+      {
+        "path": "research/registries/discovery-intake-latest.json",
+        "sha256": "a1727805557d165c39fe2d33912a56aaf3cc3ff6d0ed21990dca814baf3d5e90"
+      },
+      {
+        "path": "scripts/bronze_study_check.py",
+        "sha256": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "sha256": "ca977d8089edc0fa8c78278a491055f3850c071785870d44f2dfaeef73f7d3dc"
+      },
+      {
+        "path": "scripts/tests/test_dataset_backup_inventory.py",
+        "sha256": "97ad9032ec25fee5e568cf3e28f9f25e71f6828936aa3bc7af274a50072bc181"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "sha256": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b"
+      },
+      {
+        "path": "tools/hf-release/tests/test_envenomation_archive.py",
+        "sha256": "c1a086068ab2e6155d50d466e73214051873221b16b30f1338b931aefb281ee9"
+      }
+    ],
+    "prior_inputs": [
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+        "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
+        "sha256": "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad"
+      },
+      {
+        "path": "tools/hf-release/uv.lock",
+        "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+      }
+    ],
+    "summary_sha256": "0f48e86d7fba30d5fdde9cba503e102ae31783bee5974329504b76297d52e43c",
+    "discovery": {
+      "pr": {
+        "run_id": 51952187726,
+        "source_revision": "c662e983124f71c8b67af756b1bf53bd4b0f2214",
+        "job_id": 160626340953,
+        "artifact_id": 17914030881,
+        "zip_sha256": "983d9fd29d326e1b1263ea7a64c16fd33571fc39476f3bda4d99e8f84406d9f7"
+      },
+      "main": {
+        "run_id": 51956586385,
+        "source_revision": "9571dc4e885f96c14c38b1b21ed569aad0936f66",
+        "job_id": 160640196385,
+        "artifact_id": 17915782777,
+        "zip_sha256": "e5bdba3675aeeb0d14acfabfef16cc72f3127f334270021a5099dd001120e869"
+      },
+      "payloads": {
+        "backup-plan.json": "e7875f37f3d82bc0c4301a7e15c7cf2f9cdf85a19376def6e3ef5f5b69f04fd7",
+        "discovery-audit.json": "2ec7fa06c3c4737136dbb87c6d987fb4da74c6e0c160d7afe9a6eb01e4796bc4",
+        "discovery-intake-report.json": "a1727805557d165c39fe2d33912a56aaf3cc3ff6d0ed21990dca814baf3d5e90"
+      },
+      "fields_changed": [
+        "envenomation_coverage_path",
+        "envenomation_coverage_sha256",
+        "publish_release_count",
+        "unpiped_release_count"
+      ]
+    },
+    "population": {
+      "previous_locations": 252,
+      "screened_text_files": 20,
+      "bytes": 2300125,
+      "slots": [
+        "r34-r43",
+        "r149-r158"
+      ],
+      "previously_selected": 18,
+      "previously_excluded": [
+        "r36",
+        "r153"
+      ],
+      "new_identity_credit": 0
+    },
+    "local": {
+      "python": "3.15.2",
+      "bronze_and_archive_tests": [
+        66,
+        20
+      ],
+      "workflow_and_governance_tests": [
+        122
+      ],
+      "covered_changed_lines": 20,
+      "uncovered_changed_lines": 0,
+      "commands": [
+        "python -B -m coverage run -m unittest scripts.tests.test_bronze_reconcile scripts.tests.test_bronze_study_check scripts.tests.test_dataset_backup_inventory",
+        "python -B -m coverage run --append -m unittest discover -s tools/hf-release/tests -p test_envenomation_archive.py",
+        "python -B -m unittest scripts.tests.test_discovery_auto_pr scripts.tests.test_a01_registry_policy_audit scripts.tests.test_experiment_pipeline scripts.tests.test_modular_workflows scripts.tests.test_rare_disease_integration scripts.tests.test_repo_context scripts.tests.test_work_package_receiving_audit",
+        "python -B scripts/medallion_live_checks.py discovery-report --out <scratch>/intake-post.json"
+      ]
+    },
+    "integration_review": {
+      "source_revision": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+      "implementation_tree": "a20e3412b5cb8b655e1deee0ebd8da420448b993",
+      "index_sha256": "b821ae1511f3e8048243cef950287075e6abea447a0c9cbf7953f0898e73b932",
+      "files": [
+        {
+          "sha256": "eba7e530e8deef6d03fc5401a94e91ef4b2f4ae5fe43f1410263686e08be4f73",
+          "path": ".github/opengrep-reviewed-findings.json"
+        },
+        {
+          "sha256": "bdbe3a8d33a77b719068f26f6c7739ffc5f27eb0b00e8c20880dbf93024e0c43",
+          "path": ".github/workflows/reusable-discovery-intake.yml"
+        },
+        {
+          "sha256": "b62aaf9c1a9378be0a94e097337bd5baba371fb971b76f1385bf55c9b1a393c3",
+          "path": "conductor/dependencies.json"
+        },
+        {
+          "sha256": "c51eeb8e82cd5ee13efd44d7db18d991d536f3f70d7576977f154e104e60f1d3",
+          "path": "conductor/tracks.md"
+        },
+        {
+          "sha256": "284a579512449b1d3455e37d71f1f54f99882f4ba35a96b4b79e8e8dd4146c2f",
+          "path": "conductor/tracks/t08-graphrag-factorial/plan.md"
+        },
+        {
+          "sha256": "a1727805557d165c39fe2d33912a56aaf3cc3ff6d0ed21990dca814baf3d5e90",
+          "path": "research/registries/discovery-intake-latest.json"
+        },
+        {
+          "sha256": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de",
+          "path": "scripts/bronze_study_check.py"
+        },
+        {
+          "sha256": "ca977d8089edc0fa8c78278a491055f3850c071785870d44f2dfaeef73f7d3dc",
+          "path": "scripts/tests/test_bronze_study_check.py"
+        },
+        {
+          "sha256": "97ad9032ec25fee5e568cf3e28f9f25e71f6828936aa3bc7af274a50072bc181",
+          "path": "scripts/tests/test_dataset_backup_inventory.py"
+        },
+        {
+          "sha256": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b",
+          "path": "tools/hf-release/envenomation_archive.py"
+        },
+        {
+          "sha256": "c1a086068ab2e6155d50d466e73214051873221b16b30f1338b931aefb281ee9",
+          "path": "tools/hf-release/tests/test_envenomation_archive.py"
+        }
+      ],
+      "reviewed_candidate_paths": 11,
+      "upstream_pull_request": 492,
+      "upstream_changed_files": 20,
+      "upstream_ci": 51973030833,
+      "changes_to_prior_implementation": [
+        ".github/opengrep-reviewed-findings.json"
+      ],
+      "source_inventory": {
+        "base": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+        "tree": "a20e3412b5cb8b655e1deee0ebd8da420448b993",
+        "prior_reviewed_tree": "825d1fb86718a07f4a52da6c5948b9fd5d40297d",
+        "manifest_sha256": "b821ae1511f3e8048243cef950287075e6abea447a0c9cbf7953f0898e73b932",
+        "prior_declaration_sha256": "be08be3388f14e0cd942bcef1dd9aa870c6008be14cbabd40fe29d4b0983c24e",
+        "current_declaration_sha256": "eba7e530e8deef6d03fc5401a94e91ef4b2f4ae5fe43f1410263686e08be4f73",
+        "unchanged_findings_sha256": "09381dec0f6ae1225976a748379efd22c8802b5f54f557af5a4bad9b670a12d7",
+        "intended_files": 14,
+        "historical_base": "214ee81b324ac1f9fa2cb9cc308fb3a055c687a8",
+        "historical_files": 10,
+        "changed": [
+          {
+            "path": "tools/hf-release/envenomation_archive.py",
+            "previous": "b2680f361d6a697415f6035889425aa18078c93470c566e066473b9d32917202",
+            "current": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b"
+          },
+          {
+            "path": "tools/hf-release/pride_search_evidence.py",
+            "previous": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05",
+            "current": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d"
+          },
+          {
+            "path": "tools/hf-release/rare_disease_evidence.py",
+            "previous": null,
+            "current": "434328d658f709fe3d1a6ff1e929e511c13ecdf06c2301d37ccf36c17ad7d2a7"
+          }
+        ],
+        "assurance_state": {
+          "id": 445754373,
+          "state": "disabled_manually",
+          "updated_at": "2026-12-20T07:15:03.000Z"
+        },
+        "fresh_scan": false,
+        "scan_coverage_verified": false,
+        "findings_changed": false,
+        "authority_changed": false
+      },
+      "review_method": "Both agents compared Git objects and exact hashes. The R05 overlap check used aggregate hosted receipts only. No fresh scan, source access or provider execution by these reviewers.",
+      "reviewers": [
+        {
+          "role_id": "R05",
+          "agent": "/root/bronze_review",
+          "actual": true,
+          "read_only": true,
+          "decision": "accept",
+          "scope": "Rechecked all ten prior hashes and the three declared source corrections. Both earlier publisher receipts agree on 31 originals and 12 administrative files. Both text holds remain excluded."
+        },
+        {
+          "role_id": "R06",
+          "agent": "/root/silver_review",
+          "actual": true,
+          "read_only": true,
+          "decision": "accept_source_inventory_only",
+          "scope": "Matched all 14 direct publisher modules. The three historical dispositions and workflow permissions are unchanged. The PRIDE rationale cites the prior revision. No current assurance result follows."
+        }
+      ],
+      "initial_finding": "The reader change left one prior source hash in the inventory. PR 492 also inherited an old PRIDE source hash and lacked the rare disease publisher file.",
+      "resolution": "Align the declared source identities only. Preserve all earlier finding records. The separately disabled assurance workflow must verify exact coverage and matching findings before any fresh credit. A source entry is not a new finding disposition.",
+      "earlier_publisher_runs": [
+        51965545538,
+        51970944855
+      ],
+      "earlier_source_revision": "9f91f16c24ea70beeaa7f46f1d5477d913ca5f69",
+      "transfer_credit": 0,
+      "scientific_admission": false,
+      "whole_archive_complete": false
+    }
+  },
+  "findings": [
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Field labels and orientation",
+      "evidence": [
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "After the first repair 27 of 51 additional synthetic contrasts still failed. A nonblank preamble or a repeated row header could be mistaken for a row of values. Extra spaces could hide labels. Two new regression tests reproduced failures.",
+      "interpretation": "One row label cannot distinguish an ISA row from a column header. Text with no email marker can contain populated fields.",
+      "recommended_action": "Recognize whitespace variants and require two distinct normalized row labels. Mark ambiguous layouts incomplete. R05 verified all 51 contrasts, eight focused methods, 777 earlier controls and 2,028 further synthetic format cases.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Present empty cells and missing cells",
+      "evidence": [
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "Both reviewers found a short contact row could return zero values. R06 also found a shifted, over-wide row. A missing cell is not an observed blank.",
+      "interpretation": "Inconsistent column widths prevent reliable assignment. A complete file checksum does not resolve an incomplete screen.",
+      "recommended_action": "Reject missing row fields and changed widths under recognized headers. R06 confirmed the fix with 48 independent cases. R05 checked 36 receipt cases and rejected 12 changed historical claims.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Source unavailability and the reporting fixture",
+      "evidence": [
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/tests/test_envenomation_archive.py",
+        "scripts/tests/test_dataset_backup_inventory.py"
+      ],
+      "observation": "An unsupported source-unavailable state previously passed the coverage reader. Requiring explicit evidence exposed one failing aggregate fixture that changed only the coverage label.",
+      "interpretation": "Unavailability requires its own matching record. No adverse disposition supplies evidence of completion.",
+      "recommended_action": "Bind the state to the reviewed source and bind the invented evidence digest in the fixture. R06 verified 11 invalid changes failed and the synthetic 18-source fixture kept 16 pending, one held for rights and one unavailable. All remained unresolved.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Retry selection and workflow state",
+      "evidence": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "scripts/tests/test_bronze_study_check.py",
+        "research/registries/discovery-intake-latest.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "conductor/tracks/t08-graphrag-factorial/plan.md"
+      ],
+      "observation": "Both reviewers confirmed the exact 20 text slots and 159 unchanged numeric suffixes. R06 checked 19 invalid starts, the three identical producer members, all 76 milestones and all 122 prerequisites.",
+      "interpretation": "The four reusable calls show active integration. The updated report records 44 releases for publication and seven for reuse. It leaves the 18 records unresolved.",
+      "recommended_action": "Keep the manual selector fixed. Preserve the scheduled writer, every prerequisite and the other 75 milestone states.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Current screening and source authority",
+      "evidence": [
+        "research/releases/2026-12-26-bronze-inventory/source-status.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        ".github/workflows/reusable-discovery-intake.yml"
+      ],
+      "observation": "The two discovery jobs did not run the revised reader. Two earlier investigation files had populated fields. The remaining text files have only their prior observations.",
+      "interpretation": "The engineering checks provide neither a current file-level decision nor a redistribution grant.",
+      "recommended_action": "Receive the 20 fresh aggregate reports on trusted main. Preserve both held files and require review for any incomplete or newly populated selection. Keep issue 398 open.",
+      "status": "held"
+    },
+    {
+      "id": "R06-05",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Work-package evidence identities",
+      "evidence": [
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/tests/test_envenomation_archive.py"
+      ],
+      "observation": "The live package audit reported five changed digests before the work-package update.",
+      "interpretation": "The recorded hashes still described the prior files.",
+      "recommended_action": "Recompute the five pins on the reviewed tree and repeat the 122 workflow and governance checks. The integrator verified the updated pins.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R05-01",
+    "R06-01",
+    "R06-02",
+    "R06-03",
+    "R06-04",
+    "R06-05"
+  ],
+  "strongest_alternative_explanation": "A file can have no email markers and still carry contact fields. An unreachable provider can look like an unavailable source. Neither inference is sufficient.",
+  "attempted_falsification": "Tested preambles, changed whitespace and row widths, repeated labels, a single ambiguous row, empty cells, identity failures, incorrect evidence states, invalid selectors and all legacy starts. Compared both discovery archives and the locally regenerated report.",
+  "decision": "accept_bounded_engineering_subject_to_protected_receiving",
+  "decision_impact": "Allow only the bounded engineering change, subject to the protected checks. The 20 new observations require a separate successful receipt from the merged revision.",
+  "limitations": [
+    "Header heuristics can miss free text or unknown labels. No new field values were retained.",
+    "The archived files and rights decisions remain unchanged. The historical counts cannot certify the new reader.",
+    "All 18 whole-source records remain open. No new science, study, model, N0 through N3 decision or clinical use."
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

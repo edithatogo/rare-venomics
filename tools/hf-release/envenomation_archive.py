@@ -107,6 +107,10 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         if source_id not in reviewed:
             raise ValueError("source disposition is absent from its inventory review")
         original = reviewed[source_id]
+        if (row["state"] == "source_unavailable" or "state" in original) and original.get(
+            "state"
+        ) != row["state"]:
+            raise ValueError("source disposition lacks an explicit matching review")
         inventory = row.get("inventory", {})
         complete = inventory.get("complete")
         expected = inventory.get("expected_files")

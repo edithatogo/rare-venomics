@@ -270,6 +270,7 @@ class TestDatasetBackupInventory(unittest.TestCase):
             "nonstring_state",
             "false_complete",
             "false_denominator",
+            "unsupported_unavailability",
             "evidence_bytes",
             "linked_coverage",
         )
@@ -304,6 +305,13 @@ class TestDatasetBackupInventory(unittest.TestCase):
                 elif case == "false_denominator":
                     coverage["records"][0]["inventory"]["complete"] = True
                     coverage["records"][0]["inventory"]["expected_files"] = 1
+                elif case == "unsupported_unavailability":
+                    unresolved = next(
+                        row
+                        for row in coverage["records"]
+                        if not row["files"] and row["state"] == "pending"
+                    )
+                    unresolved["state"] = "source_unavailable"
                 elif case == "evidence_bytes":
                     evidence = root / coverage["evidence_files"][0]["path"]
                     evidence.write_bytes(evidence.read_bytes() + b"\n")
@@ -322,18 +330,32 @@ class TestDatasetBackupInventory(unittest.TestCase):
             copy_coverage_inputs(root)
             path = root / dbi.archive.COVERAGE_PATH
             coverage = json.loads(path.read_text(encoding="utf-8"))
-            # Synthetic adverse dispositions cannot turn absent inventories into completion.
-            for row in coverage["records"]:
-                row["state"] = "rights_hold"
-            coverage["records"][0]["state"] = "source_unavailable"
+            # Give one unselected source an explicit synthetic provider disposition.
+            selected = next(
+                row for row in coverage["records"] if not row["files"] and row["state"] == "pending"
+            )
+            selected["state"] = "source_unavailable"
+            evidence = root / selected["evidence"]
+            review = json.loads(evidence.read_bytes())
+            for record in review["source_coverage"]:
+                if record["source_id"] == selected["source_id"]:
+                    record["state"] = selected["state"]
+            evidence.write_text(json.dumps(review), encoding="utf-8")
+            digest = dbi._sha256_file(evidence)
+            for ref in coverage["evidence_files"]:
+                if ref["path"] == selected["evidence"]:
+                    ref["sha256"] = digest
+            for record in coverage["records"]:
+                if record["evidence"] == selected["evidence"]:
+                    record["evidence_sha256"] = digest
             path.write_text(json.dumps(coverage), encoding="utf-8")
             summary = dbi._envenomation_coverage(root, dbi.archive.COVERAGE_PATH)
-            self.assertEqual(summary["pending_envenomation_sources"], 0)
+            self.assertEqual(summary["pending_envenomation_sources"], 16)
             self.assertEqual(summary["envenomation_source_count"], 18)
             self.assertEqual(summary["unresolved_envenomation_sources"], 18)
             self.assertEqual(
                 summary["envenomation_state_counts"],
-                {"pending": 0, "rights_hold": 17, "source_unavailable": 1, "complete": 0},
+                {"pending": 16, "rights_hold": 1, "source_unavailable": 1, "complete": 0},
             )
 
 

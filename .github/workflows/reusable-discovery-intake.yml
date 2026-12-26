@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       recovery_start:
-        description: First recovery job index (0–158, inclusive). Only used for a retry.
+        description: First retry index (0–158) or contact-review for the 20 fixed text files only
         type: string
         required: false
         default: '0'
@@ -104,9 +104,14 @@ jobs:
 
           # Keep the original receipt numbers even after a change to main.
           start = os.environ["START"]
-          if not re.fullmatch(r"0|[1-9][0-9]{0,2}", start) or int(start) >= 159:
-              raise SystemExit("Expected a recovery job index from 0 to 158")
-          batches = [f"r{i}" for i in range(int(start), 159)]
+          if start == "contact-review":
+              # Recheck the two groups of administrative tables without the intervening 33 GB.
+              indices = [*range(34, 44), *range(149, 159)]
+          elif re.fullmatch(r"0|[1-9][0-9]{0,2}", start) and int(start) < 159:
+              indices = range(int(start), 159)
+          else:
+              raise SystemExit("Expected a retry index from 0 to 158 or contact-review")
+          batches = [f"r{i}" for i in indices]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
               print("batches=" + json.dumps(batches), file=stream)
       - name: Audit dataset backup inventory and plan batch

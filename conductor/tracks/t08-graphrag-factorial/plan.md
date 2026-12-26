@@ -64,6 +64,11 @@ scientific and external certification acceptance remain distinct.
   historical reference members in a separate carrier and verify the CPIC
   distribution again. Keep the [file decisions and holds](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md)
   separate from the publisher receipt.
+  The [reviewed manifest](../../../research/releases/2026-12-26-bronze-inventory/manifest.json)
+  selects 18 text files and five spreadsheets from the 252 locations.
+  Eight originals remain in earlier releases. The [source register](../../../research/releases/2026-12-26-bronze-inventory/source-status.json)
+  lists the outstanding decisions for all 18 records. The contact check
+  reports counts only. An empty field cannot establish disclosure approval.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
   Track missing and failed transfers independently of whole-source coverage.
@@ -83,6 +88,10 @@ scientific and external certification acceptance remain distinct.
   Preserve units, genome builds, nullability, mapping uncertainty, rights
   and source identities; publish eligible outputs through the existing
   trusted publisher with immutable readback.
+  [Methylation qualification](../../../research/qualification/methylation-silver-2026-12-26/README.md)
+  covers 24 matrices. Only GSE299394 cell lines supplied numerical tables
+  for this public release. Two hosted checks verified all eight objects and
+  reproduced a join of 13,922,864 rows on 17 technical keys.
 - [x] Build content-addressed JSON metadata Layers 0–2 from registered
   releases and the existing study graph, with BM25, deterministic token-hash
   projections and neighbour retrieval, plus a basic Layer 3 edge container.
@@ -90,6 +99,9 @@ scientific and external certification acceptance remain distinct.
   the existing biomedical/dense-retrieval components after evaluation, and
   enforce semantic graph and provenance-bound Gold result contracts.
   A modality anchor does not establish biological linkage.
+  The [public catalogue evaluation](../../../research/qualification/public-graphrag-relevance-2026-12-23/README.md)
+  covers metadata and file links. It leaves biological relevance, numerical
+  validation and clinical use open.
 - [ ] Publish and independently receive immutable HF Parquet/index snapshots;
   verify actual DuckDB Silver queries and bounded remote reads in hosted
   execution. Existing Bronze HTTP range checks and metadata hybrid queries
@@ -127,7 +139,14 @@ owner enabled the required repository setting. On 22 December the
 matched both the original artifact and the merged file byte for byte.
 The [receipt][schedule-proof] applies to the producer revision. The separate
 shell tests cover recovery cases that the live run did not exercise.
-The broader workflow milestone remains open in the dependency graph.
+The [orchestrator](../../../.github/workflows/medallion-graphrag-orchestrator.yml)
+calls all four reusable workflows. The [intake report](../../../research/registries/discovery-intake-latest.json)
+uses the 26 December coverage register. The read-only discovery workflow
+accepts `contact-review` with the public study retry option to recheck 20
+text files without repeating the other 232 identity checks. It has no
+publication permission. The [review record](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.md)
+covers that selection and the handling of incomplete checks.
+The broader workflow milestone remains open.
 
 [schedule-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51063605079
 [schedule-pr]: https://github.com/edithatogo/rare-venomics/pull/459
