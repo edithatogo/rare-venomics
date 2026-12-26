@@ -215,8 +215,9 @@ def run(output: Path) -> int:
             ]
             # A failed search can recover on the identical URL. Keep every failure.
             attempt = 0
+            delay = 0.45
             while True:
-                time.sleep(0.45 if attempt == 0 else 2 ** (attempt - 1))
+                time.sleep(delay)
                 path.unlink(missing_ok=True)
                 process = subprocess.run(command, capture_output=True, text=True, check=False)
                 status = process.stdout.strip()
@@ -233,6 +234,8 @@ def run(output: Path) -> int:
                     raise ValueError("source unavailable")
                 save()
                 retries_left -= 1
+                # Short retries repeated all seven OmicsDI failures across two hosted runs.
+                delay = 40 if status == "404" else 2**attempt
                 attempt += 1
             data = path.read_bytes()
             path.unlink()

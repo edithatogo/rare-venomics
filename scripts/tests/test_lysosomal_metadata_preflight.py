@@ -107,15 +107,16 @@ class MetadataPreflight(unittest.TestCase):
             seed, query, out = (root / n for n in ("seed", "query", "out"))
             seed.write_text('{"datasets":[]}')
             statuses = [
-                ("ncbi-gds", [500, 200]),
+                ("ncbi-gds", [500, 500, 500, 200]),
                 ("omicsdi", [404, 404, 404, 200]),
                 ("ncbi-gds", [404]),
                 ("omicsdi", [403]),
+                ("omicsdi", [500]),
                 ("omicsdi", [404] * 4),
             ]
-            # The first five rows spend seven retries. The next three
-            # consume the remaining nine, so the last page gets one attempt.
-            statuses.extend([("omicsdi", [404] * 4)] * 3 + [("omicsdi", [404])])
+            # The first six rows spend nine retries. Only seven remain
+            # for the last four pages, including a partial retry sequence.
+            statuses.extend([("omicsdi", [404] * n) for n in (4, 4, 2, 1)])
 
             def respond(args: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
                 path = Path(args[args.index("--output") + 1])
@@ -156,7 +157,10 @@ class MetadataPreflight(unittest.TestCase):
                 self.assertEqual(report["search_pages_failed"], len(pages) - 2)
                 self.assertTrue(all(len(row["requests"]) == 1 for row in report["records"]))
                 calls = pause.call_args_list[len(report["records"]) :]
-                self.assertEqual([p.args[0] for p in calls[:6]], [0.45, 1, 0.45, 1, 2, 4])
+                waits = [p.args[0] for p in calls]
+                self.assertEqual(waits[:8], [0.45, 1, 2, 4, 0.45, 40, 40, 40])
+                self.assertEqual(waits.count(0.45), len(pages))
+                self.assertEqual(waits.count(40), 3 if result == 0 else 13)
                 for row, (_, expected) in zip(report["searches"], pages, strict=True):
                     history = row["requests"]
                     self.assertEqual(len({x["url"] for x in history}), 1)

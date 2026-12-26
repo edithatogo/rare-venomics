@@ -37,6 +37,22 @@
       "read_only": true,
       "file_manifest_sha256": "d9b7ba27ecd42a7a3ddcb648d307b992a83bdd9b114458cc78098f4e6222b070",
       "scope": "Profile selection and in-memory tests of missing filters and an incorrect step limit"
+    },
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
+      "scope": "Retry timing, caller limits and unchanged request authority after the two failed hosted attempts"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
+      "scope": "Independent offline controls for wait order, interrupted receipts and the shared retry limit"
     }
   ],
   "findings": [
@@ -115,6 +131,34 @@
       "interpretation": "The combined ceiling rose from 135 to 180 minutes. The input sets the execution step limit only.",
       "recommended_action": "Correct the input description and plan. R06 independently checked that removing any of the 11 paths or changing the step cap fails the test. The integrator also changed the job cap in memory and confirmed rejection.",
       "status": "resolved"
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Test whether short waits recover the failed pages.",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "The two hosted attempts failed on disjoint groups of four and three OmicsDI pages. None of the 21 retries recovered a page. R05 verified the two job outcomes and durations. The integrator checked each request.",
+      "interpretation": "The two runs cannot substitute for a complete result. The cause remains unknown.",
+      "recommended_action": "Space OmicsDI 404 retries 40 seconds apart. R05 confirmed that the endpoint, request caps, NCBI waits, guards and acceptance criteria stayed fixed. Require fresh hosted verification.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Keep each error through the longer waits and enforce the shared limit across both providers.",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "R06 ran the five tests and 51 independent synthetic cases. All six interrupted waits preserved the prior failures. All 17 splits of the retry budget respected the cap. Eight unresolved pages produced exit 2 with all synthetic declarations valid.",
+      "interpretation": "At maximum retries the waits and curl limits leave four minutes for first attempts, tests and other overhead.",
+      "recommended_action": "Retain the existing step limit. A timed out or incomplete run supplies no evidence of completion.",
+      "status": "resolved"
     }
   ],
   "adversarial_findings": [
@@ -122,26 +166,28 @@
     "R06-02",
     "R05-01",
     "R05-02",
-    "R06-03"
+    "R06-03",
+    "R05-03",
+    "R06-04"
   ],
   "strongest_alternative_explanation": "A 404 could persist or indicate a changed resource. Prior responses and different failed pages establish neither a cause nor future availability.",
-  "attempted_falsification": "Replayed wrong status and provider pairs, exhausted retries and interrupted backoff. Checked both outcomes when all declarations passed. The earlier reader failed the new recovery test. The added filter assertion failed for all six callers on the earlier revision. The repaired files passed both focused tests.",
+  "attempted_falsification": "Replayed wrong status and provider pairs, exhausted retries and interrupted backoff. Checked both outcomes when all declarations passed. The earlier reader failed the new recovery test. The added filter assertion failed for all six callers on the earlier revision. The repaired files passed both focused tests. The previous timing failed the revised test. The two reviewers separately checked the follow-up repair.",
   "decision": "accept_engineering_candidate_subject_to_receiving",
   "decision_impact": "A fresh run must verify all 25 declarations and 40 bounded searches together. Never combine runs to establish completeness. Verify all six profiles after changes to the shared workflow.",
   "limitations": [
-    "All four recorded attempts predate the repair. They establish no live recovery.",
+    "The first four attempts predate the retry logic. The last two used short waits. None establishes recovery with 40-second waits.",
     "A valid first page may be truncated. A successful run can include recovered attempts. The job can still time out."
   ],
   "evidence": {
-    "file_manifest_sha256": "0b3f4380843a164bd6f5582a85322699a04bef239beffc816ccf788dad9fa266",
+    "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
     "index_rule": "UTF-8 sha256sum lines in path order with a final LF",
     "files": [
       {
-        "sha256": "d748a8c75deb2c3faa66f791c0322e672f2fee1a07d26ac92ed1ffda166ee32a",
+        "sha256": "313536af1ddbb387581a133d02e7080f06e45210f90d178ae4778ee8f6293237",
         "path": "scripts/lysosomal_metadata_preflight.py"
       },
       {
-        "sha256": "3ad989d9e2c68d47dc76bf69c9f29a29574c20b8e3f89279af2f884a71105ca4",
+        "sha256": "b4180c9dcb9bbb180f87fbcee735cb9392dcb1725d176383067e7767608bbeef",
         "path": "scripts/tests/test_lysosomal_metadata_preflight.py"
       }
     ],
@@ -225,6 +271,50 @@
             "status": "404"
           }
         ]
+      },
+      {
+        "run": 51996188748,
+        "attempt": 1,
+        "job": 160765486161,
+        "source": "8ac50e7da3fffb159f9a824df9fd60ae10e721d5",
+        "artifact_id": 17930992497,
+        "artifact_sha256": "ac3a2eade2134458206032d526086dddf579de3c31657b9f2907564f746a20dd",
+        "receipt_sha256": "f2ab31c54f0055553f2f22146d558f53f80a2dce983a3b0ab00a003c644bb413",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 36,
+        "held": 4,
+        "request_errors": [
+          {
+            "count": 16,
+            "exit": 22,
+            "status": "404"
+          }
+        ],
+        "extra_attempts": 12,
+        "recovered_searches": 0
+      },
+      {
+        "run": 51996188748,
+        "attempt": 2,
+        "job": 160767009561,
+        "source": "8ac50e7da3fffb159f9a824df9fd60ae10e721d5",
+        "artifact_id": 17930699544,
+        "artifact_sha256": "28afd70312762eaab73207b7b3b747f3236f51ea7c3d4568314e41f447cba77b",
+        "receipt_sha256": "0e316c6ee7bba766d814686cb8f9e5ae26fbefe24d051594ca47721040b8691d",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 37,
+        "held": 3,
+        "request_errors": [
+          {
+            "count": 12,
+            "exit": 22,
+            "status": "404"
+          }
+        ],
+        "extra_attempts": 9,
+        "recovered_searches": 0
       }
     ],
     "seed_sha256": "027ef7a79e5ef81e0e21938ad66b3fc425096103239471516410856c542bdcf1",
@@ -235,7 +325,7 @@
       "3.15.2"
     ],
     "tests_per_version": 5,
-    "changed_executable_lines_covered": 18,
+    "changed_executable_lines_covered": 20,
     "filter_change": {
       "file_manifest_sha256": "d9b7ba27ecd42a7a3ddcb648d307b992a83bdd9b114458cc78098f4e6222b070",
       "files": [
@@ -284,7 +374,9 @@
         51990429909
       ],
       "command": "PYTHONPATH=scripts:scripts/tests python -m unittest test_modular_workflows.TestModularWorkflows.test_python_qualification_callers_use_immutable_self_refs test_modular_workflows.TestModularWorkflows.test_python_qualification_rejects_invalid_profiles_and_maps_known_ones"
-    }
+    },
+    "first_hosted_revision": "a517086377ecea522ae3df86bd7d58d581a38577",
+    "first_hosted_manifest_sha256": "0b3f4380843a164bd6f5582a85322699a04bef239beffc816ccf788dad9fa266"
   },
   "scientific_admission": false,
   "publication_approved_by_review": false
