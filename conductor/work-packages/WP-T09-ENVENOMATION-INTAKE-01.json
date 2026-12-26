@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "archive/bronze-recovery-20261226",
+  "branch": "archive/bronze-continuation-20261226",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -50,7 +50,8 @@
     "Add the public catalogue observations and the held database export to the Bronze reconciliation without granting file credit. Validate their source bindings and keep failed directory checks unknown. Receive the verified public main transfer after PR 477. Record the full and archive-only scopes separately, preserve exact historical selections and refresh the discovery report from the trusted producer. Keep the parent milestone open for unresolved inventories, permissions and private reference checks.",
     "Reconcile all 18 administrative dispositions. Confirm the two edition-specific public study inventories and four published attachments on trusted main. Compare the historical member pins to one distinct public producer. Bound the excluded CPIC export inspection to counts and hashes. Receive hosted evidence before making a separate publication decision for each eligible object.",
     "Freeze the partial run and reconcile every job, prior match and failed attempt. Recover only unresolved identities or documents needing the additional administrative checks on current main. Require fresh publisher checksum matches and separately bound receipts before any file can be considered for publication.",
-    "Repeat the affected technical workflow using the same eleven source sizes and SHA-256 identities. Keep the historical intake unchanged and reject redirects from the replacement Bioconductor mirror."
+    "Repeat the affected technical workflow using the same eleven source sizes and SHA-256 identities. Keep the historical intake unchanged and reject redirects from the replacement Bioconductor mirror.",
+    "Keep all 85 completed recovery receipts on their original revision and account for all 74 missing receipts. Resume only the remaining fixed jobs on current main. Preserve job numbering, digest checks and the original disclosure and publication boundaries."
   ],
   "context": [
     "AGENTS.md",
@@ -158,7 +159,9 @@
         "tools/hf-release/tests/test_silver_workflow.py",
         ".github/opengrep-reviewed-findings.json",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        ".github/workflows/rare-disease-foundations.yml"
+        ".github/workflows/rare-disease-foundations.yml",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
       ]
     }
   ],
@@ -588,7 +591,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "9fc91a49c9d1912761977e1d64bc947026935166e8d87944f52b3675673b6850"
+      "sha256": "1330263763d0a8e76903e121b7c7e3766c43759aeb5765a0f640614802df5a32"
     },
     {
       "kind": "execution",
@@ -633,7 +636,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_study_check.py",
-      "sha256": "c7e3fc8ceba846c2201f8b4fe2913c6c39484a73945c71aca49d3239fadad20c"
+      "sha256": "045eadbda01476b6a7f08d65cccbda5f2d910b7d9b3940e448d38deb43ce1c40"
     },
     {
       "kind": "implementation",
@@ -709,6 +712,26 @@
       "kind": "implementation",
       "path": ".github/workflows/rare-disease-foundations.yml",
       "sha256": "a7a9fc0d7bdcb39e27963e3177e103b55c8705ecf40039bc2b047b71981f3c5b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+      "sha256": "d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md",
+      "sha256": "0bf2a1bf4b5572e3e2379156f563ddc5b757467e574257bd58190fabfb33e886"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-panel-2026-12-26.json",
+      "sha256": "609c0d925e033269668e8dc6851e7a6bd424872dfb46d634d232089f20e0c382"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-panel-2026-12-26.md",
+      "sha256": "b8df17a10f35b03e00ce3aba8297211c85c16b6b17629980cc0da383abd53456"
     }
   ],
   "exclusions": [
@@ -753,7 +776,8 @@
     "Root takes the discovery report path from T08 for this serial receipt. Future scheduled reports can supersede the mutable registry. The immutable transfer record retains the reviewed report digest. No permissions, provider holds, scientific gates or automation settings change.",
     "Root receives the OpenGrep inventory from T07 and the publisher workflow test from T08 for this serial handoff. Preserve all reviewed findings and scanner controls. No private, restricted human or unreviewed source publication. No SQL execution, blanket approval, service changes, new consumers, analysis or study admission.",
     "The recovery changes the read-only study and CPIC checks, bounded study response handling and transport for one pinned technical dependency. It does not register publisher inputs, clear disclosure or rights holds, change historical files, run SQL or alter scientific scope.",
-    "After PR 483, root returns the T08 work record to WP-T08-MEDALLION-CONTRACTS-01 for the methylation Silver increment. Keep T09 acquisition and held source scopes separate. The T08 integrator also holds this record during the serial publisher handoff."
+    "After PR 483, root returns the T08 work record to WP-T08-MEDALLION-CONTRACTS-01 for the methylation Silver increment. Keep T09 acquisition and held source scopes separate. The T08 integrator also holds this record during the serial publisher handoff.",
+    "After PR 484, root resumes the two work package records for the serial T09 handoff. The checkpoint and the continuation do not change eligibility, add a publisher input, approve a scientific use or modify the Silver work."
   ],
   "pull_request": null
 }

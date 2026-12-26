@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-study-resume-panel-2026-12-26",
+  "candidate_revision": "626303cb1085811d42dd88779771602447f9468d",
+  "candidate_revision_scope": "Parent revision on main. The evidence section identifies the exact staged tree and work package before recording this review.",
+  "execution_mode": "Two actual read-only agent contexts reviewed the same six staged files in an isolated checkout. Both verified the parent, staged tree and review index. The integrator compared the index and Git tree with the working checkout. Neither reviewer contacted a provider or performed scientific analysis.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/clinical_inventory_review",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/reference_public_scope",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "evidence": {
+    "reviewed_tree": "78b8d9f9c94b095be8f49a0183ecc5f45f721419",
+    "reviewed_index_sha256": "432f290ef0254ea6d9bc759d587cc16d030446d1d4c3ef6fcece0557b5687902",
+    "index_rule": "Staged path order from git diff --cached --name-only. Each line is a lowercase SHA-256 digest, two spaces, a repository path and LF. The index includes the pre-review work package. The list below omits that package and the two review records.",
+    "pre_review_package_sha256": "868513a738f64a6897972160dda6c7b451f2fddc112e4e1eb89137d4eca3fa9c",
+    "files": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "sha256": "1330263763d0a8e76903e121b7c7e3766c43759aeb5765a0f640614802df5a32"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "59580bf10581826a6c54ebdb8efa8226fa03d47f381b5effa7677a9e5339ca3d"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "sha256": "d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md",
+        "sha256": "0bf2a1bf4b5572e3e2379156f563ddc5b757467e574257bd58190fabfb33e886"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "sha256": "045eadbda01476b6a7f08d65cccbda5f2d910b7d9b3940e448d38deb43ce1c40"
+      }
+    ]
+  },
+  "scope": "Review the interrupted public study check, the accounting for repeated file identities and the manual workflow continuation. Review is limited to receipt handling and the serial work package handoff.",
+  "decision": "Accept the receipt checkpoint and the bounded continuation for hosted verification. Both reviewers agreed. No finding blocks that engineering change. File selection, disclosure clearance and archive verification remain open.",
+  "limitations": [
+    "A successful run can cover too few jobs if the operator enters a later start. Reconcile every original selector before accepting full coverage.",
+    "R02 used local administrative evidence. R06 also checked the saved receipt ZIPs. The integrator compared those ZIPs with the GitHub artifact digests. The reviewers did not independently inspect study bytes or run the hosted continuation."
+  ],
+  "findings": [
+    {
+      "id": "R02-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Repeated checks and missing jobs",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "R02 recomputed 102 receipt digests. The 119 original matches and 69 new ones cover 188 paths and 38,776,188,640 bytes. The 16 repeated checks accounted for 391,373,905 bytes and added no new paths. Six paths share content hashes with others.",
+      "interpretation": "The 15 failures and 59 cancellations have no file receipts. The outstanding jobs cover 64 first matches and ten further checks.",
+      "recommended_action": "Keep the original observations and count each path once. Distinguish content hashes from file paths.",
+      "status": "accepted"
+    },
+    {
+      "id": "R02-02",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Disclosure remains unresolved",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md"
+      ],
+      "observation": "Two receipts contain contact, link or unreviewed media indicators. ZIP contents were outside the review. The ledger retains bounded indicators and all permission flags stay false.",
+      "interpretation": "A byte match cannot resolve these issues.",
+      "recommended_action": "Continue the disclosure hold until file-level decisions are supported.",
+      "status": "held"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Receipt and selector continuity",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "scripts/tests/test_bronze_study_check.py",
+        "scripts/bronze_study_check.py"
+      ],
+      "observation": "R06 reconciled the 85 local ZIP files with the JSON receipts and original selectors. The workflow code produced 159 valid suffixes and rejected 19 malformed inputs. Mocked calls for jobs 85 to 158 preserved numbering and invoked both current-main checks.",
+      "interpretation": "The next job is 85. A successful suffix by itself is insufficient evidence.",
+      "recommended_action": "Match every job to its own revision and verify complete coverage across all attempts.",
+      "status": "accepted"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Work package ownership",
+      "evidence": [
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "scripts/tests/test_bronze_study_check.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-2026-12-26.md"
+      ],
+      "observation": "R06 verified the handoff of both work package records and the four evidence hashes in the reviewed T09 package.",
+      "interpretation": "The handoff changes neither the Silver implementation nor its acceptance.",
+      "recommended_action": "Retain the exact reviewed inputs in the receiving check.",
+      "status": "accepted"
+    }
+  ],
+  "adversarial_findings": [
+    "R02-01",
+    "R06-01"
+  ],
+  "strongest_alternative_explanation": "A successful run can cover too few jobs if the operator enters a later start. Reconcile every original selector before accepting full coverage.",
+  "attempted_falsification": [
+    "R02 tested duplicate credit, missing entries, repeated job identifiers, an approval change, credit without a receipt and incorrect batch associations. The checks rejected all six changes.",
+    "R06 exercised the selector across the full domain and checked the original job numbers and revision guards with mocked calls.",
+    "The integrator ran the new tests before the workflow and checkpoint were present. They failed as expected and passed after the additions. All 152 focused tests, workflow linting and the repository contracts passed."
+  ],
+  "repairs": [],
+  "decision_impact": "Keep all technical, distribution, archive and scientific decisions separate. No new publisher inputs."
+}

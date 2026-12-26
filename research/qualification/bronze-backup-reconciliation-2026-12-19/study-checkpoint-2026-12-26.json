@@ -1,0 +1,5245 @@
+{
+  "schema_version": 1,
+  "record_type": "public_study_recovery_checkpoint",
+  "repository": "edithatogo/rare-venomics",
+  "workflow": ".github/workflows/reusable-discovery-intake.yml",
+  "event": "workflow_dispatch",
+  "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+  "source_tree": "fbb134be1bdc08885d456b9fa5ef47bb689651a4",
+  "run_id": 51908937384,
+  "run_attempt": 1,
+  "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+  "status": "completed",
+  "conclusion": "cancelled",
+  "previous_run": 51887104092,
+  "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+  "scope": "Partial observation only. Each successful job has one ZIP digest and one bounded JSON receipt. Indexes refer to the original 159 recovery jobs. An absent receipt proves no match. All disclosure, publication, transfer and scientific decisions remain separate.",
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+      "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+    },
+    {
+      "path": "scripts/bronze_study_check.py",
+      "sha256": "1c996897a616346e2e249a2a7d86f3d687ca013ab67fc2f9cb0e6ecff9b83516"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "sha256": "d6ed25abce32338f06e6a14807638b46a59ee0033c354c4855a3be6d6ae1261c"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "sha256": "875485e6fcfa9b98ae1240d357ac5b89af3e7a0d55d15b6aa942403b34ca532b"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "sha256": "9fc91a49c9d1912761977e1d64bc947026935166e8d87944f52b3675673b6850"
+    }
+  ],
+  "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+  "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+  "raw_retained": false,
+  "publication": false,
+  "transfer_credit": 0,
+  "disclosure_approved": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "plan_length": 159,
+  "batches": [
+    {
+      "batch": 0,
+      "selector": "r0",
+      "original_batch": 0,
+      "run_attempt": 1,
+      "job_id": 160489479961,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896806980,
+      "artifact_digest": "sha256:21501e75d0626c34f51073478338bd68c2dcfce60453c0c29af1aa628cc65edf",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r0",
+      "artifact_bytes": 868,
+      "issued": "2026-12-26T06:25:25Z",
+      "expires": "2027-01-09T06:25:23Z",
+      "member_sha256": {
+        "study-receipt.json": "94842025c74541605201f1e96ff9e866e8d23007cb89652d5b27aa6aafab5f08"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 1,
+              "external_web_links": 0,
+              "media_not_reviewed": 5,
+              "other_external_links": 0,
+              "parts_with_file_uri": 1,
+              "parts_with_home_markers": 2
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "e2a903d747caeb6bf8f558541474838cfd12c199b6a74e8187094a72f4c07a74",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".docx",
+              "email_markers": 0,
+              "embedded_media": 5,
+              "external_relationships": 1,
+              "hidden_sheets": 0,
+              "local_paths": 4,
+              "members": 50,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "35c3f1a04498abc45f031b12003c6e7aa1402b156ba29dc09590af1ceb1c4299",
+            "size_bytes": 9706400,
+            "status": "verified"
+          }
+        ],
+        "batch": 0,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "PMC10851270",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 1,
+      "selector": "r1",
+      "original_batch": 0,
+      "run_attempt": 1,
+      "job_id": 160489479906,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896865931,
+      "artifact_digest": "sha256:02a1a15ee67339f8fe69c95553c9eb7d012663f4247bc7074bcbbeabca8da56e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r1",
+      "artifact_bytes": 852,
+      "issued": "2026-12-26T06:25:19Z",
+      "expires": "2027-01-09T06:25:18Z",
+      "member_sha256": {
+        "study-receipt.json": "d3f15a0de9c48498fea322ef94bf6ff7acf0d7d50ceb775054642a9c9096ce38"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 0,
+              "external_web_links": 0,
+              "media_not_reviewed": 0,
+              "other_external_links": 0,
+              "parts_with_file_uri": 0,
+              "parts_with_home_markers": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "7cadd6500a1925f824cdc6155561f56e80b178bd267fe74b11c09baf33f56988",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".xlsx",
+              "email_markers": 0,
+              "embedded_media": 0,
+              "external_relationships": 0,
+              "hidden_sheets": 0,
+              "local_paths": 0,
+              "members": 21,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df",
+            "size_bytes": 12990,
+            "status": "verified"
+          }
+        ],
+        "batch": 1,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "PMC10851270",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 2,
+      "selector": "r2",
+      "original_batch": 0,
+      "run_attempt": 1,
+      "job_id": 160489479870,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896742819,
+      "artifact_digest": "sha256:2cd4cdf513aa508f8b4828a33dd1ae77a46c722974246467a1e9e7f425895dd8",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r2",
+      "artifact_bytes": 852,
+      "issued": "2026-12-26T06:25:32Z",
+      "expires": "2027-01-09T06:25:31Z",
+      "member_sha256": {
+        "study-receipt.json": "9710c3d3c327e6cba107e982937f86aa9d5a0bb0ce1bc6d7590f19e692a7a004"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 0,
+              "external_web_links": 0,
+              "media_not_reviewed": 0,
+              "other_external_links": 0,
+              "parts_with_file_uri": 0,
+              "parts_with_home_markers": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "05152518dfe8cfe9f917f2624ad56dee88abaf6c56883fc159dae89f0f5274da",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".xlsx",
+              "email_markers": 0,
+              "embedded_media": 0,
+              "external_relationships": 0,
+              "hidden_sheets": 0,
+              "local_paths": 0,
+              "members": 24,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f",
+            "size_bytes": 19983,
+            "status": "verified"
+          }
+        ],
+        "batch": 2,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "PMC10851270",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 3,
+      "selector": "r3",
+      "original_batch": 0,
+      "run_attempt": 1,
+      "job_id": 160489479909,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896807014,
+      "artifact_digest": "sha256:e73630d00f996a3a72718b049e068ef06883231f00b06ce393b67ee3dd0bd4eb",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r3",
+      "artifact_bytes": 851,
+      "issued": "2026-12-26T06:25:37Z",
+      "expires": "2027-01-09T06:25:36Z",
+      "member_sha256": {
+        "study-receipt.json": "99f5e5e03862b119cd3f7a71fcc572863b5bb2890fd3505c0416e233219deb34"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 0,
+              "external_web_links": 0,
+              "media_not_reviewed": 0,
+              "other_external_links": 0,
+              "parts_with_file_uri": 0,
+              "parts_with_home_markers": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "94005ff05e487a7d71a29e3808bb483d52dde58390f3bee9b06185aa8db57584",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".xlsx",
+              "email_markers": 0,
+              "embedded_media": 0,
+              "external_relationships": 0,
+              "hidden_sheets": 0,
+              "local_paths": 0,
+              "members": 17,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2",
+            "size_bytes": 16209,
+            "status": "verified"
+          }
+        ],
+        "batch": 3,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "PMC10851270",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 4,
+      "selector": "r4",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479919,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896233778,
+      "artifact_digest": "sha256:97db53cead4f65113bc574dab576e7adaba32834e8054df1a8903a574685ef15",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r4",
+      "artifact_bytes": 807,
+      "issued": "2026-12-26T06:31:11Z",
+      "expires": "2027-01-09T06:31:10Z",
+      "member_sha256": {
+        "study-receipt.json": "d94b753c8ad73713abeef889b9f9e06228eb6aaff0ebdf95f5b5be6aa11300ae"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contents_reviewed": false,
+              "directory_supported": true,
+              "encrypted_members": 0,
+              "members": 6,
+              "names_with_email_markers": 0,
+              "nested_archives": 0,
+              "notice_names": 0,
+              "unsafe_paths": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "c5646011273856ddd60597af588a4c14404377f6e60b1019e10c8ec4cf734c4b",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "85d6ace55ea19de9312b97cd0b35f053647b1ec47250797341f264be898365c0",
+            "size_bytes": 414341787,
+            "status": "verified"
+          }
+        ],
+        "batch": 4,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 5,
+      "selector": "r5",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479914,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896648450,
+      "artifact_digest": "sha256:dc081c0356106b1145a03c6c831e5c599ccc9969cf2524fec9c2da8f84a0c538",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r5",
+      "artifact_bytes": 808,
+      "issued": "2026-12-26T06:29:23Z",
+      "expires": "2027-01-09T06:29:22Z",
+      "member_sha256": {
+        "study-receipt.json": "42095812963f107a677665495226fe3e777281d38ea2d543ff9c0f79af6de3a6"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contents_reviewed": false,
+              "directory_supported": true,
+              "encrypted_members": 0,
+              "members": 6,
+              "names_with_email_markers": 0,
+              "nested_archives": 0,
+              "notice_names": 0,
+              "unsafe_paths": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "5b61c9f285d047b631ac5b7ab19ef8d95188b6079c7299e455b76dcc6212bd6a",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "4adbbecae1efc48028c0d959a19f0c075ca6a3b102fb4f891f2764d5bb5fddbe",
+            "size_bytes": 380219237,
+            "status": "verified"
+          }
+        ],
+        "batch": 5,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 6,
+      "selector": "r6",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479928,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897385079,
+      "artifact_digest": "sha256:be937f6a75b0fabd438442f102ecb82fc123a783dc052996eb61831685716c2e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r6",
+      "artifact_bytes": 852,
+      "issued": "2026-12-26T06:29:38Z",
+      "expires": "2027-01-09T06:29:37Z",
+      "member_sha256": {
+        "study-receipt.json": "a7e40d8ee4bf5b5581829c7f7dc388c7307e48646eba6ab5ca2abf32488e6979"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 0,
+              "external_web_links": 0,
+              "media_not_reviewed": 0,
+              "other_external_links": 0,
+              "parts_with_file_uri": 0,
+              "parts_with_home_markers": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "f77b669153f5bd282f9ccd7a4423043c1edb1c302edd94ae33ab9d853fe980f0",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".xlsx",
+              "email_markers": 0,
+              "embedded_media": 0,
+              "external_relationships": 0,
+              "hidden_sheets": 0,
+              "local_paths": 0,
+              "members": 17,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "ffe05892171510c8275ed6e7dab9dae303a414c0cd35f0cf40eabbd8356d9d6a",
+            "size_bytes": 13878,
+            "status": "verified"
+          }
+        ],
+        "batch": 6,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 7,
+      "selector": "r7",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489480010,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897390779,
+      "artifact_digest": "sha256:b6d744b2f450096a20c98b6fd17124600c926ab0dad33e8bfd2884bea42c2a53",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r7",
+      "artifact_bytes": 853,
+      "issued": "2026-12-26T06:29:54Z",
+      "expires": "2027-01-09T06:29:53Z",
+      "member_sha256": {
+        "study-receipt.json": "c2e9d996856b5a5c1a35b970c11b14dd07e96d50661b16e87e10ffcb38586bc9"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "external_file_links": 0,
+              "external_web_links": 0,
+              "media_not_reviewed": 0,
+              "other_external_links": 0,
+              "parts_with_file_uri": 0,
+              "parts_with_home_markers": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "be42f9802c47c037142f1d8860e3bd7a7f20ecd48c97dff6df6d5efada6535fb",
+            "screen": {
+              "comment_parts": 0,
+              "container": ".xlsx",
+              "email_markers": 0,
+              "embedded_media": 0,
+              "external_relationships": 0,
+              "hidden_sheets": 0,
+              "local_paths": 0,
+              "members": 17,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "c89f0b53111292dce85043fdb65310e441b59f2d43d1f11d7b781cb3bb46eb86",
+            "size_bytes": 16389,
+            "status": "verified"
+          }
+        ],
+        "batch": 7,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 8,
+      "selector": "r8",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479939,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896508053,
+      "artifact_digest": "sha256:6d53c341995878e42bc59c3dd8d83cbbf012cb0596c34db23b534a58088bdfe1",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r8",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:30:56Z",
+      "expires": "2027-01-09T06:30:56Z",
+      "member_sha256": {
+        "study-receipt.json": "e1b9b00ed2d0e705aa42e55a8d227947d908b2ef962fde62123370ffb4fd2a30"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "b425e2dba32cb7fe78dac2a3b8de48fa13ec6cd3ba5046fb3c3710efd1d8c1c5",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "764ba4fedb3c48139141453c6236eebc72370e54631c2876ca7114dca58427af",
+            "size_bytes": 88440983,
+            "status": "verified"
+          }
+        ],
+        "batch": 8,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 9,
+      "selector": "r9",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479963,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897356624,
+      "artifact_digest": "sha256:d8f68ba961190091c525c28a8b026d2f12266ca840912368c3018c6b96c44a2e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r9",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:33:38Z",
+      "expires": "2027-01-09T06:33:38Z",
+      "member_sha256": {
+        "study-receipt.json": "1a4cfc58b696a98796771ba458fadd20a91624e0c915aa683e770dab7ccd566c"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "be80846b8451c6577c6ff846f89044adfe9b2e656d36d47edaa219f5753721ae",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "19090a547574821ae5c13bddfea330cf04e159c38361f40524e7211073af64a0",
+            "size_bytes": 91178392,
+            "status": "verified"
+          }
+        ],
+        "batch": 9,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 10,
+      "selector": "r10",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479933,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897191720,
+      "artifact_digest": "sha256:720efa65870ecee5defdd299421e271dacb692645327c008e98cbd31a3bf6401",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r10",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:32:43Z",
+      "expires": "2027-01-09T06:32:42Z",
+      "member_sha256": {
+        "study-receipt.json": "98fb3c358610516db0ad7769f5ad5cb9941deade70301eb71c1fb223820fd96a"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "0cbdfd580490db0e635743e6b35eee8f5d13fe6c27363a2baa507f1f8d6da079",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "38f866718de7d81644abc6ff757bfdb23c92dab3d8ffa4b0fd3265efdc79e0ab",
+            "size_bytes": 90507570,
+            "status": "verified"
+          }
+        ],
+        "batch": 10,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 11,
+      "selector": "r11",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489479952,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897515996,
+      "artifact_digest": "sha256:aa9d2110826e9076e3a62d4d201235e14d0f9e5147db99f9eca794ed5cbbe8f6",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r11",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:33:52Z",
+      "expires": "2027-01-09T06:33:51Z",
+      "member_sha256": {
+        "study-receipt.json": "ebaa9b0a2215b564133477237633d7f6de6527f1755ff0b52f133a0bcf3984df"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "43ce742164b3367990692bb39c8726e2cd135f6cd4380ced6a25eb2d39d23951",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "daebade3d776d1495567ea96265649f067d6428fec98da4568fca98df4065edc",
+            "size_bytes": 90191561,
+            "status": "verified"
+          }
+        ],
+        "batch": 11,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 12,
+      "selector": "r12",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481102,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897331030,
+      "artifact_digest": "sha256:6c0d13a82edd83ed985ce020db41f31e42baa5e061aa4615a592f855c3c32264",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r12",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:35:18Z",
+      "expires": "2027-01-09T06:35:17Z",
+      "member_sha256": {
+        "study-receipt.json": "592b49585f96976128b075ed9a012596bb3f15fb46dba02c11d4411b935e4c51"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "5978afc7476358cf71bd71fa426044560314c2baaff529d8218f65ebe09718e7",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "65dd3bfaed4982b8a2c1420a7bd65fc37463ffedc7e585b4e90f7b7d3a02671b",
+            "size_bytes": 86770373,
+            "status": "verified"
+          }
+        ],
+        "batch": 12,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 13,
+      "selector": "r13",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481227,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897495586,
+      "artifact_digest": "sha256:ff295d435f6957bfa4069d97f97531ed7c35ee63b73761308621826e2435310b",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r13",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:36:06Z",
+      "expires": "2027-01-09T06:36:05Z",
+      "member_sha256": {
+        "study-receipt.json": "290504a65d47804df69f59b816d4eecad58f2e12806520e17fb06bb22880930e"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "123a2954656d6a9a067eea94751241c8f331db556c81061c7f05a7070b91dc17",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "d16e85e207bd321b8272e89e63840e68e2f8e3cc94185acb846556abc9148ace",
+            "size_bytes": 93668477,
+            "status": "verified"
+          }
+        ],
+        "batch": 13,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 14,
+      "selector": "r14",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481226,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896274072,
+      "artifact_digest": "sha256:5396e11bfee874007ad39d01bee6cf442a099cd791c559a6f9e139c9b634d276",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r14",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T06:37:46Z",
+      "expires": "2027-01-09T06:37:44Z",
+      "member_sha256": {
+        "study-receipt.json": "04ec71891b177e3e6c2956ce1b00e1148a6cf8f8db884bad518f8da352e71595"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "4eab70749293bfe58386cb98125f69563186d01257231adf0387048214b74061",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "36133d1651c9ffa5d9fe3328fe7357a21e9415ee702d0b556b392e25522c25d5",
+            "size_bytes": 91413329,
+            "status": "verified"
+          }
+        ],
+        "batch": 14,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 15,
+      "selector": "r15",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481357,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897166861,
+      "artifact_digest": "sha256:b9ac87f299e4053467fb9bd573ca66cbc62f903b675335830a7789ec8874ef3a",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r15",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:38:10Z",
+      "expires": "2027-01-09T06:38:09Z",
+      "member_sha256": {
+        "study-receipt.json": "3d8b3e2feb58aa8a4d7a9108cd19eee7384391ab1c75d7b24c4f9944cfb35495"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "5c2774f3614d0ed168c5f25fb1171e0ffdc8096bc5c8a1d459fc49a61bca9116",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48",
+            "size_bytes": 90683618,
+            "status": "verified"
+          }
+        ],
+        "batch": 15,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 16,
+      "selector": "r16",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481304,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897341284,
+      "artifact_digest": "sha256:5077b5ed4c9093b01f694dad03fb783bec27a619a2d06660200cd233c3811d04",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r16",
+      "artifact_bytes": 705,
+      "issued": "2026-12-26T06:38:48Z",
+      "expires": "2027-01-09T06:38:47Z",
+      "member_sha256": {
+        "study-receipt.json": "1987cb78ec29f04879a339a9ca806ce4f0aace4751212053136bff0b50f6427a"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "6087822f00c9c4218353a1eef33efbd3dc9e75b9bd3c83b98c38e1abee3ae94e",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "0793ba9201f05a5d889738d8ad5ebf3e2620146b441fd42a4ca1d8959345fc39",
+            "size_bytes": 85797008,
+            "status": "verified"
+          }
+        ],
+        "batch": 16,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 17,
+      "selector": "r17",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481301,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896989298,
+      "artifact_digest": "sha256:9956696a3110384ec2d54a264a8fccaeb82b5f82f978154cedfb4848296b29f2",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r17",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T06:39:42Z",
+      "expires": "2027-01-09T06:39:41Z",
+      "member_sha256": {
+        "study-receipt.json": "9fcf9e47568e8db4540b6ded30000eeae074cf52f1845fcdd4769ff07cd6f967"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "f3f5840497ca19fb3646d18c4e949a0fd5bf490c100c1a790b230ae238cdda2c",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "23060670b1ba24f6f859a798ff4fb7ddf4d24364c7ef332832553da993180601",
+            "size_bytes": 90908080,
+            "status": "verified"
+          }
+        ],
+        "batch": 17,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 18,
+      "selector": "r18",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481303,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897651377,
+      "artifact_digest": "sha256:df823c34f62e37915cb9727efaf825d8337739d357ee3c744053a2689fd095c6",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r18",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:40:09Z",
+      "expires": "2027-01-09T06:40:09Z",
+      "member_sha256": {
+        "study-receipt.json": "a2761a0db5b768610df6d5b01c28e52e2d78d8e0ca5cc22e1f8f6728678c33a4"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "6656814824187939c994ea71e0eae03ba0b687ef58e67c21506827b85e669d6b",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "52a978a1a85b2ba4bfb117f39fb39ba8769bcfc12eb90ce21e2a8c07469d6e28",
+            "size_bytes": 89628136,
+            "status": "verified"
+          }
+        ],
+        "batch": 18,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 19,
+      "selector": "r19",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481369,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897602147,
+      "artifact_digest": "sha256:9b0d43754c043e48106e4c27f1ddb214a5eb1d435b24ac635fb1a8b98a7aac44",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r19",
+      "artifact_bytes": 704,
+      "issued": "2026-12-26T06:40:51Z",
+      "expires": "2027-01-09T06:40:49Z",
+      "member_sha256": {
+        "study-receipt.json": "10fb648a55ccaf011d2a00dabbf5c240b414e4988ad5569f44f187a5ffe43539"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "8647d4b9647108b61f96f4f4a30a5cff5ac93b69f3ef4082b6c01a0eb725098f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "a90c80488c6789eb7a91ca27be69e35244456cad5ffd30725fde651f3a9e7196",
+            "size_bytes": 86849347,
+            "status": "verified"
+          }
+        ],
+        "batch": 19,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 20,
+      "selector": "r20",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481321,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896859392,
+      "artifact_digest": "sha256:8c650f940d17d40edcf6b905c5b05461707202bfcc429a60a1a2941f9c0c9e1e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r20",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T06:41:20Z",
+      "expires": "2027-01-09T06:41:20Z",
+      "member_sha256": {
+        "study-receipt.json": "139db1acaabcb5bffa0c04816f436ce700a58d17188b1f229a943738f0a4aeef"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "8ffcc6069b2c4d1de3fd48e036cf196a85655c3cf9573e3b3416e492e4286ffc",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "87c728cbb5178746116316a3807dd97268c3992d1fe9f5c7b92e92d816ac31b9",
+            "size_bytes": 92642900,
+            "status": "verified"
+          }
+        ],
+        "batch": 20,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 21,
+      "selector": "r21",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489481500,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896544127,
+      "artifact_digest": "sha256:b3561b48054677a15c071f41f0687ee5c3b03cf604af82979b88ececabd17a83",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r21",
+      "artifact_bytes": 705,
+      "issued": "2026-12-26T06:42:56Z",
+      "expires": "2027-01-09T06:42:55Z",
+      "member_sha256": {
+        "study-receipt.json": "4d0ec99f58b42905e064a8933b42f1483635d2b7d08f7713b49c2429c5002180"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "611d551541fbb807ec0d5545fc41a49c5b798e92c253c57400c675219afd7f4c",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "eb5f16c58a6516f01a7798af6ee5bcd3fa3881ef4ad18cc1d251e23f4a04b59e",
+            "size_bytes": 97957126,
+            "status": "verified"
+          }
+        ],
+        "batch": 21,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 22,
+      "selector": "r22",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489482566,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897496398,
+      "artifact_digest": "sha256:355e4b486d6a7d1ac0694c530a92e02d3d6c00b1fc980894114669a58589732b",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r22",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T06:42:55Z",
+      "expires": "2027-01-09T06:42:54Z",
+      "member_sha256": {
+        "study-receipt.json": "95cf4aeff1400632498893441140bf199b312d45aeb967e223d17322ee135e1d"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "b456b0db8c26816d4d24bc805069cdf7dd957c85988428c3939d6017826e31eb",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "f2098c467aefa8f8c5ff20955e6101b07e811d20e60f687c9242a9c3ff6508de",
+            "size_bytes": 97125239,
+            "status": "verified"
+          }
+        ],
+        "batch": 22,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 23,
+      "selector": "r23",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489482754,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896853273,
+      "artifact_digest": "sha256:e933e8f969b0a08287d1be59d968b1824f0d289eb1c2690d04f1b70bd70c48e4",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r23",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:43:43Z",
+      "expires": "2027-01-09T06:43:42Z",
+      "member_sha256": {
+        "study-receipt.json": "4cdaeaf5187236e3fe7ca593f7af46fc3c20ab83d3356e78b807accc0c69d319"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "e8e607af85908314be0d2aef619db94ce7841e06ee959865acf773bf4e3de6d8",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "56a1efc54a543d9c0af8a7cd284d00d16770c17f488bd41650d5518d53f70da9",
+            "size_bytes": 95206852,
+            "status": "verified"
+          }
+        ],
+        "batch": 23,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 24,
+      "selector": "r24",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489482887,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898090020,
+      "artifact_digest": "sha256:48f469fa3a9da80c2796e7c4adc8be34d9b163be21c22268477285ae3a63e1a4",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r24",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:43:47Z",
+      "expires": "2027-01-09T06:43:46Z",
+      "member_sha256": {
+        "study-receipt.json": "3221f05ad8bf1aa83146f37c740229e236b99ad827f00503e008c1d9ddc38983"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "c0459d0dcf0b5d16ba656824601028b31fc8b81636ccd96773687491860c552c",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "0078add15d859d222b28b3129a036bc0fd103ce3772115a78a6c58516d34c263",
+            "size_bytes": 94029973,
+            "status": "verified"
+          }
+        ],
+        "batch": 24,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 25,
+      "selector": "r25",
+      "original_batch": 1,
+      "run_attempt": 1,
+      "job_id": 160489482886,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897238774,
+      "artifact_digest": "sha256:23ec78885b06bac302741833cdb380dcb39e2e08aa1599e0f37eacfdb1b4f8a7",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r25",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T06:45:44Z",
+      "expires": "2027-01-09T06:45:43Z",
+      "member_sha256": {
+        "study-receipt.json": "6f9da9709e4b966aa40216139fc200236fc20c5e9dcfef613985166e13062c12"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "d97474cb3480c47f77cba8fb2289f9fa1dda4b74bb43e17ac4fc3d8f3c995409",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "8851904d16f8ffdfa48c18da796c03aa12a912adc7cc6ac22f6a6dd0c6159d37",
+            "size_bytes": 93550139,
+            "status": "verified"
+          }
+        ],
+        "batch": 25,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 26,
+      "selector": "r26",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489483230,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897532780,
+      "artifact_digest": "sha256:aad258fbfc14d309626b40e3cc362ae84ff2e92d5c955f37f505c3b7e4b41aa0",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r26",
+      "artifact_bytes": 705,
+      "issued": "2026-12-26T06:45:35Z",
+      "expires": "2027-01-09T06:45:34Z",
+      "member_sha256": {
+        "study-receipt.json": "df19d0b0e8dcab5cb64a6b0577001399a6bc28ac540e2e8a1c7e6206ea35259f"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "299a1557d9f31ccba0ca6203c6d56a495c88458b9daa052472a691c000dda6cd",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c3c6d12fb84ce1dfe3bba1f513376a4fec3aec9f71ce2492ad595291230b9434",
+            "size_bytes": 91850151,
+            "status": "verified"
+          }
+        ],
+        "batch": 26,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 27,
+      "selector": "r27",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489482806,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896823828,
+      "artifact_digest": "sha256:076e04b29871463723f903550a89a065945a5a26b6b340e99a8c45dfcae562ec",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r27",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T06:46:48Z",
+      "expires": "2027-01-09T06:46:47Z",
+      "member_sha256": {
+        "study-receipt.json": "02a5c7839d7941284ae5f7e1eda05c51e509cde202045efdc84eb675bf760272"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "7ff1ebf957bd4993a6ee64bb3eadead51a2b178b8b388907c9c10d338b98fd5f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "31409764c4be44f44819fe15be376f769c7c09693a798ce2c554e2cabfc73388",
+            "size_bytes": 91454361,
+            "status": "verified"
+          }
+        ],
+        "batch": 27,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 28,
+      "selector": "r28",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489482820,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897652412,
+      "artifact_digest": "sha256:f0a269c01ff3d2a3614808a4dbc4902f832c0b98b46882220e12fff793f1e361",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r28",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:46:53Z",
+      "expires": "2027-01-09T06:46:52Z",
+      "member_sha256": {
+        "study-receipt.json": "c58fc01b58c2ee6540d3c77917bbb824ce0c6ee3560239d9aa26df458604136c"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "77761dba586025d1a48584458c52eb1492a59e0cd8bdc749b7eb76c4b22f34ac",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c3dcc6388195636cd1c1d2938d9555a2376ac277edac895bd2bb1266a2d58818",
+            "size_bytes": 95824397,
+            "status": "verified"
+          }
+        ],
+        "batch": 28,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 29,
+      "selector": "r29",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489482817,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897822009,
+      "artifact_digest": "sha256:5a913b6ace44cc91ad2a0eb29d125b1773c7b62bc7d8d3514f2f8923aee9ca45",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r29",
+      "artifact_bytes": 705,
+      "issued": "2026-12-26T06:48:22Z",
+      "expires": "2027-01-09T06:48:22Z",
+      "member_sha256": {
+        "study-receipt.json": "0bcc3c799c3b8a2d7aa982eaa2e6b3e1d036dc72cbd3665748b24b4be6b74acd"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "ef5a853517b1844cf2468a41884070ee1ed8e91126280df92649abbb2a512c0f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "3e464b6966c5af6c0513760660484de5a3bdda4da64c0bc0a0decd188da1aa8a",
+            "size_bytes": 103617851,
+            "status": "verified"
+          }
+        ],
+        "batch": 29,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 30,
+      "selector": "r30",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489482892,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897279786,
+      "artifact_digest": "sha256:8945532d7df2fb9f9201e8cd3b7a00024123e88693d4dafa004e2824b4a34bf0",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r30",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:48:01Z",
+      "expires": "2027-01-09T06:48:00Z",
+      "member_sha256": {
+        "study-receipt.json": "6e026871b8f5ed60d061dfd6cd6ee8ef91dfd31fbec47aa1f7b94fba240649cf"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "18c593be1ade37a1db4b9eef9b0c465965f77c951db3b0707e3b1e3d06b71d17",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "e2d1ac847cb3c1de44e1596ccc1c3aa91f0848388707f673b7a7f4e2c247b553",
+            "size_bytes": 94113335,
+            "status": "verified"
+          }
+        ],
+        "batch": 30,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 31,
+      "selector": "r31",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489483398,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897364524,
+      "artifact_digest": "sha256:7158de4753ade99d5f8deea64eb40f0d26d187a440f17ff9414e908ab879026f",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r31",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T06:49:17Z",
+      "expires": "2027-01-09T06:49:16Z",
+      "member_sha256": {
+        "study-receipt.json": "54c180cd68dc6072e8c39070ceaa70621feb55a09c88f6c7e536afe5987248dd"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "64d8ac0551de36f023ed9d761a2f5a82d2d4a61baa0039031f609ec8bb5578ba",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+            "size_bytes": 96805731,
+            "status": "verified"
+          }
+        ],
+        "batch": 31,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 32,
+      "selector": "r32",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484277,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897567130,
+      "artifact_digest": "sha256:43536d906ff35f35dd082f27076acb35f7f1b92b4ba990bfc15113421d7d8712",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r32",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T06:50:50Z",
+      "expires": "2027-01-09T06:50:50Z",
+      "member_sha256": {
+        "study-receipt.json": "0ef39992f162a74da38f671cd902c2bf24f89d9bfa1d06477b5c3b5a30032bbe"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "9d5d03b12e5e698f2c6012d6e073f322ebc2b76bc31008b17c6c1f99c1deb7b7",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "94ba966bb2cbc00c03c2cb452d61d3bcbf151cd312fc8993a3d8d9c645a0f92b",
+            "size_bytes": 101243478,
+            "status": "verified"
+          }
+        ],
+        "batch": 32,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 33,
+      "selector": "r33",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484406,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897827783,
+      "artifact_digest": "sha256:d464e439edce6edcd5ad74617e5e9d433c662b4e538c2c4665c45ddfcb39744c",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r33",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T06:53:02Z",
+      "expires": "2027-01-09T06:52:59Z",
+      "member_sha256": {
+        "study-receipt.json": "d2483bedbfbc2f6629a3fb6ae534b6dee87fe54f582ca0c9788c448509bc509f"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "4f459b72c1a4b6aa85c61015a6d7ef93839cc2584c998294e2f491eb33a27440",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "46bd3c3ecddc76067efb5cf12d042cf3532a7d671a0cc76954d5cffd6dcb230c",
+            "size_bytes": 99559465,
+            "status": "verified"
+          }
+        ],
+        "batch": 33,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 34,
+      "selector": "r34",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484655,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898195920,
+      "artifact_digest": "sha256:a817826d67bcd83515884c194d5e59f35c2cbcc4cd090b4ac2558b17351fe657",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r34",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:51:02Z",
+      "expires": "2027-01-09T06:51:02Z",
+      "member_sha256": {
+        "study-receipt.json": "e0c4c1cc29cf3b3e6752e893ad7ea10835bdcd0ae5ef2fcf2bdba6d30640a836"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "fc2102a54a5557a5a2bac9bcca8fab9e7329130972af199eb63d61100dd2800e",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "0c7416288e7c9a28753e86bc5021a6e5eebdae7ebad7ed737e66e5a18d7ad30f",
+            "size_bytes": 22682,
+            "status": "verified"
+          }
+        ],
+        "batch": 34,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 35,
+      "selector": "r35",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484604,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897133312,
+      "artifact_digest": "sha256:6d185c1edfc73746a946006aaf601f4083b16e842321169c96b4b2757329e370",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r35",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:51:14Z",
+      "expires": "2027-01-09T06:51:13Z",
+      "member_sha256": {
+        "study-receipt.json": "48c82576226960de9dc4488aefb8ea8af421c1abca227adf636898235485f872"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "6ab32dbc5ef062df49e6f6c34141b61fd86d0a26dea29dc06a8284778f8e67a3",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "6c001b93daacf2c1373b890d493c1d887014a607dcfd7c66f7c7e2df724236f8",
+            "size_bytes": 22682,
+            "status": "verified"
+          }
+        ],
+        "batch": 35,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 36,
+      "selector": "r36",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484650,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17896719396,
+      "artifact_digest": "sha256:9abb06f0ff4a8844d0f7ca5039471338c629b35a2bc08c648ff4165b7f44461e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r36",
+      "artifact_bytes": 773,
+      "issued": "2026-12-26T06:51:27Z",
+      "expires": "2027-01-09T06:51:26Z",
+      "member_sha256": {
+        "study-receipt.json": "78394bc2d692637c204a838207ab6b20d180cd94fab35dfdd9ddaf33697ca8e4"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 16,
+              "contact_fields_with_values": 6
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "7336743a95b6eff859a05050b7ba90ced3d3f13da3506c5eee2105120402e13c",
+            "screen": {
+              "container": "text",
+              "email_markers": 6,
+              "local_paths": 0,
+              "notice_markers": 2,
+              "restricted_markers": 0
+            },
+            "sha256": "5d60a2c66da9dbbf28cfe86e4d62f920c7112a52acb906cc70fdcbb3908b36fe",
+            "size_bytes": 14967,
+            "status": "verified"
+          }
+        ],
+        "batch": 36,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 37,
+      "selector": "r37",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484777,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898415009,
+      "artifact_digest": "sha256:208fceaf9bef551b5650d4c2cf75e5a8d531bdfeffeb31033a645aef5340d6a4",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r37",
+      "artifact_bytes": 763,
+      "issued": "2026-12-26T06:51:40Z",
+      "expires": "2027-01-09T06:51:39Z",
+      "member_sha256": {
+        "study-receipt.json": "6a3498f579da29b3c2f06cd10eaf0ede76933cc4c59121b6a2cda2df0e4f39bf"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "def3f754bfeac6489ef99f8367bfc919dd6d0ef4c10f9d3c14f1856c6f79c957",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "b1a42285f0aa39ecc9db82211238baaafcf75f3040c2d6058c1578e1e7e4828c",
+            "size_bytes": 4460,
+            "status": "verified"
+          }
+        ],
+        "batch": 37,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 38,
+      "selector": "r38",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484744,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897563683,
+      "artifact_digest": "sha256:30b6e57314905dcdb7e7a82b8213a4207194d119d85b82ece4e15821e962485a",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r38",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:51:57Z",
+      "expires": "2027-01-09T06:51:56Z",
+      "member_sha256": {
+        "study-receipt.json": "ca8fe93a845f2079a65c72c9399177678604447e3ce3425babcc61ad247ec3cc"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "e5b88de4007750af272a7fbfb2d0663e6b9fcafcaf9411512285853d57443c36",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "eac6540ec7f0786a106d385da251fe802394c0f1f82333f6d745c598840fcb8f",
+            "size_bytes": 5382,
+            "status": "verified"
+          }
+        ],
+        "batch": 38,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 39,
+      "selector": "r39",
+      "original_batch": 2,
+      "run_attempt": 1,
+      "job_id": 160489484709,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898290550,
+      "artifact_digest": "sha256:de15458e7a4e9b605a2ca2440301ca9163d599f93ef87edb98105c80ffabf310",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r39",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:52:17Z",
+      "expires": "2027-01-09T06:52:15Z",
+      "member_sha256": {
+        "study-receipt.json": "054656a40c410ebe75cb6c3a0cd9e8ac15f43fab2152c687925f425a750c6de3"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "6af927457dfe038cdd847d58978415536d5c1f7380e4bac772d780bd53929de2",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "49352dd4e20ec1df6f053b75f2a816cdb640d8a981980cbde9904f06d020e460",
+            "size_bytes": 8165,
+            "status": "verified"
+          }
+        ],
+        "batch": 39,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS9306",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 40,
+      "selector": "r40",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489484917,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897028956,
+      "artifact_digest": "sha256:cbb14e9d0260f553551c4e7569aa7e2ab2a1daeb2f7af8c3922487c45a9a4c0c",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r40",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:52:31Z",
+      "expires": "2027-01-09T06:52:30Z",
+      "member_sha256": {
+        "study-receipt.json": "f1ea67caf41334fb5ca6dad82e0482c7910f9391788fbb37fede8d519f2c9805"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "2fe6af748d168b782f7ed1cf769039483352b4ebce7a14dd5be4f3952fd89c15",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "7cfbab82b85e6ccff4c496dd39d65dece49da22817cac1242fb54961fb5b589f",
+            "size_bytes": 27875,
+            "status": "verified"
+          }
+        ],
+        "batch": 40,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 41,
+      "selector": "r41",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489485037,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898410155,
+      "artifact_digest": "sha256:5b14ceb8cea43d7d11a574d8f0b2014e7c49a199bf13d920a8949d0343a12aa3",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r41",
+      "artifact_bytes": 767,
+      "issued": "2026-12-26T06:52:43Z",
+      "expires": "2027-01-09T06:52:43Z",
+      "member_sha256": {
+        "study-receipt.json": "daece2ae6a53ad153ea5df46ee52feefbc9633d6b4bda913edf725f5935f49df"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "5096ca1d44334ce3ad96c57c5f5469107f4f77b878cb5bdc3ab527ea83b5bc58",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "3c3f45917b5f601c2167bc94db2c708f29ae76dfcf322b86110f709bba5e06f1",
+            "size_bytes": 576849,
+            "status": "verified"
+          }
+        ],
+        "batch": 41,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 42,
+      "selector": "r42",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489485796,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898390380,
+      "artifact_digest": "sha256:328040bc299b22e3f5b036c2325043e37cccaf2db50f569e5bc8c3df8693424a",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r42",
+      "artifact_bytes": 764,
+      "issued": "2026-12-26T06:52:57Z",
+      "expires": "2027-01-09T06:52:56Z",
+      "member_sha256": {
+        "study-receipt.json": "acf45fca076baf182d5163174820a86794290bff3b7e8ed4aa06464162b7f79b"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "adf4b93979dd2315ea949a4b703dff3296d20eba8088b01ef3b85c45de9654f2",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "7526cfc2078e845b1e19919a4bc179cfee0bae93ec4cc5ae011de88e9bd609b8",
+            "size_bytes": 126069,
+            "status": "verified"
+          }
+        ],
+        "batch": 42,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 43,
+      "selector": "r43",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489485824,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17897971090,
+      "artifact_digest": "sha256:8c0916c9b1f59755deccb5884ea124de121bab43f030fadb8754a23188187477",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r43",
+      "artifact_bytes": 765,
+      "issued": "2026-12-26T06:53:11Z",
+      "expires": "2027-01-09T06:53:10Z",
+      "member_sha256": {
+        "study-receipt.json": "6a998fca3ca2e7f2940baffa52f731ca53423964ac143f99fb0aa0407a5b7f10"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "administrative": {
+              "contact_fields": 0,
+              "contact_fields_with_values": 0
+            },
+            "independent_hash_match": true,
+            "locator_sha256": "c9b6d6c6dcc82867e29698dedd6cb03a0d80484e3c0652e8ff1e3763dfc0fb45",
+            "screen": {
+              "container": "text",
+              "email_markers": 0,
+              "local_paths": 0,
+              "notice_markers": 0,
+              "restricted_markers": 0
+            },
+            "sha256": "ee146c1b7d7f42d7b4aad5342a5641f25e3e55077609f9617cff1002f5411843",
+            "size_bytes": 1136537,
+            "status": "verified"
+          }
+        ],
+        "batch": 43,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": true,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 44,
+      "selector": "r44",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489485930,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898516217,
+      "artifact_digest": "sha256:996957b93131776e22b3e97d1f0502a64480b47015e6b4236369731583f138c6",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r44",
+      "artifact_bytes": 705,
+      "issued": "2026-12-26T06:59:21Z",
+      "expires": "2027-01-09T06:59:19Z",
+      "member_sha256": {
+        "study-receipt.json": "e8ab7e0db8d62d496fae682116447e670201c7f86ac19b1c44464ee865bccea2"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "e05337d8af88af5cc31f8fa9ef7e4b06bd28bbe862cc1ad18fe524c231a97add",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "df7ea3140c4ae818ac19597c972cc27d45f01644a29536bf89c9d6da9d50c965",
+            "size_bytes": 426134320,
+            "status": "verified"
+          }
+        ],
+        "batch": 44,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 45,
+      "selector": "r45",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489486109,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898096233,
+      "artifact_digest": "sha256:63cef30eacde3249e35093307f212e83992244ad739e15fc8f9d1e1fbd4bae7f",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r45",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T06:56:20Z",
+      "expires": "2027-01-09T06:56:19Z",
+      "member_sha256": {
+        "study-receipt.json": "93ecc4dc8dd65c0ba9c5e97a11eaa369b7ac3680366775a5dca56768c40d08d2"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "1edba1b1ab5ad7c6d0db441fbd2bce0a473eaafaf81202c0b4fbf75ee69b5fa5",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "46a8f623454a7ae9688c735de4f509fd23eb532f4810a3c0692f0e3e95daf330",
+            "size_bytes": 419876253,
+            "status": "verified"
+          }
+        ],
+        "batch": 45,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 46,
+      "selector": "r46",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489486061,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898023567,
+      "artifact_digest": "sha256:bc2f73c3fc9889d9f22ac2c3cd27bb9bb7db2f5eed55836ae4aa437067641208",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r46",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T07:01:22Z",
+      "expires": "2027-01-09T07:01:21Z",
+      "member_sha256": {
+        "study-receipt.json": "99c7c3039aff6e7c50aba46a423e04a2807ab0e232b2a6d1c89790e05c3d2c39"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "966452a53fa55dcc97cef22242c55fb3c390ab71d1542e2e491a4a296d207dac",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "cc320070fe68e90abf732ee9d57e911dd5f1cc711758d0430af067f8af27d2dc",
+            "size_bytes": 416857305,
+            "status": "verified"
+          }
+        ],
+        "batch": 46,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 47,
+      "selector": "r47",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489486046,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898910405,
+      "artifact_digest": "sha256:b173f97c7931f9518cda45ed3b11309b8c1bbb18d329b23afcfbd412fdff448e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r47",
+      "artifact_bytes": 710,
+      "issued": "2026-12-26T07:04:50Z",
+      "expires": "2027-01-09T07:04:49Z",
+      "member_sha256": {
+        "study-receipt.json": "5ae704adc1860a01cc2ab116ae32e53921a4cb5190846f5aaed18f4f4a1b43d7"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "52a38e98df2b404ccf148eb5978140a30e9f7807b4a17c1887421c74b10b56b0",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "dbc52b3b81a304423b57e103a9f332607beff0f679e5d7169cac0f75fb68442c",
+            "size_bytes": 418756481,
+            "status": "verified"
+          }
+        ],
+        "batch": 47,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 48,
+      "selector": "r48",
+      "original_batch": 3,
+      "run_attempt": 1,
+      "job_id": 160489486075,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898123950,
+      "artifact_digest": "sha256:f8ef084159ee2434a78ba5834d72296fb66bc4fcce1f78bf38cc13053d1b87c8",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r48",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:10:15Z",
+      "expires": "2027-01-09T07:10:14Z",
+      "member_sha256": {
+        "study-receipt.json": "dfbc4fe141ce1103f205e70dd25ce6b259c6f93fa69955d25b7d50fc823cb252"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "87e1675e9271bc5a3c924ddfe3ba431bf22011d856af5fc35c8d9a5e9169d0e6",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "1c49d59c27a0353ee308424270fdd7eb7d3f2594a8edf734bf2cdc332837b530",
+            "size_bytes": 419478049,
+            "status": "verified"
+          }
+        ],
+        "batch": 48,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 49,
+      "selector": "r49",
+      "original_batch": 4,
+      "run_attempt": 1,
+      "job_id": 160489486058,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899060207,
+      "artifact_digest": "sha256:601ba2ee7d37e43f6792bc04895932800bf720bef634fe151128e14022afbbaa",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r49",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T07:11:50Z",
+      "expires": "2027-01-09T07:11:49Z",
+      "member_sha256": {
+        "study-receipt.json": "e20bc6ffb7cf1d93dcd665b6188f476e11319a121e6e487de582fb69f5cb0d82"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "28e2e37cb79008dc1f788146f346b014c7f850aaaa007075454c4c1033637482",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "d47b8e7ea0a092e3454e18b29354b8ed54cb08aa4d7065b754d786020d1aaf1a",
+            "size_bytes": 416476709,
+            "status": "verified"
+          }
+        ],
+        "batch": 49,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 50,
+      "selector": "r50",
+      "original_batch": 4,
+      "run_attempt": 1,
+      "job_id": 160489486265,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898763048,
+      "artifact_digest": "sha256:072b97d8bd85f54e90597a4d1679553be0bf209222e8676f33d3ac421469cb5a",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r50",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:15:15Z",
+      "expires": "2027-01-09T07:15:15Z",
+      "member_sha256": {
+        "study-receipt.json": "593d2ef35d9d94ec1884e63b8a78b2a84b283252d383562a0a84656c3dff8e70"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "ec76adb6f92f4fe53b3c221e0455989223743a9bf3169e4603a2986640f0cb63",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c12532d85b872fb08c92b2bd6a5eee72b424f475ea4ab60be390aec07078d75b",
+            "size_bytes": 420849498,
+            "status": "verified"
+          }
+        ],
+        "batch": 50,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 51,
+      "selector": "r51",
+      "original_batch": 4,
+      "run_attempt": 1,
+      "job_id": 160489486402,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899335006,
+      "artifact_digest": "sha256:e77ae0cbcf2c05d1d351afca322512ab91aa0ae3c17e858a6f892e1253cd4ac8",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r51",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:17:03Z",
+      "expires": "2027-01-09T07:17:02Z",
+      "member_sha256": {
+        "study-receipt.json": "0a5e8de0c1252fef08d4af2db1235946aa7bbbab25a02f1c70304dcf192180d6"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "5ccaffd9b94f83e45b17efa5d0383ed20f7423f44243ef04330256cdb521e9d3",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "497e88b30e989e3c00d4d046e05c4c1ff6452dd8a14919689982898e0f48e463",
+            "size_bytes": 418479975,
+            "status": "verified"
+          }
+        ],
+        "batch": 51,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 52,
+      "selector": "r52",
+      "original_batch": 4,
+      "run_attempt": 1,
+      "job_id": 160489487057,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899146151,
+      "artifact_digest": "sha256:2eba62fd359e1e715f0cd8f9cf6477051248e047ed590864c860310522e286b7",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r52",
+      "artifact_bytes": 710,
+      "issued": "2026-12-26T07:16:28Z",
+      "expires": "2027-01-09T07:16:27Z",
+      "member_sha256": {
+        "study-receipt.json": "3c39c52ad20347340e1f4797d08e886e7bc07a9eaccc8c72e97d808c0b9228e6"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "f70046c6462ef9c25ea204c4c521671ddeee8ac6123b0f34641e139dd6143000",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "2269eb5035eb8872929a4006f13c31b9f85efbdb3315fbd37a851734127f9307",
+            "size_bytes": 417100817,
+            "status": "verified"
+          }
+        ],
+        "batch": 52,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 53,
+      "selector": "r53",
+      "original_batch": 5,
+      "run_attempt": 1,
+      "job_id": 160489487200,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899126745,
+      "artifact_digest": "sha256:04a2226b04831fa0ae3d385357c9c1b3f4d4ff3f2427e6cef2465617578e1e78",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r53",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:17:52Z",
+      "expires": "2027-01-09T07:17:51Z",
+      "member_sha256": {
+        "study-receipt.json": "edad0db60c68e684bffce7220b90db48f73213d7dfd2f5c2697ddce57008f43b"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "d8338601551cd4a0b164f8c1a02a8f3b7c0ade025dab9593ad9b2ffa8c4a2716",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "ee14d039398fa6cd0e034d02899f430cf290720aa5e97a053fd35001fc736007",
+            "size_bytes": 418908411,
+            "status": "verified"
+          }
+        ],
+        "batch": 53,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 54,
+      "selector": "r54",
+      "original_batch": 5,
+      "run_attempt": 1,
+      "job_id": 160489487323,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899276565,
+      "artifact_digest": "sha256:62953fc04e43ec5b6e7678a8313e51fe20e7feb75f9f73f6624024c478de9463",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r54",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T07:20:30Z",
+      "expires": "2027-01-09T07:20:29Z",
+      "member_sha256": {
+        "study-receipt.json": "fd7a371638820b6652d3518624ad6669f16cfb466c39b6f166dcc78f35330351"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "1387ae16ea4c468505abd9a30c1f20fa095c3dea2f8ae21b5eb5111292a32f0b",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "ef85bbcdb3f52e1aae20cd00d04a240881833cee7c8332addfeee47b587aeffb",
+            "size_bytes": 414989227,
+            "status": "verified"
+          }
+        ],
+        "batch": 54,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 55,
+      "selector": "r55",
+      "original_batch": 5,
+      "run_attempt": 1,
+      "job_id": 160489487427,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898973818,
+      "artifact_digest": "sha256:92709ceb677c37ca137b677259b39ff055940b4e57b6e703dad9d0d82dc85e26",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r55",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T07:23:13Z",
+      "expires": "2027-01-09T07:23:12Z",
+      "member_sha256": {
+        "study-receipt.json": "087b5c4fdc93efcbab420300e82a52d2c43ad79c49305be07ca8ca043081909b"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "d1b8f3e1f9748cb061fab702275fa4db18eae432a6b5c8107bb7a594fb85f135",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "d1d368d381cc32696b1977dadbc132e2400a2eb7a8218637ee83e413b472fc28",
+            "size_bytes": 413642724,
+            "status": "verified"
+          }
+        ],
+        "batch": 55,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 56,
+      "selector": "r56",
+      "original_batch": 5,
+      "run_attempt": 1,
+      "job_id": 160489487466,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899166802,
+      "artifact_digest": "sha256:cebd2a25cdc32cb5b3618ecf051f66d9df02972a275d5a88d38c6b927de45983",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r56",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T07:27:47Z",
+      "expires": "2027-01-09T07:27:47Z",
+      "member_sha256": {
+        "study-receipt.json": "3bc481183303f4da69b221db840f6aea5c2b4ebf8555cac0af374b2ae87525a8"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "0ade1fcc58803b389fd89503f3a3262e174c839a3b8784b034ccc296e77a02a7",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "683fa3ee2529fde2c733114451d5dffd3a1cd727896f608668765cb2b9de9264",
+            "size_bytes": 419958362,
+            "status": "verified"
+          }
+        ],
+        "batch": 56,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 57,
+      "selector": "r57",
+      "original_batch": 5,
+      "run_attempt": 1,
+      "job_id": 160489487494,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899600579,
+      "artifact_digest": "sha256:7a58530acf6aedb7a278883c347e8c9d944c1eb96a6ea06ff9db3e129b894de5",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r57",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:24:03Z",
+      "expires": "2027-01-09T07:24:03Z",
+      "member_sha256": {
+        "study-receipt.json": "0965ec982ea60acab58054f2054e704f7ca0f3250cf267943288b8350be23038"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "4953f509790376b8110524d84a5ae53ab192df99a88fe42616760549a6dbc0a1",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "8404f38a9d435fcd4f09061be7274828c18ce6afe55262c1a2284ae46bdad253",
+            "size_bytes": 410869824,
+            "status": "verified"
+          }
+        ],
+        "batch": 57,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 58,
+      "selector": "r58",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489487578,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17898224140,
+      "artifact_digest": "sha256:8b4b005c272cd62b0c4a1b827f48c06d80b7d0feea079fa36d8066ae8b89a242",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r58",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:25:20Z",
+      "expires": "2027-01-09T07:25:19Z",
+      "member_sha256": {
+        "study-receipt.json": "c904343b228260f7e662e3ea91a5c0dedcb31047abf114611aab11a040f7311d"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "720eb929ed8c58a90013d5578424ba21337c8d271ed43e75e03a8bc64c75d45a",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c6694faf9eace52dc76b24038e6a9606330e9cedefa742b3bf1f67948479752d",
+            "size_bytes": 415422916,
+            "status": "verified"
+          }
+        ],
+        "batch": 58,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 59,
+      "selector": "r59",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489487800,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899621584,
+      "artifact_digest": "sha256:66fa7a03570a8c10de54a2f5f3cb02e2ef451c8c96e274b8be88ee1f5e5f5b66",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r59",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:28:23Z",
+      "expires": "2027-01-09T07:28:22Z",
+      "member_sha256": {
+        "study-receipt.json": "25db8214a31ec23f753757e2a9ac401ad6b2898c048d3f6b7da640061b2ae230"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "e635b6936f406b1421fe61d80498dfd33b536afb7e2c0fa6e7196ec1b797752f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "a324d26cdff5fab2ec5c5953532c193a92e0bd73d24faf1fcb2df76ae6157656",
+            "size_bytes": 406151823,
+            "status": "verified"
+          }
+        ],
+        "batch": 59,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 60,
+      "selector": "r60",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489487756,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899985164,
+      "artifact_digest": "sha256:75c45d1b2d6e0da79ac3ce660590987f93f52c27fef021c7ecad26d89bf23b03",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r60",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:30:49Z",
+      "expires": "2027-01-09T07:30:47Z",
+      "member_sha256": {
+        "study-receipt.json": "9fa81d3a754b31e443e6094df43521df838488f27a379750204bd4dc5372c330"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "32caaef8d4d8ff76366d359758a920bf4baa4a00dbffafebd8096b9ae9f42ca4",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "5431ff25e07642edfe2deeba4bc8cccdaa8706e5e6fbf8e9689afb9b46705167",
+            "size_bytes": 411930103,
+            "status": "verified"
+          }
+        ],
+        "batch": 60,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 61,
+      "selector": "r61",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489487874,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899865334,
+      "artifact_digest": "sha256:8addc924f6458b39bbb617b7758595d87d27aee1342ca093f7e2c4404b88db19",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r61",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:31:47Z",
+      "expires": "2027-01-09T07:31:46Z",
+      "member_sha256": {
+        "study-receipt.json": "a0779c77d0f2f614c156a80aeb977d772bcf0b9ba6c4faa587728d81d8b4afb6"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "be5825a69537c5215dfe068be0f8710622974b90e97df0d887cf269113c7645a",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "356f56f802a44cda205e87517f3d8ff29b6207a92b4b5da4061f73a4241b17c9",
+            "size_bytes": 417358316,
+            "status": "verified"
+          }
+        ],
+        "batch": 61,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 62,
+      "selector": "r62",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489488500,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899138691,
+      "artifact_digest": "sha256:2f62bc8c053849665637488d6a0a62a1dbf39437af657deff89a9ea1c7ebc41c",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r62",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:31:52Z",
+      "expires": "2027-01-09T07:31:52Z",
+      "member_sha256": {
+        "study-receipt.json": "63bce7d7bf3990f958c804f38506fee1388c71e10e874072dbd2eb12984b430c"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "e59b6270feb753e75823c927a9ec08b6ed1a56a7fe514457503be9480793987f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c427f78ccacb60e9cd5387c11e491e4ed31d3b6dd36bc81a07afb9882baccd29",
+            "size_bytes": 381331288,
+            "status": "verified"
+          }
+        ],
+        "batch": 62,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 63,
+      "selector": "r63",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489488541,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899985914,
+      "artifact_digest": "sha256:193d6e5cc07a54f6c6acb48eb601b7517f5d7e7d2daa6e98a2a700ac52f12170",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r63",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:35:12Z",
+      "expires": "2027-01-09T07:35:11Z",
+      "member_sha256": {
+        "study-receipt.json": "c8ce6dc73aa40b568e509b15bf785d53da6ffa02b39b263c6db82065df2f512a"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "b3cef29d9d54d35edef0958ea8f50d09e73ac932fadd4a456a37b6b8e992e13f",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "85706015311a05e4514b552101d615df514923b57a1e4a7b75b29590133083fb",
+            "size_bytes": 392354318,
+            "status": "verified"
+          }
+        ],
+        "batch": 63,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 64,
+      "selector": "r64",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489488725,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899094756,
+      "artifact_digest": "sha256:ca6a5e04e03798cacad5d261587836088f67f1433f841b68269c73b5eed862d6",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r64",
+      "artifact_bytes": 710,
+      "issued": "2026-12-26T07:37:02Z",
+      "expires": "2027-01-09T07:37:02Z",
+      "member_sha256": {
+        "study-receipt.json": "e8123e268da9000c218176c435031688da2a273d7cdb7a0e6985e4538498771f"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "8f29c1170531959329abed52baa9b282e57477c77562bfdc5a09c862aaf89095",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "ff8d95292bcfaa9d7a81593215afd0053b846ec37eb0032af29fce82da9f5d2b",
+            "size_bytes": 395119774,
+            "status": "verified"
+          }
+        ],
+        "batch": 64,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 65,
+      "selector": "r65",
+      "original_batch": 6,
+      "run_attempt": 1,
+      "job_id": 160489488889,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899932270,
+      "artifact_digest": "sha256:7775ba2d7535bb0c5f7dde014dc89544642ae5a5c338d3d0cf9083f7cd1a3f30",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r65",
+      "artifact_bytes": 710,
+      "issued": "2026-12-26T07:40:09Z",
+      "expires": "2027-01-09T07:40:08Z",
+      "member_sha256": {
+        "study-receipt.json": "f4cb8aa1e998363df56dc0a3487435a4131358b967f1fd5bbfd7fa5069b6ae44"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "7c398c832ba1f79ac4d764e26337ca16ab894fa171833693d194d2bd5580c979",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "a23e80b1c2e55f6d1bd85bc0f28b3896dca7e076ea0cb843661902140ba2ad81",
+            "size_bytes": 394269379,
+            "status": "verified"
+          }
+        ],
+        "batch": 65,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 66,
+      "selector": "r66",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489007,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899862517,
+      "artifact_digest": "sha256:4062b8cd31b96a8ec50cfa1bd000a73fd4f9107e75b9ac990afad099c3afa0f5",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r66",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:40:12Z",
+      "expires": "2027-01-09T07:40:11Z",
+      "member_sha256": {
+        "study-receipt.json": "295437f203bc0978a5323fbd7063c84f8381aee7f3e653d1783fc75564bbf927"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "07c9fd519e1632b8acb3bd3eff131d6e668ddd2a1ce969b5711c7f06d244bb12",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "be94bc3287827f0ea846bee4089fa0bb6caa5e72b8182131a2df5a5d94ff3b63",
+            "size_bytes": 394299003,
+            "status": "verified"
+          }
+        ],
+        "batch": 66,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 67,
+      "selector": "r67",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489056,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899314846,
+      "artifact_digest": "sha256:d431a6b543488d6a9dfb23040fed3b94293bcd0ceef1ef6c3cd4ba6600a1022d",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r67",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:43:44Z",
+      "expires": "2027-01-09T07:43:43Z",
+      "member_sha256": {
+        "study-receipt.json": "f56bcf6615fa6100bc3882a878ec63b9e09c36fb63fe8e2f2881ae2adbedb6a5"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "b9aa05bcad356babefb896eb9a2f58fdc068be9c77179152ee303f692472a287",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "7374481c508630ba20a134ba028e555caebf48cb83ef86c8b1808bd503077531",
+            "size_bytes": 393174012,
+            "status": "verified"
+          }
+        ],
+        "batch": 67,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 68,
+      "selector": "r68",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489021,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899948000,
+      "artifact_digest": "sha256:5e413a1c1103f747d73bc117751f14c17651da9ee0833590e3f560e4160791fc",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r68",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:47:34Z",
+      "expires": "2027-01-09T07:47:33Z",
+      "member_sha256": {
+        "study-receipt.json": "20de151bae5f8f1c024442df0cb722c8d25c7e7a72b901370871b18d8b6bd181"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "374116b88ca29e9f95a764a566316527f1e3b41288785d0152ee6cb99a340aee",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "c527d0ce75c384f43f87adf6701fbc6fce3ca203c9c8e3045f5c88bf2e6dd9a9",
+            "size_bytes": 340158252,
+            "status": "verified"
+          }
+        ],
+        "batch": 68,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 69,
+      "selector": "r69",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489321,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899957859,
+      "artifact_digest": "sha256:d1d568ce36ae73581d6389ba8b8ae60d2d60c15f8e59eb2006ead5037bbd384b",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r69",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T07:46:54Z",
+      "expires": "2027-01-09T07:46:53Z",
+      "member_sha256": {
+        "study-receipt.json": "7cf9bfda8754640101f1b0c950dd1d790ba92066f152ee60e51d6f220f4e2c50"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "367ed1e58428410bb5bd4babfd47be5af37ad23748d3a707baf21beb53a30bf6",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "d06ab977e061a69d739bec8f7530d6f5b9cbf1dca775e39ca27e8bceb21a84a6",
+            "size_bytes": 219345119,
+            "status": "verified"
+          }
+        ],
+        "batch": 69,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 70,
+      "selector": "r70",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489322,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17899259728,
+      "artifact_digest": "sha256:d4cba8495fdd3c3cb8eb6cff78472db4b646651c446d0ecd41f14e95026dcd53",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r70",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T07:55:47Z",
+      "expires": "2027-01-09T07:55:46Z",
+      "member_sha256": {
+        "study-receipt.json": "daab30fde9558924532afc30d01cd62a284f749247e4deee9ef97aaf08388b6e"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "57c5c0ca1f0334fdfc2b92f168a3f9702a7893ef0463f4c1d4aa599fea9148dd",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "fe697c6bb17df1e8328f571d14bf95696b5e62eb80d4c381146427df372660e3",
+            "size_bytes": 237844054,
+            "status": "verified"
+          }
+        ],
+        "batch": 70,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 71,
+      "selector": "r71",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489489499,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17900033050,
+      "artifact_digest": "sha256:f6b86d42251a72c6bc7426f7f80550c198e6643410ec1c7aa0bad14ed6502d07",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r71",
+      "artifact_bytes": 709,
+      "issued": "2026-12-26T07:58:49Z",
+      "expires": "2027-01-09T07:58:48Z",
+      "member_sha256": {
+        "study-receipt.json": "f99c554f661fcdfbfe38e3ff2eac114c3be0d223e2dbe979184784cf4f73e271"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "c2361c7554957bbdc13f357551a3cd2f1364415ce808bf154452f738eecc73d4",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "08b4ecd26b18cc21a42e58a41e8c30ee93a882a0fd92686f5d40925ce2a0ac11",
+            "size_bytes": 239816174,
+            "status": "verified"
+          }
+        ],
+        "batch": 71,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 72,
+      "selector": "r72",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489490166,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17900861832,
+      "artifact_digest": "sha256:5cc4dc5ed0934d81bfe4e8adbf19b16040fd9bd841bbed78b3f622428e7e555b",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r72",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T08:00:22Z",
+      "expires": "2027-01-09T08:00:21Z",
+      "member_sha256": {
+        "study-receipt.json": "d3150e5c86c095b0bb5bdeeb90d7f756e6988e43856cb027a756b905ab282cc8"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "d6253078d452fe9b473ae4210d2d9c3adc4f3b0b1656498c7c2061724a7c6ba5",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "5ea698fee3bf4175abe880390684b0b97f8c7490714fe326d506d5bcb46884b3",
+            "size_bytes": 216898133,
+            "status": "verified"
+          }
+        ],
+        "batch": 72,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 73,
+      "selector": "r73",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489490363,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17901327016,
+      "artifact_digest": "sha256:917f5a264e84330e5719d88484d2f4c6e78f952f04c52a331f34636803e803a8",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r73",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:12:30Z",
+      "expires": "2027-01-09T08:12:29Z",
+      "member_sha256": {
+        "study-receipt.json": "687e95c98c979a3a466318051eaa8a22f58dd5b0e9ffa360c2f20bb0fb8a1471"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "f83004a81ac12dadef6ebfb36a5108321f077b6fe900b3549ade3de45597d45a",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "e56851f5a10f639b3284062f716c90d84fde9b6a3d1b6501e3dd6d030c95c065",
+            "size_bytes": 211063714,
+            "status": "verified"
+          }
+        ],
+        "batch": 73,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 74,
+      "selector": "r74",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489490205,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17901686667,
+      "artifact_digest": "sha256:f7517b1f0932f5d25e8e8c1f2d416625722a11d6367586443ff1676368c2bf24",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r74",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:19:16Z",
+      "expires": "2027-01-09T08:19:16Z",
+      "member_sha256": {
+        "study-receipt.json": "a5903606d130a158b32ad2acbc72920ca6a82d7f9fc9d2a1329f7ec222789f9d"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "82c44e6bd993ebb125005d5cde58ac36fce1d85a6fc8178cbb4a5bbb063e8f19",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "5bf95ddf7013a0bb77274da2bbf479eaa6589aa8a662ba2f4e70d9c4fd73f998",
+            "size_bytes": 223220076,
+            "status": "verified"
+          }
+        ],
+        "batch": 74,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 75,
+      "selector": "r75",
+      "original_batch": 7,
+      "run_attempt": 1,
+      "job_id": 160489490386,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902421894,
+      "artifact_digest": "sha256:ca1f766f06021a83ec86fbf408fc66a5d6fd004564b29386dda37ca9436c3763",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r75",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T08:37:17Z",
+      "expires": "2027-01-09T08:37:17Z",
+      "member_sha256": {
+        "study-receipt.json": "918cfe5377ef3b33c19cdda9f35153931522c43ed1168ce91fe851f4eb2c9e23"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "372bbd3ff46d120f72e61277ca92f282aac836edbecc307d6bb7496d35612aee",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "38c0f5f86c95ccf5aa394967ccf1eac9751b53f2e680c730fdb74117d91781aa",
+            "size_bytes": 246273946,
+            "status": "verified"
+          }
+        ],
+        "batch": 75,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 76,
+      "selector": "r76",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489490531,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902072992,
+      "artifact_digest": "sha256:94d211236191dd6911e09adb6cc70147a8590be899d9199acbdeef08453b88a4",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r76",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:37:54Z",
+      "expires": "2027-01-09T08:37:53Z",
+      "member_sha256": {
+        "study-receipt.json": "c2cfd2bc625ec07a6b1274a5a555c2516f63bd593fba852d782f89a7a04311d0"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "53dc9608aa354bbf34df392af348b5782791819c01b4c9a4dccda4f842bd6d2c",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "fb88351c1aab41f518e2c8c20f0313933abb0bb0e93dbc90297e307ff5ad9fcc",
+            "size_bytes": 250414855,
+            "status": "verified"
+          }
+        ],
+        "batch": 76,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 77,
+      "selector": "r77",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489490588,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902965567,
+      "artifact_digest": "sha256:43d2e3b20d590f312c7705c1d85be61f5903b0619b6d9fe1a566b110853d6935",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r77",
+      "artifact_bytes": 710,
+      "issued": "2026-12-26T08:42:57Z",
+      "expires": "2027-01-09T08:42:56Z",
+      "member_sha256": {
+        "study-receipt.json": "6905bb074c844750368e06658b827d5e193c12c3139713c989f3fdb6c5d3812b"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "610a314135bd80463cccd3956fd4270f2fe4fb2fe840d9a3d081a4c115baac10",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "70fb478e10fb6d71e92fcc41d98679be05a70fa0720db4baf84ff4b8e05f1cd6",
+            "size_bytes": 235832216,
+            "status": "verified"
+          }
+        ],
+        "batch": 77,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 78,
+      "selector": "r78",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489490667,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17901304576,
+      "artifact_digest": "sha256:3f0c5f0b70af30d3b07ab20eeb9485330df05bc29ebc151e418dc2ad9fad760d",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r78",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:42:43Z",
+      "expires": "2027-01-09T08:42:43Z",
+      "member_sha256": {
+        "study-receipt.json": "3bd76b12e5d26b1e3a8d53faea2bb65b43930a298b425fe883ea6ff459ca7b80"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "6d52a604a097af66df61b2c94f204728c84f4004bbfb291639910d891f2ef0dc",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "1ad6e45236559e3b25945f114fe8838309eb7e16adacd2928664acfa2ddc80b7",
+            "size_bytes": 217719538,
+            "status": "verified"
+          }
+        ],
+        "batch": 78,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 79,
+      "selector": "r79",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489490833,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902886070,
+      "artifact_digest": "sha256:7b3c50ed8744a429be4578327ba254af4569c4c8b22db418e4eeb502f1fe214b",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r79",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:43:15Z",
+      "expires": "2027-01-09T08:43:14Z",
+      "member_sha256": {
+        "study-receipt.json": "4fdc233302e85c243a9ebd23dd38297a72e1cd4781356bfdbdfe012e44c52919"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "bd341f726f50aff8fa2c902948e22c1f2e7a490d6bb60586cbbe5873816a2f30",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "b72a71a96b5ae5f07d0cbdf1962ad76d814fd0665ffa509c4bc9bef87e897c27",
+            "size_bytes": 228562149,
+            "status": "verified"
+          }
+        ],
+        "batch": 79,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 80,
+      "selector": "r80",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489490789,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17901713698,
+      "artifact_digest": "sha256:9b5b3f46c725b4f41e98d2df88dc0e5b06923f8d0249203c86996a410bbab823",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r80",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T08:44:56Z",
+      "expires": "2027-01-09T08:44:56Z",
+      "member_sha256": {
+        "study-receipt.json": "eb79a5861da5d4ac478e357f1f68a24672552cb0522cc6ed8522c8528c015a48"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "a1bec9d059edadd76fba773492711daee4b5ddd421f699cf99e5f06de7791301",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "8d81fd0202d72685f117bf8fac05c963fca08386963207c7ced72fdef005ef41",
+            "size_bytes": 230574679,
+            "status": "verified"
+          }
+        ],
+        "batch": 80,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 81,
+      "selector": "r81",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489491016,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902008298,
+      "artifact_digest": "sha256:898a1641c17ec10ed8f0c0383a3794ed28efa0b2c4a0315808097557cbd80000",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r81",
+      "artifact_bytes": 711,
+      "issued": "2026-12-26T08:47:28Z",
+      "expires": "2027-01-09T08:47:27Z",
+      "member_sha256": {
+        "study-receipt.json": "c77240bba461a66a406d753f8d688898168ed220ea7ee42799d66cd33c412066"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "016b67f31fd5803612d7f8c4735a48272d35f77c97a10547ff980f586dbcc8f7",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "3721362cd3be00f3c9a7bdf3b04b2d966b7d3602199539ff1aeec2e478731239",
+            "size_bytes": 235012098,
+            "status": "verified"
+          }
+        ],
+        "batch": 81,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 82,
+      "selector": "r82",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489491458,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17901544563,
+      "artifact_digest": "sha256:1776dbb7f86ac42502df908ae14de5895fab577c76751e35c801a45de8a528f7",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r82",
+      "artifact_bytes": 706,
+      "issued": "2026-12-26T08:47:30Z",
+      "expires": "2027-01-09T08:47:29Z",
+      "member_sha256": {
+        "study-receipt.json": "5f34747ff6442559503b17d47b77b48f75ea98dd6a7612541661b0657ab80dc5"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "0ecf2cbd02df8bfffb95698c23fac824ae66fee362b9e82ba97c2b542ca152f5",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "aaa45d0579be5ebff0c642cfac7ca9cc8f52efac6b3f4b6d3949128e4729ba7c",
+            "size_bytes": 244403111,
+            "status": "verified"
+          }
+        ],
+        "batch": 82,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 83,
+      "selector": "r83",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489491626,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17903185118,
+      "artifact_digest": "sha256:5759f79d121e8a585b0e565579debc9489417cb8f9f3a880863c790262b136fa",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r83",
+      "artifact_bytes": 708,
+      "issued": "2026-12-26T08:50:03Z",
+      "expires": "2027-01-09T08:50:02Z",
+      "member_sha256": {
+        "study-receipt.json": "6a949444d143e83b5ddb25e86e1e91e96a459ef9780519b61c799a01abe4fbf0"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "2c5aa2e943d3f9f5778f1d8c01d8b093eff4fb109472e999f89e37928ce77214",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "73c66a68fb24b89ca9cb09362348bd67275a8a8b56bd5196b79394ab0166347e",
+            "size_bytes": 243181961,
+            "status": "verified"
+          }
+        ],
+        "batch": 83,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    },
+    {
+      "batch": 84,
+      "selector": "r84",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489491682,
+      "job_status": "completed",
+      "conclusion": "success",
+      "artifact_id": 17902896627,
+      "artifact_digest": "sha256:aa92fe67ba18676151fa6f285dab2a83df684e460c462ae877f459861b71638e",
+      "artifact_name": "study-check-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908937384-1-r84",
+      "artifact_bytes": 707,
+      "issued": "2026-12-26T08:49:45Z",
+      "expires": "2027-01-09T08:49:45Z",
+      "member_sha256": {
+        "study-receipt.json": "33323050301f3173c1897691e558fcec6eebaa31f161b6e508bf595f785448b1"
+      },
+      "status": "verified",
+      "receipt": {
+        "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+        "attempts": [
+          {
+            "independent_hash_match": true,
+            "locator_sha256": "117df399ca638bc3c53aa2fd91416d9ead6ba933e8a560950a102b2546d6d1ab",
+            "screen": {
+              "container": "opaque",
+              "contents_reviewed": false
+            },
+            "sha256": "e2e62cba2fc3ea11a005ea20808f5aa151fc829e0d2e83f164da11d00ab09bfe",
+            "size_bytes": 227392783,
+            "status": "verified"
+          }
+        ],
+        "batch": 84,
+        "batch_count": 159,
+        "disclosure_approved": false,
+        "document_review": false,
+        "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+        "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+        "publication": false,
+        "raw_retained": false,
+        "run_attempt": 1,
+        "run_id": 51908937384,
+        "schema_version": 1,
+        "scientific_admission": false,
+        "source_id": "MTBLS5430",
+        "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+        "status": "verified"
+      }
+    }
+  ],
+  "missing_receipts": [
+    {
+      "batch": 85,
+      "selector": "r85",
+      "original_batch": 8,
+      "run_attempt": 1,
+      "job_id": 160489491855,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 86,
+      "selector": "r86",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492019,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 87,
+      "selector": "r87",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492205,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 88,
+      "selector": "r88",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492169,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 89,
+      "selector": "r89",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492115,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 90,
+      "selector": "r90",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492299,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 91,
+      "selector": "r91",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492699,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 92,
+      "selector": "r92",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489492857,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 93,
+      "selector": "r93",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489493092,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 94,
+      "selector": "r94",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489493265,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 95,
+      "selector": "r95",
+      "original_batch": 9,
+      "run_attempt": 1,
+      "job_id": 160489493394,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 96,
+      "selector": "r96",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489493518,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 97,
+      "selector": "r97",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489493646,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 98,
+      "selector": "r98",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489493813,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 99,
+      "selector": "r99",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489493797,
+      "job_status": "completed",
+      "conclusion": "failure",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 100,
+      "selector": "r100",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489493971,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 101,
+      "selector": "r101",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489494221,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 102,
+      "selector": "r102",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489494325,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 103,
+      "selector": "r103",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489494452,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 104,
+      "selector": "r104",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489494826,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 105,
+      "selector": "r105",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489495031,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 106,
+      "selector": "r106",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489495092,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 107,
+      "selector": "r107",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489495442,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 108,
+      "selector": "r108",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489495432,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 109,
+      "selector": "r109",
+      "original_batch": 10,
+      "run_attempt": 1,
+      "job_id": 160489495488,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 110,
+      "selector": "r110",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489495526,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 111,
+      "selector": "r111",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489495795,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 112,
+      "selector": "r112",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489495935,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 113,
+      "selector": "r113",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489496080,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 114,
+      "selector": "r114",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489496438,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 115,
+      "selector": "r115",
+      "original_batch": 11,
+      "run_attempt": 1,
+      "job_id": 160489496637,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 116,
+      "selector": "r116",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489496676,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 117,
+      "selector": "r117",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489496933,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 118,
+      "selector": "r118",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497058,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 119,
+      "selector": "r119",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497077,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 120,
+      "selector": "r120",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497206,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 121,
+      "selector": "r121",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497281,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 122,
+      "selector": "r122",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497430,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 123,
+      "selector": "r123",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489497650,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 124,
+      "selector": "r124",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489498055,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 125,
+      "selector": "r125",
+      "original_batch": 12,
+      "run_attempt": 1,
+      "job_id": 160489498268,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 126,
+      "selector": "r126",
+      "original_batch": 13,
+      "run_attempt": 1,
+      "job_id": 160489498165,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 127,
+      "selector": "r127",
+      "original_batch": 13,
+      "run_attempt": 1,
+      "job_id": 160489498532,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 128,
+      "selector": "r128",
+      "original_batch": 13,
+      "run_attempt": 1,
+      "job_id": 160489498694,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 129,
+      "selector": "r129",
+      "original_batch": 13,
+      "run_attempt": 1,
+      "job_id": 160489498921,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 130,
+      "selector": "r130",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489498877,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 131,
+      "selector": "r131",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489498902,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 132,
+      "selector": "r132",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489499064,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 133,
+      "selector": "r133",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489499421,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 134,
+      "selector": "r134",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489499776,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 135,
+      "selector": "r135",
+      "original_batch": 14,
+      "run_attempt": 1,
+      "job_id": 160489499926,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 136,
+      "selector": "r136",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489499990,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 137,
+      "selector": "r137",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500200,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 138,
+      "selector": "r138",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500453,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 139,
+      "selector": "r139",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500588,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 140,
+      "selector": "r140",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500754,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 141,
+      "selector": "r141",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500665,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 142,
+      "selector": "r142",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500727,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 143,
+      "selector": "r143",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489500906,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 144,
+      "selector": "r144",
+      "original_batch": 15,
+      "run_attempt": 1,
+      "job_id": 160489501347,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 145,
+      "selector": "r145",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489501524,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 146,
+      "selector": "r146",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489501525,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 147,
+      "selector": "r147",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489501665,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 148,
+      "selector": "r148",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489501971,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 149,
+      "selector": "r149",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502193,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 150,
+      "selector": "r150",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502313,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 151,
+      "selector": "r151",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502397,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 152,
+      "selector": "r152",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502385,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 153,
+      "selector": "r153",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502491,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 154,
+      "selector": "r154",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489502858,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 155,
+      "selector": "r155",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489503029,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 156,
+      "selector": "r156",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489503125,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 157,
+      "selector": "r157",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489503122,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    },
+    {
+      "batch": 158,
+      "selector": "r158",
+      "original_batch": 16,
+      "run_attempt": 1,
+      "job_id": 160489503352,
+      "job_status": "completed",
+      "conclusion": "cancelled",
+      "status": "missing_receipt"
+    }
+  ],
+  "verified_count": 85,
+  "verified_bytes": 17128812158,
+  "rechecked_count": 16,
+  "cumulative_verified_count": 188,
+  "cumulative_verified_bytes": 38776188640,
+  "start_index": 85,
+  "pending_unmatched_count": 64,
+  "pending_recheck_count": 10,
+  "pending_bytes": 19109976250
+}
