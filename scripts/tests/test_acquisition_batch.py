@@ -735,3 +735,106 @@ class BatchTests(unittest.TestCase):
                         ]
                     ),
                 )
+
+    def test_only_pinned_study_prefixes_resume_and_never_across_invocations(self):
+        data = b"fresh-known-test-content"
+        source = batcher.Source(
+            "example", "test", "https://example.invalid/test", len(data), batcher.digest(data)
+        )
+        target = self.work / "temporary"
+        study = replace(
+            self.series,
+            batch_id="public-study-check",
+            adapter="fixed-version",
+            sources=(source,),
+            limits={"timeout_seconds": 60, "retries": 1},
+        )
+        target.write_bytes(b"stale")
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            request = build.return_value.open
+            tail = self.response(source, data[5:], code=206)
+            tail.getheader = lambda _: f"bytes 5-{len(data) - 1}/{len(data)}"
+            request.side_effect = [self.response(source, data[:5]), tail]
+            batcher.download(source, target, study)
+            self.assertEqual(request.call_args_list[0].args[0], source.url)
+            self.assertEqual(request.call_args.args[0].get_header("Range"), "bytes=5-")
+            self.assertEqual(target.read_bytes(), data)
+        for item, contract in (
+            (replace(source, expected_sha256=None), study),
+            (
+                replace(source, expected_bytes=None),
+                replace(study, limits={**study.limits, "max_object_bytes": 200}),
+            ),
+            (source, replace(study, batch_id="other")),
+            (source, replace(study, adapter="different")),
+        ):
+            with (
+                self.subTest(item=item, batch=contract.batch_id),
+                patch.object(batcher.urllib.request, "build_opener") as build,
+            ):
+                request = build.return_value.open
+                request.return_value = self.response(item, data[:5])
+                batcher.download(item, target, contract)
+                self.assertEqual(request.call_count, 1)
+                self.assertEqual(target.read_bytes(), data[:5])
+
+    def test_study_recovery_honors_service_errors_and_rejects_wrong_ranges(self):
+        from urllib.error import HTTPError
+
+        data = b"fresh-known-test-content"
+        source = batcher.Source(
+            "example", "test", "https://example.invalid/test", len(data), batcher.digest(data)
+        )
+        target = self.work / "temporary"
+        study = replace(
+            self.series,
+            batch_id="public-study-check",
+            adapter="fixed-version",
+            sources=(source,),
+            limits={"timeout_seconds": 60, "retries": 2},
+        )
+
+        def response(code, headers):
+            from email.message import Message
+
+            h = Message()
+            for k, v in headers.items():
+                h[k] = v
+            return HTTPError(source.url, code, "", h, None)
+
+        with (
+            patch.object(batcher.time, "sleep") as wait,
+            patch.object(batcher.urllib.request, "build_opener") as build,
+        ):
+            request = build.return_value.open
+            busy = response(503, {"Retry-After": "9"})
+            request.side_effect = [busy, self.response(source, data)]
+            self.assertEqual(batcher.download(source, target, study), source.url)
+            wait.assert_called_once_with(9)
+            self.assertTrue(busy.closed)
+            self.assertEqual(target.read_bytes(), data)
+        for code, headers in [
+            (403, {}),
+            (429, {"Retry-After": "3600"}),
+            (503, {"Retry-After": "unknown"}),
+        ]:
+            with (
+                patch.object(batcher.time, "sleep") as wait,
+                patch.object(batcher.urllib.request, "build_opener") as build,
+            ):
+                request = build.return_value.open
+                error = response(code, headers)
+                request.side_effect = error
+                with self.assertRaises(HTTPError):
+                    batcher.download(source, target, study)
+                self.assertEqual(request.call_count, 1)
+                wait.assert_not_called()
+                self.assertTrue(error.closed)
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            request = build.return_value.open
+            tail = self.response(source, data[3:], code=206)
+            tail.getheader = lambda _: f"bytes 3-{len(data) - 1}/{len(data)}"
+            request.side_effect = [self.response(source, data[:5]), tail]
+            with self.assertRaisesRegex(ValueError, "response differs"):
+                batcher.download(source, target, study)
+            self.assertEqual(target.read_bytes(), data[:5])

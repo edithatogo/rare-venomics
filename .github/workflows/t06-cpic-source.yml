@@ -110,6 +110,17 @@ jobs:
           jq -e --arg revision "$GITHUB_SHA" --arg sha "$hash" --arg pin "$pin" --arg version "$version" --arg etag "$etag" '
             select(.schema_version == 2 and .sha256 == $sha and .publication == false and .sql_executed == false)
             | select(.copy_sections == 24 and (.sections | length) == .copy_sections)
+            | select(.status == "observed_pending_review" and .scientific_admission == false)
+            | select(.at_signs == 5 and .at_signs_outside_copy == 5)
+            | .administrative_indicators as $counts
+            | select(($counts | keys) == [
+                "email_like_lines_outside_copy", "migration_actor_cells", "operator_pairs_outside_copy",
+                "publication_attribution_cells", "standard_service_labels"])
+            | select(all($counts[]; type == "number" and . >= 0 and floor == .))
+            | select($counts.email_like_lines_outside_copy + $counts.operator_pairs_outside_copy
+                <= .at_signs_outside_copy
+                and $counts.standard_service_labels <= $counts.migration_actor_cells
+                and $counts.migration_actor_cells <= 86 and $counts.publication_attribution_cells <= 1155)
             | . + {source_revision:$revision, manifest_sha256:$pin, source_tag:"v1.61.0", provider_version:$version, etag:$etag}
           ' "$work/summary.json" > "$RUNNER_TEMP/cpic-export.json"
       - name: Preserve only the database export measurements

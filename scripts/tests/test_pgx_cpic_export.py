@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import subprocess
 import sys
 import unittest
 import zlib
@@ -121,3 +122,111 @@ class ExportMetadataTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 export.section_profile(bad)
+
+    def test_review_classifies_markers_without_copying_values(self):
+        review = {}
+        data = (
+            b"CREATE VIEW sample AS SELECT a <@ b OR b @> a;\n"
+            b"-- service@example.invalid\n-- stray @\n"
+            b"COPY cpic.flyway_schema_history (id, installed_by) FROM stdin;\n"
+            b"1\tpostgres\n2\tlocal-user\n3\t\\N\n4\t\n\\.\n"
+            b"COPY cpic.publication (id, authors) FROM stdin;\n"
+            b"1\tNo attribution value returned\n2\tdata@example.invalid\n\\.\n"
+            b"COPY unused (id, installed_by) FROM stdin;\n"
+            b"1\tlocal-user\n\\.\n"
+        )
+        sections = export.section_profile(data, review=review)
+        self.assertEqual(sum(s["at_signs"] for s in sections), 1)
+        self.assertEqual(
+            review,
+            dict(
+                operator_pairs_outside_copy=2,
+                email_like_lines_outside_copy=1,
+                migration_actor_cells=2,
+                standard_service_labels=1,
+                publication_attribution_cells=2,
+            ),
+        )
+        serialized = json.dumps([review, sections])
+        for token in ("local-user", "No attribution", "example.invalid", "postgres"):
+            self.assertNotIn(token, serialized)
+
+    def test_review_does_not_guess_an_operator_inside_an_email_or_copy_row(self):
+        review = {}
+        export.section_profile(
+            b"-- contact@example.invalid\nCOPY x (id) FROM stdin;\n<@ test @>\n\\.\n",
+            review=review,
+        )
+        self.assertEqual(review["operator_pairs_outside_copy"], 0)
+        self.assertEqual(review["email_like_lines_outside_copy"], 1)
+        self.assertEqual(review["migration_actor_cells"], 0)
+
+    def test_legacy_section_counts_unchanged_without_review(self):
+        raw = b"COPY demo (owner) FROM stdin;\nactor\n\\N\n\\.\n"
+        old = export.section_profile(raw)
+        self.assertEqual(old[0]["populated_administrative_cells"], 1)
+        self.assertEqual(old, export.section_profile(raw, review={}))
+
+    @unittest.skipUnless(sys.platform == "linux", "The hosted workflow runs on Linux")
+    def test_workflow_requires_all_five_bounded_counts_before_upload(self):
+        workflow = Path(__file__).resolve().parents[2] / ".github/workflows/t06-cpic-source.yml"
+        expression = (
+            workflow.read_text()
+            .split("""--arg etag "$etag" '""")[1]
+            .split("""' "$work/summary.json" """)[0]
+        )
+        variables = [
+            s for k in ("revision", "sha", "pin", "version", "etag") for s in ("--arg", k, k)
+        ]
+        counts = dict(
+            operator_pairs_outside_copy=5,
+            email_like_lines_outside_copy=0,
+            migration_actor_cells=86,
+            standard_service_labels=2,
+            publication_attribution_cells=1155,
+        )
+        base = dict(
+            schema_version=2,
+            sha256="sha",
+            status="observed_pending_review",
+            publication=False,
+            sql_executed=False,
+            scientific_admission=False,
+            copy_sections=24,
+            sections=[{}] * 24,
+            at_signs=5,
+            at_signs_outside_copy=5,
+        )
+
+        def check(**changes):
+            return subprocess.run(
+                ["jq", "-e", *variables, expression],
+                input=json.dumps({**base, **changes}),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+        accepted = check(administrative_indicators=counts)
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
+        self.assertEqual(json.loads(accepted.stdout)["administrative_indicators"], counts)
+        self.assertNotEqual(check().returncode, 0)
+        for wrong in (
+            {},
+            {**counts, "extra": "value"},
+            {**counts, "standard_service_labels": 87},
+            {**counts, "migration_actor_cells": False},
+            {**counts, "operator_pairs_outside_copy": 6},
+            {**counts, "email_like_lines_outside_copy": -1},
+            {**counts, "email_like_lines_outside_copy": 1},
+            {**counts, "migration_actor_cells": 3.5},
+            {**counts, "publication_attribution_cells": 1156},
+        ):
+            with self.subTest(wrong=wrong):
+                result = check(administrative_indicators=wrong)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(result.stdout)
+        for key in ("publication", "scientific_admission", "sql_executed"):
+            self.assertNotEqual(
+                check(administrative_indicators=counts, **{key: True}).returncode, 0
+            )

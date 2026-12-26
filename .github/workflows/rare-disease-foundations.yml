@@ -453,6 +453,7 @@ jobs:
           assert digest(manifest_path) == "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b"
           original = json.loads(manifest_path.read_bytes())
           intake_path = base / "r-source-intake.json"
+          assert digest(intake_path) == "f6cf231bd3ed7ab0e4195c6bbdb2889e8f733ce8a792991f7aafdb1ad00ca8b1"
           intake = json.loads(intake_path.read_bytes())
           assert intake["source_revision"] == original["source_revision"] == "8b1fcfaed89b28e0def8b031a81611a0a770053c"
           assert intake["files"][:10] == original["sources"] and len(intake["files"]) == 11
@@ -460,7 +461,11 @@ jobs:
           received = {}
           for pin in intake["files"]:
               assert Path(pin["name"]).name == pin["name"]
-              source = Source("sesame-reference", pin["name"], pin["url"], pin["bytes"], pin["sha256"])
+              url = pin["url"]
+              if pin["name"] == "preprocessCore_1.72.0.tar.gz":
+                  # Posit now redirects. Fetch the same pinned bytes directly from the GWDG mirror.
+                  url = "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz"
+              source = Source("sesame-reference", pin["name"], url, pin["bytes"], pin["sha256"])
               batch = Batch("sesame-repair", "pinned-original-source", str(intake_path),
                             digest(manifest_path), digest(intake_path), (source,),
                             {"max_object_bytes": 150000, "timeout_seconds": 120, "retries": 0})

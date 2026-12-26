@@ -1,0 +1,366 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-study-recovery-panel-2026-12-26",
+  "candidate_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+  "candidate_revision_scope": "Parent revision on main. The evidence section identifies the exact staged tree and work package before recording this review.",
+  "execution_mode": "Three actual independent read-only agent contexts in the same Codex session. No external peer review or independent scientific replication. No review access to original data or private locations. The contexts used the common staged digest list and independently reported their results.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/clinical_inventory_review",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/cpic_public_scope",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/reference_public_scope",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "evidence": {
+    "reviewed_tree": "8bf0c4bcd0063ba89130318fb0a0ea09692dcd74",
+    "reviewed_index_sha256": "18f6c0eaf29b6a0c25a8d4f2dc9b1369c41d23c36d849f10ad0cfbad74f8e03f",
+    "index_rule": "Staged path order from git diff --cached --name-only. Each line is a lowercase SHA-256 digest, two spaces, a repository path and LF. The index includes the pre-review work package. The list below omits that package and the two review records.",
+    "pre_review_package_sha256": "275542ff6bedf1c7deca093d4c03f348876a3963430270406012ae8cbaab2c6b",
+    "files": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "sha256": "9fc91a49c9d1912761977e1d64bc947026935166e8d87944f52b3675673b6850"
+      },
+      {
+        "path": ".github/workflows/t06-cpic-source.yml",
+        "sha256": "c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-recovery-2026-12-26.md",
+        "sha256": "ae6d15e095265e5758055f6ec6822b89d2a4f09aa94f497585842db2da3f5e83"
+      },
+      {
+        "path": "scripts/acquisition_batch.py",
+        "sha256": "d6ed25abce32338f06e6a14807638b46a59ee0033c354c4855a3be6d6ae1261c"
+      },
+      {
+        "path": "scripts/bronze_study_check.py",
+        "sha256": "1c996897a616346e2e249a2a7d86f3d687ca013ab67fc2f9cb0e6ecff9b83516"
+      },
+      {
+        "path": "scripts/pgx_cpic_export.py",
+        "sha256": "064ea65438c32bdfecb037fb2746ad6c7a5361a1b442e7cc0a110e84af8a697d"
+      },
+      {
+        "path": "scripts/pmc_supplement_members.py",
+        "sha256": "875485e6fcfa9b98ae1240d357ac5b89af3e7a0d55d15b6aa942403b34ca532b"
+      },
+      {
+        "path": "scripts/tests/test_acquisition_batch.py",
+        "sha256": "9c3cd5d54cf33432a4e8977a12942b806109179831eb08c456a8c89143e329c4"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "sha256": "c7e3fc8ceba846c2201f8b4fe2913c6c39484a73945c71aca49d3239fadad20c"
+      },
+      {
+        "path": "scripts/tests/test_pgx_cpic_export.py",
+        "sha256": "02dd8e090c729ede2319c3bbc5be011151a014e06fbbbb9f0e60fd2bfa14c037"
+      },
+      {
+        "path": "scripts/tests/test_pmc_supplement_members.py",
+        "sha256": "d35f6e5f2a97b8193ea69c234d7d62038c11e8e8b837e0de272da96e758214e3"
+      }
+    ],
+    "first_corrections": {
+      "tree": "9b3e3a0c40eb44e4d33503787431c30fb7be2b01",
+      "index_sha256": "91616e832373dae3f669557d025e9d6d96640c870028aae8fdd7454acb50bdde",
+      "package_sha256": "4774742a5e72733e8e528df8cb91a4d785ae77cc7d1c1f0c03452276bbee2361",
+      "later_changed_files": [
+        {
+          "path": ".github/workflows/t06-cpic-source.yml",
+          "sha256": "1e23d2f739fb7f28d5e3e475279404727501bba547e05e8169e8eeb211c777a5"
+        },
+        {
+          "path": "scripts/tests/test_pgx_cpic_export.py",
+          "sha256": "f2e298ca32429fafbffaccf4ed9a7d0efd54e1fac206bcb006e7bc848b134d88"
+        }
+      ]
+    },
+    "initial_candidate": {
+      "tree": "d7208a7722a5d3d3a51e08f5d2afd8b7c29c2582",
+      "index_sha256": "ad40d28ea06738aaf20e3ad741448d7f76b19977666b1e49e15d2fd24ae701ce",
+      "package_sha256": "d013f0f247704d63a6b3462ff0cee090dc443229898258e7568891e9c9c5df41",
+      "files": [
+        {
+          "path": ".github/workflows/reusable-discovery-intake.yml",
+          "sha256": "9fc91a49c9d1912761977e1d64bc947026935166e8d87944f52b3675673b6850"
+        },
+        {
+          "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+          "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+        },
+        {
+          "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-recovery-2026-12-26.md",
+          "sha256": "b40c3260f1c5b8cbc27e1aa6eeea489c5a4777ef4ae92160e968400b0c358ef7"
+        },
+        {
+          "path": "scripts/acquisition_batch.py",
+          "sha256": "d6ed25abce32338f06e6a14807638b46a59ee0033c354c4855a3be6d6ae1261c"
+        },
+        {
+          "path": "scripts/bronze_study_check.py",
+          "sha256": "3dc37f129060257ff021fd0a760b5a3c9fb4600de2ce40ec47c90f8be0c29586"
+        },
+        {
+          "path": "scripts/pgx_cpic_export.py",
+          "sha256": "064ea65438c32bdfecb037fb2746ad6c7a5361a1b442e7cc0a110e84af8a697d"
+        },
+        {
+          "path": "scripts/pmc_supplement_members.py",
+          "sha256": "875485e6fcfa9b98ae1240d357ac5b89af3e7a0d55d15b6aa942403b34ca532b"
+        },
+        {
+          "path": "scripts/tests/test_acquisition_batch.py",
+          "sha256": "9c3cd5d54cf33432a4e8977a12942b806109179831eb08c456a8c89143e329c4"
+        },
+        {
+          "path": "scripts/tests/test_bronze_study_check.py",
+          "sha256": "549de03c265c072b38439af09bbadeec94a3c0d8392a2d081c756fab03b00c55"
+        },
+        {
+          "path": "scripts/tests/test_pgx_cpic_export.py",
+          "sha256": "2ef975f03b853cb159bf600eed096c9ef8368d650661f0f5ff1666a995a6b17b"
+        },
+        {
+          "path": "scripts/tests/test_pmc_supplement_members.py",
+          "sha256": "d35f6e5f2a97b8193ea69c234d7d62038c11e8e8b837e0de272da96e758214e3"
+        }
+      ]
+    },
+    "initial_run": "https://github.com/edithatogo/rare-venomics/actions/runs/51887104092",
+    "total_paths": 252,
+    "initial_run_conclusion": "failure",
+    "observation_ledger": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+    "observed_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+    "local_checks": {
+      "python": "3.15.2",
+      "environment": "tools/hf-release/uv.lock",
+      "working_directory": "repository root",
+      "pythonpath": "scripts:tools/hf-release:tools/hf-release/tests:scripts/tests",
+      "command": "python -m coverage run -m unittest test_bronze_study_check test_acquisition_batch test_pmc_supplement_members test_pgx_cpic_export test_reference_evidence test_silver_workflow test_bronze_source_inventory test_modular_workflows",
+      "tests_passed": 150,
+      "diff_cover": {
+        "diff_lines": 188,
+        "missed": 0
+      }
+    },
+    "technical_dependency_repair": {
+      "previous_head": "97b3f3478764e72fd859efa02da23ecac3614048",
+      "job": "https://github.com/edithatogo/rare-venomics/actions/runs/51904100790/job/160474108528",
+      "job_outcome": "failure",
+      "redirect_observation": {
+        "name": "preprocessCore_1.72.0.tar.gz",
+        "status": 301,
+        "url": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz",
+        "location": "https://bioconductor.org/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz",
+        "matched": false,
+        "observed": "2026-12-26T05:40:22+00:00"
+      },
+      "provider_mirrors": {
+        "url": "https://bioconductor.org/about/mirrors/",
+        "observed": "2026-12-26T05:40:52+00:00",
+        "sha256": "38cd08f365e59e870c258aed12c90676319c6a9bb50efbf7144ff2ee67d8d811",
+        "status": 200
+      },
+      "method": "Run the Python portion of the workflow source step in an isolated directory, preserving the original input files. Compare every size and digest and the emitted source map. Repeat with a substituted last SHA-256 and check for rejection at the intake assertion before any fetch. No package installation or execution in this transport check.",
+      "direct_source_check": {
+        "observed_at": "2026-12-26T05:43:32+00:00",
+        "python": "Python 3.12.14",
+        "workflow_source": "a7a9fc0d7bdcb39e27963e3177e103b55c8705ecf40039bc2b047b71981f3c5b",
+        "intake_sha256": "f6cf231bd3ed7ab0e4195c6bbdb2889e8f733ce8a792991f7aafdb1ad00ca8b1",
+        "original_url": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz",
+        "canonical_mirror": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz",
+        "sha256": "4472052371147cfbf91d223eb15f3b030d236de9b4bba6b58a205c368d53884d",
+        "bytes": 131031,
+        "manifest_items": 11,
+        "verified_count": 11,
+        "all_length_and_digest_checks_passed": true,
+        "changed_last_source_hash_rejected": true,
+        "total_bytes": 234599,
+        "aggregate_hashes_sha256": "489e159878235d6723caa4720ce5fe9ddfc6aa845483151e10c88488dce09995"
+      },
+      "reviewed_tree": "6d3ef9ebcdeb9e69b3a6fb6b5184176d33918bae",
+      "reviewed_index_sha256": "48ffb28822630d2a023bf5cbe71ec62095407ea36877319795df92ee29bc6619",
+      "index_rule": "Use the same index rule on the two-file repair over the previous head. The complete index has 16 paths. The pre-amendment review files remain identical to the previous head.",
+      "pre_review_package_sha256": "63374e94e3f75ff08f60b1f62091d955cfa581b3828bdfa697430cec79ad0051",
+      "changed_inputs": [
+        {
+          "path": ".github/workflows/rare-disease-foundations.yml",
+          "sha256": "a7a9fc0d7bdcb39e27963e3177e103b55c8705ecf40039bc2b047b71981f3c5b"
+        }
+      ]
+    }
+  },
+  "scope": "Reconcile every path in the first 17 jobs, check the bounded recovery selection and verify the separate CPIC byte inspection. This engineering review concerns fixed public, nonhuman study files and aggregate administrative counts. No change to the publisher or scientific consumers. A later repair changes the transport of a single pinned software archive used by technical CI.",
+  "decision": "Accept the corrected checks for trusted main. Require a hosted result for each missing identity and an individual disclosure and rights decision before any publication. The original run remains failed.",
+  "limitations": [
+    "An interrupted response and a provider change are both consistent with the 126 generic ValueError results. The error type alone cannot identify the cause.",
+    "No internal content assessment of instrument files or ZIP members. Counts and checksums alone cannot clear a document or the complete database for release.",
+    "These tests used administrative receipts and artificial examples. The recovery and the new database counts require independent hosted receipts. No subject or scientific assessment was in scope.",
+    "Local transport verification cannot establish that the hosted technical parity job passed. Its outcome must be checked on the updated head."
+  ],
+  "findings": [
+    {
+      "id": "R02-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Account for each path once",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-recovery-2026-12-26.md",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "scripts/bronze_study_check.py"
+      ],
+      "observation": "The 248 study paths have 242 provider hashes. Four article attachments bring the total to 252 paths. All 17 jobs returned receipts. The retry selects 133 failures and 26 matches for additional checks.",
+      "interpretation": "Counting the previous matches again would overstate coverage. The other 93 matches require no retry.",
+      "recommended_action": "Preserve the distinct paths and link both checks for each repeated item.",
+      "status": "accepted"
+    },
+    {
+      "id": "R02-02",
+      "role_id": "R02",
+      "severity": "minor",
+      "claim_or_check": "Ambiguous table headers",
+      "evidence": [
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "A whitespace-only row before an operator header concealed a populated column. A nonblank preamble could have the same effect.",
+      "interpretation": "A zero field count could reflect missed headers. All three delimiter tests reproduced the failure before the correction.",
+      "recommended_action": "Skip blank rows and flag ambiguous or missing headers as incomplete. R02 rechecked CSV, TXT and TSV examples on the corrected tree. All 21 cases passed.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Separate aggregate counts from a licence decision",
+      "evidence": [
+        "scripts/pgx_cpic_export.py",
+        "scripts/tests/test_pgx_cpic_export.py",
+        ".github/workflows/t06-cpic-source.yml"
+      ],
+      "observation": "A synthetic 24-section profile rejected changed digest pins and emitted no sentinel values. Operator patterns can also appear in comments.",
+      "interpretation": "The counts indicate character patterns and administrative categories. They do not establish executable semantics or clearance.",
+      "recommended_action": "Retain aggregate measurements only. Do not execute the SQL or publish the export.",
+      "status": "accepted"
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Require the five database indicators",
+      "evidence": [
+        ".github/workflows/t06-cpic-source.yml",
+        "scripts/pgx_cpic_export.py",
+        "scripts/tests/test_pgx_cpic_export.py"
+      ],
+      "observation": "The first hosted predicate accepted a schema-v2 object missing the aggregate review.",
+      "interpretation": "A missing indicator cannot be treated as a count of zero.",
+      "recommended_action": "Require the exact five keys and nonnegative integers within the previous profile bounds. R05 passed nine tests. The corrected predicate rejected the missing object and 44 further malformed controls.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Bound the sum of outside indicators",
+      "evidence": [
+        ".github/workflows/t06-cpic-source.yml",
+        "scripts/tests/test_pgx_cpic_export.py"
+      ],
+      "observation": "The first correction allowed five operator matches and one email-like line against five total at signs. The fixed producer cannot generate that combination.",
+      "interpretation": "Checking each limit in isolation allowed an inconsistent receipt.",
+      "recommended_action": "Require the sum of the two disjoint indicators to fit the observed total. R05 verified all 49 synthetic combinations and nine unit tests. Five plus one now fails without output. Five plus zero and four plus one both pass.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Check the flags in each receipt",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "scripts/bronze_study_check.py",
+        "scripts/tests/test_bronze_study_check.py"
+      ],
+      "observation": "The exact outer pin protected the existing ledger. After simulating a replacement pin and recomputing a member digest, a conflicting publication flag passed the first check.",
+      "interpretation": "A future replacement could contradict the top-level hold. Every received job for this revision has all four flags set to false.",
+      "recommended_action": "Require explicit false flags in every inner report. R06 tested 340 conflicting or missing flags after recomputing each altered member digest. All 340 were rejected. The original 159 selections and five range and cleanup tests still passed.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Provenance and short responses",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "scripts/pmc_supplement_members.py",
+        "scripts/acquisition_batch.py",
+        "scripts/tests/test_pmc_supplement_members.py",
+        "scripts/tests/test_acquisition_batch.py"
+      ],
+      "observation": "R06 reproduced six historical input pins, the 17 job records and JSON digests and all 119 matches. Of these, 115 used SHA-256 and four used publisher MD5 in addition to the observed SHA-256.",
+      "interpretation": "Resuming a transfer could combine bytes from different versions. R06 verified full replacement and exact partial responses and rejected changed prefixes, changed tails and incorrect ranges.",
+      "recommended_action": "Require the final whole-file checksum and match the historical digest on any repeated item. Preserve the old helper binding separately from the active code.",
+      "status": "accepted"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Preserve the original software dependency",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml",
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-source-intake.json",
+        "research/qualification/t07-reference-2026-11-23/preprocesscore-source.json",
+        "scripts/acquisition_batch.py"
+      ],
+      "observation": "The technical parity job stopped at an HTTP 301 response. A separate check reproduced the redirect on the eleventh file. The first ten R source files matched.",
+      "interpretation": "The transport changed. The listed GWDG mirror served the same 131,031 bytes for preprocessCore 1.72.0. Its SHA-256 matched the historical record.",
+      "recommended_action": "Keep the original intake and pin its full digest. Use the direct mirror only for this archive. R06 verified the 16 file identities and both unchanged manifests, recomputed the aggregate, and confirmed a simulated 301 was rejected without following or retrying. Hosted verification is pending.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R02-02",
+    "R05-02",
+    "R05-03",
+    "R06-01"
+  ],
+  "strongest_alternative_explanation": "An interrupted response and a provider change are both consistent with the 126 generic ValueError results. The error type alone cannot identify the cause.",
+  "attempted_falsification": [
+    "All three independent contexts checked the initial staged index and its 12 files. Each identified a separate counterexample. The corrections concern receipt validity and have no effect on earlier permissions or counts.",
+    "The integrator reproduced each failure before editing production code. Four nested flag mutations and the missing database counters failed the new regression tests on the original implementation. The tests passed after repair.",
+    "All three reviewers checked the first corrected 13-file index. The subsequent sum check changed only the CPIC filter, its regression test and package bindings. R05 reviewed that final change. See each finding for the outcome.",
+    "The original dependency digest was altered in an isolated intake copy. The revised check stopped before fetching any source. The unchanged input matched all eleven lengths and digests, totalling 234,599 bytes."
+  ],
+  "decision_impact": "No change to disclosure, publication, transfer credit or scientific status.",
+  "repairs": [
+    "test_whitespace_preamble_does_not_hide_contact_columns",
+    "test_workflow_requires_all_five_bounded_counts_before_upload",
+    "test_attempt_rejects_crossed_paths_receipts_and_false_credit",
+    "The source step in sesame-repair-parity checks the frozen manifest, every byte count and digest, and the post-execution source identities on hosted runs."
+  ]
+}

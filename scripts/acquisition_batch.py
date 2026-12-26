@@ -15,6 +15,7 @@ import stat
 import tarfile
 import tempfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 import zlib
@@ -302,7 +303,13 @@ def download(source: Source, target: Path, batch: Batch) -> str:
     deadline = time.monotonic() + batch.limits["timeout_seconds"]
     handler = BioStudiesRedirect(source) if batch.adapter == "pmc-supplements" else NoRedirect()
     opener = urllib.request.build_opener(handler)
-    resumable = batch.adapter == "geo-series" and source.expected_sha256 is not None
+    study = (
+        batch.batch_id == "public-study-check"
+        and batch.adapter == "fixed-version"
+        and source.expected_bytes is not None
+        and source.expected_sha256 is not None
+    )
+    resumable = study or (batch.adapter == "geo-series" and source.expected_sha256 is not None)
     offset = 0
     for attempt in range(batch.limits["retries"] + 1):
         request: str | urllib.request.Request = source.url
@@ -342,12 +349,27 @@ def download(source: Source, target: Path, batch: Batch) -> str:
                     raise IncompleteRead(b"", maximum - size)
             return effective_url
         except (OSError, IncompleteRead) as exc:
+            if study and isinstance(exc, urllib.error.HTTPError):
+                exc.close()
             if (
                 attempt == batch.limits["retries"]
                 or time.monotonic() >= deadline
                 or (isinstance(exc, IncompleteRead) and not resumable)
             ):
                 raise
+            if study and isinstance(exc, urllib.error.HTTPError):
+                if exc.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                # Leave explicit long or date-based provider holds to a later run.
+                wait = exc.headers.get("Retry-After")
+                if wait is not None and (
+                    len(wait) > 5 or not wait.isascii() or not wait.isdecimal()
+                ):
+                    raise
+                delay = max(min(2**attempt, 30), int(wait or 0))
+                if time.monotonic() + delay >= deadline:
+                    raise
+                time.sleep(delay)
             if resumable and target.exists():
                 # Only this invocation's prefix is eligible. inspect() rehashes the entire file.
                 offset = target.stat().st_size
