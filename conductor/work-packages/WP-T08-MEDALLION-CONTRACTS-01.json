@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "workflow/silver-receipts-20261226",
+  "branch": "feat/unblock-rva1-proteomics-contact-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -59,7 +59,8 @@
     "Consolidate the 6 unowned read-only Python qualification workflows behind reusable-python-qualification.yml with A02/A07/actionlint parity, receive verified CPIC pgx_reference (fa9721b8) and VenomSeq GSE126575 expression (d9069bf4) Silver publications on HF Hub alongside 26 December hosted-run receipts, reconcile the 4 eligible merged work packages to received while retaining active/held packages honestly, and mark T00.modular_workflows complete without promoting scientific milestones.",
     "Preserve the original 24 results. Check all 20 new cases, citations, resource limits, runtime inventories and Hub objects. Keep the default unchanged. Test 11 path filters and receive each profile. Require 25 declarations and 40 pages in one run. Record failed attempts and truncation.",
     "PR 495 merged at 0ac670bfe6428c835e607bea0228f6930a729487. Main run 52006308942 passed 44 checks. Run 52006373674 verified 450 decisions. Run 52010293710 verified nine graph objects at 882d65c399444fcde3c2aa14c344cd9aefd9e0b4.",
-    "Verify 13 table counts and four-byte ranges on the metadata graph for four publications from six manifests. Keep 25 planned descriptors and 710 texts unchanged. Reject stale graphs and caches. Preserve mapping and scientific holds."
+    "Verify 13 table counts and four-byte ranges on the metadata graph for four publications from six manifests. Keep 25 planned descriptors and 710 texts unchanged. Reject stale graphs and caches. Preserve mapping and scientific holds.",
+    "Wire the read-only RV-A1 GSE191274 canary harness into catalogue-source-refresh.yml, add the 5th Silver modality (non-participant Bothrops atrox pntd.0008299 proteomics, CC BY 4.0, excluding Control and patient Table 1) with hosted-proteomics-silver publication route and OpenGrep inventory pin, and receive the 20-file contact-review artifacts from run 51981918396 while keeping disclosure_approved=false and scientific_admission=false."
   ],
   "context": [
     "AGENTS.md",
@@ -201,7 +202,16 @@
         "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json",
         "scripts/layered_hybrid_graphrag.py",
         "scripts/lysosomal_metadata_preflight.py",
-        "scripts/tests/test_lysosomal_metadata_preflight.py"
+        "scripts/tests/test_lysosomal_metadata_preflight.py",
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/tests/test_searchright_catalogue_receive.py",
+        ".github/workflows/catalogue-source-refresh.yml",
+        "research/qualification/searchright-catalogue-2026-12-18/",
+        "scripts/proteomics_silver.py",
+        "scripts/tests/test_proteomics_silver.py",
+        "tools/hf-release/proteomics_silver_release.py",
+        "tools/hf-release/tests/test_proteomics_silver_release.py"
       ]
     },
     {
@@ -435,7 +445,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_silver_feature_lake.py",
-      "sha256": "07c8556b8e24160a367f9baff8e70a6db0b2ac5e62e3b03295f28a2738f47666"
+      "sha256": "e7d6d07c40c395d12f655a3bdf26d3b0ac4d653e4f5dbd70e8d36a6dfc11c4c2"
     },
     {
       "kind": "implementation",
@@ -545,7 +555,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "c0d63021d210d3485be9c29a1d0d16fa402efc7b9cb973cefa4227fac9041373"
+      "sha256": "55e01df260f69dc2a3e7f15f308adf805f4485b96686ff0230f47fafc7a854ec"
     },
     {
       "kind": "implementation",
@@ -651,6 +661,76 @@
       "kind": "implementation",
       "path": "research/qualification/silver-multimodality-2026-12-26/test_receive_plan.py",
       "sha256": "cde36c01f688ff0adb280dc838e9c5cbc6505eaa5e5a238f68a600e940224d68"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/searchright_catalogue_receive.py",
+      "sha256": "3ba3e27ab8303d4f8a4c01517968bf6dabc07d079c9a5d51e169168f43f596cf"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_searchright_catalogue_receive.py",
+      "sha256": "8cd74905bf749a5b5e977249f32ceafb39dea6f8b87b036dde44a732d5d3d33a"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/catalogue-source-refresh.yml",
+      "sha256": "8c14b40da89000bea3ffbe6f913b9776926786d88854490d114aabc6bf7c0dae"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-2026-12-25.md",
+      "sha256": "2a23c37ac2687b2687b2355db62ae22f4ff42f0f218f1b32a5704fb527bdcc7c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/silver-layer-schemas.json",
+      "sha256": "dd992d9ead9fdbdff94d7c8f4841e76301cb1f39c1a5a013fce3c5a06487f58b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/proteomics_silver.py",
+      "sha256": "91975b9b9f9c6e592a36193222e89399cb5b132daaa353060b4dc8cfad165fd0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_proteomics_silver.py",
+      "sha256": "c65671eff5e624d99e22da3c52e98c37c7a5a8cad00c143c0db84df1090430d8"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/proteomics_silver_release.py",
+      "sha256": "babc87d6b1819d148bb86f50e2b39711bc6c0cb00a57368e6438da5d3641b592"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_proteomics_silver_release.py",
+      "sha256": "5185f55c4bdf2aa22f579f6461da0914ef80cf8f005f5466c2c2ca84b4276b38"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-normalization.json",
+      "sha256": "ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-NOTICE.md",
+      "sha256": "23a48d6cde663e04b4b162bc36418ea932ab05e6ede32ce67a9d47130e1f96ab"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "4492c680368284326f212b4b0e3ef31caede74f07173c1c704a3f02c89389ad9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json",
+      "sha256": "0a587f1e0402bd2c0ec151152f5367a36d68c52a7e55bbdd81fc83ecb7fc2e8e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.md",
+      "sha256": "ac8d3fe3e9371b10244ed6f6b91a0ed67bd96184b4f97ab37d1dc2455dc7efc2"
     }
   ],
   "exclusions": [

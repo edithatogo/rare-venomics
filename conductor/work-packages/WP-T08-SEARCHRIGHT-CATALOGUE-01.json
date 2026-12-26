@@ -34,18 +34,14 @@
       "owner": "rare_venomics_audit",
       "paths": [
         "scripts/experiment_pipeline.py",
-        "scripts/searchright_catalogue_receive.py",
-        "scripts/tests/test_searchright_catalogue_receive.py",
         "research/registries/searchright-catalogue-profile.json",
-        "research/catalogue/searchright-receiving.md",
-        "research/qualification/searchright-catalogue-2026-12-18/"
+        "research/catalogue/searchright-receiving.md"
       ]
     },
     {
       "owner": "root",
       "paths": [
         "tools/hf-release/catalogue.py",
-        ".github/workflows/catalogue-source-refresh.yml",
         "research/registries/searchright-collection.json",
         "scripts/tests/test_publisher_strict_gate.py"
       ]
@@ -239,6 +235,7 @@
     "20 December 2026: PR449 preserves the exact pre-adoption scripts/hooks.py blob d25dbccad2bdf4c2eec8e2f6e1ad3de2f3ab72dd from main d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a at research/qualification/privacy-producer-adoption-2026-12-20/prior-source/hooks.py.txt. Redirect only that historical implementation evidence path while retaining its original hash, acceptance, execution receipts, status and all active catalogue reservations. WP-T08-MEDALLION-CONTRACTS-01/root retains this package-record reservation; root integrates the narrow pointer repair serially through that owner in PR449. WP-ASSURANCE-PRIVACY-ADOPTION-01 reserves the new snapshot and separately binds the new live hook, without a duplicate metadata writer. The historical snapshot grants no acceptance to the changed implementation.",
     "20 December 2026 substantive source-recovery continuation: retain the existing WP-T08-MEDALLION-CONTRACTS-01/root reservation for this package record. Root integrates this narrow metadata update serially under that reservation; the observed open PR #448 does not modify this record. No publisher workflow, medallion implementation, scientific milestone, historical receipt or other owner's source path changes. The receiver source/test/documentation and publisher-test contributions are received by the existing sole integrator. Prior PR #389/#393 delivery and their immutable Hub snapshots remain historical evidence; this continuation requires its own current-base native-hook, protected checks, accepted producer pin, receiving-main and immutable readback evidence.",
     "25 December owner-directed serial continuation: prior received PR450 and all execution evidence remain historical. Root integrates the existing T08 contributor test and implementation through this single successor; WP-T08-MEDALLION-CONTRACTS-01/root retains this package-record reservation. Preserve exact prior source and test blobs at the historical evidence paths, with unchanged hashes. T09 retains all pipeline and source-disposition reservations, and the fixed 18-source denominator remains unchanged. No change to Searchright query coverage, acquisition or publisher privileges, clinical or biological scope, or scientific readiness. This candidate is a test-first reference-resolution increment only until fresh current-base verification and independent receiving.",
-    "26 December 2026 Package 2 serial handoff: .github/actionlint.yaml is transferred to WP-T08-MEDALLION-CONTRACTS-01 solely to add scoped ignore rules for the 6 thin callers of $/.github/workflows/reusable-python-qualification.yml; all existing publish-hf.yml and medallion-graphrag-orchestrator.yml rules and Searchright scope remain unchanged. RV-A1 canary remains unexecuted and this package remains active."
+    "26 December 2026 Package 2 serial handoff: .github/actionlint.yaml is transferred to WP-T08-MEDALLION-CONTRACTS-01 solely to add scoped ignore rules for the 6 thin callers of $/.github/workflows/reusable-python-qualification.yml; all existing publish-hf.yml and medallion-graphrag-orchestrator.yml rules and Searchright scope remain unchanged. RV-A1 canary remains unexecuted and this package remains active.",
+    "26 December 2026 Wave 1 serial handoff (on 4d112ab): transfer scripts/searchright_catalogue_receive.py, scripts/tests/test_searchright_catalogue_receive.py, .github/workflows/catalogue-source-refresh.yml, and research/qualification/searchright-catalogue-2026-12-18/ to WP-T08-MEDALLION-CONTRACTS-01 to wire and execute the read-only RV-A1 canary harness. Remains active until live hosted execution on main and source_sha-bound receiving receipts are recorded in Wave 2."
   ]
 }

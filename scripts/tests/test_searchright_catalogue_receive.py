@@ -883,6 +883,219 @@ class ExistingRareDiseaseRegistrationCanaryTests(unittest.TestCase):
         self.assertIsNone(held["registration"])
         self.assertEqual(held["file_selection"], [])
 
+    def test_run_rv_a1_canary_returns_and_writes_deterministic_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "nested" / "rv-a1-canary-receipt.json"
+            direct = receiver.run_rv_a1_canary(RECEIVER)
+            written = receiver.run_rv_a1_canary(RECEIVER, output_path=output)
+            self.assertEqual(direct, written)
+            self.assertEqual(output.read_bytes(), receiver.canonical(written) + b"\n")
+            self.assertEqual(written["schema_version"], 1)
+            self.assertEqual(written["record_type"], "rv_a1_canary_receipt")
+            self.assertEqual(written["status"], "rv_a1_canary_verified")
+            self.assertEqual(written["source_revision"], RECEIVER)
+            self.assertEqual(written["accession"], self.ACCESSION)
+            self.assertEqual(written["provider_url"], self.URL)
+            self.assertEqual(written["evidence_sha256"], self.EVIDENCE_SHA256)
+            self.assertEqual(written["rights_registry_pointer"], "/datasets/5")
+            self.assertEqual(
+                written["registration_id"], "2026-12-10-rare-disease-processed-originals"
+            )
+            self.assertEqual(
+                written["manifest_sha256"],
+                "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+            )
+            self.assertEqual(written["selected_file_bytes"], 4175499)
+            self.assertEqual(
+                written["selected_file_sha256"],
+                "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+            )
+            self.assertIn("synthetic", written["synthetic_fixture_note"].casefold())
+            self.assertIn(
+                "not newly received producer observation",
+                written["synthetic_fixture_note"].casefold(),
+            )
+            self.assertIs(written["acquisition_authorised"], False)
+            self.assertIs(written["publication"], False)
+            self.assertIs(written["scientific_admission"], False)
+            checks = written["checks"]
+            self.assertEqual(
+                set(checks),
+                {
+                    "manual_accession",
+                    "provider_url",
+                    "searchright_matching",
+                    "searchright_mismatched",
+                    "unknown_url",
+                    "tampered_evidence_sha256",
+                },
+            )
+            for key in ("manual_accession", "provider_url", "searchright_matching"):
+                self.assertEqual(checks[key]["decision"], "existing_registration")
+                self.assertEqual(
+                    checks[key]["canonical_identity"],
+                    checks["manual_accession"]["canonical_identity"],
+                )
+                self.assertEqual(
+                    checks[key]["registration_id"], "2026-12-10-rare-disease-processed-originals"
+                )
+                self.assertEqual(checks[key]["selected_file_count"], 1)
+                self.assertIs(checks[key]["acquisition_authorised"], False)
+                self.assertIs(checks[key]["scientific_admission"], False)
+            self.assertIs(checks["searchright_matching"]["synthetic_fixture"], True)
+            self.assertIs(checks["searchright_mismatched"]["synthetic_fixture"], True)
+            for key in ("searchright_mismatched", "unknown_url"):
+                self.assertEqual(checks[key]["decision"], "held")
+                self.assertIsNone(checks[key]["registration"])
+                self.assertEqual(checks[key]["selected_file_count"], 0)
+                self.assertIs(checks[key]["acquisition_authorised"], False)
+                self.assertIs(checks[key]["scientific_admission"], False)
+            self.assertIs(checks["tampered_evidence_sha256"]["rejected"], True)
+            self.assertEqual(checks["tampered_evidence_sha256"]["error_type"], "ValueError")
+
+    def test_run_rv_a1_canary_rejects_invalid_revision_and_unsafe_outputs(self):
+        for bad in ("main", "A" * 40, "0" * 40, "a" * 39):
+            with self.subTest(source_revision=bad), self.assertRaises(ValueError):
+                receiver.run_rv_a1_canary(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "real.json"
+            target.write_bytes(b"real")
+            linked = root / "linked.json"
+            linked.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                receiver.run_rv_a1_canary(RECEIVER, output_path=linked)
+            directory = root / "dir"
+            directory.mkdir()
+            with self.assertRaisesRegex(ValueError, "regular file"):
+                receiver.run_rv_a1_canary(RECEIVER, output_path=directory)
+
+    def test_rv_a1_canary_cli_success_and_rejections(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            output = root / "rv-a1-canary-receipt.json"
+            with contextlib.redirect_stdout(io.StringIO()) as log:
+                code = receiver.main(
+                    [
+                        "--rv-a1-canary",
+                        "--source-revision",
+                        RECEIVER,
+                        "--output",
+                        str(output),
+                    ]
+                )
+            self.assertEqual(code, 0)
+            stdout_receipt = json.loads(log.getvalue())
+            file_receipt = json.loads(output.read_bytes())
+            self.assertEqual(stdout_receipt, file_receipt)
+            self.assertEqual(file_receipt["status"], "rv_a1_canary_verified")
+            self.assertEqual(file_receipt["source_revision"], RECEIVER)
+
+            rejected_cases = (
+                ["--rv-a1-canary", "--source-revision", "main", "--output", str(root / "bad.json")],
+                ["--rv-a1-canary", "--source-revision", RECEIVER],
+                ["--rv-a1-canary", "--output", str(root / "missing-rev.json")],
+                [
+                    "--rv-a1-canary",
+                    "--source-revision",
+                    RECEIVER,
+                    "--output",
+                    str(root / "mixed.json"),
+                    "--export",
+                    str(root / "export.json"),
+                ],
+            )
+            for argv in rejected_cases:
+                with self.subTest(argv=argv), contextlib.redirect_stdout(io.StringIO()) as log:
+                    self.assertEqual(receiver.main(argv), 2)
+                    self.assertEqual(json.loads(log.getvalue())["status"], "rejected")
+            for name in ("bad.json", "missing-rev.json", "mixed.json"):
+                self.assertFalse((root / name).exists())
+
+            tampered_output = root / "tampered.json"
+            with (
+                mock.patch.object(receiver, "ROOT", root),
+                contextlib.redirect_stdout(io.StringIO()) as log,
+            ):
+                code = receiver.main(
+                    [
+                        "--rv-a1-canary",
+                        "--source-revision",
+                        RECEIVER,
+                        "--output",
+                        str(tampered_output),
+                    ]
+                )
+            self.assertEqual(code, 2)
+            self.assertEqual(json.loads(log.getvalue())["status"], "rejected")
+            self.assertFalse(tampered_output.exists())
+
+            with (
+                contextlib.redirect_stderr(io.StringIO()),
+                self.assertRaises(SystemExit) as exited,
+            ):
+                receiver.main(["--source-revision", RECEIVER])
+            self.assertEqual(exited.exception.code, 2)
+
+    def test_catalogue_workflow_wires_read_only_rv_a1_canary_job(self):
+        workflow_path = receiver.ROOT / ".github/workflows/catalogue-source-refresh.yml"
+        workflow = workflow_path.read_text(encoding="utf-8")
+        for existing in ("  catalogue-metadata:\n", "  discovery:\n", "  fixture-handoff:\n"):
+            self.assertIn(existing, workflow)
+        self.assertIn("\n  rv-a1-canary:\n", workflow)
+        after_header = workflow.split("\n  rv-a1-canary:\n", 1)[1]
+        # Collect lines until the next job header at two-space indentation.
+        job_lines = []
+        for line in after_header.splitlines():
+            if line.startswith("  ") and not line.startswith("    "):
+                break
+            job_lines.append(line)
+        job = "\n".join(job_lines)
+        self.assertIn("\npermissions:\n  contents: read\n", workflow)
+        self.assertIn("github.repository == 'edithatogo/rare-venomics'", job)
+        self.assertIn("github.event.pull_request.head.repo.id == 1467227964", job)
+        self.assertIn("github.base_ref == 'main'", job)
+        self.assertIn("github.ref == 'refs/heads/main'", job)
+        self.assertIn("    runs-on: ubuntu-24.04", job)
+        self.assertIn("    timeout-minutes: 10", job)
+        self.assertIn("    permissions:\n      contents: read", job)
+        self.assertNotIn("write", job.split("    steps:\n", 1)[0])
+        uses_lines = [line.strip() for line in job_lines if "uses:" in line]
+        self.assertEqual(
+            uses_lines,
+            [
+                "- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1",
+                "uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2",
+            ],
+        )
+        self.assertIn("          persist-credentials: false", job)
+        self.assertIn("          submodules: false", job)
+        self.assertIn(
+            "name: rv-a1-canary-receipt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            job,
+        )
+        self.assertIn("path: ${{ runner.temp }}/rv-a1-canary-receipt.json", job)
+        self.assertIn("if-no-files-found: error", job)
+        self.assertIn("retention-days: 14", job)
+        in_run = False
+        run_lines = []
+        for line in job_lines:
+            if line.startswith("        run: |"):
+                in_run = True
+                continue
+            if in_run:
+                if line.startswith("          ") or line == "":
+                    run_lines.append(line)
+                else:
+                    in_run = False
+        run_block = "\n".join(run_lines)
+        self.assertTrue(run_block)
+        self.assertNotIn("${{", run_block)
+        self.assertIn("scripts/tests/test_searchright_catalogue_receive.py", run_block)
+        self.assertIn("scripts/searchright_catalogue_receive.py --rv-a1-canary", run_block)
+        self.assertIn('--source-revision "$GITHUB_SHA"', run_block)
+        self.assertIn('--output "$RUNNER_TEMP/rv-a1-canary-receipt.json"', run_block)
+
 
 if __name__ == "__main__":
     unittest.main()
