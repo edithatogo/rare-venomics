@@ -11,6 +11,276 @@ F04 tracks. The [dependency graph][dependencies] remains the sole milestone
 readiness record. P01-P12, SR, QC and EN labels below identify work units, not
 new canonical milestones or a second acceptance ledger.
 
+## 26 December 2026: Rust expansion review intake
+
+### Purpose and receiving boundary
+
+The owner asked whether to replace ageing VenomSeq with a proposed
+`VenomSeq-rs`, then whether the existing Rust code should incorporate other
+capabilities first. This intake preserves the assessment for another agent to
+consider from a different perspective. Its recommendations are provisional.
+
+Continue `WP-T07-PERFORMANCE-RUST-01`. Root is the sole writer and integrator
+for this existing plan path; the next reviewer is read-only. This increment
+changes only this plan. It creates no implementation reservation outside this
+path, new work package, canonical milestone, backend selection or scientific
+admission. The package's existing branch/PR entries retain their historical
+meaning; the new review candidate is tracked by its ordinary PR evidence.
+
+Inspection baseline: `2592370183b5ddb314a0e698d7ad195f107b4a4a`.
+Integration baseline: `9571dc4e885f96c14c38b1b21ed569aad0936f66`, after
+PR #488. The intervening change preserves the numerical Rust and T06 consumer
+sources cited below, but changes surrounding source and execution evidence.
+Recheck current main, open PRs, path ownership and actual evidence at review
+start. Historical source agreement is not current scientific acceptance.
+
+The bounded acceptance here is a discoverable, source-linked decision brief
+with alternatives and a next-agent task. Existing hosted documentation,
+Conductor, strict and native-hook receiving checks still apply. Numerical
+execution and scientific review are not part of this documentation receipt.
+All later tests and analyses remain on GitHub Actions under current policy.
+
+### Findings that change the initial replacement question
+
+The inspected T06 route uses deposited VenomSeq data, including GSE126575,
+and repository-owned [design][rx-design] and [benchmark][rx-benchmark]
+scripts. The relevant manifests and four frozen Python dependency locks do
+not import or declare the upstream `venomseq` package. The benchmark workflow
+qualifies synthetic examples. The [VenomSeq-specific N1][rx-n1] is prospective
+and not frozen; that status does not reopen other completed T06 studies.
+
+The inspected upstream [VenomSeq code][rx-upstream] is old, with undeclared
+imports and placeholder test coverage. Static inspection did not execute an
+installation or establish a runtime failure. Its age therefore does not itself
+identify an installed dependency to replace in this repository. An exact-name
+search did not establish an existing public `VenomSeq-rs`; treat the name as a
+proposal and recheck upstream availability before selecting a dependency.
+
+A faithful original count-to-signature analysis and the repository's current
+descriptive benchmark are different contracts. Recovering the exact original
+design, preprocessing and reference behaviour would precede any compatibility
+claim. Keep the deposited inputs and provenance irrespective of implementation.
+
+### Existing Rust implementation inventory
+
+The [SeSAMe workspace][rx-workspace] already has five members, with a separate
+[catalogue package][rx-catalogue]. These are implemented capabilities, whose
+accepted scope must still be read from their specific receiving evidence.
+
+| Existing component | Relevant implemented boundary |
+| --- | --- |
+| `meth-types` | Named axes, checked dense views, flags and value origins; observed methylation views and scales. |
+| `meth-io` | Checked IDAT v3 and compressed input reading, probe/control assembly and identity checks. |
+| `meth-preprocess` | Q/C/D/P/B stages, masks, corrected values, replicate handling, summaries and named limma exchange. |
+| `meth-qc` | Raw MU/control summaries, negative-control detection, five HM450 metrics and bounded array receiving. |
+| `meth-enrichment` | Probe/gene mapping, fractional weights, probability weighting, sets, full-family BH and native-tail receiving. |
+| `tools/catalogue` | Source metadata intake, sample contracts, curated ontology context and bounded known-call pharmacogenomic lookup. |
+
+Do not count these as missing modules. The [PR #427/#438 archive][rx-receiving]
+receives bounded numerical, preprocessing, portability and allocation work;
+its production and scientific admission flags remain false. PR #443 later
+merged the complete-family and QC-screen continuation at
+`d8677ac367e10e359c8a64f4a0078760747292ce`. Its successful main-push P1,
+native-reference and HM450 runs are [50599410143][rx-p1-run],
+[50599410225][rx-reference-run] and [50599410223][rx-qc-run].
+Those are distinct evidence, not an extension of the older archive by
+inference. Some other checks were failed or cancelled. There is no blanket
+claim that the active performance/Rust programme is complete.
+
+### Ranked proposals for challenge
+
+E1–E6 below are review labels, not new Conductor milestones. The order is the
+initial assessment, not a committed implementation queue. For every item,
+compare keeping the current implementation, a small change in its current
+language, a bounded Rust extension, reuse of an external qualified component,
+and deferral. Identify an observed correctness, maintenance, deployment or
+performance problem before choosing a language.
+
+#### E1: Complete-run adaptation around bounded QC
+
+The current [HM450 receiver][rx-qc] permits at most 16 assays and 8,000,000
+cells per batch. Its metric calculation is per assay; the batch maps those
+calculations over ordered assays. A consumer that exceeds that boundary could
+reuse the receiver in bounded batches, with one complete-run manifest and
+atomic final receipt. Preserve unique identities, order, original hashes,
+every assay's outcome and explicit incomplete/failed runs. Raising the limits
+alone would not establish a safe complete-run contract.
+
+First establish whether a current admitted consumer actually needs this
+adapter. Existing orchestration may already meet the need more simply. The
+native array fixture uses one HM450 technical input in two transport
+positions, not two biological replicates. Broader distinct technical inputs
+and any EPIC QC scope need their own qualification; accepted EPIC
+preprocessing does not establish EPIC QC equivalence.
+
+This batching argument is specific to per-assay QC. Cross-assay normalization,
+empirical-Bayes fitting, probability-weighting estimation and complete-family
+multiplicity calculations need their own global or frozen-summary contracts,
+potentially multiple passes. Do not infer chunk independence for those methods.
+
+#### E2: Shared descriptive robustness after study-specific transformation
+
+The clearest current duplication is in the [four-donor host-response
+consumer][rx-host] and [eleven-person VIT consumer][rx-vit]: mean, median,
+range, sign counts and omission-based mean sensitivity. A small shared Python
+helper is a serious alternative to a Rust implementation. Compare total
+qualification, build, deployment and maintenance costs. Speed is one possible
+benefit, not the only acceptable justification for a bounded Rust component.
+
+The shared calculation begins only after each study's specified transform:
+
+- GSE287744 has 24 assay cells from four donors and six conditions. The
+  deposited nonnegative Decimal measurements, exact inclusion calculation,
+  per-assay relative-abundance transform and time-matched contrasts remain in
+  its adapter. Do not relabel all deposited measurements as integer counts.
+- GSE92866 uses 22 paired arrays from eleven people within 59 deposited arrays.
+  Its author-normalized log2 RMA values are subtracted directly. Preserve all
+  18,487 features; add no count transform, normalization, filter or imputation.
+
+Preserve the mandatory four-donor and eleven-person cardinalities at their
+consumer boundaries, pairing, complete feature families, denominator, output
+labels, the existing 1e-12 zero tolerance and undefined states. Decimal or exact
+arithmetic used for inclusion decisions must survive a language boundary.
+The omission calculations operate on existing contrasts; they neither refit
+preprocessing nor provide population inference, bootstrap uncertainty or
+independent replication. Keep independent audit/reference implementations
+independent of the production helper.
+
+The VenomSeq benchmark's rank, direction, MAE and RMSE summaries are a later
+possible consumer. Its prospective state is a weaker trigger than the two
+already implemented scientific consumers above.
+
+#### E3: Add narrowly typed measurement contracts when a caller needs them
+
+The existing [types][rx-types] already cover named axes, generic dense storage,
+flags and provenance. The [observed-value view][rx-observed] is specific to
+methylation beta values and log2 methylation odds. Review additions for count,
+continuous, log-expression or paired-difference inputs only at a concrete
+caller boundary, with explicit measurement units and transformations.
+
+A local checked type may be sufficient. A shared crate should follow a useful
+second consumer or a demonstrated deployment boundary, not precede it.
+Preserve integer counts as integers and exact decisions where required.
+Avoid forcing expression summaries into methylation-specific QC or starting
+a universal omics matrix/inference framework.
+
+Retain the current named exchange files where they suffice. If a measured
+consumer requires Arrow/Parquet exchange, reuse an existing format engine and
+qualify axis order, nulls, values, masks and round trips. A new serialization
+format or mandatory database is not a prerequisite for this review.
+
+#### E4: Extend enrichment qualification before adding another engine
+
+The [enrichment implementation][rx-enrichment] already contains mapping,
+weighting, complete-family adjustment and native-tail receiving. Potential
+increments are supported platform/feature coverage, real consumer integration
+and nontrivial families within explicit resource bounds. Read the latest
+positive controls before declaring that adjusted-value coverage is missing:
+the large native fixture has all adjusted values equal to one, but separate
+nontrivial controls were subsequently added.
+
+The diagnostic recurrence and native approximate tail are distinct method
+contracts. Whole-fixture mathematical bounds do not establish universal native
+equivalence or a default-backend switch. EPIC branches with invented inputs
+are not independent native platform qualification.
+
+Region-based enrichment is conditional on a selected frozen regional analysis,
+reference build, coordinates, overlap and duplicate semantics. Existing
+descriptive regional panels alone do not authorize a new inferential analysis.
+
+#### E5: Reuse specialist engines only for a selected statistical question
+
+The [post-QC design audit][rx-post-qc] already uses exact rational rank for its
+small categorical designs. Port it only for a real integration problem, while
+preserving exact estimability decisions; a generic floating-point rank test is
+not a compatibility substitute.
+
+Native count modelling and preranked enrichment are distinct future needs.
+The inspected `rsdeseq2` and `rsfgsea` projects are candidates for review,
+not selected dependencies. Recheck current source, licences, toolchain,
+supported design and numerical contracts. In particular, small-degree-of-
+freedom behaviour in a count-model implementation and any compiler/runtime
+mismatch must be resolved before a small-cohort compatibility claim.
+
+Keep limma fitting with its existing producer owner. Preserve the frozen
+20 December 2026–2 January 2027 observation window and 3 January 2027
+assessment at 13:17 Australia/Brisbane. This intake earns no observation day,
+dependency-update cycle or numerical acceptance.
+
+#### E6: Keep orchestration and broad new methods conditional
+
+The [analysis dispatcher][rx-dispatcher] currently registers two consumers,
+`first-results` and `vit`. Planned interfaces are not additional production
+engines; inspected T03/T05 method modules are synthetic qualification. Use
+actual consumer readiness when prioritizing shared work.
+
+Reuse the existing catalogue, source identities, versioned mappings and
+workflow boundaries. Add identifier harmonization only for an observed
+mapping gap, preserving ambiguous and one-to-many mappings. Retain GitHub
+Actions execution and the existing trusted publisher. A workflow engine such
+as Nextflow may orchestrate stable file/manifest interfaces without owning
+the numerical core; assess the repository's existing Nextflow qualification
+before recommending another adapter.
+
+Defer new automatic normalization/batch correction, DMR engines, raw
+proteomics, graph services, probabilistic/ODE frameworks, GPU paths and a full
+VenomSeq rewrite unless a named scientific consumer and an unmet requirement
+justify them. Existing component licence boundaries also remain relevant;
+do not assume the workspace has a single interchangeable licence.
+
+### Task for the next reviewing agent
+
+Start from this section, the current package and the cited source files.
+Use a fresh read-only review context and recheck intervening changes. Explicitly
+challenge the initial priority order and whether any Rust expansion is needed.
+Separate observed facts, engineering judgment and missing evidence.
+
+For each E1–E6 item return:
+
+1. The actual current caller/problem and source evidence, or an explicit lack
+   of one.
+2. A disposition: retain, small same-language change, bounded Rust extension,
+   qualified external reuse, or defer.
+3. The strongest competing approach, why it might be better and what evidence
+   would change the recommendation.
+4. The smallest receiving scope and existing owner, exact discrete invariants,
+   continuous tolerances, independent reference and complete-output boundary.
+5. Resource/deployment/maintenance implications, unresolved uncertainties and
+   any required scientific design or source-use decision.
+
+Conclude with a revised ordered recommendation and the next concrete bounded
+work package increment, if warranted. Preserve dissent rather than converting
+agreement into evidence. Do not change numerical code, frozen N1, backend
+defaults, publisher configuration or `dependencies.json` during this review.
+No new Rust crate or implementation task is approved merely by accepting this
+planning intake. Keep future scientific, numerical, operational and source
+admission decisions with their existing owners.
+
+### Source index for this intake
+
+Repository source links below are pinned to the inspection baseline. The
+integration comparison above is narrow; review current consumers and their
+receiving evidence again before implementation.
+
+[rx-design]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomseq_design.py
+[rx-benchmark]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomseq_benchmark.R
+[rx-n1]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/conductor/tracks/t06-toxin/n1.md
+[rx-upstream]: https://github.com/JDRomano2/venomseq/tree/da33865a3642a1f646745f08a767d570439668f0
+[rx-workspace]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/Cargo.toml
+[rx-catalogue]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/catalogue/README.md
+[rx-types]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-types/src/lib.rs
+[rx-observed]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-types/src/observed.rs
+[rx-qc]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-qc/src/array.rs
+[rx-host]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomics_t06_results.py
+[rx-vit]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomics_vit_results.py
+[rx-enrichment]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-enrichment/README.md
+[rx-receiving]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/conductor/archive/t07_performance_rust_qualification_20261220/receiving.json
+[rx-p1-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410143
+[rx-reference-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410225
+[rx-qc-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410223
+[rx-post-qc]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/post_qc_design.py
+[rx-dispatcher]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/scientific_tranche_pipeline.py
+
 ## Scope, ownership and receiving
 
 Root integrates the consumer work package. The existing repository-standards
