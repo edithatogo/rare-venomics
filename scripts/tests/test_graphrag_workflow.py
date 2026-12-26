@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/reusable-graphrag-build.yml"
 JOB_NAME = "\n  biomedical-snapshot:\n"
+CASES = ROOT / "research/qualification/public-graphrag-relevance-2026-12-23/cases.json"
 STAGES = (
     "source",
     "install",
@@ -28,6 +29,7 @@ STAGES = (
     "cold",
     "warm",
     "qualify",
+    "relevance",
 )
 REVISION = "a" * 40
 
@@ -103,6 +105,34 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
     def write_fixture_receipts(self):
         for phase in ("cold", "warm"):
             (self.work / f"encoder-{phase}.json").write_text(json.dumps(self.encoder(phase)))
+        report = self.evidence / "catalogue-relevance.json"
+        methods = {
+            method: {"ids": [], "seconds": 0.1, "citations": []}
+            for method in ("identifier_sql", "file_traversal", "lexical", "dense", "hybrid")
+        }
+        report.write_text(
+            json.dumps(
+                {
+                    "source_revision": REVISION,
+                    "snapshot_id": "b" * 64,
+                    "scientific_admission": False,
+                    "clinical_admission": False,
+                    "publication": False,
+                    "default_changed": False,
+                    "cases_sha256": hashlib.sha256(CASES.read_bytes()).hexdigest(),
+                    "scope": "public_catalogue_metadata_only",
+                    "rankings": {f"q{i:02}": methods for i in range(1, 25)},
+                    "summary": {
+                        split: {
+                            name: {"positive_queries": positive, "no_answer_queries": negative}
+                            for name in methods
+                        }
+                        for split, positive, negative in (("development", 6, 0), ("holdout", 14, 4))
+                    },
+                }
+            )
+        )
+        self.env["RELEVANCE_SHA256"] = hashlib.sha256(report.read_bytes()).hexdigest()
         (self.evidence / "dry-run.json").write_text(
             json.dumps(
                 {
@@ -492,6 +522,45 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
                 self.assertFalse(receipt["scientific_admission"])
                 self.assertNotIn("DO_NOT_RETAIN", json.dumps(receipt))
                 (self.evidence / "qualification.json").unlink()
+
+    def test_relevance_is_offline_bound_and_does_not_promote_a_default(self):
+        block = self.step("Evaluate the frozen public catalogue questions offline")
+        self.assertIn("HF_HUB_OFFLINE: '1'", block)
+        self.assertIn("TRANSFORMERS_OFFLINE: '1'", block)
+        self.assertIn('"$GRAPH_WORK/model-runtime/bin/python" "$check" encode', block)
+        self.assertIn('python "$check" score', block)
+        path = self.evidence / "catalogue-relevance.json"
+        self.write_fixture_receipts()
+        path.write_bytes(path.read_bytes() + b" ")
+        result, receipt = self.finalize()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(receipt["status"], "incomplete")
+        (self.evidence / "qualification.json").unlink()
+        for change in (
+            lambda r: r.update(snapshot_id="c" * 64),
+            lambda r: r.update(source_revision="d" * 40),
+            lambda r: r.update(publication=True),
+            lambda r: r.update(clinical_admission=True),
+            lambda r: r.update(default_changed=True),
+            lambda r: r["rankings"].pop("q07"),
+            lambda r: r["rankings"]["q08"].clear(),
+            lambda r: r["rankings"]["q08"]["dense"].clear(),
+            lambda r: r["summary"]["holdout"]["dense"].update(no_answer_queries=3),
+            lambda r: r.update(rankings=list(r["rankings"])),
+            lambda r: r["summary"]["holdout"].pop("hybrid"),
+            lambda r: r.update(scope="replaced"),
+            lambda r: r.update(cases_sha256="1" * 64),
+        ):
+            self.write_fixture_receipts()
+            report = json.loads(path.read_bytes())
+            change(report)
+            path.write_text(json.dumps(report))
+            result, receipt = self.finalize(
+                RELEVANCE_SHA256=hashlib.sha256(path.read_bytes()).hexdigest()
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(receipt["status"], "incomplete")
+            (self.evidence / "qualification.json").unlink()
 
     def test_receipt_conflict_cannot_relabel_existing_evidence(self):
         self.write_fixture_receipts()

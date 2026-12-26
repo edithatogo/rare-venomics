@@ -2,16 +2,96 @@
 
 from __future__ import annotations
 
+import copy
+import runpy
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 import layered_hybrid_graphrag as graph  # noqa: E402
+
+EVALUATION = ROOT / "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py"
+
+
+class TestCatalogueEvaluation(unittest.TestCase):
+    def test_questions_exclude_judgments_and_match_the_frozen_public_subset(self):
+        audit = runpy.run_path(str(EVALUATION))
+        cases = audit["frozen"]()
+        self.assertEqual(len(cases["candidate_ids"]), 23)
+        self.assertEqual(len(cases["cases"]), 24)
+        self.assertEqual(sum(q["split"] == "holdout" for q in cases["cases"]), 18)
+        self.assertEqual(sum(not q["reader_a"] for q in cases["cases"]), 4)
+        self.assertTrue(all(q["reader_a"] == q["reader_b"] for q in cases["cases"]))
+        corpus, queries = audit["inputs"](cases, "a" * 64)
+        self.assertEqual(corpus["documents"], [])
+        self.assertEqual(len(queries["items"]), 24)
+        for item in queries["items"]:
+            self.assertEqual(set(item), {"id", "title", "current_text"})
+        snapshot = graph.build_layered_graphrag(ROOT)
+        self.assertEqual(len(audit["allowed_links"](snapshot, cases)), 37)
+        cases["candidate_ids"].pop()
+        with self.assertRaisesRegex(ValueError, "catalogue changed"):
+            audit["allowed_links"](snapshot, cases)
+
+    def test_typed_links_and_negative_cases_have_separate_denominators(self):
+        audit = runpy.run_path(str(EVALUATION))
+        file = "file." + "1" * 24
+        cohort_id = "cohort.GSE123456"
+        other = "cohort.GSE222222"
+        links = {(cohort_id, file): ["proof"]}
+        db = MagicMock()
+        db.execute.return_value.fetchall.return_value = [(cohort_id,)]
+        cases = {"candidate_ids": [cohort_id, other], "cases": []}
+        rankings = {}
+        with patch.object(
+            graph,
+            "hybrid_query",
+            return_value=[{"node_id": "unlisted"}, {"node_id": other}, {"node_id": cohort_id}],
+        ):
+            for q, text, expected, split in (
+                ("a", cohort_id, [1], "development"),
+                ("b", file, [1], "holdout"),
+                ("c", other + " " + file, [], "holdout"),
+            ):
+                cases["cases"].append(
+                    {
+                        "id": q,
+                        "text": text,
+                        "reader_a": expected,
+                        "reader_b": expected,
+                        "split": split,
+                    }
+                )
+                rankings[q] = audit["shortlist"]({}, db, text, [], None, {cohort_id, other}, links)
+        summary = audit["score"](cases, rankings, links)["holdout"]
+        text = summary["lexical"]
+        self.assertEqual(text["recall_at_5"], 1)
+        self.assertEqual(text["precision_at_5"], 0.2)
+        self.assertEqual(text["mrr_at_5"], 0.5)
+        self.assertEqual(text["no_answer_false_positives"], 1)
+        self.assertEqual(summary["file_traversal"]["no_answer_false_positives"], 0)
+        self.assertEqual(summary["file_traversal"]["cited_relevant_files"], 1)
+        self.assertEqual(rankings["b"]["file_traversal"]["ids"], [cohort_id])
+        self.assertTrue(all(not method["citations"] for method in rankings["c"].values()))
+        for mutation in (
+            lambda r: r.pop("c"),
+            lambda r: r["a"].pop("hybrid"),
+            lambda r: r["b"]["lexical"]["ids"].append(cohort_id),
+            lambda r: r["b"]["dense"]["ids"].append("unlisted"),
+            lambda r: r["b"]["file_traversal"]["citations"][0].update(target="wrong"),
+        ):
+            changed = copy.deepcopy(rankings)
+            mutation(changed)
+            with self.assertRaises(ValueError):
+                audit["score"](cases, changed, links)
+        cases["cases"][-1]["reader_b"] = [1]
+        with self.assertRaisesRegex(ValueError, "unresolved judgment"):
+            audit["score"](cases, rankings, links)
 
 
 def seal(snapshot):

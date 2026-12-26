@@ -85,7 +85,54 @@ establish performance here. See the
 [technical review](../methylation-silver-2026-12-26/implementation-review.json)
 for the exact comparison and the current limitations.
 
-## Independent relevance qualification, next receiving step
+## Frozen public catalogue comparison
+
+The [case file](cases.json) fixes 15 release descriptions, eight public
+cohort descriptions and their 37 confirmed file links. Rebuild the reader
+input in the listed order from each node ID, summary and confirmed
+`cohort_file` targets. Serialize the records as two-space indented JSON
+with a trailing newline. [The evaluator](evaluate.py) rejects any change
+to that digest or the case file. Retrieval uses the existing graph index
+with its original document frequencies. Only these 23 IDs can enter the
+ranking report. Unlisted metadata may influence the index statistics.
+
+One agent authored 24 questions. Two other agents independently read the
+same candidate list and questions before observing any model results.
+Both supplied all applicable one-based positions for each question and
+agreed on all 24 sets. Questions 1–6 are development cases. Questions 7–24
+are reserved for evaluation. They include 14 positive cases and four
+explicit negatives, including an unsupported cohort-file pair. No participant
+identifiers, measurements or clinical judgments enter this exercise.
+The readers also checked implementation changes after giving their judgments.
+There was no independent human assessment.
+
+The read-only graph job uses the already verified model cache offline to
+encode the question texts without judgments. It compares literal ID lookup
+in DuckDB, traversal of confirmed file links, BM25, learned dense scoring
+and the existing hybrid on every question. The two structured methods
+return no matches without a corresponding ID. File traversal follows a
+listed target to its source cohort and honours any explicit source ID.
+The report stores ranks, supported paths and elapsed time for every method.
+Only a matching directed file link can support a requested file association.
+
+Precision uses five slots. Recall and reciprocal rank use all judged positive
+questions, including misses. One query has eight relevant records, so its
+maximum recall at five is 5/8. Count any nonempty answer to a confirmed
+negative as a false positive. Compare cited relevant links to requested
+file links separately. Missing queries or methods, changed candidate bytes,
+unresolved judgments and unsupported citations fail the run. The workflow
+matches the scorer's digest to the actual report before accepting it.
+
+The prespecified comparison requires hybrid gains over BM25 of at least
+0.10 in mean recall and 0.05 in mean reciprocal rank, no loss of precision,
+no false positive on the four negatives and no unsupported citations.
+The combined question encoding and evaluation budget is 180 seconds with
+a maximum high-water mark of 4 GiB for either process. The comparison
+excludes the existing graph build. Timings include the public graph checks
+in each ranked query. Preserve poor scores as observations. The engineering
+check neither selects a default nor qualifies a clinical retrieval system.
+
+## Remaining relevance qualification
 
 The incumbent `WP-T08-MEDALLION-CONTRACTS-01` owns the graph,
 encoder, workflow and publication paths. Extend the existing retrieval

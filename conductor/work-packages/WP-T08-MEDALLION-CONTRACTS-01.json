@@ -48,7 +48,8 @@
     "Use the existing Silver receiver and the exact verified-matrices.json record for the 24 original source matrices and 72 output identities. Exclude elapsed time, transfer retries and resource observations from the comparison. Preserve failed and held outcomes and all original publication conditions.",
     "PR 486 received on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f with all 17 files matched. Silver jobs succeeded on 51931989803 before its cancellation. Main Strict 51932342225, medallion run 51932859606 and registered readback 51932342341 passed. Separate publishing evidence is required for remote addresses.",
     "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open.",
-    "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified."
+    "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified.",
+    "Review the ranking methods on a separately judged, frozen public metadata subset in the existing read-only graph qualification job. Preserve all negative cases and failures. Keep model numerics, clinical relevance, new default selection and publication authority outside this evaluation."
   ],
   "context": [
     "AGENTS.md",
@@ -156,7 +157,9 @@
         "tools/hf-release/tests/test_pride_search_evidence.py",
         "conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json",
         "scripts/tests/test_public_graphrag_relevance.py",
-        "research/qualification/public-graphrag-relevance-2026-12-23/README.md"
+        "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+        "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py"
       ]
     },
     {
@@ -240,7 +243,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "def0e1af57d9b604cfaff6b875e9417f92d50e75b5880ca6c2e974a465bbe4b1"
+      "sha256": "a6ca2552dcc64fb43915b7c8d06a099eb575e962534fa272577c51b4ea21a071"
     },
     {
       "kind": "implementation",
@@ -280,7 +283,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "d50bf06ca6e2b955bbffa50e7331c737c38aeffdf7a8c182f7c808b1465314bd"
+      "sha256": "84f9795ff48537e68b15bc675aed0b81ab42d59217f90b0dabe2868f7e91ecfa"
     },
     {
       "kind": "implementation",
@@ -315,7 +318,7 @@
     {
       "kind": "implementation",
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "8e0c433ef8f877b84781d90db554e507021df498bb6ead5bfdf91a4798862502"
+      "sha256": "64eebf53da6a8d7147782c380578734fd6a8d691231b8364e0c796d646251191"
     },
     {
       "kind": "implementation",
@@ -360,7 +363,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_public_graphrag_relevance.py",
-      "sha256": "ac8b70f3c8590887b730772b8dae3a586425dd5e90065f0be8249d483dd1d428"
+      "sha256": "5bc466deda4db69822ff8ff2cc10db463e90f2d95324f6fbf933fb072a18745f"
     },
     {
       "kind": "implementation",
@@ -370,12 +373,12 @@
     {
       "kind": "acceptance",
       "path": "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
-      "sha256": "11b3a8ad113dc372c1ab5811be90acdd9e3c44076fd77f226385083b7b655538"
+      "sha256": "af6df0237997e1a7a8bcb383fcb8acf276461380dbb9052bc3e514836afc5877"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
-      "sha256": "50512aca5e04b390b09e3ed72c69a8b106720dec6bfae91be6d7a197a5afd1b9"
+      "sha256": "213fd327f65e92d5a287b04cebed2d7e58e0ba45ecd2f286ae84bd468f9debbc"
     },
     {
       "kind": "acceptance",
@@ -391,6 +394,21 @@
       "kind": "implementation",
       "path": "scripts/tests/test_silver_feature_lake.py",
       "sha256": "4ea757331a4ea6ab8ef2401abcb654a592bdf3a9109cc8079432ccd382b1469c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
+      "sha256": "8a1eb97c2df52415a6886800634bf9df2d91583b84f327d20c2eed7760721daa"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
+      "sha256": "84fe6a75b7ecc2f0fc40e2543d64a420258c33203179804447209a68b23f37c0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_graphrag_workflow.py",
+      "sha256": "24478a67b65325403e9b1a315bc91ab17bffacb589786021f62d841d1c093055"
     }
   ],
   "exclusions": [

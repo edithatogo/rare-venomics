@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "review_id": "t08-received-shards-and-graph-2026-12-26",
-  "candidate_revision": "0692d1e7831b7dba277955ff8dcedb47bfb4179f",
+  "candidate_revision": "56e5abbdb13a3b48739dfb99a1c67348e943511b",
   "candidate_kind": "Git tree with implementation and tests before adding the review and updating package records",
   "base_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
   "receiving_base": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
@@ -24,22 +24,28 @@
       "role_id": "R02",
       "context": "graph_review",
       "scope": "Rebuilt all 450 case identities and dispositions on the receiving base and challenged metadata reuse, descriptor roles and omissions.",
-      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
+      "file_manifest_sha256": "1c6b10bf493403746f8d8c634203b61a9187579d3a0ae7e3c1e0ad1686183c7a"
     },
     {
       "role_id": "R05",
       "context": "graph_review",
-      "scope": "Graph indexing, held relationships and evidence correspondence. Rechecked the original dissent on incorrect retrieval evidence and the new provenance defects.",
-      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
+      "scope": "Graph indexing, held relationships and evidence correspondence. Rechecked the original dissent on incorrect retrieval evidence and the new provenance defects. Independently judged the frozen catalogue before inspecting the ranking code for this evaluation. Rechecked the focused set and case identifiers.",
+      "file_manifest_sha256": "1c6b10bf493403746f8d8c634203b61a9187579d3a0ae7e3c1e0ad1686183c7a"
     },
     {
       "role_id": "R06",
       "context": "graph_review",
       "scope": "Cross-run binding, failed attempts, workflow handoff and absence of scientific permission.",
-      "file_manifest_sha256": "fca08834ac3bcecb34826fa70cc82c2bebc89ffdc43351b4c9dcffbdf654516e"
+      "file_manifest_sha256": "1c6b10bf493403746f8d8c634203b61a9187579d3a0ae7e3c1e0ad1686183c7a"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "scope": "Independent reference reader before execution. Rechecked the locked encoder, receipt transfer and failure behavior for all 17 graph paths. The two readers reviewed the implementation after recording their decisions.",
+      "file_manifest_sha256": "1c6b10bf493403746f8d8c634203b61a9187579d3a0ae7e3c1e0ad1686183c7a"
     }
   ],
-  "review_note": "Independent read-only reviews of two disjoint file sets. Rebuild each index with sha256sum in bytewise path order. Eight Silver paths cover the Silver workflow, the feature lake and its test, the planner test and four qualification or publication files. Fourteen graph paths cover all other implementation and test files. No scientific judgment was simulated.",
+  "review_note": "Independent read-only reviews of two disjoint file sets. Rebuild each index with sha256sum in bytewise path order. Eight Silver paths cover the Silver workflow, the feature lake and its test, the planner test and four qualification or publication files. Seventeen graph paths cover all other implementation, case and test files. Compare the implementation tree against the stated base after applying just those 25 paths. No scientific judgment was simulated.",
   "evidence": [
     {
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
@@ -47,7 +53,7 @@
     },
     {
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "d50bf06ca6e2b955bbffa50e7331c737c38aeffdf7a8c182f7c808b1465314bd"
+      "sha256": "84f9795ff48537e68b15bc675aed0b81ab42d59217f90b0dabe2868f7e91ecfa"
     },
     {
       "path": ".github/workflows/reusable-silver-normalize.yml",
@@ -70,6 +76,14 @@
       "sha256": "028b6e7b5da6d07249b61d1cb7da72a236866b594d558e3fd461e59ccfb04139"
     },
     {
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
+      "sha256": "8a1eb97c2df52415a6886800634bf9df2d91583b84f327d20c2eed7760721daa"
+    },
+    {
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
+      "sha256": "84fe6a75b7ecc2f0fc40e2543d64a420258c33203179804447209a68b23f37c0"
+    },
+    {
       "path": "scripts/factorial_pipeline.py",
       "sha256": "d643eb27bb4853a9ec63da45ccd67d50b2d37d3dadcdd83cb30e47186cb3791c"
     },
@@ -79,7 +93,7 @@
     },
     {
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "8e0c433ef8f877b84781d90db554e507021df498bb6ead5bfdf91a4798862502"
+      "sha256": "64eebf53da6a8d7147782c380578734fd6a8d691231b8364e0c796d646251191"
     },
     {
       "path": "scripts/layered_hybrid_graphrag.py",
@@ -106,6 +120,10 @@
       "sha256": "f3f3c188b9e82e740e6c092a9d6eea3d06cbfa0963660f475e59ee32ca2cccc8"
     },
     {
+      "path": "scripts/tests/test_graphrag_workflow.py",
+      "sha256": "24478a67b65325403e9b1a315bc91ab17bffacb589786021f62d841d1c093055"
+    },
+    {
       "path": "scripts/tests/test_layered_hybrid_graphrag.py",
       "sha256": "f72f0b7d04dedeca261440a27ed45fae86355a1342be874fea807b78b4597c95"
     },
@@ -119,7 +137,7 @@
     },
     {
       "path": "scripts/tests/test_public_graphrag_relevance.py",
-      "sha256": "ac8b70f3c8590887b730772b8dae3a586425dd5e90065f0be8249d483dd1d428"
+      "sha256": "5bc466deda4db69822ff8ff2cc10db463e90f2d95324f6fbf933fb072a18745f"
     },
     {
       "path": "scripts/tests/test_scientific_tranche_pipeline.py",
@@ -311,6 +329,24 @@
       "interpretation": "A new checksum alone can describe a different catalogue. Source roles and receipt completeness must be established independently of the supplied snapshot.",
       "recommended_action": "Rebuild the complete public provenance layer from the registered catalogue. Reject changed source identities and alternative Hub claims before planning or retrieval.",
       "status": "resolved"
+    },
+    {
+      "id": "GR9",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Delivery of a complete ranking report",
+      "evidence": [
+        "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
+        "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
+        ".github/workflows/reusable-graphrag-build.yml",
+        "scripts/graphrag_snapshot.py",
+        "scripts/tests/test_graphrag_workflow.py",
+        "scripts/tests/test_public_graphrag_relevance.py"
+      ],
+      "observation": "Both reviewers rejected the initial handoff. The finalizer counted 24 IDs even with empty methods or a different case digest. After repair the R02/R05 reviewer rejected 15 mutations. R06 separately rejected 409 alterations without inspecting held-out scores. Both accepted valid synthetic evidence. The native scan also flagged the name of a synthetic cohort variable. A descriptive local name retains identical inputs and all eight focused tests pass. A type check also found that the learned-query identity could have been inferred as optional. An explicit guard and recheck passed.",
+      "interpretation": "A complete question list does not establish ranking coverage. Separate agent readers agreed on all 24 judgments before execution. Six development questions and 18 reserved questions include four explicit negatives.",
+      "recommended_action": "Match the scorer digest, source, scope, case hash, complete per-query methods and split counts before accepting engineering evidence. Preserve negative findings and retain independent model and clinical holds.",
+      "status": "resolved"
     }
   ],
   "adversarial_findings": [
@@ -325,17 +361,19 @@
     "GR7",
     "H1",
     "S3",
-    "GR8"
+    "GR8",
+    "GR9"
   ],
   "strongest_alternative_explanation": "A complete-looking report may repeat a parser error, ignore a failed attempt, use a stale source or hide an omitted family. A membership check alone can conceal duplicate dimension rows.",
-  "attempted_falsification": "Replace table and handoff hashes together, alter source or query identities, use repeated rows, swap table order, count a reference as a dataset, reuse a prior session, change directed evidence and preserve later failures. Remove a whole received release, promote a reference, substitute the Hub and reseal all affected indexes. Reproduce the publication and recheck separately.",
+  "attempted_falsification": "Replace table and handoff hashes together, alter source or query identities, use repeated rows, swap table order, count a reference as a dataset, reuse a prior session, change directed evidence and preserve later failures. Remove a whole received release, promote a reference, substitute the Hub and reseal all affected indexes. Reproduce the publication and recheck separately. Exchange a validated document for empty results, change the case file, omit one method or change the negative denominator.",
   "decision_impact": "Accept the repairs for hosted verification only. Preserve missing scientific or provider evidence as held.",
   "decision": "accept_engineering_candidate_subject_to_receiving",
   "limitations": [
     "No new raw, clinical, subject-level, mapping or scientific authority. No release authorized by this record.",
-    "This is engineering evidence. R02 checked accounting only. There was no clinical review or new numerical, relevance or N0–N3 scientific determination.",
+    "This is engineering evidence. R02 checked accounting and the public metadata exercise only. No clinical judgments, upstream numerical comparison, clinical relevance or N0–N3 scientific determination follow.",
     "The canonical public graph requires both retained receipts. The independent check verified saved Git metadata, pointer identities and four control bodies. The hosted publisher performed full byte and query verification.",
-    "Receipt reconciliation checks technical attestations. It cannot re-read discarded participant Parquet files."
+    "Receipt reconciliation checks technical attestations. It cannot re-read discarded participant Parquet files.",
+    "Agent judgments concern public catalogue records. A hosted comparison requires the exact new graph, model and scoring identities. It supplies neither independent human relevance nor an upstream numerical reference."
   ],
   "previous_failure_evidence": {
     "run_id": 51917246046,
@@ -434,7 +472,8 @@
     "python -m unittest discover -s research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'",
     "python -m unittest scripts.tests.test_public_graphrag_relevance scripts.tests.test_layered_hybrid_graphrag scripts.tests.test_graphrag_snapshot scripts.tests.test_factorial_pipeline scripts.tests.test_gold_result_index scripts.tests.test_scientific_tranche_pipeline scripts.tests.test_modular_workflows",
     "actionlint .github/workflows/medallion-graphrag-orchestrator.yml .github/workflows/reusable-silver-normalize.yml .github/workflows/reusable-graphrag-build.yml",
-    "Ran the new handoff check against all four successful Silver job sets. The focused suites passed 40 qualification tests and 135 planner, graph, result and workflow tests."
+    "Ran the new handoff check against all four successful Silver job sets. The focused suites passed 40 qualification tests and 138 planner, graph, result and workflow tests.",
+    "Replayed four invented questions over typed node metadata with invented unit vectors and exercised all five method paths. No held-out ranking or learned inference was performed for this review."
   ],
   "ordered_comparison": {
     "cells_per_run": 450,

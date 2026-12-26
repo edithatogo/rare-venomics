@@ -280,6 +280,7 @@ for retrieval modes, evidence limits and the independent relevance work.
 | GR6 | Reject malformed, blank and duplicate evidence identities. The full catalogue check resolved 625 directed links to 19 evidence records. |
 | GR7 | Hold the two singleton stream references that lack datasets. Invalidate earlier case IDs when the execution contract changes. |
 | GR8 | Removing an entire received release or changing a reference into a dataset survived a new graph seal. Reconstruct Layer 0 from the source catalogue. The recheck rejected all 26 altered cases and 22 receipt substitutions. |
+| GR9 | A report with 24 IDs and no rankings passed the initial handoff. Match the scorer's digest, frozen cases, five methods per question and both sets of denominators. Keep the measured outcome separate from engineering acceptance. |
 
 | Metadata scope | Completed | Held | Inapplicable | Reused |
 | --- | ---: | ---: | ---: | ---: |
