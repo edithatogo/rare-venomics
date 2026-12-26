@@ -1,0 +1,2071 @@
+{
+  "schema_version": 1,
+  "record_type": "github_workflows_consolidation_audit",
+  "prepared_at_utc": "2026-12-26T16:23:04Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "d566ee6423b7634897b23cbae07444288db9d25e",
+  "workflow_count": 60,
+  "scientific_admission": false,
+  "primary_category_counts": {
+    "active_or_review_wp_owned": 18,
+    "manual_or_specialized_scientific_lane": 18,
+    "python_qualification_consolidation_target": 6,
+    "reusable_module": 7,
+    "security_assurance_or_ci_lane": 8,
+    "trusted_publisher_or_write_lane": 3
+  },
+  "orthogonal_counts": {
+    "reusable_workflow_defs_count": 7,
+    "reusable_workflow_callers_count": 5,
+    "has_write_permission_count": 6,
+    "has_secrets_ref_count": 2,
+    "has_schedule_trigger_count": 8,
+    "active_wp_owned_count": 32,
+    "review_wp_owned_count": 1,
+    "unowned_count": 27,
+    "consolidation_targets_count": 6
+  },
+  "workflows": [
+    {
+      "file": ".github/workflows/a05-fuzz-and-mutation.yml",
+      "name": "A05 hosted fuzz and mutation verification",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 123,
+      "bytes": 4349,
+      "triggers": [
+        "push",
+        "pull_request",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "a05-fuzz-and-mutation": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/a07-gliner-shadow.yml",
+      "name": "A07 GLiNER shadow qualification",
+      "category": "reusable_module",
+      "lines": 180,
+      "bytes": 7462,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "gliner-cpu": {
+          "contents": "read",
+          "issues": "read",
+          "pull-requests": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:gliner_diagnosis"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/a07-operational-telemetry.yml",
+      "name": "A07 hosted operational telemetry",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 313,
+      "bytes": 12737,
+      "triggers": [
+        "push",
+        "pull_request",
+        "issues",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "a07-operational-telemetry": {
+          "contents": "read"
+        },
+        "routing-shadow": {
+          "contents": "read",
+          "issues": "read",
+          "pull-requests": "read"
+        },
+        "triage-observation": {
+          "contents": "read",
+          "issues": "read",
+          "pull-requests": "read",
+          "actions": "read"
+        },
+        "gliner-shadow": {
+          "contents": "read",
+          "issues": "read",
+          "pull-requests": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12",
+        "3.15.2"
+      ],
+      "reusable_calls": {
+        "gliner-shadow": "edithatogo/rare-venomics/.github/workflows/a07-gliner-shadow.yml@1d8b25f8fb6deed53fd54a4b4c56f842052d7b2d"
+      },
+      "is_reusable_def": false,
+      "action_uses_count": 5,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/advisory-triage.yml",
+      "name": "A07 advisory reranker pilot",
+      "category": "active_or_review_wp_owned",
+      "lines": 374,
+      "bytes": 18281,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "development-evaluation": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12.16"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-A07-ADVISORY-RERANKER-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/assurance-deterministic-gates.yml",
+      "name": "Assurance deterministic gates",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 154,
+      "bytes": 5840,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "deterministic-assurance-gates": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/bronze-ancillary-review.yml",
+      "name": "Remaining original archive ancillary review",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 130,
+      "bytes": 7723,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/bronze-methylation-intake.yml",
+      "name": "Bounded public methylation source byte qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 50,
+      "bytes": 2091,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/bronze-platform-reference-check.yml",
+      "name": "Verify six exact public GEO platform supplements",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 35,
+      "bytes": 1615,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/catalogue-source-refresh.yml",
+      "name": "Reviewed public catalogue refresh",
+      "category": "reusable_module",
+      "lines": 387,
+      "bytes": 19431,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch",
+        "workflow_call"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "fixture-handoff": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T08-SEARCHRIGHT-CATALOGUE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "name": "Strict CI",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 167,
+      "bytes": 7431,
+      "triggers": [
+        "pull_request",
+        "push",
+        "merge_group",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "strict-verification": {
+          "contents": "read",
+          "id-token": "write"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": true,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 7,
+      "active_wp_owners": [
+        "WP-ASSURANCE-PRIVACY-ADOPTION-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/colab-compute-dispatch.yml",
+      "name": "Colab compute dispatch",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 361,
+      "bytes": 13733,
+      "triggers": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": true,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/colab-qualification-preflight.yml",
+      "name": "Optional Colab qualification preflight",
+      "category": "active_or_review_wp_owned",
+      "lines": 49,
+      "bytes": 1815,
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.15"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/dense-retrieval.yml",
+      "name": "Dense retrieval CPU pilot",
+      "category": "active_or_review_wp_owned",
+      "lines": 175,
+      "bytes": 7921,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12.16"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-A07-ADVISORY-RERANKER-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/document-intake-qualification.yml",
+      "name": "Document intake qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 215,
+      "bytes": 9392,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 4,
+      "active_wp_owners": [],
+      "review_wp_owners": [
+        "WP-DOCUMENT-INTAKE-QUAL-01:root"
+      ],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/fair-software.yml",
+      "name": "FAIR software advisory assessment",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 157,
+      "bytes": 7846,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:fair_hub"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/historical-platform-reference.yml",
+      "name": "Historical platform reference qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 141,
+      "bytes": 6918,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/local-qualification.yml",
+      "name": "Official local qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 102,
+      "bytes": 4890,
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "${{ fromJSON(inputs.target == 'macos-arm64' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"rare-omics-local\"]' || inputs.target == 'windows-x64' && '[\"self-hosted\",\"Windows\",\"X64\",\"rare-omics-local\"]' || '[\"self-hosted\",\"Linux\",\"X64\",\"rare-omics-local\"]') }}"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/medallion-graphrag-orchestrator.yml",
+      "name": "Medallion GraphRAG Orchestrator",
+      "category": "trusted_publisher_or_write_lane",
+      "lines": 493,
+      "bytes": 23449,
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request",
+        "schedule"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "discovery": {
+          "contents": "read"
+        },
+        "discovery-auto-pr": {
+          "contents": "write",
+          "pull-requests": "write"
+        },
+        "silver": {
+          "contents": "read"
+        },
+        "graphrag": {
+          "contents": "read"
+        },
+        "analysis-tranche": {
+          "contents": "read"
+        },
+        "reconcile": {
+          "contents": "read"
+        },
+        "scientific-plan": {
+          "contents": "read"
+        },
+        "scientific-family": {
+          "contents": "read",
+          "actions": "write"
+        },
+        "scientific-reconcile": {
+          "contents": "read",
+          "actions": "read"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {
+        "discovery": "$/.github/workflows/reusable-discovery-intake.yml",
+        "silver": "$/.github/workflows/reusable-silver-normalize.yml",
+        "graphrag": "$/.github/workflows/reusable-graphrag-build.yml",
+        "analysis-tranche": "$/.github/workflows/reusable-analysis-tranche.yml"
+      },
+      "is_reusable_def": false,
+      "action_uses_count": 8,
+      "active_wp_owners": [
+        "WP-T08-MEDALLION-CONTRACTS-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/merge-conflict-reconcile.yml",
+      "name": "Merge conflict reconciliation",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 31,
+      "bytes": 1109,
+      "triggers": [
+        "push",
+        "workflow_run",
+        "workflow_dispatch",
+        "schedule"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "pull-requests": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [],
+      "python_versions": [],
+      "reusable_calls": {
+        "reconcile": "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+      },
+      "is_reusable_def": false,
+      "action_uses_count": 1,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/model-reference-replay.yml",
+      "name": "Bounded model reference coverage replay",
+      "category": "active_or_review_wp_owned",
+      "lines": 233,
+      "bytes": 12583,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/molecular-source.yml",
+      "name": "Molecular source qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 336,
+      "bytes": 19629,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/native-method-qualification.yml",
+      "name": "Native methylation next qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 818,
+      "bytes": 50785,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:openssf_criteria"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/native-methylaid-qc.yml",
+      "name": "Independent HM450 sample QC comparator",
+      "category": "active_or_review_wp_owned",
+      "lines": 303,
+      "bytes": 15524,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T07-PERFORMANCE-RUST-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/native-named-scale.yml",
+      "name": "Native named full-scale synthetic qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 75,
+      "bytes": 3460,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/native-qc-export-replay.yml",
+      "name": "Bounded native QC export replay",
+      "category": "active_or_review_wp_owned",
+      "lines": 210,
+      "bytes": 9975,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-RD-ORCHESTRATION-01:reference_lifecycle"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/native-reference.yml",
+      "name": "Native reference method qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 225,
+      "bytes": 11685,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/nextflow-qualification.yml",
+      "name": "Nextflow synthetic qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 106,
+      "bytes": 4914,
+      "triggers": [
+        "workflow_dispatch",
+        "pull_request",
+        "push"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/performance-rust-qualification.yml",
+      "name": "P1 Rust and performance qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 569,
+      "bytes": 33533,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "${{ matrix.runner }}",
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T07-PERFORMANCE-RUST-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/prune-merged-20261124.yml",
+      "name": "Bounded merged branch cleanup 2026-12-07",
+      "category": "trusted_publisher_or_write_lane",
+      "lines": 151,
+      "bytes": 9308,
+      "triggers": [
+        "push"
+      ],
+      "top_permissions": {},
+      "job_permissions": {
+        "prune": {
+          "contents": "write",
+          "pull-requests": "read"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 1,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Historical one-shot branch pruner; retains contents: write job permission."
+    },
+    {
+      "file": ".github/workflows/public-context-qualification.yml",
+      "name": "Public context analytical qualification",
+      "category": "reusable_module",
+      "lines": 250,
+      "bytes": 11541,
+      "triggers": [
+        "workflow_call",
+        "pull_request"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-OPEN-TOXICOLOGY-ROADMAP-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/publish-hf.yml",
+      "name": "Publish reviewed medallion release",
+      "category": "trusted_publisher_or_write_lane",
+      "lines": 2275,
+      "bytes": 114275,
+      "triggers": [
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "strict-gate": {
+          "contents": "read",
+          "actions": "read"
+        },
+        "catalogue-discovery": {
+          "contents": "read"
+        },
+        "catalogue-native-enrichment": {
+          "contents": "read",
+          "actions": "read"
+        },
+        "hosted-catalogue": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-pipeline": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-v01": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-assurance": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write",
+          "attestations": "write"
+        },
+        "verify-assurance-release": {
+          "contents": "read",
+          "actions": "read",
+          "attestations": "read"
+        },
+        "hosted-estate": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-performance": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-silver": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-reference-check": {
+          "contents": "read",
+          "actions": "read"
+        },
+        "hosted-gold": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-graph": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        },
+        "hosted-rare-disease": {
+          "contents": "read",
+          "actions": "read",
+          "id-token": "write"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": true,
+      "runners": [
+        "${{ fromJSON(inputs.target == 'macos-arm64' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"rare-omics-local\"]' || inputs.target == 'windows-x64' && '[\"self-hosted\",\"Windows\",\"X64\",\"rare-omics-local\"]' || '[\"self-hosted\",\"Linux\",\"X64\",\"rare-omics-local\"]') }}",
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12.16"
+      ],
+      "reusable_calls": {
+        "catalogue-discovery": "$/.github/workflows/catalogue-source-refresh.yml"
+      },
+      "is_reusable_def": false,
+      "action_uses_count": 11,
+      "active_wp_owners": [
+        "WP-T08-MEDALLION-CONTRACTS-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/publish-v01-public-metadata.yml",
+      "name": "Legacy V01 publication route (retired)",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 30,
+      "bytes": 1143,
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 0,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/rare-disease-foundations.yml",
+      "name": "Rare Disease foundations",
+      "category": "active_or_review_wp_owned",
+      "lines": 552,
+      "bytes": 32980,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/rare-disease-orchestration.yml",
+      "name": "Frozen rare-disease study orchestration",
+      "category": "active_or_review_wp_owned",
+      "lines": 94,
+      "bytes": 4042,
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/repository-assurance.yml",
+      "name": "Repository assurance qualification",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 660,
+      "bytes": 33558,
+      "triggers": [
+        "pull_request",
+        "push",
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "opengrep-python": {
+          "contents": "read"
+        },
+        "opengrep-finding-identities": {
+          "contents": "read"
+        },
+        "codeql-qualified": {
+          "contents": "read",
+          "actions": "read",
+          "security-events": "write"
+        },
+        "release-qualification": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {
+        "opengrep-python": "edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@fa7e62a63b4b703fd98df248b8c226c163ec709c"
+      },
+      "is_reusable_def": false,
+      "action_uses_count": 12,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": "Manual disable observed on GitHub (state=disabled_manually, updated 2026-12-20T07:15:03Z)."
+    },
+    {
+      "file": ".github/workflows/reusable-analysis-tranche.yml",
+      "name": "Reusable Analysis Tranche",
+      "category": "reusable_module",
+      "lines": 106,
+      "bytes": 4587,
+      "triggers": [
+        "workflow_call"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "analysis-tranche": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-T08-MEDALLION-CONTRACTS-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/reusable-discovery-intake.yml",
+      "name": "Reusable Discovery Intake",
+      "category": "reusable_module",
+      "lines": 447,
+      "bytes": 18822,
+      "triggers": [
+        "workflow_call",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "discovery-intake": {
+          "contents": "read"
+        },
+        "pmc-supplement-intake": {
+          "contents": "read"
+        },
+        "pmc-supplement-member-inspection": {
+          "contents": "read"
+        },
+        "bronze-source-metadata": {
+          "contents": "read"
+        },
+        "pride-search-evidence": {
+          "contents": "read"
+        },
+        "ena-source-metadata": {
+          "contents": "read"
+        },
+        "proteomexchange-source-metadata": {
+          "contents": "read"
+        },
+        "public-study-check": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/reusable-graphrag-build.yml",
+      "name": "Reusable GraphRAG Build",
+      "category": "reusable_module",
+      "lines": 557,
+      "bytes": 29808,
+      "triggers": [
+        "workflow_call"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "graphrag-build": {
+          "contents": "read"
+        },
+        "biomedical-snapshot": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12.16"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 6,
+      "active_wp_owners": [
+        "WP-T08-MEDALLION-CONTRACTS-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/reusable-silver-normalize.yml",
+      "name": "Reusable Silver Normalize",
+      "category": "reusable_module",
+      "lines": 255,
+      "bytes": 12273,
+      "triggers": [
+        "workflow_call"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "silver-normalize": {
+          "contents": "read"
+        },
+        "methylation-tables": {
+          "contents": "read"
+        },
+        "methylation-receive": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": true,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-T08-MEDALLION-CONTRACTS-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/scorecard.yml",
+      "name": "Scorecard supply-chain security",
+      "category": "security_assurance_or_ci_lane",
+      "lines": 44,
+      "bytes": 1254,
+      "triggers": [
+        "branch_protection_rule",
+        "schedule",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": "read-all",
+      "job_permissions": {
+        "analysis": {
+          "security-events": "write",
+          "id-token": "write",
+          "contents": "read",
+          "actions": "read"
+        }
+      },
+      "has_write_permission": true,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-latest"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 4,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/sesame-rs-exchange-qualification.yml",
+      "name": "SeSAMe.rs exchange dependency qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 207,
+      "bytes": 11752,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/srs01-reader-diagnostics.yml",
+      "name": "SRS-01 native reader diagnostics",
+      "category": "active_or_review_wp_owned",
+      "lines": 471,
+      "bytes": 28348,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-ASSURANCE-01:openssf_criteria"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-cellosaurus-reference.yml",
+      "name": "T01 Cellosaurus reference qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 145,
+      "bytes": 7508,
+      "triggers": [
+        "pull_request"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      "name": "T01 nMOST design and duplicate-workbook reconciliation",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 109,
+      "bytes": 5574,
+      "triggers": [
+        "pull_request"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-metadata-search.yml",
+      "name": "T01 lysosomal metadata and methylation search",
+      "category": "python_qualification_consolidation_target",
+      "lines": 41,
+      "bytes": 1563,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-primary-screen.yml",
+      "name": "T01 primary GEO screening and engineered-model file qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 236,
+      "bytes": 14339,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-project-preflight.yml",
+      "name": "T01 lysosomal project metadata preflight",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 168,
+      "bytes": 8455,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-source-followup.yml",
+      "name": "T01 lysosomal candidate review and licensed model intake",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 360,
+      "bytes": 20633,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+      "name": "T01 engineered workbook structural qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 137,
+      "bytes": 8223,
+      "triggers": [
+        "pull_request"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t01-t07-qualification.yml",
+      "name": "T01-T07 hosted qualification workflow",
+      "category": "python_qualification_consolidation_target",
+      "lines": 143,
+      "bytes": 5336,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "t01-t07-qualification": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/t02-regional-pathway.yml",
+      "name": "T02 regional DMR and CAMERA pathway workflow",
+      "category": "active_or_review_wp_owned",
+      "lines": 90,
+      "bytes": 3441,
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [
+        "WP-T02-HOSTED-WORKFLOW-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t02-selected40-bundle-check.yml",
+      "name": "T02 selected40 bundle builder check",
+      "category": "python_qualification_consolidation_target",
+      "lines": 92,
+      "bytes": 3332,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "t02-selected40-bundle-check": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/t03-t04-qualification.yml",
+      "name": "T03-T04 hosted qualification workflow",
+      "category": "python_qualification_consolidation_target",
+      "lines": 145,
+      "bytes": 5320,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "t03-t04-qualification": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/t05-v01-v02-qualification.yml",
+      "name": "T05, V01, and V02 hosted qualification workflow",
+      "category": "python_qualification_consolidation_target",
+      "lines": 130,
+      "bytes": 5221,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "t05-v01-v02-qualification": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/t06-benchmark.yml",
+      "name": "T06 synthetic benchmark qualification",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 82,
+      "bytes": 3580,
+      "triggers": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t06-cpic-source.yml",
+      "name": "T06 pharmacogenomic reference qualification",
+      "category": "active_or_review_wp_owned",
+      "lines": 562,
+      "bytes": 35307,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 2,
+      "active_wp_owners": [
+        "WP-T09-ENVENOMATION-INTAKE-01:root"
+      ],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/t06-pgx-qualification.yml",
+      "name": "T06 PGx qualification workflow",
+      "category": "python_qualification_consolidation_target",
+      "lines": 125,
+      "bytes": 4800,
+      "triggers": [
+        "push",
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {
+        "t06-pgx-qualification": {
+          "contents": "read"
+        }
+      },
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [
+        "3.12"
+      ],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": "Consolidated to thin caller of $/.github/workflows/reusable-python-qualification.yml."
+    },
+    {
+      "file": ".github/workflows/v01-public-source.yml",
+      "name": "V01 public source replay",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 97,
+      "bytes": 4649,
+      "triggers": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 1,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/venomics-first-results.yml",
+      "name": "Frozen venomics first results",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 78,
+      "bytes": 2986,
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    },
+    {
+      "file": ".github/workflows/venomics-vit-results.yml",
+      "name": "Frozen VIT paired results",
+      "category": "manual_or_specialized_scientific_lane",
+      "lines": 75,
+      "bytes": 2746,
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "top_permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "job_permissions": {},
+      "has_write_permission": false,
+      "has_secrets_ref": false,
+      "runners": [
+        "ubuntu-24.04"
+      ],
+      "python_versions": [],
+      "reusable_calls": {},
+      "is_reusable_def": false,
+      "action_uses_count": 3,
+      "active_wp_owners": [],
+      "review_wp_owners": [],
+      "notes": ""
+    }
+  ],
+  "pre_consolidation_workflow_count": 60,
+  "post_consolidation_counts": {
+    "workflow_count": 61,
+    "reusable_workflow_defs_count": 8,
+    "reusable_workflow_callers_count": 11,
+    "consolidated_caller_count": 6
+  },
+  "reusable_python_qualification": {
+    "reusable_file": ".github/workflows/reusable-python-qualification.yml",
+    "target_repo_path": ".github/workflows/reusable-python-qualification.yml",
+    "applied_in_package": true,
+    "base_revision": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+    "caller_count": 6,
+    "callers": [
+      ".github/workflows/t01-lysosomal-metadata-search.yml",
+      ".github/workflows/t01-t07-qualification.yml",
+      ".github/workflows/t02-selected40-bundle-check.yml",
+      ".github/workflows/t03-t04-qualification.yml",
+      ".github/workflows/t05-v01-v02-qualification.yml",
+      ".github/workflows/t06-pgx-qualification.yml"
+    ],
+    "pinned_actions": {
+      "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "actions/setup-python": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    "self_repo_ref": "$/.github/workflows/reusable-python-qualification.yml",
+    "integration_prerequisites": [
+      "Add all 6 caller paths (both .github/workflows/<name>.yml and ./.github/workflows/<name>.yml) to .github/actionlint.yaml for actionlint 1.7.12 issue #711 self-repo syntax compatibility.",
+      "Keep push.paths and pull_request.paths identical in t01-t07-qualification.yml to satisfy scripts/tests/test_t01_t07_qualification_runner.py::TestWorkflowPathFilters.",
+      "Preserve t01-lysosomal-metadata-search.yml job-level repository/fork-ID if guard, absence of concurrency, absence of push trigger, absence of setup-python, and artifact name without run_id.",
+      "Preserve t06-pgx-qualification.yml cancel-in-progress: true and python (vs python3) invocation.",
+      "Preserve t05-v01-v02-qualification.yml conditional unittest (qualify mode only, not check-manifest) and absence of PYTHONPATH=scripts.",
+      "Do not modify scripts/tests/test_actionlint_self_repository.py expectations for publish-hf.yml."
+    ]
+  },
+  "post_consolidation_workflow_count": 61,
+  "package_2_ownership_note": "Pre/post WP ownership counts reflect the baseline at 6fd9cca9 prior to Package 2; Package 2 assigns reusable-python-qualification.yml and the 6 consolidated callers to WP-T08-MEDALLION-CONTRACTS-01."
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-T09-STORAGE-QUALIFICATION-01",
+  "current_status": "received",
+  "recommended_status": "received",
+  "eligible_for_received": true,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 404,
+  "pull_requests_audited": [
+    404
+  ],
+  "source_sha": "6d7bb8a28f1d709ae8340d7309be2186bfbc65c3",
+  "head_sha": "3aec355bea6a6c6d45e849a72cadcf5fac7b910b",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 404,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "missing_sourced_kinds_for_received": []
+  },
+  "observed_pull_requests": [
+    {
+      "number": 404,
+      "title": "Qualify portable Parquet exports from medallion storage candidates",
+      "state": "MERGED",
+      "branch": "feat/t09-storage-portability-20261218",
+      "base_branch": "main",
+      "merged_at": "2026-12-18T14:10:08Z",
+      "head_sha": "3aec355bea6a6c6d45e849a72cadcf5fac7b910b",
+      "merge_commit_sha": "6d7bb8a28f1d709ae8340d7309be2186bfbc65c3",
+      "changed_files_count": 14,
+      "changed_files": [
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+        "research/qualification/storage-portability-2026-12-18/README.md",
+        "research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "research/qualification/storage-portability-2026-12-18/receipts/baseline.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/current-main-18eef.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/pyarrow-only-replay.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/run-01-command.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/run-01.json",
+        "research/qualification/storage-portability-2026-12-18/receipts/runtime.json",
+        "research/qualification/storage-portability-2026-12-18/reviews/review.json",
+        "research/qualification/storage-portability-2026-12-18/reviews/review.md",
+        "research/storage-evolution-2026-12-18.md"
+      ],
+      "head_runs": [
+        {
+          "run_id": 50310238847,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T13:58:48Z"
+        },
+        {
+          "run_id": 50310238864,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T13:58:48Z"
+        },
+        {
+          "run_id": 50310238826,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T13:58:48Z"
+        },
+        {
+          "run_id": 50310239675,
+          "workflow_name": "Repository assurance qualification",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T13:58:49Z"
+        },
+        {
+          "run_id": 50310238872,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T13:58:48Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 50312282279,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312282435,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312282629,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312282310,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312283316,
+          "workflow_name": "Repository assurance qualification",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312282290,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        },
+        {
+          "run_id": 50312282513,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-18T14:10:11Z"
+        }
+      ],
+      "merge_runs_total": 8
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": "research/qualification/study-pipeline-2026-12-18/pr404-receiving.json",
+    "receiving_sha256": "1f5c66f0703ddec98866989b2237bee8262d33f6015575882376d120e1cd4d96",
+    "acceptance_path": "research/qualification/storage-portability-2026-12-18/reviews/review.json",
+    "acceptance_sha256": "2c385e987e7bbf042d0befcda75d41603f688fccacb649ec9021330a39223ca9"
+  },
+  "blocking_gaps": [],
+  "notes": [
+    "All 10 acceptance criteria are bounded and met; pr404-receiving.json verifies 14/14 blobs, tree a45f2328, native hook 50310238872 (44/44), main Strict 50312282513 (44/44), and 6/6 relevant main workflows.",
+    "Publish run 50312282310 (queued at snapshot time in pr404-receiving.json) subsequently completed with conclusion=success on GitHub.",
+    "Already satisfies work_package_receiving_audit.py for received (unique PR #404, sourced acceptance+receiving from PR392); add pr404-receiving.json (source_sha 6d7bb8a2...) when flipping review -> received.",
+    "Local clone is shallow, so git merge-base could not verify 6d7bb8a2 locally; verified via gh pr view and pr404-receiving.json.",
+    "Reconciled at main a97322e77e5b295cda967bfcc4a57fa911ea9ef4: WP-T09-STORAGE-QUALIFICATION-01.json transitioned review -> received with this receipt bound as kind='receiving' (source_sha 6d7bb8a28f1d709ae8340d7309be2186bfbc65c3), preserving all existing evidence and exclusions."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "review",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z",
+  "pre_transition_blocking_gaps": []
+}

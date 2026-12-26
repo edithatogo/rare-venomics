@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-DOCUMENT-INTAKE-QUAL-01",
+  "current_status": "received",
+  "recommended_status": "received",
+  "eligible_for_received": true,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 471,
+  "pull_requests_audited": [
+    471
+  ],
+  "source_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+  "head_sha": "a9a1e87f9343c1b440c3bf745188397f9c2f4f95",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": null,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [
+      "receiving"
+    ],
+    "missing_sourced_kinds_for_received": [
+      "acceptance"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 471,
+      "title": "Fix sparse OCR rendering for the document intake check",
+      "state": "MERGED",
+      "branch": "fix/document-intake-table-rules",
+      "base_branch": "main",
+      "merged_at": "2026-12-25T06:29:12Z",
+      "head_sha": "a9a1e87f9343c1b440c3bf745188397f9c2f4f95",
+      "merge_commit_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+      "changed_files_count": 8,
+      "changed_files": [
+        "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
+        "research/qualification/document-intake-2026-12-17/README.md",
+        "research/qualification/document-intake-2026-12-17/render-review-2026-12-25.json",
+        "scripts/document_intake.py",
+        "scripts/tests/test_document_intake.py",
+        "tools/document-intake/README.md",
+        "tools/document-intake/run_model.py",
+        "tools/document-intake/test_run_model.py"
+      ],
+      "head_runs": [
+        {
+          "run_id": 51739759974,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:00Z"
+        },
+        {
+          "run_id": 51739759963,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:00Z"
+        },
+        {
+          "run_id": 51739755729,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:28:58Z"
+        },
+        {
+          "run_id": 51739759992,
+          "workflow_name": "Document intake qualification",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:00Z"
+        },
+        {
+          "run_id": 51739759966,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:00Z"
+        },
+        {
+          "run_id": 51739759964,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:00Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 51739791110,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:15Z"
+        },
+        {
+          "run_id": 51739791206,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:15Z"
+        },
+        {
+          "run_id": 51739789882,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:14Z"
+        },
+        {
+          "run_id": 51739791109,
+          "workflow_name": "Document intake qualification",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:14Z"
+        },
+        {
+          "run_id": 51739791104,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:15Z"
+        },
+        {
+          "run_id": 51739791095,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:14Z"
+        },
+        {
+          "run_id": 51739791086,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:14Z"
+        },
+        {
+          "run_id": 51739791096,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T06:29:14Z"
+        }
+      ],
+      "merge_runs_total": 12
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": "research/qualification/document-intake-2026-12-17/hosted-baseline-2026-12-18.json",
+    "receiving_sha256": "18709d2d8cdf00be988edf085f1e31aedb411ec5889f302395ebab64ac0f4914",
+    "acceptance_path": "research/qualification/document-intake-2026-12-17/render-review-2026-12-25.json",
+    "acceptance_sha256": "5172d26654446ac1c01e1e142eca65184145506766ba6add44ce7e7eccb03111"
+  },
+  "blocking_gaps": [],
+  "notes": [
+    "All 6 PR #471 head runs (including Document intake qualification 51739759992) and all 8 merge push/dynamic runs (including Document intake qualification 51739791109, Strict CI 51739791096, Publish 51739791095) succeeded.",
+    "R06-03 in render-review-2026-12-25.json was held strictly pending hosted PR and main execution of Document intake qualification, which are now observed green.",
+    "PR #452 (6c9d7cdd) was prior intermediate merge; PR #471 is the closing sparse-OCR fix merge and is unclaimed by any other WP.",
+    "PaddleOCR-VL-1.8 crop recognition remains explicitly manual/separate; no real-source or issue-action claims made.",
+    "Reconciled at main a97322e77e5b295cda967bfcc4a57fa911ea9ef4: WP-DOCUMENT-INTAKE-QUAL-01.json set pull_request=471 and transitioned review -> received with this receipt bound as source_sha-bound kind='acceptance' and kind='receiving' (source_sha a847f97b4cd3c75aa843560a8e51d488b2b81b9f)."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "review",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z",
+  "pre_transition_blocking_gaps": [
+    "pull_request is currently null in WP-DOCUMENT-INTAKE-QUAL-01.json; must be set to 471 (unique).",
+    "Currently lacks a source_sha-bound kind='acceptance' evidence entry required by work_package_receiving_audit.py for status='received'.",
+    "Artifact 17829439244 (document-intake-a847f97b4cd3c75aa843560a8e51d488b2b81b9f-51739791109, 14137 bytes) from merge run 51739791109 should be byte-verified during Package 2 commit if desired, though workflow succeeded."
+  ]
+}

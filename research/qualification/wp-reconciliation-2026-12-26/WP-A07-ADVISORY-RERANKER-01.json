@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-A07-ADVISORY-RERANKER-01",
+  "current_status": "received",
+  "recommended_status": "received",
+  "eligible_for_received": true,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 445,
+  "pull_requests_audited": [
+    445
+  ],
+  "source_sha": "e23798046b84b0835ecefe3e6e26034762da7697",
+  "head_sha": "6516edf4d30cd1017d80207fe5e8d5bed1dfee1f",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 445,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [
+      "execution",
+      "implementation"
+    ],
+    "missing_sourced_kinds_for_received": [
+      "acceptance",
+      "receiving"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 445,
+      "title": "feat(a07): connect dense retrieval to the advisory reranker",
+      "state": "MERGED",
+      "branch": "feat/advisory-dense-adapter-20261220",
+      "base_branch": "main",
+      "merged_at": "2026-12-20T17:28:24Z",
+      "head_sha": "6516edf4d30cd1017d80207fe5e8d5bed1dfee1f",
+      "merge_commit_sha": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "changed_files_count": 17,
+      "changed_files": [
+        ".github/workflows/advisory-triage.yml",
+        "conductor/tracks/t00-advisory-reranker/plan.md",
+        "conductor/tracks/t00-assurance/dense-retrieval.md",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
+        "research/qualification/advisory-reranker-2026-12-17/README.md",
+        "research/qualification/advisory-reranker-2026-12-17/dense-adapter-review.json",
+        "research/qualification/advisory-reranker-2026-12-17/real-task-reference-protocol.md",
+        "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+        "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
+        "research/qualification/dense-retrieval-2026-12-17/README.md",
+        "scripts/advisory_reference_evaluation.py",
+        "scripts/advisory_triage.py",
+        "scripts/dense_retrieval.py",
+        "scripts/tests/test_advisory_reference_evaluation.py",
+        "scripts/tests/test_advisory_triage.py",
+        "scripts/tests/test_dense_retrieval.py"
+      ],
+      "head_runs": [
+        {
+          "run_id": 50655758787,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:44Z"
+        },
+        {
+          "run_id": 50655758685,
+          "workflow_name": "A07 hosted operational telemetry",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:43Z"
+        },
+        {
+          "run_id": 50655758633,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:43Z"
+        },
+        {
+          "run_id": 50655756462,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:42Z"
+        },
+        {
+          "run_id": 50655758623,
+          "workflow_name": "Dense retrieval CPU pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:43Z"
+        },
+        {
+          "run_id": 50655758670,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:43Z"
+        },
+        {
+          "run_id": 50655758616,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:18:43Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 50656818015,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656818122,
+          "workflow_name": "A07 hosted operational telemetry",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656817992,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656817033,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656818035,
+          "workflow_name": "Dense retrieval CPU pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656817990,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656818090,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50683556543,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T21:40:14Z"
+        },
+        {
+          "run_id": 50656817995,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        },
+        {
+          "run_id": 50656818061,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T17:28:27Z"
+        }
+      ],
+      "merge_runs_total": 18
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+    "receiving_sha256": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+    "acceptance_path": "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
+    "acceptance_sha256": "733ecc026881e79a311c7e685e6b4375d45b9761dba883b503eefd3392cc1593"
+  },
+  "blocking_gaps": [],
+  "notes": [
+    "All 7 PR #445 head runs (including A07 advisory reranker pilot 50655758787, Dense retrieval CPU pilot 50655758623, Strict CI 50655758616) and all 10 relevant merge runs (including Strict CI 50656818061, Dense retrieval 50656818035, A07 advisory 50656818015, Publish 50656818090, scheduled Publish 50683556543) succeeded.",
+    "Acceptance items 9 and 16 explicitly defer real-task held-out evaluation, ModernBERT, calibration, and write policy to separately qualified future phases.",
+    "dense-adapter-review.json and reference-evaluation-review.json both carry source_review complete/no_remaining_blocker; bind committed acceptance + receiving receipts to transition cleanly to received.",
+    "Reconciled at main a97322e77e5b295cda967bfcc4a57fa911ea9ef4: WP-A07-ADVISORY-RERANKER-01.json verified pull_request=445 and transitioned active -> received with this receipt bound as source_sha-bound kind='acceptance' and kind='receiving' (source_sha e23798046b84b0835ecefe3e6e26034762da7697). Explicit exclusion added noting repository-assurance.yml (ID 445754373) was disabled_manually at 2026-12-20T07:15:03.000Z prior to PR #445 merge and did not run."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "active",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z",
+  "pre_transition_blocking_gaps": [
+    "Currently lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries required by work_package_receiving_audit.py for status='received'.",
+    "Repository assurance qualification did not run on PR #445 (workflow manually disabled 2026-12-20T07:15:03Z, prior to PR #445 merge at 17:28:24Z); unlike WP-A07-FIXED-WINDOW-01, acceptance text does not specifically mandate universal-health, but integrator should note this explicitly."
+  ]
+}

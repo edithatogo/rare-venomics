@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-OPEN-TOXICOLOGY-ROADMAP-01",
+  "current_status": "active",
+  "recommended_status": "active",
+  "eligible_for_received": false,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 463,
+  "pull_requests_audited": [
+    463
+  ],
+  "source_sha": "aa4c19250ebbff5c903de7ead54bafd7ea9d36f1",
+  "head_sha": "fd075036d570aeaffd0222483018db79b206342d",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 463,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [],
+    "missing_sourced_kinds_for_received": [
+      "acceptance",
+      "receiving"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 463,
+      "title": "docs(conductor): consolidate public evidence discovery and hosted archive-first lifecycle",
+      "state": "MERGED",
+      "branch": "docs/toxicology-epigenomics-discovery-plan-20261224",
+      "base_branch": "main",
+      "merged_at": "2026-12-24T13:14:45Z",
+      "head_sha": "fd075036d570aeaffd0222483018db79b206342d",
+      "merge_commit_sha": "aa4c19250ebbff5c903de7ead54bafd7ea9d36f1",
+      "changed_files_count": 2,
+      "changed_files": [
+        "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+        "conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json"
+      ],
+      "head_runs": [
+        {
+          "run_id": 51589614160,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T12:56:43Z"
+        },
+        {
+          "run_id": 51589614087,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T12:56:43Z"
+        },
+        {
+          "run_id": 51589606706,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T12:56:40Z"
+        },
+        {
+          "run_id": 51589614104,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-24T12:56:43Z"
+        },
+        {
+          "run_id": 51589614236,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T12:56:43Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 51592568760,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51592568560,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51592567174,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51592568626,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51592568685,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51600501241,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-24T14:03:16Z"
+        },
+        {
+          "run_id": 51682514179,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-24T22:59:31Z"
+        },
+        {
+          "run_id": 51592568595,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        },
+        {
+          "run_id": 51592568809,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T13:14:48Z"
+        }
+      ],
+      "merge_runs_total": 19
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": null,
+    "receiving_sha256": null,
+    "acceptance_path": null,
+    "acceptance_sha256": null
+  },
+  "blocking_gaps": [
+    "WP JSON has evidence: [] (zero evidence entries bound).",
+    "PR #463 head run 51589614104 and merge run 51592568626 of FAIR software advisory assessment BOTH failed (pre-#468 Docutils break); two subsequent scheduled Publish runs (51600501241, 51682514179) also failed.",
+    "Repository assurance qualification did not run (disabled_manually).",
+    "Active roadmap package owns 10 paths at main a97322e7 (down from 13 at 6fd9cca after 3 paths transferred to WP-T08-MEDALLION-CONTRACTS-01) including .github/workflows/public-context-qualification.yml (no run on PR #463; last run 51430523869 on 2026-12-23) and ongoing acceptance items (e.g., Nextflow adoption gate, independent planning/receiving review)."
+  ],
+  "notes": [
+    "PR #463 merged only 2 planning docs (open-toxinology-roadmap.md and WP-OPEN-TOXICOLOGY-ROADMAP-01.json); Strict CI 51592568809, Assurance deterministic gates 51592568560, Scorecard 51592568595, CodeQL 51592567174, and push Publish 51592568685 succeeded.",
+    "Keep status='active' unless the owner explicitly scopes a planning-only closeout accepting the pre-#468 FAIR failure and supplies acceptance/receiving evidence.",
+    "Between 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f and a97322e77e5b295cda967bfcc4a57fa911ea9ef4, conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json transferred 3 writer paths (WP-OPEN-TOXICOLOGY-ROADMAP-01.json, research/qualification/public-graphrag-relevance-2026-12-23/README.md, scripts/tests/test_public_graphrag_relevance.py) to WP-T08-MEDALLION-CONTRACTS-01 and added an exclusion note; that newer live manifest content is preserved untouched."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "active",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z"
+}

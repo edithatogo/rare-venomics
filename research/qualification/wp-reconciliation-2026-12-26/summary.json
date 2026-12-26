@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "record_type": "package_2_wp_reconciliation_summary",
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "repository_assurance_workflow_state": {
+    "workflow_id": 445754373,
+    "path": ".github/workflows/repository-assurance.yml",
+    "state": "disabled_manually",
+    "updated_at": "2026-12-20T07:15:03.000Z"
+  },
+  "pre_existing_audit_findings_outside_pkg2": [],
+  "prior_audit_findings_at_6fd9cca_resolved_by_a97322e7": [
+    {
+      "code": "evidence_sha256_mismatch",
+      "package_id": "WP-T09-ENVENOMATION-INTAKE-01",
+      "detail": ".github/workflows/publish-hf.yml: expected 5d526ba29336, got 8687b7504f9d"
+    },
+    {
+      "code": "evidence_sha256_mismatch",
+      "package_id": "WP-T09-ENVENOMATION-INTAKE-01",
+      "detail": "tools/hf-release/tests/test_silver_workflow.py: expected 6c5b3a4c1cc3, got d8499ee87ca8"
+    }
+  ],
+  "target_wp_changes_between_6fd9cca_and_a97322e7": {
+    "changed": [
+      {
+        "package_id": "WP-OPEN-TOXICOLOGY-ROADMAP-01",
+        "path": "conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json",
+        "change": "3 writer paths transferred to WP-T08-MEDALLION-CONTRACTS-01 (WP-OPEN-TOXICOLOGY-ROADMAP-01.json, research/qualification/public-graphrag-relevance-2026-12-23/README.md, scripts/tests/test_public_graphrag_relevance.py) and transfer exclusion appended; live file preserved untouched."
+      }
+    ],
+    "unchanged_count": 7
+  },
+  "counts": {
+    "audited_packages": 8,
+    "eligible_for_received": 4,
+    "stay_active": 4
+  },
+  "packages": [
+    {
+      "package_id": "WP-T09-STORAGE-QUALIFICATION-01",
+      "pull_requests": [
+        404
+      ],
+      "prior_status": "review",
+      "current_status": "received",
+      "recommended_status": "received",
+      "eligible_for_received": true,
+      "primary_source_sha": "6d7bb8a28f1d709ae8340d7309be2186bfbc65c3",
+      "blocking_gaps_count": 0,
+      "blocking_gaps": [],
+      "pre_transition_blocking_gaps": [],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "receipt_sha256": "75299b190af0806fc733fbcc7067473db89c4181c622c3ae7c3f9a29330ea097",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-DOCUMENT-INTAKE-QUAL-01",
+      "pull_requests": [
+        471
+      ],
+      "prior_status": "review",
+      "current_status": "received",
+      "recommended_status": "received",
+      "eligible_for_received": true,
+      "primary_source_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+      "blocking_gaps_count": 0,
+      "blocking_gaps": [],
+      "pre_transition_blocking_gaps": [
+        "pull_request is currently null in WP-DOCUMENT-INTAKE-QUAL-01.json; must be set to 471 (unique).",
+        "Currently lacks a source_sha-bound kind='acceptance' evidence entry required by work_package_receiving_audit.py for status='received'.",
+        "Artifact 17829439244 (document-intake-a847f97b4cd3c75aa843560a8e51d488b2b81b9f-51739791109, 14137 bytes) from merge run 51739791109 should be byte-verified during Package 2 commit if desired, though workflow succeeded."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-DOCUMENT-INTAKE-QUAL-01.json",
+      "receipt_sha256": "2c7284cac0b5c251d39159c4b92ce45d5919fd583efcf629c63833e7c2ae0920",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-ASSURANCE-PRIVACY-ADOPTION-01",
+      "pull_requests": [
+        449
+      ],
+      "prior_status": "active",
+      "current_status": "received",
+      "recommended_status": "received",
+      "eligible_for_received": true,
+      "primary_source_sha": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+      "blocking_gaps_count": 0,
+      "blocking_gaps": [],
+      "pre_transition_blocking_gaps": [
+        "Currently lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries required by work_package_receiving_audit.py for status='received'."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+      "receipt_sha256": "ef6c92e614da929aa4e093267f536a5f9b7947401466eddb2312546959cf91d7",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-A07-ADVISORY-RERANKER-01",
+      "pull_requests": [
+        445
+      ],
+      "prior_status": "active",
+      "current_status": "received",
+      "recommended_status": "received",
+      "eligible_for_received": true,
+      "primary_source_sha": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "blocking_gaps_count": 0,
+      "blocking_gaps": [],
+      "pre_transition_blocking_gaps": [
+        "Currently lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries required by work_package_receiving_audit.py for status='received'.",
+        "Repository assurance qualification did not run on PR #445 (workflow manually disabled 2026-12-20T07:15:03Z, prior to PR #445 merge at 17:28:24Z); unlike WP-A07-FIXED-WINDOW-01, acceptance text does not specifically mandate universal-health, but integrator should note this explicitly."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-A07-ADVISORY-RERANKER-01.json",
+      "receipt_sha256": "542a880088159c1e91f61c084c22f679b996fc2ad87aa492d5e50f10ec7a3576",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-A07-FIXED-WINDOW-01",
+      "pull_requests": [
+        456
+      ],
+      "prior_status": "active",
+      "current_status": "active",
+      "recommended_status": "active",
+      "eligible_for_received": false,
+      "primary_source_sha": "8a82f212ed4dc386fa41d0a7743272a934554946",
+      "blocking_gaps_count": 3,
+      "blocking_gaps": [
+        "Acceptance criterion 10 explicitly requires 'actual universal-health success for the repaired current-base candidate'.",
+        ".github/workflows/repository-assurance.yml (ID 445754373) remains disabled_manually (updated_at 2026-12-20T07:15:03.000Z); neither PR #456 head 5dc4f9a0 nor merge 8a82f212 ran Repository assurance qualification.",
+        "Also lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-A07-FIXED-WINDOW-01.json",
+      "receipt_sha256": "9c5d489b6534f7be143f68a0c58898c1940f926c9a2fb99e50778a10716092a8",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-OPEN-TOXICOLOGY-ROADMAP-01",
+      "pull_requests": [
+        463
+      ],
+      "prior_status": "active",
+      "current_status": "active",
+      "recommended_status": "active",
+      "eligible_for_received": false,
+      "primary_source_sha": "aa4c19250ebbff5c903de7ead54bafd7ea9d36f1",
+      "blocking_gaps_count": 4,
+      "blocking_gaps": [
+        "WP JSON has evidence: [] (zero evidence entries bound).",
+        "PR #463 head run 51589614104 and merge run 51592568626 of FAIR software advisory assessment BOTH failed (pre-#468 Docutils break); two subsequent scheduled Publish runs (51600501241, 51682514179) also failed.",
+        "Repository assurance qualification did not run (disabled_manually).",
+        "Active roadmap package owns 10 paths at main a97322e7 (down from 13 at 6fd9cca after 3 paths transferred to WP-T08-MEDALLION-CONTRACTS-01) including .github/workflows/public-context-qualification.yml (no run on PR #463; last run 51430523869 on 2026-12-23) and ongoing acceptance items (e.g., Nextflow adoption gate, independent planning/receiving review)."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-OPEN-TOXICOLOGY-ROADMAP-01.json",
+      "receipt_sha256": "29b844c9a33eeb6f5d40abfd9bf26c51c42c153aa25923e16ee4064e5b22d50a",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-T08-SEARCHRIGHT-CATALOGUE-01",
+      "pull_requests": [
+        469
+      ],
+      "prior_status": "active",
+      "current_status": "active",
+      "recommended_status": "active",
+      "eligible_for_received": false,
+      "primary_source_sha": "48c7a8665195eed48530cf41cd6f997c4edb84a0",
+      "blocking_gaps_count": 3,
+      "blocking_gaps": [
+        "Acceptance criterion 8 (RV-A1) explicitly requires 'A separate reviewed source-bound canary' plus independent review and protected receiving.",
+        "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-2026-12-25.md (merged in PR #469) explicitly states: 'Status: prepared, not executed or accepted.'",
+        "None of the 32 existing evidence entries carry source_sha; lacks both source_sha-bound acceptance and receiving receipts."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+      "receipt_sha256": "5215de20148c1f0cf04756699e954f88f25bb912cddee812c1a8a367658645c1",
+      "scientific_admission": false
+    },
+    {
+      "package_id": "WP-ASSURANCE-01",
+      "pull_requests": [
+        468,
+        473
+      ],
+      "prior_status": "active",
+      "current_status": "active",
+      "recommended_status": "active",
+      "eligible_for_received": false,
+      "primary_source_sha": "1fda9bd06822dbafe39b375726d480682be2dab8",
+      "blocking_gaps_count": 2,
+      "blocking_gaps": [
+        "Parent Assurance package remains active by design for open issues #420 (Scorecard alert #7 / OpenSSF Passing), #418 (Branch-Protection #1), #417 (Code-Review #5), #416 (Maintained #6), and wider A01-A08 controls.",
+        "PR #473 merge commit 1fda9bd0 has CANCELLED Strict CI (51748205161) and FAILED Publish reviewed medallion release (51748205485); PR #473 head runs (5/5) succeeded, and PR #468 merge runs (9/9) all succeeded."
+      ],
+      "receipt_path": "research/qualification/wp-reconciliation-2026-12-26/WP-ASSURANCE-01.json",
+      "receipt_sha256": "31a67ff2f947d7c5e9b602afa1eec86b880a19e22c93487787490e81995f3249",
+      "scientific_admission": false
+    }
+  ]
+}

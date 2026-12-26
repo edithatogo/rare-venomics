@@ -33,6 +33,34 @@ MODULAR_WORKFLOWS = (
     ".github/workflows/medallion-graphrag-orchestrator.yml",
 )
 
+REUSABLE_PYTHON_QUALIFICATION = ".github/workflows/reusable-python-qualification.yml"
+PYTHON_QUALIFICATION_CALLERS: tuple[tuple[str, str, str, int, bool], ...] = (
+    (".github/workflows/t01-t07-qualification.yml", "t01-t07-qualification", "t01-t07", 20, True),
+    (".github/workflows/t03-t04-qualification.yml", "t03-t04-qualification", "t03-t04", 30, True),
+    (
+        ".github/workflows/t05-v01-v02-qualification.yml",
+        "t05-v01-v02-qualification",
+        "t05-v01-v02",
+        30,
+        True,
+    ),
+    (".github/workflows/t06-pgx-qualification.yml", "t06-pgx-qualification", "t06-pgx", 20, True),
+    (
+        ".github/workflows/t02-selected40-bundle-check.yml",
+        "t02-selected40-bundle-check",
+        "t02-selected40",
+        15,
+        True,
+    ),
+    (
+        ".github/workflows/t01-lysosomal-metadata-search.yml",
+        "metadata-only",
+        "t01-lysosomal-metadata",
+        20,
+        False,
+    ),
+)
+
 
 class TestModularWorkflows(unittest.TestCase):
     def test_consumers_share_exact_handoffs(self) -> None:
@@ -516,6 +544,167 @@ class TestModularWorkflows(unittest.TestCase):
         self.assertIn("pattern: medallion-scientific-attempt-*", workflow)
         self.assertIn("name: medallion-scientific-gold-", workflow)
         self.assertIn("path: artifacts/scientific/gold/", workflow)
+
+    def test_python_qualification_workflows_pass_a02_and_a07(self) -> None:
+        targets = (
+            REUSABLE_PYTHON_QUALIFICATION,
+            *(caller[0] for caller in PYTHON_QUALIFICATION_CALLERS),
+        )
+        for rel_path in targets:
+            wf_path = ROOT / rel_path
+            self.assertTrue(wf_path.is_file(), f"Missing workflow: {rel_path}")
+            _summary, findings = a02.audit_workflow_file(ROOT, wf_path)
+            self.assertEqual(findings, [], f"A02 findings in {rel_path}: {findings}")
+
+        snapshot = ROOT / "research/qualification/assurance-2026-12-11/operations-input.json"
+        result = a07.run_audit(ROOT, snapshot, source_revision="0" * 40)
+        wba = result["workflow_budget_audit"]
+        self.assertEqual(wba["budget_violation_count"], 0)
+        self.assertEqual(wba["cron_schedule_audit"]["utc_collision_count"], 0)
+        self.assertGreaterEqual(wba["workflow_count"], 41)
+
+    def test_python_qualification_callers_use_immutable_self_refs(self) -> None:
+        expected_ref = "$/" + REUSABLE_PYTHON_QUALIFICATION
+        for (
+            rel_path,
+            job_id,
+            profile,
+            timeout_minutes,
+            _setup_python,
+        ) in PYTHON_QUALIFICATION_CALLERS:
+            with self.subTest(workflow=rel_path):
+                doc = yaml.safe_load((ROOT / rel_path).read_text(encoding="utf-8"))
+                self.assertEqual(doc["permissions"], {"contents": "read"})
+                jobs = doc["jobs"]
+                self.assertEqual(list(jobs.keys()), [job_id])
+                job = jobs[job_id]
+                self.assertNotIn("steps", job)
+                self.assertEqual(job["permissions"], {"contents": "read"})
+                uses_ref = str(job["uses"])
+                self.assertEqual(uses_ref, expected_ref)
+                self.assertNotIn("@", uses_ref)
+                self.assertFalse(uses_ref.startswith("./"))
+                self.assertEqual(job["with"]["profile"], profile)
+                self.assertEqual(job["with"]["timeout_minutes"], timeout_minutes)
+
+                triggers = doc.get("on", doc.get(True))
+                if rel_path.endswith("t01-lysosomal-metadata-search.yml"):
+                    self.assertNotIn("push", triggers)
+                    self.assertNotIn("concurrency", doc)
+                    guard = str(job["if"])
+                    self.assertIn("github.repository == 'edithatogo/rare-venomics'", guard)
+                    self.assertIn("1467227964", guard)
+                    self.assertIn("refs/heads/main", guard)
+                elif rel_path.endswith("t06-pgx-qualification.yml"):
+                    self.assertTrue(doc["concurrency"]["cancel-in-progress"])
+                elif rel_path.endswith("t03-t04-qualification.yml"):
+                    self.assertIn("inputs.bundle_path", str(job["with"]["manifest_path"]))
+
+    def test_python_qualification_rejects_invalid_profiles_and_maps_known_ones(self) -> None:
+        reusable = yaml.safe_load(
+            (ROOT / REUSABLE_PYTHON_QUALIFICATION).read_text(encoding="utf-8")
+        )
+        self.assertEqual(reusable["permissions"], {"contents": "read"})
+        qualify_job = reusable["jobs"]["qualify"]
+        self.assertEqual(qualify_job["permissions"], {"contents": "read"})
+        self.assertEqual(qualify_job["timeout-minutes"], 30)
+        upload_step = qualify_job["steps"][-1]
+        self.assertEqual(upload_step["if"], "always() && steps.profile.outcome == 'success'")
+
+        meta_script = self.workflow_script(
+            "reusable-python-qualification.yml",
+            "Configure allowlisted profile metadata",
+        )
+        exec_script = self.workflow_script(
+            "reusable-python-qualification.yml",
+            "Execute allowlisted qualification profile",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            for (
+                _rel_path,
+                _job_id,
+                profile,
+                timeout_min,
+                setup_python,
+            ) in PYTHON_QUALIFICATION_CALLERS:
+                out_file = Path(tmp) / f"{profile}.out"
+                res = subprocess.run(
+                    ["bash", "-c", meta_script],
+                    env={
+                        **os.environ,
+                        "PROFILE": profile,
+                        "TIMEOUT_MINUTES": str(timeout_min),
+                        "GITHUB_OUTPUT": str(out_file),
+                        "GITHUB_SHA": "a" * 40,
+                        "GITHUB_RUN_ID": "42",
+                        "RUNNER_TEMP": tmp,
+                    },
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(res.returncode, 0, res.stderr)
+                parsed = dict(
+                    line.split("=", 1) for line in out_file.read_text(encoding="utf-8").splitlines()
+                )
+                self.assertEqual(parsed["setup_python"], "true" if setup_python else "false")
+                if profile == "t01-lysosomal-metadata":
+                    self.assertEqual(
+                        parsed["artifact_name"], f"lysosomal-metadata-receipt-{'a' * 40}"
+                    )
+                else:
+                    self.assertTrue(parsed["artifact_name"].endswith(f"-{'a' * 40}-42"))
+
+            for bad_timeout in ("0", "-5", "abc", "16"):
+                out_file = Path(tmp) / "bad-timeout.out"
+                out_file.write_text("", encoding="utf-8")
+                with self.subTest(timeout_minutes=bad_timeout):
+                    res = subprocess.run(
+                        ["bash", "-c", meta_script],
+                        env={
+                            **os.environ,
+                            "PROFILE": "t02-selected40",
+                            "TIMEOUT_MINUTES": bad_timeout,
+                            "GITHUB_OUTPUT": str(out_file),
+                            "GITHUB_SHA": "a" * 40,
+                            "GITHUB_RUN_ID": "42",
+                            "RUNNER_TEMP": tmp,
+                        },
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertNotEqual(res.returncode, 0)
+                    self.assertIn("Invalid timeout_minutes", res.stderr)
+
+            for bad_profile in ("", "unknown-profile", "t01-t07; id", "../t01-t07"):
+                out_file = Path(tmp) / "invalid.out"
+                out_file.write_text("", encoding="utf-8")
+                for label, script in (("metadata", meta_script), ("execute", exec_script)):
+                    with self.subTest(step=label, profile=bad_profile):
+                        res = subprocess.run(
+                            ["bash", "-c", script],
+                            env={
+                                **os.environ,
+                                "PROFILE": bad_profile,
+                                "TIMEOUT_MINUTES": "20",
+                                "GITHUB_OUTPUT": str(out_file),
+                                "GITHUB_SHA": "a" * 40,
+                                "GITHUB_RUN_ID": "42",
+                                "RUNNER_TEMP": tmp,
+                                "EVENT_NAME": "workflow_dispatch",
+                                "INPUT_MODE": "",
+                                "INPUT_SUITE": "",
+                                "MANIFEST_PATH": "",
+                                "EXPECTED_SHA256": "",
+                            },
+                            capture_output=True,
+                            text=True,
+                            check=False,
+                        )
+                        self.assertNotEqual(res.returncode, 0)
+                        self.assertIn("Unsupported qualification profile:", res.stderr)
+                        self.assertEqual(out_file.read_text(encoding="utf-8"), "")
 
 
 if __name__ == "__main__":

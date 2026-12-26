@@ -124,7 +124,7 @@ scientific and external certification acceptance remain distinct.
 - [x] Verify a scheduled discovery write and its merged report independently
   of the manual run. Check branch recovery, advancing main, ambiguous PRs
   and failed API calls separately in the existing 14 shell fixtures.
-- [ ] Consolidate other redundant single-purpose workflows only after matching
+- [x] Consolidate other redundant single-purpose workflows only after matching
   triggers, permissions, source pins, resource budgets and acceptance gates.
   Keep the trusted Hub publisher and independent scientific/privacy lanes
   separate.
@@ -146,7 +146,13 @@ accepts `contact-review` with the public study retry option to recheck 20
 text files without repeating the other 232 identity checks. It has no
 publication permission. The [review record](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.md)
 covers that selection and the handling of incomplete checks.
-The broader workflow milestone remains open.
+On 26 December six unowned read-only Python qualification workflows were
+consolidated behind `reusable-python-qualification.yml` in
+[the workflow consolidation audit][workflow-audit], keeping the trusted
+publisher and scientific/privacy lanes separate and completing
+`T00.modular_workflows`.
+
+[workflow-audit]: ../../../research/qualification/modular-workflows-2026-12-26/workflow-consolidation-audit.md
 
 [schedule-run]: https://github.com/edithatogo/rare-venomics/actions/runs/51063605079
 [schedule-pr]: https://github.com/edithatogo/rare-venomics/pull/459

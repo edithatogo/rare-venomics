@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-T08-SEARCHRIGHT-CATALOGUE-01",
+  "current_status": "active",
+  "recommended_status": "active",
+  "eligible_for_received": false,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 469,
+  "pull_requests_audited": [
+    469
+  ],
+  "source_sha": "48c7a8665195eed48530cf41cd6f997c4edb84a0",
+  "head_sha": "99282f08d0d8fb06087ddd2f4d78700a2edd6cdf",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 469,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [],
+    "missing_sourced_kinds_for_received": [
+      "acceptance",
+      "receiving"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 469,
+      "title": "feat(catalogue): qualify RV-A1 reviewed rare-disease registration",
+      "state": "MERGED",
+      "branch": "impl/t08-rv-a1-reviewed-registration-20261225",
+      "base_branch": "main",
+      "merged_at": "2026-12-25T03:58:31Z",
+      "head_sha": "99282f08d0d8fb06087ddd2f4d78700a2edd6cdf",
+      "merge_commit_sha": "48c7a8665195eed48530cf41cd6f997c4edb84a0",
+      "changed_files_count": 6,
+      "changed_files": [
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+        "research/qualification/searchright-catalogue-2026-12-18/prior-source-rv-a1-2026-12-25/searchright_catalogue_receive.py.txt",
+        "research/qualification/searchright-catalogue-2026-12-18/prior-source-rv-a1-2026-12-25/test_searchright_catalogue_receive.py.txt",
+        "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-2026-12-25.md",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/tests/test_searchright_catalogue_receive.py"
+      ],
+      "head_runs": [
+        {
+          "run_id": 51719193425,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:47Z"
+        },
+        {
+          "run_id": 51719193363,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:47Z"
+        },
+        {
+          "run_id": 51719191022,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:46Z"
+        },
+        {
+          "run_id": 51719193401,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:47Z"
+        },
+        {
+          "run_id": 51719193427,
+          "workflow_name": "Reviewed public catalogue refresh",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:47Z"
+        },
+        {
+          "run_id": 51719193350,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:44:47Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 51720842585,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720842608,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720841492,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:33Z"
+        },
+        {
+          "run_id": 51720842606,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720842600,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720842613,
+          "workflow_name": "Reviewed public catalogue refresh",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720842589,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        },
+        {
+          "run_id": 51720842597,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-25T03:58:34Z"
+        }
+      ],
+      "merge_runs_total": 13
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": null,
+    "receiving_sha256": null,
+    "acceptance_path": null,
+    "acceptance_sha256": null
+  },
+  "blocking_gaps": [
+    "Acceptance criterion 8 (RV-A1) explicitly requires 'A separate reviewed source-bound canary' plus independent review and protected receiving.",
+    "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-2026-12-25.md (merged in PR #469) explicitly states: 'Status: prepared, not executed or accepted.'",
+    "None of the 32 existing evidence entries carry source_sha; lacks both source_sha-bound acceptance and receiving receipts."
+  ],
+  "notes": [
+    "All 6 PR #469 head runs and all 8 merge runs (including Reviewed public catalogue refresh 51720842613, Strict CI 51720842597, FAIR 51720842606, Publish 51720842600, Scorecard 51720842589, CodeQL 51720841492) succeeded.",
+    "Keep status='active' until the RV-A1 canary (GSE191274 read-only replay) is executed, independently reviewed, and recorded with source_sha-bound acceptance and receiving receipts."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "active",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z"
+}

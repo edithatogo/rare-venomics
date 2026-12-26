@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-ASSURANCE-PRIVACY-ADOPTION-01",
+  "current_status": "received",
+  "recommended_status": "received",
+  "eligible_for_received": true,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 449,
+  "pull_requests_audited": [
+    449
+  ],
+  "source_sha": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+  "head_sha": "177e8797cf78435efbe4aeeff1f86a8fada3401e",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 449,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [
+      "implementation"
+    ],
+    "missing_sourced_kinds_for_received": [
+      "acceptance",
+      "receiving"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 449,
+      "title": "Adopt received privacy producer and qualify its isolated runtime",
+      "state": "MERGED",
+      "branch": "fix/privacy-producer-adoption-20261220",
+      "base_branch": "main",
+      "merged_at": "2026-12-20T04:32:56Z",
+      "head_sha": "177e8797cf78435efbe4aeeff1f86a8fada3401e",
+      "merge_commit_sha": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+      "changed_files_count": 7,
+      "changed_files": [
+        ".github/workflows/ci.yml",
+        "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+        "research/ci-plan.md",
+        "research/qualification/privacy-producer-adoption-2026-12-20/prior-source/hooks.py.txt",
+        "scripts/hooks.py",
+        "scripts/tests/test_hooks.py"
+      ],
+      "head_runs": [
+        {
+          "run_id": 50576194010,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:17Z"
+        },
+        {
+          "run_id": 50576194027,
+          "workflow_name": "A07 hosted operational telemetry",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:17Z"
+        },
+        {
+          "run_id": 50576194001,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:17Z"
+        },
+        {
+          "run_id": 50576194029,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:17Z"
+        },
+        {
+          "run_id": 50576194314,
+          "workflow_name": "Repository assurance qualification",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:18Z"
+        },
+        {
+          "run_id": 50576194204,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T03:33:18Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 50581309744,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309743,
+          "workflow_name": "A07 hosted operational telemetry",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309730,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309759,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309768,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50584480046,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T05:10:04Z"
+        },
+        {
+          "run_id": 50581309937,
+          "workflow_name": "Repository assurance qualification",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309800,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        },
+        {
+          "run_id": 50581309718,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T04:32:59Z"
+        }
+      ],
+      "merge_runs_total": 9
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": null,
+    "receiving_sha256": null,
+    "acceptance_path": null,
+    "acceptance_sha256": null
+  },
+  "blocking_gaps": [],
+  "notes": [
+    "All 6 PR #449 head runs (including Repository assurance qualification 50576194314, Strict CI 50576194204) and all 9 merge runs (including Strict CI 50581309718, Repository assurance qualification 50581309937, Publish 50581309768, Scorecard 50581309800, scheduled Publish 50584480046) succeeded.",
+    "Acceptance item 8 explicitly anticipates reconciling acceptance and releasing the 6 writer reservations (scripts/hooks.py, test_hooks.py, ci.yml, ci-plan.md, manifest, prior-source snapshot) with the next substantive package.",
+    "Parent Assurance programme (WP-ASSURANCE-01) remains active.",
+    "Reconciled at main a97322e77e5b295cda967bfcc4a57fa911ea9ef4: WP-ASSURANCE-PRIVACY-ADOPTION-01.json verified pull_request=449 and transitioned active -> received with this receipt bound as source_sha-bound kind='acceptance' and kind='receiving' (source_sha a1c39bd9b4a285acb6f59090e357f6094fac0a19)."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "active",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z",
+  "pre_transition_blocking_gaps": [
+    "Currently lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries required by work_package_receiving_audit.py for status='received'."
+  ]
+}

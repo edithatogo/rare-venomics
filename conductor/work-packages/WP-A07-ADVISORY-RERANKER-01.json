@@ -1,7 +1,7 @@
 {
   "id": "WP-A07-ADVISORY-RERANKER-01",
   "objective": "Qualify the optional read-only public CPU advisory pipeline, connecting source-bound full-corpus dense retrieval to existing deterministic and lexical candidate selection and the request-bound reranker, and comparing declared source-bound relevance references, while preserving the original baseline and all independent task-quality and action-policy holds.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A07.operational_maturity"
   ],
@@ -118,6 +118,18 @@
       "path": "research/qualification/advisory-reranker-2026-12-17/reference-evaluation-review.json",
       "sha256": "733ecc026881e79a311c7e685e6b4375d45b9761dba883b503eefd3392cc1593",
       "source_sha": "26af923859e84bf36f8139ed2bad60a9f601ae79"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wp-reconciliation-2026-12-26/WP-A07-ADVISORY-RERANKER-01.json",
+      "sha256": "542a880088159c1e91f61c084c22f679b996fc2ad87aa492d5e50f10ec7a3576",
+      "source_sha": "e23798046b84b0835ecefe3e6e26034762da7697"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wp-reconciliation-2026-12-26/WP-A07-ADVISORY-RERANKER-01.json",
+      "sha256": "542a880088159c1e91f61c084c22f679b996fc2ad87aa492d5e50f10ec7a3576",
+      "source_sha": "e23798046b84b0835ecefe3e6e26034762da7697"
     }
   ],
   "exclusions": [
@@ -136,6 +148,7 @@
     "The reference-comparison continuation is received serially through this existing PR445 package. workflow_fit writes only the new advisory_reference_evaluation.py and its tests; root owns the protocol, review record and existing package/plan integration. Existing adapter and shared encoder ownership remain intact.",
     "The reference adapter reports agreement with caller-supplied annotations and supplied catalogue/package-source digests. Snapshot update-time partitions, declared review flags and syntactically valid protocol hashes do not authenticate original-triage text, annotation independence or a prior freeze. No real reference cohort or held-out evaluation is invented by this increment.",
     "For this serial reference-comparison increment, root extends only the existing advisory workflow's source/test path filters, offline contract invocation and source digest inventory. workflow_fit retains sole authorship of the new evaluator/test. Existing model execution, runner, runtime locks, read-only permissions and development comparisons remain unchanged.",
-    "Serial current-base repair retains the source-bound prior failures and actual 116-test/model run, incorporates received main and privacy PR449, and refreshes protocol/review hashes. workflow_fit delegates only the exact evaluator Ruff-format repair to dense_current_failures; root composes the received workflow and documentation/metadata changes. The final combined tree still requires fresh installed native-hook, full hosted and receiving-main qualification. Concurrent PR454's optional Python update remains with its existing owner and is not imported."
+    "Serial current-base repair retains the source-bound prior failures and actual 116-test/model run, incorporates received main and privacy PR449, and refreshes protocol/review hashes. workflow_fit delegates only the exact evaluator Ruff-format repair to dense_current_failures; root composes the received workflow and documentation/metadata changes. The final combined tree still requires fresh installed native-hook, full hosted and receiving-main qualification. Concurrent PR454's optional Python update remains with its existing owner and is not imported.",
+    "Package 2 receiving reconciliation (2026-12-26, observed main a97322e77e5b295cda967bfcc4a57fa911ea9ef4): .github/workflows/repository-assurance.yml (workflow ID 445754373) was disabled_manually at 2026-12-20T07:15:03.000Z prior to PR #445 merge (2026-12-20T17:28:24Z, merge commit e23798046b84b0835ecefe3e6e26034762da7697) and did not run on PR #445. All 7 PR #445 head runs and 10 relevant merge runs succeeded; real-task held-out evaluation, ModernBERT, calibration and write policy remain deferred to separately qualified future phases, with no scientific admission or milestone promotion."
   ]
 }

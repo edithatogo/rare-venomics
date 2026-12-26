@@ -113,15 +113,12 @@
         "scripts/tests/test_rare_disease_graph.py",
         "scripts/tests/test_rare_disease_batch.py",
         "scripts/tests/test_rare_disease_integration.py",
-        "research/qualification/bronze-backup-reconciliation-2026-12-19/",
         "scripts/acquisition_batch.py",
         "scripts/tests/test_acquisition_batch.py",
         "research/acquisition-batches/pmc-supplements.json",
         "research/qualification/pmc-supplement-intake-2026-12-19/source-review.json",
         ".github/workflows/reusable-discovery-intake.yml",
         "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
-        "conductor/dependencies.json",
-        "conductor/tracks.md",
         "conductor/index.md",
         "tools/hf-release/reference_evidence.py",
         "tools/hf-release/tests/test_reference_evidence.py",
@@ -145,7 +142,6 @@
         "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
         "scripts/proteomexchange_source_inventory.py",
         "scripts/tests/test_proteomexchange_source_inventory.py",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "research/releases/2026-12-25-pmc-supplements/",
         "tools/hf-release/rare_disease_evidence.py",
         "tools/hf-release/tests/test_rare_disease_evidence.py",
@@ -159,7 +155,6 @@
         "scripts/pgx_cpic_storage.jq",
         "scripts/bronze_reconcile.py",
         "scripts/tests/test_bronze_reconcile.py",
-        "conductor/tracks/t08-graphrag-factorial/plan.md",
         "research/releases/2026-12-25-cpic-storage/",
         "scripts/pgx_cpic_export.py",
         "scripts/tests/test_pgx_cpic_export.py",
@@ -170,8 +165,6 @@
         ".github/workflows/rare-disease-foundations.yml",
         "scripts/layered_hybrid_graphrag.py",
         "research/releases/2026-12-26-bronze-inventory/",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         ".github/opengrep-reviewed-findings.json"
       ]
     }
@@ -944,7 +937,8 @@
     "Following PR 490 (f4758747) and PR 491 (9f91f16c), root serially transfers .github/opengrep-reviewed-findings.json to T08 alongside WP-T08 and WP-T09 for the CPIC pgx_reference and VenomSeq GSE126575 expression Silver increment (hosted-cpic-silver and hosted-expression-silver). All PR 488 Bronze evidence, PR 490 handoffs, and refreshed OpenGrep pins for envenomation_archive.py and publisher.py are preserved.",
     "Root takes both coordination records back from T08 after PR 492. Keep the PR 491 planning repair and the PR 492 Silver workflows and evidence intact.",
     "Indicator counts cannot decide rights or authorize distribution. No change to the reviewed release list, private custody requirements, scientific admission, trusted publisher permissions or scheduled writer. Keep issue 398 open.",
-    "After PR 492, root receives the source inventory solely for the three Bronze file entries. No assurance configuration, finding disposition, workflow permission or prerequisite changes."
+    "After PR 492, root receives the source inventory solely for the three Bronze file entries. No assurance configuration, finding disposition, workflow permission or prerequisite changes.",
+    "26 December 2026 Package 2 serial handoff (rebased onto PR 493 d566ee64): root transfers WP-T08, WP-T09, conductor/dependencies.json, conductor/tracks.md, conductor/tracks/t08-graphrag-factorial/plan.md, conductor/work-packages/WP-ASSURANCE-01.json, and research/qualification/bronze-backup-reconciliation-2026-12-19/ to WP-T08-MEDALLION-CONTRACTS-01 to record T00.modular_workflows completion, 26 December hosted run receipts, and WP reconciliation. .github/opengrep-reviewed-findings.json remains with T09. All PR 488/493 Bronze evidence, contact-review files, and rights/private-reference holds remain intact."
   ],
   "pull_request": null
 }
