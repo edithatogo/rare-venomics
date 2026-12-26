@@ -309,7 +309,7 @@ judgements; no new timing or deployment experiment was performed.
 | Alternative | Present benefit and cost | Decision |
 | --- | --- | --- |
 | Retain both current Python summaries | Keeps the independent qualification and current execution identities; small, known duplication remains. | Choose now. |
-| Extract a small Python helper | Removes duplicate arithmetic without a new runtime or dependency, but changes frozen numerical source and receipt provenance in both lanes. | First extraction option if a concrete need reopens E2. |
+| Extract a small Python helper | Removes duplicate arithmetic without a new runtime or third-party dependency, but changes frozen numerical source and receipt provenance in both lanes. | First extraction option if a concrete need reopens E2. |
 | Add a bounded Rust implementation | May later provide a deployment, maintenance or performance benefit; also needs a qualified boundary, build/distribution path and both source closures. | No demonstrated advantage for these current summaries. |
 | Reuse an external package | The current code already reuses Python's standard-library statistics. Another package would still need the exact labels, omission semantics and source qualification. | No missing capability established. |
 | Add an unused prospective helper | Demonstrates an interface but leaves both active copies and adds another implementation to maintain. | Defer until an active caller is selected. |
