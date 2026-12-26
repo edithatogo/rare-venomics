@@ -126,6 +126,105 @@ empirical-Bayes fitting, probability-weighting estimation and complete-family
 multiplicity calculations need their own global or frozen-summary contracts,
 potentially multiple passes. Do not infer chunk independence for those methods.
 
+##### E1 decision — 27 December 2026
+
+**Demand assessment complete: retain the existing native whole-run route;
+defer a new Rust complete-run adapter.** This resolves E1's explicit
+demand-first review. It does not report the proposed Rust wrapper as
+implemented, qualify a new cohort or complete the wider T07 programme.
+
+The inspected source is `0ac670bfe6428c835e607bea0228f6930a729487`.
+Three separately scoped read-only agents examined demand/callers,
+computational contracts and ownership/receiving. No named production Rust
+consumer exceeding the current bounds was established. The strongest
+alternative is the existing native per-assay route, with a small producer
+adapter only if a later caller demonstrates a need.
+
+**Evidence and decision.**
+
+- The [Rust receiver][e1-array] retains both limits: 16 assays and 8,000,000
+  cells. Its calculation maps per-assay QC over the exact ordered axis.
+  The cell budget can constrain a batch below 16 assays. Reviewed callers
+  use [array_fixture][e1-fixture] for technical qualification; it declares
+  that it is not a production admission command.
+- The named larger workload already has an [actual native execution
+  record][e1-execution]: all 40 selected assays completed with exit zero and
+  no failed attempts on 10 December. Its 408,966 eligible measurement rows
+  per assay belong to the downstream probe-QC output, not the full
+  MethylAid detection denominator. This historical receipt is not a new
+  execution or Rust qualification.
+- [cohort_native_qc][e1-native] already dispatches the complete selection,
+  retains attempted-assay outcomes and output hashes, continues after
+  ordinary failures, and checks bound inputs/sources again.
+  [cohort_qc_orchestration][e1-orchestration] adds the 40-assay freeze,
+  22-plus-18 cohort grouping, two bounded workers, runtime/input identities,
+  complete cache validation and reuse. A completed cohort cache is renamed
+  into place only after receiving its full output.
+- The actual integration caller is
+  [studies_orchestrator.private_adapters][e1-caller]. The current
+  [execution guide][e1-route] retains
+  `approved_hosted_private_route_unavailable` for the private replay in
+  Actions. The historical private run/cache supplies no exception to the
+  current hosted-only and no-local-retention policy. A new Rust wrapper or
+  Nextflow task would not resolve that missing execution route.
+- Existing [native-wrapper tests][e1-native-tests] and
+  [orchestration tests][e1-orchestration-tests] cover all-40 dispatch,
+  partial failure, interruption, input/runtime drift and cache reuse.
+  Source inspection establishes these test definitions; this review does
+  not claim a fresh private-cohort run or new numerical results.
+
+**Limits retained.** The numerical Rust API returns a complete batch or an
+error, but that is not atomic filesystem publication. The fixture streams
+its files after calculation and can leave partial files on late I/O failure.
+The native wrapper writes JSON to an exclusively created file; it does not
+establish crash/power-loss atomicity. Its interruption receipt contains
+attempted assays; unattempted assays are derived from the full selection.
+Atomic promotion of a completed cohort cache does not remove those limits.
+
+The Rust array boundary implements the MethylAid detection/sample screen.
+The full native consumer also performs separate SeSAMe QCD, pOOBAH/noob,
+probe masks and exclusions. Larger Rust batches would not qualify
+replacement of that complete consumer. Preserve both denominators,
+all original thresholds and the existing scientific/adjudication evidence.
+
+**Reopening trigger.** A named eligible consumer must select the Rust method
+and demonstrate an unmet complete-run need. Before implementing its smallest
+adapter, freeze the exact input/reference identities and global assay order;
+choose partitions under assay, cell and decoded-byte budgets; distinguish
+sample-screen from full probe-QC outputs; specify failed and unattempted
+dispositions plus atomic completion semantics; and qualify the complete
+declared output family against the independent reference. Use the approved
+execution route and existing owner. Do not raise numerical limits, change
+backend defaults or infer broader platform/biological qualification.
+
+Root retains this one-file decision within
+`WP-T07-PERFORMANCE-RUST-01`. RD runtime owners retain the existing
+orchestration code; no code or package-record reservation transfers.
+`dependencies.json` is unchanged. E2 remains the next independent
+assessment, with its small same-language helper alternative preserved.
+
+The prior intake merged in [PR #489][e1-pr489]. Its first receiving
+[Strict run][e1-initial-strict] failed on two Markdown line lengths;
+[PR #491][e1-pr491] repaired only those line breaks. The inspected base has
+successful [Strict][e1-base-strict] and [assurance][e1-base-assurance] runs.
+Preserve the original failure. This new decision still requires its own
+exact-current-base review, installed-hook replay and receiving checks.
+
+[e1-array]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/tools/sesame-rs/crates/meth-qc/src/array.rs
+[e1-fixture]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/tools/sesame-rs/crates/meth-qc/examples/array_fixture.rs
+[e1-execution]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/research/qualification/t01-selected40-qc-execution-2026-12-10.json
+[e1-native]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/cohort_native_qc.py
+[e1-orchestration]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/cohort_qc_orchestration.py
+[e1-caller]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/studies_orchestrator.py
+[e1-route]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/research/experiments/rare-disease-orchestration.md
+[e1-native-tests]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/tests/test_cohort_native_qc.py
+[e1-orchestration-tests]: https://github.com/edithatogo/rare-venomics/blob/0ac670bfe6428c835e607bea0228f6930a729487/scripts/tests/test_cohort_qc_orchestration.py
+[e1-pr489]: https://github.com/edithatogo/rare-venomics/pull/489
+[e1-initial-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/51962866465
+[e1-pr491]: https://github.com/edithatogo/rare-venomics/pull/491
+[e1-base-strict]: https://github.com/edithatogo/rare-venomics/actions/runs/52006308942
+[e1-base-assurance]: https://github.com/edithatogo/rare-venomics/actions/runs/52006308956
+
 #### E2: Shared descriptive robustness after study-specific transformation
 
 The clearest current duplication is in the [four-donor host-response
