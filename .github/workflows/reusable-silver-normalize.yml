@@ -124,6 +124,12 @@ jobs:
             --with pyarrow==26.0.1 --with duckdb==2.0.1 \
             python research/qualification/silver-contracts-2026-12-19/qualify.py "${args[@]}" \
             > artifacts/medallion/aihw-silver-qualification.json
+      - name: Plan and test CPIC and VenomSeq Silver contracts offline
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/cpic_silver.py plan --out artifacts/medallion/cpic-silver-plan.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/expression_silver.py plan --out artifacts/medallion/expression-silver-plan.json
+          PYTHONWARNINGS=error uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python -m unittest scripts/tests/test_cpic_silver.py scripts/tests/test_expression_silver.py -v
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: medallion-silver-plan-${{ github.run_attempt }}
@@ -136,6 +142,8 @@ jobs:
             artifacts/medallion/glycomics-qualification.json
             artifacts/medallion/aihw-silver-qualification.json
             artifacts/medallion/aihw-silver/
+            artifacts/medallion/cpic-silver-plan.json
+            artifacts/medallion/expression-silver-plan.json
           if-no-files-found: error
           retention-days: 14
 

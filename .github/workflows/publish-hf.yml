@@ -18,7 +18,7 @@ on:
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-archive, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-methylation, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-archive, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, hosted-performance, hosted-silver, hosted-methylation, hosted-cpic-silver, hosted-expression-silver, hosted-reference-check, hosted-gold, hosted-graph, hosted-rare-disease, macos-arm64, windows-x64, linux-x64]
       gold_run_id:
         description: Successful current-main medallion run for hosted-gold only
         required: false
@@ -38,7 +38,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-archive' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance' || inputs.target == 'hosted-performance' || inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation' || inputs.target == 'hosted-cpic-silver' || inputs.target == 'hosted-expression-silver' || inputs.target == 'hosted-reference-check' || inputs.target == 'hosted-gold' || inputs.target == 'hosted-graph' || inputs.target == 'hosted-rare-disease')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -1306,7 +1306,7 @@ jobs:
       github.repository == 'edithatogo/rare-venomics' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation')
+      (inputs.target == 'hosted-silver' || inputs.target == 'hosted-methylation' || inputs.target == 'hosted-cpic-silver' || inputs.target == 'hosted-expression-silver')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -1330,7 +1330,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: ${{ inputs.target == 'hosted-methylation' && '0' || '1' }}
+          fetch-depth: ${{ (inputs.target == 'hosted-methylation' || inputs.target == 'hosted-cpic-silver' || inputs.target == 'hosted-expression-silver') && '0' || '1' }}
           persist-credentials: false
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
@@ -1437,6 +1437,60 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2
           --with pyarrow==26.0.1 --with duckdb==2.0.1
           python tools/hf-release/methylation_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/publish-output"
+          --receipt "$SILVER_WORK/evidence/publication.json"
+          --dry-receipt "$SILVER_WORK/evidence/dry-run.json" --upload
+      - name: Qualify the pinned CC0 CPIC diplotype Silver tables
+        if: inputs.target == 'hosted-cpic-silver'
+        env:
+          SILVER_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/cpic_silver_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/dry-output"
+          --receipt "$SILVER_WORK/evidence/dry-run.json"
+      - name: Publish and verify the approved CPIC diplotype Silver tables
+        if: inputs.target == 'hosted-cpic-silver'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+          SILVER_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/cpic_silver_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/publish-output"
+          --receipt "$SILVER_WORK/evidence/publication.json"
+          --dry-receipt "$SILVER_WORK/evidence/dry-run.json" --upload
+      - name: Qualify the pinned VenomSeq GSE126575 expression Silver tables
+        if: inputs.target == 'hosted-expression-silver'
+        env:
+          SILVER_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/expression_silver_release.py
+          --source-revision "$SOURCE_REVISION"
+          --work "$SILVER_WORK/dry-output"
+          --receipt "$SILVER_WORK/evidence/dry-run.json"
+      - name: Publish and verify the approved VenomSeq expression Silver tables
+        if: inputs.target == 'hosted-expression-silver'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+          SILVER_TARGET: ${{ inputs.target }}
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2
+          --with pyarrow==26.0.1 --with duckdb==2.0.1
+          python tools/hf-release/expression_silver_release.py
           --source-revision "$SOURCE_REVISION"
           --work "$SILVER_WORK/publish-output"
           --receipt "$SILVER_WORK/evidence/publication.json"

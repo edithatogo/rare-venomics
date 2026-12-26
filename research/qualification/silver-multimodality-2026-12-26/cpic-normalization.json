@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "profile": "pgx_diplotype_reference_v1",
+  "dataset_id": "cpic_diplotypes",
+  "hub_repository": "edithatogo/rare-omics-atlas",
+  "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+  "source_manifest_set_sha256": "568c77c697108d8999033c941f7a995b1a2605d669e189e62912cb7df5e1d859",
+  "gene_drug_pairs_status": "held_no_gene_drug_table",
+  "editions": [
+    "2026-10-26",
+    "2026-12-11"
+  ],
+  "participant_measurements": false,
+  "scientific_admission": false,
+  "rows": 214764,
+  "contract": {
+    "source_unit": "32 pinned CC0-1.0 CPIC diplotype-phenotype reference workbooks across 16 pharmacogenes and 2 report editions (2026-10-26 and 2026-12-11), including MT-RNR1 record 1405723.",
+    "primary_sheet": "Diplotypes (sheet1), resolved via xl/workbook.xml and xl/_rels/workbook.xml.rels.",
+    "header_tail": [
+      "Activity Score",
+      "Coded Diplotype/Phenotype Summary",
+      "EHR Priority Notation"
+    ],
+    "source_row_index": "1-based Excel sheet row number on the Diplotypes worksheet (first data row is 2).",
+    "guideline_url": "Manifest upstream_reference_url (https://www.clinpgx.org/page/pgxGeneRef); no per-gene guideline or gene-drug pair table is pinned in Bronze.",
+    "entity_mapping": "Matched strictly against approved symbols in research/registries/hgnc-gene-references.json (5 genes); unmatched genes retain null entity_id and mapping_status held_unpinned_hgnc_gene.",
+    "processing": "Verify exact workbook size_bytes and sha256 before ZIP/XML parsing. Preserve source cell literals verbatim (including n/a, inequality markers, and spacing variants). Strip only trailing blank rows; reject non-empty column E+, formulas, error cells, DTD/entity declarations, duplicate diplotypes per source, and internal blank rows. No clinical recoding, coercion, or imputation.",
+    "join_keys": [
+      "features JOIN sample_metadata USING (dataset_id, edition, gene_symbol, source_sha256)",
+      "features JOIN feature_entity_map USING (dataset_id, gene_symbol)"
+    ],
+    "parquet_metadata": "zstd compression; only the standard ARROW:schema file metadata key is permitted.",
+    "rights": "CC0-1.0 for CPIC-curated reference content. See NOTICE.md and the three upstream Bronze release notices."
+  },
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "python": "3.15.2"
+  },
+  "derivation_sha256": {
+    "scripts/cpic_silver.py": "e34b1bd4fbab129946ab4babf66446d7fe49d7b17361325269b8e6b5dd83ab78",
+    "research/registries/hgnc-gene-references.json": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+    "research/releases/2026-12-08-cpic-diplotypes/manifest.json": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+    "research/releases/2026-12-19-cpic-diplotypes/manifest.json": "58e2ce492bb192ad69bf019076ba09214837aa576bcb5927e77ca71ead104cab",
+    "research/releases/2026-12-25-cpic-storage/manifest.json": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+  },
+  "output_counts": {
+    "editions": 2,
+    "genes": 16,
+    "held_unpinned_hgnc_genes": 16,
+    "mapped_hgnc_genes": 0,
+    "null_counts": {
+      "activity_score_literal": 0,
+      "ehr_priority_notation": 0,
+      "phenotype_summary": 0
+    },
+    "participant_measurements": false,
+    "rows": 214764,
+    "scientific_admission": false,
+    "sources": 32
+  },
+  "query": {
+    "distinct_editions": 2,
+    "distinct_genes": 16,
+    "distinct_sources": 32,
+    "joined_rows": 214764,
+    "result_sha256": "10642ac69888047fd9be6eca4e644aedfd35f8ca017dde968c6f940647e30321"
+  },
+  "files": {
+    "NOTICE.md": {
+      "sha256": "e9b12d7853b87bf83cc3e0b81273d3917f48ba01179f3956724b8ba66780f441",
+      "size_bytes": 3396
+    },
+    "feature_entity_map.parquet": {
+      "sha256": "9d7cb95a7f97763244bd7b64c6dbe99098831b3d88c487b76a3bc3023463d34c",
+      "size_bytes": 1828
+    },
+    "features.parquet": {
+      "sha256": "5ab1c007663b8858b207c60a596e3e57abc5def49709ead78f85415ce1546f5f",
+      "size_bytes": 937701
+    },
+    "sample_metadata.parquet": {
+      "sha256": "f8f0b9fd1f02f7e5fbf6a229ce39f0f95296dc899d397fdc1a8c751f8de83d93",
+      "size_bytes": 5238
+    }
+  }
+}

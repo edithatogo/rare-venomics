@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/t08-verify-public-methylation-20261226",
+  "branch": "feat/t08-cpic-expression-silver-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -50,7 +50,8 @@
     "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open.",
     "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified.",
     "Review the ranking methods on a separately judged, frozen public metadata subset in the existing read-only graph qualification job. Preserve all negative cases and failures. Keep model numerics, clinical relevance, new default selection and publication authority outside this evaluation.",
-    "After PR 487, use the existing read-only job to verify the generated plan against the pinned publisher evidence before reading the public addresses. Require all eight object identities, exact range response, actual Parquet source keys, the 50-file index, grouped DuckDB result and hosted receiving on main. Changes limited to the plan resolver must recheck addresses without triggering the six conversion jobs."
+    "After PR 487, use the existing read-only job to verify the generated plan against the pinned publisher evidence before reading the public addresses. Require all eight object identities, exact range response, actual Parquet source keys, the 50-file index, grouped DuckDB result and hosted receiving on main. Changes limited to the plan resolver must recheck addresses without triggering the six conversion jobs.",
+    "Normalize the 32 pinned CC0-1.0 CPIC diplotype-phenotype workbooks (16 genes, 2 editions) and VenomSeq GSE126575 raw count matrix plus 192 GSM records into deterministic, zstd-compressed Silver Parquet tables verified by full DuckDB joins and independent byte-identical dry/upload receipts inside the existing trusted publish-hf.yml hosted-silver job. Preserve gene_drug_pairs_status=held_no_gene_drug_table, unpinned HGNC holds, proteomics method holds, and scientific_admission=false."
   ],
   "context": [
     "AGENTS.md",
@@ -158,7 +159,17 @@
         "research/qualification/public-graphrag-relevance-2026-12-23/cases.json",
         "research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py",
         "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/cpic_silver.py",
+        "scripts/expression_silver.py",
+        "scripts/tests/test_cpic_silver.py",
+        "scripts/tests/test_expression_silver.py",
+        "tools/hf-release/cpic_silver_release.py",
+        "tools/hf-release/expression_silver_release.py",
+        "tools/hf-release/tests/test_cpic_silver_release.py",
+        "tools/hf-release/tests/test_expression_silver_release.py",
+        "research/qualification/silver-multimodality-2026-12-26/"
       ]
     },
     {
@@ -287,7 +298,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-silver-normalize.yml",
-      "sha256": "436ec172b8a0aba42296e7831775ae70644a5c635d76e39aad5b36840ada8172"
+      "sha256": "b84ef64db0822c2466277ade4c2d3d07ac1d3092eccc3c4061824a1a73a7b2c1"
     },
     {
       "kind": "implementation",
@@ -428,6 +439,36 @@
       "kind": "acceptance",
       "path": "research/qualification/methylation-silver-2026-12-26/receiving-review.json",
       "sha256": "958b8b7aef6f9abaa23b0a6c1a787f0db57185bbb53a04af8ecca59dadf9bb42"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/README.md",
+      "sha256": "8eb35b64d5959eb088db49c59c8fb794c89acc5a754bd62a3e7b0e0500d63047"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/cpic-NOTICE.md",
+      "sha256": "e9b12d7853b87bf83cc3e0b81273d3917f48ba01179f3956724b8ba66780f441"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/cpic-normalization.json",
+      "sha256": "4230724892b80497c25e3a475dd725c1048c6121cb6882a8eaa65b414bef73f1"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/expression-NOTICE.md",
+      "sha256": "43a13e462a8e6a432e49aeef5b7b9b08c4388a769cc9033caf79d87a16a89cd6"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/expression-normalization.json",
+      "sha256": "99d7acc76da075cb4dc96d6d97ded39b095a0c9ddf4cebc19a8bf71336548b13"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-disposition.json",
+      "sha256": "947c0c564d162ff0ddfa6ceab48ec3edf3b00243bf88196fca9ee924e049286e"
     }
   ],
   "exclusions": [
@@ -472,7 +513,8 @@
     "After PR 487, root hands the two work package records and OpenGrep inventory back to T09 for the reviewed Bronze registration. T08 retains Silver qualification and receiving authority.",
     "Root hands the layered graph file to T09 solely to bind the reviewed public study catalogue after Bronze registration. Keep the exact citation check and frozen public evaluation.",
     "PR 487 owns the publication receipt and historical plan. Preserve the same bytes, references, graph, retrieval evaluation, case decisions and all earlier holds. Add no measurement release, credentials, local data transfer, approval, biological inference or new scientific execution.",
-    "After PR 488, root receives the two work package records for this Silver increment. The six consumer, review and workflow files are byte-identical to the reviewed change on the PR 487 base. Preserve the T09 registration, OpenGrep inventory, graph, publication and source decisions."
+    "After PR 488, root receives the two work package records for this Silver increment. The six consumer, review and workflow files are byte-identical to the reviewed change on the PR 487 base. Preserve the T09 registration, OpenGrep inventory, graph, publication and source decisions.",
+    "Rebased onto PR 488 (9571dc4e), PR 489 (d7f538c5), PR 490 (f4758747), and PR 491 (9f91f16c), preserving PR 490 methylation public-readback steps, receive.py, test_receive.py, and receiving-review evidence plus PR 488 Bronze updates and OpenGrep pins. Adds only the non-overlapping CPIC pgx_reference and VenomSeq GSE126575 expression Silver normalizers, publisher targets (hosted-cpic-silver, hosted-expression-silver), frozen-venv test doubles, and explicit proteomics hold disposition, while updating the two existing T09 file pins for publish-hf.yml and test_silver_workflow.py under the serial handoff. The single remaining pre-existing stale OpenGrep inventory entry (pride_search_evidence.py) is left visible and unchanged."
   ],
   "pull_request": null
 }
