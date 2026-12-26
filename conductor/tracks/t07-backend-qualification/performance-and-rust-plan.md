@@ -11,6 +11,593 @@ F04 tracks. The [dependency graph][dependencies] remains the sole milestone
 readiness record. P01-P12, SR, QC and EN labels below identify work units, not
 new canonical milestones or a second acceptance ledger.
 
+## 26 December 2026: Rust expansion review intake
+
+### Purpose and receiving boundary
+
+The owner asked whether to replace ageing VenomSeq with a proposed
+`VenomSeq-rs`, then whether the existing Rust code should incorporate other
+capabilities first. This intake preserves the assessment for another agent to
+consider from a different perspective. Its recommendations are provisional.
+
+Continue `WP-T07-PERFORMANCE-RUST-01`. Root is the sole writer and integrator
+for this existing plan path; the next reviewer is read-only. This increment
+changes only this plan. It creates no implementation reservation outside this
+path, new work package, canonical milestone, backend selection or scientific
+admission. The package's existing branch/PR entries retain their historical
+meaning; the new review candidate is tracked by its ordinary PR evidence.
+
+Inspection baseline: `2592370183b5ddb314a0e698d7ad195f107b4a4a`.
+Integration baseline: `9571dc4e885f96c14c38b1b21ed569aad0936f66`, after
+PR #488. The intervening change preserves the numerical Rust and T06 consumer
+sources cited below, but changes surrounding source and execution evidence.
+Recheck current main, open PRs, path ownership and actual evidence at review
+start. Historical source agreement is not current scientific acceptance.
+
+The bounded acceptance here is a discoverable, source-linked decision brief
+with alternatives and a next-agent task. Existing hosted documentation,
+Conductor, strict and native-hook receiving checks still apply. Numerical
+execution and scientific review are not part of this documentation receipt.
+All later tests and analyses remain on GitHub Actions under current policy.
+
+### Findings that change the initial replacement question
+
+The inspected T06 route uses deposited VenomSeq data, including GSE126575,
+and repository-owned [design][rx-design] and [benchmark][rx-benchmark]
+scripts. The relevant manifests and four frozen Python dependency locks do
+not import or declare the upstream `venomseq` package. The benchmark workflow
+qualifies synthetic examples. The [VenomSeq-specific N1][rx-n1] is prospective
+and not frozen; that status does not reopen other completed T06 studies.
+
+The inspected upstream [VenomSeq code][rx-upstream] is old. Its [main module
+imports][rx-upstream-imports] include packages omitted by the [package
+declaration][rx-upstream-setup], and its [test file][rx-upstream-tests] checks a
+placeholder function. These are static source findings; the inspection did
+not execute an installation or establish a runtime failure. Its age therefore does not itself
+identify an installed dependency to replace in this repository. An exact-name
+search did not establish an existing public `VenomSeq-rs`; treat the name as a
+proposal and recheck upstream availability before selecting a dependency.
+
+A faithful original count-to-signature analysis and the repository's current
+descriptive benchmark are different contracts. Recovering the exact original
+design, preprocessing and reference behaviour would precede any compatibility
+claim. Keep the deposited inputs and provenance irrespective of implementation.
+
+### Existing Rust implementation inventory
+
+The [SeSAMe workspace][rx-workspace] already has five members, with a separate
+[catalogue package][rx-catalogue]. These are implemented capabilities, whose
+accepted scope must still be read from their specific receiving evidence.
+
+| Existing component | Relevant implemented boundary |
+| --- | --- |
+| `meth-types` | Named axes, checked dense views, flags and value origins; observed methylation views and scales. |
+| `meth-io` | Checked IDAT v3 and compressed input reading, probe/control assembly and identity checks. |
+| `meth-preprocess` | Q/C/D/P/B stages, masks, corrected values, replicate handling, summaries and named limma exchange. |
+| `meth-qc` | Raw MU/control summaries, negative-control detection, five HM450 metrics and bounded array receiving. |
+| `meth-enrichment` | Probe/gene mapping, fractional weights, probability weighting, sets, full-family BH and native-tail receiving. |
+| `tools/catalogue` | Source metadata intake, sample contracts, curated ontology context and bounded known-call pharmacogenomic lookup. |
+
+Do not count these as missing modules. The [PR #427/#438 archive][rx-receiving]
+receives bounded numerical, preprocessing, portability and allocation work;
+its production and scientific admission flags remain false. PR #443 later
+merged the complete-family and QC-screen continuation at
+`d8677ac367e10e359c8a64f4a0078760747292ce`. Its successful main-push P1,
+native-reference and HM450 runs are [50599410143][rx-p1-run],
+[50599410225][rx-reference-run] and [50599410223][rx-qc-run].
+Those are distinct evidence, not an extension of the older archive by
+inference. Some other checks were failed or cancelled. There is no blanket
+claim that the active performance/Rust programme is complete.
+
+### Ranked proposals for challenge
+
+E1–E6 below are review labels, not new Conductor milestones. The order is the
+initial assessment, not a committed implementation queue. For every item,
+compare keeping the current implementation, a small change in its current
+language, a bounded Rust extension, reuse of an external qualified component,
+and deferral. Identify an observed correctness, maintenance, deployment or
+performance problem before choosing a language.
+
+Preserved counterproposal from the preparation review: assess E2 first because
+it has observed duplication in current consumers, while E1 still needs an
+identified consumer that exceeds the existing boundary. The next reviewer
+should decide the order from current demand and total maintenance cost.
+
+#### E1: Complete-run adaptation around bounded QC
+
+The current [HM450 receiver][rx-qc] permits at most 16 assays and 8,000,000
+cells per batch. Its metric calculation is per assay; the batch maps those
+calculations over ordered assays. A consumer that exceeds that boundary could
+reuse the receiver in bounded batches, with one complete-run manifest and
+atomic final receipt. Preserve unique identities, order, original hashes,
+every assay's outcome and explicit incomplete/failed runs. Raising the limits
+alone would not establish a safe complete-run contract.
+
+First establish whether a current admitted consumer actually needs this
+adapter. Existing orchestration may already meet the need more simply. The
+native array fixture uses one HM450 technical input in two transport
+positions, not two biological replicates. Broader distinct technical inputs
+and any EPIC QC scope need their own qualification; accepted EPIC
+preprocessing does not establish EPIC QC equivalence.
+
+This batching argument is specific to per-assay QC. Cross-assay normalization,
+empirical-Bayes fitting, probability-weighting estimation and complete-family
+multiplicity calculations need their own global or frozen-summary contracts,
+potentially multiple passes. Do not infer chunk independence for those methods.
+
+#### E2: Shared descriptive robustness after study-specific transformation
+
+The clearest current duplication is in the [four-donor host-response
+consumer][rx-host] and [eleven-person VIT consumer][rx-vit]: mean, median,
+range, sign counts and omission-based mean sensitivity. A small shared Python
+helper is a serious alternative to a Rust implementation. Compare total
+qualification, build, deployment and maintenance costs. Speed is one possible
+benefit, not the only acceptable justification for a bounded Rust component.
+
+The shared calculation begins only after each study's specified transform:
+
+- GSE287744 has 24 assay cells from four donors and six conditions. The
+  deposited nonnegative Decimal measurements, exact inclusion calculation,
+  per-assay relative-abundance transform and time-matched contrasts remain in
+  its adapter. Do not relabel all deposited measurements as integer counts.
+- GSE92866 uses 22 paired arrays from eleven people within 59 deposited arrays.
+  Its author-normalized log2 RMA values are subtracted directly. Preserve all
+  18,487 features; add no count transform, normalization, filter or imputation.
+
+Preserve the mandatory four-donor and eleven-person cardinalities at their
+consumer boundaries, pairing, complete feature families, denominator, output
+labels, the existing 1e-12 zero tolerance and undefined states. Decimal or exact
+arithmetic used for inclusion decisions must survive a language boundary.
+The omission calculations operate on existing contrasts; they neither refit
+preprocessing nor provide population inference, bootstrap uncertainty or
+independent replication. Keep independent audit/reference implementations
+independent of the production helper.
+
+The VenomSeq benchmark's rank, direction, MAE and RMSE summaries are a later
+possible consumer. Its prospective state is a weaker trigger than the two
+already implemented scientific consumers above.
+
+#### E3: Add narrowly typed measurement contracts when a caller needs them
+
+The existing [types][rx-types] already cover named axes, generic dense storage,
+flags and provenance. The [observed-value view][rx-observed] is specific to
+methylation beta values and log2 methylation odds. Review additions for count,
+continuous, log-expression or paired-difference inputs only at a concrete
+caller boundary, with explicit measurement units and transformations.
+
+A local checked type may be sufficient. A shared crate should follow a useful
+second consumer or a demonstrated deployment boundary, not precede it.
+Preserve integer counts as integers and exact decisions where required.
+Avoid forcing expression summaries into methylation-specific QC or starting
+a universal omics matrix/inference framework.
+
+Retain the current named exchange files where they suffice. If a measured
+consumer requires Arrow/Parquet exchange, reuse an existing format engine and
+qualify axis order, nulls, values, masks and round trips. A new serialization
+format or mandatory database is not a prerequisite for this review.
+
+#### E4: Extend enrichment qualification before adding another engine
+
+The [enrichment implementation][rx-enrichment] already contains mapping,
+weighting, complete-family adjustment and native-tail receiving. Potential
+increments are supported platform/feature coverage, real consumer integration
+and nontrivial families within explicit resource bounds. Read the latest
+positive controls before declaring that adjusted-value coverage is missing:
+the large native fixture has all adjusted values equal to one, but separate
+nontrivial controls were subsequently added.
+
+The diagnostic recurrence and native approximate tail are distinct method
+contracts. Whole-fixture mathematical bounds do not establish universal native
+equivalence or a default-backend switch. EPIC branches with invented inputs
+are not independent native platform qualification.
+
+Region-based enrichment is conditional on a selected frozen regional analysis,
+reference build, coordinates, overlap and duplicate semantics. Existing
+descriptive regional panels alone do not authorize a new inferential analysis.
+
+#### E5: Reuse specialist engines only for a selected statistical question
+
+The [post-QC design audit][rx-post-qc] already uses exact rational rank for its
+small categorical designs. Port it only for a real integration problem, while
+preserving exact estimability decisions; a generic floating-point rank test is
+not a compatibility substitute.
+
+Native count modelling and preranked enrichment are distinct future needs.
+The inspected [rsdeseq2 contract][rx-rsdeseq2] and [rsfgsea manifest][rx-rsfgsea]
+identify candidates for review,
+not selected dependencies. These are static upstream inspections, without
+installation or independent numerical execution. The [low-degree-of-freedom
+specification][rx-low-df] describes a different dispersion-prior procedure for
+one to three residual degrees of freedom. The inspected rsfgsea manifest
+requires Rust 1.97.1, while this repository [pins 1.95.0][rx-toolchain].
+
+Recheck current licences, supported design and numerical contracts. Assess
+small-cohort method differences and compiler compatibility before a
+compatibility claim. They are integration questions, not demonstrated
+upstream defects; this intake approves no toolchain or method change.
+
+Keep limma fitting with its existing producer owner. Preserve the frozen
+20 December 2026–2 January 2027 observation window and 3 January 2027
+assessment at 13:17 Australia/Brisbane. This intake earns no observation day,
+dependency-update cycle or numerical acceptance.
+
+#### E6: Keep orchestration and broad new methods conditional
+
+The [analysis dispatcher][rx-dispatcher] currently registers two consumers,
+`first-results` and `vit`. Planned interfaces are not additional production
+engines; inspected T03/T05 method modules are synthetic qualification. Use
+actual consumer readiness when prioritizing shared work.
+
+Reuse the existing catalogue, source identities, versioned mappings and
+workflow boundaries. Add identifier harmonization only for an observed
+mapping gap, preserving ambiguous and one-to-many mappings. Retain GitHub
+Actions execution and the existing trusted publisher. A workflow engine such
+as Nextflow may orchestrate stable file/manifest interfaces without owning
+the numerical core; assess the repository's existing Nextflow qualification
+before recommending another adapter.
+
+Defer new automatic normalization/batch correction, DMR engines, raw
+proteomics, graph services, probabilistic/ODE frameworks, GPU paths and a full
+VenomSeq rewrite unless a named scientific consumer and an unmet requirement
+justify them. Existing component licence boundaries also remain relevant;
+do not assume the workspace has a single interchangeable licence.
+
+### Task for the next reviewing agent
+
+Start from this section, the current package and the cited source files.
+Use a fresh read-only review context and recheck intervening changes. Explicitly
+challenge the initial priority order and whether any Rust expansion is needed.
+Separate observed facts, engineering judgment and missing evidence.
+
+For each E1–E6 item return:
+
+1. The actual current caller/problem and source evidence, or an explicit lack
+   of one.
+2. A disposition: retain, small same-language change, bounded Rust extension,
+   qualified external reuse, or defer.
+3. The strongest competing approach, why it might be better and what evidence
+   would change the recommendation.
+4. The smallest receiving scope and existing owner, exact discrete invariants,
+   continuous tolerances, independent reference and complete-output boundary.
+5. Resource/deployment/maintenance implications, unresolved uncertainties and
+   any required scientific design or source-use decision.
+
+Conclude with a revised ordered recommendation and the next concrete bounded
+work package increment, if warranted. Preserve dissent rather than converting
+agreement into evidence. Do not change numerical code, frozen N1, backend
+defaults, publisher configuration or `dependencies.json` during this review.
+No new Rust crate or implementation task is approved merely by accepting this
+planning intake. Keep future scientific, numerical, operational and source
+admission decisions with their existing owners.
+
+### Source index for this intake
+
+Repository source links below are pinned to the inspection baseline. The
+integration comparison above is narrow; review current consumers and their
+receiving evidence again before implementation.
+
+[rx-design]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomseq_design.py
+[rx-benchmark]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomseq_benchmark.R
+[rx-n1]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/conductor/tracks/t06-toxin/n1.md
+[rx-upstream]: https://github.com/JDRomano2/venomseq/tree/da33865a3642a1f646745f08a767d570439668f0
+[rx-upstream-setup]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/setup.py
+[rx-upstream-imports]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/venomseq/venomseq.py
+[rx-upstream-tests]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/tests/test_base.py
+[rx-rsdeseq2]: https://github.com/deminden/rsdeseq2/blob/0fc186f6635351e5b25ad9d111d21f78275f0426/docs/native-supported-contract.md
+[rx-low-df]: https://github.com/deminden/rsdeseq2/blob/0fc186f6635351e5b25ad9d111d21f78275f0426/docs/provenance/specs/low_df_prior_variance.md
+[rx-rsfgsea]: https://github.com/deminden/rsfgsea/blob/ba42b76b7f7dd5834d26adb7f967344e9c601571/crates/rsfgsea/Cargo.toml
+[rx-toolchain]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/rust-toolchain.toml
+[rx-workspace]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/Cargo.toml
+[rx-catalogue]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/catalogue/README.md
+[rx-types]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-types/src/lib.rs
+[rx-observed]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-types/src/observed.rs
+[rx-qc]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-qc/src/array.rs
+[rx-host]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomics_t06_results.py
+[rx-vit]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomics_vit_results.py
+[rx-enrichment]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-enrichment/README.md
+[rx-receiving]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/conductor/archive/t07_performance_rust_qualification_20261220/receiving.json
+[rx-p1-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410143
+[rx-reference-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410225
+[rx-qc-run]: https://github.com/edithatogo/rare-venomics/actions/runs/50599410223
+[rx-post-qc]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/post_qc_design.py
+[rx-dispatcher]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/scientific_tranche_pipeline.py
+
+## 26 December 2026: reusable omics components and validation
+
+### Decision and scope
+
+The owner additionally asks how omics libraries can be classified into reusable
+elements, whether robust submodules can support a wider library, how established
+validation can be retained, what already exists in Rust, and how this relates to
+Nextflow. This brief extends the E1–E6 review above in the same plan and package.
+The recommendations remain subject to the actual consumer and evidence review;
+accepting this documentation does not approve every candidate or a broad rewrite.
+
+Build on the existing components, explicit method contracts and qualified
+analysis recipes. Many methods share mathematical machinery, but a fixed set
+of modules cannot guarantee answers to almost every omics question.
+Measurement technology, study design, biological replication, identifiability
+and reference information determine which compositions are meaningful.
+
+Ponytail order: reuse the current function or upstream implementation; make a
+small change at its existing owner; extract a common component when a concrete
+second consumer or deployment boundary warrants it. Keep mature R, Python, C
+and C++ engines as explicit supported backends where scientifically suitable.
+Prefer Rust among suitable implementations under existing language policy;
+do not make a port a prerequisite for already admitted scientific work.
+
+### Classification for the next reviewer
+
+These are logical responsibilities, not instructions to create seven crates.
+
+| Responsibility | Reusable element | Meaning that must remain explicit |
+| --- | --- | --- |
+| Question and design | Estimand, contrasts, pairing and sampling structure | Biological unit, eligibility, independent replication and identifiability. |
+| Measurement semantics | Named axes, values, units, masks and references | Counts versus intensities/proportions; raw versus transformed state; specimen and subject identity. |
+| Computational primitives | Arrays, linear algebra, probability, optimisation, sequence, signal and graph operations | Numerical conventions, supported domains and failure behavior. |
+| Statistical methods | Likelihood, estimator, shrinkage, tests and uncertainty | Distribution/link, offsets, weights, priors and the actual null hypothesis. |
+| Assay methods | Measurement correction, feature assembly and assay QC | Chemistry/instrument, annotation and platform-specific bias. |
+| Analysis recipes | Ordered, versioned compositions for a stated question | Compatible inputs/options, complete test universe and validation split. |
+| Execution and evidence | CLI, workflow adapters, resources and receipts | Exact implementation/input identities and bounded qualification scope. |
+
+The recurring mathematical families are sequence/combinatorial algorithms,
+signal processing, regression, hierarchical inference, latent-variable models,
+graph/geometric methods, hypothesis testing and prediction. They overlap.
+Assembly, phylogenetics, metabolic models, structural methods and causal
+questions may require additional specialist methods. Shared matrix operations
+do not make those scientific procedures interchangeable.
+
+Recombination requires an explicit contract at the existing caller boundary:
+
+- Separate scientific method/version from implementation repository/revision,
+  build and enabled options. Record whether a component is native Rust,
+  a binding or a mixed-language application.
+- Preserve ordered feature, assay, specimen and biological-subject axes;
+  duplicate, ambiguous, one-to-many and unmapped dispositions; units, scale,
+  censoring and missingness. Keep count and coverage denominators.
+- Bind the actual design, contrasts, pairing, weights, offsets,
+  normalization, shrinkage population, rank and residual degrees of freedom.
+  Rust types can reject representation mistakes; they do not prove biological
+  independence, absence of confounding or appropriate model assumptions.
+- Bind immutable reference builds, annotations, masks and gene sets, plus the
+  complete retained/tested feature universe and multiplicity procedure.
+- State precision, exact discrete invariants, quantity-specific tolerances,
+  seeds, convergence, nonfinite handling and unsupported/error states.
+- Declare partition axes and globally estimated quantities. Estimate shared
+  normalization or shrinkage parameters before conditional independent
+  feature fits; gather the intended complete family before adjustment.
+  Applying BH or fitting shared parameters independently to arbitrary shards
+  changes the method. Keep fitted transforms and tuning within training splits.
+- Return estimates, uncertainty, diagnostics and every relevant feature's
+  disposition with source-bound evidence. A successful exit or significant-hit
+  list alone is insufficient.
+
+Retain existing file exchanges where adequate. Arrow/Parquet can serve tables
+and results; sparse matrices, multidimensional arrays and raw assay formats
+should retain suitable representations. This intake creates no universal
+matrix format, schema implementation, plugin framework or generic inference
+engine.
+
+### Rust availability: discovery catalogue, not qualification
+
+The 26 December documentation survey found candidates in **13 foundation
+areas**. Of **14 method areas**, ten have representative implementations and
+four have restricted coverage or infrastructure. These overlapping, differently
+sized categories are a planning map, not a percentage complete, a crate count
+or a count of independently validated methods. No candidate was installed,
+benchmarked or numerically qualified by this survey.
+
+Upstream documentation links below are discovery locators, often mutable.
+Before adoption, pin the selected source/version, supported functions,
+compiler/features, runtime dependencies and licences; reproduce the relevant
+reference claims at that exact scope.
+
+| Foundation area | Existing candidates | Qualification focus |
+| --- | --- | --- |
+| Genomic formats | [noodles][oc-noodles], [rust-htslib][oc-htslib] | Native code versus C HTSlib binding; exact format scope. |
+| Sequence streaming | [needletail][oc-needletail], Rust-Bio | Parsing, compression and sequence identity. |
+| Sequence algorithms | [Rust-Bio][oc-bio] | Selected algorithm semantics; not every complete aligner/caller. |
+| Mass-spectrometry data | [mzdata][oc-mzdata], mzpeaks | Supported formats and optional native dependencies. |
+| Tables and interchange | [Parquet/Arrow][oc-parquet], Polars | Axes, schema, nulls and round trips. |
+| Metadata serialization | [Serde][oc-serde] | Scientific meaning remains a separate contract. |
+| Dense algebra | [faer][oc-faer], [ndarray][oc-ndarray], nalgebra | Rank, conditioning, pivoting and numerical backend. |
+| Sparse algebra | [sprs][oc-sprs], faer | Layout, solver scope and sparsity preservation. |
+| Probability and sampling | [statrs][oc-statrs], [rand_distr][oc-rand] | Parameterization, extreme tails and reproducible draws. |
+| Optimisation | [argmin][oc-argmin] | Objective, constraints, convergence and failure. |
+| Graphs and neighbours | [petgraph][oc-petgraph], [hnsw_rs][oc-hnsw], [kiddo][oc-kiddo] | Approximation and dimensionality; kiddo targets low-dimensional work. |
+| Parallel computation | [Rayon][oc-rayon] | Ordering, reduction semantics and thread budgets. |
+| R/Python bridges | [extendr][oc-extendr], [PyO3][oc-pyo3] | Conversion/runtime contracts; no automatic transfer of validation. |
+
+| Method area | Representative candidates | Availability boundary |
+| --- | --- | --- |
+| Regression and regularisation | [Linfa][oc-linfa], SmartCore | Representative methods; not every omics likelihood. |
+| Dimension reduction, clustering and classical ML | Linfa, SmartCore | Representative methods. |
+| Neural/differentiable machinery | [Burn][oc-burn], [Candle][oc-candle] | Infrastructure; a specific omics model/weights needs qualification. |
+| Normalization and transforms | [edge-rs][oc-edge], [rsdeseq2][oc-rsdeseq2], [rust_deseq2][oc-rust-deseq2], selected bixverse modules | Representative method-specific implementations. |
+| Differential analysis and empirical Bayes | Existing owner [limma-rust][oc-owner-limma], edge-rs, rsdeseq2, rust_deseq2 and separate [sinmojito implementation][oc-other-limma] | Representative implementations with different contracts and evidence. |
+| Mixed/hierarchical models | [epistat-mixed][oc-mixed], edge-rs NEBULA | Restricted; epistat-mixed documents one grouping factor. |
+| Mapping and single-cell quantification | [piscem-rs][oc-piscem], [alevin-fry][oc-alevin] | Representative specialist methods. |
+| Variant inference | [Varlociraptor][oc-varlociraptor] | Representative specialist inference with scenario-specific evaluation. |
+| Single-cell chromatin | [SnapATAC2][oc-snap], selected bixverse components | Representative methods; SnapATAC2 uses Python and Rust. |
+| Proteomics identification/quantification | [Sage][oc-sage] | Specialist application; not all protein-level statistical analysis. |
+| Mass-spectrum processing | [mzsignal][oc-mzsignal], mzpeaks, mzdata | Representative low-level methods; no complete XCMS-equivalence claim. |
+| Gene-set enrichment | [webgestalt_lib][oc-webgestalt], [GSEApy][oc-gseapy], bixverse | Representative methods; preserve each null and universe. |
+| Methylation suites and probe-aware analysis | Existing meth-* crates | Scoped components; no full independently qualified minfi/SeSAMe/missMethyl replacement established by this survey. |
+| General multi-omics integration | Linfa components, bixverse multimodal modules, neural frameworks | Components/specialised scope; no complete qualified MOFA+ replacement established here. |
+
+Evaluate [bixverse-rs][oc-bixverse] before proposing another broad facade: it
+already exposes separately reusable crates and uses edge-rs for differential
+expression. Assess only functions required by the selected consumer, including
+optional HDF5, compression, GPU and platform dependencies. Breadth and upstream
+test claims do not establish scientific equivalence.
+
+The owner's MassDynamics-derived limma-core and the sinmojito implementation
+are different projects. Keep their source, licences, APIs and reference
+evidence distinct; never attach one project's parity claims to the other.
+The existing producer pin and frozen observation window above remain unchanged.
+
+### Reuse established validation with scoped evidence
+
+Keep the established implementation and independent reference corpus available
+as explicit comparators or necessary backends. Record the backend actually used
+in configuration and receipts; do not silently substitute implementations.
+Compatibility can reproduce an upstream defect, so independent analytical or
+truth-known checks remain necessary for the claim being made.
+
+The following are descriptive evidence categories, deliberately separate from
+the E1–E6 proposals and existing experiment/maturity labels. They add no
+canonical milestones, automatic gates or completed status.
+
+| Evidence category | Evidence to reuse or obtain for a selected claim |
+| --- | --- |
+| Source and method identity | Exact implementation, scientific procedure, options, source/licence and dependency scope. |
+| Computational correctness | Analytical cases, independent values, invariants, conditioning and boundary/error behavior. |
+| Reference compatibility | Pinned independent reference generation and complete intermediate/final comparisons under predeclared tolerances. |
+| Statistical calibration | Truth-known designs addressing bias, interval coverage, type-I error/FDR, power and relevant robustness. |
+| Assay and recipe qualification | Reference materials/benchmarks, correct identities/annotations and the complete measurement-to-result composition. |
+| Intended-use evidence | Held-out cohorts/platforms and applicable scientific/operational evidence for the precise proposed use. |
+
+Reuse evidence where its method, source, design and input domain match. Resolve
+defined gaps rather than repeating every historical experiment. Record support
+as method + implementation revision + input domain + design + options +
+reference revisions + numerical platform + evidence.
+
+For differential analysis compare retained features, normalization factors,
+coefficients, standard errors, degrees of freedom, dispersion/variance,
+shrinkage, weights, outliers, statistics, raw/adjusted probabilities and
+estimability/failure states. Keep exact categorical decisions where specified
+and the original quantity-specific continuous tolerances. Tail comparisons
+need explicit underflow treatment. Correlation or overlap of significant hits
+alone cannot establish compatibility.
+
+Retain discrepancies and determine their cause: alignment, defaults,
+approximation, implementation defect, reference defect or intentional method
+change. Never replace independent expected outputs with candidate-generated
+values. A changed scientific procedure needs a distinct method version and
+appropriate evidence.
+
+Validation does not automatically compose. Correct modules can still normalize
+twice, treat cells as donors, discard coverage denominators, choose the wrong
+enrichment background or leak test data into fitting. Qualify each admitted
+recipe and its supported options. Link affected component/reference versions
+to their consuming recipes using existing provenance; recheck the affected
+scope after a change without launching unrelated analyses.
+
+### Nextflow and existing workflow ownership
+
+Reuse [the existing Nextflow boundary][oc-nextflow] and
+[WP-T00-NEXTFLOW-01][oc-nextflow-package]. The received scope covers two existing synthetic Silver commands and their
+direct-command comparisons on a standard GitHub Actions runner. It establishes
+no production migration, durable resume, scientific admission or completion of
+the broader modular-workflow milestone.
+
+The numerical/assay libraries remain independent of Nextflow channels,
+process state and executors. Use stable command-line and file/manifest
+interfaces. [Nextflow processes][oc-nf-process] and [modules][oc-nf-modules]
+can invoke Rust and established external engines without a JVM binding.
+
+- The method owns semantic checks, options, numerical behavior, diagnostics,
+  complete output and declared partition/global-statistic requirements.
+- The workflow owns declared input staging, explicit identity joins, task
+  order, resource allocation, bounded concurrency, appropriate retries,
+  collection and run-level receipts. A retry cannot repair invalid data.
+- Declare reference files and all scientifically material options. Bind
+  content identities, seeds, environment and thread budgets. Ensure the
+  executable's threading respects the workflow allocation.
+- Keep durable scientific receipts separate from
+  [Nextflow task-cache/resume state][oc-nf-cache]. A cache hit is neither
+  scientific qualification nor a substitute for retained source-bound results.
+- Reuse the current GitHub Actions route and the qualified local executor
+  within its documented scope. A job launched from Actions does not satisfy
+  hosted-only policy if the computation is silently delegated elsewhere.
+  [nf-core module tests][oc-nf-tests] check execution contracts; they do not
+  independently validate a statistical method.
+
+No new workflow engine, scheduler, publisher or Nextflow migration is a
+prerequisite for the current T06/T07 consumers. Extend an adapter only when a
+named admitted workload demonstrates a missing execution capability.
+
+### Bounded implementation sequence and owner mapping
+
+The E1–E6 review remains the immediate task. Use this classification to assess
+those proposals; it does not create a second implementation queue.
+
+1. Reconcile current functions, callers, accepted scope and missing evidence in
+   the existing T07 plan. Retain the E2-before-E1 counterproposal above.
+2. At the first selected caller, specify only the missing semantic contract
+   and keep its current established backend/reference. T01/V01/V02 retain
+   source, subject/event/specimen identity and admission; T06/T07 retain their
+   actual scientific/method boundaries.
+3. Compare function-level reuse of the current crates, bixverse/edge-rs or
+   another suitable upstream against a small same-language change and a
+   bounded Rust extension. Include licences, compiler compatibility,
+   maintenance, deployment and measured resources.
+4. Implement at most the warranted coherent increment, with complete reference
+   comparisons and the evidence required by its claim. Numerical producer
+   changes remain with the existing limma owner; central measurement policy
+   remains with repository-standards F04.
+5. Extend the existing T00 workflow boundary only for an observed consumer
+   need. Keep T08 catalogue/Silver and T09 trusted publication responsibilities.
+   Extract a wider shared interface after a real second consumer demonstrates
+   matching semantics.
+6. Release only the supported method/recipe/options with exact evidence and
+   rollback. Existing source, N0/N1, qualification and observation holds remain
+   with their owners; this documentation changes no dependencies.json state.
+
+The fresh reviewer should return a revised priority order, reuse/extend/defer
+disposition, strongest competing approach, smallest path scope, owner,
+acceptance evidence and unresolved prerequisites. A decision to retain the
+current architecture and add no Rust code is an acceptable result.
+
+### Sources for the reusable-components brief
+
+These sources support the discovery inventory and interface recommendations.
+They do not constitute receiving evidence for a selected dependency.
+
+[oc-noodles]: https://docs.rs/noodles/latest/noodles/
+[oc-htslib]: https://github.com/rust-bio/rust-htslib
+[oc-needletail]: https://docs.rs/needletail/latest/needletail/
+[oc-bio]: https://docs.rs/bio/latest/bio/
+[oc-mzdata]: https://docs.rs/mzdata/latest/mzdata/
+[oc-parquet]: https://docs.rs/parquet/latest/parquet/
+[oc-serde]: https://serde.rs/
+[oc-faer]: https://docs.rs/faer/latest/faer/
+[oc-ndarray]: https://docs.rs/ndarray/latest/ndarray/
+[oc-sprs]: https://docs.rs/sprs/latest/sprs/
+[oc-statrs]: https://docs.rs/statrs/latest/statrs/
+[oc-rand]: https://docs.rs/rand_distr/latest/rand_distr/
+[oc-argmin]: https://docs.rs/argmin/latest/argmin/
+[oc-petgraph]: https://docs.rs/petgraph/latest/petgraph/
+[oc-hnsw]: https://docs.rs/hnsw_rs/latest/hnsw_rs/
+[oc-kiddo]: https://docs.rs/crate/kiddo/latest
+[oc-rayon]: https://docs.rs/rayon/latest/rayon/
+[oc-extendr]: https://extendr.rs/introduction/
+[oc-pyo3]: https://github.com/PyO3/pyo3
+[oc-linfa]: https://docs.rs/linfa/latest/linfa/
+[oc-burn]: https://burn.dev/docs/burn/
+[oc-candle]: https://github.com/huggingface/candle
+[oc-edge]: https://docs.rs/edge-rs/latest/edge_rs/
+[oc-rsdeseq2]: https://github.com/deminden/rsdeseq2
+[oc-rust-deseq2]: https://github.com/necoli1822/rust_deseq2
+[oc-owner-limma]: https://github.com/edithatogo/limma-rust
+[oc-other-limma]: https://docs.rs/limma-rust/latest/limma/
+[oc-mixed]: https://docs.rs/epistat-mixed/latest/epistat_mixed/
+[oc-piscem]: https://github.com/COMBINE-lab/piscem-rs
+[oc-alevin]: https://www.nature.com/articles/s41592-022-01408-3
+[oc-varlociraptor]: https://link.springer.com/article/10.1186/s13059-020-01993-6
+[oc-snap]: https://snapatac2.scverse.org/
+[oc-sage]: https://pubs.acs.org/doi/abs/10.1021/acs.jproteome.3c00486
+[oc-mzsignal]: https://docs.rs/mzsignal/latest/mzsignal/
+[oc-webgestalt]: https://docs.rs/webgestalt_lib/latest/webgestalt_lib/
+[oc-gseapy]: https://academic.oup.com/bioinformatics/article/39/1/btac757/6847088
+[oc-bixverse]: https://docs.rs/bixverse-rs/latest/bixverse_rs/
+[oc-nextflow]: ../../../tools/nextflow/README.md
+[oc-nextflow-package]: ../../work-packages/WP-T00-NEXTFLOW-01.json
+[oc-nf-process]: https://docs.seqera.io/nextflow/process
+[oc-nf-modules]: https://docs.seqera.io/nextflow/modules
+[oc-nf-cache]: https://docs.seqera.io/nextflow/cache-and-resume
+[oc-nf-tests]: https://nf-co.re/docs/specifications/components/modules/testing
+
 ## Scope, ownership and receiving
 
 Root integrates the consumer work package. The existing repository-standards
