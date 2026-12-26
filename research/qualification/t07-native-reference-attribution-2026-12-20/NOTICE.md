@@ -110,13 +110,51 @@ declarations identify the terms below.
 
 The full text is [Artistic-2.0.txt](../../../LICENSES/Artistic-2.0.txt).
 
-The 450K annotation package credits **Kasper Daniel Hansen**. Its documentation
-identifies Illumina version-1.2 annotation/manifest inputs and author-produced
-annotation additions. The subset and derived mapping files retain that
-provenance. This package declaration is not a grant over arbitrary raw vendor
-material. Exact installed DESCRIPTION bytes and the native data inventory from the later
-successful main producer are now embedded in the JSON, with their byte sizes
-and SHA256 values. These describe the later installation.
+The 450K annotation package credits **Kasper Daniel Hansen** and declares
+**Artistic-2.0**. Its
+[annotation manual](https://bioconductor.org/packages/release/data/annotation/manuals/IlluminaHumanMethylation450kanno.ilmn12.hg19/man/IlluminaHumanMethylation450kanno.ilmn12.hg19.pdf)
+identifies Illumina's `HumanMethylation450_15017482_v.1.2.csv` annotation/manifest
+as the principal input, together with author-generated SNP-overlap annotations
+derived from **NCBI dbSNP through UCSC Common SNP tables**. Attribution is
+retained to Illumina, the package author, the UCSC Genome Browser Group,
+NCBI/dbSNP and the contributing data producers.
+
+The [Illumina v1.2 column guide](https://knowledge.illumina.com/microarray/general/microarray-general-reference_material-list/000001567)
+identifies additional provenance within the packaged annotation: UCSC gene and
+island annotations, FANTOM4 promoter classifications, ENCODE enhancer/regulatory/
+DNase annotations, Methylation Consortium classifications and HapMap-derived
+forward sequence. These acknowledge the origins documented for packaged
+annotation fields; they do not claim that complete upstream databases were
+copied or independently obtained by this exporter.
+
+The original exporter called `minfi::getAnnotation` with its defaults and
+selected rows only. The
+[version-pinned minfi implementation](https://github.com/bioconductor-source/minfi/blob/e6780b44c4c4ab38bee5f31d43c87513820059b1/R/IlluminaMethylationAnnotation-class.R)
+combines the annotation object's default tables, rather than every available
+table. All returned columns remain in the saved subset. The package documents
+its normalization of empty island classifications to `OpenSea`.
+
+The exact installed DESCRIPTION bytes and native data inventory from the later
+successful main producer are embedded in the JSON, with their byte sizes and
+SHA256 values. They establish the later package declaration and version.
+The exact 0.6.1 default-group/ordered-column recipe was not separately retained.
+The inspected
+[maintainer creation recipe](https://github.com/hansenlab/IlluminaHumanMethylation450kanno.ilmn12.hg19/blob/fdb02793ead13bf822909dd865662697368d469f/inst/scripts/createAnno.R)
+declares 0.6.0; it explains source structure but cannot replace installed 0.6.1's
+identity. The original and later RDS bytes match without reconstructing the
+historical upstream source dates or that recipe.
+
+Source-use information is linked from [UCSC](https://genome.ucsc.edu/license/),
+[NCBI](https://www.ncbi.nlm.nih.gov/home/about/policies/),
+[ENCODE](https://genome.ucsc.edu/ENCODE/terms.html) and
+[FANTOM4](https://fantom3.gsc.riken.jp/4/download/).
+UCSC permits broad data reuse while preserving external-provider restrictions
+and requesting credit. NCBI imposes no restriction of its own on molecular-data
+distribution, but does not warrant third-party rights, accuracy or completeness.
+ENCODE requests source acknowledgement and citation. FANTOM4 requests citations
+to its resource and relevant papers; no FANTOM5/6 licence is substituted.
+These qualifications remain applicable. The package's affirmative declaration
+does not grant rights over unrelated raw vendor material or upstream databases.
 
 minfi credits **Kasper Daniel Hansen, Martin Aryee and Rafael A. Irizarry**,
 with the contributors identified by its original DESCRIPTION. The
@@ -270,12 +308,12 @@ same tested exports. They do not establish the original worker's unrecorded
 full SQLite hashes or actual original source dates. Later database metadata and
 source dates remain exclusively under the later run/artifact/source namespace.
 
-The official annotation manual also describes UCSC islands and added dbSNP
-annotations obtained through UCSC Common SNP tables. The exact retained-field
-and source-notice review is recorded as pending, not as a demonstrated licence
-conflict. The original exporter retained all default annotation columns while
-selecting rows; package source descriptions must be linked to the fields that
-were actually retained before a positive preservation decision.
+The annotation source acknowledgements above distinguish package declarations,
+documented field origins and the unrecovered exact 0.6.1 default-group/column
+recipe. The latter remains a reproducibility limit. The independent source
+review found no demonstrated restriction requiring permission from every
+database named in the vendor column guide; the exact candidate's preservation
+decision remains pending until that review is recorded.
 
 Historical reproducibility and preservation/licence sufficiency remain
 separate questions. Historical nulls are preserved; the source-specific review

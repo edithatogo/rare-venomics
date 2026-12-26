@@ -281,10 +281,37 @@
       ],
       "primary_declaration_url": "https://bioconductor.org/packages/release/data/annotation/html/IlluminaHumanMethylation450kanno.ilmn12.hg19.html",
       "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/IlluminaHumanMethylation450kanno.ilmn12.hg19_0.6.1.tar.gz",
-      "upstream_origin": "Package documentation identifies Illumina 450K version-1.2 annotation/manifest sources, UCSC islands and author-generated dbSNP overlap annotations from UCSC Common SNP tables. The later installed DESCRIPTION and data-file inventory are received separately; exact retained field/source notice review remains pending.",
+      "upstream_origin": "The annotation manual identifies Illumina v1.2 annotation/manifest inputs and author-generated SNP-overlap annotations using NCBI dbSNP through UCSC Common SNP tables. Illumina's v1.2 column documentation additionally attributes packaged annotation categories to UCSC, FANTOM4, ENCODE, the Methylation Consortium and HapMap. The original exporter retains all columns returned by the annotation object's default getAnnotation call and subsets rows only. The exact installed 0.6.1 default-group/ordered-column recipe was not separately retained; the inspected maintainer creation recipe declares 0.6.0 and is explanatory evidence only. These acknowledgements do not assign every upstream database to every derived TSV or reconstruct missing historical source dates.",
       "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice completeness remains subject to the separate review.",
       "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
-      "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv"
+      "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv",
+      "source_notice_evidence": {
+        "reviewed_date": "2026-12-27",
+        "annotation_manual_url": "https://bioconductor.org/packages/release/data/annotation/manuals/IlluminaHumanMethylation450kanno.ilmn12.hg19/man/IlluminaHumanMethylation450kanno.ilmn12.hg19.pdf",
+        "illumina_column_guide_url": "https://knowledge.illumina.com/microarray/general/microarray-general-reference_material-list/000001567",
+        "minfi_default_selection_source": {
+          "repository": "bioconductor-source/minfi",
+          "revision": "e6780b44c4c4ab38bee5f31d43c87513820059b1",
+          "path": "R/IlluminaMethylationAnnotation-class.R",
+          "git_blob": "c778fa3894e5e121624197d3e68f03cb869e44f5",
+          "observation": "getAnnotation with what='everything' combines the annotation object's default tables; the original exporter selects rows and retains all returned columns."
+        },
+        "explanatory_recipe": {
+          "repository": "hansenlab/IlluminaHumanMethylation450kanno.ilmn12.hg19",
+          "revision": "fdb02793ead13bf822909dd865662697368d469f",
+          "path": "inst/scripts/createAnno.R",
+          "declared_version": "0.6.0",
+          "exact_installed_0_6_1_recipe": false,
+          "scope": "Explanatory source structure only; not a replacement pin for the installed 0.6.1 object."
+        },
+        "source_use_urls": [
+          "https://genome.ucsc.edu/license/",
+          "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "https://genome.ucsc.edu/ENCODE/terms.html",
+          "https://fantom3.gsc.riken.jp/4/download/"
+        ],
+        "attribution_scope": "Source origins documented for the packaged annotation. No claim that complete upstream databases were copied, no blanket upstream-database licence and no FANTOM5/6 licence substitution."
+      }
     },
     "GO.db": {
       "name": "GO.db",
@@ -3850,10 +3877,11 @@
       "Review an exact per-artifact bounded profile through the existing publisher, then independently verify immutable complete remote readback if publication is separately approved."
     ],
     "annotation_notice_question": {
-      "status": "pending_retained_field_source_review",
-      "question": "Establish the actual retained UCSC-island and dbSNP-derived annotation fields and their source-specific attribution/terms, without assigning all metadata-listed database sources to all exported subsets.",
-      "source_manual_url": "https://bioconductor.org/packages/release/data/annotation/manuals/IlluminaHumanMethylation450kanno.ilmn12.hg19/man/IlluminaHumanMethylation450kanno.ilmn12.hg19.pdf",
-      "demonstrated_licence_conflict": false
+      "status": "candidate_notices_added_pending_exact_review",
+      "resolution": "Retain the package's affirmative Artistic-2.0 declaration with named source origins, source-use links and qualifications. The unrecovered exact 0.6.1 default-group/ordered-column recipe is a reproducibility limitation, not an inferred licence prohibition.",
+      "exact_0_6_1_default_group_column_recipe_recovered": false,
+      "demonstrated_licence_conflict": false,
+      "final_independent_review_pending": true
     }
   },
   "deferred_profile_proposal": {
@@ -3872,14 +3900,14 @@
   },
   "remaining_evidence": [
     "Independent verification of the recorded original-export byte linkage and later installed metadata.",
-    "Independent source-specific preservation/licence decision, including retained annotation fields and applicable UCSC/dbSNP notices; historical database/date nulls remain unchanged.",
+    "Exact-candidate source-specific preservation/licence decision on the added notices; historical database/date nulls and the unrecovered exact annotation recipe remain explicit.",
     "Review the concrete native preservation plan through the existing dormant rv_p1_reference_v1 adapter and sole-publisher preflight; the current synthetic publication plan is unchanged.",
     "Explicit publication approval and immutable full remote readback before any durable-retention claim."
   ],
   "companion_author": "/root",
   "companion_notice": {
     "path": "research/qualification/t07-native-reference-attribution-2026-12-20/NOTICE.md",
-    "size_bytes": 16180,
-    "sha256": "08752cdc25d052ba069b11b6a61225947699a518613f909543465c59d6a87792"
+    "size_bytes": 18844,
+    "sha256": "b2e827ab7c18b77e27d30f9eeaca375da5d1d365df02cbcc23ffa62e5e22ceec"
   }
 }
