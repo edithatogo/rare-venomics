@@ -278,11 +278,11 @@ Avoid forcing expression summaries into methylation-specific QC or starting
 a universal omics matrix/inference framework.
 
 Retain the current named exchange files where they suffice. First inspect the
-existing T08 [expression][rust-expression] and [CPIC][rust-cpic] Silver
-implementations and [schema registry][rust-silver-schema], received after this
-intake's original source snapshot. Extend their existing owner boundary only
-for a demonstrated gap. Their materialization and reference projections do
-not establish a new statistical method or scientific admission.
+T08 [expression][rust-expression] and [CPIC][rust-cpic] Silver implementations
+added after this intake's original source snapshot, together with the existing
+[schema registry][rust-silver-schema]. Extend their existing owner boundary
+only for a demonstrated gap. Their materialization and reference projections
+do not establish a new statistical method or scientific admission.
 
 If a measured consumer requires another Arrow/Parquet exchange, reuse an
 existing format engine and qualify axis order, nulls, values, masks and round
