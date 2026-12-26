@@ -200,3 +200,85 @@ checks all eight files at an immutable Hub revision, rereads the index
 and runs the grouped DuckDB join over HTTPS. A local preflight alone
 cannot establish receiving. Preserve the publication receipt with the
 actual Hub commit before advertising a queryable address.
+
+## Received public Silver
+
+The [publication receipt](receiving.json) records [the protected run][writer]
+after [PR 486][release-code]. It resolves the original publication hold
+in the [candidate review](review.md) for this eight-object family only.
+See the [receiving review](receiving-review.md) for the checks and limits.
+The writer checked the complete immutable bytes and repeated the grouped
+query. The [table folder][tables] contains three typed Parquet files, the
+notice and the profile. The [index folder][index] contains the 50 file
+records. The publisher stores the manifest and provenance separately.
+The [repeat run][replay] found and verified the identical objects and
+repeated the remote query without creating a new Hub commit.
+
+Use [the producer commit][producer] in `edithatogo/rare-venomics` for the
+source code. The publisher retains a legacy GitHub repository address in
+its controls. The Hub dataset is `edithatogo/rare-omics-atlas`.
+
+PR 486 was merged before Strict and Codecov completed. Both subsequently
+passed. GitHub cancelled the PR workflow in a separate graph stage after
+all eight Silver jobs had passed. Run 51932859606 on the merged revision
+reproduced all 72 table identities, the index and the query. The eight
+Silver job outcomes and independent archive digests are in the receipt.
+
+Use the existing plan to obtain the four immutable dataset addresses.
+Run the Python example in the pinned DuckDB 2.0.1 environment.
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python scripts/silver_feature_lake.py plan --out silver-plan.json
+```
+
+Read `received_methylation.table_uris` in the plan. The separate planned
+descriptors keep their unverified state. The dataset key in the received
+tables is `GSE299394`. The folder uses lowercase. Join the sample and probe
+axes with both the dataset and the full source digest. The following query
+checks counts on the public projection. It does not read the other matrices.
+
+```python
+import json
+from pathlib import Path
+
+import duckdb
+
+plan = json.loads(Path("silver-plan.json").read_bytes())
+received = plan["received_methylation"]
+uris = received["table_uris"]
+with duckdb.connect(config={"threads": 2, "memory_limit": "2GB"}) as db:
+    db.execute("INSTALL httpfs")
+    db.execute("LOAD httpfs")
+    for name in ("features", "sample_metadata", "feature_entity_map"):
+        db.read_parquet(uris[name]).create_view(name)
+    rows = db.execute("""
+        SELECT count(*), count(f.beta_value), count(f.detection_p_value)
+        FROM features f
+        JOIN sample_metadata USING (dataset_id, source_sha256, sample_id)
+        JOIN feature_entity_map USING (dataset_id, source_sha256, probe_id)
+    """).fetchall()
+    assert rows == [(13_922_864,) * 3]
+    db.read_parquet(uris["source_index"]).create_view("source_index")
+    counts = db.execute("SELECT count(*) FROM source_index").fetchall()
+    assert counts == [(50,)]
+```
+
+The [independent reader](receive.py) runs with read-only permissions during
+a full methylation recheck. A same-repository PR that only changes
+`scripts/silver_feature_lake.py` also rechecks the public addresses while
+skipping the matrix conversion. The reader checks all eight object
+identities against the receipt and requires an exact HTTP 206 range on
+the feature file. It rereads the entire index and repeats the grouped
+query using the four commit-pinned `hf://` paths. This query streams
+the selected columns and can read a large part of the file. It creates
+no persistent local copy of the measurement tables. The hosted
+`medallion-silver-plan` artifact separates that new check from the historical
+receipt. See `methylation-public-receiving.json` for the live result.
+
+[producer]: https://github.com/edithatogo/rare-venomics/commit/6fd9cca998ceb7980f2213c3b24b3c8580ebc39f
+[release-code]: https://github.com/edithatogo/rare-venomics/pull/486
+[replay]: https://github.com/edithatogo/rare-venomics/actions/runs/51935613170
+[writer]: https://github.com/edithatogo/rare-venomics/actions/runs/51935104915
+[tables]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2
+[index]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/source_index/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
@@ -100,6 +101,181 @@ class TestSilverFeatureLake(unittest.TestCase):
             path.write_text(json.dumps(changed), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "receipt identity"):
                 sfl.received_public_aggregate(root)
+
+    def test_received_methylation_has_immutable_cell_line_and_index_only(self) -> None:
+        result = sfl.plan_silver_layers(ROOT)
+        received = result["received_methylation"]
+        self.assertEqual(received["hub_revision"], "e1ed5656abb5892102b2dc56f1bd9d7a497017cb")
+        self.assertEqual(
+            received["normalization_id"],
+            "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+        )
+        self.assertEqual(received["dataset_id"], "GSE299394")
+        self.assertEqual(received["source_index_rows"], 50)
+        self.assertEqual(
+            received["source_sha256"],
+            "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+        )
+        self.assertEqual(received["status"], "historical_publication_verified")
+        self.assertEqual(received["technical_keys"], 17)
+        self.assertEqual(received["joined_rows"], 13922864)
+        self.assertTrue(received["publication_verified"])
+        self.assertTrue(received["remote_read_verified"])
+        self.assertFalse(received["participant_measurements"])
+        self.assertFalse(received["scientific_admission"])
+        self.assertFalse(received["fresh_execution"])
+        self.assertEqual(received["biological_mapping"], "unmapped")
+        self.assertEqual(len(received["objects"]), 8)
+        prefix = f"hf://datasets/edithatogo/rare-omics-atlas@{received['hub_revision']}/silver/methylation"
+        self.assertEqual(
+            received["notice_uri"], f"{prefix}/gse299394/{received['normalization_id']}/NOTICE.md"
+        )
+        names = ("features", "sample_metadata", "feature_entity_map", "source_index")
+        self.assertEqual(set(received["table_uris"]), set(names))
+        for name in names:
+            directory = "source_index" if name == "source_index" else "gse299394"
+            self.assertEqual(
+                received["table_uris"][name],
+                f"{prefix}/{directory}/{received['normalization_id']}/{name}.parquet",
+            )
+        self.assertTrue(all(not t["publication_verified"] for t in result["tables"]))
+        self.assertEqual(result["received_public_aggregate"], sfl.received_public_aggregate(ROOT))
+
+    def test_received_methylation_rejects_changed_or_linked_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertIsNone(sfl.received_methylation(root))
+            receipt = root / sfl.METHYLATION_RECEIPT
+            receipt.mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "receipt identity"):
+                sfl.received_methylation(root)
+            receipt.rmdir()
+            receipt.symlink_to(ROOT / sfl.METHYLATION_RECEIPT)
+            with self.assertRaisesRegex(ValueError, "receipt identity"):
+                sfl.received_methylation(root)
+            receipt.unlink()
+            shutil.copyfile(ROOT / sfl.METHYLATION_RECEIPT, receipt)
+            self.assertEqual(sfl.received_methylation(root), sfl.received_methylation(ROOT))
+            changed = json.loads(receipt.read_bytes())
+            changed["publication"]["participant_measurements"] = True
+            receipt.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "receipt identity"):
+                sfl.received_methylation(root)
+
+    def test_methylation_remote_evidence_binds_all_eight_objects(self) -> None:
+        path = ROOT / sfl.METHYLATION_RECEIPT
+        receipt = json.loads(path.read_bytes())
+        record = sfl.received_methylation(ROOT)
+        self.assertIsNotNone(record)
+        profile = json.loads(path.with_name("normalization.json").read_bytes())
+        pub = receipt["publication"]
+        self.assertEqual(receipt["workflow_run"]["head_sha"], pub["source_revision"])
+        self.assertEqual(receipt["workflow_run"]["target"], "hosted-methylation")
+        self.assertEqual(receipt["workflow_run"]["conclusion"], "success")
+        self.assertEqual(pub["strict_gate"]["status"], "passed")
+        self.assertEqual(pub["strict_gate"]["source_revision"], pub["source_revision"])
+        self.assertEqual(pub["strict_gate"]["strict_conclusion"], "success")
+        self.assertEqual(pub["status"], "published_verified")
+        self.assertEqual(pub["hub_commit"], record["hub_revision"])
+        self.assertFalse(pub["participant_measurements"])
+        self.assertFalse(pub["scientific_admission"])
+        self.assertEqual(pub["remote_qualification"]["actual_object_bytes_verified"], 8)
+        self.assertEqual(pub["local_query"], profile["query"])
+        self.assertEqual(record["query"], profile["query"])
+        self.assertEqual(record["source_sha256"], profile["source_sha256"])
+        self.assertEqual(record["source_channels"], profile["contract"]["channel_units"])
+        for key in ("sample_key", "probe_key"):
+            self.assertEqual(record[key], profile["contract"][key])
+        expected = {obj["path_in_repo"]: obj for obj in record["objects"]}
+        remote = {obj["path_in_repo"]: obj for obj in pub["remote_objects"]}
+        self.assertEqual(len(remote), 8)
+        self.assertEqual(len(pub["remote_objects"]), 8)
+        self.assertEqual(remote.keys(), expected.keys())
+        for key, obj in expected.items():
+            self.assertEqual(remote[key]["observed_hash"], obj["sha256"])
+            self.assertEqual(remote[key]["local_sha256"], obj["sha256"])
+            self.assertEqual(remote[key]["size_bytes"], obj["size_bytes"])
+            self.assertEqual(remote[key]["status"], "verified")
+            filename = Path(key).name
+            if filename in profile["files"]:
+                self.assertEqual(obj["sha256"], profile["files"][filename]["sha256"])
+            elif filename == "normalization.json":
+                self.assertEqual(obj["sha256"], record["normalization_id"])
+            else:
+                self.assertIn(filename, ("manifest.json", "provenance.json"))
+        profile_path = path.with_name("normalization.json")
+        self.assertEqual(
+            hashlib.sha256(profile_path.read_bytes()).hexdigest(), pub["normalization_id"]
+        )
+        self.assertEqual(pub["release_id"], "silver-methylation-" + pub["normalization_id"][:32])
+        controls = {
+            f"releases/{pub['release_id']}/{name}.json" for name in ("manifest", "provenance")
+        }
+        uris = {v.split(record["hub_revision"] + "/", 1)[1] for v in record["table_uris"].values()}
+        uris.add(record["notice_uri"].split(record["hub_revision"] + "/", 1)[1])
+        uris.add(f"silver/methylation/gse299394/{pub['normalization_id']}/normalization.json")
+        self.assertEqual(set(expected), uris | controls)
+        self.assertEqual(
+            pub["strict_gate"]["strict_run_id"], receipt["release_source"]["strict_push"]["id"]
+        )
+        again = receipt["replay"]
+        self.assertEqual(again["status"], "already_published_verified")
+        self.assertEqual(again["dry_run_status"], "already_published_verified")
+        self.assertTrue(again["identical_objects_and_verification"])
+        self.assertFalse(again["new_hub_commit"])
+        self.assertEqual(
+            again["remote_qualification"]["hub_revision"], again["hub_verified_revision"]
+        )
+        self.assertEqual(again["remote_qualification"]["query"], record["query"])
+        self.assertEqual(again["release_id"], pub["release_id"])
+        self.assertEqual(again["workflow_run"]["conclusion"], "success")
+        self.assertNotEqual(again["workflow_run"]["id"], receipt["workflow_run"]["id"])
+        self.assertNotEqual(again["artifact"]["id"], receipt["artifact"]["id"])
+
+    def test_methylation_replay_reconstructs_original_receipt_bytes(self) -> None:
+        proof = json.loads((ROOT / sfl.METHYLATION_RECEIPT).read_bytes())
+        first = proof["publication"]
+        again = proof["replay"]
+        # Rebuild both dry checks and the second publisher record from the
+        # original object list. The repeat verified an occupied destination.
+        initial = {
+            key: value
+            for key, value in first.items()
+            if key
+            not in {
+                "hub_commit",
+                "hub_commit_url",
+                "remote_objects",
+                "remote_qualification",
+                "strict_gate",
+                "dry_receipt_sha256",
+            }
+        }
+        initial["status"] = proof["dry_run_status"]
+        repeated = {
+            **initial,
+            "status": again["dry_run_status"],
+            "hub_parent_commit": again["hub_verified_revision"],
+            "hub_verified_revision": again["hub_verified_revision"],
+            "remote_objects": first["remote_objects"],
+            "remote_qualification": again["remote_qualification"],
+        }
+        replay = {
+            **repeated,
+            "status": again["status"],
+            "dry_receipt_sha256": again["dry_receipt_sha256"],
+            "strict_gate": again["strict_gate"],
+        }
+        for record, dry, write in ((proof, initial, first), (again, repeated, replay)):
+            for filename, content, pin in [
+                ("dry-run.json", dry, write["dry_receipt_sha256"]),
+                ("publication.json", write, record["publication_receipt_sha256"]),
+            ]:
+                encoded = (
+                    json.dumps(content, sort_keys=True, indent=2, allow_nan=False) + "\n"
+                ).encode()
+                self.assertEqual(hashlib.sha256(encoded).hexdigest(), pin)
+                self.assertEqual(record["artifact"]["members_sha256"][filename], pin)
 
     def test_glycomics_contract_preserves_zero_and_missing_values(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)

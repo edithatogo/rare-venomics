@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "workflow_run": {
+    "id": 51935104915,
+    "attempt": 1,
+    "workflow_id": 426746416,
+    "workflow_path": ".github/workflows/publish-hf.yml",
+    "head_branch": "main",
+    "head_sha": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "event": "workflow_dispatch",
+    "target": "hosted-methylation",
+    "created_at": "2026-12-26T10:31:51Z",
+    "updated_at": "2026-12-26T10:35:48Z",
+    "status": "completed",
+    "conclusion": "success",
+    "strict_gate_job_id": 160572748532,
+    "publisher_job_id": 160572834551
+  },
+  "artifact": {
+    "id": 17906433729,
+    "archive_sha256": "923fffe29ec7a136b3ccfa7f1ffb094d57eee46b1dd922c3f471084e716085f3",
+    "members_sha256": {
+      "dry-run.json": "3281626552e3ac500148a31d56101e3d0845ce924764c8f4012a1d1af1a383ee",
+      "grype/SHA256SUMS": "d11b0d67d714bd5b30913c153a1d675303ea0566c4ebf6c1e55063e23a781ac6",
+      "grype/db-status.json": "255b912f0f00f0a5592df2de5a7345ccd5116d885de2e461a8724f8790c35495",
+      "grype/db-status.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "grype/db-update.log": "c7b4223d373ec352807b8acc11eb7e7406fdde188ecab4cafe351eec1decfe54",
+      "grype/db-update.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "grype/grype-version.json": "bd253e704e61014e0118ea0339e71d2efeb5e07396bec63aa622e46603b44874",
+      "grype/grype-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "grype/input.sbom.json": "eaa7b41bc6654f03727d4178b55dd71df7f9b913a2c6db879b13d63505906234",
+      "grype/policy.json": "f5a481c4a2cdffe6b99d0d3272852eb543817fac02bd0cc6ec4c4eb6a66c8605",
+      "grype/report.json": "9f944a779276f5a0e54ffa89d46122e5cbfe732a046f94a1273d97a6f09fc850",
+      "grype/scan.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publication.json": "91294afe8d0d5da54f6f88795607d06f8c6a27dfbc910b266c8343741453ee24",
+      "python-runtime.cyclonedx.json": "3c6e088bf68e78de2d2c4b92581f2931c76d848881d5ecdf042132e1af8b8138",
+      "runtime.json": "d3de3931695facdf581986b925c06be800fd450b3497ff15bb142ccf4875aa29",
+      "syft/generation.json": "b39a1728d1dff3d17898214a8377486f367f18bb85224b75316d3803473c6dee",
+      "syft/installed-path-00.cyclonedx.json": "d0e4090335f5465f67d17aba902c666327c94a5ed7ce7d69ece3aaacfcef10a7",
+      "syft/installed-path-00.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+      "syft/installed-path-01.cyclonedx.json": "4eee97df3bf1ea1c531029de2529e0cb3cdb2cf6e48842544a7f718af5ad269f",
+      "syft/installed-path-01.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+      "syft/installed-path-02.cyclonedx.json": "283c42b39d6263e1347f7333f2dc0b9c282fbb5bdc1bbfd818f6aab80cc350ec",
+      "syft/installed-path-02.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+      "syft/publisher-runtime.cyclonedx.json": "eaa7b41bc6654f03727d4178b55dd71df7f9b913a2c6db879b13d63505906234",
+      "syft/syft-version.json": "0976396133eb9bb0e14502397d9d17ac613b7ab618dc8ef4c0fdde3688d01d9e",
+      "syft/syft-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+  "source_index_rows": 50,
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "python": "3.15.2"
+  },
+  "runtime_inventory_sha256": "d3de3931695facdf581986b925c06be800fd450b3497ff15bb142ccf4875aa29",
+  "table_count": 4,
+  "family_objects": 8,
+  "family_bytes": 156194237,
+  "publication": {
+    "dry_receipt_sha256": "3281626552e3ac500148a31d56101e3d0845ce924764c8f4012a1d1af1a383ee",
+    "hub_commit": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+    "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+    "hub_parent_commit": "3380ccb66c055dd07672113836f955c4fb72e360",
+    "local_query": {
+      "joined_rows": 13922864,
+      "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+      "row_limit": 18,
+      "technical_keys": 17
+    },
+    "normalization_id": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+    "objects": [
+      {
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/features.parquet",
+        "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+        "size_bytes": 152473644
+      },
+      {
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/sample_metadata.parquet",
+        "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+        "size_bytes": 3190
+      },
+      {
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/feature_entity_map.parquet",
+        "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+        "size_bytes": 3687744
+      },
+      {
+        "path_in_repo": "silver/methylation/source_index/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/source_index.parquet",
+        "sha256": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+        "size_bytes": 15537
+      },
+      {
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/NOTICE.md",
+        "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+        "size_bytes": 3055
+      },
+      {
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/normalization.json",
+        "sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+        "size_bytes": 5180
+      },
+      {
+        "path_in_repo": "releases/silver-methylation-e3dc8fe686638211a99181445e784689/manifest.json",
+        "sha256": "79bf1ab28262245b8a3904dad80a1687bf8a050b34f43156f48c699576f47e97",
+        "size_bytes": 3349
+      },
+      {
+        "path_in_repo": "releases/silver-methylation-e3dc8fe686638211a99181445e784689/provenance.json",
+        "sha256": "ff45f8323f88ca932792240ba7a9265cf11f6db38c49cf5981de24c641cf957a",
+        "size_bytes": 2538
+      }
+    ],
+    "participant_measurements": false,
+    "producer_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "release_id": "silver-methylation-e3dc8fe686638211a99181445e784689",
+    "remote_objects": [
+      {
+        "local_sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+        "observed_hash": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/features.parquet",
+        "size_bytes": 152473644,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+        "observed_hash": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/sample_metadata.parquet",
+        "size_bytes": 3190,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+        "observed_hash": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/feature_entity_map.parquet",
+        "size_bytes": 3687744,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+        "observed_hash": "b0ce6c6d2c3659cb48884904e12fdd0c3fd3980df949ada67a4b6c82ec0d1788",
+        "path_in_repo": "silver/methylation/source_index/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/source_index.parquet",
+        "size_bytes": 15537,
+        "status": "verified",
+        "verification_method": "lfs_sha256"
+      },
+      {
+        "local_sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+        "observed_hash": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/NOTICE.md",
+        "size_bytes": 3055,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+        "observed_hash": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+        "path_in_repo": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/normalization.json",
+        "size_bytes": 5180,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "79bf1ab28262245b8a3904dad80a1687bf8a050b34f43156f48c699576f47e97",
+        "observed_hash": "79bf1ab28262245b8a3904dad80a1687bf8a050b34f43156f48c699576f47e97",
+        "path_in_repo": "releases/silver-methylation-e3dc8fe686638211a99181445e784689/manifest.json",
+        "size_bytes": 3349,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      },
+      {
+        "local_sha256": "ff45f8323f88ca932792240ba7a9265cf11f6db38c49cf5981de24c641cf957a",
+        "observed_hash": "ff45f8323f88ca932792240ba7a9265cf11f6db38c49cf5981de24c641cf957a",
+        "path_in_repo": "releases/silver-methylation-e3dc8fe686638211a99181445e784689/provenance.json",
+        "size_bytes": 2538,
+        "status": "verified",
+        "verification_method": "download_sha256"
+      }
+    ],
+    "remote_qualification": {
+      "actual_object_bytes_verified": 8,
+      "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+      "publication_verified": true,
+      "query": {
+        "joined_rows": 13922864,
+        "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+        "row_limit": 18,
+        "technical_keys": 17
+      },
+      "remote_read_verified": true,
+      "scientific_admission": false
+    },
+    "schema_version": 1,
+    "scientific_admission": false,
+    "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "status": "published_verified",
+    "strict_gate": {
+      "elapsed_seconds": 2.897,
+      "polls": 1,
+      "schema_version": 1,
+      "scientific_admission": false,
+      "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "status": "passed",
+      "strict_conclusion": "success",
+      "strict_run_attempt": 1,
+      "strict_run_id": 51932342225,
+      "strict_status": "completed",
+      "strict_workflow_id": 426826710
+    }
+  },
+  "publication_receipt_sha256": "91294afe8d0d5da54f6f88795607d06f8c6a27dfbc910b266c8343741453ee24",
+  "dry_run_status": "dry_run_verified",
+  "participant_measurements": false,
+  "scientific_admission": false,
+  "release_source": {
+    "pr": 486,
+    "head": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+    "base": "5f2a483e74a84334928e71ce64f747322e67205a",
+    "revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "tree": "d509117ceec29fbbc211dc91d0ebd9dde626601b",
+    "merged_at": "2026-12-26T10:06:31Z",
+    "required_checks": {
+      "strict-verification": {
+        "id": 160562862386,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T10:15:41Z"
+      },
+      "dependency-review": {
+        "id": 160562862695,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T10:04:00Z"
+      },
+      "privacy-and-secrets": {
+        "id": 160562862656,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-26T10:04:31Z"
+      },
+      "codecov/patch": {
+        "id": 62587324581,
+        "kind": "commit_status",
+        "state": "pass",
+        "completed_at": "2026-12-26T10:16:37Z"
+      }
+    },
+    "finished_after_merge": [
+      "strict-verification",
+      "codecov/patch"
+    ],
+    "changed_blobs_verified": 17,
+    "strict_pr": {
+      "id": 51931989809,
+      "pull_request": 486,
+      "source_revision": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+      "checks": 44,
+      "artifact_id": 17906112657,
+      "artifact_sha256": "767f92dd92d4ae578d4e80fdbf0bd51ce52303ff992ac66a9b689e424fa359a0",
+      "receipt_sha256": "28bfb31dac163a7965219f183ffda2e6939cf218e256f3e8d406d4937785634e",
+      "source_tree_sha256": "ee2b9ba7ce7f842b23c5dee8adb154613dabf9b7791263f39afd3d84cd92c852",
+      "native_hook": {
+        "base": "5f2a483e74a84334928e71ce64f747322e67205a",
+        "candidate": "32d4697d6138bca22a343d5b0fdc5c9f7461a393",
+        "tree": "d509117ceec29fbbc211dc91d0ebd9dde626601b",
+        "replay_commit": "2254a2aaa8b93894908e4e19a2a685f634419e39",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "strict_push": {
+      "id": 51932342225,
+      "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "checks": 44,
+      "artifact_id": 17906362553,
+      "artifact_sha256": "44337692a05abe5d3cf0c94f6668f44541093739223dd26cc994110509f39c2e",
+      "receipt_sha256": "7062b65eccb872ce38b073c4f375ee76c621c743619d586f0dbfb5d95837af06",
+      "source_tree_sha256": "ee2b9ba7ce7f842b23c5dee8adb154613dabf9b7791263f39afd3d84cd92c852",
+      "status": "passed"
+    }
+  },
+  "release_conversion": {
+    "checkout": "32d4697d6138bca22a343d5b0fdc5c9f7461a393",
+    "tree_source": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+    "run_id": 51931989803,
+    "attempt": "1",
+    "summary_artifact_id": 17905669561,
+    "archive_sha256": "c6db01dd62c794135e796bef88baa440cd5a9fffb8e2c286b393bc5aff48dfc5",
+    "summary_sha256": "ae433aa15c130c89313a79d79fd3368c0d1951adcf1f45accb9996d587c6afcd",
+    "tables": 24,
+    "all_numerical_artifact_identities": 72,
+    "matched_observations_sha256": "480ae6f5611f72895c73dbc5335325160b5772565588db02198f906e882313fb",
+    "counts_and_hashes_equal": true
+  },
+  "main_conversion": {
+    "checkout": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "tree_source": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "run_id": 51932859606,
+    "attempt": "1",
+    "summary_artifact_id": 17906508843,
+    "archive_sha256": "82bb1a32fe11cde82c4e24dc1e5a0d5c3cc3d7cfa2f0f41bf0e481f8c5d5dd58",
+    "summary_sha256": "30b0d6fed4150252930cb9f57296b11cb615696dfdb02862bc35e0f5dc09bc0b",
+    "tables": 24,
+    "all_numerical_artifact_identities": 72,
+    "matched_observations_sha256": "480ae6f5611f72895c73dbc5335325160b5772565588db02198f906e882313fb",
+    "counts_and_hashes_equal": true
+  },
+  "replay": {
+    "schema_version": 1,
+    "repository": "edithatogo/rare-venomics",
+    "workflow_run": {
+      "id": 51935613170,
+      "attempt": 1,
+      "workflow_id": 426746416,
+      "workflow_path": ".github/workflows/publish-hf.yml",
+      "head_branch": "main",
+      "head_sha": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "event": "workflow_dispatch",
+      "target": "hosted-methylation",
+      "created_at": "2026-12-26T10:36:30Z",
+      "updated_at": "2026-12-26T10:39:49Z",
+      "status": "completed",
+      "conclusion": "success",
+      "strict_gate_job_id": 160574343872,
+      "publisher_job_id": 160574422487
+    },
+    "artifact": {
+      "id": 17906877897,
+      "archive_sha256": "2c31bcb93d4c101281b4648155e51c9ca72eb78db1f262f56eff2459ae35fa92",
+      "members_sha256": {
+        "dry-run.json": "e08913fc07c5a009eff5f094b51441f829074eb1ff5b94d704c6979dfcc74da7",
+        "grype/SHA256SUMS": "ffc0de2bc5d0f50f94f6307e5f4ffa0cb0edb352801e18ed12d1dee7065b88bb",
+        "grype/db-status.json": "b7d6b8ebd4a8c57517c6a7d8a4dacbbfbca3b26bb60dd665f9a181ff3a82b4cc",
+        "grype/db-status.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "grype/db-update.log": "c7b4223d373ec352807b8acc11eb7e7406fdde188ecab4cafe351eec1decfe54",
+        "grype/db-update.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "grype/grype-version.json": "bd253e704e61014e0118ea0339e71d2efeb5e07396bec63aa622e46603b44874",
+        "grype/grype-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "grype/input.sbom.json": "87c1b5de7a61b2dc31a9d5dd41681475a6191fcbfda656ce6e660112e8fcf99e",
+        "grype/policy.json": "d2768b62135debc8ed80d5776c8071ff177f741622dbffeef1682382e05b5f76",
+        "grype/report.json": "3fb07bd144ab93205ee52847b03d616030737ff62a3f9cfe538ef5610d4366ad",
+        "grype/scan.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "publication.json": "aa1bf3262f3dee48720f529402e15fe0cda6363023ae4dcdf9841399f54808d5",
+        "python-runtime.cyclonedx.json": "492ffeda4e19708b3f218a4284e1b9ded5dd3e4a41563386ba87354c94fb2fab",
+        "runtime.json": "5e7efccb8a069a54ebcaf2e64c405ffaad0c862a4152c0153e1dc67a0094daae",
+        "syft/generation.json": "0ed74a7cb7e979c594e527af720370640f2efb87fd5bba64fad341fb51b2f0ad",
+        "syft/installed-path-00.cyclonedx.json": "3fa76c3554d95a62798952f2e4b071a6b76bb17e28e382998fc4d8f4faa52b18",
+        "syft/installed-path-00.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+        "syft/installed-path-01.cyclonedx.json": "6ef694fd575e881048e2591550897608564b0f55e7dd6271250d323cfc911eba",
+        "syft/installed-path-01.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+        "syft/installed-path-02.cyclonedx.json": "b4080b5c7273bbb3a76669c61139aa14b5a7ad561bb5dc25a2d68421b6af2741",
+        "syft/installed-path-02.cyclonedx.stderr.log": "d099d170723bfedbe19305be6d7c33f292791663a2291826925ae43c74ba9fdc",
+        "syft/publisher-runtime.cyclonedx.json": "87c1b5de7a61b2dc31a9d5dd41681475a6191fcbfda656ce6e660112e8fcf99e",
+        "syft/syft-version.json": "0976396133eb9bb0e14502397d9d17ac613b7ab618dc8ef4c0fdde3688d01d9e",
+        "syft/syft-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "source_sha256": "f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db",
+    "source_index_rows": 50,
+    "runtime": {
+      "duckdb": "2.0.1",
+      "pyarrow": "26.0.1",
+      "python": "3.15.2"
+    },
+    "runtime_inventory_sha256": "5e7efccb8a069a54ebcaf2e64c405ffaad0c862a4152c0153e1dc67a0094daae",
+    "table_count": 4,
+    "family_objects": 8,
+    "family_bytes": 156194237,
+    "publication_receipt_sha256": "aa1bf3262f3dee48720f529402e15fe0cda6363023ae4dcdf9841399f54808d5",
+    "dry_run_status": "already_published_verified",
+    "participant_measurements": false,
+    "scientific_admission": false,
+    "hub_verified_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+    "strict_gate": {
+      "elapsed_seconds": 0.992,
+      "polls": 1,
+      "schema_version": 1,
+      "scientific_admission": false,
+      "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "status": "passed",
+      "strict_conclusion": "success",
+      "strict_run_attempt": 1,
+      "strict_run_id": 51932342225,
+      "strict_status": "completed",
+      "strict_workflow_id": 426826710
+    },
+    "remote_qualification": {
+      "actual_object_bytes_verified": 8,
+      "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+      "publication_verified": true,
+      "query": {
+        "joined_rows": 13922864,
+        "result_sha256": "0816802c01a256104ad028bc7783b486d55dd0cef097171cb7b94265d6693ba2",
+        "row_limit": 18,
+        "technical_keys": 17
+      },
+      "remote_read_verified": true,
+      "scientific_admission": false
+    },
+    "status": "already_published_verified",
+    "dry_receipt_sha256": "e08913fc07c5a009eff5f094b51441f829074eb1ff5b94d704c6979dfcc74da7",
+    "release_id": "silver-methylation-e3dc8fe686638211a99181445e784689",
+    "identical_objects_and_verification": true,
+    "new_hub_commit": false
+  },
+  "publication_checks": {
+    "head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "checks": 39,
+    "runs": [
+      51931989809,
+      51932342225,
+      51931989803,
+      51932859606,
+      51932342341
+    ],
+    "codec": {
+      "id": 62587324581,
+      "kind": "commit_status",
+      "required_app_id": 254,
+      "creator_id": 22429695,
+      "status": "success",
+      "finished_at": "2026-12-26T10:16:37Z"
+    },
+    "silverPR": {
+      "id": 51931989803,
+      "head": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+      "attempt": 1,
+      "event": "pull_request",
+      "workflow": ".github/workflows/medallion-graphrag-orchestrator.yml",
+      "job_prefix": "Silver feature lake plan / ",
+      "jobs": {
+        "Qualify typed Silver feature lake": {
+          "id": 160562995490,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:04:24Z"
+        },
+        "Verify methylation tables (additional)": {
+          "id": 160563225945,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:15:48Z"
+        },
+        "Verify methylation tables (core)": {
+          "id": 160563225958,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:15:24Z"
+        },
+        "Verify methylation tables (large-beta)": {
+          "id": 160563225966,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:13:55Z"
+        },
+        "Verify methylation tables (large-series)": {
+          "id": 160563225980,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:08:59Z"
+        },
+        "Verify methylation tables (large-signal)": {
+          "id": 160563225969,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:16:35Z"
+        },
+        "Verify methylation tables (primary)": {
+          "id": 160563225960,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:11:24Z"
+        },
+        "Reconcile all verified methylation objects": {
+          "id": 160567474133,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:16:48Z"
+        }
+      }
+    },
+    "silverMain": {
+      "id": 51932859606,
+      "head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "workflow": ".github/workflows/medallion-graphrag-orchestrator.yml",
+      "job_prefix": "Silver feature lake plan / ",
+      "jobs": {
+        "Qualify typed Silver feature lake": {
+          "id": 160565697198,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:11:47Z"
+        },
+        "Verify methylation tables (additional)": {
+          "id": 160565815254,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:21:06Z"
+        },
+        "Verify methylation tables (core)": {
+          "id": 160565815272,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:21:33Z"
+        },
+        "Verify methylation tables (large-beta)": {
+          "id": 160565815305,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:24:14Z"
+        },
+        "Verify methylation tables (large-series)": {
+          "id": 160565815315,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:15:22Z"
+        },
+        "Verify methylation tables (large-signal)": {
+          "id": 160565815291,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:18:58Z"
+        },
+        "Verify methylation tables (primary)": {
+          "id": 160565815311,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:17:46Z"
+        },
+        "Reconcile all verified methylation objects": {
+          "id": 160570147088,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T10:24:26Z"
+        }
+      }
+    },
+    "workflow_results": [
+      {
+        "id": 51931989809,
+        "conclusion": "success",
+        "updated_at": "2026-12-26T10:15:42Z"
+      },
+      {
+        "id": 51932342225,
+        "conclusion": "success",
+        "updated_at": "2026-12-26T10:23:26Z"
+      },
+      {
+        "id": 51931989803,
+        "conclusion": "cancelled",
+        "updated_at": "2026-12-26T10:20:36Z"
+      },
+      {
+        "id": 51932859606,
+        "conclusion": "success",
+        "updated_at": "2026-12-26T10:29:51Z"
+      },
+      {
+        "id": 51932342341,
+        "conclusion": "success",
+        "updated_at": "2026-12-26T10:29:55Z"
+      }
+    ],
+    "outside_silver": [
+      {
+        "id": 160568865564,
+        "name": "Reconcile scientific families into typed immutable Gold",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160568865339,
+        "name": "Receive frozen scientific family (${{ matrix.consumer }})",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160568864215,
+        "name": "Reconcile every planned metadata cell",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160568863849,
+        "name": "Plan existing frozen scientific families",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160567547766,
+        "name": "Layered Hybrid GraphRAG build / Qualify public biomedical cold and offline graph snapshot",
+        "conclusion": "cancelled"
+      }
+    ]
+  },
+  "receiving_review": "The initial writer was launched separately on the accepted revision after both required checks, full main replay and the routine Bronze run. The receiving session verified its provider receipts and then requested the independent no-write replay through the same protected workflow.",
+  "ordering": "PR 486 merged outside this release session while Strict, Codecov and technical checks were still running. Both required checks later passed. All eight PR Silver jobs passed before the workflow was cancelled in a separate GraphRAG stage. A separate current-main execution passed all eight Silver jobs. No separate graph result is claimed here.",
+  "conversion_receiving_sha256": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+  "candidate_review_sha256": "cb69f71b2b2f2d987db047a89e414b5e3810e649bb1ef8634d0072ffe831f2ab",
+  "source_scope": "GSE299394 engineered-cell source only. The file index covers the 50 reviewed file identities. Technical keys count neither donors nor biological replicates.",
+  "disclosure_decision": "Only reviewed non-participant tables, disclosure-safe factual metadata and required source and publisher controls. No participant derivatives.",
+  "provenance": "The release receipt reproduces publication.json from the official protected job. Check both overall status and object verification. Each member is bound to its GitHub artifact and immutable Hub revision. Replay compares the original object identities and remote checks at the observed public head.",
+  "qualifications": "The writer reread the complete bytes of the eight objects at the recorded Hub commit and ran the grouped query over HTTPS. The plan records this evidence as historical. A fresh hf:// query uses the separate read-only Silver path.",
+  "limitations": [
+    "Participant-level source conversions are transient. No numerical release for the 23 other matrices.",
+    "The raw array and sequencing files have separate method holds.",
+    "No gene or person mapping, cohort admission or scientific method qualification."
+  ]
+}

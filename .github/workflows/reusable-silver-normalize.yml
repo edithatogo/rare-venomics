@@ -50,12 +50,21 @@ jobs:
               research/registries/methylation-silver.json \
               research/qualification/methylation-silver-2026-12-26 \
               .github/workflows/reusable-silver-normalize.yml; then
+              # A plan-only change can affect public table addresses without
+              # changing the inputs or requiring all six conversion jobs.
+              if git diff --quiet HEAD^1 HEAD -- scripts/silver_feature_lake.py; then
+                exit 0
+              else
+                test "$?" -eq 1
+              fi
+              echo 'readback=true' >> "$GITHUB_OUTPUT"
               exit 0
             else
               test "$?" -eq 1
             fi
           fi
           echo 'run=true' >> "$GITHUB_OUTPUT"
+          echo 'readback=true' >> "$GITHUB_OUTPUT"
       - name: Plan Silver Parquet feature lake
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/silver_feature_lake.py plan --out artifacts/medallion/silver-plan.json
@@ -75,6 +84,21 @@ jobs:
         with:
           name: methylation-layout-failure-${{ github.run_attempt }}
           path: artifacts/medallion/methylation-silver-shapes.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Independently reread the reviewed public methylation release
+        id: methylation-public
+        if: steps.methylation.outputs.readback == 'true'
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/methylation-silver-2026-12-26/receive.py \
+            > artifacts/medallion/methylation-public-receiving.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: failure() && steps.methylation-public.outcome == 'failure'
+        with:
+          name: methylation-public-failure-${{ github.run_attempt }}
+          path: artifacts/medallion/methylation-public-receiving.json
           if-no-files-found: error
           retention-days: 14
       - name: Verify synthetic typed Parquet and DuckDB joins
@@ -107,6 +131,7 @@ jobs:
             artifacts/medallion/silver-plan.json
             artifacts/medallion/methylation-silver-plan.json
             artifacts/medallion/methylation-silver-shapes.json
+            artifacts/medallion/methylation-public-receiving.json
             artifacts/medallion/silver-qualification.json
             artifacts/medallion/glycomics-qualification.json
             artifacts/medallion/aihw-silver-qualification.json

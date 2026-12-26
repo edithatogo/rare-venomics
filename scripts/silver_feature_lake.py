@@ -448,6 +448,64 @@ def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
     }
 
 
+METHYLATION_RECEIPT = "research/qualification/methylation-silver-2026-12-26/receiving.json"
+METHYLATION_RECEIPT_SHA256 = "887cede848e3cbc4a8a1551a942cf453d2ad12e6da3e87386a699b22556f6f58"
+
+
+def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
+    """Expose the historically verified cell-line tables and file-level index only."""
+    path = root / METHYLATION_RECEIPT
+    if not path.exists() and not path.is_symlink():
+        return None
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("Invalid retained methylation receipt identity")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != METHYLATION_RECEIPT_SHA256:
+        raise ValueError("Changed retained methylation receipt identity")
+    proof = json.loads(raw)
+    publication = proof["publication"]
+    readback = publication["remote_qualification"]
+    revision = readback["hub_revision"]
+    prefix = f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/"
+    return {
+        "dataset_id": "GSE299394",
+        "source_accession": "GSE299394",
+        "source_sha256": proof["source_sha256"],
+        "modality": "methylation",
+        "projection_profile": "methylation_source_observations_v1",
+        "status": "historical_publication_verified",
+        "hub_revision": revision,
+        "normalization_id": publication["normalization_id"],
+        "publication_run_id": proof["workflow_run"]["id"],
+        "publication_verified": readback["publication_verified"],
+        "remote_read_verified": readback["remote_read_verified"],
+        "participant_measurements": False,
+        "scientific_admission": False,
+        "biological_mapping": "unmapped",
+        "technical_keys": readback["query"]["technical_keys"],
+        "joined_rows": readback["query"]["joined_rows"],
+        "query": readback["query"],
+        "source_index_rows": proof["source_index_rows"],
+        "source_channels": {"beta_value": "fraction", "detection_p_value": "probability"},
+        "sample_key": ["dataset_id", "source_sha256", "sample_id"],
+        "probe_key": ["dataset_id", "source_sha256", "probe_id"],
+        "objects": publication["objects"],
+        "notice_uri": next(
+            prefix + obj["path_in_repo"]
+            for obj in publication["objects"]
+            if obj["path_in_repo"].endswith("/NOTICE.md")
+        ),
+        "table_uris": {
+            Path(row["path_in_repo"]).stem: prefix + row["path_in_repo"]
+            for row in publication["objects"]
+            if row["path_in_repo"].endswith(".parquet")
+        },
+        "receipt_path": METHYLATION_RECEIPT,
+        "receipt_sha256": METHYLATION_RECEIPT_SHA256,
+        "fresh_execution": False,
+    }
+
+
 def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
     """Build deterministic Silver feature lake table descriptors and DuckDB HF URIs."""
     schemas = load_silver_schemas(root)
@@ -576,6 +634,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
         "tables": tables,
         "area_context": schemas.get("area_context"),
         "received_public_aggregate": received_public_aggregate(root),
+        "received_methylation": received_methylation(root),
         "unresolved_datasets": sorted(unresolved_datasets),
         "zero_local_retention": True,
     }
