@@ -4,7 +4,7 @@
   "policy": "rare-venomics-agentic-panel-v2",
   "candidate_revision": "b598177d092e0148466fcbb09588f9140739136b",
   "base_revision": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
-  "candidate_kind": "Local Git tree at technical review. The review receipt and final work package evidence pins follow that tree. The reviewed file hashes below identify the code in the integrated revision.",
+  "candidate_kind": "Local Git tree at technical review. The panel receipt and final work package follow that tree. The 21 technical file hashes below identify the reviewed implementation and documentation.",
   "scope": "Gold engineering and safe catalogue publication for the three research streams and related host-response work. Preserve the existing frozen replay authority. No scientific, clinical, study eligibility or rights decision.",
   "execution_mode": "Separate scoped read-only agent contexts on the same GPT-6 model family. Each reviewer examined source evidence independently. These are agent reviews with shared model limitations. The integrator ran the tests and combined the findings.",
   "reviewers": [
@@ -505,7 +505,7 @@
         "count": 23
       }
     ],
-    "hash_format": "The review list uses lowercase SHA-256, two spaces, the repository path and LF in git diff name order. Only the work package pins and this review are outside the final technical comparison.",
+    "hash_format": "The review lists use lowercase SHA-256, two spaces, the repository path and LF in git diff name order. The two work package records and this review are outside the technical comparison.",
     "technical_files_sha256": {
       ".github/opengrep-reviewed-findings.json": "610f75e93554329301851eed27a86e128ebab2d119551a775d36e3f88554bacc",
       ".github/workflows/medallion-graphrag-orchestrator.yml": "056b02b308efa90765a8cf51d7d2f3e90990720c35f821f78e4db5433c766b52",
@@ -608,6 +608,16 @@
         "Historical hosted Gold dry run 50565454444 failed. Full checkout and the new dry binding require fresh receiving."
       ],
       "delivery_gate": "The installed native commit hook, current-base hosted checks and receiving main verification must still run against the final committed tree."
+    },
+    "delivery_observation": {
+      "check": "A07 advisory development evaluation",
+      "first_run": 52024198375,
+      "first_head": "df966116c4396ac888bd76867af5bb1bd75fcd66",
+      "outcome": "The triage input exceeded the 16,000-character bound. Local reproduction returned exit code 2.",
+      "original_characters": 16255,
+      "repaired_characters": 15866,
+      "change": "Shortened only the new objective and acceptance summary in the T08 management record. Kept the original acceptance entries, detailed Gold contracts, triage limits and reviewed files unchanged.",
+      "verification": "The workflow's read-only prepare and finish commands both returned exit code 0 after repair. The new hosted job remains a separate check."
     }
   }
 }
