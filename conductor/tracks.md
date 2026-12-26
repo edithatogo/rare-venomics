@@ -87,7 +87,7 @@ Prerequisites: `T00.context`.
 
 ## `T00.modular_workflows`
 
-Recorded status: in_progress.
+Recorded status: complete.
 
 Prerequisites: `T00.hosted_ci`.
 

@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving_receipt",
+  "package_id": "WP-A07-FIXED-WINDOW-01",
+  "current_status": "active",
+  "recommended_status": "active",
+  "eligible_for_received": false,
+  "scientific_admission": false,
+  "promotes_milestones": false,
+  "pull_request": 456,
+  "pull_requests_audited": [
+    456
+  ],
+  "source_sha": "8a82f212ed4dc386fa41d0a7743272a934554946",
+  "head_sha": "5dc4f9a0040bfdcee6635b432355e5f9857bb0f0",
+  "receiving_audit_requirements": {
+    "requires_unique_positive_pull_request": true,
+    "current_pull_request_field": 456,
+    "requires_sourced_kinds": [
+      "acceptance",
+      "receiving"
+    ],
+    "existing_sourced_evidence_kinds": [
+      "execution"
+    ],
+    "missing_sourced_kinds_for_received": [
+      "acceptance",
+      "receiving"
+    ]
+  },
+  "observed_pull_requests": [
+    {
+      "number": 456,
+      "title": "fix(a07): clear temporal plan lint failure and retain receiving evidence",
+      "state": "MERGED",
+      "branch": "fix/a07-fixed-window-health-20261221",
+      "base_branch": "main",
+      "merged_at": "2026-12-21T01:03:52Z",
+      "head_sha": "5dc4f9a0040bfdcee6635b432355e5f9857bb0f0",
+      "merge_commit_sha": "8a82f212ed4dc386fa41d0a7743272a934554946",
+      "changed_files_count": 4,
+      "changed_files": [
+        "conductor/tracks/t00-assurance/temporal-evaluation.md",
+        "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json",
+        "research/qualification/a07-fixed-window-2026-12-20/README.md",
+        "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json"
+      ],
+      "head_runs": [
+        {
+          "run_id": 50702461140,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:41:01Z"
+        },
+        {
+          "run_id": 50702461010,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:41:01Z"
+        },
+        {
+          "run_id": 50702457859,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:41:00Z"
+        },
+        {
+          "run_id": 50702461035,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:41:01Z"
+        },
+        {
+          "run_id": 50702460856,
+          "workflow_name": "Strict CI",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:41:01Z"
+        }
+      ],
+      "merge_runs_relevant": [
+        {
+          "run_id": 50791428506,
+          "workflow_name": "A05 hosted fuzz and mutation verification",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T11:33:10Z"
+        },
+        {
+          "run_id": 50704943914,
+          "workflow_name": "A07 advisory reranker pilot",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50797578518,
+          "workflow_name": "A07 hosted operational telemetry",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T12:10:32Z"
+        },
+        {
+          "run_id": 50704943959,
+          "workflow_name": "Assurance deterministic gates",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50704943264,
+          "workflow_name": "CodeQL",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50704943928,
+          "workflow_name": "FAIR software advisory assessment",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50704944010,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50737824879,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T05:46:49Z"
+        },
+        {
+          "run_id": 50835374333,
+          "workflow_name": "Publish reviewed medallion release",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T15:34:08Z"
+        },
+        {
+          "run_id": 50704943964,
+          "workflow_name": "Scorecard supply-chain security",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50704944016,
+          "workflow_name": "Strict CI",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T01:03:55Z"
+        },
+        {
+          "run_id": 50788054102,
+          "workflow_name": "Strict CI",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T11:13:27Z"
+        }
+      ],
+      "merge_runs_total": 24
+    }
+  ],
+  "existing_evidence_refs": {
+    "receiving_path": null,
+    "receiving_sha256": null,
+    "acceptance_path": null,
+    "acceptance_sha256": null
+  },
+  "blocking_gaps": [
+    "Acceptance criterion 10 explicitly requires 'actual universal-health success for the repaired current-base candidate'.",
+    ".github/workflows/repository-assurance.yml (ID 445754373) remains disabled_manually (updated_at 2026-12-20T07:15:03.000Z); neither PR #456 head 5dc4f9a0 nor merge 8a82f212 ran Repository assurance qualification.",
+    "Also lacks source_sha-bound kind='acceptance' and kind='receiving' evidence entries."
+  ],
+  "notes": [
+    "All 5 PR #456 head runs and all 12 relevant merge runs (including Strict CI 50704944016, scheduled Strict CI 50788054102, A05 scheduled 50791428506, A07 scheduled 50797578518, Publish 50704944010) succeeded.",
+    "Keep status='active' until Repository assurance qualification (universal-health) is re-enabled and passes on current main, or the owner formally waives/updates criterion 10.",
+    "Retain historical PR #451 (48d545eb) cancelled receiving runs and tree mismatch noted in continuation-2026-12-21.json."
+  ],
+  "prepared_at_utc": "2026-12-26T11:10:00Z",
+  "repository": "edithatogo/rare-venomics",
+  "observed_main_head": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+  "note_on_sha256": "Finalized receiving receipt stored in-repository; any work-package evidence entry referencing this file binds its exact committed 64-hex SHA-256 and the PR merge_commit_sha as 40-hex source_sha.",
+  "prior_status": "active",
+  "github_observations_main_head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "reconciled_at_utc": "2026-12-26T16:10:00Z"
+}

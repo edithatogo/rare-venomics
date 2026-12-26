@@ -1,14 +1,14 @@
 {
   "id": "WP-DOCUMENT-INTAKE-QUAL-01",
   "objective": "Qualify native-PDF and bounded CPU document extraction on fixed synthetic controls, with source-bound evidence and advisory receipts, without changing scientific readiness or issue state.",
-  "status": "review",
+  "status": "received",
   "milestones": [
     "T01.source_curation",
     "T08.api_catalogue"
   ],
   "integrator": "root",
   "branch": "fix/document-intake-table-rules",
-  "pull_request": null,
+  "pull_request": 471,
   "acceptance": [
     "Validate a bounded local input manifest, exact source sizes and SHA-256 identities, eligible source scope, fixed document selections and explicit extraction failures before processing. Workflow execution accepts no arbitrary public-data input.",
     "Qualify fixed synthetic native-PDF and one-page raster controls, preserving native extraction when adequate and making model-based extraction an explicit optional route.",
@@ -58,6 +58,18 @@
       "kind": "execution",
       "path": "research/qualification/document-intake-2026-12-17/render-review-2026-12-25.json",
       "sha256": "5172d26654446ac1c01e1e142eca65184145506766ba6add44ce7e7eccb03111"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wp-reconciliation-2026-12-26/WP-DOCUMENT-INTAKE-QUAL-01.json",
+      "sha256": "2c7284cac0b5c251d39159c4b92ce45d5919fd583efcf629c63833e7c2ae0920",
+      "source_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wp-reconciliation-2026-12-26/WP-DOCUMENT-INTAKE-QUAL-01.json",
+      "sha256": "2c7284cac0b5c251d39159c4b92ce45d5919fd583efcf629c63833e7c2ae0920",
+      "source_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f"
     }
   ],
   "exclusions": [

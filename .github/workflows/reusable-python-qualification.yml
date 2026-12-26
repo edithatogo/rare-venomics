@@ -1,0 +1,303 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Reusable read-only Python qualification
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        description: Allowlisted qualification profile
+        required: true
+        type: string
+      timeout_minutes:
+        description: Job timeout in minutes matching caller contract
+        required: false
+        default: 20
+        type: number
+      mode:
+        description: Caller execution mode for workflow_dispatch
+        required: false
+        default: ''
+        type: string
+      suite:
+        description: Caller suite subset for workflow_dispatch
+        required: false
+        default: ''
+        type: string
+      manifest_path:
+        description: Optional candidate manifest or bundle path
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Optional expected 64-char SHA-256 hex digest
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: Run allowlisted Python qualification profile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Configure allowlisted profile metadata
+        id: profile
+        shell: bash
+        env:
+          PROFILE: ${{ inputs.profile }}
+          TIMEOUT_MINUTES: ${{ inputs.timeout_minutes }}
+        run: |
+          set -euo pipefail
+          case "${PROFILE}" in
+            t01-t07)
+              max_timeout=20
+              echo "artifact_name=t01-t07-qualification-${GITHUB_SHA}-${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/t01-t07-qualification-out/" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=true" >> "${GITHUB_OUTPUT}"
+              ;;
+            t03-t04)
+              max_timeout=30
+              echo "artifact_name=t03-t04-qualification-${GITHUB_SHA}-${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/t03-t04-qualification-out/" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=true" >> "${GITHUB_OUTPUT}"
+              ;;
+            t05-v01-v02)
+              max_timeout=30
+              echo "artifact_name=t05-v01-v02-qualification-${GITHUB_SHA}-${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/t05-v01-v02-qualification-out/" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=true" >> "${GITHUB_OUTPUT}"
+              ;;
+            t06-pgx)
+              max_timeout=20
+              echo "artifact_name=t06-pgx-qualification-${GITHUB_SHA}-${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/t06-pgx-qualification-out/" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=true" >> "${GITHUB_OUTPUT}"
+              ;;
+            t02-selected40)
+              max_timeout=15
+              echo "artifact_name=t02-selected40-bundle-check-${GITHUB_SHA}-${GITHUB_RUN_ID}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/t02-selected40-bundle-out/" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=true" >> "${GITHUB_OUTPUT}"
+              ;;
+            t01-lysosomal-metadata)
+              max_timeout=20
+              echo "artifact_name=lysosomal-metadata-receipt-${GITHUB_SHA}" >> "${GITHUB_OUTPUT}"
+              echo "artifact_path=${RUNNER_TEMP}/lysosomal-metadata-receipt.json" >> "${GITHUB_OUTPUT}"
+              echo "setup_python=false" >> "${GITHUB_OUTPUT}"
+              ;;
+            *)
+              echo "Unsupported qualification profile: ${PROFILE}" >&2
+              exit 1
+              ;;
+          esac
+          if ! [[ "${TIMEOUT_MINUTES}" =~ ^[1-9][0-9]*$ ]] || [ "${TIMEOUT_MINUTES}" -gt "${max_timeout}" ]; then
+            echo "Invalid timeout_minutes '${TIMEOUT_MINUTES}' for profile '${PROFILE}' (expected 1..${max_timeout})" >&2
+            exit 1
+          fi
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        if: steps.profile.outputs.setup_python == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Execute allowlisted qualification profile
+        timeout-minutes: ${{ inputs.timeout_minutes }}
+        shell: bash
+        env:
+          PROFILE: ${{ inputs.profile }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
+          INPUT_SUITE: ${{ inputs.suite }}
+          MANIFEST_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.manifest_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          case "${PROFILE}" in
+            t01-t07)
+              export PYTHONPATH=scripts
+              export PYTHONWARNINGS=error
+              export PYTHONNOUSERSITE=1
+              RUN_MODE="qualify"
+              RUN_SUITE="all"
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+                RUN_MODE="${INPUT_MODE:-qualify}"
+                RUN_SUITE="${INPUT_SUITE:-all}"
+              fi
+              python3 -m unittest scripts/tests/test_t01_t07_qualification_runner.py -v
+              out_dir="${RUNNER_TEMP}/t01-t07-qualification-out"
+              if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+                case "${RUN_SUITE}" in
+                  all|t01|t07) ;;
+                  *)
+                    echo "Unsupported T01-T07 suite: ${RUN_SUITE}" >&2
+                    exit 1
+                    ;;
+                esac
+                python3 scripts/t01_t07_qualification_runner.py qualify \
+                  --output-dir "${out_dir}" \
+                  --suite "${RUN_SUITE}"
+              elif [ "${RUN_MODE}" = "check-intake-manifest" ]; then
+                if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+                  echo "check-intake-manifest requires manifest_path and expected_sha256" >&2
+                  exit 1
+                fi
+                python3 scripts/t01_t07_qualification_runner.py check-intake-manifest \
+                  --manifest "${MANIFEST_PATH}" \
+                  --expected-sha256 "${EXPECTED_SHA256}" \
+                  --output-dir "${out_dir}"
+              else
+                echo "Unsupported T01-T07 run mode: ${RUN_MODE}" >&2
+                exit 1
+              fi
+              ;;
+            t03-t04)
+              export PYTHONPATH=scripts
+              export PYTHONWARNINGS=error
+              RUN_MODE="qualify"
+              RUN_SUITE="all"
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+                RUN_MODE="${INPUT_MODE:-qualify}"
+                RUN_SUITE="${INPUT_SUITE:-all}"
+              fi
+              python3 -m unittest scripts/tests/test_t03_t04_qualification_runner.py -v
+              out_dir="${RUNNER_TEMP}/t03-t04-qualification-out"
+              if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+                case "${RUN_SUITE}" in
+                  all|t03|t04) ;;
+                  *)
+                    echo "Unsupported T03-T04 suite: ${RUN_SUITE}" >&2
+                    exit 1
+                    ;;
+                esac
+                python3 scripts/t03_t04_qualification_runner.py qualify \
+                  --output-dir "${out_dir}" \
+                  --suite "${RUN_SUITE}"
+              elif [ "${RUN_MODE}" = "admitted-bundle-check" ]; then
+                if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+                  echo "admitted-bundle-check requires bundle_path and expected_sha256" >&2
+                  exit 1
+                fi
+                python3 scripts/t03_t04_qualification_runner.py admitted-bundle-check \
+                  --manifest "${MANIFEST_PATH}" \
+                  --expected-sha256 "${EXPECTED_SHA256}" \
+                  --output-dir "${out_dir}"
+              else
+                echo "Unsupported T03-T04 run mode: ${RUN_MODE}" >&2
+                exit 1
+              fi
+              ;;
+            t05-v01-v02)
+              export PYTHONWARNINGS=error
+              RUN_MODE="qualify"
+              RUN_SUITE="all"
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+                RUN_MODE="${INPUT_MODE:-qualify}"
+                RUN_SUITE="${INPUT_SUITE:-all}"
+              fi
+              out_dir="${RUNNER_TEMP}/t05-v01-v02-qualification-out"
+              if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+                case "${RUN_SUITE}" in
+                  all|t05|v01_v02) ;;
+                  *)
+                    echo "Unsupported T05-V01-V02 suite: ${RUN_SUITE}" >&2
+                    exit 1
+                    ;;
+                esac
+                python3 -m unittest scripts/tests/test_t05_v01_v02_qualification_runner.py -v
+                python3 scripts/t05_v01_v02_qualification_runner.py qualify \
+                  --output-dir "${out_dir}" \
+                  --suite "${RUN_SUITE}"
+              elif [ "${RUN_MODE}" = "check-manifest" ]; then
+                if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+                  echo "check-manifest mode requires manifest_path and expected_sha256" >&2
+                  exit 1
+                fi
+                python3 scripts/t05_v01_v02_qualification_runner.py check-manifest \
+                  --manifest "${MANIFEST_PATH}" \
+                  --expected-sha256 "${EXPECTED_SHA256}" \
+                  --output-dir "${out_dir}"
+              else
+                echo "Unsupported T05-V01-V02 run mode: ${RUN_MODE}" >&2
+                exit 1
+              fi
+              ;;
+            t06-pgx)
+              export PYTHONPATH=scripts
+              export PYTHONWARNINGS=error
+              RUN_MODE="qualify"
+              RUN_SUITE="all"
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+                RUN_MODE="${INPUT_MODE:-qualify}"
+                RUN_SUITE="${INPUT_SUITE:-all}"
+              fi
+              python -m unittest scripts/tests/test_t06_pgx_qualification_runner.py -v
+              out_dir="${RUNNER_TEMP}/t06-pgx-qualification-out"
+              if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+                case "${RUN_SUITE}" in
+                  all|replay_qc|contracts|identifiability) ;;
+                  *)
+                    echo "Unsupported T06 PGx suite: ${RUN_SUITE}" >&2
+                    exit 1
+                    ;;
+                esac
+                python scripts/t06_pgx_qualification_runner.py qualify \
+                  --output-dir "${out_dir}" \
+                  --suite "${RUN_SUITE}"
+              elif [ "${RUN_MODE}" = "admitted-aggregate-check" ]; then
+                if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+                  echo "admitted-aggregate-check requires manifest_path and expected_sha256" >&2
+                  exit 1
+                fi
+                python scripts/t06_pgx_qualification_runner.py admitted-aggregate-check \
+                  --manifest "${MANIFEST_PATH}" \
+                  --expected-sha256 "${EXPECTED_SHA256}" \
+                  --output-dir "${out_dir}"
+              else
+                echo "Unsupported T06 PGx run mode: ${RUN_MODE}" >&2
+                exit 1
+              fi
+              ;;
+            t02-selected40)
+              export PYTHONPATH=scripts
+              export PYTHONWARNINGS=error
+              RUN_MODE="verify-roundtrip"
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+                RUN_MODE="${INPUT_MODE:-verify-roundtrip}"
+              fi
+              python3 -m unittest scripts/tests/test_t02_selected40_bundle_builder.py -v
+              if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ "${RUN_MODE}" != "verify-roundtrip" ]; then
+                echo "Unsupported T02 selected40 bundle mode: ${RUN_MODE}" >&2
+                exit 1
+              fi
+              out_dir="${RUNNER_TEMP}/t02-selected40-bundle-out"
+              python3 scripts/t02_selected40_bundle_builder.py verify-roundtrip \
+                --output-dir "${out_dir}"
+              ;;
+            t01-lysosomal-metadata)
+              python3 -m unittest discover -s scripts/tests -p test_lysosomal_metadata_preflight.py -v
+              python3 scripts/lysosomal_metadata_preflight.py \
+                --output "${RUNNER_TEMP}/lysosomal-metadata-receipt.json"
+              ;;
+            *)
+              echo "Unsupported qualification profile: ${PROFILE}" >&2
+              exit 1
+              ;;
+          esac
+      - name: Upload qualification receipts
+        if: always() && steps.profile.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ steps.profile.outputs.artifact_name }}
+          path: ${{ steps.profile.outputs.artifact_path }}
+          if-no-files-found: error
+          retention-days: 14

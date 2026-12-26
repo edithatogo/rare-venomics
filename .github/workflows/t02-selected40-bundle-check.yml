@@ -42,51 +42,10 @@ concurrency:
 jobs:
   t02-selected40-bundle-check:
     name: T02 selected40 bundle unit tests and round-trip check
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
     permissions:
       contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          persist-credentials: false
-          submodules: false
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-        with:
-          python-version: '3.12'
-      - name: Run T02 selected40 bundle builder unit tests
-        shell: bash
-        env:
-          PYTHONPATH: scripts
-          PYTHONWARNINGS: error
-        run: |
-          set -euo pipefail
-          umask 077
-          python3 -m unittest scripts/tests/test_t02_selected40_bundle_builder.py -v
-      - name: Execute T02 selected40 round-trip verification
-        shell: bash
-        env:
-          PYTHONPATH: scripts
-          PYTHONWARNINGS: error
-          EVENT_NAME: ${{ github.event_name }}
-          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'verify-roundtrip' }}
-        run: |
-          set -euo pipefail
-          umask 077
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$RUN_MODE" != "verify-roundtrip" ]; then
-            echo "Unsupported T02 selected40 bundle mode: $RUN_MODE" >&2
-            exit 1
-          fi
-          out_dir="$RUNNER_TEMP/t02-selected40-bundle-out"
-          python3 scripts/t02_selected40_bundle_builder.py verify-roundtrip \
-            --output-dir "$out_dir"
-      - name: Upload T02 selected40 bundle receipts
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-        with:
-          name: t02-selected40-bundle-check-${{ github.sha }}-${{ github.run_id }}
-          path: ${{ runner.temp }}/t02-selected40-bundle-out/
-          if-no-files-found: error
-          retention-days: 14
+    uses: $/.github/workflows/reusable-python-qualification.yml
+    with:
+      profile: t02-selected40
+      timeout_minutes: 15
+      mode: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'verify-roundtrip' }}
