@@ -1,0 +1,172 @@
+{
+  "scope": "PR 480 and automatic verification of the reviewed Bronze registration plan. The scheduled examples illustrate coverage, not stream totals.",
+  "repository": "edithatogo/rare-venomics",
+  "acceptance": {
+    "pull_request": 480,
+    "head": "44de1f2334dc3640fba594e7883637114e8888c8",
+    "tree": "484071d491b56fcdbc4191657856aa0bb2219295",
+    "merged_at": "2026-12-25T18:02:06Z",
+    "required_checks_passed": {
+      "codecov/patch": "pass",
+      "dependency-review": "pass",
+      "privacy-and-secrets": "pass",
+      "strict-verification": "pass"
+    },
+    "strict": {
+      "id": 51823948978,
+      "pull_request": 480,
+      "source_revision": "44de1f2334dc3640fba594e7883637114e8888c8",
+      "checks": 44,
+      "artifact_id": 17864017422,
+      "artifact_sha256": "9895c48323e63058c2bbf3d1d2b78c7bf752bd2b4a574072830edce53c840ce8",
+      "receipt_sha256": "b7d4532ca47b77d550834ec525d01f60e297edc39a93c358ee55b3764fcdf1b9",
+      "source_tree_sha256": "a9041d9fc81ed8413f5557c0c765a264b8beb2a88136b89c199cf0386e6e0275",
+      "native_hook": {
+        "base": "8c47811b28248688fcd992cd0e7f7a2512c56ac4",
+        "candidate": "f3eda36e6f80d8fffdd74f9d2a2163c4e8953cbb",
+        "tree": "484071d491b56fcdbc4191657856aa0bb2219295",
+        "replay_commit": "06ed738e0a9b1ae39f5b85a64dd1782275a89e62",
+        "hook_passed": true
+      },
+      "status": "passed"
+    }
+  },
+  "receiving": {
+    "main": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+    "same_tree_and_changed_blobs": true,
+    "strict": {
+      "id": 51826039352,
+      "source_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+      "checks": 44,
+      "artifact_id": 17864503546,
+      "artifact_sha256": "7fe80d92093047e4b0222cb808b41379ad067c476bf74351a41c132486eac043",
+      "receipt_sha256": "9bbdb981470f097c39661d51687b3ce304283bd3717dac4be0957cbef075df81",
+      "source_tree_sha256": "a9041d9fc81ed8413f5557c0c765a264b8beb2a88136b89c199cf0386e6e0275",
+      "status": "passed"
+    },
+    "push": {
+      "run_id": 51826039457,
+      "run_attempt": 1,
+      "source_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+      "strict_run_id": 51826039352,
+      "artifact_id": 17864568740,
+      "artifact_sha256": "d73591f4794411947b38fbe6a2e2a696e7c4486310caa91382cf555eef0332d0",
+      "inventory_revision": "20287e3f1a05293338fe9197e091ffe656af0a49",
+      "published": 0,
+      "existing": 43,
+      "reused": 7,
+      "registered_status": "verified"
+    },
+    "schedule": {
+      "run_id": 51860965836,
+      "run_attempt": 1,
+      "source_revision": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+      "strict_run_id": 51826039352,
+      "artifact_id": 17878385788,
+      "artifact_sha256": "44f557ac2ebd318310913f1e8db7f0c445f84315eb3b9b9232d7b26c5c015fb9",
+      "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+      "published": 0,
+      "existing": 43,
+      "reused": 7,
+      "registered_status": "verified"
+    },
+    "registered_counts": {
+      "all_inputs": {
+        "registered": 50,
+        "verified_entries": 812,
+        "distinct_paths": 797,
+        "distinct_objects": 810,
+        "repeated_entries": 2,
+        "verified_distinct_bytes": 51270182366
+      },
+      "bronze/": {
+        "registered": 37,
+        "verified_entries": 330,
+        "distinct_paths": 325,
+        "distinct_objects": 328,
+        "repeated_entries": 2,
+        "verified_distinct_bytes": 51250430579
+      }
+    },
+    "unchanged_bronze_entries": 330,
+    "verified_examples": {
+      "rare_disease": {
+        "release": "2026-12-10-rare-disease-processed-originals",
+        "bronze_entries": 7,
+        "status": "already_published_verified",
+        "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+        "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540"
+      },
+      "v01_clinical": {
+        "release": "2026-12-11-v01-public-sources",
+        "bronze_entries": 14,
+        "status": "already_published_verified",
+        "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+        "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e"
+      },
+      "v02_venom": {
+        "release": "2026-12-11-v02-animal-originals",
+        "bronze_entries": 33,
+        "status": "already_published_verified",
+        "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+        "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864"
+      },
+      "t06_host_response": {
+        "release": "2026-12-11-t06-response-originals",
+        "bronze_entries": 14,
+        "status": "already_published_verified",
+        "inventory_revision": "22ef3812f48e7e4fea607d3614f7d634b6612bba",
+        "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb"
+      }
+    }
+  },
+  "newly_registered_pushes": [
+    {
+      "run_id": 51777934994,
+      "run_attempt": 1,
+      "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+      "strict_run_id": 51777934948,
+      "artifact_id": 17848422392,
+      "artifact_sha256": "7877a23ddacd880dc65ee6149677297e7d34ad58e90f1a29b60e55434f661341",
+      "inventory_revision": "caeb045b86046164aea8dbaea16d6afbc7509180",
+      "published": 1,
+      "existing": 41,
+      "reused": 7,
+      "registered_status": "verified",
+      "event": "push",
+      "added_release": {
+        "release": "2026-12-25-pmc-supplements",
+        "bronze_entries": 3,
+        "status": "published_verified",
+        "inventory_revision": "caeb045b86046164aea8dbaea16d6afbc7509180",
+        "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084"
+      }
+    },
+    {
+      "run_id": 51808123291,
+      "run_attempt": 1,
+      "source_revision": "724309d67c29c946fa95f82836003403cd5ab09e",
+      "strict_run_id": 51808123213,
+      "artifact_id": 17858646264,
+      "artifact_sha256": "86456716684545e9823298d166ca95caca9a02910a383eed0185b120aff3abf5",
+      "inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+      "published": 1,
+      "existing": 42,
+      "reused": 7,
+      "registered_status": "verified",
+      "event": "push",
+      "added_release": {
+        "release": "2026-12-25-cpic-storage",
+        "bronze_entries": 2,
+        "status": "published_verified",
+        "inventory_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"
+      }
+    }
+  ],
+  "boundary": "A reviewed eligible manifest, source controls and complete registration merged into the input plan are required. The publisher waits for current-main Strict and can be delayed or blocked. Discovery or a rights entry alone is insufficient. The controlled HTTP 503 retry was exercised locally. Hosted installs succeeded without reproducing the outage.",
+  "fixed_sources_incomplete": 18,
+  "reference_members_unresolved": 2,
+  "whole_archive_complete": false,
+  "scientific_admission": false
+}

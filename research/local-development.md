@@ -10,6 +10,11 @@ infrastructure, owner-device and scientific acceptance remain distinct.
 
 ## Default free hosted route
 
+The [Nextflow qualification guide](../tools/nextflow/README.md) explains how
+to run the two synthetic table checks on GitHub Actions, compare outputs
+with the direct commands and verify restart after a failure. This optional
+job uses a separate read-only environment.
+
 The [GitHub-hosted runner
 reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners),
 [Actions limits](https://docs.github.com/en/actions/reference/limits) and
