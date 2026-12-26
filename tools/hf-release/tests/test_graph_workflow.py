@@ -299,42 +299,70 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
 
     def audit_runtime(self, *, encoder_version="3.12.16", failure=False):
         audit = controls.step_block(self.job, "Audit both actual installed runtime inventories")
-        encoder_paths = [str(self.base / "encoder/site-packages")]
+        helper = Path(".github/actions/publisher-runtime-sbom/inventory.py")
+        self.assertIn(
+            str(helper),
+            controls.step_block(self.job, "Retain exact source and locked model identity"),
+        )
+        (self.base / helper).parent.mkdir(parents=True, exist_ok=True)
+        (self.base / helper).write_bytes((controls.ROOT / helper).read_bytes())
+        encoder = self.work / "model-runtime"
+        projection = self.base / "tools/hf-release/.venv"
+        cache = self.work / "uv-cache"
+        encoder_paths = [str(encoder / "lib/python3.12/site-packages")]
         projection_paths = [
-            str(self.base / "projection/site-packages"),
-            str(self.base / "overlay/site-packages"),
+            str(projection / "lib/python3.15/site-packages"),
+            str(cache / "archive-v0/overlay/lib/python3.15/site-packages"),
         ]
+        for location in encoder_paths + projection_paths:
+            Path(location).mkdir(parents=True, exist_ok=True)
+        for runtime in (encoder, projection):
+            exe = runtime / "bin/python"
+            if not exe.exists():
+                exe.parent.mkdir()
+                exe.symlink_to(sys.executable)
         model = {
             "python": encoder_version,
             "paths": encoder_paths,
             "packages": [["synthetic-encoder", "1.0"]],
+            "prefix": str(encoder),
+            "executable": str(encoder / "bin/python"),
+            "resolved_executable": str(Path(sys.executable).resolve()),
+            "user_site_enabled": False,
+            "user_site_on_path": False,
+            "distribution_paths": encoder_paths,
         }
         prefix = (
-            "import importlib.metadata, json, os, subprocess, sys\n"
+            "import importlib.metadata, json, os, site, subprocess, sys\n"
             "from pathlib import Path\n"
             "from types import SimpleNamespace\n"
             "sys.version = '3.15.2 synthetic-fixture'\n"
-            f"sys.path = {projection_paths!r}\n"
+            f"sys.prefix = {str(projection)!r}\n"
+            f"sys.executable = {str(projection / 'bin/python')!r}\n"
+            "site.ENABLE_USER_SITE = False\n"
+            f"sys.path = [p for p in sys.path if not p.endswith('site-packages')] + {projection_paths!r}\n"
             "importlib.metadata.distributions = lambda: [\n"
-            "    SimpleNamespace(metadata={'Name': 'synthetic-projection'}, version='1.0')\n"
+            "    SimpleNamespace(metadata={'Name': 'synthetic-projection'}, version='1.0',\n"
+            f"                    locate_file=lambda _: {projection_paths[0]!r})\n"
             "]\n"
             f"model = {model!r}\n"
-            "def observe_model(command, **options):\n"
-            "    Path(os.environ['MODEL_CALL']).write_text(\n"
-            "        json.dumps({'arguments': command, 'options': options}))\n"
-            "    return json.dumps(model)\n"
             "def observe_audit(command, **options):\n"
+            "    if command[-1] == '--probe':\n"
+            "        Path(os.environ['MODEL_CALL']).write_text(\n"
+            "            json.dumps({'arguments': command, 'options': options}))\n"
+            "        return SimpleNamespace(stdout=json.dumps(model).encode())\n"
             "    with Path(os.environ['AUDIT_CALL']).open('a') as stream:\n"
             "        stream.write(json.dumps({'arguments': command, 'options': options}) + '\\n')\n"
             "    if os.environ.get('AUDIT_FAIL') == 'true':\n"
             "        raise subprocess.CalledProcessError(1, command)\n"
-            "subprocess.check_output = observe_model\n"
             "subprocess.run = observe_audit\n"
         )
         result = subprocess.run(
             [sys.executable, "-c", prefix + controls.python_script(audit)],
+            cwd=self.base,
             env={
                 **self.env,
+                "UV_CACHE_DIR": str(cache),
                 "MODEL_CALL": str(self.base / "model-inventory-call.json"),
                 "AUDIT_CALL": str(self.base / "runtime-audit-calls.jsonl"),
                 "AUDIT_FAIL": "true" if failure else "false",
@@ -351,7 +379,13 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
         self.assertEqual(result.returncode, 0, result.stderr)
         model = json.loads((self.base / "model-inventory-call.json").read_text())
         self.assertEqual(
-            model["arguments"][:2], [str(self.work / "model-runtime/bin/python"), "-c"]
+            model["arguments"],
+            [
+                str(self.work / "model-runtime/bin/python"),
+                "-I",
+                str(self.base / ".github/actions/publisher-runtime-sbom/inventory.py"),
+                "--probe",
+            ],
         )
         observations = [
             json.loads(line)
@@ -375,7 +409,7 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
     def test_runtime_identity_and_audit_failure_prevent_progress(self):
         result, _, _ = self.audit_runtime(encoder_version="3.12.15")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("Actual runtime identity", result.stderr)
+        self.assertIn("actual interpreter version differs", result.stderr)
         self.assertFalse((self.base / "runtime-audit-calls.jsonl").exists())
         result, _, _ = self.audit_runtime(failure=True)
         self.assertNotEqual(result.returncode, 0)

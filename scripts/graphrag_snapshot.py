@@ -422,7 +422,7 @@ def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Pa
     }
 
 
-def _libraries() -> tuple[Any, Any, Any]:
+def projection_libraries() -> tuple[Any, Any, Any]:
     pa = importlib.import_module("pyarrow")
     pq = importlib.import_module("pyarrow.parquet")
     db = importlib.import_module("duckdb")
@@ -613,7 +613,7 @@ def _notice(root: Path) -> bytes:
     )
 
 
-def _write(path: Path, raw: bytes) -> None:
+def write_object(path: Path, raw: bytes) -> None:
     require(0 < len(raw) <= MAX_OBJECT_BYTES, "generated graph object exceeds its bound")
     dense.reject_symlinks(path)
     with path.open("xb") as stream:
@@ -634,7 +634,7 @@ def generate(
     prepared = prepare_inputs(root, source_revision)
     execution = validate_encoder_pair(prepared, cold_receipt, warm_receipt, root)
     snapshot = _snapshot(prepared, execution["vectors"], root)
-    pa, pq, _ = _libraries()
+    pa, pq, _ = projection_libraries()
     rows, schemas = _table_rows(snapshot), _schemas(pa)
     dense.reject_symlinks(output_dir)
     require(
@@ -643,9 +643,9 @@ def generate(
         "output path must be external and canonical",
     )
     output_dir.mkdir(parents=True, exist_ok=False)
-    _write(output_dir / "graph.json", canonical(snapshot) + b"\n")
-    _write(output_dir / "embedding.json", canonical(_embedding_record(snapshot)) + b"\n")
-    _write(output_dir / "NOTICE.md", _notice(root))
+    write_object(output_dir / "graph.json", canonical(snapshot) + b"\n")
+    write_object(output_dir / "embedding.json", canonical(_embedding_record(snapshot)) + b"\n")
+    write_object(output_dir / "NOTICE.md", _notice(root))
     for name, records in rows.items():
         table = pa.Table.from_pylist(records, schema=schemas[name])
         path = output_dir / name
@@ -683,7 +683,7 @@ def generate(
         "objects": objects,
     }
     manifest_raw = canonical(manifest) + b"\n"
-    _write(output_dir / "manifest.json", manifest_raw)
+    write_object(output_dir / "manifest.json", manifest_raw)
     validated = pub.read_manifest(manifest_raw)
     payloads = pub.prepare(validated, manifest_raw, output_dir, output_dir, False, source_revision)
     identity = _payload_identity(payloads)
@@ -763,7 +763,7 @@ def validate_candidate(candidate: Record, root: Path = ROOT) -> tuple[Record, li
         "embedding record differs",
     )
     require(_file(output, "NOTICE.md") == _notice(root), "graph notices differ")
-    pa, pq, _ = _libraries()
+    pa, pq, _ = projection_libraries()
     rows, schemas = _table_rows(snapshot), _schemas(pa)
     for name, expected in rows.items():
         parquet = pq.ParquetFile(output / name)
@@ -794,7 +794,7 @@ def qualify_remote(candidate: Record, hub_revision: str, root: Path = ROOT) -> R
     """Read every prepared byte, including manifest/provenance, then query immutable Parquet."""
     require(bool(re.fullmatch("[0-9a-f]{40}", hub_revision)), "immutable Hub commit required")
     snapshot, payloads = validate_candidate(candidate, root)
-    _, _, duckdb = _libraries()
+    _, _, duckdb = projection_libraries()
     api = importlib.import_module("huggingface_hub").HfApi(token=False)
     observed = pub.verify_remote(api, pub.HUB_REPOSITORY, hub_revision, payloads)
     for payload in payloads:
@@ -948,7 +948,7 @@ def main(argv: list[str] | None = None) -> int:
                     ("corpus.json", prepared["corpus"]),
                     ("queries.json", prepared["queries"]),
                 ):
-                    _write(args.output_dir / name, canonical(value) + b"\n")
+                    write_object(args.output_dir / name, canonical(value) + b"\n")
                 result = {
                     "source_revision": args.source_revision,
                     "corpus": str(args.output_dir / "corpus.json"),

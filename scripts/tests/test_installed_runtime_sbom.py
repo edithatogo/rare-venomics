@@ -166,6 +166,50 @@ class InstalledRuntimeBoundary(unittest.TestCase):
             "user_site_on_path": False,
         }
 
+    def test_graph_receipts_reuse_the_validated_paths_and_preserve_the_public_record(self):
+        self.output.mkdir()
+        env = {**self.env, "SOURCE_REVISION": REVISION}
+        model = self.observation("encoder")
+        overlay = self.observation()
+        response = SimpleNamespace(stdout=SBOM.canonical(model))
+        with (
+            patch.object(SBOM.subprocess, "run", return_value=response) as probe,
+            patch.object(SBOM, "probe_runtime", return_value=overlay),
+        ):
+            for name, expected in (("encoder", model), ("projection", overlay)):
+                paths = SBOM.write_graph_runtime(name, self.root, env)
+                self.assertEqual(paths, expected["paths"])
+                record = {key: expected[key] for key in ("python", "packages", "paths")}
+                record.update(source_revision=REVISION, scientific_admission=False)
+                self.assertEqual(
+                    (self.output / f"{name}-runtime.json").read_bytes(),
+                    (json.dumps(record, sort_keys=True, indent=2) + "\n").encode(),
+                )
+        self.assertEqual(probe.call_count, 1)
+        self.assertEqual(
+            probe.call_args.args[0],
+            [str(self.encoder / "bin/python"), "-I", str(self.helper), "--probe"],
+        )
+
+    def test_graph_record_stops_before_emitting_an_invalid_runtime(self):
+        self.output.mkdir()
+        env = {**self.env, "SOURCE_REVISION": REVISION}
+        for invalid in (
+            {"python": "3.15.1"},
+            {"paths": [str(self.overlay_site)]},
+            {"user_site_on_path": True},
+            {"packages": [["Example", "1.0"]] * 257},
+        ):
+            with (
+                self.subTest(field=next(iter(invalid))),
+                patch.object(SBOM, "probe_runtime", return_value=self.observation() | invalid),
+                self.assertRaises(ValueError),
+            ):
+                SBOM.write_graph_runtime("projection", self.root, env)
+        with self.assertRaises(ValueError):
+            SBOM.write_graph_runtime("gold", self.root, env)
+        self.assertEqual(list(self.output.iterdir()), [])
+
     def test_projection_measures_every_active_path_including_empty_overlay(self):
         observed = self.observation()
         self.assertEqual(

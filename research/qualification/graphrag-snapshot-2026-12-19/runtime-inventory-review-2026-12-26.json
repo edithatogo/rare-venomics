@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "review_id": "t00-shared-graph-runtime-2026-12-26",
+  "candidate_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+  "candidate_revision_scope": "Review base. Applying only the seven listed files to it reproduces the implementation tree.",
+  "scope": "Share installed runtime evidence across the existing read-only graph and trusted publishing jobs.",
+  "execution_mode": "Two independent read-only review contexts with local synthetic checks. The integrator also compared actual offline Python installations. No live acceptance is inferred.",
+  "reviewers": [
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "de24a539ac846cbc227be1f56b65b5a4693108a0a2d55963347d8529c97fcb2c",
+      "scope": "Process parity, bounds and independent failure controls."
+    },
+    {
+      "role_id": "R05",
+      "context": "bronze_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "de24a539ac846cbc227be1f56b65b5a4693108a0a2d55963347d8529c97fcb2c",
+      "scope": "Disclosure and privilege boundaries, checked-out helper identity and output membership."
+    },
+    {
+      "role_id": "R06",
+      "context": "bronze_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "de24a539ac846cbc227be1f56b65b5a4693108a0a2d55963347d8529c97fcb2c",
+      "scope": "Independent command replay, exact software membership and negative controls."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Scope of consolidation",
+      "evidence": [
+        ".github/workflows/reusable-graphrag-build.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/actions/publisher-runtime-sbom/inventory.py"
+      ],
+      "observation": "The two jobs had byte-identical 64-line steps. Their permissions, triggers, outputs and release gates differ. Reviewers opposed merging those authorities.",
+      "interpretation": "Only the installed runtime evidence has the same contract. The separate workflows must continue to enforce their respective permissions.",
+      "recommended_action": "Reuse the existing observer in both jobs. Leave the strict downstream command and every other step unchanged. Retain separate checkouts, installations, cache tests and finalizers.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Runtime identity and complete evidence",
+      "evidence": [
+        ".github/actions/publisher-runtime-sbom/inventory.py",
+        "scripts/tests/test_installed_runtime_sbom.py",
+        "scripts/tests/test_graphrag_workflow.py",
+        "tools/hf-release/tests/test_graph_workflow.py"
+      ],
+      "observation": "The encoder uses the existing isolated interpreter probe. The projection records all active installation paths. The first local comparison expected two paths and observed three, including an empty overlay path. Both versions produced identical bytes in both workspace layouts.",
+      "interpretation": "Counting only populated paths can miss an active installation directory. Private interpreter bookkeeping is unnecessary in the retained five-field record.",
+      "recommended_action": "Keep all paths and the same record fields. Reject a wrong interpreter, missing installation, excess distributions or ambient user site. Stop before projection when the encoder check fails.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Software release membership",
+      "evidence": [
+        ".github/actions/publisher-runtime-sbom/inventory.py",
+        "software-release-manifest.json",
+        "scripts/tests/test_installed_runtime_sbom.py"
+      ],
+      "observation": "The original archive check rejected the changed helper. The manifest refresh changed only its size and digest. The 30 reviewed entries retain their membership, modes and notices. Three altered content or mode controls failed.",
+      "interpretation": "An implementation change requires an exact source identity update in the existing preview.",
+      "recommended_action": "Retain the new helper identity. Require the existing ZIP and tar export checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Scope of the local replay",
+      "evidence": [
+        ".github/workflows/reusable-graphrag-build.yml",
+        ".github/workflows/publish-hf.yml"
+      ],
+      "observation": "The local comparison used one installed encoder fixture package and the real 52-package projection environment. No live model, provider, credential or publication was needed.",
+      "interpretation": "Local equivalence cannot attest hosted execution, runtime savings, retrieval quality or publication.",
+      "recommended_action": "Require hosted main validation and separately observe the trusted publisher before assigning any live credit.",
+      "status": "held"
+    }
+  ],
+  "evidence": {
+    "implementation_tree": "f3280f64866d7ad4eef1ab896625fbb9b1564808",
+    "file_manifest_sha256": "de24a539ac846cbc227be1f56b65b5a4693108a0a2d55963347d8529c97fcb2c",
+    "index_rule": "UTF-8 sha256sum lines in path order with a final LF",
+    "files": [
+      {
+        "path": ".github/actions/publisher-runtime-sbom/inventory.py",
+        "sha256": "030c21a677d24a77af121ddfd273fc0c3847af04ec538426c223356976d239b4"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "sha256": "8a86763eb3430b4e409152f34349b932b6b84dde3f5b91d97301630461f844f5"
+      },
+      {
+        "path": ".github/workflows/reusable-graphrag-build.yml",
+        "sha256": "1acaa367b2fde7e69ed34feeb8f5bed41f762a42a0fb90e3d40d75cc745239de"
+      },
+      {
+        "path": "scripts/tests/test_graphrag_workflow.py",
+        "sha256": "c36169bc1c4a312d921177787b3328724bf38cab90e77b910d430332a6c6f06d"
+      },
+      {
+        "path": "scripts/tests/test_installed_runtime_sbom.py",
+        "sha256": "e5e482a82aa580562de0f26b85f2a0b2d83fae496639bf0c71752f8d0d50a242"
+      },
+      {
+        "path": "software-release-manifest.json",
+        "sha256": "ce61230e147e4c7422131bf916c06b8be8a239ec80ae63042b261bff334d6223"
+      },
+      {
+        "path": "tools/hf-release/tests/test_graph_workflow.py",
+        "sha256": "4106e130fc94413229cf86cbad13491ac8673bf9e001130ae7c51871e831d384"
+      }
+    ],
+    "step_sha256_before": "67ce99831894b1d1f77e70525776cce305ce4dd2d5fdcc4e8e125c421d720132",
+    "step_sha256_after": "bc8f1f28d6cb6e88b11966e8c09306f9750cd510ca088a5c86b635a8615cbc8f",
+    "step_lines_before": 64,
+    "step_lines_after": 25,
+    "helper_bytes": 25668
+  },
+  "checks": [
+    "The two old steps matched exactly. Both new steps match exactly. Every other byte in each workflow matched the base.",
+    "The focused suite passed 68 tests before and 70 after. All 11 changed executable lines in the helper were covered.",
+    "Both layouts produced identical five-field JSON bytes under Python 3.12.16 and 3.15.2. The active projection had three installation paths and 52 distributions including DuckDB 2.0.1 and PyArrow 26.0.1. The encoder used a one-package fixture.",
+    "R06 independently observed four byte-exact records, four complete command lists and 35 rejected cases. R05/R06 compared either failure position, 100 invalid runtime cases, five unsupported profiles and three rejected preview changes. These counts belong to separate test sets and can overlap."
+  ],
+  "adversarial_findings": [
+    "R06-01",
+    "R05-01",
+    "R06-02",
+    "R06-03"
+  ],
+  "strongest_alternative_explanation": "A shared source step might be mistaken for identical workflow authority. The read-only job has independent retrieval evidence and the trusted publisher has separate publication controls.",
+  "attempted_falsification": "Replayed mismatched versions, missing and extra installation paths, ambient sites, malformed packages, existing evidence and failure in either role. Compared output bytes and each invocation against the two original callers.",
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "decision_impact": "Software evidence only. No change to upload, research, rights or clinical approval.",
+  "limitations": [
+    "The reviewed helper runs in the exact checked-out tree. A fresh current-main execution must verify hosted compatibility.",
+    "The fixture did not load model weights or user data. Runtime savings were not measured."
+  ],
+  "scientific_admission": false,
+  "publication_approved_by_review": false
+}

@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t02-selected40-bundle-check.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t02_selected40_bundle_builder.py
       - scripts/tests/test_t02_selected40_bundle_builder.py
       - scripts/t02_regional_pathway_runner.py
@@ -16,6 +17,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t02-selected40-bundle-check.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t02_selected40_bundle_builder.py
       - scripts/tests/test_t02_selected40_bundle_builder.py
       - scripts/t02_regional_pathway_runner.py

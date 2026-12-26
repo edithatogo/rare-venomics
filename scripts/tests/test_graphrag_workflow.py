@@ -110,6 +110,8 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             method: {"ids": [], "seconds": 0.1, "citations": []}
             for method in ("identifier_sql", "file_traversal", "lexical", "dense", "hybrid")
         }
+        comparison = {**methods, "conjunction": methods["lexical"]}
+        confirmation = CASES.with_name("confirmation.json")
         report.write_text(
             json.dumps(
                 {
@@ -119,7 +121,23 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
                     "clinical_admission": False,
                     "publication": False,
                     "default_changed": False,
+                    "hybrid_clears_prespecified_margin": False,
                     "cases_sha256": hashlib.sha256(CASES.read_bytes()).hexdigest(),
+                    "confirmation": {
+                        "cases_sha256": hashlib.sha256(confirmation.read_bytes()).hexdigest(),
+                        "rankings": {f"c{i:02}": comparison for i in range(1, 21)},
+                        "summary": {
+                            split: {
+                                name: {"positive_queries": positive, "no_answer_queries": negative}
+                                for name in comparison
+                            }
+                            for split, positive, negative in (
+                                ("development", 3, 1),
+                                ("holdout", 11, 5),
+                            )
+                        },
+                        "meets_criteria": False,
+                    },
                     "scope": "public_catalogue_metadata_only",
                     "rankings": {f"q{i:02}": methods for i in range(1, 25)},
                     "summary": {
@@ -377,15 +395,21 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
                     self.assertEqual(result.returncode == 0, accepted, result.stderr)
 
     def test_actual_runtime_paths_are_audited_before_any_model_execution(self):
-        audit = self.python_script("Audit both actual installed runtime inventories")
+        name = "Audit both actual installed runtime inventories"
+        # The two jobs have separate write permissions but use one runtime record contract.
+        trusted = (ROOT / ".github/workflows/publish-hf.yml").read_text(encoding="utf-8")
+        trusted = trusted.split("\n  hosted-graph:\n", 1)[1]
+        step = trusted.split(f"      - name: {name}\n", 1)[1].split("\n      - ", 1)[0]
+        self.assertEqual(self.step(name), step)
+        audit = self.python_script(name)
         ast.parse(audit)
-        self.assertIn("importlib.metadata.distributions()", audit)
-        self.assertIn("sys.path", audit)
-        self.assertIn('"paths":', audit)
+        helper = ".github/actions/publisher-runtime-sbom/inventory.py"
+        self.assertIn(helper, self.step("Retain exact source and locked model identity"))
+        self.assertIn(f'runpy.run_path("{helper}")', audit)
+        self.assertIn('for name in ("encoder", "projection"):', audit)
+        self.assertIn('inventory["write_graph_runtime"](name, Path.cwd(), dict(os.environ))', audit)
         self.assertIn('sys.executable, "-m", "pip_audit", "--strict"', audit)
         self.assertIn('command.extend(["--path", path])', audit)
-        self.assertIn('"encoder", model, "3.12.16"', audit)
-        self.assertIn('"projection", projection, "3.15.2"', audit)
         self.assertIn("subprocess.run(command, check=True, timeout=300)", audit)
         for role in ("encoder", "projection"):
             block = self.step(f"Enforce the installed {role} runtime vulnerability policy")
@@ -542,6 +566,13 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             lambda r: r.update(publication=True),
             lambda r: r.update(clinical_admission=True),
             lambda r: r.update(default_changed=True),
+            lambda r: r.update(hybrid_clears_prespecified_margin=0),
+            lambda r: r["rankings"]["q01"]["dense"].update(ids=["x", "x"]),
+            lambda r: r["rankings"]["q02"]["lexical"].update(ids=[" "]),
+            lambda r: r["rankings"]["q03"]["hybrid"].update(seconds=True),
+            lambda r: r["rankings"]["q04"]["dense"].update(seconds=-1),
+            lambda r: r["rankings"]["q05"]["lexical"].update(seconds=float("inf")),
+            lambda r: r["confirmation"]["rankings"]["c01"]["conjunction"].update(citations={}),
             lambda r: r["rankings"].pop("q07"),
             lambda r: r["rankings"]["q08"].clear(),
             lambda r: r["rankings"]["q08"]["dense"].clear(),
@@ -550,6 +581,12 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             lambda r: r["summary"]["holdout"].pop("hybrid"),
             lambda r: r.update(scope="replaced"),
             lambda r: r.update(cases_sha256="1" * 64),
+            lambda r: r.pop("confirmation"),
+            lambda r: r["confirmation"].update(meets_criteria=1),
+            lambda r: r["confirmation"].update(cases_sha256=r["cases_sha256"]),
+            lambda r: r["confirmation"]["rankings"].pop("c01"),
+            lambda r: r["confirmation"]["rankings"]["c03"].pop("conjunction"),
+            lambda r: r["confirmation"]["summary"]["holdout"]["hybrid"].update(no_answer_queries=4),
         ):
             self.write_fixture_receipts()
             report = json.loads(path.read_bytes())
@@ -561,6 +598,19 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(receipt["status"], "incomplete")
             (self.evidence / "qualification.json").unlink()
+
+    def test_matching_digest_cannot_justify_duplicate_receipt_keys(self):
+        self.write_fixture_receipts()
+        path = self.evidence / "catalogue-relevance.json"
+        key = b'"meets_criteria": '
+        raw = path.read_bytes()
+        self.assertEqual(raw.count(key), 1)
+        altered = raw.replace(key, key + b"true, " + key)
+        path.write_bytes(altered)
+        result, receipt = self.finalize(RELEVANCE_SHA256=hashlib.sha256(altered).hexdigest())
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(receipt["status"], "incomplete")
+        self.assertEqual(receipt["dry_run_failure_type"], "ValueError")
 
     def test_receipt_conflict_cannot_relabel_existing_evidence(self):
         self.write_fixture_receipts()

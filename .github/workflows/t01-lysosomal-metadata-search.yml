@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/t01-lysosomal-metadata-search.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/lysosomal_metadata_preflight.py
       - scripts/tests/test_lysosomal_metadata_preflight.py
       - 'research/registries/lysosomal-methylation-query-manifest-*.json'

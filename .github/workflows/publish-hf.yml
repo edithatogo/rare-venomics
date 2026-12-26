@@ -1807,55 +1807,16 @@ jobs:
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             --with pyarrow==26.0.1 --with duckdb==2.0.1 python - <<'PY'
-          import importlib.metadata
-          import json
           import os
+          import runpy
           import subprocess
           import sys
           from pathlib import Path
 
-          work = Path(os.environ["GRAPH_WORK"])
-          evidence = work / "evidence"
-          inventory_code = """
-          import importlib.metadata
-          import json
-          import sys
-          from pathlib import Path
-          print(json.dumps({
-              "python": sys.version.split()[0],
-              "packages": sorted((d.metadata["Name"], d.version)
-                                 for d in importlib.metadata.distributions()),
-              "paths": sorted({str(Path(p).resolve()) for p in sys.path
-                               if p.endswith("site-packages")}),
-          }))
-          """
-          model = json.loads(subprocess.check_output(
-              [str(work / "model-runtime/bin/python"), "-c", inventory_code],
-              text=True, timeout=30,
-          ))
-          projection = {
-              "python": sys.version.split()[0],
-              "packages": sorted((d.metadata["Name"], d.version)
-                                 for d in importlib.metadata.distributions()),
-              "paths": sorted({str(Path(p).resolve()) for p in sys.path
-                               if p.endswith("site-packages")}),
-          }
-          for name, observed, expected in (
-              ("encoder", model, "3.12.16"), ("projection", projection, "3.15.2")
-          ):
-              paths = observed["paths"]
-              if observed["python"] != expected or not 0 < len(paths) <= 16:
-                  raise ValueError("Actual runtime identity or dependency paths differ")
-              if not 0 < len(observed["packages"]) <= 256:
-                  raise ValueError("Installed runtime inventory exceeds its bound")
-              record = {
-                  **observed, "source_revision": os.environ["SOURCE_REVISION"],
-                  "scientific_admission": False,
-              }
-              raw = json.dumps(record, sort_keys=True, indent=2) + "\n"
-              if len(raw.encode()) > 131072:
-                  raise ValueError("Runtime record exceeds its bound")
-              (evidence / f"{name}-runtime.json").write_text(raw)
+          inventory = runpy.run_path(".github/actions/publisher-runtime-sbom/inventory.py")
+          evidence = Path(os.environ["GRAPH_WORK"]) / "evidence"
+          for name in ("encoder", "projection"):
+              paths = inventory["write_graph_runtime"](name, Path.cwd(), dict(os.environ))
               command = [
                   sys.executable, "-m", "pip_audit", "--strict", "--format", "cyclonedx-json",
                   "--output", str(evidence / f"{name}-runtime.cyclonedx.json"),

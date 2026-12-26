@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "review_id": "t00-qualification-request-history-2026-12-26",
+  "candidate_revision": "7b9a4d06850993a2f5bd3169639e91438778d115",
+  "candidate_revision_scope": "Receiving base after PR 494. Both reader files have the same base blobs as the earlier review on d566ee6423b7634897b23cbae07444288db9d25e. The separate manifests bind the two reader files and the nine caller, test and plan files.",
+  "scope": "Verify changes to a shared read-only workflow with all its callers and preserve each failed request in the metadata profile.",
+  "execution_mode": "Two independent read-only agent contexts. R05 compared the code, caller boundaries and time bounds. R06 ran synthetic controls offline. The integrator inspected historical hosted receipts.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "0b3f4380843a164bd6f5582a85322699a04bef239beffc816ccf788dad9fa266",
+      "scope": "Authority, request scope and time limits"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "0b3f4380843a164bd6f5582a85322699a04bef239beffc816ccf788dad9fa266",
+      "scope": "Exits, budget exhaustion and interruptions"
+    },
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "d9b7ba27ecd42a7a3ddcb648d307b992a83bdd9b114458cc78098f4e6222b070",
+      "scope": "Preservation of the caller events, authority, time limits and scope"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "d9b7ba27ecd42a7a3ddcb648d307b992a83bdd9b114458cc78098f4e6222b070",
+      "scope": "Profile selection and in-memory tests of missing filters and an incorrect step limit"
+    },
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
+      "scope": "Retry timing, caller limits and unchanged request authority after the two failed hosted attempts"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
+      "scope": "Independent offline controls for wait order, interrupted receipts and the shared retry limit"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Isolate the exit condition",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "The first proposal used a held declaration in every run. Its exit code could mask a failed search.",
+      "interpretation": "A recovered page and an unresolved page need independent checks with all declarations valid.",
+      "recommended_action": "The revised test uses three valid synthetic declarations. Two recovered pages returned 0. Adding seven held pages returned 2. R06 replayed both cases and 18 independent mock controls.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Retain errors through backoff",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "Saving only completed rows lost attempts on interruption during a retry.",
+      "interpretation": "A partial receipt must preserve the held row without proving completion.",
+      "recommended_action": "The reader saves before every retry. R06 interrupted delays of 1, 2 and 4 seconds and recovered one, two and three errors respectively. None had final totals.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Check scope and limits",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "The two failed runs held disjoint sets of six and seven pages. Nine of those 13 returned records in the older complete run.",
+      "interpretation": "The cause is unknown. The failures cannot stand in for empty pages.",
+      "recommended_action": "R05 compared command arguments, response limits and exit rules. Only curl exit 22 with OmicsDI 404 or NCBI 500 is retried. The exhausted budget leaves the next page one initial attempt.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "A change to the shared file must exercise all callers.",
+      "evidence": [
+        ".github/workflows/reusable-python-qualification.yml",
+        ".github/workflows/t01-lysosomal-metadata-search.yml",
+        ".github/workflows/t01-t07-qualification.yml",
+        ".github/workflows/t02-selected40-bundle-check.yml",
+        ".github/workflows/t03-t04-qualification.yml",
+        ".github/workflows/t05-v01-v02-qualification.yml",
+        ".github/workflows/t06-pgx-qualification.yml"
+      ],
+      "observation": "Six pull request filters and five push filters omitted the shared workflow. Editing it alone skipped all six profiles.",
+      "interpretation": "A passing check on edits to the callers does not establish coverage of later edits to the shared file.",
+      "recommended_action": "Include the shared path in each existing filter. Preserve the same-repository guard and manual dispatch. Add no push trigger to the metadata profile. Both reviewers confirmed the 11 additions.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Distinguish the execution limit from the job limit.",
+      "evidence": [
+        ".github/workflows/reusable-python-qualification.yml",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "scripts/tests/test_modular_workflows.py"
+      ],
+      "observation": "The six execution steps retain 15, 20 or 30 minutes each. PR 494 raised four total job limits by allowing 30 minutes for each complete job.",
+      "interpretation": "The combined ceiling rose from 135 to 180 minutes. The input sets the execution step limit only.",
+      "recommended_action": "Correct the input description and plan. R06 independently checked that removing any of the 11 paths or changing the step cap fails the test. The integrator also changed the job cap in memory and confirmed rejection.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Test whether short waits recover the failed pages.",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "The two hosted attempts failed on disjoint groups of four and three OmicsDI pages. None of the 21 retries recovered a page. R05 verified the two job outcomes and durations. The integrator checked each request.",
+      "interpretation": "The two runs cannot substitute for a complete result. The cause remains unknown.",
+      "recommended_action": "Space OmicsDI 404 retries 40 seconds apart. R05 confirmed that the endpoint, request caps, NCBI waits, guards and acceptance criteria stayed fixed. Require fresh hosted verification.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Keep each error through the longer waits and enforce the shared limit across both providers.",
+      "evidence": [
+        "scripts/lysosomal_metadata_preflight.py",
+        "scripts/tests/test_lysosomal_metadata_preflight.py"
+      ],
+      "observation": "R06 ran the five tests and 51 independent synthetic cases. All six interrupted waits preserved the prior failures. All 17 splits of the retry budget respected the cap. Eight unresolved pages produced exit 2 with all synthetic declarations valid.",
+      "interpretation": "At maximum retries the waits and curl limits leave four minutes for first attempts, tests and other overhead.",
+      "recommended_action": "Retain the existing step limit. A timed out or incomplete run supplies no evidence of completion.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R06-01",
+    "R06-02",
+    "R05-01",
+    "R05-02",
+    "R06-03",
+    "R05-03",
+    "R06-04"
+  ],
+  "strongest_alternative_explanation": "A 404 could persist or indicate a changed resource. Prior responses and different failed pages establish neither a cause nor future availability.",
+  "attempted_falsification": "Replayed wrong status and provider pairs, exhausted retries and interrupted backoff. Checked both outcomes when all declarations passed. The earlier reader failed the new recovery test. The added filter assertion failed for all six callers on the earlier revision. The repaired files passed both focused tests. The previous timing failed the revised test. The two reviewers separately checked the follow-up repair.",
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "decision_impact": "A fresh run must verify all 25 declarations and 40 bounded searches together. Never combine runs to establish completeness. Verify all six profiles after changes to the shared workflow.",
+  "limitations": [
+    "The first four attempts predate the retry logic. The last two used short waits. None establishes recovery with 40-second waits.",
+    "A valid first page may be truncated. A successful run can include recovered attempts. The job can still time out."
+  ],
+  "evidence": {
+    "file_manifest_sha256": "4bdb41956ca80889d6198013cedca0cccc0b20bf11b7e599929ca00d9157785b",
+    "index_rule": "UTF-8 sha256sum lines in path order with a final LF",
+    "files": [
+      {
+        "sha256": "313536af1ddbb387581a133d02e7080f06e45210f90d178ae4778ee8f6293237",
+        "path": "scripts/lysosomal_metadata_preflight.py"
+      },
+      {
+        "sha256": "b4180c9dcb9bbb180f87fbcee735cb9392dcb1725d176383067e7767608bbeef",
+        "path": "scripts/tests/test_lysosomal_metadata_preflight.py"
+      }
+    ],
+    "first_proposal_sha256": "7265bf5160ef7d938ad1b7c0d8e4d5962189710ac73bdd461550c421f0b1b5c6",
+    "prior_runs": [
+      {
+        "run": 50621523752,
+        "attempt": 1,
+        "job": 156200042825,
+        "source": "e43718ff6c9b85b88feaa180630a93b6f9ce1a04",
+        "artifact_id": 17364572012,
+        "artifact_sha256": "b432628c91f0809173fcb504b4725b84334f2d43c9b7076784feb579908726d6",
+        "receipt_sha256": "562bdbcc7ccd416fc2bf167707899d780ad6acf22def6b25a4ef7aa92b96a57b",
+        "conclusion": "success",
+        "declarations_verified": 25,
+        "verified": 40,
+        "held": 0,
+        "request_errors": []
+      },
+      {
+        "run": 51987044207,
+        "attempt": 1,
+        "job": 160736392289,
+        "source": "7f35d917a9a0a2c4881cc3b681e97f2a2bebb33c",
+        "artifact_id": 17927167438,
+        "artifact_sha256": "0389c220baf72f7c5aee41533a760224109af349492bb2f85a3978f5ab3a45b6",
+        "receipt_sha256": "ca0c97d4c413921bbfbfa77d8ac435504ebaaf716142eb137c5d43d6c506d9e8",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 34,
+        "held": 6,
+        "request_errors": [
+          {
+            "count": 6,
+            "exit": 22,
+            "status": "404"
+          }
+        ]
+      },
+      {
+        "run": 51987753692,
+        "attempt": 1,
+        "job": 160738669188,
+        "source": "d566ee6423b7634897b23cbae07444288db9d25e",
+        "artifact_id": 17927073678,
+        "artifact_sha256": "73257dbd173e81b3d8e805ee437908b6dc6627797c4ad0b63e6f9bfc921f466f",
+        "receipt_sha256": "77100668f45ba95f8ec98aaae4022de0f0c7e9c6d8707d412bf866fc9fbf80ac",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 33,
+        "held": 7,
+        "request_errors": [
+          {
+            "count": 3,
+            "exit": 22,
+            "status": "500"
+          },
+          {
+            "count": 4,
+            "exit": 22,
+            "status": "404"
+          }
+        ]
+      },
+      {
+        "run": 51987044207,
+        "attempt": 2,
+        "job": 160745654102,
+        "source": "7f35d917a9a0a2c4881cc3b681e97f2a2bebb33c",
+        "artifact_id": 17928472788,
+        "artifact_sha256": "9532c3b3909465db761a1e6f389e0258dfb7ef8df015c43a0c7baaf03ac02dc2",
+        "receipt_sha256": "cd86535891d579dfed51f971f48783d95ec196cd29252496b7d620755d75a25d",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 33,
+        "held": 7,
+        "request_errors": [
+          {
+            "count": 7,
+            "exit": 22,
+            "status": "404"
+          }
+        ]
+      },
+      {
+        "run": 51996188748,
+        "attempt": 1,
+        "job": 160765486161,
+        "source": "8ac50e7da3fffb159f9a824df9fd60ae10e721d5",
+        "artifact_id": 17930992497,
+        "artifact_sha256": "ac3a2eade2134458206032d526086dddf579de3c31657b9f2907564f746a20dd",
+        "receipt_sha256": "f2ab31c54f0055553f2f22146d558f53f80a2dce983a3b0ab00a003c644bb413",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 36,
+        "held": 4,
+        "request_errors": [
+          {
+            "count": 16,
+            "exit": 22,
+            "status": "404"
+          }
+        ],
+        "extra_attempts": 12,
+        "recovered_searches": 0
+      },
+      {
+        "run": 51996188748,
+        "attempt": 2,
+        "job": 160767009561,
+        "source": "8ac50e7da3fffb159f9a824df9fd60ae10e721d5",
+        "artifact_id": 17930699544,
+        "artifact_sha256": "28afd70312762eaab73207b7b3b747f3236f51ea7c3d4568314e41f447cba77b",
+        "receipt_sha256": "0e316c6ee7bba766d814686cb8f9e5ae26fbefe24d051594ca47721040b8691d",
+        "conclusion": "failure",
+        "declarations_verified": 25,
+        "verified": 37,
+        "held": 3,
+        "request_errors": [
+          {
+            "count": 12,
+            "exit": 22,
+            "status": "404"
+          }
+        ],
+        "extra_attempts": 9,
+        "recovered_searches": 0
+      }
+    ],
+    "seed_sha256": "027ef7a79e5ef81e0e21938ad66b3fc425096103239471516410856c542bdcf1",
+    "query_manifest_sha256": "60ab07ea81c38cacdb7b9e5d35141144c6d41cabef40e5e4696f2438a04a8e71",
+    "command": "PYTHONPATH=scripts python -m unittest discover -s scripts/tests -p test_lysosomal_metadata_preflight.py",
+    "python_versions": [
+      "3.12.16",
+      "3.15.2"
+    ],
+    "tests_per_version": 5,
+    "changed_executable_lines_covered": 20,
+    "filter_change": {
+      "file_manifest_sha256": "d9b7ba27ecd42a7a3ddcb648d307b992a83bdd9b114458cc78098f4e6222b070",
+      "files": [
+        {
+          "path": ".github/workflows/reusable-python-qualification.yml",
+          "sha256": "276c44f787c6f055572c8fc833cb6ddf598740b32ead4d0499e90ba488a95a4f"
+        },
+        {
+          "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+          "sha256": "4931999c186c84ab8f9d439d3bfb8cd15178dd903946f4d69f58e829c2703384"
+        },
+        {
+          "path": ".github/workflows/t01-t07-qualification.yml",
+          "sha256": "af05a4071befb2f4eb25bf704a39419ef223e4601f45704eaa25cfb103c92597"
+        },
+        {
+          "path": ".github/workflows/t02-selected40-bundle-check.yml",
+          "sha256": "388e5fa3fdbf2f901fb84701e79db835673cbe343394f8f66f32f2e1d5b667eb"
+        },
+        {
+          "path": ".github/workflows/t03-t04-qualification.yml",
+          "sha256": "dcc40ef5fadd7db0608029961aeb0e55fd2f011386421625d4f9f40a432a8a21"
+        },
+        {
+          "path": ".github/workflows/t05-v01-v02-qualification.yml",
+          "sha256": "8609f04dd5b77176e74ed1f2de8dd8ef4aa75dfbfb8ec10eea16c55b804cff17"
+        },
+        {
+          "path": ".github/workflows/t06-pgx-qualification.yml",
+          "sha256": "7eba646dad358f12cdbaf1762392190b46a801d72fc4f8054acb3066c29620a1"
+        },
+        {
+          "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+          "sha256": "362e724351568abba1eeec4876b51e1f10c47c97ab0f7f418b6757c90a640ed7"
+        },
+        {
+          "path": "scripts/tests/test_modular_workflows.py",
+          "sha256": "ecbdff412badb1f1d1afdff80a1c026c4e02bd8bc817e697a1a83b3f8ee94cc4"
+        }
+      ],
+      "earlier_main_profile_runs": [
+        51990429919,
+        51990429937,
+        51990429885,
+        51990429917,
+        51990429909
+      ],
+      "command": "PYTHONPATH=scripts:scripts/tests python -m unittest test_modular_workflows.TestModularWorkflows.test_python_qualification_callers_use_immutable_self_refs test_modular_workflows.TestModularWorkflows.test_python_qualification_rejects_invalid_profiles_and_maps_known_ones"
+    },
+    "first_hosted_revision": "a517086377ecea522ae3df86bd7d58d581a38577",
+    "first_hosted_manifest_sha256": "0b3f4380843a164bd6f5582a85322699a04bef239beffc816ccf788dad9fa266"
+  },
+  "scientific_admission": false,
+  "publication_approved_by_review": false
+}

@@ -124,10 +124,12 @@ scientific and external certification acceptance remain distinct.
 - [x] Verify a scheduled discovery write and its merged report independently
   of the manual run. Check branch recovery, advancing main, ambiguous PRs
   and failed API calls separately in the existing 14 shell fixtures.
-- [x] Consolidate other redundant single-purpose workflows only after matching
-  triggers, permissions, source pins, resource budgets and acceptance gates.
-  Keep the trusted Hub publisher and independent scientific/privacy lanes
-  separate.
+- [x] Share setup across six read-only Python profiles. Keep the caller
+  events, permissions, source pins and acceptance checks. Include the shared
+  file in each existing path filter. The execution step has a limit of 15,
+  20 or 30 minutes. The full job allows 30 minutes including setup and
+  receipt upload. This raises four job limits. Keep the trusted Hub
+  publisher and independent scientific and privacy checks separate.
 
 The bounded lifecycle and handoff source was received in [PR426][modular-receiving]
 with exact-tree native-hook and 44-command receiving verification. The manual

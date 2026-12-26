@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t01-t07-qualification.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t01_multidisease_intake.py
       - scripts/t07_backend_parity_audit.py
       - scripts/t07_inference_parity_audit.py
@@ -20,6 +21,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t01-t07-qualification.yml
+      - .github/workflows/reusable-python-qualification.yml
       - scripts/t01_multidisease_intake.py
       - scripts/t07_backend_parity_audit.py
       - scripts/t07_inference_parity_audit.py

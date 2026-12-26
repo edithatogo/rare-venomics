@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       timeout_minutes:
-        description: Job timeout in minutes matching caller contract
+        description: Execution step timeout in minutes within the 30-minute job limit
         required: false
         default: 20
         type: number
