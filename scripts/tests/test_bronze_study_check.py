@@ -77,7 +77,7 @@ class StudyPlanTests(unittest.TestCase):
             self.assertNotIn(token, job)
         self.assertEqual(job.count("path:"), 1)
 
-    def test_recovery_matrix_accepts_only_a_suffix_of_the_original_job_keys(self):
+    def test_recovery_matrix_accepts_only_a_suffix_or_the_fixed_contact_review(self):
         workflow = yaml.safe_load((ROOT / study.pmc.WORKFLOW_PATH).read_text())
         triggers = workflow.get("on") or workflow[True]  # YAML 1.1 parses on as true.
         field = triggers["workflow_dispatch"]["inputs"]["recovery_start"]
@@ -94,14 +94,25 @@ class StudyPlanTests(unittest.TestCase):
         self.assertEqual(step["shell"], "python")
         self.assertEqual(step["env"], {"START": "${{ inputs.recovery_start }}"})
         self.assertNotIn("${{", step["run"])
-        keys = [f"r{i}" for i in range(len(study.recovery(study.plan())))]
+        retry = study.recovery(study.plan())
+        keys = [f"r{i}" for i in range(len(retry))]
         self.assertEqual(len(keys), 159)
+        contacts = [
+            key
+            for key, source in zip(keys, retry, strict=True)
+            if Path(source.name).suffix.lower() in {".txt", ".csv", ".tsv"}
+        ]
+        self.assertEqual(len(contacts), 20)
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "outputs"
             for value in (
                 "0",
                 "85",
                 "158",
+                "contact-review",
+                "contact-review\n",
+                "contacts",
+                "34-43",
                 "159",
                 "999",
                 "-1",
@@ -120,11 +131,12 @@ class StudyPlanTests(unittest.TestCase):
                         capture_output=True,
                         timeout=10,
                     )
-                    if value in ("0", "85", "158"):
+                    if value in ("0", "85", "158", "contact-review"):
                         self.assertEqual(result.returncode, 0, result.stderr)
+                        expected = contacts if value == "contact-review" else keys[int(value) :]
                         self.assertEqual(
                             output.read_text().splitlines(),
-                            ["batches=" + json.dumps(keys[int(value) :])],
+                            ["batches=" + json.dumps(expected)],
                         )
                     else:
                         self.assertNotEqual(result.returncode, 0)
@@ -650,6 +662,64 @@ class StudyCheckTests(unittest.TestCase):
                         study.document_review(self.path, kind), {"contact_review_incomplete": 1}
                     )
 
+    def test_populated_contact_headers_do_not_require_an_email_address(self):
+        for kind, sep in ((".csv", ","), (".txt", "\t"), (".tsv", "\t")):
+            for header in (
+                "Study coordinator",
+                "Comment[Investigation Coordinator]",
+                "Coordinator name",
+                "Contact e-mail",
+                "Study Person Last Name",
+                "Study Person Last  Name",
+                "Contact  Name",
+                "Comment[Investigation person mid  initials]",
+                "Comment[Investigation Person ORCID]",
+            ):
+                self.path.write_text(f"ID{sep}{header}\n1{sep}invented\n")
+                self.assertEqual(
+                    study.document_review(self.path, kind),
+                    {"contact_fields": 1, "contact_fields_with_values": 1},
+                )
+
+    def test_contact_header_without_data_is_not_an_empty_field_observation(self):
+        # A single line can be a record with a value, or a header without further rows.
+        for line in ("Study coordinator,invented", "ID,Coordinator name", "Operator"):
+            self.path.write_text(line + "\n")
+            self.assertEqual(
+                study.document_review(self.path, ".csv"), {"contact_review_incomplete": 1}
+            )
+
+    def test_leading_person_label_requires_confirmation_of_row_orientation(self):
+        for kind, sep in ((".csv", ","), (".txt", "\t"), (".tsv", "\t")):
+            for text in (
+                "Study Person Email,ID\n",
+                "Preamble\nStudy Person Email,\ninvented,1\n",
+                "Preamble\nStudy Person Email,ID\n,1\n",
+                "Study Person Email,ID\n,1\nSTUDY  PERSON EMAIL,ID\n,2\n",
+                "ID,Study coordinator\n1\n",
+                "ID,Coordinator\n1,,invented\n",
+                "ID,Operator\n1,\n2\n",
+                "Study Person Email\nStudy Person Phone\n",
+                "Study Person Email,ID\n,1\n",
+                "Study Person Email,Contact e-mail\n,invented\n",
+                "ID,Contact e-mail\nStudy Person Email,invented\n",
+                "ID,Study Person Email\nStudy Person Last Name,invented\nStudy Person First Name,invented\n",
+            ):
+                self.path.write_text(text.replace(",", sep))
+                self.assertEqual(
+                    study.document_review(self.path, kind), {"contact_review_incomplete": 1}
+                )
+            self.path.write_text(f"Study Person Email{sep}\nStudy Person Phone{sep}invented\n")
+            self.assertEqual(
+                study.document_review(self.path, kind),
+                {"contact_fields": 2, "contact_fields_with_values": 1},
+            )
+            self.path.write_text(f"ID{sep}Coordinator\n1{sep}\n")
+            self.assertEqual(
+                study.document_review(self.path, kind),
+                {"contact_fields": 1, "contact_fields_with_values": 0},
+            )
+
     def test_unreadable_contacts_are_explicitly_unassessed(self):
         for payload in [b"example,\xff\n", b'Name,Operator\n"unclosed', b"values\x00hidden"]:
             with self.subTest(payload=payload):
@@ -756,7 +826,7 @@ class StudyCheckTests(unittest.TestCase):
         self.assertFalse(list(self.folder.iterdir()))
 
     def test_document_review_is_identity_gated_and_does_not_emit_file_text(self):
-        payload = b"ordinary header\tno personal data\nStudy Person Phone\t\n"
+        payload = b"ordinary header\tno personal data\nStudy Person Phone\t\nStudy Person Email\t\n"
         report = {"document_review": True}
         good = example(payload)
         bad = replace(good, expected_sha256="f" * 64)
@@ -772,7 +842,7 @@ class StudyCheckTests(unittest.TestCase):
         self.assertNotIn("administrative", failed)
         self.assertNotIn("ordinary", json.dumps(report))
         self.assertEqual(
-            approved["administrative"], dict(contact_fields=1, contact_fields_with_values=0)
+            approved["administrative"], dict(contact_fields=2, contact_fields_with_values=0)
         )
         self.assertFalse(list(self.folder.iterdir()))
 

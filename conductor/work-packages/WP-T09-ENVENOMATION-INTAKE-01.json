@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "archive/bronze-receipts-20261226",
+  "branch": "archive/bronze-receiving-20261226",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -52,7 +52,13 @@
     "Freeze the partial run and reconcile every job, prior match and failed attempt. Recover only unresolved identities or documents needing the additional administrative checks on current main. Require fresh publisher checksum matches and separately bound receipts before any file can be considered for publication.",
     "Repeat the affected technical workflow using the same eleven source sizes and SHA-256 identities. Keep the historical intake unchanged and reject redirects from the replacement Bioconductor mirror.",
     "Keep all 85 completed recovery receipts on their original revision and account for all 74 missing receipts. Resume only the remaining fixed jobs on current main. Preserve job numbering, digest checks and the original disclosure and publication boundaries.",
-    "Keep all 18 source records and historical manifests. Require individual byte evidence and disclosure decisions, including linked-only objects. Bind the two public study inventories and exclusions to received main. Verify the same original files in the full plan and the fixed manual archive batch at immutable Hub revisions."
+    "Keep all 18 source records and historical manifests. Require individual byte evidence and disclosure decisions, including linked-only objects. Bind the two public study inventories and exclusions to received main. Verify the same original files in the full plan and the fixed manual archive batch at immutable Hub revisions.",
+    "PR 488 merged at 9571dc4e885f96c14c38b1b21ed569aad0936f66. All 46 changed files matched. PR hook 51952187808 and main Strict 51956372377 passed 44 checks each. Discovery receipts matched in 51952187726 and 51956586385. The former matrix was cancelled with 41 cases unexecuted. The main run completed all 41 metadata cases, with 302 holds and 107 inapplicable cases.",
+    "Preserve both failures in publisher run 51956372408. Attempt 1 published 23 originals and four control files at 1c14a793ae7dd5bf785bf771985ec2df1ec17669, then encountered HTTP 429. Attempt 2 verified all 51 inventory entries but lacked its own publication receipt. Its 354 Bronze objects include 31 originals in the fixed selection. Neither attempt satisfies the publisher gate. Require fresh protected verification and keep all 18 whole-source decisions open.",
+    "Keep the existing file selection and preserve the public measurement history. Bind the 20 text slots to the original recovery order, reject incomplete layouts, emit counts only and require explicit evidence for a source-unavailable designation. Preserve every numeric recovery suffix. Recheck only those 20 text files on protected main.",
+    "Reproduce the sealed discovery output for the 26 December coverage register and the four reusable workflow calls. Keep T00.modular_workflows in progress without changing any prerequisite or other milestone state.",
+    "After PR 491, Strict 51965545519 passed all 44 checks on 9f91f16c24ea70beeaa7f46f1d5477d913ca5f69. Registered run 51965545538 verified 354 Bronze objects in 38 of the 51 releases. Manual hosted-archive run 51970944855 verified the same 31 originals and 12 accompanying files across five preservation releases. Both checks reused the selection. Eight records remain partial, nine need inventories and one has a rights hold.",
+    "Refresh the declared hashes for the archive and PRIDE files. Add the existing rare disease publisher so the inventory names all 14 direct Python modules. Preserve all three historical finding dispositions. The PRIDE review cites the earlier source. The assurance workflow was manually disabled and no new scan result is claimed."
   ],
   "context": [
     "AGENTS.md",
@@ -76,7 +82,12 @@
     "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-implementation-review.json",
     "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json",
     "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-    "research/experiments/rare-disease-evidence.json"
+    "research/experiments/rare-disease-evidence.json",
+    "conductor/dependencies.json",
+    "conductor/tracks.md",
+    "conductor/tracks/t08-graphrag-factorial/plan.md",
+    "research/registries/discovery-intake-latest.json",
+    ".github/opengrep-reviewed-findings.json"
   ],
   "writers": [
     {
@@ -158,7 +169,10 @@
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         ".github/workflows/rare-disease-foundations.yml",
         "scripts/layered_hybrid_graphrag.py",
-        "research/releases/2026-12-26-bronze-inventory/"
+        "research/releases/2026-12-26-bronze-inventory/",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        ".github/opengrep-reviewed-findings.json"
       ]
     }
   ],
@@ -588,7 +602,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "1330263763d0a8e76903e121b7c7e3766c43759aeb5765a0f640614802df5a32"
+      "sha256": "bdbe3a8d33a77b719068f26f6c7739ffc5f27eb0b00e8c20880dbf93024e0c43"
     },
     {
       "kind": "execution",
@@ -628,12 +642,12 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_study_check.py",
-      "sha256": "1c996897a616346e2e249a2a7d86f3d687ca013ab67fc2f9cb0e6ecff9b83516"
+      "sha256": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_study_check.py",
-      "sha256": "045eadbda01476b6a7f08d65cccbda5f2d910b7d9b3940e448d38deb43ce1c40"
+      "sha256": "ca977d8089edc0fa8c78278a491055f3850c071785870d44f2dfaeef73f7d3dc"
     },
     {
       "kind": "implementation",
@@ -853,12 +867,27 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/envenomation_archive.py",
-      "sha256": "b2680f361d6a697415f6035889425aa18078c93470c566e066473b9d32917202"
+      "sha256": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_envenomation_archive.py",
-      "sha256": "97fe7ed0552cc1ac567bd39762d019b08d9f06fafd81a49b8cd43df60a93bc07"
+      "sha256": "c1a086068ab2e6155d50d466e73214051873221b16b30f1338b931aefb281ee9"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_dataset_backup_inventory.py",
+      "sha256": "97ad9032ec25fee5e568cf3e28f9f25e71f6828936aa3bc7af274a50072bc181"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json",
+      "sha256": "5ef5613eb84bf029331ae60c9827cfca4952db9ec3e2625278a7d8f1be83958a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.md",
+      "sha256": "0f48e86d7fba30d5fdde9cba503e102ae31783bee5974329504b76297d52e43c"
     }
   ],
   "exclusions": [
@@ -912,7 +941,10 @@
     "After PR 487, root resumes both work package records and the shared OpenGrep inventory for the Bronze registration. Keep the Silver publisher, workflow and tests unchanged. Keep the OpenGrep findings intact and refresh the two reviewed publisher digests only.",
     "Root takes the layered graph file for the exact public study catalogue checksum only. The pipeline adds one publication entry with no consumers. Keep graph construction, retrieval and citation checks unchanged.",
     "After the Bronze registration in PR 488, root returns the two work package records to T08 for its independent Silver consumer checks. Preserve the complete registration, source decisions, catalogue and publisher.",
-    "Following PR 490 (f4758747) and PR 491 (9f91f16c), root serially transfers .github/opengrep-reviewed-findings.json to T08 alongside WP-T08 and WP-T09 for the CPIC pgx_reference and VenomSeq GSE126575 expression Silver increment (hosted-cpic-silver and hosted-expression-silver). All PR 488 Bronze evidence, PR 490 handoffs, and refreshed OpenGrep pins for envenomation_archive.py and publisher.py are preserved."
+    "Following PR 490 (f4758747) and PR 491 (9f91f16c), root serially transfers .github/opengrep-reviewed-findings.json to T08 alongside WP-T08 and WP-T09 for the CPIC pgx_reference and VenomSeq GSE126575 expression Silver increment (hosted-cpic-silver and hosted-expression-silver). All PR 488 Bronze evidence, PR 490 handoffs, and refreshed OpenGrep pins for envenomation_archive.py and publisher.py are preserved.",
+    "Root takes both coordination records back from T08 after PR 492. Keep the PR 491 planning repair and the PR 492 Silver workflows and evidence intact.",
+    "Indicator counts cannot decide rights or authorize distribution. No change to the reviewed release list, private custody requirements, scientific admission, trusted publisher permissions or scheduled writer. Keep issue 398 open.",
+    "After PR 492, root receives the source inventory solely for the three Bronze file entries. No assurance configuration, finding disposition, workflow permission or prerequisite changes."
   ],
   "pull_request": null
 }

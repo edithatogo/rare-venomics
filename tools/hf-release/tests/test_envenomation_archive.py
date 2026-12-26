@@ -80,6 +80,8 @@ def coverage_fixture(root, catalogue_bytes, choices=None):
                 "unresolved": row["inventory"]["unresolved"],
             }
         )
+        if "state" in chosen:
+            evidence["source_coverage"][-1]["state"] = row["state"]
     path = root / evidence_path
     path.parent.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(evidence, indent=2) + "\n").encode()
@@ -530,6 +532,7 @@ class SourceBoundCoverageTests(unittest.TestCase):
                 lambda value: value["records"][0].update(evidence="unknown.json"),
                 lambda value: value["records"][0].update(evidence_sha256="0" * 64),
                 lambda value: value["records"][0].update(state="complete"),
+                lambda value: value["records"][0].update(state="source_unavailable"),
                 lambda value: value["records"][0]["inventory"].update(expected_files=1),
                 lambda value: value["records"][0]["inventory"].update(known_registered_files=True),
                 lambda value: value["records"][0]["inventory"].update(complete=True),
@@ -549,6 +552,17 @@ class SourceBoundCoverageTests(unittest.TestCase):
                 mutate(value)
                 with self.subTest(mutate=mutate), self.assertRaises(ValueError):
                     gate.read_coverage(root, raw, json.dumps(value).encode())
+
+    def test_explicit_unavailability_cannot_be_changed_without_new_evidence(self):
+        raw = json.dumps(CATALOGUE).encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            coverage = coverage_fixture(root, raw, {"A": {"state": "source_unavailable"}})
+            rows, _ = gate.read_coverage(root, raw, json.dumps(coverage).encode())
+            self.assertEqual(rows[0]["state"], "source_unavailable")
+            coverage["records"][0]["state"] = "pending"
+            with self.assertRaisesRegex(ValueError, "matching review"):
+                gate.read_coverage(root, raw, json.dumps(coverage).encode())
 
     def test_changed_evidence_source_and_complete_file_denominator_fail_closed(self):
         raw = json.dumps(CATALOGUE).encode()

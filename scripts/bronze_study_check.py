@@ -367,9 +367,15 @@ def document_review(path: Path, kind: str) -> Record:
         # can carry a contact column, including a performer without an email.
         columns: set[int] | None = None
         populated: set[int] = set()
+        has_data_row = False
+        header_width = 0
+        row_labels: set[str] = set()
+        field_name = r"(?:e-?mail|first\s+name|last\s+name|mid\s+initials|phone|fax|address|affiliation|orcid)"
+        isa = re.compile(rf"(?:study|investigation)\s+person\s+{field_name}", re.IGNORECASE)
         role = re.compile(
-            r"(?:comment\[\s*)?(?:performer|operator|contact(?: name)?|"
-            r"(?:person )?(?:e-?mail|first name|last name|phone|fax|address|affiliation|orcid))\s*\]?",
+            r"(?:comment\[\s*)?(?:performer|operator|contact(?:\s+name)?|"
+            r"(?:(?:study|investigation)\s+)?coordinator(?:\s+name)?|"
+            rf"{isa.pattern}|(?:(?:person|contact)\s+)?{field_name})\s*\]?",
             re.IGNORECASE,
         )
         try:
@@ -381,23 +387,31 @@ def document_review(path: Path, kind: str) -> Record:
                         continue
                     if any("\0" in v for v in row):
                         return {"contact_review_incomplete": 1}
-                    if re.fullmatch(
-                        r"(?i)(?:study|investigation) person (?:e-?mail|first name|last name|mid initials|phone|fax|address|affiliation|orcid)",
-                        row[0].strip(),
-                    ):
+                    fields = {i for i, field in enumerate(row) if role.fullmatch(field.strip())}
+                    if isa.fullmatch(row[0].strip()):
+                        if len(row) < 2:
+                            return {"contact_review_incomplete": 1}
+                        row_labels.add(
+                            " ".join(row[0].casefold().split()).replace("e-mail", "email")
+                        )
                         labels += 1
                         filled += int(any(cell.strip() for cell in row[1:]))
-                    fields = {i for i, field in enumerate(row) if role.fullmatch(field.strip())}
+                        fields.discard(0)
                     if columns is None:
                         columns = fields
-                    elif fields:
-                        # The first nonblank row may have been a preamble.
+                        header_width = len(row)
+                    elif fields or (columns and len(row) != header_width):
+                        # A second header or a shifted column makes field positions uncertain.
                         return {"contact_review_incomplete": 1}
                     else:
-                        populated.update(i for i in columns if i < len(row) and row[i].strip())
+                        has_data_row = True
+                        populated.update(i for i in columns if row[i].strip())
         except (csv.Error, UnicodeError):
             return {"contact_review_incomplete": 1}
-        if columns is None:
+        if columns is None or (columns and not has_data_row):
+            return {"contact_review_incomplete": 1}
+        # One distinct ISA label could be a repeated header after a preamble.
+        if labels and (len(row_labels) < 2 or columns):
             return {"contact_review_incomplete": 1}
         return {
             "contact_fields": labels + len(columns),
