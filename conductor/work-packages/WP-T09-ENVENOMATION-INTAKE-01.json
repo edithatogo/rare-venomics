@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Resolve outstanding Bronze source inventories, technical reference identity and CPIC distribution scope. Preserve every eligible reviewed original through the trusted publisher and reconcile it at an immutable Hub revision.",
+  "objective": "Preserve each eligible reviewed original and an inventory of explicit exceptions. Receive checksums and disclosure decisions independently of trusted Hub transfers, scientific selections and whole-source completeness.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "archive/bronze-continuation-20261226",
+  "branch": "archive/bronze-receipts-20261226",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -51,7 +51,8 @@
     "Reconcile all 18 administrative dispositions. Confirm the two edition-specific public study inventories and four published attachments on trusted main. Compare the historical member pins to one distinct public producer. Bound the excluded CPIC export inspection to counts and hashes. Receive hosted evidence before making a separate publication decision for each eligible object.",
     "Freeze the partial run and reconcile every job, prior match and failed attempt. Recover only unresolved identities or documents needing the additional administrative checks on current main. Require fresh publisher checksum matches and separately bound receipts before any file can be considered for publication.",
     "Repeat the affected technical workflow using the same eleven source sizes and SHA-256 identities. Keep the historical intake unchanged and reject redirects from the replacement Bioconductor mirror.",
-    "Keep all 85 completed recovery receipts on their original revision and account for all 74 missing receipts. Resume only the remaining fixed jobs on current main. Preserve job numbering, digest checks and the original disclosure and publication boundaries."
+    "Keep all 85 completed recovery receipts on their original revision and account for all 74 missing receipts. Resume only the remaining fixed jobs on current main. Preserve job numbering, digest checks and the original disclosure and publication boundaries.",
+    "Keep all 18 source records and historical manifests. Require individual byte evidence and disclosure decisions, including linked-only objects. Bind the two public study inventories and exclusions to received main. Verify the same original files in the full plan and the fixed manual archive batch at immutable Hub revisions."
   ],
   "context": [
     "AGENTS.md",
@@ -155,7 +156,12 @@
         "scripts/bronze_study_check.py",
         "scripts/tests/test_bronze_study_check.py",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        ".github/workflows/rare-disease-foundations.yml"
+        ".github/workflows/rare-disease-foundations.yml",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/layered_hybrid_graphrag.py",
+        "research/releases/2026-12-26-bronze-inventory/"
       ]
     }
   ],
@@ -405,17 +411,17 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
-      "sha256": "cf01c42dc571affec92dfa80b82d08541269ade7774ee4b80d9afdac8c53a302"
+      "sha256": "5c59b3939ae7c1609e02d138d9463ec9e69406dadce0fdd3bde20b25575f3558"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
-      "sha256": "e6fc97d4aff4f7ebe3cab2cec3af9b1b777cb87c7679ae4c29a4e866d67a9672"
+      "sha256": "168cdb8b4ab5f330b6be5c38ec16a645e891639acac3fb1c190f5fba81d8a455"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
-      "sha256": "0b0a2f47d5015699107528508bbdd5c69ffe5a09e3b97eeaf82d0c4fde0732f6"
+      "sha256": "468006da0dfcbf0acf7f65c09c2c13fbbd537dfde3253313475325bc4b2ed817"
     },
     {
       "kind": "implementation",
@@ -520,12 +526,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/rare_disease_evidence.py",
-      "sha256": "cb800f2bbef545399c6fc9d5260afb6439f9febabeae87f73ea508477404c8fe"
+      "sha256": "434328d658f709fe3d1a6ff1e929e511c13ecdf06c2301d37ccf36c17ad7d2a7"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
-      "sha256": "cb21d1b94332627b9e24b9ac6ceb9dd52b6ba1fb4a60350600e4294c2d2c1af9"
+      "sha256": "671cc6d94992f7a47df1efd6c07b53ad699961e2cbb1998800290f6859064a06"
     },
     {
       "kind": "execution",
@@ -726,6 +732,136 @@
       "kind": "implementation",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-resume-panel-2026-12-26.md",
       "sha256": "b8df17a10f35b03e00ce3aba8297211c85c16b6b17629980cc0da383abd53456"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json",
+      "sha256": "8925a3a30380d30fbad82bb47fab66ba6be916a38feff2b2246e769d45ad8076"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json",
+      "sha256": "904924c15474a9ead6c2e38a395f0c5f5ddbf1c62459abd3eb4232553ce44685"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-inventory-profile.json",
+      "sha256": "cd5f30b145fb2f225e4b4f621a7d962c6bf1255db15a7887e0527d5d3c919a07"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-inventory-receiving.json",
+      "sha256": "3cd481ba0620e93cfc0a68f1eea59fc7e0e4a34f14cf2e7eaa89fe76c04c5d76"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+      "sha256": "83c7b21e26eb7ee572bcab0c393de4f9c50b8753ded636f506e5938420a6ca90"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/declaration-cross-check-2026-12-26.json",
+      "sha256": "9d6476a5c06585943d1f734ea2544be3b900e937d54530751d4298d0474a3b8c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+      "sha256": "b88b78e0f9057ec05b87edbd3fb3a74fee20a4586d9457a341fe394af0b94727"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json",
+      "sha256": "3d9f165e1906c240d7bc6b5662a8760f18ff56f42b25943e4ceb1caca9a5a059"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+      "sha256": "e42246bf27e3f599e52833097c16e7b6edb57d5e1d80d7b183e448393b5d98d9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md",
+      "sha256": "5152741409dfbf9319bdaffc61152c25aad59c1e8247a86054250c8c08e3e377"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-verified-panel-2026-12-26.json",
+      "sha256": "d7e31893eb6abd2caba2f87c7c46b7e206f135941b3d8b583817cfa0203fb128"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-verified-panel-2026-12-26.md",
+      "sha256": "8335bf3858cde6fce7be40825f22f10628b19f945163b49ae9bbb053ec4d07a3"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
+      "sha256": "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+      "sha256": "de43d2822816390f4047a62c892f72b8d84094f5abf53a702cbfa875bde53872"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+      "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-26-bronze-inventory/reference-status.json",
+      "sha256": "29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/bronze_reconcile.py",
+      "sha256": "83cb680504bab8edceddccf791ebf7d545512ab91b6e5e20bbd6287e879eb0af"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/layered_hybrid_graphrag.py",
+      "sha256": "6d6b5f60a0fa260ac6e0780594a7bcabac787d0e1a6762fbd30eacd1283f1f74"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "sha256": "f25bea698b1d20b792e7cb2c0bd6b616a1212ee0b53b6dd55b54c922b61565a6"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "b2680f361d6a697415f6035889425aa18078c93470c566e066473b9d32917202"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_envenomation_archive.py",
+      "sha256": "97fe7ed0552cc1ac567bd39762d019b08d9f06fafd81a49b8cd43df60a93bc07"
     }
   ],
   "exclusions": [
@@ -774,7 +910,10 @@
     "After PR 484, root resumes the two work package records for the serial T09 handoff. The checkpoint and the continuation do not change eligibility, add a publisher input, approve a scientific use or modify the Silver work.",
     "The T09 integrator returns both work records to T08 for the reviewed methylation Silver increment. Preserve every PR 485 checkpoint and continuation condition.",
     "Following PR 485, root serially transfers publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory to the T08 integrator for one fixed non-participant projection. Preserve the pipeline, existing scan controls and all prior evidence. Only the existing T09 file pins follow the two edited files.",
-    "Root serially hands the PRIDE publisher test to T08 for closing an invented HTTP response in teardown. Keep every original assertion and leave the production integration and acquisition paths unchanged."
+    "Root serially hands the PRIDE publisher test to T08 for closing an invented HTTP response in teardown. Keep every original assertion and leave the production integration and acquisition paths unchanged.",
+    "No restricted human inputs, private carriers, unreviewed deposits or database redistribution. Keep published article files separate from raw source counts. A technical comparison confers no copy permission. No change to scientific consumers, qualifiers, experiments or analysis decisions.",
+    "After PR 487, root resumes both work package records and the shared OpenGrep inventory for the Bronze registration. Keep the Silver publisher, workflow and tests unchanged. Keep the OpenGrep findings intact and refresh the two reviewed publisher digests only.",
+    "Root takes the layered graph file for the exact public study catalogue checksum only. The pipeline adds one publication entry with no consumers. Keep graph construction, retrieval and citation checks unchanged."
   ],
   "pull_request": null
 }

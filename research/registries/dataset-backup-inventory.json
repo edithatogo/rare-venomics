@@ -3,7 +3,7 @@
   "hub_repository": "edithatogo/rare-omics-atlas",
   "pipeline_manifest": "research/experiments/pipeline.json",
   "source_dispositions": "research/experiments/source-dispositions.json",
-  "envenomation_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+  "envenomation_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
   "external_snapshots": {
     "cpic_corpus": {
       "current_pin": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
@@ -170,6 +170,14 @@
         "mode": "publish",
         "registered_objects": 3,
         "bronze_objects": 2
+      },
+      {
+        "id": "2026-12-26-bronze-inventory",
+        "manifest": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+        "manifest_sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+        "mode": "publish",
+        "registered_objects": 27,
+        "bronze_objects": 26
       }
     ]
   },

@@ -1,0 +1,2032 @@
+{
+  "schema_version": 1,
+  "record_type": "cpic_distribution_scope",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+  "source_tree": "fbb134be1bdc08885d456b9fa5ef47bb689651a4",
+  "workflow": ".github/workflows/t06-cpic-source.yml",
+  "event": "workflow_dispatch",
+  "run_id": 51908945939,
+  "run_attempt": 1,
+  "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51908945939",
+  "conclusion": "success",
+  "artifact": {
+    "artifact_id": 17896289146,
+    "artifact_digest": "sha256:407daa9ff9f4d93616441526379b3f8913d5433be20a1f6403559ef802875188",
+    "artifact_name": "cpic-export-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51908945939-1",
+    "artifact_bytes": 1152,
+    "issued": "2026-12-26T06:25:23Z",
+    "expires": "2027-01-09T06:25:22Z",
+    "member_sha256": {
+      "cpic-export.json": "6fd57c1f7889e21461ac442df04a5a87dc3ef0923a594d3ab31c4601e764f6cf"
+    }
+  },
+  "measurements": {
+    "administrative_indicators": {
+      "email_like_lines_outside_copy": 0,
+      "migration_actor_cells": 86,
+      "operator_pairs_outside_copy": 5,
+      "publication_attribution_cells": 1155,
+      "standard_service_labels": 86
+    },
+    "at_signs": 5,
+    "at_signs_outside_copy": 5,
+    "copy_sections": 24,
+    "definition_markers": 63,
+    "expanded_bytes": 33735305,
+    "expanded_sha256": "413fd534cc725dccfce23fefc5c9c2feb07eab6628b6f5171842d4f606ef9737",
+    "insert_markers": 0,
+    "publication": false,
+    "schema_version": 2,
+    "scientific_admission": false,
+    "sections": [
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 15,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 1378,
+        "table": "cpic.allele"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 7,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 1354,
+        "table": "cpic.allele_definition"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 6,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 387734,
+        "table": "cpic.allele_frequency"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 4,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 3160,
+        "table": "cpic.allele_location_value"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 6,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 913,
+        "table": "cpic.change_log"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 10,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 324,
+        "table": "cpic.drug"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 5,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 785,
+        "table": "cpic.file_artifact"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 5,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 66975,
+        "table": "cpic.file_artifact_history"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 5,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 523,
+        "table": "cpic.file_note"
+      },
+      {
+        "administrative_columns": 1,
+        "at_signs": 0,
+        "columns": 10,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 86,
+        "rows": 86,
+        "table": "cpic.flyway_schema_history"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 19,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 132,
+        "table": "cpic.gene"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 8,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 101,
+        "table": "cpic.gene_result"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 5,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 112820,
+        "table": "cpic.gene_result_diplotype"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 9,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 208,
+        "table": "cpic.gene_result_lookup"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 7,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 29,
+        "table": "cpic.guideline"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 13,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 635,
+        "table": "cpic.pair"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 8,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 3917,
+        "table": "cpic.population"
+      },
+      {
+        "administrative_columns": 1,
+        "at_signs": 0,
+        "columns": 16,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 1155,
+        "rows": 1155,
+        "table": "cpic.publication"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 5,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 50,
+        "table": "cpic.publication_supplement"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 16,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 2159,
+        "table": "cpic.recommendation"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 9,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 1210,
+        "table": "cpic.sequence_location"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 3,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 44,
+        "table": "cpic.statistic"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 7,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 17,
+        "table": "cpic.term"
+      },
+      {
+        "administrative_columns": 0,
+        "at_signs": 0,
+        "columns": 11,
+        "email_like_cells": 0,
+        "populated_administrative_cells": 0,
+        "rows": 2213,
+        "table": "cpic.test_alert"
+      }
+    ],
+    "sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+    "size_bytes": 3862754,
+    "sql_executed": false,
+    "status": "observed_pending_review",
+    "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+    "manifest_sha256": "f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a",
+    "source_tag": "v1.61.0",
+    "provider_version": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+    "etag": "43fdee543c6ebdc83404a18cd45ddd73"
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "transfer_credit": 0,
+  "licensing_discussion": {
+    "source": {
+      "url": "https://api.github.com/repos/cpicpgx/cpic-data/issues/4",
+      "observed": "2026-12-26T03:48:04+00:00",
+      "status": 200,
+      "sha256": "daa889ecd271c7eff8839f7d0f3e25a9868087c39110e350133f3a7af5d4e972"
+    },
+    "reply": {
+      "url": "https://api.github.com/repos/cpicpgx/cpic-data/issues/comments/634773616",
+      "observed": "2026-12-26T03:48:04+00:00",
+      "status": 200,
+      "sha256": "b05902a65ea439945de58aa12acc9868a6531ae3e26815976f22b87e6fcdfb73"
+    },
+    "source_url": "https://github.com/cpicpgx/cpic-data/issues/4",
+    "comment_url": "https://github.com/cpicpgx/cpic-data/issues/4#issuecomment-634773616",
+    "published": "2020-05-27T16:13:00Z",
+    "author_association": "CONTRIBUTOR",
+    "reply_body_sha256": "1d5e439de54d1c85c969ec4d875594b1d480ac51e68e4894a235bc96416e1e1f",
+    "same_account_as_release_author": true,
+    "release_id": 424815163,
+    "subject": "Use and extension of the database exports",
+    "statement": "The release author referred to the use of database exports for reading and extension under the linked Creative Commons terms in a 2020 discussion about compatibility.",
+    "licence_history": {
+      "url": "https://api.github.com/repos/cpicpgx/cpic-data/commits?path=LICENSE.md&sha=bb3fe1ff0513e1bd3aac396ef273ccfeb1601137&per_page=100",
+      "observed": "2026-12-26T03:48:05+00:00",
+      "status": 200,
+      "sha256": "3f8641911f17b90c86e86244681455f180c4f9388fd2a4cc22ecfae61edaaa52"
+    },
+    "licence_history_count": 3,
+    "licence_revisions": [
+      {
+        "revision": "5ee5faf059211ff4636573aedda0eafc94deb1fc",
+        "date": "2026-03-09T16:28:13Z",
+        "url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/5ee5faf059211ff4636573aedda0eafc94deb1fc/LICENSE.md",
+        "observed": "2026-12-26T03:48:05+00:00",
+        "bytes": 3234,
+        "sha256": "7d578cb313faefacd8e506dd49ed646af6c2f3743f1218f35adddcdb9025e5a3"
+      },
+      {
+        "revision": "4ccfde1c3db2014605f1e7f1f5d6f0aac5bedca4",
+        "date": "2021-07-06T16:43:19Z",
+        "url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/4ccfde1c3db2014605f1e7f1f5d6f0aac5bedca4/LICENSE.md",
+        "observed": "2026-12-26T03:48:05+00:00",
+        "bytes": 3188,
+        "sha256": "cb9a3e1af404dd93d5a7dd50a7726847ba6a98485215348b8728291e27b45b5e"
+      },
+      {
+        "revision": "9f97d351a7f636c6e1680b98770f208aa46f0593",
+        "date": "2020-10-14T05:40:05Z",
+        "url": "https://raw.githubusercontent.com/cpicpgx/cpic-data/9f97d351a7f636c6e1680b98770f208aa46f0593/LICENSE.md",
+        "observed": "2026-12-26T03:48:06+00:00",
+        "bytes": 3147,
+        "sha256": "0f758bdffc9a39fd64391bb9a66d819f251c47789ad447f2e196c8146296f485"
+      }
+    ],
+    "author_manuscripts": {
+      "method": "Use two public author manuscripts. Confirm each DOI, then review terms in the XML body paragraphs. The two expressions apply to each paragraph after concatenating its text and joining whitespace-delimited tokens with one space. Digest the UTF-8 text of matching paragraphs. No article text is reproduced.",
+      "publications": [
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13037831.1/PMC13037831.1.xml",
+          "observed": "2026-12-26T04:42:29+00:00",
+          "http_status": 200,
+          "response_sha256": "31f4e560d48189e8fc3af10790a841565d469537014c4ddf82eb778a9ccb4e60",
+          "doi": "10.1002/cpt.70005",
+          "publication": "PMC13037831",
+          "body_paragraphs": 34,
+          "database_paragraphs": 4,
+          "terms_paragraphs": 5,
+          "matching_paragraph_sha256": [
+            "1b6bcd6d211856939b9a59125224cdfb217e1127db3fb4e195d9991fcf3264b1",
+            "c033b9562a80750b425ad1bc14f1d43688f59a8a24768d8247bfe45948357799"
+          ],
+          "licensing_expression": "(?i)\\b(?:cc0|public domain|licen[cs]\\w*|permi[st]\\w*|copyright|re-?distribut\\w*|creative commons|free of|freely|open.source|unrestricted|terms of use|access without)\\b",
+          "database_expression": "(?i)\\b(?:databas\\w*|api[s]?|export[s]?|CPIC data|CPIC resource[s]?|SQL)\\b"
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6925644.1/PMC6925644.1.xml",
+          "observed": "2026-12-26T04:42:29+00:00",
+          "http_status": 200,
+          "response_sha256": "877c50da525ab4670470e7e8875dec9b35f5957f2d9067cc0200522e24f13259",
+          "doi": "10.1002/cpt.1651",
+          "publication": "PMC6925644",
+          "body_paragraphs": 10,
+          "database_paragraphs": 3,
+          "terms_paragraphs": 1,
+          "matching_paragraph_sha256": [],
+          "licensing_expression": "(?i)\\b(?:cc0|public domain|licen[cs]\\w*|permi[st]\\w*|copyright|re-?distribut\\w*|creative commons|free of|freely|open.source|unrestricted|terms of use|access without)\\b",
+          "database_expression": "(?i)\\b(?:databas\\w*|api[s]?|export[s]?|CPIC data|CPIC resource[s]?|SQL)\\b"
+        }
+      ],
+      "finding": "The first matched paragraph of the 2025 review describes taking a complete database snapshot. In the second paragraph, the access statement concerns guideline resources. The earlier review describes access to guidelines. None of these statements specifically grants republication of all contents of an unchanged SQL dump."
+    },
+    "api_documentation": {
+      "manual": "https://github.com/cpicpgx/cpic-data/wiki/Home/527897f99fa17e1a059cce224b62b74c567d13a4",
+      "source_pages": [
+        {
+          "url": "https://api.cpicpgx.org/",
+          "observed": "2026-12-26T04:41:16+00:00",
+          "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+          "status": 200
+        },
+        {
+          "url": "https://api.cpicpgx.org/swagger-initializer.js",
+          "observed": "2026-12-26T04:41:24+00:00",
+          "sha256": "702888068c8caf0a527da16ae2c1bd1725007320280f9d477d60c92d2685f9ec",
+          "status": 200
+        },
+        {
+          "url": "https://api.cpicpgx.org/v1/",
+          "observed": "2026-12-26T04:41:34+00:00",
+          "sha256": "8f40e862d5c5544b72df8cda179e97f3aac864b971338036af966ee7b4e82dd8",
+          "status": 200
+        }
+      ],
+      "fields_checked": [
+        "info.license",
+        "info.termsOfService",
+        "info.description"
+      ],
+      "license": null,
+      "terms_of_service": null,
+      "description_signals": 0,
+      "finding": "The official release manual links to the API documentation. Its OpenAPI information object provides no licence or terms-of-service field and no additional licensing text. This does not supersede the published policy."
+    },
+    "terms_captures": [
+      {
+        "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fcpicpgx.org%2Flicense%2F&timestamp=20200527",
+        "observed": "2026-12-26T03:49:17+00:00",
+        "status": 200,
+        "sha256": "2bc75e1636ef5d19919baaddfaeced2748265973311bd9c62c44fe60452b575a",
+        "available": true,
+        "archive": {
+          "timestamp": "20200511194435",
+          "link": "https://web.archive.org/web/20200511194435/https://cpicpgx.org/license/",
+          "status": 200,
+          "sha256": "33f90f0672f74567ef62f8e81b88729dc728226695397f94501486b212c2846f",
+          "full_terms_to_disclaimer_sha256": "62f67efee98aa0e933acac62464b7a85ae9eb732403ed8506a34efb87608bc28"
+        },
+        "requested_date": "2020-05-27"
+      },
+      {
+        "query": "https://archive.org/wayback/available?url=https%3A%2F%2Fcpicpgx.org%2Flicense%2F&timestamp=20200621",
+        "observed": "2026-12-26T03:49:18+00:00",
+        "status": 200,
+        "sha256": "31a6fa99833e654dd7e1c0b44fe53e6e1d220602f9bf8412bab627eb716076cb",
+        "available": true,
+        "archive": {
+          "timestamp": "20200629044425",
+          "link": "https://web.archive.org/web/20200629044425/https://cpicpgx.org/license/",
+          "status": 200,
+          "sha256": "72261d77c9ec4cc928292ec691ea3d3276413775634af66eef86f0960ec2dc5d",
+          "full_terms_to_disclaimer_sha256": "62f67efee98aa0e933acac62464b7a85ae9eb732403ed8506a34efb87608bc28"
+        },
+        "requested_date": "2020-06-21"
+      }
+    ],
+    "extract_method": "Read each public archive page as HTML text with whitespace folded to one space. Hash UTF-8 from the start of CPIC resources through the space immediately before DISCLAIMER. This is a time bracket around the discussion, not a claim that a copy exists on the exact day.",
+    "finding": "The 11 May and 29 June 2020 captures agree. Both refer to CC0 for curated content. The October 2020 repository licence uses that scope. The July 2021 revision expressly includes the database and API in the terms. The March 2026 revision keeps the curated-content wording. Its hash matches the versioned licence.",
+    "assessment": "The release author described reading and extending database exports under Creative Commons. This supports intended reuse of the implementation beyond the curated entries. The reply does not explicitly address onward distribution of the complete SQL file. The cited dedication is specific to curated content. The basis to republish the executable definitions, administrative content and any third-party material together remains unresolved.",
+    "public_copy_approved": false
+  },
+  "rights_registry_review": {
+    "method": "Public DataCite DOI metadata search. Apply the indicated quoted queries to /dois with the same field and page selection as the control. Compare the returned totals and exact identifiers. No file retrieval.",
+    "queries": [
+      {
+        "lookup": "export",
+        "status": 200,
+        "observed": "2026-12-26T04:16:44+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "97500976e44e3c48dc5ae9e4a925bf665a1ff616839f565dfe95ab2dd3e3fca7",
+        "query": "\"https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz\"",
+        "returned": []
+      },
+      {
+        "lookup": "release",
+        "status": 200,
+        "observed": "2026-12-26T04:16:45+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "9dd7d352bebbcad023e8c45ab2c1a5899587885843b5e39d50e09f961170d4e5",
+        "query": "\"https://github.com/cpicpgx/cpic-data/releases/tag/v1.61.0\"",
+        "returned": []
+      },
+      {
+        "lookup": "code",
+        "status": 200,
+        "observed": "2026-12-26T04:17:00+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "6f731697fc551c41297a71dfcc9869743afdd5ea3e90378fa6a18d6c198b0482",
+        "query": "\"https://github.com/cpicpgx/cpic-data\"",
+        "returned": []
+      },
+      {
+        "lookup": "objectname",
+        "status": 200,
+        "observed": "2026-12-26T04:17:17+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "bc8c9617f383b425c26af0db6e2ceb44b3f8d934408372341009386b70c6414b",
+        "query": "\"cpic_db_dump-v1.61.0.sql.gz\"",
+        "returned": []
+      },
+      {
+        "lookup": "tag",
+        "status": 200,
+        "observed": "2026-12-26T04:17:31+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "8b9e0dd3d2c3f7fbfdc0778fa0ea6e2cf6b185ac5a5312ef29f516397450fb2d",
+        "query": "\"cpic-data v1.61.0\"",
+        "returned": []
+      }
+    ],
+    "positive_control": {
+      "url": "https://api.datacite.org/dois?query=%2210.5281%2Fzenodo.17508949%22&page%5Bsize%5D=50&fields%5Bdois%5D=doi%2CrightsList%2Curl%2CrelatedIdentifiers%2CalternateIdentifiers",
+      "observed": "2026-12-26T04:18:02+00:00",
+      "status": 200,
+      "response_sha256": "449c4742cd19bcb0b65e8147a06c676f7c9f31bfa7a64d0e3ca3fbe0780b5e54",
+      "total": 2,
+      "exact_doi": "10.5281/zenodo.17508949",
+      "declared_rights": "CC BY 4.0"
+    },
+    "scope": "The positive control is an independently known DOI for a later resource catalogue. Its licence is specific to that record. None of these quoted queries identified a grant for the object under review. Empty results cannot establish absence or prohibition."
+  },
+  "earlier_comparison": {
+    "source_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+    "source_tree": "4b96aa6d2b370ef5511a8146ae80ac8b73d97f20",
+    "run_id": 51887110755,
+    "run_attempt": 1,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51887110755",
+    "artifact": {
+      "artifact_id": 17888386854,
+      "artifact_digest": "sha256:4ff52505d4c6d94df2bf80ff4139ff35427ab6a94561279e34f0ab8a01d73bc0",
+      "artifact_name": "cpic-export-290f54f404053a135d9261a4c94718355e71bb87-51887110755-1",
+      "artifact_bytes": 1064,
+      "issued": "2026-12-26T02:57:37Z",
+      "expires": "2027-01-09T02:57:35Z",
+      "member_sha256": {
+        "cpic-export.json": "b93f6f517ec021cc4117baf9ac2c55cc9e66f8ea142bfdd015d039e6aa9853f8"
+      }
+    },
+    "conclusion": "success",
+    "workflow": ".github/workflows/t06-cpic-source.yml",
+    "event": "workflow_dispatch",
+    "measurements": {
+      "at_signs": 5,
+      "at_signs_outside_copy": 5,
+      "copy_sections": 24,
+      "definition_markers": 63,
+      "expanded_bytes": 33735305,
+      "expanded_sha256": "413fd534cc725dccfce23fefc5c9c2feb07eab6628b6f5171842d4f606ef9737",
+      "insert_markers": 0,
+      "publication": false,
+      "schema_version": 2,
+      "scientific_admission": false,
+      "sections": [
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 15,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 1378,
+          "table": "cpic.allele"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 7,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 1354,
+          "table": "cpic.allele_definition"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 6,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 387734,
+          "table": "cpic.allele_frequency"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 4,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 3160,
+          "table": "cpic.allele_location_value"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 6,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 913,
+          "table": "cpic.change_log"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 10,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 324,
+          "table": "cpic.drug"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 5,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 785,
+          "table": "cpic.file_artifact"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 5,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 66975,
+          "table": "cpic.file_artifact_history"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 5,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 523,
+          "table": "cpic.file_note"
+        },
+        {
+          "administrative_columns": 1,
+          "at_signs": 0,
+          "columns": 10,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 86,
+          "rows": 86,
+          "table": "cpic.flyway_schema_history"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 19,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 132,
+          "table": "cpic.gene"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 8,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 101,
+          "table": "cpic.gene_result"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 5,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 112820,
+          "table": "cpic.gene_result_diplotype"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 9,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 208,
+          "table": "cpic.gene_result_lookup"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 7,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 29,
+          "table": "cpic.guideline"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 13,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 635,
+          "table": "cpic.pair"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 8,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 3917,
+          "table": "cpic.population"
+        },
+        {
+          "administrative_columns": 1,
+          "at_signs": 0,
+          "columns": 16,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 1155,
+          "rows": 1155,
+          "table": "cpic.publication"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 5,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 50,
+          "table": "cpic.publication_supplement"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 16,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 2159,
+          "table": "cpic.recommendation"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 9,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 1210,
+          "table": "cpic.sequence_location"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 3,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 44,
+          "table": "cpic.statistic"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 7,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 17,
+          "table": "cpic.term"
+        },
+        {
+          "administrative_columns": 0,
+          "at_signs": 0,
+          "columns": 11,
+          "email_like_cells": 0,
+          "populated_administrative_cells": 0,
+          "rows": 2213,
+          "table": "cpic.test_alert"
+        }
+      ],
+      "sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+      "size_bytes": 3862754,
+      "sql_executed": false,
+      "status": "observed_pending_review",
+      "source_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+      "manifest_sha256": "f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a",
+      "source_tag": "v1.61.0",
+      "provider_version": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+      "etag": "43fdee543c6ebdc83404a18cd45ddd73"
+    }
+  },
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+      "sha256": "50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-rights-2026-12-26.json",
+      "sha256": "fb9cedbeca4126b59a302b1491e5815506394fc435986e6f58e447acadb4fb91"
+    },
+    {
+      "path": "scripts/pgx_cpic_export.py",
+      "sha256": "064ea65438c32bdfecb037fb2746ad6c7a5361a1b442e7cc0a110e84af8a697d"
+    },
+    {
+      "path": ".github/workflows/t06-cpic-source.yml",
+      "sha256": "c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792"
+    }
+  ],
+  "scope": "Three hosted byte observations, conditional request and bounded aggregate indicators only. There is no SQL execution or database publication. The storage confirmation for both workbook editions remains separate.",
+  "counts": {
+    "rows": 587922,
+    "at_signs": 0,
+    "administrative_columns": 2,
+    "email_like_cells": 0,
+    "populated_administrative_cells": 1241
+  },
+  "digest_negotiation": {
+    "url": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz",
+    "requested_utc": "2026-12-26T06:28:32+00:00",
+    "method": "HEAD",
+    "request": {
+      "If-Match": "\"43fdee543c6ebdc83404a18cd45ddd73\"",
+      "x-amz-checksum-mode": "ENABLED",
+      "Want-Repr-Digest": "sha-256=10, sha-512=9",
+      "Want-Content-Digest": "sha-256=10, sha-512=9"
+    },
+    "status": 200,
+    "headers": {
+      "content-type": "application/sql",
+      "content-length": "3862754",
+      "last-modified": "Mon, 26 Oct 2026 22:21:49 GMT",
+      "x-amz-version-id": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+      "date": "Sat, 26 Dec 2026 06:28:33 GMT",
+      "etag": "\"43fdee543c6ebdc83404a18cd45ddd73\""
+    }
+  },
+  "identity_scope": "The version, ETag and length agree across conditional requests. No digest was returned with either digest request header and checksum mode enabled. Treat the ETag as a version check. The recorded SHA-256 values come from the independently observed bytes.",
+  "indicator_scope": "All 86 populated migration actor fields match known service labels. Another 1,155 populated fields record publication attribution. Those two classes account for all 1,241 monitored cells. Five operator patterns account for the five at signs outside COPY. Pattern counts do not parse SQL comments or establish that all cell contents are suitable for redistribution.",
+  "package_licence_review": {
+    "legal_notice_pattern": "\\b(?:licen[cs]\\w*|creative[ -]+commons|redistribut\\w*|copyright|public[ -]+domain|cc0|disclaimer|terms of (?:use|service))\\b",
+    "entries": [
+      {
+        "path": "package.json",
+        "source_revision": "03f286f456b4e48ec73991fe5d9152d437e2b53c",
+        "observed": "2026-12-26T05:56:27.713822+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/03f286f456b4e48ec73991fe5d9152d437e2b53c/package.json",
+        "size": 1042,
+        "git_blob": "5b0429848e5e3d6714a25017c10777d3358e8a0c",
+        "sha256": "df1f936a9ec8204fd3d0767adafeb7bbb9b49b0763f7e65e160d3e5c6c3a9f2b",
+        "candidate_lines": [
+          9
+        ],
+        "fields": {
+          "name": "cpic-data",
+          "license": "CC0-1.0",
+          "private": true,
+          "version": "1.18.0"
+        }
+      },
+      {
+        "path": "README.md",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:28.111649+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/README.md",
+        "size": 5099,
+        "git_blob": "d37632de1842c81ae9fd5b7eced173b92de5073e",
+        "sha256": "2a0819b684f3a125ed02ee9f74b32a3af4dc16f347ebc08469d6525822ca97ba",
+        "candidate_lines": []
+      },
+      {
+        "path": "CHANGELOG.md",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:28.848301+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/CHANGELOG.md",
+        "size": 30085,
+        "git_blob": "5ef66d8b98a55a6c66d7f70633692185ea127443",
+        "sha256": "a6549c86d5565eed171671d42748c1e5cdae04e5fadc2dd8538364ab47a7a446",
+        "candidate_lines": []
+      },
+      {
+        "path": "Makefile",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:29.329987+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/Makefile",
+        "size": 5975,
+        "git_blob": "1dfe2dfcd16e61e4595671f05f5fa7f927fbce4b",
+        "sha256": "aa5231ae397d6e7bad90f2030857e7d263b2c59468cfc94fab2686fc3e6ed960",
+        "candidate_lines": [],
+        "marker_lines": {
+          "compressed_filename": [
+            35,
+            36,
+            87,
+            92
+          ],
+          "package_metadata": [],
+          "database_tool": [
+            30,
+            31,
+            103
+          ],
+          "database_dump": [
+            1,
+            87,
+            92
+          ],
+          "release_tag": [
+            2,
+            3,
+            28,
+            30,
+            35,
+            37,
+            38,
+            40
+          ],
+          "declaration": []
+        }
+      },
+      {
+        "path": "build.gradle",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:29.652400+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/build.gradle",
+        "size": 4384,
+        "git_blob": "3672189747f87144bea3a6dfcb8888c6f882a1e9",
+        "sha256": "aa078593139e19c3390a8f699928fa35f61489cd5ba9140b5dc48916ba5c26f3",
+        "candidate_lines": []
+      },
+      {
+        "path": "package.json",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:30.046055+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/package.json",
+        "size": 1407,
+        "git_blob": "b6fe19bfc305ff0ad134fd1a45a42e679e4e77e0",
+        "sha256": "72fce48123be0eea4b795c4d7f4f890593d98058895c30522a063c8d37a7840d",
+        "candidate_lines": [
+          9
+        ],
+        "fields": {
+          "name": "cpic-data",
+          "license": "CC0-1.0",
+          "private": true,
+          "version": "1.61.0"
+        }
+      },
+      {
+        "path": ".github/workflows/release-ghost.yml",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:30.349467+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/.github/workflows/release-ghost.yml",
+        "size": 3894,
+        "git_blob": "24d31e47797b787cd5974c6400d93f6b5d50eaec",
+        "sha256": "508a415dfbcded1905bc103619aab08d1c203c6f639483eb41c8833429e19865",
+        "candidate_lines": [],
+        "marker_lines": {
+          "compressed_filename": [],
+          "package_metadata": [],
+          "database_tool": [],
+          "database_dump": [],
+          "release_tag": [
+            38
+          ],
+          "declaration": []
+        }
+      },
+      {
+        "path": ".github/workflows/build.yml",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:30.738749+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/.github/workflows/build.yml",
+        "size": 1651,
+        "git_blob": "addcc1f8b6de638394709abefcf84a214efebe46",
+        "sha256": "81c09015e0d6520b5f4bf9f6b7710d49a16bf7f3b5185e989c6991957c9fb391",
+        "candidate_lines": []
+      },
+      {
+        "path": "src/main/node/db/dump.mjs",
+        "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+        "observed": "2026-12-26T05:56:31.209389+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/node/db/dump.mjs",
+        "size": 2843,
+        "git_blob": "b41d5cb4d35e20233c121d7eaaf32460de432534",
+        "sha256": "0bae42e53e2a2cc5ea2fb8915c1c90791f43666deac0b0073fc730e793a44567",
+        "candidate_lines": [],
+        "marker_lines": {
+          "compressed_filename": [
+            21,
+            70,
+            71
+          ],
+          "package_metadata": [],
+          "database_tool": [
+            60,
+            62
+          ],
+          "database_dump": [
+            52
+          ],
+          "release_tag": [],
+          "declaration": []
+        }
+      }
+    ],
+    "method": "Read the eight listed files from the release tag and an earlier package declaration. Check bytes against Git blob IDs. Apply the case-insensitive word pattern to individual lines. Check both additional path matches for Terms separately. No build, project script or SQL was run.",
+    "npm_fields": {
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+      "observed": "2026-12-26T05:56:44.323530+00:00",
+      "sha256": "3cce296d968b66ab175f7ff37e1c377f9b19ef629908751b37462323ee7155e6",
+      "size": 906996
+    },
+    "other_path_matches": [
+      {
+        "path": "src/main/java/org/cpicpgx/exporter/TermsExporter.java",
+        "git_blob": "5bd6dc922950167f09260560bdc1634b49f74bb2",
+        "observed": "2026-12-26T05:55:11.289313+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/java/org/cpicpgx/exporter/TermsExporter.java",
+        "size": 1617,
+        "sha256": "60c64ca99b45841e4b77d160ab4bdfeb685bb35fd296384f8907fe66b5b59ed6"
+      },
+      {
+        "path": "src/main/java/org/cpicpgx/workbook/TermsWorkbook.java",
+        "git_blob": "cdb7cf7dc0d8f7c4d1c721539ce5bd38e64a5ad3",
+        "observed": "2026-12-26T05:55:11.896829+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/java/org/cpicpgx/workbook/TermsWorkbook.java",
+        "size": 1089,
+        "sha256": "9c02f262e9698bb4588a90c053aa1d2f6e72b0d79b850083384e84b58c04a1fe"
+      }
+    ],
+    "finding": "The tagged cpic-data package 1.61.0 and package 1.18.0 both specify CC0-1.0. The private field prevents npm publication. It does not revoke CC0. Both additional Terms classes handle a terminology workbook. The build file and dump script reference database exports but contain no matched licence statement.",
+    "assessment": "This is positive evidence for the implementation and complements the curated-content dedication. The npm declaration identifies the package. It does not identify the separately hosted database object or cover third-party rights by itself. The release link, documented reuse and grant for curated content do not settle the scope of all administrative and non-curated material together.",
+    "public_copy_approved": false
+  },
+  "component_scope": {
+    "source_revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+    "source_tree_sha256": "c1eba75db7114488770e537cf01ffd53ae92c42699c782f618fd5c28c65e0239",
+    "distribution_documentation_sha256": "c1e1b3b41958483e7494b8108563a6bb207c08be82636d4ac316c55702899991",
+    "method": "Bind public project files to the tag using their byte sizes and Git blob identifiers. Compare seven administrative and publication schemas across 81 migration files with the column counts of the actual COPY sections. Count field names in the corresponding table definitions and additions. Exclude constraint changes. Group every observed section exactly once by purpose. No statement was executed.",
+    "reviewed_files": [
+      {
+        "path": "src/main/java/org/cpicpgx/DataArtifactArchive.java",
+        "observed": "2026-12-26T06:31:12.234067+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/java/org/cpicpgx/DataArtifactArchive.java",
+        "size": 3358,
+        "git_blob": "afdde5e6f5682f069f0e423976faf230a62999bb",
+        "sha256": "a6c02f752a7d564a46bfe2fee78be4b78e95bb2f76864ae9b609189eb87b6172",
+        "markers": {
+          "author": [
+            24
+          ],
+          "s3": [
+            46
+          ],
+          "upload": [
+            31,
+            46,
+            51,
+            81
+          ],
+          "archive": [
+            18,
+            26,
+            35,
+            36,
+            37
+          ],
+          "link": [
+            19
+          ]
+        }
+      },
+      {
+        "path": "src/main/java/org/cpicpgx/db/FileHistoryWriter.java",
+        "observed": "2026-12-26T06:31:13.257069+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/java/org/cpicpgx/db/FileHistoryWriter.java",
+        "size": 3749,
+        "git_blob": "14c76267e4284cee3b5d119314c7d9122778bde8",
+        "sha256": "262fbf5dcf937b098fdeac70bd8212eb890f2a67fa604a8f1f18fa85c775dd77",
+        "markers": {
+          "author": [
+            10
+          ],
+          "file_artifact_history": [
+            27
+          ],
+          "upload": [
+            59
+          ],
+          "file_artifact": [
+            26,
+            27,
+            28
+          ],
+          "url": [
+            21,
+            28,
+            59,
+            60,
+            61,
+            62,
+            63,
+            90,
+            91
+          ],
+          "link": [
+            68
+          ]
+        }
+      },
+      {
+        "path": "src/main/java/org/cpicpgx/importer/PublicationCatalog.java",
+        "observed": "2026-12-26T06:31:13.899968+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/java/org/cpicpgx/importer/PublicationCatalog.java",
+        "size": 4943,
+        "git_blob": "ba706746d92de068b12f522f63b171dac503d1fa",
+        "sha256": "5fcfb891eadb2d58e75175c17f1f605c049bda40b9ea8682ccadbd836e52ae34",
+        "markers": {
+          "pmid": [
+            18,
+            22,
+            30,
+            42,
+            49,
+            50,
+            51,
+            83,
+            84
+          ],
+          "author": [
+            13,
+            42,
+            43,
+            44,
+            45,
+            53,
+            56,
+            94,
+            114,
+            121
+          ],
+          "publication": [
+            11,
+            16,
+            28,
+            30,
+            33,
+            36,
+            39,
+            42,
+            43,
+            44,
+            45,
+            51,
+            54,
+            127
+          ],
+          "url": [
+            20,
+            25,
+            36,
+            45,
+            51,
+            80,
+            81
+          ]
+        }
+      },
+      {
+        "path": "src/main/node/lookupPublication.js",
+        "observed": "2026-12-26T06:31:14.303719+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/node/lookupPublication.js",
+        "size": 1486,
+        "git_blob": "a006e4324aad265c5113c0bd9513ac89963b95da",
+        "sha256": "59da330a3f08d5ebffb7603d300fa224cf5bd305bc5906d20f832ae8c445d0b9",
+        "markers": {
+          "pmid": [
+            5,
+            8,
+            16,
+            18,
+            23,
+            24
+          ],
+          "author": [
+            23,
+            24,
+            25
+          ],
+          "title": [
+            23,
+            24,
+            25
+          ],
+          "journal": [
+            23,
+            24,
+            25
+          ],
+          "pubmed": [
+            16,
+            20
+          ],
+          "clinpgx": [
+            5,
+            15
+          ],
+          "publication": [
+            5,
+            6,
+            8,
+            23,
+            38,
+            41
+          ]
+        }
+      },
+      {
+        "path": "src/main/node/updatePublications.js",
+        "observed": "2026-12-26T06:31:14.984054+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/node/updatePublications.js",
+        "size": 730,
+        "git_blob": "166be0e62040d83f3431748f13b1b1e7ba2b8514",
+        "sha256": "87c2a5cb3380a182408cba0f4085eff1c35f2f2d0942822c1b4ce6b0340ab196",
+        "markers": {
+          "pmid": [
+            9,
+            13,
+            18
+          ],
+          "pubmed": [
+            15,
+            16,
+            17
+          ],
+          "ncbi": [
+            6,
+            13
+          ],
+          "publication": [
+            5,
+            18
+          ],
+          "url": [
+            5,
+            6,
+            9,
+            13
+          ]
+        }
+      },
+      {
+        "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+        "observed": "2026-12-26T06:31:15.693297+00:00",
+        "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+        "size": 27661,
+        "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+        "sha256": "964c174a25f04a20dac68566ab8a0c50065d3eb637d5892cdf5c91c3d6e2e72f",
+        "initial_columns": {
+          "publication": [
+            "id",
+            "guidelineId",
+            "title",
+            "authors",
+            "journal",
+            "month",
+            "page",
+            "volume",
+            "year",
+            "pmid",
+            "pmcid",
+            "doi",
+            "url",
+            "version"
+          ],
+          "file_artifact": [
+            "id",
+            "entityIds",
+            "type",
+            "fileName",
+            "url"
+          ],
+          "file_artifact_history": [
+            "id",
+            "fileId",
+            "source",
+            "changeDate",
+            "changeMessage"
+          ],
+          "change_log": [
+            "date",
+            "type",
+            "entityId",
+            "note",
+            "version"
+          ],
+          "file_note": [
+            "type",
+            "entityId",
+            "note",
+            "ordinal",
+            "version"
+          ]
+        }
+      }
+    ],
+    "public_schema_changes": {
+      "observed": "2026-12-26T06:32:58+00:00",
+      "files_checked": 81,
+      "bytes_checked": 195221,
+      "revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+      "changes": [
+        {
+          "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+          "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+          "line": 40,
+          "table": "publication",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "id",
+            "guidelineId",
+            "title",
+            "authors",
+            "journal",
+            "month",
+            "page",
+            "volume",
+            "year",
+            "pmid",
+            "pmcid",
+            "doi",
+            "url",
+            "version"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+          "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+          "line": 290,
+          "table": "file_artifact",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "id",
+            "entityIds",
+            "type",
+            "fileName",
+            "url"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+          "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+          "line": 307,
+          "table": "file_artifact_history",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "id",
+            "fileId",
+            "source",
+            "changeDate",
+            "changeMessage"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+          "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+          "line": 535,
+          "table": "change_log",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "date",
+            "type",
+            "entityId",
+            "note",
+            "version"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+          "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+          "line": 553,
+          "table": "file_note",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "type",
+            "entityId",
+            "note",
+            "ordinal",
+            "version"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V14__add_highlighted_publications.sql",
+          "git_blob": "11018cf6a827aa901cdb3797392b487559f48e21",
+          "line": 1,
+          "table": "publication",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "highlightedOnSite"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V34__add_constraints_to_publication.sql",
+          "git_blob": "50c652ae4ba1d72d4dd2a337c8094bf74c3a8b83",
+          "line": 1,
+          "table": "publication",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "constraint"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V34__add_constraints_to_publication.sql",
+          "git_blob": "50c652ae4ba1d72d4dd2a337c8094bf74c3a8b83",
+          "line": 2,
+          "table": "publication",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "constraint"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V34__add_constraints_to_publication.sql",
+          "git_blob": "50c652ae4ba1d72d4dd2a337c8094bf74c3a8b83",
+          "line": 3,
+          "table": "publication",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "constraint"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V41__publication_files.sql",
+          "git_blob": "e4a781371f5c40c7b7cce59e5d09f6670e275bb2",
+          "line": 1,
+          "table": "publication",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "fulltextfile"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V41__publication_files.sql",
+          "git_blob": "e4a781371f5c40c7b7cce59e5d09f6670e275bb2",
+          "line": 5,
+          "table": "publication_supplement",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "id",
+            "publicationid",
+            "description",
+            "url",
+            "version"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V58__stats_table.sql",
+          "git_blob": "353b4db94c1bf8626285a9bbc14d27cd63859a70",
+          "line": 1,
+          "table": "statistic",
+          "kind": "create",
+          "field_or_constraint_names": [
+            "createdon",
+            "stattype",
+            "statvalue"
+          ]
+        },
+        {
+          "path": "src/main/resources/db/migration/V69__change_log_releases.sql",
+          "git_blob": "6097d070ba4434dbe41d3e0726752d5afda82ddd",
+          "line": 1,
+          "table": "change_log",
+          "kind": "alter",
+          "field_or_constraint_names": [
+            "deployedrelease"
+          ]
+        }
+      ]
+    },
+    "publication_field": {
+      "sha256": "18849088866e9a1bbd6f35e2a1aab39d14ff359fe21f5368065b876e95e6db77",
+      "git_blob": "e4a781371f5c40c7b7cce59e5d09f6670e275bb2",
+      "edition": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+      "column": "fulltextfile",
+      "field_type": "text",
+      "url": "https://github.com/cpicpgx/cpic-data/blob/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137/src/main/resources/db/migration/V41__publication_files.sql",
+      "location_indicators": {
+        "mentioned_lines": 40,
+        "filename_suffix_lines": 38,
+        "url_lines": 38,
+        "type_declaration_lines": 1
+      }
+    },
+    "heading_counts": [
+      {
+        "section": "cpic.change_log",
+        "technical_heading_count": 6,
+        "observed_column_count": 6
+      },
+      {
+        "section": "cpic.file_artifact",
+        "technical_heading_count": 5,
+        "observed_column_count": 5
+      },
+      {
+        "section": "cpic.file_artifact_history",
+        "technical_heading_count": 5,
+        "observed_column_count": 5
+      },
+      {
+        "section": "cpic.file_note",
+        "technical_heading_count": 5,
+        "observed_column_count": 5
+      },
+      {
+        "section": "cpic.publication",
+        "technical_heading_count": 16,
+        "observed_column_count": 16
+      },
+      {
+        "section": "cpic.publication_supplement",
+        "technical_heading_count": 5,
+        "observed_column_count": 5
+      },
+      {
+        "section": "cpic.statistic",
+        "technical_heading_count": 3,
+        "observed_column_count": 3
+      }
+    ],
+    "section_roles": [
+      {
+        "role": "guideline_and_curated_records",
+        "sections": [
+          "cpic.allele",
+          "cpic.allele_definition",
+          "cpic.allele_frequency",
+          "cpic.allele_location_value",
+          "cpic.gene_result",
+          "cpic.gene_result_diplotype",
+          "cpic.gene_result_lookup",
+          "cpic.guideline",
+          "cpic.pair",
+          "cpic.population",
+          "cpic.recommendation",
+          "cpic.sequence_location",
+          "cpic.term",
+          "cpic.test_alert"
+        ],
+        "rows": 516935,
+        "assessment": "The CPIC terms affirm CC0 for its curated content. Classifying a table by purpose cannot establish that CPIC curated every field in it. Preserve version, attribution, disclaimer, marks and current-guidance notice."
+      },
+      {
+        "role": "reference_records",
+        "sections": [
+          "cpic.drug",
+          "cpic.gene"
+        ],
+        "rows": 456,
+        "assessment": "The provider manual describes links and identifiers from third parties. A reference does not establish that licensed external material is embedded. It also cannot establish the terms for reproducing all accompanying fields."
+      },
+      {
+        "role": "publication_and_supplement_records",
+        "sections": [
+          "cpic.publication",
+          "cpic.publication_supplement"
+        ],
+        "rows": 1205,
+        "assessment": "The tagged literature importer can obtain citation fields from ClinPGx. The provider distinguishes ClinPGx and PharmGKB CC BY-SA from CPIC curated CC0. No licence is assigned to a row solely on this basis. Attribution alone is not a privacy exception. The field called fulltextfile is text. The public migration contains 38 lines mentioning that field and an HTTPS location. The heading is not evidence of embedded works or of authority to mirror them."
+      },
+      {
+        "role": "administrative_and_history_records",
+        "sections": [
+          "cpic.change_log",
+          "cpic.file_artifact",
+          "cpic.file_artifact_history",
+          "cpic.file_note",
+          "cpic.flyway_schema_history",
+          "cpic.statistic"
+        ],
+        "rows": 69326,
+        "assessment": "The history writer accepts a source and change message. Administrative history and free-text notes are not explicitly covered by a dedication limited to curated data. Service-label matches address the actor fields only."
+      }
+    ],
+    "software": "The CC0 package declaration supports reuse of the implementation. Generated definitions and non-COPY statements accompany live database content. This declaration alone does not identify all terms that travel with the export.",
+    "limitation": "Matching counts do not identify actual row provenance or prove every heading matches. A release script or schema describes possible inputs. It cannot establish the licence of each live value. No contrary third-party restriction is inferred from an identifier or citation.",
+    "disposition": "Keep the intact export source-linked. Close the remaining gap with publisher terms covering the whole mixed distribution, or a verified mapping from its content and generated components to applicable permissions, exceptions and notices. A new licence for each release is not required.",
+    "public_copy_approved": false
+  },
+  "public_source_code_review": {
+    "observed_at": "2026-12-26T02:59:54+00:00",
+    "query": "https://api.github.com/repos/cpicpgx/cpic-data/git/trees/bb3fe1ff0513e1bd3aac396ef273ccfeb1601137?recursive=1",
+    "tree_sha256": "c1eba75db7114488770e537cf01ffd53ae92c42699c782f618fd5c28c65e0239",
+    "revision": "bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+    "source_count": 81,
+    "bytes_confirmed": 195221,
+    "identified_legal_files": [
+      {
+        "path": "LICENSE.md",
+        "git_blob": "81c504256332202d6527205483ab3de8789a82cc"
+      },
+      {
+        "path": "src/main/java/org/cpicpgx/exporter/TermsExporter.java",
+        "git_blob": "5bd6dc922950167f09260560bdc1634b49f74bb2"
+      },
+      {
+        "path": "src/main/java/org/cpicpgx/workbook/TermsWorkbook.java",
+        "git_blob": "cdb7cf7dc0d8f7c4d1c721539ce5bd38e64a5ad3"
+      }
+    ],
+    "indicator_totals": {
+      "at_signs": 19,
+      "emails": 0,
+      "unclassified": 0
+    },
+    "operator_counts": {
+      "<@": 18,
+      "@>": 1
+    },
+    "observed_files": [
+      {
+        "path": "src/main/resources/db/migration/V1__Initial_bootstrap.sql",
+        "git_blob": "a9c8b1d16442e4b9d41a1432a64e50f1b4acfc86",
+        "at_signs": 0,
+        "email_markers": 0,
+        "operators": 0,
+        "unclassified": 0,
+        "author_field_ddl": true,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V21__recommendation_lookup_fn.sql",
+        "git_blob": "a088ae0d7aab195af3ec2f18c3290bd2d717ca98",
+        "at_signs": 4,
+        "email_markers": 0,
+        "operators": 4,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V37__remove_unused column.sql",
+        "git_blob": "44c8b8871b9151c4539d7465da681fa52b9b6a6f",
+        "at_signs": 2,
+        "email_markers": 0,
+        "operators": 2,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V47__guideline_fns.sql",
+        "git_blob": "d7fe0982f1b2ffa2b542e266ba5f4e66b7051cad",
+        "at_signs": 2,
+        "email_markers": 0,
+        "operators": 2,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V51__fix_guideline_allele_fn.sql",
+        "git_blob": "d93af256c7db7ffc2311b94e98cd34b05ac705e2",
+        "at_signs": 1,
+        "email_markers": 0,
+        "operators": 1,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V52__recommendation_alleles_view.sql",
+        "git_blob": "6548000737e03871d3bcfe4be8dc994c765ce647",
+        "at_signs": 1,
+        "email_markers": 0,
+        "operators": 1,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V57__pgkb_recs_fn_update.sql",
+        "git_blob": "dbd5e83f1719d20bc35937c8abc0201f2cbc9dca",
+        "at_signs": 1,
+        "email_markers": 0,
+        "operators": 1,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V65__frequency_flags.sql",
+        "git_blob": "2ad943379a0844bf63582f265501cb9215b3da2b",
+        "at_signs": 2,
+        "email_markers": 0,
+        "operators": 2,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V68__fix_function_definitions.sql",
+        "git_blob": "204d919beb5b40a107741db52f7a63eca69d1383",
+        "at_signs": 4,
+        "email_markers": 0,
+        "operators": 4,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V80__ondansetron_update.sql",
+        "git_blob": "260b16c48c192504c766be0b9fc6ac269ca451de",
+        "at_signs": 1,
+        "email_markers": 0,
+        "operators": 1,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      },
+      {
+        "path": "src/main/resources/db/migration/V82__clinpgx_guideline_alleles.sql",
+        "git_blob": "6fdb1fe35945a0501457bf5fd89e146a39371fbd",
+        "at_signs": 1,
+        "email_markers": 0,
+        "operators": 1,
+        "unclassified": 0,
+        "author_field_ddl": false,
+        "license_markers": 0
+      }
+    ],
+    "scope": "Administrative review of the public source tree at the tag. Compared the byte length and Git blob ID of every migration SQL file before counting character patterns. No SQL execution or data values. These files are separate from the database distribution.",
+    "finding": "In the migration history, all 19 occurrences of the at sign appear in operator pairs. Only the separate export receipt measures operator patterns outside the COPY rows in this distribution. The published licence covers curated content. No release-specific grant was found for the entire export."
+  },
+  "additional_policy_review": {
+    "method": "Read the public GitHub issues collection, including pull requests, and the issue comments collection. Search title and body, ignoring case and using an empty string for missing fields. The matched text digest covers the title, LF and body as UTF-8. Counts refer only to visible entries at review. Other forums or other words could yield different evidence.",
+    "pattern": "\\b(?:copyright|licen[cs]\\w*|cc\\s*0|permitted (?:to|by)|permission to (?:use|publish|reproduc\\w*|share|distribut\\w*)|redistribut\\w*|repost\\w*|terms of (?:service|use)|open[ -]source licen\\w*|commercial (?:purposes?|use)|creative commons|public domain|share[- ]?alike|SPDX)\\b",
+    "collections": [
+      {
+        "repository": "cpicpgx/cpic-data",
+        "issues_and_pull_requests": 52,
+        "comments": 109,
+        "observed": [
+          "2026-12-26T09:26:57+00:00",
+          "2026-12-26T09:26:58+00:00"
+        ],
+        "matches": [
+          {
+            "number": "4",
+            "url": "https://github.com/cpicpgx/cpic-data/issues/4#issuecomment-634773616",
+            "content_sha256": "5a6a44a334b5607c1c2ab095553932dcc621131fccd0f5b51ccf7600202347e8",
+            "updated": "2020-05-27T16:13:00Z",
+            "indicators": [
+              "creative commons",
+              "license"
+            ]
+          }
+        ]
+      },
+      {
+        "repository": "cpicpgx/cpic-sop",
+        "issues_and_pull_requests": 0,
+        "comments": 0,
+        "observed": [
+          "2026-12-26T09:27:03+00:00",
+          "2026-12-26T09:27:03+00:00"
+        ],
+        "matches": []
+      }
+    ],
+    "manual": {
+      "source": "https://github.com/cpicpgx/cpic-data/wiki/Home/_history",
+      "head": "527897f99fa17e1a059cce224b62b74c567d13a4",
+      "revisions": 26,
+      "pattern": "\\b(?:licen[cs]\\w*|copyright|CC0|creative commons|redistribut\\w*|public domain|terms of (?:service|use)|permission to|free of (?:restrictions|charge))\\b",
+      "method": "In oldest-first git log order through the stated head, use Home.md except for cea1a731df9ad3f41a0418b96f962e51e92bc4db where the page was temporarily named CPIC-Data.md. Strip the matching lines and join with LF, appending a final LF. Consecutive equal UTF-8 digests form one period. Terms links changed twice. No match in the earliest period means the search was silent.",
+      "periods": [
+        {
+          "since": "e33a4da864c62206caec1cbe86a711b23ba883ff",
+          "date": "2020-04-30",
+          "versions": 16,
+          "home_sha256": "c76dd84797422a22ea7d34cacf2288e54ac0223e47e7a271b3a1c8322292e6af",
+          "lines": 0,
+          "matched_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "terms_urls": []
+        },
+        {
+          "since": "ecec15b124c83e58aaac2d89c1579edf47225858",
+          "date": "2020-08-14",
+          "versions": 9,
+          "home_sha256": "f719bed539083590b592e50995b89734511a4d1778c687cf4033d53ac51ee7e0",
+          "lines": 3,
+          "matched_sha256": "f2bc8e3a1d4895905f3cf893915289b16d521119e9b8e7975cf6802420dac002",
+          "terms_urls": [
+            "https://cpicpgx.org/license/"
+          ]
+        },
+        {
+          "since": "527897f99fa17e1a059cce224b62b74c567d13a4",
+          "date": "2026-03-09",
+          "versions": 1,
+          "home_sha256": "c1e1b3b41958483e7494b8108563a6bb207c08be82636d4ac316c55702899991",
+          "lines": 3,
+          "matched_sha256": "6d0a0d0286c457401db35610852b76aa83938e1ccb938593079e40216b0588fb",
+          "terms_urls": [
+            "https://www.clinpgx.org/page/dataUsagePolicy/"
+          ]
+        }
+      ]
+    },
+    "procedures": {
+      "revision": "78217f94a2e116e8c3e90e32f07c63d06e79d3fc",
+      "source_tree": "79e83ae7df49d7291ac3d57476f4a321731b8517",
+      "date": "2026-12-26T09:25:52+00:00",
+      "records": [
+        {
+          "file": "LICENSE",
+          "blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "size_bytes": 7048,
+          "source_url": "https://github.com/cpicpgx/cpic-sop/blob/78217f94a2e116e8c3e90e32f07c63d06e79d3fc/LICENSE"
+        },
+        {
+          "file": "README.md",
+          "blob": "92da2d6af570c13927caadc55905e8c75c81be26",
+          "sha256": "0d55cd71878d53819720b8a42fe187719b5044654ff72b2315d7ef45ff1ad5af",
+          "size_bytes": 439,
+          "source_url": "https://github.com/cpicpgx/cpic-sop/blob/78217f94a2e116e8c3e90e32f07c63d06e79d3fc/README.md"
+        },
+        {
+          "file": "CPIC Database SOP.pdf",
+          "blob": "27e8c79ed10c8f966f8840a1d5289dd4efb7b774",
+          "sha256": "b91becc129bec0ab9c3feddc8381780df7a124f0fc2daf34a0f69a05d20aa240",
+          "size_bytes": 218169,
+          "source_url": "https://github.com/cpicpgx/cpic-sop/blob/78217f94a2e116e8c3e90e32f07c63d06e79d3fc/CPIC%20Database%20SOP.pdf",
+          "pages": 6,
+          "text_sha256": "de0cd0256cb1084a40766a1cdf73ea29709815c316e05867110de4bea7538fdb",
+          "pattern": "\\b(?:licen[cs]\\w*|terms? of (?:service|use)|copyright|public domain|permissi\\w*|CC0|creative commons|free (?:to|of)|freely|attribution|redistribut\\w*|unrestricted|commercial|data sharing|open.source|data (?:use|usage) policy)\\b",
+          "match_pages": [
+            {
+              "page": 3,
+              "count": 1,
+              "page_text_sha256": "5ad436a253a36cfeef3e6a80eb91310c1c77251886b9d51fa2e55effc6b17dea"
+            },
+            {
+              "page": 4,
+              "count": 1,
+              "page_text_sha256": "a79f5074a7dbaa603625f0a7e0f1530511b848fa6808b74152379eb27dd74567"
+            }
+          ]
+        }
+      ],
+      "method": "Match the pinned Git tree and blob identities. Review Database SOP pages 3 to 5. Use pdftotext 25.03.0 in UTF-8, split its output at form feeds, join whitespace-delimited tokens per page by one space, then count case-insensitive terms. Page digests cover the normalized text. The whole text digest covers unmodified parser output.",
+      "finding": "Pages 3 and 4 describe public access and an open source software stack. Page 4 describes the provider’s own public and off-site retention of exports. Page 5 distinguishes the public code from the data. The CC0 declaration in the procedure repository covers that work. It does not name a general downstream distribution grant for a live export."
+    },
+    "assessment": "The only issue or comment hit is the previously reviewed exchange on database compatibility. The release manual directed readers to CPIC from August 2020 and to ClinPGx in March 2026. Neither the manual nor the procedures document establishes an additional dedicated licence for an entire mixed SQL dump.",
+    "public_copy_approved": false
+  },
+  "zenodo_index_review": {
+    "method": "Zenodo public metadata search using the indexed file key, file size and related identifier fields. Confirmed the key field against both a current and an earlier file and the size field against the later address object. Independently confirmed the DOI relationship using a known dataset. Discarded the fields that missed their controls. Quoted searches, even with allversions enabled, are bounded by what Zenodo indexes. A count of zero cannot prove absence.",
+    "file_controls": [
+      {
+        "field": "files.entries.key",
+        "value": "HM450.address.rda",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:21+00:00",
+        "response_sha256": "c6207f87d57df96ab094faf379ebc5285e51918a74bc363aacc3d77a22b2bed6",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "afa533548b6bc2abb874454e76cd4b4127b8192b325e918a19d8f3b3bc9e6072"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20240513.rda",
+        "control_for": 17508949,
+        "status": 200,
+        "at": "2026-12-26T10:03:44+00:00",
+        "response_sha256": "3770e6f47406832b093270d1a2b55bc1f793cf7fda3ea22b147d6a82544fa338",
+        "ids": [
+          17626808,
+          17508949
+        ],
+        "results": 2,
+        "control_succeeded": true,
+        "request_url_sha256": "b30d95cb4dc4f12d6709cf75c16ae578118bde0817480c9016b765f1b20d7b01"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20261008.rds",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:44+00:00",
+        "response_sha256": "b6df4a6b12b772b20e270f63792caf3a83bb15a184eca0c110f8588fdfa96552",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "cce5fc306f40d5991120af5c5c1e4bbff27c12797b84b99a217cb40ee22d41d0"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "8000665",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:48+00:00",
+        "response_sha256": "1db010c2d7113cf14e26d85a2d3f4dcaf8cafddf6541aac4241318c21e49c0a4",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "cde17d29d2ec7db05b6b763df5363bb55202f483510f40cb318074b8e0994123"
+      }
+    ],
+    "related_identifier_control": {
+      "service": "zenodo",
+      "index": "metadata.related_identifiers.identifier",
+      "prefix": "10.5281",
+      "article_doi": "10.1111/jbi.70464",
+      "key": "control",
+      "query": "https://zenodo.org/api/records?q=metadata.related_identifiers.identifier%3A%2210.1111%2Fjbi.70464%22&size=5&fields=id%2Cdoi&allversions=true",
+      "observed_utc": "2026-12-26T09:58:15+00:00",
+      "http_status": 200,
+      "expected_dois": [
+        "10.5281/zenodo.24820174",
+        "10.5281/zenodo.24820173"
+      ],
+      "response_sha256": "5fd93179e9a73f72b8a9b042a67f70783385e0448c95ac36df9fcadd8c95742e",
+      "results": 1,
+      "matched_controls": [
+        "10.5281/zenodo.24820174"
+      ]
+    },
+    "discarded_controls": [
+      {
+        "field": "metadata.description",
+        "value": "20220123_HM450_masks.xlsx",
+        "control_for": 17508949,
+        "status": 200,
+        "at": "2026-12-26T10:03:19+00:00",
+        "response_sha256": "5780ff11417a3612628b920d44750e97364ce29da2f7e4119700a26861009656",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": false,
+        "request_url_sha256": "25727746707bddaff214c576c76636089a6bf4fc93f4d1e1ad11c4ad64bb0c0b"
+      },
+      {
+        "field": "files.key",
+        "value": "HM450.address.rda",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:19+00:00",
+        "response_sha256": "bb00e9e05af06b32f9c0a4d19d5809955bd734d4d1eb037e2c239e28ad2a738d",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": false,
+        "request_url_sha256": "02d44174fcedf7a97d6b12ccc2c9c1ad51c4ce61ebdd97d86161505a24228ba0"
+      }
+    ],
+    "source_files_downloaded": false,
+    "release_authority_established": false,
+    "observations": [
+      {
+        "field": "metadata.related_identifiers.identifier",
+        "value": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:23+00:00",
+        "response_sha256": "79e3d729b5a739c8c0a2c72da7434f610e6cbf9371c8ede879fca92b6564def8",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "a2afb0ecda68a69b683f03eb76fc349ec1c62d884cc56dcaa2072c1c65e36667"
+      },
+      {
+        "field": "metadata.related_identifiers.identifier",
+        "value": "https://github.com/cpicpgx/cpic-data/releases/tag/v1.61.0",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:23+00:00",
+        "response_sha256": "8fa683d6c4f55c67a5543de2699a7542eb211266a7646b48f0d3c515f6d21c91",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "4b0c1019f289451e8f4194e8af6ff19ec10071f9a3a69360ba87f6a15da95f93"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "cpic_db_dump-v1.61.0.sql.gz",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:25+00:00",
+        "response_sha256": "9dedad2889e4daf919464562a7a383887b9efd4b1f0348a7e66f4fe4d6b82b55",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "d94d1937671dc10f8c5ce0b6caa3dc9081fd2aba5cb420310261eb722b0e55f9"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "cpic-data v1.61.0",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:25+00:00",
+        "response_sha256": "2ffc31764e96eebe6c701226f181a1fc8bbd0d947c3f6c8c9543ee055a5bad0b",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "dd1d05f3ff14734dd2f80d24bbfd688f9b022b5405563411274b57de05f219ef"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "3862754",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:04:26+00:00",
+        "response_sha256": "78e12fbf7f352ab583a633e39aed5370a29cca0649d9a3ed5d7a2d0bd937457b",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "size_only_hits": [],
+        "request_url_sha256": "224eb6396571a59c84e440c2ddc4ee702a86349d2f62730469d0af5842332002"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "33735305",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:04:26+00:00",
+        "response_sha256": "a9ed703f4ffcd16dfc8dfd5b1516eab57086b58bf2194f9b731c63caf9684e66",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "size_only_hits": [],
+        "request_url_sha256": "c7b36fba6a79db42e97e6a872059bf9e7465deaeb4a219ce731df7078ef794f4"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "cpic_db_dump-v1.61.0.sql",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:04:27+00:00",
+        "response_sha256": "9d72076bd9479484b9e4a40316c78aa63b56ee28356149d2647ae1c1dc3ff114",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "78d947a9e0a94df3b1e0f1d8238a5993ebd1fff03d954920ba099958cde9d138"
+      }
+    ],
+    "decision": "The export link, release link, filenames and both observed lengths produced no matching grant. These results do not change the separate terms for curated data or the workbooks.",
+    "file_search_request": {
+      "endpoint": "https://zenodo.org/api/records",
+      "query": "Use the field, a colon and the value in double quotes as q. Encode q first and then the parameters below, in order, using application/x-www-form-urlencoded.",
+      "size": 10,
+      "fields": "id,doi",
+      "allversions": "true"
+    }
+  }
+}

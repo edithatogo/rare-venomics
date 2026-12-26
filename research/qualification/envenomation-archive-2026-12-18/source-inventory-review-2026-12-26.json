@@ -1,0 +1,913 @@
+{
+  "schema_version": 1,
+  "review_id": "bronze-public-inventory-2026-12-26",
+  "observed_on": "2026-12-26",
+  "source_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "previous_coverage": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json",
+    "sha256": "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669"
+  },
+  "manifest": {
+    "path": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+    "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597"
+  },
+  "notice": {
+    "path": "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+    "sha256": "de43d2822816390f4047a62c892f72b8d84094f5abf53a702cbfa875bde53872"
+  },
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/declaration-cross-check-2026-12-26.json",
+      "sha256": "9d6476a5c06585943d1f734ea2544be3b900e937d54530751d4298d0474a3b8c"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json",
+      "sha256": "904924c15474a9ead6c2e38a395f0c5f5ddbf1c62459abd3eb4232553ce44685"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json",
+      "sha256": "8925a3a30380d30fbad82bb47fab66ba6be916a38feff2b2246e769d45ad8076"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+      "sha256": "b88b78e0f9057ec05b87edbd3fb3a74fee20a4586d9457a341fe394af0b94727"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-review-2026-12-26.json",
+      "sha256": "1a135b97460e2aa87632affa936606cef22e49b0c857f53f4160e36fc433d50a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+      "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+      "sha256": "d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/reference-status.json",
+      "sha256": "29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+      "sha256": "83c7b21e26eb7ee572bcab0c393de4f9c50b8753ded636f506e5938420a6ca90"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+      "sha256": "e42246bf27e3f599e52833097c16e7b6edb57d5e1d80d7b183e448393b5d98d9"
+    }
+  ],
+  "scope": "Exact selected public originals only. The publisher must independently verify storage. Existing rights holds stay in force.",
+  "source_coverage": [
+    {
+      "source_id": "PMC6563188",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://www.mdpi.com/2072-6651/11/5/246",
+        "redistribution": "permitted with attribution; preserve original files and licence",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+      },
+      "unresolved": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "bidirectional_link_rows": 204,
+        "scope": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PMC8618272",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+        "redistribution": "permitted with attribution; preserve original files and licence",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+      },
+      "unresolved": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "bidirectional_link_rows": 76,
+        "scope": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PXD041548",
+      "known_registered_originals": 2,
+      "selected_files": [
+        {
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17"
+        },
+        {
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "pride_deposit": "CC0",
+        "article_and_supplements": "CC-BY-4.0",
+        "evidence": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project CC0 confirmed. All main-article research supplements were previously registered. The third document is a separate author comment. Preserve each existing disclosure and SEARCH hold.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "opaque_declarations": 61,
+        "declared_bytes": 52750107582,
+        "held_for_disclosure": 61,
+        "measured_payloads": 0,
+        "scope": "Project CC0 confirmed. All main-article research supplements were previously registered. The third document is a separate author comment. Preserve each existing disclosure and SEARCH hold.",
+        "main_article_supplements": 2,
+        "registered_main_article_supplements": 2,
+        "unselected_correspondence": 1
+      }
+    },
+    {
+      "source_id": "PRJNA855360",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-08-skin-supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "size_bytes": 1280254,
+          "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "raw_read_specific_licence": "General repository policy confirmed. No file-level public copying clearance.",
+        "evidence": "https://www.mdpi.com/2072-6651/16/6/276",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json"
+      },
+      "unresolved": "Both aliases identify the same 25 public runs. All 50 size and MD5 declarations match the preceding register. ENA returned zero public analysis records for these aliases. Other repositories and private files remain outside that search. No read was downloaded or approved for a public mirror.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "opaque_declarations": 50,
+        "declared_bytes": 105343115459,
+        "held_for_disclosure": 50,
+        "measured_payloads": 0,
+        "scope": "Both aliases identify the same 25 public runs. All 50 size and MD5 declarations match the preceding register. ENA returned zero public analysis records for these aliases. Other repositories and private files remain outside that search. No read was downloaded or approved for a public mirror.",
+        "technical_runs": 25,
+        "alias_count": 2,
+        "matching_declared_size_and_md5_pairs": 50,
+        "public_ena_analysis_hits": 0
+      }
+    },
+    {
+      "source_id": "MTBLS9306",
+      "known_registered_originals": 10,
+      "selected_files": [
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+          "size_bytes": 12990,
+          "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+          "size_bytes": 19983,
+          "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+          "size_bytes": 16209,
+          "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-f77b669153f5bd28.xlsx",
+          "size_bytes": 13878,
+          "sha256": "ffe05892171510c8275ed6e7dab9dae303a414c0cd35f0cf40eabbd8356d9d6a"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-be42f9802c47c037.xlsx",
+          "size_bytes": 16389,
+          "sha256": "c89f0b53111292dce85043fdb65310e441b59f2d43d1f11d7b781cb3bb46eb86"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "0c7416288e7c9a28753e86bc5021a6e5eebdae7ebad7ed737e66e5a18d7ad30f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "6c001b93daacf2c1373b890d493c1d887014a607dcfd7c66f7c7e2df724236f8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 4460,
+          "sha256": "b1a42285f0aa39ecc9db82211238baaafcf75f3040c2d6058c1578e1e7e4828c"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 5382,
+          "sha256": "eac6540ec7f0786a106d385da251fe802394c0f1f82333f6d745c598840fcb8f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/s_MTBLS9306.txt",
+          "size_bytes": 8165,
+          "sha256": "49352dd4e20ec1df6f053b75f2a816cdb640d8a981980cbde9904f06d020e460"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI Terms of Use. Only unchanged files individually selected after review are approved.",
+        "redistribution": "See NOTICE.md for credits, licence scope, provider terms and unchanged status. All other materials remain source-linked."
+      },
+      "unresolved": "Current revision 2 accounts for 70 study files, of which 7 are selected and 63 remain source-linked. Whole-source completeness is unproven. Article attachments are counted separately. 1 article files remain unselected.",
+      "current_study_files": 70,
+      "current_study_sha256_verified": 70,
+      "selected_study_files": 7,
+      "selected_new_supplements": 3
+    },
+    {
+      "source_id": "MTBLS5430",
+      "known_registered_originals": 14,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+          "size_bytes": 2251885,
+          "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_negative_mode_data.csv",
+          "size_bytes": 27875,
+          "sha256": "7cfbab82b85e6ccff4c496dd39d65dece49da22817cac1242fb54961fb5b589f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_positive_mode_data.csv",
+          "size_bytes": 576849,
+          "sha256": "3c3f45917b5f601c2167bc94db2c708f29ae76dfcf322b86110f709bba5e06f1"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Neg_Mode_Metabolite_data.csv",
+          "size_bytes": 126069,
+          "sha256": "7526cfc2078e845b1e19919a4bc179cfee0bae93ec4cc5ae011de88e9bd609b8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Pos_Mode_Metabolite_data.csv",
+          "size_bytes": 1136537,
+          "sha256": "ee146c1b7d7f42d7b4aad5342a5641f25e3e55077609f9617cff1002f5411843"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29815,
+          "sha256": "85173e03550ebcb88e92d31e1f4c03ee17d959f439c381a95aa882d314d4fd12"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29815,
+          "sha256": "aa80d47faa087047c788af7c3a76030460c98cecb55adc2fe7078464f97e69c8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29487,
+          "sha256": "838ca950c121a85cd6f536e024399dfb9ba0c1ed5fd21e4701c481c65442fe9b"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29478,
+          "sha256": "a6cf3ab1423e883bdb270cb87628a64160dfb2fe55d2ee7d1920fce1091a894b"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 7810,
+          "sha256": "1ee59e28bafc16464dd321ff93338027031b9b45280406994d46384c63a7475c"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 103309,
+          "sha256": "21a88499b10753f03427532a1236c6cac4656f1249eb212d96cbae281d81ff1e"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 15403,
+          "sha256": "360d0ef59ff2d2382b63ad58c1204c78a5161e0d75a0f69d2adcc95599cca289"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 76741,
+          "sha256": "0c832d9d3e4fcc454d3ddeb88bbc19ac0fd302d646bc2026cfdd7a0b32997ae3"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/s_MTBLS5430.txt",
+          "size_bytes": 13603,
+          "sha256": "ab425d8cf5dd3264c6722831da8cc16c77e995e7e49493cc109c7e4e2c706f89"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI Terms of Use. Only unchanged files individually selected after review are approved.",
+        "redistribution": "See NOTICE.md for credits, licence scope, provider terms and unchanged status. All other materials remain source-linked."
+      },
+      "unresolved": "Current revision 2 accounts for 178 study files, of which 13 are selected and 165 remain source-linked. Whole-source completeness is unproven. Article attachments are counted separately.",
+      "current_study_files": 178,
+      "current_study_sha256_verified": 178,
+      "selected_study_files": 13,
+      "selected_new_supplements": 0
+    },
+    {
+      "source_id": "PMC8473211",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+        "raw_data": "not_applicable_no_verified_raw_deposit",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+      },
+      "unresolved": "The verified article supplement is preserved. One row cites a 2018 dataset. No link confirms it as a deposit for this 2021 publication. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+      },
+      "further_review": {
+        "bidirectional_link_rows": 147,
+        "scope": "The verified article supplement is preserved. One row cites a 2018 dataset. No link confirms it as a deposit for this 2021 publication. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PMC9503785",
+      "known_registered_originals": 1,
+      "selected_files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+          "size_bytes": 1338636,
+          "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+        "raw_data": "Provider project CC0 1.0 Universal. Individual file identities and disclosure are pending.",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+      },
+      "unresolved": "The public project declares CC0 1.0. Two matching provider tables list 19 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+        "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+      },
+      "further_review": {
+        "opaque_declarations": 19,
+        "declared_bytes": 42309205527,
+        "over_batch_budget": 0,
+        "provider_checksum_count": 0,
+        "measured_payloads": 0,
+        "scope": "The public project declares CC0 1.0. Two matching provider tables list 19 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved."
+      }
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "copyright_ACS_2011_available_to_purchase",
+        "raw_data": "not_verified",
+        "institutional_copy": "Embargoed on the repository page for the same DOI.",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+      },
+      "unresolved": "The university repository labels the exact DOI copy as embargoed. OpenAIRE and OpenAlex access categories supply no specific licence to republish the article or supplementary material. Neither the two Crossref suffix checks nor zero dataset relationships prove absence. No access restrictions were bypassed. Keep the rights hold.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "identified_institutional_status": "acceso embargado",
+        "scope": "The university repository labels the exact DOI copy as embargoed. OpenAIRE and OpenAlex access categories supply no specific licence to republish the article or supplementary material. Neither the two Crossref suffix checks nor zero dataset relationships prove absence. No access restrictions were bypassed. Keep the rights hold."
+      }
+    },
+    {
+      "source_id": "PXD016503",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms verified. File-specific disclosure, integrity and publication coverage remain unconfirmed.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PXD021561",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms verified. One declaration lacks a native checksum. Publisher and project rights have distinct scope.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PXD021060",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms verified. One declaration lacks a native checksum. The article attachment count cannot be added to the deposit without checking overlap.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PXD056368",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms cover one modality only. The public service returned HTTP 401 for the companion record. No authentication was attempted. Its membership and rights are unknown.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PXD040300",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "Legacy iProX attribution policy supported. Exact file authority pending.",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+      },
+      "unresolved": "The provider and the historical declaration agree on all 33 paths and categories. The scheme differs. The applicable period supports attribution terms. Exact sizes, checksums, disclosure and copy authority remain unresolved.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "opaque_declarations": 33,
+        "declared_bytes": null,
+        "matching_alias_and_paths": true,
+        "provider_checksum_count": 0,
+        "measured_payloads": 0,
+        "scope": "The provider and the historical declaration agree on all 33 paths and categories. The scheme differs. The applicable period supports attribution terms. Exact sizes, checksums, disclosure and copy authority remain unresolved."
+      }
+    },
+    {
+      "source_id": "PXD066016",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms verified. The previous listing had no native checksums. Article media are separately unqualified.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PXD057613",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "not_verified",
+        "raw_data": "Provider project CC0 1.0 Universal. Individual file identities and disclosure are pending.",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+      },
+      "unresolved": "The public project declares CC0 1.0. Two matching provider tables list 8 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved. One declared file exceeds the 4 GB batch limit and is explicitly held.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      },
+      "further_review": {
+        "opaque_declarations": 8,
+        "declared_bytes": 5597237231,
+        "over_batch_budget": 1,
+        "provider_checksum_count": 0,
+        "measured_payloads": 0,
+        "scope": "The public project declares CC0 1.0. Two matching provider tables list 8 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved. One declared file exceeds the 4 GB batch limit and is explicitly held."
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-NC-ND-4.0",
+        "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+        "article_version_of_record": "CC BY-NC-ND 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+      },
+      "unresolved": "Project terms verified. Retain the repository taxonomy discrepancy and the outstanding file checks.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    },
+    {
+      "source_id": "PMC13480627",
+      "known_registered_originals": 0,
+      "selected_files": [],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "raw_data": "Submission date and project terms unresolved.",
+        "article_version_of_record": "CC BY 4.0",
+        "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+      },
+      "unresolved": "The article identifies the project. The provider response lacked the requested identity. The article supplied no PXD identifier. No complete project inventory or rights decision is established.",
+      "earlier_review": {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+        "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+      }
+    }
+  ],
+  "published_supplement_inventories": [
+    {
+      "source_id": "PMC6563188",
+      "provider": "BioStudies / Europe PMC",
+      "accession": "S-EPMC6563188",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+      "observed_on": "2026-12-19",
+      "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+          "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+        }
+      ],
+      "article_url": "https://www.mdpi.com/2072-6651/11/5/246",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "raw_accession_status": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PMC8618272",
+      "provider": "BioStudies / Europe PMC",
+      "accession": "S-EPMC8618272",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+      "observed_on": "2026-12-19",
+      "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+          "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "raw_accession_status": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PXD041548",
+      "provider": "PubMed Central and PLOS",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/PMC11020875.1.xml",
+      "metadata_response_sha256": "724aa36f65618d6a711f7123f372d19d7b3a926ef7d49984297bbf5eeb2335cf",
+      "observed_on": "2026-12-26",
+      "method": "Count main article research attachments separately from the author-comment sub-article and publisher tables.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "journal.pntd.0012072.s001.xlsx",
+          "kind": "published_supplement",
+          "hash_origin": "Earlier verified publisher release retained by exact manifest identity.",
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17"
+        },
+        {
+          "name": "journal.pntd.0012072.s002.xlsx",
+          "kind": "published_supplement",
+          "hash_origin": "Earlier verified publisher release retained by exact manifest identity.",
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa"
+        }
+      ],
+      "unselected_correspondence": 1,
+      "rights_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json",
+      "article_license": "CC-BY-4.0",
+      "article_url": "https://doi.org/10.1371/journal.pntd.0012072",
+      "raw_accession_status": "Project CC0 confirmed. All main-article research supplements were previously registered. The third document is a separate author comment. Preserve each existing disclosure and SEARCH hold.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "provider": "Frontiers, Figshare and PubMed Central",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/PMC10851270.1.json",
+      "metadata_response_sha256": "bec1d924467e9006d7864cc52ebb14fabfb8d8675a863adaa6fa99d2785ab52b",
+      "observed_on": "2026-12-26",
+      "method": "Compare all four non-image publisher attachments with the versioned PMC media listing by published size and MD5. Two secondary BioStudies sizes differ. Only rows individually approved for preservation are included.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": false,
+      "declared_non_image_media": 4,
+      "files": [
+        {
+          "name": "Table1.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s002",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+          "size_bytes": 12990,
+          "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+        },
+        {
+          "name": "Table2.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s003",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+          "size_bytes": 19983,
+          "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+        },
+        {
+          "name": "Table3.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s004",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+          "size_bytes": 16209,
+          "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10851270/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "raw_accession_status": "The study is accounted for separately from the publisher inventory.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "MTBLS5430",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC9610966",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9610966",
+      "metadata_response_sha256": "e62b68cdbc6a2bec740c9bfb52853d9132f9ece09789441453d8ef640df55752",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-14-00657-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+          "size_bytes": 2251885,
+          "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The historical article ZIP is retained. The current deposit is counted separately.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PMC8473211",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC8473211",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+      "metadata_response_sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-13-00654-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The verified article supplement is preserved. One row cites a 2018 dataset. No link confirms it as a deposit for this 2021 publication. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+      "source_level_completion": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "provider": "EMBL-EBI BioStudies and PubMed Central",
+      "biostudies_id": "S-EPMC9503785",
+      "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9503785",
+      "metadata_response_sha256": "4f07e56b8e123c1bdfe43a84dd716f0bd24b6c19a2c54260797a02717aa411e9",
+      "observed_on": "2026-12-25",
+      "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": true,
+      "files": [
+        {
+          "name": "toxins-14-00613-s001.zip",
+          "kind": "published_supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+          "size_bytes": 1338636,
+          "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+          "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "raw_accession_status": "The public project declares CC0 1.0. Two matching provider tables list 19 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved.",
+      "source_level_completion": false
+    }
+  ],
+  "reviewed_pending_supplements": [
+    {
+      "source_id": "MTBLS9306",
+      "name": "DataSheet1.docx",
+      "component_doi": "10.3389/fphar.2023.1324418.s001",
+      "size_bytes": 9706400,
+      "sha256": "35c3f1a04498abc45f031b12003c6e7aa1402b156ba29dc09590af1ceb1c4299",
+      "reason": "The DOCX has four local path indicators, an external file relationship and five unreviewed media parts. No public copy."
+    }
+  ],
+  "consumer_stages": [],
+  "scientific_admission": false,
+  "all_18_sources_fully_archived": false
+}

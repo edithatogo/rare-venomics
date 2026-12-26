@@ -60,7 +60,10 @@ scientific and external certification acceptance remain distinct.
   The full plan includes the same eight objects.
 - [x] Reconcile both current MetaboLights directories to their checksum
   catalogues and record [administrative decisions for all 18 sources](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md).
-  File declarations still need independent byte and disclosure checks.
+- [x] Receive current study and article checks for 252 files, compare the
+  historical reference members in a separate carrier and verify the CPIC
+  distribution again. Keep the [file decisions and holds](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md)
+  separate from the publisher receipt.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
   Track missing and failed transfers independently of whole-source coverage.

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "record_type": "supplement_and_correspondence_classification",
+  "reviewed_on": "2026-12-26",
+  "source_id": "PXD041548",
+  "article_doi": "10.1371/journal.pntd.0012072",
+  "article_version": "PMC11020875.1",
+  "inputs": [
+    {
+      "path": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json",
+      "sha256": "6d50a0ce1ff19ba65f6233c48414e4c5c73a5fd2eb1fb4e16540cc3b93fc0184"
+    }
+  ],
+  "provider_documents": {
+    "article_structure": {
+      "status": 200,
+      "observed": "2026-12-26T02:20:59+00:00",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/PMC11020875.1.xml",
+      "sha256": "724aa36f65618d6a711f7123f372d19d7b3a926ef7d49984297bbf5eeb2335cf"
+    },
+    "explicit_media_md5": {
+      "status": 200,
+      "observed": "2026-12-26T02:20:34+00:00",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/PMC11020875.1.json",
+      "sha256": "90809c068348dd380ba284fb3640235bea4a4efd1c2986f892e7c1c89691e1ba"
+    },
+    "public_versioned_listing": {
+      "status": 200,
+      "observed": "2026-12-26T02:21:00+00:00",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC11020875.&max-keys=500",
+      "sha256": "46a81d5ede2fee70c0c3bbab8b629fe344969f9a36f625e8b7c1bfb05321fef1"
+    },
+    "figshare_parent_query": {
+      "status": 200,
+      "observed": "2026-12-26T02:20:59+00:00",
+      "url": "https://api.figshare.com/v2/articles?resource_doi=10.1371%2Fjournal.pntd.0012072&page_size=100",
+      "sha256": "14a6596e36963ac7635252dfd0dd668ec858c365d7f28590e794c4d8dca66fb7"
+    }
+  },
+  "media": [
+    {
+      "jats_id": "pntd.0012072.s001",
+      "extension": ".xlsx",
+      "declared_bytes": 357982,
+      "publisher_media_md5": "a91bbaa9afd74bd433c8f36a34901855",
+      "scope": "main_article_supplement",
+      "registered": true,
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+      "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17"
+    },
+    {
+      "jats_id": "pntd.0012072.s002",
+      "extension": ".xlsx",
+      "declared_bytes": 825630,
+      "publisher_media_md5": "8b297bfd4b476add75c08f6a4e42b232",
+      "scope": "main_article_supplement",
+      "registered": true,
+      "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+      "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa"
+    },
+    {
+      "jats_id": "pntd.0012072.s003",
+      "extension": ".docx",
+      "declared_bytes": 51161,
+      "publisher_media_md5": "de690eca1865bc18d1ce078488ff63e7",
+      "scope": "author_comment",
+      "sub_article_id": "pntd.0012072.r002",
+      "article_type": "author-comment",
+      "registered": false,
+      "public_copy_approved": false
+    }
+  ],
+  "components": [
+    {
+      "figshare_id": 25491610,
+      "component_doi": "10.1371/journal.pntd.0012072.t002",
+      "role": "article_table"
+    },
+    {
+      "figshare_id": 25491607,
+      "component_doi": "10.1371/journal.pntd.0012072.t001",
+      "role": "article_table"
+    },
+    {
+      "figshare_id": 25491586,
+      "component_doi": "10.1371/journal.pntd.0012072.s002",
+      "role": "research_supplement"
+    },
+    {
+      "figshare_id": 25491583,
+      "component_doi": "10.1371/journal.pntd.0012072.s001",
+      "role": "research_supplement"
+    }
+  ],
+  "method": "Follow only the versioned JATS media references. Match each reference to its public listing key, size and explicit md5 query value in PMC article metadata. The ETag is a separate equality check. Distinguish main article body from nested sub-articles. Confirm both main article declarations against the original manifest. No attachment or patient content received.",
+  "decision": "Both main article research supplements are already registered. The DOCX belongs to the author-comment sub-article. Retain it as unselected correspondence in the non-image media census. The two other publisher table components are distinct from the supplements. No file qualification, deposit completeness, new upload, clinical eligibility or disclosure permission follows.",
+  "main_article_supplements": 2,
+  "registered_main_article_supplements": 2,
+  "unselected_correspondence": 1,
+  "scientific_admission": false,
+  "whole_source_complete": false,
+  "transfer_credit": 0
+}

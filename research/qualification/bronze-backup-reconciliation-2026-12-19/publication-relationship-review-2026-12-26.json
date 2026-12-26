@@ -1,0 +1,1403 @@
+{
+  "schema_version": 1,
+  "record_type": "publication_data_relationship_review",
+  "reviewed_on": "2026-12-26",
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json",
+      "sha256": "78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    }
+  ],
+  "publication_lookup": {
+    "url": "https://api.openaire.eu/graph/v4/research-products?filter=pids.value%3A10.3390%2Ftoxins11050246%7C10.3390%2Ftoxins13110800%7C10.3390%2Ftoxins13090654&select=id%2Cpids%2Ctype&page_size=25",
+    "observed": "2026-12-26T02:47:14+00:00",
+    "status": 200,
+    "size": 723,
+    "sha256": "7dc44c3018740cd48029cc39c8edec2c248663206d1eeef6227787134427ad02"
+  },
+  "relationship_schema": {
+    "url": "https://api.scholexplorer.openaire.eu/api-docs/Scholexplorer%20API%20V3.0",
+    "observed": "2026-12-26T02:48:34+00:00",
+    "status": 200,
+    "size": 6406,
+    "sha256": "d41d5ea453e0c905595896efc6dea6eb4f29cb312272f4a5e01a84e97b371570"
+  },
+  "scope": "Follow-up to four earlier HTTP 405 responses on two publication lookups. OpenAIRE Graph v4 confirmed the DOI, PMID and PMC identity of three publications. ScholeXplorer v3 returned dataset-filtered relationship metadata in both directions. No linked files were fetched.",
+  "method": "Filter by the exact publication DOI on one side and dataset type on the other. Compare metadata totals and page counts at 50 per page. Keep relationship subtypes and target categories separate. Count each direction independently. The counts include reciprocal links and do not count unique resources or files.",
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "doi": "10.3390/toxins11050246",
+      "pmid": "31052189",
+      "publication_identity_confirmed": true,
+      "relationships": [
+        {
+          "publication_side": "source",
+          "dataset_side": "target",
+          "declared_links": 102,
+          "observed_links": 102,
+          "relations_by_name": {
+            "IsRelatedTo": 102
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 102
+          },
+          "resource_types": {
+            "Bioentity": 102
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins11050246&targetType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:49:49+00:00",
+              "http": 200,
+              "bytes": 426368,
+              "sha256": "2632a18ca95fde4d108be80d430090c49406f8a66cdfe8236fbd8fa6af52c065",
+              "page": 0,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins11050246&targetType=dataset&size=50&page=1",
+              "observed_utc": "2026-12-26T02:49:51+00:00",
+              "http": 200,
+              "bytes": 426271,
+              "sha256": "3ac2be0c459be0546e04a143374101c7ab2947f0ed6bf2fdd467de42659ce490",
+              "page": 1,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins11050246&targetType=dataset&size=50&page=2",
+              "observed_utc": "2026-12-26T02:49:52+00:00",
+              "http": 200,
+              "bytes": 7825,
+              "sha256": "8be1d049f514cae5dce6b70eb5bfd8e4a4d6075a15fec2d2ceda7c3303859044",
+              "page": 2,
+              "records": 2
+            }
+          ]
+        },
+        {
+          "publication_side": "target",
+          "dataset_side": "source",
+          "declared_links": 102,
+          "observed_links": 102,
+          "relations_by_name": {
+            "IsRelatedTo": 102
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 102
+          },
+          "resource_types": {
+            "Bioentity": 102
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins11050246&sourceType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:49:53+00:00",
+              "http": 200,
+              "bytes": 426750,
+              "sha256": "2bbaadbcbc5130f3da3706fc23696075e643e89f29f7f9c747d848b67a5bf46f",
+              "page": 0,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins11050246&sourceType=dataset&size=50&page=1",
+              "observed_utc": "2026-12-26T02:49:55+00:00",
+              "http": 200,
+              "bytes": 425869,
+              "sha256": "2cbb42c41cf9b3e50ff59ee4fa671a79dd860895314858187f7bae58722cf735",
+              "page": 1,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins11050246&sourceType=dataset&size=50&page=2",
+              "observed_utc": "2026-12-26T02:49:56+00:00",
+              "http": 200,
+              "bytes": 7845,
+              "sha256": "8c58091d7fb2045a146ee1ec2c6e0c1abe71b5018bee934dc2a7dc12c6cd3c79",
+              "page": 2,
+              "records": 2
+            }
+          ]
+        }
+      ],
+      "complete_source_inventory": false,
+      "new_source_files_qualified": 0
+    },
+    {
+      "source_id": "PMC8618272",
+      "doi": "10.3390/toxins13110800",
+      "pmid": "34822585",
+      "publication_identity_confirmed": true,
+      "relationships": [
+        {
+          "publication_side": "source",
+          "dataset_side": "target",
+          "declared_links": 38,
+          "observed_links": 38,
+          "relations_by_name": {
+            "IsRelatedTo": 38
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 38
+          },
+          "resource_types": {
+            "Bioentity": 38
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins13110800&targetType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:49:57+00:00",
+              "http": 200,
+              "bytes": 321508,
+              "sha256": "61fd5cbf2373c977a3287f6bbc0432de14f912e685d6aff725e10b3d916c88c5",
+              "page": 0,
+              "records": 38
+            }
+          ]
+        },
+        {
+          "publication_side": "target",
+          "dataset_side": "source",
+          "declared_links": 38,
+          "observed_links": 38,
+          "relations_by_name": {
+            "IsRelatedTo": 38
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 38
+          },
+          "resource_types": {
+            "Bioentity": 38
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins13110800&sourceType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:49:59+00:00",
+              "http": 200,
+              "bytes": 321508,
+              "sha256": "b25d7bfa0d96baa4ff65efa881c797dd183640a01082f3240b6ede64ed652f50",
+              "page": 0,
+              "records": 38
+            }
+          ]
+        }
+      ],
+      "complete_source_inventory": false,
+      "new_source_files_qualified": 0
+    },
+    {
+      "source_id": "PMC8473211",
+      "doi": "10.3390/toxins13090654",
+      "pmid": "34564658",
+      "publication_identity_confirmed": true,
+      "relationships": [
+        {
+          "publication_side": "source",
+          "dataset_side": "target",
+          "declared_links": 74,
+          "observed_links": 74,
+          "relations_by_name": {
+            "IsRelatedTo": 74
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 73,
+            "cites": 1
+          },
+          "resource_types": {
+            "Bioentity": 73,
+            "Dataset": 1
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins13090654&targetType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:50:00+00:00",
+              "http": 200,
+              "bytes": 437462,
+              "sha256": "cb90a93b0118f390d7988b022514d97f6490b4f3d8d4a5bebbf15ff695d618a2",
+              "page": 0,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins13090654&targetType=dataset&size=50&page=1",
+              "observed_utc": "2026-12-26T02:50:01+00:00",
+              "http": 200,
+              "bytes": 149598,
+              "sha256": "3a9c7f93061a4602ee951e4151b39322c5aacfdcd08d05a87e2e7a1e86931f4e",
+              "page": 1,
+              "records": 24
+            }
+          ]
+        },
+        {
+          "publication_side": "target",
+          "dataset_side": "source",
+          "declared_links": 73,
+          "observed_links": 73,
+          "relations_by_name": {
+            "IsRelatedTo": 73
+          },
+          "relations_by_subtype": {
+            "isrelatedto": 73
+          },
+          "resource_types": {
+            "Bioentity": 73
+          },
+          "pages": [
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins13090654&sourceType=dataset&size=50&page=0",
+              "observed_utc": "2026-12-26T02:50:02+00:00",
+              "http": 200,
+              "bytes": 436736,
+              "sha256": "567e2b79e9445e4e1fb2a3c45ac2011eaa7eb2ede9e281065abcbb59807a277a",
+              "page": 0,
+              "records": 50
+            },
+            {
+              "query": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.3390%2Ftoxins13090654&sourceType=dataset&size=50&page=1",
+              "observed_utc": "2026-12-26T02:50:04+00:00",
+              "http": 200,
+              "bytes": 140980,
+              "sha256": "5867501feb6f310022f7e0a73e6140090c214b3b363f9386ba6a03e818c34f28",
+              "page": 1,
+              "records": 23
+            }
+          ]
+        }
+      ],
+      "complete_source_inventory": false,
+      "new_source_files_qualified": 0
+    }
+  ],
+  "reviewed_link_rows": 427,
+  "bioentity_link_rows": 426,
+  "cited_dataset_link_rows": 1,
+  "pmc8473211_citation": {
+    "kind": {
+      "Name": "IsRelatedTo",
+      "SubType": "cites",
+      "SubTypeSchema": "datacite"
+    },
+    "dates": {
+      "source": "2021-09-15",
+      "target": "2018-12-06"
+    },
+    "non_aggregator_schemes": [
+      "doi",
+      "doi"
+    ],
+    "source_doi_is_target": false,
+    "relation_providers": [
+      "OpenAIRE"
+    ],
+    "verified_on": "2026-12-26T02:50:40+00:00",
+    "page_sha256": "cb90a93b0118f390d7988b022514d97f6490b4f3d8d4a5bebbf15ff695d618a2",
+    "query": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.3390%2Ftoxins13090654&targetType=dataset&size=50&page=0",
+    "datacite": [
+      {
+        "identity_sha256": "24ad7d01025a6906e8c97b406bc5b3b4a98b9a25b8f99587999e3c3a58cef6d6",
+        "observation_utc": "2026-12-26T02:50:43+00:00",
+        "response_sha256": "367d457650a337ebfd679c4be972b05d66bbd3296327b657a09867ba3f249578",
+        "status": 200,
+        "year": 2018,
+        "record_type": "Dataset",
+        "relation_counts": {
+          "IsVersionOf": 1
+        },
+        "matching_publication_doi_relations": 0
+      },
+      {
+        "identity_sha256": "24ad7d01025a6906e8c97b406bc5b3b4a98b9a25b8f99587999e3c3a58cef6d6",
+        "observation_utc": "2026-12-26T02:50:44+00:00",
+        "response_sha256": "367d457650a337ebfd679c4be972b05d66bbd3296327b657a09867ba3f249578",
+        "status": 200,
+        "year": 2018,
+        "record_type": "Dataset",
+        "relation_counts": {
+          "IsVersionOf": 1
+        },
+        "matching_publication_doi_relations": 0
+      }
+    ],
+    "distinct_normalized_dois": 1,
+    "identifier_normalization": "SHA-256 of the lowercase DOI string in UTF-8. The two DOI occurrences refer to one record.",
+    "interpretation": "A citation to a dataset from 2018. Its DataCite metadata linked it to another version and contained no relation to the article DOI. Neither observation identifies it as the 2021 study deposit."
+  },
+  "decision": "Each publication keeps its independently verified supplement. No reviewed relationship established a separate original deposit. The absence of a qualifying link cannot establish that other data do not exist.",
+  "scientific_admission": false,
+  "new_transfer_credit": 0,
+  "public_release_approved": false,
+  "separate_publisher_hold": {
+    "source_id": "10.1021/pr101208f",
+    "checks": [
+      {
+        "observed": "2026-12-26T02:53:35+00:00",
+        "url": "https://api.openaire.eu/graph/v4/research-products?filter=pids.value%3A10.1021%2Fpr101208f&select=id%2Cpids%2Ctype%2CbestAccessRight%2Cinstances&page_size=10",
+        "status": 200,
+        "size": 3021,
+        "sha256": "c05b5af2605e8fa6465118e0739c17bc1d39470408a4e7e6999b67c9ee49c901",
+        "service": "OpenAIRE Graph v4",
+        "confirmed_publication": true,
+        "instance_count": 5,
+        "record_best_access": "OPEN",
+        "rights_summary": {
+          "unknown": 4,
+          "OPEN": 1
+        },
+        "licences": {
+          "none": 5
+        }
+      },
+      {
+        "observed": "2026-12-26T02:53:36+00:00",
+        "url": "https://api.openalex.org/works/https://doi.org/10.1021/pr101208f?select=doi,locations",
+        "status": 200,
+        "size": 4442,
+        "sha256": "f33619a9b5d92da1f713bea898190fe5676c4ae0da122551cab3acc0fe3730fd",
+        "service": "OpenAlex",
+        "locations": 5,
+        "open": 2,
+        "licences": [
+          "other-oa",
+          "other-oa"
+        ],
+        "version_counts": {
+          "publishedVersion": 4,
+          "submittedVersion": 1
+        },
+        "repositories": [
+          "americanae.aecid.es",
+          "pubs.acs.org"
+        ]
+      },
+      {
+        "observed": "2026-12-26T02:53:36+00:00",
+        "url": "https://api.scholexplorer.openaire.eu/v3/Links?sourcePid=10.1021%2Fpr101208f&targetType=dataset&size=1&page=0",
+        "status": 200,
+        "size": 59,
+        "sha256": "873123d846cbc0d77fa80c7406310a74731ec09d53bfb00e8bfb3bbe70ad9f46",
+        "service": "ScholeXplorer v3",
+        "link_total": 0,
+        "result_rows_counted": false
+      },
+      {
+        "observed": "2026-12-26T02:53:38+00:00",
+        "url": "https://api.scholexplorer.openaire.eu/v3/Links?targetPid=10.1021%2Fpr101208f&sourceType=dataset&size=1&page=0",
+        "status": 200,
+        "size": 59,
+        "sha256": "873123d846cbc0d77fa80c7406310a74731ec09d53bfb00e8bfb3bbe70ad9f46",
+        "service": "ScholeXplorer v3",
+        "link_total": 0,
+        "result_rows_counted": false
+      },
+      {
+        "observed": "2026-12-26T02:53:39+00:00",
+        "url": "https://api.crossref.org/works/10.1021/pr101208f.s001",
+        "status": 404,
+        "service": "Crossref"
+      },
+      {
+        "observed": "2026-12-26T02:53:40+00:00",
+        "url": "https://api.crossref.org/works/10.1021/pr101208f.s002",
+        "status": 404,
+        "service": "Crossref"
+      }
+    ],
+    "handle": {
+      "url": "https://hdl.handle.net/api/handles/10669/29347",
+      "observed": "2026-12-26T02:54:05+00:00",
+      "status": 200,
+      "size": 225,
+      "sha256": "5298f5895793d3f54a8e503a7cb95ab4d8a15d66383855d549ad70e005a20da3"
+    },
+    "handle_target": "https://kerwa.ucr.ac.cr/handle/10669/29347",
+    "repository": {
+      "url": "https://hdl.handle.net/10669/29347",
+      "observed": "2026-12-26T02:54:06+00:00",
+      "status": 200,
+      "size": 627977,
+      "sha256": "5339831ccb82240ec5c2773550464199b13f82d0a2af1dfc0d3a74ea491008f1"
+    },
+    "repository_matches_doi": true,
+    "repository_rights_label": "acceso embargado",
+    "other_landing_pages": [
+      {
+        "url": "https://pubs.acs.org/doi/abs/10.1021/pr101208f",
+        "status": 403,
+        "observed": "2026-12-26T02:54:17+00:00"
+      },
+      {
+        "url": "https://americanae.aecid.es/americanae/es/registros/registro.do?tipoRegistro=MTD&idBib=3617672",
+        "status": 503,
+        "observed": "2026-12-26T02:54:12+00:00"
+      }
+    ],
+    "decision": "The university repository labels the exact DOI copy as embargoed. OpenAIRE and OpenAlex access categories supply no specific licence to republish the article or supplementary material. Neither the two Crossref suffix checks nor zero dataset relationships prove absence. No access restrictions were bypassed. Keep the rights hold.",
+    "approved": false
+  },
+  "article_rights": {
+    "catalogue": {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    "article_census": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    "scope": "Public article licence and access metadata only. Version-of-record licences do not grant rights over independent deposits or third-party material. A null label means no applicable version-of-record licence was observed.",
+    "methods": {
+      "crossref": "GET https://api.crossref.org/works with filter doi followed by the registered DOI, select DOI,license and rows 2. Require one case-insensitive DOI match. Retain content-version, dates and term URL hashes. Only vor is a version of record.",
+      "openalex": "GET https://api.openalex.org/works/ with the registered DOI as an HTTPS DOI URL. Check DOI, access, retraction status and licence of the best open version.",
+      "openaire": "GET https://api.openaire.eu/graph/v4/research-products with filter pids.value set to the DOI, select id,pids,bestAccessRight and page_size 5. Require one matching DOI within the response.",
+      "digest": "SHA-256 of response bodies, UTF-8 for DOI and URL strings. The evidence retains administrative fields only."
+    },
+    "queried_dois": 16,
+    "exact_matches": 16,
+    "version_of_record_licences": 13,
+    "pmc_attribution_agreements": 12,
+    "records": [
+      {
+        "source_id": "PMC6563188",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:23+00:00",
+          "status": 200,
+          "sha256": "2d17a8bdc5e5322643536b4360bd767387d7f511adc52a7afeca3595ae48d766",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "ae5e19d77cc74fe9b8a60e2d95bd7df33cc7e8883a336e69dd84d117fa4dc9c2",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2019-04-30T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PMC8618272",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:28+00:00",
+          "status": 200,
+          "sha256": "d8e96b1d7f79eb948f2c8c8f2ce8a0bc98b978661afa358813bf460b8b13c2d5",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "5cb499f62c2db6ec505d734e5736b1d019bddf95316770c5e3472ac95afdf892",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2021-11-13T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PXD041548",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:31+00:00",
+          "status": 200,
+          "sha256": "c2271954571ec235aa9bfdb96401b09e7668bd32510577feaf9561e619267ffc",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "a6c3d7b900560183fe56c9f70fcf239ddea86c3addfd9b5fff1f98a160d84af9",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "f9ba32750c65b622e4ca49f627fed5a1b99885dc0511ceb332731e58ebdfc330",
+            "delay_days": 0,
+            "applies_from": "2024-03-27T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PRJNA855360",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:35+00:00",
+          "status": 200,
+          "sha256": "18cc0a96d22d378c63fbb8b16272d33798ba3c7c20e28c96b8b31cedf9c26167",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "61b108ca7a62eab1c3de6ad4fd7597cbc091e4aea0dc3c66df704f5f565281e5",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2024-06-17T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "MTBLS9306",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:37+00:00",
+          "status": 200,
+          "sha256": "4edc808f7e1aa49179a94681a3a917f76916784b19c947c91d6a1f41b55467e3",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "038d863846a7dcd07890c80b52739861745af07172d13c40e89a7e035862bfd7",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2024-01-25T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "MTBLS5430",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:40+00:00",
+          "status": 200,
+          "sha256": "aa4d9ce6654c67f0844021446fbc709c0f2ae72b1bc63245142a4b92d08a8610",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "45b0c122c34c33bec4a6d9b3e966e93d945ff0a730fddd36f42072046392a34b",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2022-09-23T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PMC8473211",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:42+00:00",
+          "status": 200,
+          "sha256": "39510bebf0a1610a6a327fe274cd774939e7f85dea01e0ceb1bb1c94fe12cd7b",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "926e1cd80f6d7151290ba52b06747d434f0094d4ddb9c5c7b6b2c30b9886bba6",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2021-09-15T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PMC9503785",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:46+00:00",
+          "status": 200,
+          "sha256": "cec50f944a5e04e39d12cdc405fd5c71d188b2e67201e9a0e52b6dd7b2333b08",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "958dcd95d12ea0bb0304fb000fc9fa3d300754539b467d0caf18b04899854551",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "54895d592300bdd22f5173efbc43db791e5cf54fb1ba71884099ae91eaa9b452",
+            "delay_days": 0,
+            "applies_from": "2022-09-01T00:00:00Z",
+            "terms_url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "10.1021/pr101208f",
+        "registered_doi": true,
+        "pmc_label": null,
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:52+00:00",
+          "status": 200,
+          "sha256": "990697b8250b9cecb13e1457ca0f872d316716a59fbbecb193678f464e790f4e",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "85bb85f9e7d965b3c4ff26b9d7d3115076a601b8f664b3297b508efc059fe694",
+        "terms": [],
+        "version_of_record_licence": null,
+        "scope": "No licence in this response. Retain the embargo finding for the institutional copy."
+      },
+      {
+        "source_id": "PXD016503",
+        "registered_doi": true,
+        "pmc_label": null,
+        "crossref": {
+          "observed_utc": "2026-12-26T04:00:56+00:00",
+          "status": 200,
+          "sha256": "3d179c395c3a0f10e033a461db7fff576b2c2af0d7e32a83251763e3b3b8de60",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "7270e6a14f598b780528f4f5b6ce815c7c08597e1781e45580f9755b97542438",
+        "terms": [
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "www.elsevier.com",
+            "url_sha256": "52b2e139a6ef6b5201f6f61a0be750d01c4c36b341dd5f6f6cf54a8e97b44ad4",
+            "delay_days": 0,
+            "applies_from": "2020-03-01T00:00:00Z"
+          },
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "www.elsevier.com",
+            "url_sha256": "c040d3a04d72a8bf5222eb77d9596264b3e3ce2bf5a7e794aa9f717ddf585fd7",
+            "delay_days": 0,
+            "applies_from": "2020-03-01T00:00:00Z"
+          }
+        ],
+        "secondary_access_checks": {
+          "openalex": {
+            "observed_utc": "2026-12-26T04:02:26+00:00",
+            "status": 200,
+            "sha256": "4b297226ab0e26076daaa4286fd6a3e11021f6d6639d7cedec5dc24a4511f621",
+            "matching_doi": true,
+            "open_access": false,
+            "open_access_category": "closed",
+            "record_license": null,
+            "version": null,
+            "is_retracted": false
+          },
+          "openaire": {
+            "observed_utc": "2026-12-26T04:02:26+00:00",
+            "status": 200,
+            "sha256": "f06b5031d63470af279c0c7a3b997d7408050d340f98a319f83bff2f6e17cbd1",
+            "matching_doi": true,
+            "access": {
+              "code": "c_14cb",
+              "label": "CLOSED"
+            }
+          }
+        },
+        "version_of_record_licence": null,
+        "scope": "No version-of-record licence in this response. Access and text-mining terms do not establish redistribution rights."
+      },
+      {
+        "source_id": "PXD021561",
+        "registered_doi": true,
+        "pmc_label": null,
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:03+00:00",
+          "status": 200,
+          "sha256": "48c35e8636efdb6044cf18c56b593073e76412f096e2dfd0e194a181653e79ae",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "3d7f7fa78b8ec1e4ba6ba87ab68a5213fcc24e1a7ecde62e65a764fd97c5ce75",
+        "terms": [
+          {
+            "scope": "stm-asf",
+            "label": "other_url",
+            "terms_host": "doi.org",
+            "url_sha256": "08978197e38374eec8935426e66103d5e0987f58315ecc30162f5de5ae89fe0c",
+            "delay_days": 0,
+            "applies_from": "2021-01-06T00:00:00Z"
+          },
+          {
+            "scope": "stm-asf",
+            "label": "other_url",
+            "terms_host": "doi.org",
+            "url_sha256": "224a8488bc74af71e73756b9dfb09a28ec2c72b1ff8584c760ee820fc69eec10",
+            "delay_days": 0,
+            "applies_from": "2021-01-06T00:00:00Z"
+          },
+          {
+            "scope": "stm-asf",
+            "label": "other_url",
+            "terms_host": "doi.org",
+            "url_sha256": "c03fd51b2dd99fa91b8ac5495b434e68e86d5f7b72f69fa0deb519b070db29b5",
+            "delay_days": 0,
+            "applies_from": "2021-01-06T00:00:00Z"
+          }
+        ],
+        "secondary_access_checks": {
+          "openalex": {
+            "observed_utc": "2026-12-26T04:02:28+00:00",
+            "status": 200,
+            "sha256": "0f67b10deb6048337acbbd0870e339c12ad83b0f37ef2bd2149217188be885e2",
+            "matching_doi": true,
+            "open_access": false,
+            "open_access_category": "closed",
+            "record_license": null,
+            "version": null,
+            "is_retracted": false
+          },
+          "openaire": {
+            "observed_utc": "2026-12-26T04:02:28+00:00",
+            "status": 200,
+            "sha256": "71b1d6e8d8d938cc4db9eb337d32c3b3b3eb5dd47e445b4fe35753ce145bdd77",
+            "matching_doi": true,
+            "access": {
+              "code": "c_14cb",
+              "label": "CLOSED"
+            }
+          }
+        },
+        "version_of_record_licence": null,
+        "scope": "No version-of-record licence in this response. Access and text-mining terms do not establish redistribution rights."
+      },
+      {
+        "source_id": "PXD021060",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:08+00:00",
+          "status": 200,
+          "sha256": "458b919d356ebde0726b561ab32747c9147783b69c38216ff71d84ebd3c2effd",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "e0d2308c6d2ee383f9d86c8043b094b2f740cd99f8c67112d4b9cf223733c8db",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "f9ba32750c65b622e4ca49f627fed5a1b99885dc0511ceb332731e58ebdfc330",
+            "delay_days": 0,
+            "applies_from": "2021-03-25T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PXD056368",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:11+00:00",
+          "status": 200,
+          "sha256": "860d16f71b96a9caefdd22f26f5ba8d4a2eafde00ac5d415a9ca7f188907abe2",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "32ede2034bdc0e4278740ac728b5bc8ca90d03bd691b6e67799046a3e4873781",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "f9ba32750c65b622e4ca49f627fed5a1b99885dc0511ceb332731e58ebdfc330",
+            "delay_days": 0,
+            "applies_from": "2026-05-27T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "doi.wiley.com",
+            "url_sha256": "b2e87f4931f57aac92e2ac0b3fba414529d4b4923a3cced6ecf2bee130f5d6c8",
+            "delay_days": 0,
+            "applies_from": "2026-05-27T00:00:00Z"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PXD040300",
+        "registered_doi": false,
+        "pmc_label": null,
+        "version_of_record_licence": null,
+        "scope": "No DOI in the source register. No licence inferred."
+      },
+      {
+        "source_id": "PXD066016",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:14+00:00",
+          "status": 200,
+          "sha256": "b0d6b519bf7f8377565aeff1d6029b2850965afed61e87f31da3e3c03636f875",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "cc891c168c18e51745950f193899f7bb332c8905e9937ebb91562a6b20341180",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "f9ba32750c65b622e4ca49f627fed5a1b99885dc0511ceb332731e58ebdfc330",
+            "delay_days": 4,
+            "applies_from": "2026-11-05T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "doi.wiley.com",
+            "url_sha256": "b2e87f4931f57aac92e2ac0b3fba414529d4b4923a3cced6ecf2bee130f5d6c8",
+            "delay_days": 0,
+            "applies_from": "2026-11-01T00:00:00Z"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      },
+      {
+        "source_id": "PXD057613",
+        "registered_doi": false,
+        "pmc_label": null,
+        "version_of_record_licence": null,
+        "scope": "No DOI in the source register. No licence inferred."
+      },
+      {
+        "source_id": "PXD073641",
+        "registered_doi": true,
+        "pmc_label": null,
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:17+00:00",
+          "status": 200,
+          "sha256": "e3e3112d95985cb71c678fed4bc9670cfdd16e28ddf4346da01eeee3de01ed0c",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "841c9ad66f7959dc097eb7813c72a1e02b7980e8e72f9f16634e2e728d2b1e12",
+        "terms": [
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "www.elsevier.com",
+            "url_sha256": "52b2e139a6ef6b5201f6f61a0be750d01c4c36b341dd5f6f6cf54a8e97b44ad4",
+            "delay_days": 0,
+            "applies_from": "2026-06-01T00:00:00Z"
+          },
+          {
+            "scope": "tdm",
+            "label": "other_url",
+            "terms_host": "www.elsevier.com",
+            "url_sha256": "c040d3a04d72a8bf5222eb77d9596264b3e3ce2bf5a7e794aa9f717ddf585fd7",
+            "delay_days": 0,
+            "applies_from": "2026-06-01T00:00:00Z"
+          },
+          {
+            "scope": "vor",
+            "label": "CC BY-NC-ND 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "ac727278b2c4e66690268159eb76431e0ed37f23490bb84e9f3cddd379866070",
+            "delay_days": 0,
+            "applies_from": "2026-03-20T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+          }
+        ],
+        "secondary_access_checks": {
+          "openalex": {
+            "observed_utc": "2026-12-26T04:02:30+00:00",
+            "status": 200,
+            "sha256": "77beff1611af5994b8de26cfff6364770d073f8d89a0c114e92c0cac5096f56c",
+            "matching_doi": true,
+            "open_access": true,
+            "open_access_category": "hybrid",
+            "record_license": "cc-by-nc-nd",
+            "version": "publishedVersion",
+            "is_retracted": false
+          },
+          "openaire": {
+            "observed_utc": "2026-12-26T04:02:30+00:00",
+            "status": 200,
+            "sha256": "b529cc73efbd36904e83372e260ab3c729a7fc3a877ccde3b49435137eb4b2c1",
+            "matching_doi": true,
+            "access": {
+              "code": "c_abf2",
+              "label": "OPEN"
+            }
+          }
+        },
+        "version_of_record_licence": "CC BY-NC-ND 4.0",
+        "scope": "Noncommercial and no-derivatives conditions on the published article. The project CC0 declaration has separate scope. Preserve the taxonomy hold."
+      },
+      {
+        "source_id": "PMC13480627",
+        "registered_doi": true,
+        "pmc_label": "CC BY",
+        "crossref": {
+          "observed_utc": "2026-12-26T04:01:21+00:00",
+          "status": 200,
+          "sha256": "8f68a7b336270d5b788f2c67f75e2192e3619b91c9daac0e71102fa4ed7e5f0c",
+          "total": 1,
+          "exact_results": 1
+        },
+        "doi_sha256": "dc85357d27e9d7d0afe78037b983eb688913e8e81b6986f9a20414d1f4b28fc8",
+        "terms": [
+          {
+            "scope": "vor",
+            "label": "CC BY 4.0",
+            "terms_host": "creativecommons.org",
+            "url_sha256": "f9ba32750c65b622e4ca49f627fed5a1b99885dc0511ceb332731e58ebdfc330",
+            "delay_days": 0,
+            "applies_from": "2026-08-11T00:00:00Z",
+            "terms_url": "http://creativecommons.org/licenses/by/4.0/"
+          }
+        ],
+        "version_of_record_licence": "CC BY 4.0",
+        "scope": "Version of record agrees with the PMC attribution label. Assess each attachment and deposit independently."
+      }
+    ],
+    "public_copy_decision_changed": false
+  },
+  "companion_catalogue_counts": {
+    "method": "EBI Search metabolights public index. Use an exact quoted id field query, size 0 and JSON. The first record is a positive control. The other query uses the registered companion alias.",
+    "observations": {
+      "MTBLS9306": {
+        "observed_utc": "2026-12-26T04:02:10+00:00",
+        "status": 200,
+        "sha256": "c381d382ee0d12242fbded89fbb7829f9f1163ca9911c09dfd33867ffb822a32",
+        "declared_hits": 1
+      },
+      "PXD056368": {
+        "observed_utc": "2026-12-26T04:02:12+00:00",
+        "status": 200,
+        "sha256": "71ead80ed19e7f0029d639626a344b40299494712b8d5f3179b5c636ef88d1b6",
+        "declared_hits": 0
+      }
+    },
+    "finding": "The control returned one hit. The companion query returned zero. An empty index result cannot establish absence, access status or licence. The public study service returned 401 previously. Do not infer an inventory."
+  },
+  "project_date_check": {
+    "source_id": "PMC13480627",
+    "observation": {
+      "scope": "Article-linked public query. Rendered project identity and terms dates only. No provider file listings or contact fields.",
+      "observed": "2026-12-26T03:44:05+00:00",
+      "display_language": "en-US",
+      "source_sha256": "37cf5e85c7f6e4151c5f90e1be285bc9a3c9600a8c3f40cf805c83de56a44ab0",
+      "status": 200,
+      "rendered_text_sha256": "c29dc29a3eb5febfbe99f9063934f1232cbe2afcc8b426b11a11bbc3f6ac784c",
+      "exact_visible_project": false,
+      "other_project_count": 0,
+      "login_required": false,
+      "empty_result_indicator": true,
+      "terms_indicator": false,
+      "date_count": 36,
+      "project_date_fields": 0
+    },
+    "finding": "No matching project or project date fields appeared in the rendered result. General calendar dates cannot establish the submission period or governing terms."
+  },
+  "clinical_deposit_search": {
+    "scope": "Compare only the first two clinical publication DOIs. Each publication already has one verified supplement. Look for a separate public deposit without requesting any files or patient-level data.",
+    "method": "Figshare resource_doi matches the exact publication DOI. Dryad uses a quoted DOI text query. DataCite uses the quoted DOI and the Dataset resource filter. The Dryad and DataCite controls require a matching dataset identity, not just a nonzero result.",
+    "known_relationship": {
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.hx3ffbgjj",
+      "http_status": 200,
+      "response_sha256": "83fc8fe981ed76dbb62cfdd1efde92bafb644fd25461d2715a9dc571b30eca87",
+      "observed": "2026-12-26T09:36:45+00:00",
+      "purpose": "Positive control for DOI text search. The Dryad metadata names the queried DOI as the primary article.",
+      "known_article_doi": "10.1111/GCB.16608"
+    },
+    "positive_controls": [
+      {
+        "key": "publication-control",
+        "provider": "Figshare",
+        "doi": "10.3389/fphar.2023.1324418",
+        "url": "https://api.figshare.com/v2/articles?resource_doi=10.3389%2Ffphar.2023.1324418&page_size=100",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:03+00:00",
+        "response_sha256": "23314bce2776430049d271e9993dab992f4f8ce3047bddb7ab67bba36ed7a162",
+        "results": 4,
+        "explicit": 4
+      },
+      {
+        "key": "known-related-publication",
+        "provider": "Dryad",
+        "url": "https://datadryad.org/api/v2/search?q=%2210.1111%2FGCB.16608%22&per_page=1",
+        "doi": "10.1111/GCB.16608",
+        "results": 1,
+        "http_status": 200,
+        "observed": "2026-12-26T09:37:04+00:00",
+        "response_sha256": "abf5bc7bde324a136f913884f4ea60d9e5826d3432f56ff6011628b6c418926a",
+        "expected_dataset_present": true
+      },
+      {
+        "key": "known-related-publication",
+        "provider": "DataCite",
+        "url": "https://api.datacite.org/dois?query=%2210.1111%2FGCB.16608%22&resource-type-id=dataset&page%5Bsize%5D=1&fields%5Bdois%5D=doi",
+        "doi": "10.1111/GCB.16608",
+        "results": 1,
+        "http_status": 200,
+        "observed": "2026-12-26T09:37:12+00:00",
+        "response_sha256": "cd4d001d09c2d137a3a411418ee597b1579cd19beff393644a7feca6497e1949",
+        "expected_dataset_present": true
+      }
+    ],
+    "observations": [
+      {
+        "key": "PMC6563188",
+        "provider": "Figshare",
+        "doi": "10.3390/toxins11050246",
+        "url": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins11050246&page_size=100",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:04+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "results": 0,
+        "explicit": 0
+      },
+      {
+        "key": "PMC6563188",
+        "provider": "Dryad",
+        "doi": "10.3390/toxins11050246",
+        "url": "https://datadryad.org/api/v2/search?q=%2210.3390%2Ftoxins11050246%22&per_page=1",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:05+00:00",
+        "response_sha256": "d21596377f1de75f88face294d4fa75edbc7c15bca56f25f8ef5a148a80d0234",
+        "results": 0
+      },
+      {
+        "key": "PMC6563188",
+        "provider": "DataCite",
+        "doi": "10.3390/toxins11050246",
+        "url": "https://api.datacite.org/dois?query=%2210.3390%2Ftoxins11050246%22&resource-type-id=dataset&page%5Bsize%5D=1&fields%5Bdois%5D=doi",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:23+00:00",
+        "response_sha256": "ec998e7798092939e0daf70b514f9fbd6cf1e43255011a4bf63320fede38cfc6",
+        "results": 0
+      },
+      {
+        "key": "PMC8618272",
+        "provider": "Figshare",
+        "doi": "10.3390/toxins13110800",
+        "url": "https://api.figshare.com/v2/articles?resource_doi=10.3390%2Ftoxins13110800&page_size=100",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:16+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "results": 0,
+        "explicit": 0
+      },
+      {
+        "key": "PMC8618272",
+        "provider": "Dryad",
+        "doi": "10.3390/toxins13110800",
+        "url": "https://datadryad.org/api/v2/search?q=%2210.3390%2Ftoxins13110800%22&per_page=1",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:21+00:00",
+        "response_sha256": "d768b64493a5dde98961233ca862f9e505c97fa1ba51686fac1a534772e7bcc5",
+        "results": 0
+      },
+      {
+        "key": "PMC8618272",
+        "provider": "DataCite",
+        "doi": "10.3390/toxins13110800",
+        "url": "https://api.datacite.org/dois?query=%2210.3390%2Ftoxins13110800%22&resource-type-id=dataset&page%5Bsize%5D=1&fields%5Bdois%5D=doi",
+        "http_status": 200,
+        "observed": "2026-12-26T09:35:31+00:00",
+        "response_sha256": "3f5d2bfd80a4c4b7caac87ebf0ee8d650a15ebc9ec79102c48608fe35d3a7084",
+        "results": 0
+      }
+    ],
+    "unusable": {
+      "dataverse": [
+        {
+          "key": "PMC6563188",
+          "provider": "Harvard Dataverse",
+          "doi": "10.3390/toxins11050246",
+          "url": "https://dataverse.harvard.edu/api/search?q=%2210.3390%2Ftoxins11050246%22&type=dataset&per_page=1",
+          "http_status": 200,
+          "observed": "2026-12-26T09:35:05+00:00",
+          "response_sha256": "0d2534a03153b50841749e832c97b58fed86ce5ba86d50f2b378fe76f6f90d02",
+          "unusable": "JSONDecodeError"
+        },
+        {
+          "key": "PMC8618272",
+          "provider": "Harvard Dataverse",
+          "doi": "10.3390/toxins13110800",
+          "url": "https://dataverse.harvard.edu/api/search?q=%2210.3390%2Ftoxins13110800%22&type=dataset&per_page=1",
+          "http_status": 200,
+          "observed": "2026-12-26T09:35:17+00:00",
+          "response_sha256": "18e593ecd7bf4b6c3b1ce3eb59525ce17d70edc7d0a7ae8a5a8f25a432a61549",
+          "unusable": "JSONDecodeError"
+        },
+        {
+          "key": "publication-control",
+          "provider": "Harvard Dataverse",
+          "doi": "10.3389/fphar.2023.1324418",
+          "url": "https://dataverse.harvard.edu/api/search?q=%2210.3389%2Ffphar.2023.1324418%22&type=dataset&per_page=1",
+          "http_status": 200,
+          "observed": "2026-12-26T09:35:03+00:00",
+          "response_sha256": "c06c7787b5d4db10eb86e28336ae2a3eac0351085e3b56441ea2bddfd707aa6b",
+          "unusable": "JSONDecodeError"
+        }
+      ],
+      "zenodo": [
+        {
+          "key": "known-dataset",
+          "provider": "Zenodo",
+          "doi": "10.5281/zenodo.17508949",
+          "url": "https://zenodo.org/api/records?q=%2210.5281%2Fzenodo.17508949%22&size=1&fields=id&allversions=true",
+          "http_status": 200,
+          "observed": "2026-12-26T09:36:34+00:00",
+          "response_sha256": "a7688b31a357397b7e4aa153ecf1e11cde9f34862786562e715b1193d31c9566",
+          "results": 0
+        },
+        {
+          "key": "latest-release",
+          "provider": "Zenodo",
+          "doi": "10.5281/zenodo.18350703",
+          "url": "https://zenodo.org/api/records?q=%2210.5281%2Fzenodo.18350703%22&size=1&fields=id&allversions=true",
+          "http_status": 200,
+          "observed": "2026-12-26T09:36:49+00:00",
+          "response_sha256": "dcf01abc93131a4c12553e9c7d6d847d20db81bbbc4e2243deeba0db14992a3c",
+          "results": 0
+        },
+        {
+          "key": "PMC6563188",
+          "provider": "Zenodo",
+          "doi": "10.3390/toxins11050246",
+          "url": "https://zenodo.org/api/records?q=%2210.3390%2Ftoxins11050246%22&size=1&fields=id&allversions=true",
+          "http_status": 200,
+          "observed": "2026-12-26T09:36:44+00:00",
+          "response_sha256": "4bc68c02ec7292941b6aa7b55b2107fa3d98d480cc3acd94852136524d81ee24",
+          "results": 0
+        },
+        {
+          "key": "PMC8618272",
+          "provider": "Zenodo",
+          "doi": "10.3390/toxins13110800",
+          "url": "https://zenodo.org/api/records?q=%2210.3390%2Ftoxins13110800%22&size=1&fields=id&allversions=true",
+          "http_status": 200,
+          "observed": "2026-12-26T09:36:35+00:00",
+          "response_sha256": "4d3481bd6d00d87c46525e5a618c9f81f0fdad823fe5772f867d6117975b0ef6",
+          "results": 0
+        }
+      ],
+      "reason": "Exclude both services from the result. Dataverse supplied no parseable JSON. The all-versions Zenodo text queries missed both known DOI controls."
+    },
+    "assessment": "The three queries returned zero results per publication. Both administrative records still require an authoritative statement on separate originals. These searches test particular identifiers and indexes. They cannot exclude a different identifier, an unindexed deposit or a private copy.",
+    "source_files_downloaded": false,
+    "qualified_files": 0,
+    "whole_source_count_closed": false
+  },
+  "fielded_search": {
+    "controls": [
+      {
+        "service": "zenodo",
+        "index": "metadata.related_identifiers.identifier",
+        "prefix": "10.5281",
+        "article_doi": "10.1111/jbi.70464",
+        "key": "control",
+        "query": "https://zenodo.org/api/records?q=metadata.related_identifiers.identifier%3A%2210.1111%2Fjbi.70464%22&size=5&fields=id%2Cdoi&allversions=true",
+        "observed_utc": "2026-12-26T09:58:15+00:00",
+        "http_status": 200,
+        "expected_dois": [
+          "10.5281/zenodo.24820174",
+          "10.5281/zenodo.24820173"
+        ],
+        "response_sha256": "5fd93179e9a73f72b8a9b042a67f70783385e0448c95ac36df9fcadd8c95742e",
+        "results": 1,
+        "matched_controls": [
+          "10.5281/zenodo.24820174"
+        ]
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.7910",
+        "article_doi": "10.1111/ajps.12938",
+        "key": "control",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1111%2Fajps.12938%22&prefix=10.7910&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:15+00:00",
+        "http_status": 200,
+        "expected_dois": [
+          "10.7910/dvn/nwdzjb"
+        ],
+        "response_sha256": "8b6be83fd40a0e7abf74ef078b9f2b1c277d6be623fdfcdab071b83eb83b0651",
+        "results": 1,
+        "matched_controls": [
+          "10.7910/dvn/nwdzjb"
+        ]
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.5281",
+        "article_doi": "10.1111/jbi.70464",
+        "key": "control",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.1111%2Fjbi.70464%22&prefix=10.5281&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:16+00:00",
+        "http_status": 200,
+        "expected_dois": [
+          "10.5281/zenodo.24820174",
+          "10.5281/zenodo.24820173"
+        ],
+        "response_sha256": "3298d038209f3c680b26de8ac452dfc661b0c82285779896d415e8b031d69bcd",
+        "results": 2,
+        "matched_controls": [
+          "10.5281/zenodo.24820173",
+          "10.5281/zenodo.24820174"
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "service": "zenodo",
+        "index": "metadata.related_identifiers.identifier",
+        "prefix": "10.5281",
+        "article_doi": "10.3390/toxins11050246",
+        "key": "PMC6563188",
+        "query": "https://zenodo.org/api/records?q=metadata.related_identifiers.identifier%3A%2210.3390%2Ftoxins11050246%22&size=5&fields=id%2Cdoi&allversions=true",
+        "observed_utc": "2026-12-26T09:58:33+00:00",
+        "http_status": 200,
+        "response_sha256": "1f1e6944547713347c1b193f88f70c330dc38a075dbb3c6186fd75d1e0962085",
+        "results": 0
+      },
+      {
+        "service": "zenodo",
+        "index": "metadata.related_identifiers.identifier",
+        "prefix": "10.5281",
+        "article_doi": "10.3390/toxins13110800",
+        "key": "PMC8618272",
+        "query": "https://zenodo.org/api/records?q=metadata.related_identifiers.identifier%3A%2210.3390%2Ftoxins13110800%22&size=5&fields=id%2Cdoi&allversions=true",
+        "observed_utc": "2026-12-26T09:58:33+00:00",
+        "http_status": 200,
+        "response_sha256": "e34fbcc28887b81026783a8e63dda666bdb130bf022c5280f0fbe30f34388ef1",
+        "results": 0
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.7910",
+        "article_doi": "10.3390/toxins11050246",
+        "key": "PMC6563188",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins11050246%22&prefix=10.7910&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:35+00:00",
+        "http_status": 200,
+        "response_sha256": "ba572f962547aeabce9bd3ee9a0af41312247f1015ad4066af73572c764fe105",
+        "results": 0
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.7910",
+        "article_doi": "10.3390/toxins13110800",
+        "key": "PMC8618272",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins13110800%22&prefix=10.7910&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:35+00:00",
+        "http_status": 200,
+        "response_sha256": "952b468226e67753c6edba803a29b4271259704b6402f8661d6b8cf559e2491e",
+        "results": 0
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.5281",
+        "article_doi": "10.3390/toxins11050246",
+        "key": "PMC6563188",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins11050246%22&prefix=10.5281&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:57+00:00",
+        "http_status": 200,
+        "response_sha256": "e72b84663f3fd19ccd98489c4322a517b7015e6868f1132d45cf330f3200d4fc",
+        "results": 0
+      },
+      {
+        "service": "datacite",
+        "index": "relatedIdentifiers.relatedIdentifier",
+        "prefix": "10.5281",
+        "article_doi": "10.3390/toxins13110800",
+        "key": "PMC8618272",
+        "query": "https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier%3A%2210.3390%2Ftoxins13110800%22&prefix=10.5281&resource-type-id=dataset&page%5Bsize%5D=5&fields%5Bdois%5D=doi",
+        "observed_utc": "2026-12-26T09:58:57+00:00",
+        "http_status": 200,
+        "response_sha256": "39af7b2d875f44baa59299f4f48bb4e20a3c47cf902fe7c5af45a74911cd7c25",
+        "results": 0
+      }
+    ],
+    "method": "Searched the explicit related-identifier field in Zenodo, then the DataCite dataset relation index for DOI prefixes 10.5281 and 10.7910. Tested each request against a published IsSupplementTo relationship obtained through DataCite. Count only controls that returned the expected identifier. The direct Zenodo query and the DataCite index overlap. No results were added to earlier counts.",
+    "control_discovery": [
+      {
+        "source": "https://api.datacite.org/dois?query=relatedIdentifiers.relationType%3AIsSupplementTo+AND+relatedIdentifiers.relatedIdentifier%3A10.1111%2A&prefix=10.5281&resource-type-id=dataset&page%5Bsize%5D=100&fields%5Bdois%5D=doi%2CrelatedIdentifiers%2Cclient",
+        "observed": "2026-12-26T09:57:33+00:00",
+        "response_sha256": "0fde49fdb1e3ea19b197e42b1c2bf28e89d3829e2d5fe11912fdbb5dc6105422",
+        "population": 1225,
+        "related_article": "10.1111/jbi.70464",
+        "expected_dataset_identifiers": [
+          "10.5281/zenodo.24820174",
+          "10.5281/zenodo.24820173"
+        ]
+      },
+      {
+        "source": "https://api.datacite.org/dois?query=relatedIdentifiers.relationType%3AIsSupplementTo+AND+relatedIdentifiers.relatedIdentifier%3A10.1111%2A&prefix=10.7910&resource-type-id=dataset&page%5Bsize%5D=100&fields%5Bdois%5D=doi%2CrelatedIdentifiers%2Cclient",
+        "observed": "2026-12-26T09:57:33+00:00",
+        "response_sha256": "e8f57dd3aaf15f6ebe11090440e4a878e66110014a921f58f9d3b098e691574a",
+        "population": 1246,
+        "related_article": "10.1111/ajps.12938",
+        "expected_dataset_identifiers": [
+          "10.7910/dvn/nwdzjb"
+        ]
+      }
+    ],
+    "assessment": "Both article identifiers returned zero results in each search. The failed direct Harvard Dataverse and unfielded Zenodo queries remain excluded. No inference about data outside the indexed DOI links, private material or the total number of research files.",
+    "files_received": 0,
+    "complete_source_inventory": false
+  }
+}

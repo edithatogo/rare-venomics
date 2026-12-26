@@ -11,7 +11,7 @@ from typing import Any
 
 Record = dict[str, Any]
 CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
-COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.json"
+COVERAGE_PATH = "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json"
 BATCH_LIMIT = 4_000_000_000
 # The manual publisher may select only these reviewed, preservation-only manifests.
 # This also pins any notice and metadata in the batches, not just original files.
@@ -20,6 +20,7 @@ HOSTED_MANIFESTS = {
     "2026-12-08-skin-supplement": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
     "2026-12-18-envenomation-omics-intake": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
     "2026-12-25-pmc-supplements": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+    "2026-12-26-bronze-inventory": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
 }
 SOURCE_KINDS = {"source_archive", "external_source"}
 

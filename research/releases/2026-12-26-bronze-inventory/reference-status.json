@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_reference_status",
+  "reviewed_on": "2026-12-26",
+  "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+  "observations": {
+    "cpic": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+      "sha256": "83c7b21e26eb7ee572bcab0c393de4f9c50b8753ded636f506e5938420a6ca90"
+    },
+    "reference": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+      "sha256": "e42246bf27e3f599e52833097c16e7b6edb57d5e1d80d7b183e448393b5d98d9"
+    }
+  },
+  "records": [
+    {
+      "id": "CPIC-v1.61.0-export",
+      "source_url": "https://files.cpicpgx.org/data/database/cpic_db_dump-v1.61.0.sql.gz",
+      "version": "v1.61.0",
+      "provider_object_version": "mi8CzusczWpFGwJG4ZiWKAM9w_K1r1gj",
+      "size_bytes": 3862754,
+      "observed_sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+      "source_check": "https://github.com/edithatogo/rare-venomics/actions/runs/51908945939",
+      "administrative_indicators": {
+        "email_like_lines_outside_copy": 0,
+        "migration_actor_cells": 86,
+        "operator_pairs_outside_copy": 5,
+        "publication_attribution_cells": 1155,
+        "standard_service_labels": 86
+      },
+      "indicator_scope": "Aggregate patterns only. Operator-like text can occur in comments. No field values or SQL execution. These counts confer no redistribution or disclosure clearance.",
+      "scope": "Full compressed distribution. Three hosted runs observed the same bytes. A provider hash and an applicable grant for the entire export have not been established. Curated content and administrative material have different scope. The 32 archived dated workbooks are separate.",
+      "public_copy_approved": false
+    },
+    {
+      "id": "annotation-native-gene-pairs.tsv",
+      "size_bytes": 12397886,
+      "observed_sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+      "source_check": "https://github.com/edithatogo/rare-venomics/actions/runs/51911632364",
+      "historical_artifact": 16289190101,
+      "compared_artifact": 17368109714,
+      "scope": "Selected bytes match the historical pin in a different public carrier. Private retention and rights to redistribute the exact technical resource remain separate. No archive is distributed here.",
+      "public_copy_approved": false
+    },
+    {
+      "id": "technical-cohort-qc-denominator.txt",
+      "size_bytes": 4498626,
+      "observed_sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+      "source_check": "https://github.com/edithatogo/rare-venomics/actions/runs/51911632364",
+      "historical_artifact": 16289190101,
+      "compared_artifact": 17368109714,
+      "scope": "Selected bytes match the historical pin in a different public carrier. Private retention and rights to redistribute the exact technical resource remain separate. No archive is distributed here.",
+      "public_copy_approved": false
+    }
+  ],
+  "scientific_admission": false
+}

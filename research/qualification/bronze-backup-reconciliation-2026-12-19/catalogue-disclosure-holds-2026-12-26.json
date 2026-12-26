@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "record_type": "public_catalogue_disclosure_holds",
+  "reviewed_on": "2026-12-26",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 398,
+  "run_id": 51791614965,
+  "run_attempt": 1,
+  "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+  "source_url": "https://github.com/edithatogo/rare-venomics/actions/runs/51791614965",
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+      "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+      "sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    }
+  ],
+  "policy": {
+    "ncbi": {
+      "url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "retrieved_at": "2026-12-26T02:10:23+00:00",
+      "resolved_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "status": 200,
+      "sha256": "c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad",
+      "bytes": 38974,
+      "locations": [
+        "Molecular Data Usage",
+        "Human Genomic Data Submitted to Unrestricted-Access Repositories"
+      ],
+      "finding": "NCBI places no distribution restrictions of its own on molecular data. Submitter and third-party rights can remain. The separate human-data guidance covers consent, applicable rules and participant privacy."
+    },
+    "insdc": {
+      "url": "https://www.insdc.org/policy/",
+      "retrieved_at": "2026-12-26T02:10:23+00:00",
+      "resolved_url": "https://www.insdc.org/about-insdc/#vf-tabs__section-mission-vision",
+      "status": 200,
+      "sha256": "8cfb17790fb078c32d9d92bb549f4de58628990f952783d7d548dceb471a57c0",
+      "bytes": 76792,
+      "locations": [
+        "INSDC maintains several public repositories",
+        "If you plan to submit human data"
+      ],
+      "finding": "Open-access repositories and submitter responsibilities for informed consent and privacy. These statements support catalogue access. Neither establishes file-specific disclosure clearance here."
+    }
+  },
+  "scope": "Administrative records only. These opaque keys preserve the two returned listings without reproducing file names, raw URLs or technical run and subject identifiers. A locator hash is not a checksum of file contents. The separately registered article files and any other deposit modalities are outside these counts.",
+  "verification": "Check the exact GitHub artifact and receipt digests. The file-array digest is SHA-256 of compact JSON with sorted keys in original array order, UTF-8, no terminal newline. Retain one row per distinct opaque key. Provider MD5 is a declaration only. No unlabelled checksums are assigned an algorithm.",
+  "source_files_downloaded": 0,
+  "transfer_credit": 0,
+  "publication_approved": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "records": [
+    {
+      "source_id": "PXD041548",
+      "listing_scope": "primary_provider_listing",
+      "observed_at": "2026-12-25T13:24:50.357529+00:00",
+      "artifact_id": 17850522824,
+      "artifact_digest": "sha256:3f7e600e344cac5a2a3ab2eb540b390eba600323f0689ed9ad9e60d660f319d7",
+      "receipt_member": "bronze-source-inventory-receipt.json",
+      "receipt_sha256": "95e9a5c6253bd6d05a6b0f0d4d319c949d1b0eeff12c2f9df946d982de604db5",
+      "declared_files": 61,
+      "declared_bytes": 52750107582,
+      "files_missing_checksum": 61,
+      "whole_source_file_count": null,
+      "complete_source_inventory": false,
+      "unrestricted_archive_approved": false,
+      "files": [
+        {
+          "opaque_id": "d77afff516b550079cf402bc5a51d74ed294339ea5f7b4ec4909736dceb7cba2",
+          "provider_record_sha256": "ab7b641543b442f7f07683e9a3430b3416ffa44c4d53fd22e0a86efee5e1845c",
+          "category": "RAW",
+          "declared_bytes": 978473081,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "977600bb0efea9bc51bcf5fdcd828057a7b0f126ca0a0cf82a64e021d5313af5",
+          "provider_record_sha256": "05e15bb5fb0800de613b1d9814ee2346ac465957d1e5a5e1671b50a07cffd4fb",
+          "category": "RAW",
+          "declared_bytes": 913446451,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "e6d10636233b1a8295332d01eac835ce2d29397a9deef2c5cfadaeb648f384cd",
+          "provider_record_sha256": "0e5638402614860a84acedece197f3b074649973298a0e6fc98489c10cccdd54",
+          "category": "RAW",
+          "declared_bytes": 887984705,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "04a8487397af02e6e26650237d1e60bf5cb386afd3b2afde7bcc81a8ea8c53e7",
+          "provider_record_sha256": "99d25eee21668bc14a797223dc1371f8cbdc3a2f6948f572ed9365d2a9e7ec85",
+          "category": "RAW",
+          "declared_bytes": 917308939,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "5f194f02c7a7d3a50662d6aa5cbcf42be064647b81b348c6207d075a623ef00d",
+          "provider_record_sha256": "fff05099cad45c7dd1b340b26ddefacf21d88b2d1b7b2a790ecb12a17999df9d",
+          "category": "RAW",
+          "declared_bytes": 894106375,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "3f4a3e7e79c3a6098587d52c76cc533dc80e8947bcab925b8d47da8b427ae7fe",
+          "provider_record_sha256": "ede1584c80c573a72ffcdef8f3dfbb02cc4ade9aacd566b894b16aa9ffa80f20",
+          "category": "RAW",
+          "declared_bytes": 890477875,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0ffa7038051a90a017e93374a171e47a047aae4b7dadd90be5877096b173af73",
+          "provider_record_sha256": "e6e20ed91391e1fc283bd4e05b5906c348d1402df3e666f3ef5f5f84bbf25445",
+          "category": "RAW",
+          "declared_bytes": 839154200,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "1731073f2ab9cec215a22ea0b81f75acdc66d1a120797ed8bf18bdc414c6c5e3",
+          "provider_record_sha256": "02f6d96f2d328ad4023c4672b4e7c1bdfdb4fd3bb2582e649255d7c61134003f",
+          "category": "RAW",
+          "declared_bytes": 799353765,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "d7cd78928e5eeecd50c71ffb43a5d81276ea8d4bbf34514121be6a4f71d4df9b",
+          "provider_record_sha256": "032cd1c50ef3a7e987e9c794d41463b965c919d42fb09c56aa7dc80175d12c9b",
+          "category": "RAW",
+          "declared_bytes": 901382232,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "94a7f1710e9687085f74c16d60f6d4c991ec1d0ec651737607a7f2fd018b3f5d",
+          "provider_record_sha256": "31a0a21ede55db3a63f571af394b63a8e8234014e5c408f9c9a4c300c4fec062",
+          "category": "RAW",
+          "declared_bytes": 900977664,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "5159b74a262be69203be31c4f249eeb9bb5f12e08c801af9be19a731f127e774",
+          "provider_record_sha256": "83a3436f09218db1ed9156346d85a6fb09df163c38fe3ac100b58df0f142c448",
+          "category": "RAW",
+          "declared_bytes": 893057639,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "1be8f2f9ce383da4874bc908ae2d3f6c817cd550ca9232d2af3a7245dca51825",
+          "provider_record_sha256": "d5623baec0aa898d344d3bc2c4cf0748df5c2f138e70642020eb9d8c0636383c",
+          "category": "RAW",
+          "declared_bytes": 827659332,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "5b3613bf91086f20455e11d4ec33adc9968067c7e53d30efd3e3ba95b8da81d6",
+          "provider_record_sha256": "ec5dc57c50626775a626fe02815777d092e6f174f349824de46c14edc7122f70",
+          "category": "RAW",
+          "declared_bytes": 823444884,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "70b05a748486d8fd9fbbe6a380076f919464f28fa76bf88208fafdf838eae46c",
+          "provider_record_sha256": "31f2b2389b7fc90482ad19ef089bb4bebb731c1371f2ffde6e829e99c7aba20d",
+          "category": "SEARCH",
+          "declared_bytes": 21493014,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "historical_search_hold",
+          "public_copy_approved": false,
+          "historical_candidate_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+          "historical_candidate_verified_against_current_bytes": false
+        },
+        {
+          "opaque_id": "c22eabae01add7012130dc7f8aa27e91719b93153ac084c4cb393a95620bd451",
+          "provider_record_sha256": "fe9ecd4c33e854a32c2e4f7bce42408f5d180724a5312e1ac98c5cf1924e6c73",
+          "category": "RAW",
+          "declared_bytes": 913965352,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0a5d3e86d08331b13e60857987c093f75d0226f9d0c191601d9948e7983725aa",
+          "provider_record_sha256": "9bb08e9fdf967c0a7fc7156fb1f8ec08ea71527c151ad0a265af3a80e02212b7",
+          "category": "RAW",
+          "declared_bytes": 892961555,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "eaeb06809463a4ceba3ba87e08893782e104e984117aa834f28ffcaedbea1d27",
+          "provider_record_sha256": "393476e0e7e5ec014d937c6a7aeeddf6f20dd2248a8aea73ed948b42e9f20541",
+          "category": "RAW",
+          "declared_bytes": 872014522,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "6e14ad791b2430df6bc36f6c31f417b16a41f2f0de8e2577ba4c159041db3b6e",
+          "provider_record_sha256": "5807be097afc3d10248af4ccd3b19b878df4d5ac5ad90ada291b245683f6acb0",
+          "category": "RAW",
+          "declared_bytes": 894636158,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "b7eea07b4b90f41b3572f7e2d065ea10c8db2c0097f507973048280e3529d776",
+          "provider_record_sha256": "e918cb99d2813a42b881993c3204ac154954cb8304d41dfdb40bbd8998e3e870",
+          "category": "RAW",
+          "declared_bytes": 833988259,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "f339d658d4e64ea843bb074127696c92c735a472a41cfa2675bc9e638cc77fbf",
+          "provider_record_sha256": "90545e128e815f7e140d44896d936d0e8038bf1d540bd10ca7df6cbcc94ef5c5",
+          "category": "RAW",
+          "declared_bytes": 836909044,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "cc3d26897e062c03436f7adc4401be0be45b4fa2758822cf5a4edcca6c7f22d7",
+          "provider_record_sha256": "58d1814e2ce5de3f62bb587ba6494f58afc53ba499b4607295abd3a3e8234703",
+          "category": "RAW",
+          "declared_bytes": 821011606,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "6c22fd354aedc224febd6971d260913ce1d807296e202f7876a28ea65c4aaf4e",
+          "provider_record_sha256": "aee5dfd5862ff8106b37ae0480bf1d8d30f4539003d3992088d6dc5a31e43a3c",
+          "category": "RAW",
+          "declared_bytes": 865071217,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "3b1d314e7e3d31986141aff655ca2543bce51bcf5f6080acf72db132b9608f50",
+          "provider_record_sha256": "2fb3e4e888315874077cfba6c0ab4f12b99e342794844a797132b3c5a07be48d",
+          "category": "RAW",
+          "declared_bytes": 810598026,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "91a16a7c0f7f60ccb29baff4f73890cbff67d9b86e8c3a48a4b0ec00547a5845",
+          "provider_record_sha256": "5f474acf6f556599bb96434af0a30bc79f668550e9eab7c474fe7c7aa10b0a96",
+          "category": "RAW",
+          "declared_bytes": 862009266,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "cbceb0e9eb0efe21d23dc4718096202427b78c37f535d48229d146f78925980e",
+          "provider_record_sha256": "4823e6d28903e71411501b74088932bdd3d8f6ea5100381774901b6a94752e8a",
+          "category": "RAW",
+          "declared_bytes": 788126919,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "7e1659164cd99898d46a332af883660526c1957a77fbdf17e7a9477e3c111814",
+          "provider_record_sha256": "08d79b78370c759e0c2a9608ef52b1d4dcf396de7ae445834f7301fc28736cba",
+          "category": "RAW",
+          "declared_bytes": 896684741,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "d1c488d6ae9305d9299bd46d128db0e7ac1ce89804c7b5a2c75da48e8a73a574",
+          "provider_record_sha256": "1d17a0a03bd3705a0a8726d40be696fe783a5e6bfbd43063893e21c9a3357500",
+          "category": "RAW",
+          "declared_bytes": 879139551,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "38fefc5041d25cc3138518dbd061e6a4519c95a2a57070baa1d59387dbd3ac50",
+          "provider_record_sha256": "65d174ffd2aeee6e73903f6b47449ba9fa566a03302c8e6178f254840692658d",
+          "category": "RAW",
+          "declared_bytes": 890509783,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "7a5ebe57130111a76b3dc131f42fb431a87fe60efac2e4130ea19d508e40f359",
+          "provider_record_sha256": "3059d64ab12b0103f3c03141547bcb23f64e6f0a5512eb5733c77752686de3e1",
+          "category": "RAW",
+          "declared_bytes": 879839103,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "b001ce1c87bd7c42f85a0747d75f59b5071c2e2cd948d4069970c395d5b69576",
+          "provider_record_sha256": "aaef59dfe3f36280eb3a6aa5d1d73b02a77dee3a5ff00f87dd9688a0fe032791",
+          "category": "RAW",
+          "declared_bytes": 827064814,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "ec40eaaacae54a45aa5e2a8b375013507367cc2d0aa806954c8c30852bf69f3d",
+          "provider_record_sha256": "967e12834279037d37ec8bc25f51cc891fa946973469e91b12c2c926836a1853",
+          "category": "RAW",
+          "declared_bytes": 891861469,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "42a7068a9c8bb579aa67225a7d5c9e75f7c57b788646bdf0f969c59e783c0d63",
+          "provider_record_sha256": "621d886557bb9c55ba8e91457aa06a53ca286378b8d9e95e870c41a079dc0b36",
+          "category": "RAW",
+          "declared_bytes": 864935253,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "c4d8809262e93f8c86336d2b9b84c2fff4efb7f224615f44006a07ce6c2e418d",
+          "provider_record_sha256": "557c50c835eba931601bc2a0465eac49ee9fe5d888e2225c1617c428618d9af4",
+          "category": "RAW",
+          "declared_bytes": 901998553,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "858db1de79cfc2c5fd4a64f1923997a660e03b739ff418539452403e17e5d5f6",
+          "provider_record_sha256": "9e369c285221e7eb36e77e818780a181356419494c9e869bfbe352eef8dbcf96",
+          "category": "RAW",
+          "declared_bytes": 894364951,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "e5b0b9a2d92c29e120155a86773ca9bcbd8a2c673fd19fd47cea98197c09b00c",
+          "provider_record_sha256": "f53146ab21a5ec97dde32e070a1b3bfeac8632546fa4ad1b148a381a745ba90c",
+          "category": "RAW",
+          "declared_bytes": 905790341,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "3f1ce13f138b4a257ad73a5e6505017bd71bee32f95bf21ceca86700e1f9cb77",
+          "provider_record_sha256": "965a62c2be5029e3765c6945eb8af339560f30fcb6cc2723ebb29107778d02b3",
+          "category": "RAW",
+          "declared_bytes": 870676384,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "bb07375d0f0fb2393ceb3f423881d87cb72d304247d9c974567066206822d54c",
+          "provider_record_sha256": "bd824ff62d68e0bb44438218fac324fa56f08e6efaf84a981947d6bb19e01691",
+          "category": "RAW",
+          "declared_bytes": 895191531,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "1f1df4233906c0de7bdddae7da854154d9dac1f1cfd12c2059c7e57bb90dc42b",
+          "provider_record_sha256": "7060fa379de1aff8a0a5991b3ff7a033ef539cba13cee54676237e907ce57f9e",
+          "category": "RAW",
+          "declared_bytes": 1000677733,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "214435296e1d1540e154dee35a3b340a60a666fa77ee723cf119efa997890151",
+          "provider_record_sha256": "d8b5b83bbed303dcabe8bc4153038883d88fb8043d4b634e3b81dd98cb093af9",
+          "category": "RAW",
+          "declared_bytes": 890012183,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "6f4244c8e78a7d030c91410e9b71ab1f90b5de0f7d9d020e59330efa647e10c0",
+          "provider_record_sha256": "9a59813e5fceda2fd8b417f80262075562a5bbe4f7301122071ef94ea83ae3f3",
+          "category": "RAW",
+          "declared_bytes": 911108795,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "a32d394c672a180cff8173909e4fafec7c56997b8a76c19dcc0f37d62568cb99",
+          "provider_record_sha256": "e5a7b16b5057d48de4505486c8363f3faf725fac276a80f3f0d954b7c8821b5a",
+          "category": "RAW",
+          "declared_bytes": 893262873,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "15084a940a9c4eb8e5b59fee6209d8f355430f01163b7228ab4244f9048f5462",
+          "provider_record_sha256": "b003772e8b4fc201956d8e3c27230651ce01cb745bd8227f6c4cafc382afdd42",
+          "category": "RAW",
+          "declared_bytes": 904229526,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "8d77b83829e58c8b57b63fd8ec90613c581110a769ce77d82f61588176ce0b77",
+          "provider_record_sha256": "38a90433fcd5ad3e1d1cf785f7b6f98a4505c8164c26807d5e77b94a4f2db16f",
+          "category": "RAW",
+          "declared_bytes": 874438623,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "983d605ef765f69a4352e57889c982ff4109f744f5f3bb21ade837d6aac835a3",
+          "provider_record_sha256": "da7a132158704ca35cbfa49d24c511b8e0c5aa6e4708e9c8dd46956a13c0d4b0",
+          "category": "RAW",
+          "declared_bytes": 888540459,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "1a72400252612d3ed46a0c19102fae0c53424be5b58154a403cc44fd9c94ae5b",
+          "provider_record_sha256": "44596592bb32103d0e06e3af27cb9036ba7c46b763b9751aedf88323c558732b",
+          "category": "RAW",
+          "declared_bytes": 886211502,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "9d1a0a8a333a4ac19bb99a8eaaa9ff33735e388b9c1dc2b2d08856fc24813454",
+          "provider_record_sha256": "85f9d23be8d1f974bb9a9bb14f913082e03dd2256e7d90a06ea25168517c088c",
+          "category": "RAW",
+          "declared_bytes": 818269611,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0c9f70f899d8f36fdfcb82130012eca0da0dc8b776e9ae184406980367f1c95c",
+          "provider_record_sha256": "7171502a8b1e972579b2d3015db2d288a3c05d0aecf40ccf4266bcc9f8151ea2",
+          "category": "RAW",
+          "declared_bytes": 899429234,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "46fa4445abad3ae1133f66e68533de7aaf2fe926a5b977c025e84241009f688f",
+          "provider_record_sha256": "d56130cea03166724a169192322147483188cdc4ce23f8b579514467f733988c",
+          "category": "RAW",
+          "declared_bytes": 926400651,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "add53491842b716e1d0c9c61a789a59e084997097c85cf2751a1d03a31e8d0f0",
+          "provider_record_sha256": "da68cb459db3cb15d3b0f0ab035436c483c789f18bbfceb05b4fe59e8a392a2c",
+          "category": "RAW",
+          "declared_bytes": 809960533,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "8deb7166df4e9c9c585965ab672503a39c744277614f1bfcf9b07df14012c3cf",
+          "provider_record_sha256": "fd3d08b4de6d9a05afb522a5e0224a741a03ee5a35d0d7dada67670524636b00",
+          "category": "RAW",
+          "declared_bytes": 911898812,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "da8450a3e26e1ab83a9e9e3c86a3a8312be7e52e59a38be378f76518b89d2e49",
+          "provider_record_sha256": "0fb17244f74d9f15bc76606d0c6b0fca807d5d01b4ed531658487e785e3d9da1",
+          "category": "RAW",
+          "declared_bytes": 825305768,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "efcec5b015d770ac9659bb19547d97a963ddbfecde32951475ccee72c0c40b13",
+          "provider_record_sha256": "3ca1942cb91ac6e42aba7bf8bf617892c2f098589f40252a407eaa74a8eabec6",
+          "category": "RAW",
+          "declared_bytes": 905807868,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "36dd926576a5a22fb19ab64990c99f9c0bc0efbfe8ee6dca86ed5f434ecaeaa5",
+          "provider_record_sha256": "6b234d656c86ab55f01aa7088c79894f26d2141c1ffc12a38f5686964cad2d94",
+          "category": "RAW",
+          "declared_bytes": 903117375,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "7be03c3ccf0fa2844f7ec0164c764805d44d7d10b2fe294889876dffb04c393f",
+          "provider_record_sha256": "24cfc20a9a1291c6978e83dd4c36a43280c553453797bd990a2e04eb8137feb5",
+          "category": "RAW",
+          "declared_bytes": 829352823,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "f482bc5efb4967443ecf955059948536dbe695447fae9fa93f6e849a9ac5803d",
+          "provider_record_sha256": "98b7654d4437bf277deaed315ca48e55ce2c249223277e64de5fd27d0d398e45",
+          "category": "RAW",
+          "declared_bytes": 896929248,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "a981185a29d4f4e152a014c3b9da3de219af8beb421a2ec12ddbb30e75476dc1",
+          "provider_record_sha256": "1db439c85486bf0e6276b19edc603e80619c15faab41f719595f3d783b8c2a90",
+          "category": "RAW",
+          "declared_bytes": 813091326,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "496e4bb062743951e22a1d7721fe22930b1cb740b487689ef55c1a1bbccb291b",
+          "provider_record_sha256": "7c1f8ac3655d6e226c8265574af20d2c012b7c24511dcb57adc3f9bde19f52b5",
+          "category": "RAW",
+          "declared_bytes": 888700790,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "69a29345cd2ba0d2fe7a6073aea9a6872495fb9d420dc1273d2eb189d33dbbdd",
+          "provider_record_sha256": "8dfebc8ae41ea01ec3681ed24231f05dbd71616e27f4988c085619611c19debb",
+          "category": "RAW",
+          "declared_bytes": 983828764,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "e19c80b828ecd14d853fc6fdd7b34a3ac7a1782944bde98acf4a7ab42c8e3d36",
+          "provider_record_sha256": "f7f881e16bf00fe8a734497b29f444efd672d1e03723e49187367a597cf0d09b",
+          "category": "RAW",
+          "declared_bytes": 866113900,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "69b4f4ed7a51a85d1d922fce2297dc459aaa0877355543c7be150294cb4640b5",
+          "provider_record_sha256": "51eea4c3e55c7c69b95781fedf139f8329b689c9115940039208881ee9845fb0",
+          "category": "RAW",
+          "declared_bytes": 950692334,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "2ca881ac56aaebdd8142532fd22c04fcaa27b7d220e781e078f67f9bc802bb9c",
+          "provider_record_sha256": "31faff710d61381117a70eb867ef153e7b89fccc34f192029ac80d908b5030cb",
+          "category": "RAW",
+          "declared_bytes": 795058297,
+          "provider_checksum": null,
+          "algorithm": null,
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        }
+      ],
+      "provider": "PRIDE",
+      "provider_terms": {
+        "observed": "2026-12-26T01:11:36+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD041548",
+        "status": 200,
+        "sha256": "2885ef97ac77b4cddd8402a8aec168284d7b0715ee3266d7c6c8af33bfdbe006",
+        "matched_accession": "PXD041548",
+        "label": "Creative Commons Public Domain (CC0)",
+        "published": "2024-03-18",
+        "submitted": "2023-04-14",
+        "applies_to": "provider project declaration only"
+      },
+      "category_counts": {
+        "RAW": 60,
+        "SEARCH": 1
+      },
+      "identifier": "Opaque key of the project, name and location list supplied in the GitHub receipt.",
+      "rights_scope": "Project-level CC0 confirmed separately. Raw human files still require an appropriate disclosure determination. Keep the pre-existing SEARCH hold. One matching category and size cannot substitute for byte identity or confirmation of consent.",
+      "receipt_projection_sha256": "d35cd9b58902d9c6ef5e605538236229e143cfcba43bba53fac2411798f44539",
+      "displayed_files_sha256": "b06d18692a2b60c82249bedd1c8088d078310b6c6aeb444351095cbd78f2f813"
+    },
+    {
+      "source_id": "PRJNA855360",
+      "listing_scope": "public_run_catalogue",
+      "observed_at": "2026-12-25T13:22:20.764526+00:00",
+      "artifact_id": 17850827125,
+      "artifact_digest": "sha256:19e5d082f4ad7ba828d2065c3278c6fa2b3fca2159885f1394120b8332044f70",
+      "receipt_member": "ena-source-inventory-receipt.json",
+      "receipt_sha256": "d37343b3c6dabe672ee259e7d7bd1741882fc3eeaee9d973bcc7b3637ae53a6a",
+      "declared_files": 50,
+      "declared_bytes": 105343115459,
+      "files_missing_checksum": 0,
+      "whole_source_file_count": null,
+      "complete_source_inventory": false,
+      "unrestricted_archive_approved": false,
+      "files": [
+        {
+          "opaque_id": "00f90fd751e88986fa77f6b3e81829d4c8721994c30977a139d8cba76455ba10",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1652026175,
+          "provider_checksum": "606725f85bed638d3303f437fbc15371",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0209b7a58f3a309f407d8da34d95a6f3bcdc6336476e2d14462053e3b31bbcf9",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1687571457,
+          "provider_checksum": "39dcd2612ef4001a360fbe5bc40e0828",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "02ed0bd4221b54e39accbc93dd5fd0dd0b40f5ce5af494b7c02337b7ed5fb889",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1708019145,
+          "provider_checksum": "a20dce569d3b5806f82ee6a2e5c6eef4",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "02f7d33b66c7a06c7169295a0248258d32c9c8e454216ad87e1b73c61f56ccf2",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2033508097,
+          "provider_checksum": "501b0021087978d2f28be962f1077854",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0540a3a254c43c5bc01a7170a5f0d9aff15f0deadb424bb208c46184d4e1d7e3",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2675093437,
+          "provider_checksum": "e380dae89f5420efba99c54a28459363",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0971b35b13b73205497700f1a822b72e87ed13854fc468a603bc21fdffc24abe",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2361794595,
+          "provider_checksum": "afa511ffd250cef1e24a5cb6fb6c13dd",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "0f6980986f046a26c448a9b01a284eb052e19b031e52a8f9e346eaedf60db202",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1712339292,
+          "provider_checksum": "696a267ad885e61675f5682a90bd8027",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "12098ce919e6a258d2df2bf2482b144257319fd33f7dd45126d3184038f7d952",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2203539737,
+          "provider_checksum": "34f9220120dc8ffa0fcbf582904c1c9b",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "20b6adabd14f4d36db48ecf5f59f81453e68606af5d3cda312895bf94addd91e",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1643368918,
+          "provider_checksum": "66e8c6f9e18fa720a216641b968299d4",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "2aab5cd1159bf446a7c67ab54a0dc9d4848b35acaf5ce41b8a578f9308a033d2",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1990295591,
+          "provider_checksum": "03247ab6e0a906242f436710b5d9477c",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "2ece5c15a46c9f12915c981fb383e44cea24d367af4bf029377088d579358bac",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2504340027,
+          "provider_checksum": "d7f5930bae2d57785fbfb83dd00e3b76",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "351b575b37410f181935d44efc2b121e3393e85781544e4ee30b4d2e6bf8a8db",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1710114366,
+          "provider_checksum": "efaae4734ab9ea7b2ff68300d86dc158",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "3b60e82f888b0353d735e2060940343ab6450cc72d1b7088639cc222b0d2f429",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1682703995,
+          "provider_checksum": "e6088d286ef0dde6cb22e82e51a4f948",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "49dbce6466ea24d78cd0fd9fe76aa142bd9bd0a67be64871d860daae1c72e8f5",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1978850804,
+          "provider_checksum": "02984c5fd941f643a0b0275957e6b3fd",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "4ddf4b6b5798f168eb66e669993c35632fb89af0750001aa722b19c27f62789d",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2675555179,
+          "provider_checksum": "590a18216fe27ca0dee445f388ed58a8",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "53fa00929e56e085c52fae2104cb880f56a17037d8813b5152deb6a25ced3bbc",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2396340288,
+          "provider_checksum": "9399a92fe7a0f029012aa13cfdb2d42c",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "59c3f7e69ca3bab9034ca65e7588704626065dd542ac17ca841ca5a819d98a46",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1695414658,
+          "provider_checksum": "869537f609c8a6957e44b2fe00f3242a",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "60d16f46989b055c0effe45e16e4db798be4ea0988ed92cf36a52432e248e68a",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1808568934,
+          "provider_checksum": "8bfeef9cc564fab1c2f0af7b6864f0e2",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "694fa0449a188ecc8c6c8a1a274891419218204cc608ebf096e6ca177bd6b001",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1700793648,
+          "provider_checksum": "3d2b28f67fba14f677c4f9dad702adf9",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "6989b5333eb24d7099a2b80dc4224cb712851c3c2ebfd4dc1d8390294f5a2df7",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2512688103,
+          "provider_checksum": "ffd1575e70189514735a8efab856bb9e",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "6b95f5c5b033191ea889b02854c233185883f25981fe4e9b8106320a55d434bd",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2016975436,
+          "provider_checksum": "87ebb3c489b6f091d4706f113f58fa48",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "72771833fec5c52024eb0f3b158495ea7ee06e3863c54a620c728c3dfc12bf38",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2787802383,
+          "provider_checksum": "6669c15c2302c3fed254311efc91b091",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "7f272bc9c91a324d22412825733617e950c310a653808aa05914e3580e49f47a",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1803356150,
+          "provider_checksum": "2d02dbbe292fd223fddc7c78949ffd4b",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "8086f53b82a1e04a8f749e2c797de220f5d91d3db935af630dfe65c4433f7696",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2514937388,
+          "provider_checksum": "6a295790f43b11760c98d60201d88d6a",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "81c40a83301002e7566ebe48f8996fcf03438f47beced9a0be1ed6aeb2b855e7",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1821168676,
+          "provider_checksum": "7ea02e038cc265e68a830c073a13763c",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "84b635222ab50a6bd403d35daada214dbbf62553095dccf33a84808aa72023f9",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1893368866,
+          "provider_checksum": "6377a50afcb6f0b00094400d590c3adf",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "894aad9da9595b2c8908d2f7684f2afe4280f10c1b94d0bc8cd47a5ef1487851",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2683378940,
+          "provider_checksum": "9eb004ff8cdc316d252d15464d29557c",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "8db7bd35dd4b1e419f24eb0aecb06021a8cb33012b42e3f64e2d4a6de6554a8f",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2524717359,
+          "provider_checksum": "e7f16cb3297ff8352a93a30bf4e092fd",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "8e52378a9596b048aa9acfbc710025b6fa4dafef3df84e3cc59678948375d57e",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2008887570,
+          "provider_checksum": "c245878a226aab97c1f16907b0f9b8bf",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "905c5b20e5b7ae20da4a242d422cca2a6365adf88c6149e56b0cd2d333c314bd",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1826238185,
+          "provider_checksum": "023bc451fc914870e3325b1b4da4eb27",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "95754b744c2008bdbfca07328e2c31c0db70b77aa387f8879233cfa818ba58f7",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2296162533,
+          "provider_checksum": "6421fbeea529a1ad94b1d7f244f3cc72",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "9b133f308661e43ffe302018877bd7dcfbc0ae97df85c96de63b7248e6394e0b",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2783980292,
+          "provider_checksum": "496ba150b6923bbde2a64aad0d3d8425",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "9ca23a588b9b2196d6c48bf2f55aaefffd9f2c0e31d292002b6283f0303a4178",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1686211039,
+          "provider_checksum": "e0fd2b9cafdba936af294b90f3f1e700",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "a06b066c55f3d74252f67cf7272eb3edf333f186b65a243781d4ed0c7033f4b5",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1922232219,
+          "provider_checksum": "23c36117be485ffb4299da573eb9c4e9",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "a7822beff1da7b7c070842603f83ec9f424881905d6f997a37c24b35ef720425",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2213643256,
+          "provider_checksum": "dc870470cdfd40387ab4b90032d7dec1",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "b4315df82bc3a9d72586040a35a0cf7911620643faa3e6c542083d7d619e2226",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2407945694,
+          "provider_checksum": "01123ec21f0955f13065207839e18c63",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "bdcafef1085f754175e49d07da88994e08c5b73a873e9080ff153dc137fee044",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2042156394,
+          "provider_checksum": "fe4f3781d0269d7fc46e7df85911e29c",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "c04e4dad2cc816845d3af9862888e68137ef8062964bc07e1c59598a6138423e",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2198076283,
+          "provider_checksum": "e355b60041063be8649cbfc674a4ebbd",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "c1d041d91ba72471632f205fb1b50315c7f697279ccb349f1bd343fab07d82b4",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2174490312,
+          "provider_checksum": "1b55a56e56cca8a8397d71804f92af44",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "c6d803b89d52c48c016ba2c2bb66a7c34c72fc7a574b3dd6f1751ef9ec5bdc42",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2311279570,
+          "provider_checksum": "1b36e8220f15124eccbfa07d4ceda8c4",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "c7bf5c62c264ed0d0489d92313626c4901e5744bea637b8202859811af77f7c1",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2668832767,
+          "provider_checksum": "e37be1d28bba5a060874da4ea01e7a72",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "caf642f3f35b12ebacac8e275a1020f4beb3e8e24fda016b2b46f6cdc86514a6",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2218889847,
+          "provider_checksum": "932cb691c83989b520366402e72f006f",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "cb0817b954c8607d7843a2535685b2b3ff74961e5cf6a8c76d6913ecf72381b0",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1792402337,
+          "provider_checksum": "4e985a0eff862261b820c24947bfebfd",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "d3231a64c3746751b19fd59542f47fe9abe592eef3efe6546a1793923ae77a4f",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1890486004,
+          "provider_checksum": "4ad2141699c26335d4e893d7b41403db",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "d6958efa2e95dd422a74c9e7fad1aabccd335d0ddec359eaafdbea4d3dc0a6cc",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1925844750,
+          "provider_checksum": "6d313c8ac9f015661cec236f97782a68",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "de39789e331d2c5f73758aff35e98c7d23eec79f421e03065e6e618615be2c7f",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2179995546,
+          "provider_checksum": "c6bc1172acbf3872cd2d77139f23f2e3",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "e654a4551e1751e5abdb160f6e9c2efcf2fcd42bb76b4648a992f57348bc28cb",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2133129029,
+          "provider_checksum": "aa01e8795538764802dbb15df8c7aada",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "e972e6fbe5fbdd568fc6dd3cca2fd587ae6b3e08cadf2300887d98aa67b6e3d8",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 1789241162,
+          "provider_checksum": "2bca959d26da49e270a1ee4f28de91af",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "ebbecb8b8e532e673b84272b54c1524bb2411dc7d8ea0ad5adbdbad582481731",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2355712285,
+          "provider_checksum": "6ad7f71f39e5445f0c40ffe5338f23ad",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        },
+        {
+          "opaque_id": "f463814cb3c5303df9dd9017f9e19bc754224158b35500f4ddf82bd676292950",
+          "categories": [
+            "fastq"
+          ],
+          "declared_bytes": 2138646741,
+          "provider_checksum": "c177d2afa30f66a51685ff6a4f736c6a",
+          "algorithm": "MD5",
+          "observed_sha256": null,
+          "disposition": "disclosure_hold",
+          "public_copy_approved": false
+        }
+      ],
+      "provider": "ENA",
+      "alias": "SRP384752",
+      "technical_runs": 25,
+      "category_memberships": {
+        "fastq": 50
+      },
+      "identifier": "Domain-separated SHA-256 of the locator, as supplied in the GitHub receipt.",
+      "rights_scope": "Unrestricted catalogue access does not settle file-specific human disclosure, source rights or the full analysis inventory. No reads or raw locators are included.",
+      "receipt_projection_sha256": "3bce9b0ecd29d8d394dc7c4b7817dd0b3b0bc6bb890ab593979b9679563cef84",
+      "displayed_files_sha256": "061bce3b69445f6e0dc6f501d56f68b32f15c94e3766e084c08c5ff3366df900",
+      "public_catalogue_recheck": {
+        "endpoint": "https://www.ebi.ac.uk/ena/portal/api/count",
+        "method": "Use each registered alias as a quoted equality on the indicated field. Repeat with both expressions joined by AND for intersection and OR for union. Group read_study by the returned technical key to avoid counting runs as projects.",
+        "count_by_alias": [
+          {
+            "result": "read_run",
+            "query_field": "study_accession",
+            "registered_alias": "PRJNA855360",
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:22+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "response_bytes": 9,
+            "declared_count": 25
+          },
+          {
+            "result": "analysis",
+            "query_field": "study_accession",
+            "registered_alias": "PRJNA855360",
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:36+00:00",
+            "response_sha256": "8b5cbe69a3c271017ecc47cca7bf43f09ef6afb70c11efdf606ea63f82967c7c",
+            "response_bytes": 8,
+            "declared_count": 0
+          },
+          {
+            "result": "read_run",
+            "query_field": "secondary_study_accession",
+            "registered_alias": "SRP384752",
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:37+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "response_bytes": 9,
+            "declared_count": 25
+          },
+          {
+            "result": "analysis",
+            "query_field": "secondary_study_accession",
+            "registered_alias": "SRP384752",
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:38+00:00",
+            "response_sha256": "8b5cbe69a3c271017ecc47cca7bf43f09ef6afb70c11efdf606ea63f82967c7c",
+            "response_bytes": 8,
+            "declared_count": 0
+          }
+        ],
+        "combined_alias_counts": [
+          {
+            "result": "read_run",
+            "intersection": true,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:51+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "declared_count": 25
+          },
+          {
+            "result": "read_run",
+            "intersection": false,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:52+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "declared_count": 25
+          },
+          {
+            "result": "analysis",
+            "intersection": true,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:52+00:00",
+            "response_sha256": "8b5cbe69a3c271017ecc47cca7bf43f09ef6afb70c11efdf606ea63f82967c7c",
+            "declared_count": 0
+          },
+          {
+            "result": "analysis",
+            "intersection": false,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:53+00:00",
+            "response_sha256": "8b5cbe69a3c271017ecc47cca7bf43f09ef6afb70c11efdf606ea63f82967c7c",
+            "declared_count": 0
+          },
+          {
+            "result": "read_study",
+            "intersection": true,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:54+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "declared_count": 25
+          },
+          {
+            "result": "read_study",
+            "intersection": false,
+            "http_status": 200,
+            "observed_utc": "2026-12-26T04:33:55+00:00",
+            "response_sha256": "11a5273c1a4087731346ee1a7e9018cbde53824d55fbd9ac9c2c4e30d656d4c7",
+            "declared_count": 25
+          }
+        ],
+        "record_counts": {
+          "query": "study_accession=\"PRJNA855360\" OR secondary_study_accession=\"SRP384752\"",
+          "requested_fields": [
+            "study_accession",
+            "secondary_study_accession"
+          ],
+          "method": "GET https://www.ebi.ac.uk/ena/portal/api/search in TSV format with limit 32. Project only the registered accession pair. The service also returns a technical record key. Count the distinct keys and compare equality in memory. Retain no key values.",
+          "responses": [
+            {
+              "result": "read_study",
+              "status": 200,
+              "observed_utc": "2026-12-26T04:34:46+00:00",
+              "response_sha256": "efda851ef869df58fbe62a079f899b272a04bf839dbbc4777e940b01a09a24df",
+              "server_record_field": "run_accession",
+              "matched_source_pair_rows": 25,
+              "distinct_source_pairs": 1,
+              "distinct_record_keys": 25,
+              "fields": [
+                "study_accession",
+                "run_accession",
+                "secondary_study_accession"
+              ]
+            },
+            {
+              "result": "read_run",
+              "status": 200,
+              "observed_utc": "2026-12-26T04:34:47+00:00",
+              "response_sha256": "69a7e7d5541e554237096abf42a8faf114d87a6c851b3247de28413f819a5d47",
+              "server_record_field": "run_accession",
+              "matched_source_pair_rows": 25,
+              "distinct_source_pairs": 1,
+              "distinct_record_keys": 25,
+              "fields": [
+                "run_accession",
+                "study_accession",
+                "secondary_study_accession"
+              ]
+            },
+            {
+              "result": "analysis",
+              "status": 200,
+              "observed_utc": "2026-12-26T04:34:48+00:00",
+              "response_sha256": "c30c01b706f8850f548ee188a5ae05d5b07d1655ab24f0688c6be5acfee04085",
+              "server_record_field": "analysis_accession",
+              "matched_source_pair_rows": 0,
+              "distinct_source_pairs": 0,
+              "distinct_record_keys": 0,
+              "fields": [
+                "analysis_accession",
+                "study_accession",
+                "secondary_study_accession"
+              ]
+            }
+          ],
+          "run_key_sets_agree": true
+        },
+        "file_declarations": {
+          "source": "ENA public catalogue",
+          "source_id": "PRJNA855360",
+          "endpoint": "https://www.ebi.ac.uk/ena/portal/api/search",
+          "arguments": {
+            "result": "read_run",
+            "query": "study_accession=\"PRJNA855360\" OR secondary_study_accession=\"SRP384752\"",
+            "fields": "study_accession,secondary_study_accession,fastq_bytes,fastq_md5",
+            "limit": 32,
+            "format": "tsv"
+          },
+          "status": 200,
+          "observed_utc": "2026-12-26T04:35:42+00:00",
+          "response_sha256": "8c5608adc45abbe099ec43c9d81c3a3604725e08c0d0158c0dc331e9fd40269e",
+          "distinct_technical_keys": 25,
+          "actual_declarations": 50,
+          "actual_declared_bytes": 105343115459,
+          "algorithm": "MD5",
+          "method": "Split paired provider size and digest fields in order within each row. Compare the full multiset of declared size and lowercase native digest pairs. Retain multiplicity. Hash their sorted compact JSON arrays without a terminal LF using SHA-256. No file URL, run identifier, sample field, file content or observed payload checksum retained here.",
+          "earlier_projection_sha256": "f2a29c977cbfe7b56929b4b442c8a135f2971e76cb1f8fe983c369324e4b5cb8",
+          "public_projection_sha256": "f2a29c977cbfe7b56929b4b442c8a135f2971e76cb1f8fe983c369324e4b5cb8",
+          "overlap_count": 50,
+          "matches_all_prior_declarations": true,
+          "measured_payload_count": 0,
+          "public_copy_approved": false
+        },
+        "secondary_index": {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22PRJNA855360%22%5BAll+Fields%5D+OR+%22SRP384752%22%5BAll+Fields%5D&retmode=json&retmax=0&tool=rare_omics_metadata_review",
+          "observed_utc": "2026-12-26T04:34:20+00:00",
+          "http_status": 200,
+          "response_sha256": "e9a5e393b0fac7ccc4a2a3900fad4e9445a2de564da75a3d3ea66a05b7ab3c40",
+          "returned_count": 0,
+          "quoted_phrases_not_found": 2,
+          "establishes_absence": false
+        },
+        "scope": "Separate catalogue checks made on 26 December 2026. The prior GitHub artifact covers the original listing only. Counts of zero apply only to these queries. The secondary index warned that it found neither quoted phrase. Declarations are distinct from direct measurements. No scientific, disclosure or public copy approval."
+      }
+    }
+  ],
+  "array_digests": "receipt_projection_sha256 binds the original GitHub receipt file projection recorded in the prior qualification. displayed_files_sha256 binds the files array as shown here, including hold decisions. Hash arrays in recorded order with SHA-256 over UTF-8 Python json.dumps using ensure_ascii=True, sort_keys=True and separators=(\",\", \":\") with no trailing newline. These digests cover administrative metadata only."
+}
