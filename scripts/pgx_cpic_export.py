@@ -25,7 +25,9 @@ ADMIN = re.compile(
 )
 
 
-def section_profile(data: bytes) -> list[dict[str, int | str]]:
+def section_profile(
+    data: bytes, *, review: dict[str, int] | None = None
+) -> list[dict[str, int | str]]:
     """Inventory COPY sections as bytes. No data values, queries or executable output."""
     result: list[dict[str, int | str]] = []
     active: dict[str, int | str] | None = None
@@ -33,8 +35,19 @@ def section_profile(data: bytes) -> list[dict[str, int | str]]:
     fields: list[bytes] = []
     monitored: list[int] = []
     rows = signs = contacts = administrative = 0
+    if review is not None:
+        review.update(
+            operator_pairs_outside_copy=0,
+            email_like_lines_outside_copy=0,
+            migration_actor_cells=0,
+            standard_service_labels=0,
+            publication_attribution_cells=0,
+        )
     for line in data.split(b"\n"):
         if active is None:
+            if review is not None and b"@" in line:
+                review["operator_pairs_outside_copy"] += len(re.findall(rb"<@|@>", line))
+                review["email_like_lines_outside_copy"] += int(bool(CONTACT.search(line)))
             if line == b"\\.":
                 raise ValueError("unexpected COPY terminator")
             if not line.startswith(b"COPY "):
@@ -67,7 +80,20 @@ def section_profile(data: bytes) -> list[dict[str, int | str]]:
             if len(cells) != len(fields):
                 raise ValueError("COPY row width differs")
             rows += 1
-            administrative += sum(cells[i] not in (b"", b"\\N") for i in monitored)
+            for i in monitored:
+                if cells[i] in (b"", b"\\N"):
+                    continue
+                administrative += 1
+                if review is None:
+                    continue
+                column = fields[i].strip(b'"')
+                if active["table"] == "cpic.flyway_schema_history" and column == b"installed_by":
+                    review["migration_actor_cells"] += 1
+                    review["standard_service_labels"] += int(
+                        cells[i] in {b"postgres", b"flyway", b"cpic"}
+                    )
+                if active["table"] == "cpic.publication" and column in {b"author", b"authors"}:
+                    review["publication_attribution_cells"] += 1
             if b"@" in line:
                 signs += line.count(b"@")
                 contacts += sum(1 for cell in cells if b"@" in cell and CONTACT.search(cell))
@@ -116,12 +142,14 @@ def inspect_export(raw: bytes, *, profile: bool = False) -> dict[str, object]:
             or inserts
         ):
             raise ValueError("CPIC distribution differs from the hosted baseline")
-        sections = section_profile(decoded)
+        review: dict[str, int] = {}
+        sections = section_profile(decoded, review=review)
         if len(sections) != copies:
             raise ValueError("COPY count differs")
         report.update(
             schema_version=2,
             sections=sections,
+            administrative_indicators=review,
             at_signs_outside_copy=decoded.count(b"@") - sum(int(s["at_signs"]) for s in sections),
         )
     return report

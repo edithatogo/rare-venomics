@@ -634,6 +634,24 @@ class SupplementMemberTests(unittest.TestCase):
         self.assertNotIn("HF_TOKEN", job)
         self.assertNotIn("--upload", job)
 
+    def test_original_receipt_and_reviewed_runtime_are_independently_pinned(self):
+        ledger = self.ledger["acquisition_helper"]
+        self.assertNotEqual(ledger["sha256"], members.CURRENT_ACQUISITION_SHA256)
+        helper = self.root / ledger["path"]
+        self.assertEqual(
+            members.acquisition.digest(helper.read_bytes()), members.CURRENT_ACQUISITION_SHA256
+        )
+        self.assertEqual(members.load_ledger(self.root)[0].adapter, "pmc-supplements")
+        ledger["sha256"] = members.CURRENT_ACQUISITION_SHA256
+        self.write_ledger()
+        with self.assertRaisesRegex(ValueError, "evidence binding"):
+            members.load_ledger(self.root)
+        ledger["sha256"] = members.BINDINGS["acquisition_helper"][1]
+        self.write_ledger()
+        helper.write_bytes(helper.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "evidence bytes"):
+            members.load_ledger(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

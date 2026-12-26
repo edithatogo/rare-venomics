@@ -1,5 +1,6 @@
 """Synthetic objects only. Never contact a study or article provider during tests."""
 
+import copy
 import hashlib
 import http.client
 import json
@@ -47,9 +48,12 @@ class StudyPlanTests(unittest.TestCase):
         workflow = (ROOT / study.pmc.WORKFLOW_PATH).read_text()
         inputs, job = workflow.split("\n  public-study-check:\n")
         self.assertNotIn("verify_public_study_files", inputs.split("  workflow_dispatch:")[0])
+        self.assertNotIn("retry_public_study_files", inputs.split("  workflow_dispatch:")[0])
+        selected = study.recovery(plan)
+        keys = json.dumps([f"r{i}" for i in range(len(selected))], separators=(",", ":"))
         for value in [
             "github.event_name == 'workflow_dispatch'",
-            "inputs.verify_public_study_files",
+            "(inputs.verify_public_study_files || inputs.retry_public_study_files)",
             "github.repository == 'edithatogo/rare-venomics'",
             "github.repository_id == '1467227964'",
             "github.ref == 'refs/heads/main'",
@@ -59,7 +63,9 @@ class StudyPlanTests(unittest.TestCase):
             "ref: ${{ github.sha }}",
             "max-parallel: 2",
             "fail-fast: false",
-            "batch: " + str(list(range(len(plan)))),
+            "batch: ${{ fromJSON(inputs.retry_public_study_files && '"
+            + keys
+            + "' || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]') }}",
             "path: ${{ runner.temp }}/study-receipt.json",
             "if-no-files-found: error",
             "retention-days: 14",
@@ -317,3 +323,373 @@ class StudyCheckTests(unittest.TestCase):
                     study.main([*argv, "0"])
                 receipt.unlink()
             self.assertEqual(guard.call_count, 6)
+
+    def test_retry_covers_only_unresolved_items_and_document_indicators(self):
+        plan = study.plan()
+        prior = study.acq.record(ROOT / study.PRIOR, expected_digest=study.PRIOR_DIGEST)
+        self.assertFalse(
+            prior["publication"] or prior["disclosure_approved"] or prior["raw_retained"]
+        )
+        self.assertFalse(prior["transfer_credit"] or prior["scientific_admission"])
+        self.assertEqual(len(prior["batches"]), 17)
+        observed = {}
+        failed = set()
+        for batch, items in zip(prior["batches"], plan, strict=True):
+            if batch["status"] == "missing_receipt":
+                self.assertNotIn("receipt", batch)
+                self.assertEqual(batch["verified_files"], 0)
+                continue
+            report = batch["receipt"]
+            payload = (
+                json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+            ).encode()
+            self.assertEqual(
+                batch["member_sha256"], {"study-receipt.json": study.acq.digest(payload)}
+            )
+            for row, item in zip(report["attempts"], items, strict=True):
+                self.assertEqual(row["locator_sha256"], study.acq.digest(item.url.encode()))
+                if row["status"] == "failed":
+                    failed.add(item.url)
+                    continue
+                self.assertTrue(row["independent_hash_match"])
+                self.assertEqual(row["size_bytes"], item.expected_bytes)
+                if item.expected_sha256:
+                    self.assertEqual(row["sha256"], item.expected_sha256)
+                observed[item.url] = row
+        self.assertEqual(len(observed), prior["verified_count"])
+        self.assertEqual(sum(i["size_bytes"] for i in observed.values()), prior["verified_bytes"])
+        self.assertEqual(len(failed), prior["failed_count"])
+        self.assertEqual(len(observed) + len(failed) + prior["missing_file_count"], 252)
+        original = {f.url: f for group in plan for f in group}
+        retry = study.recovery(plan)
+        self.assertTrue(0 < len(retry) <= 252)
+        selected = {s.url: s for s in retry}
+        self.assertEqual(len(selected), len(retry))
+        self.assertEqual(set(selected) | set(observed), set(original))
+        repeated = set(selected) & set(observed)
+        self.assertEqual(len(repeated), prior["additional_review_count"])
+        for url in repeated:
+            self.assertIn(Path(original[url].name).suffix.lower(), study.DOCUMENTS)
+            self.assertEqual(selected[url].previous_sha256, observed[url]["sha256"])
+        documents = {
+            url
+            for url, source in original.items()
+            if Path(source.name).suffix.lower() in study.DOCUMENTS
+        }
+        self.assertEqual(len(documents), 28)
+        self.assertEqual(repeated, documents & set(observed))
+        self.assertTrue(documents <= selected.keys())
+        self.assertFalse(any(url.lower().endswith(".raw") for url in repeated))
+        self.assertTrue(any(item.publisher_md5 for item in retry))
+        self.assertTrue(all((s.previous_sha256 or s.expected_sha256) for s in retry))
+        self.assertTrue(all(selected[u] == original[u] for u in set(original) - set(observed)))
+        with patch.object(study, "PRIOR_DIGEST", "a" * 64), self.assertRaises(ValueError):
+            study.recovery(plan)
+
+    def test_attempt_rejects_crossed_paths_receipts_and_false_credit(self):
+        plan = study.plan()
+        prior = study.acq.record(ROOT / study.PRIOR)
+
+        def first(j):
+            return j["batches"][0]["receipt"]["attempts"][0]
+
+        def change_receipt(d, fn):
+            b = d["batches"][0]
+            fn(b["receipt"])
+            msg = json.dumps(b["receipt"], indent=2, sort_keys=True, allow_nan=False) + "\n"
+            b["member_sha256"]["study-receipt.json"] = study.acq.digest(msg.encode())
+
+        for mutate in (
+            lambda j: j.update(run_id=1),
+            lambda j: j.update(index_sha256="f" * 64),
+            lambda j: j.update(publication=True),
+            lambda j: j.update(source_revision="1" * 40),
+            lambda j: j["batches"].pop(),
+            lambda j: j["batches"].reverse(),
+            lambda j: j["batches"][0].update(status="missing_receipt"),
+            lambda j: j["batches"][0].update(status="unknown"),
+            lambda j: j["batches"][0].update(verified_files=0),
+            lambda j: first(j).update(sha256="a" * 64),
+            lambda j: change_receipt(j, lambda r: r.update(run_attempt=2)),
+            lambda j: change_receipt(j, lambda r: r.update(publication=True)),
+            lambda j: change_receipt(j, lambda r: r.update(scientific_admission=0)),
+            lambda j: change_receipt(j, lambda r: r.update(disclosure_approved=True)),
+            lambda j: change_receipt(j, lambda r: r.pop("raw_retained")),
+            lambda j: change_receipt(j, lambda r: r["attempts"].pop()),
+            lambda j: change_receipt(j, lambda r: r["attempts"][0].update(status="failed")),
+            lambda j: change_receipt(j, lambda r: r["attempts"][0].update(locator_sha256="1" * 64)),
+            lambda j: change_receipt(j, lambda r: r["attempts"][0].update(size_bytes=1)),
+            lambda j: change_receipt(
+                j, lambda r: r["attempts"][0].update(independent_hash_match=False)
+            ),
+            lambda j: change_receipt(j, lambda r: r["attempts"][0].update(status="unexpected")),
+            lambda j: j.update(additional_review_count=100),
+            lambda j: j.update(verified_count=252),
+        ):
+            with self.subTest(mutate=mutate):
+                d = copy.deepcopy(prior)
+                mutate(d)
+                with (
+                    patch.object(study.acq, "record", return_value=d),
+                    self.assertRaises(ValueError),
+                ):
+                    study.recovery(plan)
+
+    def test_a_failure_cannot_supply_a_hash_or_size(self):
+        plan = study.plan()
+        d = study.acq.record(ROOT / study.PRIOR)
+        packet = d["batches"][1]
+        failed = next(row for row in packet["receipt"]["attempts"] if row["status"] == "failed")
+        failed["size_bytes"] = 1
+        payload = (
+            json.dumps(packet["receipt"], indent=2, sort_keys=True, allow_nan=False) + "\n"
+        ).encode()
+        packet["member_sha256"]["study-receipt.json"] = study.acq.digest(payload)
+        with (
+            patch.object(study.acq, "record", return_value=d),
+            self.assertRaisesRegex(ValueError, "failure record"),
+        ):
+            study.recovery(plan)
+
+    def test_missing_receipt_has_no_success_credit(self):
+        plan = study.plan()
+        d = study.acq.record(ROOT / study.PRIOR)
+        b = d["batches"][1]
+        rows = b.pop("receipt")["attempts"]
+        succeeded = [s for s in rows if s["status"] == "verified"]
+        d["verified_count"] -= len(succeeded)
+        d["verified_bytes"] -= sum(s["size_bytes"] for s in succeeded)
+        d["additional_review_count"] -= sum(
+            1
+            for r, s in zip(rows, plan[1], strict=True)
+            if r["status"] == "verified" and Path(s.name).suffix.lower() in study.DOCUMENTS
+        )
+        d["failed_count"] -= len(rows) - len(succeeded)
+        d["missing_file_count"] += len(rows)
+        d["batches"][1] = {
+            k: b[k] for k in ("batch", "job_id", "files", "run_attempt", "job_status")
+        }
+        d["batches"][1].update(
+            status="missing_receipt", verified_files=0, bytes_verified=0, conclusion="timed_out"
+        )
+        with patch.object(study.acq, "record", return_value=d):
+            retry = study.recovery(plan)
+            self.assertTrue(all(src in retry for src in plan[1]))
+
+    def test_path_indicators_have_no_stored_addresses(self):
+        with zipfile.ZipFile(self.path, "w") as z:
+            z.writestr("[Content_Types].xml", b"")
+            z.writestr("word/document.xml", b"file:///C:/Users/hidden/work")
+            z.writestr(
+                "word/_rels/document.xml.rels",
+                b'<Relationship TargetMode="External" Target="file:///C:/Users/test/doc"/>'
+                b'<Relationship Target="https://example.invalid" TargetMode="External"/>'
+                b'<Relationship TargetMode="External" Target="../other"/>'
+                b'<Relationship TargetMode="External"/>'
+                b'<Relationship Target="ordinary"/>',
+            )
+            z.writestr("word/media/child.png", b"EXIF example")
+        report = study.document_review(self.path, ".docx")
+        self.assertEqual(report["external_file_links"], 1)
+        self.assertEqual(report["external_web_links"], 1)
+        self.assertEqual(report["other_external_links"], 2)
+        self.assertEqual(report["parts_with_home_markers"], 2)
+        self.assertEqual(report["parts_with_file_uri"], 2)
+        self.assertEqual(report["media_not_reviewed"], 1)
+        self.assertNotIn("hidden", json.dumps(report))
+        self.assertNotIn("example", json.dumps(report))
+
+    def test_repository_contact_counts_only(self):
+        self.path.write_bytes(
+            b"Study Person Email\tfirst@example.invalid\nStudy Person Last Name\tAny\n"
+        )
+        report = study.document_review(self.path, ".txt")
+        self.assertEqual(report["contact_fields"], 2)
+        self.assertEqual(report["contact_fields_with_values"], 2)
+        self.assertNotIn("first", json.dumps(report))
+        with self.assertRaises(ValueError):
+            study.document_review(self.path, ".raw")
+
+    def test_delimiters_and_bom_do_not_hide_contact_field_labels(self):
+        for kind, sep in ((".txt", b"\t"), (".tsv", b"\t"), (".csv", b",")):
+            with self.subTest(kind=kind):
+                self.path.write_bytes(
+                    b'\xef\xbb\xbf"Investigation Person First Name"' + sep + b'"Example"\r\n'
+                    b"Study Person Address" + sep + b'""\r\n'
+                    b"Additional field" + sep + b'"Example"\r\n'
+                )
+                self.assertEqual(
+                    study.document_review(self.path, kind),
+                    {"contact_fields": 2, "contact_fields_with_values": 1},
+                )
+
+    def test_contact_columns_are_counted_without_exposing_cell_text(self):
+        for kind, sep in ((".csv", ","), (".txt", "\t"), (".tsv", "\t")):
+            with self.subTest(kind=kind):
+                data = "\n" + sep.join(["Table", "Performer", "Comment[Operator]", "e-mail"]) + "\n"
+                data += sep.join(['"A' + sep + 'B"', '"private\nfield"', "", ""]) + "\n"
+                data += sep.join(["C", "value", '"secret"', ""]) + "\n"
+                self.path.write_text(data, encoding="utf-8-sig")
+                report = study.document_review(self.path, kind)
+                self.assertEqual(report, {"contact_fields": 3, "contact_fields_with_values": 2})
+                self.assertNotIn("secret", json.dumps(report))
+        self.path.write_text("Operator,Description\n,Example\n")
+        self.assertEqual(
+            study.document_review(self.path, ".csv"),
+            {"contact_fields": 1, "contact_fields_with_values": 0},
+        )
+
+    def test_whitespace_preamble_does_not_hide_contact_columns(self):
+        for kind, sep in ((".csv", ","), (".txt", "\t"), (".tsv", "\t")):
+            with self.subTest(kind=kind):
+                body = f"ID{sep}Operator\n1{sep}private\n"
+                self.path.write_text(f"  \n {sep} \n" + body, encoding="utf-8-sig")
+                self.assertEqual(
+                    study.document_review(self.path, kind),
+                    {"contact_fields": 1, "contact_fields_with_values": 1},
+                )
+                for data in ("Preamble\n" + body, f"Heading{sep}label\n" + body, " \n"):
+                    self.path.write_text(data)
+                    self.assertEqual(
+                        study.document_review(self.path, kind), {"contact_review_incomplete": 1}
+                    )
+
+    def test_unreadable_contacts_are_explicitly_unassessed(self):
+        for payload in [b"example,\xff\n", b'Name,Operator\n"unclosed', b"values\x00hidden"]:
+            with self.subTest(payload=payload):
+                self.path.write_bytes(payload)
+                self.assertEqual(
+                    study.document_review(self.path, ".csv"), {"contact_review_incomplete": 1}
+                )
+
+    def test_inventory_directory_remains_opaque_no_archive_extraction(self):
+        with zipfile.ZipFile(self.path, "w") as z:
+            z.writestr("test/private.bin", b"sample")
+            z.writestr("README.txt", b"fiction")
+            z.writestr("../private", b"data")
+        with patch.object(zipfile.ZipFile, "open", side_effect=AssertionError):
+            report = study.document_review(self.path, ".zip")
+        self.assertEqual(report["members"], 3)
+        self.assertEqual(report["notice_names"], 1)
+        self.assertEqual(report["unsafe_paths"], 1)
+        self.assertFalse(report["contents_reviewed"])
+        self.assertNotIn("private", json.dumps(report))
+        self.path.write_bytes(b"bad")
+        self.assertEqual(
+            study.document_review(self.path, ".zip"),
+            dict(contents_reviewed=False, directory_supported=False),
+        )
+
+    def test_retry_cli_is_bounded_to_one_unresolved_locator_per_job(self):
+        receipt = self.folder / "new.json"
+        argv = ["--source-revision", "b" * 40, "--receipt", str(receipt), "--batch"]
+        retry = study.recovery(study.plan())
+        with (
+            patch.dict(os.environ, {"GITHUB_RUN_ID": "4", "GITHUB_RUN_ATTEMPT": "1"}, clear=True),
+            patch.object(study.pmc, "require_source") as guard,
+            patch.object(study.subprocess, "run") as run,
+            patch.object(study, "check", return_value=True) as receive,
+        ):
+            for i in (0, len(retry) - 1):
+                self.assertEqual(study.main([*argv, f"r{i}"]), 0)
+                self.assertEqual(receive.call_args.args[0], [retry[i]])
+                self.assertIn(study.PRIOR, run.call_args.args[0])
+                doc = json.loads(receipt.read_bytes())
+                self.assertEqual(doc["source_id"], retry[i].accession)
+                self.assertEqual(doc["prior_sha256"], study.PRIOR_DIGEST)
+                self.assertEqual(doc["batch_count"], len(retry))
+                self.assertEqual(doc["batch"], i)
+                self.assertEqual(
+                    doc["document_review"], Path(retry[i].name).suffix.lower() in study.DOCUMENTS
+                )
+                self.assertFalse(
+                    doc["publication"] or doc["raw_retained"] or doc["disclosure_approved"]
+                )
+                receipt.unlink()
+            self.assertEqual(guard.call_count, 4)
+            for bad in [
+                "r00",
+                "r",
+                "r-1",
+                "-0",
+                "+1",
+                "r 1",
+                "０",
+                "documents",
+                "r1a",
+                f"r{len(retry)}",
+                "17",
+            ]:
+                with self.assertRaises(ValueError):
+                    study.main([*argv, bad])
+            self.assertEqual(receive.call_count, 2)
+
+    def test_existing_publisher_check_and_prior_identity_both_must_match(self):
+        data = b"arbitrary"
+        sha = study.acq.digest(data)
+        md5 = hashlib.md5(data, usedforsecurity=False).hexdigest()
+        item = replace(example(data), publisher_md5=md5, expected_sha256=None, previous_sha256=sha)
+        report = {"document_review": True, "prior_sha256": study.PRIOR_DIGEST}
+        with patch.object(
+            study.acq, "download", side_effect=lambda _s, p, _b: p.write_bytes(data)
+        ) as receive:
+            self.assertFalse(
+                study.check(
+                    [
+                        replace(item, publisher_md5="f" * 32),
+                        replace(item, previous_sha256="f" * 64),
+                        replace(item, expected_bytes=len(data) + 1),
+                        replace(item, expected_sha256="f" * 64),
+                        item,
+                    ],
+                    self.folder,
+                    report,
+                )
+            )
+            self.assertEqual(receive.call_args.args[2].limits, study.RETRY_LIMITS)
+        self.assertEqual(
+            [r.get("failure_type") for r in report["attempts"]],
+            [
+                "StudyDigestMismatch",
+                "StudyDigestMismatch",
+                "StudySizeMismatch",
+                "StudyDigestMismatch",
+                None,
+            ],
+        )
+        self.assertFalse(list(self.folder.iterdir()))
+
+    def test_document_review_is_identity_gated_and_does_not_emit_file_text(self):
+        payload = b"ordinary header\tno personal data\nStudy Person Phone\t\n"
+        report = {"document_review": True}
+        good = example(payload)
+        bad = replace(good, expected_sha256="f" * 64)
+        with (
+            patch.object(
+                study.acq, "download", side_effect=lambda _s, p, _b: p.write_bytes(payload)
+            ),
+            patch.object(study, "document_review", wraps=study.document_review) as classify,
+        ):
+            self.assertFalse(study.check([bad, good], self.folder, report))
+        self.assertEqual(classify.call_count, 1)
+        failed, approved = report["attempts"]
+        self.assertNotIn("administrative", failed)
+        self.assertNotIn("ordinary", json.dumps(report))
+        self.assertEqual(
+            approved["administrative"], dict(contact_fields=1, contact_fields_with_values=0)
+        )
+        self.assertFalse(list(self.folder.iterdir()))
+
+    def test_unusual_and_corrupt_directories_stay_unassessed(self):
+        with zipfile.ZipFile(self.path, "w") as z:
+            z.writestr("alpha", b"one")
+            z.writestr("bravo", b"two")
+        raw = self.path.read_bytes()
+        for payload in (
+            raw + b"unreviewed",
+            raw.replace(b"bravo", b"alpha"),
+            raw.replace(b"PK\x01\x02", b"oops"),
+        ):
+            self.path.write_bytes(payload)
+            result = study.document_review(self.path, ".zip")
+            self.assertEqual(result, dict(directory_supported=False, contents_reviewed=False))
