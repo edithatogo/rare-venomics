@@ -4,11 +4,13 @@
 
 This is a source-attribution companion for the unchanged original P1 archive.
 Later hosted source metadata and all 23 exported-byte comparisons were received
-on 27 December 2026. All compared exports match. Independent verification and
-source-specific preservation review remain pending on this candidate.
+and independently verified on 27 December 2026. Independent source-specific
+review accepted the unchanged original archive with this separate companion.
 `reviewed_for_publication`, `redistribution_qualified` and
-`publication_eligible` are false in `archive-companion.json`.
-This contribution neither invokes a publisher nor records durable retention.
+`publication_eligible` are true in `archive-companion.json`.
+These describe preservation eligibility. Publication requires a separately
+approved native plan and the existing publisher gates; `publication_performed`
+remains false. This contribution records no durable-retention claim.
 
 The original is GitHub Actions artifact **17315793746** from
 [run 50502417613](https://github.com/edithatogo/rare-venomics/actions/runs/50502417613),
@@ -302,7 +304,10 @@ repository/dataset retention or publisher invocation occurred.
 
 All 23 original function, annotation, membership, native-result and test-grid
 exports have matching byte sizes and SHA256 values. Their exact ordered results
-are recorded in the JSON; independent comparison review remains pending.
+are recorded in the JSON. Reviewer `/root/receive497_evidence` independently
+read both archives, compared all 23 exports directly and matched all twelve
+embedded raw records to their archive bytes. That review is bound to immutable
+evidence commit `c5ab50247f8e4ae94b8a9184518e3a99dc601ae3`.
 These matches establish only that the later observed installation produced the
 same tested exports. They do not establish the original worker's unrecorded
 full SQLite hashes or actual original source dates. Later database metadata and
@@ -312,14 +317,18 @@ The annotation source acknowledgements above distinguish package declarations,
 documented field origins and the unrecovered exact 0.6.1 default-group/column
 recipe. The latter remains a reproducibility limit. The independent source
 review found no demonstrated restriction requiring permission from every
-database named in the vendor column guide; the exact candidate's preservation
-decision remains pending until that review is recorded.
+database named in the vendor column guide. Reviewer
+`/root/native_attribution_review` accepted source-specific preservation against
+evidence commit `91754fd523d5a5db54e44aec74a6481718340bc7`.
+The separate `/root/t07_next_ready` contract review verified the embedded
+identities, manifest, comparison structure and notice pin at that revision.
 
 Historical reproducibility and preservation/licence sufficiency remain
-separate questions. Historical nulls are preserved; the source-specific review
-has not yet made a publication-eligibility decision. Missing original dates
-are not replaced with later dates and are not themselves an automatic legal
-prohibition.
+separate questions. Historical nulls are preserved alongside the positive,
+bounded preservation-eligibility decision. Missing original dates are not
+replaced with later dates and are not themselves an automatic legal prohibition.
+The independent review identities and exact evidence revisions are retained
+in the JSON; none grants scientific or production admission.
 
 ## Licence text provenance and receiving boundary
 
@@ -336,7 +345,9 @@ separate companion and required licence texts in its complete immutable
 readback. The dormant `rv_p1_reference_v1` adapter and its tests are already received in
 the existing publisher. This update receives source evidence into its companion;
 it does not activate a native publication plan. The active publication
-plan remains unchanged; all publication/review eligibility flags remain false.
+plan remains unchanged. Preservation eligibility is recorded, while actual
+publication remains unperformed and requires its own approval and complete
+immutable readback.
 All scientific, sample, performance and production-default admission flags
 remain false. Licence/source preservation does not resolve numerical
 discrepancies or qualify a production method.

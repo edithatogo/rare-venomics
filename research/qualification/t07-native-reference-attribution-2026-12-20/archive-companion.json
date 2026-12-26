@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "record_type": "native_reference_archive_attribution_companion",
-  "status": "held_pending_independent_preservation_review",
+  "status": "source_attribution_reviewed_for_preservation",
   "created_date": "2026-12-20",
   "owner_work_package": "WP-T07-PERFORMANCE-RUST-01",
   "purpose": "Preserve an unchanged original mixed native-reference/engineering archive with source-specific attribution in a separate companion.",
-  "reviewed_for_publication": false,
-  "redistribution_qualified": false,
-  "publication_eligible": false,
+  "reviewed_for_publication": true,
+  "redistribution_qualified": true,
+  "publication_eligible": true,
   "publication_performed": false,
   "scientific_admission": false,
   "sample_admission": false,
@@ -282,7 +282,7 @@
       "primary_declaration_url": "https://bioconductor.org/packages/release/data/annotation/html/IlluminaHumanMethylation450kanno.ilmn12.hg19.html",
       "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/IlluminaHumanMethylation450kanno.ilmn12.hg19_0.6.1.tar.gz",
       "upstream_origin": "The annotation manual identifies Illumina v1.2 annotation/manifest inputs and author-generated SNP-overlap annotations using NCBI dbSNP through UCSC Common SNP tables. Illumina's v1.2 column documentation additionally attributes packaged annotation categories to UCSC, FANTOM4, ENCODE, the Methylation Consortium and HapMap. The original exporter retains all columns returned by the annotation object's default getAnnotation call and subsets rows only. The exact installed 0.6.1 default-group/ordered-column recipe was not separately retained; the inspected maintainer creation recipe declares 0.6.0 and is explanatory evidence only. These acknowledgements do not assign every upstream database to every derived TSV or reconstruct missing historical source dates.",
-      "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice completeness remains subject to the separate review.",
+      "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice sufficiency for the unchanged original archive is addressed by the separate preservation_licence_review.",
       "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
       "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv",
       "source_notice_evidence": {
@@ -3398,7 +3398,7 @@
       }
     },
     "limit": "A later matching subset or full exported table does not recover the historical full SQLite bytes or actual original source dates. Later metadata must not populate these historical fields.",
-    "licence_review_relation": "This historical reproducibility limit is distinct from preservation/licence sufficiency, which requires its own source-specific review and remains undecided here."
+    "licence_review_relation": "This historical reproducibility limit is distinct from preservation/licence sufficiency. The separate preservation_licence_review records the source-specific decision without recovering the historical database identity or dates."
   },
   "later_source_closure": {
     "status": "received_later_installation_metadata",
@@ -3482,7 +3482,7 @@
         "raw_utf8": "package\tversion\trole\trelative_path\tsize_bytes\tsha256\nmissMethyl\t1.44.0\tdescription\tDESCRIPTION\t2358\t12d0312719da7fe38698ac67532d3d711816824d0dd659acbee3be0cae23e9ef\nBiasedUrn\t2.0.12\tdescription\tDESCRIPTION\t1180\t0b3a27282d57eabb5aff231c26132ba9a7d8de5f8b28646f60d6b670088b41a7\nlimma\t3.66.0\tdescription\tDESCRIPTION\t1989\t3b2c9efa676c896bfe42a1de2547ae56f8abf08977f98a28a0c3759aca6093b8\nminfi\t1.56.0\tdescription\tDESCRIPTION\t3361\t5b984aa7c6e156820238ab72c1362dea1d26e2e0b1c6ac6d9f1c3920b4195528\nGO.db\t3.22.0\tdescription\tDESCRIPTION\t548\ta5996756eacf8a8ab86ad6dfc9485607977ced577111c44e058ffe4f33c01c35\norg.Hs.eg.db\t3.22.0\tdescription\tDESCRIPTION\t600\t4f4103a2c907301c2defc150cf339b5789a2841322c1ec2f360ba0574f352372\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tdescription\tDESCRIPTION\t531\t832fbadb94b7a6c9787e31082d0c1fe06a235b8e5a27573f464047fef3aff143\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/datalist\t286\t1172826c847757286c4a7afb6ed278364cfe35611467ec5208bebb8c1a428a54\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rdb\t92933432\t59cbadaceb9f58443d71c78edcffc40eeb054f7da45e305df3ab015eed437ba0\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rds\t256\tce8117d3676b08738896be3c7de340cc85d9bb40f1485e706dc28086fed5ef5f\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rdx\t456\te8d602fcd5f4048b00098e42974383a02740a2ada362caf8365169fb5f22a3b6\nGO.db\t3.22.0\tannotation_database\textdata/GO.sqlite\t73560064\tccdb10199a59103c051dabe04f4f89445be1fb804d7b8889eed4f75b0a9b787b\norg.Hs.eg.db\t3.22.0\tannotation_database\textdata/org.Hs.eg.sqlite\t423485440\t8f036569a229574e9d23c73e8ccf7246e0797b64f9d224cc75fed5de891c8a09\n"
       }
     ],
-    "relation_to_original": "If the original export bytes match, later metadata describes a separately observed installation of the pinned package versions that produced those same tested outputs. It is not attributed retroactively to the original worker.",
+    "relation_to_original": "All 23 required original exports match. The received metadata describes a separately observed installation of the pinned package versions that produced those tested outputs; it is not attributed retroactively to the original worker.",
     "received_repository": "edithatogo/rare-venomics",
     "received_repository_id": 1467227964,
     "received_workflow_path": ".github/workflows/performance-rust-qualification.yml",
@@ -3669,7 +3669,7 @@
     }
   },
   "original_byte_linkage": {
-    "status": "compared_tested_exports_pending_independent_review",
+    "status": "verified_tested_exports_only",
     "required_original_members": [
       {
         "path": "reference-qualification/meth-enrichment/native-function-estimatePWF.R",
@@ -3858,16 +3858,42 @@
     ],
     "source_package_declarations_match": true,
     "all_required_export_bytes_match": true,
-    "independent_reviewer": null,
-    "reviewed_source_revision": null,
+    "independent_reviewer": "/root/receive497_evidence",
+    "reviewed_source_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
     "source_dates_inferred_from_package_versions": false,
-    "historical_database_hashes_inferred_from_export_matches": false
+    "historical_database_hashes_inferred_from_export_matches": false,
+    "independent_review": {
+      "review_id": "t07-native-reference-independent-byte-receiving-2026-12-27",
+      "reviewer": "/root/receive497_evidence",
+      "reviewed_date": "2026-12-27",
+      "evidence_revision": "c5ab50247f8e4ae94b8a9184518e3a99dc601ae3",
+      "evidence_companion_git_blob": "e8089d7b01cb690504d7d02fe7bdba51c00a57db",
+      "outcome": "passed",
+      "actual_archive_payloads_read": true,
+      "original_all_137_member_sizes_crc32_sha256_verified": true,
+      "later_complete_archive_size_sha256_verified": true,
+      "later_all_153_central_directory_paths_types_uniqueness_checked": true,
+      "later_selected_member_count": 45,
+      "later_selected_expanded_bytes": 64464436,
+      "later_unrelated_members_individually_crc_checked": false,
+      "direct_chunkwise_original_export_comparisons": 23,
+      "byte_identical_exports": 23,
+      "raw_metadata_records_compared_directly": 12,
+      "source_manifest_entries_verified": 38,
+      "installed_input_inventory_rows": 13,
+      "installed_description_identities_cross_matched": 7,
+      "tracked_exporter_hashes_verified": true,
+      "retained_checkout_revisions_verified": true,
+      "local_repository_or_dataset_retention": false,
+      "project_code_executed": false,
+      "inspection_correction": "Before the complete pass, the reviewer corrected a transcribed original expanded total (65,595,204 to 65,955,204) and an overly broad assertion that all explanatory subobjects were unchanged. Both were review-setup assumptions, not archive defects. The final complete inspection succeeded."
+    }
   },
   "preservation_licence_review": {
-    "status": "pending",
-    "decision": null,
-    "reviewer": null,
-    "evidence_revision": null,
+    "status": "accepted_source_specific_preservation",
+    "decision": "eligible_unchanged_original_archive_with_companion",
+    "reviewer": "/root/native_attribution_review",
+    "evidence_revision": "91754fd523d5a5db54e44aec74a6481718340bc7",
     "required_review": [
       "Confirm the complete 137-member map and source-specific terms/notice content.",
       "Independently verify the received ten bounded metadata outputs, two boundary files, installed declarations and 23 exported-original byte comparisons.",
@@ -3877,11 +3903,38 @@
       "Review an exact per-artifact bounded profile through the existing publisher, then independently verify immutable complete remote readback if publication is separately approved."
     ],
     "annotation_notice_question": {
-      "status": "candidate_notices_added_pending_exact_review",
+      "status": "addressed_with_source_notices_and_explicit_reproducibility_limit",
       "resolution": "Retain the package's affirmative Artistic-2.0 declaration with named source origins, source-use links and qualifications. The unrecovered exact 0.6.1 default-group/ordered-column recipe is a reproducibility limitation, not an inferred licence prohibition.",
       "exact_0_6_1_default_group_column_recipe_recovered": false,
       "demonstrated_licence_conflict": false,
-      "final_independent_review_pending": true
+      "final_independent_review_pending": false
+    },
+    "reviewed_date": "2026-12-27",
+    "review_type": "actual_independent_agent_source_review",
+    "decision_scope": "The unchanged original artifact and separate source-specific companion/licence set are eligible for preservation. This is not publication authorization, completed publication, scientific/sample admission, performance acceptance or production qualification.",
+    "findings": [
+      "All seven received installed DESCRIPTION version/licence/author declarations agree with the component records.",
+      "Original member mapping, function-specific attribution, seven full licence-text pins and original source declarations remain preserved.",
+      "The native GO path uses org.Hs.egGO2ALLEGS and GO.db GOID/ONTOLOGY/TERM; native flattening selects Entrez/SYMBOL. KEGG, Ensembl and UniProt entries in the later database's metadata do not imply those complete sources were exported.",
+      "Annotation notices retain the affirmative Artistic-2.0 package declaration, documented upstream origins and source-use qualifications without substituting the explanatory 0.6.0 recipe for installed 0.6.1.",
+      "No blocking source-notice issue was found for this bounded unchanged-archive preservation decision.",
+      "The review reads committed source, metadata and notices; actual archive-payload comparison is supplied by the separate independent byte-receiving review."
+    ],
+    "limitations": [
+      "Historical full SQLite hashes, database metadata and upstream source dates were not recorded by the original worker and remain null.",
+      "The exact installed 0.6.1 default-group/ordered-column recipe was not separately retained; no new column inventory or RDS deserialization is claimed.",
+      "The active publication plan remains synthetic-only. A concrete native plan, existing publisher preflight, separate publication approval and immutable complete remote readback remain outstanding."
+    ],
+    "contract_review": {
+      "reviewer": "/root/t07_next_ready",
+      "reviewed_date": "2026-12-27",
+      "evidence_revision": "91754fd523d5a5db54e44aec74a6481718340bc7",
+      "outcome": "consistent_with_existing_native_source_receiving_contract",
+      "embedded_metadata_identities_recomputed": true,
+      "original_export_linkage_structure_verified": true,
+      "notice_size_sha256_recomputed": true,
+      "archive_payloads_read": false,
+      "scope": "Static contract/provenance review and in-memory hashing of embedded text; independent of the archive-payload review and source-specific licence decision."
     }
   },
   "deferred_profile_proposal": {
@@ -3899,15 +3952,13 @@
     "publisher_modified_by_this_contribution": false
   },
   "remaining_evidence": [
-    "Independent verification of the recorded original-export byte linkage and later installed metadata.",
-    "Exact-candidate source-specific preservation/licence decision on the added notices; historical database/date nulls and the unrecovered exact annotation recipe remain explicit.",
-    "Review the concrete native preservation plan through the existing dormant rv_p1_reference_v1 adapter and sole-publisher preflight; the current synthetic publication plan is unchanged.",
-    "Explicit publication approval and immutable full remote readback before any durable-retention claim."
+    "Review a concrete native preservation plan that pins this completed companion and preserves the unchanged original archive through the existing dormant rv_p1_reference_v1 adapter; the active synthetic publication plan is unchanged.",
+    "Run the existing sole-publisher preflight on the exact receiving source, obtain separate publication approval, and verify immutable complete remote readback before claiming durable retention."
   ],
   "companion_author": "/root",
   "companion_notice": {
     "path": "research/qualification/t07-native-reference-attribution-2026-12-20/NOTICE.md",
-    "size_bytes": 18844,
-    "sha256": "b2e827ab7c18b77e27d30f9eeaca375da5d1d365df02cbcc23ffa62e5e22ceec"
+    "size_bytes": 19635,
+    "sha256": "2e9efb6cd844d6d1425aef6ef69af8e742e1db85cd5fc4a3287165abaf3df9d9"
   }
 }
