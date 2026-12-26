@@ -111,7 +111,7 @@ def compute_cell_id(
     )
 
 
-def _extract_datasets(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+def extract_datasets(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
     l0 = snapshot["layers"]["layer_0_provenance"]
     datasets: list[dict[str, Any]] = []
     for node in cast(list[dict[str, Any]], l0["nodes"]):
@@ -166,7 +166,7 @@ def plan_factorial_cells(
 
     graph_rev = lhg.input_graph_rev(snapshot)
     execution_binding = source_contract(root)
-    datasets = _extract_datasets(snapshot)
+    datasets = extract_datasets(snapshot)
     ep.require(
         any(d["descriptor_kind"] == "dataset" for d in datasets),
         "No Silver datasets in the input graph",
@@ -437,6 +437,9 @@ def _shard_receipt(
 
 SOURCE_PATHS = (
     "scripts/factorial_pipeline.py",
+    "scripts/medallion_gold.py",
+    "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+    "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
     "scripts/layered_hybrid_graphrag.py",
     "scripts/silver_feature_lake.py",
     "scripts/dataset_backup_inventory.py",
@@ -449,6 +452,10 @@ SOURCE_PATHS = (
     "research/registries/analysis-tranches.json",
     "research/experiments/pipeline.json",
 )
+HISTORICAL_REVISIONS = {
+    "first-results": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+    "vit": "0471b1d2822a939a3de088d9f62f6a77e24e07b5",
+}
 RESULT_RECEIVERS: dict[str, dict[str, str]] = {
     "first-results": {
         "release_id": "2026-12-11-venomics-first-results",
@@ -738,8 +745,11 @@ def receive_historical_result(receiver: str, revision: str, *, root: Path = ROOT
     ep.sha(revision, 40)
     contract = historical_result_contract(receiver, root)
     registration = contract["registration"]
-    if registration["mode"] == "reuse":
-        ep.require(registration["revision"] == revision, "result reuse revision changed")
+    ep.require(
+        revision == HISTORICAL_REVISIONS[receiver]
+        and (registration["mode"] != "reuse" or registration["revision"] == revision),
+        "result reuse revision changed",
+    )
     publisher_path = str(root / "tools/hf-release")
     if publisher_path not in sys.path:
         sys.path.insert(0, publisher_path)
@@ -756,12 +766,21 @@ def receive_historical_result(receiver: str, revision: str, *, root: Path = ROOT
     # Control objects and every output are actually read back, never inferred from a URI.
     for obj in (contract["n2_object"], contract["execution_object"]):
         receive(obj)
-    outputs: list[dict[str, Any]] = []
     for name, expected in sorted(contract["expected_outputs"].items()):
         obj = contract["selected_objects"][name]
         _verify_result_object(receive(obj), obj, expected)
-        outputs.append({key: expected[key] for key in ("path", "size_bytes", "sha256")})
     ep.require(historical_result_contract(receiver, root) == contract, "receiving source changed")
+    return expected_historical_receipt(receiver, contract)
+
+
+def expected_historical_receipt(receiver: str, contract: dict[str, Any]) -> dict[str, Any]:
+    """Reference fields only. A matching document alone is not proof of remote readback."""
+    registration = contract["registration"]
+    revision = HISTORICAL_REVISIONS[receiver]
+    outputs = [
+        {key: expected[key] for key in ("path", "size_bytes", "sha256")}
+        for _, expected in sorted(contract["expected_outputs"].items())
+    ]
     n2 = contract["n2_object"]
     result = {
         "schema_version": 1,

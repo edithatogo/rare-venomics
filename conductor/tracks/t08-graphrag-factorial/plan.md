@@ -227,3 +227,19 @@ proposing Iceberg, DuckLake, array storage or distributed execution.
 
 [bronze-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md
 [bronze-verified]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md
+
+## 26 December Gold reconciliation
+
+The [Gold receiver][gold] joins the four reviewed Silver releases to their
+six original manifests. It also indexes 15 earlier report scopes. These
+inventories remain separate from the 450 metadata decisions. A complete
+cold run accounts for all eight eligible shards. A verified cache can supply
+the 41 metadata receipts while keeping 302 holds and 107 inapplicable
+decisions. All 450 scientific holds remain explicit.
+
+Only two original frozen consumers may replay on trusted main after explicit
+opt-in. The public projection contains metadata only. Review the run-specific
+evidence before claiming deployment, numerical execution or a cache hit.
+No broader scientific status changes here.
+
+[gold]: ../../../research/qualification/medallion-gold-2026-12-26/README.md

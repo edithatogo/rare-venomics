@@ -41,6 +41,12 @@ on:
       - 'scripts/factorial_pipeline.py'
       - 'scripts/scientific_tranche_pipeline.py'
       - 'scripts/gold_result_index.py'
+      - 'scripts/medallion_gold.py'
+      - 'scripts/tests/test_medallion_gold.py'
+      - 'scripts/tests/test_factorial_pipeline.py'
+      - 'tools/hf-release/gold_release.py'
+      - 'tools/hf-release/tests/test_gold_release.py'
+      - 'research/qualification/medallion-gold-2026-12-26/**'
       - 'scripts/tests/test_scientific_tranche_pipeline.py'
       - 'scripts/tests/test_gold_result_index.py'
       - 'scripts/tests/test_modular_workflows.py'
@@ -198,6 +204,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      reconciliation-sha256: ${{ steps.reconcile.outputs.reconciliation-sha256 }}
     permissions:
       contents: read
     steps:
@@ -237,6 +244,7 @@ jobs:
           printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/medallion/factorial-plan.json | sha256sum --check --strict
       - name: Receive every same-run shard attempt without overwriting retries
         id: attempts
+        if: needs.graphrag.outputs.shard-count != '0' || github.run_attempt > 1
         continue-on-error: true
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
         with:
@@ -251,10 +259,15 @@ jobs:
           destination="$RUNNER_TEMP/factorial-reconciliation"
           mkdir -p "$destination/receipts"
           receipts=()
-          while IFS= read -r -d '' path; do
-            receipts+=(--receipt "$path")
-          done < <(find "$destination/receipts" -type f -name tranche-receipt.json -print0 | sort -z)
+          # A warm retry can follow a cold attempt. Keep earlier receipts in
+          # the archive for the independent cold-plan check in gold-catalogue.
+          if [ "$(jq .shard_count artifacts/medallion/factorial-plan.json)" -gt 0 ]; then
+            while IFS= read -r -d '' path; do
+              receipts+=(--receipt "$path")
+            done < <(find "$destination/receipts" -type f -name tranche-receipt.json -print0 | sort -z)
+          fi
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py reconcile --snapshot artifacts/medallion/graphrag-snapshot.json --plan artifacts/medallion/factorial-plan.json "${receipts[@]}" --out "$destination/reconciliation.json"
+          printf 'reconciliation-sha256=%s\n' "$(sha256sum "$destination/reconciliation.json" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Retain reconciliation status even when the receiver could not start
         if: always()
         env:
@@ -269,8 +282,12 @@ jobs:
           mkdir -p "$destination"
           status=incomplete
           if [ "$HANDOFF_OUTCOME" = success ] && [ "$RECONCILIATION_OUTCOME" = success ]; then
-            if [[ "$EXPECTED_SHARD_COUNT" == 0 && "$MATRIX_RESULT" == skipped ]] ||
-               [[ "$EXPECTED_SHARD_COUNT" =~ ^[1-9][0-9]*$ && "$MATRIX_RESULT" == success && "$ATTEMPTS_OUTCOME" == success ]]; then
+            if [[ "$EXPECTED_SHARD_COUNT" == 0 && "$MATRIX_RESULT" == skipped ]]; then
+              if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$ATTEMPTS_OUTCOME" == skipped ]] ||
+                 [[ "$GITHUB_RUN_ATTEMPT" -gt 1 && "$ATTEMPTS_OUTCOME" == success ]]; then
+                status=metadata_complete
+              fi
+            elif [[ "$EXPECTED_SHARD_COUNT" =~ ^[1-9][0-9]*$ && "$MATRIX_RESULT" == success && "$ATTEMPTS_OUTCOME" == success ]]; then
               status=metadata_complete
             fi
           fi
@@ -393,6 +410,7 @@ jobs:
           printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/scientific/plan.json | sha256sum --check --strict
           test "$(jq -r .source_revision artifacts/scientific/plan.json)" = "$GITHUB_SHA"
           test "$(jq -r .orchestration_run_id artifacts/scientific/plan.json)" = "$GITHUB_RUN_ID"
+          test "$(jq -r .orchestration_run_attempt artifacts/scientific/plan.json)" = "$GITHUB_RUN_ATTEMPT"
           test "$(jq -r .execution_enabled artifacts/scientific/plan.json)" = true
       - name: Reuse verified cache or dispatch the unchanged fixed workflow
         env:
@@ -412,6 +430,9 @@ jobs:
 
   scientific-reconcile:
     name: Reconcile scientific families into typed immutable Gold
+    outputs:
+      artifact-id: ${{ steps.export.outputs.artifact-id }}
+      manifest-sha256: ${{ steps.scientific-receive.outputs.manifest-sha256 }}
     needs: [scientific-plan, scientific-family]
     if: always() && needs.scientific-plan.result == 'success'
     runs-on: ubuntu-24.04
@@ -445,6 +466,7 @@ jobs:
           printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/scientific/plan.json | sha256sum --check --strict
           test "$(jq -r .source_revision artifacts/scientific/plan.json)" = "$GITHUB_SHA"
           test "$(jq -r .orchestration_run_id artifacts/scientific/plan.json)" = "$GITHUB_RUN_ID"
+          test "$(jq -r .orchestration_run_attempt artifacts/scientific/plan.json)" = "$GITHUB_RUN_ATTEMPT"
       - name: Receive all same-run scientific attempts and retries
         id: scientific-attempts
         continue-on-error: true
@@ -465,6 +487,7 @@ jobs:
             attempts+=(--attempt-dir "$(dirname "$path")")
           done < <(find "$destination/attempts" -mindepth 2 -maxdepth 2 -type f -name receipt.json -print0 | sort -z)
           uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/scientific_tranche_pipeline.py reconcile --plan artifacts/scientific/plan.json "${attempts[@]}" --out artifacts/scientific/gold --receipt "$destination/reconciliation.json"
+          printf 'manifest-sha256=%s\n' "$(sha256sum artifacts/scientific/gold/output-manifest.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Retain scientific reconciliation status
         if: always()
         env:
@@ -487,6 +510,7 @@ jobs:
           printf '{"schema_version":1,"record_type":"scientific_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","matrix_result":"%s","execution_enabled":"%s","scientific_admission":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$MATRIX_RESULT" "$SCIENTIFIC_EXECUTION_ENABLED" > "$destination/workflow-status.json"
           test "$status" = complete
       - name: Retain exact immutable Gold bundle
+        id: export
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -500,5 +524,71 @@ jobs:
         with:
           name: medallion-scientific-reconciliation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/scientific-reconciliation/
+          if-no-files-found: error
+          retention-days: 14
+
+  gold-catalogue:
+    name: Verify the complete Gold catalogue and disclosure boundary
+    needs: [graphrag, reconcile, scientific-reconcile]
+    if: >-
+      always() && !cancelled() &&
+      needs.graphrag.result == 'success' && needs.reconcile.result == 'success' &&
+      needs.scientific-reconcile.result == 'success' &&
+      github.repository == 'edithatogo/rare-venomics' && github.repository_id == '1467227964' &&
+      ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') ||
+      (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - *graph-inputs
+      - *graph-check
+      - name: Receive this attempt's complete metadata reconciliation
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.reconcile.outputs.artifact-id }}
+          path: ${{ runner.temp }}/gold-metadata
+          merge-multiple: true
+      - name: Receive this attempt's complete scientific carrier
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.scientific-reconcile.outputs.artifact-id }}
+          path: ${{ runner.temp }}/gold-science
+          merge-multiple: true
+      - name: Rebuild public metadata and check each typed row
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_METADATA: ${{ needs.reconcile.outputs.reconciliation-sha256 }}
+          EXPECTED_SCIENCE: ${{ needs.scientific-reconcile.outputs.manifest-sha256 }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          [[ "$EXPECTED_METADATA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$EXPECTED_SCIENCE" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$EXPECTED_METADATA" "$RUNNER_TEMP/gold-metadata/reconciliation.json" | sha256sum --check --strict
+          printf '%s  %s\n' "$EXPECTED_SCIENCE" "$RUNNER_TEMP/gold-science/output-manifest.json" | sha256sum --check --strict
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/medallion_gold.py build \
+            --graph artifacts/medallion --metadata "$RUNNER_TEMP/gold-metadata" \
+            --scientific "$RUNNER_TEMP/gold-science" --out artifacts/public-gold
+      - name: Retain the closed metadata projection separately
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-public-gold-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/public-gold/
           if-no-files-found: error
           retention-days: 14

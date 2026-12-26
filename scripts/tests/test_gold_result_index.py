@@ -279,18 +279,18 @@ class GoldResultIndexTests(unittest.TestCase):
             gold.expected_outputs("other")
         arrow = SimpleNamespace(__version__=gold.PYARROW_VERSION)
         with mock.patch.object(gold.importlib, "import_module", side_effect=[arrow, "parquet"]):
-            self.assertEqual(gold._arrow(), (arrow, "parquet"))
+            self.assertEqual(gold.arrow_libraries(), (arrow, "parquet"))
         with mock.patch.object(
             gold.importlib, "import_module", return_value=SimpleNamespace(__version__="unqualified")
         ):
             with self.assertRaises(ValueError):
-                gold._arrow()
+                gold.arrow_libraries()
 
     def test_parquet_boundary_schema_hash_and_logical_order(self):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(gold, "arrow_libraries", return_value=(pa, pq)),
         ):
             path = Path(tmp) / gold.INDEX_NAME
             receipt = gold.write_index([self.row], path)
@@ -316,7 +316,7 @@ class GoldResultIndexTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(gold, "arrow_libraries", return_value=(pa, pq)),
         ):
             path = Path(tmp) / gold.INDEX_NAME
             raw = b"PAR1testPAR1"
@@ -344,7 +344,7 @@ class GoldResultIndexTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(gold, "arrow_libraries", return_value=(pa, pq)),
         ):
             path = Path(tmp) / "metadata.parquet"
             path.write_bytes(b"bounded compressed bytes")
@@ -416,7 +416,7 @@ class GoldResultIndexTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(gold, "expected_outputs", return_value=self.task["expected_outputs"]),
         ):
             root = Path(tmp)
