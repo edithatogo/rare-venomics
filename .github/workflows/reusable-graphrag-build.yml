@@ -60,6 +60,21 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py build --out artifacts/medallion/graphrag-snapshot.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py verify-gate --snapshot artifacts/medallion/graphrag-snapshot.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py verify-hf-range --snapshot artifacts/medallion/graphrag-snapshot.json --max-objects 2 --out artifacts/medallion/hf-range-check.json
+      - name: Verify reviewed Silver addresses on the public graph
+        if: >-
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.repository_id == '1467227964' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') ||
+          (github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')))
+        env:
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          directory=research/qualification/silver-multimodality-2026-12-26
+          runner=(uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 python)
+          "${runner[@]}" -m unittest discover -s "$directory" -p test_receive_plan.py
+          "${runner[@]}" "$directory/receive_plan.py" | tee artifacts/medallion/silver-range-check.json
       - name: Receive the two fixed complete historical result families
         if: >-
           github.repository == 'edithatogo/rare-venomics' &&

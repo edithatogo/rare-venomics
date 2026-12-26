@@ -11,6 +11,12 @@ F04 tracks. The [dependency graph][dependencies] remains the sole milestone
 readiness record. P01-P12, SR, QC and EN labels below identify work units, not
 new canonical milestones or a second acceptance ledger.
 
+Start with the [reconciled programme and owner mapping][rust-reconciled].
+The E1–E6 intake and reusable-omics catalogue feed the existing P01–P12
+programme; they are not separate implementation queues.
+
+[rust-reconciled]: #bounded-implementation-sequence-and-owner-mapping
+
 ## 26 December 2026: Rust expansion review intake
 
 ### Purpose and receiving boundary
@@ -271,10 +277,16 @@ Preserve integer counts as integers and exact decisions where required.
 Avoid forcing expression summaries into methylation-specific QC or starting
 a universal omics matrix/inference framework.
 
-Retain the current named exchange files where they suffice. If a measured
-consumer requires Arrow/Parquet exchange, reuse an existing format engine and
-qualify axis order, nulls, values, masks and round trips. A new serialization
-format or mandatory database is not a prerequisite for this review.
+Retain the current named exchange files where they suffice. First inspect the
+existing T08 [expression][rust-expression] and [CPIC][rust-cpic] Silver
+implementations and [schema registry][rust-silver-schema], received after this
+intake's original source snapshot. Extend their existing owner boundary only
+for a demonstrated gap. Their materialization and reference projections do
+not establish a new statistical method or scientific admission.
+
+If a measured consumer requires another Arrow/Parquet exchange, reuse an
+existing format engine and qualify axis order, nulls, values, masks and round
+trips. A new serialization format or mandatory database is not a prerequisite.
 
 #### E4: Extend enrichment qualification before adding another engine
 
@@ -587,10 +599,12 @@ scope after a change without launching unrelated analyses.
 
 Reuse [the existing Nextflow boundary][oc-nextflow] and
 [WP-T00-NEXTFLOW-01][oc-nextflow-package].
-The received scope covers two existing synthetic Silver commands and their
+The Nextflow receipt covers two existing synthetic Silver commands and their
 direct-command comparisons on a standard GitHub Actions runner. It establishes
-no production migration, durable resume, scientific admission or completion of
-the broader modular-workflow milestone.
+no production migration, durable resume or scientific admission. Separately,
+the canonical registry now records `T00.modular_workflows` complete for its
+received reusable-workflow architecture. Reuse that completed scope; a new
+consumer still needs its own method and execution qualification.
 
 The numerical/assay libraries remain independent of Nextflow channels,
 process state and executors. Use stable command-line and file/manifest
@@ -620,35 +634,130 @@ named admitted workload demonstrates a missing execution capability.
 
 ### Bounded implementation sequence and owner mapping
 
-The E1–E6 review remains the immediate task. Use this classification to assess
-those proposals; it does not create a second implementation queue.
+**Reconciled 27 December 2026, Australia/Brisbane**, against integration base
+`8b0a395665fb1570ac08abc5fe0e59900b9c7a6a`. This is the current routing
+decision for the existing Rust programme. E1–E6 identify candidate changes;
+the 13 foundational and 14 method areas identify discovery coverage. Neither
+defines another implementation queue or a set of approved dependencies.
 
-1. Reconcile current functions, callers, accepted scope and missing evidence in
-   the existing T07 plan. Retain the E2-before-E1 counterproposal above.
-2. At the first selected caller, specify only the missing semantic contract
-   and keep its current established backend/reference. T01/V01/V02 retain
-   source, subject/event/specimen identity and admission; T06/T07 retain their
-   actual scientific/method boundaries.
-3. Compare function-level reuse of the current crates, bixverse/edge-rs or
-   another suitable upstream against a small same-language change and a
-   bounded Rust extension. Include licences, compiler compatibility,
-   maintenance, deployment and measured resources.
-4. Implement at most the warranted coherent increment, with complete reference
-   comparisons and the evidence required by its claim. Numerical producer
-   changes remain with the existing limma owner; central measurement policy
-   remains with repository-standards F04.
-5. Extend the existing T00 workflow boundary only for an observed consumer
-   need. Keep T08 catalogue/Silver and T09 trusted publication responsibilities.
-   Extract a wider shared interface after a real second consumer demonstrates
-   matching semantics.
-6. Release only the supported method/recipe/options with exact evidence and
-   rollback. Existing source, N0/N1, qualification and observation holds remain
-   with their owners; this documentation changes no dependencies.json state.
+#### Reading order and source of authority
 
-The fresh reviewer should return a revised priority order, reuse/extend/defer
-disposition, strongest competing approach, smallest path scope, owner,
-acceptance evidence and unresolved prerequisites. A decision to retain the
-current architecture and add no Rust code is an acceptable result.
+1. The current scientific consumer and frozen method contract determine the
+   need. The [capability crosswalk][rust-crosswalk] identifies the existing
+   owner and first useful reuse boundary.
+2. [Canonical dependencies][rust-state] and exact source/input/run receipts
+   determine readiness. The scoped T07 milestones and
+   `T00.modular_workflows` are complete at this snapshot. The active
+   performance/Rust package and `A05.advanced_verification` /
+   `A07.operational_maturity` retain their unresolved scopes. A completed
+   native route is not evidence for every optional Rust replacement.
+3. This plan's P01–P12 work units provide the execution and qualification
+   framework. Apply the stages affected by the selected change; do not restart
+   every stage or treat every historical unchecked box as missing work.
+4. The [migration programme][migration], [original port roadmap][rust-roadmap],
+   [candidate audit][rust-audit], [workspace design][rust-workspace-design]
+   and [language policy][rust-language] retain their method requirements,
+   alternatives and dated evidence. Their old inventory or pending statements
+   do not override newer source and receiving records. Read the actual Cargo
+   manifests before treating an illustrative crate layout as implemented.
+
+This resolves the apparent conflict between older descriptions of QC,
+enrichment or references as planned/pending and their later bounded receiving.
+Keep the earlier observations and failures; do not rewrite them as if the
+later implementation had existed at the time. The current source inventory
+above and its receipts identify what can be reused. The five existing
+numerical crates and separate catalogue are not a six-crate backlog.
+
+Ponytail selection follows the actual need: retain a suitable existing
+function/backend, make the smallest useful change, reuse a suitable upstream
+component, or add a bounded Rust implementation for an unmet requirement.
+Apply Rust preference among scientifically suitable choices under the
+language policy. Correctness is mandatory; a concrete deployment or
+maintenance benefit may justify a change without a speed claim.
+
+#### Proposal-to-programme routing
+
+This table routes work, not status or path reservations. Each implementation
+must recheck the current package writers and live PRs before claiming paths.
+
+| Proposal | Existing work units | Existing owner and activation boundary |
+| --- | --- | --- |
+| E1: complete-run QC | P07, then applicable P09/P11 if reopened | The E1 demand decision retains the native route and defers a new Rust adapter. T07 reopens only for a named unmet consumer; RD keeps its orchestration implementation. |
+| E2: descriptive summaries | P01; relevant P03 measurement; P09/P11 | T06 keeps transforms, pairing, biological units and scientific use. T07 receives any warranted shared numerical/type boundary. P06 applies only if the change makes a performance claim. |
+| E3: measurement contracts | P01 and the selected consumer's P09/P11 | T07 retains types, I/O and method exchange; T08 retains catalogue/Silver schemas. A local checked type or existing file contract may suffice. |
+| E4: enrichment coverage | P08–P11 within their applicable scope | T07/meth-enrichment continues its existing mapping, bias, tails and family work. New platforms, regions or methods require a selected consumer and explicit scope. |
+| E5: specialist methods | P12 trigger, then P01 for an activated candidate | Existing numerical producers retain their methods. Limma stays with its external owner; T06/T07 retain the selected study/consumer boundary. No new method follows from catalogue availability. |
+| E6: workflow and wider methods | Existing T00 workflow lane; relevant P02/P10; P12 for later methods | T00 owns orchestration/Nextflow, T08 catalogue/Silver, T09 trusted publication and repository-standards F04 shared measurement policy. Reuse their received components. |
+
+The broader omics layers map onto those same responsibilities: measurement
+semantics and computational interfaces enter E3 only when needed; assay and
+statistical procedures enter their existing E1/E2/E4/E5 owners; recipes retain
+their study owners; execution/evidence reuse E6 and P02/P09–P12. A catalogue
+row is not an instruction to create a crate, install a backend or run a study.
+
+The older SeSAMe layout's `meth-bayes`, `meth-limma`, `meth-ml`,
+`meth-ffi` and `meth-cli` remain design candidates, not missing mandatory
+scaffolding. Preserve limma's numerical implementation and separately owned
+qualification. Shared algebra candidates such as faer do not authorize
+replacing its rank, tail or empirical-Bayes semantics. Assess a selected
+function from bixverse/edge-rs or another upstream only when it can meet the
+actual missing contract; do not adopt a broad facade by default.
+
+#### Immediate order and next bounded decision
+
+Continue ready, unresolved work already admitted to the existing T07 package.
+Use its receipts to distinguish supported-domain, full-consumer, release,
+update/rollback and observation gaps from code already implemented. Preserve
+the frozen limma observation window; a new document or synthetic rerun earns
+no observation day, genuine update cycle or scientific acceptance.
+
+The E1 demand decision above has now concluded **retain the native route;
+defer a new Rust adapter**. Preserve that assessment and its reopening
+criteria; do not schedule it again as unassessed work. Its documentation
+receiving is separate from implementation or scientific acceptance.
+
+**E2 is the next independent expansion assessment.** This is consistent with
+the earlier E2-before-E1 counterproposal and the completed E1 demand review.
+It is not an instruction to port the summaries. A small shared Python helper
+remains a serious first option, with a Rust component justified by actual
+integration, deployment or maintenance benefit.
+
+E3 is a dependency only where the selected increment exposes a real contract
+gap. Check [the Silver publication receipt][rust-silver-receipt] before
+designing an expression or pharmacogenomic adapter: the VenomSeq raw-count
+and CPIC reference routes already have separate `published_verified` receipts,
+including immutable Hub revisions and complete remote checks. Reuse those
+T08/T09 routes. Their recorded `scientific_admission` and
+`participant_measurements` remain false. Publication does not supply an
+expression model, observed participant genotypes, clinical linkage or an N1
+freeze. E4 continues its existing programme where it completes current scope;
+wider enrichment, E5 and broad E6 methods stay conditional.
+
+The next bounded decision is a comparison at the two existing T06 summary
+consumers: identify the shared operations after their different transforms,
+compare retaining them, a small Python helper and a Rust boundary, and state
+the smallest useful choice with its maintenance/deployment cost and exact
+qualification requirements. Keep independent references independent.
+Return that decision in the current owner context; select implementation
+paths only after checking ownership and the actual supported scope.
+
+This order does not make an independent T06 improvement wait for every
+optional T07 maturity task, and no optional port delays an already qualified
+scientific route. A decision to add no Rust code is valid. Clinical/source
+admission, full families, tolerances, rollback and scientific N0/N1 remain
+with their existing owners. This reconciliation changes no dependency status,
+backend default, licence boundary or runtime implementation.
+
+[rust-crosswalk]: ../../capability-crosswalk.md
+[rust-state]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/conductor/dependencies.json
+[rust-roadmap]: ../../../research/rust-port-roadmap.md
+[rust-audit]: ../../../research/rust-candidate-audit.md
+[rust-workspace-design]: ../../../research/contracts/sesame-rs-workspace.md
+[rust-language]: ../../../research/language-dependency-triage.md
+[rust-expression]: ../../../scripts/expression_silver.py
+[rust-cpic]: ../../../scripts/cpic_silver.py
+[rust-silver-schema]: ../../../research/registries/silver-layer-schemas.json
+[rust-silver-receipt]: https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json
 
 ### Sources for the reusable-components brief
 

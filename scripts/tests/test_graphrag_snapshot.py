@@ -235,6 +235,13 @@ class GraphSnapshotTests(unittest.TestCase):
             snapshot.graph.sfl.received_public_aggregate(self.root)["receipt_path"], paths
         )
         self.assertIn(snapshot.graph.sfl.METHYLATION_RECEIPT, paths)
+        self.assertIn(snapshot.graph.sfl.MULTIMODAL_RECEIPT, paths)
+        for name in ("received_expression", "received_pgx_reference"):
+            ref = snapshot.graph.sfl.received_publications(self.root)[name]
+            assert ref is not None
+            self.assertIn(ref["normalization_path"], paths)
+            for release in ref["source_manifests"]:
+                self.assertIn(f"research/releases/{release}/manifest.json", paths)
         self.assertIn(snapshot.graph.dbi.archive.CATALOGUE_PATH, paths)
         self.assertTrue(any(path.startswith("conductor/work-packages/") for path in paths))
         for row in actual:

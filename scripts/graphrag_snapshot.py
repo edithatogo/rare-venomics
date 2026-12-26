@@ -136,6 +136,12 @@ def source_inventory(root: Path) -> list[Record]:
     for ref in graph.sfl.received_publications(root).values():
         if ref is not None:
             names.add(ref["receipt_path"])
+            if "normalization_path" in ref:
+                names.add(ref["normalization_path"])
+                names.update(
+                    f"research/releases/{release}/manifest.json"
+                    for release in ref["source_manifests"]
+                )
     studies = read_record(root / graph.sgs.PLAN)
     names.update(row["path"] for row in studies["evidence"])
     packages = root / "conductor/work-packages"

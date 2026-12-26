@@ -106,6 +106,10 @@ scientific and external certification acceptance remain distinct.
   verify actual DuckDB Silver queries and bounded remote reads in hosted
   execution. Existing Bronze HTTP range checks and metadata hybrid queries
   do not establish this Silver acceptance.
+  The [four publication records](../../../research/qualification/silver-multimodality-2026-12-26/README.md#4-public-silver-receipts-in-the-graph)
+  cover 13 Parquet tables. Check the public addresses on the metadata
+  snapshot before historical results enter Layer 3. A successful count can
+  use footer metadata. Keep the mapping, method and sample holds above.
 
 ## Phase 3 — Modular workflow architecture (`T00.modular_workflows`)
 
