@@ -39,6 +39,19 @@ class TestFactorialPipeline(unittest.TestCase):
         self.assertGreater(plan["status_counts"]["scheduled"], 0)
         self.assertGreater(plan["status_counts"]["not_applicable"], 0)
         self.assertGreater(plan["status_counts"]["held"], 0)
+        references = {
+            node["label"]
+            for node in snap["layers"]["layer_0_provenance"]["nodes"]
+            if node.get("descriptor_kind") == "stream_reference"
+        }
+        self.assertTrue(references)
+        self.assertTrue(
+            all(
+                c["status"] in {"held", "not_applicable"}
+                for c in plan["cells"]
+                if c["source_dataset_id"] in references
+            )
+        )
 
         pairs = [c for c in plan["cells"] if c["mode"] == "pairwise"]
         self.assertTrue(pairs)
@@ -87,6 +100,43 @@ class TestFactorialPipeline(unittest.TestCase):
             len(conf_same["updated_snapshot"]["layers"]["layer_3_gold_results"]["edges"]),
             res["executed_count"] + conf_same["executed_count"],
         )
+
+    def test_resealed_graph_cannot_invent_a_dataset_or_omit_a_received_release(self):
+        cfg = fp.load_analysis_tranches(ROOT)
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        for index, node in enumerate(snapshot["layers"]["layer_0_provenance"]["nodes"]):
+            if "received_silver" not in node and node.get("descriptor_kind") != "stream_reference":
+                continue
+            changed = json.loads(json.dumps(snapshot))
+            layers = changed["layers"]
+            nodes = layers["layer_0_provenance"]["nodes"]
+            if "received_silver" in node:
+                del nodes[index]
+            else:
+                nodes[index]["descriptor_kind"] = "dataset"
+            study = layers["layer_2_study_context"]
+            study["bm25_index"], study["dense_vectors"] = lhg._build_indices(
+                {name: layers[name]["nodes"] for name in lhg.INPUT_LAYERS}
+            )
+            changed["snapshot_id"] = lhg._canonical_sha256(
+                {key: changed[key] for key in ("schema_version", "hub_repository", "layers")}
+            )
+            with (
+                self.subTest(node=node["id"]),
+                self.assertRaisesRegex(ValueError, "Silver dataset"),
+            ):
+                fp.plan_factorial_cells(changed, cfg)
+
+    def test_plan_requires_at_least_one_dataset(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        for node in snap["layers"]["layer_0_provenance"]["nodes"]:
+            if node["kind"] == "silver_dataset":
+                node["kind"] = "unregistered"
+        snap["snapshot_id"] = lhg._canonical_sha256(
+            {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+        )
+        with self.assertRaisesRegex(ValueError, "dataset"):
+            fp.plan_factorial_cells(snap, fp.load_analysis_tranches(ROOT))
 
     def test_pair_requires_evidence_and_execution_rechecks_plan(self):
         cfg = fp.load_analysis_tranches(ROOT)
@@ -430,6 +480,9 @@ class TestFactorialPipeline(unittest.TestCase):
             [dict(reports[0], plan_sha256="a" * 64), *reports[1:]],
             [dict(reports[0], tranche_id="unregistered"), *reports[1:]],
             [dict(reports[0], executed_count=999), *reports[1:]],
+            [dict(reports[0], scientific_admission=0), *reports[1:]],
+            [dict(reports[0], executed_count=True), *reports[1:]],
+            [dict(reports[0], updated_snapshot={}), *reports[1:]],
             [dict(failed, scientific_admission=True), *reports[1:]],
         ):
             with self.subTest(altered=altered[0]["tranche_id"]), self.assertRaises(ValueError):
@@ -438,6 +491,12 @@ class TestFactorialPipeline(unittest.TestCase):
             fp.matrix_for_plan(dict(plan, plan_sha256="b" * 64))
         with self.assertRaises(ValueError):
             fp.reconcile_shards(snap, dict(plan, shard_size=2), reports)
+        for receive in (
+            lambda p: fp.reconcile_shards(snap, p, []),
+            lambda p: fp.execute_shard(snap, p, tranche_id="all"),
+        ):
+            with self.assertRaises(ValueError):
+                receive(dict(plan, schema_version=True))
 
     def test_fixed_historical_receiver_reads_complete_original_family(self):
         # This is an offline fixture readback on the hosted test runner. It is not
@@ -552,6 +611,17 @@ class TestFactorialPipeline(unittest.TestCase):
             common = ["--snapshot", str(snapshot)]
             self.assertEqual(fp.main(["plan", *common, "--out", str(plan_file)]), 0)
             common += ["--plan", str(plan_file)]
+            original = plan_file.read_bytes()
+            plan = json.loads(original)
+            for field, value in [
+                ("schema_version", True),
+                ("total_cells", float(plan["total_cells"])),
+            ]:
+                plan_file.write_text(json.dumps(plan | {field: value}))
+                with self.subTest(field=field):
+                    self.assertNotEqual(fp.main(["matrix", *common, "--out", str(matrix_file)]), 0)
+                    self.assertFalse(matrix_file.exists())
+            plan_file.write_bytes(original)
             self.assertEqual(fp.main(["matrix", *common, "--out", str(matrix_file)]), 0)
             matrix = json.loads(matrix_file.read_text())
             receipt_args = []

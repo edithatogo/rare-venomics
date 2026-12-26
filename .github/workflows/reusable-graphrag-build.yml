@@ -83,7 +83,7 @@ jobs:
       - name: Plan every eligible whole-cell metadata shard
         run: |
           set -euo pipefail
-          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --out artifacts/medallion/hybrid-query-sample.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --with-evidence --out artifacts/medallion/hybrid-query-sample.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py plan --snapshot artifacts/medallion/graphrag-snapshot.json --out artifacts/medallion/factorial-plan.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py matrix --snapshot artifacts/medallion/graphrag-snapshot.json --plan artifacts/medallion/factorial-plan.json --out artifacts/medallion/factorial-matrix.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py consumer-intents --out artifacts/medallion/fixed-consumer-intents.json
@@ -175,6 +175,7 @@ jobs:
           git rev-parse 'HEAD^{tree}' > "$GRAPH_WORK/evidence/source-tree.txt"
           sha256sum scripts/graphrag_snapshot.py scripts/dense_encoder.py \
             scripts/layered_hybrid_graphrag.py tools/hf-release/graph_release.py \
+            research/qualification/public-graphrag-relevance-2026-12-23/{cases.json,evaluate.py} \
             tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
             tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \
             tools/triage-reranker/requirements-linux-x64-py312.lock \
@@ -347,6 +348,20 @@ jobs:
             --cold-receipt "$GRAPH_WORK/encoder-cold.json" \
             --warm-receipt "$GRAPH_WORK/encoder-warm.json" \
             --receipt "$GRAPH_WORK/evidence/dry-run.json"
+      - name: Evaluate the frozen public catalogue questions offline
+        id: relevance
+        shell: bash
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          check=research/qualification/public-graphrag-relevance-2026-12-23/evaluate.py
+          "$GRAPH_WORK/model-runtime/bin/python" "$check" encode
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python "$check" score
       - name: Retain bounded aggregate qualification and failure observations
         id: receipt
         if: always()
@@ -363,6 +378,8 @@ jobs:
           COLD_OUTCOME: ${{ steps.cold.outcome }}
           WARM_OUTCOME: ${{ steps.warm.outcome }}
           QUALIFY_OUTCOME: ${{ steps.qualify.outcome }}
+          RELEVANCE_OUTCOME: ${{ steps.relevance.outcome }}
+          RELEVANCE_SHA256: ${{ steps.relevance.outputs.sha256 }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -378,7 +395,7 @@ jobs:
           stages = (
               "source", "install", "runtime", "encoder_inventory", "projection_inventory",
               "encoder_scan", "projection_scan",
-              "inputs", "cold", "warm", "qualify",
+              "inputs", "cold", "warm", "qualify", "relevance",
           )
           outcomes = {name: os.environ.get(name.upper() + "_OUTCOME", "") for name in stages}
           result = {
@@ -451,6 +468,10 @@ jobs:
                   }
           try:
               _, dry = bounded(evidence / "dry-run.json", 1024 * 1024)
+              raw_report, report = bounded(evidence / "catalogue-relevance.json", 131072)
+              methods = {"identifier_sql", "file_traversal", "lexical", "dense", "hybrid"}
+              cases = Path("research/qualification/public-graphrag-relevance-2026-12-23/cases.json")
+              report_sha = hashlib.sha256(raw_report).hexdigest()
               accepted = (
                   dry.get("status") in ("dry_run_verified", "already_published_verified")
                   and dry.get("source_revision") == os.environ["SOURCE_REVISION"]
@@ -458,12 +479,37 @@ jobs:
                   and isinstance(dry.get("snapshot_id"), str)
                   and re.fullmatch("[0-9a-f]{64}", dry["snapshot_id"]) is not None
                   and isinstance(dry.get("objects"), list) and len(dry["objects"]) == 9
+                  and report_sha == os.environ["RELEVANCE_SHA256"]
+                  and report.get("scope") == "public_catalogue_metadata_only"
+                  and report.get("cases_sha256") == hashlib.sha256(cases.read_bytes()).hexdigest()
+                  and report.get("source_revision") == dry["source_revision"]
+                  and report.get("snapshot_id") == dry["snapshot_id"]
+                  and report.get("scientific_admission") is False
+                  and report.get("clinical_admission") is False
+                  and report.get("publication") is False
+                  and report.get("default_changed") is False
+                  and isinstance(report.get("rankings"), dict)
+                  and set(report["rankings"]) == {f"q{i:02}" for i in range(1, 25)}
+                  and all(isinstance(row, dict) and set(row) == methods
+                          for row in report["rankings"].values())
+                  and all(isinstance(r, dict) and set(r) == {"ids", "seconds", "citations"}
+                          and isinstance(r["ids"], list) and len(r["ids"]) <= 5
+                          for row in report["rankings"].values() for r in row.values())
+                  and isinstance(report.get("summary"), dict)
+                  and set(report["summary"]) == {"development", "holdout"}
+                  and all(isinstance(row, dict) and set(row) == methods
+                          for row in report["summary"].values())
+                  and all(isinstance(r, dict) and r.get("positive_queries") == positive
+                          and r.get("no_answer_queries") == negative
+                          for split, positive, negative in (("development", 6, 0), ("holdout", 14, 4))
+                          for r in report["summary"][split].values())
                   and all(value == "success" for value in outcomes.values())
                   and all(value["status"] == "bounded_observation"
                           for value in result["encoder_receipts"].values())
               )
               if accepted:
-                  result.update(status="engineering_qualified", snapshot_id=dry["snapshot_id"])
+                  result.update(status="engineering_qualified", snapshot_id=dry["snapshot_id"],
+                                relevance_sha256=report_sha)
           except (OSError, ValueError, KeyError, TypeError) as error:
               result["dry_run_failure_type"] = type(error).__name__
           raw = json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n"

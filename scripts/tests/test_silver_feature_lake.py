@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import sys
@@ -100,6 +101,76 @@ class TestSilverFeatureLake(unittest.TestCase):
             path.write_text(json.dumps(changed), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "receipt identity"):
                 sfl.received_public_aggregate(root)
+
+    def test_cell_line_publication_and_recheck_match_both_provider_receipts(self) -> None:
+        plan = sfl.plan_silver_layers(ROOT)
+        ref = plan["received_methylation"]
+        receipt_path = ROOT / ref["receipt_path"]
+        record = json.loads(receipt_path.read_bytes())
+        profile = json.loads(receipt_path.with_name("normalization.json").read_bytes())
+        self.assertEqual(ref["dataset_id"], "gse299394")
+        self.assertEqual(ref["source_release_id"], profile["source"]["release_id"])
+        self.assertEqual(ref["source_manifest_sha256"], profile["source"]["manifest_sha256"])
+        self.assertEqual(ref["publication_run_id"], 51935104915)
+        self.assertEqual(ref["joined_rows"], 13922864)
+        self.assertEqual(ref["technical_keys"], 17)
+        for key in ("scientific_admission", "fresh_execution", "participant_measurements"):
+            self.assertIs(ref[key], False)
+        for key in ("remote_read_verified", "publication_verified"):
+            self.assertIs(ref[key], True)
+        self.assertTrue(all(t["publication_verified"] is False for t in plan["tables"]))
+        revision = "e1ed5656abb5892102b2dc56f1bd9d7a497017cb"
+        normalization = hashlib.sha256(
+            receipt_path.with_name("normalization.json").read_bytes()
+        ).hexdigest()
+        self.assertEqual(ref["hub_revision"], revision)
+        self.assertEqual(ref["normalization_id"], normalization)
+        base = f"hf://datasets/edithatogo/rare-omics-atlas@{revision}/silver/methylation"
+        self.assertEqual(
+            ref["source_index_uri"], f"{base}/source_index/{normalization}/source_index.parquet"
+        )
+        self.assertEqual(
+            ref["table_uris"],
+            {
+                name: f"{base}/gse299394/{normalization}/{name}.parquet"
+                for name in ("features", "sample_metadata", "feature_entity_map")
+            },
+        )
+        publication = record["publication"]
+        self.assertEqual(len(ref["objects"]), 8)
+        self.assertEqual(sum(o["size_bytes"] for o in ref["objects"]), 156194237)
+        self.assertEqual(publication["remote_qualification"]["query"], profile["query"])
+        rerun = record["recheck"]
+        self.assertEqual(rerun["run_id"], 51935613170)
+        verified = {k: v for k, v in publication.items() if k not in rerun["publication_omissions"]}
+        verified.update(rerun["publication_changes"])
+        self.assertEqual(verified["status"], "already_published_verified")
+        self.assertEqual(verified["hub_verified_revision"], revision)
+        for run, receipt in ((record["producer"], publication), (rerun, verified)):
+            raw = (json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode()
+            self.assertEqual(
+                hashlib.sha256(raw).hexdigest(), run["artifacts"][1]["members"]["publication.json"]
+            )
+
+    def test_cell_line_reference_fails_closed_on_changed_or_linked_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertIsNone(sfl.received_methylation(root))
+            path = root / sfl.METHYLATION_RECEIPT
+            path.parent.mkdir(parents=True)
+            src = ROOT / sfl.METHYLATION_RECEIPT
+            path.write_bytes(src.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "Changed retained"):
+                sfl.received_methylation(root)
+            path.unlink()
+            path.symlink_to(src)
+            with self.assertRaisesRegex(ValueError, "Invalid retained"):
+                sfl.received_methylation(root)
+            path.unlink()
+            path.parent.rmdir()
+            path.parent.symlink_to(src.parent, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "Invalid retained"):
+                sfl.received_methylation(root)
 
     def test_glycomics_contract_preserves_zero_and_missing_values(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)

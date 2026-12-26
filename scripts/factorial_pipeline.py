@@ -120,6 +120,7 @@ def _extract_datasets(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
                 {
                     "node_id": cast(str, node["id"]),
                     "dataset_id": cast(str, node["label"]),
+                    "descriptor_kind": node.get("descriptor_kind"),
                     "modality": str(node.get("modality", "")),
                     "input_sha256": _canonical_sha256(node),
                 }
@@ -166,6 +167,10 @@ def plan_factorial_cells(
     graph_rev = lhg.input_graph_rev(snapshot)
     execution_binding = source_contract(root)
     datasets = _extract_datasets(snapshot)
+    ep.require(
+        any(d["descriptor_kind"] == "dataset" for d in datasets),
+        "No Silver datasets in the input graph",
+    )
     tranches = cast(list[dict[str, Any]], tranches_cfg["tranches"])
 
     cells: list[dict[str, Any]] = []
@@ -200,6 +205,9 @@ def plan_factorial_cells(
                 if ds["modality"] not in req_mods:
                     status = "not_applicable"
                     reason = f"modality {ds['modality']!r} not in {sorted(req_mods)}"
+                elif ds["descriptor_kind"] != "dataset":
+                    status = "held"
+                    reason = "stream reference lacks a dataset"
                 elif tier == "confirmatory" and not tranche["supports_confirmatory_freeze"]:
                     status = "held"
                     reason = "tranche does not support confirmatory execution"
@@ -351,9 +359,23 @@ def execute_shard(
         freeze_sha256=freeze_sha256,
         root=root,
     )
-    if plan != expected:
+    if ep.canonical(plan) != ep.canonical(expected):
         raise ValueError("Changed factorial plan")
-    selected = [c for c in cells if tranche_id == "all" or c["tranche_id"] == tranche_id]
+    return _shard_receipt(snapshot, plan, tranche_id, shard_index, attempt_id, include_snapshot)
+
+
+def _shard_receipt(
+    snapshot: dict[str, Any],
+    plan: dict[str, Any],
+    tranche_id: str,
+    shard_index: int,
+    attempt_id: str,
+    include_snapshot: bool,
+) -> dict[str, Any]:
+    """Materialize one metadata receipt after the caller verifies the complete plan."""
+    tier = plan["tier"]
+    freeze_sha256 = plan["freeze_sha256"]
+    selected = [c for c in plan["cells"] if tranche_id == "all" or c["tranche_id"] == tranche_id]
     if (
         not selected
         or type(shard_index) is not int
@@ -482,7 +504,7 @@ def reconcile_shards(
         freeze_sha256=plan["freeze_sha256"],
         root=root,
     )
-    ep.require(plan == expected_plan, "changed reconciliation plan")
+    ep.require(ep.canonical(plan) == ep.canonical(expected_plan), "changed reconciliation plan")
     ep.require(len(reports) <= 1024, "too many shard attempts")
     scheduled = {(row["tranche_id"], row["shard_index"]): row["cell_ids"] for row in plan["shards"]}
     seen: set[tuple[str, int, str]] = set()
@@ -524,20 +546,12 @@ def reconcile_shards(
             )
             failures.add(key)
         else:
-            actual = {k: v for k, v in report.items() if k != "updated_snapshot"}
-            expected = execute_shard(
-                snapshot,
-                plan,
-                tranche_id=key[0],
-                shard_index=key[1],
-                root=root,
-                tier=plan["tier"],
-                freeze_sha256=plan["freeze_sha256"],
-                attempt_id=attempt,
-                include_snapshot=False,
+            expected = _shard_receipt(snapshot, plan, *key, attempt, "updated_snapshot" in report)
+            ep.require(
+                ep.canonical(report) == ep.canonical(expected),
+                "shard result differs from its fixed metadata receiver",
             )
-            ep.require(actual == expected, "shard result differs from its fixed metadata receiver")
-            completed[key] = actual
+            completed[key] = report
         attempts.append(
             {
                 "tranche_id": key[0],
@@ -863,7 +877,10 @@ def main(argv: list[str] | None = None) -> int:
                 root=args.root,
                 shard_size=None if supplied is None else cast(int, supplied["shard_size"]),
             )
-            ep.require(supplied is None or supplied == plan, "saved factorial plan changed")
+            ep.require(
+                supplied is None or ep.canonical(supplied) == ep.canonical(plan),
+                "saved factorial plan changed",
+            )
             active_plan = plan
             if args.command == "plan":
                 result = plan

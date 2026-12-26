@@ -14,6 +14,8 @@ import textwrap
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
@@ -33,6 +35,25 @@ MODULAR_WORKFLOWS = (
 
 
 class TestModularWorkflows(unittest.TestCase):
+    def test_consumers_share_exact_handoffs(self) -> None:
+        jobs = yaml.safe_load((ROOT / MODULAR_WORKFLOWS[-1]).read_text())["jobs"]
+        for producer, first, second in [
+            ("graphrag", "reconcile", "scientific-plan"),
+            ("scientific-plan", "scientific-family", "scientific-reconcile"),
+        ]:
+
+            def handoff(job: str, source: str = producer) -> list[dict[str, object]]:
+                steps: list[dict[str, object]] = jobs[job]["steps"]
+                return [step for step in steps if f"needs.{source}.outputs." in str(step)]
+
+            shared = handoff(first)
+            self.assertIn(f"needs.{producer}.outputs.artifact-id", str(shared[0]["with"]))
+            self.assertIn(f"needs.{producer}.outputs.plan-sha256", str(shared[1]["env"]))
+            self.assertIn("sha256sum --check --strict", str(shared[1]["run"]))
+            self.assertEqual(shared[0], handoff(second)[0])
+            if producer == "graphrag":
+                self.assertEqual(shared[1], handoff(second)[1])
+
     def test_modular_workflows_pass_a02_and_a07(self) -> None:
         for rel_path in MODULAR_WORKFLOWS:
             wf_path = ROOT / rel_path
@@ -207,6 +228,10 @@ class TestModularWorkflows(unittest.TestCase):
         graph = (ROOT / ".github/workflows/reusable-graphrag-build.yml").read_text()
         analysis = (ROOT / ".github/workflows/reusable-analysis-tranche.yml").read_text()
         orchestrator = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text()
+        (query,) = [
+            line for line in graph.splitlines() if "layered_hybrid_graphrag.py query" in line
+        ]
+        self.assertIn("--with-evidence --out artifacts/medallion/hybrid-query-sample.json", query)
         self.assertIn("factorial_pipeline.py plan --snapshot", graph)
         self.assertIn("factorial_pipeline.py matrix --snapshot", graph)
         self.assertIn("factorial_pipeline.py consumer-intents", graph)
@@ -339,6 +364,7 @@ class TestModularWorkflows(unittest.TestCase):
                 "ATTEMPTS_OUTCOME": "success",
                 "RECONCILIATION_OUTCOME": "success",
                 "EXPECTED_SHARD_COUNT": "2",
+                "MATRIX_RESULT": "success",
             }
             for changes, expected_status in (
                 ({}, "metadata_complete"),
@@ -346,8 +372,15 @@ class TestModularWorkflows(unittest.TestCase):
                 ({"RECONCILIATION_OUTCOME": "skipped"}, "incomplete"),
                 ({"RECONCILIATION_OUTCOME": "failure"}, "incomplete"),
                 ({"ATTEMPTS_OUTCOME": "failure"}, "incomplete"),
+                ({"MATRIX_RESULT": "failure"}, "incomplete"),
+                ({"MATRIX_RESULT": "skipped"}, "incomplete"),
+                ({"MATRIX_RESULT": "failure", "EXPECTED_SHARD_COUNT": "0"}, "incomplete"),
                 (
-                    {"ATTEMPTS_OUTCOME": "failure", "EXPECTED_SHARD_COUNT": "0"},
+                    {
+                        "ATTEMPTS_OUTCOME": "skipped",
+                        "EXPECTED_SHARD_COUNT": "0",
+                        "MATRIX_RESULT": "skipped",
+                    },
                     "metadata_complete",
                 ),
             ):
@@ -420,6 +453,7 @@ class TestModularWorkflows(unittest.TestCase):
                 "SCIENTIFIC_ATTEMPTS_OUTCOME": "success",
                 "SCIENTIFIC_RECONCILIATION_OUTCOME": "success",
                 "SCIENTIFIC_EXECUTION_ENABLED": "true",
+                "MATRIX_RESULT": "success",
             }
             for changed, complete in (
                 ({}, True),
@@ -427,10 +461,14 @@ class TestModularWorkflows(unittest.TestCase):
                 ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "failure"}, False),
                 ({"SCIENTIFIC_RECONCILIATION_OUTCOME": "skipped"}, False),
                 ({"SCIENTIFIC_ATTEMPTS_OUTCOME": "failure"}, False),
+                ({"MATRIX_RESULT": "failure"}, False),
+                ({"MATRIX_RESULT": "skipped"}, False),
+                ({"MATRIX_RESULT": "cancelled", "SCIENTIFIC_EXECUTION_ENABLED": "false"}, False),
                 (
                     {
-                        "SCIENTIFIC_ATTEMPTS_OUTCOME": "failure",
+                        "SCIENTIFIC_ATTEMPTS_OUTCOME": "skipped",
                         "SCIENTIFIC_EXECUTION_ENABLED": "false",
+                        "MATRIX_RESULT": "skipped",
                     },
                     True,
                 ),

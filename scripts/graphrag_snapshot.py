@@ -50,7 +50,7 @@ PYARROW_VERSION = "26.0.1"
 DUCKDB_VERSION = "2.0.1"
 ENCODER_PYTHON = "3.12.16"
 REPLAY_TOLERANCE = 1e-6
-LAYERS = ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
+LAYERS = graph.INPUT_LAYERS
 CODE = (
     "scripts/graphrag_snapshot.py",
     "scripts/layered_hybrid_graphrag.py",
@@ -63,6 +63,8 @@ CODE = (
     "scripts/model_eval.py",
     "scripts/publisher_strict_gate.py",
     "tools/hf-release/publisher.py",
+    "tools/hf-release/envenomation_archive.py",
+    graph.dbi.archive.CATALOGUE_PATH,
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
     "tools/dense-retrieval/model-lock.json",
@@ -129,6 +131,11 @@ def source_inventory(root: Path) -> list[Record]:
         for field in ("pipeline_manifest", "source_dispositions", "envenomation_coverage")
     )
     names.update(row["current_pin"] for row in inventory["external_snapshots"].values())
+    coverage = read_record(root / inventory["envenomation_coverage"])
+    names.update(row["path"] for row in coverage["evidence_files"])
+    for ref in graph.sfl.received_publications(root).values():
+        if ref is not None:
+            names.add(ref["receipt_path"])
     studies = read_record(root / graph.sgs.PLAN)
     names.update(row["path"] for row in studies["evidence"])
     packages = root / "conductor/work-packages"
@@ -236,125 +243,131 @@ def _vectors(rows: object, identities: list[str]) -> dict[str, list[float]]:
     return result
 
 
-def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Path) -> Record:
-    """Reconcile every fixed input, asset and vector; receipt flags never suffice."""
+def encoder_vectors(
+    prepared: Record, receipt: Record, offline: bool, root: Path
+) -> dict[str, dict[str, list[float]]]:
+    """Check one encoder run, including its exact inputs, model, runtime and vector coverage."""
     spec = _expected_spec()
     expected_runtime = _runtime_versions(root)
-    vectors: list[dict[str, dict[str, list[float]]]] = []
-    for receipt, offline in ((cold, False), (warm, True)):
-        require(
-            set(receipt)
-            == {
-                "schema_version",
-                "corpus_sha256",
-                "queries_sha256",
-                "embedding_spec",
-                "documents",
-                "queries",
-                "quality_qualified",
-                "quality_holds",
-                "diagnostics",
-                "receipt_sha256",
-            }
-            and type(receipt.get("schema_version")) is int
-            and receipt.get("schema_version") == 1
-            and receipt.get("receipt_sha256") == dense.content_digest(receipt, "receipt_sha256")
-            and receipt.get("embedding_spec") == spec
-            and receipt.get("quality_qualified") is False,
-            "encoder receipt identity or qualification scope differs",
-        )
-        for key, source in (("corpus_sha256", "corpus"), ("queries_sha256", "queries")):
-            require(receipt.get(key) == prepared[source][key], "stale graph encoder input")
-        raw_diagnostics: object = receipt["diagnostics"]
-        require(isinstance(raw_diagnostics, dict), "encoder observations must be an object")
-        diagnostics = cast(Record, raw_diagnostics)
-        require(
-            set(diagnostics)
-            == {
-                "truncated_chunks",
-                "maximum_original_chunk_tokens",
-                "tokens_before_truncation",
-                "tokens_after_truncation",
-                "document_chunks",
-                "query_chunks",
-                "elapsed_seconds",
-                "inference_seconds",
-                "peak_rss_bytes",
-                "peak_rss_scope",
-                "runtime_versions",
-                "runtime_identity",
-                "cache",
-            }
-            and diagnostics["peak_rss_scope"] == "process_high_water_mark",
-            "encoder observation fields differ",
-        )
-        require(
-            diagnostics["runtime_versions"] == expected_runtime
-            and diagnostics["runtime_identity"]
-            == {"python": ENCODER_PYTHON, "platform": "linux", "architecture": "x86_64"},
-            "encoder runtime differs from the qualified execution contract",
-        )
-        raw_cache: object = diagnostics["cache"]
-        require(isinstance(raw_cache, dict), "encoder cache observations must be an object")
-        cache = cast(Record, raw_cache)
-        expected_assets = [
-            {"name": name, **pin, "hit": offline} for name, pin in spec["assets"].items()
-        ]
-        require(
-            set(cache) == {"offline", "assets"}
-            and cache["offline"] is offline
-            and cache["assets"] == expected_assets,
-            "complete cold/offline asset verification is required",
-        )
-        for key in ("elapsed_seconds", "inference_seconds", "peak_rss_bytes"):
-            value = diagnostics[key]
-            require(
-                type(value) in (int, float) and math.isfinite(value) and value >= 0,
-                "invalid observed encoder resource metric",
-            )
-        require(
-            diagnostics["elapsed_seconds"] >= diagnostics["inference_seconds"]
-            and diagnostics["peak_rss_bytes"] > 0,
-            "encoder resource accounting differs",
-        )
-        for field in (
+    require(
+        set(receipt)
+        == {
+            "schema_version",
+            "corpus_sha256",
+            "queries_sha256",
+            "embedding_spec",
+            "documents",
+            "queries",
+            "quality_qualified",
+            "quality_holds",
+            "diagnostics",
+            "receipt_sha256",
+        }
+        and type(receipt.get("schema_version")) is int
+        and receipt.get("schema_version") == 1
+        and receipt.get("receipt_sha256") == dense.content_digest(receipt, "receipt_sha256")
+        and receipt.get("embedding_spec") == spec
+        and receipt.get("quality_qualified") is False,
+        "encoder receipt identity or qualification scope differs",
+    )
+    for key, source in (("corpus_sha256", "corpus"), ("queries_sha256", "queries")):
+        require(receipt.get(key) == prepared[source][key], "stale graph encoder input")
+    raw_diagnostics: object = receipt["diagnostics"]
+    require(isinstance(raw_diagnostics, dict), "encoder observations must be an object")
+    diagnostics = cast(Record, raw_diagnostics)
+    require(
+        set(diagnostics)
+        == {
             "truncated_chunks",
             "maximum_original_chunk_tokens",
             "tokens_before_truncation",
             "tokens_after_truncation",
             "document_chunks",
             "query_chunks",
-        ):
-            require(
-                type(diagnostics[field]) is int and diagnostics[field] >= 0,
-                "invalid token accounting",
-            )
-        for group, source, field in (
-            ("documents", "corpus", "text"),
-            ("queries", "queries", "current_text"),
-        ):
-            rows = prepared[source]["documents" if group == "documents" else "items"]
-            count = sum(len(dense.split_chunks(row["title"], row[field])) for row in rows)
-            key = "document_chunks" if group == "documents" else "query_chunks"
-            require(diagnostics[key] == count, "encoder chunk coverage differs")
-        holds = ["held_out_real_cases_not_qualified", "onnx_reference_numerics_not_qualified"]
-        if diagnostics["truncated_chunks"]:
-            holds.append("token_truncation_observed")
-        require(receipt["quality_holds"] == holds, "encoder holds differ")
+            "elapsed_seconds",
+            "inference_seconds",
+            "peak_rss_bytes",
+            "peak_rss_scope",
+            "runtime_versions",
+            "runtime_identity",
+            "cache",
+        }
+        and diagnostics["peak_rss_scope"] == "process_high_water_mark",
+        "encoder observation fields differ",
+    )
+    require(
+        diagnostics["runtime_versions"] == expected_runtime
+        and diagnostics["runtime_identity"]
+        == {"python": ENCODER_PYTHON, "platform": "linux", "architecture": "x86_64"},
+        "encoder runtime differs from the qualified execution contract",
+    )
+    raw_cache: object = diagnostics["cache"]
+    require(isinstance(raw_cache, dict), "encoder cache observations must be an object")
+    cache = cast(Record, raw_cache)
+    expected_assets = [
+        {"name": name, **pin, "hit": offline} for name, pin in spec["assets"].items()
+    ]
+    require(
+        set(cache) == {"offline", "assets"}
+        and cache["offline"] is offline
+        and cache["assets"] == expected_assets,
+        "complete cold/offline asset verification is required",
+    )
+    for key in ("elapsed_seconds", "inference_seconds", "peak_rss_bytes"):
+        value = diagnostics[key]
         require(
-            diagnostics["tokens_after_truncation"] <= diagnostics["tokens_before_truncation"],
-            "encoder truncation accounting differs",
+            type(value) in (int, float) and math.isfinite(value) and value >= 0,
+            "invalid observed encoder resource metric",
         )
-        vectors.append(
-            {
-                "documents": _vectors(
-                    receipt["documents"], [row["id"] for row in prepared["corpus"]["documents"]]
-                ),
-                "queries": _vectors(
-                    receipt["queries"], [row["id"] for row in prepared["queries"]["items"]]
-                ),
-            }
+    require(
+        diagnostics["elapsed_seconds"] >= diagnostics["inference_seconds"]
+        and diagnostics["peak_rss_bytes"] > 0,
+        "encoder resource accounting differs",
+    )
+    for field in (
+        "truncated_chunks",
+        "maximum_original_chunk_tokens",
+        "tokens_before_truncation",
+        "tokens_after_truncation",
+        "document_chunks",
+        "query_chunks",
+    ):
+        require(
+            type(diagnostics[field]) is int and diagnostics[field] >= 0,
+            "invalid token accounting",
         )
+    for group, source, field in (
+        ("documents", "corpus", "text"),
+        ("queries", "queries", "current_text"),
+    ):
+        rows = prepared[source]["documents" if group == "documents" else "items"]
+        count = sum(len(dense.split_chunks(row["title"], row[field])) for row in rows)
+        key = "document_chunks" if group == "documents" else "query_chunks"
+        require(diagnostics[key] == count, "encoder chunk coverage differs")
+    holds = ["held_out_real_cases_not_qualified", "onnx_reference_numerics_not_qualified"]
+    if diagnostics["truncated_chunks"]:
+        holds.append("token_truncation_observed")
+    require(receipt["quality_holds"] == holds, "encoder holds differ")
+    require(
+        diagnostics["tokens_after_truncation"] <= diagnostics["tokens_before_truncation"],
+        "encoder truncation accounting differs",
+    )
+    return {
+        "documents": _vectors(
+            receipt["documents"], [row["id"] for row in prepared["corpus"]["documents"]]
+        ),
+        "queries": _vectors(
+            receipt["queries"], [row["id"] for row in prepared["queries"]["items"]]
+        ),
+    }
+
+
+def validate_encoder_pair(prepared: Record, cold: Record, warm: Record, root: Path) -> Record:
+    """Reconcile every fixed input, asset and vector; receipt flags never suffice."""
+    vectors = [
+        encoder_vectors(prepared, cold, False, root),
+        encoder_vectors(prepared, warm, True, root),
+    ]
     maximum = max(
         abs(left - right)
         for group in ("documents", "queries")
@@ -835,23 +848,38 @@ def qualify_remote(candidate: Record, hub_revision: str, root: Path = ROOT) -> R
     }
 
 
-def query(
-    snapshot: Record, text: str, cache: Path, *, offline: bool = True, top_k: int = 5
-) -> Record:
-    """Encode the query with the same fixed model; never project hashes into a learned index."""
-    require(0 < len(text.encode()) <= 4096, "query exceeds its bound")
-    ok, errors = graph.verify_graph_gate(snapshot)
-    require(ok, "query graph gate failed: " + "; ".join(errors))
-    identity = graph.validate_dense_index(snapshot)
-    require(identity is not None, "learned-query route requires the learned biomedical index")
+def query_inputs(identity: str, items: list[Record]) -> tuple[Record, Record]:
+    """Prepare offline query vectors against the same learned index, without labels."""
     corpus: Record = {"schema_version": 1, "documents": []}
     corpus["corpus_sha256"] = dense.content_digest(corpus, "corpus_sha256")
     queries = {
         "schema_version": 1,
-        "items": [{"id": "query", "title": "", "current_text": text}],
+        "items": items,
         "indexed_embedding_identity": identity,
     }
     queries["queries_sha256"] = dense.content_digest(queries, "queries_sha256")
+    return corpus, queries
+
+
+def query(
+    snapshot: Record,
+    text: str,
+    cache: Path,
+    *,
+    offline: bool = True,
+    top_k: int = 5,
+    mode: str = "hybrid",
+    evidence_root: Path | None = None,
+) -> Record:
+    """Encode the query with the same fixed model; never project hashes into a learned index."""
+    require(0 < len(text.encode()) <= 4096, "query exceeds its bound")
+    require(mode in ("dense", "hybrid"), "learned query requires a vector ranking mode")
+    ok, errors = graph.verify_graph_gate(snapshot)
+    require(ok, "query graph gate failed: " + "; ".join(errors))
+    identity = graph.validate_dense_index(snapshot)
+    if identity is None:
+        raise ValueError("learned-query route requires the learned biomedical index")
+    corpus, queries = query_inputs(identity, [{"id": "query", "title": "", "current_text": text}])
     receipt = dense.encode(corpus, queries, cache, graph.DENSE_MODEL, offline)
     require(receipt["embedding_spec"] == _expected_spec(), "query model differs from index")
     vector = _vectors(receipt["queries"], ["query"])["query"]
@@ -859,8 +887,15 @@ def query(
         "snapshot_id": snapshot["snapshot_id"],
         "embedding_identity": identity,
         "query_sha256": queries["queries_sha256"],
+        "mode": mode,
         "results": graph.hybrid_query(
-            snapshot, text, top_k=top_k, query_vector=vector, embedding_identity=identity
+            snapshot,
+            text,
+            top_k=top_k,
+            query_vector=vector,
+            embedding_identity=identity,
+            mode=mode,
+            evidence_root=evidence_root,
         ),
         "independent_retrieval_qualified": False,
         "scientific_admission": False,
@@ -880,6 +915,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--query", default="")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--mode", choices=("dense", "hybrid"), default="hybrid")
+    parser.add_argument("--with-evidence", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "query":
@@ -891,6 +928,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.cache_dir,
                 offline=args.offline,
                 top_k=args.top_k,
+                mode=args.mode,
+                evidence_root=args.root if args.with_evidence else None,
             )
         else:
             if args.output_dir is None or args.source_revision is None:

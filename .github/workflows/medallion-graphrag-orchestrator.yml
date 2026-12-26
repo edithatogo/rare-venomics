@@ -199,13 +199,15 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive this run's exact graph and complete plan
+      - &graph-inputs
+        name: Receive this run's exact graph and complete plan
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
         with:
           artifact-ids: ${{ needs.graphrag.outputs.artifact-id }}
           path: artifacts/medallion
           merge-multiple: true
-      - name: Verify exact graph and plan for reconciliation
+      - &graph-check
+        name: Verify the exact graph and complete plan
         id: handoff
         env:
           EXPECTED_SHA256: ${{ needs.graphrag.outputs.payload-sha256 }}
@@ -249,17 +251,19 @@ jobs:
           ATTEMPTS_OUTCOME: ${{ steps.attempts.outcome }}
           RECONCILIATION_OUTCOME: ${{ steps.reconcile.outcome }}
           EXPECTED_SHARD_COUNT: ${{ needs.graphrag.outputs.shard-count }}
+          MATRIX_RESULT: ${{ needs.analysis-tranche.result }}
         run: |
           set -euo pipefail
           destination="$RUNNER_TEMP/factorial-reconciliation"
           mkdir -p "$destination"
           status=incomplete
           if [ "$HANDOFF_OUTCOME" = success ] && [ "$RECONCILIATION_OUTCOME" = success ]; then
-            if [ "$EXPECTED_SHARD_COUNT" = 0 ] || [ "$ATTEMPTS_OUTCOME" = success ]; then
+            if [[ "$EXPECTED_SHARD_COUNT" == 0 && "$MATRIX_RESULT" == skipped ]] ||
+               [[ "$EXPECTED_SHARD_COUNT" =~ ^[1-9][0-9]*$ && "$MATRIX_RESULT" == success && "$ATTEMPTS_OUTCOME" == success ]]; then
               status=metadata_complete
             fi
           fi
-          printf '{"schema_version":1,"record_type":"factorial_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","handoff_outcome":"%s","attempts_download_outcome":"%s","reconciliation_outcome":"%s","scientific_admission":false,"fresh_numerical_execution":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$HANDOFF_OUTCOME" "$ATTEMPTS_OUTCOME" "$RECONCILIATION_OUTCOME" > "$destination/workflow-status.json"
+          printf '{"schema_version":1,"record_type":"factorial_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","matrix_result":"%s","handoff_outcome":"%s","attempts_download_outcome":"%s","reconciliation_outcome":"%s","scientific_admission":false,"fresh_numerical_execution":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$MATRIX_RESULT" "$HANDOFF_OUTCOME" "$ATTEMPTS_OUTCOME" "$RECONCILIATION_OUTCOME" > "$destination/workflow-status.json"
           test "$status" = metadata_complete
       - id: upload
         if: always()
@@ -292,28 +296,8 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive this run's exact graph and metadata plan
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
-        with:
-          artifact-ids: ${{ needs.graphrag.outputs.artifact-id }}
-          path: artifacts/medallion
-          merge-multiple: true
-      - name: Verify scientific planning handoff
-        env:
-          EXPECTED_SHA256: ${{ needs.graphrag.outputs.payload-sha256 }}
-          EXPECTED_PLAN_SHA256: ${{ needs.graphrag.outputs.plan-sha256 }}
-          SOURCE_REVISION: ${{ needs.graphrag.outputs.source-revision }}
-        run: |
-          set -euo pipefail
-          test "$SOURCE_REVISION" = "$GITHUB_SHA"
-          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
-          [[ "$EXPECTED_PLAN_SHA256" =~ ^[0-9a-f]{64}$ ]]
-          test -f artifacts/medallion/graphrag-snapshot.json
-          test ! -L artifacts/medallion/graphrag-snapshot.json
-          test -f artifacts/medallion/factorial-plan.json
-          test ! -L artifacts/medallion/factorial-plan.json
-          printf '%s  %s\n' "$EXPECTED_SHA256" artifacts/medallion/graphrag-snapshot.json | sha256sum --check --strict
-          printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/medallion/factorial-plan.json | sha256sum --check --strict
+      - *graph-inputs
+      - *graph-check
       - name: Bind complete consumers and preserve every unregistered scientific hold
         env:
           REQUEST_FROZEN_REPLAY: ${{ github.event_name == 'workflow_dispatch' && inputs.execute_frozen_replays == true }}
@@ -380,7 +364,8 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive this run's exact scientific plan
+      - &scientific-inputs
+        name: Receive this run's exact scientific plan
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
         with:
           artifact-ids: ${{ needs.scientific-plan.outputs.artifact-id }}
@@ -436,12 +421,7 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive exact scientific plan for reconciliation
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
-        with:
-          artifact-ids: ${{ needs.scientific-plan.outputs.artifact-id }}
-          path: artifacts/scientific
-          merge-multiple: true
+      - *scientific-inputs
       - name: Verify scientific reconciliation handoff
         id: scientific-handoff
         env:
@@ -481,17 +461,19 @@ jobs:
           SCIENTIFIC_ATTEMPTS_OUTCOME: ${{ steps.scientific-attempts.outcome }}
           SCIENTIFIC_RECONCILIATION_OUTCOME: ${{ steps.scientific-receive.outcome }}
           SCIENTIFIC_EXECUTION_ENABLED: ${{ needs.scientific-plan.outputs.execution-enabled }}
+          MATRIX_RESULT: ${{ needs.scientific-family.result }}
         run: |
           set -euo pipefail
           destination="$RUNNER_TEMP/scientific-reconciliation"
           mkdir -p "$destination"
           status=incomplete
           if [ "$SCIENTIFIC_HANDOFF_OUTCOME" = success ] && [ "$SCIENTIFIC_RECONCILIATION_OUTCOME" = success ]; then
-            if [ "$SCIENTIFIC_EXECUTION_ENABLED" = false ] || [ "$SCIENTIFIC_ATTEMPTS_OUTCOME" = success ]; then
+            if [[ "$SCIENTIFIC_EXECUTION_ENABLED" == false && "$MATRIX_RESULT" == skipped ]] ||
+               [[ "$SCIENTIFIC_EXECUTION_ENABLED" == true && "$MATRIX_RESULT" == success && "$SCIENTIFIC_ATTEMPTS_OUTCOME" == success ]]; then
               status=complete
             fi
           fi
-          printf '{"schema_version":1,"record_type":"scientific_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","execution_enabled":"%s","scientific_admission":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$SCIENTIFIC_EXECUTION_ENABLED" > "$destination/workflow-status.json"
+          printf '{"schema_version":1,"record_type":"scientific_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","matrix_result":"%s","execution_enabled":"%s","scientific_admission":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$MATRIX_RESULT" "$SCIENTIFIC_EXECUTION_ENABLED" > "$destination/workflow-status.json"
           test "$status" = complete
       - name: Retain exact immutable Gold bundle
         if: always()

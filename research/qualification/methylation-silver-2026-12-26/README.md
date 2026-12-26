@@ -200,3 +200,98 @@ checks all eight files at an immutable Hub revision, rereads the index
 and runs the grouped DuckDB join over HTTPS. A local preflight alone
 cannot establish receiving. Preserve the publication receipt with the
 actual Hub commit before advertising a queryable address.
+
+## Received public tables
+
+The [protected publisher](https://github.com/edithatogo/rare-venomics/actions/runs/51935104915)
+verified [eight objects at an immutable revision](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/e1ed5656abb5892102b2dc56f1bd9d7a497017cb).
+A [second run](https://github.com/edithatogo/rare-venomics/actions/runs/51935613170)
+verified the same release in place. Both ran from the merged PR 486 source
+and passed the same Strict gate. The 156,194,237 bytes cover three tables
+from one engineered cell-line file, the factual index of 50 files, the
+notice, normalization profile, manifest and provenance. The hosted reader
+checked every object and reproduced the grouped join of 13,922,864 rows
+across 17 technical keys. Participant measurements remain excluded.
+
+The [receiving record](publication-receiving.json) retains the original
+publication receipt, the fields omitted or changed on recheck, and the
+two pairs of provider artifact identities. For the second receipt, omit
+the listed fields from the first and apply the replacements. Serialize each
+as sorted JSON with two-space indentation and a trailing newline. Both
+digests must match their respective publication members. An independent
+review matched all eight paths, sizes and Git identities, including four
+LFS pointers, and checked the four downloaded control files by SHA-256.
+The full table readback and query ran on the hosted publisher.
+
+Use `scripts/silver_feature_lake.py plan` and select `received_methylation`.
+Its three `table_uris` use the pinned revision. The factual index is under
+`source_index_uri`. Planned descriptors remain unverified. This receipt
+confers no participant linkage, biological mapping or scientific admission.
+
+## Reproducing the received tables
+
+[PR 486](https://github.com/edithatogo/rare-venomics/pull/486) landed at
+`6fd9cca998ceb7980f2213c3b24b3c8580ebc39f`. All 17 changed files and the
+provider's test merge have the same Git tree as main. The eight Silver jobs
+passed on the [PR run](https://github.com/edithatogo/rare-venomics/actions/runs/51931989803).
+That workflow was later cancelled. The [main replay](https://github.com/edithatogo/rare-venomics/actions/runs/51932859606)
+completed, including the graph and metadata jobs. [Strict CI](https://github.com/edithatogo/rare-venomics/actions/runs/51932342225)
+and the [registered Bronze readback](https://github.com/edithatogo/rare-venomics/actions/runs/51932342341)
+also passed on main.
+
+The [engineering review](implementation-review.json) records the exact
+files, provider receipts and independent checks. It distinguishes those
+results from receiving the changed code below.
+
+- **S1** covers both earlier runs and both new Silver job sets. The reviewer
+  verified 28 ZIP digests and compared 96 technical records. Each run
+  represents the same 24 matrices, 72 Parquet files, 2,619,328,282
+  measurements, 59,606 missing values and 1,657,965,144 joined rows. These
+  are technical attestations. The hosted conversion discards the participant
+  tables. The independent column check used 17,595 invented values.
+- **S2** addresses a checksummed receipt that reports a changed output. The
+  original receiver rejected 39 of 120 altered records. [The comparison](check_replay.py)
+  rejected the other 81. Run it after structural verification and before
+  uploading the summary. It checks the same six current-run files against
+  [the retained reference](verified-matrices.json), matching by compressed
+  source digest within each shard. Retry count, elapsed time and free-space
+  observations can vary. All table counts and byte identities must match.
+  An explicit public hold remains a hold without dropping a valid technical
+  measurement. A changed verified preflight fails.
+- **S3** covers the public reference above. Both publisher ZIP pairs and
+  all eight selected members matched. Seventeen altered or linked receipt
+  cases failed. Absent evidence exposes no table address.
+- **H1** remains open until the candidate has its own hosted and protected
+  receiving results. The comparison grants no publication or analysis
+  authority. The release profile and all six derivation inputs are unchanged.
+
+## Graph and factorial verification
+
+See the [graph evaluation](../public-graphrag-relevance-2026-12-23/README.md)
+for retrieval modes, evidence limits and the independent relevance work.
+
+| Finding | Observation and repair |
+| --- | --- |
+| GR1 | Recheck every provider archive before treating retries as duplicates. Reject changed archive digests and incorrectly typed identifiers. |
+| GR2 | Match the complete result family inventory and preserve all attempts. The synthetic Parquet check retained three passing and two failed attempts. |
+| GR3 | A new graph seal could conceal an empty index. Reconstruct the deterministic indexes from the nodes. Link the earlier AIHW readback only to its exact release. |
+| GR4 | Reject an empty dataset set and boolean substitutes for numeric IDs. Reconcile the full plan even when there are no new shards. |
+| GR5 | Reuse identical download and verification steps. Check the matrix outcome against the expected work so a later failure cannot disappear. |
+| GR6 | Reject malformed, blank and duplicate evidence identities. The full catalogue check resolved 625 directed links to 19 evidence records. |
+| GR7 | Hold the two singleton stream references that lack datasets. Invalidate earlier case IDs when the execution contract changes. |
+| GR8 | Removing an entire received release or changing a reference into a dataset survived a new graph seal. Reconstruct Layer 0 from the source catalogue. The recheck rejected all 26 altered cases and 22 receipt substitutions. |
+| GR9 | A report with 24 IDs and no rankings passed the initial handoff. Match the scorer's digest, frozen cases, five methods per question and both sets of denominators. Keep the measured outcome separate from engineering acceptance. |
+
+| Metadata scope | Completed | Held | Inapplicable | Reused |
+| --- | ---: | ---: | ---: | ---: |
+| Previous main run | 43 | 300 | 107 | 0 |
+| Revised offline plan | 41 | 302 | 107 | 0 |
+| Repeat with the revised receipts | 0 | 302 | 107 | 41 |
+
+The 450 ordered cases agree except for the two newly held references.
+To reproduce the disposition hash, sort by tranche, source dataset and
+target dataset. For each case, use those three keys followed by the prior
+status, revised status, replay status and revised case ID. Hash the compact
+UTF-8 JSON array of these rows without a trailing newline. An omitted shard
+rescheduled eight cases while 33 remained reusable. Both registered
+scientific families stayed held. No new numerical or clinical result follows.

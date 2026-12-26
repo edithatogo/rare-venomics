@@ -384,6 +384,9 @@ class GoldResultIndexTests(unittest.TestCase):
             write_family(family, self.payloads)
             self.assertEqual(gold.validate_receipt(self.receipt, self.task, family), self.row)
             for delta in (
+                {"schema_version": True},
+                {"artifact_archive_sha256": "0" * 64},
+                {"strict_run_attempt": True},
                 {"scientific_admission": True},
                 {"cell_id": "a" * 64},
                 {"outputs": self.receipt["outputs"][:-1]},
@@ -422,7 +425,7 @@ class GoldResultIndexTests(unittest.TestCase):
             failed = fixture_receipt(self.task, "failed", "attempt-0")
             export = root / "export"
             manifest = gold.write_export(
-                fixture_plan([self.task]),
+                fixture_plan([self.task], execution_enabled=True),
                 [
                     {"receipt": failed, "family_dir": None},
                     {"receipt": self.receipt, "family_dir": family},
@@ -432,6 +435,21 @@ class GoldResultIndexTests(unittest.TestCase):
             self.assertEqual(manifest["index"]["status_counts"]["failed"], 1)
             self.assertEqual(manifest["index"]["status_counts"]["passed"], 1)
             self.assertEqual(gold.validate_export(export, source_revision="1" * 40), manifest)
+            for i, tasks in enumerate(
+                ([self.task, fixture_task("first-results")[0]], [self.task, self.task])
+            ):
+                with self.assertRaisesRegex(ValueError, "task coverage"):
+                    gold.write_export(
+                        fixture_plan(tasks, execution_enabled=True),
+                        [{"receipt": failed}],
+                        root / f"partial-{i}",
+                    )
+            with self.assertRaisesRegex(ValueError, "disabled"):
+                gold.write_export(
+                    fixture_plan([self.task]),
+                    [{"receipt": self.receipt, "family_dir": family}],
+                    root / "disabled",
+                )
             with self.assertRaises(ValueError):
                 gold.validate_export(export, source_revision="2" * 40)
             with self.assertRaises(ValueError):

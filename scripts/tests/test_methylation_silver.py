@@ -583,6 +583,11 @@ class TestMethylationSilver(unittest.TestCase):
         self.assertIn("artifact-ids: ${{ steps.expected.outputs.ids }}", workflow)
         self.assertIn("steps.upload.outputs.artifact-id", workflow)
         self.assertIn("methylation_silver.py receive", workflow)
+        replay = "research/qualification/methylation-silver-2026-12-26/check_replay.py"
+        self.assertEqual(workflow.count(replay), 1)
+        self.assertLess(workflow.index("methylation_silver.py receive"), workflow.index(replay))
+        self.assertLess(workflow.index(replay), workflow.index("name: methylation-summary-"))
+        self.assertIn(f'{replay} "$RUNNER_TEMP/matrix-receipts"', workflow)
         self.assertIn("toJSON(needs.methylation-tables.outputs)", workflow)
         self.assertNotIn("actions: write", workflow)
 

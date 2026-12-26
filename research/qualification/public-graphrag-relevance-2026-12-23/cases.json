@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "scope": "public_catalogue_metadata_only",
+  "author": "bronze_review",
+  "independent_agent_readers": [
+    "silver_review",
+    "graph_review"
+  ],
+  "human_judgments": false,
+  "candidate_list_sha256": "26d660cee5244c2e2237c890f325a8f5cbdc728fad941ad5e900266bf3e21203",
+  "question_list_sha256": "d3f9b3dbc5bf39512733e6f81bee0dd6de3ae2bea2098569aad928a8f0071a07",
+  "candidate_ids": [
+    "release:2026-11-22-metadata-subset",
+    "release:2026-12-08-acquisition-notices",
+    "release:2026-12-08-catalogue-refresh",
+    "release:2026-12-08-cellosaurus-reference",
+    "release:2026-12-08-cpic-change-history",
+    "release:2026-12-08-cpic-diplotypes",
+    "release:2026-12-08-pipeline-notices",
+    "release:2026-12-08-reconciliation-notices",
+    "release:2026-12-08-t07-synthetic",
+    "release:2026-12-10-rare-disease-array-chromatin-originals",
+    "release:2026-12-10-v01-aihw-animals",
+    "release:2026-12-11-v01-public-sources",
+    "release:2026-12-19-cpic-diplotypes",
+    "release:2026-12-25-cpic-storage",
+    "release:2026-12-25-pmc-supplements",
+    "cohort.GSE116300",
+    "cohort.GSE152421",
+    "cohort.GSE152427",
+    "cohort.GSE191274",
+    "cohort.GSE191276",
+    "cohort.GSE218186",
+    "cohort.GSE74432",
+    "cohort.GSE97362"
+  ],
+  "thresholds": {
+    "recall_gain": 0.1,
+    "mrr_gain": 0.05,
+    "minimum_precision_gain": 0,
+    "no_answer_false_positives": 0,
+    "unsupported_citations": 0,
+    "total_seconds": 180,
+    "peak_process_bytes": 4294967296
+  },
+  "judgment_rule": "One-based positions. Each reader must find all applicable records. An empty set means no supported answer.",
+  "cases": [
+    {
+      "id": "q01",
+      "split": "development",
+      "text": "Find release:2026-12-08-cellosaurus-reference",
+      "reader_a": [
+        4
+      ],
+      "reader_b": [
+        4
+      ]
+    },
+    {
+      "id": "q02",
+      "split": "development",
+      "text": "Which notice releases are marked for reuse?",
+      "reader_a": [
+        2,
+        7,
+        8
+      ],
+      "reader_b": [
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "q03",
+      "split": "development",
+      "text": "Find the November 2026 metadata subset.",
+      "reader_a": [
+        1
+      ],
+      "reader_b": [
+        1
+      ]
+    },
+    {
+      "id": "q04",
+      "split": "development",
+      "text": "Which December 8 release is labelled T07 synthetic?",
+      "reader_a": [
+        9
+      ],
+      "reader_b": [
+        9
+      ]
+    },
+    {
+      "id": "q05",
+      "split": "development",
+      "text": "Show the release under V01.source_metadata.",
+      "reader_a": [
+        12
+      ],
+      "reader_b": [
+        12
+      ]
+    },
+    {
+      "id": "q06",
+      "split": "development",
+      "text": "Which catalogue refresh is marked publish?",
+      "reader_a": [
+        3
+      ],
+      "reader_b": [
+        3
+      ]
+    },
+    {
+      "id": "q07",
+      "split": "holdout",
+      "text": "Look up cohort.GSE191274",
+      "reader_a": [
+        19
+      ],
+      "reader_b": [
+        19
+      ]
+    },
+    {
+      "id": "q08",
+      "split": "holdout",
+      "text": "Find release:2026-12-25-pmc-supplements",
+      "reader_a": [
+        15
+      ],
+      "reader_b": [
+        15
+      ]
+    },
+    {
+      "id": "q09",
+      "split": "holdout",
+      "text": "Which CPIC diplotype release belongs to T06.pgx_reference?",
+      "reader_a": [
+        6
+      ],
+      "reader_b": [
+        6
+      ]
+    },
+    {
+      "id": "q10",
+      "split": "holdout",
+      "text": "Find the December 19 diplotype backup.",
+      "reader_a": [
+        13
+      ],
+      "reader_b": [
+        13
+      ]
+    },
+    {
+      "id": "q11",
+      "split": "holdout",
+      "text": "Which release tracks changes to CPIC?",
+      "reader_a": [
+        5
+      ],
+      "reader_b": [
+        5
+      ]
+    },
+    {
+      "id": "q12",
+      "split": "holdout",
+      "text": "Show the Silver releases with verified historical readback.",
+      "reader_a": [
+        10,
+        11
+      ],
+      "reader_b": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "q13",
+      "split": "holdout",
+      "text": "Which release lists the GSE299394 file index?",
+      "reader_a": [
+        10
+      ],
+      "reader_b": [
+        10
+      ]
+    },
+    {
+      "id": "q14",
+      "split": "holdout",
+      "text": "Find the ADNP cohorts.",
+      "reader_a": [
+        17,
+        18
+      ],
+      "reader_b": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "q15",
+      "split": "holdout",
+      "text": "Which Sotos cohort carries the EPIC label?",
+      "reader_a": [
+        20
+      ],
+      "reader_b": [
+        20
+      ]
+    },
+    {
+      "id": "q16",
+      "split": "holdout",
+      "text": "Find the Kabuki phenotypic cohort on 450K.",
+      "reader_a": [
+        16
+      ],
+      "reader_b": [
+        16
+      ]
+    },
+    {
+      "id": "q17",
+      "split": "holdout",
+      "text": "Which cohort records are labelled RNA-seq?",
+      "reader_a": [
+        17,
+        19
+      ],
+      "reader_b": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "q18",
+      "split": "holdout",
+      "text": "Which listed cohorts include file.41d249f2922f738e929de88e?",
+      "reader_a": [
+        21
+      ],
+      "reader_b": [
+        21
+      ]
+    },
+    {
+      "id": "q19",
+      "split": "holdout",
+      "text": "Which cohorts list file.329b45dad24c2a783872281f?",
+      "reader_a": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "reader_b": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "id": "q20",
+      "split": "holdout",
+      "text": "Find the cohorts that include file.073e014acc6502cb7902fd8f.",
+      "reader_a": [
+        22
+      ],
+      "reader_b": [
+        22
+      ]
+    },
+    {
+      "id": "q21",
+      "split": "holdout",
+      "text": "Find cohort.GSE152427 with file.240f3b9d95d0f54d332d3985 in its file list.",
+      "reader_a": [],
+      "reader_b": []
+    },
+    {
+      "id": "q22",
+      "split": "holdout",
+      "text": "Look up cohort.GSE999999",
+      "reader_a": [],
+      "reader_b": []
+    },
+    {
+      "id": "q23",
+      "split": "holdout",
+      "text": "Which CPIC storage release is marked reuse?",
+      "reader_a": [],
+      "reader_b": []
+    },
+    {
+      "id": "q24",
+      "split": "holdout",
+      "text": "Find the Weaver cohort labelled EPIC.",
+      "reader_a": [],
+      "reader_b": []
+    }
+  ]
+}
