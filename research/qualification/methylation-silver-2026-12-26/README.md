@@ -295,3 +295,77 @@ status, revised status, replay status and revised case ID. Hash the compact
 UTF-8 JSON array of these rows without a trailing newline. An omitted shard
 rescheduled eight cases while 33 remained reusable. Both registered
 scientific families stayed held. No new numerical or clinical result follows.
+
+## Query and verify the public release
+
+Open the [public tables][tables] and the separate [file index][index].
+The canonical [producer commit][producer] is in `edithatogo/rare-venomics`.
+The publisher controls retain an earlier GitHub repository address.
+The Hub dataset is `edithatogo/rare-omics-atlas`.
+
+Generate the plan from a checkout of this repository.
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python scripts/silver_feature_lake.py plan --out silver-plan.json
+```
+
+Read the three table addresses from `received_methylation.table_uris` and
+the fourth from `received_methylation.source_index_uri`. The plan uses the
+lowercase catalogue key `gse299394`. The Parquet `dataset_id` is the GEO
+accession `GSE299394`. Use that exact case for filtering. Always join on
+the full dataset, source digest and technical key. The profile gives
+the units and the [notice](NOTICE.md) gives the citation requirements.
+
+The following Python example uses DuckDB 2.0.1. It streams the selected
+public columns and can read a large part of the feature file.
+
+```python
+import json
+from pathlib import Path
+
+import duckdb
+
+plan = json.loads(Path("silver-plan.json").read_bytes())
+received = plan["received_methylation"]
+uris = received["table_uris"]
+with duckdb.connect(config={"threads": 2, "memory_limit": "2GB"}) as db:
+    db.execute("INSTALL httpfs")
+    db.execute("LOAD httpfs")
+    for name in ("features", "sample_metadata", "feature_entity_map"):
+        db.read_parquet(uris[name]).create_view(name)
+    rows = db.execute("""
+        SELECT count(*), count(f.beta_value), count(f.detection_p_value)
+        FROM features f
+        JOIN sample_metadata USING (dataset_id, source_sha256, sample_id)
+        JOIN feature_entity_map USING (dataset_id, source_sha256, probe_id)
+        WHERE f.dataset_id = 'GSE299394'
+    """).fetchall()
+    assert rows == [(13_922_864,) * 3]
+    db.read_parquet(received["source_index_uri"]).create_view("source_index")
+    counts = db.execute("SELECT count(*) FROM source_index").fetchall()
+    assert counts == [(50,)]
+```
+
+The [read-only verifier](receive.py) consumes the exact plan file before
+the workflow uploads it. It checks all eight object identities, requires
+a four-byte HTTP 206 response with the correct range and verifies the
+dataset and source keys on all 17 technical sample records. It compares
+the entire 50-row index with the reviewed file metadata and repeats the
+grouped query over four revision-pinned `hf://` addresses. This uses the
+publisher's SQL through a different client path. The original full-byte
+readback remains a separate result.
+
+The full methylation check runs this verifier. A same-repository PR
+changing only `scripts/silver_feature_lake.py` runs the public check
+without starting the six matrix jobs. On success, compare `plan_sha256`
+in `methylation-public-receiving.json` with the exact `silver-plan.json`
+in the same `medallion-silver-plan` artifact. A fresh read has its own
+run, attempt and checkout. The plan still reports historical evidence.
+A failed reader stops the job and retains only a short failure record.
+
+The [review](receiving-review.md) records the checks and limitations.
+
+[producer]: https://github.com/edithatogo/rare-venomics/commit/6fd9cca998ceb7980f2213c3b24b3c8580ebc39f
+[tables]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2
+[index]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/source_index/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2

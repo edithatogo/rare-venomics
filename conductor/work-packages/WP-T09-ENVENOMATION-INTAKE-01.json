@@ -157,8 +157,6 @@
         "scripts/tests/test_bronze_study_check.py",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         ".github/workflows/rare-disease-foundations.yml",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         ".github/opengrep-reviewed-findings.json",
         "scripts/layered_hybrid_graphrag.py",
         "research/releases/2026-12-26-bronze-inventory/"
@@ -913,7 +911,8 @@
     "Root serially hands the PRIDE publisher test to T08 for closing an invented HTTP response in teardown. Keep every original assertion and leave the production integration and acquisition paths unchanged.",
     "No restricted human inputs, private carriers, unreviewed deposits or database redistribution. Keep published article files separate from raw source counts. A technical comparison confers no copy permission. No change to scientific consumers, qualifiers, experiments or analysis decisions.",
     "After PR 487, root resumes both work package records and the shared OpenGrep inventory for the Bronze registration. Keep the Silver publisher, workflow and tests unchanged. Keep the OpenGrep findings intact and refresh the two reviewed publisher digests only.",
-    "Root takes the layered graph file for the exact public study catalogue checksum only. The pipeline adds one publication entry with no consumers. Keep graph construction, retrieval and citation checks unchanged."
+    "Root takes the layered graph file for the exact public study catalogue checksum only. The pipeline adds one publication entry with no consumers. Keep graph construction, retrieval and citation checks unchanged.",
+    "After the Bronze registration in PR 488, root returns the two work package records to T08 for its independent Silver consumer checks. Preserve the complete registration, source decisions, catalogue and publisher."
   ],
   "pull_request": null
 }
