@@ -49,9 +49,11 @@ not import or declare the upstream `venomseq` package. The benchmark workflow
 qualifies synthetic examples. The [VenomSeq-specific N1][rx-n1] is prospective
 and not frozen; that status does not reopen other completed T06 studies.
 
-The inspected upstream [VenomSeq code][rx-upstream] is old, with undeclared
-imports and placeholder test coverage. Static inspection did not execute an
-installation or establish a runtime failure. Its age therefore does not itself
+The inspected upstream [VenomSeq code][rx-upstream] is old. Its [main module
+imports][rx-upstream-imports] include packages omitted by the [package
+declaration][rx-upstream-setup], and its [test file][rx-upstream-tests] checks a
+placeholder function. These are static source findings; the inspection did
+not execute an installation or establish a runtime failure. Its age therefore does not itself
 identify an installed dependency to replace in this repository. An exact-name
 search did not establish an existing public `VenomSeq-rs`; treat the name as a
 proposal and recheck upstream availability before selecting a dependency.
@@ -95,6 +97,11 @@ compare keeping the current implementation, a small change in its current
 language, a bounded Rust extension, reuse of an external qualified component,
 and deferral. Identify an observed correctness, maintenance, deployment or
 performance problem before choosing a language.
+
+Preserved counterproposal from the preparation review: assess E2 first because
+it has observed duplication in current consumers, while E1 still needs an
+identified consumer that exceeds the existing boundary. The next reviewer
+should decide the order from current demand and total maintenance cost.
 
 #### E1: Complete-run adaptation around bounded QC
 
@@ -196,11 +203,18 @@ preserving exact estimability decisions; a generic floating-point rank test is
 not a compatibility substitute.
 
 Native count modelling and preranked enrichment are distinct future needs.
-The inspected `rsdeseq2` and `rsfgsea` projects are candidates for review,
-not selected dependencies. Recheck current source, licences, toolchain,
-supported design and numerical contracts. In particular, small-degree-of-
-freedom behaviour in a count-model implementation and any compiler/runtime
-mismatch must be resolved before a small-cohort compatibility claim.
+The inspected [rsdeseq2 contract][rx-rsdeseq2] and [rsfgsea manifest][rx-rsfgsea]
+identify candidates for review,
+not selected dependencies. These are static upstream inspections, without
+installation or independent numerical execution. The [low-degree-of-freedom
+specification][rx-low-df] describes a different dispersion-prior procedure for
+one to three residual degrees of freedom. The inspected rsfgsea manifest
+requires Rust 1.97.1, while this repository [pins 1.95.0][rx-toolchain].
+
+Recheck current licences, supported design and numerical contracts. Assess
+small-cohort method differences and compiler compatibility before a
+compatibility claim. They are integration questions, not demonstrated
+upstream defects; this intake approves no toolchain or method change.
 
 Keep limma fitting with its existing producer owner. Preserve the frozen
 20 December 2026–2 January 2027 observation window and 3 January 2027
@@ -266,6 +280,13 @@ receiving evidence again before implementation.
 [rx-benchmark]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/scripts/venomseq_benchmark.R
 [rx-n1]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/conductor/tracks/t06-toxin/n1.md
 [rx-upstream]: https://github.com/JDRomano2/venomseq/tree/da33865a3642a1f646745f08a767d570439668f0
+[rx-upstream-setup]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/setup.py
+[rx-upstream-imports]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/venomseq/venomseq.py
+[rx-upstream-tests]: https://github.com/JDRomano2/venomseq/blob/da33865a3642a1f646745f08a767d570439668f0/tests/test_base.py
+[rx-rsdeseq2]: https://github.com/deminden/rsdeseq2/blob/0fc186f6635351e5b25ad9d111d21f78275f0426/docs/native-supported-contract.md
+[rx-low-df]: https://github.com/deminden/rsdeseq2/blob/0fc186f6635351e5b25ad9d111d21f78275f0426/docs/provenance/specs/low_df_prior_variance.md
+[rx-rsfgsea]: https://github.com/deminden/rsfgsea/blob/ba42b76b7f7dd5834d26adb7f967344e9c601571/crates/rsfgsea/Cargo.toml
+[rx-toolchain]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/rust-toolchain.toml
 [rx-workspace]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/Cargo.toml
 [rx-catalogue]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/catalogue/README.md
 [rx-types]: https://github.com/edithatogo/rare-venomics/blob/2592370183b5ddb314a0e698d7ad195f107b4a4a/tools/sesame-rs/crates/meth-types/src/lib.rs
