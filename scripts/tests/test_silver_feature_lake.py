@@ -46,6 +46,126 @@ class TestSilverFeatureLake(unittest.TestCase):
         pxd003403 = [t for t in plan["tables"] if t["dataset_id"] == "pxd003403"]
         self.assertEqual([t["modality"] for t in pxd003403], ["proteomics"])
 
+    def test_public_silver_manifests_and_uris(self) -> None:
+        plan = sfl.plan_silver_layers(ROOT)
+        src = ROOT / sfl.MULTIMODAL_RECEIPT
+        record = json.loads(src.read_bytes())
+        self.assertEqual(len(sfl.received_publications()), 4)
+        self.assertEqual(
+            hashlib.sha256(src.read_bytes()).hexdigest(),
+            "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332",
+        )
+        expected = {
+            "expression": ("expression", 51975054632, "gse126575_venomseq", 4_825_344, 1),
+            "pgx_reference": ("cpic", 51977204997, "cpic_diplotypes", 214_764, 3),
+        }
+        for modality, (name, run_id, dataset, rows, sources) in expected.items():
+            ref = plan[f"received_{modality}"]
+            (entry,) = [e for e in record["publications"] if e["producer"]["run_id"] == run_id]
+            publication = entry["publication"]
+            self.assertEqual(entry["target"], f"hosted-{name}-silver")
+            self.assertEqual(ref["dataset_id"], dataset)
+            self.assertEqual(ref["modality"], modality)
+            self.assertEqual(ref["publication_run_id"], run_id)
+            self.assertEqual(ref["joined_rows"], rows)
+            self.assertEqual(ref["hub_revision"], publication["hub_commit"])
+            self.assertEqual(ref["receipt_path"], sfl.MULTIMODAL_RECEIPT)
+            self.assertEqual(ref["receipt_sha256"], hashlib.sha256(src.read_bytes()).hexdigest())
+            self.assertEqual(ref["status"], "historical_publication_verified")
+            self.assertEqual(ref["objects"], publication["objects"])
+            self.assertEqual(len(ref["objects"]), 7)
+            for key in ("fresh_execution", "scientific_admission", "participant_measurements"):
+                self.assertIs(ref[key], False)
+            for key in ("publication_verified", "remote_read_verified"):
+                self.assertIs(ref[key], True)
+            path = src.with_name(f"{name}-normalization.json")
+            self.assertEqual(ref["normalization_path"], path.relative_to(ROOT).as_posix())
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), ref["normalization_id"])
+            profile = json.loads(path.read_bytes())
+            self.assertEqual(profile["query"], publication["local_query"])
+            self.assertEqual(profile["query"], publication["remote_qualification"]["query"])
+            prefix = f"hf://datasets/{record['hub_repository']}@{publication['hub_commit']}/"
+            self.assertEqual(
+                ref["table_uris"],
+                {
+                    table: f"{prefix}silver/{modality}/{dataset}/{ref['normalization_id']}/{table}.parquet"
+                    for table in ("features", "sample_metadata", "feature_entity_map")
+                },
+            )
+            self.assertEqual(
+                {u.removeprefix(prefix) for u in ref["table_uris"].values()},
+                {
+                    r["path_in_repo"]
+                    for r in ref["objects"]
+                    if r["path_in_repo"].endswith(".parquet")
+                },
+            )
+            self.assertEqual(len(ref["source_manifests"]), sources)
+            for key, digest in ref["source_manifests"].items():
+                filename = f"research/releases/{key}/manifest.json"
+                self.assertEqual(hashlib.sha256((ROOT / filename).read_bytes()).hexdigest(), digest)
+                self.assertEqual(profile["derivation_sha256"][filename], digest)
+            self.assertNotEqual(ref["hub_revision"], ref["source_hub_revision"])
+        cpic = plan["received_pgx_reference"]
+        self.assertEqual(cpic["gene_drug_pairs_status"], "held_no_gene_drug_table")
+        self.assertEqual(cpic["held_unpinned_hgnc_genes"], 16)
+        self.assertEqual(plan["received_expression"]["held_no_pinned_entrez_map"], 25035)
+        self.assertIn("2026-12-25-cpic-storage", cpic["source_manifests"])
+        self.assertNotIn("received_proteomics", plan)
+
+    def test_joint_receipt_requires_both_profiles_and_all_four_manifests(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertIsNone(sfl.received_publications(root)["received_expression"])
+            self.assertIsNone(sfl.received_publications(root)["received_pgx_reference"])
+            src = Path(sfl.MULTIMODAL_RECEIPT)
+            files = [src]
+            for kind in ("expression", "cpic"):
+                path = src.with_name(f"{kind}-normalization.json")
+                files.append(path)
+                files.extend(
+                    Path(p)
+                    for p in json.loads((ROOT / path).read_bytes())["derivation_sha256"]
+                    if p.endswith("/manifest.json")
+                )
+            self.assertEqual(len(files), 7)
+            for path in files:
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / path, root / path)
+            expected = sfl.received_publications(ROOT)
+            for name in ("received_expression", "received_pgx_reference"):
+                self.assertEqual(sfl.received_publications(root)[name], expected[name])
+            for path in files:
+                with self.subTest(path=path):
+                    raw = (root / path).read_bytes()
+                    (root / path).write_bytes(raw + b" ")
+                    with self.assertRaises(ValueError):
+                        sfl.received_publications(root)
+                    if path != src:
+                        (root / path).unlink()
+                        with self.assertRaises(ValueError):
+                            sfl.received_publications(root)
+                    (root / path).write_bytes(raw)
+
+            # Even a newly pinned profile must account for the storage supplement.
+            cpic = src.with_name("cpic-normalization.json")
+            profile = json.loads((root / cpic).read_bytes())
+            del profile["derivation_sha256"][
+                "research/releases/2026-12-25-cpic-storage/manifest.json"
+            ]
+            raw = json.dumps(profile).encode()
+            (root / cpic).write_bytes(raw)
+            receipt = json.loads((root / src).read_bytes())
+            (entry,) = [r for r in receipt["publications"] if r["target"] == "hosted-cpic-silver"]
+            entry["publication"]["normalization_id"] = hashlib.sha256(raw).hexdigest()
+            altered = json.dumps(receipt).encode()
+            (root / src).write_bytes(altered)
+            with mock.patch.object(
+                sfl, "MULTIMODAL_RECEIPT_SHA256", hashlib.sha256(altered).hexdigest()
+            ):
+                with self.assertRaisesRegex(ValueError, "Incomplete cpic"):
+                    sfl.received_publications(root)
+
     def test_received_public_aggregate_has_exact_materialized_reference(self) -> None:
         plan = sfl.plan_silver_layers(ROOT)
         ref = plan["received_public_aggregate"]

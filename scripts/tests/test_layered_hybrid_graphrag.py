@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -27,12 +28,24 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertFalse(snap["scientific_admission"])
         sources = snap["layers"]["layer_0_provenance"]["nodes"]
         received = [node for node in sources if "received_silver" in node]
-        self.assertEqual(len(received), 2)
+        self.assertEqual(len(received), 4)
+        self.assertEqual(len({n["received_silver"]["publication_run_id"] for n in received}), 4)
         for ref in lhg.sfl.received_publications(ROOT).values():
-            (release,) = [n for n in received if n["id"] == f"release:{ref['source_release_id']}"]
-            self.assertEqual(release["manifest_sha256"], ref["source_manifest_sha256"])
+            assert ref is not None
+            manifests = ref.get("source_manifests")
+            if manifests is None:
+                manifests = {ref["source_release_id"]: ref["source_manifest_sha256"]}
+            anchor = f"release:{min(manifests)}"
+            (release,) = [n for n in received if n["id"] == anchor]
             self.assertEqual(release["received_silver"], ref)
             self.assertFalse(release["received_silver"]["scientific_admission"])
+            for rid, digest in manifests.items():
+                (source,) = [n for n in sources if n["id"] == f"release:{rid}"]
+                self.assertEqual(source["manifest_sha256"], digest)
+                if source["id"] != anchor:
+                    self.assertEqual(source["received_silver_anchor"], anchor)
+                    self.assertNotIn("received_silver", source)
+        self.assertEqual(sum("received_silver_anchor" in n for n in sources), 2)
         self.assertTrue(
             all(not n["publication_verified"] for n in sources if n["kind"] == "silver_dataset")
         )
@@ -98,6 +111,40 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         ok2, errs2 = lhg.verify_graph_gate(updated)
         self.assertTrue(ok2, errs2)
 
+    def test_provenance_binds_every_reviewed_source(self) -> None:
+        plan = lhg.sfl.plan_silver_layers(ROOT)
+        name = "received_pgx_reference"
+        ref = plan[name]
+        sources = ref["source_manifests"]
+        last = max(sources)
+        self.assertEqual(last, "2026-12-25-cpic-storage")
+        for replacement in (
+            None,
+            {},
+            {**ref, "source_manifests": {}},
+            {**ref, "source_manifests": {**sources, last: "a" * 64}},
+            {**ref, "source_manifests": {**sources, "absent": sources[last]}},
+            plan["received_expression"],
+        ):
+            with self.subTest(replacement=bool(replacement)), self.assertRaises(ValueError):
+                lhg._provenance(ROOT, {**plan, name: replacement})
+        # The right digest at the wrong path still cannot identify the source.
+        pipeline = Path("research/experiments/pipeline.json")
+        data = json.loads((ROOT / pipeline).read_bytes())
+        source = next(r for r in data["input_releases"] if r["id"] == last)
+        source["manifest"] = f"research/releases/{min(sources)}/manifest.json"
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.object(
+                lhg.dbi, "plan_backup_batch", return_value=lhg.dbi.plan_backup_batch(ROOT)
+            ),
+        ):
+            path = Path(tmp) / pipeline
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "manifest differs"):
+                lhg._provenance(Path(tmp), plan)
+
     def test_graph_semantics_survive_resealing(self):
         snap = lhg.build_layered_graphrag(ROOT)
 
@@ -117,7 +164,32 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertIn("receipts", errors())
         gold["receipts"].clear()
         provenance = snap["layers"]["layer_0_provenance"]
-        release, second = [node for node in provenance["nodes"] if "received_silver" in node]
+        by_kind = {
+            n["received_silver"]["modality"]: n["received_silver"]
+            for n in provenance["nodes"]
+            if "received_silver" in n
+        }
+        pgx = by_kind["pgx_reference"]
+        expr = by_kind["expression"]
+        pointer = next(n for n in provenance["nodes"] if "received_silver_anchor" in n)
+        for target, field, new in (
+            (pgx, "scientific_admission", 0),
+            (expr, "participant_measurements", True),
+            (pgx, "source_manifests", expr["source_manifests"]),
+            (pgx, "hub_revision", expr["hub_revision"]),
+            (expr["table_uris"], "features", pgx["table_uris"]["features"]),
+            (pointer, "received_silver_anchor", pointer["id"]),
+        ):
+            previous = target[field]
+            target[field] = new
+            with self.subTest(field=field):
+                self.assertIn("Silver", errors())
+            target[field] = previous
+        other = snap["layers"]["layer_1_biological_anchors"]["nodes"][0]
+        other["received_silver_anchor"] = pointer["received_silver_anchor"]
+        self.assertIn("Silver", errors())
+        del other["received_silver_anchor"]
+        release, second, *_ = [node for node in provenance["nodes"] if "received_silver" in node]
         swapped = second.pop("received_silver")
         self.assertIn("Silver", errors())
         second["received_silver"] = release["received_silver"]

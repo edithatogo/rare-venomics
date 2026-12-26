@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "review_id": "T08-four-public-silver-receipts-20261226",
+  "scope": "Public Silver plan, Layer 0, graph source inventory and read-only hosted reader. No new datasets, methods or analysis.",
+  "base_revision_scope": "0ac670bfe6428c835e607bea0228f6930a729487",
+  "execution_mode": "Two independently scoped, read-only Codex agent contexts using GPT-6. The exact model build was unavailable. The integrator ran offline and synthetic checks. Neither reviewer ran a hosted job.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "b3bedb6f8bb2d03d960b94ea2a095eeb364a698b09a2d169d5f9baa3ccc81721",
+      "scope": "Graph provenance, unchanged retrieval inputs, path filters, receipt binding and stale scheduling evidence."
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "actual": true,
+      "read_only": true,
+      "file_manifest_sha256": "b3bedb6f8bb2d03d960b94ea2a095eeb364a698b09a2d169d5f9baa3ccc81721",
+      "scope": "Publications, independent table identities, contributor coverage, count limits and failure handling."
+    }
+  ],
+  "evidence": {
+    "base_tree": "3e55b03e0426f5a98ab144c69220e8c0a561b222",
+    "file_manifest_sha256": "b3bedb6f8bb2d03d960b94ea2a095eeb364a698b09a2d169d5f9baa3ccc81721",
+    "index_rule": "UTF-8 lines in sorted path order. Each line contains the lowercase SHA-256, two spaces, the path and LF.",
+    "files": [
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "sha256": "5aab478d8f5ff15980acdd45da3e93c52eda2548824ea2db6dc6e47b9a4d83a0"
+      },
+      {
+        "path": ".github/workflows/reusable-graphrag-build.yml",
+        "sha256": "62e197017adca9537a0f4a94fe769d08ad60bab0c5c81bbe949052b63361a01d"
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+        "sha256": "c5bf65a09b3c4906cb7ef4e90e9e83167570a6b812d15d44bdcfd2a735aa675f"
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/test_receive_plan.py",
+        "sha256": "cde36c01f688ff0adb280dc838e9c5cbc6505eaa5e5a238f68a600e940224d68"
+      },
+      {
+        "path": "scripts/graphrag_snapshot.py",
+        "sha256": "bc8d4b81915ca055ef6cc72937c76a35a7665f5ba7e876453a941d253c9da117"
+      },
+      {
+        "path": "scripts/layered_hybrid_graphrag.py",
+        "sha256": "827d9bfb3733ed69d026457e469470b7fee17f5893e8063b9d04bfbe672a415e"
+      },
+      {
+        "path": "scripts/silver_feature_lake.py",
+        "sha256": "e3675bdd009cb431f92dc3615c00b2f2566677fccccab8f8910208288bb346eb"
+      },
+      {
+        "path": "scripts/tests/test_graphrag_snapshot.py",
+        "sha256": "962fdf9e5e4dcdea9113a58637d8f5e3dae660801a7b4ea377f904998845cf2c"
+      },
+      {
+        "path": "scripts/tests/test_layered_hybrid_graphrag.py",
+        "sha256": "90e5c166a153a9cd01387741b493f09cead4f8c1295db28aa33ae96685423e26"
+      },
+      {
+        "path": "scripts/tests/test_modular_workflows.py",
+        "sha256": "e42c7ab0cb3437bb57fd4017a21eb70b1f7c70893c69be834c10d8525d2a298f"
+      },
+      {
+        "path": "scripts/tests/test_silver_feature_lake.py",
+        "sha256": "07c8556b8e24160a367f9baff8e70a6db0b2ac5e62e3b03295f28a2738f47666"
+      }
+    ],
+    "prior_publications": [
+      50564610729,
+      51935104915,
+      51975054632,
+      51977204997
+    ],
+    "prior_graph_runs": [
+      52002899705,
+      51996188654,
+      51987044118
+    ],
+    "selected_addresses_sha256": "3a53530f994ee713658447de29fa77254ea863bdf15e76f2195905147afd7574",
+    "expected_counts_sha256": "2469abae55040c674f7c1b5b49a88eaf39ab829d8e9fb1cdefb18eb213c516ed",
+    "unchanged_document_list_sha256": "e0dbbdf063c20ee49d9697daf8c03279e6e3c82c284fd9bf22ba62e81edc631f"
+  },
+  "checks": [
+    "Clean main passed 44 checks. Its plan exposed two of the four publications. Both additional receipts matched the 14 previously verified objects.",
+    "The eleven reviewed files passed 75 scoped tests plus five reader tests. The three changed graph and planning modules covered 64 changed lines. The integrator also exercised all 73 reader statements with synthetic inputs, local DuckDB 2.0.1 and simulated HTTP replies.",
+    "The probe changed four release nodes and added seven source files. All 710 catalogue texts, 25 planned descriptors and 450 decisions stayed fixed. Each previous run failed both old-graph and unbound-cache reuse.",
+    "R05 and R06 independently reconciled 13 addresses, sizes, revision pins and expected counts against four retained publications. The selection digest covers sorted tuples of run ID, URI, byte size and SHA-256. The expected count digest covers the observation objects sorted by URI hash. Both use compact JSON with sorted keys."
+  ],
+  "findings": [
+    "The initial plan omitted the two later publications. One record now identifies each release. CPIC includes three source manifests, with two pointers to the single record.",
+    "An early filter missed six inputs. The orchestrator now includes the aggregate receipt, pipeline registry and four manifests. The normalization path uses forward slashes on every platform.",
+    "No unresolved reviewer objection to this engineering scope. R05 noted the 15-minute ceiling. Both reviewers noted that caught reader exceptions log the exception class and a false verification flag. The success artifact is skipped. Startup failure or cancellation can leave no receipt."
+  ],
+  "adversarial_findings": [
+    "A correct count can coexist with an incorrect destination or changed rows. The reader checks the graph, pinned selection and destination before reading. Counts provide no fresh file hash.",
+    "A Python boolean could otherwise be mistaken for the one-row aggregate count. The reader now requires an integer.",
+    "Matching retrieval texts could hide stale provenance. Changed graph identities must invalidate all previous scheduling keys. Historical results may change the final snapshot after measurement."
+  ],
+  "strongest_alternative_explanation": "A count may come entirely from metadata. A small table may be fetched in full. Four-byte prefix responses do not measure DuckDB traffic or validate a join.",
+  "attempted_falsification": [
+    "R05 rejected 39 omissions, duplicates and crossed addresses. R06 independently reconstructed expected observations from retained footer evidence.",
+    "The integrator reproduced an invalid destination and a boolean count before repair, then verified rejection. A synthetic test executed the count query on 13 generated Parquet tables with no source rows.",
+    "The integrator compared all 450 dispositions against three previous hosted graph runs and verified six stale evidence rejections."
+  ],
+  "decision_impact": "Require the hosted graph job and exact archive readback before accepting current execution. Check the pre-merge snapshot ID and input graph revision. Failure or absence of a receipt leaves the claim open.",
+  "limitations": [
+    "No human review or new scientific evaluation. Clinical, assay, statistical and novelty reviews are inapplicable to this engineering check.",
+    "Keep unpinned mappings, the gene-drug table, proteomics and participant releases held. The existing source and method conditions remain in effect."
+  ],
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "publication_approved_by_review": false,
+  "scientific_admission": false
+}

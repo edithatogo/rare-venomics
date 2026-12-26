@@ -38,6 +38,17 @@ METHYLATION_RECEIPT = (
 )
 METHYLATION_RECEIPT_SHA256 = "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
 
+MULTIMODAL_RECEIPT = (
+    "research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json"
+)
+MULTIMODAL_RECEIPT_SHA256 = "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332"
+PUBLICATION_KEYS = (
+    "received_public_aggregate",
+    "received_methylation",
+    "received_expression",
+    "received_pgx_reference",
+)
+
 
 def _slug(value: str) -> str:
     return _SLUG_RE.sub("_", value.lower()).strip("_") or "unknown"
@@ -464,6 +475,15 @@ def received_public_aggregate(root: Path = ROOT) -> dict[str, Any] | None:
     }
 
 
+def _publication_tables(repository: str, publication: dict[str, Any]) -> dict[str, str]:
+    prefix = f"hf://datasets/{repository}@{publication['hub_commit']}/"
+    return {
+        Path(obj["path_in_repo"]).stem: prefix + obj["path_in_repo"]
+        for obj in publication["objects"]
+        if obj["path_in_repo"].endswith(".parquet")
+    }
+
+
 def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
     """Return only the received cell-line tables and separate factual file index."""
     record = _retained_receipt(root, METHYLATION_RECEIPT, METHYLATION_RECEIPT_SHA256, "methylation")
@@ -471,12 +491,7 @@ def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
         return None
     publication = record["publication"]
     verification = publication["remote_qualification"]
-    prefix = f"hf://datasets/{record['hub_repository']}@{publication['hub_commit']}/"
-    tables = {
-        Path(obj["path_in_repo"]).stem: prefix + obj["path_in_repo"]
-        for obj in publication["objects"]
-        if obj["path_in_repo"].endswith(".parquet")
-    }
+    tables = _publication_tables(record["hub_repository"], publication)
     return {
         "dataset_id": "gse299394",
         "modality": "methylation",
@@ -501,11 +516,75 @@ def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
     }
 
 
+def _multimodal_publications(root: Path) -> dict[str, dict[str, Any] | None]:
+    """Resolve the two reviewed public projections, including all CPIC contributors."""
+    record = _retained_receipt(root, MULTIMODAL_RECEIPT, MULTIMODAL_RECEIPT_SHA256, "multimodal")
+    if record is None:
+        return {"received_expression": None, "received_pgx_reference": None}
+
+    result: dict[str, dict[str, Any] | None] = {}
+    for kind, modality in (("expression", "expression"), ("cpic", "pgx_reference")):
+        (entry,) = [r for r in record["publications"] if r["target"] == f"hosted-{kind}-silver"]
+        release = entry["publication"]
+        check = release["remote_qualification"]
+        profile_path = Path(MULTIMODAL_RECEIPT).with_name(f"{kind}-normalization.json").as_posix()
+        profile = _retained_receipt(root, profile_path, release["normalization_id"], kind)
+        if profile is None:
+            raise ValueError(f"Missing {kind} normalization")
+
+        manifests: dict[str, str] = {}
+        for path, digest in profile["derivation_sha256"].items():
+            if not path.endswith("/manifest.json"):
+                continue
+            source = _retained_receipt(root, path, digest, kind)
+            if source is None or path != f"research/releases/{source['release_id']}/manifest.json":
+                raise ValueError(f"Missing or inconsistent {kind} source manifest")
+            manifests[source["release_id"]] = digest
+        if len(manifests) != (3 if kind == "cpic" else 1):
+            raise ValueError(f"Incomplete {kind} source manifests")
+
+        counts = profile["output_counts"]
+        if kind == "cpic":
+            scope = {
+                "source_hub_revision": profile["hub_revision"],
+                "gene_drug_pairs_status": profile["gene_drug_pairs_status"],
+                "held_unpinned_hgnc_genes": counts["held_unpinned_hgnc_genes"],
+            }
+        else:
+            scope = {
+                "source_hub_revision": profile["source"]["hub_revision"],
+                "held_no_pinned_entrez_map": counts["held_no_pinned_entrez_map"],
+            }
+        result[f"received_{modality}"] = {
+            "dataset_id": profile["dataset_id"],
+            "modality": modality,
+            "status": "historical_publication_verified",
+            "source_manifests": manifests,
+            **scope,
+            "normalization_path": profile_path,
+            "normalization_id": release["normalization_id"],
+            "hub_revision": release["hub_commit"],
+            "publication_run_id": entry["producer"]["run_id"],
+            "publication_verified": check["publication_verified"],
+            "remote_read_verified": check["remote_read_verified"],
+            "participant_measurements": release["participant_measurements"],
+            "scientific_admission": False,
+            "joined_rows": check["query"]["joined_rows"],
+            "objects": release["objects"],
+            "table_uris": _publication_tables(record["hub_repository"], release),
+            "receipt_path": MULTIMODAL_RECEIPT,
+            "receipt_sha256": MULTIMODAL_RECEIPT_SHA256,
+            "fresh_execution": False,
+        }
+    return result
+
+
 def received_publications(root: Path = ROOT) -> dict[str, dict[str, Any] | None]:
-    """The two explicitly reviewed receipts are separate from all planned tables."""
+    """Separate received public projections from planned datasets."""
     return {
         "received_public_aggregate": received_public_aggregate(root),
         "received_methylation": received_methylation(root),
+        **_multimodal_publications(root),
     }
 
 
