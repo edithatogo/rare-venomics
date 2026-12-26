@@ -270,6 +270,36 @@ class Contracts(unittest.TestCase):
             with self.subTest(unselected=unselected), self.assertRaises(publisher.ReleaseError):
                 publisher.validate_external_source(unselected)
 
+    def test_bronze_public_files_are_exactly_scoped(self):
+        root = BASE.parents[1]
+        release = root / "research/releases/2026-12-26-bronze-inventory/manifest.json"
+        self.assertEqual(
+            hashlib.sha256(release.read_bytes()).hexdigest(),
+            "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+        )
+        selected = {
+            obj["source_url"]
+            for obj in json.loads(release.read_bytes())["objects"]
+            if obj["kind"] == "external_source"
+        }
+        self.assertEqual(len(selected), 23)
+        actual = {
+            url
+            for url in publisher.REVIEWED_DATA_SOURCES
+            if "/PMC10851270.1/" in url or "/metabolights/studies/public/" in url
+        }
+        self.assertEqual(actual, selected)
+        for url in selected:
+            publisher.validate_external_source(url)
+            for other in (
+                url + "?other=1",
+                url + "#v2",
+                url + ".bak",
+                url.replace("https:", "http:"),
+            ):
+                with self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(other)
+
     def test_venomics_curation_sources_reject_adjacent_unreviewed_urls(self):
         urls = [
             url

@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "record_type": "administrative_deposit_terms",
+  "reviewed_on": "2026-12-26",
+  "bindings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
+      "sha256": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    }
+  ],
+  "consortium": {
+    "url": "https://www.proteomexchange.org/docs/guidelines_px.pdf",
+    "status": 200,
+    "observed": "2026-12-26T01:45:27+00:00",
+    "sha256": "051d3743b1375ca9516ede3180700a6aca5fb2b97318e2626eecc972f2758308",
+    "edition": "3.0.1",
+    "published": "2019-10-13",
+    "location": "Section 7, Table 4",
+    "disposition": "MassIVE used a default CC0 licence as of September 2019. The guidance describes repository practice and allows exceptions. It establishes no current item-specific grant. The iProX entry points to the repository data licence."
+  },
+  "massive": {
+    "records": [
+      {
+        "source_id": "PMC9503785",
+        "alias": "MSV000089455",
+        "matched_public_record": true,
+        "provider_project_observation": {
+          "response_hash": "0e429d3b3e9d81ed7c3a092b13e0ece13d55c404e4c2484b078197bdb08f81bb",
+          "matched_prior_hash": true,
+          "observed_at": "2026-12-26T02:15:15+00:00"
+        },
+        "official_public_landing_page": {
+          "url": "https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000089455",
+          "observed": "2026-12-26T02:15:15+00:00",
+          "status": 200,
+          "sha256": "69366b0081e911adc37c21a344a8024a65a5a7ac2a7b8bb5c6742df5f8e28687"
+        },
+        "license_link": [
+          "http://creativecommons.org/publicdomain/zero/1.0/"
+        ],
+        "declared_files": 19,
+        "data_received": false,
+        "transfer_credit": 0,
+        "confirmation": {
+          "observed": "2026-12-26T02:15:37+00:00",
+          "sha256": "69366b0081e911adc37c21a344a8024a65a5a7ac2a7b8bb5c6742df5f8e28687",
+          "status": 200
+        },
+        "terms_context": "Project information paragraph, explicit licence label adjacent to a CC0 link.",
+        "provider_label": "CC0 1.0",
+        "provider_notice": "Project page explicitly labels this record CC0 1.0 Universal. This supplements the earlier unlabelled catalogue response. Individual file evidence and disclosure remain separate.",
+        "observations": [
+          {
+            "source_id": "PMC9503785",
+            "provider_id": "MSV000089455",
+            "landing_page": "69366b0081e911adc37c21a344a8024a65a5a7ac2a7b8bb5c6742df5f8e28687",
+            "page_sha256": "6b0001ab2bdceba37b0365a99b82f522b478ca16230696d4a20d7e3aa7ff7396",
+            "status": 200,
+            "observed_utc": "2026-12-26T02:17:35+00:00"
+          },
+          {
+            "source_id": "PMC9503785",
+            "provider_id": "MSV000089455",
+            "landing_page": "69366b0081e911adc37c21a344a8024a65a5a7ac2a7b8bb5c6742df5f8e28687",
+            "page_sha256": "6b0001ab2bdceba37b0365a99b82f522b478ca16230696d4a20d7e3aa7ff7396",
+            "status": 200,
+            "observed_utc": "2026-12-26T02:17:43+00:00"
+          }
+        ],
+        "listing": {
+          "declared_files": 19,
+          "declared_bytes": 42309205527,
+          "columns": [
+            "Apply Filters",
+            "File",
+            "Collection",
+            "Size (bytes)"
+          ],
+          "category_count": 2,
+          "over_4gb_budget": 0,
+          "files_missing_native_checksum": 19,
+          "projection_sha256": "020cddae71fcc9e3a6c6d1023a3f040445dbc38a0c5e47366b06064ee97d1625",
+          "files": [
+            {
+              "opaque_id": "03b578ea3a4da5b38549afd2d67c65cadb65137366d58d1915c3e81545cee102",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2346897157,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "045e419c294e4c2175ee5d18fad4bd8f2f5b6f548678640d9544b96308392936",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2421129031,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "0c74ba3077d16e50f2738d9ff437203deeefac19b4784f678b1aefbecdf998f2",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2397442908,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "12db459bb0cefe94d6e680cf7b3d187ff7792b99f6e00b5b939dd73edc48b233",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2434827776,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "28ef8d8620dcd5ad7c03de955c91ac2ca77c24be5057815a9ff1473bc47e42d0",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2372827815,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "398c56c2627063cc2aafbbfa4b0aba495da301257a34b154fb0d41eba81e1c06",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2446072351,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "5f280375bbbef8785dfd9ab78f06ea0bbf0e711fbec10291c45d53a7254b46a0",
+              "collection_id": "decd0c8a94fd3ec7f0352cdb3264d710428296f3bdbbedb64c8057d75f27744b",
+              "declared_bytes": 5694,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "7934b1cdc2843aedaf7bfb35aa885ef2bef7708a18d1013e87d3c0529cf3c174",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2425597480,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "80e160abb0603ae045be0488dbb31fdcee9691366424d64d2fa1c10cb529f62a",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2416207011,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "86a3d5034c5440397131211251f5d514bee472464e9f078a6fcf5ee73d5b1e59",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2395680120,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "96edc6afc46f74199d6696138077cb90c72291bfdfe719d3cda243d6ab0ee729",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2369490295,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "983d5dd79080d48e0e78b7106f24c75a47e47405829ee8ee918abf0f6d3c0baa",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2405746957,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "9a91f03304ece58644e01f5c53c6266fd3000205c6bd63a06be9120a28a8a784",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2337565100,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "9b7b7dee91f204d103c7ee9d225905e8fdebd48af5b04d2e07fcafdb12ddbac0",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2395636631,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "9fb632952d29b2e17c260a93a2c2c34d06a332244fecda48dae36c1b1de7e927",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 1471325916,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "ade7a36613baf125895bea58ec06d43effd986f07c093982c06869255da064ee",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2433047555,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "d34f439d3dbb903ce67d86f74f3c6daefb1e88911573158d1397d3a99acb1f7d",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2421826100,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "e124f98166c876d1dab210dd6ed75aadaf7f331ae043ea8d410af04d64c922eb",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2428043250,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "f8b1a6c7e0e6e81d066b3509dde9868bb9858c141f46fadd8630f1ebdbac1938",
+              "collection_id": "439ed5b6258ad636b7dc513987ee82adb4474313524c7b25598539d94220f63c",
+              "declared_bytes": 2389836380,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            }
+          ]
+        },
+        "matched_file_tables": true,
+        "whole_source_complete": false
+      },
+      {
+        "source_id": "PXD057613",
+        "alias": "MSV000096324",
+        "matched_public_record": true,
+        "provider_project_observation": {
+          "response_hash": "23dbfcb5a80e7e825af39b5162a449095624b9e6fe137b5a2e4974198f110f89",
+          "matched_prior_hash": true,
+          "observed_at": "2026-12-26T02:15:19+00:00"
+        },
+        "official_public_landing_page": {
+          "url": "https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000096324",
+          "observed": "2026-12-26T02:15:19+00:00",
+          "status": 200,
+          "sha256": "ed8e75dced4a7d9c94f9ff47d7cefc45d4763c31efc86126fd483bb77a6a7cfd"
+        },
+        "license_link": [
+          "http://creativecommons.org/publicdomain/zero/1.0/"
+        ],
+        "declared_files": 8,
+        "data_received": false,
+        "transfer_credit": 0,
+        "confirmation": {
+          "observed": "2026-12-26T02:15:41+00:00",
+          "sha256": "ed8e75dced4a7d9c94f9ff47d7cefc45d4763c31efc86126fd483bb77a6a7cfd",
+          "status": 200
+        },
+        "terms_context": "Project information paragraph, explicit licence label adjacent to a CC0 link.",
+        "provider_label": "CC0 1.0",
+        "provider_notice": "Project page explicitly labels this record CC0 1.0 Universal. This supplements the earlier unlabelled catalogue response. Individual file evidence and disclosure remain separate.",
+        "observations": [
+          {
+            "source_id": "PXD057613",
+            "provider_id": "MSV000096324",
+            "landing_page": "ed8e75dced4a7d9c94f9ff47d7cefc45d4763c31efc86126fd483bb77a6a7cfd",
+            "page_sha256": "c833a2453cab4024e03c2c7d462f1e2ae2a9df183f1dfa34c1ca583e89adf048",
+            "status": 200,
+            "observed_utc": "2026-12-26T02:17:51+00:00"
+          },
+          {
+            "source_id": "PXD057613",
+            "provider_id": "MSV000096324",
+            "landing_page": "ed8e75dced4a7d9c94f9ff47d7cefc45d4763c31efc86126fd483bb77a6a7cfd",
+            "page_sha256": "c833a2453cab4024e03c2c7d462f1e2ae2a9df183f1dfa34c1ca583e89adf048",
+            "status": 200,
+            "observed_utc": "2026-12-26T02:17:57+00:00"
+          }
+        ],
+        "listing": {
+          "declared_files": 8,
+          "declared_bytes": 5597237231,
+          "columns": [
+            "Apply Filters",
+            "File",
+            "Collection",
+            "Size (bytes)"
+          ],
+          "category_count": 8,
+          "over_4gb_budget": 1,
+          "files_missing_native_checksum": 8,
+          "projection_sha256": "3c658970a9c3d5104d81d8eab73cafd05941b9c2b64579d5af630aebc54efaae",
+          "files": [
+            {
+              "opaque_id": "4d46e8274f646b841b0c9871ba7ff8ebecdda62adf58a47107e6fec57c69a9a0",
+              "collection_id": "e3a1c01917982f979d20c49e1c6655dfbc89b1248d6b52eb783468343a070f2d",
+              "declared_bytes": 424,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "4d7941b928a53cc5bad938fb78f3904dff9e40271eda3a340781889fba13981c",
+              "collection_id": "1e34c099d276d4b1f34a660b8a2e7dca635d9777ed9826dd12b820c1c16e7517",
+              "declared_bytes": 1252417,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "777a2ac345ed354f31418f056005d11049cf5ff8e7435668a23af3091817b6d9",
+              "collection_id": "b747737093f37fe824aa1e3e42ecfa4e12da58c973eaa4576d6f7753c648c350",
+              "declared_bytes": 955899,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "790a96c950053d7ad44478d86f7973ebaf7151256199337e208e42a3ef9473fe",
+              "collection_id": "8fae80eef0e503a32c3712e73f5cc11dbb8571a063cb70a6ce77a1ccf9631030",
+              "declared_bytes": 4472,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "84bb981046db03f5921f830014bc4893b319062b7ef2944db6913223a9b3259d",
+              "collection_id": "c7cc3c5c843fc6272956b57f6831b2e5536879ca810d4096e03263bf732cec82",
+              "declared_bytes": 3281208,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "ae3be925e083701b8f1e06c87c9ee18ca713cddfb5f8d40064c446f273ee39da",
+              "collection_id": "21fcebfb48de428eab41e55ccdd00db4ff9bdb11682edcf7e9b04949a9bf1cb1",
+              "declared_bytes": 4625825721,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "cddcf342f78e688eaca62dd8f615abb59a8d5a9c3064f2b1f28f11e26dbe3e7c",
+              "collection_id": "9545b56a6de58796c0f314f893c9ceedd85dabdf05a559dcfb98e57a7ef41180",
+              "declared_bytes": 14561994,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            },
+            {
+              "opaque_id": "d73db93851c49543183a427938224d64e4b566b6d78893860bbbc988bac20750",
+              "collection_id": "2f93ba5312ff3c1e6a62a8ef25a78853ca7ea9c62a1075f31b2f72ae1abd3cab",
+              "declared_bytes": 951355096,
+              "provider_checksum": null,
+              "algorithm": null,
+              "observed_sha256": null,
+              "public_copy_approved": false,
+              "disposition": "file_identity_and_disclosure_unverified"
+            }
+          ]
+        },
+        "matched_file_tables": true,
+        "whole_source_complete": false
+      }
+    ],
+    "checks": [
+      {
+        "url": "https://ccms-ucsd.github.io/MassIVEDocumentation/fair_use_policy/",
+        "status": 200,
+        "observed": "2026-12-26T01:45:00+00:00",
+        "sha256": "41703a4c04d1710bcab1ca3cb9929545fcb9875a234190f68af72e810660879b"
+      },
+      {
+        "url": "https://ccms-ucsd.github.io/MassIVEDocumentation/fair_use_policy_faq/",
+        "status": 200,
+        "observed": "2026-12-26T01:45:00+00:00",
+        "sha256": "60a6139c2cccb20e4414b7c7aa958f3194c4f1492708cf9930e650ced388701d"
+      },
+      {
+        "url": "https://ccms-ucsd.github.io/MassIVEDocumentation/make_public/",
+        "status": 200,
+        "observed": "2026-12-26T01:45:01+00:00",
+        "sha256": "efdd5d5364f6ea601c18275814d939ef8c2e9d7622a44e15e5e834a17327abe2"
+      },
+      {
+        "url": "https://ccms-ucsd.github.io/MassIVEDocumentation/access_public_datasets/",
+        "status": 200,
+        "observed": "2026-12-26T01:45:01+00:00",
+        "sha256": "d56d7483e1b94ffe6b05f32a982c557e59621af4970a9713a3a0cfda5ea97fea"
+      }
+    ],
+    "scope": "Supplement the catalogue with two identical reads of each project licence and two separately rendered public file tables. Original site conditions and third-party material remain separate. The new project labels resolve the earlier catalogue ambiguity only.",
+    "procedure": "Anonymous HTTPS, accept no file downloads. Follow the linked public project information and Browse Dataset Files table. Check visible project, column headers and row counts. Hash rendered body.innerText as UTF-8 after outer trim. For each nonempty File row require a distinct label and a comma-formatted positive integer in Size (bytes). Sum those integers only. Columns do not include a provider checksum. Preserve opaque keys, sizes, licence and holds without storing raw file locations or contacting file services.",
+    "opaque_key": "SHA-256 of UTF-8 domain, NUL, provider alias, NUL, trimmed visible label. The domains are massive-listed-file and massive-collection. The file array is sorted by opaque ID. The projection digest uses compact JSON with sorted keys and no final newline.",
+    "over_budget_holds": [
+      {
+        "source_id": "PXD057613",
+        "opaque_id": "ae3be925e083701b8f1e06c87c9ee18ca713cddfb5f8d40064c446f273ee39da",
+        "declared_bytes": 4625825721,
+        "initial_limit": 4000000000,
+        "decision": "Over the approved single batch budget. No truncation, splitting, larger allowance or transfer authorized by this review."
+      }
+    ]
+  },
+  "iprox": {
+    "policy": [
+      {
+        "url": "https://www.iprox.org/page/iproxDataLisence.html",
+        "status": 200,
+        "observed": "2026-12-26T01:45:46+00:00",
+        "sha256": "cd7b54719b8ec91a501bdd15287f7a012c127bf1e16480bd48421aa70dfb78d5"
+      },
+      {
+        "url": "https://www.iprox.cn/page/iproxDataLisence.html",
+        "status": 200,
+        "observed": "2026-12-26T01:45:50+00:00",
+        "sha256": "cd7b54719b8ec91a501bdd15287f7a012c127bf1e16480bd48421aa70dfb78d5"
+      }
+    ],
+    "clause_1": "The dataset licence is CC BY 4.0 for earlier deposits and CC0 for submissions from 23 March 2023.",
+    "clause_3": "Separately limits personal use of site content and restricts republication and redistribution. Do not extend dataset terms to site content or third-party material.",
+    "projects": [
+      {
+        "source_id": "PXD040300",
+        "alias": "IPX0005955000",
+        "public_announcement": "2023-02-21",
+        "submission_date": null,
+        "policy_period": "before_2023-03-23",
+        "inference": "The public announcement predates the change. This supports the earlier attribution term for that edition. No exact submission date or item-specific clearance was observed."
+      },
+      {
+        "source_id": "PMC13480627",
+        "alias": "IPX0018067000",
+        "submission_date": null,
+        "policy_period": null,
+        "article_link_observation": {
+          "observed": "2026-12-26T01:46:54+00:00",
+          "status": 200,
+          "sha256": "37cf5e85c7f6e4151c5f90e1be285bc9a3c9600a8c3f40cf805c83de56a44ab0"
+        },
+        "inference": "The article names the project. Its linked search page returned HTTP 200 but no matching project and date fields in the returned static text. The publication date cannot substitute for the submission date."
+      }
+    ]
+  },
+  "scientific_admission": false,
+  "publication_approved": false,
+  "new_transfer_credit": 0,
+  "earlier_study_terms": {
+    "inputs": [
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-review-2026-12-26.json",
+        "sha256": "1a135b97460e2aa87632affa936606cef22e49b0c857f53f4160e36fc433d50a"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+      }
+    ],
+    "scope": "Historical terms for the two public studies submitted before April 2025. The closest available archived pages document policy around submission, public release or revision. They do not prove the exact terms accepted on a particular day.",
+    "earlier_terms": [
+      {
+        "study": "MTBLS5430",
+        "parent_url": "https://web.archive.org/web/20220708053535/https://www.ebi.ac.uk/about/terms-of-use",
+        "parent_sha256": "9ce4272532bfdda0feafa9ef2b5938eb88beaa740263affdb5a0cc7da74d6248",
+        "archive_url": "https://web.archive.org/web/20220811130024/https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=152320&pattern=node-body&source=contenthub",
+        "archived_at": "20220811130024",
+        "retrieved": "2026-12-26T04:13:24+00:00",
+        "response_sha256": "bb202c4bfeed096b978536a6f2fcca3b2e16642f721b3800ba0067417374f27e",
+        "apparent_revision": "2018-05-25"
+      },
+      {
+        "study": "MTBLS9306",
+        "parent_url": "https://web.archive.org/web/20240101134000/https://www.ebi.ac.uk/about/terms-of-use",
+        "parent_sha256": "40565022a5b8caa957f512a44ddb65d3f26c81298766fab0968714e1ac333d4c",
+        "archive_url": "https://web.archive.org/web/20231121231319/https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=152320&pattern=node-body&source=contenthub",
+        "archived_at": "20231121231319",
+        "retrieved": "2026-12-26T04:11:45+00:00",
+        "response_sha256": "181643d170f49a7dbd922acc59a92a6dc77926da05c832301cf920821c8234e3",
+        "apparent_revision": "2018-05-25"
+      }
+    ],
+    "early_content_source": "https://www.embl.org/api/v1/pattern.html?filter-content-type=article&filter-id=152320&pattern=node-body&source=contenthub",
+    "assessment": "Both archived pages import the same EMBL article. Its 11 August 2022 and 21 November 2023 captures show the 25 May 2018 revision. The Data services paragraphs agree. Contributors remain owners. EMBL-EBI adds no redistribution restriction beyond the original owners and leaves third-party checks to the user.",
+    "revision_period": {
+      "archive_url": "https://web.archive.org/web/20250905175013/https://www.ebi.ac.uk/about/terms-of-use/",
+      "retrieved": "2026-12-26T04:12:15+00:00",
+      "response_sha256": "ee161203ac421b67ff52dceefec8c09820876fe6561a50c7ebdcaea06673c50f",
+      "apparent_revision": "2024-02-05",
+      "finding": "The 5 September 2025 capture retains owner and third-party rights and expressly reserves exceptions. It places responsibility for open-access permissions, third-party rights and privacy on uploaders. The same page assigns downstream rights compliance to reusers."
+    },
+    "modification_date_counts": [
+      {
+        "study": "MTBLS9306",
+        "provider_files": 70,
+        "last_modified_before_february_revision": 69,
+        "last_modified_in_september_2025": 1
+      },
+      {
+        "study": "MTBLS5430",
+        "provider_files": 178,
+        "last_modified_before_february_revision": 177,
+        "last_modified_in_september_2025": 1
+      }
+    ],
+    "limitation": "Last-Modified dates are provider metadata. They cannot prove who accepted which terms. Of 248 paths, 246 predate the February 2024 revision. Two have modification dates in September 2025. Neither the later date nor the general uploader duty proves consent to release operator identities or coverage of embedded third-party material.",
+    "publication_approved": false
+  }
+}

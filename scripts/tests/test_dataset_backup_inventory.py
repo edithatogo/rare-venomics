@@ -27,6 +27,7 @@ def copy_coverage_inputs(root: Path) -> None:
         "source-inventory-review-2026-12-19.json",
         "research/qualification/envenomation-archive-2026-12-18/"
         "source-inventory-review-2026-12-25.json",
+        "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
     )
     for relative in paths:
         target = root / relative

@@ -105,7 +105,6 @@
         "scripts/factorial_pipeline.py",
         "scripts/gold_result_index.py",
         "scripts/graphrag_snapshot.py",
-        "scripts/layered_hybrid_graphrag.py",
         "scripts/scientific_tranche_pipeline.py",
         "scripts/silver_feature_lake.py",
         "scripts/tests/test_dense_encoder.py",
@@ -141,17 +140,14 @@
         "scripts/rare_disease_batch.py",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
         "research/qualification/nextflow-2026-12-26/receiving.json",
         "research/qualification/methylation-silver-2026-12-26/",
         "research/registries/methylation-silver.json",
         "scripts/methylation_silver.py",
         "scripts/tests/test_methylation_silver.py",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         ".github/workflows/publish-hf.yml",
         "tools/hf-release/tests/test_silver_workflow.py",
-        ".github/opengrep-reviewed-findings.json",
         "tools/hf-release/methylation_release.py",
         "tools/hf-release/tests/test_methylation_release.py",
         "tools/hf-release/tests/test_pride_search_evidence.py",
@@ -323,7 +319,7 @@
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "b415935d542887a1d45304fb0ea12e50a4e3728dfca5767ac41964f46e5586c7"
+      "sha256": "6d6b5f60a0fa260ac6e0780594a7bcabac787d0e1a6762fbd30eacd1283f1f74"
     },
     {
       "kind": "implementation",
@@ -449,7 +445,9 @@
     "T08/root resumes both work records from T09/root after PR 485 for this serial increment. Receive publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory for the fixed reviewed projection under the existing Silver job. Preserve current-main Strict, runtime controls, guarded-parent checks and no overwrite. Leave the Bronze recovery workflow, checkpoint and acquisition decisions unchanged.",
     "PR 484 entered main before its final checks completed. This follow-up requires actual receiving before publication. Extend the same T08 package after the read-only increment, keeping acquisition, participant tables, raw and sequencing methods, clinical annotation, gene inference and scientific decisions outside this handoff.",
     "A full staged verification failed when an unclosed synthetic HTTP response emitted a warning in a later test. Receive only test_pride_search_evidence.py from T09 for fixture cleanup and verify the entire suite again. No search, source or production change.",
-    "The root integrator receives the public graph evaluation test and README with the roadmap record. Do not change publisher permissions, input measurements, source-profile hashes or numerical admission."
+    "The root integrator receives the public graph evaluation test and README with the roadmap record. Do not change publisher permissions, input measurements, source-profile hashes or numerical admission.",
+    "After PR 487, root hands the two work package records and OpenGrep inventory back to T09 for the reviewed Bronze registration. T08 retains Silver qualification and receiving authority.",
+    "Root hands the layered graph file to T09 solely to bind the reviewed public study catalogue after Bronze registration. Keep the exact citation check and frozen public evaluation."
   ],
   "pull_request": null
 }

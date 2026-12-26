@@ -1,0 +1,420 @@
+{
+  "schema_version": 2,
+  "review_id": "t09-study-verified-panel-2026-12-26",
+  "candidate_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+  "candidate_revision_scope": "Parent revision on main. The evidence section identifies the exact staged tree and work package before recording this review.",
+  "execution_mode": "Three separate read-only agent contexts in one Codex session reviewed local administrative records. They inspected the initial candidate, the receiving parent change, the revised index and the citation repair. The integrator checked the staged tree against the reviewed tree. This was an engineering and disclosure review. No external scientific replication or review of underlying data took place.",
+  "reviewers": [
+    {
+      "role_id": "R02",
+      "agent": "/root/clinical_inventory_review",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/cpic_public_scope",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/reference_public_scope",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "evidence": {
+    "reviewed_tree": "69a7fabe0179c4e466689008001769e79cb14785",
+    "reviewed_index_sha256": "c7cacbf7109f669c83e1c14d552d7aee61ebc0f0e17bd926d6a2f37030f549b7",
+    "index_rule": "Staged path order from git diff --cached --name-only. Each line is a lowercase SHA-256 digest, two spaces, a repository path and LF. The index includes the pre-review work package. The list below omits that package and the two review records.",
+    "pre_review_package_sha256": "4c6028bbb67b5875408a0a295acb5eed5c6b7b0b9cb6b0f4b1755602fdd1f236",
+    "files": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "sha256": "0e9f0dabfa072a198c6006f73c1d1132d6c295847b9163903aabe5b95f4a1e44"
+      },
+      {
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "2baa15c39d6d3c4d21a778b0b1b4a3ffd1422b222e579e0132a6d0663113f802"
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "85a53c614ae3897b6c63ec2079b8edd73d211fa024a58526838a7d44f1c7731b"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "aeb234216e52a6024ac4f0418c42e4136a5b22f7be0cded808bd94e4f757aed9"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28"
+      },
+      {
+        "path": "research/experiments/rare-disease-orchestration.md",
+        "sha256": "4692f6688e23cfc808378fc875fc1d4462217231408f0afb37212da7640008eb"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json",
+        "sha256": "8925a3a30380d30fbad82bb47fab66ba6be916a38feff2b2246e769d45ad8076"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json",
+        "sha256": "904924c15474a9ead6c2e38a395f0c5f5ddbf1c62459abd3eb4232553ce44685"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-inventory-profile.json",
+        "sha256": "cd5f30b145fb2f225e4b4f621a7d962c6bf1255db15a7887e0527d5d3c919a07"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-inventory-receiving.json",
+        "sha256": "3cd481ba0620e93cfc0a68f1eea59fc7e0e4a34f14cf2e7eaa89fe76c04c5d76"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+        "sha256": "83c7b21e26eb7ee572bcab0c393de4f9c50b8753ded636f506e5938420a6ca90"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/declaration-cross-check-2026-12-26.json",
+        "sha256": "9d6476a5c06585943d1f734ea2544be3b900e937d54530751d4298d0474a3b8c"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+        "sha256": "b88b78e0f9057ec05b87edbd3fb3a74fee20a4586d9457a341fe394af0b94727"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json",
+        "sha256": "3d9f165e1906c240d7bc6b5662a8760f18ff56f42b25943e4ceb1caca9a5a059"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+        "sha256": "e42246bf27e3f599e52833097c16e7b6edb57d5e1d80d7b183e448393b5d98d9"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+        "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md",
+        "sha256": "5152741409dfbf9319bdaffc61152c25aad59c1e8247a86054250c8c08e3e377"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
+        "sha256": "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+        "sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "sha256": "468006da0dfcbf0acf7f65c09c2c13fbbd537dfde3253313475325bc4b2ed817"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "sha256": "168cdb8b4ab5f330b6be5c38ec16a645e891639acac3fb1c190f5fba81d8a455"
+      },
+      {
+        "path": "research/registries/dataset-backup-inventory.json",
+        "sha256": "4cb026771c3abf46d676d3a4acf3f8d5348bf96e9fac35568424d00da2bb6774"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "sha256": "5c59b3939ae7c1609e02d138d9463ec9e69406dadce0fdd3bde20b25575f3558"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+        "sha256": "de43d2822816390f4047a62c892f72b8d84094f5abf53a702cbfa875bde53872"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+        "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/reference-status.json",
+        "sha256": "29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+        "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"
+      },
+      {
+        "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+      },
+      {
+        "path": "research/study-evidence/studies.json",
+        "sha256": "9b4f1b92984e663fcadff504177731d2787040f2a4cb5ec76b4cebdc80b18517"
+      },
+      {
+        "path": "scripts/bronze_reconcile.py",
+        "sha256": "83cb680504bab8edceddccf791ebf7d545512ab91b6e5e20bbd6287e879eb0af"
+      },
+      {
+        "path": "scripts/layered_hybrid_graphrag.py",
+        "sha256": "6d6b5f60a0fa260ac6e0780594a7bcabac787d0e1a6762fbd30eacd1283f1f74"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "sha256": "f25bea698b1d20b792e7cb2c0bd6b616a1212ee0b53b6dd55b54c922b61565a6"
+      },
+      {
+        "path": "scripts/tests/test_dataset_backup_inventory.py",
+        "sha256": "fc4c7125c7d82d34533673cc99d29ce485e7898936a1ef4dcaf834d5e7f10345"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_batch.py",
+        "sha256": "978471509879f06193c569b129733414d3d269cd00f6cdcde00f1b408a20f455"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_graph.py",
+        "sha256": "7743d1a92bd8f686765f1cd7b2f9603b260f97eee4b54c734b47b6d293499cc6"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_integration.py",
+        "sha256": "44b1f996690dce83c6c00b4cdcf96c1d60cc9a6b930dcee4d147e2029a191287"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "sha256": "b2680f361d6a697415f6035889425aa18078c93470c566e066473b9d32917202"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "sha256": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e"
+      },
+      {
+        "path": "tools/hf-release/rare_disease_evidence.py",
+        "sha256": "434328d658f709fe3d1a6ff1e929e511c13ecdf06c2301d37ccf36c17ad7d2a7"
+      },
+      {
+        "path": "tools/hf-release/tests/test_envenomation_archive.py",
+        "sha256": "97fe7ed0552cc1ac567bd39762d019b08d9f06fafd81a49b8cd43df60a93bc07"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "sha256": "d283233dee58eab5f3552a27b3cc183e9bb6d9df403511b489284f347e5dbb81"
+      },
+      {
+        "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "sha256": "671cc6d94992f7a47df1efd6c07b53ad699961e2cbb1998800290f6859064a06"
+      }
+    ],
+    "review_history": [
+      {
+        "stage": "initial",
+        "base": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+        "tree": "6dde22762fee4d480f031815807b6135b6c3edf6",
+        "index_sha256": "a63e0970b53a1ba301b81f62bad3633621e40cc4904c04c0cef6ffcaceea6830"
+      },
+      {
+        "stage": "retry_repair",
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "tree": "8484047c8c3c1ad72f3eb9101c6346052abead04",
+        "index_sha256": "7abbdee5ad70b8b6a986c5fb362d31b4051b68cf6cc21615929e8938a33433ac"
+      },
+      {
+        "stage": "privacy_repair",
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "tree": "3c0b7c2b76e7820ab083bcadf2533c32cc1935dd",
+        "index_sha256": "fecf5079bdf8df72c2366478a6e2dd004040a81da9ad88ce13708c4562bb5a07"
+      },
+      {
+        "stage": "final",
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "tree": "69a7fabe0179c4e466689008001769e79cb14785",
+        "index_sha256": "c7cacbf7109f669c83e1c14d552d7aee61ebc0f0e17bd926d6a2f37030f549b7"
+      }
+    ],
+    "initial_red_test": "The regression test for changed retention or retry claims failed before the repair and passed afterwards.",
+    "scope_checks": {
+      "focused_tests": 163,
+      "compatibility_tests": 67,
+      "changed_lines": 262,
+      "missed_lines": 0,
+      "prior_changed_blobs": 43,
+      "reviewed_changed_blobs": 44,
+      "graph_tests_including_overlap": 47,
+      "unchanged_inputs_across_pr_487": 17,
+      "unchanged_originals": 23
+    },
+    "dissent": "R06 identified a missing consistency check on the first candidate. The reviewers accepted the retry repair. No reviewer approved broader publication.",
+    "citation_regression": {
+      "first_hook_tree": "b8607acc21b042f3309c3abc8c086595b1e2e9b7",
+      "first_hook_index_sha256": "5c4c3f22fcb781f94fe4dd73ff8ff13772ced47502c8148d9fd56cb0f271bb95",
+      "test": "test_public_graphrag_relevance.TestCatalogueEvaluation.test_questions_exclude_judgments_and_match_the_frozen_public_subset",
+      "initial_result": "Public study evidence differs from the reviewed catalogue",
+      "recheck": "passed",
+      "unchanged_frozen_links": 37
+    }
+  },
+  "scope": "Review the identity checks and public preservation decisions for two current study listings and four article documents. Review the scope of all 18 inventory records, the two technical references and the database export. Check initial failures, interrupted runs and the successful retry independently from any transfer.",
+  "decision": "Accept 23 unchanged public documents and four administrative files for the trusted publisher. All three reviewers accepted this scope. Preserve the failures and the unresolved holds. No file gains transfer credit until the published versions pass readback.",
+  "findings": [
+    {
+      "id": "R02-01",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Count each path and each measurement once",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md"
+      ],
+      "observation": "R02 reconciled 119 initial matches and 85, 10 and 64 further successful checks. Subtracting 26 rechecks leaves 252 distinct paths and 57,885,810,433 bytes. The 246 distinct content digests account for 57,328,230,449 bytes. All repeated content remains at source.",
+      "interpretation": "The path count preserves the provider listings. Summing every job would inflate it.",
+      "recommended_action": "Keep repeated checks as evidence and never count them as additional transfers.",
+      "status": "accepted"
+    },
+    {
+      "id": "R02-02",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Document decisions and clinical exclusions",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/source-status.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+        "scripts/bronze_reconcile.py"
+      ],
+      "observation": "R02 reproduced 18 text and five workbook selections totalling 2,345,611 bytes. The screen rejected 480 synthetic adverse inputs. The other 229 paths cover 224 opaque files, two archives with unreviewed contents, two contact records and one document with local links and unreviewed media.",
+      "interpretation": "A matching checksum does not establish disclosure clearance. Neither the 61 project records nor the 50 clinical file declarations gained copy authority. Eight historical selections remain separate from this release.",
+      "recommended_action": "Keep every whole-source denominator open. Preserve project and publication rights separately.",
+      "status": "held"
+    },
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Database scope and operator indicators",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json",
+        "research/releases/2026-12-26-bronze-inventory/reference-status.json"
+      ],
+      "observation": "R05 checked the three observations, 24 database sections and seven sets of technical headings. The 86 service labels, 1,155 attribution fields and five operator patterns account for the specific indicators.",
+      "interpretation": "The published terms support curated content and software reuse. The evidence does not settle distribution of every part of the mixed export. No specific third-party prohibition was inferred.",
+      "recommended_action": "Preserve the existing dated workbooks. Exclude the complete export pending a decision covering its remaining components.",
+      "status": "held"
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Reference files and retention",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members.json",
+        "research/releases/2026-12-26-bronze-inventory/reference-status.json"
+      ],
+      "observation": "The two comparisons support the same two historical member hashes in another carrier. Both reviewers of the technical workflow found its 2,842-byte job unchanged. All four later licensed candidates differ in serialized length from the historical resources.",
+      "interpretation": "A different carrier cannot show that the earlier private archive remains readable. Package and later-edition terms do not cover the two historical resources by themselves.",
+      "recommended_action": "Keep both technical members excluded pending applicable terms. Obtain an independent private readback for the retention question.",
+      "status": "held"
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Redistribution and administrative metadata",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+        "tools/hf-release/publisher.py",
+        "research/releases/2026-12-26-bronze-inventory/manifest.json"
+      ],
+      "observation": "The 23 originals correspond exactly to the new publisher entries. Twenty are current deposit documents. Three are separately licensed article workbooks. Thirteen scanner findings concerned public Zenodo filenames and search URLs. The revised fields reproduce all 30 requests and preserve each response digest.",
+      "interpretation": "Explicit filename and query fields separate public searches from credentials. The unchanged scanner reported no blocking findings on the revised candidate.",
+      "recommended_action": "Retain the exact source terms, the original response evidence and all file-specific exclusions.",
+      "status": "accepted"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Retry accounting and retention claims",
+      "evidence": [
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json"
+      ],
+      "observation": "R06 reproduced an inconsistency after changing a reviewed record in memory. The original helper accepted a missing failure receipt or changed retention and retry claims. The new check binds both r112 jobs, preserves the failure and reserves the plan, carried and queued identifiers. The team retested the original counterexamples.",
+      "interpretation": "The 63 repeated successes and three queued rows do not establish new executions. The second attempt supplied only one new successful result. The release pins had protected the original bytes.",
+      "recommended_action": "Require explicit false retention and zero extra credit. Keep regression tests for contradictory records.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Job evidence and handoff",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/releases/2026-12-26-bronze-inventory/manifest.json",
+        "research/experiments/pipeline.json",
+        "tools/hf-release/publisher.py"
+      ],
+      "observation": "R06 checked all 178 study receipt ZIPs and confirmed the completed retry. All 17 checked input and workflow files were unchanged across PR 487. The original measurement revisions remain attributed to their actual runs. The approved selection stayed fixed across the review.",
+      "interpretation": "The ledger is pinned. Its semantic checks do not redownload GitHub ZIPs. The independent receipt comparison supplies the separate check of ZIP digests.",
+      "recommended_action": "Retain the originals of the administrative receipts. Require a publisher run and separate readback at immutable revisions before crediting storage.",
+      "status": "accepted"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Keep the public citation check bound to the reviewed catalogue",
+      "evidence": [
+        "scripts/layered_hybrid_graphrag.py",
+        "research/study-evidence/studies.json",
+        "research/experiments/pipeline.json",
+        "scripts/tests/test_public_graphrag_relevance.py"
+      ],
+      "observation": "The first full hook failed after PR 487. Its citation check expected the prior study catalogue digest. The catalogue changed only the source revision and the pipeline digest. R02, R05 and R06 confirmed the sole code repair was the literal catalogue checksum. All 47 graph tests passed. R06 separately rejected 11 altered or stale cases.",
+      "interpretation": "Registering this release adds no scientific consumers. All 37 frozen public links still pass the existing test. The checks remain exact.",
+      "recommended_action": "Keep the explicit digest and the frozen public evaluation.",
+      "status": "resolved"
+    }
+  ],
+  "limitations": [
+    "All 18 whole-source inventories remain open. The selected documents cover only their recorded scope. A clean text screen cannot exclude every possible disclosure.",
+    "The panel reviewed staged evidence and administrative receipts locally. It made no determination about private storage, ownership of third-party rights or scientific suitability.",
+    "A secondary size declaration differs for a selected workbook. The primary byte count and publisher digest support the recorded identity. The discrepancy remains documented.",
+    "GitHub artifacts can expire. The receipt ledger authenticates the measurements at the time of observation. Future availability requires a fresh check."
+  ],
+  "adversarial_findings": [
+    "R02-01",
+    "R02-02",
+    "R05-01",
+    "R05-02",
+    "R06-01",
+    "R06-03"
+  ],
+  "strongest_alternative_explanation": "The database software and curated-content grants could be read together as sufficient. Neither was shown to encompass every live administrative, historical and imported component of the separate distribution.",
+  "attempted_falsification": [
+    "R02 tested altered, missing and mistyped disclosure markers. The 480 unfavorable cases remained excluded.",
+    "R05 compared the licences, the two separate publication routes, provenance of the components and the independent technical receipt pairs.",
+    "R06 compared the actual job rows, ZIP members and substituted identifiers. A failed test reproduced the retention issue before the change. All 20 new adverse cases passed after the change.",
+    "R06 tested 11 stale or altered citation inputs. Only the confirmed forward link was accepted."
+  ],
+  "repairs": [
+    "Reconcile carried and queued retry rows independently from executed checks. Reject contradictory retention or accounting flags.",
+    "Name Zenodo files explicitly. Preserve the query parameters, reconstructed request digest and the prior response digest instead of redundant URLs. Recheck the complete staged index without scanner exceptions.",
+    "Bind the public citation reader to the reviewed study catalogue and refresh the two package records. Preserve the same release and disclosure decisions."
+  ],
+  "decision_impact": "Only the individually selected file set proceeds to the existing publisher. No downstream consumer or broader archive decision changes."
+}

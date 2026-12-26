@@ -48,6 +48,10 @@ CATALOGUE_REVIEWS = {
         "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-storage-profile.json",
         "6df3f18d48d6971bfa5d667b42242f74e58088a2265c85c752335e2ec1f17182",
     ),
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json": (
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-inventory-profile.json",
+        "cd5f30b145fb2f225e4b4f621a7d962c6bf1255db15a7887e0527d5d3c919a07",
+    ),
 }
 WORKFLOW_ID = 458961521
 WORKFLOW_PATH = ".github/workflows/rare-disease-orchestration.yml"

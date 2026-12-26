@@ -556,10 +556,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(observations["MTBLS11304"]["source_id"], "PXD056368")
         self.assertEqual(len(fixed["sources"]), 18)
         self.assertTrue(all(s["expected_files"] is None for s in fixed["sources"]))
-        self.assertEqual(sum(s["verified_files"] for s in fixed["sources"]), 8)
+        self.assertEqual(sum(s["verified_files"] for s in fixed["sources"]), 31)
         self.assertFalse(fixed["complete"])
         self.assertEqual(coverage["outstanding"]["unknown_fixed_file_totals"], 18)
-        self.assertEqual(report["registered"], 50)
+        self.assertEqual(report["registered"], 51)
         self.assertNotIn("scope_limit", json.dumps(observations))
         text = io.StringIO()
         with contextlib.redirect_stdout(text):
@@ -639,13 +639,503 @@ class ArchiveTests(unittest.TestCase):
                 change,
             )
 
+    def test_current_checksums_are_distinct_from_transfers_and_article_counts(self):
+        fixed = self.check(self.receipts)["coverage"]["fixed_sources"]
+        by_id = archive.index(fixed["sources"], "source_id")
+        for key, declared, selected in [("MTBLS9306", 70, 7), ("MTBLS5430", 178, 13)]:
+            row = by_id[key]
+            self.assertEqual(
+                row["study_inventory"]["current_deposit"],
+                {
+                    "matched_native_digest": declared,
+                    "selected": selected,
+                    "source_linked_only": declared - selected,
+                    "hub_verified": selected,
+                },
+            )
+            self.assertIsNone(row["expected_files"])
+            self.assertEqual(row["status"], "partially_archived")
+        self.assertEqual(by_id["MTBLS9306"]["article_listing"]["unqualified_media"], 1)
+        self.assertEqual(by_id["MTBLS5430"]["article_listing"]["unqualified_media"], 0)
+        result = self.check(self.receipts)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            archive.summary(result)
+        self.assertIn("matched to provider checksums 248", output.getvalue())
+        self.assertIn("Article attachments are separate.", output.getvalue())
+        for row in result["coverage"]["fixed_sources"]["sources"]:
+            row.pop("study_inventory", None)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            archive.summary(result)
+        self.assertNotIn("matched to provider checksums", output.getvalue())
+        pair = copy.deepcopy(self.receipts)
+        self.assertEqual(pair[1]["releases"].pop()["release_id"], "2026-12-26-bronze-inventory")
+        short = self.check(pair)
+        self.assertEqual(short["status"], "held")
+        fixed = short["coverage"]["fixed_sources"]
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
+        for row in fixed["sources"]:
+            for group in row.get("study_inventory", {}).values():
+                self.assertEqual(group["hub_verified"], 0)
+
+    def test_document_screen_requires_complete_empty_or_noncontact_fields(self):
+        screen = dict(
+            container="text", restricted_markers=0, email_markers=0, local_paths=0, notice_markers=0
+        )
+        admin = dict(contact_fields=2, contact_fields_with_values=0)
+        self.assertTrue(archive.clear_study_document(screen, admin))
+        for bad in (
+            dict(admin, contact_fields_with_values=1),
+            dict(admin, contact_fields=-1),
+            dict(admin, contact_fields=False),
+            dict(admin, contact_fields_with_values=False),
+            {},
+            dict(contact_review_incomplete=1),
+        ):
+            self.assertFalse(archive.clear_study_document(screen, bad))
+        self.assertFalse(archive.clear_study_document(dict(screen, container="opaque"), admin))
+        self.assertFalse(archive.clear_study_document(dict(screen, restricted_markers=1), admin))
+        self.assertFalse(archive.clear_study_document(dict(screen, container=".xlsx"), {}))
+        self.assertFalse(
+            archive.clear_study_document(
+                dict(screen, container=".xlsx"), dict(external_file_links=1)
+            )
+        )
+
+    def test_public_copy_requires_exact_source_scope_hash_and_decision(self):
+        path = "research/releases/2026-12-26-bronze-inventory/study-files.json"
+
+        def article(d):
+            return next(
+                r for r in d["files"] if r["origin"] == "article" and r["public_copy_approved"]
+            )
+
+        def linked(d):
+            return next(r for r in d["files"] if r["public_copy_approved"] is False)
+
+        for change in (
+            lambda d: d.update(scientific_admission=True),
+            lambda d: d["studies"].pop(),
+            lambda d: d["studies"].append(d["studies"][0]),
+            lambda d: d["studies"][0].update(distinct_provider_sha256=d["studies"][0]["count"]),
+            lambda d: d["studies"][1].update(declared_bytes=0),
+            lambda d: d["studies"][0].update(count=64),
+            lambda d: d["studies"][1].update(provider_revision=1),
+            lambda d: d["files"].pop(),
+            lambda d: d["files"].append(d["files"][0]),
+            lambda d: d["measurement_record"].update(sha256="a" * 64),
+            lambda d: linked(d).update(path_in_repo="bronze/forged"),
+            lambda d: next(r for r in d["files"] if r["format"] == "raw").update(
+                public_copy_approved=True
+            ),
+            lambda d: next(r for r in d["files"] if r["format"] == "docx").update(
+                public_copy_approved=True
+            ),
+            lambda d: linked(d).update(archive_disposition="approved_for_preservation"),
+            lambda d: linked(d).update(native_checksum="a" * 64),
+            lambda d: article(d).update(native_checksum="a" * 32),
+            lambda d: article(d).update(observed_sha256="a" * 64),
+            lambda d: article(d).update(native_algorithm="SHA-256"),
+            lambda d: article(d).update(size_bytes=True),
+            lambda d: article(d).update(source_id="MTBLS5430"),
+            lambda d: article(d).update(public_copy_approved=1),
+            lambda d: article(d).update(archive_disposition="source_linked"),
+            lambda d: article(d).update(url="https://example.invalid/unreviewed"),
+            lambda d: article(d).update(batch=False),
+            lambda d: article(d).update(format="raw"),
+            lambda d: article(d).update(receipt_run_id=False),
+            lambda d: article(d).update(receipt_artifact_id=123),
+            lambda d: article(d).update(receipt_job_id=0),
+            lambda d: article(d).update(receipt_run_attempt=True),
+        ):
+            with self.subTest(change=change):
+                self.check_crosswalk_failure(path, change)
+        checked = article(json.loads((archive.ROOT / path).read_bytes()))
+        locator = pipeline.digest(checked["url"].encode())
+
+        def observable(d):
+            return next(r for r in d["files"] if r["locator_sha256"] == locator)["screen"]
+
+        for change in (
+            lambda d: d.update(transfer_credit=False),
+            lambda d: d.update(publication=True),
+            lambda d: d.update(source_revision="b" * 40),
+            lambda d: d["files"][0].update(sha256="a" * 64),
+            lambda d: d["files"][0].update(size_bytes=0),
+            lambda d: d["files"][0].update(group=False),
+            lambda d: d["files"][0].update(matched_publisher_md5="b" * 32),
+            lambda d: observable(d).update(container="opaque"),
+            lambda d: observable(d).update(local_paths=1),
+            lambda d: observable(d).update(notice_markers=1),
+            lambda d: observable(d).update(hidden_sheets=1),
+            lambda d: observable(d).update(external_relationships=1),
+            lambda d: observable(d).update(embedded_media=2),
+            lambda d: observable(d).update(comment_parts=1),
+            lambda d: observable(d).pop("notice_markers"),
+            lambda d: observable(d).update(email_markers=False),
+            lambda d: observable(d).update(restricted_markers=1),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+                change,
+            )
+
+    def test_retry_rejects_carried_queued_and_missing_results(self):
+        def drop_failure(receipt):
+            packet = receipt["earlier_recovery_attempts"][0]
+            for k in tuple(packet):
+                if k not in (
+                    "batch",
+                    "selector",
+                    "original_batch",
+                    "job_status",
+                    "job_id",
+                    "run_attempt",
+                    "conclusion",
+                    "status",
+                ):
+                    del packet[k]
+            packet["status"] = "missing_receipt"
+
+        def fake_execution(doc):
+            # Even a self-consistent substitution of the receipt and file row cannot
+            # turn a queued row without a runner into the successful retry.
+            r = doc["retry_accounting"]
+            before = r["retry_job_id"]
+            after = r["queued_row_ids"][0]
+            r["retry_job_id"] = after
+            for item in doc["batches"] + [e["receipt"] for e in doc["files"]]:
+                if item["job_id"] == before:
+                    item["job_id"] = after
+
+        def corrupt(field):
+            return lambda doc: doc["retry_accounting"].update(field)
+
+        for change in (
+            lambda doc: doc.update(temporary_objects_retained=True),
+            lambda doc: doc.pop("retry_accounting"),
+            lambda doc: doc["earlier_recovery_attempts"].clear(),
+            drop_failure,
+            fake_execution,
+            corrupt({"separate_credited_measurements": 3}),
+            corrupt({"separate_credited_measurements": False}),
+            corrupt({"retry_job_id": 1}),
+            corrupt({"failed_job_id": 1}),
+            corrupt({"second_attempt_conclusion": "failure"}),
+            corrupt({"first_attempt_rows": 70}),
+            corrupt({"second_attempt_rows": 71}),
+            corrupt({"plan_job_ids": [1, 1]}),
+            corrupt({"plan_job_ids": [True, 2]}),
+            corrupt({"queued_row_ids": []}),
+            corrupt({"second_attempt_started_at": "2026-12-01T00:00:00Z"}),
+            lambda doc: doc["retry_accounting"]["carried"].pop(),
+            lambda doc: doc["retry_accounting"]["carried"][0].update(job_id=1),
+            lambda doc: doc["retry_accounting"]["carried"][0].update(
+                completed_at="2027-01-01T00:00:00Z"
+            ),
+            lambda doc: doc["retry_accounting"]["carried"][1].update(
+                carried_job_id=doc["batches"][0]["job_id"]
+            ),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+                change,
+            )
+
+    def test_recovery_preserves_original_failures_and_credits_each_success_once(self):
+        def duplicate_id(d):
+            d["batches"][1]["artifact_id"] = d["batches"][0]["artifact_id"]
+
+        def seal(packet):
+            payload = (
+                json.dumps(packet["receipt"], indent=2, sort_keys=True, allow_nan=False) + "\n"
+            ).encode()
+            packet["member_sha256"]["study-receipt.json"] = pipeline.digest(payload)
+
+        def change_report(d):
+            p = d["batches"][0]
+            p["receipt"]["attempts"][0]["size_bytes"] += 1
+            seal(p)
+
+        def false_failure(d):
+            p = next(p for p in d["batches"] if p["status"] == "incomplete")
+            row = next(r for r in p["receipt"]["attempts"] if r["status"] == "failed")
+            row["sha256"] = "a" * 64
+            seal(p)
+
+        def duplicate_locator(d):
+            p = d["batches"][0]
+            attempts = p["receipt"]["attempts"]
+            attempts[1] = copy.deepcopy(attempts[0])
+            seal(p)
+
+        def fake_clearance(d):
+            p = next(p for p in d["batches"] if p["receipt"]["document_review"])
+            p["receipt"]["document_review"] = False
+            seal(p)
+
+        def reseal_size(d):
+            row = next(
+                r
+                for r in d["files"]
+                if r["receipt"]["run_id"] == d["run_id"] and "previous_receipt" not in r
+            )
+            packet = next(p for p in d["batches"] if p["batch"] == row["receipt"]["batch"])
+            row["size_bytes"] += 1
+            packet["receipt"]["attempts"][0]["size_bytes"] += 1
+            seal(packet)
+
+        def substitute_job(d):
+            p = d["batches"][0]
+            p["job_id"] = d["batches"][1]["job_id"]
+
+        for change in (
+            lambda d: d.update(conclusion="success"),
+            lambda d: d.update(missing_file_count=1),
+            lambda d: d.update(verified_count=120),
+            lambda d: d.update(verified_bytes=0),
+            lambda d: d.update(failed_count=0),
+            lambda d: d.update(additional_review_count=0),
+            lambda d: d["batches"][0].update(verified_files=3),
+            lambda d: d["batches"][1].update(bytes_verified=1),
+            lambda d: d["batches"][1].update(files=1),
+            lambda d: d.update(publication=True),
+            lambda d: d["batches"].pop(),
+            lambda d: d["batches"][0].update(status="missing_receipt"),
+            lambda d: d["batches"][0].update(conclusion="failure"),
+            lambda d: d["batches"][0]["receipt"].update(run_attempt=3),
+            false_failure,
+            duplicate_locator,
+            change_report,
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+                change,
+            )
+        for change in (
+            lambda d: d.update(conclusion="success"),
+            lambda d: d.update(whole_archive_complete=True),
+            lambda d: d.update(start_index=86),
+            lambda d: d.update(plan_length=85),
+            lambda d: d.update(previous_run=100),
+            lambda d: d.update(prior_sha256="0" * 64),
+            lambda d: d.update(cumulative_verified_count=204),
+            lambda d: d.update(pending_unmatched_count=74),
+            lambda d: d.update(rechecked_count=0),
+            lambda d: d["missing_receipts"].pop(),
+            lambda d: d["missing_receipts"].reverse(),
+            lambda d: d["missing_receipts"][0].update(artifact_id=123),
+            lambda d: d["missing_receipts"][0].update(receipt={}),
+            lambda d: d["missing_receipts"][0].update(conclusion="success"),
+            lambda d: d["missing_receipts"][1].update(job_id=d["batches"][0]["job_id"]),
+            lambda d: d["batches"][0].update(selector="r85"),
+            lambda d: d["batches"].pop(),
+            duplicate_id,
+            substitute_job,
+            change_report,
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+                change,
+            )
+
+        def unrelated_retry(d):
+            d["run_attempt"] += 1
+            d["batches"][0]["run_attempt"] = d["run_attempt"]
+            d["earlier_recovery_attempts"].insert(0, d["interrupted_continuation"]["batches"][0])
+
+        def change_failed_receipt(d):
+            packet = d["unverified_jobs"][0]
+            packet["receipt"]["attempts"][0]["sha256"] = "1" * 64
+            seal(packet)
+
+        def misbind_failure(d):
+            packet = d["unverified_jobs"][0]
+            packet["receipt"]["attempts"][0]["locator_sha256"] = "2" * 64
+            seal(packet)
+
+        for change in (
+            lambda d: d.update(checkpoint_sha256="a" * 64),
+            lambda d: d.update(conclusion="success"),
+            lambda d: d.update(raw_retained=True),
+            lambda d: d.update(start_index=84),
+            lambda d: d.update(remaining_unmatched_count=53),
+            lambda d: d["batches"].pop(),
+            lambda d: d["unverified_jobs"].pop(),
+            lambda d: d["unverified_jobs"][0].update(status="missing_receipt"),
+            lambda d: d["unverified_jobs"][0].update(artifact_id=d["batches"][0]["artifact_id"]),
+            lambda d: d["unverified_jobs"][1].update(conclusion="success"),
+            lambda d: d["unverified_jobs"][1].update(selector="r95"),
+            lambda d: d["unverified_jobs"][2].update(job_id=d["batches"][0]["job_id"]),
+            change_failed_receipt,
+            misbind_failure,
+            change_report,
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+                lambda doc, change=change: change(doc["interrupted_continuation"]),
+            )
+        for change in (
+            unrelated_retry,
+            lambda d: d.update(verified_count=251),
+            lambda d: d.update(run_attempt=d["run_attempt"] + 1),
+            lambda d: d["earlier_recovery_attempts"].append(
+                d["interrupted_continuation"]["unverified_jobs"][0]
+            ),
+            lambda d: d["interrupted_continuation"].update(run_id=d["run_id"]),
+            lambda d: d["recovery_checkpoint"].update(sha256="0" * 64),
+            lambda d: d["batches"][0].update(batch=0),
+            lambda d: d["batches"][0].update(run_attempt=0),
+            lambda d: d["batches"][0]["receipt"].update(batch_count=74),
+            lambda d: d.update(verified_bytes=0),
+            lambda d: d.update(disclosure_approved=True),
+            lambda d: d.update(event="pull_request"),
+            lambda d: d["batches"].pop(),
+            lambda d: d["batches"][0].update(original_batch=-1),
+            lambda d: d["batches"][0].update(selector="r999"),
+            lambda d: d["batches"][0].update(conclusion="failure"),
+            lambda d: d["batches"][0].update(job_status="in_progress"),
+            lambda d: d["batches"][0].update(artifact_name="another-job"),
+            lambda d: d["files"][0]["receipt"].update(run_id=100),
+            lambda d: d["initial_attempt"].update(sha256="f" * 64),
+            lambda d: d["batches"].clear(),
+            duplicate_id,
+            fake_clearance,
+            substitute_job,
+            reseal_size,
+            change_report,
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+                change,
+            )
+
+    def test_technical_repeat_measurements_cannot_change_authority(self):
+        coverage = self.check(self.receipts)["coverage"]
+        export = coverage["cpic_export"]
+        self.assertTrue(export["repeat_hash_matched"])
+        self.assertFalse(export["public_copy_approved"])
+        row = archive.index(coverage["additional"], "source_id")["CPIC_SQL_database_dump"]
+        self.assertEqual(row["historical_scope"], "not_selected_unverified_bytes")
+        self.assertEqual(row["scope"], "held_full_export_rights_and_disclosure")
+        self.assertIsNone(row["release_id"])
+        self.assertNotEqual(export["run_id"], export["repeat_run"])
+        self.assertEqual(len({export[k] for k in ("run_id", "first_repeat_run", "repeat_run")}), 3)
+        members = coverage["reference_members"]
+        self.assertNotEqual(members["first_comparison_run"], members["comparison_run"])
+        self.assertEqual(members["matched_in_distinct_carrier"], 2)
+        self.assertIsNone(members["private_readback"])
+        self.assertEqual(coverage["outstanding"]["reference_members_unresolved"], 2)
+
+        def recalculate_review(doc):
+            profile = doc["measurements"]
+            profile["administrative_indicators"]["standard_service_labels"] = 999
+            raw = (json.dumps(profile, indent=2) + "\n").encode()
+            doc["artifact"]["member_sha256"]["cpic-export.json"] = pipeline.digest(raw)
+
+        self.check_crosswalk_failure(
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+            recalculate_review,
+        )
+        for path in (
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+        ):
+            self.check_crosswalk_failure(
+                path, lambda d: d["additional_policy_review"].update(public_copy_approved=True)
+            )
+        for change in (
+            lambda d: d["records"][0].update(administrative_indicators={}),
+            lambda d: d["records"].pop(),
+            lambda d: d["records"][0].update(public_copy_approved=True),
+            lambda d: d["records"][-1].update(observed_sha256="b" * 64),
+            lambda d: d["observations"]["reference"].update(sha256="f" * 64),
+        ):
+            self.check_crosswalk_failure(
+                "research/releases/2026-12-26-bronze-inventory/reference-status.json", change
+            )
+        for change in (
+            lambda d: d.update(run_id=export["run_id"]),
+            lambda d: d["earlier_comparison"].update(run_id=d["run_id"]),
+            lambda d: d["earlier_comparison"].update(workflow=d["url"]),
+            lambda d: d["earlier_comparison"].update(conclusion="failure"),
+            lambda d: d["earlier_comparison"]["measurements"].update(expanded_bytes=0),
+            lambda d: d["earlier_comparison"]["artifact"].update(
+                artifact_id=d["artifact"]["artifact_id"]
+            ),
+            lambda d: d["measurements"].update(expanded_sha256="a" * 64),
+            lambda d: d["measurements"].update(expanded_bytes=0),
+            lambda d: d["measurements"].update(source_revision="b" * 40),
+            lambda d: d.update(repository="example/elsewhere"),
+            lambda d: d.update(url="https://example.invalid/untrusted"),
+            lambda d: d.update(run_attempt=0),
+            lambda d: d["artifact"].update(artifact_name="altered"),
+            lambda d: d["artifact"]["member_sha256"].update({"cpic-export.json": "a" * 64}),
+            lambda d: d.update(transfer_credit=False),
+            lambda d: d["measurements"].update(sha256="b" * 64),
+            lambda d: d["measurements"].update(sql_executed=True),
+            lambda d: d["measurements"].update(provider_version="other"),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+                change,
+            )
+
+        def resealed_export(doc):
+            values = doc["measurements"]
+            values["expanded_sha256"] = "c" * 64
+            member = (json.dumps(values, indent=2) + "\n").encode()
+            doc["artifact"]["member_sha256"]["cpic-export.json"] = pipeline.digest(member)
+
+        self.check_crosswalk_failure(
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+            resealed_export,
+        )
+        self.check_crosswalk_failure(
+            "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json",
+            lambda d: d.update(record_type="other"),
+        )
+
+        def resealed_other_carrier(d):
+            payload = d["measurements"]
+            payload["compared_artifact"]["artifact_id"] = payload["original_artifact_id"]
+            raw = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode()
+            d["artifact"]["member_sha256"]["reference-members.json"] = pipeline.digest(raw)
+
+        def same_forgery_twice(d):
+            resealed_other_carrier(d)
+            resealed_other_carrier(d["earlier_comparison"])
+
+        for change in (
+            lambda d: d.update(record_type="different"),
+            same_forgery_twice,
+            resealed_other_carrier,
+            lambda d: d["earlier_comparison"].update(event="push"),
+            lambda d: d["earlier_comparison"].update(source_revision=d["source_revision"]),
+            lambda d: d["earlier_comparison"]["measurements"].update(private_archive_verified=True),
+            lambda d: d.update(event="pull_request"),
+            lambda d: d.update(publication=True),
+            lambda d: d["measurements"].update(private_archive_verified=True),
+            lambda d: d.update(scientific_admission=True),
+            lambda d: d["measurements"].update(scientific_admission=True),
+            lambda d: d["measurements"].update(whole_archive_publication=True),
+            lambda d: d["measurements"].update(production_accepted=True),
+            lambda d: d["measurements"].update(review_decision="accepted_exact_members"),
+            lambda d: d["measurements"]["members"].pop(),
+            lambda d: d["measurements"]["members"][0].update(size_bytes=0),
+            lambda d: d["measurements"]["compared_artifact"].update(artifact_id=0),
+        ):
+            self.check_crosswalk_failure(
+                "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json",
+                change,
+            )
+
     def test_article_metadata_does_not_change_the_transfer_denominator(self):
         report = self.check(self.receipts)
         fixed = report["coverage"]["fixed_sources"]
         self.assertEqual(
-            (fixed["article_media_declared"], fixed["article_media_unqualified"]), (47, 39)
+            (fixed["article_media_declared"], fixed["article_media_unqualified"]), (47, 36)
         )
-        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 31)
         self.assertEqual(
             sum("non_image_media" in r["article_listing"] for r in fixed["sources"]), 12
         )
@@ -755,8 +1245,8 @@ class ArchiveTests(unittest.TestCase):
             doc["releases"] = [r for r in doc["releases"] if r["release_id"] in ids]
         result = targeted(receipts)
         self.assertEqual(result["verification_scope"], "reviewed_archive_batch")
-        self.assertEqual(result["registered"], 4)
-        self.assertEqual(result["verified_releases"], 4)
+        self.assertEqual(result["registered"], 5)
+        self.assertEqual(result["verified_releases"], 5)
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["plan_sha256"], self.plan.sha256)
         self.assertTrue(result["bronze"]["transfer_complete"])
@@ -765,10 +1255,10 @@ class ArchiveTests(unittest.TestCase):
         fixed = result["coverage"]["fixed_sources"]
         self.assertTrue(fixed["qualified_transfers_complete"])
         self.assertFalse(fixed["complete"])
-        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
-        self.assertEqual(sum(r["status"] == "partially_archived" for r in fixed["sources"]), 7)
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 31)
+        self.assertEqual(sum(r["status"] == "partially_archived" for r in fixed["sources"]), 8)
         self.assertEqual(sum(r["status"] == "rights_hold" for r in fixed["sources"]), 1)
-        self.assertEqual(sum(r["status"] == "inventory_pending" for r in fixed["sources"]), 10)
+        self.assertEqual(sum(r["status"] == "inventory_pending" for r in fixed["sources"]), 9)
         self.assertEqual(targeted(self.receipts)["status"], "held")
         self.assertEqual(self.check(receipts)["status"], "held")
         with contextlib.redirect_stdout(io.StringIO()) as stream:
@@ -789,7 +1279,7 @@ class ArchiveTests(unittest.TestCase):
                     entries[-1]["status"] = failure
                 held = targeted(pair)
                 self.assertEqual(held["status"], "held")
-                self.assertEqual(held["verified_releases"], 3)
+                self.assertEqual(held["verified_releases"], 4)
                 self.assertFalse(held["bronze"]["transfer_complete"])
                 short = held["coverage"]["fixed_sources"]
                 self.assertFalse(short["qualified_transfers_complete"])

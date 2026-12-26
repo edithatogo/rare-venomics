@@ -513,6 +513,708 @@ def add_provider_listings(root: Path, ref: Record, fixed: Record, pins: dict[str
     fixed["provider_listing_count"] = len(records)
 
 
+def unverified_study_job(
+    run: Record,
+    packet: Record,
+    replacement: Record,
+    attempt: int,
+    jobs: set[int],
+    artifacts: set[int],
+) -> None:
+    """A cancelled or failed job can explain a retry but cannot supply a file measurement."""
+    job = packet["job_id"]
+    selector = replacement["selector"]
+    if (
+        type(job) is not int
+        or job <= 0
+        or job in jobs
+        or packet["job_status"] != "completed"
+        or packet["conclusion"] not in ("failure", "cancelled")
+        or not readback.same(packet["run_attempt"], attempt)
+        or any(
+            not readback.same(packet[k], replacement[k])
+            for k in ("batch", "selector", "original_batch")
+        )
+    ):
+        raise ValueError("failed study job does not correspond to its replacement")
+    jobs.add(job)
+    if packet["status"] == "missing_receipt":
+        if set(packet) != {
+            "batch",
+            "selector",
+            "original_batch",
+            "job_status",
+            "job_id",
+            "run_attempt",
+            "conclusion",
+            "status",
+        }:
+            raise ValueError("missing study receipt includes an observation")
+        return
+    artifact = packet["artifact_id"]
+    report = packet["receipt"]
+    (failure,) = report["attempts"]
+    reason = failure["failure_type"]
+    success = replacement["receipt"]
+    expected = dict(
+        success,
+        run_id=run["run_id"],
+        source_revision=run["source_revision"],
+        run_attempt=attempt,
+        status="incomplete",
+        attempts=[
+            {
+                "locator_sha256": success["attempts"][0]["locator_sha256"],
+                "status": "failed",
+                "failure_type": reason,
+            }
+        ],
+    )
+    contents = (json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+    if (
+        type(artifact) is not int
+        or artifact <= 0
+        or artifact in artifacts
+        or packet["conclusion"] != "failure"
+        or packet["status"] != "incomplete"
+        or not isinstance(reason, str)
+        or not reason.isascii()
+        or not reason.isalpha()
+        or len(reason) > 50
+        or packet["artifact_name"]
+        != f"study-check-{run['source_revision']}-{run['run_id']}-{attempt}-{selector}"
+        or packet["member_sha256"] != {"study-receipt.json": pipeline.digest(contents)}
+        or not readback.same(report, expected)
+    ):
+        raise ValueError("failed study receipt differs from the recorded attempt")
+    artifacts.add(artifact)
+
+
+def study_retry(receipt: Record, jobs: set[int], artifacts: set[int]) -> None:
+    """Only r112 ran again. GitHub assigned new IDs to carried and queued rows."""
+    audit = receipt["retry_accounting"]
+    (failed,) = receipt["earlier_recovery_attempts"]
+    (repeated,) = [p for p in receipt["batches"] if p["run_attempt"] == 2]
+    carried = [p for p in receipt["batches"] if p["run_attempt"] == 1]
+    started = audit["second_attempt_started_at"]
+    if (
+        receipt["temporary_objects_retained"] is not False
+        or not readback.same(receipt["run_attempt"], 2)
+        or not readback.same(
+            [
+                audit["first_attempt_rows"],
+                audit["second_attempt_rows"],
+                audit["first_attempt_skipped"],
+                audit["second_attempt_skipped"],
+                audit["separate_credited_measurements"],
+            ],
+            [71, 74, 6, 6, 0],
+        )
+        or audit["first_attempt_conclusion"] != "failure"
+        or audit["second_attempt_conclusion"] != "success"
+        or failed["status"] != "incomplete"
+        or audit["selector"] != "r112"
+        or repeated["selector"] != "r112"
+        or not readback.same(
+            [audit["failed_job_id"], audit["retry_job_id"]], [failed["job_id"], repeated["job_id"]]
+        )
+        or not failed["issued"] < started <= repeated["issued"]
+        or len(carried) != 63
+        or len(audit["plan_job_ids"]) != 2
+        or len(audit["queued_row_ids"]) != 3
+    ):
+        raise ValueError("study retry evidence or retention changed")
+    unverified_study_job(receipt, failed, repeated, 1, jobs, artifacts)
+    reserved = [*audit["plan_job_ids"], *audit["queued_row_ids"]]
+    for original, row in zip(carried, audit["carried"], strict=True):
+        if (
+            original["selector"] != row["selector"]
+            or not readback.same(original["job_id"], row["job_id"])
+            or not original["issued"] <= row["completed_at"] < started
+        ):
+            raise ValueError("carried study job does not match the original")
+        reserved.append(row["carried_job_id"])
+    for job in reserved:
+        if type(job) is not int or job <= 0 or job in jobs:
+            raise ValueError("invalid or duplicate study job in the retry listing")
+        jobs.add(job)
+
+
+def study_attempts(
+    root: Path, document: Record, receipt: Record, pins: dict[str, str]
+) -> dict[str, Record]:
+    """Credit an initial or recovery checksum only against its own successful file receipt."""
+    initial = receipt["initial_attempt"]
+    prior = checked_document(root, initial["path"], pins)
+    binding = receipt["recovery_checkpoint"]
+    checkpoint = checked_document(root, binding["path"], pins)
+    checks = index(receipt["files"], "locator_sha256")
+    start = len(checkpoint["batches"])
+    continuation = receipt["interrupted_continuation"]
+    next_index = start + len(continuation["batches"])
+    count = next_index + len(receipt["batches"])
+    if (
+        initial["sha256"] != pins[initial["path"]]
+        or prior["record_type"] != "public_study_initial_attempt"
+        or prior["conclusion"] != "failure"
+        or prior["url"] != document["initial_measurement_url"]
+        or len(prior["batches"]) != 17
+        or len({prior["run_id"], checkpoint["run_id"], continuation["run_id"], receipt["run_id"]})
+        != 4
+        or len(
+            {
+                prior["source_revision"],
+                checkpoint["source_revision"],
+                continuation["source_revision"],
+                receipt["source_revision"],
+            }
+        )
+        != 4
+        or binding["sha256"] != pins[binding["path"]]
+        or checkpoint["prior_sha256"] != initial["sha256"]
+        or checkpoint["url"] != document["checkpoint_url"]
+        or checkpoint["record_type"] != "public_study_recovery_checkpoint"
+        or checkpoint["status"] != "completed"
+        or checkpoint["conclusion"] != "cancelled"
+        or checkpoint["previous_run"] != prior["run_id"]
+        or checkpoint["whole_archive_complete"] is not False
+        or checkpoint["raw_retained"] is not False
+        or not readback.same(
+            [start, count, checkpoint["start_index"], checkpoint["plan_length"]],
+            [85, 159, start, count],
+        )
+        or not readback.same(
+            [receipt["verified_count"], receipt["verified_bytes"]], [252, 57_885_810_433]
+        )
+    ):
+        raise ValueError("initial and recovery receipts must remain distinct")
+    first: set[str] = set()
+    credited: list[str] = []
+    matched_first = 0
+    first_bytes = 0
+    artifacts: set[int] = set()
+    jobs: set[int] = set()
+    following = continuation["batches"] + receipt["batches"]
+    if (
+        continuation["record_type"] != "public_study_interrupted_continuation"
+        or continuation["status"] != "completed"
+        or continuation["conclusion"] != "cancelled"
+        or continuation["url"] != document["interrupted_continuation_url"]
+        or continuation["checkpoint_sha256"] != binding["sha256"]
+        or continuation["checkpoint_run"] != checkpoint["run_id"]
+        or continuation["prior_sha256"] != initial["sha256"]
+        or continuation["raw_retained"] is not False
+        or not readback.same(
+            [
+                continuation["start_index"],
+                next_index,
+                checkpoint["run_attempt"],
+                continuation["run_attempt"],
+            ],
+            [start, 95, 1, 1],
+        )
+    ):
+        raise ValueError("interrupted study continuation changed")
+    for run, missing, accepted, failures in (
+        (checkpoint, checkpoint["missing_receipts"], following, 15),
+        (continuation, continuation["unverified_jobs"], receipt["batches"], 9),
+    ):
+        if sum(p["conclusion"] == "failure" for p in missing) != failures:
+            raise ValueError("interrupted job outcomes changed")
+        for packet, replacement in zip(missing, accepted, strict=True):
+            recorded = run is continuation and replacement["batch"] == 95
+            if (packet["status"] == "incomplete") != recorded:
+                raise ValueError("interrupted receipt lost or invented")
+            unverified_study_job(run, packet, replacement, 1, jobs, artifacts)
+    study_retry(receipt, jobs, artifacts)
+    for run, retry, offset in (
+        (prior, False, 0),
+        (checkpoint, True, 0),
+        (continuation, True, start),
+        (receipt, True, next_index),
+    ):
+        if (
+            run["repository"] != "edithatogo/rare-venomics"
+            or run["workflow"] != ".github/workflows/reusable-discovery-intake.yml"
+            or run["url"]
+            != f"https://github.com/edithatogo/rare-venomics/actions/runs/{run['run_id']}"
+            or run["event"] != "workflow_dispatch"
+            or not readback.same(
+                [
+                    run["publication"],
+                    run["scientific_admission"],
+                    run["disclosure_approved"],
+                    run["transfer_credit"],
+                ],
+                [False, False, False, 0],
+            )
+        ):
+            raise ValueError("study run scope differs")
+        for b, packet in enumerate(run["batches"], offset):
+            report = packet["receipt"]
+            contents = (
+                json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+            ).encode()
+            art, job = packet["artifact_id"], packet["job_id"]
+            attempt = packet["run_attempt"]
+            selector = f"r{b}" if retry else str(b)
+            identity = {
+                "run_id": run["run_id"],
+                "run_attempt": attempt,
+                "batch": b,
+                "artifact_id": art,
+                "job_id": job,
+            }
+            if (
+                type(art) is not int
+                or art <= 0
+                or art in artifacts
+                or type(job) is not int
+                or job <= 0
+                or job in jobs
+                or type(attempt) is not int
+                or not 1 <= attempt <= run["run_attempt"]
+                or packet["artifact_name"]
+                != f"study-check-{run['source_revision']}-{run['run_id']}-{attempt}-{selector}"
+                or packet["member_sha256"] != {"study-receipt.json": pipeline.digest(contents)}
+                or packet["job_status"] != "completed"
+                or not readback.same(packet["batch"], b)
+                or not readback.same(
+                    [
+                        report["run_id"],
+                        report["run_attempt"],
+                        report["batch"],
+                        report["batch_count"],
+                    ],
+                    [run["run_id"], attempt, b, count if retry else len(run["batches"])],
+                )
+                or report["source_revision"] != run["source_revision"]
+                or report["index_sha256"] != prior["index_sha256"]
+                or report["article_sha256"] != prior["article_sha256"]
+                or any(
+                    report[k] is not False
+                    for k in (
+                        "publication",
+                        "raw_retained",
+                        "disclosure_approved",
+                        "scientific_admission",
+                    )
+                )
+                or (
+                    retry
+                    and (
+                        report["prior_sha256"] != initial["sha256"]
+                        or packet["selector"] != selector
+                        or len(report["attempts"]) != 1
+                    )
+                )
+            ):
+                raise ValueError("study artifact differs from its receiving job")
+            artifacts.add(art)
+            jobs.add(job)
+            matched = 0
+            matched_bytes = 0
+            for item in report["attempts"]:
+                loc = item["locator_sha256"]
+                row = checks[loc]
+                if not retry:
+                    if loc in first:
+                        raise ValueError("duplicate original study observation")
+                    first.add(loc)
+                if not readback.same(row["group"], packet["original_batch"] if retry else b):
+                    raise ValueError("study batch changed")
+                if not retry and item["status"] == "failed":
+                    if set(item) != {"status", "locator_sha256", "failure_type"}:
+                        raise ValueError("failed study file claimed a measurement")
+                    continue
+                match = {k: row[k] for k in ("locator_sha256", "sha256", "size_bytes", "screen")}
+                match.update(status="verified", independent_hash_match=True)
+                if retry:
+                    if report["document_review"] is True:
+                        match["administrative"] = row["administrative"]
+                    elif report["document_review"] is not False or "administrative" in row:
+                        raise ValueError("recovery document scope changed")
+                link = "receipt" if retry or "previous_receipt" not in row else "previous_receipt"
+                if not readback.same(item, match) or not readback.same(identity, row[link]):
+                    raise ValueError("study measurement or job identity differs")
+                if link == "receipt":
+                    credited.append(loc)
+                matched += 1
+                matched_bytes += item["size_bytes"]
+            if not retry:
+                if not readback.same(
+                    [packet["files"], packet["verified_files"], packet["bytes_verified"]],
+                    [len(report["attempts"]), matched, matched_bytes],
+                ):
+                    raise ValueError("original job totals differ from its file receipts")
+                matched_first += matched
+                first_bytes += matched_bytes
+            complete = matched == len(report["attempts"])
+            if (
+                (retry and not complete)
+                or report["status"] != ("verified" if complete else "incomplete")
+                or packet["status"] != report["status"]
+                or packet["conclusion"] != ("success" if complete else "failure")
+            ):
+                raise ValueError("study report outcome differs")
+    if (
+        len(credited) != len(checks)
+        or set(credited) != checks.keys()
+        or sum(row["size_bytes"] for row in checks.values()) != receipt["verified_bytes"]
+    ):
+        raise ValueError("study identity coverage is incomplete")
+    recovered = [row for row in checks.values() if row["receipt"]["run_id"] == checkpoint["run_id"]]
+    new = [r for r in recovered if "previous_receipt" not in r]
+    added = [r for r in checks.values() if r["receipt"]["run_id"] == continuation["run_id"]]
+    last = [r for r in checks.values() if r["receipt"]["run_id"] == receipt["run_id"]]
+    fresh = [r for r in last if "previous_receipt" not in r]
+    added_bytes = sum(row["size_bytes"] for row in added)
+    if any("previous_receipt" in r for r in added) or not readback.same(
+        [
+            continuation[k]
+            for k in (
+                "verified_count",
+                "verified_bytes",
+                "cumulative_verified_count",
+                "cumulative_verified_bytes",
+                "remaining_unmatched_count",
+                "remaining_unmatched_bytes",
+            )
+        ],
+        [
+            len(added),
+            added_bytes,
+            checkpoint["cumulative_verified_count"] + len(added),
+            checkpoint["cumulative_verified_bytes"] + added_bytes,
+            len(fresh),
+            sum(r["size_bytes"] for r in fresh),
+        ],
+    ):
+        raise ValueError("interrupted continuation totals differ")
+    remaining = added + last
+    followup = sum("previous_receipt" in row for row in remaining)
+    if not readback.same(
+        [
+            checkpoint[k]
+            for k in (
+                "verified_count",
+                "verified_bytes",
+                "rechecked_count",
+                "cumulative_verified_count",
+                "cumulative_verified_bytes",
+                "pending_unmatched_count",
+                "pending_recheck_count",
+                "pending_bytes",
+            )
+        ],
+        [
+            len(recovered),
+            sum(r["size_bytes"] for r in recovered),
+            len(recovered) - len(new),
+            matched_first + len(new),
+            first_bytes + sum(r["size_bytes"] for r in new),
+            len(remaining) - followup,
+            followup,
+            sum(r["size_bytes"] for r in remaining),
+        ],
+    ):
+        raise ValueError("checkpoint counts disagree with individual receipts")
+    repeated = sum("previous_receipt" in row for row in checks.values())
+    if (
+        first != checks.keys()
+        or not readback.same(
+            [
+                prior["verified_count"],
+                prior["verified_bytes"],
+                prior["failed_count"],
+                prior["additional_review_count"],
+                prior["missing_file_count"],
+                prior["raw_retained"],
+            ],
+            [matched_first, first_bytes, len(first) - matched_first, repeated, 0, False],
+        )
+        or count != len(first) - matched_first + repeated
+    ):
+        raise ValueError("initial observations and recovery selection disagree")
+    return checks
+
+
+def clear_study_document(screen: Record, review: Record) -> bool:
+    """A label with no contact value does not carry personal content."""
+    flags = {k: v for k, v in screen.items() if k not in {"container", "members"}}
+    expected = {"restricted_markers", "email_markers", "local_paths", "notice_markers"}
+    if screen["container"] == "text":
+        labels = review.get("contact_fields")
+        if (
+            type(labels) is not int
+            or labels < 0
+            or not readback.same(
+                review, {"contact_fields": labels, "contact_fields_with_values": 0}
+            )
+        ):
+            return False
+    elif screen["container"] in {".xlsx", ".docx"}:
+        expected.update(
+            {"comment_parts", "embedded_media", "hidden_sheets", "external_relationships"}
+        )
+        link_counts = {
+            "external_file_links",
+            "external_web_links",
+            "other_external_links",
+            "parts_with_home_markers",
+            "parts_with_file_uri",
+            "media_not_reviewed",
+        }
+        if not readback.same(review, dict.fromkeys(link_counts, 0)):
+            return False
+    else:
+        return False
+    return readback.same(flags, dict.fromkeys(expected, 0))
+
+
+def study_inventory(
+    plan: Plan, selected: Record, fixed: Record, verified: set[str], pins: dict[str, str]
+) -> None:
+    """Bind source declarations to measured identities without awarding transfer credit."""
+    rid = "2026-12-26-bronze-inventory"
+    (release,) = [r for r in plan.releases if r.id == rid]
+    path = f"research/releases/{rid}/study-files.json"
+    objects = release.manifest["objects"]
+    (metadata,) = [o for o in objects if o.get("source_path") == path]
+    doc = checked_document(plan.root, path, pins)
+    ref = doc["measurement_record"]
+    receipt = checked_document(plan.root, ref["path"], pins)
+    if (
+        pipeline.digest(release.content) != external.HOSTED_MANIFESTS[rid]
+        or pins[path] != metadata["sha256"]
+        or pins[ref["path"]] != ref["sha256"]
+        or doc["record_type"] != "verified_public_file_inventory"
+        or receipt["record_type"] != "public_study_file_measurements"
+        or doc["source_revision"] != receipt["source_revision"]
+        or doc["measurement_url"] != receipt["url"]
+        or receipt["conclusion"] != "success"
+        or receipt["publication"] is not False
+        or not readback.same(receipt["transfer_credit"], 0)
+        or doc["scientific_admission"] is not False
+    ):
+        raise ValueError("study receipt or release identity changed")
+    checks = study_attempts(plan.root, doc, receipt, pins)
+    rows = index(doc["files"], "url")
+    copies = index([o for o in objects if o["kind"] == "external_source"], "path_in_repo")
+    owners = {
+        obj["path_in_repo"]: row["source_id"]
+        for row in selected["sources"]
+        for obj in row["files"]
+        if obj["release_id"] == rid
+    }
+    counts: Counter[tuple[str, str]] = Counter()
+    chosen: Counter[tuple[str, str]] = Counter()
+    for url, entry in rows.items():
+        key = entry["source_id"], entry["origin"]
+        counts[key] += 1
+        check = checks[pipeline.digest(url.encode())]
+        sha = pipeline.hex_value(entry["observed_sha256"])
+        size = entry["size_bytes"]
+        article = entry["origin"] == "article"
+        if (
+            not readback.same(
+                [size, sha, entry["batch"]], [check["size_bytes"], check["sha256"], check["group"]]
+            )
+            or entry["format"] != url.rsplit(".", 1)[-1].lower()
+            or (entry["format"] == "raw") == ("administrative" in check)
+            or entry["native_algorithm"] != ("MD5" if article else "SHA-256")
+            or article != (check["group"] == 0)
+            or any(
+                not readback.same(entry["receipt_" + field], check["receipt"][field])
+                for field in ("run_id", "run_attempt", "artifact_id", "job_id")
+            )
+            or entry["native_checksum"] != (check["matched_publisher_md5"] if article else sha)
+        ):
+            raise ValueError("study object differs from its measured identity")
+        if entry["public_copy_approved"] is False:
+            if entry["archive_disposition"] != "source_linked" or "path_in_repo" in entry:
+                raise ValueError("unapproved object cannot claim a Hub copy")
+            continue
+        if not clear_study_document(check["screen"], check["administrative"]):
+            raise ValueError("inventory-only object or adverse disclosure indicators")
+        target = entry["path_in_repo"]
+        obj = copies.pop(target)
+        if (
+            entry["public_copy_approved"] is not True
+            or entry["archive_disposition"] != "approved_for_preservation"
+            or owners[target] != key[0]
+            or obj["source_url"] != url
+            or not readback.same([obj["sha256"], obj["size_bytes"]], [sha, size])
+            or (article and obj["md5"] != entry["native_checksum"])
+        ):
+            raise ValueError("study copy differs from the exact reviewed selection")
+        chosen[key] += 1
+    if (
+        copies
+        or len(checks) != len(rows)
+        or counts
+        != {
+            ("MTBLS9306", "article"): 4,
+            ("MTBLS9306", "current_deposit"): 70,
+            ("MTBLS5430", "current_deposit"): 178,
+        }
+    ):
+        raise ValueError("current studies and article identities must be exhaustive")
+    studies = index(doc["studies"], "study")
+    if set(studies) != {accession for accession, origin in counts if origin == "current_deposit"}:
+        raise ValueError("provider catalogue coverage differs")
+    for accession, study in studies.items():
+        deposit = [
+            x
+            for x in rows.values()
+            if x["source_id"] == accession and x["origin"] == "current_deposit"
+        ]
+        if not readback.same(
+            [
+                study["provider_revision"],
+                study["count"],
+                study["declared_bytes"],
+                study["distinct_provider_sha256"],
+            ],
+            [
+                2,
+                len(deposit),
+                sum(x["size_bytes"] for x in deposit),
+                len({x["observed_sha256"] for x in deposit}),
+            ],
+        ):
+            raise ValueError("provider path, byte or distinct checksum count differs")
+    sources = index(fixed["sources"], "source_id")
+    for key, total in counts.items():
+        accession, origin = key
+        sources[accession].setdefault("study_inventory", {})[origin] = {
+            "matched_native_digest": total,
+            "source_linked_only": total - chosen[key],
+            "selected": chosen[key],
+            "hub_verified": chosen[key] if rid in verified else 0,
+        }
+
+
+def technical_observations(
+    plan: Plan, members: Record, export: Record, pins: dict[str, str]
+) -> None:
+    """Confirm the two repeat observations while preserving the exclusion decisions."""
+    rid = "2026-12-26-bronze-inventory"
+    path = f"research/releases/{rid}/reference-status.json"
+    (release,) = [r for r in plan.releases if r.id == rid]
+    (metadata,) = [o for o in release.manifest["objects"] if o.get("source_path") == path]
+    status = checked_document(plan.root, path, pins)
+    rows = index(status["records"], "id")
+    if (
+        pins[path] != metadata["sha256"]
+        or status["record_type"] != "bronze_reference_status"
+        or status["scientific_admission"] is not False
+        or rows.keys() != set(reference.MEMBERS) | {"CPIC-v1.61.0-export"}
+        or any(r["public_copy_approved"] is not False for r in rows.values())
+    ):
+        raise ValueError("an excluded source cannot be credited as a public copy")
+
+    def observed(name: str) -> Record:
+        binding = status["observations"][name]
+        doc = checked_document(plan.root, binding["path"], pins)
+        prefix = "cpic-export" if name == "cpic" else "reference-members"
+        workflow = "t06-cpic-source" if name == "cpic" else "publish-hf"
+        prior = doc["earlier_comparison"]
+        if (
+            pins[binding["path"]] != binding["sha256"]
+            or doc["repository"] != "edithatogo/rare-venomics"
+            or doc["scientific_admission"] is not False
+            or doc["source_revision"] != status["source_revision"]
+            or doc["publication"] is not False
+            or doc["additional_policy_review"]["public_copy_approved"] is not False
+            or not readback.same(doc["transfer_credit"], 0)
+            or prior["run_id"] == doc["run_id"]
+            or prior["source_revision"] == doc["source_revision"]
+            or prior["artifact"]["artifact_id"] == doc["artifact"]["artifact_id"]
+        ):
+            raise ValueError("technical comparisons require separate runs")
+        for run in (prior, doc):
+            data = run["measurements"]
+            artifact = run["artifact"]
+            member = (json.dumps(data, indent=2, sort_keys=name == "reference") + "\n").encode()
+            if (
+                data["source_revision"] != run["source_revision"]
+                or type(run["run_attempt"]) is not int
+                or run["run_attempt"] < 1
+                or run["url"]
+                != f"https://github.com/edithatogo/rare-venomics/actions/runs/{run['run_id']}"
+                or run["workflow"] != f".github/workflows/{workflow}.yml"
+                or artifact["artifact_name"]
+                != f"{prefix}-{run['source_revision']}-{run['run_id']}-{run['run_attempt']}"
+                or artifact["member_sha256"][prefix + ".json"] != pipeline.digest(member)
+                or data["scientific_admission"] is not False
+                or data["publication"] is not False
+                or run["event"] != "workflow_dispatch"
+                or run["conclusion"] != "success"
+            ):
+                raise ValueError("unverified technical comparison")
+        expected = dict(prior["measurements"], source_revision=doc["source_revision"])
+        if name == "cpic":
+            expected["administrative_indicators"] = rows["CPIC-v1.61.0-export"][
+                "administrative_indicators"
+            ]
+        if not readback.same(doc["measurements"], expected):
+            raise ValueError("repeat technical observations differ")
+        return doc
+
+    cp = observed("cpic")
+    p = cp["measurements"]
+    row = rows["CPIC-v1.61.0-export"]
+    if (
+        cp["record_type"] != "cpic_distribution_scope"
+        or p["sql_executed"] is not False
+        or p["status"] != "observed_pending_review"
+        or p["expanded_sha256"] != export["expanded_sha256"]
+        or not readback.same(p["expanded_bytes"], export["expanded_bytes"])
+        or p["sha256"] != export["observed_sha256"]
+        or p["sha256"] != row["observed_sha256"]
+        or not readback.same([p["size_bytes"], row["size_bytes"]], [export["size_bytes"]] * 2)
+        or p["provider_version"] != row["provider_object_version"]
+        or p["source_tag"] != row["version"]
+        or export["run_id"] in (cp["run_id"], cp["earlier_comparison"]["run_id"])
+    ):
+        raise ValueError("CPIC export observation differs from the prior measurement")
+    comparison = observed("reference")
+    check = comparison["measurements"]
+    found = index(check["members"], "name")
+    if (
+        comparison["record_type"] != "reference_carrier_comparison"
+        or check["status"] != "comparison_verified"
+        or check["private_archive_verified"] is not False
+        or check["whole_archive_publication"] is not False
+        or check["production_accepted"] is not False
+        or check["review_decision"] != members["public_disposition"]
+        or not readback.same(check["compared_artifact"], reference.COMPARISON)
+        or check["original_artifact_id"] != reference.SOURCE["artifact_id"]
+        or check["resource_table_sha256"] != reference.RESOURCE_SHA256
+        or found.keys() != reference.MEMBERS.keys()
+    ):
+        raise ValueError("reference comparison cannot replace the retained archive")
+    for name, (size, sha) in reference.MEMBERS.items():
+        if not readback.same(
+            [found[name]["size_bytes"], found[name]["sha256"]], [size, sha]
+        ) or not readback.same(
+            [rows[name]["size_bytes"], rows[name]["observed_sha256"]], [size, sha]
+        ):
+            raise ValueError("technical member differs from the retained identity")
+    members.update(
+        first_comparison_run=comparison["earlier_comparison"]["run_id"],
+        comparison_run=comparison["run_id"],
+        matched_in_distinct_carrier=len(found),
+    )
+    export.update(
+        first_repeat_run=cp["earlier_comparison"]["run_id"],
+        repeat_run=cp["run_id"],
+        repeat_hash_matched=True,
+        public_copy_approved=False,
+    )
+
+
 def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str]) -> None:
     """Account for public declarations without extending the transfer selection."""
     doc = checked_document(root, ref["path"], pins)
@@ -532,7 +1234,11 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
         raise ValueError("article listings do not match the fixed register")
     for key, item in listings.items():
         row = sources[key]
-        n = row["qualified_files"]
+        # The dated census predates this study release. Credit only the newly selected
+        # article subset against the census. Deposited files have a separate denominator.
+        additions = row.get("study_inventory", {})
+        new_articles = additions.get("article", {}).get("selected", 0)
+        n = row["qualified_files"] - sum(group["selected"] for group in additions.values())
         state = item["status"]
         if not readback.same(item["previously_qualified"], n):
             raise ValueError("registered attachment count changed")
@@ -558,7 +1264,7 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
             or item["article_version"] != f"{pmc}.1"
             or item["doi"] != doi
             or type(total) is not int
-            or total < n
+            or total < n + new_articles
             or type(excluded) is not int
             or excluded < 0
             or not readback.same(item["media_count"], total + excluded)
@@ -571,18 +1277,21 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
             or not readback.same(item["unqualified_media_count"], total - n)
         ):
             raise ValueError("article media and qualified subset disagree")
-        row["article_listing"].update(non_image_media=total, unqualified_media=total - n)
+        row["article_listing"].update(
+            non_image_media=total, unqualified_media=total - n - new_articles
+        )
     fixed["article_media_declared"] = sum(
         r["article_listing"].get("non_image_media", 0) for r in sources.values()
     )
     fixed["article_media_unqualified"] = sum(
         r["article_listing"].get("unqualified_media", 0) for r in sources.values()
     )
-    # The reviewed 25 December crosswalk may only change with a new census.
+    # Protect the original census independently of later transfers.
+    added = sources["MTBLS9306"].get("study_inventory", {}).get("article", {}).get("selected", 0)
     if (
         sum("non_image_media" in r["article_listing"] for r in sources.values()),
         fixed["article_media_declared"],
-        fixed["article_media_unqualified"],
+        fixed["article_media_unqualified"] + added,
     ) != (12, 47, 39):
         raise ValueError("reviewed article inventory totals changed")
 
@@ -709,6 +1418,8 @@ def cpic_export_observation(
         "status": sample["status"],
         "size_bytes": sample["size_bytes"],
         "observed_sha256": pipeline.hex_value(sample["sha256"]),
+        "expanded_sha256": pipeline.hex_value(sample["expanded_sha256"]),
+        "expanded_bytes": sample["expanded_bytes"],
         "publication": False,
     }
 
@@ -799,6 +1510,7 @@ def source_coverage(
     rows = disposition_rows(plan, doc, pins, verified, inputs["disposition_index"])
     selected = fixed_selection(plan, pins)
     fixed = fixed_coverage(selected, observed, verified, head)
+    study_inventory(plan, selected, fixed, verified, pins)
     add_provider_listings(plan.root, inputs["provider_listings"], fixed, pins)
     article_listings(plan.root, inputs["article_listings"], fixed, pins)
     fixed["supplemental_catalogues"] = supplemental_catalogues(
@@ -825,6 +1537,11 @@ def source_coverage(
         )
     storage = storage_coverage(plan, specs["storage_supplement"], cpic, pins, verified)
     members = reference_members(plan.root, pins)
+    technical_observations(plan, members, export, pins)
+    export_row = index(rows["additional"], "source_id")["CPIC_SQL_database_dump"]
+    export_row.update(
+        historical_scope=export_row["scope"], scope="held_full_export_rights_and_disclosure"
+    )
     # These counts overlap. A reference-only link or a pending denominator
     # is never evidence of a complete source, even after a clean transfer.
     blockers = {
@@ -978,6 +1695,7 @@ def reconcile(
             report: Record = source_coverage(plan, head, observed, verified)
         else:
             fixed = fixed_coverage(selected, observed, verified, head)
+            study_inventory(plan, selected, fixed, verified, pins)
             report = {
                 "fixed_sources": fixed,
                 "input_sha256": pins,
@@ -1066,6 +1784,15 @@ def summary(result: Record) -> None:
         f"Unknown file totals {sum(r['expected_files'] is None for r in sources)}. "
         f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}."
     )
+    studies = [
+        row["study_inventory"]["current_deposit"] for row in sources if "study_inventory" in row
+    ]
+    if studies:
+        print(
+            f"- Current public study files matched to provider checksums {sum(r['matched_native_digest'] for r in studies)}. "
+            f"Selected {sum(r['selected'] for r in studies)}, with {sum(r['hub_verified'] for r in studies)} verified on the Hub. "
+            "Article attachments are separate."
+        )
     if result["verification_scope"] == "reviewed_archive_batch":
         print("\nNo whole-source completion or scientific admission is inferred.")
         return
@@ -1106,6 +1833,7 @@ def summary(result: Record) -> None:
         f"Reference only {sum(r['state'] == 'reference_only' for r in additional)}, "
         f"unselected {sum(r['state'] == 'unselected' for r in additional)}."
     )
+    print("- The CPIC export measurements agree. The database is excluded from publication.")
     storage = coverage["cpic_storage"]
     print(
         f"- CPIC storage verified {storage['verified']}/{storage['declared']} dated workbooks. Historical selections below remain unchanged."
@@ -1116,7 +1844,7 @@ def summary(result: Record) -> None:
         )
     members = coverage["reference_members"]
     print(
-        f"- Separate reference members {members['declared']} ({members['public_disposition']}). Private retention was not checked."
+        f"- Separate reference members {members['declared']} ({members['public_disposition']}). Matched {members['matched_in_distinct_carrier']} in a different public archive. Private retention was not checked."
     )
     print("\nNo whole-source completion or scientific admission is inferred.")
 

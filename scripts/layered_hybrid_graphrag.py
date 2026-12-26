@@ -25,7 +25,7 @@ from experiment_pipeline import reject_constant, unique  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_LAYERS = ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
-STUDY_PLAN_SHA256 = "123d1a18dc512bdf2995bc2a84e7b62f61f679658c083562bf18958cc7330c7e"
+STUDY_PLAN_SHA256 = "9b4f1b92984e663fcadff504177731d2787040f2a4cb5ec76b4cebdc80b18517"
 QUERY_MODES = ("identifier", "lexical", "dense", "hybrid")
 EMBED_DIM = 32
 DENSE_MODEL = "medembed-small-int8"

@@ -342,18 +342,26 @@ class SourceBoundCoverageTests(unittest.TestCase):
         raw = (root / gate.CATALOGUE_PATH).read_bytes()
         rows, paths = gate.read_coverage(root, raw, (root / gate.COVERAGE_PATH).read_bytes())
         self.assertEqual(len(rows), 18)
-        self.assertEqual(len(paths), 2)
-        self.assertEqual(sum(len(row["files"]) for row in rows), 8)
+        self.assertEqual(len(paths), 3)
+        self.assertEqual(sum(len(row["files"]) for row in rows), 31)
         self.assertEqual(sum(row["state"] == "rights_hold" for row in rows), 1)
         self.assertTrue(all(row["state"] != "complete" for row in rows))
         self.assertTrue(all(row["inventory"]["expected_files"] is None for row in rows))
         subsets = [row for row in rows if row["inventory"]["published_supplement_inventory"]]
         self.assertEqual(
             {row["source_id"] for row in subsets},
-            {"PMC6563188", "PMC8618272", "PMC8473211", "PMC9503785", "MTBLS5430"},
+            {
+                "PMC6563188",
+                "PMC8618272",
+                "PMC8473211",
+                "PMC9503785",
+                "MTBLS5430",
+                "MTBLS9306",
+                "PXD041548",
+            },
         )
         pending = sum(len(row["inventory"]["pending_supplement_qualification"]) for row in rows)
-        self.assertEqual(pending, 0)
+        self.assertEqual(pending, 1)
         registered = pipeline.read_plan(root, "research/experiments/pipeline.json")
         releases = {
             release.id: {
@@ -366,7 +374,7 @@ class SourceBoundCoverageTests(unittest.TestCase):
         plan = gate.plan_archive(json.loads(raw), rows, releases)
         manifests = {r.id: pipeline.digest(r.content) for r in registered.releases}
         self.assertEqual(gate.hosted_selection(plan, manifests), sorted(gate.HOSTED_MANIFESTS))
-        self.assertEqual(len(gate.hosted_selection(plan, manifests)), 4)
+        self.assertEqual(len(gate.hosted_selection(plan, manifests)), 5)
         with self.assertRaises(ValueError):
             gate.hosted_selection(plan, {**manifests, plan["release_ids"][0]: "f" * 64})
         for changed in (
@@ -400,8 +408,8 @@ class SourceBoundCoverageTests(unittest.TestCase):
         # Invented positive readback for all known files cannot complete the source census.
         result = gate.reconcile(plan, list(by_release.values()), REVISION)
         self.assertFalse(result["complete"])
-        self.assertEqual(sum(row["verified_files"] for row in result["sources"]), 8)
-        self.assertEqual(sum(row["status"] == "partially_archived" for row in result["sources"]), 7)
+        self.assertEqual(sum(row["verified_files"] for row in result["sources"]), 31)
+        self.assertEqual(sum(row["status"] == "partially_archived" for row in result["sources"]), 8)
         self.assertFalse(any(row["status"] == "fully_archived" for row in result["sources"]))
         self.assertTrue(
             all(row["inventory"]["expected_files"] is None for row in result["sources"])
@@ -418,7 +426,11 @@ class SourceBoundCoverageTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parents[3]
         raw = (root / gate.CATALOGUE_PATH).read_bytes()
-        path = root / gate.COVERAGE_PATH
+        path = (root / gate.COVERAGE_PATH).with_name("coverage-2026-12-25.json")
+        self.assertEqual(
+            hashlib.sha256(path.read_bytes()).hexdigest(),
+            "b479b3f58f9f93b7485a8bb0967a4aea9e05677fd0ada205fe63058bc5287669",
+        )
         before = path.with_name("coverage-2026-12-19.json").read_bytes()
         self.assertEqual(
             hashlib.sha256(before).hexdigest(),

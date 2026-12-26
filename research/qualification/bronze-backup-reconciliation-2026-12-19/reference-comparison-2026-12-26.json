@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "record_type": "reference_carrier_comparison",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+  "source_tree": "fbb134be1bdc08885d456b9fa5ef47bb689651a4",
+  "workflow": ".github/workflows/publish-hf.yml",
+  "event": "workflow_dispatch",
+  "run_id": 51911632364,
+  "run_attempt": 1,
+  "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51911632364",
+  "conclusion": "success",
+  "artifact": {
+    "artifact_id": 17898010777,
+    "artifact_digest": "sha256:2d5c463bd03b06663c1ac3d69d9b5c378a1092bd488b082d4917cd97d33dcb19",
+    "artifact_name": "reference-members-9db17c1b0d4d2ffedc7338a0380fad4a3a99808c-51911632364-1",
+    "artifact_bytes": 1616,
+    "issued": "2026-12-26T06:51:21Z",
+    "expires": "2027-01-09T06:51:20Z",
+    "member_sha256": {
+      "reference-members.json": "656b679be5de6029c7ddc8744012a76007be51ee04a25a234090562e4a6974b2",
+      "strict-gate.json": "3c7045908df74190bac52874c84c7a8e5927cf79f00445e15f3ab10ed13eb94d"
+    }
+  },
+  "measurements": {
+    "compared_artifact": {
+      "artifact_id": 17368109714,
+      "artifact_name": "native-reference-4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+      "expanded_bytes": 876323082,
+      "member_count": 173,
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "run_attempt": 1,
+      "run_id": 50624402656,
+      "sha256": "714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+      "size_bytes": 88441473,
+      "source_revision": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+      "workflow_path": ".github/workflows/native-reference.yml"
+    },
+    "consumer_stages": [],
+    "manifest_sha256": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+    "member_checks": {
+      "denominator_rows": 408966,
+      "gene_pair_rows": 344498,
+      "native_notices_verified": true,
+      "schema_verified": true,
+      "source_resources": [
+        {
+          "EHID": "EH8552",
+          "Title": "idatSignature",
+          "serialized_rds_sha256": "8157347b59594c06bc33f06302b60f3f183f0dbda9c8e994cfadfb67803b405f"
+        },
+        {
+          "EHID": "EH7317",
+          "Title": "HM450.address",
+          "serialized_rds_sha256": "0c8ee2cb6305d5f4c9be1f3e31aeba432153d579cbf2349fba6e13dbe5c2fc71"
+        },
+        {
+          "EHID": "EH3677",
+          "Title": "HM450.probeInfo",
+          "serialized_rds_sha256": "4b860b55b9302e64cf37d5cc38fc2682f7b860bd4670f923dd7c9f90f32f1c7b"
+        },
+        {
+          "EHID": "EH7319",
+          "Title": "KYCG.HM450.Mask.20220123",
+          "serialized_rds_sha256": "89e7956fdeaf251bddfd6b6b0d771e5546af0f0173b9d166ef345ca3daf9c8c5"
+        }
+      ],
+      "whole_archive_publication": false
+    },
+    "members": [
+      {
+        "name": "annotation-native-gene-pairs.tsv",
+        "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+        "size_bytes": 12397886
+      },
+      {
+        "name": "technical-cohort-qc-denominator.txt",
+        "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+        "size_bytes": 4498626
+      }
+    ],
+    "original_artifact_id": 16289190101,
+    "private_archive_verified": false,
+    "production_accepted": false,
+    "publication": false,
+    "release_id": "2026-12-19-native-reference-members",
+    "resource_table_sha256": "30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d",
+    "review_decision": "rights_hold",
+    "schema_version": 1,
+    "scientific_admission": false,
+    "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+    "status": "comparison_verified",
+    "whole_archive_publication": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "transfer_credit": 0,
+  "licensing_discussion": {
+    "source": {
+      "url": "https://api.github.com/repos/zwdzwd/sesame/issues/146",
+      "observed": "2026-12-26T03:48:06+00:00",
+      "status": 200,
+      "sha256": "b971919a3f3692051299723fc3be0ee3ed497318397263071128684657dcd347"
+    },
+    "reply": {
+      "url": "https://api.github.com/repos/zwdzwd/sesame/issues/comments/1924018713",
+      "observed": "2026-12-26T03:48:06+00:00",
+      "status": 200,
+      "sha256": "0423ce76890d91f0b90d476005378afdcad01adaf0a30ed2d5de9492bd8c2fb5"
+    },
+    "source_url": "https://github.com/zwdzwd/sesame/issues/146",
+    "comment_url": "https://github.com/zwdzwd/sesame/issues/146#issuecomment-1924018713",
+    "published": "2024-02-02T14:39:42Z",
+    "author_association": "NONE",
+    "reply_body_sha256": "ccaf22656105eaa5a7397de5c8eb4252b03c5ea273965283ba037a622d4abe30",
+    "same_account_as_repository_owner": false,
+    "subject": "Example data and package licensing",
+    "statement": "A 2024 discussion about examples in the package points to the package DESCRIPTION. The reply does not identify either 2022 hub resource, their providers or the two derived files.",
+    "same_account_as_question_author_and_closer": true,
+    "number_of_replies": 1,
+    "question_body_sha256": "52bd8b67582b982f4e6924157ecccf2c1e3b2c76068cb4b023e0f0d61612e362",
+    "support": [
+      {
+        "url": "https://raw.githubusercontent.com/bioc/sesameData/2b7dc772f2a6a41576c9d735ba2a610e69d13d6c/DESCRIPTION",
+        "observed": "2026-12-26T03:50:44+00:00",
+        "status": 200,
+        "sha256": "82c1aa05f58c8572ca006a002644c2550148cb7df0c702363a1df33752ec9521",
+        "version": "1.13.31",
+        "licence": "Artistic-2.0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bioc/sesameData/efac93fedb4d6e74998897bdb3a3391f7f7199ed/DESCRIPTION",
+        "observed": "2026-12-26T03:50:45+00:00",
+        "status": 200,
+        "sha256": "bd9216eb3d17b88bbccea5aa92d4e87f9344a49ae46260a14d2c037da5bef36a",
+        "version": "1.21.9",
+        "licence": "Artistic-2.0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/bioc/HubPub/e33d5ec36faff8a0db786e409c092264c77de880/vignettes/CreateAHubPackage.Rmd",
+        "observed": "2026-12-26T03:50:45+00:00",
+        "status": 200,
+        "sha256": "9b240804c0e132c8a1efd3af5c979688a70ee3209d06f5161f5d2c7210235481",
+        "lines": [
+          264,
+          265,
+          266
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/spdx/license-list-data/8ef412df51e71cd92dafdf837676973375627222/text/Artistic-2.0.txt",
+        "observed": "2026-12-26T03:50:46+00:00",
+        "status": 200,
+        "sha256": "bae466ac8d7100c304fe76632ccc627203a3897d3f7166f3cce00fb9df8c2074"
+      }
+    ],
+    "assessment": "The sole respondent asked and closed the question. The package licence was Artistic-2.0 in 2022 and when the discussion took place. The question explicitly concerns example data. There is no evidence of maintainer assent to redistribute these external resources. The HubPub guidance separates hosted data from package files. A package licence or permissive conditions on software outputs cannot supply missing rights for third-party data used to construct an output.",
+    "public_copy_approved": false
+  },
+  "rights_registry_review": {
+    "method": "Public DataCite DOI metadata search. Apply the indicated quoted queries to /dois with the same field and page selection as the control. Compare the returned totals and exact identifiers. No file retrieval.",
+    "queries": [
+      {
+        "lookup": "EH7317",
+        "status": 200,
+        "observed": "2026-12-26T04:17:15+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "3f495071bcd2e9d44c8bf5adab957b93b89fb403e82eb8bdd83ad9240fd10b49",
+        "query": "\"https://experimenthub.bioconductor.org/ehid/EH7317\"",
+        "returned": []
+      },
+      {
+        "lookup": "EH7319",
+        "status": 200,
+        "observed": "2026-12-26T04:17:16+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "302f935e591db4f1e3563c97ac9a544f9db966d2e71c1d49826a45c07fcb61e3",
+        "query": "\"https://experimenthub.bioconductor.org/ehid/EH7319\"",
+        "returned": []
+      },
+      {
+        "lookup": "address",
+        "status": 200,
+        "observed": "2026-12-26T04:17:39+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "6bd43de81142ce1bd6580b55dafbb43516284dc9b778722bd4f512d4fee8d955",
+        "query": "\"HM450.address\"",
+        "returned": []
+      },
+      {
+        "lookup": "mask",
+        "status": 200,
+        "observed": "2026-12-26T04:17:43+00:00",
+        "retrieved": 0,
+        "total": 0,
+        "response_sha256": "8295955a197ed2f19834dc8e855e1d9b2b771440a438dfbaee06ffe801d774d7",
+        "query": "\"KYCG.HM450.mask.20220123\"",
+        "returned": []
+      }
+    ],
+    "positive_control": {
+      "url": "https://api.datacite.org/dois?query=%2210.5281%2Fzenodo.17508949%22&page%5Bsize%5D=50&fields%5Bdois%5D=doi%2CrightsList%2Curl%2CrelatedIdentifiers%2CalternateIdentifiers",
+      "observed": "2026-12-26T04:18:02+00:00",
+      "status": 200,
+      "response_sha256": "449c4742cd19bcb0b65e8147a06c676f7c9f31bfa7a64d0e3ca3fbe0780b5e54",
+      "total": 2,
+      "exact_doi": "10.5281/zenodo.17508949",
+      "declared_rights": "CC BY 4.0"
+    },
+    "scope": "The positive control is an independently known DOI for a later resource catalogue. Its licence is specific to that record. None of these quoted queries identified a grant for the object under review. Empty results cannot establish absence or prohibition."
+  },
+  "earlier_comparison": {
+    "source_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+    "source_tree": "4b96aa6d2b370ef5511a8146ae80ac8b73d97f20",
+    "run_id": 51891880248,
+    "run_attempt": 1,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51891880248",
+    "artifact": {
+      "artifact_id": 17888964768,
+      "artifact_digest": "sha256:b51fd4af190b3c3feac280dbf46fdcac6031494cd88c7e96bbe56f72bfb2af90",
+      "artifact_name": "reference-members-290f54f404053a135d9261a4c94718355e71bb87-51891880248-1",
+      "artifact_bytes": 1618,
+      "issued": "2026-12-26T03:42:16Z",
+      "expires": "2027-01-09T03:42:15Z",
+      "member_sha256": {
+        "reference-members.json": "5555862d49dcdc9516d988eb70dadb8b2c4da7d5642db1ea71db538bd20b204f",
+        "strict-gate.json": "69093481a17b2819efc9b0e10ae2b04c79416325965ffa17808686d9c623e5a3"
+      }
+    },
+    "conclusion": "success",
+    "workflow": ".github/workflows/publish-hf.yml",
+    "event": "workflow_dispatch",
+    "measurements": {
+      "compared_artifact": {
+        "artifact_id": 17368109714,
+        "artifact_name": "native-reference-4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+        "expanded_bytes": 876323082,
+        "member_count": 173,
+        "repository": "edithatogo/rare-venomics",
+        "repository_id": 1467227964,
+        "run_attempt": 1,
+        "run_id": 50624402656,
+        "sha256": "714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+        "size_bytes": 88441473,
+        "source_revision": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+        "workflow_path": ".github/workflows/native-reference.yml"
+      },
+      "consumer_stages": [],
+      "manifest_sha256": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+      "member_checks": {
+        "denominator_rows": 408966,
+        "gene_pair_rows": 344498,
+        "native_notices_verified": true,
+        "schema_verified": true,
+        "source_resources": [
+          {
+            "EHID": "EH8552",
+            "Title": "idatSignature",
+            "serialized_rds_sha256": "8157347b59594c06bc33f06302b60f3f183f0dbda9c8e994cfadfb67803b405f"
+          },
+          {
+            "EHID": "EH7317",
+            "Title": "HM450.address",
+            "serialized_rds_sha256": "0c8ee2cb6305d5f4c9be1f3e31aeba432153d579cbf2349fba6e13dbe5c2fc71"
+          },
+          {
+            "EHID": "EH3677",
+            "Title": "HM450.probeInfo",
+            "serialized_rds_sha256": "4b860b55b9302e64cf37d5cc38fc2682f7b860bd4670f923dd7c9f90f32f1c7b"
+          },
+          {
+            "EHID": "EH7319",
+            "Title": "KYCG.HM450.Mask.20220123",
+            "serialized_rds_sha256": "89e7956fdeaf251bddfd6b6b0d771e5546af0f0173b9d166ef345ca3daf9c8c5"
+          }
+        ],
+        "whole_archive_publication": false
+      },
+      "members": [
+        {
+          "name": "annotation-native-gene-pairs.tsv",
+          "sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+          "size_bytes": 12397886
+        },
+        {
+          "name": "technical-cohort-qc-denominator.txt",
+          "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+          "size_bytes": 4498626
+        }
+      ],
+      "original_artifact_id": 16289190101,
+      "private_archive_verified": false,
+      "production_accepted": false,
+      "publication": false,
+      "release_id": "2026-12-19-native-reference-members",
+      "resource_table_sha256": "30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d",
+      "review_decision": "rights_hold",
+      "schema_version": 1,
+      "scientific_admission": false,
+      "source_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+      "status": "comparison_verified",
+      "whole_archive_publication": false
+    }
+  },
+  "confirmed_members": 2,
+  "private_archive_current_readback": false,
+  "rights_disposition": "rights_hold",
+  "scope": "A separate later producer matches two historical members and the support inventory. No fresh readback of the private carrier and no authority to redistribute either reference.",
+  "inputs": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members.json",
+      "sha256": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json",
+      "sha256": "ff0fbb0ffd22bfd9aeaf9a4092d366f9e379a599ac03a69b9717cbfed749c3f5"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-provider-review-2026-12-26.json",
+      "sha256": "a32d620dfb0ea5fb4fce62effd77a8c696aced5c1825fae8ac467dc5837a97a0"
+    },
+    {
+      "path": "tools/hf-release/reference_evidence.py",
+      "sha256": "78007caea79527c15449fc72180d64ee2a9be9dde1a5c89bfbd6c260eaf214c8"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "ec05ade045ed834eb4f8ca68c89a1b757d327bfb5259b9847c4ecb6bfbf724f9"
+    }
+  ],
+  "additional_policy_review": {
+    "method": "Read the public GitHub issues collection, including pull requests, and the issue comments collection. Search title and body, ignoring case and using an empty string for missing fields. The matched text digest covers the title, LF and body as UTF-8. Counts refer only to visible entries at review. Other forums or other words could yield different evidence.",
+    "pattern": "\\b(?:copyright|licen[cs]\\w*|cc\\s*0|permitted (?:to|by)|permission to (?:use|publish|reproduc\\w*|share|distribut\\w*)|redistribut\\w*|repost\\w*|terms of (?:service|use)|open[ -]source licen\\w*|commercial (?:purposes?|use)|creative commons|public domain|share[- ]?alike|SPDX)\\b",
+    "collections": [
+      {
+        "repository": "zwdzwd/sesame",
+        "issues_and_pull_requests": 206,
+        "comments": 514,
+        "observed": [
+          "2026-12-26T09:27:01+00:00",
+          "2026-12-26T09:27:02+00:00"
+        ],
+        "matches": [
+          {
+            "number": "146",
+            "url": "https://github.com/zwdzwd/sesame/issues/146",
+            "content_sha256": "505032353a90d4bf01d6d8c48cb8cd534311d3071f3585d2985d6bda7c3ad7c0",
+            "updated": "2024-02-02T14:39:42Z",
+            "indicators": [
+              "license"
+            ]
+          },
+          {
+            "number": "36",
+            "url": "https://github.com/zwdzwd/sesame/issues/36#issuecomment-853209226",
+            "content_sha256": "7d853b3c2a60a486faf90ac7408c7899afad3b68cfb4f55ceae31034083e26eb",
+            "updated": "2021-06-02T16:55:10Z",
+            "indicators": [
+              "copyright"
+            ]
+          },
+          {
+            "number": "146",
+            "url": "https://github.com/zwdzwd/sesame/issues/146#issuecomment-1924018713",
+            "content_sha256": "60dd0c8b1a246e5123ddf073a9559815975a78428c458b454fa30c83d48c00bd",
+            "updated": "2024-02-02T14:39:42Z",
+            "indicators": [
+              "license"
+            ]
+          }
+        ]
+      },
+      {
+        "repository": "zwdzwd/sesameData",
+        "issues_and_pull_requests": 11,
+        "comments": 24,
+        "observed": [
+          "2026-12-26T09:27:03+00:00",
+          "2026-12-26T09:27:03+00:00"
+        ],
+        "matches": []
+      }
+    ],
+    "package_submissions": [
+      {
+        "source": "https://github.com/Bioconductor/Contributions/issues/685",
+        "observed": "2026-12-26T09:28:44+00:00",
+        "comments": 13,
+        "matched": {
+          "link": "https://github.com/Bioconductor/Contributions/issues/685#issuecomment-374752999",
+          "updated": "2018-03-20T20:54:22Z",
+          "body_sha256": "3599707a04c3823aaa6df952003e12be6f42d9d634c22806dd33be1dad49c97b",
+          "terms_lines": 1
+        },
+        "licence": "Artistic-2.0"
+      },
+      {
+        "source": "https://github.com/Bioconductor/Contributions/issues/716",
+        "observed": "2026-12-26T09:28:46+00:00",
+        "comments": 48,
+        "matched": {
+          "link": "https://github.com/Bioconductor/Contributions/issues/716#issuecomment-378801473",
+          "updated": "2018-04-05T02:20:39Z",
+          "body_sha256": "a3f89a77f7ce48a55c200290e2629284d06874ce7e779c2329136044c6bbe65e",
+          "terms_lines": 1
+        },
+        "licence": "Artistic-2.0"
+      }
+    ],
+    "package_match_expression": "licen[cs]\\w*|\\bCC0\\b|copyright|commercial|redistribut\\w*|permission to (?:use|distribut\\w*|shar\\w*|copy|publish|post|redistribut\\w*)|terms of (?:service|use)|(?:EH731[79]|HM450\\.(?:mask|address)|20220123)",
+    "assessment": "The two Bioconductor submission conversations predate the historical hub edition. Each has one licensing line in the package description. They identify Artistic-2.0 without identifying the two later hub resources. The additional copyright match in issue 36 is an R startup notice. The other hits are in the already reviewed question about package examples. No permission for the two January 2022 resources was identified.",
+    "public_copy_approved": false
+  },
+  "comparison_retention": {
+    "source": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/17368109714",
+    "observed": "2026-12-26T09:43:28+00:00",
+    "receipt": {
+      "created_at": "2026-12-20T13:38:17Z",
+      "digest": "sha256:714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+      "expired": false,
+      "expires_at": "2027-01-03T13:38:07Z",
+      "id": 17368109714,
+      "name": "native-reference-4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+      "size_in_bytes": 88441473,
+      "workflow_run": {
+        "head_branch": "main",
+        "head_repository_id": 1467227964,
+        "head_sha": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+        "id": 50624402656,
+        "repository_id": 1467227964
+      }
+    },
+    "decision": "GitHub lists a time-limited second carrier. The expiry is prospective. This is neither evidence of continued private retention nor permission to republish."
+  },
+  "public_carrier_search": {
+    "schema_version": 1,
+    "repository": "edithatogo/rare-venomics",
+    "comparison_started": "2026-12-26T09:55:46+00:00",
+    "reference_id": 16289190101,
+    "comparison_digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "comparison_bytes": 53089906,
+    "alternate_id": 17368109714,
+    "alternate_digest": "sha256:714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+    "page_one_total": 15454,
+    "last_page_total": 15454,
+    "follow_up_first_page_total": 15454,
+    "listing": {
+      "pages": 155,
+      "observed_unique_ids": 15454,
+      "repeated_descriptors": 0,
+      "oldest": "2026-12-09T13:12:38Z",
+      "newest": "2026-12-26T09:54:17Z",
+      "live": 15454,
+      "live_with_sha256": 15454,
+      "id_matches": 0,
+      "digest_matches": 0,
+      "size_matches": 0,
+      "name_matches": 0,
+      "alternate_identity_matches": 1
+    },
+    "releases": {
+      "count": 1,
+      "attached_assets": 0,
+      "digest_matches": 0,
+      "size_matches": 0
+    },
+    "comparison_finished": "2026-12-26T09:57:21+00:00",
+    "scope": "Compared IDs, names, lengths and reported digests in the authenticated Actions artifact listing and attached release assets. Rechecked the first page and used the known newer archive as a positive control. Counts describe a moving listing. No download, no private access, no byte readback, no inference about deleted or off-platform copies.",
+    "listing_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts?per_page=100",
+    "release_url": "https://api.github.com/repos/edithatogo/rare-venomics/releases?per_page=100"
+  },
+  "technical_resource_sizes": {
+    "scope": "HEAD requests to each canonical technical object and a repeat with If-Match. Compare identity-encoded content lengths against the five Zenodo version records. No reference file or individual data downloaded. ETags are recorded only as version indicators.",
+    "records": [
+      {
+        "record": {
+          "url": "https://experimenthub.bioconductor.org/ehid/EH7317",
+          "sha256": "8bbe36dfd35c5dd00aa616aca326f8cf5de9a1ccd371ce6073b9ded625614e39"
+        },
+        "key": "EH7317",
+        "provider": "Illumina Inc",
+        "metadata": {
+          "url": "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/sesameData/v1.13.1/HM450.address.rda",
+          "request_method": "HEAD",
+          "observed_at": "2026-12-26T10:02:42+00:00",
+          "requested_etag": null,
+          "status": 200,
+          "headers": {
+            "content-length": "8013256",
+            "last-modified": "Thu, 29 May 2025 19:28:25 GMT",
+            "etag": "\"4c749bbb1bab1773638374f5858f6f7d\"",
+            "date": "Sat, 26 Dec 2026 10:02:42 GMT"
+          }
+        },
+        "conditional": {
+          "url": "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/sesameData/v1.13.1/HM450.address.rda",
+          "request_method": "HEAD",
+          "observed_at": "2026-12-26T10:02:42+00:00",
+          "requested_etag": "\"4c749bbb1bab1773638374f5858f6f7d\"",
+          "status": 200,
+          "headers": {
+            "content-length": "8013256",
+            "last-modified": "Thu, 29 May 2025 19:28:25 GMT",
+            "etag": "\"4c749bbb1bab1773638374f5858f6f7d\"",
+            "date": "Sat, 26 Dec 2026 10:02:43 GMT"
+          }
+        }
+      },
+      {
+        "record": {
+          "url": "https://experimenthub.bioconductor.org/ehid/EH7319",
+          "sha256": "caccbf7d855bc2085d67dca4f20c71633efc0244d756894012fb2468033134dc"
+        },
+        "key": "EH7319",
+        "provider": "ZhouLab",
+        "metadata": {
+          "url": "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/sesameData/v1.13.1/KYCG.HM450.mask.20220123.rda",
+          "request_method": "HEAD",
+          "observed_at": "2026-12-26T10:02:43+00:00",
+          "requested_etag": null,
+          "status": 200,
+          "headers": {
+            "content-length": "1873124",
+            "last-modified": "Thu, 29 May 2025 19:28:43 GMT",
+            "etag": "\"b8f45586845131adea721d28e90ab13e\"",
+            "date": "Sat, 26 Dec 2026 10:02:44 GMT"
+          }
+        },
+        "conditional": {
+          "url": "https://mghp.osn.xsede.org/bir190004-bucket01/ExperimentHub/sesameData/v1.13.1/KYCG.HM450.mask.20220123.rda",
+          "request_method": "HEAD",
+          "observed_at": "2026-12-26T10:02:44+00:00",
+          "requested_etag": "\"b8f45586845131adea721d28e90ab13e\"",
+          "status": 200,
+          "headers": {
+            "content-length": "1873124",
+            "last-modified": "Thu, 29 May 2025 19:28:43 GMT",
+            "etag": "\"b8f45586845131adea721d28e90ab13e\"",
+            "date": "Sat, 26 Dec 2026 10:02:45 GMT"
+          }
+        }
+      }
+    ],
+    "zenodo_lengths": [
+      {
+        "record_id": 17626808,
+        "version_listing": "https://zenodo.org/api/records/17508949/versions",
+        "listing_sha256": "212c9a0891b8925c3af7a3e1889424825537b094ca9327fda9283c6c41fde2a8",
+        "licence": "CC BY 4.0",
+        "size_bytes": 1873743,
+        "labelled_checksum": "md5:aec05241a3940154db0ae1c7e0c6b2a4",
+        "historical_reference": "EH7319",
+        "length_difference_bytes": 619,
+        "file_name": "KYCG.HM450.Mask.20240513.rda"
+      },
+      {
+        "record_id": 17508949,
+        "version_listing": "https://zenodo.org/api/records/17508949/versions",
+        "listing_sha256": "212c9a0891b8925c3af7a3e1889424825537b094ca9327fda9283c6c41fde2a8",
+        "licence": "CC BY 4.0",
+        "size_bytes": 1873743,
+        "labelled_checksum": "md5:aec05241a3940154db0ae1c7e0c6b2a4",
+        "historical_reference": "EH7319",
+        "length_difference_bytes": 619,
+        "file_name": "KYCG.HM450.Mask.20240513.rda"
+      },
+      {
+        "record_id": 23263026,
+        "version_listing": "https://zenodo.org/api/records/23263026/versions",
+        "listing_sha256": "de984564f93a90bd190926d198124bbf69330758ced0ae1b6b4432eeba9ac754",
+        "licence": "CC BY 4.0",
+        "size_bytes": 8000665,
+        "labelled_checksum": "md5:32302f788359a915234e132d6eaefdbe",
+        "historical_reference": "EH7317",
+        "length_difference_bytes": -12591,
+        "file_name": "HM450.address.rda"
+      },
+      {
+        "record_id": 23263026,
+        "version_listing": "https://zenodo.org/api/records/23263026/versions",
+        "listing_sha256": "de984564f93a90bd190926d198124bbf69330758ced0ae1b6b4432eeba9ac754",
+        "licence": "CC BY 4.0",
+        "size_bytes": 685695,
+        "labelled_checksum": "md5:46ff7aec9e596da5dc03a6f486507843",
+        "historical_reference": "EH7319",
+        "length_difference_bytes": -1187429,
+        "file_name": "KYCG.HM450.Mask.20261008.rds"
+      }
+    ],
+    "assessment": "None of the four listed counterparts has the historical byte length. A matching filename or description therefore cannot establish identity. Differences in the serialized files do not prove differences in the underlying values and cannot resolve the applicable rights.",
+    "public_release_approved": false
+  },
+  "zenodo_index_review": {
+    "method": "Zenodo public metadata search using the indexed file key, file size and related identifier fields. Confirmed the key field against both a current and an earlier file and the size field against the later address object. Independently confirmed the DOI relationship using a known dataset. Discarded the fields that missed their controls. Quoted searches, even with allversions enabled, are bounded by what Zenodo indexes. A count of zero cannot prove absence.",
+    "file_controls": [
+      {
+        "field": "files.entries.key",
+        "value": "HM450.address.rda",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:21+00:00",
+        "response_sha256": "c6207f87d57df96ab094faf379ebc5285e51918a74bc363aacc3d77a22b2bed6",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "afa533548b6bc2abb874454e76cd4b4127b8192b325e918a19d8f3b3bc9e6072"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20240513.rda",
+        "control_for": 17508949,
+        "status": 200,
+        "at": "2026-12-26T10:03:44+00:00",
+        "response_sha256": "3770e6f47406832b093270d1a2b55bc1f793cf7fda3ea22b147d6a82544fa338",
+        "ids": [
+          17626808,
+          17508949
+        ],
+        "results": 2,
+        "control_succeeded": true,
+        "request_url_sha256": "b30d95cb4dc4f12d6709cf75c16ae578118bde0817480c9016b765f1b20d7b01"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20261008.rds",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:44+00:00",
+        "response_sha256": "b6df4a6b12b772b20e270f63792caf3a83bb15a184eca0c110f8588fdfa96552",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "cce5fc306f40d5991120af5c5c1e4bbff27c12797b84b99a217cb40ee22d41d0"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "8000665",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:48+00:00",
+        "response_sha256": "1db010c2d7113cf14e26d85a2d3f4dcaf8cafddf6541aac4241318c21e49c0a4",
+        "ids": [
+          23263026
+        ],
+        "results": 1,
+        "control_succeeded": true,
+        "request_url_sha256": "cde17d29d2ec7db05b6b763df5363bb55202f483510f40cb318074b8e0994123"
+      }
+    ],
+    "related_identifier_control": {
+      "service": "zenodo",
+      "index": "metadata.related_identifiers.identifier",
+      "prefix": "10.5281",
+      "article_doi": "10.1111/jbi.70464",
+      "key": "control",
+      "query": "https://zenodo.org/api/records?q=metadata.related_identifiers.identifier%3A%2210.1111%2Fjbi.70464%22&size=5&fields=id%2Cdoi&allversions=true",
+      "observed_utc": "2026-12-26T09:58:15+00:00",
+      "http_status": 200,
+      "expected_dois": [
+        "10.5281/zenodo.24820174",
+        "10.5281/zenodo.24820173"
+      ],
+      "response_sha256": "5fd93179e9a73f72b8a9b042a67f70783385e0448c95ac36df9fcadd8c95742e",
+      "results": 1,
+      "matched_controls": [
+        "10.5281/zenodo.24820174"
+      ]
+    },
+    "discarded_controls": [
+      {
+        "field": "metadata.description",
+        "value": "20220123_HM450_masks.xlsx",
+        "control_for": 17508949,
+        "status": 200,
+        "at": "2026-12-26T10:03:19+00:00",
+        "response_sha256": "5780ff11417a3612628b920d44750e97364ce29da2f7e4119700a26861009656",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": false,
+        "request_url_sha256": "25727746707bddaff214c576c76636089a6bf4fc93f4d1e1ad11c4ad64bb0c0b"
+      },
+      {
+        "field": "files.key",
+        "value": "HM450.address.rda",
+        "control_for": 23263026,
+        "status": 200,
+        "at": "2026-12-26T10:03:19+00:00",
+        "response_sha256": "bb00e9e05af06b32f9c0a4d19d5809955bd734d4d1eb037e2c239e28ad2a738d",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": false,
+        "request_url_sha256": "02d44174fcedf7a97d6b12ccc2c9c1ad51c4ce61ebdd97d86161505a24228ba0"
+      }
+    ],
+    "source_files_downloaded": false,
+    "release_authority_established": false,
+    "observations": [
+      {
+        "field": "metadata.related_identifiers.identifier",
+        "value": "https://experimenthub.bioconductor.org/ehid/EH7317",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:21+00:00",
+        "response_sha256": "024c9be5eb2dde56f7809abe0884cb915807b1dc998f8c6e2713709569f1666f",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "c22f96af3f3d6112bd4ef1b1416f17c3e50326624fc1d20f7e2188a4078bcd1c"
+      },
+      {
+        "field": "metadata.related_identifiers.identifier",
+        "value": "https://experimenthub.bioconductor.org/ehid/EH7319",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:21+00:00",
+        "response_sha256": "4f51090523b9dcf7b30a879dad3352b86fc0242313f009642298dba452b285ad",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "268b304deb4e8af4fad2a89335b5472f054a92e9d6781ca61764107ad0d1bd39"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.mask.20220123.rda",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:23+00:00",
+        "response_sha256": "9cfea67b9b62f95ab1e1fa651c01b2d3506eb8e8eb53c7e2987214eb661acc2d",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "3ce5ba6ada4ed798935b84192dcfceb1873af43634145ad4f694d10f0c8ce479"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.mask.20220123",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:24+00:00",
+        "response_sha256": "e8fb15dbdaaca6d7acfd5ec475070c8db91fb17a1cf27e1c5d4721fd30ba0168",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "b0789c157cb8f61020fc62bd1d4d59b6347b0062dbc857470b012f909b78e12b"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20220123.rda",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:45+00:00",
+        "response_sha256": "61628dc16878e06b33fa8364826d21666c866531c78bcae237318e62662e9789",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "2b3c9727fe08e9f69ccaa1d9ac6a43647b5ee6c239d80ef30004742cca763b55"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "KYCG.HM450.Mask.20220123.rds",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:45+00:00",
+        "response_sha256": "1d83741db380a7b3683fb5d23f54b4f6543eb7c5fb6125c5e40e830b7ffad1ad",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "facadcf2873c3ca2c7af5af16285ca8794509cf179ea27a608bef33bc167a626"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "20220123_HM450_masks.xlsx",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:46+00:00",
+        "response_sha256": "fea137de138f2d558518c6c4f68bec925a703c149375a94d88295e7557a4d8e6",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "e69ca4f66c1418521ead67b0d99bea7be481f60208fc497a48bce5ba732b251d"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "annotation-native-gene-pairs.tsv",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:46+00:00",
+        "response_sha256": "8a51b99a843a1a1ab5eb137234ed372f6a3736489656bb4e2dd66b7b36fcfe69",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "7067d0caa14a290730574e757f93d96de7dc681f1342c631f2dbf53a7e06cbd2"
+      },
+      {
+        "field": "files.entries.key",
+        "value": "technical-cohort-qc-denominator.txt",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:48+00:00",
+        "response_sha256": "aae34d11316649219dd8f530f6b9a64250c000adcab823d5fa1c6ea3269f009a",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "693d5e639e56b5dec8dbc20ae86308bc180266dd61c3f3d2af0c9bc88c8be364"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "8013256",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:48+00:00",
+        "response_sha256": "f615f32ec3e2a8b1bbb9b198f333932f6d7169fa6d66a97cba7d842ec7d76df1",
+        "ids": [],
+        "results": 0,
+        "control_succeeded": null,
+        "request_url_sha256": "cc33d0fa35d9f4aa5a15e47608ce2837b4824c9ca6df4fc1766d12d626c0d959"
+      },
+      {
+        "field": "files.entries.size",
+        "value": "1873124",
+        "control_for": null,
+        "status": 200,
+        "at": "2026-12-26T10:03:48+00:00",
+        "response_sha256": "9aa9113c6ecfe9ec53058b8647529e29edf5cf3d1e81d54f3c83fcfb869f05d1",
+        "ids": [
+          23467578
+        ],
+        "results": 1,
+        "control_succeeded": null,
+        "request_url_sha256": "f43bd41e7b809f608db83d0fd2c18d57cbbbbffae24214efda91ce440ad019f7"
+      }
+    ],
+    "equal_length_check": {
+      "url": "https://zenodo.org/api/records/23467578?fields=id,files",
+      "observed_utc": "2026-12-26T10:04:10+00:00",
+      "record": 23467578,
+      "metadata_sha256": "1faf037fa23a56b37d31d841c12ac3c4463076f79dd81ba48d61c66b67cb095b",
+      "same_size": 1,
+      "name_match": 0,
+      "hm450_in_filename": 0,
+      "declared_md5": true,
+      "md5_string_equals_etag": 0,
+      "assessment": "Equal length alone does not establish identity. Treat the ETag as a version indicator only."
+    },
+    "decision": "The only indexed filename match for the historical address points to the later resource. Its size differs. One metadata record has a file the size of the historical mask. Its filename and reported digest string do not match the name and ETag in the technical records. This comparison cannot qualify that file or license either derivative.",
+    "file_search_request": {
+      "endpoint": "https://zenodo.org/api/records",
+      "query": "Use the field, a colon and the value in double quotes as q. Encode q first and then the parameters below, in order, using application/x-www-form-urlencoded.",
+      "size": 10,
+      "fields": "id,doi",
+      "allversions": "true"
+    }
+  },
+  "workflow_comparison": {
+    "observation_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+    "observation_sha256": "ec05ade045ed834eb4f8ca68c89a1b757d327bfb5259b9847c4ecb6bfbf724f9",
+    "receiving_parent": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "receiving_parent_sha256": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca",
+    "path": ".github/workflows/publish-hf.yml",
+    "checked_section_sha256": "20d4ad4efacb9a6a705de4e0c1166a94a4856fd63ae62d2e8e59cbeac8c34008",
+    "checked_section_bytes": 2842,
+    "section_start": "Newline before the hosted-reference-check job",
+    "section_end": "Before the newline introducing the hosted-gold job",
+    "identical_reference_job": true,
+    "additional_target": "hosted-methylation",
+    "other_changed_job": "hosted-silver",
+    "strict_gate_steps_identical": true,
+    "registered_publisher_job_identical": true,
+    "claim": "The original comparison was observed on the earlier revision. The later workflow offers another target in the dispatch menu and the strict condition and changes the Silver job. The reference job remains byte-identical and read-only. No new execution is inferred from this comparison."
+  }
+}

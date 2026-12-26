@@ -1,0 +1,1352 @@
+{
+  "schema_version": 1,
+  "record_type": "methylation_catalogue_reconciliation",
+  "observed_on": "2026-12-18",
+  "source_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+  "hub": {
+    "repo_id": "edithatogo/rare-omics-atlas",
+    "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "access": {
+      "visibility": "public",
+      "gated": false
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "research/datasets.md",
+      "sha256": "a049d29451244431349f4c26ccaff982df7b17c869fa64675d1539be137ea828"
+    },
+    {
+      "path": "research/analyses.md",
+      "sha256": "7498e0b14cef5b7b61b16898b804e0bf9996cd8c7fb3fff7871605ee65eb91dd"
+    },
+    {
+      "path": "research/registries/dataset-rights.json",
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "sha256": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e"
+    },
+    {
+      "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6"
+    },
+    {
+      "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+      "sha256": "3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1"
+    },
+    {
+      "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+      "sha256": "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e"
+    },
+    {
+      "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+      "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+      "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41"
+    },
+    {
+      "path": "research/registries/v02-source-feasibility.json",
+      "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f"
+    },
+    {
+      "path": "conductor/tracks/t03-comparison/spec.md",
+      "sha256": "e307e364d037d2ec780ff8561c1789dbb2889f916445c4591f736aee1194065d"
+    }
+  ],
+  "accessions": [
+    {
+      "accession": "GSE97362",
+      "conditions": [
+        "Kabuki",
+        "CHARGE"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "platform_accessions": [
+          "GPL13534"
+        ],
+        "source_assay_count": 235,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Oct 22 2020"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "raw"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE97362",
+          "cache_path": "GSE97362_RAW.tar",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+          "size_bytes": 2181539840,
+          "sha256": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+          "redistribution_basis": "Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged",
+          "source_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+          "hash_origin": "Computed on actual full download; not an independently supplied publisher checksum",
+          "release_id": "2026-12-08-geo-originals",
+          "release_manifest_path": "releases/2026-12-08-geo-originals/manifest.json",
+          "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+          "release_manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+          "artifact_class": "raw",
+          "processing_state": "Original IDAT intensity archive; ancillary platform files may be included",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE116300",
+      "conditions": [
+        "Kabuki"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "platform_accessions": [
+          "GPL13534"
+        ],
+        "source_assay_count": 44,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Jun 28 2023"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed",
+        "raw"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE116300",
+          "cache_path": "GSE116300_RAW.tar",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+          "size_bytes": 565248000,
+          "sha256": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+          "redistribution_basis": "Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged",
+          "source_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+          "hash_origin": "Computed on actual full download; not an independently supplied publisher checksum",
+          "release_id": "2026-12-08-geo-originals",
+          "release_manifest_path": "releases/2026-12-08-geo-originals/manifest.json",
+          "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+          "release_manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+          "artifact_class": "raw",
+          "processing_state": "Original IDAT intensity archive; ancillary platform files may be included",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "cache_path": "GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "path_in_repo": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "size_bytes": 104368897,
+          "sha256": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+          "redistribution_basis": "Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.",
+          "hash_origin": "Computed on complete source stream 2026-12-10, not provider supplied",
+          "source_record": "GSE116300",
+          "accession": "GSE116300",
+          "release_id": "2026-12-10-methylation-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+          "source_revision": "53865d90d6943d323cc68c7b06a48caf86a44eca",
+          "release_manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "cache_path": "GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "path_in_repo": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "size_bytes": 94401162,
+          "sha256": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+          "redistribution_basis": "Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.",
+          "hash_origin": "Computed on complete source stream 2026-12-10, not provider supplied",
+          "source_record": "GSE116300",
+          "accession": "GSE116300",
+          "release_id": "2026-12-10-methylation-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+          "source_revision": "53865d90d6943d323cc68c7b06a48caf86a44eca",
+          "release_manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE218186",
+      "conditions": [
+        "Kabuki"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "platform_accessions": [
+          "GPL21145"
+        ],
+        "source_assay_count": 62,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Apr 25 2023"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed",
+        "raw"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE218186",
+          "cache_path": "GSE218186_RAW.tar",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+          "size_bytes": 1082193920,
+          "sha256": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+          "redistribution_basis": "Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged",
+          "source_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+          "hash_origin": "Computed on actual full download; not an independently supplied publisher checksum",
+          "release_id": "2026-12-08-geo-originals",
+          "release_manifest_path": "releases/2026-12-08-geo-originals/manifest.json",
+          "source_revision": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+          "release_manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+          "artifact_class": "raw",
+          "processing_state": "Original IDAT intensity archive; ancillary platform files may be included",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "cache_path": "GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "path_in_repo": "bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "size_bytes": 468137150,
+          "sha256": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+          "redistribution_basis": "Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.",
+          "hash_origin": "Computed on complete source stream 2026-12-10, not provider supplied",
+          "source_record": "GSE218186",
+          "accession": "GSE218186",
+          "release_id": "2026-12-10-methylation-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+          "source_revision": "53865d90d6943d323cc68c7b06a48caf86a44eca",
+          "release_manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE74432",
+      "conditions": [
+        "Sotos",
+        "Weaver"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "platform_accessions": [
+          "GPL13534"
+        ],
+        "source_assay_count": 122,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Mar 22 2019"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "raw"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE74432",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE74nnn/GSE74432/suppl/GSE74432_RAW.tar",
+          "cache_path": "GSE74432_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE74432/GSE74432_RAW.tar",
+          "size_bytes": 1230653440,
+          "sha256": "5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8",
+          "redistribution_basis": "Exact unchanged original public GEO source archive, documented accession-specific source and rights basis; every ancillary member independently matched to source platform file; preserve original embedded notices, no new linkage; see NOTICE.",
+          "release_id": "2026-12-09-methylation-originals-wave3",
+          "release_manifest_path": "releases/2026-12-09-methylation-originals-wave3/manifest.json",
+          "source_revision": "a64f7a6d56a6c60d25b0a1a743386c36f308da02",
+          "release_manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+          "artifact_class": "raw",
+          "processing_state": "Original IDAT intensity archive; ancillary platform files may be included",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE191276",
+      "conditions": [
+        "Sotos"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by array"
+        ],
+        "platform_accessions": [
+          "GPL23976"
+        ],
+        "source_assay_count": 7,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "May 31 2022"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed",
+        "raw"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE191276",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_RAW.tar",
+          "cache_path": "GSE191276_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE191276/GSE191276_RAW.tar",
+          "size_bytes": 103802880,
+          "sha256": "1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40",
+          "redistribution_basis": "Source-specific affirmative public GEO original-byte release and source article ethics/reuse review; exact pure coverage or IDAT archive inventory; owner authorises bounded Bronze preservation, no added linkage or derivatives; see NOTICE",
+          "source_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+          "hash_origin": "Actual complete hosted download, source-provided expected checksum not available",
+          "release_id": "2026-12-08-methylation-originals-wave1",
+          "release_manifest_path": "releases/2026-12-08-methylation-originals-wave1/manifest.json",
+          "source_revision": "604f64f293b4f2e429ad00bded280d5fb4c1a10b",
+          "release_manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+          "artifact_class": "raw",
+          "processing_state": "Original IDAT intensity archive; ancillary platform files may be included",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "cache_path": "GSE191276_Matrix_signal_intensities.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_Matrix_signal_intensities.txt.gz",
+          "path_in_repo": "bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+          "size_bytes": 41838553,
+          "sha256": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+          "redistribution_basis": "Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.",
+          "hash_origin": "Computed on complete source stream 2026-12-10, not provider supplied",
+          "source_record": "GSE191276",
+          "accession": "GSE191276",
+          "release_id": "2026-12-10-methylation-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+          "source_revision": "53865d90d6943d323cc68c7b06a48caf86a44eca",
+          "release_manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+          "artifact_class": "processed",
+          "processing_state": "Source signal-intensity matrix; not a qualified normalized beta/M output",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE152427",
+      "conditions": [
+        "ADNP"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by genome tiling array"
+        ],
+        "platform_accessions": [
+          "GPL21145"
+        ],
+        "source_assay_count": 57,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Jun 15 2020"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "held",
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "external_source",
+          "cache_path": "GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "path_in_repo": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "size_bytes": 244254905,
+          "sha256": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+          "redistribution_basis": "Exact unchanged public GEO source; current direct source/format/notice review, source attribution and qualified embedded platform identity retained; no new sample/donor linkage; see NOTICE.",
+          "hash_origin": "Computed on complete received source stream10December2026; payload not retained locally, not a provider checksum",
+          "accession": "GSE152427",
+          "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+          "release_manifest_path": "releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+          "artifact_class": "processed",
+          "processing_state": "Source signal-intensity matrix; not a qualified normalized beta/M output",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [
+        {
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_RAW.tar",
+          "path_in_repo": null,
+          "status": "held",
+          "artifact_class": "metadata_reference_only",
+          "reason": "Reference-only GPL21145 vendor archive, zero IDAT measurements; retain locator",
+          "size_bytes": 169021440,
+          "sha256": "6468a3f7ef6e10ae75205f73d1069f85104e3c02b98060c1758f8c74c2401be5",
+          "evidence": "research/qualification/bronze-platform-source-release-review-2026-12-09.json"
+        }
+      ],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE191274",
+      "conditions": [
+        "Sotos RNA companion"
+      ],
+      "assay": {
+        "modality": "expression",
+        "source_assay_types": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "platform_accessions": [
+          "GPL23227"
+        ],
+        "source_assay_count": 25,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Jun 28 2022"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "external_source",
+          "cache_path": "GSE191274_Raw_counts.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz",
+          "path_in_repo": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "size_bytes": 4175499,
+          "sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+          "redistribution_basis": "Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.",
+          "hash_origin": "Computed on complete source download 2026-12-10, not provider supplied",
+          "source_record": "GSE191274",
+          "accession": "GSE191274",
+          "release_id": "2026-12-10-rare-disease-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+          "artifact_class": "processed",
+          "processing_state": "Source expression/count matrix; raw in a filename does not mean reads",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE152421",
+      "conditions": [
+        "ADNP RNA companion"
+      ],
+      "assay": {
+        "modality": "expression",
+        "source_assay_types": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "platform_accessions": [
+          "GPL16791"
+        ],
+        "source_assay_count": 36,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Sep 14 2020"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "external_source",
+          "cache_path": "GSE152421_raw_counts.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz",
+          "path_in_repo": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "size_bytes": 1893546,
+          "sha256": "0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca",
+          "redistribution_basis": "Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.",
+          "hash_origin": "Computed on complete source download 2026-12-10, not provider supplied",
+          "source_record": "GSE152421",
+          "accession": "GSE152421",
+          "release_id": "2026-12-10-rare-disease-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+          "artifact_class": "processed",
+          "processing_state": "Source expression/count matrix; raw in a filename does not mean reads",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "cache_path": "GSE152421_processed_data.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz",
+          "path_in_repo": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "size_bytes": 3687180,
+          "sha256": "7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4",
+          "redistribution_basis": "Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.",
+          "hash_origin": "Computed on complete source download 2026-12-10, not provider supplied",
+          "source_record": "GSE152421",
+          "accession": "GSE152421",
+          "release_id": "2026-12-10-rare-disease-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+          "artifact_class": "processed",
+          "processing_state": "Source expression/count matrix; raw in a filename does not mean reads",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE199836",
+      "conditions": [
+        "Kabuki/KMT2D",
+        "KMT2B comparator"
+      ],
+      "assay": {
+        "modality": "DNA_methylation",
+        "source_assay_types": [
+          "Methylation profiling by high throughput sequencing"
+        ],
+        "platform_accessions": [
+          "GPL20301"
+        ],
+        "source_assay_count": 49,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Jul 18 2022"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "source_specific_release_review",
+        "registry_path": null,
+        "source_assessment": null,
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "external_source",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "source_filename": "GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "cache_path": "GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "size_bytes": 207642,
+          "sha256": "c080a3debb64ccef8946a649e2315453917b7073266684c94ab5d2b2ac913d41",
+          "redistribution_basis": "Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.",
+          "accession": "GSE199836",
+          "release_id": "2026-12-08-methylation-matrices-wave2",
+          "release_manifest_path": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+          "source_revision": "3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b",
+          "release_manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz",
+          "source_filename": "GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz",
+          "cache_path": "GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "size_bytes": 92162,
+          "sha256": "296720172d7eeb47f304761bee2a87e735a9eaacc873101c0f5b09e424cf91ef",
+          "redistribution_basis": "Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.",
+          "accession": "GSE199836",
+          "release_id": "2026-12-08-methylation-matrices-wave2",
+          "release_manifest_path": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+          "source_revision": "3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b",
+          "release_manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "source_filename": "GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "cache_path": "GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "size_bytes": 11260,
+          "sha256": "4e72df1e167a7102db1e521edad4a0afefd45a4d0e36bf8fdb764388ae81d8bf",
+          "redistribution_basis": "Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.",
+          "accession": "GSE199836",
+          "release_id": "2026-12-08-methylation-matrices-wave2",
+          "release_manifest_path": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+          "source_revision": "3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b",
+          "release_manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "external_source",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "source_filename": "GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "cache_path": "GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "size_bytes": 16151,
+          "sha256": "bd02d99f97c71abb62da20ac88bcf7c6d1060b0a7d56a57a75697d1e497701fd",
+          "redistribution_basis": "Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.",
+          "accession": "GSE199836",
+          "release_id": "2026-12-08-methylation-matrices-wave2",
+          "release_manifest_path": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+          "source_revision": "3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b",
+          "release_manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+          "artifact_class": "processed",
+          "processing_state": "Source-provided methylation summary; preprocessing/QC qualification separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        },
+        {
+          "kind": "source_archive",
+          "accession": "GSE199836",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_RAW.tar",
+          "cache_path": "GSE199836_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+          "size_bytes": 3776665600,
+          "sha256": "62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c",
+          "redistribution_basis": "Source-specific affirmative public GEO original-byte release and source article ethics/reuse review; exact pure coverage or IDAT archive inventory; owner authorises bounded Bronze preservation, no added linkage or derivatives; see NOTICE",
+          "source_policy_url": "https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html",
+          "hash_origin": "Actual complete hosted download, source-provided expected checksum not available",
+          "release_id": "2026-12-08-methylation-originals-wave1",
+          "release_manifest_path": "releases/2026-12-08-methylation-originals-wave1/manifest.json",
+          "source_revision": "604f64f293b4f2e429ad00bded280d5fb4c1a10b",
+          "release_manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+          "artifact_class": "processed",
+          "processing_state": "49 processed methylation coverage files; original sequence reads separate",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE289158",
+      "conditions": [
+        "Kabuki neural model, histone ChIP companion"
+      ],
+      "assay": {
+        "modality": "chromatin_marks_or_occupancy",
+        "source_assay_types": [
+          "Genome binding/occupancy profiling by high throughput sequencing"
+        ],
+        "platform_accessions": [
+          "GPL20301"
+        ],
+        "source_assay_count": 20,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Dec 11 2025"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Source-supported lead; verify direct series/file release before admission",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "source_archive",
+          "accession": "GSE289158",
+          "cache_path": "GSE289158_RAW.tar",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar",
+          "path_in_repo": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "size_bytes": 13139374080,
+          "sha256": "4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd",
+          "redistribution_basis": "Exact unchanged public GEO source; current direct source and member inventory review, source attribution and contributor rights retained; no new sample or donor linkage; see NOTICE.",
+          "hash_origin": "Computed on the complete received source stream on 10 December 2026; this successful fresh attempt is separate from the preserved earlier partial attempt; payload not retained locally; not a provider checksum",
+          "release_id": "2026-12-10-kabuki-neural-chip-original",
+          "release_manifest_path": "releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+          "artifact_class": "processed",
+          "processing_state": "18 H3K4me1 ChIP bigWig tracks; not DNA methylation or raw sequence reads",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    },
+    {
+      "accession": "GSE289159",
+      "conditions": [
+        "Kabuki neural model, RNA companion"
+      ],
+      "assay": {
+        "modality": "expression",
+        "source_assay_types": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "platform_accessions": [
+          "GPL18573"
+        ],
+        "source_assay_count": 23,
+        "independent_participants": null
+      },
+      "source_catalogue": {
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "source_updated": [
+          "Dec 11 2025"
+        ],
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+      },
+      "rights": {
+        "research_use_status": "owner_confirmed_registered_scope",
+        "registry_path": "research/registries/dataset-rights.json",
+        "source_assessment": "Supported by public GEO release/policy; no contrary notice found in reviewed materials",
+        "access_status": "public_ungated_hub_snapshot",
+        "redistribution_basis": "Exact per-file reviewed manifest basis; no blanket dataset licence"
+      },
+      "status": [
+        "processed"
+      ],
+      "files": [
+        {
+          "kind": "external_source",
+          "cache_path": "GSE289159_GeneCounts_allSamples.txt.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz",
+          "path_in_repo": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "size_bytes": 5769025,
+          "sha256": "78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3",
+          "redistribution_basis": "Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.",
+          "hash_origin": "Computed on complete source download 2026-12-10, not provider supplied",
+          "source_record": "GSE289159",
+          "accession": "GSE289159",
+          "release_id": "2026-12-10-rare-disease-processed-originals",
+          "release_manifest_path": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+          "source_revision": "2774763f569f4fcfb0026cac12739c381834b149",
+          "release_manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+          "artifact_class": "processed",
+          "processing_state": "Source expression/count matrix; raw in a filename does not mean reads",
+          "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "presence": "present",
+          "verification": {
+            "tier": "immutable_LFS_metadata_hash_and_size",
+            "fresh_binary_readback": false,
+            "intake_action": "skip_exact"
+          }
+        }
+      ],
+      "missing_or_held": [],
+      "scientific_admission": "Separate selected cohort, QC, molecular/linkage, design and N1 decisions; no admission from this inventory"
+    }
+  ],
+  "intake_plan": [
+    {
+      "path_in_repo": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+      "size_bytes": 2181539840,
+      "sha256": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+      "release_id": "2026-12-08-geo-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+      "size_bytes": 565248000,
+      "sha256": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+      "release_id": "2026-12-08-geo-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+      "size_bytes": 1082193920,
+      "sha256": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+      "release_id": "2026-12-08-geo-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+      "size_bytes": 207642,
+      "sha256": "c080a3debb64ccef8946a649e2315453917b7073266684c94ab5d2b2ac913d41",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+      "size_bytes": 92162,
+      "sha256": "296720172d7eeb47f304761bee2a87e735a9eaacc873101c0f5b09e424cf91ef",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+      "size_bytes": 11260,
+      "sha256": "4e72df1e167a7102db1e521edad4a0afefd45a4d0e36bf8fdb764388ae81d8bf",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+      "size_bytes": 16151,
+      "sha256": "bd02d99f97c71abb62da20ac88bcf7c6d1060b0a7d56a57a75697d1e497701fd",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE191276/GSE191276_RAW.tar",
+      "size_bytes": 103802880,
+      "sha256": "1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40",
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+      "size_bytes": 3776665600,
+      "sha256": "62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c",
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE74432/GSE74432_RAW.tar",
+      "size_bytes": 1230653440,
+      "sha256": "5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8",
+      "release_id": "2026-12-09-methylation-originals-wave3",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+      "size_bytes": 13139374080,
+      "sha256": "4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd",
+      "release_id": "2026-12-10-kabuki-neural-chip-original",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+      "size_bytes": 104368897,
+      "sha256": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+      "size_bytes": 94401162,
+      "sha256": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+      "size_bytes": 41838553,
+      "sha256": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+      "size_bytes": 468137150,
+      "sha256": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+      "size_bytes": 244254905,
+      "sha256": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+      "size_bytes": 4175499,
+      "sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+      "size_bytes": 1893546,
+      "sha256": "0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+      "size_bytes": 3687180,
+      "sha256": "7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    },
+    {
+      "path_in_repo": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+      "size_bytes": 5769025,
+      "sha256": "78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "action": "skip_exact",
+      "reason": "immutable_hub_hash_and_size_match"
+    }
+  ],
+  "intake_counts": {
+    "skip_exact": 20
+  },
+  "venomics_labels": [
+    {
+      "source_id": "huynh-2003",
+      "identifiers": {
+        "pmid": "12492390",
+        "doi": "10.5694/j.1326-5377.2003.tb05041.x"
+      },
+      "source_labels": [
+        "clinical_observation",
+        "nematocyst_identification"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "carrette-2013",
+      "identifiers": {
+        "pmid": "23508658"
+      },
+      "source_labels": [
+        "clinical_observation",
+        "location"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "eatlas-jellyfish-releases",
+      "identifiers": {
+        "original_record": "09311b48-e6f1-484f-945b-8a5b5bfba232",
+        "expanded_record": "16904861-53e6-4123-a7bb-781f2429629f",
+        "obis_projection": "a70a7d6c-3e01-4891-9530-1f2e3a283dab"
+      },
+      "source_labels": [
+        "catalogue_description"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "carukia-life-stage-2026",
+      "identifiers": {
+        "pmid": "42731606",
+        "doi": "10.1016/j.toxicon.2026.109305"
+      },
+      "source_labels": [
+        "venom_composition",
+        "life_stage",
+        "temperature"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "uq-carukia-thesis",
+      "identifiers": {
+        "doi": "10.14264/89cc2ac",
+        "uq_record": "UQ:89cc2ac"
+      },
+      "source_labels": [
+        "bibliographic_metadata"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "morbakka-reference",
+      "identifiers": {
+        "assembly": "GCA_003991215.1",
+        "bioproject": "PRJNA494059",
+        "wgs_master": "RDPX00000000",
+        "assembly_biosample": "SAMN10219777"
+      },
+      "source_labels": [
+        "genome_assembly_listing",
+        "genomic_transcriptomic_project_metadata",
+        "biosample_metadata"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "alatina-transcriptome",
+      "identifiers": {
+        "bioproject": "PRJNA312373",
+        "tsa_master": "GEUJ00000000",
+        "doi": "10.1186/s12864-016-2944-3",
+        "erratum_doi": "10.1186/s12864-016-3305-y"
+      },
+      "source_labels": [
+        "transcriptome",
+        "biosample_metadata",
+        "predicted_annotation"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "bothrops-paired-benchmark",
+      "identifiers": {
+        "pmid": "32511239",
+        "doi": "10.1371/journal.pntd.0008299"
+      },
+      "source_labels": [
+        "venom_proteomics",
+        "clinical_observation"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "venomseq-cell-response",
+      "identifiers": {
+        "geo": "GSE126575",
+        "pmid": "37505720",
+        "doi": "10.3390/toxins15070451"
+      },
+      "source_labels": [
+        "human_cell_line_transcriptome",
+        "venom_treatment_labels"
+      ],
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "research/registries/v02-source-feasibility.json"
+    },
+    {
+      "source_id": "PXD003403",
+      "source_labels": [
+        "Shotgun proteomics",
+        "Top-down proteomics"
+      ],
+      "modality": "proteomics",
+      "dna_methylation": "not_explicitly_documented_in_reviewed_labels",
+      "evidence": "silver/catalogue/2026-12-08-expanded/datasets.jsonl"
+    }
+  ],
+  "scientific_admission": false,
+  "publication_performed": false,
+  "intake_route": "Existing research/experiments/pipeline.json -> tools/hf-release/pipeline.py publish-inputs -> trusted publish-hf.yml; this report executes no transfers",
+  "discrepancies": [
+    {
+      "source": "research/datasets.md",
+      "finding": "Opening dated 22 November describes three received Kabuki archives; present immutable manifests also preserve Sotos/Weaver and ADNP measurement files. Historical register is not a current transfer ledger."
+    },
+    {
+      "source": "research/catalogue/2026-11-22/files.jsonl",
+      "finding": "download_verified=false describes metadata-only catalogue collection; it does not override later per-file publication evidence."
+    },
+    {
+      "source": "GSE152427_RAW.tar",
+      "finding": "RAW filename is reference-only, zero IDAT; ADNP measurements are the separate signal-intensity matrix."
+    },
+    {
+      "source": "GSE199836/GSE289158",
+      "finding": "RAW archives hold processed methylation coverage and histone ChIP tracks respectively; not raw sequence reads or interchangeable DNA-methylation arrays."
+    },
+    {
+      "source": "GSE191274/GSE152421/GSE289159",
+      "finding": "RNA count files, including filenames containing raw, remain expression measurements. Cross-modal participant pairing is not established by source names."
+    },
+    {
+      "source": "GSE74432",
+      "finding": "One mixed Sotos/Weaver accession with shared controls and fibroblast assays; neither independent cohorts nor eligible participant counts follow from catalogue membership."
+    }
+  ],
+  "limitations": [
+    "Leaf LFS SHA-256 and size matched to immutable manifests; this audit did not repeat large binary downloads.",
+    "The complete declared-series file catalogue was read back and hashed; individual IDAT URLs remain within original archives, not duplicate copy candidates.",
+    "No new venom-specific source acquisition, mirroring, inferred methylation label or scientific execution."
+  ],
+  "observation_sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+  "code_sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+  "receiving_context": {
+    "mode": "offline_retained_immutable_hub_observation_replay",
+    "source_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+    "observation_path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "observation_sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "observation_source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "observation_date": "2026-12-18",
+    "fresh_network_observation": false,
+    "large_binary_downloads": false,
+    "source_receiving": "catalogue-inventory-receiving.json"
+  }
+}
