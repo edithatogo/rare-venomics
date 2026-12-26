@@ -256,6 +256,83 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
             self.assertIn(self.retention, active)
             self.assertIn(self.cleanup, active)
 
+    def test_cpic_and_expression_are_separate_fixed_families_under_the_same_trust_boundary(self):
+        strict = job_block(self.workflow, "strict-gate")
+        cases = (
+            ("hosted-cpic-silver", "tools/hf-release/cpic_silver_release.py"),
+            ("hosted-expression-silver", "tools/hf-release/expression_silver_release.py"),
+        )
+        for target, script in cases:
+            with self.subTest(target=target):
+                context = {
+                    "github": self.context["github"].copy(),
+                    "inputs": {"target": target},
+                }
+                self.assertTrue(condition(field(strict, "if", 4), context))
+                active = enabled_steps(self.job, context)
+                selection = [
+                    i for i, step in enumerate(self.steps) if script in field(step, "run", 8)
+                ]
+                self.assertEqual(len(selection), 2)
+                dry, upload = selection
+                self.assertLess(self.scan, dry)
+                self.assertLess(dry, upload)
+                self.assertNotIn(self.upload, active)
+                self.assertNotIn(self.dry, active)
+                self.assertNotIn(upload, enabled_steps(self.job, self.context))
+                self.assertNotIn(dry, enabled_steps(self.job, self.context))
+                for index in selection:
+                    self.assertIn(index, active)
+                    command = shlex.split(field(self.steps[index], "run", 8))
+                    self.assertEqual(command[:2], ["uv", "run"])
+                    self.assertIn("--frozen", command)
+                    self.assertEqual(command[command.index("--project") + 1], "tools/hf-release")
+                    self.assertEqual(command[command.index("--python") + 1], "3.15.2")
+                    self.assertEqual(
+                        command[command.index("--source-revision") + 1], "$SOURCE_REVISION"
+                    )
+                    self.assertEqual(
+                        set(command[i + 1] for i, c in enumerate(command) if c == "--with"),
+                        {"pyarrow==26.0.1", "duckdb==2.0.1"},
+                    )
+                    self.assertEqual("--upload" in command, index == upload)
+                    self.assertEqual(
+                        field(self.steps[index], "SILVER_TARGET", 10), "${{ inputs.target }}"
+                    )
+                dry_args = shlex.split(field(self.steps[dry], "run", 8))
+                write_args = shlex.split(field(self.steps[upload], "run", 8))
+                self.assertEqual(
+                    dry_args[dry_args.index("--receipt") + 1],
+                    write_args[write_args.index("--dry-receipt") + 1],
+                )
+                self.assertNotEqual(
+                    dry_args[dry_args.index("--work") + 1],
+                    write_args[write_args.index("--work") + 1],
+                )
+                self.assertNotIn("HF_OIDC_RESOURCE", self.steps[dry])
+                self.assertNotIn("GH_TOKEN", self.steps[dry])
+                self.assertEqual(
+                    field(self.steps[upload], "HF_OIDC_RESOURCE", 10),
+                    "datasets/edithatogo/rare-omics-atlas",
+                )
+                for invalid, val in (
+                    ("ref", "refs/heads/other"),
+                    ("repository_id", "1"),
+                    ("repository", "other/rare-venomics"),
+                    ("event_name", "push"),
+                    ("event_name", "pull_request"),
+                    ("event_name", "schedule"),
+                ):
+                    other = dict(context, github={**context["github"], invalid: val})
+                    self.assertNotIn(upload, enabled_steps(self.job, other))
+                for bad_gate in ("failure", "cancelled", "skipped", None):
+                    self.assertNotIn(upload, enabled_steps(self.job, context, strict=bad_gate))
+                for failed in (self.audit, self.inventory, self.scan, dry):
+                    active_fail = enabled_steps(self.job, context, failed_step=failed)
+                    self.assertNotIn(upload, active_fail)
+                    self.assertIn(self.retention, active_fail)
+                    self.assertIn(self.cleanup, active_fail)
+
     def test_only_explicit_manual_main_repository_can_reach_publication(self):
         self.assertIn(self.upload, enabled_steps(self.job, self.context))
         changes = (

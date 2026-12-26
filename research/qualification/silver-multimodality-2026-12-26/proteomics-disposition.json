@@ -1,0 +1,80 @@
+{
+  "disposition_id": "proteomics-silver-hold-2026-12-26",
+  "participant_measurements": false,
+  "required_before_release": [
+    "Dedicated proteomics method qualification covering spectral deconvolution/search engine pins, FDR control, and species-specific FASTA provenance for PXD043541.",
+    "Reviewed per-workbook and per-sheet schema contracts, Excel type/date-coercion checks, and non-model taxon/protein accession crosswalks for the 15 multi-sheet supplementary spreadsheets.",
+    "Independent notice and redistribution-basis verification for every derived peptide or protein table before publication."
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "sources_held": [
+    {
+      "bytes_by_group": {
+        "checksum_txt": 7327,
+        "pride_projection_json": 53972,
+        "yada_ctxt_spectral_text": 288572511
+      },
+      "hold_reason": "PXD043541 .yada.ctxt files are deconvoluted spectral text outputs (288.6 MB across 30 runs), not peptide-spectrum matches or UniProt-quantified protein matrices. Normalizing them without dedicated proteomics search/deconvolution method qualification, FDR thresholds, and species-specific FASTA provenance would risk unreviewed mis-mapping.",
+      "manifest_path": "research/releases/2026-12-11-venomics-curation/manifest.json",
+      "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "object_counts": {
+        "checksum_txt": 1,
+        "pride_projection_json": 2,
+        "pxd043541_total": 33,
+        "total_manifest_objects": 164,
+        "yada_ctxt_spectral_text": 30
+      },
+      "redistribution_basis_note": "PXD043541 project metadata assigns CC0; retain Amazonas et al. 2018 attribution (DOI 10.1016/j.jprot.2018.03.032).",
+      "release_id": "2026-12-11-venomics-curation",
+      "source_record": "PXD043541",
+      "status": "held_requires_dedicated_method_qualification",
+      "total_pxd043541_bytes": 288633810
+    },
+    {
+      "hold_reason": "These 15 publisher supplementary spreadsheets (5 legacy binary .xls and 10 .xlsx, 23,630,405 bytes total) contain heterogeneous multi-sheet tables mixing summary statistics, annotations, merged headers, and taxon-specific identifiers across non-model venomous species without a unified peptide/UniProt crosswalk or reviewed sheet-level schema contract. Forced normalization risks silent truncation, Excel type coercion, or unreviewed protein/species conflation.",
+      "manifest_path": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "object_counts": {
+        "alatina_supplements_xls_xlsx": 9,
+        "bothrops_pairs_xlsx": 2,
+        "chironex_proteome_xls_xlsx": 4,
+        "spreadsheets_total": 15,
+        "total_manifest_objects": 34,
+        "xls": 5,
+        "xlsx": 10
+      },
+      "release_id": "2026-12-11-v02-animal-originals",
+      "spreadsheet_groups": [
+        {
+          "count": 9,
+          "prefix": "bronze/venomics/alatina-supplements",
+          "size_bytes": 17694544,
+          "source_record": "10.1186/s12864-016-2944-3",
+          "xls": 4,
+          "xlsx": 5
+        },
+        {
+          "count": 2,
+          "prefix": "bronze/venomics/bothrops-pairs",
+          "size_bytes": 4558815,
+          "source_record": "10.1371/journal.pntd.0008299 / PMC7302866.1",
+          "xls": 0,
+          "xlsx": 2
+        },
+        {
+          "count": 4,
+          "prefix": "bronze/venomics/chironex-proteome",
+          "size_bytes": 1377046,
+          "source_record": "10.1371/journal.pone.0047866 / PMC3517583.1",
+          "xls": 1,
+          "xlsx": 3
+        }
+      ],
+      "status": "held_requires_dedicated_method_qualification",
+      "total_spreadsheet_bytes": 23630405
+    }
+  ],
+  "status": "held_requires_dedicated_method_qualification",
+  "summary": "No forced or unreviewed peptide/UniProt Silver normalization was created for proteomics Bronze sources. Both PXD043541 deconvoluted spectral text files and v02 animal multi-sheet supplementary spreadsheets remain preserved at Bronze pending dedicated method qualification."
+}

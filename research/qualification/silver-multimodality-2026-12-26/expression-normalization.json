@@ -1,0 +1,94 @@
+{
+  "citation": {
+    "accession": "GSE126575",
+    "doi": "10.3390/toxins15070451",
+    "gsm_range": "GSM3607850-GSM3608041"
+  },
+  "contract": {
+    "feature_unit": "One literal row-header identifier from the processed counts CSV (Entrez digit ID or ERCC spike-in).",
+    "linkage_rules": "Exact GSM title match first (matched_exact), then normalized (plate, row, int(col)) (matched_zero_padded). Fail closed on duplicates, ambiguity, unmatched samples, or unexpected organism/taxid/cell line.",
+    "mapping_rules": "Join only against pinned research/registries/hgnc-gene-references.json (5 approved genes). ERCC-* tagged ercc_spike_in. All other Entrez IDs remain held_no_pinned_entrez_map.",
+    "processing": "Unmodified integer raw_read_counts sorted by (sample_id, entrez_gene_id) in zstd Parquet with zero custom Arrow/Parquet metadata. Zero normalization, transformation, imputation, filtering, DEG analysis, or N1 freeze.",
+    "rights": "See expression-NOTICE.md and original releases/2026-12-08-venomseq-originals/NOTICE.md. Do not assign article CC BY licence to all deposited objects.",
+    "sample_unit": "One IMR-32 cell-culture assay column matched 1-to-1 to a GSE126575 GSM record."
+  },
+  "count_unit": "raw_read_counts",
+  "dataset_id": "gse126575_venomseq",
+  "derivation_sha256": {
+    "research/registries/hgnc-gene-references.json": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+    "research/releases/2026-12-08-venomseq-originals/manifest.json": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+    "scripts/expression_silver.py": "954df0c64a529f6fa886dff059b29a901d074a2e5b7d622eb5811d81c1511317"
+  },
+  "files": {
+    "NOTICE.md": {
+      "sha256": "43a13e462a8e6a432e49aeef5b7b9b08c4388a769cc9033caf79d87a16a89cd6",
+      "size_bytes": 2538
+    },
+    "feature_entity_map.parquet": {
+      "sha256": "edf95c4c68dc6db2e4b42fccb70f1478ce7049b662b3b06a95688d212c4a5f86",
+      "size_bytes": 113405
+    },
+    "features.parquet": {
+      "sha256": "14721e5e16a61ebba66a8424e913a109bebe932f6f2f107fbe86c639f4e08c06",
+      "size_bytes": 14147525
+    },
+    "sample_metadata.parquet": {
+      "sha256": "8f1fbd58030dc0630a325fb0ee4b95ee34ee3cf17006381468a8419a2ee941e8",
+      "size_bytes": 5091
+    }
+  },
+  "gsm_bytes": 588248,
+  "gsm_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+  "material": "IMR-32 cultured neuroblastoma cell line",
+  "output_counts": {
+    "ercc_spike_ins": 92,
+    "expanded_bytes": 11833609,
+    "expanded_sha256": "4720da8e2eebaf720b1b60a2ebc09a5723b3de08b24ab1f8f13d53470d4a3951",
+    "features": 25132,
+    "held_no_pinned_entrez_map": 25035,
+    "mapped_hgnc_pinned": 5,
+    "matched_exact": 48,
+    "matched_zero_padded": 144,
+    "negative_counts": 0,
+    "nonzero_rows": 2273982,
+    "participant_measurements": false,
+    "rows": 4825344,
+    "samples": 192,
+    "scientific_admission": false,
+    "sum_raw_count": 235049101,
+    "treatment_labels": 27
+  },
+  "participant_measurements": false,
+  "profile": "expression_source_counts_v1",
+  "query": {
+    "ercc_spike_in": 92,
+    "features": 25132,
+    "held_no_pinned_entrez_map": 25035,
+    "joined_rows": 4825344,
+    "mapped_hgnc_pinned": 5,
+    "nonzero_rows": 2273982,
+    "result_sha256": "8d721bc49da71ca0969cf35812106c878e241ee75a0c317ce69758ed1a4ceb9f",
+    "samples": 192,
+    "sum_raw_count": 235049101
+  },
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "python": "3.15.2"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "GSE126575",
+  "source": {
+    "counts_path_in_repo": "bronze/geo/GSE126575/GSE126575_venomseq_25venoms-vs-imr32_counts.csv.gz",
+    "gsm_path_in_repo": "bronze/geo/GSE126575/GSE126575_gsm_brief_2026-12-01.txt",
+    "hgnc_registry_sha256": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+    "hub_repository": "edithatogo/rare-omics-atlas",
+    "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+    "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+    "notice_sha256": "33b7f96feecb3b762509564faf62131c60f717e0c59cb09e1064b2e3a098d240",
+    "release_id": "2026-12-08-venomseq-originals"
+  },
+  "source_bytes": 3039015,
+  "source_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4"
+}

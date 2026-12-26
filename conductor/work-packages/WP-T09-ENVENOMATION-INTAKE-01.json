@@ -157,7 +157,6 @@
         "scripts/tests/test_bronze_study_check.py",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         ".github/workflows/rare-disease-foundations.yml",
-        ".github/opengrep-reviewed-findings.json",
         "scripts/layered_hybrid_graphrag.py",
         "research/releases/2026-12-26-bronze-inventory/"
       ]
@@ -584,7 +583,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "5d526ba29336ff059c070faea62fb2685e713aee2a8d2466f7836198c4e944ca"
+      "sha256": "8687b7504f9d4691e9e9595236ba37dcf88fbccc546af8db849869d2df612bc6"
     },
     {
       "kind": "implementation",
@@ -649,7 +648,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_silver_workflow.py",
-      "sha256": "6c5b3a4c1cc3c2064496bcc431977c7407aad2535e00dbefd29287b8effcf571"
+      "sha256": "d8499ee87ca87c1cc92cff4c4ef3b51b568620d2b16ad2f35b2c73cc9ae24481"
     },
     {
       "kind": "implementation",
@@ -912,7 +911,8 @@
     "No restricted human inputs, private carriers, unreviewed deposits or database redistribution. Keep published article files separate from raw source counts. A technical comparison confers no copy permission. No change to scientific consumers, qualifiers, experiments or analysis decisions.",
     "After PR 487, root resumes both work package records and the shared OpenGrep inventory for the Bronze registration. Keep the Silver publisher, workflow and tests unchanged. Keep the OpenGrep findings intact and refresh the two reviewed publisher digests only.",
     "Root takes the layered graph file for the exact public study catalogue checksum only. The pipeline adds one publication entry with no consumers. Keep graph construction, retrieval and citation checks unchanged.",
-    "After the Bronze registration in PR 488, root returns the two work package records to T08 for its independent Silver consumer checks. Preserve the complete registration, source decisions, catalogue and publisher."
+    "After the Bronze registration in PR 488, root returns the two work package records to T08 for its independent Silver consumer checks. Preserve the complete registration, source decisions, catalogue and publisher.",
+    "Following PR 490 (f4758747) and PR 491 (9f91f16c), root serially transfers .github/opengrep-reviewed-findings.json to T08 alongside WP-T08 and WP-T09 for the CPIC pgx_reference and VenomSeq GSE126575 expression Silver increment (hosted-cpic-silver and hosted-expression-silver). All PR 488 Bronze evidence, PR 490 handoffs, and refreshed OpenGrep pins for envenomation_archive.py and publisher.py are preserved."
   ],
   "pull_request": null
 }
