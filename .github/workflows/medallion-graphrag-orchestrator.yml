@@ -3,6 +3,11 @@ name: Medallion GraphRAG Orchestrator
 on:
   workflow_dispatch:
     inputs:
+      qualify_methylation:
+        description: Recheck all reviewed public matrices in runner scratch and retain only technical receipts
+        type: boolean
+        required: false
+        default: false
       open_intake_pr:
         description: Open a discovery intake PR if the report changed
         required: false
@@ -18,6 +23,9 @@ on:
       - 'research/registries/**'
       - 'scripts/dataset_backup_inventory.py'
       - 'scripts/silver_feature_lake.py'
+      - 'scripts/methylation_silver.py'
+      - 'scripts/tests/test_methylation_silver.py'
+      - 'research/qualification/methylation-silver-2026-12-26/**'
       - 'scripts/layered_hybrid_graphrag.py'
       - 'scripts/factorial_pipeline.py'
       - 'scripts/scientific_tranche_pipeline.py'
@@ -141,6 +149,8 @@ jobs:
     permissions:
       contents: read
     uses: $/.github/workflows/reusable-silver-normalize.yml
+    with:
+      qualify_methylation: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_methylation == true }}
 
   graphrag:
     name: Layered Hybrid GraphRAG build

@@ -133,10 +133,8 @@
         "research/qualification/performance-evidence-main54-2026-12-19/source-review.json",
         "scripts/proteomexchange_source_inventory.py",
         "scripts/tests/test_proteomexchange_source_inventory.py",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "conductor/work-packages/WP-ASSURANCE-01.json",
         "research/releases/2026-12-25-pmc-supplements/",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "tools/hf-release/rare_disease_evidence.py",
         "tools/hf-release/tests/test_rare_disease_evidence.py",
         "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
@@ -754,7 +752,8 @@
     "This receiving increment neither replaces historical releases or reference pins nor authorises restricted inputs, private redistribution, new experiments, consumers or downstream analysis.",
     "Root takes the discovery report path from T08 for this serial receipt. Future scheduled reports can supersede the mutable registry. The immutable transfer record retains the reviewed report digest. No permissions, provider holds, scientific gates or automation settings change.",
     "Root receives the OpenGrep inventory from T07 and the publisher workflow test from T08 for this serial handoff. Preserve all reviewed findings and scanner controls. No private, restricted human or unreviewed source publication. No SQL execution, blanket approval, service changes, new consumers, analysis or study admission.",
-    "The recovery changes the read-only study and CPIC checks, bounded study response handling and transport for one pinned technical dependency. It does not register publisher inputs, clear disclosure or rights holds, change historical files, run SQL or alter scientific scope."
+    "The recovery changes the read-only study and CPIC checks, bounded study response handling and transport for one pinned technical dependency. It does not register publisher inputs, clear disclosure or rights holds, change historical files, run SQL or alter scientific scope.",
+    "After PR 483, root returns the T08 work record to WP-T08-MEDALLION-CONTRACTS-01 for the methylation Silver increment. Keep T09 acquisition and held source scopes separate. The T08 integrator also holds this record during the serial publisher handoff."
   ],
   "pull_request": null
 }

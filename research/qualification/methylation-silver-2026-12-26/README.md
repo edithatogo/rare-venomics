@@ -1,0 +1,137 @@
+# Methylation Silver
+
+The scope starts at the exact objects in [Bronze](bronze.json). The public
+[Actions run](https://github.com/edithatogo/rare-venomics/actions/runs/51908905036)
+reconciled the input plan on 26 December 2026. The selection binds 50 paths,
+release identities, byte counts and SHA-256 digests from the three matching
+receipt copies. Each member's release and path are hashed separately as UTF-8.
+The selection digest covers compact, key-sorted JSON ordered by path digest.
+This is evidence of the registered archive. A fresh full read, a successful
+conversion and publication each require their own evidence.
+
+[The registry](../../registries/methylation-silver.json) fixes ten source
+manifests and the factual catalogue release. The planner checks their identities
+against the live pipeline and rechecks notices and catalogue tables. It reports
+assay memberships, keeping unknown counts null. Parent accessions, duplicate
+assays and technical replicates cannot establish participant identities.
+GSE152427 contributes the signal matrix only. Its reference-only archive is
+excluded. GSE218186 covers the public IC1 source only. GSE167230 has multiple
+platforms. See the [source review](../methylation-catalogue-2026-12-18/README.md).
+
+The 44 array objects comprise 24 compressed numerical tables and 20 raw
+archives. The raw files need a separately qualified method. The six other
+objects from GSE199836 and GSE86832 need sequencing-specific contracts. The
+selected GSE199836 results cannot define a complete feature universe. No
+controlled companion data, donor links or clinical interpretation are included.
+
+## Read-only qualification
+
+The [Silver workflow](../../../.github/workflows/reusable-silver-normalize.yml)
+builds the plan offline. A same-repository PR targeting main or a manual main
+run may also check public immutable LFS metadata and a bounded prefix of each
+array matrix. This reports only controlled column classes and aggregate counts.
+No sample labels, individual measurements or signed URLs belong in logs or
+artifacts. The prefix check cannot admit a table. Preserve the existing
+synthetic and aggregate checks separately.
+
+No release, analysis, new experiment, method approval, novelty claim, protocol
+freeze or participant disclosure follows from this step.
+
+## Numerical table qualification
+
+[Hosted layout evidence][layout] from PR 484 covered all 24 distinct matrix
+objects at the selected revision. The registry identifies the exact artifact,
+checkout and receipt. It specifies separators, channel order, header width,
+known repeated labels and the extra source fields for each file. The file
+suffix alone cannot select a parser.
+
+On a relevant same-repository PR, or a Medallion main dispatch with
+`qualify_methylation` selected, six fixed jobs read immutable public files
+in disposable runner storage. The largest three tables each have their own
+job. Each receipt includes the source identity and byte counts, digests for
+the three generated files, technical counts, runtime and memory information,
+and the outcome for each input. A failed object fails its job. Reconciliation
+must include every matrix. No participant Parquet files leave the job.
+
+The explicit `methylation_source_observations_v1` schema is a technical Silver
+projection. It is separate from the strict synthetic, fully gene-mapped
+contract. Use the full source SHA-256 and dataset ID with the sample key and
+probe key in joins. A second file from the same series can repeat probes.
+Each multichannel label must match its expected role class before grouping.
+One unconfirmed GSE125367 signal field is retained as an unspecified value.
+Order alone never certifies a channel. Missing probe identifiers are rejected.
+
+The reader checks full compressed bytes before parsing. It checks full gzip
+integrity and measures expanded sizes and digests, enforcing the earlier
+expanded identities where available. A second pass compares every typed
+Parquet row group with the source, including keys, nulls and binary64 values.
+DuckDB joins every Parquet row using the dataset, source and both technical
+axes. The initial [full run][first-full] hit the engine memory limit on
+large tables. Each join now covers at most 262,144 keys against the reloaded
+sample table and the matching slice of the probe map. The verifier checks
+each batch and the sum over all row groups. It independently requires that
+the full probe axis is unique and equal to the source axis. Receipts include
+the number of batches and largest join. Numeric qualification preserves
+source beta fractions, M-values, detection values, signal channels, beta-prime
+and unspecified numerical measurements separately.
+No intensity conversion, imputation or statistical exclusion is applied.
+
+Technical keys are local to a file. A key identifies exact one-based source
+columns in the data rows. A shared header after removing channel markers
+can bind fields within one matrix. Unresolved fields keep separate keys.
+No linkage follows from co-occurrence, order, array count or equal dimensions.
+Every probe retains its literal suffix. The entity map records unmapped probes
+and leaves genes and genome builds null. A single catalogue platform is a
+series annotation. Multiple or unknown platforms stay null.
+
+[first-full]: https://github.com/edithatogo/rare-venomics/actions/runs/51917246046
+[layout]: https://github.com/edithatogo/rare-venomics/actions/runs/51914967013
+
+## Disclosure and independent receiving
+
+The release decision for this increment allows reviewed non-participant
+tables and disclosure-safe metadata only. All 23 other matrix projections
+remain in runner scratch until verified and deleted. Shard artifacts contain
+only fixed technical fields. Even on failure, raw labels, probes, messages,
+cells and signed URLs must stay out. The receiver binds each of six unique
+provider artifact IDs to its exact payload SHA-256, checkout, run, attempt,
+pinned inputs, runtime and complete set of files. Counts must reconcile across
+the source positions, measurement roles, probes, output rows and DuckDB join.
+A missing or failed shard cannot contribute a partial success.
+
+Every object has a numerical scope. For a matrix, the plan lists each
+measurement role with its source unit. The file index uses ordered, parallel
+`source_channels` and `channel_units` lists. Raw and sequencing entries
+leave both null. In a matrix, the reported null count for a channel covers
+only its source cells. A null column position indicates an absent channel.
+The source SHA-256 anchors the original lexical representation.
+
+One additional check runs against the GSE299394 cell-line tables before
+cleanup. It requires 17 distinct pairs, all 34 source columns, an allowed
+probe vocabulary and exact sample and unmapped-feature fields. It rejects
+custom Parquet or Arrow metadata, including nested field metadata. It builds
+and rereads the 50-row file index and checks a bounded DuckDB join. The
+preflight records only technical counts, a query checksum and five file
+identities. A disclosure hold leaves the technical result visible. A passing
+preflight confers no publishing authority. See the [notice](NOTICE.md).
+
+For read-only requalification on protected main, use the existing workflow.
+
+```sh
+gh workflow run medallion-graphrag-orchestrator.yml \
+  --ref main -f qualify_methylation=true
+```
+
+Read the `methylation-summary-<attempt>` artifact with all six referenced
+receipts. Repeat a complete attempt after any missing shard. The routine
+planning path does not download the matrices. The following local checks
+use invented values and committed public file metadata.
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  python -m unittest scripts.tests.test_methylation_silver
+uv run --project tools/hf-release --frozen --python 3.15.2 \
+  --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+  python -m unittest discover -s \
+    research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'
+```

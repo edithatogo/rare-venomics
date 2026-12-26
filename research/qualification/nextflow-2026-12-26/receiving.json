@@ -1,0 +1,84 @@
+{
+  "scope": "Read-only synthetic qualification on GitHub Actions and verification of archive receipts. The trusted publisher and its production responsibilities are unchanged.",
+  "repository": "edithatogo/rare-venomics",
+  "acceptance": {
+    "pull_request": 481,
+    "head": "1379c17e9d3dcb888194f2081957af5bdd4e74e9",
+    "tree": "6e6a2a3c66a9bccb3ad6234b2dab01b64d927b5b",
+    "merged_at": "2026-12-26T01:58:55Z",
+    "required_checks_passed": {
+      "strict-verification": "pass",
+      "privacy-and-secrets": "pass",
+      "dependency-review": "pass",
+      "codecov/patch": "pass"
+    },
+    "strict": {
+      "id": 51878850976,
+      "pull_request": 481,
+      "source_revision": "1379c17e9d3dcb888194f2081957af5bdd4e74e9",
+      "checks": 44,
+      "artifact_id": 17885119810,
+      "artifact_sha256": "a8182345dcecf869ff1f736150a60a51bc7a9c4dd2e639e421f13fd4aeb501ef",
+      "receipt_sha256": "32fd4e428e529a31c8a720697813adeac369b860ec40cec265eb0de84bd613d3",
+      "source_tree_sha256": "40b979425f1be150f416ef44bdd0716dc7a08f07bec65d5f10bb5ebd3718a21d",
+      "native_hook": {
+        "base": "c658c5cf3ac52d7d8cac3489af1a2a223457b58c",
+        "candidate": "c3b53cdff1c9812db4f84d437166b706c7d33df7",
+        "tree": "6e6a2a3c66a9bccb3ad6234b2dab01b64d927b5b",
+        "replay_commit": "1537734d928387dd41f1cbbe90e04c5144b55199",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "nextflow": {
+      "revision": "c3b53cdff1c9812db4f84d437166b706c7d33df7",
+      "artifact_id": 17883534707,
+      "artifact_sha256": "22c212c4efaa7e1bad6889bd316cd89e1c446cfb77875fe7e11734ae286b526b",
+      "observation_sha256": "bdd543f2e5b08b4c922d445b59df32989df8ee250e268f009cc35e9339cacedb",
+      "report_sha256": "d5c920fe82f71c1624706a55aaddf181ad83afb66fdfdf7c192a2944cddf8788",
+      "complete_native_match": true,
+      "run_id": 51878851058,
+      "event": "pull_request",
+      "conclusion": "success"
+    }
+  },
+  "receiving": {
+    "main": "29a9ef3d03b362a8caa3d451d8e85f90756407d5",
+    "same_tree_and_changed_blobs": true,
+    "strict": {
+      "id": 51880817586,
+      "source_revision": "29a9ef3d03b362a8caa3d451d8e85f90756407d5",
+      "checks": 44,
+      "artifact_id": 17886640456,
+      "artifact_sha256": "928671f01ce1bd58936dffefa5698f0084494cc6f9b7032389961bdbd3c68a08",
+      "receipt_sha256": "d3de59ca85ad3a56cec6c24eecbea9518f17fa03deda0ca41d8a1532e0fefa2d",
+      "source_tree_sha256": "40b979425f1be150f416ef44bdd0716dc7a08f07bec65d5f10bb5ebd3718a21d",
+      "status": "passed"
+    },
+    "nextflow": [
+      {
+        "revision": "29a9ef3d03b362a8caa3d451d8e85f90756407d5",
+        "artifact_id": 17886195151,
+        "artifact_sha256": "9ce8d1c266ccef2b782d4003ebe5ce629568c75ce47bbac5d8e174334a359b58",
+        "observation_sha256": "e2d586ed6e1b03b626da5959214678083b0fdd49433cfdb2fe73299e1f39b982",
+        "report_sha256": "d825488bd4d92ceb4b25da12dcd279a2f18d251638e75d2dcd474b699e294c43",
+        "complete_native_match": true,
+        "run_id": 51880817637,
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "revision": "29a9ef3d03b362a8caa3d451d8e85f90756407d5",
+        "artifact_id": 17885822186,
+        "artifact_sha256": "4494c4c3442429ce0cd6ea81e90fb6ae8b1addf4b16719934674b33f32e55d82",
+        "observation_sha256": "3d17ad21d2ebf7c44969658ac9042ceb359d024266d7485b7eacea9711fc3b69",
+        "report_sha256": "6bd931b6d6e7d9dc39f138564deb5308b5990a6af0e1302039ffab0b069e8c7f",
+        "complete_native_match": true,
+        "run_id": 51880953838,
+        "event": "workflow_dispatch",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "limits": "The cache is confined to each job. Wall times include JVM startup and exclude installation. RSS is a cumulative child high-water mark. This comparison does not qualify a scientific method or justify production migration."
+}

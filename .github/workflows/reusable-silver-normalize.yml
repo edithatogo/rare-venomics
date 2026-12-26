@@ -3,6 +3,11 @@ name: Reusable Silver Normalize
 on:
   workflow_call:
     inputs:
+      qualify_methylation:
+        description: Recheck all reviewed public matrices in runner scratch and retain only technical receipts
+        type: boolean
+        required: false
+        default: false
       hub_revision:
         description: Exact published AIHW Silver commit for optional bounded remote qualification
         type: string
@@ -17,20 +22,61 @@ jobs:
     name: Qualify typed Silver feature lake
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      methylation: ${{ steps.methylation.outputs.run }}
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Select only changed methylation inputs or an explicit full main replay
+        id: methylation
+        if: >-
+          github.repository_id == '1467227964' &&
+          github.repository == 'edithatogo/rare-venomics' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') ||
+          (github.event_name == 'workflow_dispatch' && inputs.qualify_methylation == true && github.ref == 'refs/heads/main'))
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            if git diff --quiet HEAD^1 HEAD -- scripts/methylation_silver.py \
+              research/registries/methylation-silver.json \
+              research/qualification/methylation-silver-2026-12-26 \
+              .github/workflows/reusable-silver-normalize.yml; then
+              exit 0
+            else
+              test "$?" -eq 1
+            fi
+          fi
+          echo 'run=true' >> "$GITHUB_OUTPUT"
       - name: Plan Silver Parquet feature lake
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/silver_feature_lake.py plan --out artifacts/medallion/silver-plan.json
+      - name: Resolve the received methylation objects and test typed conversion
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/methylation_silver.py > artifacts/medallion/methylation-silver-plan.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python -m unittest discover -s research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'
+      - name: Check bounded public matrix layouts without retaining labels or values
+        id: methylation-layout
+        if: steps.methylation.outputs.run == 'true'
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python research/qualification/methylation-silver-2026-12-26/inspect_tables.py \
+            > artifacts/medallion/methylation-silver-shapes.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: failure() && steps.methylation-layout.outcome == 'failure'
+        with:
+          name: methylation-layout-failure-${{ github.run_attempt }}
+          path: artifacts/medallion/methylation-silver-shapes.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify synthetic typed Parquet and DuckDB joins
         run: |
           uv run --no-project --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
@@ -59,9 +105,116 @@ jobs:
           name: medallion-silver-plan-${{ github.run_attempt }}
           path: |
             artifacts/medallion/silver-plan.json
+            artifacts/medallion/methylation-silver-plan.json
+            artifacts/medallion/methylation-silver-shapes.json
             artifacts/medallion/silver-qualification.json
             artifacts/medallion/glycomics-qualification.json
             artifacts/medallion/aihw-silver-qualification.json
             artifacts/medallion/aihw-silver/
+          if-no-files-found: error
+          retention-days: 14
+
+  methylation-tables:
+    name: Verify methylation tables (${{ matrix.shard }})
+    needs: silver-normalize
+    outputs:
+      core: ${{ steps.receipt.outputs.core }}
+      primary: ${{ steps.receipt.outputs.primary }}
+      additional: ${{ steps.receipt.outputs.additional }}
+      large_signal: ${{ steps.receipt.outputs.large_signal }}
+      large_beta: ${{ steps.receipt.outputs.large_beta }}
+      large_series: ${{ steps.receipt.outputs.large_series }}
+    if: needs.silver-normalize.outputs.methylation == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        shard: [large-signal, large-beta, large-series, primary, core, additional]
+    env:
+      SHARD: ${{ matrix.shard }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify all source cells in ephemeral Parquet and DuckDB
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python research/qualification/methylation-silver-2026-12-26/qualify.py --shard "$SHARD" \
+            > "$RUNNER_TEMP/methylation-$SHARD.json"
+      - name: Retain only the technical receipt including failed dispositions
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: methylation-${{ matrix.shard }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/methylation-${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Bind this shard to its artifact and payload
+        id: receipt
+        env:
+          ARTIFACT: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          digest="$(sha256sum < "$RUNNER_TEMP/methylation-$SHARD.json" | cut -d ' ' -f 1)"
+          printf '%s=%s:%s\n' "${SHARD//-/_}" "$ARTIFACT" "$digest" >> "$GITHUB_OUTPUT"
+
+  methylation-receive:
+    name: Reconcile all verified methylation objects
+    needs: methylation-tables
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      METHYLATION_ARTIFACTS: ${{ toJSON(needs.methylation-tables.outputs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify a complete set of unique receipt IDs
+        id: expected
+        run: |
+          set -euo pipefail
+          ids="$(uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/methylation_silver.py artifact-ids)"
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+      - name: Receive only this run's matrix receipts
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ steps.expected.outputs.ids }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/matrix-receipts
+      - name: Verify every receipt and reconcile the complete selection
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/methylation_silver.py receive "$RUNNER_TEMP/matrix-receipts" \
+            > "$RUNNER_TEMP/methylation-summary.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: methylation-summary-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/methylation-summary.json
           if-no-files-found: error
           retention-days: 14

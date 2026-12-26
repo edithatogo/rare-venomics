@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Keep the approved public planning archive verifiable after the live catalogue advances. Bind original files to the exact producer while retaining current trusted code, immutable remote readback and the received Bronze reconciliation.",
+  "objective": "Receive the eligible methylation Silver increment from verified Bronze. Distinguish measured values, other source channels, raw archives and unresolved sample or feature relationships. Retain the prior Silver and archive contracts.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "fix/t08-archive-producer-revision-20261225",
+  "branch": "feat/t08-methylation-silver-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -37,7 +37,11 @@
     "Serial handoff to WP-T09-ENVENOMATION-INTAKE-01 for the exact public catalogue successor in the planning receiver and its tests. Existing public profile and original evidence remain unchanged.",
     "The T09 integrator also owns the two binding records for the shared publisher URL change. All execution logic and the original scientific record stay frozen.",
     "Validate public receipt graphs from the exact ancestral producer checkout during initial receiving, regeneration, sealing and immutable readback. Preserve both ZIP hashes and all existing authority, provider, source, control, rights and scientific holds. Never import historical project code.",
-    "Verify the approved earlier archive and the existing successor fixture. Fail on changed producer data and remove temporary worktrees on success and rejection. Keep both the failed scheduled attempt and its successful registered Bronze transfer visible."
+    "Verify the approved earlier archive and the existing successor fixture. Fail on changed producer data and remove temporary worktrees on success and rejection. Keep both the failed scheduled attempt and its successful registered Bronze transfer visible.",
+    "Account for all 50 methylation measurement objects at their received Bronze identities. Bind exact releases, notices, source and catalogue evidence. Keep sequencing and raw formats separate and preserve selection, platform, rights and institutional limits.",
+    "Use the existing hosted read-only Silver workflow for source qualification and bounded typed conversion. Verify complete source bytes before promotion, retain source units, explicit missingness and mapping holds, and test Parquet contents with actual DuckDB joins. Retain only aggregate technical receipts for participant sources.",
+    "Publish only a separately reviewed non-participant projection through the existing trusted OIDC writer. Require current-main Strict, runtime verification, exact source and derivation identities, no replacement, complete immutable byte verification and actual remote queries. Distinguish the working plan from received tables and scientific admission.",
+    "Carry the independently protected PR 481 Nextflow receipt and release its reservation. Leave production, scientific and other stream decisions with their existing owners."
   ],
   "context": [
     "AGENTS.md",
@@ -54,7 +58,12 @@
     "research/registries/dataset-backup-inventory.json",
     "research/experiments/source-dispositions.json",
     "research/qualification/rd-hub-retention-2026-12-20/README.md",
-    "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md"
+    "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
+    "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+    "research/source-access-ethics.md",
+    "research/resources-hosting-reuse.md",
+    "research/qualification/methylation-catalogue-2026-12-18/README.md",
+    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md"
   ],
   "writers": [
     {
@@ -120,7 +129,15 @@
         "research/qualification/rd-hub-retention-2026-12-20/archive-cache-review-2026-12-25.json",
         "scripts/rare_disease_batch.py",
         "research/qualification/rd-hub-retention-2026-12-20/producer-revision-2026-12-25.md",
-        "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json"
+        "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
+        "research/qualification/nextflow-2026-12-26/receiving.json",
+        "research/qualification/methylation-silver-2026-12-26/",
+        "research/registries/methylation-silver.json",
+        "scripts/methylation_silver.py",
+        "scripts/tests/test_methylation_silver.py",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
       ]
     },
     {
@@ -190,6 +207,26 @@
       "kind": "implementation",
       "path": "research/qualification/rd-hub-retention-2026-12-20/producer-revision-review-2026-12-25.json",
       "sha256": "a2e966e274d4466eab7591b7e79ccc308e6ffd015f8f2a5e2e3b17c2f313b238"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/bronze.json",
+      "sha256": "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/methylation-silver.json",
+      "sha256": "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+      "sha256": "a882447d39e0fbb0d5be569f723094d38fdcec7ca6a5302841af6b26883d553d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/NOTICE.md",
+      "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce"
     }
   ],
   "exclusions": [
@@ -224,7 +261,8 @@
     "Scheduled run 51795783091 on a889d7dd5d04f44f193920204127b0f345ab69ec verified 36 Bronze releases. The later historical bundle check failed before publication. Resolve only the producer data root used by current public verifiers. Leave catalogues, release and source selection, graph definitions, search, clinical work, private processing, workflow permissions and readiness unchanged.",
     "One T08 integration with the existing delegated reservations. WP-T09-ENVENOMATION-INTAKE-01/root retains the public planning adapter, its tests and this record, supplying only the historical archive repair. WP-RD-ORCHESTRATION-01/runtime_replay supplies the existing explicit root to its public projection call in scripts/studies_orchestrator.py. Scope these contributions separately by owner. T08/root owns the batch receiver and review below. Preserve PR477 and every other reservation.",
     "On 25 December root hands the Bronze reconciler, its tests, the publisher workflow and this track plan to WP-T09-ENVENOMATION-INTAKE-01 for the serial receiving increment. Other T08 ownership is unchanged.",
-    "On 26 December 2026 root transfers tools/hf-release/tests/test_silver_workflow.py to WP-T09-ENVENOMATION-INTAKE-01 for the read-only reference comparison contract. No other test ownership changes."
+    "On 26 December 2026 root transfers tools/hf-release/tests/test_silver_workflow.py to WP-T09-ENVENOMATION-INTAKE-01 for the read-only reference comparison contract. No other test ownership changes.",
+    "Root resumes the T08 record after the PR 483 handoff, with a serial edit to the T09 record by its incumbent integrator. No changes to search, acquisition, registration, participant disclosure, the synthetic oracle, or the existing AIHW target. No new biological preprocessing, linkage, inference, milestone promotion or clinical use."
   ],
   "pull_request": null
 }
