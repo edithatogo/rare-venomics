@@ -372,6 +372,14 @@ class ScientificPipelineTests(unittest.TestCase):
     def test_provider_cannot_be_replaced_by_caller_success_or_changed_code(self):
         receipt = fixture_receipt(self.task)
         science.verify_provider_receipt(receipt, self.task, provider_api(self.task))
+        pin = receipt["provider_artifact"]
+        for change in [{"workflow_run_attempt": True}, {"size_bytes": float(pin["size_bytes"])}]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                science.verify_provider_receipt(
+                    receipt | {"provider_artifact": pin | change},
+                    self.task,
+                    provider_api(self.task),
+                )
         for changes in (
             {"head_sha": "2" * 40},
             {"workflow_id": 1},
@@ -790,7 +798,9 @@ class ScientificPipelineTests(unittest.TestCase):
             export = root / "export"
             receipt = fixture_receipt(self.task)
             science.gold.write_export(
-                fixture_plan([self.task]), [{"receipt": receipt, "family_dir": family}], export
+                fixture_plan([self.task], execution_enabled=True),
+                [{"receipt": receipt, "family_dir": family}],
+                export,
             )
             received = science.cached_attempt(
                 self.task, export, "attempt-2", api=provider_api(self.task)
@@ -830,7 +840,7 @@ class ScientificPipelineTests(unittest.TestCase):
             write_family(family, self.payloads)
             export = root / "export"
             manifest = science.gold.write_export(
-                fixture_plan([self.task]),
+                fixture_plan([self.task], execution_enabled=True),
                 [
                     {"receipt": fixture_receipt(self.task), "family_dir": family},
                 ],
@@ -1012,6 +1022,15 @@ class ScientificPipelineTests(unittest.TestCase):
             self.assertEqual(result["status"], "complete")
             self.assertEqual(result["counts"]["failed"], 2)
             self.assertEqual(result["counts"]["passed"], 2)
+            retry = root / "retry"
+            retry.mkdir()
+            science.save(retry / "receipt.json", fixture_receipt(self.task, "passed", "retry"))
+            write_family(retry / "family", self.payloads)
+            retried = science.reconcile(self.plan, [*attempts, retry], root / "retried")
+            self.assertEqual(retried["counts"]["passed"], 3)
+            self.assertEqual(retried["fresh_numerical_families"], 2)
+            with self.assertRaisesRegex(ValueError, "disabled"):
+                science.reconcile(fixture_plan(self.tasks), attempts, root / "disabled")
             with self.assertRaises(ValueError):
                 science.reconcile(self.plan, [attempts[0], attempts[0]], root / "duplicate")
 
@@ -1050,6 +1069,9 @@ class ScientificPipelineTests(unittest.TestCase):
                 self.assertEqual(result["unique_provider_runs_verified"], 1)
                 self.assertFalse(result["cache_authority"])
                 provider.assert_called_once()
+            attempts[1]["receipt"]["artifact_archive_sha256"] = "a" * 64
+            with self.assertRaisesRegex(ValueError, "archive hash"):
+                science.gold.write_export(self.plan, attempts, root / "conflicting-provider")
             with self.assertRaises(ValueError):
                 science.verify_export_providers(export, {**manifest, "content_id": "b" * 64})
 

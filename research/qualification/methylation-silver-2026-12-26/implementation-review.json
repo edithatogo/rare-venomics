@@ -1,0 +1,868 @@
+{
+  "schema_version": 2,
+  "review_id": "t08-received-shards-and-graph-2026-12-26",
+  "candidate_revision": "fa881f06a95620b29ef6e4eea21bcb4716336dcd",
+  "candidate_kind": "Git tree with implementation and tests before adding the review and updating package records",
+  "base_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "receiving_base": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+  "scope": "Technical Silver, same-run handoffs, graph provenance and complete factorial metadata accounting.",
+  "execution_mode": "actual_independent_agent_contexts",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "context": "silver_review",
+      "scope": "Rechecked both revisions of PR 484 and PR 486, table identity and independent source positions.",
+      "file_manifest_sha256": "41e42faf64336ad640e9dd36c4f66470f84e6705e1c3a5196285a006b84bb19e"
+    },
+    {
+      "role_id": "R06",
+      "context": "silver_review",
+      "scope": "Handoff order, fixed profile, changes to receipt contents and explicit disclosure holds.",
+      "file_manifest_sha256": "41e42faf64336ad640e9dd36c4f66470f84e6705e1c3a5196285a006b84bb19e"
+    },
+    {
+      "role_id": "R02",
+      "context": "graph_review",
+      "scope": "Rebuilt all 450 case identities and dispositions on the receiving base and challenged metadata reuse.",
+      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+    },
+    {
+      "role_id": "R05",
+      "context": "graph_review",
+      "scope": "Graph indexing, held relationships and evidence correspondence. Rechecked the original dissent on incorrect retrieval evidence.",
+      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+    },
+    {
+      "role_id": "R06",
+      "context": "graph_review",
+      "scope": "Cross-run binding, failed attempts, workflow handoff and absence of scientific permission.",
+      "file_manifest_sha256": "1107921bd7462acb9a21d550ef858189bbd541cf8bcb064bd7475a2892e5131a"
+    }
+  ],
+  "review_note": "Independent read-only reviews of two disjoint file sets. Rebuild each index with sha256sum in bytewise path order. Five Silver paths cover the reusable Silver workflow, the planner test and three qualification tests or modules. Fourteen graph paths cover all other implementation and test files. No scientific judgment was simulated.",
+  "evidence": [
+    {
+      "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+      "sha256": "eef7c2341c96265f325947f17deb0cd51220be03cfd7aab4167d817dbc8c00a4"
+    },
+    {
+      "path": ".github/workflows/reusable-graphrag-build.yml",
+      "sha256": "d50bf06ca6e2b955bbffa50e7331c737c38aeffdf7a8c182f7c808b1465314bd"
+    },
+    {
+      "path": ".github/workflows/reusable-silver-normalize.yml",
+      "sha256": "553df085e2213a4bed33b923ac0311d1baf24c533c403ae53c0498f74ea68252"
+    },
+    {
+      "path": "research/qualification/methylation-silver-2026-12-26/check_replay.py",
+      "sha256": "a032a20531066996e7c2eadf55a540fe2106df0eab204b47502363bb16dacc08"
+    },
+    {
+      "path": "research/qualification/methylation-silver-2026-12-26/test_replay.py",
+      "sha256": "141e6e4e1cd47570b5a5c65850dec7534c4151a7f57778d6850eb457f37c79fc"
+    },
+    {
+      "path": "research/qualification/methylation-silver-2026-12-26/test_source_positions.py",
+      "sha256": "028b6e7b5da6d07249b61d1cb7da72a236866b594d558e3fd461e59ccfb04139"
+    },
+    {
+      "path": "scripts/factorial_pipeline.py",
+      "sha256": "d643eb27bb4853a9ec63da45ccd67d50b2d37d3dadcdd83cb30e47186cb3791c"
+    },
+    {
+      "path": "scripts/gold_result_index.py",
+      "sha256": "ef6bd97886e165550fd5220a8bf0de3e98cef6caca66ccfd18d5e46083b4bdd4"
+    },
+    {
+      "path": "scripts/graphrag_snapshot.py",
+      "sha256": "38752299b75b2e6800cce5033c0139202322838ad1e8e90e04c71a933fc46a77"
+    },
+    {
+      "path": "scripts/layered_hybrid_graphrag.py",
+      "sha256": "480c6904c330bba750075de4376b9699b31ae5181dfaabc180b5eeb84a036874"
+    },
+    {
+      "path": "scripts/scientific_tranche_pipeline.py",
+      "sha256": "8aa054b6a13ad1c5c78047d599f3b0c374218b5a458fcd73460701b2af5c1d90"
+    },
+    {
+      "path": "scripts/tests/test_factorial_pipeline.py",
+      "sha256": "11e9ec007d2e31cac280725562ec057279e4cf05aa4ac42599a689ac4b3eb256"
+    },
+    {
+      "path": "scripts/tests/test_gold_result_index.py",
+      "sha256": "3f574ae87baac665b2ca9f5cd843f23d05fee6478d3f37211f61e9bbdb876712"
+    },
+    {
+      "path": "scripts/tests/test_graphrag_snapshot.py",
+      "sha256": "bcc9d783962dc3eba4c6d5d6cb2279a275a22616ee28eece38d78284bfc49d28"
+    },
+    {
+      "path": "scripts/tests/test_layered_hybrid_graphrag.py",
+      "sha256": "461efa5b67896b153207fee0a82170c4e0bea176581f32185c41402b503ce72e"
+    },
+    {
+      "path": "scripts/tests/test_methylation_silver.py",
+      "sha256": "7f425410f2d2571829d88dd68809fa8e6fa9ddac2fff0a1ffa401e660e2c6a22"
+    },
+    {
+      "path": "scripts/tests/test_modular_workflows.py",
+      "sha256": "304e4876cd539f10b54be6516dff4b439037c52599a457ab7a186d57163c2346"
+    },
+    {
+      "path": "scripts/tests/test_public_graphrag_relevance.py",
+      "sha256": "ac8b70f3c8590887b730772b8dae3a586425dd5e90065f0be8249d483dd1d428"
+    },
+    {
+      "path": "scripts/tests/test_scientific_tranche_pipeline.py",
+      "sha256": "6dd3dd00b2534595fd280c8b8ef6a54031750c3853a8840cab1ced494861bad9"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GR1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Provider archive provenance",
+      "evidence": [
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py",
+        "scripts/gold_result_index.py",
+        "scripts/tests/test_gold_result_index.py"
+      ],
+      "observation": "Retry selection could conceal a mismatched archive. The repaired reader rejects altered archive digests and boolean or decimal provider fields.",
+      "interpretation": "An eligible prior result must still match its own provider identity.",
+      "recommended_action": "Check every archive before deduplication and compare typed identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR2",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Family accounting",
+      "evidence": [
+        "scripts/gold_result_index.py",
+        "scripts/tests/test_gold_result_index.py",
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py"
+      ],
+      "observation": "An incomplete export or disabled execution could appear successful. A physical Parquet round trip retained three passing attempts across two families and two failed attempts.",
+      "interpretation": "Passing rows cannot supply the missing denominator.",
+      "recommended_action": "Verify the entire planned task set on both write and read. Count distinct families and retain all attempts.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR3",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Graph retrieval and provenance",
+      "evidence": [
+        "scripts/layered_hybrid_graphrag.py",
+        "scripts/tests/test_layered_hybrid_graphrag.py",
+        "scripts/graphrag_snapshot.py",
+        "scripts/tests/test_graphrag_snapshot.py",
+        "scripts/tests/test_public_graphrag_relevance.py"
+      ],
+      "observation": "A resealed empty index passed before repair. New checks reject altered lexical and fallback indexes and 16 incorrect aggregate links. Earlier testing exposed a lexical comparison using an invalid zeroed index. Three independent BM25 checks passed after repair.",
+      "interpretation": "A seal alone cannot show that the index describes these nodes. The optional historical aggregate is checked on the actual build.",
+      "recommended_action": "Rebuild indexes against the input nodes and compare lexical scores without changing the sealed graph.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR4",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Factorial plan identity",
+      "evidence": [
+        "scripts/factorial_pipeline.py",
+        "scripts/tests/test_factorial_pipeline.py"
+      ],
+      "observation": "Empty datasets and boolean values standing in for integer identities survived initial checks. Both the CLI and receipt verifier now reject these cases.",
+      "interpretation": "Zero scheduled work may mean a complete cache hit. An absent denominator cannot establish that.",
+      "recommended_action": "Recompute the complete plan and compare typed receipts. Preserve valid empty schedules.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR5",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Same-run workflow handoff",
+      "evidence": [
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "scripts/tests/test_modular_workflows.py"
+      ],
+      "observation": "Earlier attempts could conceal a later job failure. Two sets of 144 combinations passed the revised status blocks. Altered pins and symlinks failed handoff.",
+      "interpretation": "The current matrix outcome and the retained attempt record answer separate questions.",
+      "recommended_action": "Check both outcomes. Share the identical same-run download and verification steps without sharing permissions.",
+      "status": "resolved"
+    },
+    {
+      "id": "S1",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Conversion reproducibility",
+      "evidence": [
+        "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
+        "research/qualification/methylation-silver-2026-12-26/test_source_positions.py",
+        "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json"
+      ],
+      "observation": "Across four Silver runs, the independent reviewer checked 28 ZIPs, 32 successful jobs and 96 table records. All 72 file identities per run and the public preflight agreed. Another comparison checked all 5,865 positions and 17,595 invented cells.",
+      "interpretation": "The common results establish technical reproducibility at these identities. The participant tables were discarded.",
+      "recommended_action": "Use the received reference without changing the six producer inputs or assuming new reuse permission.",
+      "status": "resolved"
+    },
+    {
+      "id": "S2",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Exact comparison after structural receiving",
+      "evidence": [
+        "research/qualification/methylation-silver-2026-12-26/check_replay.py",
+        "research/qualification/methylation-silver-2026-12-26/test_replay.py",
+        ".github/workflows/reusable-silver-normalize.yml",
+        "scripts/tests/test_methylation_silver.py"
+      ],
+      "observation": "An altered file digest with a recomputed handoff digest could pass structural receiving. Of 120 changed records, the standard receiver rejected 39 and the added check rejected the other 81. Independent timing and order changes passed.",
+      "interpretation": "Completeness and matching input identities alone do not establish the output. An explicit public hold can accompany a valid technical result.",
+      "recommended_action": "Compare every stable field against the single pinned reference, by compressed source identity. Preserve an explicit hold. Check the workflow order before uploading the summary.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR6",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Citation agreement and navigation",
+      "evidence": [
+        "scripts/layered_hybrid_graphrag.py",
+        "scripts/tests/test_public_graphrag_relevance.py"
+      ],
+      "observation": "Malformed evidence, duplicate identifiers and blank identifiers originally escaped checks. Rechecks cover 625 directed links, 596 citation sets and 19 evidence records. No held relationship is exposed.",
+      "interpretation": "A graph seal does not establish citation provenance or human relevance.",
+      "recommended_action": "Compare against the source graph and keep all query modes on the same index.",
+      "status": "resolved"
+    },
+    {
+      "id": "GR7",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Dataset admission and changed environment",
+      "evidence": [
+        "scripts/factorial_pipeline.py",
+        "scripts/tests/test_factorial_pipeline.py"
+      ],
+      "observation": "The older run treated two singleton references as datasets. The revised offline plan holds both. Changing only the publication workflow changed all 450 execution identities. No previous cell was reused. All other dispositions agree.",
+      "interpretation": "Stream references cannot establish standalone datasets. ID reuse across different contracts would misstate technical coverage.",
+      "recommended_action": "Require the correct descriptor kind. Recompute the full plan and keep the historical plan separate. One omitted shard scheduled eight cases and preserved 33 valid cache hits.",
+      "status": "resolved"
+    },
+    {
+      "id": "H1",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Receiving on current protected main",
+      "evidence": [
+        "research/qualification/methylation-silver-2026-12-26/README.md",
+        ".github/workflows/medallion-graphrag-orchestrator.yml"
+      ],
+      "observation": "These implementation changes have their own source and runtime identities. Runs from PR 486 cover its original Silver and graph code only.",
+      "interpretation": "Historical checks do not establish protected receiving of a changed implementation.",
+      "recommended_action": "Require the installed native commit, exact hosted jobs and receiving-main results. Keep scientific and independent relevance gates separate.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "GR1",
+    "GR2",
+    "GR3",
+    "GR4",
+    "GR5",
+    "S1",
+    "S2",
+    "GR6",
+    "GR7",
+    "H1"
+  ],
+  "strongest_alternative_explanation": "A complete-looking report may repeat a parser error, ignore a failed attempt, use a stale source or hide an omitted family. A membership check alone can conceal duplicate dimension rows.",
+  "attempted_falsification": "Replace table and handoff hashes together, alter source or query identities, use repeated rows, swap table order, count a reference as a dataset, reuse a prior session, change directed evidence and preserve later failures.",
+  "decision_impact": "Accept the repairs for hosted verification only. Preserve missing scientific or provider evidence as held.",
+  "decision": "accept_engineering_candidate_subject_to_receiving",
+  "limitations": [
+    "No new raw, clinical, subject-level, mapping or scientific authority. No release authorized by this record.",
+    "This is engineering evidence. R02 checked accounting only. There was no clinical review or new numerical, relevance or N0–N3 scientific determination.",
+    "The historical aggregate link is optional on unrelated snapshots. Its inclusion was checked on the actual metadata build.",
+    "Receipt reconciliation checks technical attestations. It cannot re-read discarded participant Parquet files."
+  ],
+  "previous_failure_evidence": {
+    "run_id": 51917246046,
+    "run_attempt": 1,
+    "revision": "1436b21f7563d538cae2de8b7f45caaf55f319cb",
+    "head": "85ac1b1d14030cd67906a89d9bc066380b59bbf3",
+    "selected_failed_shards": [
+      {
+        "shard": "large-beta",
+        "job_id": 160520104447,
+        "job_conclusion": "failure",
+        "artifact_id": 17900654644,
+        "artifact_digest": "sha256:8c6f05a1577d51e2e3de0ab00c9579488099005b1422c209f3201c08c278c26a",
+        "artifact_bytes": 759,
+        "member_sha256": "42ff40a048d56573c1315ad90342a06bca67993af031946e7a5ab49d0759c4a4",
+        "failure": "OutOfMemoryException"
+      },
+      {
+        "shard": "large-series",
+        "job_id": 160520104481,
+        "job_conclusion": "failure",
+        "artifact_id": 17901101953,
+        "artifact_digest": "sha256:81cf511b8b2930065bdf50d489cc3623cd1314aed17bfb18a9c9a0cc9e8e7e9b",
+        "artifact_bytes": 778,
+        "member_sha256": "74aa8ce7d470a412f59bb4b0951e3c7c678a45e7fd5734c0292d600f71d877f1",
+        "failure": "OutOfMemoryException"
+      },
+      {
+        "shard": "large-signal",
+        "job_id": 160520104548,
+        "job_conclusion": "failure",
+        "artifact_id": 17900988453,
+        "artifact_digest": "sha256:2a8a2ff8d7ae3072612a45bb305e7ef96689c1770581a39eb0caf29573df5fb9",
+        "artifact_bytes": 759,
+        "member_sha256": "cd8fed3e2696935d662f2547485cc29705dbd1727105e9075c3ce4b958a2cf49",
+        "failure": "OutOfMemoryException"
+      }
+    ],
+    "verified_tables": 21,
+    "failed_tables": 3,
+    "verified_source_bytes": 2176167624,
+    "verified_measurement_cells": 851680542,
+    "verified_joined_rows": 500645956,
+    "scope": "Replayed all six original archives and payload hashes before retry. Only the three failure identities are repeated here."
+  },
+  "offline_replay": {
+    "duckdb": "2.0.1",
+    "factorial_metadata": {
+      "counts": {
+        "failed": 0,
+        "held": 302,
+        "metadata_completed": 41,
+        "not_applicable": 107,
+        "not_executed": 0,
+        "skipped_cached": 0
+      },
+      "replay": {
+        "held": 302,
+        "not_applicable": 107,
+        "scheduled": 0,
+        "skipped_cached": 41
+      },
+      "shard_count": 8,
+      "total_cells": 450
+    },
+    "gold_synthetic": {
+      "counts": {
+        "cached": 0,
+        "failed": 2,
+        "held": 0,
+        "missing": 0,
+        "passed": 3
+      },
+      "rows": 5,
+      "unexecuted_holds": 2,
+      "unique_fresh_families": 2
+    },
+    "graph_metadata": {
+      "edges": 683,
+      "embedding_backend": "deterministic_hash_projection_v1",
+      "lexical_postings": 7261,
+      "nodes": 709,
+      "source_files": 154
+    },
+    "publication": false,
+    "pyarrow": "26.0.1",
+    "qualify": {
+      "joined_rows": 2
+    },
+    "scientific_admission": false,
+    "scope": "offline_engineering_check"
+  },
+  "checks": [
+    "CPython 3.15.2, PyArrow 26.0.1, DuckDB 2.0.1",
+    "python -m unittest scripts.tests.test_methylation_silver",
+    "python -m unittest discover -s research/qualification/methylation-silver-2026-12-26 -p 'test_*.py'",
+    "python -m unittest scripts.tests.test_public_graphrag_relevance scripts.tests.test_layered_hybrid_graphrag scripts.tests.test_graphrag_snapshot scripts.tests.test_factorial_pipeline scripts.tests.test_gold_result_index scripts.tests.test_scientific_tranche_pipeline scripts.tests.test_modular_workflows",
+    "actionlint .github/workflows/medallion-graphrag-orchestrator.yml .github/workflows/reusable-silver-normalize.yml .github/workflows/reusable-graphrag-build.yml",
+    "Ran the new handoff check against all four successful Silver job sets. The focused suites passed 40 qualification tests and 115 planner, graph, result and workflow tests."
+  ],
+  "ordered_comparison": {
+    "cells_per_run": 450,
+    "changed_dispositions": [
+      [
+        "clinical_toxinology",
+        "v01_clinical_clinical_aggregate_reference",
+        "v01_clinical_clinical_aggregate_reference",
+        "scheduled",
+        "held",
+        "held"
+      ],
+      [
+        "pgx_corpus_replay",
+        "t06_host_response_pgx_reference_reference",
+        "t06_host_response_pgx_reference_reference",
+        "scheduled",
+        "held",
+        "held"
+      ]
+    ],
+    "citation_sets": 596,
+    "citations_sha256": "d4735a4ac0e8002a676b74a0dd85bfa89e9fe91346a130758352881382f27493",
+    "cohort_and_file_audit_cases": 4,
+    "counts": {
+      "failed": 0,
+      "held": 302,
+      "metadata_completed": 41,
+      "not_applicable": 107,
+      "not_executed": 0,
+      "skipped_cached": 0
+    },
+    "disposition_sha256": "d39f4c7a4e21bbfec6f7d69edc73f6bac3a77f8e1479f3a142a9649ba4070698",
+    "evidence_records": 19,
+    "plan_sha256": "1e4c826e5718689709fcfd482897747dbd9114f12179758bcc6478a0e1a763e6",
+    "prior_plan_sha256": "ef7af930cf7722db3dafce8ede46eb4f58cbb30bb063fcb091abbf31274054fc",
+    "publication_verified": false,
+    "replay": {
+      "held": 302,
+      "not_applicable": 107,
+      "scheduled": 0,
+      "skipped_cached": 41
+    },
+    "scientific_admission": false,
+    "scope": "offline_metadata_only",
+    "separate_shards": 8,
+    "snapshot_id": "7cabf63358a9bc90d2899b5d69c91e3f12015c2969e5bc09cc067e5341806a11",
+    "source_approved_directed_links": 625
+  },
+  "previous_checkpoint": {
+    "protected_merge": {
+      "base": "626303cb1085811d42dd88779771602447f9468d",
+      "changed_files": 8,
+      "commit": "5f2a483e74a84334928e71ce64f747322e67205a",
+      "head": "0469a6a4d554c0ed861d86cc8e7473ac06c29444",
+      "head_branch": "archive/bronze-continuation-20261226",
+      "merged": true,
+      "merged_at": "2026-12-26T09:46:19Z",
+      "number": 485
+    },
+    "tree": "ba7c897003a0639332d7272b7ad2bb90ff0e2937",
+    "strict_run": 51930184212,
+    "registered_readback": {
+      "workflow_conclusion": "failure",
+      "hosted_pipeline_conclusion": "failure",
+      "scope": "Bronze steps only. Both later artifact preservation steps failed and hosted-catalogue failed.",
+      "source_revision": "5f2a483e74a84334928e71ce64f747322e67205a",
+      "archives": [
+        {
+          "name": "publisher-strict-gate-5f2a483e74a84334928e71ce64f747322e67205a-51930184276-1",
+          "job_id": 160557174998,
+          "id": 17906190201,
+          "size": 376,
+          "digest": "sha256:ad5ea2223d5d4305a93e39f502d22254b34704e49780d7ec1d60f2868f11b383"
+        },
+        {
+          "name": "bronze-reconciliation-5f2a483e74a84334928e71ce64f747322e67205a-51930184276-1",
+          "job_id": 160561359492,
+          "id": 17905253819,
+          "size": 104850,
+          "digest": "sha256:bf0faf2520a8d4f38ab7396fdfd9dcaffac0fe3a237519a2e68c54ea32cbb9e2"
+        },
+        {
+          "name": "hf-experiment-pipeline-5f2a483e74a84334928e71ce64f747322e67205a-51930184276-1",
+          "job_id": 160561359492,
+          "id": 17905458212,
+          "size": 110281,
+          "digest": "sha256:092d4ad4276478e7f8ebb64a435dc1b17e89733f79747e510208a68247b1fc84"
+        }
+      ],
+      "run_id": 51930184276,
+      "evidence": {
+        "existing": 43,
+        "reused": 7,
+        "published": 0,
+        "bronze": {
+          "declared_entries": 330,
+          "distinct_bytes": 51250430579,
+          "distinct_objects": 328,
+          "distinct_paths": 325,
+          "registered": 37,
+          "repeated_entries": 2,
+          "transfer_complete": true,
+          "verified_distinct_bytes": 51250430579,
+          "verified_distinct_objects": 328,
+          "verified_entries": 330,
+          "verified_releases": 37
+        },
+        "inventory_revision": "f18d5ffab7403a6158f4a767e44ee6b70550612a",
+        "plan_sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4",
+        "whole_archive_complete": false
+      },
+      "strict": {
+        "schema_version": 1,
+        "status": "passed",
+        "source_revision": "5f2a483e74a84334928e71ce64f747322e67205a",
+        "strict_workflow_id": 426826710,
+        "strict_run_id": 51930184212,
+        "strict_run_attempt": 1,
+        "strict_status": "completed",
+        "strict_conclusion": "success",
+        "polls": 37,
+        "elapsed_seconds": 746.927,
+        "scientific_admission": false
+      },
+      "receiving_sha256": "9ed9cc08ee8ae4580323181c31265273035007b83f758c5afed066054f62e761"
+    }
+  },
+  "prior_receiving": {
+    "protected_merge": {
+      "base": "5f2a483e74a84334928e71ce64f747322e67205a",
+      "changed_files": 17,
+      "commit": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "head": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+      "head_branch": "feat/t08-reviewed-methylation-release-20261226",
+      "merged": true,
+      "merged_at": "2026-12-26T10:06:31Z",
+      "number": 486
+    },
+    "provider_test_merge": {
+      "commit": "32d4697d6138bca22a343d5b0fdc5c9f7461a393",
+      "parents": [
+        "5f2a483e74a84334928e71ce64f747322e67205a",
+        "6d794e877e1c58bec4ef64792eb71308d2dece99"
+      ],
+      "tree": "d509117ceec29fbbc211dc91d0ebd9dde626601b"
+    },
+    "pr_strict_run": 51931989809,
+    "main_strict_run": 51932342225,
+    "registered_readback": {
+      "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "archives": [
+        {
+          "name": "publisher-strict-gate-6fd9cca998ceb7980f2213c3b24b3c8580ebc39f-51932342341-1",
+          "job_id": 160564775801,
+          "id": 17906347611,
+          "size": 376,
+          "digest": "sha256:7bea8050f5b5f1de927e82301a683aa19d427ccf13fb3b8e0d043e13c1ae74ff"
+        },
+        {
+          "name": "bronze-reconciliation-6fd9cca998ceb7980f2213c3b24b3c8580ebc39f-51932342341-1",
+          "job_id": 160569912622,
+          "id": 17906223526,
+          "size": 104857,
+          "digest": "sha256:bb877c35dff35a35ae71bf67f734d090d7a4c85bc1a6389762ab84fd118b6e10"
+        },
+        {
+          "name": "hf-experiment-pipeline-6fd9cca998ceb7980f2213c3b24b3c8580ebc39f-51932342341-1",
+          "job_id": 160569912622,
+          "id": 17906238377,
+          "size": 165653,
+          "digest": "sha256:d35f6b8bd9a4695b1fea8ec1cf1755273de6c10dc6853c1752f7a12e633875dd"
+        }
+      ],
+      "run_id": 51932342341,
+      "evidence": {
+        "existing": 43,
+        "reused": 7,
+        "published": 0,
+        "bronze": {
+          "declared_entries": 330,
+          "distinct_bytes": 51250430579,
+          "distinct_objects": 328,
+          "distinct_paths": 325,
+          "registered": 37,
+          "repeated_entries": 2,
+          "transfer_complete": true,
+          "verified_distinct_bytes": 51250430579,
+          "verified_distinct_objects": 328,
+          "verified_entries": 330,
+          "verified_releases": 37
+        },
+        "inventory_revision": "f18d5ffab7403a6158f4a767e44ee6b70550612a",
+        "plan_sha256": "0afdbe56c405ce927821faa84f1d57c08363f3eff5d821aafe63761df1c9f6d4",
+        "whole_archive_complete": false
+      },
+      "strict": {
+        "schema_version": 1,
+        "status": "passed",
+        "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+        "strict_workflow_id": 426826710,
+        "strict_run_id": 51932342225,
+        "strict_run_attempt": 1,
+        "strict_status": "completed",
+        "strict_conclusion": "success",
+        "polls": 43,
+        "elapsed_seconds": 867.616,
+        "scientific_admission": false
+      },
+      "receiving_sha256": "b4a0d7dd425916d77cf539f338b0c5d5284fd437d1d9d7c7ed8bbcb0b7b92637"
+    },
+    "prior_silver": {
+      "path": "research/qualification/methylation-silver-2026-12-26/conversion-receiving.json",
+      "sha256": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec"
+    },
+    "reference": {
+      "path": "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
+      "sha256": "4023e74b45a3ac8097af274067aac1e974c47b10b03d457d85a0e8b208fd7c4a"
+    },
+    "stable_records_sha256": "480ae6f5611f72895c73dbc5335325160b5772565588db02198f906e882313fb",
+    "comparison_method": "For each run, compare all technical table records by compressed source SHA-256 after excluding the listed transfer and timing fields. Hash the resulting object as compact key-sorted Python JSON. Compare both summary payloads except run, attempt, checkout and shard references. Independently reconstruct each using the six actual provider artifacts.",
+    "silver": [
+      {
+        "run_id": 51931989803,
+        "attempt": 1,
+        "checkout": "32d4697d6138bca22a343d5b0fdc5c9f7461a393",
+        "head": "6d794e877e1c58bec4ef64792eb71308d2dece99",
+        "event": "pull_request",
+        "workflow_conclusion": "cancelled",
+        "silver_jobs": "success",
+        "qualification_job": 160562995490,
+        "receipts": [
+          {
+            "shard": "additional",
+            "job_id": 160563225945,
+            "artifact_id": 17906750960,
+            "artifact_sha256": "1691c5df367d2ea3fe7ca24c4aed221f9bdc6bed42caff99d00a4482f9e9292b",
+            "member_sha256": "9b2fc70d4d93b71b661b04a21f805be7d4d6b1aaf70e3e040eae8abc1b020e0a"
+          },
+          {
+            "shard": "core",
+            "job_id": 160563225958,
+            "artifact_id": 17905708559,
+            "artifact_sha256": "45f57342a1ed06b6d105964f9bddcf12e29b89e3fe4a81ee795367ad785b792f",
+            "member_sha256": "571a4a53ee677fc897f604415ef0e8e52da7a5916761a3ff3cb90005ee74135d"
+          },
+          {
+            "shard": "large-beta",
+            "job_id": 160563225966,
+            "artifact_id": 17906710393,
+            "artifact_sha256": "12716f6d6329292b9ee1f1462f2ace5e09d1ff4fc0187796cf84f9b6fa16d505",
+            "member_sha256": "6e7dd9ed359b09c8be876bc3abe4f1762729548f02f90dfd3614185c16df38d0"
+          },
+          {
+            "shard": "large-series",
+            "job_id": 160563225980,
+            "artifact_id": 17906296841,
+            "artifact_sha256": "0d802cbb4f40a1b54c057ff4e307d1faf007496b14ef6fbb560cede47cd043ad",
+            "member_sha256": "5564dfe601a67cbe9446f64d0942c794f4c475d59e75a3e5c3afa28f965809b1"
+          },
+          {
+            "shard": "large-signal",
+            "job_id": 160563225969,
+            "artifact_id": 17905933693,
+            "artifact_sha256": "5ac0aa4d850ed1e600e865e33bed64f29725e22b2b11ad7941dfadf69bf54bee",
+            "member_sha256": "c75d28c2c0c155454368042ac48f9c2945c82cd332756d00d40a30835c93aae6"
+          },
+          {
+            "shard": "primary",
+            "job_id": 160563225960,
+            "artifact_id": 17905509236,
+            "artifact_sha256": "1c0809fed092489ae9bd477c47ea70fe647316cd52f92c855d3682dfd005cb1c",
+            "member_sha256": "9be6b153a5324d2fe61cb861f4b73fb7caff9f4d7e9f944343d30d9e7116de32"
+          },
+          {
+            "shard": "summary",
+            "job_id": 160567474133,
+            "artifact_id": 17905669561,
+            "artifact_sha256": "c6db01dd62c794135e796bef88baa440cd5a9fffb8e2c286b393bc5aff48dfc5",
+            "member_sha256": "ae433aa15c130c89313a79d79fd3368c0d1951adcf1f45accb9996d587c6afcd"
+          }
+        ]
+      },
+      {
+        "run_id": 51932859606,
+        "attempt": 1,
+        "checkout": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+        "head": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+        "event": "workflow_dispatch",
+        "workflow_conclusion": "success",
+        "silver_jobs": "success",
+        "qualification_job": 160565697198,
+        "receipts": [
+          {
+            "shard": "additional",
+            "job_id": 160565815254,
+            "artifact_id": 17906028200,
+            "artifact_sha256": "c10cddbe515eaee22311ac164927995b406a0a409440ade30763fc15acf1e276",
+            "member_sha256": "6e5e77f3044754d61111ee904a5a48cfd579cf3c26cd348411796886d76daa6f"
+          },
+          {
+            "shard": "core",
+            "job_id": 160565815272,
+            "artifact_id": 17906711543,
+            "artifact_sha256": "dc757b06340969a08cb32821e7e7228bfe9b53c39bb35fcdbd08c1878c20d832",
+            "member_sha256": "874ce5f2d2442ee560b750757e0ae194f54115c09c77b025ac0dae350e73d8b8"
+          },
+          {
+            "shard": "large-beta",
+            "job_id": 160565815305,
+            "artifact_id": 17906522845,
+            "artifact_sha256": "fe77bb3062113d86c210bb0f6eb79d3a5d30e2f00fafedd6a250e96eb1db18a7",
+            "member_sha256": "b789e5c45cb58f019358a0c85b430311d4ee4a0f1f89b09e9011cc7d94c5fb15"
+          },
+          {
+            "shard": "large-series",
+            "job_id": 160565815315,
+            "artifact_id": 17906556681,
+            "artifact_sha256": "313b2652757b06324ff643da2bbbe4b67755aa6dcf89186bebb7066b1f1e4dc9",
+            "member_sha256": "cecffcfbf185fe20405d33ab24f7a7a9dc0e8e382b63c225b7f96f9027c4e944"
+          },
+          {
+            "shard": "large-signal",
+            "job_id": 160565815291,
+            "artifact_id": 17905863409,
+            "artifact_sha256": "fb9b03cdfa78ee51a27dccc436b62f2cd1cb25e23c217739de7814e46f13a968",
+            "member_sha256": "8349f60f0eb187a0ca63820cd8160fd12196f8d9bc341228e3477e3168ec5275"
+          },
+          {
+            "shard": "primary",
+            "job_id": 160565815311,
+            "artifact_id": 17906139163,
+            "artifact_sha256": "55e288792d53b13a73cfb3a02b607b5a59274ed7396d7015e331215eba0af202",
+            "member_sha256": "c91a20639409c6da93392e669b7f7afca84a1a7f7780c352fb9d0fb4b146587e"
+          },
+          {
+            "shard": "summary",
+            "job_id": 160570147088,
+            "artifact_id": 17906508843,
+            "artifact_sha256": "82bb1a32fe11cde82c4e24dc1e5a0d5c3cc3d7cfa2f0f41bf0e481f8c5d5dd58",
+            "member_sha256": "30b0d6fed4150252930cb9f57296b11cb615696dfdb02862bc35e0f5dc09bc0b"
+          }
+        ]
+      }
+    ],
+    "graph_replay": {
+      "run_id": 51932859606,
+      "attempt": 1,
+      "head_sha": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+      "tree": "d509117ceec29fbbc211dc91d0ebd9dde626601b",
+      "archives": [
+        {
+          "name": "medallion-graphrag-snapshot-1",
+          "artifact_id": 17906727291,
+          "job_id": 160570221436,
+          "sha256": "42a8610420f089c997787f6b4d7df9a8e1343da514d91a63bbcbfa3b0995f779",
+          "bytes": 165926
+        },
+        {
+          "name": "medallion-factorial-reconciliation-1",
+          "artifact_id": 17907600025,
+          "job_id": 160571935483,
+          "sha256": "fd1046df1f1acc3c1d53612c15687a1d17fc7f9df868e7054934a16abee4c7cd",
+          "bytes": 115659
+        },
+        {
+          "name": "medallion-tranche-receipt-methylation_cpg-0-1",
+          "artifact_id": 17907130819,
+          "job_id": 160571542683,
+          "sha256": "270b8fbc9a67d752701ab1c75ab9701ff878b617ee1a9eb82088ed126dae6489",
+          "bytes": 1858
+        },
+        {
+          "name": "medallion-tranche-receipt-methylation_cpg-1-1",
+          "artifact_id": 17906782214,
+          "job_id": 160571542745,
+          "sha256": "d40f4aac9a40d283992eccedd9682554913844b0a50d19a17b4f6e6112af9ffe",
+          "bytes": 1854
+        },
+        {
+          "name": "medallion-tranche-receipt-methylation_cpg-2-1",
+          "artifact_id": 17907145777,
+          "job_id": 160571639051,
+          "sha256": "9c1204c546287594d89df0542e0faa7086914a9a30e7934b1c13bdc356239593",
+          "bytes": 1235
+        },
+        {
+          "name": "medallion-tranche-receipt-regional_pathway-0-1",
+          "artifact_id": 17906926424,
+          "job_id": 160571651348,
+          "sha256": "e3fea77cc3814764945d7b287cddcfe47d5054a4b8e91f98de91700e8d2569b7",
+          "bytes": 1857
+        },
+        {
+          "name": "medallion-tranche-receipt-regional_pathway-1-1",
+          "artifact_id": 17906841615,
+          "job_id": 160571728739,
+          "sha256": "556bbbf78fe1e103ff3f152ca3108b2bdfb8d1b002996bc180764640d23a7d4b",
+          "bytes": 1855
+        },
+        {
+          "name": "medallion-tranche-receipt-regional_pathway-2-1",
+          "artifact_id": 17907470124,
+          "job_id": 160571728977,
+          "sha256": "fc494e2c8c520a40502602eef28dca4547123b0aa07abd8cc91e47ce9f6509aa",
+          "bytes": 1238
+        },
+        {
+          "name": "medallion-tranche-receipt-transcriptomics_response-0-1",
+          "artifact_id": 17907320769,
+          "job_id": 160571800775,
+          "sha256": "ec3c51abedaa68fce644442344602703667f378a6598bcd1eca6007b54f38361",
+          "bytes": 1458
+        },
+        {
+          "name": "medallion-tranche-receipt-venom_proteomics-0-1",
+          "artifact_id": 17907021205,
+          "job_id": 160571811656,
+          "sha256": "15cf27375ced542688378f89773b0b02538bc3bf927a66780e1e38cf7a44e389",
+          "bytes": 1128
+        },
+        {
+          "name": "medallion-tranche-receipt-clinical_toxinology-0-1",
+          "artifact_id": 17906823293,
+          "job_id": 160571867410,
+          "sha256": "ffddbc0457a7a165dd6afe892d267d01f16587d8a009a214a0b0c9121323f85e",
+          "bytes": 1140
+        },
+        {
+          "name": "medallion-tranche-receipt-pgx_corpus_replay-0-1",
+          "artifact_id": 17905879475,
+          "job_id": 160571875327,
+          "sha256": "9058a702b9e0c6169bd8fb585ec83783457dd92244ed45342ce965eb07de414d",
+          "bytes": 1140
+        },
+        {
+          "name": "medallion-scientific-reconciliation-51932859606-1",
+          "artifact_id": 17907430284,
+          "job_id": 160571617470,
+          "sha256": "a1357286fe57d33aa643e6175b9c6656a4dfbe9fec1b3a0eda62afaa372ce147",
+          "bytes": 672
+        },
+        {
+          "name": "graph-biomedical-qualification-6fd9cca998ceb7980f2213c3b24b3c8580ebc39f-51932859606-1",
+          "artifact_id": 17907246121,
+          "job_id": 160570221456,
+          "sha256": "f23fabfb77e2b4b60f6098fc9da53eaa2a16c662083c99f5d65a908636a47cef",
+          "bytes": 2630035
+        }
+      ],
+      "cells": 450,
+      "plan_sha256": "8cabb3486bd0dfff1f4c6c0dbc847ce70b1420705a38d0d4fbbca6a9e749dc98",
+      "counts": {
+        "failed": 0,
+        "held": 300,
+        "metadata_completed": 43,
+        "not_applicable": 107,
+        "not_executed": 0,
+        "skipped_cached": 0
+      },
+      "scientific_counts": {
+        "cached": 0,
+        "failed": 0,
+        "held": 2,
+        "missing": 0,
+        "passed": 0
+      },
+      "scientific_admission": false,
+      "fresh_numerical_families": 0,
+      "cold_offline_receipt_sha256": "b027f903e57f0c260b36bb570b563bc87838d4c16e6a7ac26055ababad50efc0",
+      "qualified_snapshot_id": "e27b9458efe6f612ed9c02936a9eea3f2caa9702dc5bf0a206ee609e73c47f17"
+    },
+    "qualification_limits": "The PR workflow was cancelled after all eight Silver jobs. Graph and metadata acceptance here uses the separate run on main. The earlier three conversion failures remain recorded."
+  }
+}

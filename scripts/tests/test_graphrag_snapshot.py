@@ -231,6 +231,10 @@ class GraphSnapshotTests(unittest.TestCase):
         self.assertEqual(paths, sorted(set(paths)))
         self.assertTrue(set(snapshot.CODE).issubset(paths))
         self.assertIn("research/registries/dataset-rights.json", paths)
+        self.assertIn(
+            snapshot.graph.sfl.received_public_aggregate(self.root)["receipt_path"], paths
+        )
+        self.assertIn(snapshot.graph.dbi.archive.CATALOGUE_PATH, paths)
         self.assertTrue(any(path.startswith("conductor/work-packages/") for path in paths))
         for row in actual:
             raw = (self.root / row["path"]).read_bytes()
@@ -560,6 +564,18 @@ class GraphSnapshotTests(unittest.TestCase):
 
         with mock.patch.object(snapshot.dense, "encode", side_effect=encode):
             result = snapshot.query(indexed, "public metadata", self.work / "cache")
+            dense = snapshot.query(indexed, "public metadata", self.work / "cache", mode="dense")
+            with self.assertRaisesRegex(ValueError, "study evidence"):
+                snapshot.query(
+                    indexed, "public metadata", self.work / "cache", evidence_root=self.root
+                )
+        self.assertEqual(result["mode"], "hybrid")
+        self.assertEqual(dense["mode"], "dense")
+        self.assertEqual(dense["query_sha256"], result["query_sha256"])
+        self.assertTrue(dense["results"])
+        self.assertTrue(all("citations" not in hit for hit in dense["results"]))
+        with self.assertRaisesRegex(ValueError, "vector ranking"):
+            snapshot.query(indexed, "public metadata", self.work / "cache", mode="identifier")
         self.assertEqual(result["snapshot_id"], candidate["snapshot_id"])
         self.assertTrue(result["results"])
         self.assertFalse(result["scientific_admission"])

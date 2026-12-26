@@ -50,7 +50,7 @@ PYARROW_VERSION = "26.0.1"
 DUCKDB_VERSION = "2.0.1"
 ENCODER_PYTHON = "3.12.16"
 REPLAY_TOLERANCE = 1e-6
-LAYERS = ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context")
+LAYERS = graph.INPUT_LAYERS
 CODE = (
     "scripts/graphrag_snapshot.py",
     "scripts/layered_hybrid_graphrag.py",
@@ -63,6 +63,8 @@ CODE = (
     "scripts/model_eval.py",
     "scripts/publisher_strict_gate.py",
     "tools/hf-release/publisher.py",
+    "tools/hf-release/envenomation_archive.py",
+    graph.dbi.archive.CATALOGUE_PATH,
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
     "tools/dense-retrieval/model-lock.json",
@@ -129,6 +131,11 @@ def source_inventory(root: Path) -> list[Record]:
         for field in ("pipeline_manifest", "source_dispositions", "envenomation_coverage")
     )
     names.update(row["current_pin"] for row in inventory["external_snapshots"].values())
+    coverage = read_record(root / inventory["envenomation_coverage"])
+    names.update(row["path"] for row in coverage["evidence_files"])
+    aggregate = graph.sfl.received_public_aggregate(root)
+    if aggregate:
+        names.add(aggregate["receipt_path"])
     studies = read_record(root / graph.sgs.PLAN)
     names.update(row["path"] for row in studies["evidence"])
     packages = root / "conductor/work-packages"
@@ -836,10 +843,18 @@ def qualify_remote(candidate: Record, hub_revision: str, root: Path = ROOT) -> R
 
 
 def query(
-    snapshot: Record, text: str, cache: Path, *, offline: bool = True, top_k: int = 5
+    snapshot: Record,
+    text: str,
+    cache: Path,
+    *,
+    offline: bool = True,
+    top_k: int = 5,
+    mode: str = "hybrid",
+    evidence_root: Path | None = None,
 ) -> Record:
     """Encode the query with the same fixed model; never project hashes into a learned index."""
     require(0 < len(text.encode()) <= 4096, "query exceeds its bound")
+    require(mode in ("dense", "hybrid"), "learned query requires a vector ranking mode")
     ok, errors = graph.verify_graph_gate(snapshot)
     require(ok, "query graph gate failed: " + "; ".join(errors))
     identity = graph.validate_dense_index(snapshot)
@@ -859,8 +874,15 @@ def query(
         "snapshot_id": snapshot["snapshot_id"],
         "embedding_identity": identity,
         "query_sha256": queries["queries_sha256"],
+        "mode": mode,
         "results": graph.hybrid_query(
-            snapshot, text, top_k=top_k, query_vector=vector, embedding_identity=identity
+            snapshot,
+            text,
+            top_k=top_k,
+            query_vector=vector,
+            embedding_identity=identity,
+            mode=mode,
+            evidence_root=evidence_root,
         ),
         "independent_retrieval_qualified": False,
         "scientific_admission": False,
@@ -880,6 +902,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--query", default="")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--mode", choices=("dense", "hybrid"), default="hybrid")
+    parser.add_argument("--with-evidence", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "query":
@@ -891,6 +915,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.cache_dir,
                 offline=args.offline,
                 top_k=args.top_k,
+                mode=args.mode,
+                evidence_root=args.root if args.with_evidence else None,
             )
         else:
             if args.output_dir is None or args.source_revision is None:

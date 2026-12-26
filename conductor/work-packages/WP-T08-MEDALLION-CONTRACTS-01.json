@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive PR 484 methylation conversion evidence and publish only the reviewed, content-addressed GSE299394 engineered-cell Silver tables and factual 50-file index. Preserve all study and participant holds.",
+  "objective": "Receive the protected Silver checks for PR 486, compare each new matrix with the reviewed files and counts, and verify graph provenance, retrieval and all metadata case dispositions. Keep disclosure, publication, analytical and relevance decisions separate.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/t08-reviewed-methylation-release-20261226",
+  "branch": "receiving/verified-medallion-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -42,7 +42,12 @@
     "Use the existing hosted read-only Silver workflow for source qualification and bounded typed conversion. Verify complete source bytes before promotion, retain source units, explicit missingness and mapping holds, and test Parquet contents with actual DuckDB joins. Retain only aggregate technical receipts for participant sources.",
     "Publish only a separately reviewed non-participant projection through the existing trusted OIDC writer. Require current-main Strict, runtime verification, exact source and derivation identities, no replacement, complete immutable byte verification and actual remote queries. Distinguish the working plan from received tables and scientific admission.",
     "Carry the independently protected PR 481 Nextflow receipt and release its reservation. Leave production, scientific and other stream decisions with their existing owners.",
-    "Require a successful exact six-job replay of the PR 484 technical qualification on the merged revision, with byte-identical projections and a separate disclosure check. The only numerical source eligible for the existing protected publisher is GSE299394. Require unchanged derivation code, a fixed normalization profile, a successful dry comparison, complete immutable readback and an actual remote DuckDB join. Expose received addresses only after delivery."
+    "Require a successful exact six-job replay of the PR 484 technical qualification on the merged revision, with byte-identical projections and a separate disclosure check. The only numerical source eligible for the existing protected publisher is GSE299394. Require unchanged derivation code, a fixed normalization profile, a successful dry comparison, complete immutable readback and an actual remote DuckDB join. Expose received addresses only after delivery.",
+    "Require both deterministic graph indexes to match their input nodes. Bind historical aggregate readback to the exact release, reject stale success, incomplete result families or mismatched provider archives, and retain failed attempts. No scientific or participant publication is granted.",
+    "Compare exact identifier, lexical, vector and hybrid retrieval on sealed metadata. Suppress held relationships and support only directed citations tied to the exact public evidence. Human relevance, numerical admission and publication remain separate.",
+    "Use the existing Silver receiver and the exact verified-matrices.json record for the 24 original source matrices and 72 output identities. Exclude elapsed time, transfer retries and resource observations from the comparison. Preserve failed and held outcomes and all original publication conditions.",
+    "PR 486 received on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f with all 17 files matched. Silver jobs succeeded on 51931989803 before its cancellation. Main Strict 51932342225, medallion run 51932859606 and registered readback 51932342341 passed. Separate publishing evidence is required for remote addresses.",
+    "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open."
   ],
   "context": [
     "AGENTS.md",
@@ -64,7 +69,9 @@
     "research/source-access-ethics.md",
     "research/resources-hosting-reuse.md",
     "research/qualification/methylation-catalogue-2026-12-18/README.md",
-    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md"
+    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
+    "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
+    "research/qualification/methylation-silver-2026-12-26/verified-matrices.json"
   ],
   "writers": [
     {
@@ -144,7 +151,10 @@
         ".github/opengrep-reviewed-findings.json",
         "tools/hf-release/methylation_release.py",
         "tools/hf-release/tests/test_methylation_release.py",
-        "tools/hf-release/tests/test_pride_search_evidence.py"
+        "tools/hf-release/tests/test_pride_search_evidence.py",
+        "conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json",
+        "scripts/tests/test_public_graphrag_relevance.py",
+        "research/qualification/public-graphrag-relevance-2026-12-23/README.md"
       ]
     },
     {
@@ -228,7 +238,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "5f9eb01929816813481bee5c5359969266379e16e9802029476f98c42197ddf5"
+      "sha256": "1a2348d4f68b7d0f00373c15bd931feeaf804d4290da91bf80b49c31c6720f7b"
     },
     {
       "kind": "implementation",
@@ -259,6 +269,111 @@
       "kind": "acceptance",
       "path": "research/qualification/methylation-silver-2026-12-26/review.json",
       "sha256": "cb69f71b2b2f2d987db047a89e414b5e3810e649bb1ef8634d0072ffe831f2ab"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+      "sha256": "eef7c2341c96265f325947f17deb0cd51220be03cfd7aab4167d817dbc8c00a4"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/reusable-graphrag-build.yml",
+      "sha256": "d50bf06ca6e2b955bbffa50e7331c737c38aeffdf7a8c182f7c808b1465314bd"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/reusable-silver-normalize.yml",
+      "sha256": "553df085e2213a4bed33b923ac0311d1baf24c533c403ae53c0498f74ea68252"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/check_replay.py",
+      "sha256": "a032a20531066996e7c2eadf55a540fe2106df0eab204b47502363bb16dacc08"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/test_replay.py",
+      "sha256": "141e6e4e1cd47570b5a5c65850dec7534c4151a7f57778d6850eb457f37c79fc"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/test_source_positions.py",
+      "sha256": "028b6e7b5da6d07249b61d1cb7da72a236866b594d558e3fd461e59ccfb04139"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/factorial_pipeline.py",
+      "sha256": "d643eb27bb4853a9ec63da45ccd67d50b2d37d3dadcdd83cb30e47186cb3791c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/gold_result_index.py",
+      "sha256": "ef6bd97886e165550fd5220a8bf0de3e98cef6caca66ccfd18d5e46083b4bdd4"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/graphrag_snapshot.py",
+      "sha256": "38752299b75b2e6800cce5033c0139202322838ad1e8e90e04c71a933fc46a77"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/layered_hybrid_graphrag.py",
+      "sha256": "480c6904c330bba750075de4376b9699b31ae5181dfaabc180b5eeb84a036874"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/scientific_tranche_pipeline.py",
+      "sha256": "8aa054b6a13ad1c5c78047d599f3b0c374218b5a458fcd73460701b2af5c1d90"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_factorial_pipeline.py",
+      "sha256": "11e9ec007d2e31cac280725562ec057279e4cf05aa4ac42599a689ac4b3eb256"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_gold_result_index.py",
+      "sha256": "3f574ae87baac665b2ca9f5cd843f23d05fee6478d3f37211f61e9bbdb876712"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_graphrag_snapshot.py",
+      "sha256": "bcc9d783962dc3eba4c6d5d6cb2279a275a22616ee28eece38d78284bfc49d28"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_layered_hybrid_graphrag.py",
+      "sha256": "461efa5b67896b153207fee0a82170c4e0bea176581f32185c41402b503ce72e"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_methylation_silver.py",
+      "sha256": "7f425410f2d2571829d88dd68809fa8e6fa9ddac2fff0a1ffa401e660e2c6a22"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_modular_workflows.py",
+      "sha256": "304e4876cd539f10b54be6516dff4b439037c52599a457ab7a186d57163c2346"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_public_graphrag_relevance.py",
+      "sha256": "ac8b70f3c8590887b730772b8dae3a586425dd5e90065f0be8249d483dd1d428"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_scientific_tranche_pipeline.py",
+      "sha256": "6dd3dd00b2534595fd280c8b8ef6a54031750c3853a8840cab1ced494861bad9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
+      "sha256": "269a8d09ec9cdb7c7a161ff166680e8b4bfd5e91df6bcc0cb9b88e3da500cd43"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+      "sha256": "2b5f7276f4d36e8287ba71fb158095499b7825d6f11c9d299c3397ec4a00943c"
     }
   ],
   "exclusions": [
@@ -298,7 +413,8 @@
     "After PR 484, root returns this record and the T09 work record to WP-T09-ENVENOMATION-INTAKE-01 for the serial Bronze handoff. The Silver implementation, registration and receiving decisions stay with T08.",
     "T08/root resumes both work records from T09/root after PR 485 for this serial increment. Receive publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory for the fixed reviewed projection under the existing Silver job. Preserve current-main Strict, runtime controls, guarded-parent checks and no overwrite. Leave the Bronze recovery workflow, checkpoint and acquisition decisions unchanged.",
     "PR 484 entered main before its final checks completed. This follow-up requires actual receiving before publication. Extend the same T08 package after the read-only increment, keeping acquisition, participant tables, raw and sequencing methods, clinical annotation, gene inference and scientific decisions outside this handoff.",
-    "A full staged verification failed when an unclosed synthetic HTTP response emitted a warning in a later test. Receive only test_pride_search_evidence.py from T09 for fixture cleanup and verify the entire suite again. No search, source or production change."
+    "A full staged verification failed when an unclosed synthetic HTTP response emitted a warning in a later test. Receive only test_pride_search_evidence.py from T09 for fixture cleanup and verify the entire suite again. No search, source or production change.",
+    "The root integrator receives the public graph evaluation test and README with the roadmap record. Do not change publisher permissions, input measurements, source-profile hashes or numerical admission."
   ],
   "pull_request": null
 }

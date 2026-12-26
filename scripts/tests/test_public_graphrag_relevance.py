@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import copy
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
@@ -80,7 +80,8 @@ def fixture():
                 "source": "study:alpha",
                 "target": "release:alpha",
                 "relation": "documented_source",
-                "status": "verified",
+                "status": "confirmed",
+                "evidence": ["invented.source"],
             },
             {
                 "source": "study:alpha",
@@ -95,7 +96,9 @@ def fixture():
         for name, layer_edges in zip(names, edges, strict=True)
     }
     bm25, vectors = graph._build_indices(groups)
-    layers[names[2]].update(bm25_index=bm25, dense_vectors=vectors)
+    layers[names[2]].update(
+        bm25_index=bm25, dense_vectors=vectors, evidence=[{"id": "invented.source"}]
+    )
     layers["layer_3_gold_results"] = {"schema_version": 1, "edges": [], "receipts": []}
     return seal(
         {
@@ -109,52 +112,125 @@ def fixture():
     )
 
 
-def lexical_fixture(snapshot):
-    """Synthetic zero-vector ablation of the existing ranker, not a new BM25 engine."""
-    baseline = copy.deepcopy(snapshot)
-    vectors = baseline["layers"]["layer_2_study_context"]["dense_vectors"]
-    for key in vectors:
-        vectors[key] = [0.0] * graph.EMBED_DIM
-    return seal(baseline)
-
-
 class TestPublicGraphRagDevelopment(unittest.TestCase):
     def test_exact_public_metadata_controls_with_and_without_hash_channel(self):
         snapshot = fixture()
-        baseline = lexical_fixture(snapshot)
-        for index in (snapshot, baseline):
-            ok, errors = graph.verify_graph_gate(index)
-            self.assertTrue(ok, errors)
+        ok, errors = graph.verify_graph_gate(snapshot)
+        self.assertTrue(ok, errors)
+        for mode in ("lexical", "dense", "hybrid"):
             for query, expected in (
                 ("admissionledger", "release:alpha"),
                 ("populationledger", "release:beta"),
                 ("costledger", "study:beta"),
             ):
-                with self.subTest(query=query):
-                    hits = graph.hybrid_query(index, query, top_k=5)
+                with self.subTest(query=query, mode=mode):
+                    hits = graph.hybrid_query(snapshot, query, mode=mode, top_k=5)
                     ids = [row["node_id"] for row in hits]
                     self.assertLessEqual(len(ids), 5)
                     self.assertEqual(len(ids), len(set(ids)))
                     self.assertIn(expected, ids)
-                    self.assertEqual(hits, graph.hybrid_query(index, query, top_k=5))
+                    self.assertEqual(hits, graph.hybrid_query(snapshot, query, mode=mode, top_k=5))
+
+    def test_identifier_and_lexical_modes_do_not_mix_in_vectors(self):
+        snapshot = fixture()
+        with patch.object(graph, "_cosine", side_effect=AssertionError):
+            self.assertEqual(graph.hybrid_query(snapshot, "study", mode="identifier"), [])
+            self.assertEqual(graph.hybrid_query(snapshot, "inventedunknown", mode="lexical"), [])
+            for mode, query in (("identifier", "study:alpha"), ("lexical", "reviewledger")):
+                hits = graph.hybrid_query(snapshot, query, mode=mode)
+                self.assertEqual([hit["node_id"] for hit in hits], ["study:alpha"])
+        self.assertEqual(graph.hybrid_query(snapshot, "reviewledger", layers=[]), [])
+        for options in (
+            {"layers": ["layer_1_biological_anchors"] * 2},
+            {"layers": ["layer_3_gold_results"]},
+            {"mode": "other"},
+            {"mode": "lexical", "query_vector": [0.0]},
+            {"top_k": True},
+        ):
+            with self.assertRaises(ValueError):
+                graph.hybrid_query(snapshot, "reviewledger", **options)
 
     def test_empty_query_has_no_evidence(self):
         self.assertEqual(graph.hybrid_query(fixture(), "", top_k=5), [])
 
-    def test_neighbor_identity_does_not_establish_verified_relationship(self):
+    def test_held_and_unsupported_edges_are_absent_in_both_directions(self):
         snapshot = fixture()
-        hits = graph.hybrid_query(snapshot, "reviewledger", top_k=6)
-        hit = next(row for row in hits if row["node_id"] == "study:alpha")
-        self.assertIn("release:alpha", hit["neighbors"])
-        self.assertIn("release:beta", hit["neighbors"])
-        # The existing API exposes adjacency, including a held edge.
-        # A consumer must consult its typed source edge before citing a relationship.
         edges = snapshot["layers"]["layer_2_study_context"]["edges"]
-        supported = {
-            edge["target"]
-            for edge in edges
-            if edge["source"] == "study:alpha" and edge["status"] == "verified"
-        }
-        self.assertEqual(supported, {"release:alpha"})
-        self.assertNotIn("release:beta", supported)
+        for change in (
+            {"status": "held"},
+            {"status": "rejected"},
+            {"status": "unresolved"},
+            {"status": "confirmed", "evidence": ["unregistered"]},
+            {"status": "confirmed", "evidence": []},
+            {"status": "confirmed"},
+        ):
+            edges[1] = edges[1] | change
+            seal(snapshot)
+            hit = graph.hybrid_query(snapshot, "study:alpha", mode="identifier")[0]
+            self.assertEqual(hit["neighbors"], ["release:alpha"])
+            self.assertNotIn("citations", hit)
+            other = graph.hybrid_query(snapshot, "release:beta", mode="identifier")[0]
+            self.assertNotIn("study:alpha", other["neighbors"])
         self.assertFalse(snapshot["scientific_admission"])
+        with self.assertRaisesRegex(ValueError, "study evidence"):
+            graph.hybrid_query(snapshot, "reviewledger", evidence_root=ROOT)
+
+    def test_malformed_evidence_cannot_expose_a_neighbor(self):
+        for rows in (
+            None,
+            {},
+            [None],
+            [{}],
+            [{"id": ""}],
+            [{"id": "  "}],
+            [{"id": 2}],
+            [{"id": "x"}] * 2,
+        ):
+            snapshot = fixture()
+            study = snapshot["layers"]["layer_2_study_context"]
+            study["evidence"] = rows
+            study["edges"][0]["evidence"] = [""]
+            seal(snapshot)
+            with self.subTest(evidence=rows):
+                self.assertFalse(graph.verify_graph_gate(snapshot)[0])
+                with self.assertRaisesRegex(ValueError, "study evidence"):
+                    graph.hybrid_query(snapshot, "study:alpha", mode="identifier")
+
+    def test_citations_are_directed_and_require_exact_public_evidence(self):
+        snapshot = graph.build_layered_graphrag(ROOT)
+        study = snapshot["layers"]["layer_2_study_context"]
+        edge = next(e for e in study["edges"] if e["relation"] == "in_cohort")
+        evidence = {e["id"]: e for e in study["evidence"]}
+
+        def lookup(node):
+            return graph.hybrid_query(snapshot, node, mode="identifier", evidence_root=ROOT)[0]
+
+        hit = lookup(edge["source"])
+        self.assertEqual(
+            hit["citations"],
+            [
+                {
+                    "source": edge["source"],
+                    "relation": edge["relation"],
+                    "target": edge["target"],
+                    "evidence": [evidence[i] for i in edge["evidence"]],
+                }
+            ],
+        )
+        self.assertNotIn(edge["source"], {x["target"] for x in lookup(edge["target"])["citations"]})
+        self.assertEqual(hit["score"], 1.0)
+        for target, key, changed in (
+            (edge, "relation", "altered"),
+            (edge, "status", "held"),
+            (edge, "evidence", []),
+            (study["evidence"][0], "sha256", "a" * 64),
+            (study["nodes"][0], "attrs", {}),
+            (study, "evidence_count", float(study["evidence_count"])),
+        ):
+            original = target[key]
+            target[key] = changed
+            seal(snapshot)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "study evidence"):
+                lookup(edge["source"])
+            target[key] = original
+            seal(snapshot)

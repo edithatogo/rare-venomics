@@ -458,7 +458,7 @@ def verify_provider_receipt(
     )
     artifact = api(f"repos/{gate.REPOSITORY}/actions/artifacts/{recorded['artifact_id']}")
     ep.require(
-        recorded == artifact_identity(artifact, run, task["consumer"]),
+        ep.canonical(recorded) == ep.canonical(artifact_identity(artifact, run, task["consumer"])),
         "provider artifact receipt differs",
     )
     ep.require(
@@ -1117,24 +1117,20 @@ def reconcile(plan: dict[str, Any], attempt_dirs: list[Path], output: Path) -> d
             receipt = empty_attempt(task, plan["source_revision"], "missing", status, reason)
             attempts.append({"receipt": receipt, "family_dir": None})
     manifest = gold.write_export(plan, attempts, output)
-    states = [item["receipt"]["status"] for item in attempts]
-    complete = all(
-        task["status"] != "ready"
-        or not plan["execution_enabled"]
-        or any(
-            item["receipt"]["cell_id"] == task["cell_id"]
-            and item["receipt"]["status"] in gold.SUCCESS
-            for item in attempts
-        )
-        for task in tasks.values()
-    )
+    receipts = [item["receipt"] for item in attempts]
+    states = [row["status"] for row in receipts]
+    succeeded = {row["cell_id"] for row in receipts if row["status"] in gold.SUCCESS}
+    required = {cid for cid, task in tasks.items() if task["status"] == "ready"}
+    complete = not plan["execution_enabled"] or required <= succeeded
     return {
         "schema_version": 1,
         "status": "complete" if complete else "incomplete",
         "content_id": manifest["content_id"],
         "counts": {status: states.count(status) for status in sorted(gold.STATUSES)},
         "unregistered_factorial_holds": len(plan["held_factorial_cells"]),
-        "fresh_numerical_families": states.count("passed"),
+        "fresh_numerical_families": len(
+            {row["cell_id"] for row in receipts if row["status"] == "passed"}
+        ),
         "execution_enabled": plan["execution_enabled"],
         "scientific_admission": False,
     }

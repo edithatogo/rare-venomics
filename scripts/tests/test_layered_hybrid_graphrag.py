@@ -25,6 +25,14 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertEqual(snap["hub_repository"], "edithatogo/rare-omics-atlas")
         self.assertTrue(snap["zero_local_retention"])
         self.assertFalse(snap["scientific_admission"])
+        sources = snap["layers"]["layer_0_provenance"]["nodes"]
+        (release,) = [node for node in sources if "received_silver" in node]
+        self.assertEqual(release["manifest_sha256"], lhg.sfl.AIHW_MANIFEST_SHA256)
+        self.assertEqual(release["received_silver"], lhg.sfl.received_public_aggregate(ROOT))
+        self.assertFalse(release["received_silver"]["scientific_admission"])
+        self.assertTrue(
+            all(not n["publication_verified"] for n in sources if n["kind"] == "silver_dataset")
+        )
         l2 = snap["layers"]["layer_2_study_context"]
         self.assertEqual(len(l2["evidence"]), l2["evidence_count"])
         cohort_nodes = [n for n in l2["nodes"] if n["kind"] == "cohort"]
@@ -106,10 +114,45 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertIn("receipts", errors())
         gold["receipts"].clear()
         provenance = snap["layers"]["layer_0_provenance"]
+        release = next(node for node in provenance["nodes"] if "received_silver" in node)
+        receipt = release["received_silver"]
+        receipt["fresh_execution"] = True
+        self.assertIn("Silver", errors())
+        receipt["fresh_execution"] = False
+        for key in lhg.INPUT_LAYERS[1:]:
+            other = snap["layers"][key]["nodes"][0]
+            other["received_silver"] = release.pop("received_silver")
+            self.assertIn("Silver", errors())
+            release["received_silver"] = other.pop("received_silver")
+        for obj, key in ((release, "label"), (snap, "hub_repository")):
+            previous = obj[key]
+            obj[key] = "unrelated"
+            self.assertIn("Silver", errors())
+            obj[key] = previous
+        dataset = next(node for node in provenance["nodes"] if node["kind"] == "silver_dataset")
+        label = dataset.pop("label")
+        self.assertIn("dataset identity", errors())
+        dataset["label"] = label
         provenance["edges"][0]["target"] = "absent"
         self.assertIn("endpoint", errors())
         provenance["nodes"].append(None)
         self.assertIn("node identity", errors())
+
+    def test_resealed_search_indices_must_match_the_input_nodes(self):
+        for learned in (False, True):
+            original = self.learned_snapshot() if learned else lhg.build_layered_graphrag(ROOT)
+            for index in ("bm25_index", "dense_vectors"):
+                snap = json.loads(json.dumps(original))
+                layer = snap["layers"]["layer_2_study_context"]
+                layer[index].clear()
+                snap["snapshot_id"] = lhg._canonical_sha256(
+                    {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+                )
+                with (
+                    self.subTest(learned=learned, index=index),
+                    self.assertRaisesRegex(ValueError, "Graph gate failed"),
+                ):
+                    lhg.hybrid_query(snap, "metadata")
 
     def test_gate_query_and_merge_error_paths(self) -> None:
         snap = lhg.build_layered_graphrag(ROOT)
@@ -409,6 +452,20 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         expected = sorted(snapshot["layers"]["layer_2_study_context"]["dense_vectors"])[-1]
         self.assertEqual(results[0]["node_id"], expected)
         self.assertEqual(results[0]["score"], 0.35)
+        dense = lhg.hybrid_query(
+            snapshot,
+            "###",
+            top_k=1,
+            mode="dense",
+            query_vector=vector,
+            embedding_identity=identity,
+            evidence_root=ROOT,
+        )
+        self.assertEqual(dense[0]["score"], 1.0)
+        self.assertIn("citations", dense[0])
+        edge = snapshot["layers"]["layer_2_study_context"]["edges"][0]
+        exact = lhg.hybrid_query(snapshot, edge["source"], mode="identifier", evidence_root=ROOT)
+        self.assertEqual(exact[0]["citations"][0]["target"], edge["target"])
         self.assertFalse(snapshot["scientific_admission"])
         for invalid in (
             None,

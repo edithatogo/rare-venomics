@@ -23,51 +23,60 @@ and immutable Hub revision
 - Independent retrieval relevance, independent numerical reference,
   scientific and clinical acceptance explicitly false.
 
-The current public Hub revision
+The public Hub revision listed on 23 December
 `b3d44791001b18ffc4a49cf7193ef63daf1d9c86` was independently listed via
 the official Hub connector. All nine expected paths from the original
 publication receipt are present with matching sizes. This is metadata
 reconciliation, not a repeat of the full byte/hash readback.
 
-## Actual retrieval boundary and findings
+## Retrieval and source checks on 26 December
 
-The existing `hybrid_query` combines BM25 and clipped cosine similarity
-as 0.65 times lexical score plus 0.35 times dense score. It sorts by the
-combined score and stable node ID. The score channels have different
-scales, so those weights do not establish calibrated relative importance.
-The API returns up to five sorted neighbour IDs per hit, not evidence-
-qualified edge paths. Neighbour expansion does not change the rank score.
-The neighbour list is undirected and does not distinguish a held relation
-from a verified source relation. A neighbour must not be cited as an
-established relationship without resolving its typed edge and evidence.
-Nonempty unsupported queries may return positive similarities; no
-calibrated no-answer or abstention decision is established.
+All four search modes reuse the same sealed snapshot. The default hybrid
+score remains 0.65 times BM25 plus 0.35 times clipped cosine similarity.
+Those scores have different scales. The weights do not establish calibrated
+importance or a threshold for declining to answer. Ties use the node ID.
 
-The published technical graph is metadata, not a validated clinical
-knowledge base. Its three encoder replay queries have no independent
-relevance judgments. The separate [dense retrieval pilot](../../../conductor/tracks/t00-assurance/dense-retrieval.md)
-reports package-derived development relevance, not held-out biomedical
-quality and not this ranker. Do not transfer its scores to this snapshot.
+| Mode | Result |
+| --- | --- |
+| `identifier` | An exact match to a complete node ID scores 1. A missing ID returns no hits. |
+| `lexical` | BM25 on the indexed text, without vector scoring. |
+| `dense` | Clipped cosine in the indexed vector space. |
+| `hybrid` | The existing combined score. |
 
-## Added development controls
+The deterministic hash vector is a development control. A learned query
+requires the exact model and embedding contract of the indexed data.
+`scripts/graphrag_snapshot.py query` supports dense and hybrid modes. The
+other two modes require no model inference, even on the learned snapshot.
 
-`scripts/tests/test_public_graphrag_relevance.py` calls the existing
-ranker and graph gate on a small invented clinical-publication, geography
-and economic metadata fixture. It checks exact-label retrieval, unique
-bounded rankings, repeatability, empty-query output and a held-edge
-counterexample to evidence-qualified adjacency. A zero-vector ablation
-of the synthetic hash index exercises the existing BM25 score channel
-without building a second ranking engine. This is deliberately not a
-learned-vector ablation or a modification of any real snapshot.
-No actual hosted test result is claimed yet.
-
-Run the focused synthetic controls on GitHub Actions with the existing
-locked test environment:
+Each hit includes at most five neighbour IDs for navigation. The list is
+undirected. It excludes held study links and those lacking evidence IDs in
+the snapshot. Directed citations are separate. With `--with-evidence`, the
+reader reconstructs the public study graph from the exact study plan and its
+pinned inputs. It checks the nodes, links, evidence inventory and count,
+including JSON types. After ranking it attaches at most five outgoing
+confirmed links, each with relation, source, target and the IDs, paths and
+SHA-256 digests of its evidence. A changed edge cannot acquire a citation
+just by resealing the snapshot. Provenance, modality anchors and similar
+text alone yield no citations. A membership link establishes catalogue
+membership only. A file link establishes its listed source association.
 
 ~~~sh
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
-  -m unittest discover -s scripts/tests -p test_public_graphrag_relevance.py -v
+  scripts/layered_hybrid_graphrag.py query --mode lexical \
+  --query "public aggregate" --with-evidence --top-k 5
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  -m unittest scripts.tests.test_public_graphrag_relevance \
+  scripts.tests.test_layered_hybrid_graphrag scripts.tests.test_graphrag_snapshot
 ~~~
+
+The offline comparison matched 588 catalogue memberships and 37 file links
+to the 19 evidence records, including the study plan. The three encoder
+replay queries have no independent relevance judgments. The separate
+[dense retrieval pilot](../../../conductor/tracks/t00-assurance/dense-retrieval.md)
+measures development relevance on a different corpus. Its scores cannot
+establish performance here. See the
+[technical review](../methylation-silver-2026-12-26/implementation-review.json)
+for the exact comparison and the current limitations.
 
 ## Independent relevance qualification, next receiving step
 
@@ -108,9 +117,6 @@ evaluation at that owner; do not fork the graph service or ranking core.
    receiving. Numerical model equivalence and clinical/scientific
    admission retain separate gates.
 
-Do not mark `T08.layered_hybrid_graphrag` complete on the basis of this
-document or synthetic test. No actual new learned retrieval run, full
-payload readback, held-out judgment, numerical reference or publication
-has been executed in this increment. The connector does not provide a
-new workflow dispatch action. No shared graph, model-lock, publisher,
-workflow or dependency path has been changed.
+The dependency graph keeps `T08.layered_hybrid_graphrag` open. These
+controls do not establish held-out relevance, independent model numerics,
+new publication or clinical and scientific acceptance.

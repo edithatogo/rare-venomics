@@ -351,10 +351,11 @@ def validate_receipt(
     receipt: dict[str, Any], task: dict[str, Any], family_dir: Path | None, *, root: Path = ROOT
 ) -> dict[str, Any]:
     ep.require(
-        receipt["schema_version"] == 1
+        type(receipt["schema_version"]) is int
+        and receipt["schema_version"] == 1
         and receipt["record_type"] == "scientific_family_attempt"
         and receipt["consumer"] == task["consumer"]
-        and receipt["binding"] == task["binding"]
+        and ep.canonical(receipt["binding"]) == ep.canonical(task["binding"])
         and receipt["cell_id"] == task["cell_id"]
         and receipt["scientific_admission"] is False,
         "scientific receipt binding differs",
@@ -362,8 +363,18 @@ def validate_receipt(
     row = row_for_receipt(receipt)
     if row["status"] in SUCCESS:
         ep.require(task["status"] == "ready", "held task cannot supply a cache result")
+        ep.require(
+            ep.sha(receipt.get("artifact_archive_sha256"))
+            == ep.mapping(receipt.get("provider_artifact")).get("sha256"),
+            "provider archive hash differs",
+        )
+        for key in ("strict_run_id", "strict_run_attempt"):
+            ep.require(type(receipt.get(key)) is int and receipt[key] > 0, "invalid Strict run")
         expected = expected_outputs(task["consumer"], root)
-        ep.require(receipt["outputs"] == expected, "complete output family differs")
+        ep.require(
+            ep.canonical(receipt["outputs"]) == ep.canonical(expected),
+            "complete output family differs",
+        )
         ep.require(
             receipt["output_family_sha256"] == digest(expected), "output family hash differs"
         )
@@ -389,20 +400,35 @@ def validate_receipt(
     return row
 
 
+def _export_tasks(plan: dict[str, Any], rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Require every planned family, allowing multiple attempts for a single cell."""
+    tasks = {task["cell_id"]: task for task in plan["tasks"]}
+    ep.require(
+        len(tasks) == len(plan["tasks"]) and tasks.keys() == {row["cell_id"] for row in rows},
+        "Gold task coverage differs",
+    )
+    if (
+        plan["execution_enabled"] is not True
+        or plan["execute_frozen_replays_requested"] is not True
+    ):
+        ep.require(
+            not any(row["status"] in SUCCESS for row in rows), "scientific execution disabled"
+        )
+    return tasks
+
+
 def write_export(
     plan: dict[str, Any], attempts: list[dict[str, Any]], output: Path
 ) -> dict[str, Any]:
     ep.require(not output.exists() and not output.is_symlink(), "Gold export must be fresh")
     ep.require(0 < len(attempts) <= MAX_ROWS, "attempt bound")
+    tasks = _export_tasks(plan, [item["receipt"] for item in attempts])
     output.mkdir(parents=True)
     (output / "plan.json").write_bytes(ep.canonical(plan))
-    tasks = {row["cell_id"]: row for row in plan["tasks"]}
     rows: list[dict[str, Any]] = []
     for item in attempts:
         receipt = cast(dict[str, Any], item["receipt"])
-        task = tasks.get(receipt["cell_id"])
-        ep.require(task is not None, "unknown scientific attempt")
-        assert task is not None
+        task = tasks[receipt["cell_id"]]
         family_dir = cast(Path | None, item.get("family_dir"))
         row = validate_receipt(receipt, task, family_dir)
         target = output / row["receipt_path"]
@@ -510,7 +536,10 @@ def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict
     ep.require(plan["source_revision"] == manifest["source_revision"], "Gold plan source differs")
     for key in ("orchestration_run_id", "orchestration_run_attempt"):
         ep.require(
-            type(manifest[key]) is int and manifest[key] >= 0 and plan[key] == manifest[key],
+            type(manifest[key]) is int
+            and manifest[key] >= 0
+            and type(plan[key]) is int
+            and plan[key] == manifest[key],
             "Gold orchestration binding differs",
         )
     index = cast(
@@ -523,13 +552,16 @@ def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict
     ep.require(index["path"] == INDEX_NAME, "Gold index name differs")
     rows = read_index(regular(bundle, INDEX_NAME), index["sha256"], index["size_bytes"])
     ep.require(
-        len(rows) == index["rows"]
+        type(index["rows"]) is int
+        and len(rows) == index["rows"]
         and digest(rows) == index["logical_rows_sha256"]
-        and index["status_counts"]
-        == {status: sum(row["status"] == status for row in rows) for status in sorted(STATUSES)},
+        and ep.canonical(index["status_counts"])
+        == ep.canonical(
+            {status: sum(row["status"] == status for row in rows) for status in STATUSES}
+        ),
         "Gold logical rows differ",
     )
-    tasks = {row["cell_id"]: row for row in plan["tasks"]}
+    tasks = _export_tasks(plan, rows)
     accounted = {"plan.json", INDEX_NAME}
     for row in rows:
         if row["status"] == "passed":
@@ -538,9 +570,7 @@ def validate_export(bundle: Path, *, source_revision: str | None = None) -> dict
             )
         receipt = strict(regular(bundle, row["receipt_path"]))
         ep.require(digest(receipt) == row["receipt_sha256"], "Gold receipt differs")
-        task = tasks.get(row["cell_id"])
-        ep.require(task is not None, "Gold task is unregistered")
-        assert task is not None
+        task = tasks[row["cell_id"]]
         prefix = f"families/{row['cell_id']}/{row['attempt_id']}"
         family_dir = bundle / prefix if row["status"] in SUCCESS else None
         ep.require(validate_receipt(receipt, task, family_dir) == row, "Gold row/receipt differs")
