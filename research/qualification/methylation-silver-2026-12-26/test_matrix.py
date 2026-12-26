@@ -2,6 +2,7 @@
 
 import gzip
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -28,6 +29,7 @@ class TestProjection(unittest.TestCase):
             "delimiter": "tab",
             "channels": ["beta_value", "detection_p_value"],
             "layout": "interleaved",
+            "header_classes": ["beta", "detection"],
             "columns": 5,
             "corner": True,
         }
@@ -55,6 +57,12 @@ class TestProjection(unittest.TestCase):
     def test_boundaries_precision_missing_and_probe_suffixes(self):
         result = self.run_matrix(self.write(), block_size=24)
         self.assertEqual(result["features"], 6)
+        self.assertEqual(result["probe_classes"], {"cg": 2, "rs": 1, "ch": 0, "other": 0})
+        self.assertEqual(result["measurement_cells"], 12)
+        for key in matrix.TABLES:
+            self.assertEqual(
+                len(set(pq.read_table(self.out / key)["source_sha256"].to_pylist())), 1
+            )
         self.assertEqual(result["samples"], 2)
         self.assertEqual(result["probes"], 3)
         self.assertEqual(result["joined_rows"], 6)
@@ -91,9 +99,14 @@ class TestProjection(unittest.TestCase):
 
     def test_m_and_signals_cannot_become_beta(self):
         self.profile.update(
-            channels=["m_value"], layout="single", columns=2, corner=False, delimiter="comma"
+            channels=["m_value"],
+            header_classes=["other"],
+            layout="single",
+            columns=2,
+            corner=False,
+            delimiter="comma",
         )
-        result = self.run_matrix(self.write("A,B\ncg01,-2.1,0.7\ncg02,0,NA\n"))
+        result = self.run_matrix(self.write("TEST1,TEST2\ncg01,-2.1,0.7\ncg02,0,NA\n"))
         self.assertEqual(result["nulls"], {"m_value": 1})
         features = pq.read_table(self.out / "features.parquet")
         self.assertEqual(features["m_value"].to_pylist(), [-2.1, 0.0, 0.7, None])
@@ -126,7 +139,11 @@ class TestProjection(unittest.TestCase):
 
     def test_annotations_have_no_assay_or_build_authority(self):
         self.profile.update(
-            layout="single", channels=["beta_value"], columns=5, auxiliary_columns=3
+            layout="single",
+            channels=["beta_value"],
+            header_classes=["other"],
+            columns=5,
+            auxiliary_columns=3,
         )
         raw = "ID_REF\tAUX1\tAUX2\tAUX3\tS1\ncg001\tchr2\t7\t8\t0.3\n"
         stats = self.run_matrix(self.write(raw))
@@ -153,10 +170,53 @@ class TestProjection(unittest.TestCase):
         stats = self.run_matrix(item)
         target = self.out / "features.parquet"
         table = pq.read_table(target)
-        corrupt = table.set_column(3, "beta_value", table["detection_p_value"])
+        corrupt = table.set_column(
+            table.column_names.index("beta_value"), "beta_value", table["detection_p_value"]
+        )
         pq.write_table(corrupt, target)
         with self.assertRaises(ValueError):
             matrix.verify(self.source, self.out, item, ["GPL_TEST"], matrix.BLOCK, stats)
+
+    def test_fallback_cannot_certify_swapped_or_unlabelled_channels(self):
+        self.profile.update(allow_unpaired=True, allow_repeated_headers=True)
+        for raw in (
+            TEXT.replace("TEST_A.beta\tTEST_A.detP", "TEST_A.detP\tTEST_A.beta"),
+            TEXT.replace("TEST_A.beta\tTEST_A.detP", "TEST_A\tTEST_A"),
+        ):
+            with self.assertRaisesRegex(matrix.ProjectionError, "channel_order"):
+                self.run_matrix(self.write(raw))
+
+    def test_missing_markers_fail_as_keys(self):
+        for missing in ("NA", "NaN", "NuLL", ".", "None", "-"):
+            with self.subTest(marker=missing), self.assertRaisesRegex(ValueError, "probe_key"):
+                self.run_matrix(self.write(TEXT.replace("rs00000001", missing)))
+
+    def test_unidentified_signal_cannot_gain_a_methylated_label(self):
+        self.profile.update(
+            allow_unpaired=True,
+            columns=4,
+            neutral_exception={"channel": 1, "count": 1},
+            channels=["signal_unmethylated", "signal_methylated", "detection_p_value"],
+            header_classes=["unmeth", "meth", "detection"],
+        )
+        raw = "ID_REF\tX.Unmethylated\tUNKNOWN\tX.detP\ncg00000001\t2\t3\t0.01\n"
+        result = self.run_matrix(self.write(raw))
+        self.assertEqual(result["unpaired_columns"], 3)
+        t = pq.read_table(self.out / "features.parquet")
+        self.assertEqual(t["signal_methylated"].null_count, 3)
+        self.assertEqual(t["reported_value"].to_pylist(), [None, 3.0, None])
+        self.assertEqual(result["measurement_cells"], 3)
+
+    def test_complete_real_profile_with_invented_swapped_labels(self):
+        registry = Path(__file__).resolve().parents[2] / "registries/methylation-silver.json"
+        profile = json.loads(registry.read_bytes())["tables"][
+            "GSE218186_Kabuki_GEO_beta_detPv2.txt.gz"
+        ]
+        labels = ["ID_REF"] + [f"TEST{i}.{role}" for i in range(62) for role in ("beta", "detP")]
+        self.assertEqual(len(matrix.groups(labels, profile)), 62)
+        labels[47], labels[48] = labels[48], labels[47]
+        with self.assertRaisesRegex(matrix.ProjectionError, "channel_order"):
+            matrix.groups(labels, profile)
 
     def test_mixed_platform_stays_unknown(self):
         item = self.write()

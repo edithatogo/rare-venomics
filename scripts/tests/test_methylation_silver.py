@@ -20,6 +20,7 @@ class TestMethylationSilver(unittest.TestCase):
         plan = ms.plan()
         sources = plan["objects"]
         self.assertEqual(len(sources), 50)
+        self.assertEqual(plan["projection_profile"], "methylation_source_observations_v1")
         self.assertEqual(len({r["path_in_repo"] for r in sources}), 50)
         self.assertEqual(plan["hub_revision"], "42f7d933dd0174238435f8d5727088e69a4681b9")
         self.assertEqual(sum(r["size_bytes"] for r in sources), 35_481_316_270)

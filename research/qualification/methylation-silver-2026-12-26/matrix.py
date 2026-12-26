@@ -15,6 +15,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.csv as arrow_csv
 import pyarrow.parquet as pq
+from inspect_tables import category
 
 TABLES = ("features.parquet", "sample_metadata.parquet", "feature_entity_map.parquet")
 UNITS = {
@@ -64,6 +65,35 @@ def channel_key(label, channel):
     return re.sub(pattern, "", label, count=1)
 
 
+def channels_of(profile):
+    return profile["channels"] + (["reported_value"] if "neutral_exception" in profile else [])
+
+
+def separate_columns(labels, indices, profile):
+    """A role is independent of whether a file also supplies a unique technical key."""
+    allowed = profile["header_classes"]
+    exception = profile.get("neutral_exception", {})
+    entries = {}
+    neutral = 0
+    width = len(profile["channels"])
+    require(len(allowed) == width, "channel_count")
+    for positions in indices:
+        for channel, i in enumerate(positions):
+            seen = category(labels[i])
+            if seen in allowed[channel].split("|"):
+                entries[i] = channel
+            elif seen == "other" and channel == exception.get("channel"):
+                neutral += 1
+                entries[i] = width
+            else:
+                raise ProjectionError("channel_order")
+    require(neutral == exception.get("count", 0), "ambiguous_count")
+    return [
+        [i if k == entries[i] else None for k in range(len(channels_of(profile)))]
+        for i in range(len(labels))
+    ]
+
+
 def groups(labels, profile):
     """Only unique and identical channel-stripped labels may share a technical key."""
     channels = profile["channels"]
@@ -87,7 +117,12 @@ def groups(labels, profile):
     else:
         raise ProjectionError("unknown_layout")
     if width == 1:
+        if "header_classes" in profile:
+            separate_columns(labels, indices, profile)
         return indices
+    split = separate_columns(labels, indices, profile)
+    if "neutral_exception" in profile:
+        return split
     keys = set()
     for group in indices:
         names = [
@@ -95,15 +130,7 @@ def groups(labels, profile):
         ]
         if not (len(set(names)) == 1 and names[0] and names[0] not in keys):
             require(profile.get("allow_unpaired"), "ambiguous_header")
-            # Keep columns distinct. Their order and length never prove an identity.
-            return sorted(
-                (
-                    [i if k == j else None for k in range(width)]
-                    for group in indices
-                    for j, i in enumerate(group)
-                ),
-                key=lambda g: next(i for i in g if i is not None),
-            )
+            return split
         keys.add(names[0])
     return indices
 
@@ -123,6 +150,7 @@ def samples(item, platforms, groups):
     return pa.table(
         {
             "dataset_id": pa.repeat(item["accession"], count),
+            "source_sha256": pa.repeat(item["sha256"], count),
             "sample_id": pa.array(ids),
             "tissue": pa.nulls(count, pa.string()),
             "condition": pa.nulls(count, pa.string()),
@@ -136,14 +164,27 @@ def samples(item, platforms, groups):
     )
 
 
-def feature_map(accession, axes):
+def probe_classes(ids):
+    counts = {}
+    for tag, pattern in (
+        ("cg", r"^cg[0-9]{8}(?:_[A-Z]{2}[0-9]{2})?$"),
+        ("ch", r"^ch[.][0-9XY]+[.][0-9]+[FR](?:_[A-Z]{2}[0-9]{2})?$"),
+        ("rs", r"^rs[0-9]{1,12}$"),
+    ):
+        counts[tag] = pc.sum(pc.match_substring_regex(ids, pattern)).as_py()
+    counts["other"] = len(ids) - sum(counts.values())
+    return counts
+
+
+def feature_map(item, axes):
     axis = pa.concat_tables(axes).combine_chunks()
     probe_ids = axis["probe"]
     n = len(probe_ids)
     require(n and pc.count_distinct(probe_ids).as_py() == n, "duplicate_probe")
     return pa.table(
         {
-            "dataset_id": pa.repeat(accession, n),
+            "dataset_id": pa.repeat(item["accession"], n),
+            "source_sha256": pa.repeat(item["sha256"], n),
             "probe_id": probe_ids,
             "genome_build": pa.nulls(n, pa.string()),
             "mapping_status": pa.repeat("unmapped", n),
@@ -187,15 +228,25 @@ def features(table, item, sample_ids, columns):
     require(
         pc.all(pc.match_substring_regex(probes, r"^[A-Za-z0-9_:.+-]{1,180}$")).as_py(), "probe_key"
     )
+    require(
+        not pc.any(
+            pc.is_in(
+                pc.utf8_upper(probes),
+                value_set=pa.array(["NULL", "NAN", "NA", ".", "NONE", "-", "INF"]),
+            )
+        ).as_py(),
+        "probe_key",
+    )
     obs = table.num_rows * len(columns)
     result = {
         "dataset_id": pa.repeat(item["accession"], obs),
+        "source_sha256": pa.repeat(item["sha256"], obs),
         "sample_id": pa.concat_arrays([pa.repeat(k, table.num_rows) for k in sample_ids]),
         "probe_id": pa.concat_arrays([probes] * len(columns)),
         "beta_value": pa.nulls(obs, pa.float64()),
         "gene_symbol": pa.nulls(obs, pa.string()),
     }
-    for j, name in enumerate(item["profile"]["channels"]):
+    for j, name in enumerate(channels_of(item["profile"])):
         array = pa.concat_arrays(
             [
                 pa.nulls(table.num_rows, pa.float64())
@@ -216,7 +267,7 @@ def features(table, item, sample_ids, columns):
     return table.select([n for n in table.column_names if not n.startswith("v")]), pa.table(result)
 
 
-def blocks(source, item, platforms, block_size, stats):
+def blocks(source, item, platforms, block_size, stats, *, raw=False):
     profile = item["profile"]
     delimiter = SEPARATORS[profile["delimiter"]]
     with gzip.open(source, "rb") as stream:
@@ -274,7 +325,7 @@ def blocks(source, item, platforms, block_size, stats):
                 if number is not None:
                     raise ProjectionError("missing_marker_" + str(number)) from None
                 raise ProjectionError("parse") from None
-            yield features(table, item, sample_ids, columns)
+            yield table if raw else features(table, item, sample_ids, columns)
         require(
             total == profile.get("expanded_bytes", total)
             and digest.hexdigest() == profile.get("expanded_sha256", digest.hexdigest()),
@@ -288,32 +339,92 @@ def sql_check(db, paths):
         db.read_parquet(str(path)).create_view(name.removesuffix(".parquet"))
     return db.execute("""
         SELECT count(*) FROM features
-        JOIN sample_metadata USING (dataset_id, sample_id)
-        JOIN feature_entity_map USING (dataset_id, probe_id)
+        JOIN sample_metadata USING (dataset_id, source_sha256, sample_id)
+        JOIN feature_entity_map USING (dataset_id, source_sha256, probe_id)
     """).fetchone()[0]
+
+
+def compare_block(values, metadata, raw, item):
+    """Independently address source columns from the stored technical keys."""
+    width = len(raw)
+    channels = channels_of(item["profile"])
+    expected_names = list(
+        dict.fromkeys(
+            [
+                "dataset_id",
+                "source_sha256",
+                "sample_id",
+                "probe_id",
+                "beta_value",
+                "gene_symbol",
+                *channels,
+            ]
+        )
+    )
+    require(
+        len(values) == width * len(metadata) and values.column_names == expected_names,
+        "field_shape",
+    )
+    require(values["gene_symbol"].null_count == len(values), "annotation_leak")
+    if "beta_value" not in channels:
+        require(values["beta_value"].null_count == len(values), "unexpected_beta")
+    for key, literal in (("dataset_id", item["accession"]), ("source_sha256", item["sha256"])):
+        column = values[key]
+        require(
+            not column.null_count and pc.all(pc.equal(column, literal)).as_py(), "dataset_roundtrip"
+        )
+    n_aux = item["profile"].get("auxiliary_columns", 0)
+    seen = []
+    for j, (key, positions) in enumerate(
+        zip(metadata["sample_id"].to_pylist(), metadata["source_columns"].to_pylist(), strict=True)
+    ):
+        part = values.slice(j * width, width)
+        ids = part["sample_id"]
+        require(
+            not ids.null_count
+            and pc.all(pc.equal(ids, key)).as_py()
+            and part["probe_id"].equals(raw["probe"]),
+            "axes_roundtrip",
+        )
+        for name, col in zip(channels, positions, strict=True):
+            if col is None:
+                require(part[name].null_count == width, "unexpected_channel")
+            else:
+                seen.append(col)
+                require(part[name].equals(raw.column(col - 1)), "cell_roundtrip")
+    require(
+        sorted(seen) == list(range(2 + n_aux, len(raw.column_names) + 1)), "source_column_coverage"
+    )
 
 
 def verify(source, out, item, platforms, block_size, stats):
     """Reparse each source block and compare every field, key, null and float."""
     details = {}
     with (
-        closing(blocks(source, item, platforms, block_size, details)) as incoming,
+        closing(blocks(source, item, platforms, block_size, details, raw=True)) as incoming,
         pq.ParquetFile(out / TABLES[0]) as stored,
     ):
         metadata = next(incoming)
         require(metadata.equals(pq.read_table(out / TABLES[1])), "sample_roundtrip")
         probes = []
-        for i, (axis, expected) in enumerate(incoming):
-            require(stored.read_row_group(i).equals(expected), "matrix_roundtrip")
-            probes.append(axis)
+        for i, raw in enumerate(incoming):
+            compare_block(stored.read_row_group(i), metadata, raw, item)
+            probes.append(raw.select([n for n in raw.column_names if not n.startswith("v")]))
         require(stored.num_row_groups == len(probes), "unexpected_row_groups")
-        mapping = feature_map(item["accession"], probes)
+        mapping = feature_map(item, probes)
         require(mapping.equals(pq.read_table(out / TABLES[2])), "map_roundtrip")
         require(all(stats[k] == v for k, v in details.items()), "changed_source")
-    with duckdb.connect(config={"threads": 2, "memory_limit": "2GB"}) as db:
+    with duckdb.connect(
+        config={"threads": 2, "memory_limit": "2GB", "temp_directory": str(out / "spill")}
+    ) as db:
         joined = sql_check(db, [out / file for file in TABLES])
         require(joined == len(metadata) * len(mapping) == stats["features"], "join_cardinality")
-        stats.update(joined_rows=joined, probes=len(mapping), samples=len(metadata))
+        stats.update(
+            joined_rows=joined,
+            probes=len(mapping),
+            samples=len(metadata),
+            probe_classes=probe_classes(mapping["probe_id"]),
+        )
 
 
 def convert(source: Path, out: Path, item: dict, platforms: list[str], *, block_size: int = BLOCK):
@@ -328,7 +439,7 @@ def convert(source: Path, out: Path, item: dict, platforms: list[str], *, block_
         require(
             hashlib.file_digest(f, "sha256").hexdigest() == item["sha256"], "compressed_identity"
         )
-    channels = item["profile"]["channels"]
+    channels = channels_of(item["profile"])
     stats = {"features": 0, "nulls": {k: 0 for k in channels}, "scientific_admission": False}
     out.mkdir(mode=0o700)
     try:
@@ -357,8 +468,10 @@ def convert(source: Path, out: Path, item: dict, platforms: list[str], *, block_
                 if writer is not None:
                     writer.close()
             require(len(probes) > 0, "empty_matrix")
-            mapping = feature_map(item["accession"], probes)
+            mapping = feature_map(item, probes)
+            probes.clear()
             pq.write_table(mapping, out / TABLES[2], compression="zstd")
+        del mapping, metadata, table, axis
         verify(source, out, item, platforms, block_size, stats)
         return stats
     except Exception:

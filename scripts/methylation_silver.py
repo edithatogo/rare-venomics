@@ -14,7 +14,7 @@ REGISTRY = "research/registries/methylation-silver.json"
 BRONZE = "research/qualification/methylation-silver-2026-12-26/bronze.json"
 PIPELINE = "research/experiments/pipeline.json"
 BRONZE_SHA256 = "3d6ca12bb2bc37c8572c3782cb3c561c24b302742550d6601538197c7de24e9e"
-REGISTRY_SHA256 = "02aff3e4cab397947f9d8423108cfa5bd077dacff4cd2fb1f20e321d38fd0cb0"
+REGISTRY_SHA256 = "5c28436bcb10c9fca4e18dc28841290d832c790ea4c3ab89b020bb738b2bfa5e"
 HUB = "edithatogo/rare-omics-atlas"
 Row = dict[str, Any]
 
@@ -199,6 +199,7 @@ def plan(root: Path = ROOT) -> Row:
         raise ValueError("Incomplete matrix profile coverage")
     return {
         "schema_version": 1,
+        "projection_profile": profiles["projection_profile"],
         "hub_repository": HUB,
         "hub_revision": receipt["inventory_revision"],
         "bronze_receipt_sha256": BRONZE_SHA256,

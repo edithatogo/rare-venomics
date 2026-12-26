@@ -134,6 +134,7 @@ def main():
         json.dumps(
             {
                 "schema_version": 1,
+                "projection_profile": plan["projection_profile"],
                 "shard": shard,
                 "revision": os.environ["GITHUB_SHA"],
                 "run_id": os.environ["GITHUB_RUN_ID"],

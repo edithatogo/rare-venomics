@@ -53,6 +53,14 @@ the three generated files, technical counts, runtime and memory information,
 and the outcome for each input. A failed object fails its job. Reconciliation
 must include every matrix. No participant Parquet files leave the job.
 
+The explicit `methylation_source_observations_v1` schema is a technical Silver
+projection. It is separate from the strict synthetic, fully gene-mapped
+contract. Use the full source SHA-256 and dataset ID with the sample key and
+probe key in joins. A second file from the same series can repeat probes.
+Each multichannel label must match its expected role class before grouping.
+One unconfirmed GSE125367 signal field is retained as an unspecified value.
+Order alone never certifies a channel. Missing probe identifiers are rejected.
+
 The reader checks full compressed bytes before parsing. It checks full gzip
 integrity and measures expanded sizes and digests, enforcing the earlier
 expanded identities where available. A second pass compares every typed
