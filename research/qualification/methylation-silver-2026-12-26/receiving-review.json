@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "review_id": "methylation-silver-consumer-2026-12-26",
+  "scope": "Verify the published GSE299394 projection and separate 50-file index from the actual Silver plan file. Preserve the existing publication, permissions, graph and scope.",
+  "execution_mode": "Separate read-only agent contexts with root integration. Internal review only. Model build identifiers were not independently exposed.",
+  "reviewers": [
+    {
+      "role_id": "R03",
+      "agent": "/root/silver_contracts",
+      "scope": "Source role assignment, axis fidelity, missingness and technical contract"
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/silver_integration",
+      "scope": "Pipeline and publisher integration, provenance, receipt identity, counterexamples"
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/silver_governance",
+      "scope": "Reverse trace, rights and disclosure checks, hosted boundaries and temporary outputs"
+    }
+  ],
+  "not_applicable": [
+    "R01",
+    "R02",
+    "R04"
+  ],
+  "admission": "No effect estimate, biological linkage, clinical eligibility determination, population inference, novelty claim or protocol freeze. Clinical, epidemiological and statistical review would be required for the corresponding scientific claims.",
+  "strongest_alternative_explanation": "Successful transfer can be confused with current availability, permission to share every matrix, or valid scientific mapping. A historical publication covers just the eight pinned objects. A fresh remote check has a separate run identity.",
+  "limitations": [
+    "The reader uses the publisher’s grouped SQL over a separate client path. It checks delivery and key consistency. It cannot establish independent scientific replication.",
+    "Original full-byte verification belongs to the publisher. This reader checks metadata for all eight files, an exact range, the factual index, source keys and selected columns in the grouped query.",
+    "No participant publication, gene mapping, clinical conclusion, independent cohort, new method or analytical admission."
+  ],
+  "scientific_admission": false,
+  "participant_publication": false,
+  "candidate_revision": "d80eb36096514700c0cacfadc7d5e1152a0d5749",
+  "decision": "Accept the reviewed consumer code and the existing historical receipt. Hold the fresh remote claim until the PR and receiving-main runs each verify their own plan and actual public readback. No change to scientific or participant release decisions.",
+  "findings": [
+    {
+      "id": "R03-MS15",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Join and coverage scope",
+      "observation": "The catalogue key is lowercase. The stored accession is uppercase. Both release digests and all four addresses matched.",
+      "interpretation": "Case and complete source keys matter when reading or joining tables.",
+      "recommended_action": "Keep the dataset and source digest in every technical join.",
+      "status": "resolved",
+      "evidence": [
+        "README.md",
+        "normalization.json",
+        "receive.py",
+        "verified-matrices.json"
+      ],
+      "recheck": "Two invented records joined correctly. Removing one key produced five or eight matches. A lowercase filter returned zero. The index retains one numerical source, 23 receipt-only inputs and 26 held inputs."
+    },
+    {
+      "id": "R03-MS16",
+      "role_id": "R03",
+      "severity": "minor",
+      "claim_or_check": "Independent contract",
+      "observation": "An unchanged plan matched the release. Changing the plan and its own resolver in the same way could conceal changes to six metadata fields.",
+      "interpretation": "Agreement with the producer alone could give an incorrect entry a passing result.",
+      "recommended_action": "Reconstruct the full entry from the pinned release and fixed catalogue semantics.",
+      "status": "resolved",
+      "evidence": [
+        "receive.py",
+        "test_receive.py",
+        "publication-receiving.json"
+      ],
+      "recheck": "The earlier failures covered the catalogue name, modality, status, source release, manifest digest and receipt path. All six, plus 41 additional variations, now fail.",
+      "initial_status": "open"
+    },
+    {
+      "id": "R05-C01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Shared errors",
+      "observation": "Twenty individual plan mutations failed. The verifier initially accepted the same six shared errors found independently by R03.",
+      "interpretation": "The release was correct. Future changes to the planner could have produced incorrect metadata.",
+      "recommended_action": "Check all 20 fields with type-sensitive equality before reading any remote object.",
+      "status": "resolved",
+      "evidence": [
+        "receive.py",
+        "test_receive.py",
+        "publication-receiving.json",
+        "../../../scripts/silver_feature_lake.py"
+      ],
+      "recheck": "R05 checked the updated entry with mocked providers. All 47 shared errors and 20 individual substitutions were blocked before metadata access.",
+      "initial_status": "open"
+    },
+    {
+      "id": "R05-C02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Readback selection",
+      "observation": "The original selector skipped a change confined to the plan resolver. An earlier comparison also accepted a float in place of an integer.",
+      "interpretation": "A reader-only check can validate addresses without rerunning all matrix jobs.",
+      "recommended_action": "Use the separate readback flag and exact JSON comparisons. Verify both dry and final digests.",
+      "status": "resolved",
+      "evidence": [
+        "../../../.github/workflows/reusable-silver-normalize.yml",
+        "test_receive.py",
+        "receive.py",
+        "../../../scripts/tests/test_silver_feature_lake.py"
+      ],
+      "recheck": "R05 verified the selector and rejection of invalid types on this base. Root additionally ran the selector against nine real Git comparisons and verified fail-closed handling of an invalid reference."
+    },
+    {
+      "id": "R06-CI01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Published family",
+      "observation": "The original hold required an actual publisher result. The protected writer and its no-write replay now agree on the same eight files and grouped query.",
+      "interpretation": "The successful transfer checks cover one non-participant numerical projection and disclosure-safe file metadata.",
+      "recommended_action": "Use the provider receipt and the canonical producer link for source tracing.",
+      "status": "resolved",
+      "evidence": [
+        "README.md",
+        "publication-receiving.json",
+        "NOTICE.md",
+        "review.md"
+      ],
+      "recheck": "R06 reproduced both dry and publication hashes and matched all four Parquet addresses. Root checked the canonical GitHub commit link. The publisher retains its original repository field."
+    },
+    {
+      "id": "R06-CI02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Disclosure and failure behavior",
+      "observation": "The consumer uses the published objects and a read-only runner. Checks record counts and digests. Error records contain a failed status and exception type.",
+      "interpretation": "Engine errors can contain signed URLs or source details.",
+      "recommended_action": "Keep error text and measurement rows out of artifacts.",
+      "status": "resolved",
+      "evidence": [
+        "receive.py",
+        "test_receive.py",
+        "../../../.github/workflows/reusable-silver-normalize.yml"
+      ],
+      "recheck": "R06 checked unexpected addresses, duplicate fields, changed types and invalid sample sets. Injected error text remained absent."
+    },
+    {
+      "id": "R06-CI03",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Fresh hosted verification",
+      "observation": "The earlier plan and publisher results precede this consumer.",
+      "interpretation": "Neither a previous read nor a local fixture proves a successful hosted query of the current plan.",
+      "recommended_action": "Require the PR and receiving-main checks. Match the plan digest to the plan bytes in each workflow artifact. Keep that evidence with the receiving jobs.",
+      "status": "held",
+      "evidence": [
+        "README.md",
+        "../../../.github/workflows/reusable-silver-normalize.yml",
+        "receive.py",
+        "publication-receiving.json"
+      ]
+    }
+  ],
+  "evidence": {
+    "source_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+    "candidate_type": "Git tree before adding the review, its documentation link and work package evidence hashes",
+    "reviews": [
+      {
+        "role_id": "R03",
+        "stage": "consumer-review",
+        "method": "Compared both plans byte for byte with the provider record. Reconstructed both publication digests, the profile, notice and eight object identities. Used SQLite and invented overlapping keys for the README query.",
+        "outcome": "R03-MS13 to MS15 still hold. Nine single-sided substitutions, four malformed sample groups and six changed indexes failed. Six simultaneous metadata substitutions across plan and resolver initially survived."
+      },
+      {
+        "role_id": "R05",
+        "stage": "consumer-review",
+        "method": "Compared the five indexed files with the merged plan, receipt and all four addresses. Exercised seven selection cases, eight altered receipts, seven wrong query types, four sample mismatches and a simulated redirect error.",
+        "outcome": "R05-R01 to R03 still hold. The selector covers resolver-only changes. Both dry and publication digests matched. All 20 plan-only substitutions failed. The same six correlated metadata errors found by R03 were accepted."
+      },
+      {
+        "role_id": "R06",
+        "stage": "consumer-review",
+        "method": "Matched the indexed files, plan and producer identifiers, publication bytes and four receipt hashes. Traced read/write scope, unexpected destinations, duplicate keys, altered types, excess sample records and signed redirects.",
+        "outcome": "The historical transfer and source-link clarification satisfy R06-R03 and R06-R04. The public boundary is intact. Current PR and receiving-main live queries are separate mandatory gates."
+      },
+      {
+        "role_id": "R03",
+        "stage": "consumer-repair",
+        "method": "Compared all five updated blobs and exercised the actual earlier plan with the revised local verifier. The six reported substitutions, twenty nulls, twenty omissions and an extra field failed.",
+        "outcome": "Resolved R03-MS16. No change to the producer, notice, receipt or planner."
+      },
+      {
+        "role_id": "R05",
+        "stage": "consumer-repair",
+        "method": "Compared the updated index and all five files. Retested an unmodified PR 487 plan with mocked providers, 47 simultaneous mutations and 20 plan-only substitutions.",
+        "outcome": "Resolved R05-C01. Every substitution failed before metadata access. The original plan passed."
+      }
+    ],
+    "indexes": {
+      "consumer-review": {
+        "stage": "consumer-review",
+        "tree": "3fbb0732f5ff0174708b8aba86b5515cc7429253",
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "files": 5,
+        "index_sha256": "bd0ff8707ce9efaf7ce4432aac70d2ff4cd95098eba12f5dbdf1fffb3d2d1f39",
+        "sources": [
+          {
+            "path": ".github/workflows/reusable-silver-normalize.yml",
+            "sha256": "436ec172b8a0aba42296e7831775ae70644a5c635d76e39aad5b36840ada8172"
+          },
+          {
+            "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+            "sha256": "3e19ceaf136e09a346b21c93f79c67631ce1cb7e2583cc8e3b325e8a41dabc91"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+            "sha256": "51e08ba175f45e019afd93cb1d408e89fdfda15ff6afd8bed701088af9d0cd09"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/receive.py",
+            "sha256": "385911218b2fb6221dce41598fa11eb399302d1f35f236842e4d72643adcdd3d"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/test_receive.py",
+            "sha256": "8eaf38cc9bf16c111c3bffb965c75d4fad0cca644257075203dd8a24b293c234"
+          }
+        ]
+      },
+      "consumer-repair": {
+        "stage": "consumer-repair",
+        "tree": "d80eb36096514700c0cacfadc7d5e1152a0d5749",
+        "base": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+        "files": 5,
+        "index_sha256": "79d9dc0e6286304728d8540b1878491dac3f910bfe3a3b67c3ead82219e179b5",
+        "sources": [
+          {
+            "path": ".github/workflows/reusable-silver-normalize.yml",
+            "sha256": "436ec172b8a0aba42296e7831775ae70644a5c635d76e39aad5b36840ada8172"
+          },
+          {
+            "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+            "sha256": "47cc022cced1a7f9ec4690b17f84f611a0527ce93c0ca7197db02af5ef74dc71"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+            "sha256": "51e08ba175f45e019afd93cb1d408e89fdfda15ff6afd8bed701088af9d0cd09"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/receive.py",
+            "sha256": "b4ff7f6c194536c9bd24e4facab6d37291c43f02a570124ccbb9565d1971b3d8"
+          },
+          {
+            "path": "research/qualification/methylation-silver-2026-12-26/test_receive.py",
+            "sha256": "7b856f3a7e5893020b7346411160dda572bfdb7a62e357a4edfce7a0b59cfc23"
+          }
+        ]
+      }
+    },
+    "retained_files": [
+      "review.json",
+      "conversion-receiving.json",
+      "normalization.json",
+      "NOTICE.md",
+      "publication-receiving.json",
+      "receive.py",
+      "test_receive.py",
+      "README.md",
+      "receiving-review.md"
+    ],
+    "retained_sha256": {
+      "review.json": "cb69f71b2b2f2d987db047a89e414b5e3810e649bb1ef8634d0072ffe831f2ab",
+      "conversion-receiving.json": "2484275bc9a0fa164510b4100244163c4a4ce5744b3ecd3109bb647f653bf8ec",
+      "normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+      "NOTICE.md": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+      "publication-receiving.json": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d",
+      "receive.py": "b4ff7f6c194536c9bd24e4facab6d37291c43f02a570124ccbb9565d1971b3d8",
+      "test_receive.py": "7b856f3a7e5893020b7346411160dda572bfdb7a62e357a4edfce7a0b59cfc23",
+      "README.md": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee",
+      "receiving-review.md": "2014450ab35e651f4e66a5f8437fe0478231d76545fa02d4dd28550249b9d266"
+    }
+  },
+  "trace": {
+    "publication": "publication-receiving.json pins the two protected runs, artifacts, dry checks, publisher controls, all eight immutable files and verified grouped query. The 50-file index contains factual metadata only.",
+    "complete_family": "verified-matrices.json and conversion-receiving.json cover all 24 numerical inputs, their earlier memory failures, the successful replay and the separate holds on the 20 raw archives and six other files.",
+    "source": "bronze.json, normalization.json and NOTICE.md fix the source revision, selection and object, method limits, source attribution and rights.",
+    "selection": "No new study protocol or cohort admission. Public numerical data cover one engineered-cell source. The other 23 matrix conversions remain transient.",
+    "runtime": "Python 3.15.2, PyArrow 26.0.1 and DuckDB 2.0.1. See the exact writer and read-only commands in the indexed workflows and the usage example in README.md.",
+    "commands": [
+      ".github/workflows/publish-hf.yml",
+      ".github/workflows/reusable-silver-normalize.yml"
+    ]
+  },
+  "adversarial_findings": [
+    "R06-CI03"
+  ],
+  "attempted_falsification": [
+    "R03 tested changed units, sample keys, technical joins and index scope. Removing a composite key changed results on overlapping invented records.",
+    "R03 and R05 independently identified six cases where both producer and consumer shared an error. Root reproduced all six and a new unreviewed field before repair. Both reviewers verified rejection on the new tree.",
+    "R06 challenged address replacement, disclosure flags, receipt identity and failure text. The release profile, current publication and planner remain unchanged.",
+    "Root used actual temporary Parquet fixtures for the README and control queries. An uppercase technical accession and correct source digest passed, while changed case, digest or count failed. No participant measurements entered local tests."
+  ],
+  "decision_impact": "Require the independent reconstruction of the complete 20-field reference and the separate plan-only trigger. Retain the fresh-hosted check as an explicit pending gate at review time. No disclosure dissent.",
+  "review_notes": "PR 487 was merged before its checks completed. Its plan and receipt superseded an earlier unmerged implementation. The accepted source and four immutable addresses are identical. Reviewers repeated the applicable checks on this integration. Root grouped earlier selection, digest and type findings under R05-C02. Eight test methods cover the new consumer, including negative cases. The original test run failed on a missing module and then on the missing selector. After repair the 34 planner and 48 qualification tests passed. Provider checks here describe the earlier plan only.",
+  "historical_plan": {
+    "pr": 487,
+    "source_commit": "50432a6cf5fc0bd10fb5fd87260f0bd668be8257",
+    "merged_revision": "2592370183b5ddb314a0e698d7ad195f107b4a4a",
+    "tree": "ca59941efbe2dc2fa162668f2e7683b87f88649d",
+    "run_id": 51944106102,
+    "artifact_id": 17909974441,
+    "archive_sha256": "cbe5b83be099290beadd53433d49168d7f8633d032e779052a53853775e4b02e",
+    "plan_sha256": "2216e1137fc3933dc1b462081c3975cbf3dc805036d82dc6961ae04ccfef4496",
+    "receipt_sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d",
+    "verified_addresses": 4
+  }
+}

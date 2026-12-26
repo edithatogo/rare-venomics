@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive the protected Silver checks and fixed public projection after PR 486, compare each new matrix with the reviewed files and counts, and verify graph provenance, retrieval and all metadata case dispositions. Keep disclosure, publication, analytical and relevance decisions separate.",
+  "objective": "Verify the published methylation tables from the exact Silver plan consumed by analysts. Use the previously reviewed GSE299394 addresses and factual file index without changing the plan, graph, data selection or publication scope.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "receiving/verified-medallion-20261226",
+  "branch": "feat/t08-query-received-methylation-20261226",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -49,7 +49,8 @@
     "PR 486 received on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f with all 17 files matched. Silver jobs succeeded on 51931989803 before its cancellation. Main Strict 51932342225, medallion run 51932859606 and registered readback 51932342341 passed. Separate publishing evidence is required for remote addresses.",
     "PR 485 checkpoint received at 5f2a483e74a84334928e71ce64f747322e67205a. All eight changed paths matched. Strict 51930184212 succeeded. Only the Bronze steps in 51930184276 supplied usable transfer evidence. That workflow failed later. The main readback after PR 486 corroborates the registered objects. The complete intake remains open.",
     "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified.",
-    "Review the ranking methods on a separately judged, frozen public metadata subset in the existing read-only graph qualification job. Preserve all negative cases and failures. Keep model numerics, clinical relevance, new default selection and publication authority outside this evaluation."
+    "Review the ranking methods on a separately judged, frozen public metadata subset in the existing read-only graph qualification job. Preserve all negative cases and failures. Keep model numerics, clinical relevance, new default selection and publication authority outside this evaluation.",
+    "After PR 487, use the existing read-only job to verify the generated plan against the pinned publisher evidence before reading the public addresses. Require all eight object identities, exact range response, actual Parquet source keys, the 50-file index, grouped DuckDB result and hosted receiving on main. Changes limited to the plan resolver must recheck addresses without triggering the six conversion jobs."
   ],
   "context": [
     "AGENTS.md",
@@ -243,7 +244,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "a6ca2552dcc64fb43915b7c8d06a099eb575e962534fa272577c51b4ea21a071"
+      "sha256": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee"
     },
     {
       "kind": "implementation",
@@ -288,7 +289,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-silver-normalize.yml",
-      "sha256": "553df085e2213a4bed33b923ac0311d1baf24c533c403ae53c0498f74ea68252"
+      "sha256": "436ec172b8a0aba42296e7831775ae70644a5c635d76e39aad5b36840ada8172"
     },
     {
       "kind": "implementation",
@@ -409,6 +410,26 @@
       "kind": "implementation",
       "path": "scripts/tests/test_graphrag_workflow.py",
       "sha256": "24478a67b65325403e9b1a315bc91ab17bffacb589786021f62d841d1c093055"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/receive.py",
+      "sha256": "b4ff7f6c194536c9bd24e4facab6d37291c43f02a570124ccbb9565d1971b3d8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/test_receive.py",
+      "sha256": "7b856f3a7e5893020b7346411160dda572bfdb7a62e357a4edfce7a0b59cfc23"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/receiving-review.md",
+      "sha256": "2014450ab35e651f4e66a5f8437fe0478231d76545fa02d4dd28550249b9d266"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/methylation-silver-2026-12-26/receiving-review.json",
+      "sha256": "958b8b7aef6f9abaa23b0a6c1a787f0db57185bbb53a04af8ecca59dadf9bb42"
     }
   ],
   "exclusions": [
@@ -449,7 +470,8 @@
     "T08/root resumes both work records from T09/root after PR 485 for this serial increment. Receive publish-hf.yml, test_silver_workflow.py and the OpenGrep inventory for the fixed reviewed projection under the existing Silver job. Preserve current-main Strict, runtime controls, guarded-parent checks and no overwrite. Leave the Bronze recovery workflow, checkpoint and acquisition decisions unchanged.",
     "PR 484 entered main before its final checks completed. This follow-up requires actual receiving before publication. Extend the same T08 package after the read-only increment, keeping acquisition, participant tables, raw and sequencing methods, clinical annotation, gene inference and scientific decisions outside this handoff.",
     "A full staged verification failed when an unclosed synthetic HTTP response emitted a warning in a later test. Receive only test_pride_search_evidence.py from T09 for fixture cleanup and verify the entire suite again. No search, source or production change.",
-    "The root integrator receives the public graph evaluation test and README with the roadmap record. Do not change publisher permissions, input measurements, source-profile hashes or numerical admission."
+    "The root integrator receives the public graph evaluation test and README with the roadmap record. Do not change publisher permissions, input measurements, source-profile hashes or numerical admission.",
+    "PR 487 owns the publication receipt and historical plan. Preserve the same bytes, references, graph, retrieval evaluation, case decisions and all earlier holds. Add no measurement release, credentials, local data transfer, approval, biological inference or new scientific execution."
   ],
   "pull_request": null
 }
