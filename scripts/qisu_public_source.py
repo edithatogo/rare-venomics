@@ -36,6 +36,7 @@ URLS = {
     "original": f"https://www.health.qld.gov.au/__data/assets/excel_doc/0027/437832/{FILENAME}",
     "cache": f"{PORTAL}/dataset/{PACKAGE}/resource/{RESOURCE}/archive/{FILENAME}",
 }
+HISTORICAL_ORIGINAL = f"http://www.health.qld.gov.au/opendata/docs/{FILENAME}"
 # Issue 461 describes 13,167 bytes in a historical listing. Its digest
 # algorithm was unspecified. Never promote that identifier to a SHA-256.
 HISTORICAL_BYTES = 13167
@@ -81,18 +82,29 @@ def review_metadata(package: Record, resource: Record) -> Record:
         or package.get("version") != "1.0"
     ):
         raise ValueError("different or unavailable package")
+    if resource.get("url") != match.get("url"):
+        raise ValueError("inconsistent workbook locators")
     for row in (resource, match):
         if (
             row.get("id") != RESOURCE
             or row.get("package_id") != PACKAGE
             or row.get("state") != "active"
-            or row.get("url") != URLS["original"]
+            or row.get("url") not in (URLS["original"], HISTORICAL_ORIGINAL)
             or str(row.get("format")).casefold() != "xlsx"
         ):
             raise ValueError("different or inactive workbook")
+        # The historical locator is metadata only; downloads keep the fixed HTTPS URL.
+        archiver = row.get("archiver", {})
+        if not isinstance(archiver, dict):
+            raise ValueError("invalid archive declaration")
+        target = archiver.get("url_redirected_to")
+        if target not in (None, URLS["original"]) or (
+            row["url"] == HISTORICAL_ORIGINAL and target != URLS["original"]
+        ):
+            raise ValueError("unreviewed archived original")
     title = package.get("license_title")
     url = package.get("license_url")
-    license_ids = {"cc-by", "cc-by-3.0", "cc-by-3.0-au", "cc-by-au"}
+    license_ids = {"CC-BY-3.0", "cc-by", "cc-by-3.0", "cc-by-3.0-au", "cc-by-au"}
     titles = {
         "Creative Commons Attribution 3.0",
         "Creative Commons Attribution 3.0 Australia",

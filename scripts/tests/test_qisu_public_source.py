@@ -55,6 +55,43 @@ def declarations():
     return package, resource
 
 
+def observed_declarations():
+    """Relevant public CKAN fields from held hosted run 52092916707."""
+    resource = dict(
+        id="0bb0a37b-dd5f-4a00-9c74-c40946b27953",
+        package_id="cff87ca5-be36-4284-b4ae-bb08176d61e3",
+        state="active",
+        url="http://www.health.qld.gov.au/opendata/docs/injury-presentations-report-99to13.xlsx",
+        format="XLSX",
+        cache_url=None,
+        archiver={
+            "url_redirected_to": (
+                "https://www.health.qld.gov.au/__data/assets/excel_doc/0027/437832/"
+                "injury-presentations-report-99to13.xlsx"
+            ),
+            "cache_url": (
+                "https://www.data.qld.gov.au/dataset/cff87ca5-be36-4284-b4ae-bb08176d61e3/"
+                "resource/0bb0a37b-dd5f-4a00-9c74-c40946b27953/archive/"
+                "injury-presentations-report-99to13.xlsx"
+            ),
+            "size": 13167,
+            "hash": "5fa6492d69ead0939ba38300ce25d8856125c7d4",
+        },
+    )
+    package = dict(
+        id="cff87ca5-be36-4284-b4ae-bb08176d61e3",
+        name="injury-presentations-from-queensland-injury-surveillance-unit",
+        state="active",
+        private=False,
+        version="1.0",
+        license_id="CC-BY-3.0",
+        license_title="Creative Commons Attribution 3.0",
+        license_url="https://creativecommons.org/licenses/by/3.0/au/",
+        resources=[resource | {"archiver": resource["archiver"].copy()}],
+    )
+    return package, resource
+
+
 def workbook(*, additions=None, delete=None, sheet=None) -> bytes:
     ns = q.NS[1:-1]
     rel = q.PKG[1:-1]
@@ -148,6 +185,114 @@ class SourceTests(unittest.TestCase):
             self.assertFalse(
                 q.review_metadata(package, row | changes)["catalogue_cc_by_3_0_matched"]
             )
+
+    def test_observed_metadata_preserves_fixed_downloads_and_holds(self):
+        package, resource = observed_declarations()
+        result, calls = self.run_review(
+            {
+                "package": json.dumps({"success": True, "result": package}).encode(),
+                "resource": json.dumps({"success": True, "result": resource}).encode(),
+                "original": OSError("offline"),
+                "cache": OSError("offline"),
+            }
+        )
+        self.assertEqual(calls, ["package", "resource", "original", "cache"])
+        self.assertEqual(result["status"], "held")
+        self.assertEqual(result["reason"], "source_or_cache_unavailable")
+        meta = result["metadata"]
+        self.assertIs(meta["catalogue_cc_by_3_0_matched"], True)
+        self.assertEqual(meta["catalogue_license_id"], "CC-BY-3.0")
+        self.assertEqual(meta["cache_package_declaration"], "absent")
+        self.assertEqual(meta["cache_resource_declaration"], "absent")
+        for key in (
+            "source_inventory_complete",
+            "archive_complete",
+            "clinical_inference",
+            "publication",
+            "scientific_admission",
+            "raw_payload_retained",
+            "rights_cleared_for_publication",
+            "workbook_specific_rights_reviewed",
+            "fixed_18_denominator_changed",
+        ):
+            self.assertIs(result[key], False)
+        self.assertIs(meta["workbook_specific_rights_reviewed"], False)
+
+    def test_historical_locator_requires_matching_archive_declarations(self):
+        for field in ("package", "resource"):
+            for changes in (
+                {"url": q.URLS["original"]},
+                {"archiver": None},
+                {"archiver": []},
+                {"archiver": {}},
+                {"archiver": {"url_redirected_to": None}},
+                {"archiver": {"url_redirected_to": q.URLS["cache"]}},
+                {"archiver": {"url_redirected_to": "https://example.invalid/source.xlsx"}},
+            ):
+                package, resource = observed_declarations()
+                row = package["resources"][0] if field == "package" else resource
+                row.update(changes)
+                with self.subTest(field=field, changes=changes):
+                    result, calls = self.run_review(
+                        {
+                            "package": json.dumps({"success": True, "result": package}).encode(),
+                            "resource": json.dumps({"success": True, "result": resource}).encode(),
+                        }
+                    )
+                    self.assertEqual(result["reason"], "different_or_unresolved_edition")
+                    self.assertEqual(calls, ["package", "resource"])
+                    for key in ("original", "cache"):
+                        self.assertEqual(result["requests"][key]["state"], "not_requested")
+            package, resource = observed_declarations()
+            row = package["resources"][0] if field == "package" else resource
+            row.pop("archiver")
+            with self.subTest(field=field, missing_archiver=True), self.assertRaises(ValueError):
+                q.review_metadata(package, resource)
+        package, resource = observed_declarations()
+        for row in (package["resources"][0], resource):
+            row["url"] = "https://example.invalid/injury-presentations-report-99to13.xlsx"
+        with self.assertRaises(ValueError):
+            q.review_metadata(package, resource)
+
+    def test_direct_original_rejects_conflicting_archive_target(self):
+        for field in ("package", "resource"):
+            package, resource = declarations()
+            row = package["resources"][0] if field == "package" else resource
+            row["archiver"] = {"url_redirected_to": "https://example.invalid/source.xlsx"}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                q.review_metadata(package, resource)
+        package, resource = observed_declarations()
+        for row in (package["resources"][0], resource):
+            row["url"] = q.URLS["original"]
+        self.assertTrue(q.review_metadata(package, resource)["catalogue_cc_by_3_0_matched"])
+
+    def test_observed_license_alias_preserves_strict_declarations(self):
+        for changes in (
+            {"license_id": "CC-BY"},
+            {"license_id": "Cc-By-3.0"},
+            {"license_id": "CC-BY-4.0"},
+            {"license_title": "Creative Commons Attribution 4.0"},
+            {"license_url": "https://creativecommons.org/licenses/by/4.0/au/"},
+        ):
+            package, resource = observed_declarations()
+            package.update(changes)
+            with self.subTest(changes=changes):
+                result, calls = self.run_review(
+                    {
+                        "package": json.dumps({"success": True, "result": package}).encode(),
+                        "resource": json.dumps({"success": True, "result": resource}).encode(),
+                    }
+                )
+                self.assertEqual(result["reason"], "catalogue_rights_unconfirmed")
+                self.assertEqual(calls, ["package", "resource"])
+        for field in ("package", "resource"):
+            package, resource = observed_declarations()
+            row = package["resources"][0] if field == "package" else resource
+            row["license_id"] = "cc-by-3.0"
+            with self.subTest(field=field):
+                self.assertFalse(
+                    q.review_metadata(package, resource)["catalogue_cc_by_3_0_matched"]
+                )
 
     def test_inventory(self):
         with tempfile.TemporaryDirectory() as temp:
