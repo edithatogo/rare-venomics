@@ -74,11 +74,11 @@ class StudyPlanTests(unittest.TestCase):
             "needs: discovery-intake",
             "batch: ${{ fromJSON(inputs.qualify_pxd021561_supplements && "
             "'[\"acs021561\"]' || inputs.inspect_investigation_contacts == 'all' && "
-            "'[\"r36\", \"r153\"]' || "
+            '\'["r36", "r153"]\' || '
             "inputs.inspect_investigation_contacts == 'r36' && '[\"r36\"]' || "
             "inputs.inspect_investigation_contacts == 'r153' && '[\"r153\"]' || "
             "inputs.qualify_remaining_article_files == 'all' && "
-            "'[\"a0\", \"a1\", \"a2\", \"a3\"]' || "
+            '\'["a0", "a1", "a2", "a3"]\' || '
             "inputs.qualify_remaining_article_files == '0' && '[\"a0\"]' || "
             "inputs.qualify_remaining_article_files == '1' && '[\"a1\"]' || "
             "inputs.qualify_remaining_article_files == '2' && '[\"a2\"]' || "

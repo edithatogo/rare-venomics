@@ -387,8 +387,7 @@ def transfers(value: Record, size: int, *, exact: bool, metadata: bool = False) 
         else:
             require(set(item) == {"number", "received_bytes"}, "pride_transfer_shape")
     require(
-        same(rows[-1]["received_bytes"], size)
-        and same(value["transferred_bytes"], total),
+        same(rows[-1]["received_bytes"], size) and same(value["transferred_bytes"], total),
         "pride_transfer_accounting",
     )
     if exact:
@@ -571,8 +570,7 @@ def producer(
             )
         elif spec["source_id"] == "PXD021561":
             require(
-                receipt["pxd021561_recovery_contract_sha256"]
-                == spec["recovery_contract_sha256"],
+                receipt["pxd021561_recovery_contract_sha256"] == spec["recovery_contract_sha256"],
                 "pride_matrix_contract",
             )
         else:
@@ -831,9 +829,7 @@ def _receive(
         source_id == "PXD021561"
         and bound(root, admission_binding, [])["dialect"] == PXD021561_DIALECT
     ):
-        recovery = bound(
-            root, PXD021561_RECOVERY, paths, expected_path=PXD021561_RECOVERY["path"]
-        )
+        recovery = bound(root, PXD021561_RECOVERY, paths, expected_path=PXD021561_RECOVERY["path"])
         require(
             recovery["source_id"] == source_id
             and recovery["dialect"] == PXD021561_DIALECT
@@ -954,8 +950,7 @@ def _receive(
         and len(measured) == data["selected_count"]
         and sum(row["size_bytes"] for row in measured.values()) == data["selected_bytes"]
         and (
-            spec["dialect"] == "two_groups_one_job"
-            or indices == set(range(spec["selected_count"]))
+            spec["dialect"] == "two_groups_one_job" or indices == set(range(spec["selected_count"]))
         ),
         "pride_complete_selected_source",
     )

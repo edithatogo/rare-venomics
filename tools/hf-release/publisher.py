@@ -855,10 +855,9 @@ def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> bool:
                     if received > obj["size_bytes"]:
                         raise ReleaseError("source download exceeded expected bytes")
                     stream.write(block)
-            if (
-                received < obj["size_bytes"]
-                and getattr(response, "headers", {}).get("Content-Length") == str(obj["size_bytes"])
-            ):
+            if received < obj["size_bytes"] and getattr(response, "headers", {}).get(
+                "Content-Length"
+            ) == str(obj["size_bytes"]):
                 # Keep original bytes out of the transport exception and its receipts.
                 raise IncompleteRead(b"", obj["size_bytes"] - received)
         verify_file(part, obj)

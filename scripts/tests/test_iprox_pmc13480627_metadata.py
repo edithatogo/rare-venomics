@@ -353,6 +353,7 @@ class IproxPmcMetadataMainTests(unittest.TestCase):
 
     def test_http_failures_have_one_attempt_and_no_alternate_or_header_request(self):
         for status in (302, 503):
+
             def fail(url, status=status):
                 raise px.urllib.error.HTTPError(url, status, MARKER, {}, None)
 

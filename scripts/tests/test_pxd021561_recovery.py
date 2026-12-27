@@ -334,6 +334,7 @@ class Pxd021561RecoveryTests(unittest.TestCase):
 
     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
         for body in (b"x", b"x" * self.byte_count):
+
             def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
                 if source.name == "checksum-metadata":
                     return self.download(source, path, batch, observations=observations)
@@ -626,6 +627,7 @@ class Pxd021561RecoveryTests(unittest.TestCase):
             ("qualified", True, 1),
         )
         for index, (status, stale, expected) in enumerate(cases):
+
             def enumeration(root, work, sources, receipt, *, result=status, **kwargs):
                 self.assertEqual(kwargs, {"pxd021561_recovery_index": 33})
                 receipt["status"] = "fixed_native_subset_enumerated"

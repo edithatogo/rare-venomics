@@ -545,10 +545,7 @@ def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
         index = row["object_index"]
         actual = attribution(row, by_index[index], reviewer)
         run_key = (row["run_id"], row["run_attempt"])
-        run = {
-            key: actual[key]
-            for key in ("source_revision", "run_status", "run_conclusion")
-        }
+        run = {key: actual[key] for key in ("source_revision", "run_status", "run_conclusion")}
         if run_key in run_metadata:
             require(same(run_metadata[run_key], run), "pxd_inconsistent_run_metadata")
         else:

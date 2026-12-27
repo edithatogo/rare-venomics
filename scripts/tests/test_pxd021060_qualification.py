@@ -337,9 +337,8 @@ class Pxd021060QualificationTests(unittest.TestCase):
 
     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
         for body in (b"x", b"x" * self.byte_count):
-            def download(
-                source, path, batch, *, observations, exact_size_restart=False, body=body
-            ):
+
+            def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
                 if source.name == "checksum-metadata":
                     return self.download(source, path, batch, observations=observations)
                 observations.append({"number": 1, "received_bytes": len(body)})
@@ -398,10 +397,7 @@ class Pxd021060QualificationTests(unittest.TestCase):
         )
         self.assertEqual(len(attempt["transfer_attempts"]), 2)
         self.assertTrue(
-            all(
-                type(row["elapsed_milliseconds"]) is int
-                for row in attempt["transfer_attempts"]
-            )
+            all(type(row["elapsed_milliseconds"]) is int for row in attempt["transfer_attempts"])
         )
 
     def test_existing_transport_rejects_redirected_original_without_retry(self):
@@ -611,6 +607,7 @@ class Pxd021060QualificationTests(unittest.TestCase):
             ("qualified", True, 1),
         )
         for index, (status, stale, expected) in enumerate(cases):
+
             def enumeration(root, work, sources, receipt, *, result=status, **kwargs):
                 self.assertEqual(kwargs, {"pxd021060_object_index": 33})
                 receipt["status"] = "fixed_native_subset_enumerated"

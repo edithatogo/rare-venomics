@@ -572,8 +572,7 @@ class ArticleQualificationTests(unittest.TestCase):
             "fail-fast: false",
             "timeout-minutes: 55",
             'case "$ARTICLE_FILES" in disabled|all|0|1|2|3)',
-            '"$ZIP_MEMBERS" != "disabled" || "$VERIFY_STUDY" == "true" || '
-            '"$RETRY_STUDY" == "true"',
+            '"$ZIP_MEMBERS" != "disabled" || "$VERIFY_STUDY" == "true" || "$RETRY_STUDY" == "true"',
             "inputs.review_mtbls9306_zip_members == 'all'",
             "needs.discovery-intake",
             "path: ${{ runner.temp }}/study-receipt.json",

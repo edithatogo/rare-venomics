@@ -43,8 +43,7 @@ class SourceShortReadTests(unittest.TestCase):
             "kind": "source_archive",
             "accession": "GSE97362",
             "source_url": (
-                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/"
-                "GSE97362/suppl/GSE97362_RAW.tar"
+                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar"
             ),
             "cache_path": "synthetic.tar",
             "path_in_repo": "bronze/synthetic.tar",

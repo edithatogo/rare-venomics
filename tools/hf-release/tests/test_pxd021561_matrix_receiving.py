@@ -43,8 +43,7 @@ class TestPxd021561MatrixReceiving(unittest.TestCase):
         }
         entries = copy.deepcopy(fixed.admission["source_tree_entries"])
         entries[receiver.PXD021561_RECOVERY["path"]] = {
-            key: receiver.PXD021561_RECOVERY[key]
-            for key in ("git_blob", "size_bytes", "sha256")
+            key: receiver.PXD021561_RECOVERY[key] for key in ("git_blob", "size_bytes", "sha256")
         }
         fixed.tree["source_tree_entries"] = copy.deepcopy(entries)
         fixed.admission.update(

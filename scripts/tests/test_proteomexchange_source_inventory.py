@@ -1599,8 +1599,7 @@ class MassiveMetadataMainTests(unittest.TestCase):
         self.assertEqual(build.call_count, 2)
         self.assertTrue(
             all(
-                isinstance(call.args[0], px.acquisition.NoRedirect)
-                for call in build.call_args_list
+                isinstance(call.args[0], px.acquisition.NoRedirect) for call in build.call_args_list
             )
         )
         receipt = self.receipt()

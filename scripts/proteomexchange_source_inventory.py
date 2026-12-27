@@ -970,17 +970,14 @@ def load_massive_contract(root: Path) -> Record:
     sources = contract["spec"]["sources"]
     require(
         len(sources) == 2
-        and tuple(
-            (row["source_id"], row["provider_id"], row["provider_task"]) for row in sources
-        )
+        and tuple((row["source_id"], row["provider_id"], row["provider_task"]) for row in sources)
         == MASSIVE_FIXED_PAGES,
         "fixed MassIVE page selection differs",
     )
     for row in sources:
         require(
             row["metadata_url"]
-            == "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task="
-            + row["provider_task"],
+            == "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=" + row["provider_task"],
             "fixed MassIVE metadata route differs",
         )
     return contract
@@ -1000,9 +997,7 @@ def massive_source_identity(root: Path) -> Record:
     )
     for selected in contract["spec"]["sources"]:
         rights_rows = [
-            row
-            for row in terms["massive"]["records"]
-            if row["source_id"] == selected["source_id"]
+            row for row in terms["massive"]["records"] if row["source_id"] == selected["source_id"]
         ]
         catalogue_rows = [
             row for row in catalogue["records"] if row["source_id"] == selected["source_id"]
@@ -1179,8 +1174,7 @@ def parse_massive_report(raw: bytes, selected: Record, spec: Record) -> Record:
     )
     for key in ("compliance_threshold", "inactive_threshold"):
         require(
-            isinstance(table[key], str)
-            and len(table[key]) <= MASSIVE_LIMITS["max_field_chars"],
+            isinstance(table[key], str) and len(table[key]) <= MASSIVE_LIMITS["max_field_chars"],
             "MassIVE metadata threshold differs",
         )
     raw_rows: object = table["row_data"]
@@ -1396,9 +1390,7 @@ def receive_massive_metadata(
                     error.close()
             finally:
                 signal.setitimer(signal.ITIMER_REAL, 0)
-                item["elapsed_milliseconds"] = max(
-                    0, int((time.monotonic() - page_started) * 1000)
-                )
+                item["elapsed_milliseconds"] = max(0, int((time.monotonic() - page_started) * 1000))
                 item["metadata_get_requests"] = len(attempts)
                 try:
                     target.unlink(missing_ok=True)
@@ -1983,9 +1975,7 @@ def massive_original_routes(
     require(isinstance(value, dict), "MassIVE metadata object differs")
     table = cast(Record, value)
     expected = {
-        row["opaque_id"]: row
-        for row in selected["files"]
-        if row["https_route_sha256"] is not None
+        row["opaque_id"]: row for row in selected["files"] if row["https_route_sha256"] is not None
     }
     routes: dict[str, tuple[str, str]] = {}
     for row in table["row_data"]:
@@ -2322,9 +2312,7 @@ def load_iprox_pmc_result_contract(root: Path) -> Record:
     value = contract.get("spec")
     require(isinstance(value, dict), "fixed iProX result HEAD contract differs")
     spec = cast(Record, value)
-    selected = [
-        row for row in metadata["spec"]["declarations"] if row["accession"] == "MS:1002849"
-    ]
+    selected = [row for row in metadata["spec"]["declarations"] if row["accession"] == "MS:1002849"]
     require(
         type(contract.get("schema_version")) is int
         and contract["schema_version"] == 1

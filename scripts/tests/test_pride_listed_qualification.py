@@ -396,6 +396,7 @@ class PrideListedQualificationTests(unittest.TestCase):
 
     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
         for body in (b"x", b"x" * self.byte_count):
+
             def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
                 if source.name == "checksum-metadata":
                     return self.download(source, path, batch, observations=observations)
@@ -455,10 +456,7 @@ class PrideListedQualificationTests(unittest.TestCase):
         )
         self.assertEqual(len(attempt["transfer_attempts"]), 2)
         self.assertTrue(
-            all(
-                type(row["elapsed_milliseconds"]) is int
-                for row in attempt["transfer_attempts"]
-            )
+            all(type(row["elapsed_milliseconds"]) is int for row in attempt["transfer_attempts"])
         )
 
     def test_existing_transport_rejects_redirected_original_without_retry(self):
@@ -810,9 +808,9 @@ class PrideListedQualificationTests(unittest.TestCase):
                 if position + 1 < len(ordered)
                 else "inspect_bronze_source_metadata"
             )
-            block = workflow.split(f"      {option}:\n", 1)[1].split(
-                f"      {next_option}:\n", 1
-            )[0]
+            block = workflow.split(f"      {option}:\n", 1)[1].split(f"      {next_option}:\n", 1)[
+                0
+            ]
             self.assertNotIn(option, call)
             self.assertIn("type: choice", block)
             self.assertIn("default: disabled", block)

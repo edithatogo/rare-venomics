@@ -41,9 +41,7 @@ def fixture():
                 is_xml = row["collection"] == "ccms_parameters"
                 name = f"{LABEL}-{index}" + (".xml" if is_xml else ".tsv")
                 row["name"] = name
-                row["file_descriptor"] = (
-                    f"f.{source['provider_id']}/{row['relative_path']}/{name}"
-                )
+                row["file_descriptor"] = f"f.{source['provider_id']}/{row['relative_path']}/{name}"
                 body = (
                     b"<parameters><parameter>synthetic</parameter></parameters>\n"
                     if is_xml
@@ -414,8 +412,7 @@ class MassiveOriginalMainTests(unittest.TestCase):
             self.assertFalse(row["original_retained_after_object_cleanup"])
         self.assertTrue(
             all(
-                isinstance(call.args[0], px.acquisition.NoRedirect)
-                for call in build.call_args_list
+                isinstance(call.args[0], px.acquisition.NoRedirect) for call in build.call_args_list
             )
         )
         self.assertFalse(self.work.exists())

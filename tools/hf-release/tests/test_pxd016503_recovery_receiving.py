@@ -365,13 +365,13 @@ class RecoveryReceivingTests(unittest.TestCase):
                 if key == "job":
                     self.value["objects"][1]["job_id"] = self.value["objects"][0]["job_id"]
                 elif key == "artifact":
-                    self.value["objects"][1]["artifact"]["id"] = (
-                        self.value["objects"][0]["artifact"]["id"]
-                    )
+                    self.value["objects"][1]["artifact"]["id"] = self.value["objects"][0][
+                        "artifact"
+                    ]["id"]
                 else:
-                    self.value["objects"][1]["receipt"]["path"] = (
-                        self.value["objects"][0]["receipt"]["path"]
-                    )
+                    self.value["objects"][1]["receipt"]["path"] = self.value["objects"][0][
+                        "receipt"
+                    ]["path"]
                 self.reject("pxd_twelve_unique_jobs")
                 self.value["objects"][1] = original
 
@@ -567,9 +567,7 @@ class RecoveryReceivingTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.receipts[0]["records"] = copy.deepcopy(original)
                 metadata = next(
-                    row
-                    for row in self.receipts[0]["records"]
-                    if row["source_id"] == "PXD016503"
+                    row for row in self.receipts[0]["records"] if row["source_id"] == "PXD016503"
                 )
                 if change == "project":
                     metadata["metadata_responses"][0]["sha256"] = "0" * 64

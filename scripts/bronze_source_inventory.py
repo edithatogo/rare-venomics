@@ -130,8 +130,7 @@ PXD021060_LIMITS = {
 PRIDE_LISTED_SUBSETS: dict[str, Record] = {
     "PXD056368": {
         "contract": (
-            "research/qualification/"
-            "pxd056368-listed-byte-qualification-2026-12-27/contract.json"
+            "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json"
         ),
         "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe",
         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD056368/",
@@ -146,8 +145,7 @@ PRIDE_LISTED_SUBSETS: dict[str, Record] = {
     },
     "PXD066016": {
         "contract": (
-            "research/qualification/"
-            "pxd066016-listed-byte-qualification-2026-12-27/contract.json"
+            "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json"
         ),
         "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827",
         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD066016/",
@@ -162,8 +160,7 @@ PRIDE_LISTED_SUBSETS: dict[str, Record] = {
     },
     "PXD073641": {
         "contract": (
-            "research/qualification/"
-            "pxd073641-listed-byte-qualification-2026-12-27/contract.json"
+            "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json"
         ),
         "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc",
         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/",
@@ -1733,8 +1730,7 @@ def load_pxd021060_contract(root: Path) -> Record:
         and len({item["name_sha256"] for item in objects}) == 34
         and contract["role_counts"] == roles
         and all(
-            sum(item["role"] == role for item in objects) == count
-            for role, count in roles.items()
+            sum(item["role"] == role for item in objects) == count for role, count in roles.items()
         )
         and all(
             type(item["source_size_bytes"]) is int
@@ -1990,9 +1986,7 @@ def qualify_complete_pride_object(
     try:
         require(type(index) is int and 0 <= index < 34, "fixed deposit object index differs")
         contract = (
-            load_pxd021561_recovery_contract(ROOT)
-            if pxd021561
-            else load_pxd021060_contract(ROOT)
+            load_pxd021561_recovery_contract(ROOT) if pxd021561 else load_pxd021060_contract(ROOT)
         )
         limits = cast(dict[str, int], contract["limits"])
         stage = "deposit_selection"
@@ -2364,9 +2358,7 @@ def select_pride_listed_source(
     qualification["metadata_responses"] = [project_receipt, file_receipt]
     objects = cast(list[Record], contract["objects"])
     indexed = {
-        item["name_sha256"]: item
-        for item in objects
-        if item["source_file_category"] is not None
+        item["name_sha256"]: item for item in objects if item["source_file_category"] is not None
     }
     current: set[str] = set()
     for raw_row, native in zip(cast(list[Record], rows), metadata["files"], strict=True):
@@ -2460,6 +2452,7 @@ def select_pride_listed_source(
         )
         for item in objects
     }
+
 
 def qualify_pride_listed_object(
     work: Path, metadata: Record, report: Record, accession: str, index: int
@@ -2628,6 +2621,7 @@ def qualify_pride_listed_object(
             for item in attempt["transfer_attempts"]
         )
 
+
 def enumerate_sources(
     root: Path,
     work: Path,
@@ -2651,7 +2645,8 @@ def enumerate_sources(
                 pxd021561_recovery_index is not None,
                 listed_subset_selection is not None,
             )
-        ) <= 1,
+        )
+        <= 1,
         "fixed payload selectors conflict",
     )
     if listed_subset_selection is not None:

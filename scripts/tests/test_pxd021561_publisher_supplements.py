@@ -450,7 +450,7 @@ class PublisherSupplementTests(unittest.TestCase):
         )
         self.assertNotIn("qualify_pxd021561_supplements", trigger["workflow_call"]["inputs"])
         job = raw.split("\n  public-study-check:\n", 1)[1]
-        self.assertIn('inputs.qualify_pxd021561_supplements && \'["acs021561"]\'', job)
+        self.assertIn("inputs.qualify_pxd021561_supplements && '[\"acs021561\"]'", job)
         for selector in (
             "inspect_investigation_contacts",
             "qualify_remaining_article_files",

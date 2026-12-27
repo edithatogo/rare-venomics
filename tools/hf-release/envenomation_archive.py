@@ -562,8 +562,7 @@ def pxd016503_recovery_transition(
         },
         "source_review": {
             "path": (
-                "research/qualification/pxd016503-publication-2026-12-27/"
-                "file-release-review.json"
+                "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json"
             ),
             "size_bytes": 20037,
             "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9",
@@ -722,8 +721,7 @@ def pxd016503_recovery_transition(
             approval.get("provider_checksum_algorithms"),
             {"data_originals": None, "provider_manifest_companion": "MD5"},
         )
-        and approval.get("qualification_source_bindings_sha256")
-        == proof["source_bindings_sha256"]
+        and approval.get("qualification_source_bindings_sha256") == proof["source_bindings_sha256"]
         and all(
             approval.get(key) is False
             for key in (
@@ -765,8 +763,7 @@ def pxd016503_recovery_transition(
         },
     }
     require(
-        same(row, expected_row)
-        and sum(len(entry["files"]) for entry in coverage) == 268,
+        same(row, expected_row) and sum(len(entry["files"]) for entry in coverage) == 268,
         "pxd_recovery_selected_source",
     )
     require(
@@ -1830,8 +1827,7 @@ def pride_preservation_transition(
     groups = pipeline.records(data["groups"])
     measured = unique(pipeline.records(proof["objects"]), "opaque_object_id")
     require(
-        [row["original_group_id"] for row in manifests]
-        == [row["group_id"] for row in groups]
+        [row["original_group_id"] for row in manifests] == [row["group_id"] for row in groups]
         and len(manifests) == len(proof["groups"])
         and len(measured) == data["selected_count"],
         "pride_archive_fixed_groups",
@@ -2433,9 +2429,7 @@ def pmc_published_original_scope_transition(
                         "coverage-metabolights-raw-2026-12-27.json"
                     ),
                     "size_bytes": 115003,
-                    "sha256": (
-                        "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
-                    ),
+                    "sha256": ("b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"),
                 },
             )
             and old["PXD016503"]["state"] == "pending"
@@ -2682,7 +2676,9 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
             root, list(records.values()), evidence[target["evidence"]]
         )
         paths.extend(bound)
-    elif grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH:
+    elif (
+        grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH
+    ):
         _, bound = mtbls5430_raw_only_transition(
             root, list(records.values()), evidence[grouped_target["evidence"]]
         )

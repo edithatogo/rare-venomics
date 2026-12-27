@@ -795,14 +795,12 @@ def inspect_zip_member_identity(path: Path, contract: Record, pin: Record, resul
         and directory["members"] == pin["expected_directory_entries"]
         and directory["members"] <= ZIP_LIMITS["max_directory_entries"]
         and all(
-            directory[key] == 0
-            for key in ("encrypted_members", "unsafe_paths", "nested_archives")
+            directory[key] == 0 for key in ("encrypted_members", "unsafe_paths", "nested_archives")
         ),
         "fixed ZIP directory differs",
     )
     identities: dict[tuple[int, str], list[str]] = {
-        (row["size_bytes"], row["sha256"]): row["locator_sha256s"]
-        for row in contract["raw_pairs"]
+        (row["size_bytes"], row["sha256"]): row["locator_sha256s"] for row in contract["raw_pairs"]
     }
     members: list[Record] = result["members"]
     uncompressed_limit = ZIP_LIMITS["max_uncompressed_bytes"]
@@ -1049,9 +1047,7 @@ def article_contract() -> Record:
     pmc.require([row["source_id"] for row in contract["groups"]] == ids, "article set differs")
     for group in contract["groups"]:
         previous = [row for row in listing["records"] if row["source_id"] == group["source_id"]]
-        registered = [
-            row for row in catalogue["records"] if row["source_id"] == group["source_id"]
-        ]
+        registered = [row for row in catalogue["records"] if row["source_id"] == group["source_id"]]
         pmc.require(len(previous) == len(registered) == 1, "article source is ambiguous")
         prior, source = previous[0], registered[0]
         version = group["pmcid"] + ".1"
@@ -1544,9 +1540,7 @@ def article_main(args: argparse.Namespace) -> int:
                 report["temporary_originals_cleanup_complete"] = False
                 report["temporary_metadata_cleanup_complete"] = False
         report["original_transferred_bytes"] = sum(
-            attempt["received_bytes"]
-            for entry in report["files"]
-            for attempt in entry["attempts"]
+            attempt["received_bytes"] for entry in report["files"] for attempt in entry["attempts"]
         )
         report["payloads_downloaded"] = report["original_transferred_bytes"] > 0
         report["elapsed_milliseconds"] = max(0, int((time.monotonic() - started) * 1000))
