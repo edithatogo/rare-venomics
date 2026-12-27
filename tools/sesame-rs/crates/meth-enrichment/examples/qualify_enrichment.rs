@@ -14,6 +14,9 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::time::Instant;
 
+#[path = "qualify_enrichment/known_truth.rs"]
+mod known_truth;
+
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 const TOLERANCE: f64 = 1e-12;
 const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
@@ -110,6 +113,26 @@ fn rows(
 }
 
 fn verify_hashes(directory: &Path) -> Result<()> {
+    verify_named_hashes(
+        directory,
+        &[
+            "metadata.tsv",
+            "packages.tsv",
+            "cpg-universe.tsv",
+            "cpg-gene-pairs.tsv",
+            "gene-universe.tsv",
+            "set-index.tsv",
+            "set-membership.tsv",
+            "set-intermediates.tsv",
+            "native-tail-audit.tsv",
+            "native-tail-convergence.tsv",
+            "pwf-cases.tsv",
+            "urn-cases.tsv",
+        ],
+    )
+}
+
+fn verify_named_hashes(directory: &Path, required_files: &[&str]) -> Result<()> {
     let manifest = fs::read_to_string(directory.join("sha256sums.txt"))?;
     let mut files = BTreeSet::new();
     for line in manifest.lines() {
@@ -127,22 +150,9 @@ fn verify_hashes(directory: &Path) -> Result<()> {
             "invalid or duplicate manifest entry",
         )?;
     }
-    for required in [
-        "metadata.tsv",
-        "packages.tsv",
-        "cpg-universe.tsv",
-        "cpg-gene-pairs.tsv",
-        "gene-universe.tsv",
-        "set-index.tsv",
-        "set-membership.tsv",
-        "set-intermediates.tsv",
-        "native-tail-audit.tsv",
-        "native-tail-convergence.tsv",
-        "pwf-cases.tsv",
-        "urn-cases.tsv",
-    ] {
+    for required in required_files {
         ensure(
-            files.contains(required),
+            files.contains(*required),
             format!("missing hash: {required}"),
         )?;
     }
@@ -1144,6 +1154,15 @@ fn write_recurrence_family(
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() == 3 && args[1] == "--known-truth" {
+        return match known_truth::run(Path::new(&args[2])) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(error) => {
+                eprintln!("Known-truth receiving failed: {error}");
+                ExitCode::FAILURE
+            }
+        };
+    }
     if args.len() == 3 && args[1] == "--synthetic-benchmark" {
         return match integer(&args[2]).and_then(synthetic_benchmark) {
             Ok(()) => ExitCode::SUCCESS,
@@ -1156,6 +1175,7 @@ fn main() -> ExitCode {
     if !(args.len() == 2 || (args.len() == 3 && args[2] == "--require-native-tail-parity")) {
         eprintln!("usage: qualify_enrichment EXCHANGE_DIR [--require-native-tail-parity]");
         eprintln!("   or: qualify_enrichment --synthetic-benchmark ITERATIONS");
+        eprintln!("   or: qualify_enrichment --known-truth EXCHANGE_DIR");
         return ExitCode::FAILURE;
     }
     let directory = PathBuf::from(&args[1]);

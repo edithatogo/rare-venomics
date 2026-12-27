@@ -4,6 +4,14 @@
 # Run only in the pinned public-reference GitHub Actions container, after the
 # unchanged qualify_reference.R enrichment stage has produced its original files.
 args <- commandArgs(trailingOnly=TRUE)
+if(length(args)==2L && identical(args[1L],"--known-truth")) {
+    exporter <- normalizePath(sub("^--file=","",
+        commandArgs()[grepl("^--file=",commandArgs())][1L]),mustWork=TRUE)
+    sidecar <- file.path(dirname(exporter),"meth_enrichment_known_truth.R")
+    source(sidecar,local=TRUE)
+    run_enrichment_known_truth(args[2L],sidecar)
+    quit(save="no",status=0L)
+}
 if(length(args)!=4L) stop(paste(
     "usage: meth_enrichment_reference.R UNIVERSE_FILE REACTOME_FILE",
     "ORIGINAL_OUTPUT_DIR EXCHANGE_DIR"))
