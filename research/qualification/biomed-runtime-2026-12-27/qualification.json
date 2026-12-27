@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "work_package": "WP-BIOMED-EMBEDDINGS-01",
+  "scope": "Public package preflight and fixed-synthetic controls only",
+  "preflight_source": "bd3dc1c4b555bd0c2508f9ce6933405724425419",
+  "local_preflight": {
+    "exit_code": 0,
+    "script_sha256": "74284d20d1efa514ef01be0c8b8783ea8e8afc52ad486be78f006802b7d5eaec",
+    "inputs": {
+      "scripts/biomed_litert_smoke.py": "7a6ba00346c700190540a8b517306bd0eeb3963da165e046f472321d4c1af3e1",
+      "scripts/tests/test_biomed_litert_smoke.py": "e1a7a54c65e8588732458b3c49c1370fd6278d9329e6406d348d54295b9e35bb",
+      "tools/biomed-litert/requirements-linux-x64-py312.lock": "405fda7361a464aaa8fc54ec42916ed216ea5113b0ba4a5a898aea427a7ec9fc",
+      ".github/workflows/dense-retrieval.yml": "9e9043ce188b568a4d714925c64b73e3380ce1c075f28451180692e996762d2b"
+    },
+    "preflight": {
+      "schema_version": 2,
+      "runtime": {
+        "distribution": "litert-lm-api",
+        "version": "0.21.0",
+        "python": "3.12.14",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "runtime_payload_sha256": "d729134d91bb4cfa423e401dcd6ef588aa67a4a02f45a965dfed2270baf9b732",
+        "requirements_sha256": "405fda7361a464aaa8fc54ec42916ed216ea5113b0ba4a5a898aea427a7ec9fc",
+        "backend": "cpu",
+        "dimensions": [
+          256,
+          512,
+          768
+        ],
+        "overflow_policy": "error"
+      },
+      "runtime_version": "0.21.0",
+      "backend": "cpu",
+      "scope": "runtime_only",
+      "model_executed": false,
+      "numerical_reference_qualified": false,
+      "retrieval_qualified": false,
+      "scientific_qualified": false
+    }
+  },
+  "prior_inconclusive_wrapper": "The first shell wrapper exited nonzero after writing the report. The isolated command and a clean second installation passed. No first-run acceptance.",
+  "wheel": {
+    "filename": "litert_lm_api-0.21.0-py3-none-manylinux_2_27_x86_64.whl",
+    "source": "https://files.pythonhosted.org/packages/b8/47/c273b02d2f0bd97fc90707d18ed99918ade660f8d5d5a7a7142a25c6c223/litert_lm_api-0.21.0-py3-none-manylinux_2_27_x86_64.whl",
+    "bytes": 31594965,
+    "sha256": "abd1741a9236016f6d43d0ee64a5bc9e40752181021a314eaac48e2879656709",
+    "module_files": 17
+  },
+  "offline_tests": {
+    "passed": 70,
+    "changed_lines": 116,
+    "missed": 0,
+    "synthetic": true
+  },
+  "shared_pilot": {
+    "received": {
+      "source": {
+        "pull_request": 371,
+        "base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+        "head_revision": "5ac61e315634720a8fe4c9a89c194829c9ab0cee",
+        "tested_merge_revision": "be51e74bb8665feab590e7380cbc4838d784b503",
+        "receiving_revision": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+        "tested_tree": "722eaf9239705668cd8a4295364f190d33983029",
+        "receiving_tree": "722eaf9239705668cd8a4295364f190d33983029",
+        "identical_trees": true
+      },
+      "receipt": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+      "queries": "f1a1b57108a36cc3e1c9a329388ab620dafe959088302f2ee12d06d5020e7fe7"
+    },
+    "follow_up": {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 50656818035,
+      "workflow": ".github/workflows/dense-retrieval.yml",
+      "event": "push",
+      "head": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "source": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "created": "2026-12-20T17:28:27Z",
+      "started": "2026-12-20T17:28:27Z",
+      "updated": "2026-12-20T17:29:19Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "Public CPU retrieval (bge)",
+          "id": 156310492802,
+          "conclusion": "success"
+        },
+        {
+          "name": "Public CPU retrieval (minilm)",
+          "id": 156310493054,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "model_archives": {
+      "bge": {
+        "name": "dense-retrieval-bge-e23798046b84b0835ecefe3e6e26034762da7697-50656818035",
+        "id": 17378920713,
+        "bytes": 1119879,
+        "sha256": "13576d40f36f1a97d279d3050d7fe90cac6679b689d911e5fd2e956fcad1f016",
+        "expires": "2026-12-27T17:29:13Z"
+      },
+      "minilm": {
+        "name": "dense-retrieval-minilm-e23798046b84b0835ecefe3e6e26034762da7697-50656818035",
+        "id": 17378831138,
+        "bytes": 1122478,
+        "sha256": "e20ec99816165052e66fd5758e7369d3fe7fea37e68c730a3e2c654284314bf5",
+        "expires": "2026-12-27T17:29:02Z"
+      }
+    }
+  },
+  "public_metadata_matched_two_interfaces": true,
+  "public_file_inventories": [
+    {
+      "id": "google/embeddinggemma-biomed",
+      "revision": "a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
+      "visibility": "public",
+      "gated": "auto",
+      "listing": "https://huggingface.co/api/models/google/embeddinggemma-biomed/tree/a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56?recursive=true&expand=false",
+      "status": 200,
+      "inventory_sha256": "1bfb44ee7d499e9ecdd966774b0b5944265449a22b2a31e657e70ea3385735ba",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "git_oid": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+          "bytes": 1570
+        },
+        {
+          "path": "1_Pooling/config.json",
+          "git_oid": "2730fc1de168630e474c4066987f46d091de2189",
+          "bytes": 90
+        },
+        {
+          "path": "2_Normalize/config.json",
+          "git_oid": "8babba92405167e8718211dc51f44fb117e423e4",
+          "bytes": 97
+        },
+        {
+          "path": "README.md",
+          "git_oid": "36ad0d9d88abc17244cf63bd35117497f8833ed8",
+          "bytes": 39541
+        },
+        {
+          "path": "canonical_genes.tsv",
+          "git_oid": "9e7fb39c82eae55f22aa63814e9d3c5a48d8118f",
+          "bytes": 405351
+        },
+        {
+          "path": "chat_template.jinja",
+          "git_oid": "8df4ab8961aa08b66b470c5adbdc51374aabb63b",
+          "bytes": 1016
+        },
+        {
+          "path": "config.json",
+          "git_oid": "ec1875d6c9f52520427a58183e69c30f9f915760",
+          "bytes": 3712
+        },
+        {
+          "path": "config_sentence_transformers.json",
+          "git_oid": "a4eacf0d6d4694e42ad17fd4424d6a69d1ca1185",
+          "bytes": 1560
+        },
+        {
+          "path": "model.safetensors",
+          "git_oid": "efe7bcd00d4560ad9092962c7c389328322eb6c3",
+          "bytes": 1488915288,
+          "declared_lfs_sha256": null
+        },
+        {
+          "path": "modules.json",
+          "git_oid": "1ab20c8ab29b8338488b415e5c09af14b742fe3d",
+          "bytes": 413
+        },
+        {
+          "path": "preprocessor_config.json",
+          "git_oid": "4adff307a29874c969eda7edb5d3f07faaef879d",
+          "bytes": 511
+        },
+        {
+          "path": "processor_config.json",
+          "git_oid": "63043a5a2fd2e25a2fc5336fcdaf24e515d12289",
+          "bytes": 1788
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "git_oid": "b3b98f8308641875fca1e4ddbfae5f38996bb54f",
+          "bytes": 747
+        },
+        {
+          "path": "tokenizer.json",
+          "git_oid": "8562f6c9ab4b722ecf89bf869e734560e54d3b85",
+          "bytes": 32170510,
+          "declared_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer.model",
+          "git_oid": "734e2919dcbd7fc5758b79817d3225134ffc9124",
+          "bytes": 4689013,
+          "declared_lfs_sha256": null
+        },
+        {
+          "path": "tokenizer_config.json",
+          "git_oid": "a9afd12fb3ca2c418fd405320ace85ad46748d03",
+          "bytes": 1599
+        }
+      ]
+    },
+    {
+      "id": "litert-community/embeddinggemma-biomed-text-270m-litert-lm",
+      "revision": "9464e89ab31f12a5084fd587bad1f7d7f4fda1c2",
+      "visibility": "public",
+      "gated": "auto",
+      "listing": "https://huggingface.co/api/models/litert-community/embeddinggemma-biomed-text-270m-litert-lm/tree/9464e89ab31f12a5084fd587bad1f7d7f4fda1c2?recursive=true&expand=false",
+      "status": 200,
+      "inventory_sha256": "3fdad62bf47f9b0c8e9836052e1ba221d55c979578ce846590929324ba17779b",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "git_oid": "6af21913a6ae8076f95eed3c3636bda0743c5f7d",
+          "bytes": 1784
+        },
+        {
+          "path": "README.md",
+          "git_oid": "47013ac4642da93bccad8c6371ac8c093dde8d46",
+          "bytes": 9600
+        },
+        {
+          "path": "embeddinggemma-biomed-text-270m.litertlm",
+          "git_oid": "0e3ae9ed337407e0d6f4238a5915d43f44fc8f3f",
+          "bytes": 164282368,
+          "declared_lfs_sha256": null
+        },
+        {
+          "path": "embeddinggemma-biomed-text-270m_Google_Tensor_G5.litertlm",
+          "git_oid": "4a05db0192ec4a0a2519e315b14775d494c668a5",
+          "bytes": 177284608,
+          "declared_lfs_sha256": null
+        },
+        {
+          "path": "embeddinggemma-biomed-text-270m_Google_Tensor_G6.litertlm",
+          "git_oid": "fe353c073fd8fe536616fbd79db906f3fcece579",
+          "bytes": 176959744,
+          "declared_lfs_sha256": null
+        }
+      ]
+    }
+  ],
+  "verified_model_sha256": null,
+  "gated_file_accessed": false,
+  "owner_terms_accepted_by_agent": false,
+  "model_execution": false,
+  "reference_equivalence": false,
+  "actual_device_qualified": false,
+  "independent_quality_qualified": false,
+  "scientific_admission": false,
+  "weight_redistribution": false
+}
