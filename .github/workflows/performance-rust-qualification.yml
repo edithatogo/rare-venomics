@@ -496,7 +496,7 @@ jobs:
               test "$export_status" -eq 0
               known_truth_status=0
               timeout --signal=TERM --kill-after=10s 600s \
-                Rscript --vanilla /production-scripts/tests/meth_enrichment_reference.R \
+                Rscript --vanilla /production-scripts/tests/meth_enrichment_known_truth.R \
                   --known-truth /output/meth-enrichment-known-truth \
                 > /output/known-truth-native.log 2>&1 || known_truth_status=$?
               printf "known_truth_status=%s\n" "$known_truth_status" > /output/known-truth-execution.txt
@@ -560,7 +560,6 @@ jobs:
               "planned_cases": 3072,
               "planned_set_outcomes": 33792,
               "actual_observation_counts_inferred": False,
-              "statistical_assessment": "read_separate_primary_receipt_if_available",
               "scientific_admission": False,
               "sample_admission": False,
               "performance_acceptance": False,
@@ -602,6 +601,11 @@ jobs:
           )
           receipt["execution_status"] = (
               "completed_receiving" if complete else "incomplete_or_failed_no_support"
+          )
+          receipt["statistical_assessment"] = (
+              "read_separate_primary_receipt"
+              if complete
+              else "assessment_unavailable_or_unqualified"
           )
           text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
           (directory.parent / "known-truth-receiving-status.json").write_text(text)

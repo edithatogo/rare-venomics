@@ -153,3 +153,13 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2007 Free Software Foundation, Inc."
 SPDX-License-Identifier = "GPL-3.0-or-later"
 SPDX-FileComment = "Complete canonical SPDX GPLv3 text, byte-identical to the reviewed meth-qc copy; supports its explicit compatible GPLv3-or-later election for optional idat combined binaries."
+
+[[annotations]]
+path = [
+  "scripts/tests/meth_enrichment_reference.R",
+  "scripts/tests/meth_enrichment_known_truth.R",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Rare Venomics contributors"
+SPDX-License-Identifier = "GPL-2.0-only"
+SPDX-FileComment = "The native meth-enrichment exporter and its known-truth companion retain their embedded GPL-2.0-only notices. They invoke the pinned original missMethyl, limma and BiasedUrn references; no third-party method source is relicensed or vendored by this annotation."

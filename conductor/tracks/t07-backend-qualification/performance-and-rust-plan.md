@@ -1881,11 +1881,13 @@ observation or assessment.
 
 ### Prospectively fixed question and design
 
-Extend the existing original-R exporter and Rust qualification example with
-an explicit `--known-truth` mode. The original 4,000-CpG GO/Reactome exchange
-retains its arguments, numerical exports, complete families and acceptance
-boundary. New run metadata records the revised exporter source hash; historical
-archived outputs and the PR501 companion remain unchanged.
+Use the separate `meth_enrichment_known_truth.R --known-truth OUTPUT_DIR`
+helper and the existing Rust qualification example's `--known-truth` mode.
+The original R exporter remains byte-for-byte unchanged: its 4,000-CpG
+GO/Reactome arguments, numerical exports, complete families, historical source
+binding and acceptance boundary are preserved. The new experiment records
+its own helper/launcher hashes; archived outputs and the PR501 companion remain
+unchanged.
 The new output directory is separate and contains invented probe relationships,
 selected CpGs, native results and complete planned-case dispositions.
 
@@ -1966,3 +1968,18 @@ benchmark engine or production method is introduced. A completed experiment
 can report falsification or uncertainty; neither outcome is converted into a
 method acceptance. Independent source review, existing hosted qualification
 and receiving of the actual results precede any bounded conclusion.
+
+### PR511 hosted integration repairs
+
+The initial candidate's P1 run52093188792 stopped before the native experiment.
+Its preservation tests detected that adding a mode to the original exporter
+violated the received historical whole-file binding. The repair restores that
+exporter byte for byte and invokes the new helper directly. The publisher,
+original digest, archive, companion and preservation tests remain unchanged.
+The original failed attempt is retained; no native observations came from it.
+
+The new helper's embedded GPL-2.0-only notice also requires the explicit A04
+reviewed-method mapping. The two exact native reference paths are recorded in
+REUSE, with controls for missing/changed notices, misleading overrides and
+unrelated similarly named files. These three previously unreserved repair paths
+are reserved to T07/root; the historical received A04 package is not reopened.
