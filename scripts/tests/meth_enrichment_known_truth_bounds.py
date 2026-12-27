@@ -277,11 +277,15 @@ def checked_request(row: dict[str, str], prefix: str) -> Request | None:
 
 
 def checked_status(value: str, *, fdr: bool = False) -> None:
-    allowed = {"computed", "error:incomplete_family"} if fdr else {
-        "computed",
-        "not_computed",
-        "native_unavailable",
-    }
+    allowed = (
+        {"computed", "error:incomplete_family"}
+        if fdr
+        else {
+            "computed",
+            "not_computed",
+            "native_unavailable",
+        }
+    )
     require(
         value in allowed or (value.startswith("error:") and 6 < len(value) <= 512),
         "invalid candidate result status",
@@ -453,10 +457,14 @@ def snapshot(directory: Path) -> Tables:
 
 
 def validate_closure(files: Tables) -> dict[str, Any]:
-    expected = set(COMMON_FILES) | set(DYNAMIC_HEADERS) | {
-        "metadata.tsv",
-        "known-truth-assembly.json",
-    }
+    expected = (
+        set(COMMON_FILES)
+        | set(DYNAMIC_HEADERS)
+        | {
+            "metadata.tsv",
+            "known-truth-assembly.json",
+        }
+    )
     manifest: dict[str, str] = {}
     for line in files["sha256sums.txt"].decode("ascii").splitlines():
         require(
@@ -507,9 +515,9 @@ def validate_closure(files: Tables) -> dict[str, Any]:
         )
     return {
         "identity": identity,
-        "native_primary_status": key_values(
-            files["known-truth-summary.tsv"], ("key", "value")
-        ).get("primary_status"),
+        "native_primary_status": key_values(files["known-truth-summary.tsv"], ("key", "value")).get(
+            "primary_status"
+        ),
         "assembly_sha256": digest(files["known-truth-assembly.json"]),
         "original_native_manifest_sha256": digest(files["sha256sums.txt"]),
     }
@@ -559,9 +567,7 @@ def interval_verdict(observed: float, bounds: Interval) -> tuple[bool | None, De
     lower, upper = bounds
     point = Decimal.from_float(observed)
     down, up = directed_context(ROUND_FLOOR), directed_context(ROUND_CEILING)
-    minimum_error = max(
-        down.subtract(lower, point), down.subtract(point, upper), Decimal(0)
-    )
+    minimum_error = max(down.subtract(lower, point), down.subtract(point, upper), Decimal(0))
     maximum_allowance = max(
         NATIVE_TOLERANCE,
         up.multiply(NATIVE_TOLERANCE, max(point.copy_abs(), upper)),
@@ -584,9 +590,7 @@ def comparison_with_errors(
     ), (p_error, q_error)
 
 
-def comparison(
-    probability: float, adjusted: float, p: Interval, q: Interval
-) -> Comparison:
+def comparison(probability: float, adjusted: float, p: Interval, q: Interval) -> Comparison:
     return comparison_with_errors(probability, adjusted, p, q)[0]
 
 
@@ -641,7 +645,9 @@ def observation_counts(rows: list[Observation]) -> Counter[str]:
             counts["legacy_mismatch_terms"] += int(any(legacy))
             for name, value in zip(("p", "fdr", "decision"), legacy, strict=True):
                 counts["legacy_" + name + "_mismatches"] += int(value)
-        counts["total_request_observations"] += int(row.native is not None) + int(row.rust is not None)
+        counts["total_request_observations"] += int(row.native is not None) + int(
+            row.rust is not None
+        )
         counts["native_raw_p_above_one"] += int(row.native_p is not None and row.native_p > 1)
         counts["parameter_bits_differ"] += int(
             row.native is not None and row.rust is not None and row.native.key != row.rust.key

@@ -54,15 +54,25 @@ def fixture() -> bounds.Tables:
             red = 64 if term in ("high", "low") else 16
             request = bounds.Request(red, 128 - red, 1, 1.0, 1, 1.0)
             p, q = red / 128, 0.25 if red == 16 else 0.5
-            native.append(
-                (case, term, str(red), "1", "1", "1", "1", repr(p), repr(q), "computed")
-            )
+            native.append((case, term, str(red), "1", "1", "1", "1", repr(p), repr(q), "computed"))
             rust.append((case, term, fmt(q), fmt(p), fmt(q), "concordant", "computed"))
             side.append(
                 (
-                    case, term, *request_fields(request), *request_fields(request),
-                    fmt(p), fmt(q), fmt(p), fmt(q), fmt(p), fmt(q),
-                    "concordant", "computed", "computed", "computed", "computed",
+                    case,
+                    term,
+                    *request_fields(request),
+                    *request_fields(request),
+                    fmt(p),
+                    fmt(q),
+                    fmt(p),
+                    fmt(q),
+                    fmt(p),
+                    fmt(q),
+                    "concordant",
+                    "computed",
+                    "computed",
+                    "computed",
+                    "computed",
                 )
             )
     order = {term: index for index, term in enumerate(SETS)}
@@ -83,9 +93,7 @@ def fixture() -> bounds.Tables:
     }
 
 
-def change(
-    files: bounds.Tables, name: str, column: str, value: str, *, index: int = 0
-) -> None:
+def change(files: bounds.Tables, name: str, column: str, value: str, *, index: int = 0) -> None:
     lines = files[name].decode().splitlines()
     header = lines[0].split("\t")
     rows = [line.split("\t") for line in lines[1:]]
@@ -105,14 +113,38 @@ def analytic_family() -> list[bounds.Observation]:
         request = bounds.Request(1, 3, 1, 1.0, 1, weight)
         p, q = float(exact_p), float(exact_q)
         side = (
-            "analytic", term, *request_fields(request), *request_fields(request),
-            fmt(p), fmt(q), fmt(p), fmt(q), fmt(p), fmt(q),
-            "concordant", "computed", "computed", "computed", "computed",
+            "analytic",
+            term,
+            *request_fields(request),
+            *request_fields(request),
+            fmt(p),
+            fmt(q),
+            fmt(p),
+            fmt(q),
+            fmt(p),
+            fmt(q),
+            "concordant",
+            "computed",
+            "computed",
+            "computed",
+            "computed",
         )
         rows.append(
             bounds.Observation(
-                "analytic", term, request, request, p, q, p, q, p, q,
-                "computed", side, repr(p), repr(q),
+                "analytic",
+                term,
+                request,
+                request,
+                p,
+                q,
+                p,
+                q,
+                p,
+                q,
+                "computed",
+                side,
+                repr(p),
+                repr(q),
             )
         )
     return rows
@@ -125,9 +157,10 @@ class ReceivingTests(unittest.TestCase):
         self.assertEqual(len(plan) * len(SETS), 33792)
         self.assertNotEqual([row[0] for row in plan], sorted(row[0] for row in plan))
         rows = bounds.receive_tables(fixture(), PLAN)
-        self.assertEqual([(row.case_id, row.set_id) for row in rows], [
-            (case[0], term) for case in PLAN for term in SETS
-        ])
+        self.assertEqual(
+            [(row.case_id, row.set_id) for row in rows],
+            [(case[0], term) for case in PLAN for term in SETS],
+        )
         self.assertEqual(len(rows), 22)
 
     def test_missing_duplicate_extra_and_reordered_rows_are_rejected(self) -> None:
@@ -293,13 +326,15 @@ class MathematicalTests(unittest.TestCase):
         threshold = Decimal.from_float(0.05)
         lower = Decimal.from_float(math.nextafter(0.05, 0.0))
         upper = Decimal.from_float(math.nextafter(0.05, math.inf))
-        self.assertEqual(bounds.comparison(0.05, 0.05, (threshold, threshold), (threshold, threshold)), (
-            True, True, True
-        ))
+        self.assertEqual(
+            bounds.comparison(0.05, 0.05, (threshold, threshold), (threshold, threshold)),
+            (True, True, True),
+        )
         self.assertIsNone(bounds.comparison(0.05, 0.05, (threshold, threshold), (lower, upper))[2])
         self.assertFalse(
-            bounds.comparison(0.05, math.nextafter(0.05, math.inf),
-                              (threshold, threshold), (threshold, threshold))[2]
+            bounds.comparison(
+                0.05, math.nextafter(0.05, math.inf), (threshold, threshold), (threshold, threshold)
+            )[2]
         )
 
     def test_tolerance_enclosure_straddles_remain_unresolved(self) -> None:
@@ -349,12 +384,16 @@ class MathematicalTests(unittest.TestCase):
         for output in result:
             values = dict(zip((*bounds.SIDE_COLUMNS, *bounds.EXTRA_COLUMNS), output, strict=True))
             for prefix in ("native", "rust"):
-                p_widths.append(context.subtract(
-                    Decimal(values[prefix + "_p_upper"]), Decimal(values[prefix + "_p_lower"])
-                ))
-                q_widths.append(context.subtract(
-                    Decimal(values[prefix + "_q_upper"]), Decimal(values[prefix + "_q_lower"])
-                ))
+                p_widths.append(
+                    context.subtract(
+                        Decimal(values[prefix + "_p_upper"]), Decimal(values[prefix + "_p_lower"])
+                    )
+                )
+                q_widths.append(
+                    context.subtract(
+                        Decimal(values[prefix + "_q_upper"]), Decimal(values[prefix + "_q_lower"])
+                    )
+                )
         self.assertGreater(max(q_widths), max(p_widths))
         self.assertEqual(Decimal(report["maximum_interval_width"]), max(p_widths + q_widths))
         for label in bounds.SURFACES:
@@ -364,9 +403,9 @@ class MathematicalTests(unittest.TestCase):
                 self.assertLess(error, bounds.NATIVE_TOLERANCE)
         rows[0] = replace(rows[0], native_request_p=0.2)
         _, failed = bounds.evaluate(rows)
-        actual_bound = Fraction(Decimal(
-            failed["maximum_outward_absolute_errors"]["native_request"]["p"]
-        ))
+        actual_bound = Fraction(
+            Decimal(failed["maximum_outward_absolute_errors"]["native_request"]["p"])
+        )
         exact_error = Fraction.from_float(0.2) - Fraction(1, 193)
         self.assertGreaterEqual(actual_bound, exact_error)
         self.assertLess(actual_bound - exact_error, Fraction(1, 10**60))
@@ -388,7 +427,9 @@ class MathematicalTests(unittest.TestCase):
             (good, good, good, (True, True, None), (False, False, False), "unresolved"),
         ):
             with self.subTest(expected=expected):
-                self.assertEqual(bounds.classification(native, candidate, derived, cross, legacy), expected)
+                self.assertEqual(
+                    bounds.classification(native, candidate, derived, cross, legacy), expected
+                )
         centre = (Decimal("0.5"), Decimal("0.5"))
         first, second = 0.5 - 0.75e-12, 0.5 + 0.75e-12
         self.assertTrue(bounds.interval_comparison(first, centre)[0])
@@ -453,11 +494,13 @@ class MathematicalTests(unittest.TestCase):
         row = replace(row, native=base, rust=base)
         changed_odds = replace(base, odds=math.nextafter(base.odds, math.inf))
         changed_fraction = replace(base, fractional=math.nextafter(1.0, math.inf))
-        requests, _ = bounds.preflight([
-            row,
-            replace(row, rust=changed_odds),
-            replace(row, rust=changed_fraction),
-        ])
+        requests, _ = bounds.preflight(
+            [
+                row,
+                replace(row, rust=changed_odds),
+                replace(row, rust=changed_fraction),
+            ]
+        )
         self.assertEqual(len(requests), 3)
 
 
@@ -482,7 +525,12 @@ class OutputTests(unittest.TestCase):
             self.assertEqual(summary["planned_cases"], 3072)
             self.assertEqual(summary["planned_set_outcomes"], 33792)
             self.assertEqual(printed.getvalue(), raw.decode())
-            for key in (*bounds.HOLDS, "method_acceptance", "replacement_qualification", "publication"):
+            for key in (
+                *bounds.HOLDS,
+                "method_acceptance",
+                "replacement_qualification",
+                "publication",
+            ):
                 self.assertFalse(summary[key])
 
     def test_report_cannot_modify_exchange_or_overwrite_prior_output(self) -> None:
