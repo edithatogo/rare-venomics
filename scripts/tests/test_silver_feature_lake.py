@@ -790,6 +790,17 @@ class TestSilverFeatureLake(unittest.TestCase):
             catalogue_path = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
             (fake / catalogue_path).parent.mkdir(parents=True)
             shutil.copyfile(ROOT / catalogue_path, fake / catalogue_path)
+            # The current coverage also binds reviewed evidence outside its own directory.
+            archive = sfl.dbi.archive
+            _, coverage_evidence = archive.read_coverage(
+                ROOT,
+                (ROOT / archive.CATALOGUE_PATH).read_bytes(),
+                (ROOT / archive.COVERAGE_PATH).read_bytes(),
+            )
+            for relative in sorted(coverage_evidence):
+                target = fake / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / relative, target)
             shutil.copytree(ROOT / "conductor/work-packages", fake / "conductor/work-packages")
             # Exercise all 5 inferred modalities + reference fallback
             (fake / "research/registries/silver-layer-schemas.json").write_text(

@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "scope": "PR 512 implementation receiving; original-source and publication outcomes are separate",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 512,
+  "head_revision": "6069327f4c7bbce9bbfbb9d247b2f476a4109008",
+  "base_revision": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+  "received_main_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+  "received_tree": "070c65e8e639e3733bcde85131bc307bcd478a9d",
+  "source_tree_sha256": "4f0a0a113885492bb022cc7a2f2b393f7ad597ec1700c0a4d2bd3e2721c99220",
+  "reviewers": [
+    "/root",
+    "/root/t07_next_ready"
+  ],
+  "pr_native_hook": {
+    "run_id": 52107849298,
+    "attempt": 1,
+    "job_id": 161123811782,
+    "artifact_id": 17976456460,
+    "artifact_bytes": 625773,
+    "artifact_sha256": "94e3562b49b14fff749b841f44c0ad9decd6250c5e81ef4fe5fa8bf008465f68",
+    "all_crc_verified": true,
+    "receipt_sha256": "aea86f45ea94fff047281e9920391db71eb415a7faaaf7e2c56f6ddfe3255f7c",
+    "native_hook": {
+      "base": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+      "candidate": "274733e263677e563ff1fc9cc07a1277d8f34c20",
+      "tree": "070c65e8e639e3733bcde85131bc307bcd478a9d",
+      "replay_commit": "717651e35f84c5adb46685f2d4f64c8a3314ded0",
+      "hook_passed": true
+    },
+    "status": "passed",
+    "checks": 44,
+    "failed_checks": [],
+    "receipt_source_revision_explanation": "The installed-hook replay soft-reset to the exact base. Its receipt source_revision names that base; the candidate/test merge and tree are bound independently by native-hook.json. It is not labelled as a main-push result."
+  },
+  "receiving_main": {
+    "run_id": 52110272710,
+    "attempt": 1,
+    "job_id": 161131419913,
+    "artifact_id": 17976963603,
+    "artifact_bytes": 623181,
+    "artifact_sha256": "92588660afddbd9915fd1f70d4a2260bdb26a4bc6f8fffa13a2ebaa688b514d9",
+    "member_count": 62,
+    "expanded_bytes": 7365991,
+    "all_members_size_crc_sha256_verified": true,
+    "receipt_identity": {
+      "path": "receipt.json",
+      "bytes": 17977,
+      "sha256": "c5063f51d61384d27c9bacb3378e4761f36a9ae2dc1edd5c0699708d0053661d",
+      "crc32": "f2d567be"
+    },
+    "status": "passed",
+    "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "source_tree_sha256": "4f0a0a113885492bb022cc7a2f2b393f7ad597ec1700c0a4d2bd3e2721c99220",
+    "coverage_base_revision": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+    "checks": [
+      {
+        "name": "rust-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "uv-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-audit-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "gitleaks-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "actionlint-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "diff",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lock",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "contracts",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "workflow-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-clippy",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-test-debug",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-test-release",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-doctests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-docs",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-docs",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-types",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "harness-tests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "publisher-tests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "limma-consumer-contract",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-coverage-summary",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "patch-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "source-secrets",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "complete-history",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "history-secrets",
+        "status": "passed",
+        "exit_code": 0
+      }
+    ],
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "dirty_paths": [],
+    "completed_at": "2026-12-27T12:56:39.966024+00:00",
+    "elapsed_seconds": 778.719,
+    "execution": "The push job installed the current hook and ran verify.py --deep directly; no second native replay is inferred."
+  },
+  "assurance": {
+    "run_id": 52110273728,
+    "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "conclusion": "success",
+    "bounded_sast_diagnostic": "skipped; normal SAST gate passed"
+  },
+  "test_totals": {
+    "harness": 3230,
+    "harness_skips": 5,
+    "isolated_groups": [
+      12,
+      16
+    ],
+    "publisher": 515,
+    "rust_catalogue_debug": 34,
+    "rust_catalogue_release": 34,
+    "sesame_debug": 132,
+    "sesame_release": 132,
+    "sesame_ignored_each": 1,
+    "changed_lines": 190,
+    "changed_line_coverage_percent": 100,
+    "python_lines": [
+      62190,
+      62668
+    ],
+    "python_branches": [
+      19865,
+      20360
+    ],
+    "rust_catalogue_lines": [
+      1165,
+      1421
+    ],
+    "sesame_lines": [
+      3674,
+      3709
+    ]
+  },
+  "retained_failures": [
+    {
+      "head": "b2456fe25f360a35135b4ab4343d9996070c3fdf",
+      "run_id": 52103946014,
+      "job_id": 161111236596,
+      "result": "43 of 44 checks passed; python-format failed",
+      "artifact_id": 17975150134,
+      "artifact_sha256": "4d86f7fe7ffb2efa4eee5a69b539b97746a1dfc12c9750fa6d1197f14146a1a2"
+    },
+    {
+      "head": "2070608eefff6d32a3eb54dc01e26cbe70f061ea",
+      "run_id": 52105990474,
+      "job_id": 161117747182,
+      "result": "cancelled after shared main advanced; partial receipt status running, not native-hook acceptance",
+      "artifact_id": 17976050211,
+      "artifact_sha256": "9ff266055d44f9a0996f926d4d026dbdfda456d3b9662e828fc112413efa5a8e"
+    }
+  ],
+  "boundaries": {
+    "local_repository_or_dataset_retention": false,
+    "local_project_execution": false,
+    "owner_device_accepted": false,
+    "source_originals_qualified_by_this_record": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

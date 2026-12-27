@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scope": "QISU metadata compatibility repair receiving and actual source availability observation",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+  "run_id": 52111530214,
+  "attempt": 1,
+  "job_id": 161135446199,
+  "job_conclusion": "success",
+  "offline_tests_passed": 14,
+  "artifact": {
+    "id": 17977231635,
+    "bytes": 1227,
+    "sha256": "165278a43b318eee7027e69fd6cbb0e5cf8d15354bd98bee895f2adb0fbd7d95",
+    "member_count": 1,
+    "expanded_bytes": 2744,
+    "all_members_size_crc_sha256_verified": true,
+    "receipt": {
+      "path": "qisu-review.json",
+      "bytes": 2744,
+      "sha256": "ac90a31069e1df38088ed1129904e0def01bfa151f08b9a4b9a57ecc7e7ebc70",
+      "crc32": "6fb41b4c"
+    }
+  },
+  "receipt_projection": {
+    "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "run_id": "52111530214",
+    "attempt": "1",
+    "schema_version": 1,
+    "source": "QISU-INJURY-1999-2013",
+    "package_id": "cff87ca5-be36-4284-b4ae-bb08176d61e3",
+    "resource_id": "0bb0a37b-dd5f-4a00-9c74-c40946b27953",
+    "census_sha256": "ae9279a76818c03bddd32c73f8b0fc47d147b016740bdccee0d7d4eb5aeee348",
+    "adapter_sha256": "e60753ec20699b5a04aba21a154eb5c79c4cfaa56312e85a1caeee175caad355",
+    "requests": {
+      "package": {
+        "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=cff87ca5-be36-4284-b4ae-bb08176d61e3",
+        "state": "observed",
+        "observed_at": "2026-12-27T12:54:09.076727+00:00",
+        "http_status": 200,
+        "bytes": 5225,
+        "sha256": "e55d2777c522783b6129d40e14c44dcb2827327aaaa437846c028a7086533697"
+      },
+      "resource": {
+        "url": "https://www.data.qld.gov.au/api/3/action/resource_show?id=0bb0a37b-dd5f-4a00-9c74-c40946b27953",
+        "state": "observed",
+        "observed_at": "2026-12-27T12:54:09.696873+00:00",
+        "http_status": 200,
+        "bytes": 2350,
+        "sha256": "18d406b0abd14bdb5311b6476a86a57c67321b116353acaf7816649ff6575ddd"
+      },
+      "original": {
+        "url": "https://www.health.qld.gov.au/__data/assets/excel_doc/0027/437832/injury-presentations-report-99to13.xlsx",
+        "state": "http_failure",
+        "observed_at": "2026-12-27T12:54:09.952748+00:00",
+        "http_status": 403
+      },
+      "cache": {
+        "url": "https://www.data.qld.gov.au/dataset/cff87ca5-be36-4284-b4ae-bb08176d61e3/resource/0bb0a37b-dd5f-4a00-9c74-c40946b27953/archive/injury-presentations-report-99to13.xlsx",
+        "state": "http_failure",
+        "observed_at": "2026-12-27T12:54:10.512369+00:00",
+        "http_status": 302
+      }
+    },
+    "status": "held",
+    "reason": "source_or_cache_unavailable",
+    "original_cache_byte_equality": null,
+    "source_inventory_complete": false,
+    "workbook_specific_rights_reviewed": false,
+    "rights_cleared_for_publication": false,
+    "archive_complete": false,
+    "fixed_18_denominator_changed": false,
+    "raw_payload_retained": false,
+    "scientific_admission": false,
+    "clinical_inference": false,
+    "publication": false,
+    "metadata": {
+      "matching_resource_declarations": 2,
+      "version": "1.0",
+      "format": "XLSX",
+      "catalogue_cc_by_3_0_matched": true,
+      "catalogue_license_title": "Creative Commons Attribution 3.0",
+      "catalogue_license_url": "https://creativecommons.org/licenses/by/3.0/au/",
+      "catalogue_license_id": "CC-BY-3.0",
+      "workbook_specific_rights_reviewed": false,
+      "cache_package_declaration": "absent",
+      "cache_resource_declaration": "absent",
+      "cache_conflict": false,
+      "cache_reference_basis": "issue_461_historical_portal_listing"
+    }
+  },
+  "outcome": "Both fixed catalogue responses matched the resource and catalogue licence. The original workbook returned HTTP 403; the historical portal cache returned HTTP 302 and was not followed. The source availability hold remains. A successful review job is not a successful workbook acquisition.",
+  "original_payload_retained": false,
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "fixed_18_denominator_changed": false
+}

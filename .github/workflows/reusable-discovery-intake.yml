@@ -41,6 +41,11 @@ on:
         required: false
         type: boolean
         default: false
+      inspect_iprox_file_headers:
+        description: Receive sizes by HEAD for 33 fixed public iProX originals; no payloads
+        required: false
+        type: boolean
+        default: false
       inspect_ena_source_metadata:
         description: Receive fixed ENA run and file metadata without sequence downloads
         required: false
@@ -48,6 +53,31 @@ on:
         default: false
       qualify_pxd016503_bytes:
         description: Measure twelve PXD016503 originals and their README; retain identity receipts
+        required: false
+        type: boolean
+        default: false
+      recover_pxd016503_object:
+        description: Recover one fixed object or all twelve independently; no arbitrary sources
+        required: false
+        type: choice
+        default: disabled
+        options:
+          - disabled
+          - all
+          - '0'
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - '8'
+          - '9'
+          - '10'
+          - '11'
+      qualify_pxd021561_bytes:
+        description: Measure the fixed 34 PXD021561 objects in two groups; retain identity receipts
         required: false
         type: boolean
         default: false
@@ -219,7 +249,9 @@ jobs:
   bronze-source-metadata:
     name: Receive fixed Bronze source metadata
     if: >-
-      (inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes) &&
+      (inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes ||
+      inputs.qualify_pxd021561_bytes ||
+      (inputs.recover_pxd016503_object && inputs.recover_pxd016503_object != 'disabled')) &&
       github.repository_id == '1467227964' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch'
@@ -227,6 +259,27 @@ jobs:
     timeout-minutes: 55
     permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        object: >-
+          ${{ fromJSON(
+            inputs.recover_pxd016503_object == 'all' && '[0,1,2,3,4,5,6,7,8,9,10,11]' ||
+            inputs.recover_pxd016503_object == '0' && '[0]' ||
+            inputs.recover_pxd016503_object == '1' && '[1]' ||
+            inputs.recover_pxd016503_object == '2' && '[2]' ||
+            inputs.recover_pxd016503_object == '3' && '[3]' ||
+            inputs.recover_pxd016503_object == '4' && '[4]' ||
+            inputs.recover_pxd016503_object == '5' && '[5]' ||
+            inputs.recover_pxd016503_object == '6' && '[6]' ||
+            inputs.recover_pxd016503_object == '7' && '[7]' ||
+            inputs.recover_pxd016503_object == '8' && '[8]' ||
+            inputs.recover_pxd016503_object == '9' && '[9]' ||
+            inputs.recover_pxd016503_object == '10' && '[10]' ||
+            inputs.recover_pxd016503_object == '11' && '[11]' ||
+            '[-1]'
+          ) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -251,12 +304,28 @@ jobs:
         shell: bash
         env:
           PXD016503_BYTES: ${{ inputs.qualify_pxd016503_bytes }}
+          PXD021561_BYTES: ${{ inputs.qualify_pxd021561_bytes }}
+          PXD016503_RECOVERY: ${{ inputs.recover_pxd016503_object }}
+          RECOVERY_OBJECT: ${{ matrix.object }}
         run: |
           set -euo pipefail
           qualification=()
           if [[ "$PXD016503_BYTES" == "true" ]]; then
             qualification=(--qualify-pxd016503)
           fi
+          if [[ "$PXD021561_BYTES" == "true" ]]; then
+            qualification+=(--qualify-pxd021561)
+          fi
+          case "$PXD016503_RECOVERY" in
+            ""|disabled) ;;
+            all|[0-9]|10|11)
+              case "$RECOVERY_OBJECT" in
+                [0-9]|10|11) qualification+=(--recover-pxd016503-object "$RECOVERY_OBJECT") ;;
+                *) echo "Invalid fixed recovery slot" >&2; exit 1 ;;
+              esac
+              ;;
+            *) echo "Invalid fixed recovery selection" >&2; exit 1 ;;
+          esac
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python scripts/bronze_source_inventory.py \
             --source-revision "$GITHUB_SHA" \
@@ -267,7 +336,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: bronze-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: >-
+            bronze-source-metadata-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt
+            }}${{ matrix.object >= 0 && format('-pxd016503-{0}', matrix.object) || '' }}
           path: ${{ runner.temp }}/bronze-source-inventory-receipt.json
           if-no-files-found: error
           retention-days: 14
@@ -371,9 +442,9 @@ jobs:
           retention-days: 14
 
   proteomexchange-source-metadata:
-    name: Receive the fixed ProteomeXchange announcement metadata
+    name: Receive fixed ProteomeXchange or iProX header metadata
     if: >-
-      inputs.inspect_proteomexchange_source_metadata &&
+      (inputs.inspect_proteomexchange_source_metadata || inputs.inspect_iprox_file_headers) &&
       github.repository_id == '1467227964' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch'
@@ -399,16 +470,28 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive only the fixed historical announcement inventory
+      - name: Receive only the selected fixed source metadata
         shell: bash
+        env:
+          INSPECT_ANNOUNCEMENT: ${{ inputs.inspect_proteomexchange_source_metadata }}
+          INSPECT_IPROX_HEADERS: ${{ inputs.inspect_iprox_file_headers }}
         run: |
           set -euo pipefail
+          source_metadata_args=()
+          if [[ "$INSPECT_ANNOUNCEMENT" == "true" && "$INSPECT_IPROX_HEADERS" == "true" ]]; then
+            echo "Select one source metadata mode per run." >&2
+            exit 1
+          fi
+          if [[ "$INSPECT_IPROX_HEADERS" == "true" ]]; then
+            source_metadata_args+=(--inspect-iprox-file-headers)
+          fi
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python scripts/proteomexchange_source_inventory.py \
             --source-revision "$GITHUB_SHA" \
             --work-dir "$RUNNER_TEMP/proteomexchange-source-inventory-work" \
-            --receipt "$RUNNER_TEMP/proteomexchange-source-inventory-receipt.json"
-      - name: Preserve only the projected announcement metadata receipt
+            --receipt "$RUNNER_TEMP/proteomexchange-source-inventory-receipt.json" \
+            "${source_metadata_args[@]}"
+      - name: Preserve only the projected source metadata receipt
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

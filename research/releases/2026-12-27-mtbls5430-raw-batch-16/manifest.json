@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+  "qualification_source_repository": "https://github.com/edithatogo/rare-venomics",
+  "release_id": "2026-12-27-mtbls5430-raw-batch-16",
+  "purpose": "Preserve the exact 5 previously measured public MTBLS5430 revision-2 RAW source paths in original inventory batch 16 unchanged under the declared EMBL-EBI Terms of Use.",
+  "scientific_scope": "Preservation proposal for the exact public nonhuman mouse blood-plasma originals and blank controls. Opaque instrument contents remain unparsed; no scientific consumer or admission is registered.",
+  "source_review": {
+    "path": "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
+    "git_blob": "014da1977b27cc58320ffbc73193976bc66bc6c0",
+    "sha256": "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51"
+  },
+  "selection": {
+    "original_inventory_batch": 16,
+    "original_paths": 5,
+    "unique_payload_sha256": 5,
+    "original_bytes": 1960641438,
+    "maximum_original_bytes": 409635545,
+    "release_byte_ceiling": 4000000000,
+    "whole_files_only": true,
+    "original_inventory_order_preserved": true
+  },
+  "objects": [
+    {
+      "kind": "external_source",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC5.raw",
+      "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-45ce617d9749c01a.raw",
+      "local_path": "metabolights/MTBLS5430/revision-2/RAW/object-45ce617d9749c01a.raw",
+      "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/RAW/object-45ce617d9749c01a.raw",
+      "size_bytes": 386440139,
+      "sha256": "3a2dc08df68c6876650d80315ba7f4838fa687958780b1da3064474673848b11",
+      "redistribution_basis": "Exact public MetaboLights MTBLS5430 revision-2 nonhuman RAW original under the study-declared EMBL-EBI Terms of Use. Preserve unchanged bytes, attribution, original-owner terms, applicable third-party rights and notices, and the accompanying source notice.",
+      "review_binding": {
+        "locator_sha256": "45ce617d9749c01a304477187a7bfc2b8ed840fe4fb4e246fa139a3f02ab13b9",
+        "provider_revision": 2,
+        "original_inventory_batch": 16,
+        "native_algorithm": "SHA-256",
+        "native_checksum": "3a2dc08df68c6876650d80315ba7f4838fa687958780b1da3064474673848b11",
+        "actual_receipt": {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "batch": 145,
+          "artifact_id": 17909837595,
+          "job_id": 160564823636
+        },
+        "observed_screen": {
+          "container": "opaque",
+          "contents_reviewed": false
+        },
+        "decision": "approved_for_unchanged_public_preservation",
+        "scientific_admission": false
+      }
+    },
+    {
+      "kind": "external_source",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC6.raw",
+      "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-a705359c420b284d.raw",
+      "local_path": "metabolights/MTBLS5430/revision-2/RAW/object-a705359c420b284d.raw",
+      "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/RAW/object-a705359c420b284d.raw",
+      "size_bytes": 384085988,
+      "sha256": "7ae395896e4cd611196ab7f1aeffeb21e3821ac1cefe94d17a06bd823ada089d",
+      "redistribution_basis": "Exact public MetaboLights MTBLS5430 revision-2 nonhuman RAW original under the study-declared EMBL-EBI Terms of Use. Preserve unchanged bytes, attribution, original-owner terms, applicable third-party rights and notices, and the accompanying source notice.",
+      "review_binding": {
+        "locator_sha256": "a705359c420b284d6c318ee69d64a4f88d5ef8fce70d2987d4b4a3db605aca08",
+        "provider_revision": 2,
+        "original_inventory_batch": 16,
+        "native_algorithm": "SHA-256",
+        "native_checksum": "7ae395896e4cd611196ab7f1aeffeb21e3821ac1cefe94d17a06bd823ada089d",
+        "actual_receipt": {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "batch": 146,
+          "artifact_id": 17909669132,
+          "job_id": 160564823633
+        },
+        "observed_screen": {
+          "container": "opaque",
+          "contents_reviewed": false
+        },
+        "decision": "approved_for_unchanged_public_preservation",
+        "scientific_admission": false
+      }
+    },
+    {
+      "kind": "external_source",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank1.raw",
+      "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-905f9a0fb270d70a.raw",
+      "local_path": "metabolights/MTBLS5430/revision-2/RAW/object-905f9a0fb270d70a.raw",
+      "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/RAW/object-905f9a0fb270d70a.raw",
+      "size_bytes": 409635545,
+      "sha256": "e2e1566699f83758914ff22d3371d7e4b47c666248fe5d8fe27d533261d64003",
+      "redistribution_basis": "Exact public MetaboLights MTBLS5430 revision-2 nonhuman RAW original under the study-declared EMBL-EBI Terms of Use. Preserve unchanged bytes, attribution, original-owner terms, applicable third-party rights and notices, and the accompanying source notice.",
+      "review_binding": {
+        "locator_sha256": "905f9a0fb270d70a4651d83e69ec812f6468ceb74d17697bec0eca32ec3baad5",
+        "provider_revision": 2,
+        "original_inventory_batch": 16,
+        "native_algorithm": "SHA-256",
+        "native_checksum": "e2e1566699f83758914ff22d3371d7e4b47c666248fe5d8fe27d533261d64003",
+        "actual_receipt": {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "batch": 147,
+          "artifact_id": 17908984992,
+          "job_id": 160564824161
+        },
+        "observed_screen": {
+          "container": "opaque",
+          "contents_reviewed": false
+        },
+        "decision": "approved_for_unchanged_public_preservation",
+        "scientific_admission": false
+      }
+    },
+    {
+      "kind": "external_source",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank2.raw",
+      "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-fb6c880ef03b1a19.raw",
+      "local_path": "metabolights/MTBLS5430/revision-2/RAW/object-fb6c880ef03b1a19.raw",
+      "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/RAW/object-fb6c880ef03b1a19.raw",
+      "size_bytes": 393838695,
+      "sha256": "c1c1deae52ac0b9e9f05b54e96dae2720a81872750347000296d977a0157be19",
+      "redistribution_basis": "Exact public MetaboLights MTBLS5430 revision-2 nonhuman RAW original under the study-declared EMBL-EBI Terms of Use. Preserve unchanged bytes, attribution, original-owner terms, applicable third-party rights and notices, and the accompanying source notice.",
+      "review_binding": {
+        "locator_sha256": "fb6c880ef03b1a19bf4be1be2c0c9af1e0b61336d24bdae1036b59220b761f41",
+        "provider_revision": 2,
+        "original_inventory_batch": 16,
+        "native_algorithm": "SHA-256",
+        "native_checksum": "c1c1deae52ac0b9e9f05b54e96dae2720a81872750347000296d977a0157be19",
+        "actual_receipt": {
+          "run_id": 51887104092,
+          "run_attempt": 1,
+          "batch": 16,
+          "artifact_id": 17894011200,
+          "job_id": 160419728046
+        },
+        "observed_screen": {
+          "container": "opaque",
+          "contents_reviewed": false
+        },
+        "decision": "approved_for_unchanged_public_preservation",
+        "scientific_admission": false
+      }
+    },
+    {
+      "kind": "external_source",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank3.raw",
+      "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-b8eab31ab663e088.raw",
+      "local_path": "metabolights/MTBLS5430/revision-2/RAW/object-b8eab31ab663e088.raw",
+      "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/RAW/object-b8eab31ab663e088.raw",
+      "size_bytes": 386641071,
+      "sha256": "057e9a44e9f0914f8a270da28444b7f8b3388a9e76fa2168ef006404b61b8c66",
+      "redistribution_basis": "Exact public MetaboLights MTBLS5430 revision-2 nonhuman RAW original under the study-declared EMBL-EBI Terms of Use. Preserve unchanged bytes, attribution, original-owner terms, applicable third-party rights and notices, and the accompanying source notice.",
+      "review_binding": {
+        "locator_sha256": "b8eab31ab663e0881bec4b2c09ec9b56df40c98eff354eba88270afce5e3d995",
+        "provider_revision": 2,
+        "original_inventory_batch": 16,
+        "native_algorithm": "SHA-256",
+        "native_checksum": "057e9a44e9f0914f8a270da28444b7f8b3388a9e76fa2168ef006404b61b8c66",
+        "actual_receipt": {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "batch": 148,
+          "artifact_id": 17910705925,
+          "job_id": 160564824366
+        },
+        "observed_screen": {
+          "container": "opaque",
+          "contents_reviewed": false
+        },
+        "decision": "approved_for_unchanged_public_preservation",
+        "scientific_admission": false
+      }
+    },
+    {
+      "kind": "metadata",
+      "source_path": "research/releases/2026-12-27-mtbls5430-raw-batch-16/NOTICE.md",
+      "local_path": "metadata/mtbls5430-raw-batch-16-source-notice.md",
+      "path_in_repo": "releases/2026-12-27-mtbls5430-raw-batch-16/NOTICE.md",
+      "git_blob": "611f7412bf0e5d2b370ec39b49a621e6f35ecec5",
+      "size_bytes": 1836,
+      "sha256": "3e08d83d6d2b89e457f2d23dae73ceeea7e917699e6001e3ed3e23e1ebe1326a",
+      "redistribution_basis": "Repository-authored source attribution and preservation-scope notice. Original-owner terms and applicable third-party rights and notices for the unchanged source originals remain in force."
+    }
+  ],
+  "preparation_status": "source_qualified_awaiting_publication",
+  "release_registered": true,
+  "publication": false,
+  "publication_verified": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

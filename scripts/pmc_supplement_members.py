@@ -33,8 +33,8 @@ REPOSITORY = "edithatogo/rare-venomics"
 REPOSITORY_ID = "1467227964"
 INSPECTION_ID = "pmc-supplement-exact-member-inspection-2026-12-19"
 # The acquisition receipt retains its original helper digest. The current runtime
-# adds pinned-study resume and optional numeric transfer observations. Keep them separate.
-CURRENT_ACQUISITION_SHA256 = "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+# also adds fixed PRIDE restart recovery. Historical receipt identities stay separate.
+CURRENT_ACQUISITION_SHA256 = "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
 BINDINGS = {
     "byte_receiving": (
         RECEIVING_PATH,

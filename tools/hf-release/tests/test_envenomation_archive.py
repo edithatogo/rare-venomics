@@ -337,18 +337,167 @@ class ArchiveTests(unittest.TestCase):
 
 
 class SourceBoundCoverageTests(unittest.TestCase):
-    def test_all_eighteen_real_dispositions_keep_unknown_denominators(self):
+    def test_ordered_raw_deposits_preserve_each_frozen_source_disposition(self):
         import pipeline
 
         root = Path(__file__).resolve().parents[3]
         raw = (root / gate.CATALOGUE_PATH).read_bytes()
-        rows, paths = gate.read_coverage(root, raw, (root / gate.COVERAGE_PATH).read_bytes())
+        coverage_bytes = (root / gate.COVERAGE_PATH).read_bytes()
+        coverage = json.loads(coverage_bytes)
+        rows, paths = gate.read_coverage(root, raw, coverage_bytes)
         self.assertEqual(len(rows), 18)
-        self.assertEqual(len(paths), 3)
-        self.assertEqual(sum(len(row["files"]) for row in rows), 31)
+        self.assertEqual(sum(len(row["files"]) for row in rows), 255)
+        prior_path = (root / gate.COVERAGE_PATH).with_name("coverage-2026-12-26.json")
+        prior_bytes = prior_path.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(prior_bytes).hexdigest(),
+            "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad",
+        )
+        prior = {row["source_id"]: row for row in json.loads(prior_bytes)["records"]}
+        current = {row["source_id"]: row for row in rows}
+        self.assertEqual(current.keys(), prior.keys())
+        self.assertEqual(sum(len(row["files"]) for row in prior.values()), 31)
+        first_path = prior_path.with_name("coverage-mtbls9306-raw-first-2026-12-27.json")
+        first_bytes = first_path.read_bytes()
+        first_coverage = json.loads(first_bytes)
+        first_rows, first_paths = gate.read_coverage(root, raw, first_bytes)
+        first_stage = {row["source_id"]: row for row in first_rows}
+        self.assertEqual(sum(len(row["files"]) for row in first_rows), 66)
+        remaining_path = prior_path.with_name("coverage-mtbls9306-raw-all-2026-12-27.json")
+        remaining_bytes = remaining_path.read_bytes()
+        remaining_coverage = json.loads(remaining_bytes)
+        remaining_rows, remaining_paths = gate.read_coverage(root, raw, remaining_bytes)
+        remaining_stage = {row["source_id"]: row for row in remaining_rows}
+        self.assertEqual(sum(len(row["files"]) for row in remaining_rows), 91)
+        for stage, predecessor in ((first_rows, prior), (remaining_rows, first_stage)):
+            unchanged = [row for row in stage if row["source_id"] != "MTBLS9306"]
+            self.assertEqual(len(unchanged), 17)
+            for row in unchanged:
+                self.assertEqual(row, predecessor[row["source_id"]])
+        grouped_others = [row for row in rows if row["source_id"] != "MTBLS5430"]
+        self.assertEqual(len(grouped_others), 17)
+        for row in grouped_others:
+            self.assertEqual(row, remaining_stage[row["source_id"]])
+        frozen = [row for row in rows if row["source_id"] not in ("MTBLS9306", "MTBLS5430")]
+        self.assertEqual(len(frozen), 16)
+        for row in frozen:
+            self.assertEqual(row, prior[row["source_id"]])
+            self.assertNotEqual(row["state"], "complete")
+            self.assertIsNone(row["inventory"]["expected_files"])
+        mouse = current["MTBLS9306"]
+        previous_mouse = prior["MTBLS9306"]
+        first_mouse = first_stage["MTBLS9306"]
+        self.assertEqual(len(previous_mouse["files"]), 10)
+        self.assertEqual(len(first_mouse["files"]), 45)
+        self.assertEqual(first_mouse["files"][:10], previous_mouse["files"])
+        self.assertEqual(len(mouse["files"]), 70)
+        self.assertEqual(mouse["files"][:45], first_mouse["files"])
+        added = first_mouse["files"][10:]
+        self.assertEqual(len({row["path_in_repo"] for row in added}), 35)
+        self.assertEqual(len({row["sha256"] for row in added}), 32)
+        self.assertEqual(sum(row["size_bytes"] for row in added), 3_171_514_960)
+        remaining = mouse["files"][45:]
+        self.assertEqual(len({row["path_in_repo"] for row in remaining}), 25)
+        self.assertEqual(len({row["sha256"] for row in remaining}), 22)
+        self.assertEqual(sum(row["size_bytes"] for row in remaining), 2_417_216_811)
+        self.assertTrue(
+            {row["sha256"] for row in added}.isdisjoint(row["sha256"] for row in remaining)
+        )
+        self.assertEqual(mouse["state"], "pending")
+        self.assertIsNone(mouse["inventory"]["expected_files"])
+        self.assertFalse(mouse["inventory"]["complete"])
+        for key in ("published_supplement_inventory", "pending_supplement_qualification"):
+            self.assertEqual(mouse["inventory"][key], previous_mouse["inventory"][key])
         self.assertEqual(sum(row["state"] == "rights_hold" for row in rows), 1)
-        self.assertTrue(all(row["state"] != "complete" for row in rows))
-        self.assertTrue(all(row["inventory"]["expected_files"] is None for row in rows))
+        grouped = current["MTBLS5430"]
+        previous_grouped = remaining_stage["MTBLS5430"]
+        self.assertEqual(len(previous_grouped["files"]), 14)
+        self.assertEqual(len(grouped["files"]), 178)
+        self.assertEqual(grouped["files"][:14], previous_grouped["files"])
+        grouped_additions = grouped["files"][14:]
+        self.assertEqual(len({row["path_in_repo"] for row in grouped_additions}), 164)
+        self.assertEqual(len({row["sha256"] for row in grouped_additions}), 164)
+        self.assertEqual(sum(row["size_bytes"] for row in grouped_additions), 51_490_431_664)
+        self.assertEqual(grouped["state"], "pending")
+        self.assertIsNone(grouped["inventory"]["expected_files"])
+        self.assertFalse(grouped["inventory"]["complete"])
+        self.assertIn("contact TXT", grouped["inventory"]["unresolved"])
+        for field in ("published_supplement_inventory", "pending_supplement_qualification"):
+            self.assertEqual(grouped["inventory"][field], previous_grouped["inventory"][field])
+
+        pxd = current["PXD016503"]
+        complete = pxd["inventory"]["complete"]
+        self.assertEqual(pxd, prior["PXD016503"])
+        self.assertEqual(pxd["files"], [])
+        self.assertFalse(complete)
+        self.assertIsNone(pxd["inventory"]["expected_files"])
+        self.assertFalse(any("pxd016503-publication-2026-12-27/" in path for path in paths))
+        raw_review = json.loads((root / first_mouse["evidence"]).read_bytes())
+        raw_manifest = json.loads((root / raw_review["manifest"]["path"]).read_bytes())
+        (notice,) = [obj for obj in raw_manifest["objects"] if obj["kind"] == "metadata"]
+        raw_nested = [
+            raw_review["prior_coverage"],
+            raw_review["file_review"],
+            raw_review["manifest"],
+            *raw_review["metadata"].values(),
+            {
+                "path": notice["source_path"],
+                "size_bytes": notice["size_bytes"],
+                "sha256": notice["sha256"],
+            },
+        ]
+        self.assertEqual(
+            set(first_paths),
+            {ref["path"] for ref in json.loads(prior_bytes)["evidence_files"]}
+            | {ref["path"] for ref in first_coverage["evidence_files"]}
+            | {binding["path"] for binding in raw_nested},
+        )
+        remaining_review = json.loads((root / mouse["evidence"]).read_bytes())
+        remaining_manifest = json.loads((root / remaining_review["manifest"]["path"]).read_bytes())
+        (remaining_notice,) = [
+            obj for obj in remaining_manifest["objects"] if obj["kind"] == "metadata"
+        ]
+        remaining_nested = [
+            remaining_review["prior_coverage"],
+            remaining_review["file_review"],
+            remaining_review["manifest"],
+            *remaining_review["metadata"].values(),
+            {
+                "path": remaining_notice["source_path"],
+                "size_bytes": remaining_notice["size_bytes"],
+                "sha256": remaining_notice["sha256"],
+            },
+        ]
+        self.assertEqual(
+            set(remaining_paths),
+            set(first_paths)
+            | {ref["path"] for ref in remaining_coverage["evidence_files"]}
+            | {binding["path"] for binding in remaining_nested},
+        )
+        grouped_review = json.loads((root / grouped["evidence"]).read_bytes())
+        grouped_map = json.loads((root / grouped_review["release_map"]["path"]).read_bytes())
+        grouped_approval = json.loads((root / grouped_review["file_review"]["path"]).read_bytes())
+        grouped_nested = [
+            grouped_review["prior_coverage"],
+            grouped_review["file_review"],
+            grouped_review["release_map"],
+            grouped_map["original_source_proposal"],
+            grouped_map["provider_announcement_projection"],
+            *grouped_approval["source_evidence"],
+            *(group["manifest"] for group in grouped_map["groups"]),
+            *(group["notice"] for group in grouped_map["groups"]),
+        ]
+        self.assertEqual(
+            set(paths),
+            set(remaining_paths)
+            | {ref["path"] for ref in coverage["evidence_files"]}
+            | {binding["path"] for binding in grouped_nested},
+        )
+        self.assertEqual(len(paths), len(set(paths)))
+        for binding in [*raw_nested, *remaining_nested, *grouped_nested]:
+            bound_bytes = (root / binding["path"]).read_bytes()
+            self.assertEqual(len(bound_bytes), binding["size_bytes"])
+            self.assertEqual(hashlib.sha256(bound_bytes).hexdigest(), binding["sha256"])
         subsets = [row for row in rows if row["inventory"]["published_supplement_inventory"]]
         self.assertEqual(
             {row["source_id"] for row in subsets},
@@ -373,10 +522,26 @@ class SourceBoundCoverageTests(unittest.TestCase):
             }
             for release in registered.releases
         }
+        self.assertEqual(len(registered.releases), 67)
+        self.assertNotIn("2026-12-27-pxd016503-originals", gate.HOSTED_MANIFESTS)
+        self.assertNotIn("2026-12-27-pxd016503-originals", {r.id for r in registered.releases})
+        grouped_ids = {group["release_id"] for group in grouped_map["groups"]}
+        self.assertEqual(len(grouped_ids), 14)
+        first_plan = gate.plan_archive(json.loads(raw), first_rows, releases)
+        self.assertEqual(len(first_plan["release_ids"]), 6)
+        self.assertEqual(
+            set(first_plan["release_ids"]),
+            set(gate.HOSTED_MANIFESTS) - grouped_ids - {"2026-12-27-mtbls9306-raw-remaining"},
+        )
+        remaining_plan = gate.plan_archive(json.loads(raw), remaining_rows, releases)
+        self.assertEqual(len(remaining_plan["release_ids"]), 7)
+        self.assertEqual(
+            set(remaining_plan["release_ids"]), set(gate.HOSTED_MANIFESTS) - grouped_ids
+        )
         plan = gate.plan_archive(json.loads(raw), rows, releases)
         manifests = {r.id: pipeline.digest(r.content) for r in registered.releases}
         self.assertEqual(gate.hosted_selection(plan, manifests), sorted(gate.HOSTED_MANIFESTS))
-        self.assertEqual(len(gate.hosted_selection(plan, manifests)), 5)
+        self.assertEqual(len(gate.hosted_selection(plan, manifests)), 21)
         with self.assertRaises(ValueError):
             gate.hosted_selection(plan, {**manifests, plan["release_ids"][0]: "f" * 64})
         for changed in (
@@ -410,12 +575,20 @@ class SourceBoundCoverageTests(unittest.TestCase):
         # Invented positive readback for all known files cannot complete the source census.
         result = gate.reconcile(plan, list(by_release.values()), REVISION)
         self.assertFalse(result["complete"])
-        self.assertEqual(sum(row["verified_files"] for row in result["sources"]), 31)
-        self.assertEqual(sum(row["status"] == "partially_archived" for row in result["sources"]), 8)
-        self.assertFalse(any(row["status"] == "fully_archived" for row in result["sources"]))
-        self.assertTrue(
-            all(row["inventory"]["expected_files"] is None for row in result["sources"])
+        self.assertEqual(sum(row["verified_files"] for row in result["sources"]), 255)
+        self.assertEqual(
+            sum(row["status"] == "partially_archived" for row in result["sources"]),
+            8,
         )
+        self.assertEqual(
+            [row["source_id"] for row in result["sources"] if row["status"] == "fully_archived"],
+            ["PXD016503"] if complete else [],
+        )
+        for row in result["sources"]:
+            self.assertEqual(
+                row["inventory"]["expected_files"],
+                13 if row["source_id"] == "PXD016503" and complete else None,
+            )
         historical = root / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
         self.assertEqual(
             hashlib.sha256(historical.read_bytes()).hexdigest(),

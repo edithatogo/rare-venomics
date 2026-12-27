@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "inventory_id": "iprox-fixed-original-headers-2026-12-27",
+  "authored_on": "2026-12-27",
+  "spec": {
+    "project": "PXD040300",
+    "provider_project": "IPX0005955000",
+    "provider_subproject": "IPX0005955001",
+    "request_url": "https://www.iprox.cn/proxi/datasets/PXD040300",
+    "file_locator_namespace": "https://download.iprox.org/IPX0005955000/IPX0005955001/",
+    "declared_original_file_count": 33,
+    "declared_category_counts": {
+      "RAW": 32,
+      "SEARCH": 1
+    },
+    "declaration_projection_sha256": "a9b998feb3fc8525532079fd096b9369a39a9e05f889804d27f0b2880be3931b",
+    "declaration_projection_convention": "Sort exact accession/name/value dictionaries by value; UTF-8 JSON with sorted keys, compact separators, ASCII escapes and no trailing newline.",
+    "source_review_sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+    "maximum_release_bytes": 4000000000,
+    "limits": {
+      "max_object_bytes": 1048576,
+      "timeout_seconds": 60,
+      "retries": 0,
+      "head_timeout_seconds": 10,
+      "total_timeout_seconds": 420
+    },
+    "metadata_method": "GET",
+    "original_method": "HEAD",
+    "original_body_reads": false,
+    "original_get_fallback": false,
+    "redirects": false,
+    "provider_checksums_qualified": false,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "source_review": {
+    "path": "research/qualification/pxd040300-source-review-2026-12-27/review.json",
+    "sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+    "commit": "578cc61606881ce0f120892f967353cb605e9715"
+  },
+  "source_terms": {
+    "license": "CC-BY-4.0",
+    "source_class": "nonhuman_host_response",
+    "human_clinical_source": false,
+    "project_public_date": "2023-02-21",
+    "new_consent_or_binary_decoder_prerequisite": false
+  },
+  "outcomes": {
+    "all_33_numeric_sizes": "metadata_headers_received",
+    "some_header_failures": "metadata_headers_partial",
+    "source_metadata_or_cleanup_failure": "failed",
+    "xml_companion_route": "unresolved_not_requested",
+    "search_object": "Prior 6.67G display remains over-bound; a conflicting small HEAD value does not silently clear the hold.",
+    "exact_original_total": "Sum only when all 33 HEAD responses have one accepted numeric Content-Length; otherwise null.",
+    "provider_checksum": "Preserve nulls. ETag is not treated as MD5; checksum headers, if present, are not qualified by this receiver."
+  },
+  "receiving": {
+    "hosted_metadata_observed": false,
+    "original_payloads_received": false,
+    "complete_deposit_preserved": false,
+    "immutable_readback": false
+  },
+  "integration": {
+    "owner": "root",
+    "first_pxd016503_and_35_raw_publication_must_finish_before_integration": true,
+    "workflow_overlay_must_preserve_pxd021561_selector": true
+  }
+}

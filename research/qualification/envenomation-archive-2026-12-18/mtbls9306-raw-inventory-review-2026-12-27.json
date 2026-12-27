@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "record_type": "mtbls9306_additive_preservation_transition",
+  "source_id": "MTBLS9306",
+  "status": "pending_hosted_receiving",
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "prior_coverage": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-27.json",
+    "size_bytes": 49018,
+    "sha256": "407bddf05e3188e509530bd6b0950f0901b3d8a01af2beaf93e24ec8eeace197"
+  },
+  "file_review": {
+    "path": "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+    "size_bytes": 49252,
+    "sha256": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0"
+  },
+  "metadata": {
+    "source_inventory": {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "size_bytes": 267888,
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    "measurements": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "size_bytes": 320132,
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    "provider": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "size_bytes": 97460,
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    }
+  },
+  "manifest": {
+    "path": "research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json",
+    "size_bytes": 56713,
+    "sha256": "2afad425c227cb25e0572eb9241639a00f6e069f359696db8eca691d11017f9b"
+  },
+  "source_coverage": [
+    {
+      "source_id": "MTBLS9306",
+      "state": "pending",
+      "known_registered_originals": 45,
+      "selected_files": [
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+          "size_bytes": 12990,
+          "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+          "size_bytes": 19983,
+          "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+          "size_bytes": 16209,
+          "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-f77b669153f5bd28.xlsx",
+          "size_bytes": 13878,
+          "sha256": "ffe05892171510c8275ed6e7dab9dae303a414c0cd35f0cf40eabbd8356d9d6a"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-be42f9802c47c037.xlsx",
+          "size_bytes": 16389,
+          "sha256": "c89f0b53111292dce85043fdb65310e441b59f2d43d1f11d7b781cb3bb46eb86"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "0c7416288e7c9a28753e86bc5021a6e5eebdae7ebad7ed737e66e5a18d7ad30f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "6c001b93daacf2c1373b890d493c1d887014a607dcfd7c66f7c7e2df724236f8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 4460,
+          "sha256": "b1a42285f0aa39ecc9db82211238baaafcf75f3040c2d6058c1578e1e7e4828c"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 5382,
+          "sha256": "eac6540ec7f0786a106d385da251fe802394c0f1f82333f6d745c598840fcb8f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/s_MTBLS9306.txt",
+          "size_bytes": 8165,
+          "sha256": "49352dd4e20ec1df6f053b75f2a816cdb640d8a981980cbde9904f06d020e460"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3d024517c8ca67bd.raw",
+          "size_bytes": 85657945,
+          "sha256": "e6bc3a4bdcfa74250aa6332094f540fbce3107bd3f7386c544e9b763aa776389"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b425e2dba32cb7fe.raw",
+          "size_bytes": 88440983,
+          "sha256": "764ba4fedb3c48139141453c6236eebc72370e54631c2876ca7114dca58427af"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-ee9b1f93c896b1c5.raw",
+          "size_bytes": 87769602,
+          "sha256": "d9571234bf08710fc7e81d28e6978e075b5933066a52f6b950983661a47ec90a"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3237e96c169b6a92.raw",
+          "size_bytes": 85164634,
+          "sha256": "b6a7ee4f530512dfea1dfaf19f5a8e0f0bb7abd9801c0b6ed32067d667b8ac5b"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-be80846b8451c657.raw",
+          "size_bytes": 91178392,
+          "sha256": "19090a547574821ae5c13bddfea330cf04e159c38361f40524e7211073af64a0"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-444a266d9942fa01.raw",
+          "size_bytes": 96314928,
+          "sha256": "801ab5854ceeb56a8c9f169a0cdb88cb081760f1675af07e6ef904059dc25e9c"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-0cbdfd580490db0e.raw",
+          "size_bytes": 90507570,
+          "sha256": "38f866718de7d81644abc6ff757bfdb23c92dab3d8ffa4b0fd3265efdc79e0ab"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3d752b74fb796c41.raw",
+          "size_bytes": 86949200,
+          "sha256": "f8b3585bc915e5228e422ad6f24ff0a580b176d596e22acb5bcb0469bcc6bd77"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-43ce742164b33679.raw",
+          "size_bytes": 90191561,
+          "sha256": "daebade3d776d1495567ea96265649f067d6428fec98da4568fca98df4065edc"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d57f4c583bd965ba.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b0d69203428b180f.raw",
+          "size_bytes": 89148711,
+          "sha256": "e92f8486c4bb920150df482c8e8c6aaad512e113b2fb49c219d20f4366e9596e"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-5978afc7476358cf.raw",
+          "size_bytes": 86770373,
+          "sha256": "65dd3bfaed4982b8a2c1420a7bd65fc37463ffedc7e585b4e90f7b7d3a02671b"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c0b6d6bc73e727a5.raw",
+          "size_bytes": 89234311,
+          "sha256": "4cb50cead2b0d6824ffadf19908a181867034f27f874a447b7ebcaf98ed8d826"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c4d51bcef94a7997.raw",
+          "size_bytes": 85882371,
+          "sha256": "e2020a060a90fe0877e5cc1f807606ba0eaffadf9fa8fc147c24b4bbac2fe7b0"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-123a2954656d6a9a.raw",
+          "size_bytes": 93668477,
+          "sha256": "d16e85e207bd321b8272e89e63840e68e2f8e3cc94185acb846556abc9148ace"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7b7af851f0f443e4.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-4eab70749293bfe5.raw",
+          "size_bytes": 91413329,
+          "sha256": "36133d1651c9ffa5d9fe3328fe7357a21e9415ee702d0b556b392e25522c25d5"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-53f2973f8f121932.raw",
+          "size_bytes": 89233057,
+          "sha256": "9a56f2fdcd45098c273915481bb95f5a6ee95732ab03a2daed86b8f2c6949f02"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8280d8d26dc621fe.raw",
+          "size_bytes": 90391484,
+          "sha256": "354aa4184e664b79ca4cdd04636817b509f941203fcd06b6c59dd4153778e5b1"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b3674cc88ef2ef9a.raw",
+          "size_bytes": 86949200,
+          "sha256": "f8b3585bc915e5228e422ad6f24ff0a580b176d596e22acb5bcb0469bcc6bd77"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d099af58c6440745.raw",
+          "size_bytes": 87451470,
+          "sha256": "dad00195c5e2eaade9934c3c3e0e928437cf8bd1ea78e4da62891f1533688acf"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-5c2774f3614d0ed1.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8d7f2225fcfd36e5.raw",
+          "size_bytes": 86606763,
+          "sha256": "534b8cc59c15842040b77d712af2b3153f76daa086cec92f68015343f2e030cb"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6087822f00c9c421.raw",
+          "size_bytes": 85797008,
+          "sha256": "0793ba9201f05a5d889738d8ad5ebf3e2620146b441fd42a4ca1d8959345fc39"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6424aa12c1c5fbcc.raw",
+          "size_bytes": 103509964,
+          "sha256": "3bb556b9d08a53fcc2b4099e5fdd898978726e6b0160bdf2db656a6b3250bcd7"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8cda106d87b7ee5a.raw",
+          "size_bytes": 93334981,
+          "sha256": "05c1b788d87b1ed241107124b17d008906aaca1b675dc8b7abcf2df7cc08e03f"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-f3f5840497ca19fb.raw",
+          "size_bytes": 90908080,
+          "sha256": "23060670b1ba24f6f859a798ff4fb7ddf4d24364c7ef332832553da993180601"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6656814824187939.raw",
+          "size_bytes": 89628136,
+          "sha256": "52a978a1a85b2ba4bfb117f39fb39ba8769bcfc12eb90ce21e2a8c07469d6e28"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8647d4b9647108b6.raw",
+          "size_bytes": 86849347,
+          "sha256": "a90c80488c6789eb7a91ca27be69e35244456cad5ffd30725fde651f3a9e7196"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8ffcc6069b2c4d1d.raw",
+          "size_bytes": 92642900,
+          "sha256": "87c728cbb5178746116316a3807dd97268c3992d1fe9f5c7b92e92d816ac31b9"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-611d551541fbb807.raw",
+          "size_bytes": 97957126,
+          "sha256": "eb5f16c58a6516f01a7798af6ee5bcd3fa3881ef4ad18cc1d251e23f4a04b59e"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b456b0db8c26816d.raw",
+          "size_bytes": 97125239,
+          "sha256": "f2098c467aefa8f8c5ff20955e6101b07e811d20e60f687c9242a9c3ff6508de"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-e8e607af85908314.raw",
+          "size_bytes": 95206852,
+          "sha256": "56a1efc54a543d9c0af8a7cd284d00d16770c17f488bd41650d5518d53f70da9"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c0459d0dcf0b5d16.raw",
+          "size_bytes": 94029973,
+          "sha256": "0078add15d859d222b28b3129a036bc0fd103ce3772115a78a6c58516d34c263"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d97474cb3480c47f.raw",
+          "size_bytes": 93550139,
+          "sha256": "8851904d16f8ffdfa48c18da796c03aa12a912adc7cc6ac22f6a6dd0c6159d37"
+        }
+      ],
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "rights_scope": {
+        "article": "CC-BY-4.0",
+        "published_supplement": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI Terms of Use. Only unchanged files individually selected after review are approved.",
+        "redistribution": "See NOTICE.md for credits, licence scope, provider terms and unchanged status. All other materials remain source-linked."
+      },
+      "unresolved": "Current revision 2 accounts for 70 study files: 42 are selected across the dated study tranche and this 35-RAW successor; 28 remain source-linked. Whole-source completeness remains unproven. Three article attachments are selected separately; the remaining article hold is unchanged.",
+      "current_study_files": 70,
+      "current_study_sha256_verified": 70,
+      "selected_study_files": 42,
+      "selected_supplements": 3,
+      "previous_selected_study_files": 7,
+      "additional_selected_raw_files": 35
+    }
+  ],
+  "scope": {
+    "additional_originals": 35,
+    "distinct_additional_payloads": 32,
+    "additional_bytes": 3171514960,
+    "previous_selected_objects": 10,
+    "current_selected_objects": 45,
+    "current_deposit_declared": 70,
+    "previous_selected_deposit": 7,
+    "current_selected_deposit": 42,
+    "remaining_source_linked_deposit": 28
+  },
+  "published_supplement_inventories": [
+    {
+      "source_id": "MTBLS9306",
+      "provider": "Frontiers, Figshare and PubMed Central",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/PMC10851270.1.json",
+      "metadata_response_sha256": "bec1d924467e9006d7864cc52ebb14fabfb8d8675a863adaa6fa99d2785ab52b",
+      "observed_on": "2026-12-26",
+      "method": "Compare all four non-image publisher attachments with the versioned PMC media listing by published size and MD5. Two secondary BioStudies sizes differ. Only rows individually approved for preservation are included.",
+      "response_complete": true,
+      "published_supplement_inventory_complete": false,
+      "declared_non_image_media": 4,
+      "files": [
+        {
+          "name": "Table1.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s002",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+          "size_bytes": 12990,
+          "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+        },
+        {
+          "name": "Table2.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s003",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+          "size_bytes": 19983,
+          "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+        },
+        {
+          "name": "Table3.XLSX",
+          "kind": "published_supplement",
+          "component_doi": "10.3389/fphar.2023.1324418.s004",
+          "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+          "size_bytes": 16209,
+          "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+        }
+      ],
+      "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10851270/",
+      "article_license": "CC-BY-4.0",
+      "rights_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "raw_accession_status": "The study is accounted for separately from the publisher inventory.",
+      "source_level_completion": false
+    }
+  ],
+  "reviewed_pending_supplements": [
+    {
+      "source_id": "MTBLS9306",
+      "name": "DataSheet1.docx",
+      "component_doi": "10.3389/fphar.2023.1324418.s001",
+      "size_bytes": 9706400,
+      "sha256": "35c3f1a04498abc45f031b12003c6e7aa1402b156ba29dc09590af1ceb1c4299",
+      "reason": "The DOCX has four local path indicators, an external file relationship and five unreviewed media parts. No public copy."
+    }
+  ],
+  "historical_source_inventory_unchanged": true,
+  "historical_measurement_receipts_unchanged": true,
+  "pxd_predecessor_validated_separately": true,
+  "publication": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "receiving_scope": "Exact source-specific additive preservation preparation. Existing measured RAW identities are bound without new qualification downloads. Normal source review, hosted checks and immutable publication/readback remain required."
+}

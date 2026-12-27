@@ -98,7 +98,14 @@
     "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
     "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
     "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.md",
-    "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json"
+    "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
+    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
+    "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json"
   ],
   "writers": [
     {
@@ -192,7 +199,6 @@
         ".github/actionlint.yaml",
         "research/qualification/modular-workflows-2026-12-26/",
         "research/qualification/wp-reconciliation-2026-12-26/",
-        "research/qualification/bronze-backup-reconciliation-2026-12-19/",
         "conductor/dependencies.json",
         "conductor/tracks.md",
         "conductor/tracks/t08-graphrag-factorial/plan.md",
@@ -210,7 +216,6 @@
         "scripts/tests/test_medallion_gold.py",
         "research/qualification/medallion-gold-2026-12-26/",
         "research/medallion-layout.md",
-        ".github/opengrep-reviewed-findings.json",
         "scripts/searchright_catalogue_receive.py",
         "scripts/tests/test_searchright_catalogue_receive.py",
         ".github/workflows/catalogue-source-refresh.yml",
@@ -221,8 +226,6 @@
         "tools/hf-release/tests/test_proteomics_silver_release.py",
         "tools/hf-release/reference_evidence.py",
         "tools/hf-release/tests/test_reference_evidence.py",
-        "scripts/bronze_reconcile.py",
-        "scripts/tests/test_bronze_reconcile.py",
         ".github/workflows/a07-operational-telemetry.yml",
         ".github/workflows/merge-conflict-reconcile.yml",
         ".github/workflows/prune-merged-20261124.yml",
@@ -418,7 +421,7 @@
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "827d9bfb3733ed69d026457e469470b7fee17f5893e8063b9d04bfbe672a415e"
+      "sha256": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
     },
     {
       "kind": "implementation",
@@ -488,7 +491,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_silver_feature_lake.py",
-      "sha256": "fcbc357578476fe34c5e2834b58523c8aff649edf7b047e175c3bd6bf773fd3d"
+      "sha256": "603e23103816109f423303ba75f4fa7424cb4fed3d2ad358dae7b66adc057579"
     },
     {
       "kind": "implementation",
@@ -814,7 +817,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "4635bd3d8340e0a9844c6dc83aaa11640c61ac861cde6fe0c0d4fabe1215977f"
+      "sha256": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
     },
     {
       "kind": "execution",
@@ -839,12 +842,12 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec"
+      "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "0c2107a2cdcf0133de6352dbfc4ec12948bd536dc58c770369ce10782dfd22f6"
+      "sha256": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5"
     },
     {
       "kind": "implementation",
@@ -942,6 +945,36 @@
       "kind": "acceptance",
       "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json",
       "sha256": "62c142c14b6c8ad8ec1717b94e5972286ccb9d7c76f85641dfd73a2dda94a2b2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+      "sha256": "6a259992c85b15320a09f350c9d96cb0bf30207a3cf6d36d3415dee1cf0a7739"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+      "sha256": "eec93ee51ab85ef0c8af48b56fa2164cc25669a02609ad8418b96fe964f8ce8d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+      "sha256": "1da1daac2f5e005c55280b7cc9a0fbe7183bb702bd0cf75679f381cbc9b8bd0d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+      "sha256": "55ac16702c760497035a5d0e725bf56d99492527fb218bac25abe1bc709c7282"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
+      "sha256": "ee82ef23fb4492576e4187407a32d061766206b0b207b0059465147166bcd5c1"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
+      "sha256": "7bf0fbcb8c0565f01a5aa506cb6f7c36afc2268eec263f2a02b4d75da2ee85be"
     }
   ],
   "exclusions": [
@@ -1015,7 +1048,13 @@
     "Release the temporary T08 reservation on the T07 package record after the shared verification repair in PR #513. The T07 record stays unchanged here. The T07 work and its acceptance remain independent.",
     "PR #514 arrived during CI for #513. Retain all five incoming changes from b79ba02e3c5a58d517bd796feea6c377b7bce96a and the reviewed Nextflow guide identity. The full shared check found a separate 82-character line in the updated compatibility README. Delete the redundant adjective there and preserve the incoming link. The earlier candidate 41c27108711c99f5eff704822d6cfcf3c27baab4 and its local and hosted observations are historical. Receive only the shared spelling rules from #512 at 9dc041a23660da14d5df849acf96cd3730e307b6 with digest 58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345. Retain the narrower file scope, original identifiers and both independent source branches. This handoff does not receive #511, #512 or their scientific claims.",
     "27 December 2026 shared receiving repair: root integrates formatting-only edits to the active Gold, methylation, GraphRAG relevance and retention guides and refreshes their four current implementation hashes. Historical reviews and received execution records retain their original identities; the six exact historical Markdown declarations are separately justified in the Assurance repair record. No data, method, public release, consumer or scientific state changes.",
-    "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation."
+    "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation.",
+    "27 December 2026: following received PR512 at cf892d9e737730cc55844e115ca044b9c10dae51, root serially takes only the OpenGrep source inventory, Bronze reconciler and its test, and existing Bronze reconciliation directory from T08 for this reviewed preservation increment. The root remains the sole branch integrator; delegated agents contribute independently reviewed unreferenced objects. Preserve every other reservation, historical evidence, existing publisher workflow, source rights hold, default-off selector and scientific milestone. Main remains stable until the first PXD016503 current-main qualification finishes; its actual frozen twelve-path receipt remains distinct from later thirteen-path source checks.",
+    "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
+    "27 December 2026: serial T09 integration preserves the complete PR519 bounded-read package at e3d620453e449800baf52756afe9fead6795cdeb. Retain its objective, branch, acceptance, incoming context and evidence. The four previously transferred preservation paths remain with T09; refresh only current shared implementation hashes and append the exact integration record. No T08 execution result or scientific acceptance is changed.",
+    "27 December 2026: serial T09 follow-up refreshes only the current graph study-binding and exact-source scanner implementation pins, with its separately reviewed source/receiving record. Preserve all current main T07 enrichment and Ponytail changes, T08 metadata and historical evidence. No scientific or complete-backup milestone is changed.",
+    "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes.",
+    "27 December 2026: retain the observed cca4623b Health failure and the exact historical receipt CRC. Add only its independently reviewed basename-scoped spelling identity, preserving the complete prior configuration, all scanned files and the historical review bytes. Refresh current spelling implementation pins only. Fresh hosted receiving is required; no publication, original qualification, whole-backup completion or scientific acceptance follows."
   ],
   "pull_request": 519
 }

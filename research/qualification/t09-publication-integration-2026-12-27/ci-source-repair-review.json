@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "record_type": "source_bound_ci_repairs",
+  "prepared_on": "2026-12-27",
+  "source": "252fc24185f4773e37f989402adc0740c42b4a45",
+  "actual_observation": {
+    "strict_run": 52115171253,
+    "job_id": 161146990463,
+    "artifact_id": 17978846516,
+    "artifact_sha256": "c4eee734099bdd85c129482d9e7f35089c36b90eb64146989f60b120ee8c0f2a",
+    "failed_checks": [
+      "python-format",
+      "python-types",
+      "harness-tests",
+      "publisher-tests"
+    ],
+    "exact_formatter_log_blob": "878734569c55fab8680f09a1120198201683b60d",
+    "exact_types_log_blob": "67f4664cc2ab458127b9585a3dcb4646c0727f7e"
+  },
+  "source_review": {
+    "reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_hosted_validation",
+    "identities": [
+      {
+        "path": "scripts/proteomexchange_source_inventory.py",
+        "size_bytes": 36283,
+        "sha256": "7cf695e09ee004454072e47f7fe246b5a5f5f6b85ddd808bb6c37d2b2e6377cc",
+        "git_blob": "b572d14477c19bf1182f3275d89f012af9cfa99c"
+      },
+      {
+        "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+        "size_bytes": 53505,
+        "sha256": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179",
+        "git_blob": "d28a75208da7e3e6002452b65cd31d7c80479d5d"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "size_bytes": 89133,
+        "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+        "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "size_bytes": 12085,
+        "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da",
+        "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9"
+      }
+    ],
+    "iprox_runtime_guards_retained": true,
+    "iprox_list_aliases_identity_retained": true,
+    "publisher_only_annotation_change": true,
+    "verifier_only_current_pin_change": true,
+    "tests_only_actual_formatter_blank_line": true,
+    "hosted_execution_claimed": false,
+    "fresh_sast_receiving_required": true
+  },
+  "scope": [
+    "Annotate the iProX JSON contract, typed provider rows and observation lists without changing any project, file, transport, deadline, cleanup or disclosure check.",
+    "Remove the exact extra blank line reported by hosted Ruff.",
+    "Add one explicit tuple[str, ...] annotation to the unchanged publisher literal list.",
+    "Rebind only the current reviewed publisher hash in the verifier; retain the original baseline and every other byte."
+  ],
+  "receiving": {
+    "actual_hosted_validation_pending": true,
+    "new_publisher_requires_actual_source_bound_sast": true,
+    "no_scanner_exemption_added": true,
+    "no_project_code_executed_locally": true,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

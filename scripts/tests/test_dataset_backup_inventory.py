@@ -18,37 +18,106 @@ import dataset_backup_inventory as dbi  # noqa: E402
 
 
 def copy_coverage_inputs(root: Path) -> None:
-    """Copy only committed public metadata needed by the actual coverage validator."""
-    paths = (
+    """Copy the validator's exact public proof closure, without source payloads."""
+    paths = {
         dbi.archive.CATALOGUE_PATH,
         dbi.archive.COVERAGE_PATH,
         "research/qualification/envenomation-archive-2026-12-18/coverage.json",
-        "research/qualification/envenomation-archive-2026-12-18/"
-        "source-inventory-review-2026-12-19.json",
-        "research/qualification/envenomation-archive-2026-12-18/"
-        "source-inventory-review-2026-12-25.json",
-        "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
+    }
+    _, evidence = dbi.archive.read_coverage(
+        ROOT,
+        (ROOT / dbi.archive.CATALOGUE_PATH).read_bytes(),
+        (ROOT / dbi.archive.COVERAGE_PATH).read_bytes(),
     )
-    for relative in paths:
+    paths.update(evidence)
+    for relative in sorted(paths):
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / relative, target)
 
 
 class TestDatasetBackupInventory(unittest.TestCase):
+    def assert_current_source_counts(self, summary: dict[str, object]) -> None:
+        coverage_path = ROOT / dbi.archive.COVERAGE_PATH
+        coverage = json.loads(coverage_path.read_bytes())
+        rows = {row["source_id"]: row for row in coverage["records"]}
+        historical = coverage_path.with_name("coverage-2026-12-26.json")
+        self.assertEqual(
+            dbi._sha256_file(historical),
+            "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad",
+        )
+        previous = {row["source_id"]: row for row in json.loads(historical.read_bytes())["records"]}
+        first_raw = json.loads(
+            coverage_path.with_name("coverage-mtbls9306-raw-first-2026-12-27.json").read_bytes()
+        )
+        first_stage = {row["source_id"]: row for row in first_raw["records"]}
+        remaining = json.loads(
+            coverage_path.with_name("coverage-mtbls9306-raw-all-2026-12-27.json").read_bytes()
+        )
+        remaining_stage = {row["source_id"]: row for row in remaining["records"]}
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(rows.keys(), previous.keys())
+        self.assertEqual(sum(len(row["files"]) for row in previous.values()), 31)
+        self.assertEqual(sum(len(row["files"]) for row in first_stage.values()), 66)
+        self.assertEqual(sum(len(row["files"]) for row in remaining_stage.values()), 91)
+        self.assertEqual(sum(len(row["files"]) for row in rows.values()), 255)
+        for stage, prior in ((first_stage, previous), (remaining_stage, first_stage)):
+            self.assertEqual(stage.keys(), prior.keys())
+            for key, row in stage.items():
+                if key != "MTBLS9306":
+                    self.assertEqual(row, prior[key])
+                if key not in ("PXD016503", "MTBLS9306"):
+                    self.assertEqual(row, previous[key])
+        self.assertEqual(rows.keys(), remaining_stage.keys())
+        for key, row in rows.items():
+            if key != "MTBLS5430":
+                self.assertEqual(row, remaining_stage[key])
+            if key not in ("MTBLS9306", "MTBLS5430"):
+                self.assertEqual(row, previous[key])
+        mouse = rows["MTBLS9306"]
+        self.assertEqual(len(first_stage["MTBLS9306"]["files"]), 45)
+        self.assertEqual(first_stage["MTBLS9306"]["files"][:10], previous["MTBLS9306"]["files"])
+        self.assertEqual(len(mouse["files"]), 70)
+        self.assertEqual(mouse["files"][:45], first_stage["MTBLS9306"]["files"])
+        self.assertEqual(mouse["state"], "pending")
+        self.assertFalse(mouse["inventory"]["complete"])
+        self.assertIsNone(mouse["inventory"]["expected_files"])
+        grouped = rows["MTBLS5430"]
+        self.assertEqual(len(remaining_stage["MTBLS5430"]["files"]), 14)
+        self.assertEqual(len(grouped["files"]), 178)
+        self.assertEqual(grouped["files"][:14], remaining_stage["MTBLS5430"]["files"])
+        self.assertEqual(grouped["state"], "pending")
+        self.assertFalse(grouped["inventory"]["complete"])
+        self.assertIsNone(grouped["inventory"]["expected_files"])
+        self.assertIn("contact TXT", grouped["inventory"]["unresolved"])
+        complete = rows["PXD016503"]["inventory"]["complete"]
+        self.assertIs(type(complete), bool)
+        self.assertFalse(complete)
+        self.assertEqual(rows["PXD016503"], previous["PXD016503"])
+        self.assertEqual(rows["PXD016503"]["state"], "complete" if complete else "pending")
+        self.assertEqual(rows["PXD016503"]["inventory"]["expected_files"], 13 if complete else None)
+        self.assertEqual(len(rows["PXD016503"]["files"]), 0)
+        self.assertEqual(summary["pending_envenomation_sources"], 17 - int(complete))
+        self.assertEqual(summary["envenomation_source_count"], 18)
+        self.assertEqual(summary["unresolved_envenomation_sources"], 18 - int(complete))
+        self.assertEqual(
+            summary["envenomation_state_counts"],
+            {
+                "pending": 17 - int(complete),
+                "rights_hold": 1,
+                "source_unavailable": 0,
+                "complete": int(complete),
+            },
+        )
+
     def test_real_repository_audit_and_plan(self) -> None:
         summary = dbi.audit_backup_inventory(ROOT)
         self.assertEqual(summary["hub_repository"], "edithatogo/rare-omics-atlas")
-        self.assertGreaterEqual(summary["total_registered_releases"], 47)
-        self.assertGreaterEqual(summary["unpiped_release_count"], 44)
+        self.assertGreaterEqual(summary["total_registered_releases"], 67)
+        self.assertGreaterEqual(summary["unpiped_release_count"], 43)
         self.assertEqual(summary["core_dataset_count"], 29)
-        self.assertEqual(summary["pending_envenomation_sources"], 17)
-        self.assertEqual(summary["envenomation_source_count"], 18)
-        self.assertEqual(summary["unresolved_envenomation_sources"], 18)
-        self.assertEqual(
-            summary["envenomation_state_counts"],
-            {"pending": 17, "rights_hold": 1, "source_unavailable": 0, "complete": 0},
-        )
+        self.assert_current_source_counts(summary)
         self.assertEqual(summary["envenomation_coverage_path"], dbi.archive.COVERAGE_PATH)
         self.assertEqual(
             summary["envenomation_catalogue_sha256"],
@@ -118,7 +187,7 @@ class TestDatasetBackupInventory(unittest.TestCase):
                 json.dumps({"status": "received"}), encoding="utf-8"
             )
             res = dbi.audit_backup_inventory(fake)
-            self.assertEqual(res["pending_envenomation_sources"], 17)
+            self.assert_current_source_counts(res)
             self.assertEqual(res["received_work_packages_archivable"], 1)
 
             # Mismatched dataset_repo_id
@@ -247,7 +316,7 @@ class TestDatasetBackupInventory(unittest.TestCase):
                 json.dumps({"status": "active"}), encoding="utf-8"
             )
             res2 = dbi.audit_backup_inventory(fake)
-            self.assertEqual(res2["pending_envenomation_sources"], 17)
+            self.assert_current_source_counts(res2)
             self.assertEqual(res2["received_work_packages_archivable"], 1)
             self.assertEqual(res2["work_packages_received"], 1)
             self.assertEqual(res2["work_packages_unfinished"], 1)
@@ -329,7 +398,9 @@ class TestDatasetBackupInventory(unittest.TestCase):
             root = Path(tmp)
             copy_coverage_inputs(root)
             path = root / dbi.archive.COVERAGE_PATH
-            coverage = json.loads(path.read_text(encoding="utf-8"))
+            # Keep the generic unavailable-source case on its immutable historical edition.
+            historical = path.with_name("coverage-2026-12-26.json")
+            coverage = json.loads(historical.read_bytes())
             # Give one unselected source an explicit synthetic provider disposition.
             selected = next(
                 row for row in coverage["records"] if not row["files"] and row["state"] == "pending"
@@ -357,6 +428,45 @@ class TestDatasetBackupInventory(unittest.TestCase):
                 summary["envenomation_state_counts"],
                 {"pending": 16, "rights_hold": 1, "source_unavailable": 1, "complete": 0},
             )
+
+    def test_ordered_transitions_reject_rebound_other_source_decision(self) -> None:
+        for filename in (
+            "coverage-mtbls9306-raw-first-2026-12-27.json",
+            "coverage-mtbls9306-raw-all-2026-12-27.json",
+            Path(dbi.archive.COVERAGE_PATH).name,
+        ):
+            with self.subTest(coverage=filename), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                copy_coverage_inputs(root)
+                relative = Path(dbi.archive.COVERAGE_PATH).with_name(filename).as_posix()
+                path = root / relative
+                coverage = json.loads(path.read_text(encoding="utf-8"))
+                # A later storage selection cannot rewrite another source's dated decision.
+                selected = next(
+                    row
+                    for row in coverage["records"]
+                    if row["source_id"] not in ("PXD016503", "MTBLS9306", "MTBLS5430")
+                    and not row["files"]
+                    and row["state"] == "pending"
+                )
+                selected["state"] = "source_unavailable"
+                evidence = root / selected["evidence"]
+                review = json.loads(evidence.read_bytes())
+                for record in review["source_coverage"]:
+                    if record["source_id"] == selected["source_id"]:
+                        record["state"] = selected["state"]
+                evidence.write_text(json.dumps(review), encoding="utf-8")
+                digest = dbi._sha256_file(evidence)
+                for ref in coverage["evidence_files"]:
+                    if ref["path"] == selected["evidence"]:
+                        ref["sha256"] = digest
+                for record in coverage["records"]:
+                    if record["evidence"] == selected["evidence"]:
+                        record["evidence_sha256"] = digest
+                path.write_text(json.dumps(coverage), encoding="utf-8")
+                expected = "coverage evidence digest differs"
+                with self.assertRaisesRegex(ValueError, expected):
+                    dbi._envenomation_coverage(root, relative)
 
 
 if __name__ == "__main__":

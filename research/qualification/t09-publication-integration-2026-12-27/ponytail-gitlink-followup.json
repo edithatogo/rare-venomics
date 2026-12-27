@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "scope": "Exact current Ponytail gitlink applicability in the existing universal health workflow",
+  "source_head": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+  "source_tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+  "main_source": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+  "upstream_update": {
+    "pull_request": 517,
+    "merge_commit": "16661f82046e41ba31365d821184a1508c16b9fc",
+    "changed_path": ".agents/plugins/ponytail",
+    "mode": "160000",
+    "old_object": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+    "current_object": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+  },
+  "observed_failures": [
+    {
+      "event": "push",
+      "head": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+      "run_id": 52121175726,
+      "job_id": 161166211812,
+      "conclusion": "failure",
+      "failure": "tracked gitlink: review exact path and object applicability",
+      "exit_code": 2,
+      "decoded_log": {
+        "bytes": 48228,
+        "sha256": "3160ae3801ead027b0081885f1d5fb4c8fe0eba5d53bdbf8bae2152156e5ec5d"
+      }
+    },
+    {
+      "event": "pull_request",
+      "head": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+      "run_id": 52123776590,
+      "job_id": 161174438923,
+      "conclusion": "failure",
+      "failure": "tracked gitlink: review exact path and object applicability",
+      "exit_code": 2,
+      "decoded_log": {
+        "bytes": 49014,
+        "sha256": "6660c070f1a98435ed17e609f4a131585496f104cd4e4c11c71a4d9b9067ea02"
+      }
+    }
+  ],
+  "correction": {
+    "path": ".github/workflows/repository-assurance.yml",
+    "before_blob": "0633c23a5b370a7302496279429865f8e018c6b1",
+    "after_blob": "3b92f0b3bca9f98e11b6fa5a466f8db631cc4023",
+    "bytes": 33649,
+    "sha256": "7dc4a5873e27bb77a4b21668054c348588ebaa13ea051cb1d77cf678f6b0ab20",
+    "replacements": 1,
+    "field": "jobs.universal-health.steps[].with.reviewed-gitlink",
+    "preserved": [
+      "Exact Conductor gitlink entry",
+      "Pinned central health action",
+      "Immutable Markdown applicability manifest",
+      "All scan, test, branch, permission and workflow conditions",
+      "Actual Ponytail gitlink and all prior main source files"
+    ],
+    "rationale": "The accepted dependency update changed the gitlink object without its existing exact applicability entry. This correction restores correspondence to that exact path and object; it does not add a path exemption or execute submodule content."
+  },
+  "review": {
+    "author": "/root",
+    "independent_reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_fresh_hosted_validation",
+    "independent_checks": [
+      "Exact workflow blob length, SHA-256 and whole-file one-replacement comparison",
+      "PR517 sole mode160000 object delta and unchanged .gitmodules path/provider",
+      "Current main and PR tree preserve the accepted Ponytail object",
+      "Both actual failure logs match the stale exact object",
+      "Pinned central health action and check.sh require exact tracked path/object applicability and preserve explicit unscanned-content reporting"
+    ],
+    "submodule_code_executed": false
+  },
+  "validation": {
+    "fresh_hosted_health": "required",
+    "fresh_native_strict": "required",
+    "receiving_main": "required",
+    "local_project_execution": false
+  },
+  "acceptance": {
+    "new_publication": false,
+    "original_byte_qualification": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

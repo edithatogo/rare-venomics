@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "record_type": "source_specific_file_release_review",
+  "source_id": "PXD016503",
+  "review_date": "2026-12-27",
+  "reviewer_role": "Conductor T09 independent source-metadata reviewer",
+  "status": "pending_actual_hosted_byte_receiving",
+  "scope": "The exact twelve provider-listed originals in the fixed qualification contract, for existing owner-authorized public Bronze preservation.",
+  "evidence_base": {
+    "repository": "edithatogo/rare-venomics",
+    "main_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "contract": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "review_revision": "d1c0261405e7249d08ca99844e7e6fc38f0289e1",
+      "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    "source_catalogue": {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    "administrative_rights": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "1fed60fb2f8a9a3cc99911e1f558f4adad851836",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+      "observed_at": "2026-12-26T01:11:31+00:00"
+    }
+  },
+  "metadata_receipts": {
+    "method": "TinyFish fetch_content: only the two exact public PRIDE metadata endpoints bound by the contract; returned code-block text retained in RAM and UTF-8 hashes verified.",
+    "requested_cache_ttl_seconds": 0,
+    "retrieved_on": "2026-12-27",
+    "exact_retrieval_timestamp_recorded": false,
+    "http_status_or_headers_independently_recorded": false,
+    "project": {
+      "endpoint_binding": "contract.project_response",
+      "size_bytes": 5541,
+      "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+      "exact_pin_match": true
+    },
+    "files": {
+      "endpoint_binding": "contract.files_response",
+      "size_bytes": 13597,
+      "sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b",
+      "exact_pin_match": true,
+      "count": 12
+    },
+    "all_source_record_hashes_match": true,
+    "all_opaque_object_ids_match": true,
+    "full_ordered_selection_matches": true,
+    "ordered_safe_projection": {
+      "sha256": "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4",
+      "serialization": "Compact sorted-key JSON, original array order, no terminal newline."
+    },
+    "record_id_and_licence_serialization": "Repository encoded(): sorted-key JSON, indent 2, ASCII escaping, terminal newline."
+  },
+  "nonhuman_source_basis": {
+    "source_catalogue_classification": "venom_only",
+    "human_clinical_source": false,
+    "specimen": "snake venom",
+    "venom_taxa": [
+      "Pseudechis colletti",
+      "Bitis arietans"
+    ],
+    "provider_declared_organism": "Vertebrata <metazoa>",
+    "provider_declared_organism_part": "Venom",
+    "limitation": "The provider organism term is broad. The specific nonhuman classification comes from the pinned source catalogue and reviewed snake-venom source context; it is not inferred from a file suffix.",
+    "restricted_human_input_requirements_applicable_to_this_preservation_scope": false
+  },
+  "source_terms_decision": {
+    "project_declared_licence": "Creative Commons Public Domain (CC0)",
+    "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+    "project_licence_pin_matches": true,
+    "basis": "The explicit declaration belongs to this exact PXD016503 project response. It supports preservation of these provider-listed original data objects in the reviewed nonhuman venom-only scope, subject to actual file-specific conditions.",
+    "not_based_on": "A prospective repository-wide CC0 policy, an article licence, or a licence assumed from the suffix.",
+    "declared_per_file_exception_count": 0,
+    "file_metadata_additional_attributes_empty_for_all": true,
+    "file_metadata_licence_rights_notice_fields_present": false,
+    "project_additional_attributes_empty": true,
+    "exception_finding_scope": "No contrary per-file licence, restriction or notice is declared in the exact metadata inspected. Payload-embedded notices were not inspected.",
+    "metadata_supported_preservation": true
+  },
+  "locator_disclosure_review": {
+    "assessment_id": "L1",
+    "status": "no_concrete_issue_identified_in_bounded_exact_metadata_review",
+    "applies_to_all_rows": true,
+    "checks": {
+      "two_provider_locations_per_object": true,
+      "ftp_location_on_public_ebi_host": true,
+      "ftp_user_information_query_fragment_or_control_character": false,
+      "dataset_accession_and_declared_basename_match": true,
+      "alternate_location_declared_aspera": true,
+      "alternate_location_is_public_transfer_account_on_ebi_host": true,
+      "alternate_password_query_or_fragment": false,
+      "declared_basename_contains_email_pattern": false,
+      "patient_confidential_or_credential_marker_identified": false,
+      "contact_literal_comparison": {
+        "fields": [
+          "firstName",
+          "lastName",
+          "name",
+          "email",
+          "identifier",
+          "orcid"
+        ],
+        "minimum_nonempty_characters": 4,
+        "match_found": false
+      }
+    },
+    "interpretation": "The alternate location's account-at-host syntax identifies the provider transfer account; it was not classified as a personal-contact email. These checks support disclosure of the exact pinned original locators for source provenance within this preservation scope.",
+    "limitation": "This is a bounded metadata assessment, not a warranty that arbitrary identifiers or payload content have been excluded. No binary contents were inspected.",
+    "raw_filenames_locations_and_contact_text_in_this_record": false,
+    "later_manifest_requirement": "The existing publisher's external_source manifest needs the exact reviewed locator for each object. Resolve it from the unchanged pinned metadata, bind it to the opaque object ID and verified bytes, and review that exact manifest; this draft contains no locator mapping."
+  },
+  "file_review_defaults": {
+    "declared_file_exception": "none_declared_in_exact_metadata",
+    "locator_disclosure_assessment": "L1",
+    "byte_receiving_status": "awaiting_actual_verified_size_sha256_and_receiving",
+    "contents_reviewed": false,
+    "binary_format_or_container_verified": false,
+    "provider_checksum_algorithm": null,
+    "provider_checksum_algorithm_status": "undeclared; a later observed SHA1 compatibility comparison does not establish a provider-declared algorithm",
+    "applies_to_every_file_row": true
+  },
+  "files": [
+    {
+      "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+      "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 270146282,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+      "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 251352395,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+      "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 256607913,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+      "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 60689752,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+      "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 279922303,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+      "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 251745202,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+      "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 58093516,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+      "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+      "declared_suffix": ".raw",
+      "declared_compressed": false,
+      "source_file_category": "RAW",
+      "declared_size_bytes": 269869156,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+      "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 42456534,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+      "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 49817573,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+      "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 64821287,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    },
+    {
+      "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+      "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+      "declared_suffix": ".dat",
+      "declared_compressed": false,
+      "source_file_category": "SEARCH",
+      "declared_size_bytes": 44533352,
+      "verified_size_bytes": null,
+      "verified_sha256": null
+    }
+  ],
+  "policy_grounds": [
+    {
+      "path": "conductor/policy/current.md",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "0efff405552690dce86d787ac91d67b2a19f722d",
+      "section": "Sources, rights and storage; Execution and publication",
+      "application": "Existing owner-authorized eligible public preservation proceeds through the established source, byte, artifact and receiving gates. Affirmative source policy is usable; retain actual source-specific conditions and separate admission records."
+    },
+    {
+      "path": "research/source-access-ethics.md",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "fe174ff5eb0b049f2d31f577567beacfafaca873",
+      "section": "Independent admission records for T01",
+      "application": "A bounded finding of source reuse or redistribution support is separate from download verification, scientific eligibility and artifact release. No contrary notice identified is not a universal warranty."
+    },
+    {
+      "path": "research/dataset-rights.md",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "a07747a732e3f8ade9321d5e659e2ef8c314a172",
+      "section": "What to store in each medallion layer; Completing source intake without inventing clearance",
+      "application": "Bronze original preservation records exact source identity, size/hash, actual notices, source-policy basis and hosting/disclosure decision. Recheck notices at intake and release; carry concrete remaining facts without hypothetical author-permission or private-consent requirements."
+    },
+    {
+      "path": "research/resources-hosting-reuse.md",
+      "revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "git_blob": "f70005987b9e3841133a40cd4897417ef0f0a172",
+      "section": "Keep the medallion structure small; Per-artifact release decision",
+      "application": "Preserve original formats and source notices. Record the destination and artifact-specific disclosure decision. Article terms and dataset declarations remain distinct; an unseen notice is not a known restriction."
+    }
+  ],
+  "next_stage": {
+    "decision": "The source-specific metadata and CC0 basis support preserving the twelve data originals and separately reviewed provider file-manifest companion. Final artifact release remains pending actual hosted byte identities, independent receiving and the exact existing-publisher manifest.",
+    "verified_byte_receipt": null,
+    "receiving_evidence": null,
+    "required_evidence": [
+      "Actual hosted per-object verified size and observed SHA256 for the exact twelve pinned objects, including all applicable qualification outcomes.",
+      "Independent receiving bound to the actual source revision, workflow run and attempt, immutable artifact identity and byte receipt.",
+      "Existing publisher manifest with the exact reviewed original locators, verified byte identities, destination, preserved CC0 source declaration and applicable receiving/Strict gates.",
+      "Actual hosted companion qualification: fixed opaque ID and contract, observed 1330 bytes and SHA256, explicit declared MD5 match, completed temporary cleanup. Retain the original twelve-data-object counts and identities independently.",
+      "Final manifest/publication review of all thirteen deposit objects, with twelve data originals and one companion; no original-byte identity is taken from the normalized notice representation."
+    ],
+    "source_change_rule": "If source metadata or terms change, resolve the affected exact source decision before publication; do not silently substitute objects.",
+    "additional_user_authorization_required_by_this_record": false
+  },
+  "execution_and_admission": {
+    "payloads_downloaded_by_this_review": false,
+    "contents_reviewed": false,
+    "binary_decoding_performed": false,
+    "project_execution_performed": false,
+    "workflow_execution_performed": false,
+    "publication_performed": false,
+    "scientific_admission": false,
+    "analysis_admitted": false,
+    "whole_source_backup_admission": false,
+    "full_source_backup_complete": false,
+    "dataset_or_repository_local_retention": false,
+    "metadata_strings_retained_in_ram": true
+  },
+  "scope_extension": {
+    "role": "provider_file_manifest_companion",
+    "separate_from_data_original_rows": true,
+    "data_original_count": 12,
+    "provider_manifest_companion_count": 1,
+    "deposit_object_count": 13,
+    "previous_review": {
+      "git_blob": "c102c8865a9b6ed7f1b316340951634c507cf7a0",
+      "size_bytes": 15858,
+      "sha256": "87bdf15f36f455eefe8707b7247c18332ca38c3190703601827b3e8fb718058f"
+    },
+    "preservation_manifest_locator_mapping": {
+      "git_blob": "cdb5b00906cb3e7d4f410656d0e86c4f4373ee05",
+      "size_bytes": 13147,
+      "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+    },
+    "candidate_revision": "fe012714d9bc00de9754a3fb27d4fd5eb707c3ba",
+    "historical_evidence_base_preserved": true
+  },
+  "companion_review": {
+    "source_id": "PXD016503",
+    "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+    "role": "provider_file_manifest_companion",
+    "scientific_data_file": false,
+    "source_file_credit": 0,
+    "deposit_object_credit_if_verified": 1,
+    "contract": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    "declaration": {
+      "size_bytes": 1330,
+      "checksum_algorithm": "MD5",
+      "checksum": "d33a73f7ca8250b3c79be407f4da89e8"
+    },
+    "provenance": "The exact project files-path endpoint resolves the provider directory. The provider checksum listing includes the twelve indexed data records and this one file-manifest companion; its pinned declaration is separate from the data-file contract.",
+    "normalized_notice_inspection": {
+      "representation": "Previously reviewed connector-normalized text; notice observation only",
+      "size_bytes": 1329,
+      "sha256": "e272627e8dbb5e4dbd39193c8ea2ed8b87d6697f7ddc0e4c504c75f198bbe8b2",
+      "original_bytes_verified": false,
+      "additional_data_objects_named": 0,
+      "additional_licence_or_restriction_notice_observed": false,
+      "limitation": "The normalized representation is one byte shorter than the declared original. Its digest cannot supply the original payload SHA256, size or MD5 result."
+    },
+    "source_terms_basis": "The exact public provider companion accompanies this PXD016503 deposit under the reviewed project CC0 declaration. No separate contrary licence or restriction was observed in the bounded notice inspection. The companion is preserved unchanged with the data; no article copyright grant is inferred.",
+    "disclosure_scope": "The fixed provider filename README.txt and public EBI locator identify the project file-manifest companion. This review record reproduces no methods, personal/contact text or payload passages.",
+    "notice_preservation": "Preserve the unchanged provider companion in the public Bronze release. Add a repository-authored source notice stating accession, source-specific CC0 basis, exact deposit scope and the separate data/companion counts.",
+    "payload_receiving_status": "awaiting_actual_hosted_raw_byte_receipt_and_independent_receiving",
+    "verified_size_bytes": null,
+    "verified_sha256": null,
+    "verified_md5": null,
+    "exact_declared_md5_match": null,
+    "final_artifact_release_approved": false
+  },
+  "release_decision": {
+    "status": "pending_actual_hosted_byte_receiving",
+    "public_copy_approved": false,
+    "data_originals": 12,
+    "provider_manifest_companions": 1,
+    "deposit_objects": 13,
+    "publication_performed": false,
+    "scientific_admission": false
+  }
+}

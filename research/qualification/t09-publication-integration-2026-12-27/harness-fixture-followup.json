@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "scope": "Repair the two received test-fixture errors and retain complete failed native receiving",
+  "source_head": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+  "source_tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+  "integration_base": {
+    "revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+    "tree": "4a6e7f38b0e20bccfa3e5331b738a5cd5beb87cc",
+    "previous_revision": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+    "pull_request": 522,
+    "sole_change": {
+      "path": ".github/workflows/repository-assurance.yml",
+      "git_blob": "3b92f0b3bca9f98e11b6fa5a466f8db631cc4023",
+      "sha256": "7dc4a5873e27bb77a4b21668054c348588ebaa13ea051cb1d77cf678f6b0ab20",
+      "corresponds_to_previously_reviewed_candidate": "538c598e6002338a66c773bf02bee81caa03d8b6"
+    },
+    "observed_assurance_run": {
+      "run_id": 52125944087,
+      "conclusion": "success",
+      "evidence_scope": "GitHub workflow-run metadata; no replacement of actual T09 receiving"
+    }
+  },
+  "retained_receiving": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+    "size_bytes": 19509,
+    "sha256": "55ac16702c760497035a5d0e725bf56d99492527fb218bac25abe1bc709c7282",
+    "git_blob": "45fc508efc1895454e7492072215bdc0ed950acf",
+    "actual_outcome": "failed",
+    "checks_passed": 43,
+    "checks_total": 44,
+    "native_acceptance": false
+  },
+  "corrections": [
+    {
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "author": "/root/t09_scope_review",
+      "independent_reviewer": "/root/t07_next_ready",
+      "before_blob": "8e419cc9599ab961752cb8afc0c096467ac79500",
+      "after_blob": "3c40feffdbe8f1d75ccda9b8305d876ca19c5127",
+      "size_bytes": 92651,
+      "sha256": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5",
+      "change": "Temporarily restore the captured real coverage reader while it validates the historical predecessor chain, then apply the existing contradiction to the returned current result.",
+      "preserved": "All six subcases, all five assertions and every other byte remain unchanged.",
+      "review_status": "approved_for_integration_and_fresh_hosted_validation"
+    },
+    {
+      "path": "scripts/tests/test_silver_feature_lake.py",
+      "author": "/root/t09_candidate_review",
+      "independent_reviewer": "/root/t07_next_ready",
+      "before_blob": "8e40403102f3c8ead5f1e8d5c23f3e33730c9d02",
+      "after_blob": "b6474541203402e04e963ae0f88ed11f68b2669f",
+      "size_bytes": 43360,
+      "sha256": "603e23103816109f423303ba75f4fa7424cb4fed3d2ad358dae7b66adc057579",
+      "change": "Add eleven setup lines that copy the complete evidence paths returned by the real coverage validator into the temporary positive fixture.",
+      "preserved": "Every prior line and all malformed-schema, modality, ambiguity and Hub assertions remain unchanged.",
+      "review_status": "approved_for_integration_and_fresh_hosted_validation"
+    }
+  ],
+  "conductor": {
+    "ownership": "Root integrates the Bronze correction under T09 and the Silver correction under the existing T08 reservation; no writer transfer is needed.",
+    "implementation_bindings": "Refresh only current test-source hashes; append receiving and review evidence without changing historical entries or acceptance.",
+    "historical_records_preserved": true
+  },
+  "source_only_review": {
+    "author": "/root",
+    "independent_reviewer": "/root/t07_next_ready",
+    "exact_two_source_deltas_verified": true,
+    "production_source_changes": 0,
+    "new_checks_or_exemptions": 0,
+    "local_project_execution": false
+  },
+  "requirements": [
+    "Fresh full native staged replay and hosted checks on the combined candidate",
+    "Protected receiving against current main",
+    "Actual immutable publication after receiving",
+    "Separate original qualification and scientific admission"
+  ],
+  "acceptance": {
+    "fresh_native_replay": false,
+    "receiving_main": false,
+    "new_publication": false,
+    "original_byte_qualification": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

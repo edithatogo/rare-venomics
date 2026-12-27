@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "record_type": "received_inactive_publication_preflight",
+  "prepared_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "source": {
+    "head": "252fc24185f4773e37f989402adc0740c42b4a45",
+    "base": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "evaluation_merge": "00766d610e063f163b3fc20b715cda250ce90146",
+    "head_and_evaluation_tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+    "paths": 101,
+    "independent_source_review": "/root/t09_scope_review"
+  },
+  "status": "failed_preflight_received",
+  "strict": {
+    "run_id": 52115171253,
+    "attempt": 1,
+    "job_id": 161146990463,
+    "conclusion": "failure",
+    "artifact": {
+      "id": 17978846516,
+      "size_bytes": 540559,
+      "sha256": "c4eee734099bdd85c129482d9e7f35089c36b90eb64146989f60b120ee8c0f2a",
+      "members": 63,
+      "expanded_bytes": 5861510,
+      "all_member_crc_size_sha256_verified": true
+    },
+    "receipt": {
+      "path": "receipt.json",
+      "bytes": 25867,
+      "crc32": "e70cb4e7",
+      "sha256": "5bce804b4cdb097d27c795e23a4290cb5ebf5de65e1239d51cc2f982d099f91b"
+    },
+    "receipt_source_revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "receipt_source_revision_meaning": "The installed-hook workflow soft resets to its accepted base while staging the exact candidate tree. The receipt base is not an assertion that the candidate was merged.",
+    "checks": 44,
+    "passed_checks": 40,
+    "failed_checks": [
+      "python-format",
+      "python-types",
+      "harness-tests",
+      "publisher-tests"
+    ],
+    "native_replay_passed": false,
+    "native_hook_receipt_present": false,
+    "python_format_changed_file_count": 10,
+    "type_errors": 66,
+    "harness": {
+      "cases": 3225,
+      "failures": 5,
+      "errors": 55,
+      "skipped": 5
+    },
+    "publisher": {
+      "cases": 548,
+      "errors": 7
+    },
+    "failure_causes": [
+      "The active preflight chain intentionally retained pending PXD016503 identities and therefore could not satisfy real repository manifest/coverage readers.",
+      "Hosted Ruff reported ten exact changed-file corrections.",
+      "Pyright reported unannotated heterogeneous JSON/outcome containers and the expanded publisher literal tuple."
+    ]
+  },
+  "discovery": {
+    "run_id": 52115171258,
+    "job_id": 161146990327,
+    "conclusion": "failure",
+    "error": "Grouped RAW preservation transition is not received",
+    "publication": false
+  },
+  "health": {
+    "run_id": 52115171760,
+    "job_id": 161146992606,
+    "conclusion": "failure",
+    "markdown_issues": 9,
+    "files": 3,
+    "rules": [
+      "MD013",
+      "MD034"
+    ],
+    "no_rule_suppression": true
+  },
+  "sast": {
+    "run_id": 52115171760,
+    "gate_job_id": 161146992624,
+    "gate_conclusion": "failure",
+    "diagnostic_job_id": 161147203243,
+    "diagnostic_conclusion": "success",
+    "artifact": {
+      "id": 17977644703,
+      "size_bytes": 1909,
+      "sha256": "e9f13d9740225ea1c9c2ffa976cd9cc5e095affe302de0b40643093f571aceef",
+      "member_count": 1
+    },
+    "receipt": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-preflight.json",
+      "git_blob": "7ef718a8e5f2fb40bb3bb5f2c25dbcb33a81fd67",
+      "size_bytes": 5372,
+      "sha256": "cd4bd193b9bb382ebea5f0103c058f5e33eeb068ed39ebd93acadc8a36a73805",
+      "crc32": "a2ba4200"
+    },
+    "engine_version": "1.33.1",
+    "scan_count": 15,
+    "finding_count": 3,
+    "analysis_errors": 0,
+    "raw_cleanup_complete": true,
+    "findings": [
+      {
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "end_line": 638,
+        "finding_sha256": "297033aab350686e33a9f860d9d4b1beade8166431ba17a250af94f286759420",
+        "path": "tools/hf-release/pride_search_evidence.py",
+        "severity": "WARNING",
+        "source_sha256": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d",
+        "start_line": 638
+      },
+      {
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "end_line": 793,
+        "finding_sha256": "7ec0deab8aa8e37e5e4fdaebe84329787ceef13074720bfa1dd9bebed2080c3d",
+        "path": "tools/hf-release/publisher.py",
+        "severity": "WARNING",
+        "source_sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+        "start_line": 793
+      },
+      {
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "end_line": 881,
+        "finding_sha256": "0f5a61d18e96e77c127ebd60705dc964795dbf5454ec914dee92f3e9ae6058ff",
+        "path": "tools/hf-release/publisher.py",
+        "severity": "WARNING",
+        "source_sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+        "start_line": 879
+      }
+    ],
+    "independent_review": {
+      "reviewer": "/root/t07_next_ready",
+      "source_head": "252fc24185f4773e37f989402adc0740c42b4a45",
+      "evaluation_revision": "00766d610e063f163b3fc20b715cda250ce90146",
+      "tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+      "artifact_id": 17977644703,
+      "artifact_sha256": "e9f13d9740225ea1c9c2ffa976cd9cc5e095affe302de0b40643093f571aceef",
+      "all_15_sources_verified": true,
+      "all_19_publisher_functions_byte_identical": true,
+      "delta_237_literals_4_comments": true,
+      "disposition_approved": true,
+      "hosted_gate_passed": false
+    },
+    "current_repair_requires_fresh_exact_source_scan": true
+  },
+  "fair": {
+    "run_id": 52115171213,
+    "job_id": 161146990028,
+    "conclusion": "failure",
+    "artifact": {
+      "id": 17978182156,
+      "size_bytes": 3289,
+      "sha256": "4392b892f1423c34d5a012b30f108ead108436b0f90f387a7325e7ca78f70f34",
+      "member_count": 4,
+      "expanded_bytes": 8174,
+      "all_member_crc_size_sha256_verified": true
+    },
+    "independent_reviewer": "/root/t07_next_ready",
+    "actual_cause": "The bounded other_http observation returned HTTP 503 on attempts 1, 2 and 3; the exact endpoint is not exposed by this receipt.",
+    "repository_license_and_target_api_status": 200,
+    "status": "operational_failure",
+    "categories": null,
+    "calculated_parts": null,
+    "source_fix_proposed": false
+  },
+  "successor_scope": {
+    "metabolights": "Use the independently reviewed 31 to 66 to 91 to 255 original selection, keeping PXD016503 absent from active registration until its own complete byte receiving.",
+    "pride": "Separately receive bounded per-object recovery and the complete resulting source-bound observations. The initial twelve-binding artifact remains a failed historical receipt.",
+    "repairs": "Apply the exact formatter observations, explicit types, Markdown corrections and verified source/finding bindings; keep all existing native, hosted, provider and receiving-main gates."
+  },
+  "boundaries": {
+    "merge_accepted": false,
+    "receiving_main": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false,
+    "failed_attempts_preserved": true
+  }
+}

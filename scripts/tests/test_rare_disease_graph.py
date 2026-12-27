@@ -19,7 +19,7 @@ from test_study_evidence_graph import edge, fixture, node
 
 CATALOGUE = (
     graph.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
 )
 
 
@@ -109,6 +109,28 @@ class EvidenceGraphAdapterTests(unittest.TestCase):
             {"GSE199836", "GSE289158", "GSE289159"},
         )
         self.assertEqual(build(), value)
+
+    def test_storage_only_successor_preserves_the_observed_public_inventory(self):
+        current = public_inventory()
+        previous = json.loads(CATALOGUE.with_name("reconciliation-inventory.json").read_bytes())
+        rebound = {"source_revision", "source_bindings", "receiving_context"}
+        self.assertEqual(
+            {key: value for key, value in current.items() if key not in rebound},
+            {key: value for key, value in previous.items() if key not in rebound},
+        )
+        current_pins = {row["path"]: row["sha256"] for row in current["source_bindings"]}
+        previous_pins = {row["path"]: row["sha256"] for row in previous["source_bindings"]}
+        self.assertEqual(set(current_pins), set(previous_pins))
+        self.assertEqual(
+            {path for path in current_pins if current_pins[path] != previous_pins[path]},
+            {"research/experiments/pipeline.json"},
+        )
+        self.assertEqual(
+            current_pins["research/experiments/pipeline.json"],
+            graph.ep.digest((graph.ROOT / "research/experiments/pipeline.json").read_bytes()),
+        )
+        self.assertFalse(current["publication_performed"])
+        self.assertFalse(current["scientific_admission"])
 
     def test_different_immutable_revisions_do_not_change_content_identity(self):
         source = public_inventory()

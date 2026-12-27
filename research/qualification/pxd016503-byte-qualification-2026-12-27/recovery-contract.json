@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pxd016503_object_recovery",
+  "source_id": "PXD016503",
+  "data_contract": {
+    "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+    "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+  },
+  "companion_contract": {
+    "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+    "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+  },
+  "initial_failed_observation": {
+    "run_id": 52112616047,
+    "run_attempt": 1,
+    "job_id": 161138893550,
+    "artifact_id": 17978106876,
+    "receipt_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+    "receipt_size_bytes": 157255,
+    "receipt_sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+    "overall_status": "failed",
+    "source_after_error": "current_main_mismatch",
+    "qualified_objects": 1,
+    "accepted_recovery_objects": 0
+  },
+  "selection": {
+    "indexed_objects": 12,
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "diagnostic_index": 3,
+    "selected_data_bytes": 1900055265,
+    "companion_bytes": 1330,
+    "one_data_object_per_job": true,
+    "all_twelve_native_rows_verified_before_selection": true
+  },
+  "limits": {
+    "max_object_bytes": 279922303,
+    "max_selected_bytes": 4000000000,
+    "reserve_bytes": 2000000000,
+    "object_timeout_seconds": 480,
+    "companion_timeout_seconds": 60,
+    "retries": 1,
+    "max_parallel": 2
+  },
+  "transport": {
+    "exact_routes": true,
+    "redirects": false,
+    "range_requests": false,
+    "restart_from_zero_only": true,
+    "safe_numeric_and_enum_diagnostics": true,
+    "provider_checksum_algorithm": null,
+    "provider_literal_sha1_compatibility_required": true,
+    "observed_sha256_required": true
+  },
+  "receiving": {
+    "record_key": "pxd016503_recovery",
+    "source_before_validated_required": true,
+    "source_after_validated_required": true,
+    "current_main_required_before_and_after": true,
+    "source_binding_mode": "current_thirteen_paths_plus_recovery_contract",
+    "all_twelve_unique_data_receipts_required": true,
+    "companion_identity_agreement_required": true,
+    "initial_failed_receipt_can_supply_success": false
+  },
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}

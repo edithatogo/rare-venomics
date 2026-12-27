@@ -838,3 +838,200 @@ class BatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "response differs"):
                 batcher.download(source, target, study)
             self.assertEqual(target.read_bytes(), data[:5])
+
+
+class FixedPrideRestartTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.target = Path(temporary.name) / "original"
+        self.payload = b"complete invented original"
+        self.source = batcher.Source(
+            "PXD016503", "a" * 64, "https://example.invalid/fixed", len(self.payload)
+        )
+        self.batch = batcher.Batch(
+            "pxd016503-object-recovery",
+            "fixed-pride-object",
+            "fixed.json",
+            "b" * 64,
+            "c" * 64,
+            (self.source,),
+            {"max_object_bytes": 1000, "timeout_seconds": 480, "retries": 1},
+        )
+
+    def response(self, body, *, status=200, length=None, url=None):
+        response = io.BytesIO(body)
+        response.geturl = lambda: self.source.url if url is None else url
+        response.getcode = lambda: status
+        response.getheader = lambda _name: length
+        return response
+
+    def transfer(self, responses, *, source=None, batch=None, exact=True):
+        self.observations = []
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            self.request = build.return_value.open
+            self.request.side_effect = responses
+            result = batcher.download(
+                self.source if source is None else source,
+                self.target,
+                self.batch if batch is None else batch,
+                observations=self.observations,
+                exact_size_restart=exact,
+            )
+            self.assertIsInstance(build.call_args.args[0], batcher.NoRedirect)
+            return result
+
+    def test_short_eof_restarts_once_from_zero_and_counts_both_attempts(self):
+        first = self.response(self.payload[:5], length=str(len(self.payload)))
+        second = self.response(self.payload, length=str(len(self.payload)))
+        self.target.write_bytes(b"earlier invocation is not a resumable prefix")
+        self.assertEqual(self.transfer([first, second]), self.source.url)
+        self.assertEqual(self.target.read_bytes(), self.payload)
+        self.assertEqual(
+            [call.args[0] for call in self.request.call_args_list], [self.source.url] * 2
+        )
+        self.assertEqual(
+            [row["received_bytes"] for row in self.observations], [5, len(self.payload)]
+        )
+        self.assertEqual(
+            [row["outcome"] for row in self.observations], ["short_response", "complete"]
+        )
+        self.assertTrue(first.closed and second.closed)
+        for row in self.observations:
+            self.assertEqual(row["response_status"], 200)
+            self.assertEqual(row["response_content_length"], len(self.payload))
+            self.assertIs(type(row["elapsed_milliseconds"]), int)
+            self.assertGreaterEqual(row["elapsed_milliseconds"], 0)
+
+    def test_short_final_attempt_cannot_return_success(self):
+        with self.assertRaises(IncompleteRead):
+            self.transfer([self.response(b"one"), self.response(b"two")])
+        self.assertEqual(self.request.call_count, 2)
+        self.assertEqual(self.target.read_bytes(), b"two")
+        self.assertEqual([row["received_bytes"] for row in self.observations], [3, 3])
+        self.assertEqual([row["outcome"] for row in self.observations], ["short_response"] * 2)
+
+    def test_declared_short_response_retries_without_reading_its_body(self):
+        first = self.response(b"unaccepted content", length="3")
+        first.read = Mock(side_effect=AssertionError("mismatched header body must not be read"))
+        self.transfer([first, self.response(self.payload)])
+        first.read.assert_not_called()
+        self.assertEqual(self.observations[0]["outcome"], "declared_length_mismatch")
+        self.assertEqual(self.observations[0]["received_bytes"], 0)
+        self.assertEqual(self.observations[0]["response_content_length"], 3)
+        self.assertIsNone(self.observations[1]["response_content_length"])
+        self.assertEqual(self.target.read_bytes(), self.payload)
+
+    def test_invalid_headers_status_and_route_fail_without_retry_or_disclosure(self):
+        cases = [
+            ({"length": "PRIVATE-FIXTURE"}, "content_length_invalid"),
+            ({"length": "1" * 21}, "content_length_invalid"),
+            ({"length": "١"}, "content_length_invalid"),
+            ({"status": "PRIVATE-FIXTURE"}, "response_status"),
+            ({"status": 99}, "response_status"),
+            ({"status": 206}, "response_status"),
+            ({"url": self.source.url + "/PRIVATE-FIXTURE"}, "response_route"),
+        ]
+        for arguments, expected in cases:
+            response = self.response(self.payload, **arguments)
+            response.read = Mock(side_effect=AssertionError("invalid response body"))
+            with (
+                self.subTest(arguments=arguments),
+                self.assertRaises(batcher.ExactTransferError) as error,
+            ):
+                self.transfer([response])
+            self.assertEqual(error.exception.error_code, expected)
+            self.assertEqual(self.request.call_count, 1)
+            response.read.assert_not_called()
+            self.assertNotIn("PRIVATE-FIXTURE", json.dumps(self.observations))
+        with self.assertRaisesRegex(ValueError, "invalid exact transfer category"):
+            batcher.ExactTransferError("unreviewed provider text")
+
+    def test_received_byte_budget_is_counted_before_write_and_never_retried(self):
+        with self.assertRaises(batcher.ExactTransferError) as error:
+            self.transfer([self.response(self.payload + b"extra")])
+        self.assertEqual(error.exception.error_code, "byte_budget")
+        self.assertEqual(self.request.call_count, 1)
+        self.assertEqual(self.observations[0]["received_bytes"], len(self.payload) + 1)
+        self.assertEqual(self.target.read_bytes(), b"")
+
+    def test_soft_deadline_has_a_distinct_safe_outcome(self):
+        with (
+            patch.object(batcher.time, "monotonic", side_effect=[0, 0, 481, 481]),
+            self.assertRaises(batcher.ExactTransferError) as error,
+        ):
+            self.transfer([self.response(self.payload)])
+        self.assertEqual(error.exception.error_code, "time_budget")
+        self.assertEqual(self.observations[0]["outcome"], "time_budget")
+        self.assertEqual(self.observations[0]["received_bytes"], len(self.payload))
+        self.assertEqual(self.target.read_bytes(), b"")
+
+    def test_partial_then_second_failure_keeps_bytes_after_prefix_deletion(self):
+        first = self.response(b"")
+        first.read = Mock(side_effect=[b"part", OSError("PRIVATE-FIXTURE")])
+        with self.assertRaises(TimeoutError):
+            self.transfer([first, TimeoutError("PRIVATE-FIXTURE")])
+        self.assertEqual([row["received_bytes"] for row in self.observations], [4, 0])
+        self.assertEqual(
+            [row["outcome"] for row in self.observations], ["transport_error", "socket_timeout"]
+        )
+        self.assertFalse(self.target.exists())
+        self.assertNotIn("PRIVATE-FIXTURE", json.dumps(self.observations))
+
+    def test_interruption_is_reported_without_swallowing_it(self):
+        response = self.response(b"")
+        response.read = Mock(side_effect=RuntimeError("PRIVATE-FIXTURE"))
+        with self.assertRaises(RuntimeError):
+            self.transfer([response])
+        self.assertEqual(self.observations[0]["outcome"], "interrupted")
+        self.assertNotIn("PRIVATE-FIXTURE", json.dumps(self.observations))
+        self.assertTrue(response.closed)
+
+    def test_http_retry_is_transient_only_and_respects_bounded_retry_after(self):
+        for status, retry_after, expected_calls in (
+            (503, "1", 2),
+            (404, None, 1),
+            (429, "99999", 1),
+            (503, "Wed, 01 Jan 2031 00:00:00 GMT", 1),
+        ):
+            with self.subTest(status=status, retry_after=retry_after):
+                headers = {} if retry_after is None else {"Retry-After": retry_after}
+                error = batcher.urllib.error.HTTPError(
+                    self.source.url, status, "PRIVATE-FIXTURE", headers, io.BytesIO()
+                )
+                with patch.object(batcher.time, "sleep") as sleep:
+                    if expected_calls == 2:
+                        self.transfer([error, self.response(self.payload)])
+                        sleep.assert_called_once_with(1)
+                    else:
+                        with self.assertRaises(batcher.urllib.error.HTTPError):
+                            self.transfer([error])
+                        sleep.assert_not_called()
+                self.assertEqual(self.request.call_count, expected_calls)
+                self.assertEqual(self.observations[0]["response_status"], status)
+                self.assertEqual(self.observations[0]["outcome"], "http_error")
+                self.assertNotIn("PRIVATE-FIXTURE", json.dumps(self.observations))
+
+    def test_only_fixed_positive_bounded_one_retry_mode_can_opt_in(self):
+        cases = [
+            (self.source, self.batch, "true"),
+            (self.source, replace(self.batch, batch_id="other"), True),
+            (self.source, replace(self.batch, adapter="geo-series"), True),
+            (replace(self.source, expected_bytes=None), self.batch, True),
+            (replace(self.source, expected_bytes=0), self.batch, True),
+            (replace(self.source, expected_bytes=1001), self.batch, True),
+            (self.source, replace(self.batch, limits={**self.batch.limits, "retries": 2}), True),
+        ]
+        for source, batch, flag in cases:
+            with (
+                self.subTest(source=source, flag=flag),
+                self.assertRaisesRegex(ValueError, "exact restart requires"),
+            ):
+                self.transfer([], source=source, batch=batch, exact=flag)
+            self.request.assert_not_called()
+
+    def test_default_caller_retains_short_response_behavior_and_observation_shape(self):
+        self.transfer([self.response(b"short")], exact=False)
+        self.assertEqual(self.request.call_count, 1)
+        self.assertEqual(self.observations, [{"number": 1, "received_bytes": 5}])
+        self.assertEqual(self.target.read_bytes(), b"short")

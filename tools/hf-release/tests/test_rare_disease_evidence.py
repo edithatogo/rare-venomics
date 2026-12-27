@@ -35,7 +35,7 @@ HUB_PARENT = "d" * 40
 HUB_COMMIT = "e" * 40
 CATALOGUE = (
     evidence.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
 )
 
 
@@ -999,7 +999,11 @@ class BundleReceivingTests(PublicBundleFixture):
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "profile"):
             evidence.source_pins(both, self.manifest, profile)
         # Exercise each earlier approved control triple and reject mixed editions.
-        for previous_name in ("reconciliation-supplements.json", "reconciliation-storage.json"):
+        for previous_name in (
+            "reconciliation-supplements.json",
+            "reconciliation-storage.json",
+            "reconciliation-inventory.json",
+        ):
             earlier = CATALOGUE.with_name(previous_name).relative_to(root).as_posix()
             path, _ = evidence.CATALOGUE_REVIEWS[earlier]
             previous = evidence.read_json(root / path)["required_pins"]

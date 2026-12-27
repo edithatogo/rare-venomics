@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_metadata_census_review",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root",
+  "author": "/root/t07_next_ready",
+  "status": "accepted_as_fixed_metadata_preparation",
+  "source": {
+    "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+    "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+    "size_bytes": 313611,
+    "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100"
+  },
+  "verified": {
+    "bytes": 313611,
+    "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100",
+    "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+    "sources": [
+      {
+        "source_id": "PXD021060",
+        "count": 34,
+        "bytes": 25685635044,
+        "groups": 8,
+        "all_hashes_and_md5_declarations_match": true
+      },
+      {
+        "source_id": "PXD056368",
+        "count": 35,
+        "bytes": 5704471862,
+        "groups": 2,
+        "all_hashes_and_md5_declarations_match": true
+      },
+      {
+        "source_id": "PXD066016",
+        "count": 27,
+        "bytes": 28222763663,
+        "groups": 9,
+        "all_hashes_and_md5_declarations_match": true
+      },
+      {
+        "source_id": "PXD073641",
+        "count": 42,
+        "bytes": 11323829425,
+        "groups": 4,
+        "all_hashes_and_md5_declarations_match": true
+      }
+    ],
+    "native_indexed_row_joins": [
+      {
+        "source_id": "PXD021060",
+        "indexed_rows": 33,
+        "all_native_fields_match": true
+      },
+      {
+        "source_id": "PXD056368",
+        "indexed_rows": 35,
+        "all_native_fields_match": true
+      },
+      {
+        "source_id": "PXD066016",
+        "indexed_rows": 27,
+        "all_native_fields_match": true
+      },
+      {
+        "source_id": "PXD073641",
+        "indexed_rows": 41,
+        "all_native_fields_match": true
+      }
+    ],
+    "all_23_group_members_and_order_hashes_verified": true,
+    "all_138_selected_objects_match_provider_explicit_md5_declarations": true,
+    "all_141_checksum_declarations_retained": true,
+    "unlocated_submission_companions_excluded": 3
+  },
+  "limitations": [
+    "Connector response identity is distinct from verified origin wire bytes or freshness.",
+    "The failed PXD016503 artifact corroborates 136 indexed metadata rows, not original data or successful current-main receiving.",
+    "Metadata-derived HTTPS routes remain unqualified; 23 groups are not publication release manifests.",
+    "Publication requires a separate source-specific decision and actual complete byte verification; future NOTICE bytes count within the 4 GB limit.",
+    "Linked MTBLS11304, article rights, three unlocated companions and PXD073641 taxonomy remain unresolved. Human-source holds and the fixed 18-source denominator remain unchanged."
+  ],
+  "boundaries": {
+    "local_repository_or_dataset_retention": false,
+    "project_execution": false,
+    "original_requests": 0,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

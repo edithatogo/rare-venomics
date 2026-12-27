@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_source_receiving",
+  "preparation_status": "inactive_draft_awaiting_actual_hosted_byte_receiving",
+  "source_revision": "c29147755b74c0325e45829ef2c67fd6760166e9",
+  "source_revision_scope": "Parent sealed, inactive PXD016503 and both MTBLS9306 RAW implementation contributions. The additional fourteen original MTBLS5430 RAW groups are also an inactive storage draft; this ancestry identifies neither completed PXD qualification nor combined hosted receiving.",
+  "source_tree": "ba998838ef8cbeb34a8309b1b1bedc1f98f07748",
+  "retained_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "unchanged": true
+  },
+  "previous_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-inventory.json",
+    "sha256": "3d9f165e1906c240d7bc6b5662a8760f18ff56f42b25943e4ceb1caca9a5a059",
+    "unchanged": true
+  },
+  "current_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json",
+    "sha256": "b092c22b26b126961b409f4ba99728c4d53b2d349d6e8064993f5a725d582ccd"
+  },
+  "changed_source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "083355c0dce821a8e375ad1478956d0abbd44a2a5e7efe3a3f85a73bef190edb",
+      "previous_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28"
+    }
+  ],
+  "generator": {
+    "path": "scripts/methylation_catalogue_reconcile.py",
+    "sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+    "previous_sha256": "5483f4cafb98f7788c612c5af9a84e267d285844931ffaf4aaf68bb012982a24",
+    "change": "The generator is unchanged and was not executed for this administrative draft."
+  },
+  "study_registry": {
+    "path": "research/study-evidence/studies.json",
+    "sha256": "1694a950a22cc5f523878b8cc8a88824093c0a925bd184bdb106ce7164cf921a"
+  },
+  "added_manifest": {
+    "path": "research/releases/2026-12-27-pxd016503-originals/manifest.json",
+    "sha256": "3ab35d6852652c698465b6025637ac0b207c15bbb078a4aee8701eb6247d5b8c",
+    "preparation_status": "inactive_draft_awaiting_actual_hosted_byte_receiving"
+  },
+  "counts": {
+    "accessions": 11,
+    "exact_file_tuples": 20,
+    "skip_exact": 20,
+    "scientific_study_definitions": 12
+  },
+  "other_catalogue_content_unchanged": true,
+  "study_definitions_unchanged": true,
+  "fresh_network_observation": false,
+  "payload_downloads": false,
+  "scientific_admission": false,
+  "publication_performed": false,
+  "method": "Administrative JSON transformation of retained public metadata in bounded connector RAM. Change only the catalogue source ancestry, its pipeline binding and its receiving-context fields for PXD016503, the two ordered MTBLS9306 RAW releases and the fourteen original MTBLS5430 RAW groups. The observed Hub revision, observation date and digest, 11 accession records, 20 exact object records and all 12 scientific study definitions remain unchanged. The 35 and 25 MTBLS9306 originals and 164 MTBLS5430 originals retain their actual size/SHA256 measurements, separate source-specific approvals and individual initial, recovery or retry receipts. The 164-file selection retains original inventory batches 3 through 16 and their whole-file release bounds. No project code, catalogue generator, qualification download or publisher was executed.",
+  "unavailable_evidence": {
+    "original_object_receiving": null,
+    "companion_receiving": null,
+    "original_size_and_sha256_finalization": null,
+    "independent_source_review": null,
+    "installed_hook_replay": null,
+    "hosted_candidate_checks": null,
+    "receiving_main": null,
+    "immutable_publication": null
+  },
+  "activation_boundary": "An explicitly inactive draft PR may run hosted source, formatter and SAST preflight. It must not dispatch publication or claim full receiving. The PXD016503 draft manifest intentionally retains thirteen null original size/SHA256 identities and must fail normal publisher validation. The separately reviewed MetaboLights manifests bind 35 and 25 MTBLS9306 originals and fourteen groups of 164 MTBLS5430 originals, using their retained actual measurements and unchanged release bounds. They remain inactive pending ordinary hosted receiving. After actual PXD016503 hosted qualification, finalize the publication records and recompute the exact pipeline, study registry, catalogue, receiving record, profile, implementation literal and workflow/document pointers together before normal independent review and hosted validation. Preserve the three historical profiles and every earlier receipt; the never-activated intermediate planning drafts are not additional accepted profiles.",
+  "additional_manifest": {
+    "path": "research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json",
+    "sha256": "2afad425c227cb25e0572eb9241639a00f6e069f359696db8eca691d11017f9b",
+    "preparation_status": "inactive_draft_awaiting_hosted_receiving",
+    "source_review": {
+      "path": "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+      "sha256": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0"
+    },
+    "retained_actual_measurements": {
+      "original_paths": 35,
+      "unique_payload_sha256": 32,
+      "original_bytes": 3171514960,
+      "initial_receipt_objects": 17,
+      "recovery_receipt_objects": 18,
+      "per_object_actual_receipts_preserved": true
+    },
+    "contents_reviewed": false,
+    "scientific_admission": false,
+    "publication": false
+  },
+  "original_receiving_scope": "The unavailable original-object, companion and original-size/SHA256 finalization fields refer to PXD016503. MetaboLights uses its 224 retained actual hosted measurements: 60 MTBLS9306 originals in two releases and 164 MTBLS5430 originals in fourteen original-batch releases. It does not require a new qualification download. All seventeen proposed storage releases still await ordinary existing-publisher receiving and immutable readback. The contact and other source-specific holds remain; these planning bindings establish no whole-source or scientific completion.",
+  "remaining_manifest": {
+    "path": "research/releases/2026-12-27-mtbls9306-raw-remaining/manifest.json",
+    "sha256": "378d25dfaaa58ec7924d031421f17c20824dd0c1f8bbe7c56f2db094edf5a8e4",
+    "preparation_status": "inactive_draft_awaiting_hosted_receiving",
+    "source_review": {
+      "path": "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+      "sha256": "6de18c202eb88ca157d3db02673c46a9b288362413b51529c0b8eb41a18f604c"
+    },
+    "retained_actual_measurements": {
+      "original_paths": 25,
+      "unique_payload_sha256": 22,
+      "original_bytes": 2417216811,
+      "initial_receipt_objects": 17,
+      "recovery_receipt_objects": 8,
+      "per_object_actual_receipts_preserved": true
+    },
+    "contents_reviewed": false,
+    "scientific_admission": false,
+    "publication": false
+  },
+  "additional_grouped_manifests": {
+    "source_id": "MTBLS5430",
+    "preparation_status": "inactive_draft_awaiting_hosted_receiving",
+    "source_review": {
+      "path": "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
+      "sha256": "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51",
+      "git_blob": "014da1977b27cc58320ffbc73193976bc66bc6c0"
+    },
+    "release_map": {
+      "path": "research/qualification/mtbls5430-raw-preservation-2026-12-27/release-map.json",
+      "sha256": "6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a",
+      "git_blob": "e624046b93338175bd778bc3a57611e400dbd8cc"
+    },
+    "approved_source_adoption": {
+      "source_commit": "b8d3ff797dee0cfa60e89a94b91181e30390ec9c",
+      "source_tree": "b151d4a6e934a4d4434aec3169bd3477abd636f1",
+      "reviewer": "/root",
+      "decision": "approved_exact_final_adoption",
+      "hosted_receiving_claimed": false
+    },
+    "manifests": [
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-03",
+        "original_inventory_batch": 3,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-03/manifest.json",
+        "git_blob": "bfe15e2148bf293a76167c2bde4d1e449e4895a8",
+        "size_bytes": 16842,
+        "sha256": "bca7212ce449b1da1ed96b5e626b91fd2f7e9d442be76e22210676164b848b61"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-04",
+        "original_inventory_batch": 4,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-04/manifest.json",
+        "git_blob": "f2119a747b125ebf8b0c379aeaa1256b26d65357",
+        "size_bytes": 16839,
+        "sha256": "d846ad72f45fd1eb878ea7eadea9b54f310f7bd7e49c693836fc4d8157236e9c"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-05",
+        "original_inventory_batch": 5,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-05/manifest.json",
+        "git_blob": "520b54ab2f6efbc8e1d29f11f4ee01ebcef2a830",
+        "size_bytes": 16840,
+        "sha256": "2f33724ba9671a254edf24ecd0b855ccf442e8cf2444d8caecf43b1acbc17dcb"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-06",
+        "original_inventory_batch": 6,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-06/manifest.json",
+        "git_blob": "e57e37fdb10ba120403066d2baa03b8af4680ac0",
+        "size_bytes": 16827,
+        "sha256": "f88e95498121635d677ff0474fb6bd72e16245400d8f5e5fe9146e763a28cc5e"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-07",
+        "original_inventory_batch": 7,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-07/manifest.json",
+        "git_blob": "7f5fe887da23c4546e9369eb51b8c8e4a89029f2",
+        "size_bytes": 24984,
+        "sha256": "2284c53723d020fa2503a5bd2eceda27517a8e1975704e8982a723f81be1837e"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-08",
+        "original_inventory_batch": 8,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-08/manifest.json",
+        "git_blob": "48e55d4d7bc5a770a4dc1d57e54deb4e76b30b27",
+        "size_bytes": 28254,
+        "sha256": "d1995289b0b4ae349ad1d129a1d01fd7bbd615627b240517711086ca420e1be9"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-09",
+        "original_inventory_batch": 9,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-09/manifest.json",
+        "git_blob": "d2542fc2d9a0eef291a40d25ca280e298f3a9ddd",
+        "size_bytes": 24968,
+        "sha256": "d2afc78c7cb80efa434ee33f548411421f7785735e48bc82985194929ce84e1c"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-10",
+        "original_inventory_batch": 10,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-10/manifest.json",
+        "git_blob": "6a34e9ab4f82b44339bb775affbce3613eeeeb9b",
+        "size_bytes": 33147,
+        "sha256": "8f8c558a56f8104e2b56a24d8e0c4217a741ed4fbc2ff871c5b5930565085da9"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-11",
+        "original_inventory_batch": 11,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-11/manifest.json",
+        "git_blob": "979835550644f401bf1c97acc081d338eeac0bc3",
+        "size_bytes": 31498,
+        "sha256": "105f07edd6a73cbd273cccdcf92e57eb6b667c3612c84a777622730d4c877153"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-12",
+        "original_inventory_batch": 12,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-12/manifest.json",
+        "git_blob": "addbb4f945799e474d90e5ead03c410179fbbdfe",
+        "size_bytes": 21722,
+        "sha256": "45e8d99f06db277d7be9e95c6f6cc32d4ad539f913d935ea15e0759da21157e2"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-13",
+        "original_inventory_batch": 13,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-13/manifest.json",
+        "git_blob": "b2c7387eb95a5a4d5ff81123ac61529ad4515a8a",
+        "size_bytes": 18474,
+        "sha256": "11c2d64a0761d857c7f781e763b8829ef0ab3c603b86279fa70075fc39037981"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-14",
+        "original_inventory_batch": 14,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-14/manifest.json",
+        "git_blob": "c91667ee9ae59e9f7d3ca4285db257048442b760",
+        "size_bytes": 18470,
+        "sha256": "b700866539f7467b963d459fa91cc92655504536f822ee20b80bdc09913c45f6"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-15",
+        "original_inventory_batch": 15,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-15/manifest.json",
+        "git_blob": "58a0416b6b1c38bbfaeb7eb11e16770e1754b558",
+        "size_bytes": 18459,
+        "sha256": "37fce310ca0cbfd437d105738b1d51106efdcecc1bec0ad1e7afaa47f57f0268"
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-16",
+        "original_inventory_batch": 16,
+        "path": "research/releases/2026-12-27-mtbls5430-raw-batch-16/manifest.json",
+        "git_blob": "215e39027e7865f78e8715a8fb14e1a82f3a32e1",
+        "size_bytes": 10311,
+        "sha256": "e06413368d6a3199a0028c768532e8b9b00b32af63b6770e8b492444749e28e5"
+      }
+    ],
+    "retained_actual_measurements": {
+      "original_paths": 164,
+      "unique_payload_sha256": 164,
+      "original_bytes": 51490431664,
+      "release_groups": 14,
+      "maximum_release_bytes": 4000000000,
+      "original_inventory_batches": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "per_object_actual_receipts_preserved": true,
+      "verified_object_receipt_contexts": [
+        {
+          "run_id": 51887104092,
+          "run_attempt": 1,
+          "run_conclusion": "failure",
+          "verified_objects": 59
+        },
+        {
+          "run_id": 51908937384,
+          "run_attempt": 1,
+          "run_conclusion": "cancelled",
+          "verified_objects": 41
+        },
+        {
+          "run_id": 51930415568,
+          "run_attempt": 1,
+          "run_conclusion": "cancelled",
+          "verified_objects": 10
+        },
+        {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "run_conclusion": "failure",
+          "verified_objects": 53
+        },
+        {
+          "run_id": 51932579042,
+          "run_attempt": 2,
+          "run_conclusion": "success",
+          "verified_objects": 1
+        }
+      ]
+    },
+    "contents_reviewed": false,
+    "investigation_contact_record_remains_source_linked": true,
+    "scientific_admission": false,
+    "publication": false
+  }
+}

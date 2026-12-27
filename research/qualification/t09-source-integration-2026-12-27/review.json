@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_fixed_source_serial_integration",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "integrator": "/root",
+  "package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "status": "unreferenced_inactive_overlay_pending_initial_receipt_and_combined_tree_receiving",
+  "objective": "Combine the already reviewed PXD021561 byte qualifier and PXD040300 iProX HEAD receiver on the received PXD016503 source, preserving each original contract and the first actual qualification's historical 12-path source map.",
+  "base": {
+    "commit": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "tree": "070c65e8e639e3733bcde85131bc307bcd478a9d",
+    "main_observed_equal": true,
+    "AGENTS_blob": "ea6df34fc25c518bebc57ad466c8f08ae498a464",
+    "policy_blob": "0efff405552690dce86d787ac91d67b2a19f722d",
+    "t09_package_blob": "0e1c562a8e09f6051a3909d3667aab68920290c0"
+  },
+  "contributions": [
+    {
+      "commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "tree": "ea9c086508a411e52db70db38fbdc57980e63169",
+      "parent": "ed8e63f502166e185d98c58c0caf1165c0bcad71",
+      "scope": "Eight reviewed PXD021561 source, workflow, test and qualification paths, including the formatting successor that retains the two accepted PXD016503 repairs.",
+      "prior_independent_source_reviewer": "/root/t09_scope_review",
+      "prior_review_scope": "Original fixed-source implementation and authored synthetic regressions; no execution or current combined-tree acceptance."
+    },
+    {
+      "commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "tree": "474cd93980d551b6db88e2c07a749a48e1a4549a",
+      "metadata_parent": "578cc61606881ce0f120892f967353cb605e9715",
+      "scope": "Six reviewed iProX source, workflow, test and qualification paths, including its separately reviewed nonhuman source terms.",
+      "prior_independent_source_reviewer": "/root/t09_scope_review",
+      "prior_review_scope": "Bounded source terms, metadata-only HEAD implementation and authored synthetic regressions; no source-original requests, execution or combined-tree acceptance."
+    }
+  ],
+  "ownership": {
+    "existing_overlapping_writer": "root",
+    "bounded_contributor": "/root/t09_scope_review",
+    "root_delegation": "Prepare only this unreferenced serial overlay and integration review; preserve existing publication contributor and planning reservations.",
+    "observed_open_pull_requests": [
+      {
+        "number": 511,
+        "head": "023b20e936afd8bc238f3ddf528ea9153bc958b8",
+        "branch": "impl/t07-enrichment-falsification-20261227"
+      },
+      {
+        "number": 510,
+        "head": "5a4a11fd465ffdae7435d5246a1ee255dd7a26e5",
+        "branch": "fix/biomed-cpu-preflight-20261227"
+      }
+    ],
+    "overlap_checks": [
+      {
+        "number": 511,
+        "files": 13,
+        "overlap": []
+      },
+      {
+        "number": 510,
+        "files": 45,
+        "overlap": []
+      }
+    ],
+    "other_active_paths_changed": false,
+    "required_root_package_reconciliation": "Bind the new directories and current integrated source identities in the existing package when root combines this contribution with the independently reviewed publication candidate."
+  },
+  "files": [
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "14c0fe7cdbaec9805e6969a4a61d6a0de479a1a9",
+      "size_bytes": 20805,
+      "sha256": "7db4af3130a270447e2d054b604497150bf6bd8dd5c8d7f044c26f691675df67",
+      "previous_git_blob": "05461d586f57122d8ed1be4eb1a6c03ffea68cea",
+      "source_commits": [
+        "dcada7914024b115ecffebef737dc2abc5185f6c",
+        "c33acd1c6f0677df925f542bdd5f57fde407b5a3"
+      ],
+      "status": "exact_commuting_union_of_reviewed_workflow_patches"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+      "previous_git_blob": null,
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/provider-census-2026-12-27.json",
+      "git_blob": "74ee4230d8062093e2c749929fdaaf85e3382633",
+      "size_bytes": 22009,
+      "sha256": "ab00b810d8acc52e2ef7b0f7d51912884e7becab836381fa7d7c43fbd46d150f",
+      "previous_git_blob": null,
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/README.md",
+      "git_blob": "01567532b6bf468d97d1e4c41e9d6c317461c4b8",
+      "size_bytes": 8613,
+      "sha256": "9a3d1cd45e71930c0bf174a33e491bfeb8b8db2a5f9f2318cdd88676434a7f90",
+      "previous_git_blob": null,
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/source-formatting-successor.json",
+      "git_blob": "9269d8ba63a50146c6b432165e859921223558b6",
+      "size_bytes": 6305,
+      "sha256": "067c373deafc1078ad5a97e308971a834f3bca71842fe332fb290ce2fa145d85",
+      "previous_git_blob": null,
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/source-review.json",
+      "git_blob": "7320e34035b82d386aac9fef7d2512abb71403c3",
+      "size_bytes": 12035,
+      "sha256": "907d4ce9aa7062491f1c8b694a6b161e697a565e228ecd8870fd28eaa4e7cb6c",
+      "previous_git_blob": null,
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+      "git_blob": "1375394b3d91c1c69939d0cdaf552c8495297262",
+      "size_bytes": 2863,
+      "sha256": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733",
+      "previous_git_blob": null,
+      "source_commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json",
+      "git_blob": "26f5ea21e3afc484dfcb817fb16989c989aa5d25",
+      "size_bytes": 10675,
+      "sha256": "719345a0874cef9fb2bcf55901c589d03bc8aaa745d0ec3470e5bbd12a28deb0",
+      "previous_git_blob": null,
+      "source_commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/review.json",
+      "git_blob": "28c3d5abc75ca5821956a557a60970ae0192ac73",
+      "size_bytes": 17600,
+      "sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+      "previous_git_blob": null,
+      "source_commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "status": "reviewed_new_path_retained"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "b7feb64634c3c00eacfd870f72ef562b538fc5e4",
+      "size_bytes": 69345,
+      "sha256": "67f529279f3b0a4727d68adf29b3a8ac1629cc0ccc19d51f93cec15b71bc63c4",
+      "previous_git_blob": "8e3ae9ab07d73a6ed258e4270609633744f49c77",
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_contributor_bytes_retained"
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "67fb650c678e24262b7d8d0bf4b0ce55e80f9439",
+      "size_bytes": 36098,
+      "sha256": "9d6e078b33469adf1bb927fe8890c626d306275d086e3be517102c3e2c103829",
+      "previous_git_blob": "e028e1b54d3fbfdbbfc506374eb9d91f3bd009df",
+      "source_commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "status": "reviewed_contributor_bytes_retained"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "26fcade0001c1b982ed7933c0d61eb5f5cafea84",
+      "size_bytes": 138317,
+      "sha256": "66c3c14797343e08bfd5d85687b5b2a62a63bc406766b30db16ced875a40b918",
+      "previous_git_blob": "94f5d58f5870890c083144c4d10c5ba091275c00",
+      "source_commit": "dcada7914024b115ecffebef737dc2abc5185f6c",
+      "status": "reviewed_contributor_bytes_retained"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "git_blob": "dcaff34eca96a12a2653f853cfa4921ac3f6b312",
+      "size_bytes": 53506,
+      "sha256": "72356c87391e65dcdfe887cb372776de44983a2bbd8f403fb01b9843d379c0d4",
+      "previous_git_blob": "4509c3543ece7b65a5ef37f1e823e07f67d9b7d3",
+      "source_commit": "c33acd1c6f0677df925f542bdd5f57fde407b5a3",
+      "status": "reviewed_contributor_bytes_retained"
+    }
+  ],
+  "workflow_composition": {
+    "method": "Apply each exact reviewed workflow patch to the received base in bounded connector RAM. Verify each single patch reproduces its contributor blob, then verify applying both in either order produces identical combined bytes.",
+    "individual_workflows": [
+      {
+        "git_blob": "bb4769f28a0bcab481f50fd2179bf0b985402cee",
+        "sha256": "115eb3bc3044ee380c454291f6d79d8c90e575ce513d7a7fdda9d9711fbcadb2"
+      },
+      {
+        "git_blob": "30c5062d4a90eecfe41ec8489618de1147eae2cd",
+        "sha256": "8f79660fe0dc832d5dd1edd27d449b15db77fa1f6df3dc6d4cf0e26a207b633e"
+      }
+    ],
+    "patches_commute": true,
+    "manual_input_count": 12,
+    "manual_inputs": [
+      "retry_public_study_files",
+      "recovery_start",
+      "verify_public_study_files",
+      "inspect_proteomexchange_source_metadata",
+      "inspect_iprox_file_headers",
+      "inspect_ena_source_metadata",
+      "qualify_pxd016503_bytes",
+      "qualify_pxd021561_bytes",
+      "inspect_bronze_source_metadata",
+      "inspect_pride_search_evidence",
+      "inspect_pmc_supplement_members",
+      "qualify_pmc_supplements"
+    ],
+    "reusable_call_inputs_unchanged": true,
+    "new_manual_inputs_default_false": true,
+    "new_jobs_added": 0,
+    "bronze_job_timeout_minutes": 55,
+    "proteomexchange_job_timeout_minutes": 15,
+    "current_main_guards_preserved": true,
+    "read_only_job_permissions_preserved": true,
+    "credential_or_upload_route_added": false,
+    "payload_selector_conflict_guard_preserved": true,
+    "announcement_and_header_selector_conflict_guard_preserved": true,
+    "other_workflow_jobs_unchanged": true
+  },
+  "source_preservation": {
+    "pxd016503_functions_identical_to_received_main": [
+      {
+        "name": "load_pxd016503_contract",
+        "identical": true
+      },
+      {
+        "name": "pxd016503_url",
+        "identical": true
+      },
+      {
+        "name": "select_pxd016503",
+        "identical": true
+      },
+      {
+        "name": "payload_timeout",
+        "identical": true
+      },
+      {
+        "name": "payload_deadline",
+        "identical": true
+      },
+      {
+        "name": "load_pxd016503_companion_contract",
+        "identical": true
+      },
+      {
+        "name": "qualify_pxd016503_companion",
+        "identical": true
+      },
+      {
+        "name": "qualify_pxd016503",
+        "identical": true
+      }
+    ],
+    "existing_companion_and_data_contracts_unchanged": true,
+    "received_formatter_repairs_preserved": true,
+    "seven_native_sources_unchanged": true,
+    "acquisition_helper_unchanged": true,
+    "existing_publisher_and_pipeline_unchanged": true,
+    "historical_first_receipt_binding_count": 12,
+    "historical_first_receipt_binding_canonical_sha256": "7d209433e6bea285ac70f37f064e95e0b24324366f9a485489427b14005aa9a2",
+    "later_bronze_receipt_binding_count": 13,
+    "historical_map_must_not_be_rebound_to_current_sources": true
+  },
+  "pxd021561_scope": {
+    "indexed_objects": 32,
+    "declared_deposit_objects": 34,
+    "declared_bytes": 5325693582,
+    "groups": [
+      {
+        "objects": 23,
+        "bytes": 2597537052
+      },
+      {
+        "objects": 11,
+        "bytes": 2728156530
+      }
+    ],
+    "declared_checksum_algorithm": "MD5",
+    "limits": {
+      "max_group_bytes": 4000000000,
+      "max_object_bytes": 530636432,
+      "max_metadata_bytes": 16384,
+      "reserve_bytes": 2000000000,
+      "qualification_timeout_seconds": 900,
+      "group_timeout_seconds": 420,
+      "object_timeout_seconds": 420,
+      "metadata_timeout_seconds": 60,
+      "retries": 1
+    },
+    "actual_original_byte_receipt": null,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "iprox_scope": {
+    "source_id": "PXD040300",
+    "reviewed_original_routes": 33,
+    "raw_routes": 32,
+    "search_routes": 1,
+    "metadata_maximum_bytes": 1048576,
+    "metadata_timeout_seconds": 60,
+    "head_timeout_seconds": 10,
+    "total_timeout_seconds": 420,
+    "original_request_method": "HEAD",
+    "original_response_body_reads": false,
+    "get_fallback": false,
+    "redirects": false,
+    "provider_payload_checksum": null,
+    "provider_payload_checksum_algorithm": null,
+    "xml_companion_route": "unresolved_not_requested",
+    "prior_search_oversize_hold_preserved": true,
+    "header_size_is_original_byte_receipt": false,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "sequencing_decision": {
+    "authority": "The existing T09 integrator adopted the independently reviewed revised ordering and delegated this overlay. This changes the prospective integration sequence; it does not claim an earlier prerequisite was completed.",
+    "superseded_prospective_assumptions": [
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/source-formatting-successor.json",
+        "sha256": "067c373deafc1078ad5a97e308971a834f3bca71842fe332fb290ce2fa145d85",
+        "field": "integration.first_pxd016503_and_35_raw_publication_required_before_integration",
+        "historical_value": true
+      },
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/source-formatting-successor.json",
+        "sha256": "067c373deafc1078ad5a97e308971a834f3bca71842fe332fb290ce2fa145d85",
+        "field": "integration.workflow_overlay",
+        "historical_value": "Root must overlay the PXD021561 selector and any later iProX HEAD selector serially after the frozen 12-binding first publication, preserving every intervening received change."
+      },
+      {
+        "path": "research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json",
+        "sha256": "719345a0874cef9fb2bcf55901c589d03bc8aaa745d0ec3470e5bbd12a28deb0",
+        "field": "integration.prerequisite",
+        "historical_value": "Complete the first PXD016503 plus 35-RAW publication under its frozen 12-binding source map before integrating this workflow change or PXD021561."
+      },
+      {
+        "path": "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+        "sha256": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733",
+        "field": "integration.first_pxd016503_and_35_raw_publication_must_finish_before_integration",
+        "historical_value": true
+      }
+    ],
+    "historical_draft_bytes_preserved": true,
+    "historical_assumptions_treated_as_met": false,
+    "rationale": "The PXD preservation validator receives the exact original receipt's revision/run/artifact and fixed 12-binding digest; it does not rehash the later qualifier or workflow as that old source. The iProX integration fields are preparation metadata, outside its runtime-validated spec. The later selectors are read-only jobs on separate hosted workspaces; the existing publisher remains the sole credential-bearing writer.",
+    "mandatory_sequence": [
+      "Finish the PXD016503 data and companion job on cf892d9e737730cc55844e115ca044b9c10dae51 and independently receive the actual source-bound 12-path receipt before main advances. The qualifier rechecks current main at completion.",
+      "Preserve that original receipt, source map, source revision, actual artifact identity, byte results and cleanup outcomes unchanged. Do not substitute a later 13-path receipt.",
+      "Finalize the actual PXD016503 publication identities and combine the independently reviewed publication records with this bounded source overlay in the existing candidate.",
+      "Perform independent review of the exact combined current-base tree, installed native-hook replay and every applicable hosted gate, then verify receiving main.",
+      "Only after receiving main, dispatch the explicit later selectors on that received revision. The existing publisher may transfer the separately approved releases concurrently under its own current-main Strict and immutable-readback gates.",
+      "Receive each later source's actual outcomes independently. HEAD declarations do not establish original byte preservation; PXD021561 requires its own actual-byte review and later reviewed publication manifest."
+    ],
+    "first_qualification_receiving": null,
+    "combined_candidate_receiving": null,
+    "first_publication_required_before_later_source_integration": false,
+    "no_main_advance_before_first_qualification_finishes": true,
+    "initial_pxd016503_source_attribution_unchanged": true
+  },
+  "verification": {
+    "method": "Read-only source/JSON comparison and SHA256 of exact GitHub connector strings in RAM; new Git objects only.",
+    "test_source_counts": {
+      "pxd": {
+        "oldTests": 55,
+        "addedTests": 20,
+        "totalTests": 75,
+        "changed": [
+          "BronzeSourceInventoryTests.test_default_native_inventory_never_requests_payload_qualification",
+          "TestBronzeSourceWorkflowBoundaries.test_manual_receivers_preserve_source_and_receipt_boundaries",
+          "TestBronzeSourceWorkflowBoundaries.test_fixed_payload_option_reuses_one_manual_read_only_metadata_job"
+        ],
+        "removed": []
+      },
+      "iprox": {
+        "oldTests": 32,
+        "addedTests": 16,
+        "totalTests": 48,
+        "changed": [],
+        "removed": []
+      }
+    },
+    "new_tests_added_by_overlay": 0,
+    "tests_executed": false,
+    "project_code_executed": false,
+    "installed_native_hook_replay": null,
+    "hosted_candidate_checks": null,
+    "receiving_main": null,
+    "independent_overlay_review": {
+      "status": "pending",
+      "proposed_reviewer": "/root/t07_next_ready",
+      "scope": "This exact combined overlay and the revised prospective ordering, separately from earlier contribution reviews."
+    }
+  },
+  "execution": {
+    "local_repository_or_dataset_retention": false,
+    "original_requests": 0,
+    "workflow_dispatches": 0,
+    "branch_or_ref_updates": 0,
+    "pull_request_changes": 0,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

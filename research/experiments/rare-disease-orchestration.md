@@ -171,6 +171,16 @@ it does not replay the patient-derived result or establish owner-device
 acceptance. An approved execution route and independently received
 runtime/layout are still required for a fresh numerical replay.
 
+The current RAW-only successor catalogue binds two source-qualified MTBLS9306
+releases and fourteen original MTBLS5430 groups. It preserves the same 11
+accessions, 20 observed file identities and 12 scientific study definitions.
+The 224 RAW originals retain their existing measured identities and individual
+hosted receipts. Candidate validation and immutable publication remain pending.
+PXD016503 is unregistered and unselected after its incomplete original attempt.
+Its separate inactive proposal and the three earlier accepted catalogue
+amendments remain preserved. These storage bindings grant no scientific
+admission or whole-source completeness.
+
 The parent CLI is `scripts/studies_orchestrator.py`. The QC and benchmark
 modules expose fixed Python APIs and do not have standalone command interfaces.
 No executable command is accepted from an input inventory. To inspect the
@@ -178,12 +188,12 @@ registered immutable releases, then freeze and evaluate the existing graph:
 
 ```sh
 catalogue=research/qualification/bronze-backup-reconciliation-2026-12-19
-catalogue_sha=3d9f165e1906c240d7bc6b5662a8760f18ff56f42b25943e4ceb1caca9a5a059
+catalogue_sha=6285f70b77a67b02d34275e12c1c0cddafdf91c298f6ab0bca867a539c8092eb
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py inventory --out /tmp/rd-inventory.json
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --hub-inventory /tmp/rd-inventory.json \
-  --catalogue "$catalogue/reconciliation-inventory.json" \
+  --catalogue "$catalogue/reconciliation-metabolights-raw.json" \
   --catalogue-sha256 "$catalogue_sha" \
   --out /tmp/rd-dry-run
 ```

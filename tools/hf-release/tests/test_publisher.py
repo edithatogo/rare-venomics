@@ -288,7 +288,38 @@ class Contracts(unittest.TestCase):
             for url in publisher.REVIEWED_DATA_SOURCES
             if "/PMC10851270.1/" in url or "/metabolights/studies/public/" in url
         }
-        self.assertEqual(actual, selected)
+        raw_review = json.loads(
+            (
+                root
+                / "research/qualification/mtbls9306-raw-preservation-2026-12-27/"
+                / "file-release-review.json"
+            ).read_bytes()
+        )
+        added = {row["source_url"] for row in raw_review["files"]}
+        self.assertEqual(len(added), 35)
+        self.assertTrue(selected.isdisjoint(added))
+        remaining_review = json.loads(
+            (
+                root
+                / "research/qualification/mtbls9306-raw-remaining-2026-12-27/"
+                / "file-release-review.json"
+            ).read_bytes()
+        )
+        remaining = {row["source_url"] for row in remaining_review["files"]}
+        self.assertEqual(len(remaining), 25)
+        self.assertTrue(selected.isdisjoint(remaining))
+        self.assertTrue(added.isdisjoint(remaining))
+        grouped_review = json.loads(
+            (
+                root
+                / "research/qualification/mtbls5430-raw-preservation-2026-12-27/"
+                / "file-release-review.json"
+            ).read_bytes()
+        )
+        grouped = {row["source_url"] for row in grouped_review["files"]}
+        self.assertEqual(len(grouped), 164)
+        self.assertTrue(grouped.isdisjoint(selected | added | remaining))
+        self.assertEqual(actual, selected | added | remaining | grouped)
         for url in selected:
             publisher.validate_external_source(url)
             for other in (
@@ -299,6 +330,307 @@ class Contracts(unittest.TestCase):
             ):
                 with self.assertRaises(publisher.ReleaseError):
                     publisher.validate_external_source(other)
+
+    def test_pxd016503_sources_match_exact_reviewed_data_and_companion(self):
+        root = BASE.parents[1]
+        directory = "research/qualification/pxd016503-publication-2026-12-27/"
+        mapping_bytes = (root / directory / "source-map.json").read_bytes()
+        self.assertEqual(
+            hashlib.sha256(mapping_bytes).hexdigest(),
+            "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486",
+        )
+        mapping = json.loads(mapping_bytes)
+        objects = mapping["objects"]
+        selected = {obj["source_url"] for obj in objects}
+        self.assertEqual(len(objects), 13)
+        self.assertEqual(len(selected), 13)
+        self.assertEqual(
+            {url for url in publisher.REVIEWED_DATA_SOURCES if "/PXD016503/" in url},
+            selected,
+        )
+        for url in selected:
+            publisher.validate_external_source(url)
+            for changed in (
+                url + "?unreviewed=1",
+                url + "#other",
+                url + ".unreviewed",
+                url.replace("https://", "http://", 1),
+                url.replace("/PXD016503/", "/PXD016504/"),
+            ):
+                with self.subTest(url=changed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(changed)
+
+        qualifier = root / "research/qualification/pxd016503-byte-qualification-2026-12-27"
+        data = json.loads((qualifier / "contract.json").read_bytes())
+        companion = json.loads((qualifier / "companion-contract.json").read_bytes())
+        originals = [obj for obj in objects if "opaque_object_id" in obj["review_binding"]]
+        notices = [obj for obj in objects if obj["review_binding"].get("role")]
+        self.assertEqual(len(originals), 12)
+        self.assertEqual(len(notices), 1)
+        self.assertEqual(
+            {obj["review_binding"]["opaque_object_id"] for obj in originals},
+            {row["opaque_object_id"] for row in data["selection"]},
+        )
+        (notice,) = notices
+        self.assertEqual(notice["review_binding"]["role"], "provider_file_manifest")
+        self.assertIs(notice["review_binding"]["scientific_data_file"], False)
+        self.assertEqual(notice["source_url"], companion["source_url"])
+        self.assertEqual(notice["size_bytes"], 1330)
+        self.assertEqual(notice["md5"], companion["declared_checksum"])
+        self.assertEqual(companion["source_file_credit"], 0)
+        self.assertTrue(all("md5" not in obj for obj in originals))
+
+        manifest = json.loads(
+            (root / "research/releases/2026-12-27-pxd016503-originals/manifest.json").read_bytes()
+        )
+        released = [obj for obj in manifest["objects"] if obj["kind"] == "external_source"]
+        self.assertEqual(len(released), 13)
+        routes = ("source_url", "cache_path", "local_path", "path_in_repo")
+        self.assertEqual(
+            {tuple(obj[field] for field in routes) for obj in released},
+            {tuple(obj[field] for field in routes) for obj in objects},
+        )
+        (released_notice,) = [
+            obj for obj in released if obj["source_url"] == companion["source_url"]
+        ]
+        self.assertEqual(released_notice["md5"], companion["declared_checksum"])
+        registered = json.loads((root / "research/experiments/pipeline.json").read_bytes())
+        self.assertNotIn(
+            manifest["release_id"], {row["id"] for row in registered["input_releases"]}
+        )
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_manifest(manifest)
+
+    def test_mtbls5430_raw_sources_preserve_original_groups_and_receipts(self):
+        root = BASE.parents[1]
+        directory = root / "research/qualification/mtbls5430-raw-preservation-2026-12-27"
+        review_bytes = (directory / "file-release-review.json").read_bytes()
+        review_sha256 = "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51"
+        self.assertEqual(hashlib.sha256(review_bytes).hexdigest(), review_sha256)
+        review = json.loads(review_bytes)
+        publication_map = json.loads((directory / "publication-map.json").read_bytes())
+        original_map_bytes = (directory / "release-map.json").read_bytes()
+        self.assertEqual(
+            hashlib.sha256(original_map_bytes).hexdigest(),
+            "6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a",
+        )
+        original_groups = json.loads(original_map_bytes)["groups"]
+        groups = publication_map["groups"]
+        self.assertEqual(
+            [{key: value for key, value in group.items() if key != "manifest"} for group in groups],
+            [
+                {key: value for key, value in group.items() if key != "manifest"}
+                for group in original_groups
+            ],
+        )
+        self.assertEqual(
+            [group["original_inventory_batch"] for group in groups], list(range(3, 17))
+        )
+        all_objects = []
+        all_urls: set[str] = set()
+        for group in groups:
+            batch = group["original_inventory_batch"]
+            release_id = f"2026-12-27-mtbls5430-raw-batch-{batch:02d}"
+            with self.subTest(batch=batch):
+                manifest_bytes = (root / group["manifest"]["path"]).read_bytes()
+                self.assertEqual(
+                    hashlib.sha256(manifest_bytes).hexdigest(), group["manifest"]["sha256"]
+                )
+                manifest = json.loads(manifest_bytes)
+                publisher.validate_manifest(manifest)
+                self.assertEqual(manifest["release_id"], release_id)
+                self.assertEqual(manifest["source_review"]["sha256"], review_sha256)
+                self.assertEqual(
+                    manifest["preparation_status"], "source_qualified_awaiting_publication"
+                )
+                self.assertTrue(manifest["release_registered"])
+                reviewed = [
+                    row for row in review["files"] if row["original_inventory_batch"] == batch
+                ]
+                originals = [obj for obj in manifest["objects"] if obj["kind"] == "external_source"]
+                urls = {obj["source_url"] for obj in originals}
+                self.assertEqual(
+                    [obj["source_url"] for obj in originals],
+                    [row["source_url"] for row in reviewed],
+                )
+                self.assertEqual(len(originals), group["original_paths"])
+                self.assertEqual(
+                    sum(obj["size_bytes"] for obj in originals), group["original_bytes"]
+                )
+                self.assertLessEqual(group["declared_object_bytes"], 4_000_000_000)
+                self.assertTrue(all_urls.isdisjoint(urls))
+                all_urls.update(urls)
+                all_objects.extend(originals)
+                for obj, expected in zip(originals, reviewed, strict=True):
+                    self.assertEqual(
+                        (obj["path_in_repo"], obj["size_bytes"], obj["sha256"]),
+                        (
+                            expected["path_in_repo"],
+                            expected["size_bytes"],
+                            expected["observed_sha256"],
+                        ),
+                    )
+                    self.assertEqual(
+                        obj["cache_path"], expected["path_in_repo"].removeprefix("bronze/")
+                    )
+                    self.assertEqual(obj["local_path"], obj["cache_path"])
+                    self.assertEqual(
+                        obj["review_binding"]["actual_receipt"], expected["actual_receipt"]
+                    )
+                    self.assertEqual(obj["review_binding"]["original_inventory_batch"], batch)
+                    self.assertEqual(obj["review_binding"]["native_algorithm"], "SHA-256")
+                    self.assertEqual(
+                        obj["review_binding"]["native_checksum"], expected["native_checksum"]
+                    )
+                    self.assertEqual(
+                        obj["review_binding"]["observed_screen"],
+                        {"container": "opaque", "contents_reviewed": False},
+                    )
+                    self.assertNotIn("md5", obj)
+                    publisher.validate_external_source(obj["source_url"])
+                url = originals[0]["source_url"]
+                for changed in (
+                    url + "?unreviewed=1",
+                    url + "#other",
+                    url + ".unreviewed",
+                    url.replace("https://", "http://", 1),
+                    url.replace("/MTBLS5430/", "/MTBLS5431/"),
+                ):
+                    with self.subTest(url=changed), self.assertRaises(publisher.ReleaseError):
+                        publisher.validate_external_source(changed)
+                (notice,) = [obj for obj in manifest["objects"] if obj["kind"] == "metadata"]
+                self.assertEqual(len(manifest["objects"]), len(originals) + 1)
+                self.assertEqual(notice["source_path"], f"research/releases/{release_id}/NOTICE.md")
+                self.assertEqual(
+                    (notice["size_bytes"], notice["sha256"]),
+                    (group["notice"]["size_bytes"], group["notice"]["sha256"]),
+                )
+                self.assertFalse(manifest["publication"])
+                self.assertFalse(manifest["scientific_admission"])
+                self.assertFalse(manifest["complete_dataset_backup"])
+        self.assertEqual(len(all_objects), 164)
+        self.assertEqual(len(all_urls), 164)
+        self.assertEqual(len({obj["path_in_repo"] for obj in all_objects}), 164)
+        self.assertEqual(len({obj["sha256"] for obj in all_objects}), 164)
+        self.assertEqual(sum(obj["size_bytes"] for obj in all_objects), 51_490_431_664)
+        self.assertEqual(
+            {
+                url
+                for url in publisher.REVIEWED_DATA_SOURCES
+                if "/MTBLS5430/FILES/RAW_FILES/" in url
+            },
+            all_urls,
+        )
+        contact = review["disclosure"]["separate_investigation_record"]["source_url"]
+        self.assertNotIn(contact, publisher.REVIEWED_DATA_SOURCES)
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_external_source(contact)
+
+    def test_mtbls9306_raw_sources_preserve_exact_paths_and_duplicate_payloads(self):
+        root = BASE.parents[1]
+        groups = (
+            (
+                "mtbls9306-raw-preservation-2026-12-27",
+                "2026-12-27-mtbls9306-raw-originals",
+                "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0",
+                35,
+                32,
+                3_171_514_960,
+            ),
+            (
+                "mtbls9306-raw-remaining-2026-12-27",
+                "2026-12-27-mtbls9306-raw-remaining",
+                "6de18c202eb88ca157d3db02673c46a9b288362413b51529c0b8eb41a18f604c",
+                25,
+                22,
+                2_417_216_811,
+            ),
+        )
+        all_urls: set[str] = set()
+        all_paths: set[str] = set()
+        all_hashes: set[str] = set()
+        for directory, release_id, review_sha256, count, unique_hashes, byte_count in groups:
+            with self.subTest(release=release_id):
+                review_bytes = (
+                    root / "research/qualification" / directory / "file-release-review.json"
+                ).read_bytes()
+                self.assertEqual(hashlib.sha256(review_bytes).hexdigest(), review_sha256)
+                reviewed = json.loads(review_bytes)["files"]
+                approved = {row["source_url"]: row for row in reviewed}
+                manifest_path = root / "research/releases" / release_id / "manifest.json"
+                manifest = json.loads(manifest_path.read_bytes())
+                publisher.validate_manifest(manifest)
+                originals = [obj for obj in manifest["objects"] if obj["kind"] == "external_source"]
+                selected = {obj["source_url"]: obj for obj in originals}
+                paths = {obj["path_in_repo"] for obj in originals}
+                hashes = {obj["sha256"] for obj in originals}
+                self.assertEqual(len(reviewed), count)
+                self.assertEqual(len(originals), count)
+                self.assertEqual(len(selected), count)
+                self.assertEqual(selected.keys(), approved.keys())
+                self.assertEqual(len(paths), count)
+                self.assertEqual(len(hashes), unique_hashes)
+                self.assertEqual(sum(obj["size_bytes"] for obj in originals), byte_count)
+                self.assertEqual(manifest["source_review"]["sha256"], review_sha256)
+                self.assertTrue(all_urls.isdisjoint(selected))
+                self.assertTrue(all_paths.isdisjoint(paths))
+                self.assertTrue(all_hashes.isdisjoint(hashes))
+                all_urls.update(selected)
+                all_paths.update(paths)
+                all_hashes.update(hashes)
+                for url, obj in selected.items():
+                    expected = approved[url]
+                    self.assertEqual(obj["path_in_repo"], expected["path_in_repo"])
+                    self.assertEqual(
+                        (obj["size_bytes"], obj["sha256"]),
+                        (expected["size_bytes"], expected["observed_sha256"]),
+                    )
+                    self.assertEqual(
+                        obj["cache_path"], expected["path_in_repo"].removeprefix("bronze/")
+                    )
+                    self.assertEqual(obj["local_path"], obj["cache_path"])
+                    self.assertEqual(
+                        obj["review_binding"]["actual_receipt"], expected["actual_receipt"]
+                    )
+                    self.assertEqual(obj["review_binding"]["native_algorithm"], "SHA-256")
+                    self.assertEqual(
+                        obj["review_binding"]["native_checksum"], expected["native_checksum"]
+                    )
+                    self.assertEqual(
+                        obj["review_binding"]["observed_screen"],
+                        {"container": "opaque", "contents_reviewed": False},
+                    )
+                    self.assertNotIn("md5", obj)
+                    publisher.validate_external_source(url)
+                    for changed in (
+                        url + "?unreviewed=1",
+                        url + "#other",
+                        url + ".unreviewed",
+                        url.replace("https://", "http://", 1),
+                        url.replace("/MTBLS9306/", "/MTBLS9307/"),
+                    ):
+                        with self.subTest(url=changed), self.assertRaises(publisher.ReleaseError):
+                            publisher.validate_external_source(changed)
+                notices = [obj for obj in manifest["objects"] if obj["kind"] == "metadata"]
+                self.assertEqual(len(notices), 1)
+                self.assertEqual(len(manifest["objects"]), count + 1)
+                self.assertEqual(
+                    notices[0]["source_path"], f"research/releases/{release_id}/NOTICE.md"
+                )
+                self.assertFalse(manifest["publication"])
+                self.assertFalse(manifest["scientific_admission"])
+                self.assertFalse(manifest["complete_dataset_backup"])
+        self.assertEqual(len(all_urls), 60)
+        self.assertEqual(len(all_paths), 60)
+        self.assertEqual(len(all_hashes), 54)
+        self.assertEqual(
+            {
+                url
+                for url in publisher.REVIEWED_DATA_SOURCES
+                if "/MTBLS9306/FILES/RAW_FILES/" in url
+            },
+            all_urls,
+        )
 
     def test_venomics_curation_sources_reject_adjacent_unreviewed_urls(self):
         urls = [

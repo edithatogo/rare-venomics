@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "Retain the exact historical CRC32 and classify only that literal for spelling",
+  "head_revision": "cca4623bb1452339dd8666423af9068f14edb7c2",
+  "run_id": 52126971665,
+  "job_id": 161184665626,
+  "actual_job_conclusion": "failure",
+  "observed_spelling_findings": 1,
+  "diagnostic_log": {
+    "size_bytes": 91162,
+    "sha256": "647cfd4a70a072387782e8441a72537a2fff871f17fdb3ca4cc17e995e3dc212"
+  },
+  "retained_evidence": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+    "git_blob": "1ce664a84b0dca2220183a63fa3fc8a3d6620efa",
+    "sha256": "eec93ee51ab85ef0c8af48b56fa2164cc25669a02609ad8418b96fe964f8ce8d",
+    "field": "receipt_crc32",
+    "crc32_unsigned": 3203206190,
+    "bytes_unchanged": true
+  },
+  "correction": {
+    "path": "_typos.toml",
+    "before_git_blob": "d562e4e9bb54b4101822316fcd1b3fb03eadf9d7",
+    "after_git_blob": "545a1b3be9536770713d83da502b5f87ffcb0fd0",
+    "size_bytes": 16016,
+    "sha256": "df88ed33c366c9d9c0d0fd2befafd3785fccfe755b2d278d44356f7de025c1c3",
+    "prior_15799_bytes_preserved": true,
+    "scope": "One exact identifier in the ci-followup-review.json file type",
+    "new_file_exclusions": 0,
+    "new_broad_patterns": 0,
+    "scan_coverage_changed": false
+  },
+  "source_review": {
+    "author": "/root",
+    "independent_reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_fresh_hosted_validation",
+    "static_toml_parse": "passed",
+    "project_checks_executed_locally": false
+  },
+  "validation": {
+    "native_run_still_in_progress_at_preparation": 52126971201,
+    "fresh_hosted_health": "required",
+    "fresh_native_receiving": "required",
+    "receiving_main": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

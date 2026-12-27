@@ -1,0 +1,1271 @@
+{
+  "schema_version": 2,
+  "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+  "inventory_scope": "whole_source_raw_processed_and_supplements",
+  "scientific_admission": false,
+  "evidence_files": [
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json",
+      "sha256": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+      "sha256": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/pxd016503-inventory-review-2026-12-27.json",
+      "sha256": "e08203a17aa2ff5a00940a72411402ebc140772b8eb6f8aeda9591c3d18ba32f"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-inventory-review-2026-12-27.json",
+      "sha256": "008c99c167e96c86909116c3ea7296eb525605d3134a77c0749c3a08bd1d9b15"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-remaining-inventory-review-2026-12-27.json",
+      "sha256": "c9d93064d0339a75cdf2dab2c7975ead161bec179a994e01397e56c19dae3eac"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 1,
+        "published_supplement_inventory": {
+          "source_id": "PMC6563188",
+          "provider": "BioStudies / Europe PMC",
+          "accession": "S-EPMC6563188",
+          "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+          "observed_on": "2026-12-19",
+          "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "toxins-11-00246-s001.zip",
+              "size_bytes": 92224,
+              "kind": "published_supplement",
+              "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+              "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+              "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+            }
+          ],
+          "article_url": "https://www.mdpi.com/2072-6651/11/5/246",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+          "raw_accession_status": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article_and_published_supplement": "CC-BY-4.0",
+          "evidence": "https://www.mdpi.com/2072-6651/11/5/246",
+          "redistribution": "permitted with attribution; preserve original files and licence",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+        },
+        "unresolved": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PMC8618272",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 1,
+        "published_supplement_inventory": {
+          "source_id": "PMC8618272",
+          "provider": "BioStudies / Europe PMC",
+          "accession": "S-EPMC8618272",
+          "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+          "observed_on": "2026-12-19",
+          "method": "Read the complete JSON rendered by the provider in the cloud browser; parsed the entire document and recursively enumerated every section.files and section.subsections collection.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "toxins-13-00800-s001.zip",
+              "size_bytes": 62439,
+              "kind": "published_supplement",
+              "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+              "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+              "hash_origin": "Accepted original acquisition and manifest; not recomputed in this metadata-only review."
+            }
+          ],
+          "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+          "raw_accession_status": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article_and_published_supplement": "CC-BY-4.0",
+          "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+          "redistribution": "permitted with attribution; preserve original files and licence",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+        },
+        "unresolved": "The verified article supplement is preserved. All returned links refer to biological entities. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PXD041548",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17"
+        },
+        {
+          "release_id": "2026-12-08-plos-supplements",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 2,
+        "published_supplement_inventory": {
+          "source_id": "PXD041548",
+          "provider": "PubMed Central and PLOS",
+          "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11020875.1/PMC11020875.1.xml",
+          "metadata_response_sha256": "724aa36f65618d6a711f7123f372d19d7b3a926ef7d49984297bbf5eeb2335cf",
+          "observed_on": "2026-12-26",
+          "method": "Count main article research attachments separately from the author-comment sub-article and publisher tables.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "journal.pntd.0012072.s001.xlsx",
+              "kind": "published_supplement",
+              "hash_origin": "Earlier verified publisher release retained by exact manifest identity.",
+              "release_id": "2026-12-08-plos-supplements",
+              "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+              "size_bytes": 357982,
+              "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17"
+            },
+            {
+              "name": "journal.pntd.0012072.s002.xlsx",
+              "kind": "published_supplement",
+              "hash_origin": "Earlier verified publisher release retained by exact manifest identity.",
+              "release_id": "2026-12-08-plos-supplements",
+              "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+              "size_bytes": 825630,
+              "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa"
+            }
+          ],
+          "unselected_correspondence": 1,
+          "rights_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json",
+          "article_license": "CC-BY-4.0",
+          "article_url": "https://doi.org/10.1371/journal.pntd.0012072",
+          "raw_accession_status": "Project CC0 confirmed. All main-article research supplements were previously registered. The third document is a separate author comment. Preserve each existing disclosure and SEARCH hold.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "pride_deposit": "CC0",
+          "article_and_supplements": "CC-BY-4.0",
+          "evidence": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project CC0 confirmed. All main-article research supplements were previously registered. The third document is a separate author comment. Preserve each existing disclosure and SEARCH hold."
+      }
+    },
+    {
+      "source_id": "PRJNA855360",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-08-skin-supplement",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "size_bytes": 1280254,
+          "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 1,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article_and_published_supplement": "CC-BY-4.0",
+          "raw_read_specific_licence": "General repository policy confirmed. No file-level public copying clearance.",
+          "evidence": "https://www.mdpi.com/2072-6651/16/6/276",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json"
+        },
+        "unresolved": "Both aliases identify the same 25 public runs. All 50 size and MD5 declarations match the preceding register. ENA returned zero public analysis records for these aliases. Other repositories and private files remain outside that search. No read was downloaded or approved for a public mirror."
+      }
+    },
+    {
+      "source_id": "MTBLS9306",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-remaining-inventory-review-2026-12-27.json",
+      "evidence_sha256": "c9d93064d0339a75cdf2dab2c7975ead161bec179a994e01397e56c19dae3eac",
+      "files": [
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+          "size_bytes": 12990,
+          "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+          "size_bytes": 19983,
+          "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+          "size_bytes": 16209,
+          "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-f77b669153f5bd28.xlsx",
+          "size_bytes": 13878,
+          "sha256": "ffe05892171510c8275ed6e7dab9dae303a414c0cd35f0cf40eabbd8356d9d6a"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/object-be42f9802c47c037.xlsx",
+          "size_bytes": 16389,
+          "sha256": "c89f0b53111292dce85043fdb65310e441b59f2d43d1f11d7b781cb3bb46eb86"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "0c7416288e7c9a28753e86bc5021a6e5eebdae7ebad7ed737e66e5a18d7ad30f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 22682,
+          "sha256": "6c001b93daacf2c1373b890d493c1d887014a607dcfd7c66f7c7e2df724236f8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 4460,
+          "sha256": "b1a42285f0aa39ecc9db82211238baaafcf75f3040c2d6058c1578e1e7e4828c"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 5382,
+          "sha256": "eac6540ec7f0786a106d385da251fe802394c0f1f82333f6d745c598840fcb8f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/s_MTBLS9306.txt",
+          "size_bytes": 8165,
+          "sha256": "49352dd4e20ec1df6f053b75f2a816cdb640d8a981980cbde9904f06d020e460"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3d024517c8ca67bd.raw",
+          "size_bytes": 85657945,
+          "sha256": "e6bc3a4bdcfa74250aa6332094f540fbce3107bd3f7386c544e9b763aa776389"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b425e2dba32cb7fe.raw",
+          "size_bytes": 88440983,
+          "sha256": "764ba4fedb3c48139141453c6236eebc72370e54631c2876ca7114dca58427af"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-ee9b1f93c896b1c5.raw",
+          "size_bytes": 87769602,
+          "sha256": "d9571234bf08710fc7e81d28e6978e075b5933066a52f6b950983661a47ec90a"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3237e96c169b6a92.raw",
+          "size_bytes": 85164634,
+          "sha256": "b6a7ee4f530512dfea1dfaf19f5a8e0f0bb7abd9801c0b6ed32067d667b8ac5b"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-be80846b8451c657.raw",
+          "size_bytes": 91178392,
+          "sha256": "19090a547574821ae5c13bddfea330cf04e159c38361f40524e7211073af64a0"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-444a266d9942fa01.raw",
+          "size_bytes": 96314928,
+          "sha256": "801ab5854ceeb56a8c9f169a0cdb88cb081760f1675af07e6ef904059dc25e9c"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-0cbdfd580490db0e.raw",
+          "size_bytes": 90507570,
+          "sha256": "38f866718de7d81644abc6ff757bfdb23c92dab3d8ffa4b0fd3265efdc79e0ab"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-3d752b74fb796c41.raw",
+          "size_bytes": 86949200,
+          "sha256": "f8b3585bc915e5228e422ad6f24ff0a580b176d596e22acb5bcb0469bcc6bd77"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-43ce742164b33679.raw",
+          "size_bytes": 90191561,
+          "sha256": "daebade3d776d1495567ea96265649f067d6428fec98da4568fca98df4065edc"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d57f4c583bd965ba.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b0d69203428b180f.raw",
+          "size_bytes": 89148711,
+          "sha256": "e92f8486c4bb920150df482c8e8c6aaad512e113b2fb49c219d20f4366e9596e"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-5978afc7476358cf.raw",
+          "size_bytes": 86770373,
+          "sha256": "65dd3bfaed4982b8a2c1420a7bd65fc37463ffedc7e585b4e90f7b7d3a02671b"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c0b6d6bc73e727a5.raw",
+          "size_bytes": 89234311,
+          "sha256": "4cb50cead2b0d6824ffadf19908a181867034f27f874a447b7ebcaf98ed8d826"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c4d51bcef94a7997.raw",
+          "size_bytes": 85882371,
+          "sha256": "e2020a060a90fe0877e5cc1f807606ba0eaffadf9fa8fc147c24b4bbac2fe7b0"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-123a2954656d6a9a.raw",
+          "size_bytes": 93668477,
+          "sha256": "d16e85e207bd321b8272e89e63840e68e2f8e3cc94185acb846556abc9148ace"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7b7af851f0f443e4.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-4eab70749293bfe5.raw",
+          "size_bytes": 91413329,
+          "sha256": "36133d1651c9ffa5d9fe3328fe7357a21e9415ee702d0b556b392e25522c25d5"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-53f2973f8f121932.raw",
+          "size_bytes": 89233057,
+          "sha256": "9a56f2fdcd45098c273915481bb95f5a6ee95732ab03a2daed86b8f2c6949f02"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8280d8d26dc621fe.raw",
+          "size_bytes": 90391484,
+          "sha256": "354aa4184e664b79ca4cdd04636817b509f941203fcd06b6c59dd4153778e5b1"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b3674cc88ef2ef9a.raw",
+          "size_bytes": 86949200,
+          "sha256": "f8b3585bc915e5228e422ad6f24ff0a580b176d596e22acb5bcb0469bcc6bd77"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d099af58c6440745.raw",
+          "size_bytes": 87451470,
+          "sha256": "dad00195c5e2eaade9934c3c3e0e928437cf8bd1ea78e4da62891f1533688acf"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-5c2774f3614d0ed1.raw",
+          "size_bytes": 90683618,
+          "sha256": "953a5aae8e41e567e90c22db7a63b5c8f956797a3ee34e3a4105759cc255be48"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8d7f2225fcfd36e5.raw",
+          "size_bytes": 86606763,
+          "sha256": "534b8cc59c15842040b77d712af2b3153f76daa086cec92f68015343f2e030cb"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6087822f00c9c421.raw",
+          "size_bytes": 85797008,
+          "sha256": "0793ba9201f05a5d889738d8ad5ebf3e2620146b441fd42a4ca1d8959345fc39"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6424aa12c1c5fbcc.raw",
+          "size_bytes": 103509964,
+          "sha256": "3bb556b9d08a53fcc2b4099e5fdd898978726e6b0160bdf2db656a6b3250bcd7"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8cda106d87b7ee5a.raw",
+          "size_bytes": 93334981,
+          "sha256": "05c1b788d87b1ed241107124b17d008906aaca1b675dc8b7abcf2df7cc08e03f"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-f3f5840497ca19fb.raw",
+          "size_bytes": 90908080,
+          "sha256": "23060670b1ba24f6f859a798ff4fb7ddf4d24364c7ef332832553da993180601"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-6656814824187939.raw",
+          "size_bytes": 89628136,
+          "sha256": "52a978a1a85b2ba4bfb117f39fb39ba8769bcfc12eb90ce21e2a8c07469d6e28"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8647d4b9647108b6.raw",
+          "size_bytes": 86849347,
+          "sha256": "a90c80488c6789eb7a91ca27be69e35244456cad5ffd30725fde651f3a9e7196"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-8ffcc6069b2c4d1d.raw",
+          "size_bytes": 92642900,
+          "sha256": "87c728cbb5178746116316a3807dd97268c3992d1fe9f5c7b92e92d816ac31b9"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-611d551541fbb807.raw",
+          "size_bytes": 97957126,
+          "sha256": "eb5f16c58a6516f01a7798af6ee5bcd3fa3881ef4ad18cc1d251e23f4a04b59e"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-b456b0db8c26816d.raw",
+          "size_bytes": 97125239,
+          "sha256": "f2098c467aefa8f8c5ff20955e6101b07e811d20e60f687c9242a9c3ff6508de"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-e8e607af85908314.raw",
+          "size_bytes": 95206852,
+          "sha256": "56a1efc54a543d9c0af8a7cd284d00d16770c17f488bd41650d5518d53f70da9"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c0459d0dcf0b5d16.raw",
+          "size_bytes": 94029973,
+          "sha256": "0078add15d859d222b28b3129a036bc0fd103ce3772115a78a6c58516d34c263"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-originals",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d97474cb3480c47f.raw",
+          "size_bytes": 93550139,
+          "sha256": "8851904d16f8ffdfa48c18da796c03aa12a912adc7cc6ac22f6a6dd0c6159d37"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-28b0940ff9a05195.raw",
+          "size_bytes": 98424384,
+          "sha256": "8597d12adbba9f44761de30d22de6eb8b3a763cb55740668971eab1ba09a69c7"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-48796927be78d79a.raw",
+          "size_bytes": 97451319,
+          "sha256": "6ba7e96e8e14a9968fe1ad4991b3d97652c77460211b12bd473e4888320a437c"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-edbf48c092fa3490.raw",
+          "size_bytes": 95652086,
+          "sha256": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-299a1557d9f31ccb.raw",
+          "size_bytes": 91850151,
+          "sha256": "c3c6d12fb84ce1dfe3bba1f513376a4fec3aec9f71ce2492ad595291230b9434"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-a70cd365ab9f2b65.raw",
+          "size_bytes": 96805731,
+          "sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7ff1ebf957bd4993.raw",
+          "size_bytes": 91454361,
+          "sha256": "31409764c4be44f44819fe15be376f769c7c09693a798ce2c554e2cabfc73388"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-9a8f6ab7cae2cd32.raw",
+          "size_bytes": 91744859,
+          "sha256": "286a02b54ab366dfbea9bb8a7a6a51ff1b0a08ab91c1e69d4d0cf2d95546b742"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-77761dba586025d1.raw",
+          "size_bytes": 95824397,
+          "sha256": "c3dcc6388195636cd1c1d2938d9555a2376ac277edac895bd2bb1266a2d58818"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-dd3ce6ad04981f07.raw",
+          "size_bytes": 94594715,
+          "sha256": "7dda1e1801cb309b17d5e5aa35f5eda01f90fc291b98452d44fd8badd46b9c16"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-f538f452a570d55a.raw",
+          "size_bytes": 96802320,
+          "sha256": "87b272aad0daf745b92efd00a963ae0864e4f8509a4c8ed32635a3f595b0109c"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-47cd9a035c87b2b5.raw",
+          "size_bytes": 96805731,
+          "sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-ef5a853517b1844c.raw",
+          "size_bytes": 103617851,
+          "sha256": "3e464b6966c5af6c0513760660484de5a3bdda4da64c0bc0a0decd188da1aa8a"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-37f6fa3ea1ded765.raw",
+          "size_bytes": 103246247,
+          "sha256": "70a57acf86820caa7cbf8f3899a32c6cf77752ca47dc6b6f3aff1e0fecad5fe9"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-18c593be1ade37a1.raw",
+          "size_bytes": 94113335,
+          "sha256": "e2d1ac847cb3c1de44e1596ccc1c3aa91f0848388707f673b7a7f4e2c247b553"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-e622e7741076259c.raw",
+          "size_bytes": 95652086,
+          "sha256": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-409057fb766c0249.raw",
+          "size_bytes": 92540564,
+          "sha256": "11a6e6e3ee28691a2d5f49010ff0833c2b9215b2f5ea69233989c279da8970ad"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-64d8ac0551de36f0.raw",
+          "size_bytes": 96805731,
+          "sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7d65ece438b2f652.raw",
+          "size_bytes": 90736145,
+          "sha256": "0848f0d41104c00526a3f1e768af8e7e193d47527515e7c22ca4a75434d86de4"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c21fa12c79bf7423.raw",
+          "size_bytes": 91622721,
+          "sha256": "5cadbd8cfd7bae94ded41615c37bac0fb567c5f2f28f3e78aab5bef5cdbe9837"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-83605bab31927c6a.raw",
+          "size_bytes": 109778300,
+          "sha256": "633ee23c7a59c23ba0eb6cee31d6bab4bd7d0802601f4ce4ac1a86af5aba3223"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d6749e50c1eb7a34.raw",
+          "size_bytes": 98694138,
+          "sha256": "66260425c350fbc6041fae6d2290046f9a8dff3644194c841c822f2e16c1cc04"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-9d5d03b12e5e698f.raw",
+          "size_bytes": 101243478,
+          "sha256": "94ba966bb2cbc00c03c2cb452d61d3bcbf151cd312fc8993a3d8d9c645a0f92b"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-4f459b72c1a4b6aa.raw",
+          "size_bytes": 99559465,
+          "sha256": "46bd3c3ecddc76067efb5cf12d042cf3532a7d671a0cc76954d5cffd6dcb230c"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-876c68d7ecfa9d06.raw",
+          "size_bytes": 96891127,
+          "sha256": "3b4008624b7113cc4349787da9cdb44c308b0f0f836a916f72abd2bc59892eee"
+        },
+        {
+          "release_id": "2026-12-27-mtbls9306-raw-remaining",
+          "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-740faf09f44340fc.raw",
+          "size_bytes": 95305569,
+          "sha256": "74c209bf76f3a08e9cacdf46fb733249aee51bf51a5f3f5dd3101228688524de"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 70,
+        "published_supplement_inventory": {
+          "source_id": "MTBLS9306",
+          "provider": "Frontiers, Figshare and PubMed Central",
+          "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/PMC10851270.1.json",
+          "metadata_response_sha256": "bec1d924467e9006d7864cc52ebb14fabfb8d8675a863adaa6fa99d2785ab52b",
+          "observed_on": "2026-12-26",
+          "method": "Compare all four non-image publisher attachments with the versioned PMC media listing by published size and MD5. Two secondary BioStudies sizes differ. Only rows individually approved for preservation are included.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": false,
+          "declared_non_image_media": 4,
+          "files": [
+            {
+              "name": "Table1.XLSX",
+              "kind": "published_supplement",
+              "component_doi": "10.3389/fphar.2023.1324418.s002",
+              "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+              "release_id": "2026-12-26-bronze-inventory",
+              "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table1.XLSX",
+              "size_bytes": 12990,
+              "sha256": "9b214f91da66fca419863c3f9fab2ce8fe20ac1ab4634987ac20d86db71f67df"
+            },
+            {
+              "name": "Table2.XLSX",
+              "kind": "published_supplement",
+              "component_doi": "10.3389/fphar.2023.1324418.s003",
+              "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+              "release_id": "2026-12-26-bronze-inventory",
+              "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table2.XLSX",
+              "size_bytes": 19983,
+              "sha256": "e380760e85127979d79327ad80d783a8ee0af77104c054134174b25ec5b2098f"
+            },
+            {
+              "name": "Table3.XLSX",
+              "kind": "published_supplement",
+              "component_doi": "10.3389/fphar.2023.1324418.s004",
+              "hash_origin": "https://github.com/edithatogo/rare-venomics/actions/runs/51908937384",
+              "release_id": "2026-12-26-bronze-inventory",
+              "path_in_repo": "bronze/publications/frontiers/fphar-1324418/Table3.XLSX",
+              "size_bytes": 16209,
+              "sha256": "b7ca08e0708c761a7d32c66199bdd8b89ed239c93540f1dba29ac3886eb6ddb2"
+            }
+          ],
+          "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10851270/",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+          "raw_accession_status": "The study is accounted for separately from the publisher inventory.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [
+          {
+            "source_id": "MTBLS9306",
+            "name": "DataSheet1.docx",
+            "component_doi": "10.3389/fphar.2023.1324418.s001",
+            "size_bytes": 9706400,
+            "sha256": "35c3f1a04498abc45f031b12003c6e7aa1402b156ba29dc09590af1ceb1c4299",
+            "reason": "The DOCX has four local path indicators, an external file relationship and five unreviewed media parts. No public copy."
+          }
+        ],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "published_supplement": "CC-BY-4.0",
+          "metabolights_data": "EMBL-EBI Terms of Use. Only unchanged files individually selected after review are approved.",
+          "redistribution": "See NOTICE.md for credits, licence scope, provider terms and unchanged status. All other materials remain source-linked."
+        },
+        "unresolved": "Current revision 2 accounts for 70 study files: 67 are selected across the dated study tranche and the two reviewed RAW successors; the two ZIP files and the contact TXT remain source-linked. Whole-source completeness remains unproven. Three article attachments are selected separately; the remaining article hold is unchanged."
+      }
+    },
+    {
+      "source_id": "MTBLS5430",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+          "size_bytes": 2251885,
+          "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_negative_mode_data.csv",
+          "size_bytes": 27875,
+          "sha256": "7cfbab82b85e6ccff4c496dd39d65dece49da22817cac1242fb54961fb5b589f"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_positive_mode_data.csv",
+          "size_bytes": 576849,
+          "sha256": "3c3f45917b5f601c2167bc94db2c708f29ae76dfcf322b86110f709bba5e06f1"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Neg_Mode_Metabolite_data.csv",
+          "size_bytes": 126069,
+          "sha256": "7526cfc2078e845b1e19919a4bc179cfee0bae93ec4cc5ae011de88e9bd609b8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Pos_Mode_Metabolite_data.csv",
+          "size_bytes": 1136537,
+          "sha256": "ee146c1b7d7f42d7b4aad5342a5641f25e3e55077609f9617cff1002f5411843"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29815,
+          "sha256": "85173e03550ebcb88e92d31e1f4c03ee17d959f439c381a95aa882d314d4fd12"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29815,
+          "sha256": "aa80d47faa087047c788af7c3a76030460c98cecb55adc2fe7078464f97e69c8"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29487,
+          "sha256": "838ca950c121a85cd6f536e024399dfb9ba0c1ed5fd21e4701c481c65442fe9b"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling.txt",
+          "size_bytes": 29478,
+          "sha256": "a6cf3ab1423e883bdb270cb87628a64160dfb2fe55d2ee7d1920fce1091a894b"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 7810,
+          "sha256": "1ee59e28bafc16464dd321ff93338027031b9b45280406994d46384c63a7475c"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 103309,
+          "sha256": "21a88499b10753f03427532a1236c6cac4656f1249eb212d96cbae281d81ff1e"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 15403,
+          "sha256": "360d0ef59ff2d2382b63ad58c1204c78a5161e0d75a0f69d2adcc95599cca289"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+          "size_bytes": 76741,
+          "sha256": "0c832d9d3e4fcc454d3ddeb88bbc19ac0fd302d646bc2026cfdd7a0b32997ae3"
+        },
+        {
+          "release_id": "2026-12-26-bronze-inventory",
+          "path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/s_MTBLS5430.txt",
+          "size_bytes": 13603,
+          "sha256": "ab425d8cf5dd3264c6722831da8cc16c77e995e7e49493cc109c7e4e2c706f89"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 14,
+        "published_supplement_inventory": {
+          "source_id": "MTBLS5430",
+          "provider": "EMBL-EBI BioStudies and PubMed Central",
+          "biostudies_id": "S-EPMC9610966",
+          "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9610966",
+          "metadata_response_sha256": "e62b68cdbc6a2bec740c9bfb52853d9132f9ece09789441453d8ef640df55752",
+          "observed_on": "2026-12-25",
+          "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "toxins-14-00657-s001.zip",
+              "kind": "published_supplement",
+              "path_in_repo": "bronze/toxinology/mdpi/toxins14100657/toxins-14-00657-s001.zip",
+              "size_bytes": 2251885,
+              "sha256": "1fec220f29f9ff0d0031f51a2fd81640a47515a06a8a544347099f92855faa04",
+              "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+            }
+          ],
+          "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+          "raw_accession_status": "The historical article ZIP is retained. The current deposit is counted separately.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "published_supplement": "CC-BY-4.0",
+          "metabolights_data": "EMBL-EBI Terms of Use. Only unchanged files individually selected after review are approved.",
+          "redistribution": "See NOTICE.md for credits, licence scope, provider terms and unchanged status. All other materials remain source-linked."
+        },
+        "unresolved": "Current revision 2 accounts for 178 study files, of which 13 are selected and 165 remain source-linked. Whole-source completeness is unproven. Article attachments are counted separately."
+      }
+    },
+    {
+      "source_id": "PMC8473211",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 1,
+        "published_supplement_inventory": {
+          "source_id": "PMC8473211",
+          "provider": "EMBL-EBI BioStudies and PubMed Central",
+          "biostudies_id": "S-EPMC8473211",
+          "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+          "metadata_response_sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+          "observed_on": "2026-12-25",
+          "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "toxins-13-00654-s001.zip",
+              "kind": "published_supplement",
+              "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+              "size_bytes": 1985647,
+              "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+              "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+            }
+          ],
+          "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+          "raw_accession_status": "The verified article supplement is preserved. One row cites a 2018 dataset. No link confirms it as a deposit for this 2021 publication. The publication links do not establish a separate original deposit or resolve the whole-source count.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "published_supplement": "CC-BY-4.0",
+          "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+          "raw_data": "not_applicable_no_verified_raw_deposit",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+        },
+        "unresolved": "The verified article supplement is preserved. One row cites a 2018 dataset. No link confirms it as a deposit for this 2021 publication. The publication links do not establish a separate original deposit or resolve the whole-source count."
+      }
+    },
+    {
+      "source_id": "PMC9503785",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [
+        {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+          "size_bytes": 1338636,
+          "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6"
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 1,
+        "published_supplement_inventory": {
+          "source_id": "PMC9503785",
+          "provider": "EMBL-EBI BioStudies and PubMed Central",
+          "biostudies_id": "S-EPMC9503785",
+          "metadata_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9503785",
+          "metadata_response_sha256": "4f07e56b8e123c1bdfe43a84dd716f0bd24b6c19a2c54260797a02717aa411e9",
+          "observed_on": "2026-12-25",
+          "method": "Enumerated all BioStudies file entries and matched the single ZIP to the versioned PMC media listing, hosted inspection receipt and original qualification.",
+          "response_complete": true,
+          "published_supplement_inventory_complete": true,
+          "files": [
+            {
+              "name": "toxins-14-00613-s001.zip",
+              "kind": "published_supplement",
+              "path_in_repo": "bronze/toxinology/mdpi/toxins14090613/toxins-14-00613-s001.zip",
+              "size_bytes": 1338636,
+              "sha256": "bb5aad8b80091cbe430483c84bc38ddf62440ba5a29ab84d25cf75dc6b5384e6",
+              "hash_origin": "GitHub Actions runs 50477485204 and 51732303010, attempt 2 for the member inspection."
+            }
+          ],
+          "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+          "article_license": "CC-BY-4.0",
+          "rights_review": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json",
+          "raw_accession_status": "The public project declares CC0 1.0. Two matching provider tables list 19 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved.",
+          "source_level_completion": false
+        },
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "published_supplement": "CC-BY-4.0",
+          "redistribution": "Preserve the exact unchanged published package with attribution. Review any independent or changed use separately.",
+          "raw_data": "Provider project CC0 1.0 Universal. Individual file identities and disclosure are pending.",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+        },
+        "unresolved": "The public project declares CC0 1.0. Two matching provider tables list 19 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved."
+      }
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "state": "rights_hold",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "copyright_ACS_2011_available_to_purchase",
+          "raw_data": "not_verified",
+          "institutional_copy": "Embargoed on the repository page for the same DOI.",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json"
+        },
+        "unresolved": "The university repository labels the exact DOI copy as embargoed. OpenAIRE and OpenAlex access categories supply no specific licence to republish the article or supplementary material. Neither the two Crossref suffix checks nor zero dataset relationships prove absence. No access restrictions were bypassed. Keep the rights hold."
+      }
+    },
+    {
+      "source_id": "PXD016503",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/pxd016503-inventory-review-2026-12-27.json",
+      "evidence_sha256": "e08203a17aa2ff5a00940a72411402ebc140772b8eb6f8aeda9591c3d18ba32f",
+      "files": [
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5.raw",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f.dat",
+          "size_bytes": null,
+          "sha256": null
+        },
+        {
+          "release_id": "2026-12-27-pxd016503-originals",
+          "path_in_repo": "bronze/pride/PXD016503/README.txt",
+          "size_bytes": null,
+          "sha256": null
+        }
+      ],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 13,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "not_verified",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Pending actual hosted byte receiving, exact artifact release review and immutable publication."
+      }
+    },
+    {
+      "source_id": "PXD021561",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "not_verified",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project terms verified. One declaration lacks a native checksum. Publisher and project rights have distinct scope."
+      }
+    },
+    {
+      "source_id": "PXD021060",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project terms verified. One declaration lacks a native checksum. The article attachment count cannot be added to the deposit without checking overlap."
+      }
+    },
+    {
+      "source_id": "PXD056368",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project terms cover one modality only. The public service returned HTTP 401 for the companion record. No authentication was attempted. Its membership and rights are unknown."
+      }
+    },
+    {
+      "source_id": "PXD040300",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "not_verified",
+          "raw_data": "Legacy iProX attribution policy supported. Exact file authority pending.",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+        },
+        "unresolved": "The provider and the historical declaration agree on all 33 paths and categories. The scheme differs. The applicable period supports attribution terms. Exact sizes, checksums, disclosure and copy authority remain unresolved."
+      }
+    },
+    {
+      "source_id": "PXD066016",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project terms verified. The previous listing had no native checksums. Article media are separately unqualified."
+      }
+    },
+    {
+      "source_id": "PXD057613",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "not_verified",
+          "raw_data": "Provider project CC0 1.0 Universal. Individual file identities and disclosure are pending.",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+        },
+        "unresolved": "The public project declares CC0 1.0. Two matching provider tables list 8 items with byte sizes and no checksums. File-level disclosure and byte identity remain unresolved. One declared file exceeds the 4 GB batch limit and is explicitly held."
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-NC-ND-4.0",
+          "raw_data": "PRIDE project-level CC0. No grant inferred for other modalities or independent materials.",
+          "article_version_of_record": "CC BY-NC-ND 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json"
+        },
+        "unresolved": "Project terms verified. Retain the repository taxonomy discrepancy and the outstanding file checks."
+      }
+    },
+    {
+      "source_id": "PMC13480627",
+      "state": "pending",
+      "evidence": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "evidence_sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "files": [],
+      "inventory": {
+        "complete": false,
+        "expected_files": null,
+        "known_registered_files": 0,
+        "published_supplement_inventory": null,
+        "pending_supplement_qualification": [],
+        "rights_scope": {
+          "article": "CC-BY-4.0",
+          "raw_data": "Submission date and project terms unresolved.",
+          "article_version_of_record": "CC BY 4.0",
+          "article_terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+          "terms_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+        },
+        "unresolved": "The article identifies the project. The provider response lacked the requested identity. The article supplied no PXD identifier. No complete project inventory or rights decision is established."
+      }
+    }
+  ]
+}

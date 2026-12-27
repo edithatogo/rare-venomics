@@ -469,8 +469,109 @@ def fixed_coverage(
     return fixed
 
 
-def check_source_register(plan: Plan, fixed: Record, pins: dict[str, str]) -> None:
+def source_preservation_deposits(
+    plan: Plan, fixed: Record, pins: dict[str, str], verified: set[str]
+) -> dict[str, Record]:
+    """Receive ordered increments and credit only individually verified registered releases."""
+    coverage = pipeline.load_json(pinned(plan.root, external.COVERAGE_PATH, pins))
+    rows = index(coverage["records"], "source_id")
+    transitions: dict[str, Record] = {}
+    grouped, raw = rows.get("MTBLS5430"), rows.get("MTBLS9306")
+    if grouped is not None and grouped["evidence"] == external.MTBLS5430_RAW_ONLY_REVIEW_PATH:
+        row = grouped
+        receive = external.mtbls5430_raw_only_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_REMAINING_RAW_ONLY_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_remaining_raw_only_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_RAW_ONLY_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_raw_only_transition
+    elif grouped is not None and grouped["evidence"] == external.MTBLS5430_REVIEW_PATH:
+        row = grouped
+        receive = external.mtbls5430_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_REMAINING_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_remaining_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_transition
+    else:
+        row = rows.get("PXD016503")
+        if row is None or not row["files"]:
+            return transitions
+        receive = external.pxd016503_transition
+    review = checked_document(plan.root, row["evidence"], pins)
+    if pins[row["evidence"]] != row["evidence_sha256"]:
+        raise ValueError("source transition review changed")
+    received, paths = receive(plan.root, pipeline.records(coverage["records"]), review)
+    chain: list[Record] = []
+    cursor: Record | None = received
+    while cursor is not None:
+        chain.append(cursor)
+        cursor = cast(Record | None, cursor.get("predecessor"))
+    for proof in reversed(chain):
+        key = proof["source_id"]
+        previous = transitions.get(key)
+        if previous is None:
+            transitions[key] = proof
+            continue
+        if previous["historical_selected"] + previous["selected"] != proof["historical_selected"]:
+            raise ValueError("preservation transition skips an earlier source selection")
+        combined = {
+            field: previous[field] + proof[field]
+            for field in (
+                "data_originals",
+                "provider_manifest_companions",
+                "selected",
+                "selected_bytes",
+            )
+        }
+        transitions[key] = {**previous, **combined}
+    for path in paths:
+        pinned(plan.root, path, pins)
+    sources = index(fixed["sources"], "source_id")
+    for key, proof in transitions.items():
+        row, current = rows[key], sources[key]
+        if not readback.same(
+            [current["inventory_state"], current["expected_files"], current["qualified_files"]],
+            [
+                row["state"],
+                row["inventory"]["expected_files"],
+                proof["historical_selected"] + proof["selected"],
+            ],
+        ):
+            raise ValueError("reconciled selection differs from the received transition")
+        historical = row["files"][: proof["historical_selected"]]
+        additions = row["files"][proof["historical_selected"] :]
+        historical_verified = sum(obj["release_id"] in verified for obj in historical)
+        new_verified = current["verified_files"] - historical_verified
+        if len(additions) != proof["selected"] or new_verified != sum(
+            obj["release_id"] in verified for obj in additions
+        ):
+            raise ValueError("preservation readback is not bound to its exact verified releases")
+        if key in ("MTBLS9306", "MTBLS5430"):
+            previous = current["study_inventory"]["current_deposit"]
+            current["current_deposit_selection"] = {
+                "matched_native_digest": previous["matched_native_digest"],
+                "source_linked_only": previous["source_linked_only"] - proof["selected"],
+                "selected": previous["selected"] + proof["selected"],
+                "hub_verified": previous["hub_verified"] + new_verified,
+            }
+        current["deposit_preservation"] = {
+            "data_originals": proof["data_originals"],
+            "provider_manifest_companions": proof["provider_manifest_companions"],
+            "selected": proof["selected"],
+            "selected_bytes": proof["selected_bytes"],
+            "hub_verified": new_verified,
+        }
+    return transitions
+
+
+def check_source_register(
+    plan: Plan, fixed: Record, pins: dict[str, str], verified: set[str]
+) -> None:
     """Reconcile the dated selection with the earlier review, even for a failed transfer."""
+    transitions = source_preservation_deposits(plan, fixed, pins, verified)
     rid = "2026-12-26-bronze-inventory"
     path = f"research/releases/{rid}/source-status.json"
     previous = f"{reference.DIRECTORY}/administrative-review-2026-12-26.json"
@@ -510,6 +611,15 @@ def check_source_register(plan: Plan, fixed: Record, pins: dict[str, str]) -> No
         if pins[name] != binding["sha256"]:
             raise ValueError("supporting source review changed")
     for key, row in sources.items():
+        if key in transitions:
+            transition = transitions[key]
+            # The separately received successor does not rewrite the dated source row.
+            row = {
+                **row,
+                "qualified_files": transition["historical_selected"],
+                "inventory_state": transition["historical_state"],
+                "expected_files": transition["historical_expected_files"],
+            }
         old, new = prior[key], current[key]
         study = row.get("study_inventory", {})
         additions = sum(group["selected"] for group in study.values())
@@ -1339,7 +1449,12 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
         # article subset against the census. Deposited files have a separate denominator.
         additions = row.get("study_inventory", {})
         new_articles = additions.get("article", {}).get("selected", 0)
-        n = row["qualified_files"] - sum(group["selected"] for group in additions.values())
+        deposit = row.get("deposit_preservation", {}).get("selected", 0)
+        n = (
+            row["qualified_files"]
+            - sum(group["selected"] for group in additions.values())
+            - deposit
+        )
         state = item["status"]
         if not readback.same(item["previously_qualified"], n):
             raise ValueError("registered attachment count changed")
@@ -1612,6 +1727,7 @@ def source_coverage(
     selected = fixed_selection(plan, pins)
     fixed = fixed_coverage(selected, observed, verified, head)
     study_inventory(plan, selected, fixed, verified, pins)
+    source_preservation_deposits(plan, fixed, pins, verified)
     add_provider_listings(plan.root, inputs["provider_listings"], fixed, pins)
     article_listings(plan.root, inputs["article_listings"], fixed, pins)
     fixed["supplemental_catalogues"] = supplemental_catalogues(
@@ -1807,7 +1923,7 @@ def reconcile(
                 "whole_archive_complete": False,
                 "scientific_admission": False,
             }
-        check_source_register(plan, report["fixed_sources"], report["input_sha256"])
+        check_source_register(plan, report["fixed_sources"], report["input_sha256"], verified)
         result["coverage"] = report
         if not report["fixed_sources"]["qualified_transfers_complete"]:
             result["status"] = "held"
@@ -1892,7 +2008,9 @@ def summary(result: Record) -> None:
         f"Unverified selections {sum(r['unverified_selections'] for r in sources)}."
     )
     studies = [
-        row["study_inventory"]["current_deposit"] for row in sources if "study_inventory" in row
+        row.get("current_deposit_selection", row["study_inventory"]["current_deposit"])
+        for row in sources
+        if "study_inventory" in row
     ]
     if studies:
         print(

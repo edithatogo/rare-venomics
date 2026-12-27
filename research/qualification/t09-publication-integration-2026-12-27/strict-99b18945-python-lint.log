@@ -1,0 +1,22 @@
+B023 Function definition does not bind loop variable `data`
+    --> scripts/tests/test_bronze_source_inventory.py:3111:51
+     |
+3109 |                 receipt.update(
+3110 |                     status="fixed_native_subset_enumerated",
+3111 |                     pxd016503_recovery={"status": data},
+     |                                                   ^^^^
+3112 |                     companion_qualification={"status": companion},
+3113 |                 )
+     |
+
+B023 Function definition does not bind loop variable `companion`
+    --> scripts/tests/test_bronze_source_inventory.py:3112:56
+     |
+3110 |                     status="fixed_native_subset_enumerated",
+3111 |                     pxd016503_recovery={"status": data},
+3112 |                     companion_qualification={"status": companion},
+     |                                                        ^^^^^^^^^
+3113 |                 )
+     |
+
+Found 2 errors.

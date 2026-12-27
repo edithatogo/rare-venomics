@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "state": "formatting_successor_pending_independent_combined_tree_receiving",
+  "base_revision": "ed8e63f502166e185d98c58c0caf1165c0bcad71",
+  "base_tree": "abf147c334e1b1424da72fcbb50b4629581db51c",
+  "scope": "Carry forward the two exact hosted formatter repairs into the already reviewed PXD021561 candidate without changing its qualifier, fixed selection, workflow or tests.",
+  "original_contribution": {
+    "commit": "ed8e63f502166e185d98c58c0caf1165c0bcad71",
+    "review_path": "research/qualification/pxd021561-byte-qualification-2026-12-27/source-review.json",
+    "review_blob": "7320e34035b82d386aac9fef7d2512abb71403c3",
+    "review_sha256": "907d4ce9aa7062491f1c8b694a6b161e697a565e228ecd8870fd28eaa4e7cb6c",
+    "historical_review_unchanged": true,
+    "original_source_sha256": "905e36ee3b932aec0a0291327cfb710aa0af2dc8e70fde9cce76257d43f23ad7",
+    "separate_agent_review": {
+      "reviewer": "/root/t09_scope_review",
+      "status": "approved_for_serial_integration_and_hosted_validation",
+      "scope": "Original ed8e63f seven-path source and 75 authored tests, real fixed contract/rights/native selection, bounds/retries/cleanup and unchanged PXD016503 functions. No execution or receiving claim."
+    }
+  },
+  "formatter_basis": {
+    "source_revision": "2070608eefff6d32a3eb54dc01e26cbe70f061ea",
+    "source_path": "scripts/bronze_source_inventory.py",
+    "source_blob": "8e3ae9ab07d73a6ed258e4270609633744f49c77",
+    "source_size_bytes": 49121,
+    "source_sha256": "7b5823547daeea4871d27227f4319a78dbcce089f863aa8cc1e6a5c0324792f3",
+    "observed_source_read": true,
+    "source_only_not_new_candidate_ci": true,
+    "repairs": [
+      "In the PXD016503 companion loader, place the multiline dictionary equality operator on its own continuation line.",
+      "In main, remove only redundant parentheses around the existing PXD016503 Boolean expression and apply the observed formatter layout. Preserve the subsequent distinct PXD021561 branch verbatim."
+    ],
+    "operators_and_operands_changed": false,
+    "qualification_semantics_changed": false
+  },
+  "current_implementation": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 69345,
+      "sha256": "67f529279f3b0a4727d68adf29b3a8ac1629cc0ccc19d51f93cec15b71bc63c4"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 138317,
+      "sha256": "66c3c14797343e08bfd5d85687b5b2a62a63bc406766b30db16ced875a40b918"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 20006,
+      "sha256": "115eb3bc3044ee380c454291f6d79d8c90e575ce513d7a7fdda9d9711fbcadb2"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/README.md",
+      "size_bytes": 8613,
+      "sha256": "9a3d1cd45e71930c0bf174a33e491bfeb8b8db2a5f9f2318cdd88676434a7f90"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/provider-census-2026-12-27.json",
+      "size_bytes": 22009,
+      "sha256": "ab00b810d8acc52e2ef7b0f7d51912884e7becab836381fa7d7c43fbd46d150f"
+    }
+  ],
+  "source_contract": {
+    "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+    "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+    "indexed_objects": 32,
+    "checksum_and_directory_objects": 34,
+    "selected_bytes": 5325693582,
+    "maximum_object_bytes": 530636432,
+    "provider_declared_checksum_algorithm": "MD5",
+    "role_counts": {
+      "raw_original": 21,
+      "search_original": 9,
+      "indexed_metadata": 1,
+      "community_metadata": 1,
+      "provider_manifest": 2
+    },
+    "groups": [
+      {
+        "group_id": "group-01",
+        "selected_count": 23,
+        "selected_bytes": 2597537052
+      },
+      {
+        "group_id": "group-02",
+        "selected_count": 11,
+        "selected_bytes": 2728156530
+      }
+    ],
+    "observed_metadata": "Connector-returned text only; actual HTTP wire and original-byte qualification pending.",
+    "fixed_selection_comparison": {
+      "indexed": 32,
+      "checksum": 34,
+      "issues": [],
+      "method": "In-memory comparison of reviewed connector metadata and authored fixed JSON, without repository or payload execution."
+    },
+    "checksum_literals_in_native_projection_relabelled": false,
+    "historical_notices_used_as_original_byte_receipts": false
+  },
+  "preserved": {
+    "fixed_contract": true,
+    "fixed_deposit_objects": 34,
+    "total_declared_bytes": 5325693582,
+    "group_counts": [
+      23,
+      11
+    ],
+    "group_declared_bytes": [
+      2597537052,
+      2728156530
+    ],
+    "provider_algorithm": "MD5",
+    "previous_pxd016503_limits_and_behavior": true,
+    "seven_native_enumerations": true,
+    "workflow_unchanged_from_ed8e63f": true,
+    "tests_unchanged_from_ed8e63f": true,
+    "historical_source_review_and_census_unchanged": true
+  },
+  "authored_tests": {
+    "additional": 0,
+    "unchanged_total": 75,
+    "executed_by_contributor": false
+  },
+  "integration": {
+    "owner": "root",
+    "unreferenced_only": true,
+    "branch_or_pr_changes": false,
+    "current_pr512_touched": false,
+    "first_pxd016503_and_35_raw_publication_required_before_integration": true,
+    "workflow_overlay": "Root must overlay the PXD021561 selector and any later iProX HEAD selector serially after the frozen 12-binding first publication, preserving every intervening received change.",
+    "package_current_pin": "Use this successor's current_implementation identities for the subsequent candidate; retain the earlier source-review.json as exact historical evidence.",
+    "independent_successor_review": null,
+    "hosted_candidate_gates": null,
+    "receiving_main": null,
+    "payload_execution": null,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "hash_method": "SHA-256 of exact connector/source strings in RAM; no local repository or dataset files and no repository execution."
+}

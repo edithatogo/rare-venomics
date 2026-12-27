@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "source_id": "PXD021561",
+  "scope": "Bounded original-byte qualification of the complete 34-object current public provider directory; no publication or scientific admission",
+  "indexed_count": 32,
+  "selected_count": 34,
+  "selected_bytes": 5325693582,
+  "role_counts": {
+    "raw_original": 21,
+    "search_original": 9,
+    "indexed_metadata": 1,
+    "community_metadata": 1,
+    "provider_manifest": 2
+  },
+  "provider_base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/",
+  "checksum_inventory_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021561",
+  "declared_checksum_algorithm": "MD5",
+  "project_selection": {
+    "accession": "PXD021561",
+    "license": "Creative Commons Public Domain (CC0)",
+    "organisms": [
+      {
+        "@type": "CvParam",
+        "cvLabel": "NEWT",
+        "accession": "NEWT:320549",
+        "name": "Bothrops alcatraz"
+      }
+    ]
+  },
+  "rights": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+    "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+    "label": "Creative Commons Public Domain (CC0)",
+    "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+    "human_clinical_source": false,
+    "cohort_class": "venom_only"
+  },
+  "metadata_reference": {
+    "observed_on": "2026-12-27",
+    "representation": "Connector-returned text, not an HTTP wire-body or payload receipt",
+    "wire_bytes_verified": false,
+    "project": {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561",
+      "size_bytes": 6036,
+      "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1"
+    },
+    "files": {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561/files/all",
+      "size_bytes": 37512,
+      "sha256": "170f6d2e2656ba9e0d16922205fbe66c1579ca8919c1656ce9ad2aab61b91dcb"
+    },
+    "checksum_inventory": {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021561",
+      "size_bytes": 2486,
+      "sha256": "eb7202893e501a9145008c00336d0466c0330d1a839a9383c920dcc2fc1d8c66"
+    },
+    "directory": {
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/",
+      "size_bytes": 2422,
+      "sha256": "b9b734263f5343386e6795849bb113578919e01761d694e442463e6b1e82f1a1"
+    },
+    "directory_objects": 34,
+    "directory_and_checksum_names_match": true,
+    "indexed_sizes_match": true,
+    "source_identity_fields": [
+      "projectAccessions",
+      "fileName",
+      "fileSizeBytes",
+      "category",
+      "checksum",
+      "locations"
+    ],
+    "source_identity_rule": "Canonical JSON of selected fields; sorted location values. Mutable download counters and nonidentity fields remain recorded by actual response hashes, not silently treated as fixed wire bytes."
+  },
+  "group_rule": "Descending declared size, then opaque ID; place each whole object into the lower-total group, choosing group-01 on ties. Preserve order within each group.",
+  "groups": [
+    {
+      "group_id": "group-01",
+      "opaque_object_ids": [
+        "0c305619341509ddeebbd3c552627ebd34474930b9441c6db216c1eede1144e5",
+        "d4b79e8ccfa7856ca628d6a6d869614fcbb6ed8f40a2c325d34c9418145787e5",
+        "e3a245581f991751434505093730f4b6d62f7ccc54ff5e0e43d630720e7e7ab0",
+        "167961a9458794f26393eb3b8c4344c3d839d2e51e65b9c49fa58ba453c4fc8f",
+        "025749c1423cc8ca8aa6afff373e3a866339f9aae8aa0931e7770b417e59b3bf",
+        "06c56c91928de9eb2499dd10561d1499c3dceeb2e75146b315043538803c8a3e",
+        "c1eed806094fdcbda64d320a78bcd68cb439adb6afbd0935cf9dfc85fdaabf13",
+        "1df99968012fff4dc4fd7f89a25f7017191f41e99456fc69f83e0293d29ea63d",
+        "b53b0fe0c3c4a5d9127f64f9e16890f4031181b65593bba83e31ec656f5c68b5",
+        "d3746934b65c788428e384215fe58c9b73333ea7a131c6557695edbec3dffe78",
+        "7047e707d602f1744274a59bff16af0fde7461de9c398a97cec581fcb3cc232d",
+        "cde7cdaa12bf62b589caaedf00d100b8553958131665e529645b31b9aa9b2770",
+        "94a6a8a7207c67c4ff74ca9eba4f89aa1be7c6c4a1d4fb0e7c6e3519365e9424",
+        "6c361ff4f9405724811e046369527c12cabe7cb9e079dbbcf7227ae014e609cb",
+        "041814881d3fdf395f69b973b012b372dde86a2ac155e64112422f59dfa94791",
+        "078a17fe2c346209a3bef3522e80381809c5a9bcc92399faf5697c82348be947",
+        "c89fe615c80542c2914489dc3eeeaae5859d00f20a7c45ff11beb2767971ceec",
+        "5cac049a9e0863b904a77b6ec90295cc696654d053714132e251bd4f5df5921a",
+        "6d29aa630ad6cf16e553b0b7bbfc876ac909da580a934e11d20d6bd66a2fc023",
+        "521bc99fe21acb2efb85ffed8bf13c7c160f0d95b2229021f738438b42d7293a",
+        "1f776ecba94287f95293a7c2c12153b2fbf3c38f293b60e0fc25ee3a075babd6",
+        "1e3fa0cc6466075df8d61daf7605032f7176635952bbc754c3f0efd6fd5598db",
+        "7f580a0c092fa0a1cc9a16c6ed56b5eea29c5dc94b8ab4d7286996772f88ba5f"
+      ],
+      "selected_count": 23,
+      "selected_bytes": 2597537052
+    },
+    {
+      "group_id": "group-02",
+      "opaque_object_ids": [
+        "c3cd8302ac0786ef0a2e23b96dfda0b5bf9b1f8a58937e965db4229af9e02fcd",
+        "cbd554cf6a140cb85ad7003450ca657863e48a18072d08e28e6c5fc4bc25354a",
+        "58a7599ec32367b412a15591c7ae204187f00f48163753263c7b3e78410fab59",
+        "12311cdcf3683c0b35f8c88fe82414c65df22e1e1ffa5820708980527f3736c5",
+        "5d10fe013390f3a49b95e673074834955148ede557674f53d288752d74df45a0",
+        "c81d2c2202aa56ca972c5cb2eaa99c5e0c6ca4e8f8cce4b058f23a750a180f3c",
+        "38d32380fa562ae151adb66bcdd47d8aaba0414851117b765c294393514b37c0",
+        "30ff7d2eab1405dddd0e81c86a3be640237a2ddc05179c95be1bb43b2526e47c",
+        "40be7b6c9ddf0a4d91169725d8a024a163feaf73d70bfcccb72ea611ba4ebbb4",
+        "eb26d0d43ce72a3972beda258f246b9ce133032a4d52f111020cc183affb768d",
+        "6b9d6a80a8f3cf2eef07e5be4da85a05636916b25a194c1c5f3b5b5d3b395785"
+      ],
+      "selected_count": 11,
+      "selected_bytes": 2728156530
+    }
+  ],
+  "objects": [
+    {
+      "opaque_object_id": "025749c1423cc8ca8aa6afff373e3a866339f9aae8aa0931e7770b417e59b3bf",
+      "name_sha256": "1fcd4e421369b71a337817326a342bd4c367c762ae0bdbcd9fd1a7e589e2e349",
+      "source_size_bytes": 216111588,
+      "declared_md5": "f0e69cdf0ffc00ce717da76a73b623ba",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "e5f66a7f78a4341a04621105f1e84164fbde460a0fe7e7dcbdf3e9c0c2ccb158"
+    },
+    {
+      "opaque_object_id": "041814881d3fdf395f69b973b012b372dde86a2ac155e64112422f59dfa94791",
+      "name_sha256": "a87ed0c03dd15a2b6af9f8066263cd1306ee0263835542d15fc6a05039f95d1a",
+      "source_size_bytes": 537669,
+      "declared_md5": "0485b7a674c4d6f86b89c50714fc292c",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "8c18973eed2e9919d9d799b2bb9944828a6823ce2cefa7929233d83d4debe6e5"
+    },
+    {
+      "opaque_object_id": "06c56c91928de9eb2499dd10561d1499c3dceeb2e75146b315043538803c8a3e",
+      "name_sha256": "6239e34e5224317d54fca142ea989745d007d06ca71eb0e04b47656a7166c270",
+      "source_size_bytes": 207208878,
+      "declared_md5": "257efbb970a27c05a53ae319771fa8fb",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "829a677ae891d51971e0b49582d63940e9e64ecfcaf6aa5b373ab7cdd7169f64"
+    },
+    {
+      "opaque_object_id": "078a17fe2c346209a3bef3522e80381809c5a9bcc92399faf5697c82348be947",
+      "name_sha256": "baf7d267bfef22c98ba96ecc359de6f79fb45f7e681f254bfbb7de96ee3eac47",
+      "source_size_bytes": 390303,
+      "declared_md5": "49517b1734ba9ba49c8db7ed7d15b732",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "27d019332b1b8e75da7feb2d2361bbff36995a068b2751c2572c24c6241ffab1"
+    },
+    {
+      "opaque_object_id": "0c305619341509ddeebbd3c552627ebd34474930b9441c6db216c1eede1144e5",
+      "name_sha256": "eae35e7b2f113bab9a8a02f66c670dbb838bd855f3ee9d78c52e76996d0ecbe4",
+      "source_size_bytes": 530636432,
+      "declared_md5": "874fcbfe009f5153b79d337397677adf",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "daa1c28bda9449f8986acd4aee4d9513b075cde97817a85f02be480ff7faf5ea"
+    },
+    {
+      "opaque_object_id": "12311cdcf3683c0b35f8c88fe82414c65df22e1e1ffa5820708980527f3736c5",
+      "name_sha256": "bb6ceb3a72b8c195870a5c77b48923a8205d533deda8d898cf80c5cc244ee8d1",
+      "source_size_bytes": 268895976,
+      "declared_md5": "5984c7989dde53e8d136be565cac409c",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "a0e70c5fda55fbdc669e8065e04c330efdb971156392fc8271801f6433df734c"
+    },
+    {
+      "opaque_object_id": "167961a9458794f26393eb3b8c4344c3d839d2e51e65b9c49fa58ba453c4fc8f",
+      "name_sha256": "8da1801a08692e7e120a9626eafcacc6e797ca8d8b5124a33cb8ac27a277e8e9",
+      "source_size_bytes": 239715546,
+      "declared_md5": "6a8c8eb716f578427490602ee527b36d",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "a71245e1f1d38e020cb39fcacc3064171b9ad92434c2b34e8bb8d300dab44270"
+    },
+    {
+      "opaque_object_id": "1df99968012fff4dc4fd7f89a25f7017191f41e99456fc69f83e0293d29ea63d",
+      "name_sha256": "058d225c7bbf9b6173c85e4d29c321a1bda5663f1c1f99a043132052555e1a8c",
+      "source_size_bytes": 163005614,
+      "declared_md5": "ed7fd1f70c8367491482e6ce14da84e7",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "6d9a0c8732bd86bc8df61a435897cf42e7b9bc24b3d14506c237702a86103f49"
+    },
+    {
+      "opaque_object_id": "1e3fa0cc6466075df8d61daf7605032f7176635952bbc754c3f0efd6fd5598db",
+      "name_sha256": "b01eeed0ec6fc4f4799e44c7b4084e649d6eee4f1aca52ac935553ff82108398",
+      "source_size_bytes": 4466,
+      "declared_md5": "7a828b1016ca33301e34abddd1b31d3c",
+      "role": "provider_manifest",
+      "source_file_category": null,
+      "source_identity_sha256": null
+    },
+    {
+      "opaque_object_id": "1f776ecba94287f95293a7c2c12153b2fbf3c38f293b60e0fc25ee3a075babd6",
+      "name_sha256": "b769b824ba94d2d6bc508e04d64ab3883c85a3a5f5b9bd6214afe83cdb26494d",
+      "source_size_bytes": 9989,
+      "declared_md5": "5996266a129fa6c71d97a7638c7779f0",
+      "role": "indexed_metadata",
+      "source_file_category": "OTHER",
+      "source_identity_sha256": "4c6ccf0df4c7ed17975228352b8f53fe673950f17ee66e6fca5ef9a89142f234"
+    },
+    {
+      "opaque_object_id": "30ff7d2eab1405dddd0e81c86a3be640237a2ddc05179c95be1bb43b2526e47c",
+      "name_sha256": "23a9408f2f82e3ecc57ecc5cbf3b379e2d29da98764d530fc910d208a41dabc5",
+      "source_size_bytes": 164800232,
+      "declared_md5": "056803611e46a1741360cf2a7054903b",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "772eaa69719bc13ce11885524ec5dfa5cb106735e6bfcded14745d084836824c"
+    },
+    {
+      "opaque_object_id": "38d32380fa562ae151adb66bcdd47d8aaba0414851117b765c294393514b37c0",
+      "name_sha256": "11d3692b062067c7b27a8a960fdcafffad239f0f3f93095d54e43288480c67c3",
+      "source_size_bytes": 168591996,
+      "declared_md5": "b9a069aa42a5db905ae5ce504c6e4058",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "e82a681d55e1e7eedb92604b17346137f90179d1c293a3b2eccba2a489fd1e06"
+    },
+    {
+      "opaque_object_id": "40be7b6c9ddf0a4d91169725d8a024a163feaf73d70bfcccb72ea611ba4ebbb4",
+      "name_sha256": "ac3b4b826a86d2bdaba2c33a7a59034b55ccc6a0d781d74b350cbd90d28dabf1",
+      "source_size_bytes": 156888856,
+      "declared_md5": "a77412a3117b7dc37245eb389a554fb3",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "4299bcad89eb5f0d1ba58f30b57248210cf22dca5bed24a9d33d0107a17266ac"
+    },
+    {
+      "opaque_object_id": "521bc99fe21acb2efb85ffed8bf13c7c160f0d95b2229021f738438b42d7293a",
+      "name_sha256": "e5111ec304f6964dc3013bef2cf29dc32b8480b952d98d559d3fdd28f98ec3f7",
+      "source_size_bytes": 20526,
+      "declared_md5": "008d9f070a41bdfe79fa0886df72e65d",
+      "role": "community_metadata",
+      "source_file_category": "EXPERIMENTAL DESIGN",
+      "source_identity_sha256": "00cf021e5659626ffd0d9e0843efde357b99a39f9447a4a2bba4e9311b15ee8d"
+    },
+    {
+      "opaque_object_id": "58a7599ec32367b412a15591c7ae204187f00f48163753263c7b3e78410fab59",
+      "name_sha256": "9cb754b4c68da08133f07df56b741871a0ecfee73a5b5f9831860d13e7e18fa4",
+      "source_size_bytes": 315161788,
+      "declared_md5": "2d170120b93569f49a2ffe5a6ef768f7",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "5b71bc2d288e9826b4fd7c1efa39c835e923655e41701421739090017261e7b2"
+    },
+    {
+      "opaque_object_id": "5cac049a9e0863b904a77b6ec90295cc696654d053714132e251bd4f5df5921a",
+      "name_sha256": "dfe7161366b77c270bb1c42c5e8d400da2e7b04bd9b7ddcf9c9528f290379f32",
+      "source_size_bytes": 270963,
+      "declared_md5": "95e6f01da9b00dcff715011e3ceacd0b",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "5ef404e46a152f335dd4aa036138914a32520fe6f869e36ad0dad387be8b824f"
+    },
+    {
+      "opaque_object_id": "5d10fe013390f3a49b95e673074834955148ede557674f53d288752d74df45a0",
+      "name_sha256": "4b7fdabe25c8609a1b2865c4e78ad965bb9f8127f9e1a8e516af73c1fb892a1a",
+      "source_size_bytes": 215781258,
+      "declared_md5": "c3b2315d6309ea20d1b97b64ca4e9a24",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "07033e0a95a8a1c74609c54daf7f7f2c426a870477695f953cc8ad644002fb21"
+    },
+    {
+      "opaque_object_id": "6b9d6a80a8f3cf2eef07e5be4da85a05636916b25a194c1c5f3b5b5d3b395785",
+      "name_sha256": "7832b7ccc635149e2a77859010186a67fde41a4b2a80021ad1322d3ecce73d8f",
+      "source_size_bytes": 142878330,
+      "declared_md5": "9ac44099bc0cef22fdb3c13336e36744",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "0c79c712d46b0e9a30c1bf8537e8f0aff6fb23f63578ab4cf493a4a5aaa45bd6"
+    },
+    {
+      "opaque_object_id": "6c361ff4f9405724811e046369527c12cabe7cb9e079dbbcf7227ae014e609cb",
+      "name_sha256": "fe84eac72152c4dc8ad25d7791b66fed445c0f83ac3b6ba9dd920c53b14f292a",
+      "source_size_bytes": 758942,
+      "declared_md5": "47b7c319330822cf7a81fef249220a38",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "38bd1e3ee7eaa7e76560ba7430dd4e966d6d31fa837e2d8aaa71cd2a65f9a46d"
+    },
+    {
+      "opaque_object_id": "6d29aa630ad6cf16e553b0b7bbfc876ac909da580a934e11d20d6bd66a2fc023",
+      "name_sha256": "3b0055678333c34d72241effa56c32f9c61008331eebaca46aea909a29aa82b2",
+      "source_size_bytes": 165016,
+      "declared_md5": "fba064959bc65e06f2a8a67cc4603a41",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "72dfce94373ee898c0eeb822cdbb7c59efe8b3d293ab4bd1871b16f2107c2098"
+    },
+    {
+      "opaque_object_id": "7047e707d602f1744274a59bff16af0fde7461de9c398a97cec581fcb3cc232d",
+      "name_sha256": "83a6c0daa7887973c4dad3c3e957de02f10e8eccb3d6c4d87db008f6c62f1fe0",
+      "source_size_bytes": 4247029,
+      "declared_md5": "ee43ba871d05a185765af0dcdbf7216d",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "6ffda0e84dd4a4c3da684bb32731593e7a73b8c200667de4ae5dfbc8538f3def"
+    },
+    {
+      "opaque_object_id": "7f580a0c092fa0a1cc9a16c6ed56b5eea29c5dc94b8ab4d7286996772f88ba5f",
+      "name_sha256": "87c41a8dee4ffbb08eb2b23238263d9e4fc7d4bf1c6be532eed4ef4034df63c5",
+      "source_size_bytes": 3896,
+      "declared_md5": "c782f40e8ccff62f9a8869f8429b3f61",
+      "role": "provider_manifest",
+      "source_file_category": null,
+      "source_identity_sha256": null
+    },
+    {
+      "opaque_object_id": "94a6a8a7207c67c4ff74ca9eba4f89aa1be7c6c4a1d4fb0e7c6e3519365e9424",
+      "name_sha256": "aee8f2fdb986ba86f93947bf2ac3ecc82c32f1b6c7bec932440a900de21aae58",
+      "source_size_bytes": 2459748,
+      "declared_md5": "117fcbaa50befffb6db69331408498d8",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "cd9d27d850ff798b5927200ecf25af0c279d0ef4dd942eeb7f8748a00ff615a9"
+    },
+    {
+      "opaque_object_id": "b53b0fe0c3c4a5d9127f64f9e16890f4031181b65593bba83e31ec656f5c68b5",
+      "name_sha256": "f15f87794bac57ebbca4b856e8d29085bbdcebf8be1870ec0134b7b4e119f636",
+      "source_size_bytes": 159221336,
+      "declared_md5": "b1f1ae31a1f375a7702e1f797cf92a59",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "71700df51522bb78990d1256d57355230ef926d49170bdca6e48da323a6c8647"
+    },
+    {
+      "opaque_object_id": "c1eed806094fdcbda64d320a78bcd68cb439adb6afbd0935cf9dfc85fdaabf13",
+      "name_sha256": "e452140d97f7b4d0099513555996ef7410995cc025a0203dee7e6770ac86b4bd",
+      "source_size_bytes": 166761862,
+      "declared_md5": "f234293501a08ca33e2bf144148a1f3d",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "7365b5c30f5e2d23c69d0cfa0233fc8aeb10eedd8d7a6e97963c980ff84b4479"
+    },
+    {
+      "opaque_object_id": "c3cd8302ac0786ef0a2e23b96dfda0b5bf9b1f8a58937e965db4229af9e02fcd",
+      "name_sha256": "85726c20f03ad1229af70bfee22b725eee58749eef36312b44e3b76c6f8cf37c",
+      "source_size_bytes": 512548362,
+      "declared_md5": "2ea8f23ec1992e464271888cf12cd869",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "42f5a636612f56500cf59cffa80edded9be4aa9f143d55982a5bd629076b29b2"
+    },
+    {
+      "opaque_object_id": "c81d2c2202aa56ca972c5cb2eaa99c5e0c6ca4e8f8cce4b058f23a750a180f3c",
+      "name_sha256": "362d129602cc402a2381f533fc8eb96b3f7df1b36b601ed67cc749fbd9572a9f",
+      "source_size_bytes": 196452844,
+      "declared_md5": "0e984f5c8160bdd4036525b374043620",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "0c0bca481fa506083065fb555598205959445c9b7cd1de2cc3a9c08ac8eb3eb6"
+    },
+    {
+      "opaque_object_id": "c89fe615c80542c2914489dc3eeeaae5859d00f20a7c45ff11beb2767971ceec",
+      "name_sha256": "1899010c70fa385c11f580508db0aa034fc9f667148da595963a48dabb5c38da",
+      "source_size_bytes": 364332,
+      "declared_md5": "bcc59f15c8cd1a04f2bf286700645098",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "901911e7a5a6348e8d7f8de8e6d979fea7e846e0a7bacfb7bcc3ba037410f2b3"
+    },
+    {
+      "opaque_object_id": "cbd554cf6a140cb85ad7003450ca657863e48a18072d08e28e6c5fc4bc25354a",
+      "name_sha256": "30716de966d5696f70cf9d7c442c1990b950cd07e72bca1572ce64f352ea1a64",
+      "source_size_bytes": 430965154,
+      "declared_md5": "02db61a309b4f26b421906b484b15daa",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "c86bf27c2ad4e9e8a49d4b8846ed3b56d8b955a29c3b8b5016902e937642cc15"
+    },
+    {
+      "opaque_object_id": "cde7cdaa12bf62b589caaedf00d100b8553958131665e529645b31b9aa9b2770",
+      "name_sha256": "30dd16ae7689c021e91aee9feb85942a5f05eeba746960357e61222aeabbf8c1",
+      "source_size_bytes": 2975931,
+      "declared_md5": "03eaea47dcd70503652d645a20de0608",
+      "role": "search_original",
+      "source_file_category": "SEARCH",
+      "source_identity_sha256": "031bfce1ed1d8b09963331808e2ae0d5061dfa5703bbb41e094cdcd2bf66f266"
+    },
+    {
+      "opaque_object_id": "d3746934b65c788428e384215fe58c9b73333ea7a131c6557695edbec3dffe78",
+      "name_sha256": "4f646eb8856559d0ae388a6110ddf3b8926d5386ffcd0bb37511e24c62917702",
+      "source_size_bytes": 153895066,
+      "declared_md5": "9646788d8f182ade1718cdf64dc476c5",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "eaf31766b356ca00c1e6de574dc35b2b72c3db05dd8b82c9d78187c47c3a33ff"
+    },
+    {
+      "opaque_object_id": "d4b79e8ccfa7856ca628d6a6d869614fcbb6ed8f40a2c325d34c9418145787e5",
+      "name_sha256": "59db833515c79b20b5461fbb29a88731f18a895ab7ce3db82a49cac84c10b31e",
+      "source_size_bytes": 401136910,
+      "declared_md5": "b13eaf372e3109791f15e8037afa12e0",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "ec469d509d31e23520573a1ea7f97269486ddd79e4b9f370be21148ae91df1e5"
+    },
+    {
+      "opaque_object_id": "e3a245581f991751434505093730f4b6d62f7ccc54ff5e0e43d630720e7e7ab0",
+      "name_sha256": "e610961d5d3b87fc547b40b5831a5f6b61e24cd7cfc63dacf5dc182e2f498a4c",
+      "source_size_bytes": 347635010,
+      "declared_md5": "1ae17402a9b2004ab1c45c29176fe895",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "87f87d3c01aeb617c953b9d3c0729ae98116b0158fe1bdbb57be901e061b54a1"
+    },
+    {
+      "opaque_object_id": "eb26d0d43ce72a3972beda258f246b9ce133032a4d52f111020cc183affb768d",
+      "name_sha256": "1fea6c6aa12f3cf713933b3e94edaf66e4cbc07133f61b4f09c761ff15a7e3e7",
+      "source_size_bytes": 155191734,
+      "declared_md5": "2eed02760fea347b43413defbf40a170",
+      "role": "raw_original",
+      "source_file_category": "RAW",
+      "source_identity_sha256": "143c733c5e2785798561b911c6170082ff64a3672ac4a05485d903677e6317f3"
+    }
+  ],
+  "limits": {
+    "max_group_bytes": 4000000000,
+    "max_object_bytes": 530636432,
+    "max_metadata_bytes": 16384,
+    "reserve_bytes": 2000000000,
+    "qualification_timeout_seconds": 900,
+    "group_timeout_seconds": 420,
+    "object_timeout_seconds": 420,
+    "metadata_timeout_seconds": 60,
+    "retries": 1
+  },
+  "companion_rule": "README.txt and checksum.txt are provider manifests, not additional assay data files. The community SDRF and indexed workbook retain distinct metadata roles.",
+  "preservation_boundary": "The historical README's spaced workbook name is retained as source metadata; current indexed, directory and MD5 identities bind the current file. Raw payloads are temporary and never uploaded by this receiver.",
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "publication": false,
+  "full_source_backup_complete": false,
+  "scientific_admission": false,
+  "receiving_outcomes": {
+    "selection_failure": "Qualification failed; both groups remain held without payload attempts.",
+    "group_failure": "Retain each attempted object's numeric transfer, comparison and cleanup outcome; the group is incomplete if any object does not qualify.",
+    "group_independence": "A failed or exhausted first group does not erase or prevent the second group's observations while its total time budget remains.",
+    "success": "Qualification is qualified only when both groups qualify every selected whole object, including distinct metadata companions.",
+    "cleanup_failure": "The affected object fails; an occupied temporary path prevents later payload requests and remains for outer owned-work cleanup.",
+    "publication_credit": false,
+    "scientific_admission": false
+  }
+}

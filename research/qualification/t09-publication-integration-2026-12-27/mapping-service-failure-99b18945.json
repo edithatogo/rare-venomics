@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_retained_synthetic_mapping_service_failure",
+  "repository": "edithatogo/rare-venomics",
+  "head": "99b1894549d3d61789cc475054c7245686cf34e3",
+  "evaluation_revision": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+  "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+  "run_id": 52119813177,
+  "run_attempt": 1,
+  "job_id": 161161814577,
+  "job_conclusion": "failure",
+  "failed_step": "Compare exact synthetic mapping rules with unchanged C and R",
+  "artifact_id": 17980431244,
+  "artifact_size_bytes": 28172,
+  "artifact_sha256": "c039878808d350a09b51bf50598c1dd866e8a59901b4f8d4c024b8e4910fb91f",
+  "member_count": 24,
+  "expanded_bytes": 122269,
+  "all_zip_member_crcs_sizes_and_hashes_verified_in_ram": true,
+  "members": [
+    {
+      "path": "exchange/eligible/design.csv",
+      "size_bytes": 139,
+      "sha256": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+      "crc32_unsigned": 760595292
+    },
+    {
+      "path": "exchange/eligible/input_log2.csv",
+      "size_bytes": 375,
+      "sha256": "68b52b62b2d66ab95d97fec3ed3e8c2a07846484b6fe4225f469a23367101429",
+      "crc32_unsigned": 943119914
+    },
+    {
+      "path": "exchange/eligible/contrasts.csv",
+      "size_bytes": 48,
+      "sha256": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+      "crc32_unsigned": 2251245722
+    },
+    {
+      "path": "exchange/eligible/selection.json",
+      "size_bytes": 1164,
+      "sha256": "a42f87d625763f393f61729b0a9dc716f174cea2646231ee487a3aa6cdfc3ce5",
+      "crc32_unsigned": 3803676965
+    },
+    {
+      "path": "exchange/input/contrasts.csv",
+      "size_bytes": 48,
+      "sha256": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+      "crc32_unsigned": 2251245722
+    },
+    {
+      "path": "exchange/input/cell_status.csv",
+      "size_bytes": 5196,
+      "sha256": "7eb13b0892a9c7cb5624513b2dbfc2d3fce088642b0c5af6c8967ef80182884c",
+      "crc32_unsigned": 3794530639
+    },
+    {
+      "path": "exchange/input/design.csv",
+      "size_bytes": 139,
+      "sha256": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+      "crc32_unsigned": 760595292
+    },
+    {
+      "path": "exchange/full-fixture-rejection.log",
+      "size_bytes": 1612,
+      "sha256": "ef8e29dd99862101697ec455aaf623d00d54a7c499cf7bea8b3020d815bcbd51",
+      "crc32_unsigned": 2503096694
+    },
+    {
+      "path": "exchange/input/input_contract.json",
+      "size_bytes": 237,
+      "sha256": "5a59a0e68eb7ed42dfd87dac9d5bb48fb259c864b3726d60d9a6578b7b135b96",
+      "crc32_unsigned": 169366920
+    },
+    {
+      "path": "exchange/input/input_log2.csv",
+      "size_bytes": 484,
+      "sha256": "570692bdedcf204ce7391fec661d4e7658df1706268b44e57e0d68f55fe7cef0",
+      "crc32_unsigned": 3708088664
+    },
+    {
+      "path": "exchange/limma-consumer.log",
+      "size_bytes": 368,
+      "sha256": "a65c46833616fa9db94c14c577f7c2f739130011d8601c9ffabd7ff7e2367780",
+      "crc32_unsigned": 4205069162
+    },
+    {
+      "path": "exchange/receipt.json",
+      "size_bytes": 7042,
+      "sha256": "63d544a670d7fafc7558e6917562a93bc09a1a8127cc09e8cc60d843a5d6dcae",
+      "crc32_unsigned": 1305604142
+    },
+    {
+      "path": "exchange/received/estimates.csv",
+      "size_bytes": 1808,
+      "sha256": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+      "crc32_unsigned": 3621384422
+    },
+    {
+      "path": "exchange/received/metadata.json",
+      "size_bytes": 1211,
+      "sha256": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+      "crc32_unsigned": 2958817143
+    },
+    {
+      "path": "exchange/typed-input.log",
+      "size_bytes": 1003,
+      "sha256": "9a14c1ab13d2230569895f9781a85cd5279f56ef073770a07a70decbbbff4fa2",
+      "crc32_unsigned": 3238563901
+    },
+    {
+      "path": "mapping-comparison/input/mapping.tsv",
+      "size_bytes": 250,
+      "sha256": "2e4445072ccf82362419737ae252ee6197214486d1bd1e4338538873f75903a3",
+      "crc32_unsigned": 3830504970
+    },
+    {
+      "path": "mapping-comparison/input/source.ordering.tsv",
+      "size_bytes": 217,
+      "sha256": "1e1c07348c20d28b20faeda56bcf308df39d60d7d8463fd621d1598859a76216",
+      "crc32_unsigned": 982013011
+    },
+    {
+      "path": "mapping-comparison/input/target.ordering.tsv",
+      "size_bytes": 137,
+      "sha256": "bc342ff2b490dd311536e67caa21699e1e9dc344e184e169a915a3ccbaf7ce60",
+      "crc32_unsigned": 1858735168
+    },
+    {
+      "path": "mapping-comparison/input/values.tsv",
+      "size_bytes": 209,
+      "sha256": "1cf0ad45683fa3564e9ecc6926b5e3bbc97b896f3ae00e56b86bc39eecd472ec",
+      "crc32_unsigned": 1122834820
+    },
+    {
+      "path": "mapping-comparison/receipt.json",
+      "size_bytes": 651,
+      "sha256": "4db8394b1dfc3c5fa45a53a1697fe7304562ecee575487d59d00d4b081644c63",
+      "crc32_unsigned": 1758492059
+    },
+    {
+      "path": "mapping-setup/native-build.log",
+      "size_bytes": 30398,
+      "sha256": "a377b1298c14d9a98dd816af5baabd46f473cc6782c61f6e6f13b4bbc70697f5",
+      "crc32_unsigned": 2201213194
+    },
+    {
+      "path": "mapping-setup/runtime-install.log",
+      "size_bytes": 19080,
+      "sha256": "abf11b6d3448f8fa00d25d5309568bab04342c1376715099e07971624eacf426",
+      "crc32_unsigned": 857844667
+    },
+    {
+      "path": "mapping-setup/technical-r-parse.log",
+      "size_bytes": 11572,
+      "sha256": "b1c28e03d1878b9421de3b475dd53977a355c8d644e3cc6dbc658a89d976fe7e",
+      "crc32_unsigned": 2176316441
+    },
+    {
+      "path": "statistical-receipt.json",
+      "size_bytes": 38881,
+      "sha256": "559b19d1dce2c4231bba7e8fc87a343082128277f28679e5a3cf2a63c8490328",
+      "crc32_unsigned": 4211994907
+    }
+  ],
+  "mapping_receipt": {
+    "schema_version": 1,
+    "scope": "invented_mapping_fixture_only",
+    "status": "failed",
+    "candidate_revision": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+    "contract_sha256": "8adca2e76794f9f3d70aaf956e2617ca9e8d8e581e1e52ab1710b6b5ef8d1a44",
+    "fixture_sha256": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+    "runtime_lock_sha256": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+    "github_run_id": "52119813177",
+    "scientific_admission": false,
+    "production_mapping_qualified": false,
+    "raw_array_parity": false,
+    "error_type": "HTTPError",
+    "error": "HTTP Error 503: Backend.max_conn reached"
+  },
+  "interpretation": "The mapping comparison stopped with the observed HTTP 503 Backend.max_conn reached service error. No functional mapping comparison pass or mismatch is inferred. Retain the original failed attempt and use the next ordinary hosted run; no algorithm, reference, tolerance or guard change is proposed.",
+  "original_data_requested_outside_actions": false,
+  "local_project_execution": false,
+  "scientific_admission": false,
+  "member_crc32_representation": "unsigned_32_bit_integer"
+}
