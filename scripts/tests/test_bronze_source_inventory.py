@@ -576,6 +576,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             receipt = self.native_case(0, False, True)
         qualify.assert_not_called()
         self.assertNotIn("payload_qualification", receipt)
+        self.assertNotIn("companion_qualification", receipt)
         self.assertNotIn("temporary_originals_cleanup_complete", receipt)
 
     def test_optional_qualification_reuses_live_native_cache_before_cleanup(self):
@@ -599,6 +600,44 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertEqual(receipt["complete_primary_response_count"], 1)
         self.assertEqual(receipt["payload_qualification"]["status"], "qualified")
         self.assertTrue(receipt["temporary_originals_cleanup_complete"])
+
+    def test_outer_cleanup_preserves_failed_companion_receipt_and_removes_its_temporary_file(self):
+        contract = inv.load_pxd016503_companion_contract(ROOT)
+        payload = SYNTHETIC_OPAQUE_MARKER.encode().ljust(1330, b"x")
+        contract["declared_checksum"] = hashlib.md5(payload, usedforsecurity=False).hexdigest()
+        original_unlink = Path.unlink
+
+        def download(source, path, _batch, *, observations):
+            observations.append({"number": 1, "received_bytes": len(payload)})
+            path.write_bytes(payload)
+            return source.url
+
+        def fail_file_cleanup(path, *args, **kwargs):
+            if path == self.work / "temporary-object" and path.exists():
+                raise OSError(SYNTHETIC_OPAQUE_MARKER)
+            return original_unlink(path, *args, **kwargs)
+
+        def qualify(work, _metadata, receipt):
+            receipt["payload_qualification"] = {"status": "qualified"}
+            inv.qualify_pxd016503_companion(work, receipt, selection_verified=True)
+
+        with (
+            patch.object(inv, "qualify_pxd016503", side_effect=qualify),
+            patch.object(inv, "load_pxd016503_companion_contract", return_value=contract),
+            patch.object(inv.acquisition, "download", side_effect=download),
+            patch.object(inv.shutil, "disk_usage") as disk,
+            patch.object(Path, "unlink", fail_file_cleanup),
+        ):
+            disk.return_value.free = 10_000_000_000
+            receipt = self.native_case(0, False, False, qualify_payloads=True)
+        companion = receipt["companion_qualification"]
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(companion["failure_stage"], "companion_cleanup")
+        self.assertEqual(companion["transferred_bytes"], len(payload))
+        self.assertFalse(companion["temporary_object_removed"])
+        self.assertTrue(receipt["temporary_originals_cleanup_complete"])
+        self.assertEqual(receipt["payload_qualification"]["status"], "qualified")
+        self.assertFalse(self.work.exists())
 
     def test_runtime_and_launch_failures_clean_private_work(self):
         for runtime in (SYNTHETIC_OPAQUE_MARKER, RUNTIME):
@@ -933,6 +972,7 @@ class Pxd016503QualificationTests(unittest.TestCase):
         stdout, stderr = io.StringIO(), io.StringIO()
         with (
             patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+            patch.object(inv, "qualify_pxd016503_companion"),
             patch.object(
                 inv.acquisition, "download", side_effect=downloader or self.download
             ) as get,
@@ -1291,6 +1331,10 @@ class Pxd016503QualificationTests(unittest.TestCase):
                 self.assertEqual(qualification["failure_stage"], stage)
                 self.assertEqual(qualification["error_code"], code)
                 self.assertFalse(self.metadata["payloads_downloaded"])
+                companion = report["companion_qualification"]
+                self.assertEqual(companion["status"], "held")
+                self.assertFalse(companion["source_selection_verified"])
+                self.assertFalse(companion["download_attempted"])
 
     def test_real_transport_preserves_retry_bytes_after_deleted_or_empty_output(self):
         for mode in ("partial-retry", "oversize"):
@@ -1326,6 +1370,7 @@ class Pxd016503QualificationTests(unittest.TestCase):
                 stdout, stderr = io.StringIO(), io.StringIO()
                 with (
                     patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                    patch.object(inv, "qualify_pxd016503_companion"),
                     patch.object(inv.acquisition.urllib.request, "build_opener") as build,
                     patch.object(inv.shutil, "disk_usage") as disk,
                     redirect_stdout(stdout),
@@ -1431,6 +1476,7 @@ class Pxd016503QualificationTests(unittest.TestCase):
         try:
             with (
                 patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                patch.object(inv, "qualify_pxd016503_companion"),
                 patch.object(inv.acquisition, "download", side_effect=blocked_download) as get,
                 patch.object(inv.shutil, "disk_usage") as disk,
                 redirect_stdout(stdout),
@@ -1459,18 +1505,334 @@ class Pxd016503QualificationTests(unittest.TestCase):
             inv.signal.setitimer(inv.signal.ITIMER_REAL, 0)
             inv.signal.signal(inv.signal.SIGALRM, previous)
 
+    def companion_fixture(self):
+        contract = inv.load_pxd016503_companion_contract(ROOT)
+        payload = SYNTHETIC_OPAQUE_MARKER.encode().ljust(1330, b"x")
+        contract["declared_checksum"] = hashlib.md5(payload, usedforsecurity=False).hexdigest()
+        return contract, payload
+
+    @staticmethod
+    def companion_response(payload, url=None):
+        response = io.BytesIO(payload)
+        response.geturl = lambda: url or inv.PXD016503_COMPANION_URL
+        response.getcode = lambda: 200
+        return response
+
+    def observe_companion(self, responses, *, contract=None, verified=True, free=10_000_000_000):
+        if contract is None:
+            contract, _ = self.companion_fixture()
+        report = {}
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with (
+            patch.object(inv, "load_pxd016503_companion_contract", return_value=contract),
+            patch.object(inv.acquisition.urllib.request, "build_opener") as build,
+            patch.object(inv.shutil, "disk_usage") as disk,
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+        ):
+            disk.return_value.free = free
+            build.return_value.open.side_effect = responses
+            inv.qualify_pxd016503_companion(self.work, report, selection_verified=verified)
+        self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
+        text = inv.encoded(report).decode()
+        for private in (SYNTHETIC_OPAQUE_MARKER, inv.PXD016503_COMPANION_URL, "README.txt"):
+            self.assertNotIn(private, text)
+        return report["companion_qualification"], build
+
+    def test_companion_contract_binds_provider_notice_without_data_file_credit(self):
+        contract = inv.load_pxd016503_companion_contract(ROOT)
+        self.assertIn(inv.PXD016503_COMPANION_CONTRACT, inv.CODE)
+        self.assertEqual(contract["source_url"], inv.PXD016503_COMPANION_URL)
+        self.assertEqual(contract["declared_bytes"], 1330)
+        self.assertEqual(contract["declared_checksum_algorithm"], "MD5")
+        self.assertEqual(contract["declared_checksum"], "d33a73f7ca8250b3c79be407f4da89e8")
+        self.assertEqual(contract["data_contract_sha256"], inv.PXD016503_CONTRACT_SHA256)
+        self.assertEqual(contract["source_file_credit"], 0)
+        self.assertEqual(contract["provider_metadata"]["indexed_data_files"], 12)
+        self.assertEqual(contract["provider_metadata"]["checksum_listed_deposit_objects"], 13)
+        self.assertEqual(contract["prior_notice_review"]["size_bytes"], 1329)
+        self.assertFalse(contract["prior_notice_review"]["matches_declared_bytes"])
+        self.assertEqual(contract["limits"]["timeout_seconds"], 60)
+        original = inv.load_pxd016503_contract(ROOT)
+        self.assertEqual(
+            (original["selected_count"], original["selected_bytes"]), (12, 1_900_055_265)
+        )
+
+    def test_companion_contract_tampering_and_changed_declarations_prevent_transfer(self):
+        root = self.base / "changed-companion-contract"
+        path = root / inv.PXD016503_COMPANION_CONTRACT
+        path.parent.mkdir(parents=True)
+        path.write_bytes((ROOT / inv.PXD016503_COMPANION_CONTRACT).read_bytes() + b" ")
+        report = {}
+        with patch.object(inv, "ROOT", root), patch.object(inv.acquisition, "download") as get:
+            inv.qualify_pxd016503_companion(self.work, report, selection_verified=True)
+        get.assert_not_called()
+        self.assertEqual(report["companion_qualification"]["failure_stage"], "companion_contract")
+        original = inv.load_pxd016503_companion_contract(ROOT)
+        changes = (
+            ("schema_version", True),
+            ("source_id", "PXD021060"),
+            ("source_url", "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER),
+            ("declared_bytes", 1331),
+            ("declared_checksum_algorithm", None),
+            ("declared_checksum", "0" * 32),
+            ("data_contract_sha256", "0" * 64),
+            ("opaque_object_id", SYNTHETIC_OPAQUE_MARKER),
+            ("limits", {"timeout_seconds": 61, "retries": 1, "reserve_bytes": 2_000_000_000}),
+            ("limits", {"timeout_seconds": 60, "retries": True, "reserve_bytes": 2_000_000_000}),
+            ("source_file_credit", 1),
+            ("publication", True),
+        )
+        for key, value in changes:
+            with self.subTest(key=key, value=value):
+                contract = copy.deepcopy(original)
+                contract[key] = value
+                report = {}
+                with (
+                    patch.object(inv.acquisition, "record", return_value=contract),
+                    patch.object(inv.acquisition, "download") as get,
+                ):
+                    inv.qualify_pxd016503_companion(self.work, report, selection_verified=True)
+                get.assert_not_called()
+                companion = report["companion_qualification"]
+                self.assertEqual(companion["status"], "failed")
+                self.assertEqual(companion["failure_stage"], "companion_contract")
+                self.assertFalse(companion["download_attempted"])
+                self.assertTrue(companion["temporary_object_removed"])
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(report).decode())
+
+    def test_unverified_selection_and_existing_original_prevent_companion_request(self):
+        report = {}
+        with (
+            patch.object(inv, "load_pxd016503_companion_contract") as contract,
+            patch.object(inv.acquisition, "download") as get,
+        ):
+            inv.qualify_pxd016503_companion(self.work, report, selection_verified=False)
+        contract.assert_not_called()
+        get.assert_not_called()
+        companion = report["companion_qualification"]
+        self.assertEqual(companion["status"], "held")
+        self.assertEqual(companion["reason"], "source_selection_not_validated")
+        self.assertFalse(companion["download_attempted"])
+        path = self.work / "temporary-object"
+        original = b"invented original retained after earlier cleanup failure"
+        path.write_bytes(original)
+        companion, build = self.observe_companion([])
+        build.assert_not_called()
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(companion["error_code"], "companion_temporary_path_occupied")
+        self.assertFalse(companion["download_attempted"])
+        self.assertFalse(companion["temporary_object_removed"])
+        self.assertNotIn("file_bytes_at_cleanup", companion)
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_companion_success_uses_explicit_md5_and_actual_transport_without_disclosure(self):
+        contract, payload = self.companion_fixture()
+        response = self.companion_response(payload)
+        with patch.object(inv.hashlib, "md5", wraps=hashlib.md5) as md5:
+            companion, build = self.observe_companion([response], contract=contract)
+        md5.assert_called_once_with(payload, usedforsecurity=False)
+        build.assert_called_once()
+        self.assertIsInstance(build.call_args.args[0], inv.acquisition.NoRedirect)
+        build.return_value.open.assert_called_once_with(inv.PXD016503_COMPANION_URL, timeout=60)
+        self.assertTrue(response.closed)
+        self.assertEqual(companion["status"], "qualified")
+        self.assertEqual(companion["observed_bytes"], len(payload))
+        self.assertEqual(companion["observed_sha256"], hashlib.sha256(payload).hexdigest())
+        self.assertEqual(companion["computed_md5"], contract["declared_checksum"])
+        self.assertEqual(companion["source_checksum_algorithm"], "MD5")
+        self.assertTrue(companion["declared_md5_matches"])
+        self.assertEqual(companion["transfer_attempts"], [{"number": 1, "received_bytes": 1330}])
+        self.assertEqual(companion["transferred_bytes"], 1330)
+        self.assertEqual(companion["file_bytes_at_cleanup"], 1330)
+        self.assertTrue(companion["temporary_object_removed"])
+        self.assertFalse((self.work / "temporary-object").exists())
+        self.assertEqual(companion["source_file_credit"], 0)
+        self.assertNotIn("qualified_count", companion)
+        for key in (
+            "contents_reviewed",
+            "disclosure_approved",
+            "publication",
+            "full_source_backup_complete",
+            "scientific_admission",
+        ):
+            self.assertFalse(companion[key])
+
+    def test_companion_changed_or_truncated_originals_fail_with_cleanup(self):
+        contract, payload = self.companion_fixture()
+        cases = (
+            (payload[:-1], "companion_size_mismatch"),
+            (b"z" + payload[1:], "companion_checksum_mismatch"),
+            (payload + b"x", "unexpected_error"),
+        )
+        for body, code in cases:
+            with self.subTest(size=len(body), code=code):
+                response = self.companion_response(body)
+                companion, _ = self.observe_companion([response], contract=contract)
+                self.assertEqual(companion["status"], "failed")
+                self.assertEqual(companion["error_code"], code)
+                self.assertEqual(companion["failure_stage"], "companion_measurement")
+                self.assertEqual(companion["transferred_bytes"], len(body))
+                self.assertTrue(companion["temporary_object_removed"])
+                self.assertFalse((self.work / "temporary-object").exists())
+                self.assertTrue(response.closed)
+                if code == "companion_checksum_mismatch":
+                    self.assertFalse(companion["declared_md5_matches"])
+                    self.assertEqual(companion["observed_sha256"], hashlib.sha256(body).hexdigest())
+
+    def test_companion_transport_refuses_redirects_before_reading_body(self):
+        _, payload = self.companion_fixture()
+        response = self.companion_response(
+            payload, "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER
+        )
+        response.read = Mock(side_effect=AssertionError("redirected body must not be read"))
+        companion, build = self.observe_companion([response])
+        handler = build.call_args.args[0]
+        self.assertIsInstance(handler, inv.acquisition.NoRedirect)
+        self.assertIsNone(handler.redirect_request(None, None, 302, "", {}, response.geturl()))
+        build.return_value.open.assert_called_once_with(inv.PXD016503_COMPANION_URL, timeout=60)
+        response.read.assert_not_called()
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(companion["transferred_bytes"], 0)
+        self.assertTrue(companion["temporary_object_removed"])
+        self.assertTrue(response.closed)
+
+    def test_companion_retry_accounts_for_deleted_partial_bytes(self):
+        response = self.companion_response(b"")
+        response.read = Mock(side_effect=[b"part", OSError(SYNTHETIC_OPAQUE_MARKER)])
+        companion, build = self.observe_companion([response, OSError(SYNTHETIC_OPAQUE_MARKER)])
+        self.assertEqual(build.return_value.open.call_count, 2)
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(
+            companion["transfer_attempts"],
+            [{"number": 1, "received_bytes": 4}, {"number": 2, "received_bytes": 0}],
+        )
+        self.assertEqual(companion["transferred_bytes"], 4)
+        self.assertNotIn("file_bytes_at_cleanup", companion)
+        self.assertTrue(companion["temporary_object_removed"])
+        self.assertFalse((self.work / "temporary-object").exists())
+        self.assertTrue(response.closed)
+
+    def test_companion_disk_hold_does_not_request_object(self):
+        companion, build = self.observe_companion([], free=0)
+        build.assert_not_called()
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(companion["error_code"], "payload_disk_reserve")
+        self.assertFalse(companion["download_attempted"])
+        self.assertEqual(companion["transferred_bytes"], 0)
+        self.assertTrue(companion["temporary_object_removed"])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires hosted Linux signal timers")
+    def test_companion_alarm_interrupts_blocking_reads_and_restores_handler(self):
+        self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+        previous = inv.signal.getsignal(inv.signal.SIGALRM)
+        response = self.companion_response(b"")
+        reads = 0
+
+        def blocked_read(_size):
+            nonlocal reads
+            reads += 1
+            if reads == 1:
+                return b"part"
+            inv.time.sleep(1)
+            return b""
+
+        response.read = blocked_read
+        deadline = inv.payload_deadline
+        with patch.object(
+            inv, "payload_deadline", side_effect=lambda _seconds: deadline(0.02)
+        ) as alarm:
+            companion, _ = self.observe_companion([response])
+        alarm.assert_called_once_with(60)
+        self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+        self.assertEqual(inv.signal.getsignal(inv.signal.SIGALRM), previous)
+        self.assertEqual(companion["status"], "failed")
+        self.assertEqual(companion["error_code"], "payload_time_budget")
+        self.assertEqual(companion["transferred_bytes"], 4)
+        self.assertEqual(companion["file_bytes_at_cleanup"], 4)
+        self.assertTrue(companion["temporary_object_removed"])
+        self.assertTrue(response.closed)
+
+    def test_companion_outcome_preserves_twelve_original_results(self):
+        for outcome in ("success", "companion-checksum", "data-transfer"):
+            with self.subTest(outcome=outcome):
+                self.fixture()
+                contract, payload = self.companion_fixture()
+                report, data_before = {}, {}
+                projection = copy.deepcopy(self.metadata["files"])
+
+                def download(
+                    source,
+                    path,
+                    batch,
+                    *,
+                    observations,
+                    mode=outcome,
+                    companion_body=payload,
+                    previous=data_before,
+                    receipt=report,
+                ):
+                    if batch.batch_id == "pxd016503-byte-qualification":
+                        if mode == "data-transfer":
+                            observations.append({"number": 1, "received_bytes": 0})
+                            raise OSError(SYNTHETIC_OPAQUE_MARKER)
+                        return self.download(source, path, batch, observations=observations)
+                    self.assertEqual(batch.batch_id, "pxd016503-companion-byte-qualification")
+                    self.assertEqual(len(receipt["payload_qualification"]["attempts"]), 12)
+                    previous.update(copy.deepcopy(receipt["payload_qualification"]))
+                    self.assertFalse(path.exists())
+                    body = companion_body
+                    if mode == "companion-checksum":
+                        body = b"z" + body[1:]
+                    observations.append({"number": 1, "received_bytes": len(body)})
+                    path.write_bytes(body)
+                    return source.url
+
+                with (
+                    patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                    patch.object(inv, "load_pxd016503_companion_contract", return_value=contract),
+                    patch.object(inv.acquisition, "download", side_effect=download) as get,
+                    patch.object(inv.shutil, "disk_usage") as disk,
+                    patch.object(inv.time, "monotonic", return_value=100),
+                ):
+                    disk.return_value.free = 10_000_000_000
+                    inv.qualify_pxd016503(self.work, self.metadata, report)
+                self.assertEqual(get.call_count, 13)
+                self.assertEqual(report["payload_qualification"], data_before)
+                self.assertEqual(self.metadata["files"], projection)
+                expected_count = 0 if outcome == "data-transfer" else 12
+                self.assertEqual(report["payload_qualification"]["qualified_count"], expected_count)
+                self.assertEqual(
+                    report["payload_qualification"]["qualified_bytes"],
+                    0 if outcome == "data-transfer" else self.contract["selected_bytes"],
+                )
+                companion = report["companion_qualification"]
+                expected = "failed" if outcome == "companion-checksum" else "qualified"
+                self.assertEqual(companion["status"], expected)
+                self.assertEqual(companion["source_file_credit"], 0)
+                self.assertEqual(companion["transferred_bytes"], 1330)
+                self.assertTrue(self.metadata["payloads_downloaded"])
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(report).decode())
+
     def test_main_default_and_optional_result_are_separate_from_metadata_success(self):
         cases = (
-            (False, None, "fixed_native_subset_enumerated", 0),
-            (True, "qualified", "fixed_native_subset_enumerated", 0),
-            (True, "incomplete", "fixed_native_subset_enumerated", 1),
-            (True, "failed", "fixed_native_subset_enumerated", 1),
-            (True, None, "fixed_native_subset_enumerated", 1),
-            (True, "qualified", "partial_metadata_inventory", 1),
+            (False, None, None, "fixed_native_subset_enumerated", 0),
+            (True, "qualified", "qualified", "fixed_native_subset_enumerated", 0),
+            (True, "qualified", "failed", "fixed_native_subset_enumerated", 1),
+            (True, "qualified", "held", "fixed_native_subset_enumerated", 1),
+            (True, "qualified", None, "fixed_native_subset_enumerated", 1),
+            (True, "incomplete", "qualified", "fixed_native_subset_enumerated", 1),
+            (True, "failed", "qualified", "fixed_native_subset_enumerated", 1),
+            (True, None, "qualified", "fixed_native_subset_enumerated", 1),
+            (True, "qualified", "qualified", "partial_metadata_inventory", 1),
         )
-        for index, (requested, payload_status, metadata_status, expected) in enumerate(cases):
+        for index, case in enumerate(cases):
+            requested, payload_status, companion_status, metadata_status, expected = case
             with self.subTest(
-                requested=requested, payload=payload_status, metadata=metadata_status
+                requested=requested,
+                payload=payload_status,
+                companion=companion_status,
+                metadata=metadata_status,
             ):
                 destination = self.base / f"main-{index}.json"
                 command = [
@@ -1493,6 +1855,7 @@ class Pxd016503QualificationTests(unittest.TestCase):
                     qualify_payloads=False,
                     expected_request=requested,
                     result=payload_status,
+                    companion_result=companion_status,
                     metadata_result=metadata_status,
                 ):
                     self.assertEqual(root, ROOT)
@@ -1501,6 +1864,8 @@ class Pxd016503QualificationTests(unittest.TestCase):
                     receipt["status"] = metadata_result
                     if result is not None:
                         receipt["payload_qualification"] = {"status": result}
+                    if companion_result is not None:
+                        receipt["companion_qualification"] = {"status": companion_result}
 
                 with (
                     patch.object(inv, "require_source") as guard,
@@ -1512,6 +1877,7 @@ class Pxd016503QualificationTests(unittest.TestCase):
                 receipt = json.loads(destination.read_bytes())
                 self.assertEqual(receipt["status"], metadata_status)
                 self.assertIn(inv.PXD016503_CONTRACT, receipt["source_bindings"])
+                self.assertIn(inv.PXD016503_COMPANION_CONTRACT, receipt["source_bindings"])
                 self.assertFalse(receipt["publication"])
                 self.assertFalse(receipt["scientific_admission"])
                 self.assertFalse(receipt["full_source_backup_complete"])

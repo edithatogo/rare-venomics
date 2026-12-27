@@ -7,8 +7,8 @@
   "implementation": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 42534,
-      "sha256": "22eda2d9f85e04fb51ab38d6e377aab0e91dccaab267bf6eb4b727171b0d091c"
+      "size_bytes": 49161,
+      "sha256": "fba47f317934f5eb0fed4c1b0a1699d610625c0430b6b6b158c8c7d3beae01bd"
     },
     {
       "path": "scripts/acquisition_batch.py",
@@ -22,8 +22,8 @@
     },
     {
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "size_bytes": 19586,
-      "sha256": "1f6f31e020d3803abf0b41b172fa01b86b5b1f0525e1b49985fe1578e4b40a62"
+      "size_bytes": 19585,
+      "sha256": "d87601a1805c227ab8a27cbf2454942593c8d54f9675b74949c4931f81686456"
     },
     {
       "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
@@ -32,8 +32,8 @@
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 83415,
-      "sha256": "05ddc4b08d428a818191e22f05697d921a774374828eb7facc36fe62374d79ab"
+      "size_bytes": 103603,
+      "sha256": "f1b8527e0ad9b37519763c94be5847a713dc104feb82f7413e5cba14ab1447bf"
     },
     {
       "path": "scripts/qisu_public_source.py",
@@ -44,6 +44,11 @@
       "path": "scripts/tests/test_qisu_public_source.py",
       "size_bytes": 23884,
       "sha256": "71478c0f31104ddf261e19291f8ea339b3d6aec2fa28f4d81dc86a5a8d8e4c88"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
     }
   ],
   "source_evidence": {
@@ -91,6 +96,50 @@
       "qualifier_selection_changed": false,
       "required_later_receiving": "Bind the companion's actual raw-byte identity and explicit preservation disposition before whole-deposit completeness; do not count a twelve-file qualifier alone as receipt of all thirteen public objects",
       "whole_source_completeness_established": false
+    },
+    "companion_implementation": {
+      "contract_path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+      "status": "source_reviewed_hosted_observation_pending",
+      "declared_bytes": 1330,
+      "provider_declared_algorithm": "MD5",
+      "provider_declared_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+      "separate_outcome": true,
+      "original_data_contract_changed": false,
+      "data_original_credit": 0,
+      "request_requires_original_source_selection_verified": true,
+      "timeout_seconds": 60,
+      "retries": 1,
+      "temporary_path_shared_sequentially": true,
+      "preexisting_original_is_not_deleted_or_attributed": true,
+      "actual_sha256_pending": true,
+      "contents_reviewed": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    "article_inventory_boundary": {
+      "reviewer": "/root/t09_scope_review",
+      "doi": "10.1016/j.jprot.2020.103680",
+      "pmid": "32028038",
+      "primary_preview_url": "https://www.sciencedirect.com/science/article/abs/pii/S1874391920300488",
+      "preview_representation": "Connector-extracted public preview text; not a complete article or HTTP wire-body receipt",
+      "preview_text_bytes": 14427,
+      "preview_text_sha256": "b1b9a5f618f6181590d6bcb4d557da689cd696752826716b866e9d2a4dc18fe9",
+      "additional_public_dataset_or_supplementary_object_identified": false,
+      "complete_article_supplement_inventory_observed": false,
+      "absence_of_other_objects_established": false,
+      "project_cc0_basis_unchanged": true,
+      "scope": "Proceed with exact thirteen-object PRIDE deposit receiving; retain the narrower incomplete article-inventory observation without inventing missing files or a private-data prerequisite"
+    },
+    "current_metadata_representation_check": {
+      "reviewer": "/root",
+      "project_response_bytes": 5541,
+      "project_response_sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+      "file_response_bytes": 13597,
+      "file_response_sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b",
+      "all_twelve_source_record_hashes_match": true,
+      "licence_value_hash_matches": true,
+      "kind": "Fresh connector-returned JSON strings; no original payload or hosted wire-body qualification"
     }
   },
   "reviewers": [
@@ -160,6 +209,33 @@
       "remaining_actionable_findings": 0,
       "scope": "22 observed Pyright diagnostics and both Ruff collapses; runtime guards, deadlines, transfer accounting and cleanup preserved",
       "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Companion receiver and synthetic regression author",
+      "revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+      "tests_preexisting": 44,
+      "tests_added": 11,
+      "tests_total": 55,
+      "project_execution": false
+    },
+    {
+      "agent": "/root/t09_scope_review",
+      "role": "Independent companion contract, receiver and regression review",
+      "reviewed_revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+      "reviewed_tree": "5014002fac70d9bb5c99c0865ddd58392bcde458",
+      "status": "approved_for_integration_and_hosted_validation",
+      "actionable_findings": 0,
+      "source_review_only": true
+    },
+    {
+      "agent": "/root/t07_next_ready",
+      "role": "Independent shared Markdown and current evidence integration review",
+      "reviewed_revision": "4135ffdd9acd6d04506080c314b4fb3b05ebc0f5",
+      "reviewed_tree": "7222fa843e250b79ac2731978d7f6da4f9b7cb90",
+      "status": "approved_for_serial_integration_hosted_receiving_pending",
+      "actionable_findings": 0,
+      "source_review_only": true
     }
   ],
   "findings": [
@@ -212,7 +288,7 @@
     }
   ],
   "execution": {
-    "authored_test_status": "Previous-source hosted tests passed; repaired current candidate awaits a new run",
+    "authored_test_status": "The parent c409 candidate passed hosted qualification; the added companion tests and combined candidate require a new run",
     "repository_execution_location": "GitHub Actions only",
     "local_repository_or_dataset_retention": false,
     "candidate_native_hook": null,
@@ -220,9 +296,10 @@
     "live_payload_observation": null
   },
   "required_next_evidence": [
-    "Current-base installed-hook replay and applicable hosted gates",
+    "Combined current-base installed-hook replay and applicable hosted gates",
     "Receiving-main source and gate verification",
-    "Explicit fixed-source hosted observation with original receipts"
+    "Explicit hosted observations for the twelve original data files, README companion and corrected QISU route",
+    "Independent receiving and exact reviewed publisher manifest before data publication"
   ],
   "publication": false,
   "disclosure_approved": false,
@@ -309,5 +386,73 @@
   ],
   "receiving_base_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
   "reviewed_type_repair_revision": "df95df94e4be7b3960a858881d717a8763299acc",
-  "reviewed_type_repair_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789"
+  "reviewed_type_repair_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789",
+  "reviewed_companion_revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+  "reviewed_companion_tree": "5014002fac70d9bb5c99c0865ddd58392bcde458",
+  "reviewed_markdown_integration_revision": "4135ffdd9acd6d04506080c314b4fb3b05ebc0f5",
+  "hosted_receiving_history": [
+    {
+      "candidate": {
+        "source_revision": "c409911eec65f26eead97e98fb72d2b1ee4ebe37",
+        "test_merge": "3935287f63df93c9b669f101d88f36512bdaee62",
+        "tree": "f40fd5a2f34064d25a67cdbf44029f446121b5e8",
+        "base": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+        "run": 52097863450,
+        "attempt": 1,
+        "artifact_id": 17972430353,
+        "artifact_bytes": 624978,
+        "artifact_sha256": "3f5f423e334254e6b5296ca49d0ada5e1ed48bf40055fec2c2a31a3b76a38271",
+        "artifact_members": 64,
+        "expanded_bytes": 7374188,
+        "crc_verified": true,
+        "receipt_sha256": "781ab04757837aeaaa9035f805c739bb50cf037a75d978c5c39304902e1ca872",
+        "source_tree_sha256": "87cc94122472a141bd3dd234fc83fbe05a1fad698a120ad20c34b88b0e4917fb",
+        "checks": 44,
+        "checks_passed": 44,
+        "full_scope": true,
+        "exemptions": 0,
+        "native_hook": {
+          "sha256": "c1ceb29b185dedcaa336022874f12b975b7fa946087db78e58343b9993f188fb",
+          "value": {
+            "base": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+            "candidate": "3935287f63df93c9b669f101d88f36512bdaee62",
+            "tree": "f40fd5a2f34064d25a67cdbf44029f446121b5e8",
+            "replay_commit": "8c9af95e1e2884d48452839a85a959ceb8877457",
+            "hook_passed": true
+          }
+        },
+        "harness_tests": 3216,
+        "harness_skips": 5,
+        "isolated_tests": [
+          12,
+          16
+        ],
+        "publisher_tests": 515,
+        "patch_coverage_percent": 100
+      },
+      "received_base": {
+        "source_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+        "run": 52096984908,
+        "attempt": 2,
+        "artifact_id": 17971242907,
+        "artifact_bytes": 621425,
+        "artifact_sha256": "8da6b62f790e3acebc00e8cecb940c76d4cbdfd402e7eb4f583bc5731818619b",
+        "artifact_members": 62,
+        "expanded_bytes": 7350732,
+        "crc_verified": true,
+        "receipt_sha256": "b0ef6ec85b32c88cd5b5dc8eb73be4306cb96d7fafab9b98bbfa0187a1b9b611",
+        "checks": 44,
+        "checks_passed": 44,
+        "harness_tests": 3192,
+        "harness_skips": 5,
+        "publisher_tests": 515,
+        "installed_hook_replay": "Skipped on push; candidate replay is separate",
+        "first_attempt": "Failed and retained; not overwritten by attempt2",
+        "publisher_run": 52096984923,
+        "publisher_attempt": 1,
+        "publisher_status": "Failed at prerequisite; publish skipped",
+        "publisher_reason": "Strict CI completed without success: failure"
+      }
+    }
+  ]
 }

@@ -3,9 +3,10 @@
 ## Scope
 
 This T09 increment measures the twelve original objects in the independently
-received PRIDE file inventory. Six are declared RAW objects and six SEARCH
-objects, totalling 1,900,055,265 bytes. The source catalogue identifies nonhuman
-snake venom. The reviewed provider project declaration is CC0.
+received PRIDE file inventory, followed by the provider README companion. Six
+data objects are declared RAW and six SEARCH, totalling 1,900,055,265 bytes. The
+separate README is declared as 1,330 bytes. The source catalogue identifies
+nonhuman snake venom. The reviewed provider project declaration is CC0.
 
 The implementation extends the existing Rust catalogue and its Python receiving
 wrapper. The native invocation, seven-source metadata selection and acquisition
@@ -66,12 +67,36 @@ from the receipt. The outer cleanup also removes provider responses, native
 output and build files. It emits only the existing exclusive receipt artifact,
 with a separate `payload_qualification` section keyed by opaque object IDs.
 
+## Separate README observation
+
+[companion-contract.json](companion-contract.json) binds the exact provider
+manifest separately from the unchanged twelve-object data contract. Its
+1,330-byte length and explicit MD5 declaration come from the provider checksum
+inventory. The earlier 1,329-byte normalized notice text remains a different
+representation and is never used as an original-byte receipt.
+
+The companion request follows the twelve-file phase and requires its project,
+CC0 and complete source-selection validation to have succeeded. It uses the same
+fixed HTTPS acquisition adapter, one retry, a 2 GB disk reserve and the same
+single temporary path. A separate real 60-second alarm bounds its transfer and
+hash checks. An original left by an earlier cleanup failure blocks this request;
+the companion does not delete or claim that original.
+
+The receiver measures the original length and SHA-256 and checks the explicit
+provider MD5 with `usedforsecurity=False`. It reports numeric retry bytes and
+cleanup in a separate `companion_qualification` receipt. It contributes no
+scientific data-file credit. A companion failure preserves all twelve-file
+results; data-transfer failures likewise preserve an independent companion
+observation once source selection has been validated. The optional CLI succeeds
+only when metadata enumeration and both byte-observation phases qualify.
+
 ## Acceptance boundary
 
-A successful observation establishes the byte identities of the twelve selected
-objects. Incomplete transfers, checksum mismatches, changed source declarations,
-resource holds and cleanup failures remain explicit. Partial successes remain in
-the receipt when another object or source fails.
+A successful data-phase observation establishes the byte identities of the
+twelve selected data objects. The companion has its own independent outcome.
+Incomplete transfers, checksum mismatches, changed source declarations, resource
+holds and cleanup failures remain explicit. Partial successes remain in the
+receipt when another object or source fails.
 
 This increment does not unpack or execute originals and does not claim content
 review. Disclosure approval, public retention, whole-source completeness and
@@ -84,8 +109,9 @@ separate provider checksum inventory lists thirteen public deposit objects: the
 same twelve data files and a 1,330-byte README manifest. The README names only
 those twelve data files and contains no additional licence or restriction notice
 in the source reader's returned text. That normalized representation is not an
-exact byte receipt. The README requires its own raw-byte identity and explicit
-preservation disposition before whole-deposit completeness can be claimed. The
+exact byte receipt. The README receiver supplies its raw-byte identity; an
+actual successful hosted observation and explicit preservation disposition are
+still required before whole-deposit completeness can be claimed. The
 twelve-object contract remains unchanged.
 
 These inventories describe the submitted deposit. They do not establish that
