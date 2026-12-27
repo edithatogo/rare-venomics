@@ -52,5 +52,64 @@
   },
   "status": "bounded_implementation_reviewed",
   "hosted_recovery_proven": false,
-  "accepts_science": false
+  "accepts_science": false,
+  "integration_review": {
+    "head": "b801aea8bfc80580535adb7eda5446cbf011ebd2",
+    "base": "621ffdcd80c463ba699364dd240fad8809282955",
+    "tree": "38a0111028c8216616964a891cb55d23cd426866",
+    "mode": "Independent read-only GitHub reviews by two agents",
+    "changes": [
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "reviewed": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb",
+        "updated": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "reviewed": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178",
+        "updated": "1f8025e0bd39d59ba4395c1878747e3bb396abbb640e13d955154fca64d73c1e"
+      },
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "reviewed": "f438906f5ee83244d133a3c83252d2f4b5f9db37a343186ac4dd8fe0ecca0476",
+        "updated": "b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "reviewed": "cdde55523b129518d90068de4bc6810ca2f5fd8bcf10ba58bf05e6887260f3e6",
+        "updated": "3cbc39a035d3ee179ddcd90d0f5809ceb34e79e44e17ad2932fff5d6761aebc7"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "reviewed": "feda4177a461bde84c46705e75bb75bdc1f77a55fe6050c3ef3474509f2bd50a",
+        "updated": "7e9d1272554db272a4e8b3f777e1519ee42b296b761cc956aff58be6bbf55a3f"
+      },
+      {
+        "path": "research/experiments/source-delivery.md",
+        "reviewed": "4c23140e97bf5b535db546db964aedbe14f04e174de9eb27a0ef101eccbf0221",
+        "updated": "3fe5b0f3fba4af5be27b454b09d3cb686d498a0647283a96369b0c42d100e3eb"
+      }
+    ],
+    "findings": [
+      {
+        "role": "R04",
+        "observation": "The aggregate log could omit the warning for an archive-only selection.",
+        "repair": "Keep the scope line. Check complete and restricted logs with process exits zero and one."
+      },
+      {
+        "role": "R04",
+        "observation": "A substituted Hub path could pass a cardinality check before independent inventory.",
+        "repair": "Reject unexpected paths before publication. Require set equality for reuse and test substitutions for data, manifest and provenance."
+      },
+      {
+        "role": "R06",
+        "observation": "The 14 paths had one writer. The source inventory retained its three decisions. The original pipe preserved both exit codes.",
+        "limit": "The prior PR base was stale in GitHub metadata. Require a new installed-hook run on current main."
+      }
+    ],
+    "previous_run": 52166627009,
+    "reported_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "previous_run_credited": false,
+    "live_transfer_verified": false
+  }
 }

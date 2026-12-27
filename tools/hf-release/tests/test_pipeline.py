@@ -321,6 +321,31 @@ class TransportTests(unittest.TestCase):
         )
         self.assertEqual(json.loads(previous)["source_revision"], SOURCE)
 
+    def test_equal_length_inventory_cannot_substitute_an_unexpected_path(self):
+        self.publish()
+        extra = "other-release/unrelated.json"
+        self.hub.seed({extra: b"{}"})
+        original = self.hub.get_paths_info
+
+        def substitute(repo, paths, **kwargs):
+            returned = [extra if path == missing else path for path in paths]
+            return original(repo, returned, **kwargs)
+
+        for missing in (
+            self.row["path_in_repo"],
+            "releases/test/manifest.json",
+            "releases/test/provenance.json",
+        ):
+            receipt = {}
+            with (
+                self.subTest(missing=missing),
+                patch.object(self.hub, "get_paths_info", side_effect=substitute),
+                self.assertRaisesRegex(pub.ReleaseError, "unexpected object"),
+            ):
+                self.publish(receipt=receipt)
+            self.assertEqual(receipt["status"], "started")
+            self.assertEqual(len(self.hub.calls), 1)
+
     def test_partial_exact_release_adds_only_missing_paths(self):
         self.hub.seed({self.row["path_in_repo"]: self.data})
         result = self.publish()

@@ -583,14 +583,12 @@ def publish_input(
     result["hub_parent_commit"] = parent
     expected = expectations(plan, release, data_root)
     provenance_path = pub.generated_paths(release.manifest)[1]
+    requested = {p.path_in_repo for p in expected} | {provenance_path}
     infos = read_api.get_paths_info(
-        pub.HUB_REPOSITORY,
-        [p.path_in_repo for p in expected] + [provenance_path],
-        repo_type="dataset",
-        revision=parent,
+        pub.HUB_REPOSITORY, sorted(requested), repo_type="dataset", revision=parent
     )
     occupied = {item.path for item in infos if isinstance(item, RepoFile)}
-    if len(occupied) != len(infos):
+    if len(occupied) != len(infos) or not occupied.issubset(requested):
         raise pub.ReleaseError("remote release contains an unexpected object")
     existing = [p for p in expected if p.path_in_repo in occupied]
     replacements: set[str] = set()
@@ -626,7 +624,7 @@ def publish_input(
         if provenance_path in occupied
         else None
     )
-    if len(occupied) == len(expected) + 1 and not replacements:
+    if occupied == requested and not replacements:
         result.update(
             status="already_published_verified",
             hub_verified_revision=parent,

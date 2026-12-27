@@ -381,7 +381,7 @@ jobs:
             --scope "$BRONZE_SCOPE" --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \
             --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" |
             tee -a "$GITHUB_STEP_SUMMARY" |
-            awk '/^[*][*]Registered transfers / || /^Newly published / || /^\[Inventory revision /'
+            awk '/^[*][*](Scope limited|Registered transfers) / || /^Newly published / || /^\[Inventory revision /'
       - name: Preserve Bronze receipts before downstream processing
         id: bronze_artifact
         continue-on-error: true

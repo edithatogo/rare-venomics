@@ -145,8 +145,13 @@ revision directly. The next eligible main push or scheduled run rechecks
 the registered inputs against the Hub. It never treats a partial receipt as
 permission to skip a file or to mark the archive complete.
 
-The Actions job log repeats the registered transfer totals, publication counts
-and inventory revision from the public step summary. The filter excludes
+On every read, reject unexpected paths even when the response length
+matches. An already published release must match the requested object
+paths, including provenance, before it can receive transfer credit.
+
+The Actions job log repeats the registered transfer totals, publication
+counts and inventory revision from the public step summary. The log keeps
+the scope warning for a limited preservation batch. The filter excludes
 individual release rows. The step retains the original exit status on a
 failed reconciliation even if the summary was written. Check the pinned
 objects independently before claiming transfer. A missing summary leaves
