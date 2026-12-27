@@ -48,7 +48,6 @@ The 20 December through 2 January observation window is assessed on
 3 January 2027 at 13:17 Australia/Brisbane. Only eligible scheduled,
 source-matched observations count; an assessment date does not promise a pass.
 
-
 ## 26 December 2026: Rust expansion review intake
 
 ### Purpose and receiving boundary
@@ -1917,7 +1916,7 @@ tie handling. Keep the same underlying draws for declared paired comparisons.
 | Cell family | Layout and selection | Planned trials |
 | --- | --- | ---: |
 | Global null | Each of four layouts, fixed threshold | 4 x 512 |
-| Global null | Combined probe-number/shared layout, fixed top five percent | 512 |
+| Global null | Combined layout, fixed top five percent | 512 |
 | Weak and strong effects | Combined layout, each selection rule | 4 x 128 |
 | Total | Nine fixed cells | 3,072 |
 
