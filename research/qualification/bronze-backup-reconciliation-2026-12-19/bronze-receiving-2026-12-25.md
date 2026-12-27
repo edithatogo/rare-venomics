@@ -37,10 +37,15 @@ excluded pending separate rights, identity and content review.
 Use **Publish reviewed medallion release** on trusted `main` after successful
 Strict CI for that commit. Choose one of the following targets.
 
-| Target | What the job checks |
-| --- | --- |
-| `hosted-pipeline` | All registered inputs, including the two new reference files. Every release must have its own exact disposition. The ordinary workflow continues to run its existing downstream steps. |
-| `hosted-archive` | Only the four approved preservation manifests covering eight original supplements. The publisher and inventory receive the same release IDs. No analysis or additional publication runs. |
+- Target: `hosted-pipeline`
+  - What the job checks: All registered inputs, including the two new
+    reference files. Every release must have its own exact disposition. The
+    ordinary workflow continues to run its existing downstream steps.
+
+- Target: `hosted-archive`
+  - What the job checks: Only the four approved preservation manifests
+    covering eight original supplements. The publisher and inventory receive
+    the same release IDs. No analysis or additional publication runs.
 
 The manual archive target derives its selection from the checked-out
 [coverage record](../envenomation-archive-2026-12-18/coverage-2026-12-25.json).
@@ -119,11 +124,17 @@ DOIs. Two records have no DOI in the source catalogue. Figshare returned
 45 records for five articles. After excluding 18 figures, the remaining
 27 records each listed one file.
 
-| Comparison with PubMed Central | Files | Scope |
-| --- | ---: | --- |
-| Same extension, size and declared MD5 | 22 | Includes two previously qualified workbooks |
-| No matching declaration in the same article | 3 | Three additional XLS listings |
-| No comparable article listing | 2 | Both carry CC BY-NC 4.0 labels |
+- Comparison with PubMed Central: Same extension, size and declared MD5
+  - Files: 22
+  - Scope: Includes two previously qualified workbooks
+
+- Comparison with PubMed Central: No matching declaration in the same article
+  - Files: 3
+  - Scope: Three additional XLS listings
+
+- Comparison with PubMed Central: No comparable article listing
+  - Files: 2
+  - Scope: Both carry CC BY-NC 4.0 labels
 
 For MTBLS9306, all four Figshare declarations agree with PubMed Central.
 The BioStudies size discrepancy remains unresolved. Do not add these

@@ -1,11 +1,12 @@
 # Proposed howfairis parser compatibility build
 
-Status: **unqualified detached candidate** for the existing root/fair_hub owner of
-WP-ASSURANCE-01 / A04 and issue #465. No runtime or lock has been switched.
+Status: **unqualified detached candidate** for the existing root/fair_hub
+owner of WP-ASSURANCE-01 / A04 and issue #465. No runtime or lock has been
+switched.
 
 ## Source identity and scope
 
-- Upstream: https://github.com/fair-software/howfairis/tree/e0282bbc28ab065d27f1afe62c9c5d8d876be032
+- Upstream: <https://github.com/fair-software/howfairis/tree/e0282bbc28ab065d27f1afe62c9c5d8d876be032>
 - Existing official upstream source archive SHA-256:
   `55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244`.
 - Original setup.py Git blob: `e7fe930a6e8b6818a2eb1518d24f055819b22c67`.

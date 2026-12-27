@@ -19,16 +19,35 @@ binds the complete uncached plan, inputs, methods, code and runtime. The
 content ID binds the canonical manifest before its own ID is added. Nothing
 writes a mutable “latest” file.
 
-| File | Grain and use |
-| --- | --- |
-| `bronze_sources.parquet` | Six release manifests. Three contribute to one CPIC publication. |
-| `silver_tables.parquet` | Thirteen immutable addresses with hashes, sizes, counts, source review and mapping holds. |
-| `results_index.parquet` | One row per cell. Includes both inputs, decision, reason, evidence hash and scientific hold. |
-| `study_evidence.parquet` | Fifteen historical scopes. Check units, dependence and interpretation limits before comparison. |
-| `frozen_families.parquet` | One row per replay attempt. Counts refer to output files. |
-| `layer-3.json` | Metadata edges, receipts and the two validated historical families, bound to the original graph revision. |
-| `output-manifest.json` | Run, attempt, source, cache provenance, checksums, counts and typed table digests. |
-| `NOTICE.md` | Interpretation, attribution and source conditions. |
+- File: `bronze_sources.parquet`
+  - Grain and use: Six release manifests. Three contribute to one CPIC
+    publication.
+
+- File: `silver_tables.parquet`
+  - Grain and use: Thirteen immutable addresses with hashes, sizes, counts,
+    source review and mapping holds.
+
+- File: `results_index.parquet`
+  - Grain and use: One row per cell. Includes both inputs, decision, reason,
+    evidence hash and scientific hold.
+
+- File: `study_evidence.parquet`
+  - Grain and use: Fifteen historical scopes. Check units, dependence and
+    interpretation limits before comparison.
+
+- File: `frozen_families.parquet`
+  - Grain and use: One row per replay attempt. Counts refer to output files.
+
+- File: `layer-3.json`
+  - Grain and use: Metadata edges, receipts and the two validated historical
+    families, bound to the original graph revision.
+
+- File: `output-manifest.json`
+  - Grain and use: Run, attempt, source, cache provenance, checksums, counts
+    and typed table digests.
+
+- File: `NOTICE.md`
+  - Grain and use: Interpretation, attribution and source conditions.
 
 The public index records completed metadata checks consistently across runs.
 The manifest reports `metadata.counts` for this run. A cold run can complete
