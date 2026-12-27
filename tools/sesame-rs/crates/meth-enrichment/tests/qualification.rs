@@ -562,7 +562,11 @@ fn weighted_urn_is_monotone_and_discrete_null_tails_are_calibrated() {
         let null_mass: Vec<f64> = (0..=4)
             .map(|q| enumerate(4, 4, 4, odds, q) - enumerate(4, 4, 4, odds, q + 1))
             .collect();
-        assert!(null_mass.iter().all(|mass| mass.is_finite() && *mass >= 0.0));
+        assert!(
+            null_mass
+                .iter()
+                .all(|mass| mass.is_finite() && *mass >= 0.0)
+        );
         close(null_mass.iter().sum(), 1.0);
         for alpha in [0.01, 0.05, 0.25, 0.5, 1.0] {
             let rejected = finite_null_rejection_mass(&tails, &null_mass, alpha);

@@ -15,8 +15,8 @@ const SCENARIOS: [&str; 9] = [
     "combined-strong-top",
 ];
 const SETS: [&str; 11] = [
-    "block-01", "block-02", "block-03", "block-04", "block-05", "block-06",
-    "block-07", "block-08", "overlap", "high", "low",
+    "block-01", "block-02", "block-03", "block-04", "block-05", "block-06", "block-07", "block-08",
+    "overlap", "high", "low",
 ];
 const NULL_CEILING: f64 = 0.075;
 const POWER_FLOOR: f64 = 0.80;
@@ -95,10 +95,16 @@ fn primary_status(
     powers: &[(Count, Interval)],
     all_native_cases_complete: bool,
 ) -> &'static str {
-    if nulls.iter().any(|(_, interval)| interval.lower > NULL_CEILING) {
+    if nulls
+        .iter()
+        .any(|(_, interval)| interval.lower > NULL_CEILING)
+    {
         return "falsified_practical_null_risk";
     }
-    if powers.iter().any(|(_, interval)| interval.upper < POWER_FLOOR) {
+    if powers
+        .iter()
+        .any(|(_, interval)| interval.upper < POWER_FLOOR)
+    {
         return "strong_target_power_below_floor";
     }
     let complete = nulls
@@ -107,8 +113,12 @@ fn primary_status(
         .all(|(count, _)| count.observed == count.planned);
     if all_native_cases_complete
         && complete
-        && nulls.iter().all(|(_, interval)| interval.upper <= NULL_CEILING)
-        && powers.iter().all(|(_, interval)| interval.lower >= POWER_FLOOR)
+        && nulls
+            .iter()
+            .all(|(_, interval)| interval.upper <= NULL_CEILING)
+        && powers
+            .iter()
+            .all(|(_, interval)| interval.lower >= POWER_FLOOR)
     {
         "bounded_primary_checks_supported"
     } else {
@@ -172,7 +182,12 @@ fn interval_rows(directory: &Path) -> Result<Intervals> {
             let n = integer(row[1])?;
             let k = integer(row[2])?;
             let interval = checked_interval(
-                row[0], n, k, number(row[3])?, number(row[4])?, number(row[5])?,
+                row[0],
+                n,
+                k,
+                number(row[3])?,
+                number(row[4])?,
+                number(row[5])?,
             )?;
             ensure(
                 intervals
@@ -182,7 +197,10 @@ fn interval_rows(directory: &Path) -> Result<Intervals> {
             )
         },
     )?;
-    ensure(intervals.len() == 3 * (129 + 513), "incomplete interval lookup")?;
+    ensure(
+        intervals.len() == 3 * (129 + 513),
+        "incomplete interval lookup",
+    )?;
     for kind in ["primary", "pointwise", "paired"] {
         for n in [128, 512] {
             for k in 1..=n {
@@ -209,11 +227,7 @@ struct ReceivedCase {
     diagnostic_status: Vec<String>,
 }
 
-fn receive_case(
-    case: &Case,
-    layout: &Layout,
-    sets: &[GeneSet],
-) -> Result<ReceivedCase> {
+fn receive_case(case: &Case, layout: &Layout, sets: &[GeneSet]) -> Result<ReceivedCase> {
     let mapping = map_probes(
         &layout.probes,
         &case.selected,
@@ -252,7 +266,10 @@ fn receive_case(
     let family = prepare_family(&mapping, sets)?;
     ensure(family.sets().len() == 11, "incomplete known-truth family")?;
     for (actual, expected) in family.pwf().iter().zip(&case.genes) {
-        ensure(near(*actual, expected.pwf), "known-truth native PWF mismatch")?;
+        ensure(
+            near(*actual, expected.pwf),
+            "known-truth native PWF mismatch",
+        )?;
     }
     let mut native = Vec::new();
     for (request, expected) in family.requests().zip(&case.native) {
@@ -309,107 +326,183 @@ fn receive_case(
 
 pub(super) fn run(directory: &Path) -> Result<()> {
     let required_files = [
-        "metadata.tsv", "packages.tsv", "identities.tsv", "probes.tsv",
-        "pairs.tsv", "native-flat.tsv", "sets.tsv", "set-truth.tsv",
-        "scenarios.tsv", "planned.tsv", "planned-results.tsv", "streams.tsv", "intervals.tsv",
-        "selected.tsv", "truth-genes.tsv", "native-results.tsv", "case-status.tsv",
+        "metadata.tsv",
+        "packages.tsv",
+        "identities.tsv",
+        "probes.tsv",
+        "pairs.tsv",
+        "native-flat.tsv",
+        "sets.tsv",
+        "set-truth.tsv",
+        "scenarios.tsv",
+        "planned.tsv",
+        "planned-results.tsv",
+        "streams.tsv",
+        "intervals.tsv",
+        "selected.tsv",
+        "truth-genes.tsv",
+        "native-results.tsv",
+        "case-status.tsv",
     ];
     let original_manifest = fs::read(directory.join("sha256sums.txt"))?;
     verify_named_hashes(directory, &required_files)?;
     let mut metadata = BTreeMap::new();
     rows(directory, "metadata.tsv", &["key", "value"], |_, row| {
         ensure(
-            metadata.insert(row[0].to_owned(), row[1].to_owned()).is_none(),
+            metadata
+                .insert(row[0].to_owned(), row[1].to_owned())
+                .is_none(),
             "duplicate known-truth metadata",
         )
     })?;
     for (key, expected) in [
         ("schema", "meth-enrichment-known-truth-v1"),
         ("primary_method", "original_gsameth_1.44.0"),
-        ("secondary_method", "rust_weighted_sequential_urn_diagnostic_unqualified"),
+        (
+            "secondary_method",
+            "rust_weighted_sequential_urn_diagnostic_unqualified",
+        ),
         ("scope", "invented_probe_selection_bias_falsification"),
-        ("planned_cases", "3072"), ("planned_set_results", "33792"),
-        ("family_sets", "11"), ("genes", "128"), ("null_replicates", "512"),
-        ("effect_replicates", "128"), ("seed", "20261227"),
-        ("soft_budget_seconds", "540"), ("outer_budget_seconds", "600"),
-        ("primary_endpoints", "7"), ("bh_threshold", "0.05"),
-        ("practical_null_risk_ceiling", "0.075"), ("strong_target_power_floor", "0.80"),
+        ("planned_cases", "3072"),
+        ("planned_set_results", "33792"),
+        ("family_sets", "11"),
+        ("genes", "128"),
+        ("null_replicates", "512"),
+        ("effect_replicates", "128"),
+        ("seed", "20261227"),
+        ("soft_budget_seconds", "540"),
+        ("outer_budget_seconds", "600"),
+        ("primary_endpoints", "7"),
+        ("bh_threshold", "0.05"),
+        ("practical_null_risk_ceiling", "0.075"),
+        ("strong_target_power_floor", "0.80"),
         ("missing_policy", "worst_case_and_completion_veto"),
-        ("primary_family_coverage", "simultaneous_95_percent_original_native_only"),
-        ("standalone_qualification", "false"), ("replacement", "false"),
-        ("scientific_admission", "false"), ("sample_admission", "false"),
-        ("performance_acceptance", "false"), ("production_default_changed", "false"),
+        (
+            "primary_family_coverage",
+            "simultaneous_95_percent_original_native_only",
+        ),
+        ("standalone_qualification", "false"),
+        ("replacement", "false"),
+        ("scientific_admission", "false"),
+        ("sample_admission", "false"),
+        ("performance_acceptance", "false"),
+        ("production_default_changed", "false"),
     ] {
         ensure(metadata.get(key).map(String::as_str) == Some(expected), key)?;
     }
     ensure(
         near(
-            number(metadata.get("primary_interval_tail").ok_or_else(|| failure("missing primary tail"))?)?,
+            number(
+                metadata
+                    .get("primary_interval_tail")
+                    .ok_or_else(|| failure("missing primary tail"))?,
+            )?,
             0.05 / 14.0,
         ),
         "changed primary confidence allocation",
     )?;
     let mut packages = BTreeMap::new();
-    rows(directory, "packages.tsv", &["package", "version"], |_, row| {
-        ensure(packages.insert(row[0].to_owned(), row[1].to_owned()).is_none(), "duplicate package")
-    })?;
+    rows(
+        directory,
+        "packages.tsv",
+        &["package", "version"],
+        |_, row| {
+            ensure(
+                packages
+                    .insert(row[0].to_owned(), row[1].to_owned())
+                    .is_none(),
+                "duplicate package",
+            )
+        },
+    )?;
     for (package, version) in [
-        ("missMethyl", "1.44.0"), ("BiasedUrn", "2.0.12"),
-        ("limma", "3.66.0"), ("org.Hs.eg.db", "3.22.0"),
+        ("missMethyl", "1.44.0"),
+        ("BiasedUrn", "2.0.12"),
+        ("limma", "3.66.0"),
+        ("org.Hs.eg.db", "3.22.0"),
     ] {
-        ensure(packages.get(package).map(String::as_str) == Some(version), "native package drift")?;
+        ensure(
+            packages.get(package).map(String::as_str) == Some(version),
+            "native package drift",
+        )?;
     }
     let mut genes = Vec::new();
-    rows(directory, "identities.tsv", &["ordinal", "gene", "symbol"], |_, row| {
-        ensure(integer(row[0])? == genes.len() + 1, "gene identity ordinal")?;
-        ensure(
-            row[1].bytes().all(|b| b.is_ascii_digit()) && !row[1].is_empty(),
-            "invalid native Entrez identity",
-        )?;
-        genes.push(row[1].to_owned());
-        Ok(())
-    })?;
+    rows(
+        directory,
+        "identities.tsv",
+        &["ordinal", "gene", "symbol"],
+        |_, row| {
+            ensure(integer(row[0])? == genes.len() + 1, "gene identity ordinal")?;
+            ensure(
+                row[1].bytes().all(|b| b.is_ascii_digit()) && !row[1].is_empty(),
+                "invalid native Entrez identity",
+            )?;
+            genes.push(row[1].to_owned());
+            Ok(())
+        },
+    )?;
     ensure(
         genes.len() == 128 && genes.windows(2).all(|pair| pair[0] < pair[1]),
         "noncanonical known-truth gene axis",
     )?;
     let mut layouts: Vec<Layout> = (0..4).map(|_| Layout::default()).collect();
-    rows(directory, "probes.tsv", &["layout", "ordinal", "probe"], |_, row| {
-        let layout = integer(row[0])?;
-        ensure((1..=4).contains(&layout), "unknown probe layout")?;
-        let fixture = &mut layouts[layout - 1];
-        let ordinal = integer(row[1])?;
-        ensure(
-            ordinal == fixture.probes.len() + 1
-                && row[2] == format!("cg{:08}", 80_000_000 + ordinal),
-            "invented probe axis mismatch",
-        )?;
-        fixture.probes.push(Probe { id: row[2].to_owned(), annotation_present: true });
-        Ok(())
-    })?;
-    rows(directory, "pairs.tsv", &["layout", "probe", "gene", "group"], |_, row| {
-        let layout = integer(row[0])?;
-        ensure((1..=4).contains(&layout), "unknown mapping layout")?;
-        layouts[layout - 1].pairs.push(AnnotationPair {
-            probe: row[1].to_owned(), gene: row[2].to_owned(), group: row[3].to_owned(),
-        });
-        Ok(())
-    })?;
+    rows(
+        directory,
+        "probes.tsv",
+        &["layout", "ordinal", "probe"],
+        |_, row| {
+            let layout = integer(row[0])?;
+            ensure((1..=4).contains(&layout), "unknown probe layout")?;
+            let fixture = &mut layouts[layout - 1];
+            let ordinal = integer(row[1])?;
+            ensure(
+                ordinal == fixture.probes.len() + 1
+                    && row[2] == format!("cg{:08}", 80_000_000 + ordinal),
+                "invented probe axis mismatch",
+            )?;
+            fixture.probes.push(Probe {
+                id: row[2].to_owned(),
+                annotation_present: true,
+            });
+            Ok(())
+        },
+    )?;
+    rows(
+        directory,
+        "pairs.tsv",
+        &["layout", "probe", "gene", "group"],
+        |_, row| {
+            let layout = integer(row[0])?;
+            ensure((1..=4).contains(&layout), "unknown mapping layout")?;
+            layouts[layout - 1].pairs.push(AnnotationPair {
+                probe: row[1].to_owned(),
+                gene: row[2].to_owned(),
+                group: row[3].to_owned(),
+            });
+            Ok(())
+        },
+    )?;
     let mut flat_counts = [0_usize; 4];
     rows(
         directory,
         "native-flat.tsv",
-        &["layout", "ordinal", "probe", "gene", "group", "symbol", "alias"],
+        &[
+            "layout", "ordinal", "probe", "gene", "group", "symbol", "alias",
+        ],
         |_, row| {
             let layout = integer(row[0])?;
             ensure((1..=4).contains(&layout), "unknown native-flat layout")?;
             let count = &mut flat_counts[layout - 1];
-            let expected = layouts[layout - 1].pairs.get(*count)
+            let expected = layouts[layout - 1]
+                .pairs
+                .get(*count)
                 .ok_or_else(|| failure("extra original flattened pair"))?;
             ensure(
                 integer(row[1])? == *count + 1
-                    && row[2] == expected.probe && row[3] == expected.gene
-                    && row[4] == expected.group && row[5] == row[6],
+                    && row[2] == expected.probe
+                    && row[3] == expected.gene
+                    && row[4] == expected.group
+                    && row[5] == row[6],
                 "original flattened relation differs from intended relation",
             )?;
             *count += 1;
@@ -419,21 +512,31 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     for (index, fixture) in layouts.iter().enumerate() {
         let expected_probes = if index < 2 { 1024 } else { 928 };
         ensure(
-            fixture.probes.len() == expected_probes && fixture.pairs.len() == 1024
+            fixture.probes.len() == expected_probes
+                && fixture.pairs.len() == 1024
                 && flat_counts[index] == 1024,
             "probe/multigene layout cardinality",
         )?;
     }
-    let mut sets: Vec<GeneSet> = SETS.iter().map(|id| GeneSet {
-        id: (*id).to_owned(), genes: Vec::new(),
-    }).collect();
-    rows(directory, "sets.tsv", &["ordinal", "set_id", "gene"], |_, row| {
-        let ordinal = integer(row[0])?;
-        ensure((1..=11).contains(&ordinal), "unknown family ordinal")?;
-        ensure(row[1] == SETS[ordinal - 1], "changed known-truth family")?;
-        sets[ordinal - 1].genes.push(row[2].to_owned());
-        Ok(())
-    })?;
+    let mut sets: Vec<GeneSet> = SETS
+        .iter()
+        .map(|id| GeneSet {
+            id: (*id).to_owned(),
+            genes: Vec::new(),
+        })
+        .collect();
+    rows(
+        directory,
+        "sets.tsv",
+        &["ordinal", "set_id", "gene"],
+        |_, row| {
+            let ordinal = integer(row[0])?;
+            ensure((1..=11).contains(&ordinal), "unknown family ordinal")?;
+            ensure(row[1] == SETS[ordinal - 1], "changed known-truth family")?;
+            sets[ordinal - 1].genes.push(row[2].to_owned());
+            Ok(())
+        },
+    )?;
     for (index, set) in sets.iter().enumerate() {
         let ordinals: Vec<usize> = match index {
             0..=7 => (16 * index..16 * index + 16).collect(),
@@ -449,30 +552,55 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     rows(
         directory,
         "planned.tsv",
-        &["case_id", "scenario", "layout", "effect", "selection", "replicate"],
+        &[
+            "case_id",
+            "scenario",
+            "layout",
+            "effect",
+            "selection",
+            "replicate",
+        ],
         |_, row| {
-            let scenario = SCENARIOS.iter().position(|name| *name == row[1])
+            let scenario = SCENARIOS
+                .iter()
+                .position(|name| *name == row[1])
                 .ok_or_else(|| failure("unknown scenario"))?;
             let layout = integer(row[2])?;
             let effect = integer(row[3])?;
             let replicate = integer(row[5])?;
             let expected_layout = [1, 2, 3, 4, 4, 4, 4, 4, 4][scenario];
             let expected_effect = [1, 1, 1, 1, 1, 2, 5, 2, 5][scenario];
-            let expected_selection = if [4, 7, 8].contains(&scenario) { "top" } else { "threshold" };
+            let expected_selection = if [4, 7, 8].contains(&scenario) {
+                "top"
+            } else {
+                "threshold"
+            };
             let n = if scenario < 5 { 512 } else { 128 };
             ensure(
-                layout == expected_layout && effect == expected_effect
-                    && row[4] == expected_selection && (1..=n).contains(&replicate)
+                layout == expected_layout
+                    && effect == expected_effect
+                    && row[4] == expected_selection
+                    && (1..=n).contains(&replicate)
                     && row[0] == format!("{}--{replicate:04}", SCENARIOS[scenario]),
                 "changed prespecified scenario",
             )?;
             scenario_counts[scenario] += 1;
             ensure(
-                cases.insert(row[0].to_owned(), Case {
-                    scenario, layout: layout - 1, replicate,
-                    selected: Vec::new(), genes: Vec::new(), native: Vec::new(),
-                    status: String::new(), selected_count: 0,
-                }).is_none(),
+                cases
+                    .insert(
+                        row[0].to_owned(),
+                        Case {
+                            scenario,
+                            layout: layout - 1,
+                            replicate,
+                            selected: Vec::new(),
+                            genes: Vec::new(),
+                            native: Vec::new(),
+                            status: String::new(),
+                            selected_count: 0,
+                        },
+                    )
+                    .is_none(),
                 "duplicate planned case",
             )
         },
@@ -486,10 +614,18 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         "case-status.tsv",
         &["case_id", "selected_probes", "status", "reason"],
         |_, row| {
-            let case = cases.get_mut(row[0]).ok_or_else(|| failure("unplanned case status"))?;
+            let case = cases
+                .get_mut(row[0])
+                .ok_or_else(|| failure("unplanned case status"))?;
             ensure(
                 case.status.is_empty()
-                    && ["computed", "native_error", "undefined_native", "budget_not_run"].contains(&row[2]),
+                    && [
+                        "computed",
+                        "native_error",
+                        "undefined_native",
+                        "budget_not_run",
+                    ]
+                    .contains(&row[2]),
                 "duplicate or unknown case status",
             )?;
             case.status = row[2].to_owned();
@@ -497,12 +633,22 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             Ok(())
         },
     )?;
-    ensure(cases.values().all(|case| !case.status.is_empty()), "missing planned case status")?;
-    rows(directory, "selected.tsv", &["case_id", "probe"], |_, row| {
-        let case = cases.get_mut(row[0]).ok_or_else(|| failure("unplanned selected probe"))?;
-        case.selected.push(row[1].to_owned());
-        Ok(())
-    })?;
+    ensure(
+        cases.values().all(|case| !case.status.is_empty()),
+        "missing planned case status",
+    )?;
+    rows(
+        directory,
+        "selected.tsv",
+        &["case_id", "probe"],
+        |_, row| {
+            let case = cases
+                .get_mut(row[0])
+                .ok_or_else(|| failure("unplanned selected probe"))?;
+            case.selected.push(row[1].to_owned());
+            Ok(())
+        },
+    )?;
     for case in cases.values() {
         ensure(
             case.selected.len() == case.selected_count
@@ -519,17 +665,36 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     rows(
         directory,
         "truth-genes.tsv",
-        &["case_id", "gene", "selected", "frequency", "equivalent", "fractional", "pwf"],
+        &[
+            "case_id",
+            "gene",
+            "selected",
+            "frequency",
+            "equivalent",
+            "fractional",
+            "pwf",
+        ],
         |_, row| {
-            let case = cases.get_mut(row[0]).ok_or_else(|| failure("unplanned truth gene"))?;
-            ensure(case.status != "budget_not_run", "gene outcome for unrun case")?;
+            let case = cases
+                .get_mut(row[0])
+                .ok_or_else(|| failure("unplanned truth gene"))?;
+            ensure(
+                case.status != "budget_not_run",
+                "gene outcome for unrun case",
+            )?;
             if case.status == "computed" {
                 let index = case.genes.len();
-                ensure(genes.get(index).map(String::as_str) == Some(row[1]), "truth gene order")?;
+                ensure(
+                    genes.get(index).map(String::as_str) == Some(row[1]),
+                    "truth gene order",
+                )?;
                 case.genes.push(ExpectedGene {
-                    id: row[1].to_owned(), selected: boolean(row[2])?,
-                    frequency: integer(row[3])?, equivalent: number(row[4])?,
-                    fractional: number(row[5])?, pwf: number(row[6])?,
+                    id: row[1].to_owned(),
+                    selected: boolean(row[2])?,
+                    frequency: integer(row[3])?,
+                    equivalent: number(row[4])?,
+                    fractional: number(row[5])?,
+                    pwf: number(row[6])?,
                 });
             }
             Ok(())
@@ -538,38 +703,73 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     rows(
         directory,
         "native-results.tsv",
-        &["case_id", "set_id", "N", "fractional_DE", "DE", "draws", "odds", "raw_p", "raw_fdr", "status"],
+        &[
+            "case_id",
+            "set_id",
+            "N",
+            "fractional_DE",
+            "DE",
+            "draws",
+            "odds",
+            "raw_p",
+            "raw_fdr",
+            "status",
+        ],
         |_, row| {
-            let case = cases.get_mut(row[0]).ok_or_else(|| failure("unplanned native result"))?;
+            let case = cases
+                .get_mut(row[0])
+                .ok_or_else(|| failure("unplanned native result"))?;
             let index = case.native.len();
             ensure(
-                SETS.get(index).copied() == Some(row[1]) && row[9] == case.status
+                SETS.get(index).copied() == Some(row[1])
+                    && row[9] == case.status
                     && integer(row[2])? == sets[index].genes.len(),
                 "incomplete or reordered original native family",
             )?;
             let result = if case.status == "computed" {
                 let adjusted = number(row[8])?;
-                ensure((0.0..=1.0).contains(&adjusted), "invalid original native BH")?;
+                ensure(
+                    (0.0..=1.0).contains(&adjusted),
+                    "invalid original native BH",
+                )?;
                 NativeResult {
                     request: Some(TailRequest {
-                        set_id: row[1].to_owned(), red: integer(row[2])?,
-                        white: 128 - integer(row[2])?, fractional_de: number(row[3])?,
-                        reported_de: integer(row[4])?, draws: integer(row[5])?, odds: number(row[6])?,
+                        set_id: row[1].to_owned(),
+                        red: integer(row[2])?,
+                        white: 128 - integer(row[2])?,
+                        fractional_de: number(row[3])?,
+                        reported_de: integer(row[4])?,
+                        draws: integer(row[5])?,
+                        odds: number(row[6])?,
                     }),
-                    probability: Some(number(row[7])?), adjusted: Some(adjusted),
+                    probability: Some(number(row[7])?),
+                    adjusted: Some(adjusted),
                 }
             } else {
-                NativeResult { request: None, probability: None, adjusted: None }
+                NativeResult {
+                    request: None,
+                    probability: None,
+                    adjusted: None,
+                }
             };
             case.native.push(result);
             Ok(())
         },
     )?;
-    ensure(cases.values().all(|case| case.native.len() == 11), "missing native set outcome")?;
-    let native_attempted = cases.values().filter(|case| case.status != "budget_not_run").count();
     ensure(
-        integer(metadata.get("native_calls").ok_or_else(|| failure("missing native call count"))?)?
-            == native_attempted,
+        cases.values().all(|case| case.native.len() == 11),
+        "missing native set outcome",
+    )?;
+    let native_attempted = cases
+        .values()
+        .filter(|case| case.status != "budget_not_run")
+        .count();
+    ensure(
+        integer(
+            metadata
+                .get("native_calls")
+                .ok_or_else(|| failure("missing native call count"))?,
+        )? == native_attempted,
         "native attempted count mismatch",
     )?;
     let intervals = interval_rows(directory)?;
@@ -599,10 +799,15 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         if case.status == "computed" {
             match receive_case(case, &layouts[case.layout], &sets) {
                 Ok(value) => {
-                    let original = native.as_ref().ok_or_else(|| failure("missing native family"))?;
+                    let original = native
+                        .as_ref()
+                        .ok_or_else(|| failure("missing native family"))?;
                     ensure(
-                        value.native_fdr.iter().zip(original).all(|(a, b)|
-                            near(*a, *b) && (*a <= 0.05) == (*b <= 0.05)),
+                        value
+                            .native_fdr
+                            .iter()
+                            .zip(original)
+                            .all(|(a, b)| near(*a, *b) && (*a <= 0.05) == (*b <= 0.05)),
                         "native receiver changed a complete-family decision",
                     )?;
                     receiver_completed += 1;
@@ -620,7 +825,9 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         }
         let native_values = native.as_deref();
         let receiver_values = received.as_ref().map(|value| value.native_fdr.as_slice());
-        let diagnostic_values = received.as_ref().and_then(|value| value.diagnostic_fdr.as_deref());
+        let diagnostic_values = received
+            .as_ref()
+            .and_then(|value| value.diagnostic_fdr.as_deref());
         paired_native.insert((case.scenario, case.replicate), native.clone());
         for index in 0..12 {
             let set = if index < 11 { Some(index) } else { None };
@@ -629,14 +836,16 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             diagnostic_counts[case.scenario][index].record(selected_event(diagnostic_values, set));
         }
         for (index, set) in SETS.iter().enumerate() {
-            native_raw[case.scenario][index].record(
-                case.native[index].probability.map(|value| value <= 0.05),
-            );
-            let diagnostic_p = received.as_ref().and_then(|value| value.diagnostic_p[index]);
+            native_raw[case.scenario][index]
+                .record(case.native[index].probability.map(|value| value <= 0.05));
+            let diagnostic_p = received
+                .as_ref()
+                .and_then(|value| value.diagnostic_p[index]);
             diagnostic_raw[case.scenario][index].record(diagnostic_p.map(|value| value <= 0.05));
             let diagnostic_fdr = diagnostic_values.map(|values| values[index]);
             let native_receiver = receiver_values.map(|values| values[index]);
-            let diagnostic_status = received.as_ref()
+            let diagnostic_status = received
+                .as_ref()
                 .map(|value| {
                     if value.diagnostic_fdr.is_none() && value.diagnostic_p[index].is_some() {
                         "computed_p_incomplete_family"
@@ -656,18 +865,26 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             {
                 recurrence_mismatches += 1;
             }
-            let format_value = |value: Option<f64>| value.map(|x| format!("{x:.17e}"))
-                .unwrap_or_else(|| "NA".to_owned());
+            let format_value = |value: Option<f64>| {
+                value
+                    .map(|x| format!("{x:.17e}"))
+                    .unwrap_or_else(|| "NA".to_owned())
+            };
             writeln!(
-                result_file, "{id}\t{set}\t{}\t{}\t{}\t{receiver_status}\t{diagnostic_status}",
-                format_value(native_receiver), format_value(diagnostic_p),
+                result_file,
+                "{id}\t{set}\t{}\t{}\t{}\t{receiver_status}\t{diagnostic_status}",
+                format_value(native_receiver),
+                format_value(diagnostic_p),
                 format_value(diagnostic_fdr),
             )?;
         }
     }
     ensure(
-        integer(metadata.get("native_computed").ok_or_else(|| failure("missing native count"))?)?
-            == native_computed,
+        integer(
+            metadata
+                .get("native_computed")
+                .ok_or_else(|| failure("missing native count"))?,
+        )? == native_computed,
         "native status count mismatch",
     )?;
     let mut risk_file = File::create(directory.join("known-truth-risks.tsv"))?;
@@ -703,16 +920,32 @@ pub(super) fn run(directory: &Path) -> Result<()> {
                     "any_discovery_descriptive".to_owned()
                 };
                 writeln!(
-                    risk_file, "{method}\t{}\t{endpoint}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\t{kind}",
-                    SCENARIOS[scenario], count.planned, count.observed, count.events,
-                    count.planned - count.observed, interval.lower, interval.upper,
+                    risk_file,
+                    "{method}\t{}\t{endpoint}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\t{kind}",
+                    SCENARIOS[scenario],
+                    count.planned,
+                    count.observed,
+                    count.events,
+                    count.planned - count.observed,
+                    interval.lower,
+                    interval.upper,
                 )?;
                 if primary {
-                    let limit = if scenario < 5 { NULL_CEILING } else { POWER_FLOOR };
+                    let limit = if scenario < 5 {
+                        NULL_CEILING
+                    } else {
+                        POWER_FLOOR
+                    };
                     writeln!(
-                        primary_file, "{}\t{endpoint}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\t{limit}",
-                        SCENARIOS[scenario], count.planned, count.observed, count.events,
-                        count.planned - count.observed, interval.lower, interval.upper,
+                        primary_file,
+                        "{}\t{endpoint}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\t{limit}",
+                        SCENARIOS[scenario],
+                        count.planned,
+                        count.observed,
+                        count.events,
+                        count.planned - count.observed,
+                        interval.lower,
+                        interval.upper,
                     )?;
                     if scenario < 5 {
                         null_primary.push((count, interval));
@@ -732,9 +965,16 @@ pub(super) fn run(directory: &Path) -> Result<()> {
                 let count = counts[scenario][index];
                 let interval = count.interval(&intervals, "pointwise")?;
                 writeln!(
-                    risk_file, "{method}\t{}\traw_rejection:{}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\tpointwise",
-                    SCENARIOS[scenario], SETS[index], count.planned, count.observed,
-                    count.events, count.planned - count.observed, interval.lower, interval.upper,
+                    risk_file,
+                    "{method}\t{}\traw_rejection:{}\t{}\t{}\t{}\t{}\t{:.17e}\t{:.17e}\tpointwise",
+                    SCENARIOS[scenario],
+                    SETS[index],
+                    count.planned,
+                    count.observed,
+                    count.events,
+                    count.planned - count.observed,
+                    interval.lower,
+                    interval.upper,
                 )?;
             }
         }
@@ -750,8 +990,12 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             let mut first_only = Count::default();
             let mut second_only = Count::default();
             for replicate in 1..=n {
-                let a = paired_native.get(&(first, replicate)).and_then(|x| x.as_deref());
-                let b = paired_native.get(&(second, replicate)).and_then(|x| x.as_deref());
+                let a = paired_native
+                    .get(&(first, replicate))
+                    .and_then(|x| x.as_deref());
+                let b = paired_native
+                    .get(&(second, replicate))
+                    .and_then(|x| x.as_deref());
                 match (selected_event(a, Some(set)), selected_event(b, Some(set))) {
                     (Some(a), Some(b)) => {
                         first_only.record(Some(a && !b));
@@ -766,38 +1010,69 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             let a = first_only.interval(&intervals, "paired")?;
             let b = second_only.interval(&intervals, "paired")?;
             let difference = if first_only.observed == n {
-                format!("{:.17e}", (first_only.events as f64 - second_only.events as f64) / n as f64)
+                format!(
+                    "{:.17e}",
+                    (first_only.events as f64 - second_only.events as f64) / n as f64
+                )
             } else {
                 "NA".to_owned()
             };
             writeln!(
-                paired_file, "{}-minus-{}\t{}\t{n}\t{}\t{}\t{}\t{difference}\t{:.17e}\t{:.17e}\tpointwise_95_percent_paired",
-                SCENARIOS[first], SCENARIOS[second], SETS[set], first_only.observed,
-                first_only.events, second_only.events, a.lower - b.upper, a.upper - b.lower,
+                paired_file,
+                "{}-minus-{}\t{}\t{n}\t{}\t{}\t{}\t{difference}\t{:.17e}\t{:.17e}\tpointwise_95_percent_paired",
+                SCENARIOS[first],
+                SCENARIOS[second],
+                SETS[set],
+                first_only.observed,
+                first_only.events,
+                second_only.events,
+                a.lower - b.upper,
+                a.upper - b.lower,
             )?;
         }
     }
-    ensure(null_primary.len() == 5 && power_primary.len() == 2, "primary endpoint census")?;
+    ensure(
+        null_primary.len() == 5 && power_primary.len() == 2,
+        "primary endpoint census",
+    )?;
     let status = primary_status(&null_primary, &power_primary, native_computed == 3072);
     let mut summary = File::create(directory.join("known-truth-summary.tsv"))?;
     writeln!(summary, "key\tvalue")?;
     for (key, value) in [
-        ("schema", "meth-enrichment-known-truth-receiving-v1".to_owned()),
+        (
+            "schema",
+            "meth-enrichment-known-truth-receiving-v1".to_owned(),
+        ),
         ("primary_method", "original_gsameth_1.44.0".to_owned()),
-        ("assessment_source", "rust_receiver_of_native_outcomes_and_R_exact_binomial_lookup".to_owned()),
+        (
+            "assessment_source",
+            "rust_receiver_of_native_outcomes_and_R_exact_binomial_lookup".to_owned(),
+        ),
         ("primary_status", status.to_owned()),
         ("planned_cases", "3072".to_owned()),
         ("native_computed", native_computed.to_string()),
         ("native_attempted", native_attempted.to_string()),
-        ("native_missing_or_invalid", (3072 - native_computed).to_string()),
+        (
+            "native_missing_or_invalid",
+            (3072 - native_computed).to_string(),
+        ),
         ("native_receiver_failures", receiver_failures.to_string()),
-        ("recurrence_native_mismatches", recurrence_mismatches.to_string()),
+        (
+            "recurrence_native_mismatches",
+            recurrence_mismatches.to_string(),
+        ),
         ("primary_endpoints", "7".to_owned()),
         ("primary_interval_tail", format!("{:.17e}", 0.05 / 14.0)),
         ("practical_null_risk_ceiling", "0.075".to_owned()),
         ("strong_target_power_floor", "0.80".to_owned()),
-        ("missing_policy", "worst_case_and_completion_veto".to_owned()),
-        ("recurrence_assessment", "secondary_descriptive_unqualified".to_owned()),
+        (
+            "missing_policy",
+            "worst_case_and_completion_veto".to_owned(),
+        ),
+        (
+            "recurrence_assessment",
+            "secondary_descriptive_unqualified".to_owned(),
+        ),
         ("standalone_qualification", "false".to_owned()),
         ("replacement", "false".to_owned()),
         ("scientific_admission", "false".to_owned()),
@@ -818,15 +1093,36 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         ("schema", "meth-enrichment-known-truth-rust-v1".to_owned()),
         ("planned_cases", "3072".to_owned()),
         ("native_available", native_computed.to_string()),
-        ("native_input_hashes_reverified_after_receiving", "true".to_owned()),
+        (
+            "native_input_hashes_reverified_after_receiving",
+            "true".to_owned(),
+        ),
         ("native_receiver_completed", receiver_completed.to_string()),
         ("native_receiver_failures", receiver_failures.to_string()),
-        ("recurrence_failed_families", recurrence_failures.to_string()),
-        ("recurrence_computed_families", (receiver_completed - recurrence_failures).to_string()),
-        ("recurrence_not_evaluated_families", (3072 - receiver_completed).to_string()),
-        ("recurrence_native_mismatched_terms", recurrence_mismatches.to_string()),
-        ("native_mapping_and_PWF_tolerance", "1e-12_absolute_or_relative".to_owned()),
-        ("recurrence_assessment", "secondary_descriptive_unqualified".to_owned()),
+        (
+            "recurrence_failed_families",
+            recurrence_failures.to_string(),
+        ),
+        (
+            "recurrence_computed_families",
+            (receiver_completed - recurrence_failures).to_string(),
+        ),
+        (
+            "recurrence_not_evaluated_families",
+            (3072 - receiver_completed).to_string(),
+        ),
+        (
+            "recurrence_native_mismatched_terms",
+            recurrence_mismatches.to_string(),
+        ),
+        (
+            "native_mapping_and_PWF_tolerance",
+            "1e-12_absolute_or_relative".to_owned(),
+        ),
+        (
+            "recurrence_assessment",
+            "secondary_descriptive_unqualified".to_owned(),
+        ),
         ("replacement", "false".to_owned()),
         ("scientific_admission", "false".to_owned()),
         ("sample_admission", "false".to_owned()),
@@ -840,7 +1136,10 @@ pub(super) fn run(directory: &Path) -> Result<()> {
          receiver_failures={receiver_failures} recurrence_mismatches={recurrence_mismatches} \
          standalone_qualification=false scientific_admission=false"
     );
-    ensure(receiver_failures == 0, "known-truth native receiver regression")
+    ensure(
+        receiver_failures == 0,
+        "known-truth native receiver regression",
+    )
 }
 
 #[cfg(test)]
@@ -850,12 +1149,20 @@ mod tests {
     fn endpoint_intervals(n: usize) -> Intervals {
         let tail: f64 = 0.05 / 14.0;
         BTreeMap::from([
-            (("primary".to_owned(), n, 0), Interval {
-                lower: 0.0, upper: 1.0 - tail.powf(1.0 / n as f64),
-            }),
-            (("primary".to_owned(), n, n), Interval {
-                lower: tail.powf(1.0 / n as f64), upper: 1.0,
-            }),
+            (
+                ("primary".to_owned(), n, 0),
+                Interval {
+                    lower: 0.0,
+                    upper: 1.0 - tail.powf(1.0 / n as f64),
+                },
+            ),
+            (
+                ("primary".to_owned(), n, n),
+                Interval {
+                    lower: tail.powf(1.0 / n as f64),
+                    upper: 1.0,
+                },
+            ),
         ])
     }
 
@@ -887,7 +1194,11 @@ mod tests {
         let null_interval = null.interval(&endpoint_intervals(512), "primary").unwrap();
         let power_interval = power.interval(&endpoint_intervals(128), "primary").unwrap();
         assert_eq!(
-            primary_status(&[(null, null_interval); 5], &[(power, power_interval); 2], true),
+            primary_status(
+                &[(null, null_interval); 5],
+                &[(power, power_interval); 2],
+                true
+            ),
             "falsified_practical_null_risk",
         );
     }
@@ -899,7 +1210,11 @@ mod tests {
         let null_interval = null.interval(&endpoint_intervals(512), "primary").unwrap();
         let power_interval = power.interval(&endpoint_intervals(128), "primary").unwrap();
         assert_eq!(
-            primary_status(&[(null, null_interval); 5], &[(power, power_interval); 2], true),
+            primary_status(
+                &[(null, null_interval); 5],
+                &[(power, power_interval); 2],
+                true
+            ),
             "strong_target_power_below_floor",
         );
     }
@@ -910,7 +1225,9 @@ mod tests {
         for _ in 0..512 {
             missing.record(None);
         }
-        let bound = missing.interval(&endpoint_intervals(512), "primary").unwrap();
+        let bound = missing
+            .interval(&endpoint_intervals(512), "primary")
+            .unwrap();
         assert_eq!(bound.lower, 0.0);
         assert_eq!(bound.upper, 1.0);
         let null = constant_family_count(1.0, 512);
@@ -918,11 +1235,19 @@ mod tests {
         let null_interval = null.interval(&endpoint_intervals(512), "primary").unwrap();
         let power_interval = power.interval(&endpoint_intervals(128), "primary").unwrap();
         assert_eq!(
-            primary_status(&[(null, null_interval); 5], &[(power, power_interval); 2], true),
+            primary_status(
+                &[(null, null_interval); 5],
+                &[(power, power_interval); 2],
+                true
+            ),
             "bounded_primary_checks_supported",
         );
         assert_eq!(
-            primary_status(&[(null, null_interval); 5], &[(power, power_interval); 2], false),
+            primary_status(
+                &[(null, null_interval); 5],
+                &[(power, power_interval); 2],
+                false
+            ),
             "inconclusive",
         );
         assert_eq!(
