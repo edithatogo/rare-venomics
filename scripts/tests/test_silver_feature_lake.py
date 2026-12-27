@@ -603,6 +603,34 @@ class TestSilverFeatureLake(unittest.TestCase):
                     {"columns": ["entity_id"], "nullable_columns": invalid}, "columns", schemas
                 )
 
+    def test_proteomics_nullable_uniprot_accession_only(self) -> None:
+        schemas = sfl.load_silver_schemas(ROOT)
+        row = {
+            "dataset_id": "bothrops_atrox_pntd0008299",
+            "sample_id": "BATX_3",
+            "peptide_id": "BATXCRISP1",
+            "intensity": 101.36765888978279,
+            "uniprot_accession": None,
+        }
+        sfl.validate_silver_record("proteomics", row, schemas, table="required_columns")
+        sfl.validate_silver_record(
+            "proteomics", {**row, "uniprot_accession": "P00001"}, schemas, table="required_columns"
+        )
+        for column in ("dataset_id", "sample_id", "peptide_id", "intensity"):
+            with (
+                self.subTest(column=column),
+                self.assertRaisesRegex(ValueError, "Missing required"),
+            ):
+                sfl.validate_silver_record(
+                    "proteomics", {**row, column: None}, schemas, table="required_columns"
+                )
+            missing = {k: v for k, v in row.items() if k != column}
+            with (
+                self.subTest(missing=column),
+                self.assertRaisesRegex(ValueError, "Missing required"),
+            ):
+                sfl.validate_silver_record("proteomics", missing, schemas, table="required_columns")
+
     def test_cli_and_malformed_schema_branches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_file = Path(tmp) / "silver-plan.json"
