@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed public aggregate inspection and retrospective receiving evidence only",
+  "reviewed_source": "9ff6cbe2f2d1944a845a60b9be6af4007b8e69d3",
+  "prior_public_context": {
+    "received_pr": 460,
+    "receiving_revision": "755e2154a5b6e86a6c0bb412cd496f5c7d017a06",
+    "receiving_tree": "c5382a8c6f7309fd353b211e4a272a72ce59ba92",
+    "both_table_digests_matched": true,
+    "runs": [
+      {
+        "provider": {
+          "repository": "edithatogo/rare-venomics",
+          "repository_id": 1467227964,
+          "id": 51345559527,
+          "workflow": ".github/workflows/public-context-qualification.yml",
+          "event": "pull_request",
+          "head": "79552ffdd212a7fe7e05e887510591e3a1315aad",
+          "source": "80f55d46f878b9cb70426575adc688e362483509",
+          "created": "2026-12-23T13:36:30Z",
+          "started": "2026-12-23T13:36:30Z",
+          "updated": "2026-12-23T13:37:37Z",
+          "attempt": 1,
+          "jobs": [
+            {
+              "name": "normalize",
+              "id": 158627566183,
+              "conclusion": "success"
+            },
+            {
+              "name": "summarize",
+              "id": 158627748848,
+              "conclusion": "success"
+            },
+            {
+              "name": "aggregate-replay",
+              "id": 158627987127,
+              "conclusion": "success"
+            },
+            {
+              "name": "platinum-synthesis",
+              "id": 158628161062,
+              "conclusion": "success"
+            }
+          ]
+        },
+        "tested_checkout": {
+          "source": "80f55d46f878b9cb70426575adc688e362483509",
+          "parents": [
+            "052ce446c0d07c45549a8b1f6213e207909a643c",
+            "79552ffdd212a7fe7e05e887510591e3a1315aad"
+          ],
+          "tree": "6a714af0f74d434e76a9742d42b4baae2445c270"
+        },
+        "artifacts": [
+          {
+            "archive": "public-aggregate-replay-1",
+            "archive_sha256": "d8c588b4e234d770fa6c968e128b19a4b77e78c84a732684e0b3e2760bade148",
+            "artifact_id": 17668262231,
+            "expiry": "2027-01-06T13:37:19Z",
+            "files": {
+              "aggregate-replay.json": {
+                "sha256": "d5205f9a11192fc3b9545eab9eddb0823b6d1ac41d8df73b2d8f5fb5e96cddc9",
+                "bytes": 19934
+              }
+            }
+          },
+          {
+            "archive": "public-context-silver-1",
+            "archive_sha256": "47b725e82f2e7a9eee341d17f12d29e164f4f4e23402186c2c48cd30e498a8ea",
+            "artifact_id": 17667858197,
+            "expiry": "2027-01-06T13:36:42Z",
+            "files": {
+              "normalization.json": {
+                "sha256": "ebec585b4139bdb55805c59b6f8b6fe4d41e91fb5c6ab18376a41b0f8c299bb9",
+                "bytes": 2820
+              },
+              "population.parquet": {
+                "sha256": "9fe4929500be8b01785c57d4a868d3695cff87fbca9f5451a622fd6518692423",
+                "bytes": 6942
+              },
+              "seifa.parquet": {
+                "sha256": "9b1aa422e7103bb70cf1190d682d6962727d84ea2c4e69e4bb7bcc6e705144cb",
+                "bytes": 19162
+              }
+            }
+          },
+          {
+            "archive": "public-context-summary-1",
+            "archive_sha256": "ed51f0c8e4c7aac755b438a4804f52b5ede39eb627d5d4417f79ea465453bade",
+            "artifact_id": 17666703564,
+            "expiry": "2027-01-06T13:37:02Z",
+            "files": {
+              "source-support-summary.json": {
+                "sha256": "4bf2e154b51990c3dbbf5ff67c2fa48da2ed9e54db367e2aa82266cc1b6c121f",
+                "bytes": 1731
+              }
+            }
+          },
+          {
+            "archive": "public-platinum-candidate-1",
+            "archive_sha256": "6df24292ce89ea5088fa3a56a41bfb6e038c4f42e0f40678c0a70830e37a8f3b",
+            "artifact_id": 17666539591,
+            "expiry": "2027-01-06T13:37:34Z",
+            "files": {
+              "evidence-brief.md": {
+                "sha256": "2cb20fa32b17f467d70108c8ba2df1780fa1efe1848d7d7b3214108ecf671039",
+                "bytes": 715
+              },
+              "evidence-register.json": {
+                "sha256": "398d343287cb777ec045b82a98ce70772b70969e86e7beb9bf23a2bf09da9494",
+                "bytes": 8105
+              },
+              "manifest.json": {
+                "sha256": "262a71e23f7b1a354f90d131ac554fc6a92a76bfa7af04cd490ccfc4ee7d3ba6",
+                "bytes": 530
+              }
+            }
+          }
+        ],
+        "matched_final_tree": false,
+        "rows": {
+          "population": 340,
+          "seifa": 340
+        },
+        "joined": false,
+        "scientific_admission": false,
+        "publication": false
+      },
+      {
+        "provider": {
+          "repository": "edithatogo/rare-venomics",
+          "repository_id": 1467227964,
+          "id": 51430523869,
+          "workflow": ".github/workflows/public-context-qualification.yml",
+          "event": "pull_request",
+          "head": "2f6bffb4b8e84cd5f5553fdb4889d358c99a845b",
+          "source": "3a2f573256869ead33c09e5dd9eb66baaf292592",
+          "created": "2026-12-23T20:26:29Z",
+          "started": "2026-12-23T20:26:29Z",
+          "updated": "2026-12-23T20:27:38Z",
+          "attempt": 1,
+          "jobs": [
+            {
+              "name": "normalize",
+              "id": 158921952362,
+              "conclusion": "success"
+            },
+            {
+              "name": "summarize",
+              "id": 158922172879,
+              "conclusion": "success"
+            },
+            {
+              "name": "aggregate-replay",
+              "id": 158922362597,
+              "conclusion": "success"
+            },
+            {
+              "name": "platinum-synthesis",
+              "id": 158922551081,
+              "conclusion": "success"
+            }
+          ]
+        },
+        "tested_checkout": {
+          "source": "3a2f573256869ead33c09e5dd9eb66baaf292592",
+          "parents": [
+            "052ce446c0d07c45549a8b1f6213e207909a643c",
+            "2f6bffb4b8e84cd5f5553fdb4889d358c99a845b"
+          ],
+          "tree": "c5382a8c6f7309fd353b211e4a272a72ce59ba92"
+        },
+        "artifacts": [
+          {
+            "archive": "public-aggregate-replay-1",
+            "archive_sha256": "a00efa35ffa8a701987129d7ee7bc3130e0f9b14d4da835164ce5d2749da4417",
+            "artifact_id": 17704176844,
+            "expiry": "2027-01-06T20:27:20Z",
+            "files": {
+              "aggregate-replay.json": {
+                "sha256": "5914becd88c98995434f241e0c43e09440a2329fe723f0b598c6ff978b6513cf",
+                "bytes": 19934
+              }
+            }
+          },
+          {
+            "archive": "public-context-silver-1",
+            "archive_sha256": "b8d1ba996ae6dfd693506c1b9a6ba05b2d59a51ae93a3c940f3918810d1ac8aa",
+            "artifact_id": 17702668295,
+            "expiry": "2027-01-06T20:26:44Z",
+            "files": {
+              "normalization.json": {
+                "sha256": "8682f40ddc6f5d74bdc5e3c5d6f25b19da3c12aa4d70101a9485fb6f725ef5f0",
+                "bytes": 2820
+              },
+              "population.parquet": {
+                "sha256": "9fe4929500be8b01785c57d4a868d3695cff87fbca9f5451a622fd6518692423",
+                "bytes": 6942
+              },
+              "seifa.parquet": {
+                "sha256": "9b1aa422e7103bb70cf1190d682d6962727d84ea2c4e69e4bb7bcc6e705144cb",
+                "bytes": 19162
+              }
+            }
+          },
+          {
+            "archive": "public-context-summary-1",
+            "archive_sha256": "7e42478e155355b3885f9c165779bd18e42d7881593c5d93e5808fc5480487f2",
+            "artifact_id": 17702528707,
+            "expiry": "2027-01-06T20:27:04Z",
+            "files": {
+              "source-support-summary.json": {
+                "sha256": "d081b73e7429b3356e38dc7ec92a9c3a40fdffdead61ed58741ad1e2c6087834",
+                "bytes": 1731
+              }
+            }
+          },
+          {
+            "archive": "public-platinum-candidate-1",
+            "archive_sha256": "0ba0af0fb0db897beb5dd8b4b3ceea4daf741c67f00f4677e92fb3ec2690a16a",
+            "artifact_id": 17703938264,
+            "expiry": "2027-01-06T20:27:34Z",
+            "files": {
+              "evidence-brief.md": {
+                "sha256": "1f6d6f6f95439fb487390c2be78a88a86a31adc7c2ff5b62090dc6e1bc2974d1",
+                "bytes": 1367
+              },
+              "evidence-register.json": {
+                "sha256": "b1c22950055dea16b3095442edff0b651b7f7270b2e74364c600e0846f3d161b",
+                "bytes": 10137
+              },
+              "manifest.json": {
+                "sha256": "c627b559717b20941e1bf641ff818ad8b4b0c4fd8ed107641cc68ce8eb750f21",
+                "bytes": 532
+              }
+            }
+          }
+        ],
+        "matched_final_tree": true,
+        "rows": {
+          "population": 340,
+          "seifa": 340
+        },
+        "joined": false,
+        "scientific_admission": false,
+        "publication": false
+      }
+    ]
+  },
+  "current_inventory": {
+    "source_id": "QISU-INJURY-1999-2013",
+    "source_issue": 461,
+    "census_path": "conductor/tracks/t08-graphrag-factorial/public-source-census-2026-12-23.json",
+    "census_sha256": "ae9279a76818c03bddd32c73f8b0fc47d147b016740bdccee0d7d4eb5aeee348",
+    "catalogue_count": 40,
+    "fixed_envenomation_source_count": 18,
+    "qisu_in_fixed_envenomation_count": false,
+    "synthetic_tests_passed": 65,
+    "changes_covered": 219,
+    "missed": 0,
+    "source_payloads_requested": false,
+    "provider_access_verified": false,
+    "workbook_specific_rights_reviewed": false,
+    "archive_complete": false,
+    "publication": false,
+    "scientific_admission": false
+  }
+}
