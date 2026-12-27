@@ -628,7 +628,7 @@
       "requires": [
         "T09.complete_dataset_backup"
       ],
-      "scope": "Harmonized per-modality Silver Parquet tables, sample metadata, and feature-to-entity maps on Hugging Face Hub, queryable on demand from GitHub Actions via DuckDB hf:// range reads without full local downloads. AIHW aggregate, methylation cell-line (GSE299394, e1ed5656), VenomSeq expression (GSE126575, d9069bf4), and CPIC pgx_reference (fa9721b8) non-participant projections are published and verified; proteomics (PXD043541, v02 animal originals), participant tables, and scientific admission remain held."
+      "scope": "Harmonized per-modality Silver Parquet tables, sample metadata, and feature-to-entity maps on Hugging Face Hub, queryable on demand from GitHub Actions via DuckDB hf:// range reads without full local downloads. AIHW aggregate, methylation cell-line (GSE299394, e1ed5656), VenomSeq expression (GSE126575, d9069bf4), CPIC pgx_reference (fa9721b8) and one non-participant projection from the v02 animal originals (b7f2229c) have immutable publication receipts. The five receipts cover 16 public table addresses. Further source qualification, unresolved mappings, participant tables and scientific admission remain held."
     },
     {
       "id": "T08.layered_hybrid_graphrag",

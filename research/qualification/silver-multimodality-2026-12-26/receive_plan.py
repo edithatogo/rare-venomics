@@ -18,17 +18,30 @@ import graphrag_snapshot as gs  # noqa: E402
 from inspect_tables import hosted, prefix, source_url  # noqa: E402
 
 SNAPSHOT = Path("artifacts/medallion/graphrag-snapshot.json")
-# Counts from the four published projections, in table order. The fourth
-# methylation table contains only the factual file index.
+# (Rows, footer length) in table order, from the reviewed publications and
+# their Parquet trailers. The fourth methylation table is a file index.
 NAMES = ("features", "sample_metadata", "feature_entity_map", "source_index")
-COUNTS = {
-    50564610729: (12, 1, 12),
-    51935104915: (13_922_864, 17, 818_992, 50),
-    51975054632: (4_825_344, 192, 25_132),
-    51977204997: (214_764, 32, 16),
+TABLES = {
+    50564610729: ((12, 1245), (1, 1252), (12, 1907)),
+    51935104915: ((13_922_864, 66343), (17, 2038), (818_992, 1639), (50, 6245)),
+    51975054632: ((4_825_344, 19675), (192, 2389), (25_132, 1417)),
+    51977204997: ((214_764, 2284), (32, 2239), (16, 1220)),
+    52084566052: ((1302, 1636), (14, 1618), (93, 1893)),
 }
 # Sorted [producer run, hf URI, bytes, SHA-256] tuples from the publisher receipts.
-ALLOWLIST = "3a53530f994ee713658447de29fa77254ea863bdf15e76f2195905147afd7574"
+ALLOWLIST = "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454"
+
+# Validate declared lengths of logged responses after a successful count.
+# Redirect targets, request URLs and other headers must stay out of receipts.
+GETS = """
+    SELECT response.status,
+           [h.value FOR h IN map_entries(request.headers) IF lower(h.key) = 'range'],
+           [h.value FOR h IN map_entries(response.headers) IF lower(h.key) = 'content-range'],
+           [h.value FOR h IN map_entries(response.headers) IF lower(h.key) = 'content-length'],
+           [h.value FOR h IN map_entries(response.headers)
+                    IF lower(h.key) = 'content-encoding' AND lower(h.value) != 'identity']
+    FROM duckdb_logs_parsed('HTTP') WHERE request.type = 'GET' ORDER BY timestamp
+"""
 
 
 def selected(graph):
@@ -55,6 +68,32 @@ def selected(graph):
     return tables
 
 
+def configure(db):
+    # DuckDB's default prefetch can read a whole small file even with HTTP 206.
+    db.execute("SET auto_fallback_to_full_download=false")
+    db.execute("SET disable_parquet_prefetching=true")
+    db.execute("SET enable_external_file_cache=false")
+    db.execute("SET redact_http_logs=true")
+    db.execute("CALL enable_logging('HTTP', storage='memory')")
+
+
+def checked_bytes(requests, size, footer):
+    gs.require(0 < footer <= 1_048_576 and footer + 12 < size, "Invalid Silver footer")
+    expected = []
+    for first, last in ((size - 8, size - 1), (size - 8 - footer, size - 9)):
+        expected.append(
+            (
+                "PartialContent_206",
+                [f"bytes={first}-{last}"],
+                [f"bytes {first}-{last}/{size}"],
+                [str(last - first + 1)],
+                [],
+            )
+        )
+    gs.require(requests == expected, "Unexpected DuckDB Silver ranges")
+    return sum(int(row[3][0]) for row in requests)
+
+
 def read_tables(tables, db):
     results = []
     for run, uri, obj in tables:
@@ -67,9 +106,11 @@ def read_tables(tables, db):
         gs.require(url == expected_url, "Different Silver destination")
         data = prefix(url, obj["size_bytes"], 4)
         gs.require(data == b"PAR1", "Different Parquet prefix")
+        expected, footer = TABLES[run][NAMES.index(name)]
+        db.execute("CALL truncate_duckdb_logs()")
         rows = db.execute("SELECT count(*) FROM read_parquet(?)", [uri]).fetchall()
-        expected = COUNTS[run][NAMES.index(name)]
         gs.require(rows == [(expected,)] and type(rows[0][0]) is int, "Unexpected Silver row count")
+        observed = checked_bytes(db.execute(GETS).fetchall(), obj["size_bytes"], footer)
         results.append(
             {
                 "run": run,
@@ -78,6 +119,7 @@ def read_tables(tables, db):
                 "rows": rows[0][0],
                 "range_status": 206,
                 "prefix_bytes": len(data),
+                "duckdb_bytes": observed,
             }
         )
     return results
@@ -93,6 +135,7 @@ def check():
         db.execute("LOAD httpfs")
         db.execute("SET enable_server_cert_verification=true")
         db.execute("SET http_timeout=45")
+        configure(db)
         observations = read_tables(tables, db)
     return {
         "verified": True,
@@ -102,7 +145,7 @@ def check():
         "selection_sha256": ALLOWLIST,
         "duckdb": duckdb.__version__,
         "tables": observations,
-        "scope": "public_prefix_and_count_only",
+        "scope": "public_prefix_and_footer_count_only",
         "scientific_admission": False,
     }
 

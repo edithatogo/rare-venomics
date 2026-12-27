@@ -25,7 +25,7 @@ import layered_hybrid_graphrag as graph
 import scientific_tranche_pipeline as science
 
 ROOT = Path(__file__).resolve().parents[1]
-REVIEW = "research/qualification/silver-multimodality-2026-12-26/receipt-review.json"
+REVIEW = gold.SILVER_REVIEW
 PREFIX = "gold/medallion/v1/"
 SCOPE = "reviewed_metadata_only"
 LAYER = "layer_3_gold_results"
@@ -52,7 +52,7 @@ COLUMNS = {
     ),
     SILVER: (
         "dataset_id modality normalization_id publication_run_id receipt_sha256 hub_revision "
-        "table_name table_uri size_bytes sha256 row_count range_status prefix_bytes "
+        "table_name table_uri size_bytes sha256 row_count range_status prefix_bytes duckdb_bytes "
         "mapping_hold held_mapping_count? scientific_admission"
     ),
     BRONZE: "dataset_id release_id manifest_sha256 normalization_id",
@@ -70,7 +70,7 @@ COLUMNS = {
     ),
 }
 INTEGERS = frozenset(
-    "denominator publication_run_id size_bytes row_count range_status prefix_bytes held_mapping_count "
+    "denominator publication_run_id size_bytes row_count range_status prefix_bytes duckdb_bytes held_mapping_count "
     "workflow_run_id workflow_run_attempt strict_run_id strict_run_attempt expected_outputs "
     "complete_outputs held_outputs failed_outputs null_outputs historical_outputs".split()
 )
@@ -84,10 +84,11 @@ the metadata contract passed. The run manifest separates executed and reused
 cells. A scientific hold still applies to every factorial cell.
 
 Join silver_tables.parquet to bronze_sources.parquet by dataset_id and
-normalization_id. Each Silver row identifies a versioned table. Counts and
-four-byte range checks do not revalidate all file bytes or establish biological
-independence. Mapping holds apply at dataset level. The planning descriptors
-are a separate inventory and do not imply a join to these four releases.
+normalization_id. Each Silver row identifies a versioned table. prefix_bytes
+covers its signature. duckdb_bytes sums the validated Content-Length
+headers for the logged trailer and footer reads. These metadata checks
+cannot establish biological independence. Mapping holds apply at dataset
+level. The planning descriptors are a separate inventory.
 
 study_evidence.parquet indexes earlier public reports across the three
 streams and related work. Read the unit before using a denominator. Shared
@@ -101,6 +102,10 @@ the original N2 families. Neither a historical receipt nor a cached result is
 a new execution. layer-3.json is a sidecar for the exact input graph.
 Original source terms and restrictions continue to apply. Consult the
 repository release manifests and reviewed protocols before reuse.
+The fifth Silver catalogue entry credits Moura-da-Silva and coauthors
+(2020, DOI 10.1371/journal.pntd.0008299) and the National Library of
+Medicine. Its source is licensed under CC BY 4.0. This catalogue adds
+storage metadata only. See the original release notice for attribution.
 For eAtlas acknowledgements and the supplied metadata, see the
 [documentation audit](https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/analyses/irukandji-clinical-information-2026-12-13/source-notice.md)
 and the [reporting and care audit](https://github.com/edithatogo/rare-venomics/blob/8b0a395665fb1570ac08abc5fe0e59900b9c7a6a/research/analyses/venomics-clinical-completion-2026-12-13/source-notice.md).
@@ -204,10 +209,13 @@ def study_evidence() -> Rows:
 
 
 def silver_lineage(snapshot: Record, observation: Record, revision: str) -> tuple[Rows, Rows]:
-    """Check both reviewed digests before projecting any of the 13 public addresses."""
-    review = load(ROOT, REVIEW)["evidence"]
+    """Bind every public table to its reviewed address, count and byte ranges."""
+    review = load(ROOT, REVIEW)
     checks = sorted(observation["tables"], key=lambda row: row["uri_sha256"])
-    ep.require(gold.digest(checks) == review["expected_counts_sha256"], "Silver observation set")
+    counts_digest = gold.digest(checks)
+    ep.require(
+        counts_digest == review["evidence"]["expected_counts_sha256"], "Silver observation set"
+    )
     same(
         observation,
         {
@@ -215,10 +223,10 @@ def silver_lineage(snapshot: Record, observation: Record, revision: str) -> tupl
             "source_revision": revision,
             "input_graph_rev": graph.input_graph_rev(snapshot),
             "snapshot_id": snapshot["snapshot_id"],
-            "selection_sha256": review["selected_addresses_sha256"],
+            "selection_sha256": review["evidence"]["selected_addresses_sha256"],
             "duckdb": "2.0.1",
             "tables": observation["tables"],
-            "scope": "public_prefix_and_count_only",
+            "scope": "public_prefix_and_footer_count_only",
             "scientific_admission": False,
         },
         "Silver address check",
@@ -250,6 +258,7 @@ def silver_lineage(snapshot: Record, observation: Record, revision: str) -> tupl
                 ref.get("held_unpinned_hgnc_genes"),
             ),
             "expression": ("held_no_pinned_entrez_map", ref.get("held_no_pinned_entrez_map")),
+            "proteomics": ("held_no_pinned_uniprot_map", ref.get("held_no_pinned_uniprot_map")),
             "clinical_aggregate": (ref.get("biological_mapping"), None),
             "methylation": ("no_new_mapping_admission", None),
         }[ref["modality"]]
@@ -284,14 +293,28 @@ def silver_lineage(snapshot: Record, observation: Record, revision: str) -> tupl
                     "row_count": check["rows"],
                     "range_status": check["range_status"],
                     "prefix_bytes": check["prefix_bytes"],
+                    "duckdb_bytes": check["duckdb_bytes"],
                     "mapping_hold": hold,
                     "held_mapping_count": count,
                     "scientific_admission": False,
                 }
             )
-    ep.require(
-        not remaining and gold.digest(sorted(selected)) == review["selected_addresses_sha256"],
-        "Silver selection",
+    ep.require(not remaining, "Silver selection")
+    same(
+        review,
+        {
+            "schema_version": 1,
+            "scope": observation["scope"],
+            "evidence": {
+                "selected_addresses_sha256": gold.digest(sorted(selected)),
+                "expected_counts_sha256": counts_digest,
+                "total_object_bytes": sum(table["size_bytes"] for table in tables),
+                "prefix_bytes": sum(table["prefix_bytes"] for table in tables),
+                "duckdb_bytes": sum(table["duckdb_bytes"] for table in tables),
+            },
+            "scientific_admission": False,
+        },
+        "Silver review",
     )
     return tables, sources
 
@@ -421,6 +444,8 @@ def check_cache(ref: Catalogue, expected: Path, revision: str, content: str, hub
     doc = gold.strict(remote)
     ep.require(
         public_prefix(doc) == prefix
+        and doc["input_graph_rev"] == ref.cold["graph_rev"]
+        and doc["snapshot_id"] == ref.complete["snapshot_id"]
         and gold.digest({k: v for k, v in doc.items() if k != "content_id"}) == content,
         "Gold cache identity",
     )
