@@ -92,45 +92,18 @@ The actual R05/R06 review is retained in
 one independent agent review. R01–R04 are not applicable to this engineering
 change and are not counted as scientific passes.
 
-- Finding: RD-RET-01
-  - Receiving decision: Reconstruct canonical public output using current
-    trusted code.
-
-- Finding: RD-RET-02
-  - Receiving decision: Bind finite source, member, rights and control-path
-    review sets.
-
-- Finding: RD-RET-03
-  - Receiving decision: Verify retained Hub bytes and preserve
-    expired-provider holds.
-
-- Finding: RD-RET-04
-  - Receiving decision: Bind the original seed carrier and any available
-    provider identity.
-
-- Finding: RD-RET-05
-  - Receiving decision: Download and verify every immutable object and both
-    ZIP inventories.
-
-- Finding: RD-RET-06
-  - Receiving decision: Recheck current-main and Strict authority immediately
-    before writes.
-
-- Finding: RD-RET-07
-  - Receiving decision: Reconcile bounded run attempts and record explicit
-    exclusions.
-
-- Finding: RD-RET-08
-  - Receiving decision: Check immutable file type and size before fallback
-    downloads.
-
-- Finding: RD-RET-09
-  - Receiving decision: Preserve the existing workflow and original transport
-    guards.
-
-- Finding: RD-RET-10
-  - Receiving decision: Hosted tests, receiving-main execution and actual Hub
-    readback pending.
+| Finding | Receiving decision |
+| --- | --- |
+| RD-RET-01 | Reconstruct canonical public output using current trusted code. |
+| RD-RET-02 | Bind finite source, member, rights and control-path review sets. |
+| RD-RET-03 | Verify retained Hub bytes and preserve expired-provider holds. |
+| RD-RET-04 | Bind the original seed carrier and any available provider identity. |
+| RD-RET-05 | Download and verify every immutable object and both ZIP inventories. |
+| RD-RET-06 | Recheck current-main and Strict authority immediately before writes. |
+| RD-RET-07 | Reconcile bounded run attempts and record explicit exclusions. |
+| RD-RET-08 | Check immutable file type and size before fallback downloads. |
+| RD-RET-09 | Preserve the existing workflow and original transport guards. |
+| RD-RET-10 | Hosted tests, receiving-main execution and actual Hub readback pending. |
 
 Static receiving does not establish the final execution result. Actual hosted
 run links and immutable publication receipts remain the acceptance evidence.

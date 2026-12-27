@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "Reconcile T09 with accepted shared documentation maintenance",
+  "receiving_main": "b79ba02e3c5a58d517bd796feea6c377b7bce96a",
+  "receiving_tree": "597e4bab5a109f550c9631775be8eb3142a92dab",
+  "receiving_pull_request": 514,
+  "receiving_merge_utc": "2026-12-27T11:36:35Z",
+  "previous_candidate": "9dc041a23660da14d5df849acf96cd3730e307b6",
+  "previous_tree": "c17c5c1841307ea0818eb5a5aa9c79f76e7504ce",
+  "decision": "Accept the incoming main declaration and all twelve affected guide blobs exactly. Supersede the overlapping candidate-only formatting edits while retaining their review and failure history. Preserve T09 implementation, tests, workflow and spelling repair.",
+  "accepted_main_blobs": [
+    {
+      "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+      "blob": "b5501f8067a5c7cc145b38cb5d76c8883a460987"
+    },
+    {
+      "path": "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+      "blob": "4d3ad81365fd23294e168de26850c5e4f41b1e5d"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "blob": "824bc4a3a4686725490b9e8582f8a588c5198b36"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md",
+      "blob": "cbd585386d281ee14ed169c932914313ae07cb88"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+      "blob": "262511e906d843c73877bac3da50b85eb03744dd"
+    },
+    {
+      "path": "research/qualification/medallion-gold-2026-12-26/README.md",
+      "blob": "6553d7ab422c4806437be0f8daff078deed8698f"
+    },
+    {
+      "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+      "blob": "2253dbb3e7a08d3c41a299b0ca0d7275ca27bf74"
+    },
+    {
+      "path": "research/qualification/public-context-silver-2026-12-23/README.md",
+      "blob": "e893472468e70ad814720f60925315547f5c2ba6"
+    },
+    {
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+      "blob": "b5fbf15ddf85437bf6ee14010575706d6fcd61d2"
+    },
+    {
+      "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
+      "blob": "643ec94f871f280506573968e8763fb9ec2ede69"
+    },
+    {
+      "path": "tools/assurance-fair/howfairis-compat/README.md",
+      "blob": "33b071d6dea8def0a1ff362e950863de4032b10e"
+    },
+    {
+      "path": "tools/nextflow/README.md",
+      "blob": "1be4fee9be4aef4a6f00b0cbf6c45c0e020cc087"
+    },
+    {
+      "path": ".github/health-immutable-markdown.json",
+      "blob": "9b5a5c55e98c3f52d1541a59cca47af713e3f24c",
+      "size_bytes": 20227,
+      "sha256": "02854a4e4f3bfb6040412029aa945240c79603e9eb9002c9f72a3b4140c01bed"
+    }
+  ],
+  "current_guide_pins_restored": [
+    {
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+      "from": "cd3d6ce341960444e5df53709236b4e6ed32a95913b022f1e70cd3856f5c3445",
+      "to": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c"
+    },
+    {
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "from": "06f8731fc4151fa0dca0d72f226e76eeb92ad6329e1a58d38efc696937ba3d36",
+      "to": "4c4ba84242454290c08aaa298c83ac2aea40cc120c720eb6b62ab53f6d4f9108"
+    },
+    {
+      "package": "WP-T09-ENVENOMATION-INTAKE-01",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md",
+      "from": "04c776fd7a9566f815ced2a1fc204d6c2a63aa9ce30248497e6988b736e39dfe",
+      "to": "bab6abaf3e60c44c0dfd27bf6ce17a552fabfc5b7c368a1ab7ff9c7dec7d8536"
+    },
+    {
+      "package": "WP-T08-MEDALLION-CONTRACTS-01",
+      "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
+      "from": "d5bfaada54c0efff798c1a781c4f00aa4b0d41dec4fa3f2093b8d4bb715d974f",
+      "to": "34f9b06c65c7ec7a8e3ff6f56521d4436997e6b0f6fdacf6524eef0417724c89"
+    },
+    {
+      "package": "WP-T08-MEDALLION-CONTRACTS-01",
+      "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+      "from": "7454895699834efad789ff64f16645d29c202cc1204d7d669c8fb5299fc18d61",
+      "to": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee"
+    },
+    {
+      "package": "WP-T08-MEDALLION-CONTRACTS-01",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+      "from": "3c100ebf60c2e0ebabe577cf74da7ad32cc409da17fed8ce645109513f941b58",
+      "to": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce"
+    },
+    {
+      "package": "WP-T08-MEDALLION-CONTRACTS-01",
+      "path": "research/qualification/medallion-gold-2026-12-26/README.md",
+      "from": "bb179aa952a40ff3b97a43bce80454ad64c6ed2e676eb389b05cca087a63edb0",
+      "to": "6a5754515645628d9e0fe855a6bba15ab2ed721149c8f8c487b62d7d4cab8f6f"
+    }
+  ],
+  "immutable_entries": 109,
+  "prior_candidate_health": {
+    "run": 52102211661,
+    "health_job": 161105569931,
+    "health_conclusion": "success",
+    "alint_job": 161105569976,
+    "alint_conclusion": "success",
+    "native_hook_and_strict": "Not received as passing; the candidate was still running when main changed"
+  },
+  "preserved": {
+    "source_implementation_and_tests": true,
+    "workflow": true,
+    "spelling_configuration": true,
+    "historical_evidence_bytes": true,
+    "earlier_candidate_receipts": true,
+    "main_inline_markdown_rules": true,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "new_suppressions_relative_to_receiving_main": false,
+  "validation": {
+    "current_combined_native_hook": null,
+    "current_combined_hosted_gates": null,
+    "receiving_main": null,
+    "local_project_execution": false
+  }
+}

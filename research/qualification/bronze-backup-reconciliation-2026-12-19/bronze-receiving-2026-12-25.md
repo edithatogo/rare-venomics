@@ -37,15 +37,10 @@ excluded pending separate rights, identity and content review.
 Use **Publish reviewed medallion release** on trusted `main` after successful
 Strict CI for that commit. Choose one of the following targets.
 
-- Target: `hosted-pipeline`
-  - What the job checks: All registered inputs, including the two new
-    reference files. Every release must have its own exact disposition. The
-    ordinary workflow continues to run its existing downstream steps.
-
-- Target: `hosted-archive`
-  - What the job checks: Only the four approved preservation manifests
-    covering eight original supplements. The publisher and inventory receive
-    the same release IDs. No analysis or additional publication runs.
+| Target | What the job checks |
+| --- | --- |
+| `hosted-pipeline` | All registered inputs, including the two new reference files. Every release must have its own exact disposition. The ordinary workflow continues to run its existing downstream steps. |
+| `hosted-archive` | Only the four approved preservation manifests covering eight original supplements. The publisher and inventory receive the same release IDs. No analysis or additional publication runs. |
 
 The manual archive target derives its selection from the checked-out
 [coverage record](../envenomation-archive-2026-12-18/coverage-2026-12-25.json).
@@ -57,16 +52,16 @@ Download the job's `bronze-reconciliation` artifact. Keep the two input receipts
 and the reconciliation file together. Match the workflow run, attempt,
 Git revision and plan digest before interpreting the counts.
 
-- `verification_scope` distinguishes a full plan from the four-release batch.
+* `verification_scope` distinguishes a full plan from the four-release batch.
   `bronze.transfer_complete` requires successful publication and readback
   across the requested scope. A held transfer cannot count as complete.
-- `coverage.fixed_sources` keeps intended file failures separate from the
+* `coverage.fixed_sources` keeps intended file failures separate from the
   inventory state. A pending source with one failed intended transfer is
   `transfer_failed`. A pending source with all selected files verified
   remains `partially_archived`.
-- `coverage.cpic_storage` reports both dates separately on full runs.
+* `coverage.cpic_storage` reports both dates separately on full runs.
   `coverage.cpic` continues to describe the original 15-file selections.
-- `coverage.outstanding` lists overlapping groups on full runs. Never sum
+* `coverage.outstanding` lists overlapping groups on full runs. Never sum
   them. The separate whole-source gate remains open until every required
   file, approval and private readback is accounted for. A successful job
   cannot grant scientific admission.
@@ -124,17 +119,11 @@ DOIs. Two records have no DOI in the source catalogue. Figshare returned
 45 records for five articles. After excluding 18 figures, the remaining
 27 records each listed one file.
 
-- Comparison with PubMed Central: Same extension, size and declared MD5
-  - Files: 22
-  - Scope: Includes two previously qualified workbooks
-
-- Comparison with PubMed Central: No matching declaration in the same article
-  - Files: 3
-  - Scope: Three additional XLS listings
-
-- Comparison with PubMed Central: No comparable article listing
-  - Files: 2
-  - Scope: Both carry CC BY-NC 4.0 labels
+| Comparison with PubMed Central | Files | Scope |
+| --- | ---: | --- |
+| Same extension, size and declared MD5 | 22 | Includes two previously qualified workbooks |
+| No matching declaration in the same article | 3 | Three additional XLS listings |
+| No comparable article listing | 2 | Both carry CC BY-NC 4.0 labels |
 
 For MTBLS9306, all four Figshare declarations agree with PubMed Central.
 The BioStudies size discrepancy remains unresolved. Do not add these

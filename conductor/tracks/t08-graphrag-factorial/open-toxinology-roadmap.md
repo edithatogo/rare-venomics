@@ -77,35 +77,16 @@ Preserve the following starting evidence without repeating completed work:
 
 Priority discovery leads (not newly verified acquisitions):
 
-- Domain: CSIRO and marine data
-  - Public sources to census: CSIRO Data Access Portal and marine IPT, eAtlas,
-    AODN/IMOS, Research Data Australia, Keesingia gigas sightings/strandings,
-    Jellyfish Database Initiative, public forecasting artifacts
-
-- Domain: Biodiversity/ecology
-  - Public sources to census: ALA, OBIS, GBIF, WoRMS, museum/university
-    repositories; accepted names, synonyms and uncertain identifications; AIMS
-    and Bureau of Meteorology environmental summaries
-
-- Domain: Clinical/surveillance
-  - Public sources to census: Open article tables and supplements, AIHW, ABS,
-    public state injury/ED and lifesaving aggregate reports, public
-    poison-information surveillance and official clinical guidelines
-
-- Domain: Biomedical context
-  - Public sources to census: Publicly licensed observational study tables,
-    public article/metadata repositories, accession discovery and existing
-    qualified reference metadata; no unrestricted molecular payload sweep
-
-- Domain: Economic/population
-  - Public sources to census: ABS population, geography and SEIFA; AIHW
-    utilisation, IHACPA public cost and pricing releases, MBS/PBS, public
-    workforce, transport/retrieval and published utility/cost estimates
-
-- Domain: Research discovery
-  - Public sources to census: DataCite, Crossref, PubMed, Europe PMC,
-    institutional repositories and existing Searchright provider/catalogue
-    contracts
+<!-- markdownlint-disable MD013 -->
+| Domain | Public sources to census |
+| --- | --- |
+| CSIRO and marine data | CSIRO Data Access Portal and marine IPT, eAtlas, AODN/IMOS, Research Data Australia, Keesingia gigas sightings/strandings, Jellyfish Database Initiative, public forecasting artifacts |
+| Biodiversity/ecology | ALA, OBIS, GBIF, WoRMS, museum/university repositories; accepted names, synonyms and uncertain identifications; AIMS and Bureau of Meteorology environmental summaries |
+| Clinical/surveillance | Open article tables and supplements, AIHW, ABS, public state injury/ED and lifesaving aggregate reports, public poison-information surveillance and official clinical guidelines |
+| Biomedical context | Publicly licensed observational study tables, public article/metadata repositories, accession discovery and existing qualified reference metadata; no unrestricted molecular payload sweep |
+| Economic/population | ABS population, geography and SEIFA; AIHW utilisation, IHACPA public cost and pricing releases, MBS/PBS, public workforce, transport/retrieval and published utility/cost estimates |
+| Research discovery | DataCite, Crossref, PubMed, Europe PMC, institutional repositories and existing Searchright provider/catalogue contracts |
+<!-- markdownlint-enable MD013 -->
 
 Resolve aliases and scope by primary provider, not search-result count.
 Include negative searches, failed providers, pagination and cutoff coverage.
@@ -162,63 +143,18 @@ private or controlled sources.
 
 ### Ownership and capability sequence
 
-- Turn grouping: 1
-  - Incumbent owner: V02 with T08
-  - Deliverable and receiving checkpoint: Reconcile prior study-level
-    inventory and existing coverage receipts; write a bounded
-    clinical/biodiversity evidence question, scope and exclusion register. No
-    live search or molecular-source expansion.
-
-- Turn grouping: 2
-  - Incumbent owner: Searchright upstream with T08
-  - Deliverable and receiving checkpoint: Inventory generic existing public
-    catalogue/bibliographic capabilities, their documented coverage and
-    limitations; reconcile producer revision and failed requests. Reuse
-    supported provider contracts; defer unsupported capabilities, do not add a
-    domain-specific harvesting adapter.
-
-- Turn grouping: 3
-  - Incumbent owner: T08
-  - Deliverable and receiving checkpoint: Specify and review a study-level
-    metadata-only receiving contract and aggregate coverage report using
-    existing receipts and inert fixtures. Preserve the human methylation
-    profile; no new automatic subscription or molecular identifiers/payloads.
-
-- Turn grouping: 4
-  - Incumbent owner: T08 with V02
-  - Deliverable and receiving checkpoint: Qualify the finite reviewed evidence
-    scope on eligible GitHub Actions using existing supported discovery
-    mechanisms only after scope and safety review; retain
-    negative/failed/partial outcomes and adjudicated aggregate counts. No
-    sequence retrieval or operational molecular catalogue.
-
-- Turn grouping: 5
-  - Incumbent owner: V02 with T09
-  - Deliverable and receiving checkpoint: Reconcile duplicate published
-    evidence, uncertain taxonomic/specimen claims and rights; preserve
-    eligible reviewed non-sensitive summaries with exact existing manifest and
-    immutable Hub readback. Do not mirror raw data.
-
-- Turn grouping: 6
-  - Incumbent owner: T08 Silver
-  - Deliverable and receiving checkpoint: Use existing typed
-    metadata/aggregate contracts and installed hosted runtime; qualify grain,
-    missingness, provenance, replay and query correctness. No new schema or
-    database unless demonstrated necessary.
-
-- Turn grouping: 7
-  - Incumbent owner: T08 retrieval, only if justified
-  - Deliverable and receiving checkpoint: Compare ordinary structured and
-    lexical retrieval against any existing graph alternative on representative
-    safe clinical/biodiversity evidence questions. Require verified edges and
-    citations, no molecular-function graph or inferred links.
-
-- Turn grouping: 8
-  - Incumbent owner: Root integrator
-  - Deliverable and receiving checkpoint: Reconcile actual receipts,
-    independently scoped agent-panel findings, current-base native-hook/hosted
-    checks and protected receiving-main verification; report bounded coverage,
-    residual gaps and next approved question.
+<!-- markdownlint-disable MD013 -->
+| Turn grouping | Incumbent owner | Deliverable and receiving checkpoint |
+| --- | --- | --- |
+| 1 | V02 with T08 | Reconcile prior study-level inventory and existing coverage receipts; write a bounded clinical/biodiversity evidence question, scope and exclusion register. No live search or molecular-source expansion. |
+| 2 | Searchright upstream with T08 | Inventory generic existing public catalogue/bibliographic capabilities, their documented coverage and limitations; reconcile producer revision and failed requests. Reuse supported provider contracts; defer unsupported capabilities, do not add a domain-specific harvesting adapter. |
+| 3 | T08 | Specify and review a study-level metadata-only receiving contract and aggregate coverage report using existing receipts and inert fixtures. Preserve the human methylation profile; no new automatic subscription or molecular identifiers/payloads. |
+| 4 | T08 with V02 | Qualify the finite reviewed evidence scope on eligible GitHub Actions using existing supported discovery mechanisms only after scope and safety review; retain negative/failed/partial outcomes and adjudicated aggregate counts. No sequence retrieval or operational molecular catalogue. |
+| 5 | V02 with T09 | Reconcile duplicate published evidence, uncertain taxonomic/specimen claims and rights; preserve eligible reviewed non-sensitive summaries with exact existing manifest and immutable Hub readback. Do not mirror raw data. |
+| 6 | T08 Silver | Use existing typed metadata/aggregate contracts and installed hosted runtime; qualify grain, missingness, provenance, replay and query correctness. No new schema or database unless demonstrated necessary. |
+| 7 | T08 retrieval, only if justified | Compare ordinary structured and lexical retrieval against any existing graph alternative on representative safe clinical/biodiversity evidence questions. Require verified edges and citations, no molecular-function graph or inferred links. |
+| 8 | Root integrator | Reconcile actual receipts, independently scoped agent-panel findings, current-base native-hook/hosted checks and protected receiving-main verification; report bounded coverage, residual gaps and next approved question. |
+<!-- markdownlint-enable MD013 -->
 
 These groupings are proposed turn-sized capability checkpoints, not separate
 PRs, fixed time estimates, actual agent assignments or new milestone IDs.
@@ -251,41 +187,16 @@ Use the canonical [dependencies](../../dependencies.json) and existing active
 packages; their owners integrate changes to reserved paths. Independent,
 already-admitted studies retain their existing scoped prerequisites.
 
-- Order: P0 discovery
-  - Existing owner/milestone: T08.api_catalogue; V01.source_metadata;
-    V02.source_feasibility; T06.toxicology_sources
-  - Minimum receiving output: Dated provider/alias census, explicit
-    public-only eligibility and completeness ledger
-
-- Order: P0 preservation
-  - Existing owner/milestone: T09.complete_dataset_backup; T09.hf_publication
-  - Minimum receiving output: Existing exact-byte manifest, source rights,
-    immutable eligible Hub readback, all gaps reconciled; public source-linked
-    inputs separately counted
-
-- Order: P1 harmonisation
-  - Existing owner/milestone: T08.silver_feature_lake; V01.clinical_source_qc;
-    V02.animal_evidence
-  - Minimum receiving output: Typed source-bound tables, mapping uncertainty,
-    units, overlap/QC, safe projections and hosted DuckDB/Parquet query
-    receipts
-
-- Order: P1 evidence retrieval
-  - Existing owner/milestone: T08.layered_hybrid_graphrag;
-    T01.ontology_context
-  - Minimum receiving output: Qualified provenance/entity/context graph, cited
-    retrieval evaluation and immutable snapshots
-
-- Order: P1 analysis
-  - Existing owner/milestone: T00.modular_workflows;
-    T08.factorial_analysis_pipeline; V01/V02/T06 science owners
-  - Minimum receiving output: Compatible cells only, frozen study contracts,
-    exact-input hosted execution, full uncertainty and negative results
-
-- Order: P2 synthesis
-  - Existing owner/milestone: Existing Gold, N0–N3 and publication owners
-  - Minimum receiving output: Cross-study synthesis and conditional Platinum
-    products with reproducible source-to-result lineage
+<!-- markdownlint-disable MD013 -->
+| Order | Existing owner/milestone | Minimum receiving output |
+| --- | --- | --- |
+| P0 discovery | T08.api_catalogue; V01.source_metadata; V02.source_feasibility; T06.toxicology_sources | Dated provider/alias census, explicit public-only eligibility and completeness ledger |
+| P0 preservation | T09.complete_dataset_backup; T09.hf_publication | Existing exact-byte manifest, source rights, immutable eligible Hub readback, all gaps reconciled; public source-linked inputs separately counted |
+| P1 harmonisation | T08.silver_feature_lake; V01.clinical_source_qc; V02.animal_evidence | Typed source-bound tables, mapping uncertainty, units, overlap/QC, safe projections and hosted DuckDB/Parquet query receipts |
+| P1 evidence retrieval | T08.layered_hybrid_graphrag; T01.ontology_context | Qualified provenance/entity/context graph, cited retrieval evaluation and immutable snapshots |
+| P1 analysis | T00.modular_workflows; T08.factorial_analysis_pipeline; V01/V02/T06 science owners | Compatible cells only, frozen study contracts, exact-input hosted execution, full uncertainty and negative results |
+| P2 synthesis | Existing Gold, N0–N3 and publication owners | Cross-study synthesis and conditional Platinum products with reproducible source-to-result lineage |
+<!-- markdownlint-enable MD013 -->
 
 Keep separate source, byte, method, scientific, disclosure and publication
 gates. The fixed 18-source package and active T08 medallion package remain the
@@ -302,57 +213,17 @@ multiplicity and validation before admission. Factorial planning enumerates
 compatible cells, not every possible pair. Mark non-estimable/held cells and
 report full families. Exploratory outputs are not confirmatory evidence.
 
-- Family and owner: V01 clinical
-  - Planned analyses subject to public-data feasibility: Syndrome/diagnostic
-    certainty, symptoms, chronology, clinical course, care pathways,
-    utilisation, outcomes and documentation uncertainty; source-stratified
-    descriptive analysis and evidence synthesis; prognostic validation or
-    comparative treatment assessment only with independent eligible
-    observations and credible confounding control
-
-- Family and owner: V01 epidemiology
-  - Planned analyses subject to public-data feasibility:
-    Ascertainment/overlap, seasonal and secular trends, geographic and
-    environmental associations, age/sex strata, rate standardisation and
-    uncertainty, bias/missingness and sensitivity analysis; incidence only
-    with defensible numerator, denominator and coverage; aggregate analysis
-    where person/event identity is unavailable
-
-- Family and owner: V02 ecology and biomedical
-  - Planned analyses subject to public-data feasibility: Observational taxon
-    distributions, reporting/sampling bias, specimen and life-stage
-    provenance, non-sensitive descriptive summaries of existing qualified
-    measurements and clinical literature; distinguish observational ecology
-    from culprit identification, verified event linkage from mere
-    spatial/temporal coincidence
-
-- Family and owner: T06 host response
-  - Planned analyses subject to public-data feasibility: Existing qualified
-    public clinical and observational host-response evidence; descriptive
-    phenotypic and pathway context, source heterogeneity and independent
-    replication when supported; no inferred individual susceptibility or new
-    mechanistic intervention claims
-
-- Family and owner: V01 economic / burden
-  - Planned analyses subject to public-data feasibility: Resource use and
-    cost-of-illness from compatible public aggregates; direct medical costs,
-    retrieval/transport, workforce and societal costs where evidenced; cost
-    year, currency, perspective and unit definitions;
-    incidence/prevalence-based burden, DALY/QALY estimates only with
-    defensible duration, disability/utility and population evidence
-
-- Family and owner: V01 health services and policy
-  - Planned analyses subject to public-data feasibility: Budget impact,
-    service capacity, equity and remoteness, access scenarios, prevention and
-    clinical-service evaluations using public aggregates; scenario and
-    probabilistic sensitivity, structural uncertainty, external validation and
-    value-of-information where parameters support them
-
-- Family and owner: Cross-stream synthesis
-  - Planned analyses subject to public-data feasibility: Systematic/scoping
-    reviews, evidence maps, meta-analysis or narrative synthesis as
-    appropriate, overlap-safe estimates, heterogeneity and transportability;
-    publication-quality evidence tables with traceable claims
+<!-- markdownlint-disable MD013 -->
+| Family and owner | Planned analyses subject to public-data feasibility |
+| --- | --- |
+| V01 clinical | Syndrome/diagnostic certainty, symptoms, chronology, clinical course, care pathways, utilisation, outcomes and documentation uncertainty; source-stratified descriptive analysis and evidence synthesis; prognostic validation or comparative treatment assessment only with independent eligible observations and credible confounding control |
+| V01 epidemiology | Ascertainment/overlap, seasonal and secular trends, geographic and environmental associations, age/sex strata, rate standardisation and uncertainty, bias/missingness and sensitivity analysis; incidence only with defensible numerator, denominator and coverage; aggregate analysis where person/event identity is unavailable |
+| V02 ecology and biomedical | Observational taxon distributions, reporting/sampling bias, specimen and life-stage provenance, non-sensitive descriptive summaries of existing qualified measurements and clinical literature; distinguish observational ecology from culprit identification, verified event linkage from mere spatial/temporal coincidence |
+| T06 host response | Existing qualified public clinical and observational host-response evidence; descriptive phenotypic and pathway context, source heterogeneity and independent replication when supported; no inferred individual susceptibility or new mechanistic intervention claims |
+| V01 economic / burden | Resource use and cost-of-illness from compatible public aggregates; direct medical costs, retrieval/transport, workforce and societal costs where evidenced; cost year, currency, perspective and unit definitions; incidence/prevalence-based burden, DALY/QALY estimates only with defensible duration, disability/utility and population evidence |
+| V01 health services and policy | Budget impact, service capacity, equity and remoteness, access scenarios, prevention and clinical-service evaluations using public aggregates; scenario and probabilistic sensitivity, structural uncertainty, external validation and value-of-information where parameters support them |
+| Cross-stream synthesis | Systematic/scoping reviews, evidence maps, meta-analysis or narrative synthesis as appropriate, overlap-safe estimates, heterogeneity and transportability; publication-quality evidence tables with traceable claims |
+<!-- markdownlint-enable MD013 -->
 
 Use aggregate geographic linkage at compatible vintages; never infer
 individual residence/exposure or causality from area-level relationships.
@@ -372,6 +243,7 @@ pinned published interface and a named consumer; obtain actual producer and
 receiver verification, licence compatibility, numeric/semantic parity and
 source evidence. Reuse a simple export or method before adding runtime coupling.
 
+<!-- markdownlint-disable MD013 -->
 | Existing repository | Candidate reuse and boundary |
 | --- | --- |
 | [searchright](https://github.com/edithatogo/searchright) | Existing discovery/catalogue integration; reproducible literature searches, export IDs, prior-art and bibliometrics |
@@ -385,6 +257,7 @@ source evidence. Reuse a simple export or method before adding runtime coupling.
 | [careops-sim](https://github.com/edithatogo/careops-sim) | Conditional aggregate service-capacity and DES scenario model; no clinical simulation claim or individual data; compare simple spreadsheet/analytical baseline first |
 | [limma-rust](https://github.com/edithatogo/limma-rust) | Existing qualified numerical boundary only for supported, relevant already-approved statistical methods; no unqualified method extension |
 | [repository-standards](https://github.com/edithatogo/repository-standards) | Canonical Conductor, CI, governance, medallion profiles, release and provenance; propose shared improvements upstream rather than fork |
+<!-- markdownlint-enable MD013 -->
 
 Private clinical registry/simulation projects and private datasets are out
 of scope as sources and dependencies; only public documentation or publicly
@@ -480,47 +353,16 @@ publication failure and the independent relevance hold remain distinct.
 
 ### Evidence required before a technology change
 
-- Candidate: Iceberg, DuckLake or another transactional table format
-  - Trigger for evaluation, not automatic adoption: A named consumer
-    repeatedly needs atomic row/table updates, concurrent commits, incremental
-    evolution or large-table maintenance that immutable files plus the
-    existing single writer cannot meet. Measure update frequency, writer
-    contention/conflicts, rewrite amplification, bytes scanned and recovery.
-
-- Candidate: Persistent SQL service or managed warehouse
-  - Trigger for evaluation, not automatic adoption: Repeated interactive or
-    concurrent demand cannot meet an agreed latency, throughput or resource
-    budget using indexed/partitioned Parquet, DuckDB and cached immutable
-    exports. Measure actual concurrency, query mix, scan bytes, cold/warm
-    latency and maintenance cost.
-
-- Candidate: Graph/vector database or additional retrieval model
-  - Trigger for evaluation, not automatic adoption: An independently judged
-    public-safe retrieval workload materially benefits over existing
-    exact/SQL, BM25, traversal and pinned hybrid options. Measure relevance,
-    citation support, false links, abstention, index/refresh cost, latency and
-    reproducibility. Adjacency alone is not a benefit.
-
-- Candidate: Distributed compute, GPU or larger runner
-  - Trigger for evaluation, not automatic adoption: A frozen admitted workload
-    repeatedly exceeds a reviewed standard-runner time, memory or disk budget
-    after profiling, batching, shard sizing and reuse. Compare scientifically
-    equivalent whole-family outputs and actual end-to-end resource/cost
-    evidence; paid compute requires separate authority.
-
-- Candidate: Additional scheduler, queue or orchestration service
-  - Trigger for evaluation, not automatic adoption: Measured backlog,
-    recovery, workflow constraints or throughput cannot be addressed with
-    existing Actions concurrency, artifact handoffs and bounded
-    retry/reconciliation. Distinguish provider queue delay, source failure and
-    compute time.
-
-- Candidate: New storage service, repository or permanent serving endpoint
-  - Trigger for evaluation, not automatic adoption: Demonstrated
-    rights/availability, durability, access or service-level need not met by
-    the existing eligible immutable Hub/release route. Verify actual terms,
-    object limits, access and transfer requirements; no private mirror
-    workaround.
+<!-- markdownlint-disable MD013 -->
+| Candidate | Trigger for evaluation, not automatic adoption |
+| --- | --- |
+| Iceberg, DuckLake or another transactional table format | A named consumer repeatedly needs atomic row/table updates, concurrent commits, incremental evolution or large-table maintenance that immutable files plus the existing single writer cannot meet. Measure update frequency, writer contention/conflicts, rewrite amplification, bytes scanned and recovery. |
+| Persistent SQL service or managed warehouse | Repeated interactive or concurrent demand cannot meet an agreed latency, throughput or resource budget using indexed/partitioned Parquet, DuckDB and cached immutable exports. Measure actual concurrency, query mix, scan bytes, cold/warm latency and maintenance cost. |
+| Graph/vector database or additional retrieval model | An independently judged public-safe retrieval workload materially benefits over existing exact/SQL, BM25, traversal and pinned hybrid options. Measure relevance, citation support, false links, abstention, index/refresh cost, latency and reproducibility. Adjacency alone is not a benefit. |
+| Distributed compute, GPU or larger runner | A frozen admitted workload repeatedly exceeds a reviewed standard-runner time, memory or disk budget after profiling, batching, shard sizing and reuse. Compare scientifically equivalent whole-family outputs and actual end-to-end resource/cost evidence; paid compute requires separate authority. |
+| Additional scheduler, queue or orchestration service | Measured backlog, recovery, workflow constraints or throughput cannot be addressed with existing Actions concurrency, artifact handoffs and bounded retry/reconciliation. Distinguish provider queue delay, source failure and compute time. |
+| New storage service, repository or permanent serving endpoint | Demonstrated rights/availability, durability, access or service-level need not met by the existing eligible immutable Hub/release route. Verify actual terms, object limits, access and transfer requirements; no private mirror workaround. |
+<!-- markdownlint-enable MD013 -->
 
 Use the existing [T07 performance plan][performance-plan] and central
 F04 measurement contract rather than establish another benchmark engine.
@@ -614,35 +456,15 @@ with modality screening and provider-native assay-field searches where
 supported. Record the actual translation and exclusions for each provider;
 do not assume equivalent indexing.
 
-- Coverage tier: A
-  - Source: GEO DataSets, OmicsDI, DataCite
-  - Qualification decision: Existing collection adapters; qualify exact live
-    producer and receiver revision, preserve provider-specific failures.
-
-- Coverage tier: B
-  - Source: BioStudies/ArrayExpress, SRA/BioProject, ENA
-  - Qualification decision: Primary metadata discovery; assess actual
-    supported API and reuse existing provider/identity contracts. Add only
-    missing approved adapters after contract and live checks.
-
-- Coverage tier: C
-  - Source: EWAS Catalog, EWAS Data Hub and relevant public epigenomic
-    catalogues
-  - Qualification decision: Assess public availability, terms, study-level
-    linkage and data versus association-only records; source-linked metadata
-    where appropriate.
-
-- Coverage tier: D
-  - Source: Zenodo, Figshare and institutional deposits
-  - Qualification decision: First use DataCite coverage; add native discovery
-    only for demonstrated gaps and lawful metadata access.
-
-- Coverage tier: E
-  - Source: PubMed, Europe PMC and Crossref
-  - Qualification decision: Existing scholarly discovery route where
-    qualified; reconcile publications, dataset accessions and public
-    supplement references. No claim that papers themselves contain methylation
-    datasets.
+<!-- markdownlint-disable MD013 -->
+| Coverage tier | Source | Qualification decision |
+| --- | --- | --- |
+| A | GEO DataSets, OmicsDI, DataCite | Existing collection adapters; qualify exact live producer and receiver revision, preserve provider-specific failures. |
+| B | BioStudies/ArrayExpress, SRA/BioProject, ENA | Primary metadata discovery; assess actual supported API and reuse existing provider/identity contracts. Add only missing approved adapters after contract and live checks. |
+| C | EWAS Catalog, EWAS Data Hub and relevant public epigenomic catalogues | Assess public availability, terms, study-level linkage and data versus association-only records; source-linked metadata where appropriate. |
+| D | Zenodo, Figshare and institutional deposits | First use DataCite coverage; add native discovery only for demonstrated gaps and lawful metadata access. |
+| E | PubMed, Europe PMC and Crossref | Existing scholarly discovery route where qualified; reconcile publications, dataset accessions and public supplement references. No claim that papers themselves contain methylation datasets. |
+<!-- markdownlint-enable MD013 -->
 
 Maintain a reviewed provider-by-scope coverage matrix. For each search retain
 native query, profile/version, producer and consumer revisions, source
@@ -664,67 +486,18 @@ A turn ends at the next verifiable artifact, independent review/receiving
 gate or external hold. Recheck current main, open PRs, path reservations
 and exact prior receipts at every continuation.
 
-- Slice: M0 Protocol
-  - Incumbent owner: T08 + T06, root integrator
-  - Output and acceptance: Reviewed scope, vocabulary version, provider
-    census, public-only rules, search/screening and completion contract;
-    preserve historic profile.
-  - Indicative turns: 1
-
-- Slice: M1 Producer readiness
-  - Incumbent owner: Searchright Track 20 with 03/04/06/11/38
-  - Output and acceptance: Current exact source/CI and previously held
-    OmicsDI/DataCite outcomes reconciled; supported adapters distinguished
-    from advisory sources; protected producer receiving or explicit hold.
-  - Indicative turns: 1–2
-
-- Slice: M2 Core subscription
-  - Incumbent owner: T08.api_catalogue
-  - Output and acceptance: Disjoint versioned metadata-only profile(s),
-    deterministic fixture checks, receiver compatibility, bounded batch plan;
-    existing rare-disease subscription unchanged. Protected receiving before
-    hosted execution.
-  - Indicative turns: 1–2
-
-- Slice: M3 Core hosted census
-  - Incumbent owner: T08.api_catalogue + Searchright
-  - Output and acceptance: GitHub Actions execution of the reviewed core
-    batches; exact source outcomes and immutable exports, partial/failure
-    ledger, native accession enrichment queue.
-  - Indicative turns: 1–3
-
-- Slice: M4 Coverage extension
-  - Incumbent owner: Searchright Track 20/04/11 and T08
-  - Output and acceptance: Provider gap review; reuse qualified scholarly and
-    catalogue routes; bounded additive adapter packages only for demonstrated
-    gaps, each with focused tests, live receipt and receiving pin.
-  - Indicative turns: 1–3 per missing adapter or integration
-
-- Slice: M5 Screening and reconciliation
-  - Incumbent owner: T08 + T06, T01/V01/V02 consultation
-  - Output and acceptance: Each candidate receives measured-modality,
-    relevance, access/rights and duplication disposition. Verify primary study
-    identity and publication/dataset/version relationships; distinguish
-    samples, assays, subjects and cohorts; do not infer independent
-    recruitment.
-  - Indicative turns: 1–3 initially; repeat bounded review batches
-
-- Slice: M6 Preservation and catalogue
-  - Incumbent owner: T09.metadata_publication, T09.complete_dataset_backup,
-    T08.silver_feature_lake
-  - Output and acceptance: Exact metadata export and reviewed profiles
-    archived using the existing trusted publisher; source-linked or separately
-    approved original-object dispositions; immutable readback and typed
-    catalogue replay.
-  - Indicative turns: 2–4 initially; source-dependent
-
-- Slice: M7 Coverage closure
-  - Incumbent owner: T08/T06/T09
-  - Output and acceptance: Dated coverage report; all planned strata/providers
-    reconciled, failed/partial/unsupported and unknown coverage explicit,
-    role-separated panel review and receiving evidence. Repeat only changed or
-    unresolved partitions on later refresh.
-  - Indicative turns: 1–2
+<!-- markdownlint-disable MD013 -->
+| Slice | Incumbent owner | Output and acceptance | Indicative turns |
+| --- | --- | --- | --- |
+| M0 Protocol | T08 + T06, root integrator | Reviewed scope, vocabulary version, provider census, public-only rules, search/screening and completion contract; preserve historic profile. | 1 |
+| M1 Producer readiness | Searchright Track 20 with 03/04/06/11/38 | Current exact source/CI and previously held OmicsDI/DataCite outcomes reconciled; supported adapters distinguished from advisory sources; protected producer receiving or explicit hold. | 1–2 |
+| M2 Core subscription | T08.api_catalogue | Disjoint versioned metadata-only profile(s), deterministic fixture checks, receiver compatibility, bounded batch plan; existing rare-disease subscription unchanged. Protected receiving before hosted execution. | 1–2 |
+| M3 Core hosted census | T08.api_catalogue + Searchright | GitHub Actions execution of the reviewed core batches; exact source outcomes and immutable exports, partial/failure ledger, native accession enrichment queue. | 1–3 |
+| M4 Coverage extension | Searchright Track 20/04/11 and T08 | Provider gap review; reuse qualified scholarly and catalogue routes; bounded additive adapter packages only for demonstrated gaps, each with focused tests, live receipt and receiving pin. | 1–3 per missing adapter or integration |
+| M5 Screening and reconciliation | T08 + T06, T01/V01/V02 consultation | Each candidate receives measured-modality, relevance, access/rights and duplication disposition. Verify primary study identity and publication/dataset/version relationships; distinguish samples, assays, subjects and cohorts; do not infer independent recruitment. | 1–3 initially; repeat bounded review batches |
+| M6 Preservation and catalogue | T09.metadata_publication, T09.complete_dataset_backup, T08.silver_feature_lake | Exact metadata export and reviewed profiles archived using the existing trusted publisher; source-linked or separately approved original-object dispositions; immutable readback and typed catalogue replay. | 2–4 initially; source-dependent |
+| M7 Coverage closure | T08/T06/T09 | Dated coverage report; all planned strata/providers reconciled, failed/partial/unsupported and unknown coverage explicit, role-separated panel review and receiving evidence. Repeat only changed or unresolved partitions on later refresh. | 1–2 |
+<!-- markdownlint-enable MD013 -->
 
 M0 and M1 may proceed in parallel on disjoint paths; M2 waits for applicable
 producer compatibility, M3 for protected profile receiving, M5 can screen
@@ -772,37 +545,15 @@ privacy review, and the exclusions in section 1 before any receiving action.
 The next concrete delivery is a reviewed, finite metadata/aggregate evidence
 increment, not a bulk payload acquisition or automated analysis campaign.
 
-- Handoff: Discovery and screening
-  - Current owner: T08/Searchright with T06 or V02
-  - Required evidence before progression: Reviewed finite scope and provider
-    coverage; exact revision-bound outcomes, including failures, exclusions
-    and unknowns.
-
-- Handoff: Archive
-  - Current owner: T09
-  - Required evidence before progression: Existing trusted-main publisher and
-    approved exact manifest; source-specific eligibility and rights, immutable
-    receipt and verified readback. Source-linked and archived remain distinct.
-
-- Handoff: Pipeline receiving
-  - Current owner: T08 with applicable T01/T07/T06 owners
-  - Required evidence before progression: Existing typed Silver and registered
-    consumer contracts; qualified fixture controls, provenance, missingness
-    and applicable method/admission evidence.
-
-- Handoff: Hosted execution
-  - Current owner: T00/T08 with scientific owner
-  - Required evidence before progression: Existing eligible
-    descriptive/observational aggregate analysis interface; frozen question,
-    input identities and exact hosted run/output receipts. Retain null, failed
-    and held outcomes.
-
-- Handoff: Interpretation
-  - Current owner: T06 or V02/V01 with role-separated panel
-  - Required evidence before progression: Inspect complete verified aggregate
-    outputs, bias, uncertainty, applicability and limitations. Record dissent
-    and N2 separately; no automatic scientific, clinical or publication
-    acceptance.
+<!-- markdownlint-disable MD013 -->
+| Handoff | Current owner | Required evidence before progression |
+| --- | --- | --- |
+| Discovery and screening | T08/Searchright with T06 or V02 | Reviewed finite scope and provider coverage; exact revision-bound outcomes, including failures, exclusions and unknowns. |
+| Archive | T09 | Existing trusted-main publisher and approved exact manifest; source-specific eligibility and rights, immutable receipt and verified readback. Source-linked and archived remain distinct. |
+| Pipeline receiving | T08 with applicable T01/T07/T06 owners | Existing typed Silver and registered consumer contracts; qualified fixture controls, provenance, missingness and applicable method/admission evidence. |
+| Hosted execution | T00/T08 with scientific owner | Existing eligible descriptive/observational aggregate analysis interface; frozen question, input identities and exact hosted run/output receipts. Retain null, failed and held outcomes. |
+| Interpretation | T06 or V02/V01 with role-separated panel | Inspect complete verified aggregate outputs, bias, uncertainty, applicability and limitations. Record dissent and N2 separately; no automatic scientific, clinical or publication acceptance. |
+<!-- markdownlint-enable MD013 -->
 
 Use the existing `catalogue-source-refresh.yml`, `publish-hf.yml`,
 `research/experiments/pipeline.json` and applicable existing modular
@@ -845,62 +596,18 @@ Use the [T08 specification](spec.md), [T08 plan](plan.md), existing T09
 publisher and T00 workflow spine. Root coordinates the incumbent package
 owners; these are acceptance slices, not new tracks or readiness IDs.
 
-- Slice: RV-A1
-  - Existing owner: T01 / T08 catalogue
-  - Smallest independently verifiable deliverable: Manual accession or
-    provider URL and Searchright use one reviewed registration and existing
-    manifest path. Preserve provider revision, file selection, rights,
-    aliases, duplicates and held dispositions.
-
-- Slice: RV-A2
-  - Existing owner: T09
-  - Smallest independently verifiable deliverable: Existing hosted-pipeline
-    push/schedule/manual routes archive eligible exact originals to the
-    current Hub; verify immutable bytes and retain failures. One reviewed
-    registration must not require bespoke workflow code.
-
-- Slice: RV-A3
-  - Existing owner: T07 / T08
-  - Smallest independently verifiable deliverable: Bind actual verified Bronze
-    arrival to the existing modality adapter, QC and typed Silver
-    materialisation. Use native matrices and existing Parquet/DuckDB
-    contracts.
-
-- Slice: RV-A4
-  - Existing owner: T01 / T07 / T08
-  - Smallest independently verifiable deliverable: Add first-class glycomics
-    via a small reviewed processed rare-disease reference, then other needed
-    modalities. Preserve measured composition versus resolved structure,
-    uncertainty, assay, units, specimen and glycan identifiers; do not force
-    gene-only mapping.
-
-- Slice: RV-A5
-  - Existing owner: T08
-  - Smallest independently verifiable deliverable: Publish an immutable
-    quantitative atlas and evidence graph snapshot with verified file
-    identities, typed entity links and complete provenance.
-
-- Slice: RV-A6
-  - Existing owner: T02–T05 / T08
-  - Smallest independently verifiable deliverable: Declare an approved method,
-    version, parameters and whole-eligible-atlas or subset selector; freeze
-    its resolved cohort/feature set, comparability, linkage, exclusions and
-    required grain. Extend beyond pairwise where qualified.
-
-- Slice: RV-A7
-  - Existing owner: T00 / T08
-  - Smallest independently verifiable deliverable: Reuse the existing planner,
-    runner and sole publisher. Advance compatible ready work on reviewed
-    arrival or schedule; use immutable inputs and relevant method/annotation
-    identities to skip unchanged work. Preserve complete result families and
-    all held or failed outcomes.
-
-- Slice: RV-A8
-  - Existing owner: T02–T05 / T08
-  - Smallest independently verifiable deliverable: Qualify reusable
-    rare-disease effect synthesis, pathway enrichment and observational
-    network/module analyses; add multi-view methods only when suitable inputs
-    and validation support them.
+<!-- markdownlint-disable MD013 -->
+| Slice | Existing owner | Smallest independently verifiable deliverable |
+| --- | --- | --- |
+| RV-A1 | T01 / T08 catalogue | Manual accession or provider URL and Searchright use one reviewed registration and existing manifest path. Preserve provider revision, file selection, rights, aliases, duplicates and held dispositions. |
+| RV-A2 | T09 | Existing hosted-pipeline push/schedule/manual routes archive eligible exact originals to the current Hub; verify immutable bytes and retain failures. One reviewed registration must not require bespoke workflow code. |
+| RV-A3 | T07 / T08 | Bind actual verified Bronze arrival to the existing modality adapter, QC and typed Silver materialisation. Use native matrices and existing Parquet/DuckDB contracts. |
+| RV-A4 | T01 / T07 / T08 | Add first-class glycomics via a small reviewed processed rare-disease reference, then other needed modalities. Preserve measured composition versus resolved structure, uncertainty, assay, units, specimen and glycan identifiers; do not force gene-only mapping. |
+| RV-A5 | T08 | Publish an immutable quantitative atlas and evidence graph snapshot with verified file identities, typed entity links and complete provenance. |
+| RV-A6 | T02–T05 / T08 | Declare an approved method, version, parameters and whole-eligible-atlas or subset selector; freeze its resolved cohort/feature set, comparability, linkage, exclusions and required grain. Extend beyond pairwise where qualified. |
+| RV-A7 | T00 / T08 | Reuse the existing planner, runner and sole publisher. Advance compatible ready work on reviewed arrival or schedule; use immutable inputs and relevant method/annotation identities to skip unchanged work. Preserve complete result families and all held or failed outcomes. |
+| RV-A8 | T02–T05 / T08 | Qualify reusable rare-disease effect synthesis, pathway enrichment and observational network/module analyses; add multi-view methods only when suitable inputs and validation support them. |
+<!-- markdownlint-enable MD013 -->
 
 ### Fastest route to useful automation
 
