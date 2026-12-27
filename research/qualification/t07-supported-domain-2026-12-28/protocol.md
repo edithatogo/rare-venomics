@@ -43,7 +43,7 @@ The comparison retains absolute-OR-relative tolerance 1e-12. Decisions use the e
 
 Preflight every request before recurrence evaluation. Limits remain 1,000 draws, 200,000 state updates per request, and 50,000,000 aggregate updates over exact unique request tuples. Memoization may reuse an identical mathematical calculation; every scientific row remains in the output and denominator. Report both reuse and the actual work census. Do not silently enlarge a bound.
 
-Execute only in the existing standard ubuntu-24.04 GitHub Actions receiving job. Preserve the original 180-second assembly/Rust envelope. The additional independent evaluation has a separate 540-second process bound within a ten-minute step and the existing twenty-minute job. A timeout is incomplete evidence.
+Execute only in the existing standard ubuntu-24.04 GitHub Actions receiving job. Preserve the original 180-second assembly/Rust envelope. The additional independent evaluation has a separate maximum 540-second process bound within a ten-minute step and the existing twenty-minute job. The actual receiving interpreter also runs the relevant oracle controls. Both additions are shortened or withheld when the elapsed job deadline would consume the five-minute evidence-retention reserve, including termination time. A timeout or withheld process is incomplete evidence.
 
 Write the independent report outside the native exchange. Retain a summary of at most 32 KiB and a complete comparison TSV of at most 64 MiB, along with source, input, binary, compiler, run and attempt identities. The existing upload retains failed and interrupted attempts. No local native archive download or new publishing route is introduced.
 

@@ -1151,6 +1151,15 @@ jobs:
       EN07_EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
     steps:
+      - name: Reserve time to retain receiving evidence
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"EN07_RECEIVING_EVAL_DEADLINE={int(time.time()) + 890}\n")
+          PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         id: checkout
         with:
@@ -1462,9 +1471,25 @@ jobs:
           EN07_RECEIVER
           printf 'combined_exit_status=%s\n' "$status" >> artifacts/en07-execution.txt
           exit "$status"
+      - name: Qualify interval controls on the actual receiving interpreter
+        id: interval-runtime-controls
+        if: steps.known-truth-receiver.outcome == 'success'
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          control_budget=$(python3 -c 'import os, time; print(min(90, int(os.environ["EN07_RECEIVING_EVAL_DEADLINE"]) - int(time.time())))')
+          printf 'interval_controls_budget_seconds=%s\n' "$control_budget" >> artifacts/en07-execution.txt
+          if [ "$control_budget" -le 0 ]; then
+            printf 'interval_controls_exit_status=not_started_cleanup_reserve\n' >> artifacts/en07-execution.txt
+            exit 1
+          fi
+          timeout --signal=TERM --kill-after=10s "${control_budget}s" \
+            env PYTHONPATH=scripts/tests python3 -m unittest -v \
+            test_meth_enrichment_contract test_meth_enrichment_known_truth_bounds \
+            > artifacts/en07-interval-runtime-controls.log 2>&1
       - name: Independently bound every fixed native and Rust request
         id: known-truth-bounds
-        if: steps.known-truth-receiver.outcome == 'success'
+        if: steps.known-truth-receiver.outcome == 'success' && steps.interval-runtime-controls.outcome == 'success'
         timeout-minutes: 10
         run: |
           set -euo pipefail
@@ -1499,8 +1524,14 @@ jobs:
           if not report["all_original_tables_unchanged"]:
               raise SystemExit("original fixed EN07 result changed; independent comparison held")
           PY
+          interval_budget=$(python3 -c 'import os, time; print(min(540, int(os.environ["EN07_RECEIVING_EVAL_DEADLINE"]) - int(time.time())))')
+          printf 'interval_budget_seconds=%s\n' "$interval_budget" >> artifacts/en07-execution.txt
+          if [ "$interval_budget" -le 0 ]; then
+            printf 'interval_exit_status=not_started_cleanup_reserve\n' >> artifacts/en07-execution.txt
+            exit 1
+          fi
           status=0
-          timeout --signal=TERM --kill-after=10s 540s \
+          timeout --signal=TERM --kill-after=10s "${interval_budget}s" \
             python3 scripts/tests/meth_enrichment_known_truth_bounds.py \
             artifacts/en07-derived artifacts/en07-bounds \
             > artifacts/en07-bounds.log 2>&1 || status=$?
@@ -1518,6 +1549,7 @@ jobs:
           EXTRACTION_RESULT: ${{ steps.extract-payloads.outcome }}
           RECEIVER_RESULT: ${{ steps.known-truth-receiver.outcome }}
           BOUNDS_RESULT: ${{ steps.known-truth-bounds.outcome }}
+          INTERVAL_CONTROLS_RESULT: ${{ steps.interval-runtime-controls.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -1543,6 +1575,7 @@ jobs:
               "payload_extraction_result": os.environ["EXTRACTION_RESULT"],
               "receiver_result": os.environ["RECEIVER_RESULT"],
               "independent_bounds_result": os.environ["BOUNDS_RESULT"],
+              "interval_runtime_controls_result": os.environ["INTERVAL_CONTROLS_RESULT"],
               "actual_observation_counts_inferred": False,
               "scientific_admission": False, "sample_admission": False,
               "performance_acceptance": False, "production_default_changed": False,
@@ -1580,33 +1613,67 @@ jobs:
               }
               print(name, json.dumps(receipt["summaries"][name], sort_keys=True))
               print(raw.decode("utf-8"))
-          bounds_summary = root / "en07-bounds" / "summary.json"
+          bounds_directory = root / "en07-bounds"
+          bounds_summary = bounds_directory / "summary.json"
           bounds_valid = False
-          if (bounds_summary.is_file() and not bounds_summary.is_symlink()
-                  and 0 < bounds_summary.stat().st_size <= 32768):
-              raw = bounds_summary.read_bytes()
-              summary = json.loads(raw)
-              bounds_valid = (
-                  summary.get("schema") == "meth-enrichment-known-truth-bounds-v1"
-                  and summary.get("status") == "complete"
-                  and summary.get("fixture_mathematical_comparison_passed") is True
-                  and summary.get("planned_cases") == 3072
-                  and summary.get("planned_set_outcomes") == 33792
-                  and summary.get("compared_cases") == 3072
-                  and summary.get("compared_set_outcomes") == 33792
-                  and summary.get("source_revision_reported_by_github") == os.environ["GITHUB_SHA"]
+          retained_bounds = {}
+          if bounds_directory.is_dir() and not bounds_directory.is_symlink():
+              files = list(bounds_directory.iterdir())
+              limits = {"summary.json": 32768, "comparisons.tsv": 64 * 1024**2}
+              bounded = bool(files) and all(
+                  path.name in limits and path.is_file() and not path.is_symlink()
+                  and path.stat().st_size <= limits[path.name] for path in files
               )
-              receipt["independent_bounds_summary"] = {
-                  "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
-                  "complete_fixed_family": bounds_valid,
-              }
-              print("independent numerical attribution")
-              print(raw.decode("utf-8"))
+              if bounded:
+                  for path in files:
+                      with path.open("rb") as stream:
+                          digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                      retained_bounds[path.name] = {
+                          "bytes": path.stat().st_size, "sha256": digest,
+                      }
+                      if path.name == "comparisons.tsv":
+                          with path.open("rb") as stream:
+                              retained_bounds[path.name]["rows"] = sum(1 for _ in stream) - 1
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                      stream.write("bounds_path=" + str(bounds_directory) + "\n")
+              receipt["independent_bounds_within_retention_limits"] = bounded
+          receipt["independent_bounds_files"] = retained_bounds
+          if "summary.json" in retained_bounds:
+              raw = bounds_summary.read_bytes()
+              try:
+                  summary = json.loads(raw)
+                  if not isinstance(summary, dict):
+                      raise ValueError("numerical summary is not an object")
+                  bounds_valid = (
+                      summary.get("schema") == "meth-enrichment-known-truth-bounds-v1"
+                      and summary.get("status") == "complete"
+                      and summary.get("fixture_mathematical_comparison_passed") is True
+                      and summary.get("planned_cases") == 3072
+                      and summary.get("planned_set_outcomes") == 33792
+                      and summary.get("compared_cases") == 3072
+                      and summary.get("compared_set_outcomes") == 33792
+                      and summary.get("source_revision_reported_by_github") == os.environ["GITHUB_SHA"]
+                      and "comparisons.tsv" in retained_bounds
+                      and isinstance(summary.get("comparison_file"), dict)
+                      and all(summary["comparison_file"].get(key) == value
+                              for key, value in retained_bounds["comparisons.tsv"].items())
+                      and retained_bounds["comparisons.tsv"]["rows"] == 33792
+                  )
+                  receipt["independent_bounds_summary"] = {
+                      **retained_bounds["summary.json"], "complete_fixed_family": bounds_valid,
+                  }
+                  print("independent numerical attribution")
+                  print(raw.decode("utf-8"))
+              except (ValueError, UnicodeError) as error:
+                  receipt["independent_bounds_summary"] = {
+                      **retained_bounds["summary.json"], "status": "invalid",
+                      "error": str(error)[:1024],
+                  }
           else:
               receipt["independent_bounds_summary"] = {"status": "missing_or_outside_bound"}
           complete = valid and bounds_valid and all(os.environ[key] == "success" for key in (
               "ORIGINAL_RESULT", "BATCHES_RESULT", "COLLECTION_RESULT", "DOWNLOAD_RESULT",
-              "EXTRACTION_RESULT", "RECEIVER_RESULT", "BOUNDS_RESULT",
+              "EXTRACTION_RESULT", "RECEIVER_RESULT", "INTERVAL_CONTROLS_RESULT", "BOUNDS_RESULT",
           ))
           receipt["execution_status"] = (
               "completed_receiving" if complete else "incomplete_or_failed_no_support"
@@ -1652,8 +1719,7 @@ jobs:
             artifacts/en07-binary-sha256.txt
             artifacts/en07-python-version.txt
             artifacts/en07-legacy-replay.json
-            artifacts/en07-bounds/summary.json
-            artifacts/en07-bounds/comparisons.tsv
+            ${{ steps.receiving-summary.outputs.bounds_path }}
             ${{ steps.receiving-summary.outputs.derived_path }}
           if-no-files-found: error
           retention-days: 14
