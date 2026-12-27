@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "qisu-context-2026-12-27",
+  "candidate_revision": "9ff6cbe2f2d1944a845a60b9be6af4007b8e69d3",
+  "base_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/v01-public-source.yml": "54898943bdab7e4df22f97db202f2f86d4ca7d498ce1f1195a4d7d1b1d91069b",
+    "scripts/qisu_public_source.py": "42c5c25c41ca7572e951a588dd1f1710af8a3d9616d86c3b02d563e1214c4a6e",
+    "scripts/tests/test_qisu_public_source.py": "df6cab383b70e2d38e269bb629cb5704855905d53ba2214bd862f0210c24b259"
+  },
+  "tracked_diff_sha256": "724c26b486f85cb51f28a4d4d9e5b6b87a71dc0083feb7cf329bb821efc55e0e",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "reviewer": "conductor_toxicology_evidence",
+      "mode": "Read-only source and aggregate evidence review. Independently matched the initial and repaired trees and files."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Read-only runtime and provenance review. Independently matched source and workflow identities at both revisions."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Implemented the repairs and ran the synthetic tests. No off-provider access to the workbook."
+    }
+  ],
+  "findings": [
+    {
+      "id": "Q1",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Can two unreadable workbooks still have matching bytes?",
+      "evidence": "scripts/qisu_public_source.py",
+      "observation": "The first comparison required both structural inspections to pass.",
+      "interpretation": "This lost valid transfer evidence.",
+      "recommended_action": "Compare both observed lengths and digests regardless of parsing. Preserve independent structural and historical size holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "What happens when the two cache endorsements conflict?",
+      "evidence": "scripts/tests/test_qisu_public_source.py",
+      "observation": "A single matching declaration concealed a contradiction.",
+      "interpretation": "The historical listing is not evidence of current agreement.",
+      "recommended_action": "Separate absent, matched and conflicting declarations. Skip the cache on explicit conflict. Identify the separate historical basis.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q3",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Can damage to one endpoint erase all requests?",
+      "evidence": "scripts/tests/test_qisu_public_source.py",
+      "observation": "Both reviewers found decoding and decompression failures outside the original exception boundaries.",
+      "interpretation": "An unreadable original could preclude any receipt.",
+      "recommended_action": "Classify these failures per endpoint. Retain the other observation without copying exception text or workbook contents.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Read-only inspection of the fixed public QISU injury workbook and separate portal cache on GitHub Actions. No dataset intake decision, raw cell values, population join or clinical inference.",
+  "evidence": [
+    "README.md",
+    "qualification.json"
+  ],
+  "decision": "R05 and R06 cleared the engineering scope. Require a protected run for any current observation. Keep rights, original archival, disclosure review and analytical admission open.",
+  "adversarial_findings": [
+    "A cache cannot replace the original. The same byte count cannot authenticate an edition.",
+    "A structural match can coexist with unresolved workbook-specific restrictions and suppression rules."
+  ],
+  "strongest_alternative_explanation": "The provider can serve the same changed workbook, login page or other content from both routes. Agreement alone cannot identify the historical object or its permitted use.",
+  "attempted_falsification": [
+    "Use duplicate resources, inconsistent terms, a private declaration or an unexpected endpoint and verify no workbook is fetched.",
+    "Remove or contradict one cache listing. Compare identical unsupported workbooks and identical new editions of the wrong size.",
+    "Simulate an unsupported XML encoding, decompression failure and HTTP error. Check per-request states and absence of cell text, numbers and exception details."
+  ],
+  "decision_impact": "Report only an inventory or an explicit hold. Keep the 18-source denominator and the earlier context comparison unchanged.",
+  "limitations": [
+    "Static independent review and synthetic controls only. No live source, redistribution rights or publication approval inferred.",
+    "Stored coordinates describe XML cells. Blank, absent, suppressed and unknown values cannot be interpreted as zeros.",
+    "No exposed population, unique-patient estimate, rate or statewide coverage follows."
+  ],
+  "reviewed_patch_sha256": "568b3fd55b6aee94a9f4a8e0c8d4c1c08b0a893c55d2b605feeddd4e1e80cdcd",
+  "prior_patch_sha256": "9e5cd4791c21f7e5452abf6b48c0bb84c0a4e4f6b1bd82d60526bc0cc2e1ee82"
+}
