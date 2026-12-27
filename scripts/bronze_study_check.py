@@ -1928,7 +1928,10 @@ def acs_supplement_projection(value: Record) -> Record:
     """Select only declared identities; omit author/contact and article text."""
     files = value.get("files")
     related = value.get("related_materials")
-    pmc.require(isinstance(files, list) and len(files) == 1, "publisher file count differs")
+    pmc.require(
+        isinstance(files, list) and len(cast(list[object], files)) == 1,
+        "publisher file count differs",
+    )
     pmc.require(isinstance(related, list), "publisher relationship is missing")
     file_rows = cast(list[object], files)
     links = cast(list[object], related)
