@@ -95,11 +95,16 @@ jobs:
           mv artifacts/medallion/graphrag-snapshot.json artifacts/medallion/graphrag-metadata-snapshot.json
           mv artifacts/medallion/graphrag-received-snapshot.json artifacts/medallion/graphrag-snapshot.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py verify-gate --snapshot artifacts/medallion/graphrag-snapshot.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 python scripts/medallion_gold.py cache --graph artifacts/medallion
       - name: Plan every eligible whole-cell metadata shard
         run: |
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --with-evidence --out artifacts/medallion/hybrid-query-sample.json
-          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py plan --snapshot artifacts/medallion/graphrag-snapshot.json --out artifacts/medallion/factorial-plan.json
+          prior=()
+          if test -f artifacts/medallion/existing-cells.json; then
+            prior=(--existing-index artifacts/medallion/existing-cells.json)
+          fi
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py plan --snapshot artifacts/medallion/graphrag-snapshot.json --out artifacts/medallion/factorial-plan.json "${prior[@]}"
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py matrix --snapshot artifacts/medallion/graphrag-snapshot.json --plan artifacts/medallion/factorial-plan.json --out artifacts/medallion/factorial-matrix.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py consumer-intents --out artifacts/medallion/fixed-consumer-intents.json
       - name: Seal the verified producer payload

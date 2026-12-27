@@ -1,0 +1,623 @@
+{
+  "schema_version": 2,
+  "review_id": "medallion-gold-engineering-2026-12-26",
+  "policy": "rare-venomics-agentic-panel-v2",
+  "candidate_revision": "b598177d092e0148466fcbb09588f9140739136b",
+  "base_revision": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
+  "candidate_kind": "Local Git tree at technical review. The panel receipt and final work package follow that tree. The 21 technical file hashes below identify the reviewed implementation and documentation.",
+  "scope": "Gold engineering and safe catalogue publication for the three research streams and related host-response work. Preserve the existing frozen replay authority. No scientific, clinical, study eligibility or rights decision.",
+  "execution_mode": "Separate scoped read-only agent contexts on the same GPT-6 model family. Each reviewer examined source evidence independently. These are agent reviews with shared model limitations. The integrator ran the tests and combined the findings.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "context": "gold_methods",
+      "scope": "Biostatistics, complete families, frozen choices, dependencies and units",
+      "outcome": "Accepted the fourth technical tree. Verified all 23 paths, the evidence for 15 historical scopes, the dependent distance denominator, separation of technical and scientific units, and both documentation corrections. No remaining technical dissent."
+    },
+    {
+      "role_id": "R05",
+      "context": "gold_integration",
+      "scope": "Bioinformatics, workflow identity, retry paths and cache evidence",
+      "outcome": "Accepted the fourth technical tree. Verified 23 paths, frozen bindings, separate run and index counts, cold receipt retention and the explicit zero-shard retry condition. Withholds any claim of hosted acceptance until observed."
+    },
+    {
+      "role_id": "R06",
+      "context": "gold_governance",
+      "scope": "Reproducibility, original evidence, source conditions and disclosure",
+      "outcome": "Accepted the fourth technical tree. Verified 23 paths and all 238 T08 and T09 evidence pins at the time of review. The source notices and reviewed metadata-only boundary hold. R06-G04 still requires protected main and immutable hosted evidence."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R04-G01",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Silver coverage",
+      "evidence": [
+        "evidence.silver_receiving",
+        "scripts/medallion_gold.py"
+      ],
+      "observation": "The earlier graph omitted two reviewed publications. PR 496 restored four releases, six Bronze manifests and thirteen table addresses.",
+      "interpretation": "A successful range probe verifies an address and count only.",
+      "recommended_action": "Compare both reviewed digests and the graph before the historical merge.",
+      "repair": "Bound the four-publication projection to the two reviewed Silver receipts and the unmodified input graph. Compared the actual #496 address observations with this projection.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_hosted_graph_and_range_observation_must_match_both_closed_contracts",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Frozen methods",
+      "evidence": [
+        "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "scripts/venomics_requalification.py"
+      ],
+      "observation": "The four N1 files, eight pre-execution decisions, seven support pins and eleven reviewed bindings matched. The approved deltas cover six first-results dependencies and seven VIT dependencies.",
+      "interpretation": "The two consumers keep their original 20 and three inputs, plus the separate AIHW projection. The five and three outcomes count files.",
+      "recommended_action": "Keep the two original protocols and complete output sets fixed.",
+      "repair": "Kept the four N1 files and both complete outputs unchanged. R04 checked the approved deltas, all executable bindings and the original input identities.",
+      "reverification": "scripts/tests/test_gold_result_index.py#test_source_closure_includes_both_freezes_and_complete_historical_families",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G03",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Full factorial denominator",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "Two replay rows cannot represent the 450 metadata cells. A self-sealed hold list could omit or repeat decisions.",
+      "interpretation": "The metadata and scientific denominators must be checked separately.",
+      "recommended_action": "Regenerate the metadata plan and require the exact ordered list of scientific holds. Test omission, duplicate and reorder.",
+      "repair": "Added an exhaustive decision table and comparison against the complete ordered set of scientific holds. Missing, repeated and reordered holds fail.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_resealed_scientific_omissions_and_disabled_free_text_are_rejected",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G04",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Receipt schema and units",
+      "evidence": [
+        "scripts/gold_result_index.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "A self-sealed cataloguing attempt could retain arbitrary free text or change the family unit.",
+      "interpretation": "Unchecked documents cannot serve as a public projection.",
+      "recommended_action": "Check exact fields at the release boundary. Require registered output objects. Replace past failure text with a fixed status.",
+      "repair": "Restricted receipt keys and family units, preserved digests and selected fixed failure text. Rechecked the schema and rejected additional fields.",
+      "reverification": "scripts/tests/test_gold_result_index.py#test_source_oracle_denominator_is_closed",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G05",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Historical identity",
+      "evidence": [
+        "scripts/factorial_pipeline.py",
+        "scripts/tests/test_factorial_pipeline.py"
+      ],
+      "observation": "The generic graph check accepts structurally valid assertions. The VIT upload originally lacked an enforced revision in the fixed readback.",
+      "interpretation": "An internally consistent graph alone cannot establish historical receiving.",
+      "recommended_action": "Check each immutable revision. Rebuild both receipts against the original N2, protocol, execution, inputs and complete outputs.",
+      "repair": "Required both frozen revisions, including VIT. Rebuilt the historical families and compared the original input and output inventories.",
+      "reverification": "scripts/tests/test_factorial_pipeline.py#test_fixed_historical_receiver_reads_complete_original_family",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G06",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Replay interpretation",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "All-held execution can yield a complete audit without fresh numerical work.",
+      "interpretation": "Historical records and verified replay have separate meanings.",
+      "recommended_action": "Report per-attempt status and freshness separately from history, cache and publication.",
+      "repair": "Separated fresh replay from historical evidence, held attempts and cache hits. The tests include held-only execution and complete synthetic replays.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_numerical_family_proofs_never_grant_a_public_numerical_payload",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G07",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Whole release reuse",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "An early cache check covered only four stable files and the manifest.",
+      "interpretation": "The release must remain intact even for a metadata-only skip.",
+      "recommended_action": "Read all eight files at one revision. Corrupt each file in turn and require rejection.",
+      "repair": "Read back all eight objects. Mutating each one separately invalidated reuse.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_cache_manifest_and_each_typed_object_must_be_proven_before_any_skip",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G08",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Dependent studies",
+      "evidence": [
+        "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "The 12 CpG cells underlie six descriptive panels. The clinical pilot and extension reuse one cohort. The 36 PGx relations are a subset of the original inventory.",
+      "interpretation": "Fifteen scope rows do not imply fifteen independent studies.",
+      "recommended_action": "Retain dependency groups, precise units and limitations. Do not infer independence between groups.",
+      "repair": "Added dependency groups, original report hashes, unit-specific denominators and interpretation limits. R04 verified the original reports.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_public_report_selection_and_original_receipts_are_both_pinned",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Silver graph handoff",
+      "evidence": [
+        "evidence.silver_receiving",
+        "scripts/medallion_gold.py"
+      ],
+      "observation": "Layer 3 changes the snapshot ID while the input graph revision stays fixed.",
+      "interpretation": "The Silver receipt must match the metadata-only snapshot.",
+      "recommended_action": "Use the original snapshot and graph revision for the address check.",
+      "repair": "Verified the original snapshot ID before Layer 3 enrichment. The graph revision stays tied to those input layers.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_hosted_graph_and_range_observation_must_match_both_closed_contracts",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G02",
+      "role_id": "R05",
+      "severity": "blocking",
+      "claim_or_check": "Public file selection",
+      "evidence": [
+        "tools/hf-release/gold_release.py",
+        "tools/hf-release/tests/test_gold_release.py"
+      ],
+      "observation": "The original publisher accepted the full numerical carrier.",
+      "interpretation": "The participant-value restriction applies to individual contrasts, even when unlabelled.",
+      "recommended_action": "Reconstruct an independent metadata inventory before writer creation. Reject direct carrier publication and unlisted files.",
+      "repair": "Removed the numerical carrier from upload selection. Reconstructed the projection separately and rejected extra files.",
+      "reverification": "tools/hf-release/tests/test_gold_release.py#test_carrier_bytes_scope_disk_target_and_existing_work_are_checked",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Incremental execution",
+      "evidence": [
+        ".github/workflows/reusable-graphrag-build.yml",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "The earlier orchestration had no verified metadata cache or complete public decision table.",
+      "interpretation": "A claimed cache hit without proof cannot skip work.",
+      "recommended_action": "Bind the exact metadata artifact and reconstruct the cold plan, all metadata receipts and the full decision set before skipping.",
+      "repair": "Implemented an immutable cache read and reconstructed completion. Tested both a full cold matrix and a verified warm plan.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_cold_release_and_immutable_cache_reuse_close_every_denominator",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G04",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Attempt boundaries",
+      "evidence": [
+        "scripts/tests/test_modular_workflows.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "A prior plan could share the run ID. A failed download can leave a status with both steps skipped.",
+      "interpretation": "Only current success can complete the matrix. A cancelled or skipped prior attempt remains evidence.",
+      "recommended_action": "Require attempt at both scientific handoffs. Preserve status-only evidence and recheck earlier cold shards separately on a warm retry.",
+      "repair": "Checked the current attempt on both handoffs and retained prior failures including cold receipts on a zero-shard retry. Exercised both retry paths.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_earlier_status_only_failure_is_retained_and_never_substituted",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G05",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Sealed plan and receipt fields",
+      "evidence": [
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py"
+      ],
+      "observation": "A recomputed self-digest can mask undeclared metadata or an omitted scientific hold.",
+      "interpretation": "The producer is not the sole source of truth.",
+      "recommended_action": "Bind the exact checkout and reconstructed fields, including reason codes and the complete scientific denominator.",
+      "repair": "Reconstructed plan and receipt fields from the checkout. Challenged resealed omissions and changed source evidence.",
+      "reverification": "scripts/tests/test_scientific_tranche_pipeline.py#test_plan_keeps_unregistered_science_held_and_binds_current_source",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G06",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Artifact expiry",
+      "evidence": [
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py"
+      ],
+      "observation": "The receipt path previously checked only the boolean type of expiry.",
+      "interpretation": "An expired artifact cannot establish current provider evidence.",
+      "recommended_action": "Require an explicit false expiry flag for receiving, provider validation and numerical cache reuse.",
+      "repair": "Rejected expired, missing and non-boolean expiry evidence in provider checks and on reuse.",
+      "reverification": "scripts/tests/test_scientific_tranche_pipeline.py#test_receiving_rejects_partial_forged_or_changed_execution_before_acceptance",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G07",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Expired same-revision result",
+      "evidence": [
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py"
+      ],
+      "observation": "An expired successful provider could repeatedly displace an active replacement.",
+      "interpretation": "The opt-in path can skip a confirmed expired candidate. No inference of expiry from ambiguous evidence is safe.",
+      "recommended_action": "Test explicit expiry, an active replacement, missing or duplicate records and invalid expiry types.",
+      "repair": "Tested a confirmed expired provider followed by an active replacement. Ambiguous records still stop execution.",
+      "reverification": "scripts/tests/test_scientific_tranche_pipeline.py#test_expired_provider_yields_to_active_replacement_but_missing_evidence_stays_held",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G08",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Stable index and execution counts",
+      "evidence": [
+        "tools/hf-release/tests/test_gold_release.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "The first adapter labelled current run counts as typed index counts. A second run can reuse 41 of 41 checks.",
+      "interpretation": "Index status remains complete across cached runs. Run counts must change.",
+      "recommended_action": "Count statuses from the typed rows separately and verify warm publication and readback fields.",
+      "repair": "Separated per-run counts from typed-row dispositions. Compared warm receipt and immutable readback for a stable completed index.",
+      "reverification": "tools/hf-release/tests/test_gold_release.py#test_payload_and_remote_receiving_reconstruct_every_byte_and_typed_index",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Disclosure boundary",
+      "evidence": [
+        "tools/hf-release/gold_release.py",
+        "scripts/medallion_gold.py"
+      ],
+      "observation": "Historical feature tables include extrema of individual responses and a small-group median. An unlabelled extreme can be a person's value.",
+      "interpretation": "Approval of the original release does not permit a new Hub mirror of those numerical families.",
+      "recommended_action": "Retain the complete authorized GitHub carrier. Upload only the independently regenerated metadata directory.",
+      "repair": "Excluded scientific output files, individual response contrasts and free text. Tested public-file closure with complete synthetic provider evidence.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_numerical_family_proofs_never_grant_a_public_numerical_payload",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Source contributors",
+      "evidence": [
+        "scripts/silver_feature_lake.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "CPIC uses three manifests. Silver holds remain for expression mappings, CPIC gene mappings and aggregate ontology.",
+      "interpretation": "Counting manifests as publications would overstate coverage.",
+      "recommended_action": "Bind each source and count tables separately from publications. Reject changed source or participant flags.",
+      "repair": "Recorded all six source manifests and preserved the unresolved mapping states. Checked publication and table denominators separately.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_hosted_graph_and_range_observation_must_match_both_closed_contracts",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Existing replay authority",
+      "evidence": [
+        "conductor/work-packages/WP-VENOMICS-RERUN-01.json",
+        ".github/workflows/medallion-graphrag-orchestrator.yml"
+      ],
+      "observation": "Both complete historical families have fixed workflows and approved execution deltas. The original private data boundary remains in force.",
+      "interpretation": "A manual operator request on qualified main can replay the unchanged consumers. Default and scheduled calls stay held.",
+      "recommended_action": "Require opt-in and current-main provider qualification. Keep all new scientific admissions false.",
+      "repair": "Retained manual opt-in, two fixed consumers, the trusted event checks and the original scientific holds. R06 reviewed the approved purposes and conditions.",
+      "reverification": "scripts/tests/test_scientific_tranche_pipeline.py#test_untrusted_and_unqualified_plans_never_dispatch",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Operational receiving",
+      "evidence": [
+        "tools/hf-release/gold_release.py",
+        "tools/hf-release/tests/test_gold_release.py"
+      ],
+      "observation": "The earlier Gold dry run 50565454444 failed before any upload. Full checkout is now configured. Dry receiving and upload could formerly select different attempts.",
+      "interpretation": "Only live, protected main can establish actual replay, public retention and cache reuse.",
+      "recommended_action": "Bind the four provider archives and object set to the dry receipt. Require successful main execution, immutable readback and subsequent warm receiving before closing this claim.",
+      "repair": "Bound upload to the dry projection and tested mismatched runs, attempts, archives and object inventories. Operational evidence must follow protected integration.",
+      "reverification": "tools/hf-release/tests/test_gold_release.py#test_dry_attempt_and_inventory_drift_stop_before_writer",
+      "status": "held"
+    },
+    {
+      "id": "R06-G05",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Publisher source inventory",
+      "evidence": [
+        ".github/opengrep-reviewed-findings.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+      ],
+      "observation": "The initial adapter change left one stale reviewed hash. Other inventory entries matched.",
+      "interpretation": "Source tracking must describe the final adapter.",
+      "recommended_action": "Transfer only the inventory writer path and update the affected source hash. Preserve all findings and scanner configuration.",
+      "repair": "Updated the affected source pin. Compared every reviewed source hash with the current bytes, without changing dispositions.",
+      "reverification": "tools/hf-release/tests/test_gold_release.py#test_checkout_runtime_source_and_complete_tracked_closure_precede_upload",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G06",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Failure labelling",
+      "evidence": [
+        "tools/hf-release/gold_release.py",
+        "tools/hf-release/tests/test_gold_release.py"
+      ],
+      "observation": "The early failure label described the historical numerical export.",
+      "interpretation": "The receipt must identify the metadata-only publication scope even before transfer.",
+      "recommended_action": "Use the same scope and test an error before obtaining the provider archive.",
+      "repair": "Used the public metadata scope even before provider retrieval and verified the early failure receipt.",
+      "reverification": "tools/hf-release/tests/test_gold_release.py#test_early_failure_keeps_the_metadata_scope",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G07",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "eAtlas attribution",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "research/qualification/medallion-gold-2026-12-26/study-reports.json"
+      ],
+      "observation": "Both public report pages link their original notices and supplied metadata.",
+      "interpretation": "Direct notice links make source conditions easier to trace.",
+      "recommended_action": "Include both fixed Git source notice links in NOTICE.md.",
+      "repair": "Linked both original attribution notices at a fixed revision. The cache verifies the exact public notice.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_cache_manifest_and_each_typed_object_must_be_proven_before_any_skip",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-G08",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Venom profile dependence",
+      "evidence": [
+        "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+        "research/releases/2026-12-11-venomics-first-results/N2.md"
+      ],
+      "observation": "The 91 distances recur within each summary of the same 14 animals.",
+      "interpretation": "Distance comparisons are dependent and do not increase the number of animals.",
+      "recommended_action": "Specify the unit per summary and recheck the selection digest.",
+      "repair": "Specified the 91 animal pairs per summary, rechecked the source citation and pinned the revised register.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_public_report_selection_and_original_receipts_are_both_pinned",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-G09",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Index scope and provider terminology",
+      "evidence": [
+        "research/medallion-layout.md",
+        "research/qualification/medallion-gold-2026-12-26/README.md"
+      ],
+      "observation": "The early description could be read as giving the sidecar 450 rows. An enabled attempt can fail on missing or ambiguous evidence.",
+      "interpretation": "The index covers the complete denominator while the sidecar represents the successful metadata edges and historical families. Deliberate holds and failures differ.",
+      "recommended_action": "Distinguish all 450 rows from 41 metadata checks and two historical families. Reserve held for disabled or ineligible work.",
+      "repair": "Revised the layout and operator notes. R04 rechecked both against the receiver and complete decision table.",
+      "reverification": "scripts/tests/test_medallion_gold.py#test_cold_release_and_immutable_cache_reuse_close_every_denominator",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-G09",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Zero-shard retry status",
+      "evidence": [
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "scripts/tests/test_modular_workflows.py"
+      ],
+      "observation": "A warm retry could label the intermediate workflow complete after a failed download. The final receiver rejected the mismatch.",
+      "interpretation": "An intermediate receipt should independently distinguish a verified retry from failed provenance retrieval.",
+      "recommended_action": "Require a skipped download only on the initial warm attempt and success on subsequent warm attempts.",
+      "repair": "Reproduced four false-complete cases in the literal workflow shell before repair. All four now fail closed. The positive cold, warm and cold-to-warm paths passed, retaining all eight earlier receipts on retry.",
+      "reverification": "scripts/tests/test_modular_workflows.py#test_workflow_final_status_cannot_hide_a_missing_or_failed_reconciler",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "R04-G09",
+    "R05-G09",
+    "R04-G03",
+    "R04-G05",
+    "R04-G06",
+    "R04-G08",
+    "R05-G02",
+    "R05-G04",
+    "R05-G07",
+    "R05-G08",
+    "R06-G01",
+    "R06-G04"
+  ],
+  "strongest_alternative_explanation": "An internally consistent audit can contain zero freshly completed numerical families. Reused inputs and overlapping studies can also inflate apparent coverage. A successful address probe only proves bounded access.",
+  "attempted_falsification": {
+    "static": "Three reviewers challenged the full denominators, same-provider retry history, missing evidence, double counting of studies, individual extrema, upstream rights and operational authority. The integrator compared those findings across roles.",
+    "executed": "The local suites exercised missing and reordered holds, incorrect revisions and receipts, status-only failures, cold-to-warm retries, individual object corruption, changed dry inventories and occupied releases. Synthetic numerical fixtures exercised the boundary. A separate run used real Arrow and DuckDB libraries.",
+    "unexecuted_at_review": "Reviewers did not run the hosted workflows or the frozen analyses. The new protected main run, actual object transfer, no-overwrite and warm replay remain downstream checks."
+  },
+  "decision_impact": "Do not mirror the numerical carrier. Report the stable index, execution counts, historical evidence and replay freshness separately. Preserve each hold, including the operational one, until its gate passes.",
+  "decision": "Technical scope eligible for protected hosted qualification. Publication, retention and cache availability are separate observations. No claim of scientific admission.",
+  "limitations": [
+    "The reviewers share an underlying model and are not substitute investigators or journal reviewers. Model build details were unavailable.",
+    "A complete metadata audit covers all planned dispositions, including 450 scientific holds. It supplies no new biological linkage or evidence of independence.",
+    "The graph check used thirteen bounded reads plus row counts and prior immutable receipts. It did not redownload every Silver object.",
+    "Provider retention is finite. An absent artifact cannot be classified as expired solely from absence. An unavailable provider cannot support a scientific reuse claim.",
+    "Earlier public source material remains subject to the original terms. Participant values and full numerical families remain excluded from this Hub release."
+  ],
+  "evidence": {
+    "source_reviews": [
+      {
+        "label": "source1",
+        "tree": "7148dfe49f72cd61412d50b8c6bee8c1fd2bdc85",
+        "base": "8b0a395665fb1570ac08abc5fe0e59900b9c7a6a",
+        "hash": "aafd767568f48bf2fba23fafb611e8e52d3bba77b36beec9a906dcf52c13d18b",
+        "count": 14
+      },
+      {
+        "label": "source2",
+        "tree": "efa325822464ef9449af234742abb0a599946a7d",
+        "base": "8b0a395665fb1570ac08abc5fe0e59900b9c7a6a",
+        "hash": "c9c40bdb8abe3d9dbae25512fa9b88740ac98840ed6c42db2f4b2490b7d8a7fc",
+        "count": 19
+      },
+      {
+        "label": "source3",
+        "tree": "37e30105ef492b80b7dc0ed2d29cff4cec8f8030",
+        "base": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
+        "hash": "bb0f704e33bae8e7d1643c3e90286d6dceb980043d2a6ce37a5aa4ababf3f326",
+        "count": 23
+      },
+      {
+        "label": "source4",
+        "tree": "b598177d092e0148466fcbb09588f9140739136b",
+        "base": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
+        "hash": "6a581fd8873b0c15ad313deeb57b15b38f1925006d2767bee8c77323e6eea90a",
+        "count": 23
+      }
+    ],
+    "hash_format": "The review lists use lowercase SHA-256, two spaces, the repository path and LF in git diff name order. The two work package records and this review are outside the technical comparison.",
+    "technical_files_sha256": {
+      ".github/opengrep-reviewed-findings.json": "610f75e93554329301851eed27a86e128ebab2d119551a775d36e3f88554bacc",
+      ".github/workflows/medallion-graphrag-orchestrator.yml": "056b02b308efa90765a8cf51d7d2f3e90990720c35f821f78e4db5433c766b52",
+      ".github/workflows/publish-hf.yml": "950be865d64b275c1c8ea72c45180a7dfed6d93991ed7427a290edeefca35a9f",
+      ".github/workflows/reusable-graphrag-build.yml": "3657dc5d1fab2dc872e823c9ebaf88273acdb2e06cc11212ea56df1c4ec96443",
+      "conductor/tracks/t08-graphrag-factorial/plan.md": "85bd08291a81d3ee157527acd00e175235ed1ebd8d1aad8c4789d81ba21cca6f",
+      "research/medallion-layout.md": "abba230a9ac833fd2ff3fea2aa4c1633ec42062680317e7860cfcecf069d8515",
+      "research/qualification/medallion-gold-2026-12-26/README.md": "6a5754515645628d9e0fe855a6bba15ab2ed721149c8f8c487b62d7d4cab8f6f",
+      "research/qualification/medallion-gold-2026-12-26/study-reports.json": "6f6eb24e24787ac720d8aa30b2ecf42f45725d7680155f48b16d350198b23da2",
+      "research/qualification/scientific-gold-2026-12-19/README.md": "c211dbd0c287e3644fb134789aa979f3ef2d3cef4cd23e17aacc9d93c5c3a632",
+      "scripts/factorial_pipeline.py": "7d08906edc1bf7c5802b5719194cf6e5fb2c2dabc408e3b762eb4a228505af6a",
+      "scripts/gold_result_index.py": "8dad664f164c566e108ab33b2395dcef4adc61a71ef081a585937160063718f4",
+      "scripts/medallion_gold.py": "231803d36e74b9cb35c48d53b44a72274002258a598c173252e249bf959760df",
+      "scripts/scientific_tranche_pipeline.py": "e0ec07c7daa30d38407de24584a759e211f94780be2d94f987e48922087db57a",
+      "scripts/tests/test_factorial_pipeline.py": "a4638b988421658037b04a6f9352e0830a9353706ecd827587c257d1a2581e91",
+      "scripts/tests/test_gold_result_index.py": "e37d6a6740d989cdd6cfd1fc737dc3dc9be2657edc69c648ab1077735df252f5",
+      "scripts/tests/test_medallion_gold.py": "fec7bb2a1fc97594d34b42c77c685fb625a827753f2a548832477e4224589552",
+      "scripts/tests/test_modular_workflows.py": "06ed04daa095eb051996ef8be1abb151a96c5acda16fa91b3503b351335d8f6b",
+      "scripts/tests/test_scientific_tranche_pipeline.py": "2ed44708f42adbdb46e830952730f8ff3229ac49323a9b3f453637a6dd0c6953",
+      "tools/hf-release/gold_release.py": "0320fb828f079b4637353af2b9d3967bd05984ad106e5352c379b76de4d9cd86",
+      "tools/hf-release/tests/test_gold_release.py": "61861e141b8a7c5adf42064983e34ae02a91767512b4d33adcb5de7e4e0c2a5b",
+      "tools/hf-release/tests/test_gold_workflow.py": "b03001ec1ce959d3231a20fe736d3a1b3666defb17419cc51f3cea99dc1ab3d5"
+    },
+    "unchanged_contracts_sha256": {
+      "research/agentic-panel-review.md": "6f6ff8a2d58344bd899c10da1879c88b513806417bb7b4eac1f4b2cf72dc8c6a",
+      "research/contracts/agentic-panel-review-v2.json": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+      "conductor/policy/current.md": "ac9534595314b132f9aac36328604887c88aefd5ed079ae2f3421743b8125977",
+      "research/qualification/silver-multimodality-2026-12-26/receipt-review.json": "0581402bd08f5a1058c698ee074ee52e09c56a30f498644005a3ba964d8ddf2c",
+      "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json": "468006da0dfcbf0acf7f65c09c2c13fbbd537dfde3253313475325bc4b2ed817",
+      "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    },
+    "silver_integration": {
+      "pr": 496,
+      "revision": "8b0a395665fb1570ac08abc5fe0e59900b9c7a6a",
+      "tree": "c7d6a74703c8574827842c834de23e086c75a9cc",
+      "changed_blobs_verified": 16,
+      "strict_pr": 52014737237,
+      "strict_main": 52016937810,
+      "checks": 44
+    },
+    "silver_receiving": {
+      "artifact": 17940001794,
+      "counts": {
+        "held": 302,
+        "not_applicable": 107,
+        "scheduled": 41,
+        "skipped_cached": 0
+      },
+      "git": "8b0a395665fb1570ac08abc5fe0e59900b9c7a6a",
+      "graph_with_history": "5385e7841e1cbca6bc5b6a20245cba2f8a411d0ca809a0646f24e8ecd93c03f8",
+      "history": [
+        "first-results",
+        "vit"
+      ],
+      "input_graph": "59897e2d6a3297f11e3d80c2be0ccafbb48680ffda7b8f4d41cdc1b7612cc4ab",
+      "plan_sha256": "6ee299594f79857ac2b80a12c0a53559befff93a4e9c275ceef15e1b7c14f0e0",
+      "range_hash": "bfe73508ac93a8d375c4f3d4dd4966f094fe5126997a4be9371623d0f5f61ee1",
+      "run": 52016986313,
+      "silver_snapshot": "1374c5915acfb0dc33b171ca924beed66c397c45e2e9b9c7303d2c360b2819ae",
+      "silver_tables": 13,
+      "sources": 6,
+      "status_counts_check": {
+        "206": 13
+      },
+      "zip_sha256": "d785c928c4afeac2e4f3f73198fe15d599a30eda1498005801da9b53e8eaa55c",
+      "scope": "Graph artifact from the #496 main job. No claim about the later matrix jobs."
+    },
+    "study_register": "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+    "frozen_bindings": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+    "trace": {
+      "claim_or_actual_result": "Catalogue completeness and disclosure limits only. Historical scopes retain the original interpretation and limitation text in the reviewed register.",
+      "complete_tested_family_and_all_dispositions": "450 metadata cells include 41 eligible, 302 held and 107 inapplicable. Every cell remains scientifically held. Two separately frozen consumers expect five and three output files.",
+      "frozen_protocol_and_selection_rules": "The execution bindings fix the original protocols and reviewed dependency deltas. The report register fixes the historical selection. No new N0 or N1 selection, N2 decision or N3 journal claim.",
+      "admitted_cohort_and_exclusions": "No new cohort. Original methods, exclusions, QC and repeated units remain governed by each report. Shared dependency groups do not imply independent replication.",
+      "original_input_bytes_or_governed_locator_with_hash": "The report register pins every report and review. The Silver receipt and release manifests bind original sources. The frozen consumers verify the full original input families.",
+      "exact_commands_and_runtime_dependency_reference_identity": "See local verification, the pinned lock, the workflow files, source hash inventory and frozen bindings.",
+      "retained_run_and_outputs": "The predecessor graph run, artifact and archive digest are recorded here. Hosted evidence for the candidate must be observed separately against the receiving main revision."
+    },
+    "local_verification": {
+      "strict_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "clean_base": {
+        "revision": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
+        "checks": 44,
+        "source_sha256": "56f6bb85fdebabb05cd6b767d1b904faf30c8913455a42ad541757be23cadc0a"
+      },
+      "pre_repair_strict": {
+        "tree": "efa325822464ef9449af234742abb0a599946a7d",
+        "checks": 44,
+        "source_sha256": "74dad0852f5aa4bbd90503c944b392b1bd91dd7fa667413a94e9a5f9ceca316f",
+        "changed_lines_covered": 478,
+        "changed_lines": 484
+      },
+      "test_environment": "PYTHONPATH=scripts:scripts/tests:tools/hf-release:tools/hf-release/tests",
+      "focused_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m coverage run -m unittest test_factorial_pipeline test_gold_result_index test_scientific_tranche_pipeline test_modular_workflows test_gold_workflow test_gold_release test_medallion_gold",
+      "focused_tests": 102,
+      "typed_command": "uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 python -m unittest test_medallion_gold",
+      "typed_tests": 9,
+      "earlier_failures": [
+        "A workflow fixture initially omitted the required GitHub output location. The corrected environment exercises the literal commands.",
+        "Historical hosted Gold dry run 50565454444 failed. Full checkout and the new dry binding require fresh receiving."
+      ],
+      "delivery_gate": "The installed native commit hook, current-base hosted checks and receiving main verification must still run against the final committed tree."
+    },
+    "delivery_observation": {
+      "check": "A07 advisory development evaluation",
+      "first_run": 52024198375,
+      "first_head": "df966116c4396ac888bd76867af5bb1bd75fcd66",
+      "outcome": "The triage input exceeded the 16,000-character bound. Local reproduction returned exit code 2.",
+      "original_characters": 16255,
+      "repaired_characters": 15866,
+      "change": "Shortened only the new objective and acceptance summary in the T08 management record. Kept the original acceptance entries, detailed Gold contracts, triage limits and reviewed files unchanged.",
+      "verification": "The workflow's read-only prepare and finish commands both returned exit code 0 after repair. The new hosted job remains a separate check."
+    }
+  }
+}

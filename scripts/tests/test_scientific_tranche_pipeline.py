@@ -290,6 +290,9 @@ class ScientificPipelineTests(unittest.TestCase):
                 science.validate_plan(changed)
             for key, value in (
                 ("execution_enabled", 1),
+                ("arbitrary", "unexpected"),
+                ("held_factorial_cells", plan["held_factorial_cells"] * 2),
+                ("held_factorial_cells", [{**plan["held_factorial_cells"][0], "tier": "unknown"}]),
                 ("orchestration_run_id", True),
                 ("registered_family_count", 3),
                 ("ready_family_count", 0),
@@ -598,6 +601,8 @@ class ScientificPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "selected provider attempt"):
             science.artifact_identity(metadata, reused_attempt, "vit")
         for mutation in (
+            {"expired": True},
+            {"expired": 0},
             {"created_at": "2026-12-19T00:00:00Z"},
             {"created_at": "2026-12-19T03:00:00Z"},
             {"created_at": "2026-12-19T01:30:00"},
@@ -684,6 +689,18 @@ class ScientificPipelineTests(unittest.TestCase):
             self.assertEqual(receipt["status"], "failed")
             self.assertEqual(science.document(root / "failed/receipt.json")["family"]["failed"], 3)
 
+    def test_expired_provider_yields_to_active_replacement_but_missing_evidence_stays_held(self):
+        prior = fixed_run()
+        replacement = fixed_run(id=21, status="in_progress", conclusion=None)
+        expired = artifact_metadata(expired=True)
+        api = mock.Mock(return_value={"total_count": 1, "artifacts": [expired]})
+        self.assertIs(science.reusable_run([replacement, prior], "vit", api), replacement)
+        self.assertIsNone(science.reusable_run([prior], "vit", api))
+        for entries in ([], [expired, expired], [{**expired, "expired": 1}]):
+            api.return_value = {"total_count": len(entries), "artifacts": entries}
+            with self.assertRaises(ValueError):
+                science.reusable_run([prior], "vit", api)
+
     def test_dispatch_and_existing_run_receiving_keep_fixed_public_entrypoint(self):
         for existing in (False, True):
             with (
@@ -707,7 +724,15 @@ class ScientificPipelineTests(unittest.TestCase):
                 ),
             ):
                 result = science.execute_task(
-                    self.plan, "vit", "attempt-1", Path(tmp) / "result", api=lambda _: fixed_run()
+                    self.plan,
+                    "vit",
+                    "attempt-1",
+                    Path(tmp) / "result",
+                    api=lambda url: (
+                        {"total_count": 1, "artifacts": [artifact_metadata()]}
+                        if "artifacts?" in url
+                        else fixed_run()
+                    ),
                 )
                 self.assertEqual(result["status"], "passed")
                 downloaded.assert_called_once()
@@ -787,7 +812,7 @@ class ScientificPipelineTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(science.gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(science.gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(
                 science.gold, "expected_outputs", return_value=self.task["expected_outputs"]
             ),
@@ -830,7 +855,7 @@ class ScientificPipelineTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(science.gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(science.gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(
                 science.gold, "expected_outputs", return_value=self.task["expected_outputs"]
             ),
@@ -956,13 +981,13 @@ class ScientificPipelineTests(unittest.TestCase):
         for entries in cases:
             hub.get_paths_info.return_value = entries
             with self.subTest(entries=entries), self.assertRaises(ValueError):
-                science._public_object(
+                science.public_object(
                     publisher, hub, "a" * 40, name, limit=science.gold.MAX_INDEX_BYTES
                 )
             publisher.public_download.assert_not_called()
         hub.get_paths_info.return_value = [SimpleNamespace(path=name, size=5)]
         with self.assertRaises(ValueError):
-            science._public_object(
+            science.public_object(
                 publisher,
                 hub,
                 "a" * 40,
@@ -976,7 +1001,7 @@ class ScientificPipelineTests(unittest.TestCase):
             path.write_bytes(b"wrong")
             publisher.public_download.return_value = path
             with self.assertRaises(ValueError):
-                science._public_object(
+                science.public_object(
                     publisher,
                     hub,
                     "a" * 40,
@@ -987,7 +1012,7 @@ class ScientificPipelineTests(unittest.TestCase):
             self.assertEqual(publisher.public_download.call_count, 1)
             path.write_bytes(b"size changed")
             with self.assertRaises(ValueError):
-                science._public_object(publisher, hub, "a" * 40, name, limit=64)
+                science.public_object(publisher, hub, "a" * 40, name, limit=64)
 
     def test_reconcile_retains_missing_failed_retries_and_full_families(self):
         pa, pq = arrow_boundary_double()
@@ -997,7 +1022,7 @@ class ScientificPipelineTests(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(science.gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(science.gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(science, "task_contract", side_effect=self.task_reader),
             mock.patch.object(science.gold, "expected_outputs", side_effect=expected),
         ):
@@ -1038,7 +1063,7 @@ class ScientificPipelineTests(unittest.TestCase):
         pa, pq = arrow_boundary_double()
         with (
             tempfile.TemporaryDirectory() as tmp,
-            mock.patch.object(science.gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(science.gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(science, "task_contract", side_effect=self.task_reader),
             mock.patch.object(
                 science.gold, "expected_outputs", return_value=self.task["expected_outputs"]

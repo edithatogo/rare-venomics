@@ -1698,6 +1698,7 @@ jobs:
           python tools/hf-release/gold_release.py
           --source-revision "$SOURCE_REVISION" --run-id "$GOLD_RUN_ID"
           --work "$GOLD_WORK/publish-output"
+          --dry-receipt "$GOLD_WORK/evidence/dry-run.json"
           --receipt "$GOLD_WORK/evidence/publication.json" --upload
       - name: Retain source, runtime, immutable readback and failure evidence
         if: always()

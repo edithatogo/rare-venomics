@@ -334,6 +334,8 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         )
         outputs = [Path(self.option(item["arguments"], "--work")) for item in (dry, publish)]
         receipts = [Path(self.option(item["arguments"], "--receipt")) for item in (dry, publish)]
+        self.assertNotIn("--dry-receipt", dry["arguments"])
+        self.assertEqual(Path(self.option(publish["arguments"], "--dry-receipt")), receipts[0])
         self.assertEqual(len(set(outputs)), 2)
         self.assertEqual(len(set(receipts)), 2)
         for output, receipt in zip(outputs, receipts, strict=True):
