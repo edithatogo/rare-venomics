@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Fixed EN07 falsification experiment, used only by the existing reference
 # exporter's --known-truth mode in its pinned hosted container.
-run_enrichment_known_truth <- function(output, generator) {
+run_enrichment_known_truth <- function(output, generator, launcher) {
     started <- proc.time()[["elapsed"]]
     if(dir.exists(output) && length(list.files(output,all.files=TRUE,no..=TRUE)))
         stop("Known-truth output must be empty")
@@ -73,11 +73,12 @@ run_enrichment_known_truth <- function(output, generator) {
         keys=AnnotationDbi::keys(org.Hs.eg.db::org.Hs.eg.db),
         columns=c("ENTREZID","SYMBOL"),keytype="ENTREZID"))
     names(eg) <- c("gene","symbol")
-    eg <- eg[!is.na(eg$gene) & !is.na(eg$symbol),,drop=FALSE]
-    eg <- eg[!duplicated(eg$symbol),,drop=FALSE]
+    eg <- unique(eg[!is.na(eg$gene) & !is.na(eg$symbol),,drop=FALSE])
+    ambiguous_symbol <- duplicated(eg$symbol) | duplicated(eg$symbol,fromLast=TRUE)
+    ambiguous_gene <- duplicated(eg$gene) | duplicated(eg$gene,fromLast=TRUE)
+    eg <- eg[!ambiguous_symbol & !ambiguous_gene,,drop=FALSE]
     alias <- suppressWarnings(limma::alias2SymbolTable(eg$symbol))
     eg <- eg[!is.na(alias) & alias==eg$symbol,,drop=FALSE]
-    eg <- eg[!duplicated(eg$gene),,drop=FALSE]
     eg <- eg[order(eg$gene,method="radix"),,drop=FALSE]
     stopifnot(nrow(eg)>=128L)
     identities <- data.frame(ordinal=seq_len(128L),eg[seq_len(128L),],
@@ -96,7 +97,7 @@ run_enrichment_known_truth <- function(output, generator) {
     stopifnot(length(sets)==11L,nrow(memberships)==272L)
     emit(memberships,"sets.tsv")
     emit(data.frame(set_id=names(sets),genes=lengths(sets),
-        causal_genes=vapply(set_indices,function(i) sum(i<=16L),integer(1))),
+        effect_cell_causal_genes=vapply(set_indices,function(i) sum(i<=16L),integer(1))),
         "set-truth.tsv")
 
     layouts <- vector("list",4L)
@@ -286,8 +287,11 @@ run_enrichment_known_truth <- function(output, generator) {
         pointwise_intervals="descriptive_95_percent",
         paired_intervals="pointwise_95_percent_bonferroni_discordance_bounds",
         native_calls=as.character(native_calls),native_computed=as.character(completed),
-        generator_sha256=sha256(generator),R_version=as.character(getRversion()),
-        standalone_qualification="false",replacement="false",scientific_admission="false")
+        generator_sha256=sha256(generator),launcher_sha256=sha256(launcher),
+        org_Hs_eg_db_sqlite_sha256=sha256(AnnotationDbi::dbfile(org.Hs.eg.db::org.Hs.eg.db)),
+        R_version=as.character(getRversion()),
+        standalone_qualification="false",replacement="false",scientific_admission="false",
+        sample_admission="false",performance_acceptance="false",production_default_changed="false")
     emit(data.frame(key=names(metadata),value=unname(metadata)),"metadata.tsv")
     files <- sort(list.files(output,full.names=TRUE))
     hashes <- vapply(files,sha256,character(1))

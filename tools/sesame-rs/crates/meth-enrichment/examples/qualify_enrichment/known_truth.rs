@@ -123,6 +123,45 @@ fn selected_event(values: Option<&[f64]>, set: Option<usize>) -> Option<bool> {
     })
 }
 
+fn checked_interval(
+    kind: &str,
+    n: usize,
+    k: usize,
+    declared_tail: f64,
+    lower: f64,
+    upper: f64,
+) -> Result<Interval> {
+    let tail: f64 = match kind {
+        "primary" => 0.05 / 14.0,
+        "pointwise" => 0.025,
+        "paired" => 0.0125,
+        _ => return Err(failure("unfrozen interval family")),
+    };
+    ensure(
+        [128, 512].contains(&n)
+            && k <= n
+            && near(declared_tail, tail)
+            && 0.0 <= lower
+            && lower <= k as f64 / n as f64
+            && k as f64 / n as f64 <= upper
+            && upper <= 1.0,
+        "invalid exact-binomial interval",
+    )?;
+    if k == 0 {
+        ensure(
+            lower == 0.0 && near(upper, 1.0 - tail.powf(1.0 / n as f64)),
+            "wrong analytic zero-event interval",
+        )?;
+    }
+    if k == n {
+        ensure(
+            upper == 1.0 && near(lower, tail.powf(1.0 / n as f64)),
+            "wrong analytic all-event interval",
+        )?;
+    }
+    Ok(Interval { lower, upper })
+}
+
 fn interval_rows(directory: &Path) -> Result<Intervals> {
     let mut intervals = BTreeMap::new();
     rows(
@@ -132,39 +171,12 @@ fn interval_rows(directory: &Path) -> Result<Intervals> {
         |_, row| {
             let n = integer(row[1])?;
             let k = integer(row[2])?;
-            let tail: f64 = match row[0] {
-                "primary" => 0.05 / 14.0,
-                "pointwise" => 0.025,
-                "paired" => 0.0125,
-                _ => return Err(failure("unfrozen interval family")),
-            };
-            let lower = number(row[4])?;
-            let upper = number(row[5])?;
-            ensure(
-                [128, 512].contains(&n)
-                    && k <= n
-                    && near(number(row[3])?, tail)
-                    && 0.0 <= lower
-                    && lower <= k as f64 / n as f64
-                    && k as f64 / n as f64 <= upper
-                    && upper <= 1.0,
-                "invalid exact-binomial interval",
+            let interval = checked_interval(
+                row[0], n, k, number(row[3])?, number(row[4])?, number(row[5])?,
             )?;
-            if k == 0 {
-                ensure(
-                    lower == 0.0 && near(upper, 1.0 - tail.powf(1.0 / n as f64)),
-                    "wrong analytic zero-event interval",
-                )?;
-            }
-            if k == n {
-                ensure(
-                    upper == 1.0 && near(lower, tail.powf(1.0 / n as f64)),
-                    "wrong analytic all-event interval",
-                )?;
-            }
             ensure(
                 intervals
-                    .insert((row[0].to_owned(), n, k), Interval { lower, upper })
+                    .insert((row[0].to_owned(), n, k), interval)
                     .is_none(),
                 "duplicate exact-binomial interval",
             )
@@ -219,7 +231,7 @@ fn receive_case(
     )?;
     for (index, (actual, expected)) in mapping.genes().iter().zip(&case.genes).enumerate() {
         let frequency = if [1, 3].contains(&case.layout) {
-            if index % 2 == 0 { 2 } else { 14 }
+            [2, 14][index % 2]
         } else {
             8
         };
@@ -296,15 +308,14 @@ fn receive_case(
 }
 
 pub(super) fn run(directory: &Path) -> Result<()> {
-    verify_named_hashes(
-        directory,
-        &[
-            "metadata.tsv", "packages.tsv", "identities.tsv", "probes.tsv",
-            "pairs.tsv", "native-flat.tsv", "sets.tsv", "set-truth.tsv",
-            "scenarios.tsv", "planned.tsv", "planned-results.tsv", "streams.tsv", "intervals.tsv",
-            "selected.tsv", "truth-genes.tsv", "native-results.tsv", "case-status.tsv",
-        ],
-    )?;
+    let required_files = [
+        "metadata.tsv", "packages.tsv", "identities.tsv", "probes.tsv",
+        "pairs.tsv", "native-flat.tsv", "sets.tsv", "set-truth.tsv",
+        "scenarios.tsv", "planned.tsv", "planned-results.tsv", "streams.tsv", "intervals.tsv",
+        "selected.tsv", "truth-genes.tsv", "native-results.tsv", "case-status.tsv",
+    ];
+    let original_manifest = fs::read(directory.join("sha256sums.txt"))?;
+    verify_named_hashes(directory, &required_files)?;
     let mut metadata = BTreeMap::new();
     rows(directory, "metadata.tsv", &["key", "value"], |_, row| {
         ensure(
@@ -326,7 +337,8 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         ("missing_policy", "worst_case_and_completion_veto"),
         ("primary_family_coverage", "simultaneous_95_percent_original_native_only"),
         ("standalone_qualification", "false"), ("replacement", "false"),
-        ("scientific_admission", "false"),
+        ("scientific_admission", "false"), ("sample_admission", "false"),
+        ("performance_acceptance", "false"), ("production_default_changed", "false"),
     ] {
         ensure(metadata.get(key).map(String::as_str) == Some(expected), key)?;
     }
@@ -554,6 +566,12 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         },
     )?;
     ensure(cases.values().all(|case| case.native.len() == 11), "missing native set outcome")?;
+    let native_attempted = cases.values().filter(|case| case.status != "budget_not_run").count();
+    ensure(
+        integer(metadata.get("native_calls").ok_or_else(|| failure("missing native call count"))?)?
+            == native_attempted,
+        "native attempted count mismatch",
+    )?;
     let intervals = interval_rows(directory)?;
     let mut native_counts = [[Count::default(); 12]; 9];
     let mut native_raw = [[Count::default(); 11]; 9];
@@ -769,6 +787,7 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         ("primary_status", status.to_owned()),
         ("planned_cases", "3072".to_owned()),
         ("native_computed", native_computed.to_string()),
+        ("native_attempted", native_attempted.to_string()),
         ("native_missing_or_invalid", (3072 - native_computed).to_string()),
         ("native_receiver_failures", receiver_failures.to_string()),
         ("recurrence_native_mismatches", recurrence_mismatches.to_string()),
@@ -781,23 +800,37 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         ("standalone_qualification", "false".to_owned()),
         ("replacement", "false".to_owned()),
         ("scientific_admission", "false".to_owned()),
+        ("sample_admission", "false".to_owned()),
+        ("performance_acceptance", "false".to_owned()),
+        ("production_default_changed", "false".to_owned()),
     ] {
         writeln!(summary, "{key}\t{value}")?;
     }
+    ensure(
+        fs::read(directory.join("sha256sums.txt"))? == original_manifest,
+        "native input manifest changed during Rust receiving",
+    )?;
+    verify_named_hashes(directory, &required_files)?;
     let mut receipt = File::create(directory.join("rust-known-truth-receipt.tsv"))?;
     writeln!(receipt, "key\tvalue")?;
     for (key, value) in [
         ("schema", "meth-enrichment-known-truth-rust-v1".to_owned()),
         ("planned_cases", "3072".to_owned()),
         ("native_available", native_computed.to_string()),
+        ("native_input_hashes_reverified_after_receiving", "true".to_owned()),
         ("native_receiver_completed", receiver_completed.to_string()),
         ("native_receiver_failures", receiver_failures.to_string()),
         ("recurrence_failed_families", recurrence_failures.to_string()),
+        ("recurrence_computed_families", (receiver_completed - recurrence_failures).to_string()),
+        ("recurrence_not_evaluated_families", (3072 - receiver_completed).to_string()),
         ("recurrence_native_mismatched_terms", recurrence_mismatches.to_string()),
         ("native_mapping_and_PWF_tolerance", "1e-12_absolute_or_relative".to_owned()),
         ("recurrence_assessment", "secondary_descriptive_unqualified".to_owned()),
         ("replacement", "false".to_owned()),
         ("scientific_admission", "false".to_owned()),
+        ("sample_admission", "false".to_owned()),
+        ("performance_acceptance", "false".to_owned()),
+        ("production_default_changed", "false".to_owned()),
     ] {
         writeln!(receipt, "{key}\t{value}")?;
     }
@@ -832,6 +865,18 @@ mod tests {
             count.record(selected_event(Some(&adjusted), None));
         }
         count
+    }
+
+    #[test]
+    fn changed_interval_alpha_dimensions_and_analytic_endpoints_are_rejected() {
+        let tail: f64 = 0.05 / 14.0;
+        let upper = 1.0 - tail.powf(1.0 / 512.0);
+        assert!(checked_interval("primary", 512, 0, tail, 0.0, upper).is_ok());
+        assert!(checked_interval("primary", 512, 0, 0.025, 0.0, upper).is_err());
+        assert!(checked_interval("primary", 511, 0, tail, 0.0, upper).is_err());
+        assert!(checked_interval("primary", 512, 0, tail, 0.0, 0.0).is_err());
+        assert!(checked_interval("primary", 512, 0, tail, 0.001, upper).is_err());
+        assert!(checked_interval("joint_methods", 512, 0, tail, 0.0, upper).is_err());
     }
 
     #[test]

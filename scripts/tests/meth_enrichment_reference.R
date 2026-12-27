@@ -9,7 +9,7 @@ if(length(args)==2L && identical(args[1L],"--known-truth")) {
         commandArgs()[grepl("^--file=",commandArgs())][1L]),mustWork=TRUE)
     sidecar <- file.path(dirname(exporter),"meth_enrichment_known_truth.R")
     source(sidecar,local=TRUE)
-    run_enrichment_known_truth(args[2L],sidecar)
+    run_enrichment_known_truth(args[2L],sidecar,exporter)
     quit(save="no",status=0L)
 }
 if(length(args)!=4L) stop(paste(
