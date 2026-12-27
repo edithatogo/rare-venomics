@@ -15,7 +15,17 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Literal, NoReturn, TypedDict, cast
+from typing import Final, Literal, TypedDict, cast
+
+from qualification_manifest import (
+    CohortControls,
+    SharedControlPair,
+    cohort_controls,
+    declared_guard,
+    loads_strict_json,
+    read_manifest,
+    shared_pairs,
+)
 
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-T03-T04-HOSTED-QUALIFICATION-01"
@@ -50,6 +60,44 @@ FORBIDDEN_BOOL_FIELDS: Final[tuple[str, ...]] = (
     "real_clinical_data",
     "private_data",
     "controlled_access",
+    "contains_patient_level_records",
+    "contains_private_clinical_narratives",
+    "contains_restricted_human_data",
+    "contains_phi",
+    "contains_pii",
+)
+
+ALLOWED_MANIFEST_KEYS: Final = frozenset(
+    {
+        "schema_version",
+        "manifest_id",
+        "protocol_hash",
+        "data_rights",
+        "public_only",
+        "shared_control_guard",
+        "shared_control_guard_method",
+        "cohorts",
+        "promotes_t03_results",
+        "promotes_t04_results",
+        "promotes_scientific_milestone",
+        *RIGHTS_CLASSIFICATION_FIELDS,
+        *FORBIDDEN_BOOL_FIELDS,
+    }
+)
+ALLOWED_COHORT_KEYS: Final = frozenset(
+    {
+        "cohort_id",
+        "disease",
+        "platform",
+        "tissue",
+        "control_sample_ids",
+        "data_rights",
+        "study_accession",
+        "genome_build",
+        "disease_ontology_id",
+        *RIGHTS_CLASSIFICATION_FIELDS,
+        *FORBIDDEN_BOOL_FIELDS,
+    }
 )
 
 SuiteChoice = Literal["all", "t03", "t04"]
@@ -171,26 +219,14 @@ class QualificationReceipt(TypedDict):
     stages: list[StageReceipt]
 
 
-class SharedControlPair(TypedDict):
-    """Detected overlap of control sample IDs between distinct cohorts."""
-
-    cohort_a: str
-    disease_a: str
-    cohort_b: str
-    disease_b: str
-    overlapping_control_ids: list[str]
-    overlap_count: int
-    guarded: bool
-
-
 class AdmittedBundleReceipt(TypedDict):
     """Top-level receipt emitted by the admitted-bundle-check subcommand."""
 
     schema_version: int
+    scientific_admission: Literal[False]
     work_package_id: str
     mode: Literal["admitted-bundle-check"]
-    manifest_path: str
-    expected_sha256: str
+    expected_sha256: str | None
     actual_sha256: str | None
     sha256_matched: bool
     strict_json_verified: bool
@@ -203,15 +239,6 @@ class AdmittedBundleReceipt(TypedDict):
     promotes_t03_results: Literal[False]
     promotes_t04_results: Literal[False]
     promotes_scientific_milestone: Literal[False]
-
-
-def _reject_json_constant(token: str) -> NoReturn:
-    raise ValueError(f"Non-standard RFC 8259 JSON numeric token rejected: {token}")
-
-
-def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
 
 
 def dumps_strict_json(payload: object) -> str:
@@ -780,11 +807,11 @@ def _check_public_rights_value(value: object, field_name: str, violations: list[
         return None
     normalized = value.strip().lower()
     if any(token in normalized for token in FORBIDDEN_RIGHTS_TOKENS):
-        violations.append(f"restricted_data_rights:{field_name}:{normalized}")
-        return normalized
+        violations.append(f"restricted_data_rights:{field_name}")
+        return None
     if normalized not in PUBLIC_DATA_RIGHTS:
-        violations.append(f"non_public_data_rights:{field_name}:{normalized}")
-        return normalized
+        violations.append(f"non_public_data_rights:{field_name}")
+        return None
     return normalized
 
 
@@ -797,34 +824,8 @@ def _check_optional_rights_fields(
         if field_name in record:
             _check_public_rights_value(record[field_name], f"{prefix}{field_name}", violations)
     for bool_field in FORBIDDEN_BOOL_FIELDS:
-        if bool_field in record and record[bool_field] is True:
-            violations.append(f"forbidden_data_flag:{prefix}{bool_field}=True")
-
-
-def _extract_control_sample_ids(
-    cohort: Mapping[str, object],
-    cohort_label: str,
-    violations: list[str],
-) -> set[str]:
-    if "control_sample_ids" not in cohort:
-        violations.append(f"missing_control_sample_ids:{cohort_label}")
-        return set()
-    raw_controls = cohort["control_sample_ids"]
-    if not isinstance(raw_controls, list):
-        violations.append(f"invalid_control_sample_ids:{cohort_label}:must_be_list")
-        return set()
-    if not raw_controls:
-        violations.append(f"empty_control_sample_ids:{cohort_label}")
-        return set()
-    controls: set[str] = set()
-    for idx, sample_id in enumerate(cast(Sequence[object], raw_controls)):
-        if not isinstance(sample_id, str) or not sample_id.strip():
-            violations.append(
-                f"invalid_control_sample_id:{cohort_label}[{idx}]:must_be_non_empty_string"
-            )
-            continue
-        controls.add(sample_id.strip())
-    return controls
+        if bool_field in record and record[bool_field] is not False:
+            violations.append(f"forbidden_data_flag:{prefix}{bool_field}")
 
 
 def run_admitted_bundle_check(
@@ -847,19 +848,15 @@ def run_admitted_bundle_check(
     data_rights: str | None = None
     cohort_count = 0
 
-    expected_clean = expected_sha256.strip()
+    expected_clean = expected_sha256
     expected_valid = is_valid_sha256_hex(expected_clean)
     if not expected_valid:
         violations.append("invalid_expected_sha256:must_be_64_hex_chars")
 
-    raw_bytes: bytes | None = None
-    manifest_display_path = str(manifest_path)
-    if manifest_path.is_symlink() or not manifest_path.is_file():
-        violations.append(f"manifest_missing_or_unreadable:{manifest_path}")
+    raw_bytes = read_manifest(manifest_path)
+    if raw_bytes is None:
+        violations.append("manifest_missing_or_unreadable:input")
     else:
-        resolved_manifest = manifest_path.resolve()
-        manifest_display_path = str(resolved_manifest)
-        raw_bytes = resolved_manifest.read_bytes()
         actual_sha256 = sha256_bytes(raw_bytes)
         if expected_valid:
             if actual_sha256 == expected_clean.lower():
@@ -873,8 +870,8 @@ def run_admitted_bundle_check(
     if raw_bytes is not None:
         try:
             parsed_obj = loads_strict_json(raw_bytes.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
-            violations.append(f"strict_json_error:{exc}")
+        except ValueError:
+            violations.append("strict_json_error:invalid_document")
         else:
             strict_json_verified = True
             if not isinstance(parsed_obj, dict):
@@ -884,8 +881,20 @@ def run_admitted_bundle_check(
 
     if parsed_manifest is not None:
         _, promo_violations = find_promotion_violations(parsed_manifest)
-        violations.extend(promo_violations)
+        if promo_violations:
+            violations.append("promotion_flag_violation")
 
+        if set(parsed_manifest) - ALLOWED_MANIFEST_KEYS:
+            violations.append("unexpected_manifest_keys")
+        schema = parsed_manifest.get("schema_version")
+        if type(schema) is not int or schema != SCHEMA_VERSION:
+            violations.append("invalid_schema_version")
+        if parsed_manifest.get("public_only", True) is not True:
+            violations.append("public_only_must_be_true")
+        if "manifest_id" in parsed_manifest:
+            identifier = parsed_manifest["manifest_id"]
+            if not isinstance(identifier, str) or not identifier.strip():
+                violations.append("invalid_manifest_id")
         raw_protocol_hash = parsed_manifest.get("protocol_hash")
         if not isinstance(raw_protocol_hash, str) or not is_valid_sha256_hex(
             raw_protocol_hash.strip()
@@ -901,11 +910,7 @@ def run_admitted_bundle_check(
         )
         _check_optional_rights_fields(parsed_manifest, "", violations)
 
-        guard_flag = parsed_manifest.get("shared_control_guard") is True
-        raw_guard_method = parsed_manifest.get("shared_control_guard_method")
-        shared_controls_guarded = (
-            guard_flag and isinstance(raw_guard_method, str) and bool(raw_guard_method.strip())
-        )
+        shared_controls_guarded = declared_guard(parsed_manifest, violations)
 
         raw_cohorts = parsed_manifest.get("cohorts")
         if not isinstance(raw_cohorts, list) or len(cast(Sequence[object], raw_cohorts)) == 0:
@@ -914,37 +919,38 @@ def run_admitted_bundle_check(
             cohorts_seq = cast(Sequence[object], raw_cohorts)
             cohort_count = len(cohorts_seq)
             seen_cohort_ids: set[str] = set()
-            parsed_cohorts: list[tuple[str, str, set[str]]] = []
+            parsed_cohorts: list[CohortControls] = []
 
             for idx, item in enumerate(cohorts_seq):
                 if not isinstance(item, dict):
                     violations.append(f"cohort_not_object:cohorts[{idx}]")
                     continue
                 cohort = cast(dict[str, object], item)
+                cohort_id = f"cohorts[{idx}]"
+                if set(cohort) - ALLOWED_COHORT_KEYS:
+                    violations.append(f"unexpected_cohort_keys:{cohort_id}")
+                for field in ("study_accession", "genome_build", "disease_ontology_id"):
+                    if field in cohort:
+                        text = cohort[field]
+                        if not isinstance(text, str) or not text.strip():
+                            violations.append(f"invalid_cohort_{field}:{cohort_id}")
                 raw_cid = cohort.get("cohort_id")
                 if not isinstance(raw_cid, str) or not raw_cid.strip():
-                    violations.append(f"missing_cohort_id:cohorts[{idx}]")
-                    cohort_id = f"cohorts[{idx}]"
+                    violations.append(f"missing_cohort_id:{cohort_id}")
+                elif raw_cid.strip() in seen_cohort_ids:
+                    violations.append(f"duplicate_cohort_id:{cohort_id}")
                 else:
-                    cohort_id = raw_cid.strip()
-                    if cohort_id in seen_cohort_ids:
-                        violations.append(f"duplicate_cohort_id:{cohort_id}")
-                    seen_cohort_ids.add(cohort_id)
+                    seen_cohort_ids.add(raw_cid.strip())
+
+                raw_disease = cohort.get("disease")
+                disease = raw_disease.strip() if isinstance(raw_disease, str) else None
+                if not disease:
+                    violations.append(f"missing_cohort_disease:{cohort_id}")
 
                 for meta_field in ("platform", "tissue"):
                     raw_meta = cohort.get(meta_field)
                     if not isinstance(raw_meta, str) or not raw_meta.strip():
                         violations.append(f"missing_cohort_{meta_field}:{cohort_id}")
-
-                if "disease" in cohort:
-                    raw_disease = cohort["disease"]
-                    if not isinstance(raw_disease, str) or not raw_disease.strip():
-                        violations.append(f"invalid_cohort_disease:{cohort_id}")
-                        disease = cohort_id
-                    else:
-                        disease = raw_disease.strip()
-                else:
-                    disease = cohort_id
 
                 if "data_rights" in cohort:
                     _check_public_rights_value(
@@ -954,38 +960,17 @@ def run_admitted_bundle_check(
                     )
                 _check_optional_rights_fields(cohort, f"cohorts[{idx}].", violations)
 
-                controls = _extract_control_sample_ids(cohort, cohort_id, violations)
-                parsed_cohorts.append((cohort_id, disease, controls))
+                parsed_cohorts.append(cohort_controls(cohort, idx, disease, violations))
 
-            for idx_a in range(len(parsed_cohorts)):
-                cohort_a, disease_a, controls_a = parsed_cohorts[idx_a]
-                for idx_b in range(idx_a + 1, len(parsed_cohorts)):
-                    cohort_b, disease_b, controls_b = parsed_cohorts[idx_b]
-                    overlap = sorted(controls_a & controls_b)
-                    if overlap:
-                        shared_control_pairs.append(
-                            SharedControlPair(
-                                cohort_a=cohort_a,
-                                disease_a=disease_a,
-                                cohort_b=cohort_b,
-                                disease_b=disease_b,
-                                overlapping_control_ids=overlap,
-                                overlap_count=len(overlap),
-                                guarded=shared_controls_guarded,
-                            )
-                        )
-                        if not shared_controls_guarded:
-                            violations.append(
-                                f"unguarded_shared_controls:{cohort_a}<->{cohort_b}:{len(overlap)}"
-                            )
+            shared_control_pairs = shared_pairs(parsed_cohorts, shared_controls_guarded, violations)
 
-    admitted = len(violations) == 0
+    admitted = sha256_matched and not violations
     receipt = AdmittedBundleReceipt(
-        schema_version=SCHEMA_VERSION,
-        work_package_id=WORK_PACKAGE_ID,
+        schema_version=2,
+        scientific_admission=False,
+        work_package_id="WP-T03-T04-HOSTED-QUAL-01",
         mode="admitted-bundle-check",
-        manifest_path=manifest_display_path,
-        expected_sha256=expected_clean,
+        expected_sha256=expected_clean.lower() if expected_valid else None,
         actual_sha256=actual_sha256,
         sha256_matched=sha256_matched,
         strict_json_verified=strict_json_verified,

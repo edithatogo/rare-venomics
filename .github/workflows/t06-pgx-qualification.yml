@@ -12,6 +12,8 @@ on:
       - scripts/t06_kinetic_identifiability.py
       - scripts/t06_susceptibility_feasibility.py
       - scripts/t06_pgx_qualification_runner.py
+      - scripts/qualification_manifest.py
+      - scripts/tests/test_qualification_manifest.py
       - scripts/tests/test_t06_pgx_qualification_runner.py
       - research/qualification/t06-pgx-hosted-workflow-2026-12-16/README.md
   pull_request:
@@ -25,6 +27,8 @@ on:
       - scripts/t06_kinetic_identifiability.py
       - scripts/t06_susceptibility_feasibility.py
       - scripts/t06_pgx_qualification_runner.py
+      - scripts/qualification_manifest.py
+      - scripts/tests/test_qualification_manifest.py
       - scripts/tests/test_t06_pgx_qualification_runner.py
       - research/qualification/t06-pgx-hosted-workflow-2026-12-16/README.md
   workflow_dispatch:

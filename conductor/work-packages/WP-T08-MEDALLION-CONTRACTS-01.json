@@ -127,7 +127,6 @@
         "scripts/tests/test_installed_runtime_sbom.py",
         "scripts/tests/test_installed_runtime_sbom_merge.py",
         "scripts/tests/test_layered_hybrid_graphrag.py",
-        "scripts/tests/test_modular_workflows.py",
         "scripts/tests/test_scientific_tranche_pipeline.py",
         "scripts/tests/test_venomics_requalification.py",
         "scripts/venomics_requalification.py",
@@ -178,11 +177,6 @@
         "tools/hf-release/tests/test_expression_silver_release.py",
         "research/qualification/silver-multimodality-2026-12-26/",
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
-        ".github/workflows/reusable-python-qualification.yml",
-        ".github/workflows/t01-t07-qualification.yml",
-        ".github/workflows/t03-t04-qualification.yml",
-        ".github/workflows/t05-v01-v02-qualification.yml",
-        ".github/workflows/t06-pgx-qualification.yml",
         ".github/workflows/t02-selected40-bundle-check.yml",
         ".github/workflows/t01-lysosomal-metadata-search.yml",
         ".github/actionlint.yaml",
@@ -413,7 +407,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_modular_workflows.py",
-      "sha256": "06ed04daa095eb051996ef8be1abb151a96c5acda16fa91b3503b351335d8f6b"
+      "sha256": "dbcaf2000a6ee2facfa63f35d65cf2ce3cd7071f3b3d4483de31666f8c8550d8"
     },
     {
       "kind": "implementation",
@@ -543,7 +537,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-python-qualification.yml",
-      "sha256": "276c44f787c6f055572c8fc833cb6ddf598740b32ead4d0499e90ba488a95a4f"
+      "sha256": "c0966758b70766871f185d1d95266794b540324ef9012a683e4fa29ca29a7e2e"
     },
     {
       "kind": "implementation",
@@ -568,7 +562,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/t01-t07-qualification.yml",
-      "sha256": "af05a4071befb2f4eb25bf704a39419ef223e4601f45704eaa25cfb103c92597"
+      "sha256": "5b7902ec9be5fdf8abebbd346f619d45439211459b72268a5dff854e128e8916"
     },
     {
       "kind": "implementation",
@@ -578,17 +572,17 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/t03-t04-qualification.yml",
-      "sha256": "dcc40ef5fadd7db0608029961aeb0e55fd2f011386421625d4f9f40a432a8a21"
+      "sha256": "a7aa3beda4542382b94cdd49a6c8535a4018227305c212ec439b89f9874d56fd"
     },
     {
       "kind": "implementation",
       "path": ".github/workflows/t05-v01-v02-qualification.yml",
-      "sha256": "8609f04dd5b77176e74ed1f2de8dd8ef4aa75dfbfb8ec10eea16c55b804cff17"
+      "sha256": "c703574ed74772eb7f7b6adf44a143197d26af3f549169c968a38fe2951f2073"
     },
     {
       "kind": "implementation",
       "path": ".github/workflows/t06-pgx-qualification.yml",
-      "sha256": "7eba646dad358f12cdbaf1762392190b46a801d72fc4f8054acb3066c29620a1"
+      "sha256": "b4e96a1dcdb9beeb6d5fee307e47b7de7d951b272573a615c5e8de652688095c"
     },
     {
       "kind": "implementation",
@@ -838,7 +832,8 @@
     "26 December 2026 Wave 1 (PR #500, rebased onto PR #498): wires read-only RV-A1 GSE191274 canary harness into catalogue-source-refresh.yml (WP-T08-SEARCHRIGHT-CATALOGUE-01 kept active pending live hosted receiving in Wave 2), adds the 5th Silver modality (non-participant Bothrops atrox pntd.0008299 proteomics, CC BY 4.0, excluding Control and patient Table 1) with hosted-proteomics-silver in publish-hf.yml and OpenGrep pin (15/15 tools/hf-release/*.py), and receives the 20-file contact-review artifacts from run 51981918396 (disclosure_approved=false, scientific_admission=false, Issue #398 open).",
     "PR #498 on 107aea3cfcafa65968b2ce5be88b56952efb514c received all 24 changed blobs, Strict 52029752559 (44 passed), Bronze 52029752581 and Gold 52031327146. Metadata-only publication 52032522250 at Hub d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf was read back. Run 52032931186 refused overwrite and 52032944475 reused the receipt. All 450 scientific decisions remain held. No participant values or numerical families were published.",
     "Reconcile PR #500 with PR #499 on 30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517. Independent read-only R05 and R06 checks of 1cfa0628a40650321e93ca6047c0646523fce33e found the stale Gold handoff and no code conflict. This repair updates the package handoff only. Publication, live canary execution, disclosure and scientific admission remain separate.",
-    "27 December 2026. Received #500 at 0bab8cfc0ede361d783a4e68c44c4a0c0db75419, exact tree fac975e0df01b2f96b1cc9b29cdc0835646eb97d. All 20 changed blobs match. PR Strict 52053901100 covered those changes plus seven unchanged T07 paths. Main Strict 52055570382 verifies the same source. RV-A1 runs 52053901131 and 52055570390 reproduced all six registration checks. This receives only the canary, reviewed Silver adapter and contact review. Preserve the two withheld files and separate rights, publication and scientific gates. Transfer both this record and WP-ASSURANCE-01.json to the assurance integrator for this handoff."
+    "27 December 2026. Received #500 at 0bab8cfc0ede361d783a4e68c44c4a0c0db75419, exact tree fac975e0df01b2f96b1cc9b29cdc0835646eb97d. All 20 changed blobs match. PR Strict 52053901100 covered those changes plus seven unchanged T07 paths. Main Strict 52055570382 verifies the same source. RV-A1 runs 52053901131 and 52055570390 reproduced all six registration checks. This receives only the canary, reviewed Silver adapter and contact review. Preserve the two withheld files and separate rights, publication and scientific gates. Transfer both this record and WP-ASSURANCE-01.json to the assurance integrator for this handoff.",
+    "27 December 2026. Hand the reusable Python qualification workflow, four manifest callers and modular workflow test to the assurance integrator. Their six earlier hashes and Git revision are preserved in hosted-qualification-receiving-2026-12-27/synthetic.json. Current implementation hashes follow the updated files. This changes no publisher, queue, archival eligibility or scientific milestone."
   ],
   "pull_request": 500
 }

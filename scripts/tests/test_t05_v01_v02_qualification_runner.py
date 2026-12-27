@@ -193,8 +193,10 @@ class TestQualifySubcommand(unittest.TestCase):
             self.assertTrue(expected_manifest_receipt.is_file())
             manifest_data = json.loads(expected_manifest_receipt.read_text(encoding="utf-8"))
             self.assertTrue(manifest_data["admitted_for_hosted_execution"])
+            self.assertNotIn("manifest_path", manifest_data)
             self.assertEqual(
-                manifest_data["manifest_path"], str((caller_cwd / rel_manifest).resolve())
+                manifest_data["actual_sha256"],
+                hashlib.sha256((caller_cwd / rel_manifest).read_bytes()).hexdigest(),
             )
 
     def test_qualify_subprocess_failure_returns_nonzero(self) -> None:
@@ -629,7 +631,9 @@ class TestCheckManifestSubcommand(unittest.TestCase):
                 )
             )
             self.assertFalse(rec_1["admitted_for_hosted_execution"])
-            self.assertTrue(any("NOASSERTION" in v for v in rec_1["violations"]))
+            self.assertTrue(
+                any("disallowed or unresolved license" in v for v in rec_1["violations"])
+            )
 
             # 2. LicenseRef-NonRedistributable must be rejected with exit code 1 (even with decision)
             p_nonredist = _valid_manifest()
@@ -661,7 +665,9 @@ class TestCheckManifestSubcommand(unittest.TestCase):
                 )
             )
             self.assertFalse(rec_2["admitted_for_hosted_execution"])
-            self.assertTrue(any("LicenseRef-NonRedistributable" in v for v in rec_2["violations"]))
+            self.assertTrue(
+                any("disallowed or unresolved license" in v for v in rec_2["violations"])
+            )
 
             # 3. Unrecognized LicenseRef-SourceSpecific without reviewed decision is held/rejected
             p_unreviewed = _valid_manifest()

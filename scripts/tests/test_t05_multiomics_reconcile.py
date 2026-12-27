@@ -5,16 +5,28 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import runpy
 import sys
 import tempfile
 import unittest
 import urllib.error
 import urllib.parse
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t05_multiomics_reconcile as t05
+
+
+def endpoint(url: str) -> str:
+    """Route only the three fixed service paths in the offline fixtures."""
+    parts = urllib.parse.urlsplit(url)
+    return {
+        ("https", "www.ncbi.nlm.nih.gov", "/geo/query/acc.cgi"): "geo",
+        ("https", "www.ebi.ac.uk", "/ols4/api/search"): "ols4",
+        ("https", "reactome.org", "/ContentService/search/query"): "reactome",
+    }[parts.scheme, parts.netloc, parts.path]
 
 
 def make_result(url: str, body_bytes: bytes, status: int = 200) -> t05.FetchResult:
@@ -28,8 +40,14 @@ def make_result(url: str, body_bytes: bytes, status: int = 200) -> t05.FetchResu
 
 
 class T05ReconcileTests(unittest.TestCase):
+    def test_offline_endpoint_uses_the_fixed_host_and_service_path(self):
+        with self.assertRaises(KeyError):
+            endpoint("https://example.invalid/ContentService/search/query")
+        with self.assertRaises(KeyError):
+            endpoint("https://reactome.org/different-service")
+
     def _fake_fetcher(self, url: str) -> t05.FetchResult:
-        if "geo/query/acc.cgi" in url:
+        if endpoint(url) == "geo":
             if "GSE191276" in url:
                 txt = "^SAMPLE = GSM1\n!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN1\n"
             elif "GSE191274" in url:
@@ -37,7 +55,7 @@ class T05ReconcileTests(unittest.TestCase):
             else:
                 txt = "^SAMPLE = GSM3\n!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN3\n"
             return make_result(url, txt.encode("utf-8"))
-        if "ols4/api/search" in url:
+        if endpoint(url) == "ols4":
             docs = [
                 {
                     "obo_id": obo_id,
@@ -47,7 +65,7 @@ class T05ReconcileTests(unittest.TestCase):
                 for _, query, obo_id in t05.OLS_QUERIES
             ]
             return make_result(url, json.dumps({"response": {"docs": docs}}).encode("utf-8"))
-        if urllib.parse.urlparse(url).hostname == "reactome.org":
+        if endpoint(url) == "reactome":
             return make_result(
                 url,
                 json.dumps(
@@ -83,6 +101,103 @@ class T05ReconcileTests(unittest.TestCase):
                 self.assertEqual(row["biosample_overlap"], state)
                 self.assertIs(row["sample_wise_correlation_admitted"], False)
                 self.assertIn(state, (out_dir / "README.md").read_text(encoding="utf-8"))
+
+    def test_resolves_only_the_reviewed_pathway_across_ranked_groups(self):
+        name = '<span class="highlighting" >Chromatin</span>  <span class="highlighting">organization</span>'
+        target = {"stId": "R-HSA-4839726", "name": name}
+        decoy = {"stId": "R-HSA-8964572", "name": "Lipid particle organization"}
+
+        def serve(url: str) -> t05.FetchResult:
+            if endpoint(url) == "reactome":
+                groups = [{"entries": [decoy] * 4}, {"entries": [decoy, target]}]
+                return make_result(url, json.dumps({"results": groups}).encode())
+            result = self._fake_fetcher(url)
+            if "Helsmoortel" in url:
+                body = result.body.replace(
+                    b"Helsmoortel-Van der Aa syndrome", t05.ADNP_LABEL.encode()
+                )
+                return make_result(url, body)
+            return result
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out = root / "out"
+            t05.run_reconciliation(root, out_dir=out, fetcher=serve)
+            data = json.loads((out / "ontology-freeze.json").read_bytes())
+            self.assertEqual(data["schema_version"], 2)
+            self.assertEqual(
+                data["reactome_pathways"],
+                [{"stId": "R-HSA-4839726", "name": "Chromatin organization"}],
+            )
+            self.assertIs(data["analysis_family_admitted"], False)
+            self.assertEqual(data["ols4_terms"][1]["label"], t05.ADNP_LABEL)
+            provenance = json.loads((out / "provenance.json").read_bytes())["requests"]
+            self.assertEqual(len(provenance), 10)
+            for item in provenance:
+                self.assertEqual(item["sha256"], serve(item["url"]).sha256)
+            for path in out.iterdir():
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"GSM[0-9]|SAMN[0-9]|<span|Lipid particle")
+
+    def test_rejects_ambiguous_mismatched_or_missing_ontology_identity(self):
+        target = {"stId": t05.REACTOME_ID, "name": t05.REACTOME_NAME}
+        ontology = {
+            "obo_id": "MONDO:0019349",
+            "iri": "http://purl.obolibrary.org/obo/MONDO_0019349",
+            "label": "Sotos syndrome",
+        }
+        cases = []
+        for entries in (
+            [],
+            [None],
+            [target, target],
+            [dict(target, name=4)],
+            [dict(target, name="unexpected")],
+            [dict(target, name="<i>Chromatin organization</i>")],
+            [dict(target, stId="R-HSA-1")],
+        ):
+            cases.append(("reactome", json.dumps({"results": [{"entries": entries}]}).encode()))
+        for docs in (
+            [ontology, ontology],
+            [dict(ontology, iri="wrong")],
+            [dict(ontology, label="wrong")],
+            [dict(ontology, is_obsolete=True)],
+        ):
+            cases.append(("ols4", json.dumps({"response": {"docs": docs}}).encode()))
+        cases.extend([("reactome", b'{"results":[],"results":[]}'), ("ols4", b"[]")])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out = root / "out"
+            for index, (service, body) in enumerate(cases):
+
+                def serve(url: str, key=service, raw=body) -> t05.FetchResult:
+                    return (
+                        make_result(url, raw) if endpoint(url) == key else self._fake_fetcher(url)
+                    )
+
+                with self.subTest(case=index), self.assertRaises((RuntimeError, ValueError)):
+                    t05.run_reconciliation(root, out_dir=out, fetcher=serve)
+                self.assertFalse(out.exists())
+
+    def test_rejects_inconsistent_fetches_before_writing_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for change in (
+                {"url": "https://example.invalid/"},
+                {"sha256": "x" * 64},
+                {"status": 200.0},
+                {"fetched_at_utc": "invalid"},
+                {"fetched_at_utc": "2026-12-13T01:45:00"},
+            ):
+
+                def serve(url: str, fields=change) -> t05.FetchResult:
+                    return replace(self._fake_fetcher(url), **fields)
+
+                with self.subTest(field=list(change)), self.assertRaises(RuntimeError):
+                    t05.run_reconciliation(root, out_dir=root / "out", fetcher=serve)
+            with patch.object(t05, "MAX_RESPONSE_BYTES", 1), self.assertRaises(RuntimeError):
+                t05.run_reconciliation(root, out_dir=root / "out", fetcher=self._fake_fetcher)
+            self.assertFalse((root / "out").exists())
 
     def test_missing_and_partial_biosample_coverage(self):
         relation = "!Sample_relation = BioSample: "
@@ -145,6 +260,62 @@ class T05ReconcileTests(unittest.TestCase):
         )
         self.assertEqual(t05.parse_geo_soft_biosamples(text), (2, 1, {"SAMN1", "SAMN2"}))
 
+    def test_contradictory_geo_record_cannot_inflate_coverage(self):
+        record = "^SAMPLE = GSM9\n!Sample_geo_accession = GSM9\n"
+        self.assertEqual(t05.parse_geo_soft_biosamples(record), (1, 0, set()))
+        for bad in ("GSM10", "", "gsm9"):
+            with self.assertRaisesRegex(RuntimeError, "disagrees"):
+                t05.parse_geo_soft_biosamples(record + "!Sample_geo_accession = " + bad)
+
+    def test_conflicting_source_identity_is_rejected(self):
+        base = {
+            "obo_id": "GO:0046975",
+            "label": "test",
+            "iri": "http://purl.obolibrary.org/obo/GO_0046975",
+        }
+        for key in ("ontology_name", "ontology_prefix", "short_form", "type"):
+            body = {"response": {"docs": [dict(base, **{key: "conflict"})]}}
+            with self.subTest(field=key), self.assertRaisesRegex(RuntimeError, "ontology term"):
+                t05._ontology_term(json.dumps(body).encode(), "test", "GO:0046975")
+        entry = dict(name=t05.REACTOME_NAME, stId=t05.REACTOME_ID)
+        for field in ("typeName", "type", "exactType", "species", "id"):
+            group = {"entries": [entry.copy()]}
+            target = group if field == "typeName" else group["entries"][0]
+            target[field] = ["Other"] if field == "species" else "Reaction"
+            with self.subTest(field=field), self.assertRaisesRegex(RuntimeError, "identity"):
+                t05._chromatin_pathway(json.dumps({"results": [group]}).encode())
+
+    def test_bounded_transport_and_safe_diagnostics(self):
+        url = "https://example.invalid/expected"
+        wrong = "https://example.invalid/withheld"
+        with patch.object(t05.urllib.request, "urlopen") as transport:
+            response = transport.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = b"{}"
+            for final, lengths in ((wrong, []), (url, ["1000"]), (url, ["2", "2"])):
+                response.geturl.return_value = final
+                response.headers.get_all.return_value = lengths
+                with self.assertRaisesRegex(RuntimeError, "metadata"):
+                    t05.default_fetcher(url)
+            response.headers.get_all.return_value = []
+            self.assertEqual(t05.default_fetcher(url).body, b"{}")
+            response.read.assert_called_with(t05.MAX_RESPONSE_BYTES + 1)
+        err = urllib.error.HTTPError(wrong, 404, "missing", {}, io.BytesIO())
+        with (
+            patch.object(t05.urllib.request, "urlopen", side_effect=err),
+            self.assertRaisesRegex(RuntimeError, "redirect"),
+        ):
+            t05.default_fetcher(url)
+        self.assertTrue(err.closed)
+        with (
+            patch.object(t05, "main", side_effect=OSError(wrong)),
+            patch.object(t05.sys, "stderr", new_callable=io.StringIO) as output,
+        ):
+            self.assertEqual(t05._cli(), 1)
+            self.assertNotIn(wrong, output.getvalue())
+        with patch.object(t05, "main", return_value=0):
+            self.assertEqual(t05._cli(), 0)
+
     def test_malformed_records_cannot_hide_behind_covered_gsm(self):
         covered = "^SAMPLE = GSM1\n!Sample_relation = BioSample: SAMN1\n"
         for malformed in (
@@ -164,6 +335,20 @@ class T05ReconcileTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "Invalid GEO SOFT") as error:
                     t05.parse_geo_soft_biosamples(covered + malformed)
                 self.assertNotRegex(str(error.exception), r"GSM[0-9]|SAMN[0-9]")
+
+    def test_command_line_holds_existing_output_without_exposing_the_path(self):
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(t05.__file__)
+            with (
+                patch.object(sys, "argv", [str(script), "--out-dir", folder]),
+                patch.object(sys, "stderr", new_callable=io.StringIO) as output,
+                patch.object(t05.urllib.request, "urlopen") as fetch,
+                self.assertRaises(SystemExit) as stop,
+            ):
+                runpy.run_path(str(script), run_name="__main__")
+            self.assertEqual(stop.exception.code, 1)
+            self.assertNotIn(folder, output.getvalue())
+            fetch.assert_not_called()
 
     def test_historical_receipt_not_replaced(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -203,7 +388,7 @@ class T05ReconcileTests(unittest.TestCase):
                 def fetch(
                     url: str, target: Path = receipt, create: bool = with_receipt
                 ) -> t05.FetchResult:
-                    if urllib.parse.urlparse(url).hostname == "reactome.org":
+                    if endpoint(url) == "reactome":
                         target.parent.mkdir()
                         if create:
                             target.write_bytes(b"original")
@@ -243,7 +428,7 @@ class T05ReconcileTests(unittest.TestCase):
                 t05.run_reconciliation(root, out_dir=root / "out", fetcher=bad)
 
             def empty_geo(url: str) -> t05.FetchResult:
-                if "geo/query/acc.cgi" in url:
+                if endpoint(url) == "geo":
                     return make_result(url, b"<html>error</html>", status=200)
                 return self._fake_fetcher(url)
 
@@ -251,7 +436,7 @@ class T05ReconcileTests(unittest.TestCase):
                 t05.run_reconciliation(root, out_dir=root / "out", fetcher=empty_geo)
 
             def wrong_ols(url: str) -> t05.FetchResult:
-                if "ols4/api/search" in url:
+                if endpoint(url) == "ols4":
                     return make_result(
                         url,
                         json.dumps(
@@ -269,10 +454,10 @@ class T05ReconcileTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "did not return expected ontology term"):
                 t05.run_reconciliation(root, out_dir=root / "out", fetcher=wrong_ols)
 
-            for needle in ("ols4/api/search", "reactome.org"):
+            for needle in ("ols4", "reactome"):
 
                 def fail_at(url: str, target: str = needle) -> t05.FetchResult:
-                    if target in url:
+                    if endpoint(url) == target:
                         return make_result(url, b"{}", status=502)
                     return self._fake_fetcher(url)
 
@@ -280,6 +465,8 @@ class T05ReconcileTests(unittest.TestCase):
                     t05.run_reconciliation(root, out_dir=root / "out", fetcher=fail_at)
 
         resp = MagicMock()
+        resp.geturl.return_value = "https://example.invalid/ok"
+        resp.headers.get_all.return_value = ["2"]
         resp.read.return_value = b"{}"
         resp.status = 200
         cm = MagicMock()

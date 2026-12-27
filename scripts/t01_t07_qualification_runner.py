@@ -15,7 +15,18 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Literal, NoReturn, TypedDict, cast
+from typing import Final, Literal, TypedDict, cast
+
+from qualification_manifest import (
+    MISSING_DECISION,
+    CohortControls,
+    SharedControlPair,
+    cohort_controls,
+    declared_guard,
+    loads_strict_json,
+    read_manifest,
+    shared_pairs,
+)
 
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-T01-T07-HOSTED-QUALIFICATION-01"
@@ -242,27 +253,14 @@ class QualificationReceipt(TypedDict):
     stages: list[StageReceipt]
 
 
-class SharedControlPair(TypedDict):
-    """Detected overlap of control sample IDs between distinct cohorts."""
-
-    cohort_a: str
-    disease_a: str
-    cohort_b: str
-    disease_b: str
-    same_disease: bool
-    overlapping_control_ids: list[str]
-    overlap_count: int
-    guarded: bool
-
-
 class IntakeManifestReceipt(TypedDict):
     """Top-level receipt emitted by the check-intake-manifest subcommand."""
 
     schema_version: int
+    scientific_admission: Literal[False]
     work_package_id: str
     mode: Literal["check-intake-manifest"]
-    manifest_path: str
-    expected_sha256: str
+    expected_sha256: str | None
     actual_sha256: str | None
     sha256_matched: bool
     strict_json_verified: bool
@@ -276,15 +274,6 @@ class IntakeManifestReceipt(TypedDict):
     promotes_t01_results: Literal[False]
     promotes_t07_results: Literal[False]
     promotes_scientific_milestone: Literal[False]
-
-
-def _reject_json_constant(token: str) -> NoReturn:
-    raise ValueError(f"Non-standard RFC 8259 JSON numeric token rejected: {token}")
-
-
-def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
 
 
 def dumps_strict_json(payload: object) -> str:
@@ -886,11 +875,11 @@ def _check_public_rights_value(value: object, field_name: str, violations: list[
         return None
     normalized = value.strip().lower()
     if any(token in normalized for token in FORBIDDEN_RIGHTS_TOKENS):
-        violations.append(f"restricted_data_rights:{field_name}:{normalized}")
-        return normalized
+        violations.append(f"restricted_data_rights:{field_name}")
+        return None
     if normalized not in PUBLIC_DATA_RIGHTS:
-        violations.append(f"non_public_data_rights:{field_name}:{normalized}")
-        return normalized
+        violations.append(f"non_public_data_rights:{field_name}")
+        return None
     return normalized
 
 
@@ -905,14 +894,17 @@ def _validate_source_rights_decision(
         return False
     extra_keys = sorted(set(decision_dict) - ALLOWED_RIGHTS_DECISION_KEYS)
     if extra_keys:
-        violations.append(
-            f"unexpected_source_rights_decision_keys:{field_prefix}:{','.join(extra_keys)}"
-        )
+        violations.append(f"unexpected_source_rights_decision_keys:{field_prefix}")
         return False
     valid = (
         decision_dict.get("status") == "admitted_public"
         and decision_dict.get("redistributable") is True
         and _is_non_empty_str(decision_dict.get("review_ref"))
+        and all(
+            _is_non_empty_str(decision_dict[key])
+            for key in ("reviewer", "reviewed_at")
+            if key in decision_dict
+        )
     )
     if not valid:
         violations.append(f"unapproved_source_rights_decision:{field_prefix}")
@@ -935,16 +927,16 @@ def _validate_license_eligibility(
     if lowered in HARD_REJECTED_LICENSES or any(
         token in lowered for token in HARD_REJECTED_LICENSE_SUBSTRINGS
     ):
-        violations.append(f"disallowed_license:{field_label}:{cleaned}")
+        violations.append(f"disallowed_license:{field_label}")
         return cleaned
     if cleaned in ELIGIBLE_OPEN_SPDX_LICENSES:
-        if decision_value is not None:
+        if decision_value is not MISSING_DECISION:
             _validate_source_rights_decision(decision_value, field_label, violations)
         return cleaned
-    if decision_value is not None:
+    if decision_value is not MISSING_DECISION:
         _validate_source_rights_decision(decision_value, field_label, violations)
         return cleaned
-    violations.append(f"unallowlisted_license_without_decision:{field_label}:{cleaned}")
+    violations.append(f"unallowlisted_license_without_decision:{field_label}")
     return cleaned
 
 
@@ -955,7 +947,7 @@ def _check_forbidden_bool_fields(
 ) -> None:
     for bool_field in FORBIDDEN_BOOL_FIELDS:
         if bool_field in record and record[bool_field] is not False:
-            violations.append(f"forbidden_data_flag:{prefix}{bool_field}={record[bool_field]!r}")
+            violations.append(f"forbidden_data_flag:{prefix}{bool_field}")
 
 
 def _scan_prohibited_markers(payload: object, *, prefix: str = "") -> list[str]:
@@ -974,30 +966,8 @@ def _scan_prohibited_markers(payload: object, *, prefix: str = "") -> list[str]:
         lowered = payload.lower()
         for marker in PROHIBITED_TEXT_MARKERS:
             if marker in lowered:
-                violations.append(f"prohibited_text_marker:{prefix}:{marker}")
+                violations.append(f"prohibited_text_marker:{marker}")
     return violations
-
-
-def _extract_control_sample_ids(
-    cohort: Mapping[str, object],
-    cohort_label: str,
-    violations: list[str],
-) -> set[str]:
-    if "control_sample_ids" not in cohort:
-        return set()
-    raw_controls = cohort["control_sample_ids"]
-    if not isinstance(raw_controls, list):
-        violations.append(f"invalid_control_sample_ids:{cohort_label}:must_be_list")
-        return set()
-    controls: set[str] = set()
-    for idx, sample_id in enumerate(cast(Sequence[object], raw_controls)):
-        if not isinstance(sample_id, str) or not sample_id.strip():
-            violations.append(
-                f"invalid_control_sample_id:{cohort_label}[{idx}]:must_be_non_empty_string"
-            )
-            continue
-        controls.add(sample_id.strip())
-    return controls
 
 
 def _validate_manifest_cohorts(
@@ -1014,7 +984,7 @@ def _validate_manifest_cohorts(
 
     cohorts_seq = cast(Sequence[object], raw_cohorts)
     seen_cohort_ids: set[str] = set()
-    parsed_cohorts: list[tuple[str, str, set[str]]] = []
+    parsed_cohorts: list[CohortControls] = []
 
     for idx, item in enumerate(cohorts_seq):
         cohort = _as_dict(item)
@@ -1023,24 +993,21 @@ def _validate_manifest_cohorts(
             continue
         extra_keys = sorted(set(cohort) - ALLOWED_COHORT_KEYS)
         if extra_keys:
-            violations.append(f"unexpected_cohort_keys:cohorts[{idx}]:{','.join(extra_keys)}")
+            violations.append(f"unexpected_cohort_keys:cohorts[{idx}]")
 
+        cohort_id = f"cohorts[{idx}]"
         raw_cid = cohort.get("cohort_id")
         if not isinstance(raw_cid, str) or not raw_cid.strip():
-            violations.append(f"missing_cohort_id:cohorts[{idx}]")
-            cohort_id = f"cohorts[{idx}]"
+            violations.append(f"missing_cohort_id:{cohort_id}")
+        elif raw_cid.strip() in seen_cohort_ids:
+            violations.append(f"duplicate_cohort_id:{cohort_id}")
         else:
-            cohort_id = raw_cid.strip()
-            if cohort_id in seen_cohort_ids:
-                violations.append(f"duplicate_cohort_id:{cohort_id}")
-            seen_cohort_ids.add(cohort_id)
+            seen_cohort_ids.add(raw_cid.strip())
 
         raw_disease = cohort.get("disease")
-        if not isinstance(raw_disease, str) or not raw_disease.strip():
+        disease = raw_disease.strip() if isinstance(raw_disease, str) else None
+        if not disease:
             violations.append(f"missing_cohort_disease:{cohort_id}")
-            disease = cohort_id
-        else:
-            disease = raw_disease.strip()
 
         for meta_field in ("platform", "tissue"):
             if not _is_non_empty_str(cohort.get(meta_field)):
@@ -1065,37 +1032,15 @@ def _validate_manifest_cohorts(
 
         _validate_license_eligibility(
             cohort.get("license"),
-            cohort.get("source_rights_decision"),
+            cohort.get("source_rights_decision", MISSING_DECISION),
             field_label=f"cohorts[{idx}].license",
             violations=violations,
         )
         _check_forbidden_bool_fields(cohort, f"cohorts[{idx}].", violations)
 
-        controls = _extract_control_sample_ids(cohort, cohort_id, violations)
-        parsed_cohorts.append((cohort_id, disease, controls))
+        parsed_cohorts.append(cohort_controls(cohort, idx, disease, violations))
 
-    for idx_a in range(len(parsed_cohorts)):
-        cohort_a, disease_a, controls_a = parsed_cohorts[idx_a]
-        for idx_b in range(idx_a + 1, len(parsed_cohorts)):
-            cohort_b, disease_b, controls_b = parsed_cohorts[idx_b]
-            overlap = sorted(controls_a & controls_b)
-            if overlap:
-                shared_control_pairs.append(
-                    SharedControlPair(
-                        cohort_a=cohort_a,
-                        disease_a=disease_a,
-                        cohort_b=cohort_b,
-                        disease_b=disease_b,
-                        same_disease=(disease_a == disease_b),
-                        overlapping_control_ids=overlap,
-                        overlap_count=len(overlap),
-                        guarded=shared_controls_guarded,
-                    )
-                )
-                if not shared_controls_guarded:
-                    violations.append(
-                        f"unguarded_shared_controls:{cohort_a}<->{cohort_b}:{len(overlap)}"
-                    )
+    shared_control_pairs = shared_pairs(parsed_cohorts, shared_controls_guarded, violations)
 
     return len(cohorts_seq), shared_control_pairs
 
@@ -1121,19 +1066,15 @@ def run_check_intake_manifest(
     manifest_license: str | None = None
     cohort_count = 0
 
-    expected_clean = expected_sha256.strip()
+    expected_clean = expected_sha256
     expected_valid = is_valid_sha256_hex(expected_clean)
     if not expected_valid:
         violations.append("invalid_expected_sha256:must_be_64_hex_chars")
 
-    raw_bytes: bytes | None = None
-    manifest_is_symlink = manifest_path.is_symlink()
-    resolved_manifest = manifest_path.resolve()
-    manifest_display_path = str(manifest_path) if manifest_is_symlink else str(resolved_manifest)
-    if manifest_is_symlink or not resolved_manifest.is_file():
-        violations.append(f"manifest_missing_or_unreadable:{manifest_display_path}")
+    raw_bytes = read_manifest(manifest_path)
+    if raw_bytes is None:
+        violations.append("manifest_missing_or_unreadable:input")
     else:
-        raw_bytes = resolved_manifest.read_bytes()
         actual_sha256 = sha256_bytes(raw_bytes)
         if expected_valid:
             if actual_sha256 == expected_clean.lower():
@@ -1147,8 +1088,8 @@ def run_check_intake_manifest(
     if raw_bytes is not None:
         try:
             parsed_obj = loads_strict_json(raw_bytes.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
-            violations.append(f"strict_json_error:{exc}")
+        except ValueError:
+            violations.append("strict_json_error:invalid_document")
         else:
             strict_json_verified = True
             parsed_manifest = _as_dict(parsed_obj)
@@ -1158,7 +1099,7 @@ def run_check_intake_manifest(
     if parsed_manifest is not None:
         extra_top_keys = sorted(set(parsed_manifest) - ALLOWED_MANIFEST_KEYS)
         if extra_top_keys:
-            violations.append(f"unexpected_manifest_keys:{','.join(extra_top_keys)}")
+            violations.append("unexpected_manifest_keys")
 
         raw_schema = parsed_manifest.get("schema_version")
         if not _is_strict_int(raw_schema) or cast(int, raw_schema) != SCHEMA_VERSION:
@@ -1193,18 +1134,17 @@ def run_check_intake_manifest(
 
         manifest_license = _validate_license_eligibility(
             parsed_manifest.get("license"),
-            parsed_manifest.get("source_rights_decision"),
+            parsed_manifest.get("source_rights_decision", MISSING_DECISION),
             field_label="license",
             violations=violations,
         )
         _check_forbidden_bool_fields(parsed_manifest, "", violations)
         _, promo_violations = find_promotion_violations(parsed_manifest)
-        violations.extend(promo_violations)
+        if promo_violations:
+            violations.append("promotion_flag_violation")
         violations.extend(_scan_prohibited_markers(parsed_manifest))
 
-        guard_flag = parsed_manifest.get("shared_control_guard") is True
-        raw_guard_method = parsed_manifest.get("shared_control_guard_method")
-        shared_controls_guarded = guard_flag and _is_non_empty_str(raw_guard_method)
+        shared_controls_guarded = declared_guard(parsed_manifest, violations)
 
         cohort_count, shared_control_pairs = _validate_manifest_cohorts(
             parsed_manifest,
@@ -1212,19 +1152,19 @@ def run_check_intake_manifest(
             violations=violations,
         )
 
-    admitted = len(violations) == 0
+    admitted = sha256_matched and not violations
     receipt = IntakeManifestReceipt(
-        schema_version=SCHEMA_VERSION,
-        work_package_id=WORK_PACKAGE_ID,
+        schema_version=2,
+        scientific_admission=False,
+        work_package_id="WP-T01-T07-HOSTED-QUAL-01",
         mode="check-intake-manifest",
-        manifest_path=manifest_display_path,
-        expected_sha256=expected_clean,
+        expected_sha256=expected_clean.lower() if expected_valid else None,
         actual_sha256=actual_sha256,
         sha256_matched=sha256_matched,
         strict_json_verified=strict_json_verified,
         protocol_sha256=protocol_sha256,
         data_rights=data_rights,
-        license=manifest_license,
+        license=manifest_license if manifest_license in ELIGIBLE_OPEN_SPDX_LICENSES else None,
         cohort_count=cohort_count,
         admitted_for_hosted_execution=admitted,
         violations=violations,

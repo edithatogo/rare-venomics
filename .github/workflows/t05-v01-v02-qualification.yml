@@ -7,8 +7,11 @@ on:
       - .github/workflows/t05-v01-v02-qualification.yml
       - .github/workflows/reusable-python-qualification.yml
       - scripts/t05_v01_v02_qualification_runner.py
+      - scripts/qualification_manifest.py
+      - scripts/tests/test_qualification_manifest.py
       - scripts/tests/test_t05_v01_v02_qualification_runner.py
       - research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md
+      - scripts/t05_multiomics_reconcile.py
       - scripts/t05_cross_modal_baselines.py
       - scripts/t05_regulatory_structure_eval.py
       - scripts/t05_e6_escalation_gate.py
@@ -27,8 +30,11 @@ on:
       - .github/workflows/t05-v01-v02-qualification.yml
       - .github/workflows/reusable-python-qualification.yml
       - scripts/t05_v01_v02_qualification_runner.py
+      - scripts/qualification_manifest.py
+      - scripts/tests/test_qualification_manifest.py
       - scripts/tests/test_t05_v01_v02_qualification_runner.py
       - research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md
+      - scripts/t05_multiomics_reconcile.py
       - scripts/t05_cross_modal_baselines.py
       - scripts/t05_regulatory_structure_eval.py
       - scripts/t05_e6_escalation_gate.py
@@ -44,15 +50,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Execution mode (qualify or check-manifest)
+        description: Select t05 as the suite for the main-only public metadata audit
         required: true
         default: qualify
         type: choice
         options:
           - qualify
           - check-manifest
+          - public-metadata
       suite:
-        description: Qualification suite to execute in qualify mode
+        description: Qualification suite or t05 for the public metadata audit
         required: true
         default: all
         type: choice

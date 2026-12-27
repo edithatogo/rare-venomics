@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "hosted-qualification-receiving-2026-12-27",
+  "candidate_revision": "0aeeac4bff0ac70505ac2723dbd9488b2c781dd8",
+  "base_revision": "0bab8cfc0ede361d783a4e68c44c4a0c0db75419",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/reusable-python-qualification.yml": "c0966758b70766871f185d1d95266794b540324ef9012a683e4fa29ca29a7e2e",
+    ".github/workflows/t01-t07-qualification.yml": "5b7902ec9be5fdf8abebbd346f619d45439211459b72268a5dff854e128e8916",
+    ".github/workflows/t03-t04-qualification.yml": "a7aa3beda4542382b94cdd49a6c8535a4018227305c212ec439b89f9874d56fd",
+    ".github/workflows/t05-v01-v02-qualification.yml": "c703574ed74772eb7f7b6adf44a143197d26af3f549169c968a38fe2951f2073",
+    ".github/workflows/t06-pgx-qualification.yml": "b4e96a1dcdb9beeb6d5fee307e47b7de7d951b272573a615c5e8de652688095c",
+    "scripts/qualification_manifest.py": "03daeca1a88137b1818cf3a3b6f242c5e245034d7239cf8fdd81efd445abd71b",
+    "scripts/t01_t07_qualification_runner.py": "6462d98a972d0ac8cb729fac4c6c41ee5963f98d104bc7fc7091640f0b69db99",
+    "scripts/t03_t04_qualification_runner.py": "ccc440ae4683d03aa00aa2124f5b52542a50613e0e25fd3a8a00537b875497b4",
+    "scripts/t05_multiomics_reconcile.py": "551a47a2d4a229b9b672623572da452d76f0fbddbcd64d84e0496b90f4bb5a7a",
+    "scripts/t05_v01_v02_qualification_runner.py": "13783811473d4b22f5f916f41602c91689d7288ad8a929a711868a29c8dbc664",
+    "scripts/t06_pgx_qualification_runner.py": "025e30524491227d1c99bc3d360ecdbc3bc21fa1e6caa4784560d048be6e245b",
+    "scripts/tests/test_modular_workflows.py": "dbcaf2000a6ee2facfa63f35d65cf2ce3cd7071f3b3d4483de31666f8c8550d8",
+    "scripts/tests/test_qualification_manifest.py": "11632b2ba693586ec2e64ae325b7d63a2e07f85d1c2597c7424d3d4842c78cb7",
+    "scripts/tests/test_t01_t07_qualification_runner.py": "c0853a010b4e9d22d142cf6c35f06c996182a9be6dfb62ebf1bc0cd3e9b4972a",
+    "scripts/tests/test_t03_t04_qualification_runner.py": "5da558136cf9c70515685214e548256c6516261e0c3973aabaa72310e5dd0059",
+    "scripts/tests/test_t05_multiomics_reconcile.py": "ecdfeedae92378db04c8a7f0590703b0dabc720f4cba83fd0d87dd9345b3003d",
+    "scripts/tests/test_t05_v01_v02_qualification_runner.py": "7129556f4ec5b41c43809032c80e99077634180c43c8d803ef73fe4cd8d491ca",
+    "scripts/tests/test_t06_pgx_qualification_runner.py": "f7630127e3419ebd19c048327cf11a162bdf75574fc96b5d243d7005f0a380f5"
+  },
+  "tracked_diff_sha256": "dcfe86b336e5388a7f66ad55b8c097076b358937389b06b56f387a569de7aeb1",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only code review and in-memory synthetic challenges. Three focused tests on the final metadata changes."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Independent read-only inspection of workflow, disclosure and provenance. No live requests or test execution."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Implemented the changes and ran the eight test modules and synthetic controls."
+    }
+  ],
+  "findings": [
+    {
+      "id": "Q1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can a malformed review or promotion flag admit a public source?",
+      "evidence": "scripts/tests/test_qualification_manifest.py",
+      "observation": "An object could serve as a reviewer. Non-Boolean promotions and contradictory nested access declarations survived validation.",
+      "interpretation": "These records cannot support even a public-only execution decision.",
+      "recommended_action": "Require literal Boolean flags, closed provenance and valid optional review fields. Reject explicit null decisions.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Does declared scope match the sources?",
+      "evidence": "scripts/t05_v01_v02_qualification_runner.py",
+      "observation": "All sources could explicitly name a single track while claiming three tracks overall.",
+      "interpretation": "Partial coverage is ambiguous.",
+      "recommended_action": "Require complete track coverage when explicitly scoped. Keep unscoped legacy sources and repeated track normalization.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can spelling variations change the relationship of two cohorts?",
+      "evidence": "scripts/qualification_manifest.py",
+      "observation": "Identical ontology IDs with variant labels could yield a different-disease claim.",
+      "interpretation": "Identifier comparison takes precedence when both identifiers are available.",
+      "recommended_action": "Use supplied IDs first, normalize label case and whitespace otherwise and retain missing comparisons as unknown.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q4",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Do reports expose input identifiers or misstate their package?",
+      "evidence": "scripts/tests/test_qualification_manifest.py",
+      "observation": "Earlier checks echoed paths and cohort names. Three identifiers differed from the canonical packages and one was missing.",
+      "interpretation": "Misattribution impairs receipt verification. Diagnostics must respect the input boundary.",
+      "recommended_action": "Use version 2 with canonical package and mode, fixed diagnostics, indices and counts. Exercise stdout, stderr, stored JSON and read errors.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q5",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Does request identity prove response identity?",
+      "evidence": "scripts/t05_multiomics_reconcile.py",
+      "observation": "A mock redirected response could be credited to the requested accession.",
+      "interpretation": "Request metadata alone is insufficient.",
+      "recommended_action": "Reject a different terminal URL, invalid length, unexpected digest or excessive body and withhold transport details from CLI errors.",
+      "status": "resolved"
+    },
+    {
+      "id": "Q6",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can a shortened response or conflicting entity give a plausible hit?",
+      "evidence": "scripts/tests/test_t05_multiomics_reconcile.py",
+      "observation": "A short response and mismatched sample declarations could pass. Correct identifiers could coexist with the wrong organism, ontology or entity type.",
+      "interpretation": "Such responses cannot support the recorded mapping.",
+      "recommended_action": "Verify declared lengths, sample accessions and known identity fields where supplied. Require one exact chromatin pathway regardless of rank.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Public manifest checks for the four hosted profiles and the fixed T05 pairing and ontology metadata route. Controlled receipts and synthetic source responses only.",
+  "evidence": [
+    "README.md",
+    "synthetic.json"
+  ],
+  "decision": "Receive the bounded public checks after full verification. Keep real data, inference, scientific promotions and publication outside this decision.",
+  "adversarial_findings": [
+    "A valid file digest can describe an invalid or internally contradictory declaration.",
+    "A named covariance guard does not prove that downstream software applied it.",
+    "Search rank and an identifier alone can select unintended reference terms."
+  ],
+  "strongest_alternative_explanation": "A coherent public declaration can be wrong. The underlying source rights, coverage, true independence and statistical execution need separate evidence.",
+  "attempted_falsification": [
+    "Place a private declaration inside a provenance object with a valid source key. Supply malformed nested rights, duplicate JSON keys, overflow and false-like flags.",
+    "Use repeated controls, unknown guard methods, absent identifiers, inconsistent track coverage and changed protocol or input digests.",
+    "Inject redirects, short reads, conflicting sample accessions and ambiguous or mismatched ontology responses. Simulate pull requests and untrusted dispatch contexts."
+  ],
+  "decision_impact": "Do not expand public rights or scientific admission. Explicitly distinguish process success, input eligibility and biological pairing.",
+  "limitations": [
+    "A final URL check does not prevent the HTTP client following a redirect. Missing length metadata does not establish complete source coverage.",
+    "Only reviewed public inputs are eligible. Exact counts and hashes are not disclosure clearance.",
+    "The tests use constructed data. Live compatibility and receiving-main outcomes require separate provider evidence."
+  ]
+}

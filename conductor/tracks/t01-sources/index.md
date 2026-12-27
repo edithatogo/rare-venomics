@@ -143,3 +143,13 @@ admission or issue label.
 
 [document-intake]: ../../../research/qualification/
   document-intake-2026-12-17/README.md
+
+## Checking public intake manifests
+
+The [hosted input checks][qualification-20261227] bind each control
+comparison to two positions in a digest-verified public manifest. Empty,
+duplicate and unguarded shared controls fail the check. No control ID or
+disease name appears in the receipt. A positive check does not verify the
+person, family, tissue, technical replicate or control-sharing design.
+
+[qualification-20261227]: ../../../research/qualification/hosted-qualification-receiving-2026-12-27/README.md

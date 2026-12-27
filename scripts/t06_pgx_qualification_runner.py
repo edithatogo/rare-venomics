@@ -13,9 +13,11 @@ import subprocess
 import sys
 from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Final, Literal, NoReturn, TypedDict, cast
+from typing import Final, Literal, TypedDict, cast
 
 import t06_genotype_toxin_contract as gt_contract
+from qualification_manifest import loads_strict_json as parse_strict_json
+from qualification_manifest import read_manifest
 
 SCHEMA_VERSION: Final[int] = 1
 DEFAULT_STAGE_TIMEOUT_SECONDS: Final[int] = 180
@@ -258,9 +260,11 @@ class QualificationReceipt(TypedDict):
 
 
 class AdmittedAggregateReceipt(TypedDict):
+    work_package_id: str
+    mode: Literal["admitted-aggregate-check"]
+    scientific_admission: Literal[False]
     schema_version: int
-    manifest_path: str
-    expected_sha256: str
+    expected_sha256: str | None
     actual_sha256: str | None
     sha256_matched: bool
     admitted_for_hosted_execution: bool
@@ -268,15 +272,6 @@ class AdmittedAggregateReceipt(TypedDict):
     safety_prohibitions: dict[str, bool]
     promotes_t06_results: Literal[False]
     promotes_scientific_milestone: Literal[False]
-
-
-def _reject_json_constant(token: str) -> NoReturn:
-    raise ValueError(f"Non-finite JSON constant rejected: {token}")
-
-
-def parse_strict_json(raw_text: str) -> object:
-    """Parse RFC 8259 JSON strictly, rejecting NaN, Infinity, and -Infinity."""
-    return json.loads(raw_text, parse_constant=_reject_json_constant)
 
 
 def dump_strict_json(payload: object) -> str:
@@ -592,7 +587,31 @@ def _validate_closed_manifest_schema(
 ) -> None:
     for key in manifest_obj:
         if key not in ALLOWED_MANIFEST_ROOT_KEYS:
-            violations.append(f"closed_schema_unexpected_key:root.{key}")
+            violations.append("closed_schema_unexpected_key:root")
+    version = manifest_obj.get("schema_version")
+    if type(version) is not int or version != SCHEMA_VERSION:
+        violations.append("invalid_schema_version")
+    for field in (
+        "manifest_id",
+        "scope",
+        "purpose",
+        "description",
+        "source_id",
+        "source_version",
+        "dataset_name",
+    ):
+        if field in manifest_obj:
+            raw = manifest_obj[field]
+            if not isinstance(raw, str) or not raw.strip():
+                violations.append(f"closed_schema_invalid_type:root.{field}")
+    if "source_sha256" in manifest_obj:
+        sha = manifest_obj["source_sha256"]
+        if not isinstance(sha, str) or not HEX_SHA256_RE.fullmatch(sha):
+            violations.append("invalid_source_sha256")
+    if "cohort_count" in manifest_obj:
+        count = manifest_obj["cohort_count"]
+        if type(count) is not int or count < 0:
+            violations.append("invalid_cohort_count")
 
     safety_block_valid = False
     if "safety_prohibitions" in manifest_obj:
@@ -601,14 +620,14 @@ def _validate_closed_manifest_schema(
             violations.append("closed_schema_invalid_type:root.safety_prohibitions")
         else:
             prohibitions_map = cast(dict[object, object], prohibitions)
-            all_valid = True
+            all_valid = frozenset(prohibitions_map) == ALLOWED_SAFETY_PROHIBITION_KEYS
+            if not all_valid:
+                violations.append("incomplete_safety_prohibitions")
             for raw_sub_key, sub_val in prohibitions_map.items():
                 sub_key = str(raw_sub_key)
                 if sub_key not in ALLOWED_SAFETY_PROHIBITION_KEYS:
                     all_valid = False
-                    violations.append(
-                        f"closed_schema_unexpected_key:root.safety_prohibitions.{sub_key}"
-                    )
+                    violations.append("closed_schema_unexpected_key:root.safety_prohibitions")
                 elif sub_val is not True:
                     all_valid = False
             safety_block_valid = all_valid
@@ -632,9 +651,7 @@ def _validate_closed_manifest_schema(
                     require_contract_flags=True,
                 )
             except gt_contract.SafetyBoundaryError as exc:
-                violations.append(
-                    f"closed_aggregate_contract_rejected:{exc.prohibition}:{exc.field_path}"
-                )
+                violations.append(f"closed_aggregate_contract_rejected:{exc.prohibition}")
 
     gate_payload: Mapping[str, object] = (
         {k: v for k, v in manifest_obj.items() if k != "safety_prohibitions"}
@@ -647,7 +664,7 @@ def _validate_closed_manifest_schema(
             require_contract_flags=False,
         )
     except gt_contract.SafetyBoundaryError as exc:
-        violations.append(f"issue117_safety_gate_rejected:{exc.prohibition}:{exc.field_path}")
+        violations.append(f"issue117_safety_gate_rejected:{exc.prohibition}")
 
 
 def _inspect_manifest_tree(node: object, prefix: str, violations: list[str]) -> None:
@@ -655,8 +672,22 @@ def _inspect_manifest_tree(node: object, prefix: str, violations: list[str]) -> 
         mapping = cast(dict[object, object], node)
         for raw_key, value in mapping.items():
             key = str(raw_key)
-            key_path = f"{prefix}.{key}" if prefix else key
             lowered_key = key.lower()
+            label = (
+                lowered_key
+                if lowered_key
+                in (
+                    ALLOWED_MANIFEST_ROOT_KEYS
+                    | ALLOWED_SAFETY_PROHIBITION_KEYS
+                    | PERSONAL_GENOTYPE_FORBIDDEN_KEYS
+                    | CLINICAL_ADVICE_FORBIDDEN_KEYS
+                    | TOXIN_PREDICTION_FORBIDDEN_KEYS
+                    | RESTRICTED_ACCESS_FORBIDDEN_KEYS
+                    | SCOPE_TEXT_KEYS
+                )
+                else "unknown"
+            )
+            key_path = f"{prefix}.{label}" if prefix else label
             if lowered_key.startswith("promotes_") and value is not False:
                 violations.append(f"promotion_flag_rejected:{key_path}")
             if lowered_key in SAFETY_REQUIRED_TRUE_KEYS and value is not True:
@@ -689,29 +720,28 @@ def run_admitted_aggregate_check(
     output_dir: Path,
 ) -> tuple[int, AdmittedAggregateReceipt]:
     """Validate an admitted aggregate manifest against SHA-256 and Issue #117 guards."""
-    is_symlink = manifest_path.is_symlink()
-    resolved_manifest_path = manifest_path.resolve()
     resolved_output_dir = output_dir.resolve()
     resolved_output_dir.mkdir(parents=True, exist_ok=True)
     violations: list[str] = []
     actual_sha256: str | None = None
     sha256_matched = False
 
-    if HEX_SHA256_RE.match(expected_sha256) is None:
+    if HEX_SHA256_RE.fullmatch(expected_sha256) is None:
         violations.append("invalid_expected_sha256")
 
-    if is_symlink or not resolved_manifest_path.is_file():
+    raw = read_manifest(manifest_path)
+    if raw is None:
         violations.append("manifest_not_found")
     else:
-        actual_sha256, _ = compute_sha256(resolved_manifest_path)
-        if HEX_SHA256_RE.match(expected_sha256) is not None:
+        actual_sha256 = hashlib.sha256(raw).hexdigest()
+        if HEX_SHA256_RE.fullmatch(expected_sha256) is not None:
             if actual_sha256 == expected_sha256.lower():
                 sha256_matched = True
             else:
                 violations.append("sha256_mismatch")
 
         try:
-            parsed = parse_strict_json(resolved_manifest_path.read_text(encoding="utf-8"))
+            parsed = parse_strict_json(raw.decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
             violations.append("strict_json_error")
         else:
@@ -733,9 +763,13 @@ def run_admitted_aggregate_check(
 
     admitted = len(violations) == 0 and sha256_matched
     receipt: AdmittedAggregateReceipt = {
-        "schema_version": SCHEMA_VERSION,
-        "manifest_path": str(resolved_manifest_path),
-        "expected_sha256": expected_sha256.lower(),
+        "schema_version": 2,
+        "work_package_id": "WP-T06-PGX-HOSTED-QUAL-01",
+        "mode": "admitted-aggregate-check",
+        "scientific_admission": False,
+        "expected_sha256": expected_sha256.lower()
+        if HEX_SHA256_RE.fullmatch(expected_sha256)
+        else None,
         "actual_sha256": actual_sha256,
         "sha256_matched": sha256_matched,
         "admitted_for_hosted_execution": admitted,
@@ -745,7 +779,8 @@ def run_admitted_aggregate_check(
         "promotes_scientific_milestone": False,
     }
     receipt_path = resolved_output_dir / "t06-pgx-admitted-aggregate-receipt.json"
-    receipt_path.write_text(dump_strict_json(receipt), encoding="utf-8")
+    with receipt_path.open("x", encoding="utf-8") as handle:
+        handle.write(dump_strict_json(receipt))
     return (0 if admitted else 1), receipt
 
 
