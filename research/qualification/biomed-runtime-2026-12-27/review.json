@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "biomed-runtime-2026-12-27",
+  "candidate_revision": "bd3dc1c4b555bd0c2508f9ce6933405724425419",
+  "base_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/dense-retrieval.yml": "9e9043ce188b568a4d714925c64b73e3380ce1c075f28451180692e996762d2b",
+    "scripts/biomed_litert_smoke.py": "7a6ba00346c700190540a8b517306bd0eeb3963da165e046f472321d4c1af3e1",
+    "scripts/tests/test_biomed_litert_smoke.py": "e1a7a54c65e8588732458b3c49c1370fd6278d9329e6406d348d54295b9e35bb",
+    "tools/biomed-litert/requirements-linux-x64-py312.lock": "405fda7361a464aaa8fc54ec42916ed216ea5113b0ba4a5a898aea427a7ec9fc"
+  },
+  "tracked_diff_sha256": "aeab1bd44327280d52c73f829417c69d535a07f22f9893af41c63d8733f019ff",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only numerical review, in-memory arithmetic challenges and final diff and file matching."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Read-only inspection of hosted permissions, activation, dependency and provenance plus final diff and file matching."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Verified public runtime hashes and executed the installation and CPU preflight locally. No gated files accessed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "B1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Could a standalone preflight also launch both model pilots?",
+      "evidence": ".github/workflows/dense-retrieval.yml",
+      "observation": "Additional filters in the first patch would have activated both existing pilots on a change confined to the new smoke test.",
+      "interpretation": "Preflight needs an isolated route.",
+      "recommended_action": "Preserve original event filters. Explicit runtime_only dispatch skips both pilots and uses its own concurrency group. Retain the normal public pilots on existing triggers.",
+      "status": "resolved"
+    },
+    {
+      "id": "B2",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Can an operator distinguish workflow attempts?",
+      "evidence": ".github/workflows/dense-retrieval.yml",
+      "observation": "The first artifact name lacked the attempt number.",
+      "interpretation": "A retry needs a distinct artifact identity.",
+      "recommended_action": "Include run attempt and enforce provider, tree, lock and installed payload checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "B3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can a constant, finite, unit vector pass all prompt checks?",
+      "evidence": "scripts/tests/test_biomed_litert_smoke.py",
+      "observation": "The initial fake engine reused a single response.",
+      "interpretation": "Detecting distinct prompts is a minimal consistency check. It cannot qualify semantic relevance.",
+      "recommended_action": "Use a prompt-sensitive fixture. Reject indistinguishable outputs, incorrect dimensions and inconsistent repeats. Cover all three failure modes.",
+      "status": "resolved"
+    },
+    {
+      "id": "B4",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can a caller-provided hash authenticate a model revision?",
+      "evidence": "scripts/biomed_litert_smoke.py",
+      "observation": "The manual mode checked the supplied digest and printed the hard-coded revision.",
+      "interpretation": "This does not bind the revision to independently obtained bytes.",
+      "recommended_action": "Identify caller-supplied digest and declared revision explicitly. Keep provenance, reference, retrieval and scientific qualification separate.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Text-only LiteRT-LM CPU environment and synthetic vector checks. No biomedical artifact execution, benchmark, scientific admission or public redistribution.",
+  "evidence": [
+    "README.md",
+    "qualification.json"
+  ],
+  "decision": "Both reviewers cleared the four-file engineering change. Require a matching hosted runtime receipt. Keep the biomedical encoder disabled until rights and reference gates are satisfied.",
+  "adversarial_findings": [
+    "An apparently stable embedding can ignore all three prompts.",
+    "A valid runtime wheel is insufficient to establish model availability or fidelity."
+  ],
+  "strongest_alternative_explanation": "A small nonzero difference can distinguish prompt outputs without supporting useful retrieval. An exact repeat can arise from caching.",
+  "attempted_falsification": [
+    "Test a changed package, wrong runtime version, lock mismatch, different module path and unrecognized options.",
+    "Challenge the vector checks with constant, nonfinite, Boolean, non-unit, unstable and incorrectly projected synthetic responses.",
+    "R04 compared the three projections of a nonuniform vector with a double-precision calculation and observed maximum component error below 8.1e-9."
+  ],
+  "decision_impact": "No inference evidence or new access follows. Apply the exact-source workflow and do not reuse the original development claims for biomedical tasks.",
+  "limitations": [
+    "The local runtime check builds only CPU and option objects. It cannot attest actual model compatibility.",
+    "The CLI checks one engine, process-wide peak memory and nominal vector bytes. Effective tokens and retrieval-index measurements are absent.",
+    "A change confined to the smoke module, its tests or its lock requires an explicit preflight dispatch for hosted runtime evidence."
+  ],
+  "reviewed_patch_sha256": "9639c81021ba91f72e502fd5a6aecf929fa61c4d9a2bc82a5e8f189c2fedbb90",
+  "prior_patch_sha256": "64504a1b5549df00b2bf1f3f09687d33cb30718228d464747d6ef81d9231b01f"
+}
