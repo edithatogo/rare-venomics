@@ -780,7 +780,8 @@ def load_pxd016503_companion_contract(root: Path) -> Record:
         and contract["declared_bytes"] == 1330
         and contract["declared_checksum_algorithm"] == "MD5"
         and contract["declared_checksum"] == "d33a73f7ca8250b3c79be407f4da89e8"
-        and contract["limits"] == {
+        and contract["limits"]
+        == {
             "timeout_seconds": 60,
             "retries": 1,
             "reserve_bytes": 2_000_000_000,
@@ -1164,12 +1165,9 @@ def main(argv: list[str] | None = None) -> int:
         enumerate_sources(ROOT, work, sources, receipt, qualify_payloads=args.qualify_pxd016503)
         stage = "source_after"
         require_source(ROOT, args.source_revision)
-        qualified = (
-            not args.qualify_pxd016503
-            or all(
-                receipt.get(key, {}).get("status") == "qualified"
-                for key in ("payload_qualification", "companion_qualification")
-            )
+        qualified = not args.qualify_pxd016503 or all(
+            receipt.get(key, {}).get("status") == "qualified"
+            for key in ("payload_qualification", "companion_qualification")
         )
         code = int(receipt["status"] != "fixed_native_subset_enumerated" or not qualified)
     except Exception as error:
