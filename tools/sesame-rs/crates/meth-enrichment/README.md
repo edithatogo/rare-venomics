@@ -329,3 +329,35 @@ experiment may report support, falsification or uncertainty while retaining
 scientific admission, performance acceptance and production-default changes as
 false. Read the current T07 plan and actual source-bound hosted receipt before
 interpreting a result beyond this invented design.
+
+### Disjoint execution of the same fixed cases
+
+The native helper also accepts a fixed batch index from zero through seven:
+
+    Rscript --vanilla scripts/tests/meth_enrichment_known_truth.R \
+      --known-truth-batch INDEX OUTPUT_DIR
+
+Ownership is `(replicate - 1) % 8`: each batch has 384 cases and
+4,224 set outcomes. The full original plan, stream table, mappings and interval
+lookup remain unchanged. Each case uses its original global random stream,
+and paired selectors remain together. Batch-local reseeding and case
+renumbering are not supported.
+
+The fixed Python batch assembler validates the complete current-run collection,
+actual source and artifact identities, native/static closure, counters and
+exact case ownership. It keeps all raw batch inputs and creates a new derived
+exchange in global canonical order, preserving native row text. The derivation
+receipt identifies the original manifests and actual assembler source.
+Run the existing Rust `--known-truth` mode once on that assembled exchange;
+the scientific receiver and its 180-second bound are unchanged.
+
+Missing or invalid batches prevent assembly. Explicit native errors or
+`budget_not_run` cases inside valid batches retain the existing full-denominator
+and worst-case interpretation. Each R invocation still has the 540-second
+internal budget and 600-second outer deadline. A complete run need not establish
+statistical support.
+
+The earlier partial attempts are retained separately. They repeat the same
+fixed case identities and must not be pooled as additional independent trials.
+Batch execution changes work distribution, not the native method, statistical
+family, original 1e-12 tolerance or qualification/admission boundary.

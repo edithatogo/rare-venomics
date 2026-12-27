@@ -40,10 +40,14 @@ publication and immutable readback inventories at
 The original archive and fixed prepublication companion remain unchanged.
 This completes that preservation increment; it is not another pending transfer.
 
-The next substantive correction is the independent finite-null calibration
-check described at the end of this plan. Broader probe-aware calibration,
-supported-domain replacement, a justified dependency update with rollback and
-the prospectively frozen observation evidence retain their separate criteria.
+PR511 implements the independent finite-null calibration correction and
+the bounded known-truth experiment described below. Two hosted attempts
+completed engineering receiving but left the statistical question inconclusive
+because the fixed work budget left cases unrun. The same package now adds
+disjoint execution of the existing case set; repeated partial attempts are not
+pooled. Broader supported-domain replacement, a justified dependency update
+with rollback and the prospectively frozen observation evidence retain their
+separate criteria.
 The 20 December through 2 January observation window is assessed on
 3 January 2027 at 13:17 Australia/Brisbane. Only eligible scheduled,
 source-matched observations count; an assessment date does not promise a pass.
@@ -1953,20 +1957,24 @@ admission.
 
 ### Execution and receiving
 
-Run only on the existing standard hosted P1 job. After the original native
-exchange has been exported, reuse the same installed R container for the
-new mode. Retain the fixed source and package identities and original native
-function bodies. A 540-second internal work budget leaves time to record
-unrun cases and summaries before the outer 600-second deadline. The Rust
-receiver has its own 180-second bound. The existing 45-minute job limit remains
-unchanged; historical runtime is planning evidence, not a runtime guarantee.
+The monolithic mode remains a callable bounded diagnostic. Its two completed
+hosted attempts are recorded below. The current P1 workflow uses the disjoint
+batch contract to execute the complete fixed experiment instead of repeating
+that partial companion on every original-family run.
 
-Use the existing artifact upload for the separate known-truth directory,
-execution status and both logs. No new dependency, publisher, runner,
-benchmark engine or production method is introduced. A completed experiment
-can report falsification or uncertainty; neither outcome is converted into a
-method acceptance. Independent source review, existing hosted qualification
-and receiving of the actual results precede any bounded conclusion.
+The monolithic mode can reuse the installed R container after the original
+native exchange has been exported. Retain fixed source and package identities
+and original native function bodies. A 540-second internal work budget leaves
+time to record unrun cases and summaries before the outer 600-second deadline.
+The Rust receiver has its own 180-second bound. The standard native job limit
+remains 45 minutes; historical runtime is planning evidence, not a guarantee.
+
+Preserve the separate known-truth outputs, execution statuses and both logs.
+No new dependency, publisher, runner class, benchmark engine or production
+method is introduced. A completed experiment can report falsification or
+uncertainty; neither outcome is converted into a method acceptance.
+Independent source review, hosted qualification and receiving of the actual
+results precede any bounded conclusion.
 
 ### PR511 hosted integration repairs
 
@@ -1982,3 +1990,127 @@ reviewed-method mapping. The two exact native reference paths are recorded in
 REUSE, with controls for missing/changed notices, misleading overrides and
 unrelated similarly named files. These three previously unreserved repair paths
 are reserved to T07/root; the historical received A04 package is not reopened.
+
+## 27 December — disjoint execution of the fixed known-truth cases
+
+### Observed reason for the execution change
+
+The first completed [native attempt][t07-en07-first] used head
+`5f8fbb5310ed70a47dc6077881f28078e6b30860`, tested merge
+`55552705a7c5d3ce9ef2c273937866cd8889c13c` and tree
+`56c073b1a923ebc98d19594fd016f5270bc58165`. It attempted and computed
+687 of the 3,072 planned cases, with zero native receiver failures and
+2,385 unrun cases. The primary result was inconclusive.
+
+The [current-base replay][t07-en07-second] used head
+`d0ff1244ceeadb9ce103f1975132ed43a8c99dd3`, tested merge
+`8eccfea4dd6e41e9a24f4ea060a7824a5f7154a5` and tree
+`f6e6bbd2b1927c34d568578a5bd817dcca9ef285`. It attempted and computed
+808 cases, again with zero native receiver failures, leaving 2,264 unrun.
+Its primary result was also inconclusive. All five P1 jobs, the actual
+installed-hook replay, Strict, the four required contexts and SeSAMe parity
+passed for that candidate. Patch coverage was 100 percent. These checks
+qualify that source only, not the subsequently changed execution mechanism.
+
+The secondary recurrence retained 3,142 native-mismatched terms in the first
+attempt and 3,751 in the replay. These aggregates combine numerical-tolerance
+and decision mismatches; they are not counts of changed scientific decisions.
+Neither attempt qualified standalone replacement. Their exact primary
+summaries, source identities, artifact IDs and hashes remain in PR511.
+
+The two attempts reuse the same case identities and random streams. Their
+observed counts are never added as independent trials. The remaining work
+reflects a bounded execution limit, not an unavailable external dataset.
+Complete the already fixed case set through the following execution contract.
+The statistical design, sample sizes, endpoints, thresholds, intervals and
+interpretation remain unchanged.
+
+### Fixed ownership of native cases
+
+Keep the original `--known-truth OUTPUT_DIR` mode. Add the separate command:
+
+    Rscript --vanilla scripts/tests/meth_enrichment_known_truth.R \
+      --known-truth-batch INDEX OUTPUT_DIR
+
+The only batch indices are zero through seven. A case belongs to batch
+`(replicate - 1) % 8`, preserving each case's original identifier, scenario,
+replicate and global stream. Each batch owns 384 cases and 4,224 set outcomes.
+Paired selectors share a replicate and therefore remain in the same batch.
+Generate the complete original stream table before selecting owned cases;
+never reseed, renumber or regenerate a case from a batch-local sequence.
+
+Each batch retains the complete global plan, planned set outcomes, stream
+table, mappings, sets and interval lookup. Its assigned-case and assigned-result
+ledgers identify its exact subset. Dynamic native files contain only owned
+cases. Every owned case has an explicit disposition, including native errors,
+undefined results and budget-limited nonexecution. Unowned cases do not become
+synthetic negative results or a new native status.
+
+### Transport, closure and assembly
+
+Use the same existing native image and install-only reference stage on free
+standard hosted runners. Keep the original full-family qualification job and
+receiver intact. Native batch jobs can run beside it; gathering requires the
+original job's actual successful receiving and the expected batch collection.
+
+Bind each payload and its receipt to the tested source, workflow run and
+attempt, batch index, actual helper/assembler source hashes and artifact
+identity. A pull-request head and the tested merge source have different roles;
+preserve both rather than requiring them to have the same SHA. Use only the
+current run's reviewed collection. The collection is a fresh execution of the
+fixed experiment and has no input path for earlier partial attempts.
+
+The fixed assembler uses the Python standard library. Require exactly the
+eight distinct expected batches and their exact ownership sets. Verify every
+manifest, required file and declared counter before assembly. Reconcile native
+calls and computed counts against the actual owned statuses; never repair a
+declared mismatch silently. Compare all seventeen common scientific and native
+files byte for byte across the batches. Verify the original reference anchor's
+package subset, R version, native function bodies and database identity;
+its separate 4,000-CpG mapping is not the invented experiment's mapping.
+
+Keep every raw batch input immutable. Create a new, explicitly derived exchange
+in global canonical order, preserving each selected native row's text. Its
+derivation receipt identifies all eight original manifests and artifacts and
+the actual assembler source. It is not presented as one original R invocation.
+The union must contain all 3,072 distinct planned cases and 33,792 owned set
+rows exactly once.
+
+A missing or invalid batch fails collection and leaves an execution hold;
+the assembler does not invent missing native rows. Valid `budget_not_run`
+records remain in the full planned denominator and are handled by the
+unchanged Rust receiver's worst-case bounds and completion veto. Download
+action success is insufficient: the pinned action can warn when only some
+requested artifact IDs exist, so the assembler independently checks the
+complete expected collection.
+
+Each native invocation retains its 540-second soft budget and 600-second
+outer deadline. Keep the standard native job's 45-minute limit and the Rust
+receiver's 180-second bound. Bound transport and assembly separately and retain
+their failures. These resource limits do not change statistical thresholds or
+authorize a method promotion.
+
+### Receiving this compatible increment
+
+Keep the execution extension in PR511 and the existing work package. It has
+no trusted-main publication, new source-access or main-only prerequisite.
+Root receives the disjoint implementation, workflow and documentation
+contributions serially, preserving the two completed partial attempts under
+their original source identities. The combined candidate requires fresh
+current-base installed-hook, Strict, portability, original-family and batch
+receiving, independent review and receiving-main verification.
+
+Focused ordinary controls cover exact partition coverage, duplicate and
+off-partition cases, changed static/native closure, counter disagreement,
+artifact/source/run/attempt mismatch, missing batches, canonical assembly and
+preserved missingness. The existing scientific Rust receiver, numerical
+tolerance and native reference remain authoritative for their stated scopes.
+
+Complete execution can still report falsification or uncertainty. It does not
+supply standalone recurrence qualification, a genuine update/rollback cycle,
+prospectively observed maturity, scientific admission or a new production
+default. Record later actual results in this PR/CI evidence record and
+reconcile their accepted receiving at the next substantive package.
+
+[t07-en07-first]: https://github.com/edithatogo/rare-venomics/actions/runs/52094353898/job/161080301908
+[t07-en07-second]: https://github.com/edithatogo/rare-venomics/actions/runs/52097825525/job/161091731278
