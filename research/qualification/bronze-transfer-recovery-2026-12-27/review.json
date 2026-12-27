@@ -110,6 +110,24 @@
     "previous_run": 52166627009,
     "reported_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
     "previous_run_credited": false,
-    "live_transfer_verified": false
+    "live_transfer_verified": false,
+    "follow_up": {
+      "head": "1709a5f305ef780a94d91fd159cc661b37773b69",
+      "mode": "Independent read-only review of the repaired files by R04 and R06. Both verified the scope warning and the remote path check. Live transfer remains a separate observation.",
+      "credit": false,
+      "hook": {
+        "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "candidate": "6e1148f5c89ef0d773797e75eb7eb740ed6115ed",
+        "tree": "ad8bd0f9364b267527ded07b48199e89a2c5f148",
+        "replay_commit": "eb362d0e238b27d3717744656f685050936ebc9f",
+        "hook_passed": true
+      },
+      "artifact": 18000075522,
+      "archive_sha256": "a66cb99dd2361bc98b5c48b6fda1d4750def27c28eba051f8f8be50e09a8f335",
+      "run": 52167161032,
+      "reviewed_change_count": 14,
+      "observed_change_count": 21,
+      "reason": "The native hook passed all 44 checks against the earlier base and 21 staged paths. The current main diff has 14. Require fresh installed-hook evidence on the actual parent of the candidate."
+    }
   }
 }
