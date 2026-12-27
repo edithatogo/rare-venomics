@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "record_type": "native_reference_archive_attribution_companion",
-  "status": "held_pending_hosted_source_linkage_and_independent_review",
+  "status": "source_attribution_reviewed_for_preservation",
   "created_date": "2026-12-20",
   "owner_work_package": "WP-T07-PERFORMANCE-RUST-01",
   "purpose": "Preserve an unchanged original mixed native-reference/engineering archive with source-specific attribution in a separate companion.",
-  "reviewed_for_publication": false,
-  "redistribution_qualified": false,
-  "publication_eligible": false,
+  "reviewed_for_publication": true,
+  "redistribution_qualified": true,
+  "publication_eligible": true,
   "publication_performed": false,
   "scientific_admission": false,
   "sample_admission": false,
@@ -281,10 +281,37 @@
       ],
       "primary_declaration_url": "https://bioconductor.org/packages/release/data/annotation/html/IlluminaHumanMethylation450kanno.ilmn12.hg19.html",
       "source_archive_url": "https://bioconductor.org/packages/3.22/data/annotation/src/contrib/IlluminaHumanMethylation450kanno.ilmn12.hg19_0.6.1.tar.gz",
-      "upstream_origin": "Package documentation identifies Illumina 450K version-1.2 annotation/manifest sources and author-produced annotation additions; exact installed source notices are to be retained through later metadata receiving.",
-      "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice completeness remains subject to the separate review.",
+      "upstream_origin": "The annotation manual identifies Illumina v1.2 annotation/manifest inputs and author-generated SNP-overlap annotations using NCBI dbSNP through UCSC Common SNP tables. Illumina's v1.2 column documentation additionally attributes packaged annotation categories to UCSC, FANTOM4, ENCODE, the Methylation Consortium and HapMap. The original exporter retains all columns returned by the annotation object's default getAnnotation call and subsets rows only. The exact installed 0.6.1 default-group/ordered-column recipe was not separately retained; the inspected maintainer creation recipe declares 0.6.0 and is explanatory evidence only. These acknowledgements do not assign every upstream database to every derived TSV or reconstruct missing historical source dates.",
+      "grant_scope": "The official package declares Artistic-2.0. The RDS and derivative mappings are documented package subsets, not a grant over arbitrary raw vendor material. Source-specific notice sufficiency for the unchanged original archive is addressed by the separate preservation_licence_review.",
       "later_installed_description_member": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
-      "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv"
+      "later_installed_input_inventory_member": "reference-qualification/meth-enrichment/native-installed-inputs.tsv",
+      "source_notice_evidence": {
+        "reviewed_date": "2026-12-27",
+        "annotation_manual_url": "https://bioconductor.org/packages/release/data/annotation/manuals/IlluminaHumanMethylation450kanno.ilmn12.hg19/man/IlluminaHumanMethylation450kanno.ilmn12.hg19.pdf",
+        "illumina_column_guide_url": "https://knowledge.illumina.com/microarray/general/microarray-general-reference_material-list/000001567",
+        "minfi_default_selection_source": {
+          "repository": "bioconductor-source/minfi",
+          "revision": "e6780b44c4c4ab38bee5f31d43c87513820059b1",
+          "path": "R/IlluminaMethylationAnnotation-class.R",
+          "git_blob": "c778fa3894e5e121624197d3e68f03cb869e44f5",
+          "observation": "getAnnotation with what='everything' combines the annotation object's default tables; the original exporter selects rows and retains all returned columns."
+        },
+        "explanatory_recipe": {
+          "repository": "hansenlab/IlluminaHumanMethylation450kanno.ilmn12.hg19",
+          "revision": "fdb02793ead13bf822909dd865662697368d469f",
+          "path": "inst/scripts/createAnno.R",
+          "declared_version": "0.6.0",
+          "exact_installed_0_6_1_recipe": false,
+          "scope": "Explanatory source structure only; not a replacement pin for the installed 0.6.1 object."
+        },
+        "source_use_urls": [
+          "https://genome.ucsc.edu/license/",
+          "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "https://genome.ucsc.edu/ENCODE/terms.html",
+          "https://fantom3.gsc.riken.jp/4/download/"
+        ],
+        "attribution_scope": "Source origins documented for the packaged annotation. No claim that complete upstream databases were copied, no blanket upstream-database licence and no FANTOM5/6 licence substitution."
+      }
     },
     "GO.db": {
       "name": "GO.db",
@@ -551,7 +578,13 @@
     },
     "r_function_deparse": {
       "producer_path": "scripts/tests/meth_enrichment_reference.R",
-      "description": "The original worker wrote deparse(function, control='all') using writeLines(..., useBytes=TRUE). These are installed function serializations, not byte-for-byte copies of the upstream source files. This companion supplies original source paths, function names, authorship and package terms; it does not replace the original members."
+      "description": "The original worker wrote deparse(function, control='all') using writeLines(..., useBytes=TRUE). These are installed function serializations, not byte-for-byte copies of the upstream source files. This companion supplies original source paths, function names, authorship and package terms; it does not replace the original members.",
+      "original_extraction": {
+        "run_id": 50502417613,
+        "source_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+        "artifact_created_at": "2026-12-19T15:28:03Z",
+        "date_scope": "Function serialization occurred in this original producer run; artifact creation is the retained provider timestamp, not an inferred exact function-extraction time."
+      }
     },
     "annotation_subset": {
       "producer_path": "scripts/tests/meth_enrichment_reference.R",
@@ -3365,97 +3398,97 @@
       }
     },
     "limit": "A later matching subset or full exported table does not recover the historical full SQLite bytes or actual original source dates. Later metadata must not populate these historical fields.",
-    "licence_review_relation": "This historical reproducibility limit is distinct from preservation/licence sufficiency, which requires its own source-specific review and remains undecided here."
+    "licence_review_relation": "This historical reproducibility limit is distinct from preservation/licence sufficiency. The separate preservation_licence_review records the source-specific decision without recovering the historical database identity or dates."
   },
   "later_source_closure": {
-    "status": "awaiting_hosted_receiving",
+    "status": "received_later_installation_metadata",
     "expected_exporter_source_path": "scripts/tests/meth_enrichment_reference.R",
     "exporter_contribution_commit": "9a2b5351730d62e840998f2366fb45d6e2a73f2b",
     "candidate_source_revision_at_draft": "ae27870ab7a74103606fc82cae3f7f01f138d8d4",
-    "received_source_revision": null,
-    "received_run_id": null,
-    "received_run_attempt": null,
-    "received_artifact_id": null,
-    "received_archive_sha256": null,
+    "received_source_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
+    "received_run_id": 50599410143,
+    "received_run_attempt": 1,
+    "received_artifact_id": 17356686936,
+    "received_archive_sha256": "0782849fc56f773e3dee89853a1ff18d57a40b53f70ca48c0c7f882f40f7d159",
     "received_metadata": [
       {
         "path": "reference-qualification/meth-enrichment/native-package-missMethyl-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 2358,
+        "sha256": "12d0312719da7fe38698ac67532d3d711816824d0dd659acbee3be0cae23e9ef",
+        "received": true,
+        "raw_utf8": "Package: missMethyl\nType: Package\nTitle: Analysing Illumina HumanMethylation BeadChip Data\nVersion: 1.44.0\nDate: 2025-09-08\nAuthor: Belinda Phipson and Jovana Maksimovic \nMaintainer: Belinda Phipson <phipson.b@wehi.edu.au>, Jovana\n Maksimovic <jovana.maksimovic@petermac.org>,\n Andrew Lonsdale <andrew.lonsdale@petermac.org>,\n Calandra Grima <calandra.grima@petermac.org>\nDepends: R (>= 3.6.0), IlluminaHumanMethylation450kanno.ilmn12.hg19,\n        IlluminaHumanMethylationEPICanno.ilm10b4.hg19,\n        IlluminaHumanMethylationEPICv2anno.20a1.hg38\nImports: AnnotationDbi, BiasedUrn, Biobase, BiocGenerics, GenomeInfoDb,\n        GenomicRanges, GO.db, IlluminaHumanMethylation450kmanifest,\n        IlluminaHumanMethylationEPICmanifest,\n        IlluminaHumanMethylationEPICv2manifest, IRanges, limma,\n        methods, methylumi, minfi, org.Hs.eg.db, ruv, S4Vectors,\n        statmod, stringr, SummarizedExperiment\nVignetteBuilder: knitr\nSuggests: BiocStyle, edgeR, knitr, minfiData, rmarkdown,\n        tweeDEseqCountData, DMRcate, ExperimentHub\nDescription: Normalisation, testing for differential variability and\n\tdifferential methylation and gene set testing for data from Illumina's \n\tInfinium HumanMethylation arrays. The normalisation procedure is \n\tsubset-quantile within-array normalisation (SWAN), which allows \n\tInfinium I and II type probes on a single array to be normalised \n\ttogether. The test for differential variability is based on an \n\tempirical Bayes version of Levene's test. Differential\n\tmethylation testing is performed using RUV, which can adjust for\n\tsystematic errors of unknown origin in high-dimensional data by\n \tusing negative control probes. Gene ontology analysis is performed\n \tby taking into account the number of probes per gene on the\n \tarray, as well as taking into account multi-gene associated probes.\nLicense: GPL-2\nbiocViews: Normalization, DNAMethylation, MethylationArray,\n        GenomicVariation, GeneticVariability, DifferentialMethylation,\n        GeneSetEnrichment\nRoxygenNote: 7.3.3\nEncoding: UTF-8\ngit_url: https://git.bioconductor.org/packages/missMethyl\ngit_branch: RELEASE_3_22\ngit_last_commit: 3ca88f7\ngit_last_commit_date: 2025-10-29\nRepository: Bioconductor 3.22\nDate/Publication: 2025-10-29\nNeedsCompilation: no\nPackaged: 2025-10-30 05:22:16 UTC; biocbuild\nBuilt: R 4.5.2; ; 2026-02-07 00:23:44 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-BiasedUrn-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 1180,
+        "sha256": "0b3a27282d57eabb5aff231c26132ba9a7d8de5f8b28646f60d6b670088b41a7",
+        "received": true,
+        "raw_utf8": "Package: BiasedUrn\nType: Package\nTitle: Biased Urn Model Distributions\nVersion: 2.0.12\nDate: 2024-06-16\nAuthor: Agner Fog\nMaintainer: Agner Fog <agner@agner.org>\nDescription: Statistical models of biased sampling in the form of \n  univariate and multivariate noncentral hypergeometric distributions, \n  including Wallenius' noncentral hypergeometric distribution and\n  Fisher's noncentral hypergeometric distribution. \n  See vignette(\"UrnTheory\") for explanation of these distributions.\n  Literature: \n  Fog, A. (2008a). Calculation Methods for Wallenius' Noncentral Hypergeometric Distribution, Communications in Statistics, Simulation and Computation, 37(2) <doi:10.1080/03610910701790269>.\n  Fog, A. (2008b). Sampling methods for Wallenius’ and Fisher’s noncentral hypergeometric distributions, Communications in Statistics—Simulation and Computation, 37(2)\n  <doi:10.1080/03610910701790236>.\nLicense: GPL-3\nEncoding: UTF-8\nURL: https://www.agner.org/random/ https://www.r-project.org/\nNeedsCompilation: yes\nPackaged: 2024-06-16 05:57:19 UTC; A\nRepository: RSPM\nDate/Publication: 2024-06-16 14:50:01 UTC\nBuilt: R 4.5.0; x86_64-pc-linux-gnu; 2025-04-08 22:38:33 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-limma-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 1989,
+        "sha256": "3b2c9efa676c896bfe42a1de2547ae56f8abf08977f98a28a0c3759aca6093b8",
+        "received": true,
+        "raw_utf8": "Package: limma\nVersion: 3.66.0\nDate: 2025-10-21\nTitle: Linear Models for Microarray and Omics Data\nDescription: Data analysis, linear models and differential expression for omics data.\nAuthor: Gordon Smyth [cre,aut], Yifang Hu [ctb], Matthew Ritchie [ctb], Jeremy Silver [ctb], James Wettenhall [ctb], Davis McCarthy [ctb], Di Wu [ctb], Wei Shi [ctb], Belinda Phipson [ctb], Aaron Lun [ctb], Natalie Thorne [ctb], Alicia Oshlack [ctb], Carolyn de Graaf [ctb], Yunshun Chen [ctb], Goknur Giner [ctb], Mette Langaas [ctb], Egil Ferkingstad [ctb], Marcus Davy [ctb], Francois Pepin [ctb], Dongseok Choi [ctb], Charity Law [ctb], Mengbo Li [ctb], Lizhong Chen [ctb]\nMaintainer: Gordon Smyth <smyth@wehi.edu.au>\nLicense: GPL (>=2)\nDepends: R (>= 3.6.0)\nImports: grDevices, graphics, stats, utils, methods, statmod\nSuggests: BiasedUrn, ellipse, gplots, knitr, locfit, MASS, splines,\n        affy, AnnotationDbi, Biobase, BiocStyle, GO.db, illuminaio,\n        org.Hs.eg.db, vsn\nVignetteBuilder: knitr\nURL: https://bioinf.wehi.edu.au/limma/\nbiocViews: ExonArray, GeneExpression, Transcription,\n        AlternativeSplicing, DifferentialExpression,\n        DifferentialSplicing, GeneSetEnrichment, DataImport, Bayesian,\n        Clustering, Regression, TimeCourse, Microarray, MicroRNAArray,\n        mRNAMicroarray, OneChannel, ProprietaryPlatforms, TwoChannel,\n        Sequencing, RNASeq, BatchEffect, MultipleComparison,\n        Normalization, Preprocessing, QualityControl,\n        BiomedicalInformatics, CellBiology, Cheminformatics,\n        Epigenetics, FunctionalGenomics, Genetics, ImmunoOncology,\n        Metabolomics, Proteomics, SystemsBiology, Transcriptomics\ngit_url: https://git.bioconductor.org/packages/limma\ngit_branch: RELEASE_3_22\ngit_last_commit: 1c4b971\ngit_last_commit_date: 2025-10-29\nRepository: Bioconductor 3.22\nDate/Publication: 2025-10-29\nNeedsCompilation: yes\nPackaged: 2025-10-30 04:43:41 UTC; biocbuild\nBuilt: R 4.5.2; x86_64-pc-linux-gnu; 2026-02-06 22:24:54 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-minfi-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 3361,
+        "sha256": "5b984aa7c6e156820238ab72c1362dea1d26e2e0b1c6ac6d9f1c3920b4195528",
+        "received": true,
+        "raw_utf8": "Package: minfi\nVersion: 1.56.0\nTitle: Analyze Illumina Infinium DNA methylation arrays\nDescription: Tools to analyze & visualize Illumina Infinium methylation arrays.\nAuthors@R: c(person(c(\"Kasper\", \"Daniel\"), \"Hansen\", role = c(\"cre\", \"aut\"),\n                    email = \"kasperdanielhansen@gmail.com\"),\n             person(\"Martin\", \"Aryee\", role = \"aut\"),\n             person(c(\"Rafael\", \"A.\"), \"Irizarry\", role = \"aut\"),\n             person(c(\"Andrew\", \"E.\"), \"Jaffe\", role = \"ctb\"),\n             person(\"Jovana\", \"Maksimovic\", role = \"ctb\"),\n             person(c(\"E.\", \"Andres\"), \"Houseman\", role = \"ctb\"),\n             person(\"Jean-Philippe\", \"Fortin\", role = \"ctb\"),\n             person(\"Tim\", \"Triche\", role = \"ctb\"),\n             person(c(\"Shan\", \"V.\"), \"Andrews\", role = \"ctb\"),\n             person(c(\"Peter\", \"F.\"), \"Hickey\", role = \"ctb\"))\nDepends: methods, BiocGenerics (>= 0.15.3), GenomicRanges (>= 1.61.1),\n        SummarizedExperiment (>= 1.39.1), Biostrings (>= 2.77.2),\n        bumphunter (>= 1.1.9)\nSuggests: IlluminaHumanMethylation450kmanifest (>= 0.2.0),\n        IlluminaHumanMethylation450kanno.ilmn12.hg19 (>= 0.2.1),\n        minfiData (>= 0.18.0), minfiDataEPIC, FlowSorted.Blood.450k (>=\n        1.0.1), RUnit, digest, BiocStyle, knitr, rmarkdown, tools\nImports: S4Vectors, Seqinfo, Biobase (>= 2.33.2), IRanges, beanplot,\n        RColorBrewer, lattice, nor1mix, siggenes, limma,\n        preprocessCore, illuminaio (>= 0.23.2), DelayedMatrixStats (>=\n        1.3.4), mclust, genefilter, nlme, reshape, MASS, quadprog,\n        data.table, GEOquery, stats, grDevices, graphics, utils,\n        DelayedArray (>= 0.15.16), HDF5Array, BiocParallel\nCollate: AllGenerics.R MethylSet-class.R RatioSet-class.R\n        RGChannelSet-class.R RGChannelSetExtended-class.R\n        GenomicMethylSet-class.R GenomicRatioSet-class.R eSet_methods.R\n        utils.R IlluminaMethylationManifest-class.R\n        IlluminaMethylationAnnotation-class.R minfiQC.R getSex.R\n        dmpFinder.R blocks.R plot.R plotBetasByType.R preprocessRaw.R\n        preprocessIllumina.R detectionP.R preprocessSwan.R\n        preprocessQuantile.R preprocessNoob.R preprocessFunnorm.R qc.R\n        read.450k.R read.meth.R read.meth2.R read.geo.R read.manifest.R\n        bumphunter.R estimateCellCounts.R gaphunter.R compartments.R\n        combineArrays.R DelayedArray_utils.R\nVignetteBuilder: knitr\nLicense: Artistic-2.0\nURL: https://github.com/hansenlab/minfi\nBugReports: https://github.com/hansenlab/minfi/issues\nbiocViews: ImmunoOncology, DNAMethylation, DifferentialMethylation,\n        Epigenetics, Microarray, MethylationArray, MultiChannel,\n        TwoChannel, DataImport, Normalization, Preprocessing,\n        QualityControl\ngit_url: https://git.bioconductor.org/packages/minfi\ngit_branch: RELEASE_3_22\ngit_last_commit: e6780b4\ngit_last_commit_date: 2025-10-29\nRepository: Bioconductor 3.22\nDate/Publication: 2025-10-29\nNeedsCompilation: no\nPackaged: 2025-10-30 05:07:00 UTC; biocbuild\nAuthor: Kasper Daniel Hansen [cre, aut],\n  Martin Aryee [aut],\n  Rafael A. Irizarry [aut],\n  Andrew E. Jaffe [ctb],\n  Jovana Maksimovic [ctb],\n  E. Andres Houseman [ctb],\n  Jean-Philippe Fortin [ctb],\n  Tim Triche [ctb],\n  Shan V. Andrews [ctb],\n  Peter F. Hickey [ctb]\nMaintainer: Kasper Daniel Hansen <kasperdanielhansen@gmail.com>\nBuilt: R 4.5.2; ; 2026-02-07 00:12:36 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-GO.db-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 548,
+        "sha256": "a5996756eacf8a8ab86ad6dfc9485607977ced577111c44e058ffe4f33c01c35",
+        "received": true,
+        "raw_utf8": "Package: GO.db\nTitle: A set of annotation maps describing the entire Gene Ontology\nDescription: A set of annotation maps describing the entire Gene Ontology assembled using data from GO\nVersion: 3.22.0\nAuthor: Marc Carlson\nMaintainer: Bioconductor Package Maintainer <maintainer@bioconductor.org>\nDepends: R (>= 2.7.0), methods, AnnotationDbi (>= 1.71.1)\nSuggests: DBI\nLicense: Artistic-2.0\nbiocViews: AnnotationData, FunctionalAnnotation\nNeedsCompilation: no\nPackaged: 2025-10-06 13:32:39 UTC; root\nBuilt: R 4.5.2; ; 2026-02-06 22:27:18 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-org.Hs.eg.db-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 600,
+        "sha256": "4f4103a2c907301c2defc150cf339b5789a2841322c1ec2f360ba0574f352372",
+        "received": true,
+        "raw_utf8": "Package: org.Hs.eg.db\nTitle: Genome wide annotation for Human\nDescription: Genome wide annotation for Human, primarily based on mapping using Entrez Gene identifiers.\nVersion: 3.22.0\nAuthor: Marc Carlson\nMaintainer: Bioconductor Package Maintainer <maintainer@bioconductor.org>\nDepends: R (>= 2.7.0), methods, AnnotationDbi (>= 1.71.1)\nSuggests: DBI, annotate, RUnit\nLicense: Artistic-2.0\norganism: Homo sapiens\nspecies: Human\nbiocViews: OrgDb, AnnotationData, Homo_sapiens, humanLLMappings\nNeedsCompilation: no\nPackaged: 2025-10-06 13:51:45 UTC; root\nBuilt: R 4.5.2; ; 2026-02-06 22:36:14 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 531,
+        "sha256": "832fbadb94b7a6c9787e31082d0c1fe06a235b8e5a27573f464047fef3aff143",
+        "received": true,
+        "raw_utf8": "Package: IlluminaHumanMethylation450kanno.ilmn12.hg19\nVersion: 0.6.1\nTitle: Annotation for Illumina's 450k methylation arrays\nDescription: Manifests and annotation for Illumina's 450k array data.\nAuthor: Kasper Daniel Hansen\nMaintainer: Kasper Daniel Hansen <kasperdanielhansen@gmail.com>\nLicense: Artistic-2.0\nDepends: R (>= 3.5.0), minfi (>= 1.19.15)\nLazyData: yes\nbiocViews: AnnotationData, IlluminaChip, Homo_sapiens\nNeedsCompilation: no\nPackaged: 2021-12-02 03:39:08 UTC; mr148\nBuilt: R 4.5.2; ; 2026-02-06 22:50:11 UTC; unix\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-database-GO.db-metadata.tsv",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 302,
+        "sha256": "2c42615427957db647bfc4ad307d39753bcc3b7f50e42d78615b31df435d6220",
+        "received": true,
+        "raw_utf8": "name\tvalue\nGOSOURCENAME\tGene Ontology\nGOSOURCEURL\thttp://current.geneontology.org/ontology/go-basic.obo\nGOSOURCEDATE\t2025-07-22\nDb type\tGODb\npackage\tAnnotationDbi\nDBSCHEMA\tGO_DB\nGOEGSOURCEDATE\t2025-Sep24\nGOEGSOURCENAME\tEntrez Gene\nGOEGSOURCEURL\tftp://ftp.ncbi.nlm.nih.gov/gene/DATA\nDBSCHEMAVERSION\t2.1\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-database-org.Hs.eg.db-metadata.tsv",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 916,
+        "sha256": "bae9303f667d6105d5f7060481ec91c1ebe4f240ad494e1d3768d85c53157e7a",
+        "received": true,
+        "raw_utf8": "name\tvalue\nDBSCHEMAVERSION\t2.1\nDb type\tOrgDb\nSupporting package\tAnnotationDbi\nDBSCHEMA\tHUMAN_DB\nORGANISM\tHomo sapiens\nSPECIES\tHuman\nEGSOURCEDATE\t2025-Sep24\nEGSOURCENAME\tEntrez Gene\nEGSOURCEURL\tftp://ftp.ncbi.nlm.nih.gov/gene/DATA\nCENTRALID\tEG\nTAXID\t9606\nGOSOURCENAME\tGene Ontology\nGOSOURCEURL\thttp://current.geneontology.org/ontology/go-basic.obo\nGOSOURCEDATE\t2025-07-22\nGOEGSOURCEDATE\t2025-Sep24\nGOEGSOURCENAME\tEntrez Gene\nGOEGSOURCEURL\tftp://ftp.ncbi.nlm.nih.gov/gene/DATA\nKEGGSOURCENAME\tKEGG GENOME\nKEGGSOURCEURL\tftp://ftp.genome.jp/pub/kegg/genomes\nKEGGSOURCEDATE\t2011-Mar15\nGPSOURCENAME\tUCSC Genome Bioinformatics (Homo sapiens)\nGPSOURCEURL\tftp://hgdownload.cse.ucsc.edu/goldenPath/hg38/database\nGPSOURCEDATE\tUTC-Sep26\nENSOURCEDATE\t2025-Sep03\nENSOURCENAME\tEnsembl\nENSOURCEURL\tftp://ftp.ensembl.org/pub/current_fasta\nUPSOURCENAME\tUniprot\nUPSOURCEURL\thttp://www.UniProt.org/\nUPSOURCEDATE\tSat Oct  4 09:48:11 2025\n"
       },
       {
         "path": "reference-qualification/meth-enrichment/native-installed-inputs.tsv",
-        "size_bytes": null,
-        "sha256": null,
-        "received": false,
-        "raw_utf8": null
+        "size_bytes": 1726,
+        "sha256": "496bc39cbc6ef88a39e7ceb63f9108fe1fd95c9da12ad6701d1a214ee8de2b79",
+        "received": true,
+        "raw_utf8": "package\tversion\trole\trelative_path\tsize_bytes\tsha256\nmissMethyl\t1.44.0\tdescription\tDESCRIPTION\t2358\t12d0312719da7fe38698ac67532d3d711816824d0dd659acbee3be0cae23e9ef\nBiasedUrn\t2.0.12\tdescription\tDESCRIPTION\t1180\t0b3a27282d57eabb5aff231c26132ba9a7d8de5f8b28646f60d6b670088b41a7\nlimma\t3.66.0\tdescription\tDESCRIPTION\t1989\t3b2c9efa676c896bfe42a1de2547ae56f8abf08977f98a28a0c3759aca6093b8\nminfi\t1.56.0\tdescription\tDESCRIPTION\t3361\t5b984aa7c6e156820238ab72c1362dea1d26e2e0b1c6ac6d9f1c3920b4195528\nGO.db\t3.22.0\tdescription\tDESCRIPTION\t548\ta5996756eacf8a8ab86ad6dfc9485607977ced577111c44e058ffe4f33c01c35\norg.Hs.eg.db\t3.22.0\tdescription\tDESCRIPTION\t600\t4f4103a2c907301c2defc150cf339b5789a2841322c1ec2f360ba0574f352372\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tdescription\tDESCRIPTION\t531\t832fbadb94b7a6c9787e31082d0c1fe06a235b8e5a27573f464047fef3aff143\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/datalist\t286\t1172826c847757286c4a7afb6ed278364cfe35611467ec5208bebb8c1a428a54\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rdb\t92933432\t59cbadaceb9f58443d71c78edcffc40eeb054f7da45e305df3ab015eed437ba0\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rds\t256\tce8117d3676b08738896be3c7de340cc85d9bb40f1485e706dc28086fed5ef5f\nIlluminaHumanMethylation450kanno.ilmn12.hg19\t0.6.1\tannotation_data\tdata/Rdata.rdx\t456\te8d602fcd5f4048b00098e42974383a02740a2ada362caf8365169fb5f22a3b6\nGO.db\t3.22.0\tannotation_database\textdata/GO.sqlite\t73560064\tccdb10199a59103c051dabe04f4f89445be1fb804d7b8889eed4f75b0a9b787b\norg.Hs.eg.db\t3.22.0\tannotation_database\textdata/org.Hs.eg.sqlite\t423485440\t8f036569a229574e9d23c73e8ccf7246e0797b64f9d224cc75fed5de891c8a09\n"
       }
     ],
-    "relation_to_original": "If the original export bytes match, later metadata describes a separately observed installation of the pinned package versions that produced those same tested outputs. It is not attributed retroactively to the original worker.",
-    "received_repository": null,
-    "received_repository_id": null,
-    "received_workflow_path": null,
-    "received_workflow_id": null,
-    "received_event": null,
-    "received_conclusion": null,
+    "relation_to_original": "All 23 required original exports match. The received metadata describes a separately observed installation of the pinned package versions that produced those tested outputs; it is not attributed retroactively to the original worker.",
+    "received_repository": "edithatogo/rare-venomics",
+    "received_repository_id": 1467227964,
+    "received_workflow_path": ".github/workflows/performance-rust-qualification.yml",
+    "received_workflow_id": 460198081,
+    "received_event": "push",
+    "received_conclusion": "success",
     "metadata_roles": {
       "original_installed_descriptions": [
         "reference-qualification/meth-enrichment/native-package-missMethyl-DESCRIPTION",
@@ -3472,233 +3505,437 @@
       ],
       "installed_input_inventory": "reference-qualification/meth-enrichment/native-installed-inputs.tsv"
     },
-    "received_provider_head_revision": null,
-    "received_checkout_revision": null,
-    "received_head_branch": null,
-    "received_exporter_sha256": null,
+    "received_provider_head_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
+    "received_checkout_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
+    "received_head_branch": "main",
+    "received_exporter_sha256": "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389",
     "received_generator_metadata": {
       "path": "reference-qualification/meth-enrichment/metadata.tsv",
-      "size_bytes": null,
-      "sha256": null,
-      "received": false,
-      "raw_utf8": null
+      "size_bytes": 1542,
+      "sha256": "ac399880a2d4491b3d8ad135ed3fa2c80dd25daf80461ee5c46b386294ddf92e",
+      "received": true,
+      "raw_utf8": "key\tvalue\nschema\tmeth-enrichment-exchange-v1\nplatform\t450K\nbuild\thg19\nannotation_release\tIlluminaHumanMethylation450kanno.ilmn12.hg19@0.6.1\nuniverse_sha256\t8ac65d26d6921225995b7c18a25e8e709de8b25f41c53b6330c52f5a70cb6115\nannotation_rds_sha256\t511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b\nreactome_sha256\t272ca73c16eb285be1698e07c81912335a1d3804e125f789f5160dff150be243\ngenerator_sha256\tb2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389\nnative_revision\t3ca88f7dada1aece92cf3f9776eaf50ac010471e\nnative_gometh_blob\t38e2798e6aff380a71123dbf84cfc7508429ecbf\nnative_gsameth_blob\t3fd70d39460b2248f7063bc8ac03ff890d9c549a\nnative_mapping_blob\tab5cf5b864a224f2e7acb8f74e993b641e2f73e2\nlimma_revision\t1c4b97114f1fd662b4a4b609cba4ebab72654822\ncontainer_digest\tsha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f\ntested_probes\t4000\nselected_probes\t200\ngenes\t2906\nselected_genes\t180\noriginal_go_raw_sha256\t9166dd31660b1e852276d80bea883d8414afcfd013f37d2c0ec08c6b81718c99\noriginal_go_received_sha256\t8a3adbe6437980a24d360351aee214ffa9b970e49fb744276b166b492e73c3df\noriginal_reactome_raw_sha256\t402befe6afdf44a4d52218434f888c83aa53ec8f2584f1909e28516e343e8d9c\noriginal_reactome_received_sha256\t3c99410fb208c08cc3eeb85fbd37b1385042518cfbf1b399121ab35fe5e88dd5\nannotation_license\tArtistic-2.0\nreactome_license\tCC0-1.0\nthread_policy\tOMP=1;OPENBLAS=1;MKL=1\ntail_convergence_requested_precisions\tdefault=1e-7;precise=1e-12;tighter=1e-14;finest=1e-16\noriginal_source_qualified\ttrue\nscientific_admission\tfalse\n"
     },
     "received_manifest": {
       "path": "reference-qualification/meth-enrichment/sha256sums.txt",
-      "size_bytes": null,
-      "sha256": null,
-      "received": false,
-      "raw_utf8": null
+      "size_bytes": 3588,
+      "sha256": "78bdab283b885d1e8a67a9742c975a178e91cb1f947e77de52a0aee3c4ea040e",
+      "received": true,
+      "raw_utf8": "d48bc29423ec7a6a01210378e660b6da00ef6a5318f6ca288da9cfdfaa412814  annotation-aliases.tsv\n98e830106d7cd474d1c129b9fc8d5ed402368d4d184b1ba4bf16777ac8dc4193  cpg-gene-pairs.tsv\nc6a144c759c830ed9f5a64afb5fe83b0826c69ea75d28d870dcec3cff135bdd6  cpg-universe.tsv\n8033c55a209a61736c9b61aa8f308f1fb3f75362842b535ce2b4b16831f00396  gene-universe.tsv\nfd340e3e26c8754adc5dec29554a13d8b4d66e9af02083b3015f92825600ae91  independent-GO-native.tsv\n88bb9985e77ac7396ffb0030555de304d572fd007681eb2442268abf682d646f  independent-Reactome-native.tsv\nac399880a2d4491b3d8ad135ed3fa2c80dd25daf80461ee5c46b386294ddf92e  metadata.tsv\n2c42615427957db647bfc4ad307d39753bcc3b7f50e42d78615b31df435d6220  native-database-GO.db-metadata.tsv\nbae9303f667d6105d5f7060481ec91c1ebe4f240ad494e1d3768d85c53157e7a  native-database-org.Hs.eg.db-metadata.tsv\n653b167284af5344ab0904c5ff4066d25e79b00194fd73e0a0591440a6b3431b  native-function-dWNCHypergeo.R\nc44065bdb69819f5cb14cb37b266c2a10e8fe9ec417fedae2a8c29cd39350793  native-function-estimatePWF.R\n90bf8d17a34417873a546d421413a50a1a64d2a4e26e66b832e39534b8d2108d  native-function-getFlatAnnotation.R\nd8fe2d64a3457b42e403b3b41c25f41d1f3c192e4f8071f86600e207dfd76e71  native-function-getMappedEntrezIDs.R\n0b959409ea6f074b62f47ac1b6dbe4406ddbf70b0fbe80d53f190334ded5c92f  native-function-gometh.R\n8fdf575b3fa235ca84c6804e7eb2ad873faff7151e913057f6c26281f3b590b8  native-function-gsameth.R\n235fdc8ccb8f685b1b14ac417a3da06a8c8d848d881f2b1886ceb61b0a25a9c1  native-function-hashes.tsv\nba08bf220dbf8b385c5a115f0b8a94791b7ece48c94def8086d4b64bac432cb1  native-function-pWNCHypergeo.R\na1aa216106dacb2704d5d58655a2e88e1332409dc4b3905386119fb0ebaae18c  native-function-tricubeMovingAverage.R\n496bc39cbc6ef88a39e7ceb63f9108fe1fd95c9da12ad6701d1a214ee8de2b79  native-installed-inputs.tsv\n0b3a27282d57eabb5aff231c26132ba9a7d8de5f8b28646f60d6b670088b41a7  native-package-BiasedUrn-DESCRIPTION\na5996756eacf8a8ab86ad6dfc9485607977ced577111c44e058ffe4f33c01c35  native-package-GO.db-DESCRIPTION\n832fbadb94b7a6c9787e31082d0c1fe06a235b8e5a27573f464047fef3aff143  native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION\n3b2c9efa676c896bfe42a1de2547ae56f8abf08977f98a28a0c3759aca6093b8  native-package-limma-DESCRIPTION\n5b984aa7c6e156820238ab72c1362dea1d26e2e0b1c6ac6d9f1c3920b4195528  native-package-minfi-DESCRIPTION\n12d0312719da7fe38698ac67532d3d711816824d0dd659acbee3be0cae23e9ef  native-package-missMethyl-DESCRIPTION\n4f4103a2c907301c2defc150cf339b5789a2841322c1ec2f360ba0574f352372  native-package-org.Hs.eg.db-DESCRIPTION\nba2709d00865e8e61b87162f38ed25d707a2bee87e7dadd67870e10edf1dc8f0  native-resource-observations.tsv\n690dda623cb7c16d757b9a0880210f006ddc4ce23603194edc8a853fdfe0c4d2  native-tail-audit.tsv\nec1d1d48dce4d3a5f94da135991456e4f4b79d868119e98abc040c0a50908045  native-tail-convergence.tsv\n511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b  native-tested-annotation.rds\nfa4cd6c0cce8341c64ec3439c5829cefe0bc13e6e556b0f533a391b1e8dd9844  original-source-qualification.tsv\na73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73  packages.tsv\n13bc1f04bee4b1a326b337fd776ce267d4172e505903e66e8089120f342e0b84  pwf-cases.tsv\nc7a701c663dab24b0254d87336edd6d5bb384c6a624c079f47e1c10aeef351c0  session-info.txt\na0679bf341bdbf7e993c4b4822ae9530a87e61a3cf94c5833586f43d8879b1c4  set-index.tsv\na9c906b182dc10394fd9e8420f72ef5d81aebbd57ab66502c70750e2ba9dd113  set-intermediates.tsv\n06af28be444e88453e3d911066f5ee4c919abff89865b34245cb50598a54b681  set-membership.tsv\n819184f6bec38fe685e2ea87b2b67d47e08d157b291458806641a13f24c00087  urn-cases.tsv\n"
+    },
+    "receiving_receipt": {
+      "observed_date": "2026-12-27",
+      "observer": "/root",
+      "original_companion_author": "/root/preservation_gate",
+      "method": "Bounded RAM-only Python standard-library ZIP streaming through connector-provided artifact URLs; no extraction, project execution or local repository/dataset retention.",
+      "archive_readback": [
+        {
+          "artifact_id": 17315793746,
+          "archive_sha256": "240462da13233675eea550b81d35a0b5e8bc80b692e03e0ccc94d44ce019fbd7",
+          "size_bytes": 9739595,
+          "central_directory_member_count": 137,
+          "central_directory_expanded_size_bytes": 65955204,
+          "inspected_member_count": 137,
+          "inspected_expanded_size_bytes": 65955204,
+          "all_archive_members_crc32_sha256_verified": true,
+          "inspection_scope": "all_original_members"
+        },
+        {
+          "artifact_id": 17356686936,
+          "archive_sha256": "0782849fc56f773e3dee89853a1ff18d57a40b53f70ca48c0c7f882f40f7d159",
+          "size_bytes": 11080139,
+          "central_directory_member_count": 153,
+          "central_directory_expanded_size_bytes": 90862637,
+          "inspected_member_count": 45,
+          "inspected_expanded_size_bytes": 64464436,
+          "all_archive_members_crc32_sha256_verified": false,
+          "inspection_scope": "native_reference_folder_and_checkout_revision"
+        }
+      ],
+      "manifest_member_count": 38,
+      "manifest_closure_verified": true,
+      "metadata_records_received": 12,
+      "original_members_individually_verified": 137,
+      "required_original_exports_compared": 23,
+      "all_required_original_exports_byte_identical": true,
+      "package_table_bytes_identical": true,
+      "installed_declarations": [
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-missMethyl-DESCRIPTION",
+          "package": "missMethyl",
+          "version": "1.44.0",
+          "declared_license": "GPL-2",
+          "author": "Belinda Phipson and Jovana Maksimovic ",
+          "version_matches": true,
+          "licence_matches": true,
+          "git_last_commit": "3ca88f7"
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-BiasedUrn-DESCRIPTION",
+          "package": "BiasedUrn",
+          "version": "2.0.12",
+          "declared_license": "GPL-3",
+          "author": "Agner Fog",
+          "version_matches": true,
+          "licence_matches": true
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-limma-DESCRIPTION",
+          "package": "limma",
+          "version": "3.66.0",
+          "declared_license": "GPL (>=2)",
+          "author": "Gordon Smyth [cre,aut], Yifang Hu [ctb], Matthew Ritchie [ctb], Jeremy Silver [ctb], James Wettenhall [ctb], Davis McCarthy [ctb], Di Wu [ctb], Wei Shi [ctb], Belinda Phipson [ctb], Aaron Lun [ctb], Natalie Thorne [ctb], Alicia Oshlack [ctb], Carolyn de Graaf [ctb], Yunshun Chen [ctb], Goknur Giner [ctb], Mette Langaas [ctb], Egil Ferkingstad [ctb], Marcus Davy [ctb], Francois Pepin [ctb], Dongseok Choi [ctb], Charity Law [ctb], Mengbo Li [ctb], Lizhong Chen [ctb]",
+          "version_matches": true,
+          "licence_matches": true,
+          "git_last_commit": "1c4b971"
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-minfi-DESCRIPTION",
+          "package": "minfi",
+          "version": "1.56.0",
+          "declared_license": "Artistic-2.0",
+          "author": "Kasper Daniel Hansen [cre, aut],\n  Martin Aryee [aut],\n  Rafael A. Irizarry [aut],\n  Andrew E. Jaffe [ctb],\n  Jovana Maksimovic [ctb],\n  E. Andres Houseman [ctb],\n  Jean-Philippe Fortin [ctb],\n  Tim Triche [ctb],\n  Shan V. Andrews [ctb],\n  Peter F. Hickey [ctb]",
+          "version_matches": true,
+          "licence_matches": true,
+          "git_last_commit": "e6780b4"
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-GO.db-DESCRIPTION",
+          "package": "GO.db",
+          "version": "3.22.0",
+          "declared_license": "Artistic-2.0",
+          "author": "Marc Carlson",
+          "version_matches": true,
+          "licence_matches": true
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-org.Hs.eg.db-DESCRIPTION",
+          "package": "org.Hs.eg.db",
+          "version": "3.22.0",
+          "declared_license": "Artistic-2.0",
+          "author": "Marc Carlson",
+          "version_matches": true,
+          "licence_matches": true
+        },
+        {
+          "path": "reference-qualification/meth-enrichment/native-package-IlluminaHumanMethylation450kanno.ilmn12.hg19-DESCRIPTION",
+          "package": "IlluminaHumanMethylation450kanno.ilmn12.hg19",
+          "version": "0.6.1",
+          "declared_license": "Artistic-2.0",
+          "author": "Kasper Daniel Hansen",
+          "version_matches": true,
+          "licence_matches": true
+        }
+      ],
+      "tracked_source": {
+        "original_revision": "54cb5d777e10d3448d691fe15fff978f0874abef",
+        "original_workflow_git_blob": "3c3f32544e9b0ad16db2f14832de563d40668fb3",
+        "original_exporter_git_blob": "3790401461d7cab14675e7c2be35430994adc8d6",
+        "original_exporter_sha256": "b123172103c3a4b7ae98fae187ab4f5e8d941da916b6e627ac37cb8d2496992e",
+        "later_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
+        "later_workflow_git_blob": "e02306fe3b54036216bf39e36d2b5a8ddc70fa1c",
+        "later_exporter_git_blob": "7424e2551f1468b9b4a68ac5be4957788bb951f9",
+        "later_exporter_sha256": "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389",
+        "current_exporter_checked_at": "4d112ab5495779fd88fc3541e9d4f30688ae5345",
+        "current_exporter_matches_later": true
+      },
+      "source_revision_records": {
+        "original": {
+          "performance-profiles/source-revision.txt": "54cb5d777e10d3448d691fe15fff978f0874abef\n"
+        },
+        "later": {
+          "performance-profiles/source-revision.txt": "d8677ac367e10e359c8a64f4a0078760747292ce\n"
+        }
+      },
+      "scope_limit": "Every original member was streamed and checked. The complete later ZIP was hashed; only its 44 native-reference folder members and one checkout-revision record were streamed. Other later members were not individually decompressed or CRC-checked.",
+      "inspection_attempts": [
+        {
+          "scope": "complete_later_archive_under_original_expanded_limit",
+          "outcome": "stopped_at_expanded_bound",
+          "expanded_limit_bytes": 83886080,
+          "observed_central_directory_expanded_bytes": 90862637,
+          "interpretation": "Receiving inspection scope mismatch; unrelated later profiling output exceeds the original archive-specific cap. No numerical qualification was executed or failed."
+        },
+        {
+          "scope": "complete_original_and_later_native_source_closure",
+          "outcome": "passed",
+          "selected_later_expanded_bytes": 64464436,
+          "original_limits_unchanged": true
+        }
+      ],
+      "local_repository_or_dataset_retention": false,
+      "project_code_executed": false,
+      "publisher_invoked": false
     }
   },
   "original_byte_linkage": {
-    "status": "awaiting_hosted_artifact_and_independent_comparison",
+    "status": "verified_tested_exports_only",
     "required_original_members": [
       {
         "path": "reference-qualification/meth-enrichment/native-function-estimatePWF.R",
         "original_size_bytes": 150,
         "original_sha256": "c44065bdb69819f5cb14cb37b266c2a10e8fe9ec417fedae2a8c29cd39350793",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 150,
+        "later_sha256": "c44065bdb69819f5cb14cb37b266c2a10e8fe9ec417fedae2a8c29cd39350793",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-getFlatAnnotation.R",
         "original_size_bytes": 2037,
         "original_sha256": "90bf8d17a34417873a546d421413a50a1a64d2a4e26e66b832e39534b8d2108d",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 2037,
+        "later_sha256": "90bf8d17a34417873a546d421413a50a1a64d2a4e26e66b832e39534b8d2108d",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-getMappedEntrezIDs.R",
         "original_size_bytes": 3985,
         "original_sha256": "d8fe2d64a3457b42e403b3b41c25f41d1f3c192e4f8071f86600e207dfd76e71",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 3985,
+        "later_sha256": "d8fe2d64a3457b42e403b3b41c25f41d1f3c192e4f8071f86600e207dfd76e71",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-gometh.R",
         "original_size_bytes": 2425,
         "original_sha256": "0b959409ea6f074b62f47ac1b6dbe4406ddbf70b0fbe80d53f190334ded5c92f",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 2425,
+        "later_sha256": "0b959409ea6f074b62f47ac1b6dbe4406ddbf70b0fbe80d53f190334ded5c92f",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-gsameth.R",
         "original_size_bytes": 5581,
         "original_sha256": "8fdf575b3fa235ca84c6804e7eb2ad873faff7151e913057f6c26281f3b590b8",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 5581,
+        "later_sha256": "8fdf575b3fa235ca84c6804e7eb2ad873faff7151e913057f6c26281f3b590b8",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-tricubeMovingAverage.R",
         "original_size_bytes": 1118,
         "original_sha256": "a1aa216106dacb2704d5d58655a2e88e1332409dc4b3905386119fb0ebaae18c",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 1118,
+        "later_sha256": "a1aa216106dacb2704d5d58655a2e88e1332409dc4b3905386119fb0ebaae18c",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-pWNCHypergeo.R",
         "original_size_bytes": 445,
         "original_sha256": "ba08bf220dbf8b385c5a115f0b8a94791b7ece48c94def8086d4b64bac432cb1",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 445,
+        "later_sha256": "ba08bf220dbf8b385c5a115f0b8a94791b7ece48c94def8086d4b64bac432cb1",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-function-dWNCHypergeo.R",
         "original_size_bytes": 365,
         "original_sha256": "653b167284af5344ab0904c5ff4066d25e79b00194fd73e0a0591440a6b3431b",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 365,
+        "later_sha256": "653b167284af5344ab0904c5ff4066d25e79b00194fd73e0a0591440a6b3431b",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/annotation-aliases.tsv",
         "original_size_bytes": 118767,
         "original_sha256": "d48bc29423ec7a6a01210378e660b6da00ef6a5318f6ca288da9cfdfaa412814",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 118767,
+        "later_sha256": "d48bc29423ec7a6a01210378e660b6da00ef6a5318f6ca288da9cfdfaa412814",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/cpg-universe.tsv",
         "original_size_bytes": 206305,
         "original_sha256": "c6a144c759c830ed9f5a64afb5fe83b0826c69ea75d28d870dcec3cff135bdd6",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 206305,
+        "later_sha256": "c6a144c759c830ed9f5a64afb5fe83b0826c69ea75d28d870dcec3cff135bdd6",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/cpg-gene-pairs.tsv",
         "original_size_bytes": 111992,
         "original_sha256": "98e830106d7cd474d1c129b9fc8d5ed402368d4d184b1ba4bf16777ac8dc4193",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 111992,
+        "later_sha256": "98e830106d7cd474d1c129b9fc8d5ed402368d4d184b1ba4bf16777ac8dc4193",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/gene-universe.tsv",
         "original_size_bytes": 127431,
         "original_sha256": "8033c55a209a61736c9b61aa8f308f1fb3f75362842b535ce2b4b16831f00396",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 127431,
+        "later_sha256": "8033c55a209a61736c9b61aa8f308f1fb3f75362842b535ce2b4b16831f00396",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-tested-annotation.rds",
         "original_size_bytes": 550952,
         "original_sha256": "511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 550952,
+        "later_sha256": "511acdd2b4c077866109d1e0876329a462cedd3bc564464ea7c6b3578a23032b",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/set-index.tsv",
         "original_size_bytes": 847737,
         "original_sha256": "a0679bf341bdbf7e993c4b4822ae9530a87e61a3cf94c5833586f43d8879b1c4",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 847737,
+        "later_sha256": "a0679bf341bdbf7e993c4b4822ae9530a87e61a3cf94c5833586f43d8879b1c4",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/set-membership.tsv",
         "original_size_bytes": 54255195,
         "original_sha256": "06af28be444e88453e3d911066f5ee4c919abff89865b34245cb50598a54b681",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 54255195,
+        "later_sha256": "06af28be444e88453e3d911066f5ee4c919abff89865b34245cb50598a54b681",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/set-intermediates.tsv",
         "original_size_bytes": 2650286,
         "original_sha256": "a9c906b182dc10394fd9e8420f72ef5d81aebbd57ab66502c70750e2ba9dd113",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 2650286,
+        "later_sha256": "a9c906b182dc10394fd9e8420f72ef5d81aebbd57ab66502c70750e2ba9dd113",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/independent-GO-native.tsv",
         "original_size_bytes": 494322,
         "original_sha256": "fd340e3e26c8754adc5dec29554a13d8b4d66e9af02083b3015f92825600ae91",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 494322,
+        "later_sha256": "fd340e3e26c8754adc5dec29554a13d8b4d66e9af02083b3015f92825600ae91",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/independent-Reactome-native.tsv",
         "original_size_bytes": 83234,
         "original_sha256": "88bb9985e77ac7396ffb0030555de304d572fd007681eb2442268abf682d646f",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 83234,
+        "later_sha256": "88bb9985e77ac7396ffb0030555de304d572fd007681eb2442268abf682d646f",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-tail-audit.tsv",
         "original_size_bytes": 753378,
         "original_sha256": "690dda623cb7c16d757b9a0880210f006ddc4ce23603194edc8a853fdfe0c4d2",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 753378,
+        "later_sha256": "690dda623cb7c16d757b9a0880210f006ddc4ce23603194edc8a853fdfe0c4d2",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/native-tail-convergence.tsv",
         "original_size_bytes": 1472582,
         "original_sha256": "ec1d1d48dce4d3a5f94da135991456e4f4b79d868119e98abc040c0a50908045",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 1472582,
+        "later_sha256": "ec1d1d48dce4d3a5f94da135991456e4f4b79d868119e98abc040c0a50908045",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/pwf-cases.tsv",
         "original_size_bytes": 32801,
         "original_sha256": "13bc1f04bee4b1a326b337fd776ce267d4172e505903e66e8089120f342e0b84",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 32801,
+        "later_sha256": "13bc1f04bee4b1a326b337fd776ce267d4172e505903e66e8089120f342e0b84",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/urn-cases.tsv",
         "original_size_bytes": 62544,
         "original_sha256": "819184f6bec38fe685e2ea87b2b67d47e08d157b291458806641a13f24c00087",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 62544,
+        "later_sha256": "819184f6bec38fe685e2ea87b2b67d47e08d157b291458806641a13f24c00087",
+        "byte_identical": true
       },
       {
         "path": "reference-qualification/meth-enrichment/packages.tsv",
         "original_size_bytes": 243,
         "original_sha256": "a73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73",
-        "later_size_bytes": null,
-        "later_sha256": null,
-        "byte_identical": null
+        "later_size_bytes": 243,
+        "later_sha256": "a73398d04b3ef454268cff07aacd4e26dd5edfcaddf649337e434c39a3129a73",
+        "byte_identical": true
       }
     ],
-    "source_package_declarations_match": null,
-    "all_required_export_bytes_match": null,
-    "independent_reviewer": null,
-    "reviewed_source_revision": null,
+    "source_package_declarations_match": true,
+    "all_required_export_bytes_match": true,
+    "independent_reviewer": "/root/receive497_evidence",
+    "reviewed_source_revision": "d8677ac367e10e359c8a64f4a0078760747292ce",
     "source_dates_inferred_from_package_versions": false,
-    "historical_database_hashes_inferred_from_export_matches": false
+    "historical_database_hashes_inferred_from_export_matches": false,
+    "independent_review": {
+      "review_id": "t07-native-reference-independent-byte-receiving-2026-12-27",
+      "reviewer": "/root/receive497_evidence",
+      "reviewed_date": "2026-12-27",
+      "evidence_revision": "c5ab50247f8e4ae94b8a9184518e3a99dc601ae3",
+      "evidence_companion_git_blob": "e8089d7b01cb690504d7d02fe7bdba51c00a57db",
+      "outcome": "passed",
+      "actual_archive_payloads_read": true,
+      "original_all_137_member_sizes_crc32_sha256_verified": true,
+      "later_complete_archive_size_sha256_verified": true,
+      "later_all_153_central_directory_paths_types_uniqueness_checked": true,
+      "later_selected_member_count": 45,
+      "later_selected_expanded_bytes": 64464436,
+      "later_unrelated_members_individually_crc_checked": false,
+      "direct_chunkwise_original_export_comparisons": 23,
+      "byte_identical_exports": 23,
+      "raw_metadata_records_compared_directly": 12,
+      "source_manifest_entries_verified": 38,
+      "installed_input_inventory_rows": 13,
+      "installed_description_identities_cross_matched": 7,
+      "tracked_exporter_hashes_verified": true,
+      "retained_checkout_revisions_verified": true,
+      "local_repository_or_dataset_retention": false,
+      "project_code_executed": false,
+      "inspection_correction": "Before the complete pass, the reviewer corrected a transcribed original expanded total (65,595,204 to 65,955,204) and an overly broad assertion that all explanatory subobjects were unchanged. Both were review-setup assumptions, not archive defects. The final complete inspection succeeded."
+    }
   },
   "preservation_licence_review": {
-    "status": "pending",
-    "decision": null,
-    "reviewer": null,
-    "evidence_revision": null,
+    "status": "accepted_source_specific_preservation",
+    "decision": "eligible_unchanged_original_archive_with_companion",
+    "reviewer": "/root/native_attribution_review",
+    "evidence_revision": "91754fd523d5a5db54e44aec74a6481718340bc7",
     "required_review": [
       "Confirm the complete 137-member map and source-specific terms/notice content.",
-      "Receive the ten bounded metadata outputs and compare exact installed declarations and exported original bytes.",
+      "Independently verify the received ten bounded metadata outputs, two boundary files, installed declarations and 23 exported-original byte comparisons.",
       "Retain later source dates and database hashes only under later-source-closure evidence.",
       "Assess package data, GO attribution and annotation subset source notice sufficiency with original historical gaps stated explicitly.",
       "Confirm separate licence treatment of the GPL-2-only, GPL-2-or-later and GPL-3-only original source members; do not assert a blanket combined-programme licence.",
       "Review an exact per-artifact bounded profile through the existing publisher, then independently verify immutable complete remote readback if publication is separately approved."
-    ]
+    ],
+    "annotation_notice_question": {
+      "status": "addressed_with_source_notices_and_explicit_reproducibility_limit",
+      "resolution": "Retain the package's affirmative Artistic-2.0 declaration with named source origins, source-use links and qualifications. The unrecovered exact 0.6.1 default-group/ordered-column recipe is a reproducibility limitation, not an inferred licence prohibition.",
+      "exact_0_6_1_default_group_column_recipe_recovered": false,
+      "demonstrated_licence_conflict": false,
+      "final_independent_review_pending": false
+    },
+    "reviewed_date": "2026-12-27",
+    "review_type": "actual_independent_agent_source_review",
+    "decision_scope": "The unchanged original artifact and separate source-specific companion/licence set are eligible for preservation. This is not publication authorization, completed publication, scientific/sample admission, performance acceptance or production qualification.",
+    "findings": [
+      "All seven received installed DESCRIPTION version/licence/author declarations agree with the component records.",
+      "Original member mapping, function-specific attribution, seven full licence-text pins and original source declarations remain preserved.",
+      "The native GO path uses org.Hs.egGO2ALLEGS and GO.db GOID/ONTOLOGY/TERM; native flattening selects Entrez/SYMBOL. KEGG, Ensembl and UniProt entries in the later database's metadata do not imply those complete sources were exported.",
+      "Annotation notices retain the affirmative Artistic-2.0 package declaration, documented upstream origins and source-use qualifications without substituting the explanatory 0.6.0 recipe for installed 0.6.1.",
+      "No blocking source-notice issue was found for this bounded unchanged-archive preservation decision.",
+      "The review reads committed source, metadata and notices; actual archive-payload comparison is supplied by the separate independent byte-receiving review."
+    ],
+    "limitations": [
+      "Historical full SQLite hashes, database metadata and upstream source dates were not recorded by the original worker and remain null.",
+      "The exact installed 0.6.1 default-group/ordered-column recipe was not separately retained; no new column inventory or RDS deserialization is claimed.",
+      "The active publication plan remains synthetic-only. A concrete native plan, existing publisher preflight, separate publication approval and immutable complete remote readback remain outstanding."
+    ],
+    "contract_review": {
+      "reviewer": "/root/t07_next_ready",
+      "reviewed_date": "2026-12-27",
+      "evidence_revision": "91754fd523d5a5db54e44aec74a6481718340bc7",
+      "outcome": "consistent_with_existing_native_source_receiving_contract",
+      "embedded_metadata_identities_recomputed": true,
+      "original_export_linkage_structure_verified": true,
+      "notice_size_sha256_recomputed": true,
+      "archive_payloads_read": false,
+      "scope": "Static contract/provenance review and in-memory hashing of embedded text; independent of the archive-payload review and source-specific licence decision."
+    }
   },
   "deferred_profile_proposal": {
     "name": "rv_p1_reference_v1",
@@ -3715,15 +3952,13 @@
     "publisher_modified_by_this_contribution": false
   },
   "remaining_evidence": [
-    "Exact integrated hosted source-metadata artifacts and original-export byte linkage.",
-    "Independent source-specific preservation/licence review, without filling unrecoverable historical fields from later observations.",
-    "Reviewed narrow adapter/profile support and existing sole-publisher preflight, outside this companion contribution.",
-    "Explicit publication approval and immutable full readback before any durable-retention claim."
+    "Review a concrete native preservation plan that pins this completed companion and preserves the unchanged original archive through the existing dormant rv_p1_reference_v1 adapter; the active synthetic publication plan is unchanged.",
+    "Run the existing sole-publisher preflight on the exact receiving source, obtain separate publication approval, and verify immutable complete remote readback before claiming durable retention."
   ],
-  "companion_author": "/root/preservation_gate",
+  "companion_author": "/root",
   "companion_notice": {
     "path": "research/qualification/t07-native-reference-attribution-2026-12-20/NOTICE.md",
-    "size_bytes": 13941,
-    "sha256": "b9fa37dc08aa66df46217b59054c9b94bbfb21d94e1b583d106b2c1194f11b73"
+    "size_bytes": 19635,
+    "sha256": "03d00631f7708ffcbef6c3dd0d3c8b4ff73a8f187ced91809eaa672731c46175"
   }
 }

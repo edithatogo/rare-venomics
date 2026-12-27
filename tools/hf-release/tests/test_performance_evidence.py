@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import subprocess
@@ -1191,7 +1192,7 @@ class PublicationTests(unittest.TestCase):
 
 
 class NativeReferenceTests(unittest.TestCase):
-    """Invented local process doubles; never original native publication evidence."""
+    """Tracked attribution and invented fixtures; no native publication is performed."""
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -1384,6 +1385,48 @@ class NativeReferenceTests(unittest.TestCase):
             received = evidence.native_companion(self.root, self.source)
             tracking.assert_called_once_with(self.root)
             return received
+
+    def test_tracked_native_companion_satisfies_production_preservation_contract(self):
+        real_source = {
+            **evidence.NATIVE_SOURCE,
+            "zip_members": self.original["original_artifact"]["zip_members"],
+            "attribution_companion": {
+                "path": evidence.NATIVE_COMPANION,
+                "size_bytes": len(self.original_raw),
+                "sha256": hashlib.sha256(self.original_raw).hexdigest(),
+            },
+        }
+        received, material = evidence.native_companion(evidence.ROOT, real_source)
+        self.assertEqual(received, self.original)
+        self.assertEqual(material[evidence.NATIVE_COMPANION], self.original_raw)
+        self.assertEqual(
+            set(material),
+            {evidence.NATIVE_COMPANION, evidence.NATIVE_NOTICE, *evidence.NATIVE_LICENCES},
+        )
+        for name, raw in material.items():
+            self.assertEqual(raw, (evidence.ROOT / name).read_bytes(), name)
+        for key in (
+            "publication_performed",
+            "scientific_admission",
+            "sample_admission",
+            "performance_acceptance",
+            "production_default_changed",
+        ):
+            self.assertIs(received[key], False, key)
+        for database in received["historical_database_provenance"]["databases"].values():
+            for key in (
+                "historical_sqlite_sha256",
+                "historical_database_metadata",
+                "historical_upstream_source_dates",
+            ):
+                self.assertIsNone(database[key], key)
+        for key in ("historical_upstream_release_date", "historical_upstream_release_identifier"):
+            self.assertIsNone(received["components"]["gene-ontology"][key], key)
+        self.assertIsNone(
+            received["mechanical_changes"]["go_membership_derivation"][
+                "historical_upstream_release_date"
+            ]
+        )
 
     def test_observed_archive_identity_and_legacy_bounds_remain_separate(self):
         real_source = {

@@ -1634,3 +1634,37 @@ workflow as passed. Strict run 50559555268 at the next metadata-only head
 passed 42 of 44 checks, with duplicate work-package evidence and the same
 formatting hunks outstanding. The final increment repairs those findings;
 its exact source must pass all required hosted gates afresh before merge.
+
+## 27 December — validate the tracked native-reference companion
+
+Continue `WP-T07-PERFORMANCE-RUST-01` in the compatible
+[PR #499](https://github.com/edithatogo/rare-venomics/pull/499) candidate.
+Its preservation evidence records the complete 137-member original archive,
+twelve later source records, all 23 declared export comparisons and independent
+source-specific review. Keep that evidence and its review lineage intact.
+
+The existing preservation tests exercise invented records after loading the
+tracked companion. Add one focused regression in the existing
+[lifecycle test file][tracked-companion-test] that calls the production
+`native_companion` validator on the actual checkout and actual companion bytes.
+Use the fixed original source and inventory, independently hash the companion,
+and verify the returned companion, NOTICE and seven licence texts byte for byte.
+Preserve the existing invented and held-input tests.
+
+This closes a receiving gap between the committed evidence and its existing
+production validator. Reuse that validator and the existing P1/Strict lanes;
+the superseded standalone source-linkage receiver is not part of the candidate.
+The test needs no archive download, publication client or new runtime.
+
+The actual publication, scientific/sample admission, performance acceptance and
+production-default flags must remain false. Historical full-database identities
+and source dates remain unknown. Passing this contract establishes compatibility
+of the retained record; the independent archive and source-specific reviews
+still supply their own evidence. Durable preservation remains subject to its
+existing exact-plan, approval and immutable-readback boundary.
+
+Independent R05 source review found the focused regression satisfactory.
+Hosted execution of the exact candidate, installed-hook replay and
+receiving-main verification remain required before this increment is accepted.
+
+[tracked-companion-test]: ../../../tools/hf-release/tests/test_performance_evidence.py
