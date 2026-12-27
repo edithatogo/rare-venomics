@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "kind": "t09_current_publisher_binding_repair",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_by": "/root/t09_scope_review",
+  "status": "source_prepared_awaiting_independent_delta_review",
+  "intended_map_path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-map.json",
+  "map_storage": "Standalone unreferenced Git blob; not a fourth path in the three-file commit.",
+  "contribution": {
+    "commit": "c3cc42c34b9f430f7bc27955f5f83fc6ea76f3eb",
+    "tree": "118eb89f934e8612a66e69f010a59377d7e8460d",
+    "sole_parent": "c83f449d9552c76c4877328ac6a8afb92273a099",
+    "parent_tree": "20fc37a66e39d4f11319712034963a46d027b8f3"
+  },
+  "files": [
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "before": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9",
+        "size_bytes": 12085,
+        "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da"
+      },
+      "after": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+        "size_bytes": 12085,
+        "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "469a96ddbd19d89125784cd20b8d0f72312d870b",
+        "size_bytes": 9308,
+        "sha256": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+        "size_bytes": 13614,
+        "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "c33ccc2a8a531868c9acad7fe24a11cce6ae264a",
+        "size_bytes": 7446,
+        "sha256": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "4d0aa02403df8d5997dedb4b202958305586b97a",
+        "size_bytes": 7446,
+        "sha256": "78fd8bdf5630095bebf3cf4642f03c5a09214f62ac57f1a7ce2214ee281988a7"
+      }
+    }
+  ],
+  "change_scope": {
+    "verifier": "Only REVIEWED_PUBLISHER_SHA256 changes from 370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab to b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615.",
+    "baseline_publisher_sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+    "baseline_unchanged": true,
+    "parsed_json_changes": {
+      "review": [
+        "reviewed_sha256.tools/hf-release/publisher.py",
+        "publisher_short_read_binding_2026_12_27"
+      ],
+      "bindings": [
+        "lanes.first-results.execution_changes.tools/hf-release/publisher.py.after",
+        "lanes.vit.execution_changes.tools/hf-release/publisher.py.after",
+        "support_bindings.research/qualification/venomics-rerun-2026-12-19/independent-review.json"
+      ]
+    },
+    "historical_storage_appendix_unchanged": true,
+    "historical_reviewer_statements_unchanged": true,
+    "original_before_values_and_output_families_unchanged": true,
+    "execution_change_sets_expanded": false,
+    "support_and_reviewed_code_path_sets_unchanged": true
+  },
+  "current_publisher": {
+    "path": "tools/hf-release/publisher.py",
+    "git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+    "size_bytes": 89509,
+    "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+  },
+  "actual_independent_publisher_source_review": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-short-read-independent-review.json",
+    "git_blob": "fe931a62be40bcd0251fc64f2a73a11a1e7796e7",
+    "size_bytes": 8227,
+    "sha256": "1626283529808533be7ef4ceb640154637a4e97b05dac57e2712113e8b2ed3ab",
+    "reviewer": "/root/t07_next_ready",
+    "status": "source_and_receipt_review_approved_for_hosted_validation",
+    "source_review_complete": true,
+    "tests_executed_by_reviewer": false,
+    "new_source_hosted_test_result": null
+  },
+  "caller": {
+    "path": "scripts/venomics_requalification.py",
+    "git_blob": "4633d486c76a9953373315e7f117c7ed8a00ef7f",
+    "size_bytes": 10385,
+    "sha256": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd"
+  },
+  "caller_inspection": {
+    "mode": "Read-only complete source inspection; no execution.",
+    "exact_addendum_top_level_keys_preserved": true,
+    "exact_support_set_preserved": true,
+    "exact_reviewed_code_set_preserved": true,
+    "current_publisher_after_values_consistent_in_both_lanes": true,
+    "dependent_independent_review_sha256_consistent": true,
+    "historical_freeze_and_complete_output_equality_guards_unchanged": true,
+    "auxiliary_verifier_not_added_to_lane_execution_change_set": true
+  },
+  "unchanged_current_bindings_rehashed": [
+    {
+      "path": ".github/workflows/venomics-first-results.yml",
+      "git_blob": "9123f107509ea48cf9d411b7871c1ac1c9919ee1",
+      "size_bytes": 2986,
+      "sha256": "368659ad71f1fff2e8208ce28c63469f861a9ded3ef248e07dd611de0e812555"
+    },
+    {
+      "path": ".github/workflows/venomics-vit-results.yml",
+      "git_blob": "ddcd363bd496db1c640293621629aa05e2733f82",
+      "size_bytes": 2746,
+      "sha256": "a1f224b39a0a2daadbf9a8276773ec5a709f8c44c7f970077b7107335ed71aff"
+    },
+    {
+      "path": "scripts/tests/test_venomics_first_results.py",
+      "git_blob": "515a00731c2d75c1d8a3378bc281d60c27b2009b",
+      "size_bytes": 19109,
+      "sha256": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242"
+    },
+    {
+      "path": "scripts/tests/test_venomics_requalification.py",
+      "git_blob": "90289d06d485d26696092d9df2fbb8a6ffde6fb0",
+      "size_bytes": 35146,
+      "sha256": "3bd2af00461bdde745dd450d573bce05bd704c798d69329382224073a1bc9cc9"
+    },
+    {
+      "path": "scripts/tests/test_venomics_vit_run.py",
+      "git_blob": "422abc4bb4dac4017e2a9ff58feaba86b0c4c3b7",
+      "size_bytes": 14948,
+      "sha256": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe"
+    },
+    {
+      "path": "scripts/venomics_first_results.py",
+      "git_blob": "562360138ef6cbd6ba07a699300589eeda3af1ad",
+      "size_bytes": 17116,
+      "sha256": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e"
+    },
+    {
+      "path": "scripts/venomics_requalification.py",
+      "git_blob": "4633d486c76a9953373315e7f117c7ed8a00ef7f",
+      "size_bytes": 10385,
+      "sha256": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd"
+    },
+    {
+      "path": "scripts/venomics_vit_run.py",
+      "git_blob": "aa5f93bf5cc65a274552b51883258e9a7fc6c827",
+      "size_bytes": 14533,
+      "sha256": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e"
+    },
+    {
+      "path": "tools/hf-release/pyproject.toml",
+      "git_blob": "953e5bd26bc2f34a3e7873467bb3fa70623b089b",
+      "size_bytes": 499,
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972"
+    },
+    {
+      "path": "tools/hf-release/uv.lock",
+      "git_blob": "36221d1ac922ed3aac6b3ad0cbf59540dbf1c71a",
+      "size_bytes": 252266,
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/README.md",
+      "git_blob": "f4e62a7af21be8409a6464b94965c3d730042995",
+      "size_bytes": 3358,
+      "sha256": "4acd60bea801b98a56d69cd2b4e3769270d6e79ca484eae1d517d6ec40978e63"
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/dependency-review.json",
+      "git_blob": "29b924f138f207dd5a3549b52faca5ed805bdce7",
+      "size_bytes": 2932,
+      "sha256": "9a27ed4df970e3a984cf41763f2bafe504b6efa6cb5911afdb6b39c104679862"
+    }
+  ],
+  "preservation": {
+    "modified": 3,
+    "added": 0,
+    "deleted": 0,
+    "unchanged": 4038,
+    "total": 4041,
+    "complete_remote_parent_and_child_trees_received": true,
+    "child_commit_and_all_three_new_blobs_read_back_exactly": true,
+    "parent_metadata_and_all_unrelated_source_files_preserved": true,
+    "conductor_changed": false,
+    "sast_inventory_changed": false,
+    "workflow_changed": false,
+    "source_tests_changed": false
+  },
+  "validation": {
+    "metadata_and_source_review_only": true,
+    "independent_binding_repair_review": null,
+    "project_or_test_execution": false,
+    "original_payload_requests": false,
+    "refs_changed": false,
+    "workflow_dispatched": false,
+    "new_hosted_check_result": null,
+    "publication_performed": false,
+    "scientific_admission": false,
+    "historical_execution_and_publication_credit_added": false,
+    "required_followup": "Independent exact-delta review, then root's serial integration and the existing hosted checks. This map does not assert that those steps have occurred."
+  }
+}

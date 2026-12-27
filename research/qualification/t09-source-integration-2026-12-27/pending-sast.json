@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "tools/hf-release",
+  "files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/cpic_silver_release.py",
+      "sha256": "fe49be47b01d44389c5c3d4684cb1100f69649b8fdc19b97c47ad268bf90fe87"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "33201ac1ada5a03637759f0abd73a5450d41f3847e76adc867a68ddd6743bc44"
+    },
+    {
+      "path": "tools/hf-release/expression_silver_release.py",
+      "sha256": "4d10b95f52a9a9d5619badd1ebb28800ed2c673ff7db644ad48e857b58684162"
+    },
+    {
+      "path": "tools/hf-release/gold_release.py",
+      "sha256": "0320fb828f079b4637353af2b9d3967bd05984ad106e5352c379b76de4d9cd86"
+    },
+    {
+      "path": "tools/hf-release/graph_release.py",
+      "sha256": "c0c3fc383897dfa915c5ed46ab6cd8d4b47465eef3a46084944f2d3643dd74f3"
+    },
+    {
+      "path": "tools/hf-release/methylation_release.py",
+      "sha256": "79505764dba84d51fe551b14e23921b3a146896fea04f51a39b6283da29d69bf"
+    },
+    {
+      "path": "tools/hf-release/performance_evidence.py",
+      "sha256": "dc1e284712f5c850c72d8665d3f98fe200ee4db040d2faca7c9ff9e53f8353d1"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/pride_preservation_receiving.py",
+      "sha256": "85f28e3fd5bbf1db14ae1bdbb66255dffffa719de61da5e4a29d842fd3bf34be"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "sha256": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d"
+    },
+    {
+      "path": "tools/hf-release/proteomics_silver_release.py",
+      "sha256": "babc87d6b1819d148bb86f50e2b39711bc6c0cb00a57368e6438da5d3641b592"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+    },
+    {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "tools/hf-release/rare_disease_evidence.py",
+      "sha256": "eb7a2bd36d9adeaae98afbefffb74cca2f94cd524906f405e5f77bca4231a5ec"
+    },
+    {
+      "path": "tools/hf-release/reference_evidence.py",
+      "sha256": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c"
+    },
+    {
+      "path": "tools/hf-release/silver_release.py",
+      "sha256": "1ec7f29226e62458412ed1a9b30ed2cffd8165d23630ece4f3adcf604f6fb5f6"
+    }
+  ],
+  "findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "3e189e168a80b1ab41e94beeb8fa086541e33bc3c7ae04d35e752bb4a1a00768",
+      "reason": "Independent reviewer /root/t07_next_ready received bounded diagnostic artifact 17977644703 from Assurance run 52115171760, attempt 1, job 161147203243, evaluation source 00766d610e063f163b3fc20b715cda250ce90146 and exact tree 047ec22397b41ea6a3a27737e9ec4ffda735b57e. All 15 source identities, three actual findings, zero analysis errors, native controls and raw cleanup matched. Publisher source SHA256 9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe added exactly 237 reviewed literal HTTPS routes and four comments; all 19 function bodies remained byte-identical to accepted main. verify_file at line 793 computes only Git-compatible identity with usedforsecurity=False and separately enforces the full expected SHA256 and size. The source review preserves authentication, state, exact manifest bindings, engine 1.33.1, p/python rules, WARNING/ERROR severities, full scan coverage and rejection of every unmatched or stale finding. The independently reviewed successor adds only the explicit tuple[str, ...] annotation to REVIEWED_DATA_SOURCES, with current source SHA256 370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab. This current-source binding remains subject to fresh actual hosted finding equality; no new scan success is asserted and no finding is automatically waived. Independent reviewer /root/t07_next_ready subsequently received actual current-source diagnostic run 52119813589, attempt 1, job 161162021822, artifact 17980545841 (1905 bytes; SHA256 933d98551e3586356d021b79fa401d70e223a4dabde493b6d04199fe283e0113), from evaluation 3d36823a5bfc96c349da8aa2865364102e62e8f4 and exact tree 272aee3ffaa591a8e4f8282dcc7d8c9defa966aa. All fifteen source identities matched, with three actual findings, zero analysis errors, unchanged native controls and complete raw cleanup. All nineteen publisher function bodies and both reviewed expressions remain identical to accepted CF source. This record now binds the observed current-source fingerprint; the failed original equality gate and both historical diagnostics remain retained. The next exact-set gate must still pass without exclusions or automatic acceptance.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/520#issue-7310408543"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "b2ff17d3e9c16b7c6a0a06afd019c54ce38710deca91a69e8263a6779c4ca3a0",
+      "reason": "Independent reviewer /root/t07_next_ready received bounded diagnostic artifact 17977644703 from Assurance run 52115171760, attempt 1, job 161147203243, evaluation source 00766d610e063f163b3fc20b715cda250ce90146 and exact tree 047ec22397b41ea6a3a27737e9ec4ffda735b57e. All 15 source identities, three actual findings, zero analysis errors, native controls and raw cleanup matched. Publisher source SHA256 9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe added exactly 237 reviewed literal HTTPS routes and four comments; all 19 function bodies remained byte-identical to accepted main. bytes_payload at lines 879-881 computes Git-compatible metadata with usedforsecurity=False alongside SHA256 and length; immutable readback separately enforces the expected SHA256 and size. The source review preserves authentication, state, exact manifest bindings, engine 1.33.1, p/python rules, WARNING/ERROR severities, full scan coverage and rejection of every unmatched or stale finding. The independently reviewed successor adds only the explicit tuple[str, ...] annotation to REVIEWED_DATA_SOURCES, with current source SHA256 370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab. This current-source binding remains subject to fresh actual hosted finding equality; no new scan success is asserted and no finding is automatically waived. Independent reviewer /root/t07_next_ready subsequently received actual current-source diagnostic run 52119813589, attempt 1, job 161162021822, artifact 17980545841 (1905 bytes; SHA256 933d98551e3586356d021b79fa401d70e223a4dabde493b6d04199fe283e0113), from evaluation 3d36823a5bfc96c349da8aa2865364102e62e8f4 and exact tree 272aee3ffaa591a8e4f8282dcc7d8c9defa966aa. All fifteen source identities matched, with three actual findings, zero analysis errors, unchanged native controls and complete raw cleanup. All nineteen publisher function bodies and both reviewed expressions remain identical to accepted CF source. This record now binds the observed current-source fingerprint; the failed original equality gate and both historical diagnostics remain retained. The next exact-set gate must still pass without exclusions or automatic acceptance.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/520#issue-7310408543"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "finding_sha256": "297033aab350686e33a9f860d9d4b1beade8166431ba17a250af94f286759420",
+      "reason": "Separate agent /root/p1_lake_graph_engine independently received the successful bounded diagnostic from PR 440 assurance run 50505575197, attempt 1, job 155838333234, on tested source f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1 (the same tree as candidate 94259237810e540d3f5bb8a4598b298f7eb174a6). It verified artifact 17316522657 and its exact projected receipt, ten source files, three findings, zero analysis errors, both unchanged prior fingerprints and completed raw cleanup. This exact warning at line 622 correctly detects SHA-1 use. Its security applicability is absent: download must complete pub.verify_file validation of the fixed size of 21493014 bytes and full SHA-256 before hashlib.sha1(usedforsecurity=False) is constructed. That calculation adds only a historical compatibility comparison with the provider checksum-list entry, whose source file is separately pinned by SHA-256. SHA-1 cannot replace or bypass SHA-256 and size validation. New publication and occupied replay also require full immutable pipeline.remote_bytes and the fixed original SHA-256 and size before publication_verified. The source SHA-256 is 91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05. Preserve the provider's explicitly unknown checksum-algorithm declaration, all rights and scientific holds, engine 1.33.1, p/python selector, WARNING/ERROR severities and scanner exit policy. This independently reviewed disposition is limited to the exact finding. It changes no code and adds no blanket rule exclusion or automatic disposition. The fresh exact-set gate must still match this complete finding and all existing dispositions. Rebound on 27 December 2026 from assurance run 52089638788 / job 161065340756 / artifact 17967669862 (15/15 files scanned, 0 analysis errors, 3 findings, raw_cleanup_complete=true) to unchanged line 638 on current source SHA-256 38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/440#issue-7123332775"
+    }
+  ]
+}

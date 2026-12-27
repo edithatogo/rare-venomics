@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_publisher_binding_repair_independent_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewer": "/root/t07_next_ready",
+  "reviewed_on": "2026-12-27",
+  "status": "approved_for_serial_disjoint_integration_and_hosted_validation",
+  "contribution": {
+    "commit": "c3cc42c34b9f430f7bc27955f5f83fc6ea76f3eb",
+    "tree": "118eb89f934e8612a66e69f010a59377d7e8460d",
+    "sole_parent": "c83f449d9552c76c4877328ac6a8afb92273a099",
+    "parent_tree": "20fc37a66e39d4f11319712034963a46d027b8f3",
+    "author": "/root/t09_scope_review",
+    "map": {
+      "intended_path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-map.json",
+      "git_blob": "899dc7afa85e29677b1cf3e6b249a697346085af",
+      "size_bytes": 9460,
+      "sha256": "47c4155d2b35b8704f7cdd1b4ad2080d4fb3ed5b70619949dcfe3f6a6f493bf5",
+      "included_in_three_path_commit": false
+    }
+  },
+  "original_finding": {
+    "id": "T09-C83-PUBLISHER-BINDINGS-01",
+    "record_path": "research/qualification/t09-source-integration-2026-12-27/current-base-independent-review-c83f449d.json",
+    "git_blob": "f02c4325e1db94fc3937e0bcd5a5694caed912d6",
+    "size_bytes": 13916,
+    "sha256": "6aef5a9776c96c23630b99964e0d150f5d77146fdac52d7049035ea395fb7461",
+    "prior_candidate_finding_remains_historical": true,
+    "resolved_in_this_successor": true
+  },
+  "methods": [
+    "Read the exact remote commit and both complete recursive trees; no truncated listing was accepted.",
+    "Receive all six old/new texts and independently compute UTF-8 sizes and SHA256 in RAM.",
+    "Compare complete JSON deltas and reconstruct each original file exactly after reversing only the stated changes.",
+    "Join the new review SHA256 to the support hash and all three new identities to the child tree and contribution map.",
+    "Compare all twelve unchanged current code/support entries against both tree identities and sizes; no new source-body rehash or execution is claimed.",
+    "Read the source-only appendix against the existing independent publisher review and historical receiving limits."
+  ],
+  "files": [
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "before": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9",
+        "size_bytes": 12085,
+        "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da"
+      },
+      "after": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+        "size_bytes": 12085,
+        "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "469a96ddbd19d89125784cd20b8d0f72312d870b",
+        "size_bytes": 9308,
+        "sha256": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+        "size_bytes": 13614,
+        "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "c33ccc2a8a531868c9acad7fe24a11cce6ae264a",
+        "size_bytes": 7446,
+        "sha256": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "4d0aa02403df8d5997dedb4b202958305586b97a",
+        "size_bytes": 7446,
+        "sha256": "78fd8bdf5630095bebf3cf4642f03c5a09214f62ac57f1a7ce2214ee281988a7"
+      }
+    }
+  ],
+  "exact_delta": {
+    "verifier": {
+      "only_current_reviewed_publisher_pin_changed": true,
+      "before_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+      "after_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+      "baseline_publisher_sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+      "baseline_and_all_other_bytes_unchanged": true
+    },
+    "independent_review": {
+      "changed_fields": [
+        "reviewed_sha256[tools/hf-release/publisher.py]"
+      ],
+      "added_field": "publisher_short_read_binding_2026_12_27",
+      "actual_source_review_git_blob": "fe931a62be40bcd0251fc64f2a73a11a1e7796e7",
+      "historical_storage_appendix_and_reviewer_records_unchanged": true,
+      "reversing_pin_and_removing_new_appendix_reconstructs_exact_old_text": true
+    },
+    "execution_bindings": {
+      "changed_fields": [
+        "lanes.first-results.execution_changes[tools/hf-release/publisher.py].after",
+        "lanes.vit.execution_changes[tools/hf-release/publisher.py].after",
+        "support_bindings[research/qualification/venomics-rerun-2026-12-19/independent-review.json]"
+      ],
+      "new_support_hash": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9",
+      "new_support_hash_matches_actual_review_bytes": true,
+      "reversing_three_pins_reconstructs_exact_old_text": true,
+      "original_before_values_output_families_and_change_sets_unchanged": true
+    },
+    "no_circular_hash_binding_introduced": true,
+    "no_scientific_or_execution_acceptance_added": true
+  },
+  "preservation": {
+    "leaves_before": 4041,
+    "leaves_after": 4041,
+    "modified": 3,
+    "added": 0,
+    "deleted": 0,
+    "unchanged_other_leaves": 4038,
+    "unchanged_current_code_and_support_entries": 12,
+    "incoming_pr524_paths_unchanged": true,
+    "current_conductor_sast_workflows_runtime_tests_pipeline_registry_and_coverage_unchanged": true,
+    "pending_shared_metadata_remains_outside_tree": true,
+    "path_owner": "WP-T09-ENVENOMATION-INTAKE-01/root",
+    "t07_shared_ownership_reclaimed": false
+  },
+  "decision": {
+    "concrete_remaining_delta_findings": [],
+    "exact_three_path_repair_approved": true,
+    "isolated_disjoint_t09_draft_staging_supported_by_current_rules": true,
+    "integration_prerequisites": [
+      "Root must include this exact repair and its independent review in the successor contribution map while retaining the original c83 finding.",
+      "Refresh the proposed current implementation evidence for these three paths; preserve historical execution and baseline identities.",
+      "Keep current T07-owned shared metadata unchanged until its legitimate owner coordinates the exact-source update.",
+      "Obtain existing hosted checks, installed native-hook replay and receiving-main evidence on the final integrated candidate; this review grants no passing check."
+    ],
+    "project_or_test_execution": false,
+    "original_payload_requests": false,
+    "refs_or_prs_changed": false,
+    "workflow_dispatched": false,
+    "hosted_pass_claim": false,
+    "receiving_main_acceptance": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  }
+}
