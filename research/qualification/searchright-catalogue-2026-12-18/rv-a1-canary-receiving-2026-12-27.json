@@ -1,0 +1,81 @@
+{
+  "accession": "GSE191274",
+  "acquisition_authorised": false,
+  "observed_date": "2026-12-27",
+  "publication": false,
+  "pull_requests": {
+    "canary_harness_pr": {
+      "head_sha": "70667f4f65816ca0f35467e5c71659a1c74cb5ff",
+      "merge_commit_sha": "0bab8cfc0ede361d783a4e68c44c4a0c0db75419",
+      "number": 500
+    },
+    "resolver_pr": {
+      "head_sha": "99282f08d0d8fb06087ddd2f4d78700a2edd6cdf",
+      "merge_commit_sha": "48c7a8665195eed48530cf41cd6f997c4edb84a0",
+      "number": 469
+    }
+  },
+  "record_type": "rv_a1_canary_receiving",
+  "review_basis": "Independent read-only agent reviews on PR #500 (inherited model family; not human or heterogeneous-model review) plus live receiving-main executions 52055570390 and 52080559402.",
+  "runs": [
+    {
+      "accession": "GSE191274",
+      "acquisition_authorised": false,
+      "artifact_id": 17954526338,
+      "artifact_name": "rv-a1-canary-receipt-0bab8cfc0ede361d783a4e68c44c4a0c0db75419-52055570390-1",
+      "crc_valid": true,
+      "event": "push",
+      "evidence_sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060",
+      "job_id": 160956465537,
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "member": "rv-a1-canary-receipt.json",
+      "member_sha256": "b11470d8cf0e7a44eb62c69bece2703bfa79d6239cc3f5c1e4819161f479e675",
+      "member_size_bytes": 2715,
+      "publication": false,
+      "registration_id": "2026-12-10-rare-disease-processed-originals",
+      "rights_registry_pointer": "/datasets/5",
+      "run_id": 52055570390,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52055570390",
+      "scientific_admission": false,
+      "selected_file_bytes": 4175499,
+      "selected_file_sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+      "source_revision": "0bab8cfc0ede361d783a4e68c44c4a0c0db75419",
+      "status": "rv_a1_canary_verified",
+      "workflow": ".github/workflows/catalogue-source-refresh.yml",
+      "zip_sha256": "a71d217ebcf68e0eb841208cadb780d4e95917b9cbd90c6470dac93c4810b55a",
+      "zip_size_bytes": 1016
+    },
+    {
+      "accession": "GSE191274",
+      "acquisition_authorised": false,
+      "artifact_id": 17965611639,
+      "artifact_name": "rv-a1-canary-receipt-4eba5f99f8baafe17b5b697af8642aaddc7c5eb6-52080559402-1",
+      "crc_valid": true,
+      "event": "push",
+      "evidence_sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060",
+      "job_id": 161043518452,
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "member": "rv-a1-canary-receipt.json",
+      "member_sha256": "a6593e3fdd70968b65421b08ab1903d993b042fa667da1014765767e227ece7d",
+      "member_size_bytes": 2715,
+      "publication": false,
+      "registration_id": "2026-12-10-rare-disease-processed-originals",
+      "rights_registry_pointer": "/datasets/5",
+      "run_id": 52080559402,
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52080559402",
+      "scientific_admission": false,
+      "selected_file_bytes": 4175499,
+      "selected_file_sha256": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+      "source_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+      "status": "rv_a1_canary_verified",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "zip_sha256": "a87f8bd8ee9a86dfa89c99600ff03da4a78b7ead4d5c5cc762ecee3b4d3b8a79",
+      "zip_size_bytes": 1017
+    }
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "status": "rv_a1_canary_verified",
+  "synthetic_fixture_note": "Searchright-shaped matching and mismatched observations in the canary are invented synthetic fixtures, not newly received producer observations.",
+  "work_package_id": "WP-T08-SEARCHRIGHT-CATALOGUE-01"
+}
