@@ -178,7 +178,6 @@
         "tools/hf-release/tests/test_cpic_silver_release.py",
         "tools/hf-release/tests/test_expression_silver_release.py",
         "research/qualification/silver-multimodality-2026-12-26/",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         ".github/workflows/t02-selected40-bundle-check.yml",
         ".github/workflows/t01-lysosomal-metadata-search.yml",
         ".github/actionlint.yaml",
@@ -891,6 +890,7 @@
     "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
     "Received PR #506 at 4eba5f99f8baafe17b5b697af8642aaddc7c5eb6, tree d73d9440c94aa1d939381366201dac75000f273b. Verified 13 changed blobs and Strict runs 52077942360 and 52080559345. Return only Assurance and T08 package record edits to the Assurance integrator. T08 retains preservation and T09 record ownership. No new authority over intake, restricted references or publishing.",
+    "After preservation receiving in PR #506, transfer only the T09 package record to the aggregate intake integrator. Keep all source, rights, disclosure, private retention and registration checks. No additional contact records, participants or assays are admitted.",
     "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4."
   ],
   "pull_request": 506
