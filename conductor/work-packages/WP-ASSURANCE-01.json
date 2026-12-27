@@ -14,7 +14,7 @@
   ],
   "integrator": "root",
   "branch": "fix/bounded-advisory-package-views-20261227",
-  "pull_request": null,
+  "pull_request": 507,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -328,8 +328,6 @@
         "scripts/advisory_public_snapshot.py",
         "scripts/advisory_reranker.py",
         "scripts/tests/test_advisory_public_snapshot.py",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "research/qualification/advisory-package-view-2026-12-27/README.md",
         "research/qualification/advisory-package-view-2026-12-27/qualification.json",
         "research/qualification/advisory-package-view-2026-12-27/review.json",
@@ -788,6 +786,7 @@
     "The public comparison uses reviewed repository engineering metadata only on an explicit protected-main dispatch. It cannot alter triage, scientific readiness, access terms or the earlier public qualification controls. The separate shared pilot does not qualify the gated biomedical encoder.",
     "27 December 2026. Received PR #505 engineering changes at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. All 14 changed blobs matched. PR Strict 52073312439 verified the native hook. Main Strict 52075173471 matched the same tree and all 44 checks. The other engineering runs 52075173353, 52075173355, 52075173358, 52075173400, 52075173439, 52075173653 succeeded. Protected dispatch 52075612067 succeeded and reported artifact 17962921080. Assurance retains the comparison and all qualification decisions. Preserve the failed dispatches 52066925227 and 52071049020. Publisher 52070999114 on the earlier #504 verified 354 Bronze objects and left full source coverage unresolved.",
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
-    "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only."
+    "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only.",
+    "Received the advisory package fix and public comparison in PR #507 at 444a1a1a0ef3c52787e350ed93b3db7f1516e482, tree a3849efb8021411bfc115d402a8f5d4d2599713a. Strict runs 52084955526 and 52086380543 and 13 changed blobs were verified. The controlled panel informs an advisory decision only. Transfer the three active package records to the T09 integrator for serial reconciliation of issue #461."
   ]
 }

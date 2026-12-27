@@ -11,6 +11,7 @@ on:
       - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
+      - scripts/tests/meth_enrichment_known_truth.R
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -28,6 +29,7 @@ on:
       - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
+      - scripts/tests/meth_enrichment_known_truth.R
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -177,7 +179,8 @@ jobs:
       - name: Build unchanged scientific APIs with diagnostic symbols
         run: |
           set -euo pipefail
-          rustup toolchain install 1.95.0 --profile minimal
+          rustup toolchain install 1.95.0 --profile minimal --component rustfmt
+          cargo +1.95.0 fmt --manifest-path tools/sesame-rs/Cargo.toml --all -- --check 2>&1 | tee artifacts/performance-profiles/rust-format.log
           cargo +1.95.0 build --release --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-enrichment --example qualify_enrichment -p meth-qc --features idat --example array_fixture
           rustc +1.95.0 --version --verbose > artifacts/performance-profiles/compiler.txt
           sha256sum tools/sesame-rs/target/release/examples/qualify_enrichment tools/sesame-rs/target/release/examples/array_fixture > artifacts/performance-profiles/binaries-sha256.txt
@@ -491,6 +494,13 @@ jobs:
               printf "original_status=%s\nexport_status=%s\n" "$original_status" "$export_status" > /output/enrichment-execution.txt
               test "$original_status" -eq 0
               test "$export_status" -eq 0
+              known_truth_status=0
+              timeout --signal=TERM --kill-after=10s 600s \
+                Rscript --vanilla /production-scripts/tests/meth_enrichment_reference.R \
+                  --known-truth /output/meth-enrichment-known-truth \
+                > /output/known-truth-native.log 2>&1 || known_truth_status=$?
+              printf "known_truth_status=%s\n" "$known_truth_status" > /output/known-truth-execution.txt
+              test "$known_truth_status" -eq 0
             ' || status=$?
           docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
           exit "$status"
@@ -517,6 +527,85 @@ jobs:
           value = receive_r_profile(Path("artifacts/reference-qualification/enrichment-profile"))
           Path("artifacts/performance-profiles/r-enrichment.json").write_text(
               json.dumps(value, indent=2, allow_nan=False) + "\n")
+          PY
+      - name: Receive every planned known-truth trial through the existing Rust example
+        id: known-truth-receiver
+        if: always() && steps.native-reference.outcome != 'skipped'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 180s \
+            tools/sesame-rs/target/release/examples/qualify_enrichment \
+              --known-truth artifacts/reference-qualification/meth-enrichment-known-truth \
+            > artifacts/reference-qualification/known-truth-rust.log 2>&1
+      - name: Expose bounded known-truth receiving summaries
+        if: always()
+        env:
+          ENRICHMENT_NATIVE_OUTCOME: ${{ steps.native-reference.outcome }}
+          ENRICHMENT_RECEIVER_OUTCOME: ${{ steps.known-truth-receiver.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          directory = Path("artifacts/reference-qualification/meth-enrichment-known-truth")
+          directory.parent.mkdir(parents=True, exist_ok=True)
+          receipt = {
+              "schema": "meth-enrichment-known-truth-execution-v1",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "native_step_outcome": os.environ["ENRICHMENT_NATIVE_OUTCOME"],
+              "receiver_step_outcome": os.environ["ENRICHMENT_RECEIVER_OUTCOME"],
+              "planned_cases": 3072,
+              "planned_set_outcomes": 33792,
+              "actual_observation_counts_inferred": False,
+              "statistical_assessment": "read_separate_primary_receipt_if_available",
+              "scientific_admission": False,
+              "sample_admission": False,
+              "performance_acceptance": False,
+              "production_default_changed": False,
+              "replacement_qualification": False,
+              "summaries": {},
+          }
+          exit_path = directory.parent / "known-truth-execution.txt"
+          receipt["native_mode_exit_record"] = (
+              exit_path.read_text() if exit_path.is_file() else None
+          )
+          print("known-truth receiving source:", os.environ["GITHUB_SHA"])
+          for name in (
+              "metadata.tsv",
+              "known-truth-summary.tsv",
+              "known-truth-primary.tsv",
+              "rust-known-truth-receipt.tsv",
+          ):
+              path = directory / name
+              if not path.is_file():
+                  receipt["summaries"][name] = {"status": "not_produced"}
+                  print(name, "not produced; inspect the retained execution logs")
+                  continue
+              if path.is_symlink() or path.stat().st_size > 32768:
+                  raise ValueError("invalid bounded receiving summary")
+              raw = path.read_bytes()
+              binding = {"size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+              receipt["summaries"][name] = {"status": "observed", **binding}
+              print(name, "bytes", len(raw), "sha256", binding["sha256"])
+              print(raw.decode("utf-8"))
+          receipt["planned_ledgers_present"] = {
+              name: (directory / name).is_file()
+              for name in ("planned.tsv", "planned-results.tsv")
+          }
+          complete = (
+              receipt["native_step_outcome"] == "success"
+              and receipt["receiver_step_outcome"] == "success"
+              and all(item["status"] == "observed" for item in receipt["summaries"].values())
+          )
+          receipt["execution_status"] = (
+              "completed_receiving" if complete else "incomplete_or_failed_no_support"
+          )
+          text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          (directory.parent / "known-truth-receiving-status.json").write_text(text)
+          print(text)
           PY
       - name: Diagnose fixed native tail residuals with an independent high precision test oracle
         # The complete-family receiver owns authoritative exchange validation.
@@ -550,6 +639,10 @@ jobs:
           path: |
             artifacts/performance-profiles
             artifacts/reference-qualification/meth-enrichment
+            artifacts/reference-qualification/meth-enrichment-known-truth
+            artifacts/reference-qualification/known-truth-*.log
+            artifacts/reference-qualification/known-truth-execution.txt
+            artifacts/reference-qualification/known-truth-receiving-status.json
             artifacts/reference-qualification/enrichment-execution.txt
             artifacts/reference-qualification/enrichment-*.tsv
             artifacts/reference-qualification/reactome-*.tsv

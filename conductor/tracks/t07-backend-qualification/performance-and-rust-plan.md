@@ -1819,7 +1819,9 @@ The correction changes no production numerical method, native fixture, backend,
 tolerance, dependency or workflow. Existing Cargo workspace tests, P1 compiler
 and architecture cells, full Strict verification, independent review, actual
 installed-hook replay and receiving-main checks qualify the exact candidate.
-A source edit alone is not a passing execution receipt.
+A source edit alone is not a passing execution receipt. The separate known-truth
+extension below adds a bounded workflow mode without changing the production
+numerical method.
 
 ### Ownership and retained decisions
 
@@ -1843,3 +1845,124 @@ All canonical milestone states, original residuals and scientific/sample,
 performance and production-default holds remain unchanged. Broader P01-P12
 completion still requires its actual evidence, including a justified update
 and eligible dated observations.
+
+### Observation prerequisite found during this continuation
+
+The [frozen limma contract][t07-window-contract] requires the earliest scheduled
+run, including failure, as its source anchor. It retains all failed dates and
+requires a new prospective window after source, runtime or protocol changes.
+
+The 27 December inspection found seven original scheduled attempts for
+20-26 December, all on source
+`7445a20f8f0bfd8c8c40d488af93c780fd6afcf5`. Three aggregate jobs passed;
+four failed. These provider outcomes are not certified qualifying days.
+The [20 December aggregate][t07-window-anchor] failed on a provider HTTP403
+before the source writes `cohort.json`. Its one-file, 210-byte artifact
+17360397405 retains the failure; the missing initial closure is inferred from
+that log and the unchanged exception path, not from a fabricated assessment.
+The [25 December][t07-window-25] and [26 December][t07-window-26] aggregates
+rejected `unqualified_provider_assignment` after each lost a measurement block.
+
+Limma subsequently received transport retry changes on main
+`af940bcb0c1716c324f662d7c7f19b85115602ea`. Under the unchanged assessment,
+later observations on that source receive `source_revision_drift` against the
+original anchor. Preserve every original run and the scheduled final assessment.
+Neither waiting until 3 January nor rerunning an old date repairs these holds.
+The separate limma owner must receive any new prospective window on its
+qualified, frozen source; this T07 correction changes no limma source, schedule,
+observation or assessment.
+
+[t07-window-contract]: https://github.com/edithatogo/limma-rust/blob/7445a20f8f0bfd8c8c40d488af93c780fd6afcf5/conductor/tracks/lm02_consumer_20261122/plan.md
+[t07-window-anchor]: https://github.com/edithatogo/limma-rust/actions/runs/50607106263/job/156171058253
+[t07-window-25]: https://github.com/edithatogo/limma-rust/actions/runs/51770961375/job/160065961143
+[t07-window-26]: https://github.com/edithatogo/limma-rust/actions/runs/51931393893/job/160561637307
+
+## 27 December — bounded probe-aware known-truth experiment
+
+### Prospectively fixed question and design
+
+Extend the existing original-R exporter and Rust qualification example with
+an explicit `--known-truth` mode. The original 4,000-CpG GO/Reactome exchange
+retains its arguments, numerical exports, complete families and acceptance
+boundary. New run metadata records the revised exporter source hash; historical
+archived outputs and the PR501 companion remain unchanged.
+The new output directory is separate and contains invented probe relationships,
+selected CpGs, native results and complete planned-case dispositions.
+
+Use 128 genes and four layouts: eight private probes per gene; alternating
+two/fourteen private probes; and shared-probe counterparts of those two layouts.
+Each shared counterpart replaces one private probe per gene with one probe
+shared by its consecutive four-gene block. Shared layouts therefore contain
+928 distinct probes and 1,024 gene/probe pairs. Equivalent counts are 7.25 in
+the balanced shared layout and 1.25/13.25 in the combined layout; the latter
+retains raw gene/probe counts of two/fourteen. Native mapping must verify those
+identities and denominators. The target genes 1-16 align with complete shared
+blocks and have no shared-probe effect spillover.
+
+Choose unambiguous symbols and Entrez IDs deterministically from the pinned
+native database before outcomes, then use them to label invented relationships.
+Resolve and compare the intended mapping with the original native annotation
+flattener. These labels do not make the invented relationships biological
+annotations.
+
+Predeclare eleven sets: eight disjoint blocks, a half-overlapping set, and
+high/low probe-count strata. Independent uniform CpG scores generate the global
+null. For target genes, squaring those scores defines the weak effect and
+raising them to the fifth power defines the strong effect. Compare a fixed
+0.05 threshold with a fixed top-five-percent selection rule, with deterministic
+tie handling. Keep the same underlying draws for declared paired comparisons.
+
+| Cell family | Layout and selection | Planned trials |
+| --- | --- | ---: |
+| Global null | Each of four layouts, fixed threshold | 4 x 512 |
+| Global null | Combined probe-number/shared layout, fixed top five percent | 512 |
+| Weak and strong effects | Combined layout, each selection rule | 4 x 128 |
+| Total | Nine fixed cells | 3,072 |
+
+Every planned trial and each of its eleven set outcomes remains represented:
+3,072 cases and 33,792 outcomes. Errors, undefined native results and unrun
+budget-limited cases retain explicit statuses. No failed case is dropped,
+relabelled as a negative result or retried to improve the statistical outcome.
+
+### Primary inference and separate Rust comparison
+
+The original unmodified `gsameth` is the sole primary statistical method.
+There are seven primary endpoints: family rejection risk in the five complete
+null cells and target-set power in the two strong-effect cells. Under the
+complete null only, any BH rejection is also the family false-discovery event.
+Off-target sets in an effect scenario are not asserted to be competitive-null
+FDR controls.
+
+Use two-sided exact binomial intervals with tail probability `0.05 / 14`
+for each of these seven endpoints, giving a Bonferroni simultaneous family.
+The practical null-risk ceiling is 0.075, explicitly 2.5 percentage points above
+the nominal 0.05. It is not a claim of exact nominal calibration. The
+strong-target power floor is 0.80. Prespecify support, falsification and
+inconclusive dispositions from those intervals; incomplete execution prevents
+support. Treat unknown outcomes as failures or successes when constructing
+worst-case lower/upper bounds. Report weak effects and paired discordances
+separately, with pointwise intervals and complete matched denominators.
+
+The Rust native-tail receiver supplies separately assessed concordance of the
+full named mapping, numerical intermediates and complete-family outputs.
+Its agreement is checked, not assumed. The standalone recurrence remains a
+secondary diagnostic with replacement qualification false. Its descriptive
+outcomes do not inherit the seven-endpoint primary inference or scientific
+admission.
+
+### Execution and receiving
+
+Run only on the existing standard hosted P1 job. After the original native
+exchange has been exported, reuse the same installed R container for the
+new mode. Retain the fixed source and package identities and original native
+function bodies. A 540-second internal work budget leaves time to record
+unrun cases and summaries before the outer 600-second deadline. The Rust
+receiver has its own 180-second bound. The existing 45-minute job limit remains
+unchanged; historical runtime is planning evidence, not a runtime guarantee.
+
+Use the existing artifact upload for the separate known-truth directory,
+execution status and both logs. No new dependency, publisher, runner,
+benchmark engine or production method is introduced. A completed experiment
+can report falsification or uncertainty; neither outcome is converted into a
+method acceptance. Independent source review, existing hosted qualification
+and receiving of the actual results precede any bounded conclusion.
