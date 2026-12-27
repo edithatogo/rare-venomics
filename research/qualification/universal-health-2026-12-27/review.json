@@ -1,0 +1,154 @@
+{
+  "scope": "Local adoption of the published shared health action, preservation of reviewed sources, link repair and retirement of the completed one-shot branch cleanup.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_prune_workflow.py",
+    "scripts/tests/test_actionlint_self_repository.py",
+    "scripts/tests/test_a02_supply_chain_audit.py"
+  ],
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Independent report review of the 18 converted tables and two shorter headers. Rechecked 312 data cells, 44 T02 counts and 24 post-warmup T07 readings."
+    },
+    {
+      "role_id": "R05",
+      "reviewer": "conductor_toxicology_evidence",
+      "mode": "Static table review on the earlier layout patch. Confirmed all 312 data cells across 18 tables."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Read-only central adoption, parser, evidence disposition, historical repair and retirement review. Checked original sources, four references, three replacement digests and all 13 internal document targets."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Checked provider and source identities, signature chain, native controls and local reports. The manually disabled repository assurance job was not enabled."
+    }
+  ],
+  "decision": "The candidate is eligible for current-base integration. The subsequent provider reactivation, additional required checks and wider assurance outcomes remain separate.",
+  "adversarial_findings": [
+    "A working parser can still leave a broken historical evidence chain.",
+    "A completed one-time action can run again when edited.",
+    "A full local history may lack the release tag."
+  ],
+  "strongest_alternative_explanation": "The RepoHealth improvement resulted from a change in local tag availability. It is not evidence of a new release or an improvement to the code.",
+  "attempted_falsification": [
+    "Check the original commits and every preserved copy against both the original package and the updated implementation.",
+    "Exercise missing immutable targets, invalid workflow syntax, parser configuration and local fixture failures. Compare the two same-tree RepoHealth reports."
+  ],
+  "decision_impact": "Retain all native notes, warnings and unresolved format findings. The later external reactivation and failed main observations are recorded separately. No provider setting change by the reviewers. No promotion of the parent milestones.",
+  "limitations": [
+    "The checks used a local integration preview. Later hosted, accepted and release identities must be independently verified.",
+    "The shared action checks the two pinned Git objects only. No content inspection of those external repositories is claimed."
+  ],
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "universal-health-2026-12-27",
+  "candidate_revision": "b6683022e6c97efe99fadcad6694c754cdc48758",
+  "base_revision": "444a1a1a0ef3c52787e350ed93b3db7f1516e482",
+  "candidate_kind": "Combined provisional tree with changes to historical bindings. The twenty-two implementation paths in this review exclude queued package metadata. Later integration has its own tree and receipts.",
+  "reviewed_sources": {
+    ".github/actionlint.yaml": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103",
+    ".github/health-immutable-markdown.json": "f79371aae94d37cb739e2245a1b0ea3dfc28fc2dd1fdcf30518c06f2195a796a",
+    ".github/workflows/a07-operational-telemetry.yml": "5d17016971e4dc7727b6f0ada97733c0ca88caaa033423072434eb64c3d8525d",
+    ".github/workflows/merge-conflict-reconcile.yml": "ea35307d3cf5de4bd200b4b9a5ddfe3ccab943b5beb540e9d352e19300ca8717",
+    ".github/workflows/repository-assurance.yml": "2fbddb18ee57c2293f4635557a8fdff95f610a378b6d90c0e6b7597a6b4fd474",
+    "_typos.toml": "21bbf63ac21fb5d12773db4a7878aadf6ca45d04de0d681e5ff53feafb19556b",
+    "conductor/tracks/t06-toxin/dynamics-evaluation.md": "749a351faf2cb7bcb5066601d0cb30d79b5d659b13faf8db3b914cfdbd5469a4",
+    "conductor/tracks/t06-toxin/index.md": "90c5835515da2a32126d62e9317776c8407d647d5621c1b233cfde86e2a410c6",
+    "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md": "e452c2b726d38ea4af38212b4f0c67bbb226de642695c92aa61afbeb85a5a881",
+    "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md": "46296158cd36525fd10d43c5be8e3bb971e4c5ddb376e44b616b4d6b0481ee7c",
+    "research/ci-plan.md": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe",
+    "research/qualification/merged-branch-maintenance-2026-11-24.md": "2a8ce4e31634a76e43039044a551bfd000b6b23b6f892426c9d0fc13ba06ea26",
+    "research/qualification/public-context-silver-2026-12-23/README.md": "60f7dfb6aa578779cbf2a1a13c71e987d1e80e0fd57982fb4e75c34c84c41371",
+    "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac",
+    "research/qualification/universal-health-2026-12-27/prior-source/ci-plan.md.txt": "3da34b1073eedf6edfb2add9d92d7e7f6e7a38e32294688a6b29dd9c354a42e7",
+    "research/qualification/universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt": "bf3bb76899060e1a6500ee60349b0a004530d099aa407e8d69dceaf4e4f999f2",
+    "research/qualification/universal-health-2026-12-27/prior-source/test_actionlint_self_repository.py.txt": "741c41cedcc9e82afd3337988ac4e78ce749ea866f631295abed613cea2278cf",
+    "scripts/bootstrap.py": "ae497745fecc37171d888adba85ba0789c3e957ecf9e5ee4f298015ae539c970",
+    "scripts/tests/test_a02_supply_chain_audit.py": "471be2095dcdd95f622b497d0de745d69d508bc589351db98776efb9a68cc17f",
+    "scripts/tests/test_actionlint_self_repository.py": "8386af690fb6beccc6af2376da4c1734d18ca8863f3c24c62a15d3986f723908",
+    "scripts/tests/test_prune_workflow.py": "c6e94d885dcb41d7b93c41a59ce876a0484de2cc000cb82c33b999190c40a43c",
+    "tools/assurance-fair/howfairis-compat/README.md": "e0dbf954a961044710c420a2fb20dba109529db3b918c9abf63f9bb9f7591002"
+  },
+  "tracked_diff_sha256": "3c89101cdb22f69aca6da6b896c81c49ddc1cf31c3ff07fd491ff1fd07be94bf",
+  "execution_mode": "Read-only agent reviews and integrator execution. The agents share a model family. No external or human approval is implied.",
+  "findings": [
+    {
+      "id": "UH1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Do the historical records still verify?",
+      "evidence": "qualification.json",
+      "observation": "Four references still pointed to three replaced files in the original integration preview.",
+      "interpretation": "The changed files invalidated past evidence.",
+      "recommended_action": "Preserve all three exact sources and rebind the four original digests. Bind current implementations separately. All ten follow-up checks passed.",
+      "status": "resolved"
+    },
+    {
+      "id": "UH2",
+      "role_id": "integrator",
+      "severity": "major",
+      "claim_or_check": "Is a second external Git object accepted by the published consumer?",
+      "evidence": "repository-assurance.yml",
+      "observation": "The former central action supported one declared Git object. The reviewed project has two.",
+      "interpretation": "Omitting either object makes the existing check stop.",
+      "recommended_action": "Adopt the independently published central change and test both pins without claiming any content coverage inside them.",
+      "status": "resolved"
+    },
+    {
+      "id": "UH3",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Are the table pairs still interpretable?",
+      "evidence": "qualification.json",
+      "observation": "Short headings alone could hide the cohort or implementation being counted.",
+      "interpretation": "The row order and all four measured columns must remain clear.",
+      "recommended_action": "Define the headings in the reports. Recheck all 44 counts and 24 post-warmup readings against the records. Preserve the acceptance limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "UH4",
+      "role_id": "integrator",
+      "severity": "major",
+      "claim_or_check": "Should an old branch cleanup run again after routine maintenance?",
+      "evidence": "scripts/tests/test_prune_workflow.py",
+      "observation": "The approved operation was complete. Two later edits triggered the same allowlist.",
+      "interpretation": "A retained active job also left the only A02 checkout finding.",
+      "recommended_action": "Move the exact source out of the active workflow set. Check the archived bytes and exercise the local tests. No branch operation is authorised by this repair.",
+      "status": "resolved"
+    },
+    {
+      "id": "UH5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Do all internal source links resolve?",
+      "evidence": "qualification.json",
+      "observation": "Thirteen definitions caused 26 A03 findings.",
+      "interpretation": "Each link must remain local and keep the original target.",
+      "recommended_action": "Use repository-relative references. All 13 retained Git objects and the archived fixture link resolve.",
+      "status": "resolved"
+    }
+  ],
+  "integration_review": {
+    "incoming_revision": "5295324c9b7d3dd90c51013abae1baf1c218bd6b",
+    "evidence": "wave-integration.json",
+    "scope": "Existing compatibility declarations and workflow handoff. Static verification only. No new reports, raw diagnostics or provider changes.",
+    "roles": [
+      {
+        "role_id": "R04",
+        "reviewer": "conductor_rd_evidence",
+        "observation": "Compared prior reviews 425 and 440. The two Git format routines remain unchanged. File size and SHA-256 stay mandatory. The provider list parser permits its first-line header and still requires one selected match. Both the list and payload have independent strong digest pins. No release or disclosure approval."
+      },
+      {
+        "role_id": "R06",
+        "reviewer": "conductor_assurance_evidence",
+        "observation": "Compared all three bounded receipts. Each matched all 15 file digests and three previously reviewed identities. Retain both cache restrictions, both parser snapshots and the new manifest digest. No current hosted acceptance."
+      }
+    ],
+    "response": "Kept the incoming workflows and reviewed inventory byte for byte. Bound the new digest, preserved both parser snapshots and kept the original engineering review separate."
+  }
+}

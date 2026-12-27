@@ -1,6 +1,7 @@
-"""Exercise the trusted-main cleanup against real squash history and Git leases."""
+"""Exercise the retired cleanup fixture against local squash history and Git leases."""
 
 import copy
+import hashlib
 import json
 import os
 import shutil
@@ -19,8 +20,16 @@ class PruneWorkflow(unittest.TestCase):
             self.assertIsNotNone(shutil.which(tool), f"Linux workflow test requires {tool}")
         real_git = shutil.which("git")
         assert real_git is not None
+        root = Path(__file__).resolve().parents[2]
+        self.assertFalse((root / ".github/workflows/prune-merged-20261124.yml").exists())
         workflow = (
-            Path(__file__).resolve().parents[2] / ".github/workflows/prune-merged-20261124.yml"
+            root
+            / "research/qualification/universal-health-2026-12-27"
+            / "prior-source/prune-merged-20261124.yml.txt"
+        )
+        self.assertEqual(
+            hashlib.sha256(workflow.read_bytes()).hexdigest(),
+            "bf3bb76899060e1a6500ee60349b0a004530d099aa407e8d69dceaf4e4f999f2",
         )
         script = textwrap.dedent(workflow.read_text().split("        run: |\n", 1)[1])
         before, allowlist = script.split("done <<'APPROVED'\n", 1)

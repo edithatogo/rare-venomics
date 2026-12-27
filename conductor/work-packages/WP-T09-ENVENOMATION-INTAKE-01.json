@@ -133,7 +133,6 @@
         "tools/hf-release/pride_search_evidence.py",
         "scripts/ena_source_inventory.py",
         "scripts/tests/test_ena_source_inventory.py",
-        ".github/workflows/repository-assurance.yml",
         "scripts/dataset_backup_inventory.py",
         "scripts/tests/test_dataset_backup_inventory.py",
         "scripts/medallion_live_checks.py",
@@ -160,13 +159,9 @@
         "research/registries/discovery-intake-latest.json",
         "scripts/bronze_study_check.py",
         "scripts/tests/test_bronze_study_check.py",
-        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         ".github/workflows/rare-disease-foundations.yml",
         "research/releases/2026-12-26-bronze-inventory/",
         ".github/workflows/v01-public-source.yml",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/qisu-context-2026-12-27/README.md",
         "research/qualification/qisu-context-2026-12-27/qualification.json",
         "research/qualification/qisu-context-2026-12-27/review.json",
@@ -964,7 +959,9 @@
     "Following PR 496, root transfers only .github/opengrep-reviewed-findings.json to T08 for the Gold adapter source digest. No change to Bronze acquisition, analysis gates or reviewed findings. The shared publisher evidence also binds the new Gold dry receipt argument. All non-Gold jobs retain their original bytes.",
     "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds.",
     "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
-    "QISU is one of 40 public catalogue entries under #461 and cannot change the fixed 18-source denominator under #398. No publishing, participant processing, linkage, resource substitution, contact disclosure, release approval or inference. The previous T09 candidate #493 and the shared publisher retain their original scope. New ownership is limited to these inputs and the three affected package records."
+    "QISU is one of 40 public catalogue entries under #461 and cannot change the fixed 18-source denominator under #398. No publishing, participant processing, linkage, resource substitution, contact disclosure, release approval or inference. The previous T09 candidate #493 and the shared publisher retain their original scope. New ownership is limited to these inputs and the three affected package records.",
+    "Transfer the repository health declaration and T07 record to the medallion integrator for the shared health repair. Do not change the provider workflow setting. Source and scientific gates remain unchanged.",
+    "Received PR #508 at 43940f84ddb10a487c51e3c16087279de9330faf, tree 50180cb2ff03ae3eb8c9c75464194797b550c4bf. Verified PR Strict 52089354556, main Strict 52090791268 and all nine changed blobs. The separate QISU review 52092916707 received two catalogue responses but could not confirm the edition. Neither workbook was requested. No publication or admission."
   ],
-  "pull_request": null
+  "pull_request": 508
 }

@@ -1,4 +1,4 @@
-"""One reviewed self-repository call remains compatible with the pinned parser."""
+"""Verify the shared parser on calls to the reviewed self-repository workflow."""
 
 from __future__ import annotations
 
@@ -81,19 +81,47 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
             with self.subTest(reference=replacement), self.assertRaises(AssertionError):
                 self.assert_current_call(workflow.replace(REFERENCE, replacement, 1))
 
-    def test_pinned_parser_error_is_reproduced_and_only_then_accepted(self):
+    def test_shared_parser_resolves_immutable_calls_without_exclusions(self):
         version = subprocess.check_output([str(self.tool), "-version"], text=True)
-        self.assertEqual(version.splitlines()[0], "1.7.12")
+        self.assertEqual(version.splitlines()[0], "actionlint.kjanat.dev 1.17.1")
+        target = self.root / ".github/workflows/catalogue-source-refresh.yml"
+        target.write_text(
+            "on: workflow_call\njobs:\n  check:\n    runs-on: ubuntu-latest\n"
+            "    steps:\n      - run: echo fixture\n"
+        )
         for path in CALLER_SPELLINGS:
-            with self.subTest(path=path):
-                rejected = self.lint(path=path, configured=False)
-                self.assertNotEqual(rejected.returncode, 0)
-                self.assertIn(f'reusable workflow call "{REFERENCE}"', rejected.stdout)
-                self.assertIn("[workflow-call]", rejected.stdout)
-                accepted = self.lint(path=path)
-                self.assertEqual(accepted.returncode, 0, accepted.stdout)
+            for configured in (True, False):
+                with self.subTest(path=path, configured=configured):
+                    result = self.lint(path=path, configured=configured)
+                    self.assertEqual(result.returncode, 0, result.stdout)
 
-    def test_changed_references_do_not_match_the_compatibility_rule(self):
+    def test_low_trust_call_requires_bounded_cache_access(self):
+        self.lint()
+        path = self.root / CALLER
+        workflow = path.read_text().replace("on: workflow_dispatch", "on: issues")
+        workflow = workflow.replace(
+            REFERENCE, "example/project/.github/workflows/example.yml@" + "a" * 40
+        )
+
+        def check(text):
+            path.write_text(text)
+            return subprocess.run(
+                [str(self.tool), "-shellcheck=", CALLER],
+                cwd=self.root,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                check=False,
+            )
+
+        rejected = check(workflow)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("[cache-call-unrestricted]", rejected.stdout)
+        for mode in ("read", "none"):
+            result = check(workflow.replace("    uses:", f"    cache-mode: {mode}\n    uses:"))
+            self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_changed_references_must_resolve(self):
         for reference in (
             "$/.github/workflows/unreviewed.yml",
             "$/.github/workflows/catalogue-source-refresh.yaml",
@@ -105,7 +133,7 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0, result.stdout)
                     self.assertIn("[workflow-call]", result.stdout)
 
-    def test_the_same_message_in_another_workflow_is_not_ignored(self):
+    def test_missing_reusable_workflow_is_rejected_in_another_caller(self):
         for path in (".github/workflows/other.yml", "./.github/workflows/other.yml"):
             with self.subTest(path=path):
                 result = self.lint(path=path)
