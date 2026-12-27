@@ -285,6 +285,92 @@ class T05ReconcileTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(RuntimeError, "identity"):
                 t05._chromatin_pathway(json.dumps({"results": [group]}).encode())
 
+    def test_exact_human_top_level_pathway_and_missing_declarations(self):
+        # The live endpoint returns the more specific class and both stable IDs.
+        item = {
+            "id": "R-HSA-4839726",
+            "stId": "R-HSA-4839726",
+            "name": '<span class="highlighting" >Chromatin</span> <span class="highlighting" >organization</span>',
+            "species": ["Homo sapiens"],
+            "type": "Pathway",
+            "exactType": "TopLevelPathway",
+        }
+
+        def resolve(group):
+            return t05._chromatin_pathway(json.dumps({"results": [group]}).encode())
+
+        for exact_type in ("Pathway", "TopLevelPathway"):
+            group = {"typeName": "Pathway", "entries": [dict(item, exactType=exact_type)]}
+            self.assertEqual(
+                resolve(group), {"stId": "R-HSA-4839726", "name": "Chromatin organization"}
+            )
+        for field, wrong in (
+            ("id", "R-HSA-1"),
+            ("stId", "R-HSA-1"),
+            ("species", ["Mus musculus"]),
+            ("type", "Reaction"),
+            ("exactType", "OtherPathway"),
+            ("name", "Different name"),
+            ("typeName", "Reaction"),
+        ):
+            for absent in (True, False):
+                # Older generic Pathway fixtures have no subtype.
+                if field == "exactType" and absent:
+                    continue
+                group = {"typeName": "Pathway", "entries": [item.copy()]}
+                target = group if field == "typeName" else group["entries"][0]
+                if absent:
+                    del target[field]
+                else:
+                    target[field] = wrong
+                with self.subTest(field=field, absent=absent), self.assertRaises(RuntimeError):
+                    resolve(group)
+
+    def test_live_command_reports_only_fixed_service_and_bounded_failure_details(self):
+        for bad_service, error, expected in (
+            ("geo", OSError("GSM777 private"), "transport"),
+            ("ols4", None, "HTTP 503"),
+            ("reactome", None, "validation"),
+        ):
+
+            def serve(url, service=bad_service, problem=error):
+                if endpoint(url) != service:
+                    return self._fake_fetcher(url)
+                if problem:
+                    raise problem
+                return make_result(
+                    url,
+                    b'{"results":[],"private":"SAMN888"}',
+                    status=503 if service == "ols4" else 200,
+                )
+
+            with self.subTest(service=bad_service), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder) / "out"
+                with (
+                    patch.object(sys, "argv", ["tool", "--out-dir", str(out)]),
+                    patch.object(t05, "default_fetcher", side_effect=serve),
+                    patch.object(sys, "stderr", new_callable=io.StringIO) as log,
+                ):
+                    self.assertEqual(t05._cli(), 1)
+                report = log.getvalue()
+                self.assertIn(bad_service.upper(), report.upper())
+                self.assertIn(expected, report)
+                self.assertNotRegex(report, r"private|https?://|GSM777|SAMN888|" + str(out))
+                self.assertFalse(out.exists())
+
+    def test_unreviewed_service_and_unbounded_status_are_not_logged(self):
+        with (
+            patch.object(t05, "default_fetcher") as get,
+            patch.object(sys, "stderr", new_callable=io.StringIO) as log,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "service"):
+                t05._cli_fetch("https://example.invalid/withheld")
+            get.assert_not_called()
+            endpoint_url = "https://reactome.org/ContentService/search/query"
+            get.return_value = make_result(endpoint_url, b"withheld", status=999888)
+            self.assertEqual(t05._cli_fetch(endpoint_url).status, 999888)
+            self.assertEqual(log.getvalue().splitlines(), ["Requesting Reactome metadata"])
+
     def test_bounded_transport_and_safe_diagnostics(self):
         url = "https://example.invalid/expected"
         wrong = "https://example.invalid/withheld"

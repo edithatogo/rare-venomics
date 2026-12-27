@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t05-live-reference-2026-12-27",
+  "candidate_revision": "7bd93e6c8933698ff15fbb8ca1aa19e46bba6587",
+  "base_revision": "5d12c8018562d037446d580a695ba9f3fc781c28",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    "scripts/t05_multiomics_reconcile.py": "d3d7f48131c86138e06d8be505cad0d078000c1d276ea058e08ede64cecc0012",
+    "scripts/tests/test_t05_multiomics_reconcile.py": "17004aec585ae426a0fa371fec62ba2850cc850e7c56ce6d0c34fde15e3bf2f9"
+  },
+  "tracked_diff_sha256": "cc089446f802be0c1fd085e300f5dc411daf9e83617b40953b7b3eac9c23b60a",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only independent method review of the subtype, legacy forms, ambiguity controls and upgrade limits. Matched both patch revisions and both file identities."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Read-only independent implementation, disclosure and failure review on both isolated revisions."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Inspected the failed protected run, compared both parsers against one public provider response, added negative controls and ran the checks."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can the reviewed human pathway carry a more specific class?",
+      "evidence": "qualification.json",
+      "observation": "The fixed service reported TopLevelPathway within a Pathway group. The original parser rejected that exact record.",
+      "interpretation": "The subtype is compatible only with its matching parent and all identity declarations.",
+      "recommended_action": "Verify both stable identifiers, group, parent type, human species and the exact reviewed label. Preserve older generic responses and reject conflicting declarations.",
+      "status": "resolved"
+    },
+    {
+      "id": "T2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can a failed source be diagnosed without exposing any response text?",
+      "evidence": "scripts/t05_multiomics_reconcile.py",
+      "observation": "A generic exception class was the only diagnostic in the failed protected run.",
+      "interpretation": "The failure alone cannot identify its endpoint or payload.",
+      "recommended_action": "Name only the fixed service, bounded HTTP status and broad failure category. Test unknown hosts, withheld error messages, identifiers and out-of-range codes.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "The existing public T05 metadata refresh, the reviewed human Reactome reference and safe CLI diagnostics. No molecular measurements, new ontology selections, model fitting or scientific admission.",
+  "evidence": [
+    "README.md",
+    "qualification.json"
+  ],
+  "decision": "Both reviewers cleared the bounded code. A fresh protected-main dispatch and verification of the four outputs are required before receiving a current metadata observation.",
+  "adversarial_findings": [
+    "An extra response with the expected label or identifier cannot stand in for a unique reviewed entry.",
+    "Unknown hosts cannot initiate an extra CLI request. Error bodies and arbitrary numeric codes stay out of diagnostics."
+  ],
+  "strongest_alternative_explanation": "The hosted run retained no response. The reproduced subtype error is independently sufficient for failure, but the hosted response itself could have differed.",
+  "attempted_falsification": [
+    "Run the original and corrected parsers on exactly the same live reference bytes.",
+    "Remove and replace the identifying declarations one by one. Exercise generic Pathway, other species, conflicting labels and a second matching record.",
+    "Trigger a transport exception, a suppressed response, malformed metadata and an unknown service. Verify that the output location stays empty."
+  ],
+  "decision_impact": "The subtype fix changes neither the pathway nor the complete evidence requirements. An absence of shared identifiers cannot resolve partial BioSample coverage.",
+  "limitations": [
+    "Independent reviews were static. Only the integrator checked the actual provider response.",
+    "No retrospective hosted success, clinical linkage, acquisition approval or inference is claimed."
+  ],
+  "reviewed_patch_sha256": "65a603e6770d55f23053f9cccae9c131c8502bc1f3a27af97251e9c643cfddb2",
+  "prior_patch_sha256": "dac173a641a1fe3fe9371a63aae7a58143fb662f5eb6a3caebce252fd1218c8a"
+}

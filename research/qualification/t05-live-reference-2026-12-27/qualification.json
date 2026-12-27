@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "original_dispatch": {
+    "id": 52066925227,
+    "job_id": 160992591630,
+    "workflow": ".github/workflows/t05-v01-v02-qualification.yml",
+    "attempt": 1,
+    "source": "5d12c8018562d037446d580a695ba9f3fc781c28",
+    "branch": "main",
+    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "failed_steps": [
+      "Execute allowlisted qualification profile",
+      "Upload qualification receipts"
+    ],
+    "archives": 0,
+    "observed_error_class": "RuntimeError",
+    "provider_payload_known": false
+  },
+  "diagnostic": {
+    "diagnostic_only": true,
+    "at": "2026-12-27T06:16:51.620947+00:00",
+    "requested": "https://reactome.org/ContentService/search/query?query=chromatin+organization&species=Homo+sapiens&types=Pathway",
+    "bytes": 22050,
+    "sha256": "bb4ece2586542d4bcc8559b1c94048d51f7facd3ff01e58b2fdf0723a79fb88b",
+    "status": 200,
+    "group": "Pathway",
+    "identity": {
+      "id": "R-HSA-4839726",
+      "stId": "R-HSA-4839726",
+      "type": "Pathway",
+      "exactType": "TopLevelPathway",
+      "species": [
+        "Homo sapiens"
+      ]
+    },
+    "result": {
+      "stId": "R-HSA-4839726",
+      "name": "Chromatin organization"
+    },
+    "before_revision": "5d12c8018562d037446d580a695ba9f3fc781c28",
+    "before_source": "551a47a2d4a229b9b672623572da452d76f0fbddbcd64d84e0496b90f4bb5a7a",
+    "before": "rejected_identity",
+    "after_source": "d3d7f48131c86138e06d8be505cad0d078000c1d276ea058e08ede64cecc0012",
+    "after": "matched_identity",
+    "admitted": false,
+    "source_retained": false
+  },
+  "isolated_candidate": {
+    "base": "5d12c8018562d037446d580a695ba9f3fc781c28",
+    "tree": "7bd93e6c8933698ff15fbb8ca1aa19e46bba6587",
+    "patch": "65a603e6770d55f23053f9cccae9c131c8502bc1f3a27af97251e9c643cfddb2",
+    "changed": {
+      "scripts/t05_multiomics_reconcile.py": "d3d7f48131c86138e06d8be505cad0d078000c1d276ea058e08ede64cecc0012",
+      "scripts/tests/test_t05_multiomics_reconcile.py": "17004aec585ae426a0fa371fec62ba2850cc850e7c56ce6d0c34fde15e3bf2f9"
+    }
+  },
+  "focused_test_count": 46,
+  "diff_cover_lines": 12,
+  "missing_lines": 0,
+  "protected_refresh_verified": false,
+  "analysis_family_admitted": false,
+  "sample_wise_correlation_admitted": false
+}

@@ -212,7 +212,11 @@ def _chromatin_pathway(body: bytes) -> dict[str, str]:
         not isinstance(name, str)
         or group.get("typeName", "Pathway") != "Pathway"
         or item.get("type", "Pathway") != "Pathway"
-        or item.get("exactType", "Pathway") != "Pathway"
+        or item.get("exactType", "Pathway") not in ("Pathway", "TopLevelPathway")
+        or (
+            item.get("exactType") == "TopLevelPathway"
+            and ("typeName" not in group or not {"id", "type", "species"} <= item.keys())
+        )
         or item.get("id", REACTOME_ID) != REACTOME_ID
         or item.get("species", ["Homo sapiens"]) != ["Homo sapiens"]
     ):
@@ -369,6 +373,22 @@ def run_reconciliation(
     }
 
 
+def _cli_fetch(url: str) -> FetchResult:
+    """Name the requested service without logging URLs, bodies or exception text."""
+    service = {
+        "www.ncbi.nlm.nih.gov": "GEO",
+        "www.ebi.ac.uk": "OLS4",
+        "reactome.org": "Reactome",
+    }.get(urllib.parse.urlsplit(url).netloc)
+    if not service:
+        raise RuntimeError("Unexpected metadata service")
+    print(f"Requesting {service} metadata", file=sys.stderr)
+    result = default_fetcher(url)
+    if type(result.status) is int and 100 <= result.status <= 599:
+        print(f"{service} HTTP {result.status}", file=sys.stderr)
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -376,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     root = args.root.resolve()
     out_dir = args.out_dir or (root / OUT_DIR_DEFAULT)
-    summary = run_reconciliation(root, out_dir=out_dir)
+    summary = run_reconciliation(root, out_dir=out_dir, fetcher=_cli_fetch)
     print(json.dumps(summary, indent=2))
     return 0
 
@@ -385,7 +405,12 @@ def _cli() -> int:
     try:
         return main()
     except (OSError, ValueError, RuntimeError, HTTPException) as exc:
-        print(f"T05 metadata reconciliation failed ({type(exc).__name__})", file=sys.stderr)
+        reason = (
+            "transport or file access"
+            if isinstance(exc, (OSError, HTTPException))
+            else "validation"
+        )
+        print(f"T05 metadata reconciliation failed during {reason}", file=sys.stderr)
         return 1
 
 
