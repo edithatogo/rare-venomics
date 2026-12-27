@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t02-synthetic-family-receiving-2026-12-27",
+  "candidate_revision": "a4b8ae7fe285e70d1a38d4ed4a5d0939658ebc4b",
+  "base_revision": "30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    "scripts/t02_regional_pathway_inference.py": "468dc39024e3c158360251d29b0446bf65d27127db0a395a6fadb1440b8a976f",
+    "scripts/t02_regional_pathway_runner.py": "c3cd37e419764f2c705391989c7b18e1375a5066cafba43f68ee9688a4086f0d",
+    "scripts/t02_selected40_bundle_builder.py": "39abafe29c7eda1a344aa8ac9b818ba1307b6765257d8833689b53b88889281e",
+    "scripts/tests/test_t02_regional_pathway_inference.py": "f4dfea6869f4d16f74cbdcd7fa5051316512198cf5d484572f7d068105ae9212",
+    "scripts/tests/test_t02_regional_pathway_runner.py": "1b07033ef68a8b28ca3907392afa6ecf4c433e38bd147d0fec25e25d8ad3df3b",
+    "scripts/tests/test_t02_selected40_bundle_builder.py": "9ff3a35049de880bf4992a83298f1e016092e6d98f444bcdefe939bd6f4a8c9b"
+  },
+  "tracked_diff_sha256": "5144b4827923df5f0a294938dcb99c7be02adb1d52cd7f4b38d0ea77f0d09934",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Independent, read-only analysis of the receiver, runner and tests. Rechecked three rounds of repairs."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Implemented repairs and ran the combined test suite and synthetic command pair."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T02-1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can the replication measurement set alter a competitive test?",
+      "evidence": "scripts/t02_regional_pathway_runner.py",
+      "observation": "A measured complement can differ between cohorts even when the pathway genes agree.",
+      "interpretation": "Dropping missing genes or adding replication-only genes changes the contrast.",
+      "recommended_action": "Freeze coordinates and measured gene and pathway memberships from discovery. Hold missing comparisons and retain the complete BH family.",
+      "status": "resolved"
+    },
+    {
+      "id": "T02-2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Do losses and singleton regions have the same meaning?",
+      "evidence": "scripts/tests/test_t02_regional_pathway_runner.py",
+      "observation": "Two originally undersized regions could masquerade as additional losses.",
+      "interpretation": "A count of three would overstate missing replication probes.",
+      "recommended_action": "Preserve a distinct undersized disposition. Record one actual probe loss.",
+      "status": "resolved"
+    },
+    {
+      "id": "T02-3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can the receiver accept a shorter family or edited row?",
+      "evidence": "scripts/t02_selected40_bundle_builder.py",
+      "observation": "Aggregate checks missed removed rows, changed test membership, altered coordinates and inconsistent transfers.",
+      "interpretation": "A matching manifest alone cannot establish a full comparison.",
+      "recommended_action": "Verify ordered rows against the synthetic design, all adjusted values and every transfer disposition.",
+      "status": "resolved"
+    },
+    {
+      "id": "T02-4",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Does a recomputed manifest exclude altered numerical evidence?",
+      "evidence": "scripts/tests/test_t02_selected40_bundle_builder.py",
+      "observation": "A changed discovery p-value with matching BH, transfer and digests could pass internal checks.",
+      "interpretation": "A consistent edit still disagrees with the sealed input.",
+      "recommended_action": "Recompute all four outputs from the sealed fixture in a new directory. Compare the manifest and every digest. Retain a coherent mutation control.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Synthetic selected40 regional and competitive pathway reception, including holds and numerical reproducibility. No empirical execution or admission.",
+  "evidence": [
+    "README.md",
+    "synthetic.json"
+  ],
+  "decision": "Qualify deterministic synthetic transfer only. Preserve the separate selected CpG conclusion and all unadmitted extensions.",
+  "adversarial_findings": [
+    "Reduced families can agree with their own summary.",
+    "Internally consistent statistics can disagree with the sealed input."
+  ],
+  "strongest_alternative_explanation": "Two replay paths sharing numerical code may reproduce a common systematic error. Agreement cannot measure empirical calibration.",
+  "attempted_falsification": [
+    "Remove or reorder rows and alter probe IDs, counts or coordinates.",
+    "Change discovery probabilities and rebuild all dependent evidence.",
+    "Vary gene availability and extra replication genes, include missing and zero-direction rows."
+  ],
+  "decision_impact": "Require both fixed family checks and replay. Retain every held comparison, including unavailable directions. No scientific advancement.",
+  "limitations": [
+    "The read-only reviewer inspected source and test definitions. Execution belongs to the integrator.",
+    "No participant values were used. Synthetic repetition cannot substitute for empirical covariance, calibration, N1 or method admission."
+  ]
+}

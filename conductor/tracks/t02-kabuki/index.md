@@ -85,3 +85,51 @@ synthetic calibration merged) remains active until real cohort admission and
 empirical execution are independently received.
 
 [wave12-rec]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/wave12-receiving-2026-12-16/receiving.json
+
+## 27 December — supporting experiment decision
+
+- [x] **T02.06 — assess the need for E1.** The [frozen
+  protocol](../../../research/qualification/first-science-2026-12-10/protocol.md)
+  uses the same 408,966 HM450 candidates in GSE97362 and GSE116300. Neither
+  estimate depends on an EPIC measurement. The [received
+  results](../../../research/qualification/kabuki-cpg-completion-2026-12-10.md)
+  show sensitivity to the position-adjusted design. A paired platform
+  comparison cannot resolve that within-platform design question. No E1
+  experiment is needed for this contrast.
+
+  Keep cross-platform equivalence untested. If a future scope needs a
+  specific shared measurement on EPIC, revisit the small paired
+  GSE86829/GSE86831 subset and absolute-error criteria in the
+  [experiment plan](../../../research/experiment-publication-plan.md).
+  Those specimens cannot supply rare-disease controls. The [covariate
+  check](../../../research/qualification/t02-e1-covariate-audit-2026-12-15/README.md)
+  remains synthetic.
+
+## 27 December — selected40 synthetic transfer
+
+The [qualification record][t02-synthetic-20261227] extends the receiver
+with exact discovery membership, coordinate checks, full denominators
+and a numerical replay of the generated inputs. It keeps two matched
+regions. The two eligible discovery pathways lose measured background
+genes in replication. There are no pathway pairs for direction analysis.
+Preserve the original family and distinguish singleton holds from loss.
+
+This completes the synthetic control. A new empirical comparison still
+requires independent method review, source admission, calibrated
+covariance and a frozen protocol. Preserve the accepted CpG analysis.
+
+[t02-synthetic-20261227]:
+  ../../../research/qualification/t02-synthetic-family-receiving-2026-12-27/README.md
+
+## Discovery correlation under a synthetic null
+
+A [paired simulation][t02-null-20261227] checks five artificial dependence
+settings. When correlation increased between cohorts, the discovery
+estimates led to at least one adjusted replication rejection in 669 of
+4,096 regional families and 853 of 4,096 pathway families. The comparison
+using exact discovery correlations also shows excess rejections. Keep
+the wider programme on hold. These observations concern generated inputs
+only and have no bearing on the received CpG analysis.
+
+[t02-null-20261227]:
+  ../../../research/qualification/t02-discovery-null-2026-12-27/README.md

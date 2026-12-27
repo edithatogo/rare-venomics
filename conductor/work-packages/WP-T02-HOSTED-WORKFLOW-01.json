@@ -1,18 +1,20 @@
 {
   "id": "WP-T02-HOSTED-WORKFLOW-01",
-  "objective": "Align the separate hosted regional/pathway entry point with the received N1 admission boundary while preserving explicitly synthetic numerical qualification and selected40 round-trip verification.",
+  "objective": "Receive a synthetic discovery-frozen regional and pathway comparison with exact family, background and hold accounting. Replay the sealed synthetic input before accepting the derived transfer report. Keep all real execution paths closed pending independent admission.",
   "status": "active",
   "milestones": [
     "T02.results"
   ],
   "integrator": "root",
-  "branch": "impl/t02-admission-boundary-20261219",
-  "pull_request": 434,
+  "branch": "fix/t02-whole-family-receiving-20261227",
+  "pull_request": null,
   "acceptance": [
     "The execute-admitted API and CLI reject before input reads, output preparation or numerical helpers until a separate verified regional/pathway N1 and admission contract is implemented.",
     "A distinct qualify-synthetic route requires the literal synthetic fixture marker and emits synthetic-only, scientific_admission=false receipts.",
     "Existing numerical controls, discovery-frozen whole-family behavior and the received selected40 synthetic builder round trip remain executable and pass unchanged numerical assertions.",
-    "The exact current-base candidate passes installed native-hook replay, full Strict/provider checks, independent source review and fresh receiving-main qualification."
+    "The exact current-base candidate passes installed native-hook replay, full Strict/provider checks, independent source review and fresh receiving-main qualification.",
+    "Preserve all five regional and three pathway dispositions, including singleton and missing-complement holds. Reject internally consistent edits through input replay. A hold remains in the planned adjustment family. A direction requires two nonzero estimates. Verify the two separate workflows on the PR and main with no scientific promotion.",
+    "Exercise the existing synthetic discovery lock across all five null rows and 11 settings. Bind the design and source bytes. Reproduce the full-family adjustments and 112 denominators, retain all observed errors and compare separate PR and main run attempts. Do not extend to participant inputs or infer calibration from method agreement."
   ],
   "context": [
     "AGENTS.md",
@@ -31,7 +33,23 @@
         "scripts/t02_regional_pathway_runner.py",
         "scripts/t02_selected40_bundle_builder.py",
         "scripts/tests/test_t02_regional_pathway_runner.py",
-        "scripts/tests/test_t02_selected40_bundle_builder.py"
+        "scripts/tests/test_t02_selected40_bundle_builder.py",
+        "conductor/tracks/t02-kabuki/index.md",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "research/qualification/t02-discovery-null-2026-12-27/README.md",
+        "research/qualification/t02-discovery-null-2026-12-27/design.md",
+        "research/qualification/t02-discovery-null-2026-12-27/reference.py",
+        "research/qualification/t02-discovery-null-2026-12-27/review.json",
+        "research/qualification/t02-discovery-null-2026-12-27/synthetic.json",
+        "research/qualification/t02-synthetic-family-receiving-2026-12-27/README.md",
+        "research/qualification/t02-synthetic-family-receiving-2026-12-27/review.json",
+        "research/qualification/t02-synthetic-family-receiving-2026-12-27/synthetic.json",
+        "scripts/t02_regional_pathway_inference.py",
+        "scripts/tests/t02_discovery_null.py",
+        "scripts/tests/test_t02_discovery_null.py",
+        "scripts/tests/test_t02_regional_pathway_inference.py"
       ]
     }
   ],
@@ -53,12 +71,54 @@
       "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
       "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
       "source_sha": "d7e94f7611fa768659268f834a378ec46baa0cca"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-synthetic-family-receiving-2026-12-27/README.md",
+      "sha256": "231f958c3912b0442601dad667e4484a05041217a3c916c03ad2ff19a27aaf9c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t02-synthetic-family-receiving-2026-12-27/review.json",
+      "sha256": "352316f343de129b021426c64453e7f613920733fb02a64d16bdd17e21e3bab2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t02-synthetic-family-receiving-2026-12-27/synthetic.json",
+      "sha256": "5ee7c643a2d921e579da09c4100e3d0176c42ac8b8a3b0cdef64b57a9223e85a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-discovery-null-2026-12-27/README.md",
+      "sha256": "68578b2126216c6f70e6359a87e363f40dca3a20e3b67390bd5c597b6d47342e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t02-discovery-null-2026-12-27/review.json",
+      "sha256": "1055c4540d43f93a3c65db8ca229365aeac7f1fe0f4a8252fc42fbea36596fff"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t02-discovery-null-2026-12-27/synthetic.json",
+      "sha256": "026a8442b2f3b0c2c494cdab7cdf777a2f80c89922dd6279e750e9b269241538"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-discovery-null-2026-12-27/design.md",
+      "sha256": "eca39fc8bb376598615d404537c80bbaae44a6a0ec5e989b0efc32ae7e1370a7"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-discovery-null-2026-12-27/reference.py",
+      "sha256": "ad9fa959cd0c6bf9a4f95df34fbcef7debb37031226454bfc71d992926e2987e"
     }
   ],
   "exclusions": [
     "Historical PR353 and PR363 receiving evidence remains immutable and is not relabelled as verification of this changed-source continuation.",
     "The original CpG N1 does not supply regional/pathway admission. No scientific protocol, formula, family, threshold or existing selected40 result is changed.",
     "The active WP-T02-REGIONAL-PATHWAY-01 owns its inference implementation and retains its existing separate scientific holds; its reserved paths remain unchanged.",
-    "No restricted human data, new empirical result, publication, certificate or canonical milestone promotion."
+    "No restricted human data, new empirical result, publication, certificate or canonical milestone promotion.",
+    "PR #434 at 8e462f8ee786368728269e899c77e2050001da0a superseded the earlier hosted entry point. The 27 December handoff supersedes the earlier implementation path allocation for the two named files. Only synthetic qualification changes. The original CpG protocol, actual data, broader method and statistical decisions, private execution and publication remain unchanged. Repeat execution of the same implementation is an integrity check.",
+    "The initial selected40 receipt covers six implementation and test files. The subsequent twelve-file review adds one coordinate falsifier to that unit suite. The synthetic null stress leaves the methods unchanged. Discovery dependence does not establish replication dependence. The conditional E1 decision applies to the two original HM450 cohorts only."
   ]
 }

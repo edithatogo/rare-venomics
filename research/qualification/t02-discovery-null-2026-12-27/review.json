@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t02-discovery-null-2026-12-27",
+  "candidate_revision": "01ae2768cbc4661623bfd5d2623f1e5c425d07be",
+  "base_revision": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/t02-regional-pathway.yml": "6755886b53ab47322e43ce7a1dba4e4d9eb5799daa27a081492bd70f32f93909",
+    "research/qualification/t02-discovery-null-2026-12-27/design.md": "eca39fc8bb376598615d404537c80bbaae44a6a0ec5e989b0efc32ae7e1370a7",
+    "research/qualification/t02-discovery-null-2026-12-27/reference.py": "ad9fa959cd0c6bf9a4f95df34fbcef7debb37031226454bfc71d992926e2987e",
+    "research/qualification/t02-discovery-null-2026-12-27/synthetic.json": "026a8442b2f3b0c2c494cdab7cdf777a2f80c89922dd6279e750e9b269241538",
+    "scripts/t02_regional_pathway_inference.py": "468dc39024e3c158360251d29b0446bf65d27127db0a395a6fadb1440b8a976f",
+    "scripts/t02_regional_pathway_runner.py": "c3cd37e419764f2c705391989c7b18e1375a5066cafba43f68ee9688a4086f0d",
+    "scripts/t02_selected40_bundle_builder.py": "39abafe29c7eda1a344aa8ac9b818ba1307b6765257d8833689b53b88889281e",
+    "scripts/tests/t02_discovery_null.py": "47849cc50c0f0962db6ef225214c148d9afd39a5a056fd46664dd512725df597",
+    "scripts/tests/test_t02_discovery_null.py": "c13f71df1b3f74146eb5dad59fda4337b6a8b38c71485edb7d49f459bba05cb7",
+    "scripts/tests/test_t02_regional_pathway_inference.py": "f4dfea6869f4d16f74cbdcd7fa5051316512198cf5d484572f7d068105ae9212",
+    "scripts/tests/test_t02_regional_pathway_runner.py": "1b07033ef68a8b28ca3907392afa6ecf4c433e38bd147d0fec25e25d8ad3df3b",
+    "scripts/tests/test_t02_selected40_bundle_builder.py": "bf242464648738a8fcb38bcd0e45e784a13252411173ee37942f0cad2dfa5071"
+  },
+  "tracked_diff_sha256": "8614c056dbc5199b0de58a1962c1c96e6a055b1259c956cdd55a891f604a3a86",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only design review before simulation. Reconciled 66 count summaries, 88 intervals, 14 contrasts and source files. Checked the final reference-only denominator repair. Compared the rewrapped design and exact report delta at the intermediate tree."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Read-only workflow and evidence review. Rechecked all 12 files through the design rewrap and the 112 nested denominators. Raised and rechecked the final reference-only integer guard."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Replayed the complete simulator from a clean staging index. Independently recomputed counts in NumPy and SciPy. Ran all 203 regional, transfer, covariance and related T02 tests. All 113 changed executable lines in the coverage policy were exercised."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SN1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Could the drift contrast be attributed solely to estimation?",
+      "evidence": "design.md",
+      "observation": "The first design had two settings. Dependence shifts and estimation errors were confounded.",
+      "interpretation": "Separating these effects requires one more comparison.",
+      "recommended_action": "Add the true discovery lock before simulation and track discordant events within pairs.",
+      "status": "resolved"
+    },
+    {
+      "id": "SN2",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Does the isolated tree carry its required design?",
+      "evidence": "scripts/tests/t02_discovery_null.py",
+      "observation": "The first code-only review excluded three qualification files, including the required design.",
+      "interpretation": "A code-only checkout cannot run the diagnostic.",
+      "recommended_action": "Include the design, numerical reference and saved results. Reproduce the full report in a clean tree.",
+      "status": "resolved"
+    },
+    {
+      "id": "SN3",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can a reference with unrelated source or admission values pass the numerical comparison?",
+      "evidence": "reference.py",
+      "observation": "The original numerical comparison did not inspect scope or sources.",
+      "interpretation": "Numerical agreement cannot grant scientific admission.",
+      "recommended_action": "Require exact file digests and explicit false admission fields. Include the provider attempt in the artifact name.",
+      "status": "resolved"
+    },
+    {
+      "id": "SN4",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Are all pair counts checked?",
+      "evidence": "reference.py",
+      "observation": "The first reference omitted the denominator check on estimates and contrasts. All saved counts were correct.",
+      "interpretation": "A denominator change could survive recalculation of the rate.",
+      "recommended_action": "Bind every pair count and reject booleans, floats and neighbouring integers.",
+      "status": "resolved"
+    },
+    {
+      "id": "SN5",
+      "role_id": "integrator",
+      "severity": "major",
+      "claim_or_check": "Why did the first reference differ on the mean AR estimate?",
+      "evidence": "reference.py",
+      "observation": "The two-probe region contributed an adjacent pair even though it could not be tested. The reference initially discarded it from estimation.",
+      "interpretation": "Matching the intended estimator and the test eligibility requires different counts.",
+      "recommended_action": "Generate the held probes separately and include their adjacent pair only in estimation.",
+      "status": "resolved"
+    },
+    {
+      "id": "SN6",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Are top-level counts as strict as nested counts?",
+      "evidence": "reference.py",
+      "observation": "The reference accepted a floating representation of the top-level pair count.",
+      "interpretation": "An equal number could disguise a schema mismatch.",
+      "recommended_action": "Check every integer count, including the seed, schema version and top-level denominator. Exercise ambiguous substitutions.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Synthetic discovery correlation, independent null checks and protected workflow separation. No participant data or scientific admission.",
+  "evidence": [
+    "design.md",
+    "reference.py",
+    "synthetic.json",
+    "README.md",
+    "scripts/tests/test_t02_discovery_null.py"
+  ],
+  "reviewed_patch_sha256": "86a73b9b3895a0b8af0739ca8ac330d83d6b0e4eb7af4f3974275c343830a216",
+  "decision": "Accept the engineering diagnostic. Preserve the hold on regional and pathway inference.",
+  "adversarial_findings": [
+    "An exact discovery parameter can be inappropriate in replication. The drift comparator reproduces the excess even with no estimation error.",
+    "A statistic-only dependence estimate can suppress discovery signals and change replication calibration in a complete null."
+  ],
+  "strongest_alternative_explanation": "The synthetic dependence choices, the use of the same covariance approximation for two tail conventions and the correlated competitive background can all affect rejection rates. Rates do not estimate real-cohort error.",
+  "attempted_falsification": [
+    "Reconstruct the Gaussian inputs with covariance matrices and verify separate numerical tail functions, adjusted rates, holds, transfer indicators, Wilson intervals and paired contrasts.",
+    "Inspect all 112 denominator calls and reject four invalid values per call. Reject five changes to scope, sources and admission flags. Shift a probe coordinate while preserving family size.",
+    "Repeat the generated fixture and unmodified 4096-pair grid in a clean staged tree. The resulting report is byte-identical.",
+    "Verify that the 515 integers are consumed with exact type checks. Reject 12 top-level substitutions, 448 nested denominator changes and five source or scope alterations."
+  ],
+  "decision_impact": "Empirical execution remains unavailable. Retain the full negative and positive observations without selecting a method or threshold.",
+  "limitations": [
+    "Shared random generator and mathematical hypotheses. The independent comparison verifies implementation agreement under these assumptions.",
+    "No human review, independent timestamp, production benchmark, biological evidence or general error guarantee."
+  ],
+  "rewrap": {
+    "reason": "Comply with the existing 80-character rule. Moving only the line break preserves every word.",
+    "path": "research/qualification/t02-discovery-null-2026-12-27/design.md",
+    "before": "First estimate both correlations only in discovery\nand lock",
+    "after": "First estimate both correlations\nonly in discovery and lock",
+    "before_tree": "58403aa51dd4d15e37a2a97aa9faf1cad12a1c08",
+    "before_patch": "ab31c1d9c6e5116b4927933ea0ac025c6a409fbb7f32be8b16a919c9d17e4656",
+    "before_files": {
+      "research/qualification/t02-discovery-null-2026-12-27/design.md": "c078c19194323d12cacf2e9b3c5c4e5f4f40c982964e817c1726fadc6b3a6067",
+      "research/qualification/t02-discovery-null-2026-12-27/synthetic.json": "f383bfe54effdf1c3aac84adc27959692f00a60c5ee2438341b0ade4ee798175",
+      "scripts/tests/t02_discovery_null.py": "f6ec2aea617556ec40fa8d833d8871c2d3c7b9db5dff395076a730adb0e52995"
+    },
+    "after_tree": "b705f16017de2935998239b8eb127c6f7d960f8a",
+    "after_patch": "3510012176e58da9a49bf4574499a7e2c76fa804d570cea3e58236e40b6622a4",
+    "report_delta": "Two source_sha256 entries only. Every other field and all five scenarios were identical on repeat execution."
+  }
+}
