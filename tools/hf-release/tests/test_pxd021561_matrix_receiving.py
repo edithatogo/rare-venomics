@@ -159,7 +159,7 @@ class TestPxd021561MatrixReceiving(unittest.TestCase):
 
     def test_both_provider_manifests_remain_distinct_from_32_indexed_objects(self) -> None:
         result, _ = self.receive()
-        notices = result["objects"][-2:]
+        notices = [result["objects"][index] for index in (8, 21)]
         self.assertEqual([row["size_bytes"] for row in notices], [4466, 3896])
         self.assertEqual([row["role"] for row in notices], ["provider_manifest"] * 2)
         self.assertTrue(all(row["source_identity_sha256"] is None for row in notices))

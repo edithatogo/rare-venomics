@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_current_base_t09_assembly_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewer": "/root/t09_scope_review",
+  "reviewed_on": "2026-12-27",
+  "status": "approved_for_source_integration_and_fresh_hosted_validation",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-06f53cd8.json",
+  "candidate": {
+    "commit": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "tree": "ca02dacadb296dc00bf824cab1933f23343032bf",
+    "ordered_parents": [
+      "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+      "621ffdcd80c463ba699364dd240fad8809282955",
+      "f500f1ba1df1345ca9e70b56f0b056a48c5a809f",
+      "c92d046cd72f8a0e261e4b7ff9946bc5390d7b94",
+      "0e5f8751ab4456ce184e1cd93921ef2b683791fc"
+    ],
+    "unreferenced_at_review": true,
+    "repository_leaf_count": 4083
+  },
+  "current_base": {
+    "commit": "621ffdcd80c463ba699364dd240fad8809282955",
+    "tree": "1204673aa58c7d5b633afa9fc6ca39bd0ded0c92",
+    "repository_leaf_count": 3867,
+    "prior_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "merged_pull_request": 527,
+    "merged_pr_head": "b198d04905e4156404380a55f253acfec314afab",
+    "merge_observed": true,
+    "received_main_artifact_claim": false,
+    "final_main_ref_read_matches": true
+  },
+  "decision": {
+    "concrete_assembly_or_binding_findings": [],
+    "exact_source_assembly_approved": true,
+    "component_functional_reviews_reused": true,
+    "native_or_hosted_result_approved": false,
+    "merge_readiness_or_shared_handoff_granted": false,
+    "existing_failed_and_pending_receiving_boundaries_preserved": true
+  },
+  "prior_review_reuse": {
+    "candidate": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "tree": "5339fa4188c6fe1c9f753c7e09ea8f972dfbb7cb",
+    "review": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-32c03f03.json",
+      "git_blob": "53e0dcf08f319d739de364c430f424a630d78484",
+      "size_bytes": 16490,
+      "sha256": "b8924f164bac62477091ff26060af830434e45a109b2610251c1ab58520e097d"
+    },
+    "v3_manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v3.json",
+      "git_blob": "94970cbcc53d498b7d96d82ff8edccb868efb978",
+      "size_bytes": 96909,
+      "sha256": "cb250475318220da4949ee0b4e2439a04c9180716168493e84029ff647ed46e9"
+    },
+    "prior_mapped_paths": 212,
+    "unchanged_mapped_paths_reused": 206,
+    "changed_mapped_paths": 6,
+    "newly_mapped_paths": 13,
+    "old_paths_dropped": 0,
+    "method": "For each reused path, verify identical immutable Git blob, size, SHA-256, mode and type against the completed V3 review. Independently receive and rehash changed/new source and metadata texts; do not rereceive the unchanged source corpus."
+  },
+  "manifest_and_tree": {
+    "manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+      "git_blob": "f3cb381d43ceceb49caebfcaec9c58df919400aa",
+      "size_bytes": 107114,
+      "sha256": "80f85e5b89a52cdd240c911d009a678be76e316001b0dc72c1b23f4ee468aa2d"
+    },
+    "mapped_paths": 225,
+    "mapped_added": 211,
+    "mapped_modified": 14,
+    "mapped_deleted": 0,
+    "mapped_bytes": 8489139,
+    "excluded_dynamic_files": 5,
+    "changes_against_main": {
+      "added": 216,
+      "modified": 14,
+      "deleted": 0,
+      "unchanged_main_leaves": 3853
+    },
+    "final_leaf_count": 4083,
+    "exact_tree_reconstructed_from_prior_assembly_incoming_main_and_reviewed_overlays": true,
+    "all_225_rows_match_current_git_tree_and_current_base_change_classification": true,
+    "all_10_incoming_main_paths_exact": true,
+    "incoming_main_files": [
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt",
+        "git_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+        "size_bytes": 7431,
+        "sha256": "f88c97f85bb57730951aa32031c2aaa8c0ff549c7a0e129f2d29cc3a8bea9b69"
+      },
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/hooks.py.txt",
+        "git_blob": "bbd6d8aca9c6868c13895f0538350c3eb9d7d097",
+        "size_bytes": 12448,
+        "sha256": "9b402ed24cc56255db0798fd9714d2e512c6dfcb48071e296a7f8cb5d99663c6"
+      },
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
+        "git_blob": "bca6ea25381ac18ab64417a0fa37c196c4be44c7",
+        "size_bytes": 5429,
+        "sha256": "08457b2ebd01de30f6c987e90d58c1d9d6b6bd512eedd759c1c9084390252057"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "git_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+        "size_bytes": 7431,
+        "sha256": "6e14cb2d2d27fb4a4c07da4116cd81f1c6474e804a07cacbe243c5cb25275466"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "git_blob": "cc7ae1107b784303de66a36c349a8faf9c0ebc5d",
+        "size_bytes": 92548,
+        "sha256": "e75d9b015c8544f4cc36625e3f7069b84376955c58c5c43af890c1138be40656"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "git_blob": "9d3f6d4a5a772e28b9d9660f5928f473085a4f31",
+        "size_bytes": 8278,
+        "sha256": "52db72dbdb358aa2f3432534d7748050f23a5f3758ebe9db4c29016b30218541"
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "git_blob": "d5321fb0793933cfa73a38f01b7862e2f93eeea6",
+        "size_bytes": 41541,
+        "sha256": "e392ff382e1dcafb41cbdb1fe89a2a17c1346aad127484dbfcddc62c22e2bbdb"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "git_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+        "size_bytes": 93240,
+        "sha256": "9b5e8e72efdd58dea3d2ef0e1a2b1c87b87d13eac69b5f71d5186b30ae090418"
+      },
+      {
+        "path": "research/ci-plan.md",
+        "git_blob": "2b0545e7e72c4bcd2f4b2350eb2c1759ce9fc698",
+        "size_bytes": 17400,
+        "sha256": "cb98a507134f9990b6ce072e3535a779f4303751306102d71e4df0c7823395e7"
+      },
+      {
+        "path": "scripts/hooks.py",
+        "git_blob": "b8aee049286749e29772a1263eb38a4b3c869cd4",
+        "size_bytes": 12448,
+        "sha256": "c70caf9c14a7744ac011c6ad93d1e43d6abf76696ce94a06b8d61ccb8cad7e7f"
+      }
+    ],
+    "canonical_and_planning_paths_preserved": 287,
+    "canonical_scope": "Every current Conductor entry, current SAST and spelling configuration, CI workflow and hooks, pipeline/study JSON and archive coverage remains exact to main621ffd. Historical PR524 changes follow accepted current main.",
+    "no_unlisted_source_modification": true
+  },
+  "exact_component_joins": [
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/native-fixture-correction-32c03f03.json",
+      "git_blob": "94f73ece4274cc4128eca4fe119f191f02ae3d25",
+      "commit": "f500f1ba1df1345ca9e70b56f0b056a48c5a809f",
+      "files": [
+        {
+          "path": "scripts/tests/test_metabolights_investigation_diagnostics.py",
+          "git_blob": "5e95c38f3b5da05cfc6fcdc07665489ff3507b54",
+          "sha256": "7234f25980db5ae2b7556cc7e02acdd2f50d9a77fe0449ca11dd05834c5d79e7"
+        },
+        {
+          "path": "scripts/tests/test_pride_listed_qualification.py",
+          "git_blob": "ab729c76c30b1c9bda0052f23afc1d335aed9be8",
+          "sha256": "db8a2d91c3afc863e8bf0f21ce644b208662f875d913b049b630f76e255db2fe"
+        }
+      ]
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-ci-fixture-repair-52159778274.json",
+      "git_blob": "e3ec92ef3e4db4d915c70dce51b33fdccdfaa301",
+      "commit": "c92d046cd72f8a0e261e4b7ff9946bc5390d7b94",
+      "files": [
+        {
+          "path": "scripts/tests/test_pxd021561_recovery.py",
+          "git_blob": "c6d3de90d2034cbaf03a0638ba56a0bd86c31b98",
+          "sha256": "5d143154b59783013704ccee2ab38693a30dbba69fa583eae197a6271cbcb763"
+        },
+        {
+          "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+          "git_blob": "d5d2c92ea957aaea2cfe2db3717e7819a77b91e9",
+          "sha256": "846788ccf05878850ba1efd3c9519c4b7c8fb838f97c55ca02cf1564ba312cf8"
+        }
+      ]
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/iprox-typed-errno-correction.json",
+      "git_blob": "325247b61ebbfa099b1be7246678937da0de2b4b",
+      "commit": "0e5f8751ab4456ce184e1cd93921ef2b683791fc",
+      "files": [
+        {
+          "path": "scripts/proteomexchange_source_inventory.py",
+          "git_blob": "bd4bc49f42de40d68716e202ef85c6b6942c0f4f",
+          "sha256": "fc16bb16587509f211c6b2d90c75af715f0d3aa23e737ee9d4f3ab10b65fbfbf"
+        },
+        {
+          "path": "scripts/tests/test_iprox_transport_diagnostics.py",
+          "git_blob": "a9deb5577af3e81c2bf7fe530cf4a463d6eb185f",
+          "sha256": "5d7edd67589558dd6b259f6c0373ffd53d7be6a6dcf8f783da10dc698bee2fc4"
+        }
+      ]
+    }
+  ],
+  "text_hash_receiving": {
+    "changed_or_new_overlay_dynamic_and_incoming_unique_blobs": 34,
+    "those_text_bytes": 1096825,
+    "additional_current_canonical_blobs": [
+      {
+        "key": "canonical_sast",
+        "blob_sha": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+        "size_bytes": 9487,
+        "sha256": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6"
+      },
+      {
+        "key": "canonical_t09",
+        "blob_sha": "8a067003f9103c94a92482a841cf23f176026330",
+        "size_bytes": 126752,
+        "sha256": "6a2dbae0e73ef2a7eaabbd42391caae2eb92c7fec888e528193c8da52c05fcb6"
+      }
+    ],
+    "all_actual_sizes_and_digests_match": true,
+    "selected_file_originals_received": false,
+    "project_or_test_execution": false
+  },
+  "dynamic_metadata": {
+    "exact_five_bindings": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+        "git_blob": "f3cb381d43ceceb49caebfcaec9c58df919400aa",
+        "size_bytes": 107114,
+        "sha256": "80f85e5b89a52cdd240c911d009a678be76e316001b0dc72c1b23f4ee468aa2d"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "git_blob": "3638e01354a824f21c504392cf7a66584bbac00c",
+        "size_bytes": 9811,
+        "sha256": "2a10df3559be6258d15eba658de9b82df9a0d18e66ab7042b3419404a4a996c0"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "git_blob": "ef0f2a86d342e7d67baa78c0e8a7e98424c38339",
+        "size_bytes": 93240,
+        "sha256": "ad89593be52838e22137d1f57831dcd6abb3e4c2f4578a2eb3bc16bc4391e015"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "git_blob": "595d6fcb9861a9389332d19024351c05d1c77490",
+        "size_bytes": 130299,
+        "sha256": "3e2f0fcd98c98b7f9a96418c60fe5533177fa5c16ad5c79946c36329358bd18c"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+        "git_blob": "3636e96934927dd5c330b5ab31ec5a2d11a00b8f",
+        "size_bytes": 15881,
+        "sha256": "64ba63ecfeffdd327f69ec57cc703e97a7b26df62532355d406be187dd11a56b"
+      }
+    ],
+    "pending_t08": {
+      "current_base_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+      "proposal_blob": "ef0f2a86d342e7d67baa78c0e8a7e98424c38339",
+      "exact_json_changes": [
+        {
+          "path": "/evidence/108/sha256",
+          "before": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6",
+          "after": "2a10df3559be6258d15eba658de9b82df9a0d18e66ab7042b3419404a4a996c0"
+        }
+      ],
+      "all_other_current_main_package_fields_and_history_exact": true
+    },
+    "pending_t09": {
+      "canonical_main_blob": "8a067003f9103c94a92482a841cf23f176026330",
+      "previous_proposal_blob": "0aafbb284176b4e83a3727b2c2e783ca658b2169",
+      "proposal_blob": "595d6fcb9861a9389332d19024351c05d1c77490",
+      "exact_json_changes": [
+        {
+          "path": "/evidence/241/sha256",
+          "before": "f6df7b80999c24b68c45ca6e6e68f6aed2218257621d832ac4f371f480d276e0",
+          "after": "fc16bb16587509f211c6b2d90c75af715f0d3aa23e737ee9d4f3ab10b65fbfbf"
+        },
+        {
+          "path": "/evidence/289/path",
+          "before": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v3.json",
+          "after": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json"
+        },
+        {
+          "path": "/evidence/289/sha256",
+          "before": "cb250475318220da4949ee0b4e2439a04c9180716168493e84029ff647ed46e9",
+          "after": "80f85e5b89a52cdd240c911d009a678be76e316001b0dc72c1b23f4ee468aa2d"
+        }
+      ],
+      "all_other_proposal_fields_exact": true
+    },
+    "pending_sast": {
+      "proposal_blob": "3638e01354a824f21c504392cf7a66584bbac00c",
+      "exact_to_completed_v3_proposal": true,
+      "proposed_file_count": 17,
+      "all_17_current_source_identity_joins_verified": true,
+      "all_3_historical_finding_objects_exact": true,
+      "actual_new_finding_acceptance": false,
+      "canonical_declaration_changed": false
+    },
+    "handoff_bindings_all_match": true,
+    "all_three_expected_canonical_base_blobs_and_sha256_verified": true,
+    "all_proposals_inactive": true,
+    "hash_reference_graph": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+        "references": [
+          "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+          "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json"
+        ],
+        "self_hash": false
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "references": [],
+        "self_hash": false
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "references": [
+          "research/qualification/t09-source-integration-2026-12-27/pending-sast.json"
+        ],
+        "self_hash": false
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "references": [
+          "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+          "research/qualification/t09-source-integration-2026-12-27/pending-sast.json"
+        ],
+        "self_hash": false
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+        "references": [
+          "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+          "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+          "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+          "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json"
+        ],
+        "self_hash": false
+      }
+    ],
+    "circular_or_self_hash_references": false,
+    "distinct_named_repository_references_checked": 54,
+    "missing_named_repository_references": []
+  },
+  "ownership_and_chronology": {
+    "current_main_reconciliation": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+      "git_blob": "68ab97cb8922be916068d606f7ec296edf6fcf45",
+      "size_bytes": 5838,
+      "sha256": "b45b6953c525db64e135028cbaff22b5445303c3abb593a2e498ae697f91d1f2"
+    },
+    "retained_premerge_observation": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/parallel-pr527-and-diagnostics.pending.json",
+      "git_blob": "bbc2d636371883b947bb054b6ad9ba49241dcec4",
+      "size_bytes": 6163,
+      "sha256": "872c7d1407aae204dbd7f564704c9b26f2cd9ba5a6e842b82330431c66b803c7"
+    },
+    "chronology_verified": "The older record observes PR527 open at its exact head. The new reconciliation and serial handoff explicitly identify that record as premerge history, record the accepted621ffd source merge, and retain receiving-main artifact and named handback as separate pending boundaries.",
+    "active_reservations_verified": [
+      {
+        "package": "WP-ASSURANCE-01",
+        "status": "active",
+        "paths": [
+          ".github/workflows/ci.yml",
+          "conductor/work-packages/WP-ASSURANCE-01.json",
+          "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+          "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+          "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+        ]
+      },
+      {
+        "package": "WP-T07-PERFORMANCE-RUST-01",
+        "status": "active",
+        "paths": [
+          ".github/opengrep-reviewed-findings.json",
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+        ]
+      },
+      {
+        "package": "WP-T08-MEDALLION-CONTRACTS-01",
+        "status": "active",
+        "paths": [
+          "_typos.toml"
+        ]
+      }
+    ],
+    "diagnostic_patch": {
+      "git_blob": "5c7f94412fb6e158330d6efc824c6f9fa90b0a08",
+      "sha256": "a57578ac8934d4dcf28ec82cb481210d66f6f0f15d3c004f5898a864bfa891e3",
+      "source_review_blob": "ae1a44767d2cfb28ca17fe0826d3f5ceab65a2bb",
+      "canonical_ci_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+      "inactive": true,
+      "current_owner": "WP-ASSURANCE-01",
+      "current_source_already_covered_by_conditional_patch_review": true,
+      "diagnostic_hunk_applied_by_this_review": false
+    },
+    "later_live_observations": {
+      "pr525": {
+        "head": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+        "state": "open",
+        "draft": true,
+        "observed_candidate_not_yet_pushed": true
+      },
+      "pr526": {
+        "head": "3d1bf439368935fb0961062640478221e5844edd",
+        "state": "open",
+        "draft": true,
+        "proposals_require_reconciliation_after_actual_receiving": true
+      },
+      "pr521": {
+        "head": "847ce1b3215e939d8da66a5be8538a033d0ed4eb",
+        "base": "621ffdcd80c463ba699364dd240fad8809282955",
+        "state": "open",
+        "draft": false,
+        "note": "This later read observes847ce1b rather than the historical f0adda2 head retained in the preparation records. No PR521 changes are adopted. The existing requirement to recheck the then-current CI and PR521 before any diagnostic activation remains applicable."
+      }
+    }
+  },
+  "actual_failure_boundary": {
+    "source": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "run_id": 52159778274,
+    "job_id": 161289764910,
+    "native_log_size_bytes": 183695,
+    "native_log_sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74",
+    "complete_log_independently_received": true,
+    "retained_receiving_blob": "12ba2266e1db2886a711cfc9d25c68d0a749bc2a",
+    "retained_receiving_sha256": "aaa303da4deb866732dbf0eaa5dec56c8c28557af395a9244bb4f3b7e8124cf9",
+    "independent_receiving_review_blob": "2a34f0d09a263d3da37fd89abd2a62b5607ff2ab",
+    "passed_checks": 39,
+    "total_checks": 44,
+    "retained_unknown_details": [
+      "python-types.log",
+      "publisher-tests.log"
+    ],
+    "artifact_zip_bytes_received": false,
+    "old_failed_result_is_not_reclassified": true,
+    "v4_hosted_result": null
+  },
+  "limits": {
+    "review_scope": "Assembly, immutable identities, metadata joins, truthful chronology and ownership only. Prior component functional reviews are not repeated.",
+    "local_project_execution": false,
+    "local_file_retention": false,
+    "original_payload_requests": false,
+    "refs_changed": false,
+    "workflow_dispatches": false,
+    "canonical_file_edits": false,
+    "independent_review_blob_only": true,
+    "source_admission": false,
+    "publication": false,
+    "scientific_admission": false,
+    "t09_completion": false
+  }
+}
