@@ -13,13 +13,22 @@ import experiment_pipeline as ep
 import venomics_requalification as vreq
 
 ROOT = Path(__file__).resolve().parents[1]
+SILVER_REVIEW = (
+    "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json"
+)
+SILVER_READER = (
+    SILVER_REVIEW,
+    "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+    "research/qualification/methylation-silver-2026-12-26/inspect_tables.py",
+    "scripts/graphrag_snapshot.py",
+    "scripts/methylation_silver.py",
+)
 CODE = (
     "scripts/gold_result_index.py",
     "scripts/medallion_gold.py",
     "research/qualification/medallion-gold-2026-12-26/study-reports.json",
     "research/registries/analysis-tranches.json",
-    "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
-    "research/qualification/silver-multimodality-2026-12-26/receipt-review.json",
+    *SILVER_READER,
     ".github/workflows/reusable-graphrag-build.yml",
     ".github/workflows/reusable-analysis-tranche.yml",
     "scripts/scientific_tranche_pipeline.py",

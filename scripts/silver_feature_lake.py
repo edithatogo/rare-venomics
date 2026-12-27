@@ -42,11 +42,17 @@ MULTIMODAL_RECEIPT = (
     "research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json"
 )
 MULTIMODAL_RECEIPT_SHA256 = "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332"
+PROTEOMICS_RECEIPT = (
+    "research/qualification/silver-multimodality-2026-12-26/"
+    "proteomics-publication-receiving-2026-12-27.json"
+)
+PROTEOMICS_RECEIPT_SHA256 = "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330"
 PUBLICATION_KEYS = (
     "received_public_aggregate",
     "received_methylation",
     "received_expression",
     "received_pgx_reference",
+    "received_proteomics",
 )
 
 
@@ -517,20 +523,64 @@ def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
 
 
 def _multimodal_publications(root: Path) -> dict[str, dict[str, Any] | None]:
-    """Resolve the two reviewed public projections, including all CPIC contributors."""
-    record = _retained_receipt(root, MULTIMODAL_RECEIPT, MULTIMODAL_RECEIPT_SHA256, "multimodal")
-    if record is None:
-        return {"received_expression": None, "received_pgx_reference": None}
-
+    """Resolve the reviewed public projections, including all CPIC contributors."""
+    paired = _retained_receipt(root, MULTIMODAL_RECEIPT, MULTIMODAL_RECEIPT_SHA256, "multimodal")
+    single = _retained_receipt(root, PROTEOMICS_RECEIPT, PROTEOMICS_RECEIPT_SHA256, "proteomics")
     result: dict[str, dict[str, Any] | None] = {}
-    for kind, modality in (("expression", "expression"), ("cpic", "pgx_reference")):
-        (entry,) = [r for r in record["publications"] if r["target"] == f"hosted-{kind}-silver"]
-        release = entry["publication"]
-        check = release["remote_qualification"]
-        profile_path = Path(MULTIMODAL_RECEIPT).with_name(f"{kind}-normalization.json").as_posix()
+    for kind, modality, record in (
+        ("expression", "expression", paired),
+        ("cpic", "pgx_reference", paired),
+        ("proteomics", "proteomics", single),
+    ):
+        if record is None:
+            result[f"received_{modality}"] = None
+            continue
+        if kind == "proteomics":
+            receipt_path, receipt_sha = PROTEOMICS_RECEIPT, PROTEOMICS_RECEIPT_SHA256
+            release = record
+            run_id = record["run_id"]
+            check = record["independent_remote_verification"]
+            gate = record["strict_gate"]
+            published = (
+                record["status"] == "published_verified"
+                and gate["status"] == "passed"
+                and gate["strict_status"] == "completed"
+                and gate["strict_conclusion"] == "success"
+                and gate["source_revision"] == record["source_revision"]
+                and gate["scientific_admission"] is False
+            )
+            expected_counts = {
+                "direct_byte_downloads_verified": 7,
+                "total_objects": 7,
+                "participant_rows": 0,
+                "control_matching_rows": 0,
+                "venom_gland_rows": 0,
+            }
+            paths = [obj["path_in_repo"] for obj in record["objects"]]
+            verified = len(paths) == len(set(paths)) == 7 and all(
+                type(check.get(key)) is int and check[key] == value
+                for key, value in expected_counts.items()
+            )
+        else:
+            receipt_path, receipt_sha = MULTIMODAL_RECEIPT, MULTIMODAL_RECEIPT_SHA256
+            (entry,) = [r for r in record["publications"] if r["target"] == f"hosted-{kind}-silver"]
+            release = entry["publication"]
+            run_id = entry["producer"]["run_id"]
+            check = release["remote_qualification"]
+            published = check["publication_verified"]
+            verified = check["remote_read_verified"]
+        profile_path = Path(receipt_path).with_name(f"{kind}-normalization.json").as_posix()
         profile = _retained_receipt(root, profile_path, release["normalization_id"], kind)
         if profile is None:
             raise ValueError(f"Missing {kind} normalization")
+        if (
+            published is not True
+            or verified is not True
+            or release["participant_measurements"] is not False
+            or release["scientific_admission"] is not False
+            or check["query"] != profile["query"]
+        ):
+            raise ValueError(f"Unverified public {kind} receipt")
 
         manifests: dict[str, str] = {}
         for path, digest in profile["derivation_sha256"].items():
@@ -551,9 +601,14 @@ def _multimodal_publications(root: Path) -> dict[str, dict[str, Any] | None]:
                 "held_unpinned_hgnc_genes": counts["held_unpinned_hgnc_genes"],
             }
         else:
+            hold = (
+                "held_no_pinned_uniprot_map"
+                if kind == "proteomics"
+                else "held_no_pinned_entrez_map"
+            )
             scope = {
                 "source_hub_revision": profile["source"]["hub_revision"],
-                "held_no_pinned_entrez_map": counts["held_no_pinned_entrez_map"],
+                hold: counts[hold],
             }
         result[f"received_{modality}"] = {
             "dataset_id": profile["dataset_id"],
@@ -564,16 +619,16 @@ def _multimodal_publications(root: Path) -> dict[str, dict[str, Any] | None]:
             "normalization_path": profile_path,
             "normalization_id": release["normalization_id"],
             "hub_revision": release["hub_commit"],
-            "publication_run_id": entry["producer"]["run_id"],
-            "publication_verified": check["publication_verified"],
-            "remote_read_verified": check["remote_read_verified"],
+            "publication_run_id": run_id,
+            "publication_verified": published,
+            "remote_read_verified": verified,
             "participant_measurements": release["participant_measurements"],
             "scientific_admission": False,
             "joined_rows": check["query"]["joined_rows"],
             "objects": release["objects"],
             "table_uris": _publication_tables(record["hub_repository"], release),
-            "receipt_path": MULTIMODAL_RECEIPT,
-            "receipt_sha256": MULTIMODAL_RECEIPT_SHA256,
+            "receipt_path": receipt_path,
+            "receipt_sha256": receipt_sha,
             "fresh_execution": False,
         }
     return result

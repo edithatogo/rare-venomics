@@ -33,12 +33,21 @@ the current [Conductor readiness record](../conductor/dependencies.json).
 
 ## Gold catalogue and current publication boundary
 
-The [Gold catalogue][gold-catalogue] indexes earlier reviewed results in all
-three streams and related host-response work. It ties the four public
-Silver projections to six Bronze manifests. The decision index covers all
-450 planned cells. The graph sidecar records 41 eligible metadata checks
-and two historical families. Consult the run manifest for executed and reused
-metadata checks.
+The [26 December Gold guide][gold-catalogue] describes four public Silver
+projections. The current catalogue covers five projections, 16 tables and
+seven Bronze manifests. The decision index covers all 450 planned cells.
+The graph sidecar records 41 eligible metadata checks and two historical
+families. Consult the run manifest for executed and reused checks. All
+450 scientific decisions and all 93 protein mappings remain on hold.
+
+In `silver_tables.parquet`, `prefix_bytes` records the four signature bytes.
+The [Silver reader][silver-reader] sums the validated `Content-Length`
+headers from the logged trailer and footer reads in `duckdb_bytes`. This
+count excludes headers, redirects and unlogged retries. For comparisons
+across releases, select columns by name and check for the field first.
+Earlier catalogues omit it. Treat a missing value as unknown. The cache
+key binds the reader, the review and the graph, so an earlier catalogue
+cannot authorize reuse for the expanded selection.
 
 GitHub retains the full, separately gated replay export under its artifact
 retention policy. The Hub receives a closed metadata projection at
@@ -47,6 +56,7 @@ revision from its verified publication receipt. The public files exclude
 numerical family outputs and participant values.
 
 [gold-catalogue]: qualification/medallion-gold-2026-12-26/README.md
+[silver-reader]: qualification/silver-multimodality-2026-12-26/README.md#how-to-verify-a-run
 
 ## Layer contracts and initial setup status
 

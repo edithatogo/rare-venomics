@@ -409,6 +409,20 @@ class TestFactorialPipeline(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("initial\n", encoding="utf-8")
             first = fp.source_contract(root)
+            for name in (
+                "scripts/gold_result_index.py",
+                "scripts/graphrag_snapshot.py",
+                "research/qualification/methylation-silver-2026-12-26/inspect_tables.py",
+                "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+                "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
+            ):
+                with self.subTest(name=name):
+                    self.assertIn(name, first["code"])
+                    path = root / name
+                    path.write_text("edited\n", encoding="utf-8")
+                    self.assertNotEqual(fp.source_contract(root)["code"][name], first["code"][name])
+                    path.write_text("initial\n", encoding="utf-8")
+                    self.assertEqual(fp.source_contract(root), first)
             path = root / fp.SOURCE_PATHS[0]
             path.write_text("changed\n", encoding="utf-8")
             self.assertNotEqual(fp.source_contract(root), first)

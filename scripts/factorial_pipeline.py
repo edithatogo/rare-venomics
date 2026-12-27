@@ -19,6 +19,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import experiment_pipeline as ep  # noqa: E402
+import gold_result_index as gold  # noqa: E402
 import layered_hybrid_graphrag as lhg  # noqa: E402
 import venomics_requalification as vreq  # noqa: E402
 
@@ -439,7 +440,8 @@ SOURCE_PATHS = (
     "scripts/factorial_pipeline.py",
     "scripts/medallion_gold.py",
     "research/qualification/medallion-gold-2026-12-26/study-reports.json",
-    "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+    "scripts/gold_result_index.py",
+    *gold.SILVER_READER,
     "scripts/layered_hybrid_graphrag.py",
     "scripts/silver_feature_lake.py",
     "scripts/dataset_backup_inventory.py",
