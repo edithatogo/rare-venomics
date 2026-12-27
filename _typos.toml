@@ -454,3 +454,50 @@ extend-glob = ['archive-companion.json']
 [type.t07_native_archive_crc32.extend-identifiers]
 'ba0a39cc' = 'ba0a39cc'
 '2ba1d5c1' = '2ba1d5c1'
+
+
+
+# Literal regular-expression fragments in the received CPIC export evidence.
+[type.received_cpic_export_expression]
+extend-glob = ['cpic-export-measurements-2026-12-26.json']
+extend-ignore-re = ['databas\\{1,2}w\*']
+
+# Exact source licence identifier in the retained article relationship review.
+[type.received_article_licence_identifier]
+extend-glob = ['publication-relationship-review-2026-12-26.json']
+extend-ignore-re = ['\bcc-by-nc-nd\b']
+
+# Optional suffix in the existing detection-value regular expression.
+[type.methylation_detection_expression]
+extend-glob = ['matrix.py']
+extend-ignore-re = ['val\(\?:ue\)\?']
+
+# The exact graph object identifier cited in the confirmation question.
+[type.received_graph_confirmation_identifier]
+extend-glob = ['confirmation.json']
+[type.received_graph_confirmation_identifier.extend-identifiers]
+'30c471204f07daf38fa977ba' = '30c471204f07daf38fa977ba'
+
+# Electronic health record fields preserve the provider schema and current API.
+[type.cpic_electronic_health_record_identifiers]
+extend-glob = [
+  'cpic-normalization.json',
+  'cpic_silver.py',
+  'test_cpic_silver.py',
+  'test_cpic_silver_release.py',
+]
+[type.cpic_electronic_health_record_identifiers.extend-identifiers]
+'ehr' = 'ehr'
+'ehr_priority_notation' = 'ehr_priority_notation'
+'non_null_ehr' = 'non_null_ehr'
+
+# Exact hyphenated wording in the retained proteomics disposition.
+[type.received_proteomics_disposition_wording]
+extend-glob = ['proteomics-disposition.json']
+extend-ignore-re = ['unreviewed mis-mapping']
+
+# Exact short digest in the historical work-package reconciliation result.
+[type.received_work_package_digest]
+extend-glob = ['summary.json']
+[type.received_work_package_digest.extend-identifiers]
+'5d526ba29336' = '5d526ba29336'
