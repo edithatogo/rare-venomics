@@ -11,7 +11,7 @@
     "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
     "scripts/venomics_requalification.py": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
     "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
-    "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+    "tools/hf-release/publisher.py": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
     "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
     "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
   },
@@ -130,6 +130,73 @@
     "numerical_execution_observed": false,
     "tests_observed": false,
     "new_execution_acceptance": false,
+    "hosted_checks_and_original_replay_requirements_unchanged": true
+  },
+  "publisher_short_read_binding_2026_12_27": {
+    "scope": "Refresh only current publisher identity after the independently reviewed clean-short-EOF classification. Preserve the finite lane change sets, original scientific freezes, all historical output families and prior reviewer records.",
+    "review_mode": "source_only",
+    "prepared_by": "/root/t09_scope_review",
+    "record_baseline_revision": "c83f449d9552c76c4877328ac6a8afb92273a099",
+    "record_baseline_tree": "20fc37a66e39d4f11319712034963a46d027b8f3",
+    "previous_review": {
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "git_blob": "469a96ddbd19d89125784cd20b8d0f72312d870b",
+      "size_bytes": 9308,
+      "sha256": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870"
+    },
+    "previous_execution_bindings": {
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "git_blob": "c33ccc2a8a531868c9acad7fe24a11cce6ae264a",
+      "size_bytes": 7446,
+      "sha256": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4"
+    },
+    "previous_publisher_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+    "publisher": {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+      "size_bytes": 89509,
+      "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+    },
+    "actual_independent_source_review": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-short-read-independent-review.json",
+      "git_blob": "fe931a62be40bcd0251fc64f2a73a11a1e7796e7",
+      "size_bytes": 8227,
+      "sha256": "1626283529808533be7ef4ceb640154637a4e97b05dac57e2712113e8b2ed3ab",
+      "reviewer": "/root/t07_next_ready",
+      "status": "source_and_receipt_review_approved_for_hosted_validation",
+      "source_review_complete": true,
+      "tests_executed_by_reviewer": false,
+      "new_source_hosted_test_result": null
+    },
+    "reviewed_change": "The received independent review binds one IncompleteRead import and a post-EOF branch in fetch_archive. Only a clean short body whose Content-Length equals the reviewed size enters the existing bounded retry path. Exact size/hash checks, no redirect/Range behavior and all other publisher functions remain preserved by that review.",
+    "auxiliary_verifier": {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+      "size_bytes": 12085,
+      "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a",
+      "reviewed_publisher_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+      "original_baseline_publisher_sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+      "only_reviewed_publisher_pin_changed": true,
+      "added_to_lane_execution_change_set": false
+    },
+    "caller": {
+      "path": "scripts/venomics_requalification.py",
+      "git_blob": "4633d486c76a9953373315e7f117c7ed8a00ef7f",
+      "size_bytes": 10385,
+      "sha256": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
+      "inspected_without_execution": true,
+      "binding_rule": "read_addendum retains the exact support set and reviewed-code set. validate_bindings retains each original before value and matches the exact current after value in both lanes. historical_outputs and compare_outputs retain their unchanged complete-family checks.",
+      "other_ten_reviewed_code_pins_rehashed_and_unchanged": true,
+      "other_support_pins_rehashed_and_unchanged": true,
+      "execution_change_sets_expanded": false
+    },
+    "historical_preservation": "The existing publisher_storage_binding_2026_12_27 appendix, all earlier review statements, original before values, scientific freezes and historical output records remain unchanged and apply to their own revisions.",
+    "new_scientific_freeze": false,
+    "scientific_admission": false,
+    "numerical_execution_observed": false,
+    "tests_observed": false,
+    "new_execution_acceptance": false,
+    "publication_credit_added": false,
     "hosted_checks_and_original_replay_requirements_unchanged": true
   }
 }
