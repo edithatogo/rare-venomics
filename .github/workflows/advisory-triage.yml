@@ -7,6 +7,9 @@ on:
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
       - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/advisory_public_snapshot.py'
+      - 'scripts/tests/test_advisory_public_snapshot.py'
+      - 'research/qualification/advisory-public-2026-12-27/**'
       - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
@@ -31,6 +34,9 @@ on:
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
       - 'scripts/advisory_reference_evaluation.py'
+      - 'scripts/advisory_public_snapshot.py'
+      - 'scripts/tests/test_advisory_public_snapshot.py'
+      - 'research/qualification/advisory-public-2026-12-27/**'
       - 'scripts/tests/test_advisory_reference_evaluation.py'
       - 'scripts/tests/test_advisory_triage.py'
       - 'scripts/tests/test_advisory_reranker.py'
@@ -49,6 +55,11 @@ on:
       - 'research/qualification/advisory-reranker-2026-12-17/cases.json'
       - 'research/qualification/advisory-reranker-2026-12-17/expectations.json'
   workflow_dispatch:
+    inputs:
+      public_panel:
+        description: Compare the frozen 13-case public panel on protected main
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -89,6 +100,7 @@ jobs:
           scripts.tests.test_advisory_triage
           scripts.tests.test_advisory_reranker
           scripts.tests.test_advisory_reference_evaluation
+          scripts.tests.test_advisory_public_snapshot
           scripts.tests.test_dense_retrieval
           scripts.tests.test_dense_encoder
       - name: Initialise diagnostic output
@@ -124,6 +136,12 @@ jobs:
                       "scripts/advisory_triage.py",
                       "scripts/advisory_reranker.py",
                       "scripts/advisory_reference_evaluation.py",
+                      "scripts/advisory_public_snapshot.py",
+                      "research/qualification/advisory-public-2026-12-27/protocol.json",
+                      "research/qualification/advisory-public-2026-12-27/snapshot.json",
+                      "research/qualification/advisory-public-2026-12-27/inventory.json",
+                      "research/qualification/advisory-public-2026-12-27/judgments.json",
+                      "research/qualification/advisory-public-2026-12-27/reference.json",
                       "scripts/dense_retrieval.py",
                       "scripts/dense_encoder.py",
                       "tools/dense-retrieval/model-lock.json",
@@ -364,6 +382,32 @@ jobs:
               handle.write("Hybrid lexical scores rank only the hybrid-selected candidates.\n\n")
               handle.write("```json\n" + payload + "\n```\n")
           PY
+      - name: Read the frozen public candidate inventory
+        id: inventory
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.public_panel &&
+          github.repository_id == '1467227964' &&
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.ref == 'refs/heads/main' && github.ref_protected
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 44e8ed9d905223fdc351766317f6d078653e3354
+          path: .advisory-inventory
+          sparse-checkout: conductor
+          persist-credentials: false
+          submodules: false
+      - name: Compare reviewed public snapshots and replay the report offline
+        if: steps.inventory.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git -C .advisory-inventory rev-parse HEAD)" = 44e8ed9d905223fdc351766317f6d078653e3354
+          output="$RUNNER_TEMP/advisory-triage-out/public-panel"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" scripts/advisory_public_snapshot.py \
+            --inventory-root .advisory-inventory --output-dir "$output" --offline-cache "$RUNNER_TEMP"
+          python scripts/advisory_public_snapshot.py \
+            --inventory-root .advisory-inventory --output-dir "$output" --verify
       - name: Retain actual outputs, including partial failed runs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

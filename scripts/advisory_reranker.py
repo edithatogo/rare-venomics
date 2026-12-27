@@ -297,6 +297,7 @@ def score_request(
             "advisory_only": True,
             "score_semantics": SCORE_SEMANTICS,
             "model_executed": bool(pairs),
+            "offline": offline,
             "model_lock_sha256": model_lock_sha256,
             "requirements_lock_sha256": REQUIREMENTS_SHA256,
             "asset_sha256": {name: pin["sha256"] for name, pin in ASSETS.items()},

@@ -75,14 +75,23 @@ no independently adjudicated real-task cohort is added by this increment.
 
 ### Real-task evidence and decision
 
-- [ ] Assemble eligible historical issue, PR and CI cases; independently
-  adjudicate relevant packages, labels and contexts, retaining ambiguity.
-- [ ] Freeze grouped, temporal development/calibration/held-out splits.
+- [x] Assemble the bounded issue, PR and CI snapshots. Two agents in
+  separate contexts judged packages, labels and precedents against the
+  complete inventory. Keep six disputed or uncertain judgments unresolved.
+- [x] Freeze grouped, temporal development, calibration and held-out splits
+  for this retrospective panel. The inventory postdates the cases.
 - [ ] Compare rules/lexical retrieval and MiniLM; qualify a ModernBERT
   comparator separately if the added cost is justified.
 - [ ] Measure retrieval recall, ranking quality, false suggestions, abstention,
   maintainer corrections and CPU resources with explicit denominators.
 - [ ] Decide whether the model adds enough value to retain.
+
+The [public panel](../../../research/qualification/advisory-public-2026-12-27/README.md)
+fixes 13 cases in ten families. Two reviewers share a model family. This
+records their agreement only. No independently authenticated historical
+freeze, human reference, maintainer correction rate, tuned threshold or
+generalization claim follows. The workflow can score these snapshots
+only on an explicit read-only dispatch from protected main.
 
 Synthetic controls qualify contracts. They cannot complete this phase.
 Current repository issue counts are too small for a broad issue-classification

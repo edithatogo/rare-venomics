@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "advisory-public-2026-12-27",
+  "candidate_revision": "ac0f8b10e56c5d99518993625c046f1ac0709003",
+  "base_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/advisory-triage.yml": "9919ca5a848bdaa59dfb1342f50a52675aef683f80e8db11d34cad1a26604924",
+    "research/qualification/advisory-public-2026-12-27/inventory.json": "590205b9a0c6bc2653b299532f3255cdaee77980ed34e4f69d636f4a91d364b4",
+    "research/qualification/advisory-public-2026-12-27/judgments.json": "c860c7ed169cb78b3022f3ac7becd76ce844ccdccb0d30fae6fa02ba1d56618c",
+    "research/qualification/advisory-public-2026-12-27/protocol.json": "4d6d7d3cf7058ae6619bcf983dbde1142eb0db231c159bd55067e3e3be3ecefe",
+    "research/qualification/advisory-public-2026-12-27/reference.json": "4daee676936af9659b5a3465a6c15d6e79d583e55fd102117dbdc9c5104634b0",
+    "research/qualification/advisory-public-2026-12-27/snapshot.json": "6c494602f2c611988bc77046c49b4a5ce1fd9522b4ed8d5db924d14c1ffe8506",
+    "scripts/advisory_public_snapshot.py": "d2daf26e6f3f7f0e6cdea69d522ec32419635ba2158be3e40b3ea3ef98fa21e0",
+    "scripts/advisory_reranker.py": "818af7c041a7c0a001f0fba2c1a89db3428ca23ff5d26b650b8e60c5c0148c13",
+    "scripts/tests/test_advisory_public_snapshot.py": "8cae458dc1ded95bd9866281e6cb0bd0f576639e0f769c7dd7e0d1999884ec18"
+  },
+  "tracked_diff_sha256": "4c46d0900b551b5d83356645af57e34faf48dfebb70203129a0092fc4aca7589",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only methods review, independent diff and file matching and in-memory missingness challenges."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static review of provenance, workflow permissions, retention and offline claims. Independently matched the final nine files and diff."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Implemented repairs, exercised two simulated backends and verified all three paired comparisons."
+    }
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Does an unavailable backend erase usable observations?",
+      "evidence": "scripts/tests/test_advisory_public_snapshot.py",
+      "observation": "The first version aborted before the comparison on a scoring or encoding exception.",
+      "interpretation": "Available shortlists and method denominators would disappear.",
+      "recommended_action": "Retain unaffected methods. Mark unavailable requests or scores explicitly. Save diagnostics and fail the job. Require a complete replay for acceptance.",
+      "status": "resolved"
+    },
+    {
+      "id": "A2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Which inputs are identified before model execution?",
+      "evidence": ".github/workflows/advisory-triage.yml",
+      "observation": "The original bootstrap omitted the new runner and five research inputs.",
+      "interpretation": "An interrupted run would have an incomplete input inventory.",
+      "recommended_action": "Record all six file digests, retain existing revision and runtime bindings and check every frozen input before scoring.",
+      "status": "resolved"
+    },
+    {
+      "id": "A3",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Can an observer tell whether the reranker requested offline mode?",
+      "evidence": "scripts/advisory_reranker.py",
+      "observation": "The caller set offline mode but the score metadata did not expose it.",
+      "interpretation": "A declaration alone is insufficient to prove execution.",
+      "recommended_action": "Record the requested mode and check the flag, model, asset and lock identities. Require provider evidence for execution.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Evaluate repository triage methods on 13 frozen engineering snapshots. The reference reflects two independent agent judgments and retains disagreements. This is an advisory implementation review.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "protocol.json",
+    "judgments.json",
+    "reference.json"
+  ],
+  "decision": "Both reviewers cleared the isolated implementation after repairs. Require current-base verification and the complete hosted comparison before describing any model result. No calibration or label writes.",
+  "adversarial_findings": [
+    "An encoding failure can remove two requests. A scoring failure can remove just one ranking. Neither justifies changing cohort membership.",
+    "The reference is independent of this run's predictions but shares a model family. The selected cases and later package inventory limit interpretation."
+  ],
+  "strongest_alternative_explanation": "Agreement could reflect an explicit package identifier, a shared model bias or later catalogue wording. It cannot predict future maintainer decisions.",
+  "attempted_falsification": [
+    "Force each backend call to fail in turn. Check nullable requests, absent rankings, preserved shortlists, positive denominators and job failure.",
+    "Alter inventory, source judgments, report, score counts, cache use, runtime, truncation and backend identity. Verify that no altered complete report is accepted."
+  ],
+  "decision_impact": "Keep lexical and deterministic precedence. Retain no-action policy. Treat repeated comparisons as paired measurements of one cohort.",
+  "limitations": [
+    "No historical freeze authenticated by a third party. No human labels or maintainer corrections.",
+    "Early setup failures can precede any report. Retained partial reports fail acceptance. Offline replay checks consistency and cannot attest that inference ran.",
+    "No new inference was run during this review. No temporal generalization, numerical reference, scientific qualification or model adoption follows."
+  ],
+  "reviewed_patch_sha256": "603432d96bd6eb877a4bac012a1e910f7c3c9c8e1589382d3f413e8b6f8ae3a8",
+  "previous_patch_sha256": "8d410cac45c24db774344b29688248ca54b30657765cb75f73237e2c9e5b1008"
+}

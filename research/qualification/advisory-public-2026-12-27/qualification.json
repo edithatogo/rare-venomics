@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "reviewed_source": "ac0f8b10e56c5d99518993625c046f1ac0709003",
+  "inventory_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "frozen_input_sha256": {
+    "snapshot.json": "6c494602f2c611988bc77046c49b4a5ce1fd9522b4ed8d5db924d14c1ffe8506",
+    "protocol.json": "4d6d7d3cf7058ae6619bcf983dbde1142eb0db231c159bd55067e3e3be3ecefe",
+    "judgments.json": "c860c7ed169cb78b3022f3ac7becd76ce844ccdccb0d30fae6fa02ba1d56618c",
+    "inventory.json": "590205b9a0c6bc2653b299532f3255cdaee77980ed34e4f69d636f4a91d364b4",
+    "reference.json": "4daee676936af9659b5a3465a6c15d6e79d583e55fd102117dbdc9c5104634b0"
+  },
+  "frozen_inputs_sha256": "c599490ac5307b34dbf12cefc6b3133c73b109d094ded9cb184f201560597639",
+  "observed_judgment_freeze": "2026-12-27T05:03:43Z",
+  "frozen_before_scoring": true,
+  "authenticated_historical_freeze": false,
+  "snapshots": {
+    "issue": 5,
+    "pr": 5,
+    "run": 3
+  },
+  "families": 10,
+  "splits": {
+    "development": 5,
+    "calibration": 4,
+    "held_out": 4
+  },
+  "judgments": {
+    "positive": 24,
+    "none": 9,
+    "unresolved": 6
+  },
+  "candidates": {
+    "label": 7,
+    "precedent": 7,
+    "package": 107
+  },
+  "independent_agent_contexts": 2,
+  "human_reviews": 0,
+  "third_party_authentication": false,
+  "offline_checks": {
+    "unit_tests": 151,
+    "runner_changed_lines_missed": 0,
+    "simulated_backend_comparisons": 3,
+    "simulated_backend_outages": 3,
+    "retained_unavailable_results": true
+  },
+  "earlier_engineering_pilot": {
+    "original": {
+      "source": {
+        "pull_request": 371,
+        "base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+        "head_revision": "5ac61e315634720a8fe4c9a89c194829c9ab0cee",
+        "tested_merge_revision": "be51e74bb8665feab590e7380cbc4838d784b503",
+        "receiving_revision": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+        "tested_tree": "722eaf9239705668cd8a4295364f190d33983029",
+        "receiving_tree": "722eaf9239705668cd8a4295364f190d33983029",
+        "identical_trees": true
+      },
+      "receipt": "0d4c09dbc2f3741ecb89eb86ef2d3b374a00d19c1aee401f1a076b729f61c523",
+      "queries": "f1a1b57108a36cc3e1c9a329388ab620dafe959088302f2ee12d06d5020e7fe7"
+    },
+    "models": {
+      "bge": {
+        "archive": {
+          "name": "dense-retrieval-bge-e23798046b84b0835ecefe3e6e26034762da7697-50656818035",
+          "id": 17378920713,
+          "bytes": 1119879,
+          "sha256": "13576d40f36f1a97d279d3050d7fe90cac6679b689d911e5fd2e956fcad1f016",
+          "expires": "2026-12-27T17:29:13Z"
+        },
+        "model": "BAAI/bge-small-en-v1.5",
+        "metrics": {
+          "lexical": {
+            "mean_recall_at_k": 0.6923076923076923,
+            "mrr": 0.4794871794871795
+          },
+          "dense": {
+            "mean_recall_at_k": 0.8461538461538461,
+            "mrr": 0.75
+          },
+          "hybrid": {
+            "mean_recall_at_k": 1.0,
+            "mrr": 0.8076923076923077
+          }
+        },
+        "cold": "13b0906c052193532146277fac99a65a507c3f9a1e644db983fb3fd350410fb0",
+        "warm": "44224431d4cfacd4da6aedf844c1dbe3d442dcd057ea2e1604740d8d10dfcefc",
+        "max_abs_difference": 0,
+        "corpus": "e5c31d1c683c746e1dc28dcaceddfc7cf7b69f0f1b72e7d346ede1bd2d1b8503",
+        "offline": true,
+        "numerical_reference_qualified": false
+      },
+      "minilm": {
+        "archive": {
+          "name": "dense-retrieval-minilm-e23798046b84b0835ecefe3e6e26034762da7697-50656818035",
+          "id": 17378831138,
+          "bytes": 1122478,
+          "sha256": "e20ec99816165052e66fd5758e7369d3fe7fea37e68c730a3e2c654284314bf5",
+          "expires": "2026-12-27T17:29:02Z"
+        },
+        "model": "sentence-transformers/all-MiniLM-L6-v2",
+        "metrics": {
+          "lexical": {
+            "mean_recall_at_k": 0.6923076923076923,
+            "mrr": 0.4794871794871795
+          },
+          "dense": {
+            "mean_recall_at_k": 0.8461538461538461,
+            "mrr": 0.75
+          },
+          "hybrid": {
+            "mean_recall_at_k": 0.9230769230769231,
+            "mrr": 0.7115384615384616
+          }
+        },
+        "cold": "d1a43565ff6d95f7cc7e6816ccf0c651994fa8fa8d07ff8affa3b397b22dd5a9",
+        "warm": "4dc7b567a9b3f664437eaddb29e312e931da66d00418ba9081d2bff95ddd9af6",
+        "max_abs_difference": 0,
+        "corpus": "e5c31d1c683c746e1dc28dcaceddfc7cf7b69f0f1b72e7d346ede1bd2d1b8503",
+        "offline": true,
+        "numerical_reference_qualified": false
+      }
+    },
+    "provider": {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 50656818035,
+      "workflow": ".github/workflows/dense-retrieval.yml",
+      "event": "push",
+      "head": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "source": "e23798046b84b0835ecefe3e6e26034762da7697",
+      "created": "2026-12-20T17:28:27Z",
+      "started": "2026-12-20T17:28:27Z",
+      "updated": "2026-12-20T17:29:19Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "Public CPU retrieval (bge)",
+          "id": 156310492802,
+          "conclusion": "success"
+        },
+        {
+          "name": "Public CPU retrieval (minilm)",
+          "id": 156310493054,
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "public_panel_run_id": null,
+  "actual_public_panel_inference_claimed": false,
+  "public_panel_performance_claimed": false,
+  "maintainer_corrections": null,
+  "biomedical_encoder_executed": false,
+  "independent_quality_qualified": false,
+  "label_writes_enabled": false,
+  "scientific_acceptance": false
+}

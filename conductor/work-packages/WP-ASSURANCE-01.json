@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Resolve the failed live T05 reference check under the existing public qualification boundary and preserve all earlier assurance obligations.",
+  "objective": "Receive the frozen public advisory comparison and the separate small-model retrieval prerequisite. Reconcile earlier public input checks without granting label, clinical or release authority. Preserve the wider A01 through A08 boundaries.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,7 +13,7 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/t05-human-pathway-20261227",
+  "branch": "feat/frozen-advisory-comparison-20261227",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -60,7 +60,8 @@
     "Keep held and review reservations, reject path collisions and unknown states, and exercise pinned full-token preflight through trusted main. Record all over-budget cases, actual inference failures and abstentions. Require a matching model receipt. Do not authorise labels, rank changes or scientific admission.",
     "Version 2 manifest checks bind mode, canonical package and exact digest. Reject conflicting nested rights, incomplete track coverage, unguarded overlaps, safety violations and ambiguous JSON. Preserve full qualification controls, historical outputs, reviewed public-only formats and the separate T02 scope.",
     "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh.",
-    "After the failed live run 52066925227, check the top-level Reactome class using both identifiers, parent type, human species and exact name. Require bounded diagnostics, all negative controls, protected checks and a new source-bound manual dispatch for any successful public metadata receipt."
+    "After the failed live run 52066925227, check the top-level Reactome class using both identifiers, parent type, human species and exact name. Require bounded diagnostics, all negative controls, protected checks and a new source-bound manual dispatch for any successful public metadata receipt.",
+    "The bounded public engineering panel covers 13 cases in ten families, five immutable inputs, four methods and three comparisons to one baseline. Check all 39 decisions and retain unavailable observations. Receive source-bound read-only hosted execution and replay before reporting agreement. Hold maintainer utility, independent quality and any automatic label policy."
   ],
   "context": [
     "AGENTS.md",
@@ -315,7 +316,19 @@
         "scripts/tests/test_t06_pgx_qualification_runner.py",
         "research/qualification/t05-live-reference-2026-12-27/README.md",
         "research/qualification/t05-live-reference-2026-12-27/qualification.json",
-        "research/qualification/t05-live-reference-2026-12-27/review.json"
+        "research/qualification/t05-live-reference-2026-12-27/review.json",
+        ".github/workflows/advisory-triage.yml",
+        "research/qualification/advisory-public-2026-12-27/README.md",
+        "research/qualification/advisory-public-2026-12-27/inventory.json",
+        "research/qualification/advisory-public-2026-12-27/judgments.json",
+        "research/qualification/advisory-public-2026-12-27/protocol.json",
+        "research/qualification/advisory-public-2026-12-27/qualification.json",
+        "research/qualification/advisory-public-2026-12-27/reference.json",
+        "research/qualification/advisory-public-2026-12-27/review.json",
+        "research/qualification/advisory-public-2026-12-27/snapshot.json",
+        "scripts/advisory_public_snapshot.py",
+        "scripts/advisory_reranker.py",
+        "scripts/tests/test_advisory_public_snapshot.py"
       ]
     },
     {
@@ -649,6 +662,21 @@
       "kind": "execution",
       "path": "research/qualification/t05-live-reference-2026-12-27/qualification.json",
       "sha256": "473c645712e0b28cdd7afb87db3cb0b4799578573bf9ecadeaeb5b4f126f393d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/advisory-public-2026-12-27/README.md",
+      "sha256": "65aa32f3448a9a42f6ee734edfa3e2eaf2e83cc405f55312beedb16105f19e4a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/advisory-public-2026-12-27/review.json",
+      "sha256": "f84fab74720ab00073281e0d6edfa32eeea50766ebae77d8e3fea5dabe869092"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/advisory-public-2026-12-27/qualification.json",
+      "sha256": "592dec3a7a47a50f0c8bc3d18261457f5872b0134f12d8e7fc3c014cf24c585c"
     }
   ],
   "exclusions": [
@@ -717,6 +745,8 @@
     "27 December 2026. Received the deterministic and routing increment in #502 at 44e8ed9d905223fdc351766317f6d078653e3354, tree 144618b2927c0e5a2f4a1a194dbe7ca2f0b5f949. All 21 blobs and 44 checks matched in PR Strict 52058000207 and main Strict 52059250876. Verified all 14 reports and the index in both 52058000241 and 52059250862. Retain 61 A03 findings and 28 advisories with zero budget violations. Run 52059302010 observed nine cases, two deterministic, three character holds, three token holds and one candidate. No failed predictions, label changes or status changes. The snapshot changed since 52049612283. Do not infer comparative utility or close independent evaluation.",
     "Public metadata receipts and synthetic declaration checks confer no individual eligibility, actual covariance execution, scientific admission, license extension or new release authority. No participant values, arbitrary downloads, model scoring or empirical fitting. Rule and host changes outside these four profiles remain independent.",
     "Received #503 at 5d12c8018562d037446d580a695ba9f3fc781c28, tree 38e17dedd7b202a2069a00af3f6b5cf9f4eb2a62. Native and hosted Strict verified all 28 blobs and 44 checks through PR 52064659046 and main 52066603845. Independently checked six qualification archives on each checkout. Each set had 87 files, 26 offline stages, eight synthetic round-trip checks and 40 bounded metadata pages with zero molecular downloads. No scientific admission.",
-    "Retain the original failure and earlier public qualification results. No other public source, analysis, matching rule, sample disclosure, release manifest or scientific admission. The diagnosis uses a separate public response and cannot establish which bytes the failed job saw."
+    "Retain the original failure and earlier public qualification results. No other public source, analysis, matching rule, sample disclosure, release manifest or scientific admission. The diagnosis uses a separate public response and cannot establish which bytes the failed job saw.",
+    "Received PR #504 at 2abdd6107aadcbef25aae3a9d5d8f90ba5a22612, tree 262d00e3d6e2ee8750210ebe78b9da1fefaff8fb. Native and hosted Strict PR 52069206434 and main 52070999143 verified all six changed files. Each qualification archive had 25 files across nine offline stages. After live OLS4 transport failure 52071049020 with no artifact, protected run 52071224088 produced four checked files (archive SHA-256 5f3b967e08860c4dfb4b761111bc2dc528419203ae0542bebdf3d99ccbf50b48). All ten requests succeeded for four GEO series, five OLS4 terms and one human Reactome pathway. Methylation BioSample coverage was absent for Sotos (7 records vs 25 RNA) and ADNP (57 vs 36). Both overlaps remain unknown. No participant linkage or scientific admission.",
+    "The public comparison uses reviewed repository engineering metadata only on an explicit protected-main dispatch. It cannot alter triage, scientific readiness, access terms or the earlier public qualification controls. The separate shared pilot does not qualify the gated biomedical encoder."
   ]
 }

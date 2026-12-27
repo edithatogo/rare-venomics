@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "judged_at": "2026-12-27T05:03:43Z",
+  "reviewers": [
+    "advisory_blind_one",
+    "advisory_blind_two"
+  ],
+  "items": [
+    {
+      "item_id": "issue:416",
+      "reviews": [
+        {
+          "reason": "T00 assurance covers reassessing the age-based Scorecard finding against a later scan and the native alert state.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The age finding requires ongoing T00 assurance and a later scan and alert readback, with no source or workflow repair indicated.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "issue:417",
+      "reviews": [
+        {
+          "reason": "The review reconciles measured human approvals with sole-maintainer policy and the active ruleset’s compensating controls.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The assessment reconciles human approval coverage with the sole-maintainer ruleset, required checks and continuing assurance review.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "issue:418",
+      "reviews": [
+        {
+          "reason": "The three Scorecard warnings map directly to the ruleset auditor’s sole-maintainer approval checks and assurance review.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The A01 ruleset checks directly cover all three approval settings, bypass actors and required checks being reconciled under T00 assurance.",
+          "label": [
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "pr:419",
+      "reviews": [
+        {
+          "reason": "The scheduled workflow opens a discovery intake PR when the producer report changes, matching the modular lifecycle’s discovery handoff.",
+          "label": [
+            "label:ci",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-T00-MODULAR-LIFECYCLE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The scheduled discovery job implements the T00 workflow handoff from a generated report to a guarded intake PR.",
+          "label": [
+            "label:ci",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-T00-MODULAR-LIFECYCLE-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "run:50504389735",
+      "reviews": [
+        {
+          "reason": "The failed repository assurance job identifies the universal health control but gives no diagnostic supporting a particular remedy.",
+          "label": [
+            "label:ci",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The failed repository assurance job concerns universal health qualification and its A03 preflight, but the step identifies no particular violation or remedy.",
+          "label": [
+            "label:ci",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "issue:461",
+      "reviews": [
+        {
+          "reason": "The request assigns rights-checked public original preservation and typed aggregate Silver projections to T09 and T08, whose intake work has no direct catalogue label.",
+          "label": [],
+          "package": [
+            "package:WP-T08-MEDALLION-CONTRACTS-01",
+            "package:WP-T09-ENVENOMATION-INTAKE-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The public census extension requires rights-reviewed original intake and typed Silver projections while keeping the earlier roadmap delivery and fixed inventory distinct from completed acquisition.",
+          "label": [],
+          "package": [
+            "package:WP-OPEN-TOXICOLOGY-ROADMAP-01",
+            "package:WP-T08-MEDALLION-CONTRACTS-01",
+            "package:WP-T09-ENVENOMATION-INTAKE-01"
+          ],
+          "precedent": [
+            "precedent:partial"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "pr:471",
+      "reviews": [
+        {
+          "reason": "The change tunes sparse OCR rendering and verifies literal and cell recovery on a synthetic page, a document extraction task without a direct catalogue label.",
+          "label": [],
+          "package": [
+            "package:WP-DOCUMENT-INTAKE-QUAL-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The failed synthetic document check is repaired through a verified sparse rendering profile and unchanged literal and cell-position tests.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-DOCUMENT-INTAKE-QUAL-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "pr:473",
+      "reviews": [
+        {
+          "reason": "The assurance package explicitly covers both Git pins, and moving the setup note resolved a demonstrated mismatch with the preview README’s byte pin.",
+          "label": [
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": [
+            "precedent:evidence"
+          ]
+        },
+        {
+          "reason": "The assurance package explicitly covers both pinned skill sources, and the initial README digest conflict required reconciliation against the preview manifest.",
+          "label": [
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": [
+            "precedent:evidence"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "run:51430463481",
+      "reviews": [
+        {
+          "reason": "The roadmap explicitly qualifies the public-context normalization and synthetic summary controls, while the failed step gives no cause.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-OPEN-TOXICOLOGY-ROADMAP-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The roadmap package explicitly covers the hosted public-context normalization and synthetic summary controls, while the failure gives no diagnosis.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-OPEN-TOXICOLOGY-ROADMAP-01"
+          ],
+          "precedent": []
+        }
+      ]
+    },
+    {
+      "item_id": "issue:465",
+      "reviews": [
+        {
+          "reason": "The hosted FAIR environment check reports an explicit howfairis and docutils version conflict covered by the assurance package’s dependency repair.",
+          "label": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": [
+            "precedent:bootstrap"
+          ]
+        },
+        {
+          "reason": "The hosted FAIR environment check demonstrates a specific howfairis and docutils version conflict addressed by the assurance package's installation and assessment qualification.",
+          "label": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-ASSURANCE-01"
+          ],
+          "precedent": [
+            "precedent:bootstrap"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "pr:481",
+      "reviews": [
+        {
+          "reason": "The PR qualifies a pinned Nextflow runner, preserves the preview’s source identity and reconciles the Bronze transfer receipt while keeping wider backup acceptance open.",
+          "label": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-T00-BRONZE-BOOTSTRAP-01",
+            "package:WP-T00-NEXTFLOW-01"
+          ],
+          "precedent": [
+            "precedent:evidence",
+            "precedent:partial"
+          ]
+        },
+        {
+          "reason": "The T00 job installs a pinned Nextflow runtime and compares both synthetic checks with their direct commands, preserving the distinction between limited qualification and wider adoption or backup completion.",
+          "label": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-T00-NEXTFLOW-01"
+          ],
+          "precedent": [
+            "precedent:partial"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "pr:498",
+      "reviews": [
+        {
+          "reason": "The Gold workflows verify the eight public objects and reproduce both frozen output families while preserving all scientific holds and wider track obligations.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-T08-MEDALLION-CONTRACTS-01",
+            "package:WP-VENOMICS-RERUN-01"
+          ],
+          "precedent": [
+            "precedent:partial"
+          ]
+        },
+        {
+          "reason": "The Gold workflows reconcile metadata, verify guarded publication and reuse, and replay the exact five plus three frozen outputs while leaving scientific and whole-source acceptance open.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-T08-MEDALLION-CONTRACTS-01",
+            "package:WP-VENOMICS-RERUN-01"
+          ],
+          "precedent": [
+            "precedent:partial"
+          ]
+        }
+      ]
+    },
+    {
+      "item_id": "run:52026804091",
+      "reviews": [
+        {
+          "reason": "The title identifies T07’s production native-reference evidence contract, and the failed staged-hook replay supplies no diagnostic for a specific remedy.",
+          "label": [
+            "label:ci",
+            "label:t00"
+          ],
+          "package": [
+            "package:WP-T07-PERFORMANCE-RUST-01"
+          ],
+          "precedent": []
+        },
+        {
+          "reason": "The title identifies the T07 native-reference production contract, and the failed staged hook replay supplies no evidence for a specific fix.",
+          "label": [
+            "label:ci"
+          ],
+          "package": [
+            "package:WP-T07-PERFORMANCE-RUST-01"
+          ],
+          "precedent": []
+        }
+      ]
+    }
+  ]
+}
