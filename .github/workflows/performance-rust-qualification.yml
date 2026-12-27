@@ -115,6 +115,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -160,6 +161,70 @@ jobs:
             -p test_meth_enrichment_known_truth_bounds.py -v \
             > artifacts/en07-contracts/bounds-controls.log 2>&1 || status=1
           exit "$status"
+      - name: Capture actual Conductor path observations for integrator review
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        env:
+          CONTEXT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CONTEXT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$CONTEXT_BASE_SHA"
+          timeout --kill-after=5s 180s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/repo_context.py bootstrap \
+            > artifacts/en07-contracts/context-bootstrap.log 2>&1
+          status=0
+          timeout --kill-after=5s 45s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/repo_context.py conflicts WP-T07-PERFORMANCE-RUST-01 \
+            --changed-from "$CONTEXT_BASE_SHA" \
+            > artifacts/en07-contracts/context.stdout \
+            2> artifacts/en07-contracts/context.stderr || status=$?
+          # Capture the original nonzero observation; this is no ownership clearance.
+          CONTEXT_EXIT_STATUS="$status" python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          output = Path("artifacts/en07-contracts")
+          status = int(os.environ["CONTEXT_EXIT_STATUS"])
+          prefix = "Context resolution failed: Work-package conflicts failed: "
+          stdout = (output / "context.stdout").read_text(encoding="utf-8")
+          stderr = (output / "context.stderr").read_text(encoding="utf-8")
+          (output / "context-exit-status.txt").write_text(str(status) + "\n")
+          if status == 0:
+              report = json.loads(stdout)
+          elif status == 1 and stderr.startswith(prefix):
+              report = json.loads(stderr.removeprefix(prefix))
+          else:
+              raise SystemExit("Conductor observation unavailable; original diagnostics retained")
+          errors = report.get("errors") if isinstance(report, dict) else None
+          if not isinstance(errors, list) or any(not isinstance(x, str) for x in errors):
+              raise SystemExit("Conductor observation malformed; original diagnostics retained")
+          if bool(errors) != (status != 0):
+              raise SystemExit("Conductor exit status and diagnostics disagree")
+          receipt = {
+              "schema_version": 1,
+              "source_revision": os.environ["GITHUB_SHA"],
+              "event_head_sha": os.environ["CONTEXT_HEAD_SHA"],
+              "base_revision": os.environ["CONTEXT_BASE_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "context_engine_lock_sha256": hashlib.sha256(
+                  Path("conductor/context-engine.json").read_bytes()
+              ).hexdigest(),
+              "command_exit_status": status,
+              "errors": errors,
+              "path_conflict_free": status == 0,
+              "open_pr_snapshot": "not_supplied; integrator inspects live PRs separately",
+              "ownership_clearance": False,
+          }
+          text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          (output / "context-observation.json").write_text(text, encoding="utf-8")
+          print(text)
+          PY
       - name: Retain the frozen formatter's read-only diagnostic patch
         if: always() && steps.python-environment.outcome == 'success'
         timeout-minutes: 2
