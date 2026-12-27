@@ -522,3 +522,9 @@ extend-glob = ['preflight-receiving.json']
 [type.retained_t09_strict_pyright_summary]
 extend-glob = ['strict-99b18945-python-types.log']
 extend-ignore-re = ['3 errors, 0 warnings, 0 informations']
+
+# Exact CRC32 identity in the retained T09 follow-up review.
+[type.retained_t09_followup_crc32]
+extend-glob = ['ci-followup-review.json']
+[type.retained_t09_followup_crc32.extend-identifiers]
+'beed0c2e' = 'beed0c2e'
