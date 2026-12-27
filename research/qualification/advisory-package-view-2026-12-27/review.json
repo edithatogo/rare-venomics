@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "advisory-package-view-2026-12-27",
+  "candidate_revision": "43e88a07f5646fa5794e0913e566b1300917107e",
+  "base_revision": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    "scripts/advisory_triage.py": "061ea1c7dc57c40db80f045a90c2ad014b9f4ecb8af18dd9e77c573516d58bcb",
+    "scripts/dense_retrieval.py": "8ebd79eea172f7dc2bf3c3ae0b5c47ce3cee1995a282ad9693a6027eeaac371e",
+    "scripts/tests/test_advisory_triage.py": "9f8831e834fb82813ad52686b2410a33979c5044c3c9339a1169b312bd924b4e",
+    "scripts/tests/test_triage_observer.py": "e70f4735d7c552ed7b2a8ca3048c57491a564512e81894652caa7d2c519dcd98"
+  },
+  "tracked_diff_sha256": "ceff10674429618db463799ef712d7b08d3e70342e9f168238a3c27e8cabe973",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Static code and source review. Independently checked both source revisions, text lengths and full file identities. Rechecked both revisions of the fix. Reviewed the three code and regression files before the observer test addition."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static code and replay review. Compared package-only handling across entry points and checked the final three file digests. Rechecked the final read-only vocabulary test, both catalogues and recorded inventory."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Executed regression tests, both historical source comparisons and replay of the protected panel."
+    }
+  ],
+  "findings": [
+    {
+      "id": "PV1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Could the disclosure itself win lexical matches?",
+      "evidence": "scripts/tests/test_advisory_triage.py",
+      "observation": "The first draft inserted its notice into the scored text. A search for the notice could match unrelated packages.",
+      "interpretation": "This could alter lexical and semantic results.",
+      "recommended_action": "Move the omission counts to separate metadata and test an unrelated query.",
+      "status": "resolved"
+    },
+    {
+      "id": "PV2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Do both advisory paths see identical package text?",
+      "evidence": "qualification.json",
+      "observation": "Direct dense preparation initially used full text in advisory scope.",
+      "interpretation": "The shortcut could produce a different corpus for the same query.",
+      "recommended_action": "Use the shared projection in advisory scope and compare complete corpora.",
+      "status": "resolved"
+    },
+    {
+      "id": "PV3",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can a catalogue contain only packages?",
+      "evidence": "scripts/tests/test_advisory_triage.py",
+      "observation": "An explicit empty candidate list passed in only one advisory path.",
+      "interpretation": "Valid package-only inputs should agree. A missing or malformed list still fails.",
+      "recommended_action": "Accept an explicit empty list only in advisory mode and verify parity and failures.",
+      "status": "resolved"
+    },
+    {
+      "id": "PV4",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Does the proposal vocabulary imply live label availability?",
+      "evidence": "qualification.json",
+      "observation": "The two catalogues use seven observer terms. None was a configured repository label at the observation time.",
+      "interpretation": "The deterministic description is separate from the controlled catalogue.",
+      "recommended_action": "Check the current and frozen catalogue against policy. Preserve the no-action boundary.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Bound the public advisory representation when a valid work package grows beyond one candidate. Keep all source identifiers and bytes. Check proposal terms against the existing observer policy.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_advisory_triage.py"
+  ],
+  "reviewed_patch_sha256": "74701bb56f6a28a9f7af20d10d5473923aac8f95a10de2c54dd5a782aa57e46e",
+  "decision": "Clear for bounded advisory preparation and diagnostic use.",
+  "adversarial_findings": [
+    "Later entries may displace useful terms in earlier entries. Raw file identity alone cannot establish ranking quality.",
+    "A short representation can be unchanged after an edit to omitted text."
+  ],
+  "strongest_alternative_explanation": "Shortening the work package already removed the failure for the current source. The fallback is tested against the earlier failure and synthetic extremes.",
+  "attempted_falsification": [
+    "Change only an omitted entry, corrupt counts, replace corpus metadata and supply malformed items in the omitted prefix.",
+    "Compare both original provider sources to the unmodified implementation, verify the direct advisory corpus and replay frozen results."
+  ],
+  "decision_impact": "No retrospective score changes, automatic decisions, or proposed change to the lexical default.",
+  "limitations": [
+    "No prospective quality study of shortened inputs. The suffix is a display rule and confers no priority.",
+    "Recorded file identities and request hashes bind the observation. They do not establish authorship."
+  ]
+}

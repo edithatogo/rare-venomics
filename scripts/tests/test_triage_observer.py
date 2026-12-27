@@ -15,10 +15,35 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import advisory_triage as advisory
 import triage_observer as observer
 
 
 class TriageObserverTests(unittest.TestCase):
+    def test_committed_advisory_labels_use_observation_policy(self):
+        root = Path(__file__).resolve().parents[2]
+        policy = observer._policy(advisory.load_json(root / observer.POLICY_PATH))
+        self.assertEqual(policy["mode"], "observe_only")
+        allowed = set(policy["allowed_labels"])
+        catalogue = advisory.load_json(root / "conductor/triage-candidates.json")
+        inventory = advisory.load_json(
+            root / "research/qualification/advisory-public-2026-12-27/inventory.json"
+        )
+        for source in (catalogue, inventory["catalogue"]):
+            labels = set()
+            for row in source["candidates"]:
+                record = advisory._candidate(row)
+                proposed = set(record["labels"])
+                with self.subTest(candidate=record["id"]):
+                    self.assertLessEqual(proposed, allowed)
+                    if record["kind"] == "label":
+                        self.assertTrue(proposed)
+                        labels.update(proposed)
+            self.assertTrue(labels)
+            self.assertTrue(
+                labels.isdisjoint({"dependencies", "github_actions", "Amazon Q development agent"})
+            )
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

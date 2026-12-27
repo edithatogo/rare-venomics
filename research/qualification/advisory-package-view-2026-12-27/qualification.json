@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "reviewed_tree": "43e88a07f5646fa5794e0913e566b1300917107e",
+  "scope": "Local offline comparisons on public records. No external authority or independent inference.",
+  "cases": "research/qualification/advisory-reranker-2026-12-17/cases.json",
+  "cases_sha256": "4bde5e240e98d4a3cd0d3c24c6b1d3870518b0262928aa8bf5f0a1a2ea04a49f",
+  "catalogue_sha256": "d0281f0369c3be9509b996a78c85aca556325cb26dab9e6207b63c5c291b5be0",
+  "top_k_per_kind": 10,
+  "historical_failure": {
+    "original_workflow": 52076780902,
+    "local_reproduction": {
+      "source": "52278b85e300ee36202148fb702811dffb1aeb41",
+      "candidate_id": "package:WP-T08-MEDALLION-CONTRACTS-01",
+      "packages": 107,
+      "documents": 121,
+      "changed_document_texts": 1,
+      "original_exit": 2,
+      "original_characters": 16763,
+      "shown_characters": 15976,
+      "acceptance_entries": 53,
+      "omitted_prefix_entries": 3,
+      "unchanged_source_sha256": "cbac4a8cd74c1ae996cb5ea7f7229818ffe4f64c8d52f170f9d7b7eb572617d0",
+      "matched_request_505": "58c82756a99cb71039c48475e861d10dd2bbd4f8f7ff30189040935b1436854d",
+      "request_506": "5be2be2f9c89e1248cfe4a69125add2f7a20426746df31d137eb018d3b68ae6d",
+      "corpus_506": "cc203775cf8aff4c3f20dbc7c7334c6e5a272fd4566f0158d90422c30ead3044"
+    }
+  },
+  "shorter_revision": {
+    "original_workflow": 52077942358,
+    "local_reproduction": {
+      "source": "26035e542d577da66e428925d4b279070645cd75",
+      "characters": 15551,
+      "unchanged_documents": 121,
+      "matched_request": "f0be04a8e5e495f39d761e21f3c9fff8de08c18c6e6938519d5404a344f12d75",
+      "corpus": "b5e430191aa1da00492ed554ba73f14394215521203f97391cb3dbd217502e57"
+    }
+  },
+  "direct_advisory_corpus_matches": true,
+  "offline_public_panel": {
+    "protected_run": 52075612067,
+    "inventory_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+    "files": {
+      "comparison.json": "880d2313f9723ce7da8d24891ba25e50fcc6e937ebebec825a58b739172c777c",
+      "embeddings.json": "95f32851ed8c55b79295bb41ca55662d6e147ef0675cb7f2ce37ab0c65f2e0d4",
+      "hybrid-scores.json": "bdfc7d3d8607a770fa291c9207dde3c9e275a453f44014d1aad914d9e85beefa",
+      "lexical-scores.json": "31955da0b93d83d98f19656e0356ef2124e71fdcb7abe438e9144a2a56dbaaa3"
+    },
+    "comparison_replayed": true
+  },
+  "tests": {
+    "count": 150,
+    "changed_executable_lines": 48,
+    "missed": 0
+  },
+  "models_run_locally": 0,
+  "ranking_quality_for_shortened_inputs": "unmeasured",
+  "writes_enabled": false,
+  "observer_policy": {
+    "source_sha256": {
+      "conductor/triage-policy.json": "d1fdbfa747439bdd0eb9bb7a418169cbcb1b3cee107a67dfcc5c053c81cf1734",
+      "conductor/triage-candidates.json": "d0281f0369c3be9509b996a78c85aca556325cb26dab9e6207b63c5c291b5be0",
+      "research/qualification/advisory-public-2026-12-27/inventory.json": "590205b9a0c6bc2653b299532f3255cdaee77980ed34e4f69d636f4a91d364b4",
+      "scripts/triage_observer.py": "25a7387cdce2d838d3313539e7d6209b4ed638c3f14ca9ca606bdb3541215b32"
+    },
+    "policy_mode": "observe_only",
+    "catalogues": [
+      "current",
+      "frozen"
+    ],
+    "rows_each": 14,
+    "catalogue_terms": [
+      "area:t00",
+      "area:t02",
+      "area:t06",
+      "area:v01",
+      "kind:dependencies",
+      "kind:documentation",
+      "kind:maintenance"
+    ],
+    "other_policy_terms": [
+      "area:t01",
+      "area:t03",
+      "area:t04",
+      "area:t05",
+      "area:t07",
+      "area:t08",
+      "area:t09",
+      "area:v02",
+      "kind:qualification",
+      "kind:receiving"
+    ],
+    "github": {
+      "observed": "2026-12-27 08:23:01 UTC",
+      "repository": "edithatogo/rare-venomics",
+      "source": "https://api.github.com/repos/edithatogo/rare-venomics/labels?per_page=100",
+      "pages": [
+        4,
+        0
+      ],
+      "names": [
+        "Amazon Q development agent",
+        "dependencies",
+        "github_actions",
+        "python"
+      ]
+    },
+    "configured_overlap": [],
+    "renovate_descriptor": "dependencies",
+    "writes": 0
+  }
+}

@@ -80,18 +80,24 @@ no independently adjudicated real-task cohort is added by this increment.
   complete inventory. Keep six disputed or uncertain judgments unresolved.
 - [x] Freeze grouped, temporal development, calibration and held-out splits
   for this retrospective panel. The inventory postdates the cases.
-- [ ] Compare rules/lexical retrieval and MiniLM; qualify a ModernBERT
-  comparator separately if the added cost is justified.
-- [ ] Measure retrieval recall, ranking quality, false suggestions, abstention,
-  maintainer corrections and CPU resources with explicit denominators.
-- [ ] Decide whether the model adds enough value to retain.
+- [x] Compare deterministic and lexical retrieval, MiniLM and two hybrid
+  alternatives on the frozen panel. The observed costs and ranking changes
+  do not justify another comparator.
+- [x] Measure shortlist recall, ranking, false suggestions, nonempty
+  suggestions on negative cases, missingness and CPU resources.
+- [ ] Observe maintainer corrections on independently reviewed future work.
+  The current no-action policy cannot establish calibrated abstention.
+- [x] Decide whether to retain the model. Keep it for optional evaluation
+  only. Preserve deterministic precedence and the lexical default.
 
-The [public panel](../../../research/qualification/advisory-public-2026-12-27/README.md)
-fixes 13 cases in ten families. Two reviewers share a model family. This
-records their agreement only. No independently authenticated historical
-freeze, human reference, maintainer correction rate, tuned threshold or
-generalization claim follows. The workflow can score these snapshots
-only on an explicit read-only dispatch from protected main.
+The [comparison and decision][public-decision] record the protected run,
+offline replay and a separate count from the rankings. Among 33 resolved
+judgments, MiniLM on the lexical list improved three, worsened two and
+left 28 unchanged. All four methods proposed candidates on all nine
+explicit negatives. Six judgments remain unresolved. No human reference,
+authenticated historical freeze or generalization claim follows.
+
+[public-decision]: ../../../research/qualification/advisory-public-2026-12-27/decision.md
 
 Synthetic controls qualify contracts. They cannot complete this phase.
 Current repository issue counts are too small for a broad issue-classification
@@ -103,7 +109,13 @@ accuracy claim. Prefer existing observer/context components for real inputs.
   calibration support the intended precision/coverage trade-off.
 - [ ] Qualify a narrow writer with allowlist, current-version checks,
   idempotence and maintainer override.
-- [ ] Reconcile the same label vocabulary with the observer's policy.
+- [x] Reconcile the vocabulary of the current and frozen advisory catalogues
+  with the observer's policy. The [read-only check][label-scope] covers seven
+  of the 17 informational terms. None of the seven was configured as a
+  repository label on 27 December. Keep the deterministic dependency
+  description separate from catalogue labels.
+
+[label-scope]: ../../../research/qualification/advisory-package-view-2026-12-27/README.md#informational-labels
 
 This package creates no label writer. Model scores grant no authority to
 dispatch agents, execute playbooks, close issues, merge, change readiness or
