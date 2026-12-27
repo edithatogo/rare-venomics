@@ -216,7 +216,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - &graph-inputs
         name: Receive this run's exact graph and complete plan
@@ -323,7 +323,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - *graph-inputs
       - *graph-check
@@ -391,7 +391,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - &scientific-inputs
         name: Receive this run's exact scientific plan
@@ -452,7 +452,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - *scientific-inputs
       - name: Verify scientific reconciliation handoff
@@ -555,7 +555,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - *graph-inputs
       - *graph-check

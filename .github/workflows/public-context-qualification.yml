@@ -46,7 +46,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Run synthetic source and summary controls
         run: |
@@ -92,7 +92,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Receive this run's exact normalization artifact
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
@@ -142,7 +142,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Receive the same-run public source-support summary
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
@@ -200,7 +200,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
           enable-cache: false
       - name: Receive same-run public source-support summary
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
