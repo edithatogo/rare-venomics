@@ -25,18 +25,77 @@ on:
       - tools/triage-reranker/requirements-linux-x64-py312.lock
       - research/qualification/dense-retrieval-2026-12-17/**
   workflow_dispatch:
+    inputs:
+      runtime_only:
+        description: Check the public text runtime without downloading any model weights
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: dense-retrieval-${{ github.event.pull_request.number || github.ref }}
+  group: dense-retrieval-${{ github.event.pull_request.number || github.ref }}${{ inputs.runtime_only && '-runtime' || '' }}
   cancel-in-progress: true
 
 jobs:
+  preflight:
+    name: Text CPU runtime preflight without weights
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout runtime controls
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up isolated model Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Verify the public wheel and exercise only CPU options
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/biomed-runtime-out"
+          wheels="$RUNNER_TEMP/biomed-wheels"
+          envdir="$RUNNER_TEMP/biomed-runtime"
+          mkdir "$output" "$wheels"
+          lock=tools/biomed-litert/requirements-linux-x64-py312.lock
+          git rev-parse HEAD > "$output/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$output/source-tree.txt"
+          sha256sum "$lock" scripts/biomed_litert_smoke.py scripts/tests/test_biomed_litert_smoke.py \
+            .github/workflows/dense-retrieval.yml > "$output/inputs.sha256"
+          python -B -W error -m unittest scripts/tests/test_biomed_litert_smoke.py -v
+          python -m venv "$envdir"
+          python="$envdir/bin/python"
+          "$python" -I -m pip --isolated --disable-pip-version-check download --no-deps \
+            --require-hashes --only-binary=:all: --dest "$wheels" -r "$lock"
+          (cd "$wheels" && sha256sum ./*.whl) > "$output/wheel.sha256"
+          "$python" -I -m pip --isolated --disable-pip-version-check install --no-deps \
+            --no-index --find-links "$wheels" --only-binary=:all: --require-hashes \
+            --no-compile -r "$lock"
+          "$python" -I -m pip --isolated --disable-pip-version-check check
+          "$python" -I -B -W error scripts/biomed_litert_smoke.py --runtime-only \
+            > "$output/runtime.json"
+      - name: Retain source and CPU preflight records
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: biomed-runtime-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/biomed-runtime-out/
+          if-no-files-found: error
+          retention-days: 14
+
   evaluate:
     name: Public CPU retrieval (${{ matrix.model }})
-    if: github.event.repository.private == false
+    if: >-
+      github.event.repository.private == false &&
+      (github.event_name != 'workflow_dispatch' || !inputs.runtime_only)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
