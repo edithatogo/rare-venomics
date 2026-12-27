@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "scope": "Wrap one active documentation line after accepted main reconciliation",
+  "parent_candidate": "e23e3b8a3a3049ae3def15bc08e62b98f4208094",
+  "receiving_main": "b79ba02e3c5a58d517bd796feea6c377b7bce96a",
+  "observation": {
+    "run_id": 52103063242,
+    "job_id": 161108304578,
+    "conclusion": "failure",
+    "scanned_markdown_files": 583,
+    "immutable_markdown_files": 109,
+    "issue_count": 1,
+    "path": "tools/assurance-fair/howfairis-compat/README.md",
+    "line": 3,
+    "column": 81,
+    "rule": "MD013",
+    "expected_length": 80,
+    "actual_length": 82
+  },
+  "repair": {
+    "path": "tools/assurance-fair/howfairis-compat/README.md",
+    "before_blob": "33b071d6dea8def0a1ff362e950863de4032b10e",
+    "before": {
+      "size_bytes": 5999,
+      "sha256": "83ec0621d43b6adf0d1a40bced1a09661ffad22fe4434c242dcfb5c11bb17988"
+    },
+    "after": {
+      "size_bytes": 5999,
+      "sha256": "6d00cad4e5c273bb2a8346089315e452ae8e3a3a23560d42d6c2863dd21d6eea"
+    },
+    "description": "Replace one space after existing in the status paragraph with a newline. Preserve every other character, including the upstream URL and its accepted angle brackets."
+  },
+  "preserved": {
+    "implementation": true,
+    "tests": true,
+    "workflow": true,
+    "immutable_declaration": true,
+    "historical_reports": true,
+    "spelling_configuration": true,
+    "current_guide_pins": true
+  },
+  "validation": {
+    "local_project_execution": false,
+    "current_candidate_native_hook": null,
+    "current_candidate_hosted_gates": null,
+    "receiving_main": null
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}
