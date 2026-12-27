@@ -1,0 +1,1542 @@
+{
+  "alpha": 0.05,
+  "full_design": true,
+  "independent_uniform_reference": 0.04,
+  "pairs_per_row": 4096,
+  "promotes_t02_results": false,
+  "python": "3.15.2",
+  "real_clinical_data": false,
+  "rows": [
+    {
+      "discovery_estimates": {
+        "ar1": {
+          "at_ceiling": 0,
+          "at_zero": 2378,
+          "mean": 0.0731424355526399,
+          "pairs": 4096
+        },
+        "set_correlation": {
+          "at_ceiling": 0,
+          "at_zero": 2150,
+          "mean": 0.02133015276018332,
+          "pairs": 4096
+        }
+      },
+      "estimator": "discovery_pathway_residual_pairwise_pearson",
+      "replication_any_adjusted_contrasts": [
+        {
+          "difference": -0.00732421875,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 0,
+          "paired_mcse": 0.0013324699191341431,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 30
+        },
+        {
+          "difference": -0.005126953125,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 0,
+          "paired_mcse": 0.0011160574552338974,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 21
+        }
+      ],
+      "results": {
+        "discovery_estimate": {
+          "discovery_pathways": {
+            "adjusted": 170,
+            "any_adjusted": {
+              "events": 159,
+              "pairs": 4096,
+              "proportion": 0.038818359375,
+              "wilson_95": [
+                0.03332200652318076,
+                0.045178945782733716
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 732,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 149,
+            "any_adjusted": {
+              "events": 139,
+              "pairs": 4096,
+              "proportion": 0.033935546875,
+              "wilson_95": [
+                0.028812697629858056,
+                0.03993177984605022
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 726,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 22,
+              "pairs": 4096,
+              "proportion": 0.00537109375,
+              "wilson_95": [
+                0.0035497403427024823,
+                0.008119359377669524
+              ]
+            },
+            "bh": 1,
+            "nominal": 22
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 33,
+              "pairs": 4096,
+              "proportion": 0.008056640625,
+              "wilson_95": [
+                0.005742596283406022,
+                0.011292564593469395
+              ]
+            },
+            "bh": 1,
+            "nominal": 33
+          },
+          "replication_pathways": {
+            "adjusted": 154,
+            "any_adjusted": {
+              "events": 147,
+              "pairs": 4096,
+              "proportion": 0.035888671875,
+              "wilson_95": [
+                0.030613091018468288,
+                0.042033976389442465
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 729,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 138,
+            "any_adjusted": {
+              "events": 127,
+              "pairs": 4096,
+              "proportion": 0.031005859375,
+              "wilson_95": [
+                0.026121376790622992,
+                0.03676921578728156
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 686,
+            "tested": 16384
+          }
+        },
+        "generating": {
+          "discovery_pathways": {
+            "adjusted": 190,
+            "any_adjusted": {
+              "events": 175,
+              "pairs": 4096,
+              "proportion": 0.042724609375,
+              "wilson_95": [
+                0.036947808831559584,
+                0.04935832333835985
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 810,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 198,
+            "any_adjusted": {
+              "events": 183,
+              "pairs": 4096,
+              "proportion": 0.044677734375,
+              "wilson_95": [
+                0.03876608545839374,
+                0.05144263664352817
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 828,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 29,
+              "pairs": 4096,
+              "proportion": 0.007080078125,
+              "wilson_95": [
+                0.004934210809760133,
+                0.010149655101114045
+              ]
+            },
+            "bh": 1,
+            "nominal": 29
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 3,
+              "pairs": 4096,
+              "proportion": 0.000732421875,
+              "wilson_95": [
+                0.0002491200948151937,
+                0.002151328537050924
+              ]
+            },
+            "any_nominal": {
+              "events": 40,
+              "pairs": 4096,
+              "proportion": 0.009765625,
+              "wilson_95": [
+                0.007179999699176744,
+                0.013269927368200842
+              ]
+            },
+            "bh": 3,
+            "nominal": 40
+          },
+          "replication_pathways": {
+            "adjusted": 178,
+            "any_adjusted": {
+              "events": 168,
+              "pairs": 4096,
+              "proportion": 0.041015625,
+              "wilson_95": [
+                0.03535968232460542,
+                0.04753168365481184
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 809,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 170,
+            "any_adjusted": {
+              "events": 157,
+              "pairs": 4096,
+              "proportion": 0.038330078125,
+              "wilson_95": [
+                0.03286986569200936,
+                0.044655439130904494
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 774,
+            "tested": 16384
+          }
+        }
+      },
+      "scenario": {
+        "discovery": [
+          0.0,
+          0.0
+        ],
+        "name": "independent",
+        "replication": [
+          0.0,
+          0.0
+        ],
+        "residuals": true,
+        "two_sided": true
+      }
+    },
+    {
+      "discovery_estimates": {
+        "ar1": {
+          "at_ceiling": 0,
+          "at_zero": 133,
+          "mean": 0.4564936871991586,
+          "pairs": 4096
+        },
+        "set_correlation": {
+          "at_ceiling": 0,
+          "at_zero": 6,
+          "mean": 0.19371223499577667,
+          "pairs": 4096
+        }
+      },
+      "estimator": "discovery_pathway_residual_pairwise_pearson",
+      "replication_any_adjusted_contrasts": [
+        {
+          "difference": 0.016357421875,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 78,
+          "paired_mcse": 0.002289272662276698,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 11
+        },
+        {
+          "difference": 0.00390625,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 37,
+          "paired_mcse": 0.0018585444342679438,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 21
+        }
+      ],
+      "results": {
+        "discovery_estimate": {
+          "discovery_pathways": {
+            "adjusted": 236,
+            "any_adjusted": {
+              "events": 225,
+              "pairs": 4096,
+              "proportion": 0.054931640625,
+              "wilson_95": [
+                0.048361793683114274,
+                0.06233552556182065
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 945,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 71,
+            "any_adjusted": {
+              "events": 69,
+              "pairs": 4096,
+              "proportion": 0.016845703125,
+              "wilson_95": [
+                0.01333317242769065,
+                0.021263643143195926
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 504,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 2,
+              "pairs": 4096,
+              "proportion": 0.00048828125,
+              "wilson_95": [
+                0.00013391454481334652,
+                0.0017787103455524612
+              ]
+            },
+            "any_nominal": {
+              "events": 33,
+              "pairs": 4096,
+              "proportion": 0.008056640625,
+              "wilson_95": [
+                0.005742596283406022,
+                0.011292564593469395
+              ]
+            },
+            "bh": 2,
+            "nominal": 33
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 16,
+              "pairs": 4096,
+              "proportion": 0.00390625,
+              "wilson_95": [
+                0.0024059230394388635,
+                0.006336234231931284
+              ]
+            },
+            "bh": 0,
+            "nominal": 16
+          },
+          "replication_pathways": {
+            "adjusted": 229,
+            "any_adjusted": {
+              "events": 221,
+              "pairs": 4096,
+              "proportion": 0.053955078125,
+              "wilson_95": [
+                0.047444687966192604,
+                0.06130133631274109
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 949,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 157,
+            "any_adjusted": {
+              "events": 146,
+              "pairs": 4096,
+              "proportion": 0.03564453125,
+              "wilson_95": [
+                0.030387788741492207,
+                0.04177145492491823
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 668,
+            "tested": 16384
+          }
+        },
+        "generating": {
+          "discovery_pathways": {
+            "adjusted": 206,
+            "any_adjusted": {
+              "events": 199,
+              "pairs": 4096,
+              "proportion": 0.048583984375,
+              "wilson_95": [
+                0.042412305300026897,
+                0.05560159666589997
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 899,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 112,
+            "any_adjusted": {
+              "events": 109,
+              "pairs": 4096,
+              "proportion": 0.026611328125,
+              "wilson_95": [
+                0.022108427188659532,
+                0.03200133804223944
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 511,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 25,
+              "pairs": 4096,
+              "proportion": 0.006103515625,
+              "wilson_95": [
+                0.004137683601119057,
+                0.00899488734375388
+              ]
+            },
+            "bh": 0,
+            "nominal": 25
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 18,
+              "pairs": 4096,
+              "proportion": 0.00439453125,
+              "wilson_95": [
+                0.0027816151504441067,
+                0.006936189603926661
+              ]
+            },
+            "bh": 1,
+            "nominal": 18
+          },
+          "replication_pathways": {
+            "adjusted": 210,
+            "any_adjusted": {
+              "events": 205,
+              "pairs": 4096,
+              "proportion": 0.050048828125,
+              "wilson_95": [
+                0.04378272141038475,
+                0.05715812300454398
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 909,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 83,
+            "any_adjusted": {
+              "events": 79,
+              "pairs": 4096,
+              "proportion": 0.019287109375,
+              "wilson_95": [
+                0.01550362608466995,
+                0.02397142690121972
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 519,
+            "tested": 16384
+          }
+        }
+      },
+      "scenario": {
+        "discovery": [
+          0.55,
+          0.2
+        ],
+        "name": "stable",
+        "replication": [
+          0.55,
+          0.2
+        ],
+        "residuals": true,
+        "two_sided": true
+      }
+    },
+    {
+      "discovery_estimates": {
+        "ar1": {
+          "at_ceiling": 0,
+          "at_zero": 133,
+          "mean": 0.4564936871991586,
+          "pairs": 4096
+        },
+        "set_correlation": {
+          "at_ceiling": 0,
+          "at_zero": 6,
+          "mean": 0.19371223499577667,
+          "pairs": 4096
+        }
+      },
+      "estimator": "discovery_pathway_residual_pairwise_pearson",
+      "replication_any_adjusted_contrasts": [
+        {
+          "difference": 0.026123046875,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 128,
+          "paired_mcse": 0.00295239144999177,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 21
+        },
+        {
+          "difference": 0.00390625,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 37,
+          "paired_mcse": 0.0018585444342679438,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 21
+        }
+      ],
+      "results": {
+        "discovery_estimate": {
+          "discovery_pathways": {
+            "adjusted": 236,
+            "any_adjusted": {
+              "events": 225,
+              "pairs": 4096,
+              "proportion": 0.054931640625,
+              "wilson_95": [
+                0.048361793683114274,
+                0.06233552556182065
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 945,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 156,
+            "any_adjusted": {
+              "events": 140,
+              "pairs": 4096,
+              "proportion": 0.0341796875,
+              "wilson_95": [
+                0.029037488565238835,
+                0.04019481265216975
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 890,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 2,
+              "pairs": 4096,
+              "proportion": 0.00048828125,
+              "wilson_95": [
+                0.00013391454481334652,
+                0.0017787103455524612
+              ]
+            },
+            "any_nominal": {
+              "events": 33,
+              "pairs": 4096,
+              "proportion": 0.008056640625,
+              "wilson_95": [
+                0.005742596283406022,
+                0.011292564593469395
+              ]
+            },
+            "bh": 2,
+            "nominal": 33
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 4,
+              "pairs": 4096,
+              "proportion": 0.0009765625,
+              "wilson_95": [
+                0.000379829567061715,
+                0.0025084428063047127
+              ]
+            },
+            "any_nominal": {
+              "events": 44,
+              "pairs": 4096,
+              "proportion": 0.0107421875,
+              "wilson_95": [
+                0.008012003642312426,
+                0.0143892183910664
+              ]
+            },
+            "bh": 4,
+            "nominal": 44
+          },
+          "replication_pathways": {
+            "adjusted": 229,
+            "any_adjusted": {
+              "events": 221,
+              "pairs": 4096,
+              "proportion": 0.053955078125,
+              "wilson_95": [
+                0.047444687966192604,
+                0.06130133631274109
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 949,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 284,
+            "any_adjusted": {
+              "events": 262,
+              "pairs": 4096,
+              "proportion": 0.06396484375,
+              "wilson_95": [
+                0.05687227315797799,
+                0.0718745245224684
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 989,
+            "tested": 16384
+          }
+        },
+        "generating": {
+          "discovery_pathways": {
+            "adjusted": 206,
+            "any_adjusted": {
+              "events": 199,
+              "pairs": 4096,
+              "proportion": 0.048583984375,
+              "wilson_95": [
+                0.042412305300026897,
+                0.05560159666589997
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 899,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 162,
+            "any_adjusted": {
+              "events": 155,
+              "pairs": 4096,
+              "proportion": 0.037841796875,
+              "wilson_95": [
+                0.03241798036019162,
+                0.04413167697972161
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 841,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 25,
+              "pairs": 4096,
+              "proportion": 0.006103515625,
+              "wilson_95": [
+                0.004137683601119057,
+                0.00899488734375388
+              ]
+            },
+            "bh": 0,
+            "nominal": 25
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 3,
+              "pairs": 4096,
+              "proportion": 0.000732421875,
+              "wilson_95": [
+                0.0002491200948151937,
+                0.002151328537050924
+              ]
+            },
+            "any_nominal": {
+              "events": 44,
+              "pairs": 4096,
+              "proportion": 0.0107421875,
+              "wilson_95": [
+                0.008012003642312426,
+                0.0143892183910664
+              ]
+            },
+            "bh": 3,
+            "nominal": 44
+          },
+          "replication_pathways": {
+            "adjusted": 210,
+            "any_adjusted": {
+              "events": 205,
+              "pairs": 4096,
+              "proportion": 0.050048828125,
+              "wilson_95": [
+                0.04378272141038475,
+                0.05715812300454398
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 909,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 166,
+            "any_adjusted": {
+              "events": 155,
+              "pairs": 4096,
+              "proportion": 0.037841796875,
+              "wilson_95": [
+                0.03241798036019162,
+                0.04413167697972161
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 828,
+            "tested": 16384
+          }
+        }
+      },
+      "scenario": {
+        "discovery": [
+          0.55,
+          0.2
+        ],
+        "name": "one_sided",
+        "replication": [
+          0.55,
+          0.2
+        ],
+        "residuals": true,
+        "two_sided": false
+      }
+    },
+    {
+      "discovery_estimates": {
+        "ar1": {
+          "at_ceiling": 0,
+          "at_zero": 133,
+          "mean": 0.4564936871991586,
+          "pairs": 4096
+        },
+        "set_correlation": {
+          "at_ceiling": 0,
+          "at_zero": 1289,
+          "mean": 0.1971732871259236,
+          "pairs": 4096
+        }
+      },
+      "estimator": "discovery_pathway_stat_icc",
+      "replication_any_adjusted_contrasts": [
+        {
+          "difference": 0.016357421875,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 78,
+          "paired_mcse": 0.002289272662276698,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 11
+        },
+        {
+          "difference": 0.0283203125,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 173,
+          "paired_mcse": 0.003676487136909882,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 57
+        }
+      ],
+      "results": {
+        "discovery_estimate": {
+          "discovery_pathways": {
+            "adjusted": 19,
+            "any_adjusted": {
+              "events": 19,
+              "pairs": 4096,
+              "proportion": 0.004638671875,
+              "wilson_95": [
+                0.0029717117897665895,
+                0.007233916706104487
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 490,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 71,
+            "any_adjusted": {
+              "events": 69,
+              "pairs": 4096,
+              "proportion": 0.016845703125,
+              "wilson_95": [
+                0.01333317242769065,
+                0.021263643143195926
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 504,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 5,
+              "pairs": 4096,
+              "proportion": 0.001220703125,
+              "wilson_95": [
+                0.0005215205909937575,
+                0.00285457552387298
+              ]
+            },
+            "bh": 0,
+            "nominal": 5
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 16,
+              "pairs": 4096,
+              "proportion": 0.00390625,
+              "wilson_95": [
+                0.0024059230394388635,
+                0.006336234231931284
+              ]
+            },
+            "bh": 0,
+            "nominal": 16
+          },
+          "replication_pathways": {
+            "adjusted": 348,
+            "any_adjusted": {
+              "events": 321,
+              "pairs": 4096,
+              "proportion": 0.078369140625,
+              "wilson_95": [
+                0.0705282092592004,
+                0.08700018916976428
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 1110,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 157,
+            "any_adjusted": {
+              "events": 146,
+              "pairs": 4096,
+              "proportion": 0.03564453125,
+              "wilson_95": [
+                0.030387788741492207,
+                0.04177145492491823
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 668,
+            "tested": 16384
+          }
+        },
+        "generating": {
+          "discovery_pathways": {
+            "adjusted": 206,
+            "any_adjusted": {
+              "events": 199,
+              "pairs": 4096,
+              "proportion": 0.048583984375,
+              "wilson_95": [
+                0.042412305300026897,
+                0.05560159666589997
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 899,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 112,
+            "any_adjusted": {
+              "events": 109,
+              "pairs": 4096,
+              "proportion": 0.026611328125,
+              "wilson_95": [
+                0.022108427188659532,
+                0.03200133804223944
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 511,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 0,
+              "pairs": 4096,
+              "proportion": 0.0,
+              "wilson_95": [
+                0.0,
+                0.0009369774073651879
+              ]
+            },
+            "any_nominal": {
+              "events": 25,
+              "pairs": 4096,
+              "proportion": 0.006103515625,
+              "wilson_95": [
+                0.004137683601119057,
+                0.00899488734375388
+              ]
+            },
+            "bh": 0,
+            "nominal": 25
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 18,
+              "pairs": 4096,
+              "proportion": 0.00439453125,
+              "wilson_95": [
+                0.0027816151504441067,
+                0.006936189603926661
+              ]
+            },
+            "bh": 1,
+            "nominal": 18
+          },
+          "replication_pathways": {
+            "adjusted": 210,
+            "any_adjusted": {
+              "events": 205,
+              "pairs": 4096,
+              "proportion": 0.050048828125,
+              "wilson_95": [
+                0.04378272141038475,
+                0.05715812300454398
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 909,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 83,
+            "any_adjusted": {
+              "events": 79,
+              "pairs": 4096,
+              "proportion": 0.019287109375,
+              "wilson_95": [
+                0.01550362608466995,
+                0.02397142690121972
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 519,
+            "tested": 16384
+          }
+        }
+      },
+      "scenario": {
+        "discovery": [
+          0.55,
+          0.2
+        ],
+        "name": "statistic_only",
+        "replication": [
+          0.55,
+          0.2
+        ],
+        "residuals": false,
+        "two_sided": true
+      }
+    },
+    {
+      "discovery_estimates": {
+        "ar1": {
+          "at_ceiling": 0,
+          "at_zero": 1473,
+          "mean": 0.14441499974238126,
+          "pairs": 4096
+        },
+        "set_correlation": {
+          "at_ceiling": 0,
+          "at_zero": 826,
+          "mean": 0.054231614182701005,
+          "pairs": 4096
+        }
+      },
+      "estimator": "discovery_pathway_residual_pairwise_pearson",
+      "replication_any_adjusted_contrasts": [
+        {
+          "difference": 0.13720703125,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 562,
+          "paired_mcse": 0.005376684205580161,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 0
+        },
+        {
+          "difference": 0.156005859375,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 639,
+          "paired_mcse": 0.005670393758481984,
+          "pairs": 4096,
+          "second": "generating",
+          "second_only": 0
+        },
+        {
+          "difference": 0.00830078125,
+          "family": "regions",
+          "first": "discovery_estimate",
+          "first_only": 95,
+          "paired_mcse": 0.0030469278160388568,
+          "pairs": 4096,
+          "second": "discovery_generating",
+          "second_only": 61
+        },
+        {
+          "difference": -0.001953125,
+          "family": "pathways",
+          "first": "discovery_estimate",
+          "first_only": 74,
+          "paired_mcse": 0.003049534995387235,
+          "pairs": 4096,
+          "second": "discovery_generating",
+          "second_only": 82
+        },
+        {
+          "difference": -0.12890625,
+          "family": "regions",
+          "first": "generating",
+          "first_only": 0,
+          "paired_mcse": 0.005236516581881208,
+          "pairs": 4096,
+          "second": "discovery_generating",
+          "second_only": 528
+        },
+        {
+          "difference": -0.157958984375,
+          "family": "pathways",
+          "first": "generating",
+          "first_only": 0,
+          "paired_mcse": 0.005699172950092993,
+          "pairs": 4096,
+          "second": "discovery_generating",
+          "second_only": 647
+        }
+      ],
+      "results": {
+        "discovery_estimate": {
+          "discovery_pathways": {
+            "adjusted": 195,
+            "any_adjusted": {
+              "events": 181,
+              "pairs": 4096,
+              "proportion": 0.044189453125,
+              "wilson_95": [
+                0.038311200120916086,
+                0.0509218744980052
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 845,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 118,
+            "any_adjusted": {
+              "events": 112,
+              "pairs": 4096,
+              "proportion": 0.02734375,
+              "wilson_95": [
+                0.022775026827795367,
+                0.03279820962760453
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 599,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 6,
+              "pairs": 4096,
+              "proportion": 0.00146484375,
+              "wilson_95": [
+                0.0006715185421635897,
+                0.0031924013142034576
+              ]
+            },
+            "any_nominal": {
+              "events": 72,
+              "pairs": 4096,
+              "proportion": 0.017578125,
+              "wilson_95": [
+                0.013982290939508705,
+                0.022077995855878798
+              ]
+            },
+            "bh": 6,
+            "nominal": 72
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 3,
+              "pairs": 4096,
+              "proportion": 0.000732421875,
+              "wilson_95": [
+                0.0002491200948151937,
+                0.002151328537050924
+              ]
+            },
+            "any_nominal": {
+              "events": 53,
+              "pairs": 4096,
+              "proportion": 0.012939453125,
+              "wilson_95": [
+                0.009906496085844563,
+                0.016885139621037052
+              ]
+            },
+            "bh": 3,
+            "nominal": 53
+          },
+          "replication_pathways": {
+            "adjusted": 966,
+            "any_adjusted": {
+              "events": 853,
+              "pairs": 4096,
+              "proportion": 0.208251953125,
+              "wilson_95": [
+                0.19609283905413938,
+                0.2209577898529902
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 2332,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 765,
+            "any_adjusted": {
+              "events": 669,
+              "pairs": 4096,
+              "proportion": 0.163330078125,
+              "wilson_95": [
+                0.15232560866046402,
+                0.17496545181060852
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 1563,
+            "tested": 16384
+          }
+        },
+        "discovery_generating": {
+          "discovery_pathways": {
+            "adjusted": 174,
+            "any_adjusted": {
+              "events": 165,
+              "pairs": 4096,
+              "proportion": 0.040283203125,
+              "wilson_95": [
+                0.03467991684721238,
+                0.04674797790770394
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 839,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 136,
+            "any_adjusted": {
+              "events": 128,
+              "pairs": 4096,
+              "proportion": 0.03125,
+              "wilson_95": [
+                0.02634519929104107,
+                0.037033217028363784
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 622,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 4,
+              "pairs": 4096,
+              "proportion": 0.0009765625,
+              "wilson_95": [
+                0.000379829567061715,
+                0.0025084428063047127
+              ]
+            },
+            "any_nominal": {
+              "events": 63,
+              "pairs": 4096,
+              "proportion": 0.015380859375,
+              "wilson_95": [
+                0.012040724876904885,
+                0.019629148244979834
+              ]
+            },
+            "bh": 4,
+            "nominal": 63
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 4,
+              "pairs": 4096,
+              "proportion": 0.0009765625,
+              "wilson_95": [
+                0.000379829567061715,
+                0.0025084428063047127
+              ]
+            },
+            "any_nominal": {
+              "events": 55,
+              "pairs": 4096,
+              "proportion": 0.013427734375,
+              "wilson_95": [
+                0.010331122163193217,
+                0.017436161026689018
+              ]
+            },
+            "bh": 4,
+            "nominal": 55
+          },
+          "replication_pathways": {
+            "adjusted": 966,
+            "any_adjusted": {
+              "events": 861,
+              "pairs": 4096,
+              "proportion": 0.210205078125,
+              "wilson_95": [
+                0.19800144646312154,
+                0.22295177237601047
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 2338,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 724,
+            "any_adjusted": {
+              "events": 635,
+              "pairs": 4096,
+              "proportion": 0.155029296875,
+              "wilson_95": [
+                0.1442690238690864,
+                0.16643602939097557
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 1563,
+            "tested": 16384
+          }
+        },
+        "generating": {
+          "discovery_pathways": {
+            "adjusted": 174,
+            "any_adjusted": {
+              "events": 165,
+              "pairs": 4096,
+              "proportion": 0.040283203125,
+              "wilson_95": [
+                0.03467991684721238,
+                0.04674797790770394
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 839,
+            "tested": 16384
+          },
+          "discovery_regions": {
+            "adjusted": 136,
+            "any_adjusted": {
+              "events": 128,
+              "pairs": 4096,
+              "proportion": 0.03125,
+              "wilson_95": [
+                0.02634519929104107,
+                0.037033217028363784
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 622,
+            "tested": 16384
+          },
+          "joint_pathways": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 18,
+              "pairs": 4096,
+              "proportion": 0.00439453125,
+              "wilson_95": [
+                0.0027816151504441067,
+                0.006936189603926661
+              ]
+            },
+            "bh": 1,
+            "nominal": 18
+          },
+          "joint_regions": {
+            "any_bh": {
+              "events": 1,
+              "pairs": 4096,
+              "proportion": 0.000244140625,
+              "wilson_95": [
+                4.309811523941186e-05,
+                0.0013817030336260858
+              ]
+            },
+            "any_nominal": {
+              "events": 22,
+              "pairs": 4096,
+              "proportion": 0.00537109375,
+              "wilson_95": [
+                0.0035497403427024823,
+                0.008119359377669524
+              ]
+            },
+            "bh": 1,
+            "nominal": 22
+          },
+          "replication_pathways": {
+            "adjusted": 220,
+            "any_adjusted": {
+              "events": 214,
+              "pairs": 4096,
+              "proportion": 0.05224609375,
+              "wilson_95": [
+                0.04584127596794985,
+                0.05948998212048167
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 952,
+            "tested": 16384
+          },
+          "replication_regions": {
+            "adjusted": 114,
+            "any_adjusted": {
+              "events": 107,
+              "pairs": 4096,
+              "proportion": 0.026123046875,
+              "wilson_95": [
+                0.021664565091848987,
+                0.031469552656049365
+              ]
+            },
+            "held": 4096,
+            "planned": 20480,
+            "raw": 627,
+            "tested": 16384
+          }
+        }
+      },
+      "scenario": {
+        "discovery": [
+          0.15,
+          0.05
+        ],
+        "name": "drift",
+        "replication": [
+          0.75,
+          0.35
+        ],
+        "residuals": true,
+        "two_sided": true
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "synthetic_complete_null",
+  "seed": 20261227,
+  "source_sha256": {
+    "research/qualification/t02-discovery-null-2026-12-27/design.md": "eca39fc8bb376598615d404537c80bbaae44a6a0ec5e989b0efc32ae7e1370a7",
+    "scripts/t02_dmr_pathway_harness.py": "756c170ce8bba6f088098ef8cf22a77cfa41d37e24aa43e7fb6b67a8c199c9e7",
+    "scripts/t02_regional_pathway_inference.py": "468dc39024e3c158360251d29b0446bf65d27127db0a395a6fadb1440b8a976f",
+    "scripts/t02_regional_pathway_runner.py": "c3cd37e419764f2c705391989c7b18e1375a5066cafba43f68ee9688a4086f0d",
+    "scripts/tests/t02_discovery_null.py": "47849cc50c0f0962db6ef225214c148d9afd39a5a056fd46664dd512725df597"
+  }
+}

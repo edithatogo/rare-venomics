@@ -1,6 +1,6 @@
 {
   "id": "WP-T02-REGIONAL-PATHWAY-01",
-  "objective": "Define and receive the inferential regional (DMR) and pathway (CAMERA) analyses for the admitted Kabuki cohorts under the frozen protocol 86911df6, building on the completed CpG work and synthetic calibration foundations.",
+  "objective": "Assess regional and pathway inference separately from the accepted Kabuki CpG programme. Require its own prospective protocol, cohort admission, independent covariance calibration, full-family controls and receiving before any human inference.",
   "status": "active",
   "milestones": [
     "T02.results",
@@ -30,13 +30,6 @@
   ],
   "writers": [
     {
-      "owner": "regional_pathway_spec",
-      "paths": [
-        "scripts/t02_regional_pathway_inference.py",
-        "scripts/tests/test_t02_regional_pathway_inference.py"
-      ]
-    },
-    {
       "owner": "root",
       "paths": [
         "research/qualification/t02-regional-pathway-inference-2026-12-14/README.md",
@@ -61,7 +54,8 @@
     "Regional/pathway inference requires its own cohort admission gate; synthetic calibration does not substitute for real covariance estimation.",
     "Do not edit independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
     "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct.",
-    "19 December serial metadata handoff: regional_pathway_spec releases only this package JSON to WP-RD-ORCHESTRATION-01/root for the reference/linkage continuation. Its branch and PR identify the latest accepted regional engineering increment, PR401. Only this metadata handoff is received in WP-RD-ORCHESTRATION-01/PR423; the regional package does not claim that PR a second time. Accepted PR401 source, native-hook and later receiving-main evidence are retained in reference-linkage-continuation.json. Status remains active. Source/test and scientific-output reservations, objectives, milestones, frozen CpG scope and unresolved regional/pathway scientific requirements are unchanged."
+    "19 December serial metadata handoff: regional_pathway_spec releases only this package JSON to WP-RD-ORCHESTRATION-01/root for the reference/linkage continuation. Its branch and PR identify the latest accepted regional engineering increment, PR401. Only this metadata handoff is received in WP-RD-ORCHESTRATION-01/PR423; the regional package does not claim that PR a second time. Accepted PR401 source, native-hook and later receiving-main evidence are retained in reference-linkage-continuation.json. Status remains active. Source/test and scientific-output reservations, objectives, milestones, frozen CpG scope and unresolved regional/pathway scientific requirements are unchanged.",
+    "The original protocol 86911df6 covers the accepted CpG work only. PR #401 at af576fe45ad7daf20ecad4a570c68b5fe91a9f9f retained cancelled main Strict 50435183047. Its subsequent receipts have separate sources. Transfer only the two regional inference implementation and test paths and the package record to WP-T02-HOSTED-WORKFLOW-01 for synthetic receiving. Retain the full independent scientific requirements."
   ],
   "pull_request": 401
 }

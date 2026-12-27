@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t02_selected40_bundle_builder as builder
@@ -542,6 +543,164 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                     os.environ["PYTHONPATH"] = old_pp
             self.assertEqual(rc2, 0)
             self.assertTrue(rt2["all_checks_passed"])
+
+    def test_sealed_replay_rejects_changed_statistics_with_rebuilt_evidence(self):
+        original = builder.subprocess.run
+
+        def altered(cmd, **kwargs):
+            result = original(cmd, **kwargs)
+            self.assertEqual(result.returncode, 0)
+            folder = Path(cmd[cmd.index("--out-dir") + 1])
+            reports = {
+                name: json.loads((folder / name).read_bytes())
+                for name in builder.REQUIRED_RUNNER_FILES
+            }
+            discovery = reports["discovery-results.json"]
+            regions = discovery["regions"]
+            regions[0]["p_brown"] = regions[0]["p_value"] = 0.47
+            adjusted = builder.benjamini_hochberg([r["p_brown"] for r in regions])
+            for row, bh in zip(regions, adjusted["results"], strict=True):
+                row["q_bh"] = row["bh_q_value"] = bh["q_bh"]
+            discovery["regional_bh"] = adjusted
+            reports["transfer-receipt.json"] = builder.build_transfer_receipt(
+                discovery, reports["replication-results.json"], bh_alpha=0.05
+            )
+            self.assertTrue(builder._competitive_family_matches(reports))
+            manifest = reports["execution-manifest.json"]
+            for info in manifest["files"]:
+                path = folder / info["path"]
+                if path.name in {"discovery-results.json", "transfer-receipt.json"}:
+                    raw = (json.dumps(reports[path.name], indent=2) + "\n").encode()
+                    path.write_bytes(raw)
+                    info.update(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+            (folder / "execution-manifest.json").write_text(json.dumps(manifest))
+            return result
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(builder.subprocess, "run", altered):
+            rc, receipt = builder.run_verify_roundtrip(Path(tmp) / "verify", repo_root=REPO_ROOT)
+            self.assertNotEqual(0, rc)
+            self.assertEqual(
+                ["sealed_fixture_replay"],
+                [c["check"] for c in receipt["checks"] if not c["passed"]],
+            )
+
+    def test_shifted_probe_preserves_size_but_breaks_frozen_membership(self):
+        original = builder.subprocess.run
+
+        def shift(cmd, **kwargs):
+            result = original(cmd, **kwargs)
+            self.assertEqual(result.returncode, 0)
+            path = Path(cmd[cmd.index("--out-dir") + 1]) / "frozen-discovery-config.json"
+            record = json.loads(path.read_bytes())
+            record["frozen_regions"][0]["probe_positions"][1] += 1
+            path.write_text(json.dumps(record), encoding="utf-8")
+            return result
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(builder.subprocess, "run", shift):
+            rc, receipt = builder.run_verify_roundtrip(Path(tmp) / "shifted", repo_root=REPO_ROOT)
+            self.assertNotEqual(0, rc)
+            self.assertIn(
+                "discovery_frozen_region_membership",
+                {c["check"] for c in receipt["checks"] if not c["passed"]},
+            )
+
+    def test_roundtrip_receiver_requires_every_measured_member_and_full_denominator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "check"
+            rc, receipt = builder.run_verify_roundtrip(out, repo_root=REPO_ROOT)
+            self.assertEqual(0, rc)
+            self.assertIn(
+                "discovery_frozen_competitive_family",
+                {x["check"] for x in receipt["checks"] if x["passed"]},
+            )
+
+            def outputs():
+                return {
+                    name: json.loads((out / "qualify-synthetic" / name).read_bytes())
+                    for name in builder.REQUIRED_RUNNER_FILES
+                }
+
+            self.assertTrue(builder._competitive_family_matches(outputs()))
+            observed = outputs()
+            self.assertEqual(
+                [r["status"] for r in observed["replication-results.json"]["regions"]],
+                [
+                    "tested",
+                    "held_missing_probes",
+                    "tested",
+                    "held_insufficient_probes",
+                    "held_insufficient_probes",
+                ],
+            )
+            self.assertEqual(
+                [r["status"] for r in observed["transfer-receipt.json"]["regional_transfer"]][-2:],
+                ["held_discovery_insufficient_probes"] * 2,
+            )
+            corrupt = outputs()
+            for key, value in (
+                ("present_probe_ids", ["cg00000006"]),
+                ("start_bp", 0),
+                ("observed_count", 9),
+            ):
+                changed = outputs()
+                changed["discovery-results.json"]["regions"][0][key] = value
+                self.assertFalse(builder._competitive_family_matches(changed))
+            corrupt["discovery-results.json"]["pathways"].pop()
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["replication-results.json"]["regions"].reverse()
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["replication-results.json"]["regions"][1]["missing_probe_ids"] = []
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["discovery-results.json"]["regional_bh"]["results"][0]["q_bh"] = 0.0
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["discovery-results.json"]["pathway_bh"]["results"] = []
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["transfer-receipt.json"]["summary"]["pathway_direction_denominator"] = 1
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["transfer-receipt.json"]["pathway_transfer"][0]["replication_p_camera"] = 0.02
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            corrupt["transfer-receipt.json"]["regional_transfer"].pop()
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            corrupt = outputs()
+            rows = corrupt["discovery-results.json"]["pathways"]
+            rows[1] = rows[0]
+            self.assertFalse(builder._competitive_family_matches(corrupt))
+            for key, value in (
+                ("frozen-discovery-config.json", "gene"),
+                ("frozen-discovery-config.json", "subset"),
+                ("replication-results.json", "missing"),
+                ("replication-results.json", "p"),
+                ("replication-results.json", "size"),
+                ("discovery-results.json", "denominator"),
+                ("transfer-receipt.json", "direction"),
+            ):
+                with self.subTest(key=key, value=value):
+                    altered = outputs()
+                    record = altered[key]
+                    if value == "gene":
+                        record["frozen_gene_ids"].remove("G6")
+                    elif value == "subset":
+                        record["frozen_pathways"].pop()
+                    elif value == "missing":
+                        record["missing_frozen_gene_ids"] = []
+                    elif value == "p":
+                        record["pathways"][0]["p_camera"] = 0.01
+                    elif value == "size":
+                        record["pathway_bh"] = None
+                    elif value == "denominator":
+                        record["pathway_bh"]["family_size"] = 2
+                    else:
+                        record["pathway_transfer"][0]["same_direction"] = True
+                    self.assertFalse(builder._competitive_family_matches(altered))
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            builder.loads_strict_json('{"consent":true,"consent":false}')
 
     def test_build_bundle_csv_tsv_and_json_and_caller_relative_outside_repo(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

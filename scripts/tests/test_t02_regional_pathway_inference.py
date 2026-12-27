@@ -388,6 +388,10 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
             spec = json.loads((out_dir / "method-spec.json").read_text(encoding="utf-8"))
             self.assertEqual(spec["frozen_protocol"], "86911df6")
             self.assertTrue(spec["requires_cohort_admission"])
+            self.assertFalse(spec["scientific_admission"])
+            self.assertFalse(spec["regional_pathway_n1_verified"])
+            self.assertEqual(spec["frozen_protocol_scope"], "selected_cpg_only")
+            self.assertIn("execution remains disabled", (out_dir / "README.md").read_text())
 
             with self.assertRaises(FileExistsError):
                 t02.main(["freeze", "--out-dir", str(out_dir)])
