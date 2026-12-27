@@ -80,8 +80,16 @@ INPUT: Record = {
 }
 PXD016503_CONTRACT = "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json"
 PXD016503_CONTRACT_SHA256 = "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+PXD016503_COMPANION_CONTRACT = (
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json"
+)
+PXD016503_COMPANION_SHA256 = "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+PXD016503_COMPANION_URL = (
+    "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/README.txt"
+)
 CODE = [
     PXD016503_CONTRACT,
+    PXD016503_COMPANION_CONTRACT,
     "scripts/bronze_source_inventory.py",
     "scripts/acquisition_batch.py",
     INPUT_PATH,
@@ -114,9 +122,16 @@ FAILURE_STAGES = frozenset(
         "payload_contract",
         "payload_selection",
         "payload_measurement",
+        "companion_contract",
+        "companion_measurement",
+        "companion_cleanup",
     },
 )
 VALIDATION_CODES = {
+    "fixed companion declaration differs": "companion_contract_mismatch",
+    "fixed companion temporary path occupied": "companion_temporary_path_occupied",
+    "fixed companion size differs": "companion_size_mismatch",
+    "fixed companion checksum differs": "companion_checksum_mismatch",
     "fixed payload contract differs": "payload_contract_mismatch",
     "fixed payload rights binding differs": "payload_rights_binding_mismatch",
     "fixed payload source classification differs": "payload_source_classification_mismatch",
@@ -749,6 +764,133 @@ def payload_deadline(seconds: float) -> Generator[None, None, None]:
         signal.signal(signal.SIGALRM, previous)
 
 
+def load_pxd016503_companion_contract(root: Path) -> Record:
+    """Keep the explicit provider MD5 separate from the twelve data-file pins."""
+    contract = acquisition.record(
+        acquisition.local_path(root, PXD016503_COMPANION_CONTRACT),
+        expected_digest=PXD016503_COMPANION_SHA256,
+    )
+    require(
+        type(contract["schema_version"]) is int
+        and contract["schema_version"] == 1
+        and contract["source_id"] == "PXD016503"
+        and contract["data_contract_sha256"] == PXD016503_CONTRACT_SHA256
+        and contract["source_url"] == PXD016503_COMPANION_URL
+        and type(contract["declared_bytes"]) is int
+        and contract["declared_bytes"] == 1330
+        and contract["declared_checksum_algorithm"] == "MD5"
+        and contract["declared_checksum"] == "d33a73f7ca8250b3c79be407f4da89e8"
+        and contract["limits"] == {
+            "timeout_seconds": 60,
+            "retries": 1,
+            "reserve_bytes": 2_000_000_000,
+        }
+        and all(type(value) is int for value in contract["limits"].values())
+        and type(contract["source_file_credit"]) is int
+        and contract["source_file_credit"] == 0
+        and all(
+            contract[key] is False
+            for key in (
+                "contents_reviewed",
+                "disclosure_approved",
+                "publication",
+                "full_source_backup_complete",
+                "scientific_admission",
+            )
+        ),
+        "fixed companion declaration differs",
+    )
+    acquisition.sha256(contract["opaque_object_id"])
+    return contract
+
+
+def qualify_pxd016503_companion(work: Path, report: Record, *, selection_verified: bool) -> None:
+    """Measure the separately pinned companion without crediting a data original."""
+    transfers: list[Record] = []
+    companion: Record = {
+        "source_id": "PXD016503",
+        "contract_sha256": PXD016503_COMPANION_SHA256,
+        "status": "held",
+        "source_selection_verified": selection_verified,
+        "download_attempted": False,
+        "transfer_attempts": transfers,
+        "transferred_bytes": 0,
+        "source_file_credit": 0,
+        "contents_reviewed": False,
+        "disclosure_approved": False,
+        "publication": False,
+        "full_source_backup_complete": False,
+        "scientific_admission": False,
+    }
+    report["companion_qualification"] = companion
+    if not selection_verified:
+        companion["reason"] = "source_selection_not_validated"
+        return
+    companion["status"] = "failed"
+    path = work / "temporary-object"
+    stage = "companion_contract"
+    try:
+        contract = load_pxd016503_companion_contract(ROOT)
+        limits = cast(dict[str, int], contract["limits"])
+        size: int = contract["declared_bytes"]
+        source = acquisition.Source(
+            "PXD016503", contract["opaque_object_id"], contract["source_url"], size
+        )
+        companion.update(
+            opaque_object_id=source.name,
+            declared_bytes=size,
+            source_checksum_algorithm="MD5",
+            source_checksum=contract["declared_checksum"],
+        )
+        require(not path.exists(), "fixed companion temporary path occupied")
+        stage = "companion_measurement"
+        with payload_deadline(limits["timeout_seconds"]):
+            require(
+                shutil.disk_usage(work).free >= size + limits["reserve_bytes"],
+                "fixed payload disk reserve unavailable",
+            )
+            batch = acquisition.Batch(
+                "pxd016503-companion-byte-qualification",
+                "fixed-pride-object",
+                PXD016503_COMPANION_CONTRACT,
+                PXD016503_COMPANION_SHA256,
+                PXD016503_CONTRACT_SHA256,
+                (source,),
+                {
+                    "max_object_bytes": size,
+                    "timeout_seconds": limits["timeout_seconds"],
+                    "retries": limits["retries"],
+                },
+            )
+            companion["download_attempted"] = True
+            acquisition.download(source, path, batch, observations=transfers)
+            companion["observed_bytes"] = path.stat().st_size
+            require(companion["observed_bytes"] == size, "fixed companion size differs")
+            with path.open("rb") as stream:
+                raw = stream.read(size + 1)
+            require(len(raw) == size, "fixed companion size differs")
+            companion.update(
+                observed_sha256=hashlib.sha256(raw).hexdigest(),
+                computed_md5=hashlib.md5(raw, usedforsecurity=False).hexdigest(),
+            )
+            companion["declared_md5_matches"] = (
+                companion["computed_md5"] == contract["declared_checksum"]
+            )
+            require(companion["declared_md5_matches"], "fixed companion checksum differs")
+            companion["status"] = "qualified"
+    except Exception as error:
+        companion.update(status="failed", **failure_fields(error, stage))
+    finally:
+        try:
+            if companion["download_attempted"] and path.exists():
+                companion["file_bytes_at_cleanup"] = path.stat().st_size
+                path.unlink()
+        except Exception as error:
+            companion.update(status="failed", **failure_fields(error, "companion_cleanup"))
+        companion["transferred_bytes"] = sum(item["received_bytes"] for item in transfers)
+        companion["temporary_object_removed"] = not path.exists()
+
+
 def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
     """Observe fixed original bytes; retain no payload, location or content."""
     qualification: Record = {
@@ -766,11 +908,13 @@ def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
         "provider_checksum_algorithm_explicit": False,
     }
     report["payload_qualification"] = qualification
+    selection_verified = False
     stage = "payload_contract"
     try:
         contract = load_pxd016503_contract(ROOT)
         stage = "payload_selection"
         selected = select_pxd016503(work, metadata, contract)
+        selection_verified = True
         limits = contract["limits"]
         deadline = time.monotonic() + limits["qualification_timeout_seconds"]
         attempts: list[Record] = qualification["attempts"]
@@ -858,9 +1002,13 @@ def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
     except Exception as error:
         qualification.update(failure_fields(error, stage))
     finally:
+        qualify_pxd016503_companion(work, report, selection_verified=selection_verified)
         metadata["payloads_downloaded"] = any(
             any(item["received_bytes"] > 0 for item in row.get("transfer_attempts", []))
             for row in qualification["attempts"]
+        ) or any(
+            item["received_bytes"] > 0
+            for item in report.get("companion_qualification", {}).get("transfer_attempts", [])
         )
 
 
@@ -1018,7 +1166,10 @@ def main(argv: list[str] | None = None) -> int:
         require_source(ROOT, args.source_revision)
         qualified = (
             not args.qualify_pxd016503
-            or receipt.get("payload_qualification", {}).get("status") == "qualified"
+            or all(
+                receipt.get(key, {}).get("status") == "qualified"
+                for key in ("payload_qualification", "companion_qualification")
+            )
         )
         code = int(receipt["status"] != "fixed_native_subset_enumerated" or not qualified)
     except Exception as error:
