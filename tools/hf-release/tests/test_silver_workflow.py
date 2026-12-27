@@ -261,6 +261,7 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
         cases = (
             ("hosted-cpic-silver", "tools/hf-release/cpic_silver_release.py"),
             ("hosted-expression-silver", "tools/hf-release/expression_silver_release.py"),
+            ("hosted-proteomics-silver", "tools/hf-release/proteomics_silver_release.py"),
         )
         for target, script in cases:
             with self.subTest(target=target):
