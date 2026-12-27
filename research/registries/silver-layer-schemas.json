@@ -104,6 +104,11 @@
         "intensity",
         "uniprot_accession"
       ],
+      "nullable_columns": {
+        "required_columns": [
+          "uniprot_accession"
+        ]
+      },
       "feature_id_column": "peptide_id",
       "anchor_entity_type": "protein",
       "sample_metadata_columns": [

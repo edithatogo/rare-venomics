@@ -1,0 +1,1514 @@
+{
+  "schema_version": 1,
+  "record_type": "bronze_contact_review_receiving",
+  "recorded_on": "2026-12-26",
+  "issue": "https://github.com/edithatogo/rare-venomics/issues/398",
+  "repository": "edithatogo/rare-venomics",
+  "receiving_branch": "feat/unblock-rva1-proteomics-contact-20261226",
+  "receiving_base_revision": "8b0a395665fb1570ac08abc5fe0e59900b9c7a6a",
+  "observed_run": {
+    "run_id": 51981918396,
+    "run_attempt": 1,
+    "head_sha": "d566ee6423b7634897b23cbae07444288db9d25e",
+    "event": "workflow_dispatch",
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "selector": "contact-review",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-26T17:22:20Z",
+    "updated_at": "2026-12-26T17:37:17Z",
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51981918396",
+    "jobs_total": 27,
+    "jobs_succeeded": 21,
+    "jobs_skipped": 6,
+    "skipped_jobs": [
+      {
+        "job_id": 160720123580,
+        "name": "Receive the fixed ProteomeXchange announcement metadata",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "job_id": 160720123628,
+        "name": "Receive fixed Bronze source metadata",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "job_id": 160720124046,
+        "name": "Qualify reviewed public supplement bytes",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "job_id": 160720124096,
+        "name": "Inspect pinned supplement members and notices",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "job_id": 160720124264,
+        "name": "Qualify the fixed opaque PRIDE SEARCH object",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "job_id": 160720124297,
+        "name": "Receive fixed ENA run and file metadata",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "artifacts_total_count": 21,
+    "artifacts_study_check_count": 20,
+    "artifacts_study_check_zip_bytes": 15271,
+    "artifacts_expired_count": 0,
+    "index_sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+    "article_sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+    "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+    "batch_count": 159,
+    "reader_sha256_at_run": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de"
+  },
+  "medallion_discovery_intake": {
+    "artifact_id": 17925093115,
+    "artifact_name": "medallion-discovery-intake-1",
+    "artifact_size_in_bytes": 2784,
+    "artifact_digest": "sha256:fb20b9ed42fd2c3757e0a85ba905513f08ecd9accdd37d3efafa24d12d9b71d3",
+    "expired": false,
+    "created_at": "2026-12-26T17:28:14Z",
+    "expires_at": "2027-01-09T17:28:14Z",
+    "job_id": 160720121983,
+    "job_conclusion": "success",
+    "members": {
+      "backup-plan.json": {
+        "size_bytes": 3175,
+        "sha256": "e7875f37f3d82bc0c4301a7e15c7cf2f9cdf85a19376def6e3ef5f5b69f04fd7"
+      },
+      "discovery-audit.json": {
+        "size_bytes": 1613,
+        "sha256": "069154c613feccb813516c70af10f44cf94cfd5a528c65a8d77362950cc0970a"
+      },
+      "discovery-intake-report.json": {
+        "size_bytes": 1087,
+        "sha256": "a1727805557d165c39fe2d33912a56aaf3cc3ff6d0ed21990dca814baf3d5e90"
+      }
+    },
+    "matches_prior_contact_review_payloads": {
+      "backup-plan.json": true,
+      "discovery-audit.json": false,
+      "discovery-intake-report.json": true
+    },
+    "prior_discovery_audit_sha256": "2ec7fa06c3c4737136dbb87c6d987fb4da74c6e0c160d7afe9a6eb01e4796bc4",
+    "observed_counts": {
+      "envenomation_source_count": 18,
+      "envenomation_state_counts": {
+        "complete": 0,
+        "pending": 17,
+        "rights_hold": 1,
+        "source_unavailable": 0
+      },
+      "pending_envenomation_sources": 17,
+      "unresolved_envenomation_sources": 18,
+      "publish_release_count": 44,
+      "reuse_release_count": 7,
+      "unpiped_release_count": 48,
+      "work_packages_received": 92,
+      "work_packages_total": 107,
+      "work_packages_unfinished": 15,
+      "work_packages_registry_bytes": 831357,
+      "zero_local_retention": true
+    }
+  },
+  "inputs_cross_checked": [
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/manifest.json",
+      "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+      "object_count": 27
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01",
+      "file_count": 252
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d",
+      "source_count": 18,
+      "whole_source_complete_count": 0,
+      "whole_archive_complete": false
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/reference-status.json",
+      "sha256": "29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18",
+      "record_count": 3
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/NOTICE.md",
+      "sha256": "de43d2822816390f4047a62c892f72b8d84094f5abf53a702cbfa875bde53872"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761",
+      "verified_count": 252
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md",
+      "sha256": "5152741409dfbf9319bdaffc61152c25aad59c1e8247a86054250c8c08e3e377"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json",
+      "sha256": "5ef5613eb84bf029331ae60c9827cfca4952db9ec3e2625278a7d8f1be83958a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.md",
+      "sha256": "0f48e86d7fba30d5fdde9cba503e102ae31783bee5974329504b76297d52e43c"
+    }
+  ],
+  "summary": {
+    "slot_count": 20,
+    "slot_ranges": [
+      "r34-r43",
+      "r149-r158"
+    ],
+    "documented_expected_bytes": 2300125,
+    "observed_total_bytes": 2300125,
+    "bytes_match_documented_total": true,
+    "distinct_sha256_count": 20,
+    "selected_in_manifest_count": 18,
+    "selected_in_manifest_bytes": 2266162,
+    "excluded_investigation_record_count": 2,
+    "excluded_investigation_record_bytes": 33963,
+    "excluded_slots": [
+      "r36",
+      "r153"
+    ],
+    "all_verified": true,
+    "all_independent_hash_match": true,
+    "all_document_review_true": true,
+    "all_disclosure_approved_false": true,
+    "all_publication_false": true,
+    "all_raw_retained_false": true,
+    "all_scientific_admission_false": true,
+    "all_sha256_and_size_match_repo_ledgers": true,
+    "complete_administrative_screen_count": 18,
+    "incomplete_administrative_screen_count": 2,
+    "reported_contact_fields_sum_complete_screens": 0,
+    "reported_contact_fields_with_values_sum_complete_screens": 0,
+    "prior_contact_fields_with_values_sum_all_20": 12,
+    "screen_totals": {
+      "email_markers": 11,
+      "local_paths": 0,
+      "notice_markers": 4,
+      "restricted_markers": 0
+    },
+    "administrative_differences_from_prior": [
+      {
+        "slot": "r36",
+        "batch": 36,
+        "source_id": "MTBLS9306",
+        "prior_administrative": {
+          "contact_fields": 16,
+          "contact_fields_with_values": 6
+        },
+        "current_administrative": {
+          "contact_review_incomplete": 1
+        },
+        "manifest_disposition": "excluded_investigation_record"
+      },
+      {
+        "slot": "r153",
+        "batch": 153,
+        "source_id": "MTBLS5430",
+        "prior_administrative": {
+          "contact_fields": 16,
+          "contact_fields_with_values": 6
+        },
+        "current_administrative": {
+          "contact_review_incomplete": 1
+        },
+        "manifest_disposition": "excluded_investigation_record"
+      }
+    ],
+    "screen_differences_from_prior": [],
+    "by_source": {
+      "MTBLS9306": {
+        "slot_count": 6,
+        "bytes": 78338,
+        "selected_in_manifest": 5,
+        "excluded_investigation_record": 1,
+        "complete_admin_screens": 5,
+        "incomplete_admin_screens": 1,
+        "contact_fields_with_values_reported": 0,
+        "prior_contact_fields_with_values": 6,
+        "email_markers": 6,
+        "notice_markers": 2
+      },
+      "MTBLS5430": {
+        "slot_count": 14,
+        "bytes": 2221787,
+        "selected_in_manifest": 13,
+        "excluded_investigation_record": 1,
+        "complete_admin_screens": 13,
+        "incomplete_admin_screens": 1,
+        "contact_fields_with_values_reported": 0,
+        "prior_contact_fields_with_values": 6,
+        "email_markers": 5,
+        "notice_markers": 2
+      }
+    }
+  },
+  "huggingface_hub_observation": {
+    "repository": "edithatogo/rare-omics-atlas",
+    "release_prefix": "releases/2026-12-26-bronze-inventory",
+    "observed_repo_head_sha": "e337d8f9094438538f11cec59bd933d66a93dde3",
+    "observed_repo_last_modified": "2026-12-26T22:12:31.000Z",
+    "commits_api_query_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/commits/main?path=releases/2026-12-26-bronze-inventory/manifest.json&limit=3",
+    "commits_api_note": "The Hugging Face commits/main endpoint ignored the path query parameter and returned the 3 latest repository-wide commits. Per-file release commit metadata was read from tree/main?expand=true.",
+    "commits_api_returned_ids": [
+      {
+        "id": "e337d8f9094438538f11cec59bd933d66a93dde3",
+        "date": "2026-12-26T22:12:31.000Z",
+        "title": "Publish source-bound atlas release searchright-d36ea06abfcb621aa3d2526fe01555f23dde3b7923f1304b"
+      },
+      {
+        "id": "882d65c399444fcde3c2aa14c344cd9aefd9e0b4",
+        "date": "2026-12-26T21:23:44.000Z",
+        "title": "Publish source-bound atlas release graphrag-0bafb099d93786d65e08b8810d97ba71"
+      },
+      {
+        "id": "cbb4c423d128f1715da2b093e80fd72b113363ba",
+        "date": "2026-12-26T21:19:42.000Z",
+        "title": "Publish source-bound atlas release searchright-9a2f805181168d68acbc351b75f8156d99d74ac5f9699d2e"
+      }
+    ],
+    "tree_expand_api_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/main/releases/2026-12-26-bronze-inventory?expand=true",
+    "release_commit_id": "1c14a793ae7dd5bf785bf771985ec2df1ec17669",
+    "release_commit_date": "2026-12-26T14:32:42.000Z",
+    "release_commit_title": "Publish source-bound atlas release 2026-12-26-bronze-inventory",
+    "files": [
+      {
+        "path": "releases/2026-12-26-bronze-inventory/NOTICE.md",
+        "size_bytes": 3716,
+        "git_oid": "6cd38e222e7e0c7056fbfd1f17c8f7b93d85c3b6",
+        "sha256": "de43d2822816390f4047a62c892f72b8d84094f5abf53a702cbfa875bde53872",
+        "last_commit_id": "1c14a793ae7dd5bf785bf771985ec2df1ec17669",
+        "last_commit_date": "2026-12-26T14:32:42.000Z",
+        "last_commit_title": "Publish source-bound atlas release 2026-12-26-bronze-inventory",
+        "matches_local_repo_sha256": true
+      },
+      {
+        "path": "releases/2026-12-26-bronze-inventory/manifest.json",
+        "size_bytes": 22192,
+        "git_oid": "3d5330b90dcedae44f9043245ae924c5857160c9",
+        "sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+        "last_commit_id": "1c14a793ae7dd5bf785bf771985ec2df1ec17669",
+        "last_commit_date": "2026-12-26T14:32:42.000Z",
+        "last_commit_title": "Publish source-bound atlas release 2026-12-26-bronze-inventory",
+        "matches_local_repo_sha256": true
+      },
+      {
+        "path": "releases/2026-12-26-bronze-inventory/provenance.json",
+        "size_bytes": 7224,
+        "git_oid": "5174be82a1dce915bae79ee0ebef7de90b4fb4db",
+        "sha256": "19e4dd913dc553851d8fb7eacc4ec6a362f5471cd1acbd606162ed585b34c148",
+        "last_commit_id": "1c14a793ae7dd5bf785bf771985ec2df1ec17669",
+        "last_commit_date": "2026-12-26T14:32:42.000Z",
+        "last_commit_title": "Publish source-bound atlas release 2026-12-26-bronze-inventory",
+        "matches_local_repo_sha256": null,
+        "provenance_summary": {
+          "release_id": "2026-12-26-bronze-inventory",
+          "source_revision": "9571dc4e885f96c14c38b1b21ed569aad0936f66",
+          "manifest_sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+          "manifest_sha256_matches_local": true,
+          "publisher_sha256": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
+          "objects_count": 28,
+          "includes_manifest_json": true
+        }
+      }
+    ]
+  },
+  "reference_status_open_items": {
+    "source_path": "research/releases/2026-12-26-bronze-inventory/reference-status.json",
+    "records": [
+      {
+        "id": "CPIC-v1.61.0-export",
+        "size_bytes": 3862754,
+        "observed_sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+        "public_copy_approved": false
+      },
+      {
+        "id": "annotation-native-gene-pairs.tsv",
+        "size_bytes": 12397886,
+        "observed_sha256": "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+        "public_copy_approved": false
+      },
+      {
+        "id": "technical-cohort-qc-denominator.txt",
+        "size_bytes": 4498626,
+        "observed_sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+        "public_copy_approved": false
+      }
+    ]
+  },
+  "slots": [
+    {
+      "slot": "r34",
+      "batch": 34,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 22682,
+      "sha256": "0c7416288e7c9a28753e86bc5021a6e5eebdae7ebad7ed737e66e5a18d7ad30f",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "fc2102a54a5557a5a2bac9bcca8fab9e7329130972af199eb63d61100dd2800e",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925931616,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r34",
+        "size_in_bytes": 765,
+        "digest": "sha256:396ec77f92cef51af096f8393c180e488dffd0712d2f21605b55e7bfbfcb8258",
+        "expired": false,
+        "created_at": "2026-12-26T17:31:38Z",
+        "expires_at": "2027-01-09T17:31:37Z",
+        "receipt_member_sha256": "e589e400ee1d8983b12ab5ea660353c7e338b68f395ac2a5033aba9846de2158"
+      },
+      "job": {
+        "id": 160722357059,
+        "name": "Verify public study file identities (batch r34)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:31:26Z",
+        "completed_at": "2026-12-26T17:31:41Z"
+      }
+    },
+    {
+      "slot": "r35",
+      "batch": 35,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 22682,
+      "sha256": "6c001b93daacf2c1373b890d493c1d887014a607dcfd7c66f7c7e2df724236f8",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "6ab32dbc5ef062df49e6f6c34141b61fd86d0a26dea29dc06a8284778f8e67a3",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/a_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925344136,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r35",
+        "size_in_bytes": 765,
+        "digest": "sha256:7284692ba04734bc28aff3f673a2b431b01e97b9633180372fc6a99de81edf47",
+        "expired": false,
+        "created_at": "2026-12-26T17:31:32Z",
+        "expires_at": "2027-01-09T17:31:32Z",
+        "receipt_member_sha256": "d208d295ee535586cb296230f9051d3c4647c1c1a3f29d0bb62b7942c10f7926"
+      },
+      "job": {
+        "id": 160722357114,
+        "name": "Verify public study file identities (batch r35)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:31:23Z",
+        "completed_at": "2026-12-26T17:31:34Z"
+      }
+    },
+    {
+      "slot": "r36",
+      "batch": 36,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 14967,
+      "sha256": "5d60a2c66da9dbbf28cfe86e4d62f920c7112a52acb906cc70fdcbb3908b36fe",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "7336743a95b6eff859a05050b7ba90ced3d3f13da3506c5eee2105120402e13c",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_review_incomplete": 1
+      },
+      "prior_administrative": {
+        "contact_fields": 16,
+        "contact_fields_with_values": 6
+      },
+      "administrative_changed_from_prior": true,
+      "screen": {
+        "container": "text",
+        "email_markers": 6,
+        "local_paths": 0,
+        "notice_markers": 2,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "excluded_investigation_record",
+      "manifest_path_in_repo": null,
+      "archive_disposition": "source_linked",
+      "public_copy_approved": false,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925068961,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r36",
+        "size_in_bytes": 766,
+        "digest": "sha256:821deab8cb56113572bbfd1aac444aaa49f1bb7b9dcc1c103e6c5183c012e8cf",
+        "expired": false,
+        "created_at": "2026-12-26T17:33:36Z",
+        "expires_at": "2027-01-09T17:33:35Z",
+        "receipt_member_sha256": "e17dee6becf724029dab3c1fb8083383f511d1a30d911027bbd5a3a8c32cdd82"
+      },
+      "job": {
+        "id": 160722357052,
+        "name": "Verify public study file identities (batch r36)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:33:25Z",
+        "completed_at": "2026-12-26T17:33:37Z"
+      }
+    },
+    {
+      "slot": "r37",
+      "batch": 37,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 4460,
+      "sha256": "b1a42285f0aa39ecc9db82211238baaafcf75f3040c2d6058c1578e1e7e4828c",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "def3f754bfeac6489ef99f8367bfc919dd6d0ef4c10f9d3c14f1856c6f79c957",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925099051,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r37",
+        "size_in_bytes": 764,
+        "digest": "sha256:96368774ddbe5241e068ba90695a73bea31cb7aaa61aa52c35e6448128b7e4f3",
+        "expired": false,
+        "created_at": "2026-12-26T17:33:52Z",
+        "expires_at": "2027-01-09T17:33:51Z",
+        "receipt_member_sha256": "7e6a4caace43373b9ddd961b63bba52a99f7ee2e66c732f6040a89000b869f23"
+      },
+      "job": {
+        "id": 160722357072,
+        "name": "Verify public study file identities (batch r37)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:33:41Z",
+        "completed_at": "2026-12-26T17:33:54Z"
+      }
+    },
+    {
+      "slot": "r38",
+      "batch": 38,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 5382,
+      "sha256": "eac6540ec7f0786a106d385da251fe802394c0f1f82333f6d745c598840fcb8f",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "e5b88de4007750af272a7fbfb2d0663e6b9fcafcaf9411512285853d57443c36",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/m_MTBLS9306_LC-MS_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925896648,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r38",
+        "size_in_bytes": 763,
+        "digest": "sha256:c2d26af114f262f5a3fe45168eed92dcd71e6392b8be4fd9c23e72e984038cc6",
+        "expired": false,
+        "created_at": "2026-12-26T17:34:29Z",
+        "expires_at": "2027-01-09T17:34:28Z",
+        "receipt_member_sha256": "ac8e2bbea6b7b07feb972d5b2399815a8507ec0a44f3991c94be4bb1e2877373"
+      },
+      "job": {
+        "id": 160722357105,
+        "name": "Verify public study file identities (batch r38)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:34:20Z",
+        "completed_at": "2026-12-26T17:34:31Z"
+      }
+    },
+    {
+      "slot": "r39",
+      "batch": 39,
+      "original_study_files_batch": 2,
+      "source_id": "MTBLS9306",
+      "status": "verified",
+      "size_bytes": 8165,
+      "sha256": "49352dd4e20ec1df6f053b75f2a816cdb640d8a981980cbde9904f06d020e460",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "6af927457dfe038cdd847d58978415536d5c1f7380e4bac772d780bd53929de2",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/s_MTBLS9306.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17924989571,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r39",
+        "size_in_bytes": 764,
+        "digest": "sha256:ac5d23b7bc946348273717c12e326e559cc4dbd15a86d5c53217098cb6b23053",
+        "expired": false,
+        "created_at": "2026-12-26T17:35:11Z",
+        "expires_at": "2027-01-09T17:35:10Z",
+        "receipt_member_sha256": "af7c8ade7edbdaf025da63024a1dcee75faddb437037b4f66b396423af1488c7"
+      },
+      "job": {
+        "id": 160722357066,
+        "name": "Verify public study file identities (batch r39)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:34:59Z",
+        "completed_at": "2026-12-26T17:35:15Z"
+      }
+    },
+    {
+      "slot": "r40",
+      "batch": 40,
+      "original_study_files_batch": 3,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 27875,
+      "sha256": "7cfbab82b85e6ccff4c496dd39d65dece49da22817cac1242fb54961fb5b589f",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "2fe6af748d168b782f7ed1cf769039483352b4ebce7a14dd5be4f3952fd89c15",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_negative_mode_data.csv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926275351,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r40",
+        "size_in_bytes": 764,
+        "digest": "sha256:aa5807eb0cc840a8dd2b872dee03480df3af8e6b96467b262f8fc15926f68676",
+        "expired": false,
+        "created_at": "2026-12-26T17:35:26Z",
+        "expires_at": "2027-01-09T17:35:25Z",
+        "receipt_member_sha256": "bee0f2ee0cfa4b2bb97fa76b064b80de89a9d18ed222bb10f63640fbc2e8824e"
+      },
+      "job": {
+        "id": 160722357109,
+        "name": "Verify public study file identities (batch r40)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:12Z",
+        "completed_at": "2026-12-26T17:35:29Z"
+      }
+    },
+    {
+      "slot": "r41",
+      "batch": 41,
+      "original_study_files_batch": 3,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 576849,
+      "sha256": "3c3f45917b5f601c2167bc94db2c708f29ae76dfcf322b86110f709bba5e06f1",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "5096ca1d44334ce3ad96c57c5f5469107f4f77b878cb5bdc3ab527ea83b5bc58",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Lipid_positive_mode_data.csv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925982214,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r41",
+        "size_in_bytes": 765,
+        "digest": "sha256:9da9eb13e7c2ba65cc061f4a8b4c66d0de2c7071229c2d22fbc9a5a005ba1822",
+        "expired": false,
+        "created_at": "2026-12-26T17:35:28Z",
+        "expires_at": "2027-01-09T17:35:27Z",
+        "receipt_member_sha256": "444378ae72d157e532413ad04d70a9e6793385017f1eb8e1a32599a5526ebde4"
+      },
+      "job": {
+        "id": 160722357164,
+        "name": "Verify public study file identities (batch r41)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:17Z",
+        "completed_at": "2026-12-26T17:35:31Z"
+      }
+    },
+    {
+      "slot": "r42",
+      "batch": 42,
+      "original_study_files_batch": 3,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 126069,
+      "sha256": "7526cfc2078e845b1e19919a4bc179cfee0bae93ec4cc5ae011de88e9bd609b8",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "adf4b93979dd2315ea949a4b703dff3296d20eba8088b01ef3b85c45de9654f2",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Neg_Mode_Metabolite_data.csv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925273795,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r42",
+        "size_in_bytes": 764,
+        "digest": "sha256:b27f5cc5dda193f1682e0ce37f84129d7ce9d8376aa1cfed8dcfac7a4c15cd51",
+        "expired": false,
+        "created_at": "2026-12-26T17:35:42Z",
+        "expires_at": "2027-01-09T17:35:41Z",
+        "receipt_member_sha256": "20646b6ac9616cd3d2604a50d17ccdbb9401a73aa44aa527f7dc632c2b8a8844"
+      },
+      "job": {
+        "id": 160722357084,
+        "name": "Verify public study file identities (batch r42)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:31Z",
+        "completed_at": "2026-12-26T17:35:45Z"
+      }
+    },
+    {
+      "slot": "r43",
+      "batch": 43,
+      "original_study_files_batch": 3,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 1136537,
+      "sha256": "ee146c1b7d7f42d7b4aad5342a5641f25e3e55077609f9617cff1002f5411843",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "c9b6d6c6dcc82867e29698dedd6cb03a0d80484e3c0652e8ff1e3763dfc0fb45",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/Pos_Mode_Metabolite_data.csv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925207776,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r43",
+        "size_in_bytes": 765,
+        "digest": "sha256:3350cbe9a2b3efdc36755f29ae343354b7ebcb1ac4b3e550be385ffa491d0820",
+        "expired": false,
+        "created_at": "2026-12-26T17:35:48Z",
+        "expires_at": "2027-01-09T17:35:47Z",
+        "receipt_member_sha256": "d9689f2a58c75751a1aed1a4e537c7b18ed914d3190ba275a3d58705eef2cdcf"
+      },
+      "job": {
+        "id": 160722357111,
+        "name": "Verify public study file identities (batch r43)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:33Z",
+        "completed_at": "2026-12-26T17:35:51Z"
+      }
+    },
+    {
+      "slot": "r149",
+      "batch": 149,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 29815,
+      "sha256": "85173e03550ebcb88e92d31e1f4c03ee17d959f439c381a95aa882d314d4fd12",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "6cf45fe1d139e3b4a24f891b0b5246dc883feea76f42fc838a155fbbf23c14fe",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925768257,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r149",
+        "size_in_bytes": 762,
+        "digest": "sha256:6b137969b7d3e50e0527a39f0ca45ec50da57fee92c41e5f98375342c190e562",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:05Z",
+        "expires_at": "2027-01-09T17:36:03Z",
+        "receipt_member_sha256": "ff1e5886292d85905aff83a5462e2121b258f0dfb8ad97de7715fe39afac5e51"
+      },
+      "job": {
+        "id": 160722357145,
+        "name": "Verify public study file identities (batch r149)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:47Z",
+        "completed_at": "2026-12-26T17:36:07Z"
+      }
+    },
+    {
+      "slot": "r150",
+      "batch": 150,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 29815,
+      "sha256": "aa80d47faa087047c788af7c3a76030460c98cecb55adc2fe7078464f97e69c8",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "4a28ad7b6a33986e117c6205a2fca8e3cd2ffcc62a1812f377f39c86c667ecca",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926475037,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r150",
+        "size_in_bytes": 761,
+        "digest": "sha256:e087b2e81e45e93366399d7735b7af8dc4d16fe619d9259350da11d51ef41faa",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:06Z",
+        "expires_at": "2027-01-09T17:36:06Z",
+        "receipt_member_sha256": "671ebd7273b8fefb0cdf0e4103dddd2e0ef3a03203bca1d836c1efce26db16c9"
+      },
+      "job": {
+        "id": 160722357090,
+        "name": "Verify public study file identities (batch r150)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:35:53Z",
+        "completed_at": "2026-12-26T17:36:08Z"
+      }
+    },
+    {
+      "slot": "r151",
+      "batch": 151,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 29487,
+      "sha256": "838ca950c121a85cd6f536e024399dfb9ba0c1ed5fd21e4701c481c65442fe9b",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "4706ca64ba9ff914f1d56a4ee74b441b6d1e2caba7736ced4fb5c8140657ebb7",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926320307,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r151",
+        "size_in_bytes": 763,
+        "digest": "sha256:73d446f5690e9221857e7e88a0c375905922933b75dd0c597a8ea678fdee063c",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:22Z",
+        "expires_at": "2027-01-09T17:36:21Z",
+        "receipt_member_sha256": "bf5491f02eaebae0bc31d8aada68d674b7a4551ef917a2789b83c223c044744b"
+      },
+      "job": {
+        "id": 160722358886,
+        "name": "Verify public study file identities (batch r151)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:10Z",
+        "completed_at": "2026-12-26T17:36:26Z"
+      }
+    },
+    {
+      "slot": "r152",
+      "batch": 152,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 29478,
+      "sha256": "a6cf3ab1423e883bdb270cb87628a64160dfb2fe55d2ee7d1920fce1091a894b",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "b117085b62569336641d7a5a51fdf85d002253394c05747bdb1c8db056800e9f",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/a_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926221116,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r152",
+        "size_in_bytes": 764,
+        "digest": "sha256:83c6047b16d6d90a78c252fed5fe82b9d574531f5d6c5e39e8a94661e0c479bc",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:20Z",
+        "expires_at": "2027-01-09T17:36:20Z",
+        "receipt_member_sha256": "733c1e3605c748047e06d664a10d023b4fa11fd3d3099e733ad1f39e33184895"
+      },
+      "job": {
+        "id": 160722359160,
+        "name": "Verify public study file identities (batch r152)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:10Z",
+        "completed_at": "2026-12-26T17:36:22Z"
+      }
+    },
+    {
+      "slot": "r153",
+      "batch": 153,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 18996,
+      "sha256": "d297766773cd8839ed53ad97a9fb34011fa8a77b204085be462cd6bf45a36809",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "f77f8aac81cdfdf1ed13ea0a5a2600d491081d9163ff5bf2ccf2c429d959ff1a",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_review_incomplete": 1
+      },
+      "prior_administrative": {
+        "contact_fields": 16,
+        "contact_fields_with_values": 6
+      },
+      "administrative_changed_from_prior": true,
+      "screen": {
+        "container": "text",
+        "email_markers": 5,
+        "local_paths": 0,
+        "notice_markers": 2,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "excluded_investigation_record",
+      "manifest_path_in_repo": null,
+      "archive_disposition": "source_linked",
+      "public_copy_approved": false,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926190821,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r153",
+        "size_in_bytes": 765,
+        "digest": "sha256:5e9193f41c557043fdf3b718ef1c66b53b010613d70a75ff030795931593fb7c",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:32Z",
+        "expires_at": "2027-01-09T17:36:31Z",
+        "receipt_member_sha256": "9e2de2021edf22cfcc5819364d413a4f225f3d133dba4a9a84923ea89a735751"
+      },
+      "job": {
+        "id": 160722359387,
+        "name": "Verify public study file identities (batch r153)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:24Z",
+        "completed_at": "2026-12-26T17:36:34Z"
+      }
+    },
+    {
+      "slot": "r154",
+      "batch": 154,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 7810,
+      "sha256": "1ee59e28bafc16464dd321ff93338027031b9b45280406994d46384c63a7475c",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "8d5f9c35aec85377f90dafe90fffbd7de37b5e87298adb078cfa93d1ddaa4fb0",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925592062,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r154",
+        "size_in_bytes": 762,
+        "digest": "sha256:5348a362e5ef6cf8b35b81ccdadecab37089943b9406bcab634c8a759cdac051",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:41Z",
+        "expires_at": "2027-01-09T17:36:41Z",
+        "receipt_member_sha256": "3551246fb628a41528020e78913a2f89f89b90cbec71da990c30c0b028829d40"
+      },
+      "job": {
+        "id": 160722359190,
+        "name": "Verify public study file identities (batch r154)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:28Z",
+        "completed_at": "2026-12-26T17:36:43Z"
+      }
+    },
+    {
+      "slot": "r155",
+      "batch": 155,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 103309,
+      "sha256": "21a88499b10753f03427532a1236c6cac4656f1249eb212d96cbae281d81ff1e",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "c53d8b9bf82a0d9a8aecf589f71331d09f9dd33d4df96552afe9e15534053f4f",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_lipidomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17924969011,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r155",
+        "size_in_bytes": 763,
+        "digest": "sha256:7caab7bc206cfb8bccadbd6626056ca0fd594fe95aa2e20231b77d3fb5c26977",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:51Z",
+        "expires_at": "2027-01-09T17:36:49Z",
+        "receipt_member_sha256": "3e57e343a9db231d8cf40c46246fa138aaf26fb5a7833b1d48834e6d5bf848a3"
+      },
+      "job": {
+        "id": 160722359151,
+        "name": "Verify public study file identities (batch r155)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:36Z",
+        "completed_at": "2026-12-26T17:36:53Z"
+      }
+    },
+    {
+      "slot": "r156",
+      "batch": 156,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 15403,
+      "sha256": "360d0ef59ff2d2382b63ad58c1204c78a5161e0d75a0f69d2adcc95599cca289",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "b3d47341dc0a35b69ac88ecb935f13d3bc42e4f3be02d0e07d026cca4602193b",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_negative_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925838227,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r156",
+        "size_in_bytes": 761,
+        "digest": "sha256:df8b5eddd4fc4de14f33280b40ec18d5857dfba56a584073fd47712c2942e819",
+        "expired": false,
+        "created_at": "2026-12-26T17:36:58Z",
+        "expires_at": "2027-01-09T17:36:57Z",
+        "receipt_member_sha256": "0611abca6c74b06e01661f752ecd5ff44dcffcd76992cc2aa435cb1749fdf8c2"
+      },
+      "job": {
+        "id": 160722359214,
+        "name": "Verify public study file identities (batch r156)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:46Z",
+        "completed_at": "2026-12-26T17:37:02Z"
+      }
+    },
+    {
+      "slot": "r157",
+      "batch": 157,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 76741,
+      "sha256": "0c832d9d3e4fcc454d3ddeb88bbc19ac0fd302d646bc2026cfdd7a0b32997ae3",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "a67096e055fc6cbb1491e0f827245df582a5aa9868adff4379d967cae7479aa0",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/m_MTBLS5430_LC-MS_metabolomics_positive_reverse-phase_metabolite_profiling_v2_maf.tsv",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17925503146,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r157",
+        "size_in_bytes": 762,
+        "digest": "sha256:fb7eb5204faa23330e610d87b56bf732db6acb2b71b1b9395b693c5e32dc4659",
+        "expired": false,
+        "created_at": "2026-12-26T17:37:10Z",
+        "expires_at": "2027-01-09T17:37:09Z",
+        "receipt_member_sha256": "77beb005ce2eb6089dd7bfa159a1dddf3d7795d356f53c02685023c22dce17af"
+      },
+      "job": {
+        "id": 160722359230,
+        "name": "Verify public study file identities (batch r157)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:36:56Z",
+        "completed_at": "2026-12-26T17:37:13Z"
+      }
+    },
+    {
+      "slot": "r158",
+      "batch": 158,
+      "original_study_files_batch": 16,
+      "source_id": "MTBLS5430",
+      "status": "verified",
+      "size_bytes": 13603,
+      "sha256": "ab425d8cf5dd3264c6722831da8cc16c77e995e7e49493cc109c7e4e2c706f89",
+      "prior_sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "locator_sha256": "97f74d8b8a59ad9946f77ad3348799edec957e672375aea26f250db3f1903fac",
+      "independent_hash_match": true,
+      "document_review": true,
+      "disclosure_approved": false,
+      "publication": false,
+      "raw_retained": false,
+      "scientific_admission": false,
+      "administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "prior_administrative": {
+        "contact_fields": 0,
+        "contact_fields_with_values": 0
+      },
+      "administrative_changed_from_prior": false,
+      "screen": {
+        "container": "text",
+        "email_markers": 0,
+        "local_paths": 0,
+        "notice_markers": 0,
+        "restricted_markers": 0
+      },
+      "screen_matches_prior": true,
+      "manifest_disposition": "selected_in_manifest",
+      "manifest_path_in_repo": "bronze/metabolights/MTBLS5430/revision-2/s_MTBLS5430.txt",
+      "archive_disposition": "approved_for_preservation",
+      "public_copy_approved": true,
+      "cross_check_study_files_match": true,
+      "cross_check_measurements_match": true,
+      "artifact": {
+        "id": 17926031122,
+        "name": "study-check-d566ee6423b7634897b23cbae07444288db9d25e-51981918396-1-r158",
+        "size_in_bytes": 763,
+        "digest": "sha256:59d513055c7ffbbbe0aff438bf35fcc5e50c6a317959346fb6a07d69e3eeba4c",
+        "expired": false,
+        "created_at": "2026-12-26T17:37:14Z",
+        "expires_at": "2027-01-09T17:37:13Z",
+        "receipt_member_sha256": "258306b2301a2b545755bcba9daa5ffb01c4e3df872c177e69bf171aa0c47c42"
+      },
+      "job": {
+        "id": 160722359343,
+        "name": "Verify public study file identities (batch r158)",
+        "conclusion": "success",
+        "started_at": "2026-12-26T17:37:03Z",
+        "completed_at": "2026-12-26T17:37:16Z"
+      }
+    }
+  ],
+  "governance_and_limits": {
+    "disclosure_approved": false,
+    "publication": false,
+    "raw_retained": false,
+    "scientific_admission": false,
+    "transfer_credit": 0,
+    "whole_archive_complete": false,
+    "zero_count_establishes_disclosure_approval": false,
+    "open_source_decisions": 18,
+    "open_third_party_rights_review": true,
+    "private_reference_members_open": 2,
+    "cpic_full_export_open": true,
+    "privacy_note": "Aggregate counts, repository manifest paths for approved selections, and SHA-256 digests only. No emails, personal names, raw contact values, excluded source URLs, or private paths.",
+    "limitations": [
+      "Two excluded investigation records (r36, r153) returned contact_review_incomplete: 1 under the revised bronze_study_check.py reader instead of numeric contact-field counts; prior observations recorded contact_fields: 16 and contact_fields_with_values: 6 on each. Both remain excluded at source.",
+      "A zero count on the 18 selected text files does not establish disclosure or redistribution approval; header heuristics cannot screen unknown labels or free text.",
+      "All 18 whole-source decisions on Issue #398, third-party rights reviews, 2 private reference members and CPIC v1.61.0 full-export terms remain open.",
+      "The Hugging Face Hub commits/main endpoint ignored ?path=...; release commit 1c14a793ae7dd5bf785bf771985ec2df1ec17669 was verified via tree/main?expand=true and direct object SHA-256 checks.",
+      "discovery-audit.json SHA-256 in run 51981918396 (069154c6...) differs from the earlier run 51956586385 receipt (2ec7fa06...), while backup-plan.json and discovery-intake-report.json match identically."
+    ]
+  }
+}
