@@ -297,7 +297,13 @@ class BioStudiesRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def download(source: Source, target: Path, batch: Batch) -> str:
+def download(
+    source: Source,
+    target: Path,
+    batch: Batch,
+    *,
+    observations: list[Record] | None = None,
+) -> str:
     """Bound URL, bytes, elapsed time and retries; do not emit source contents."""
     maximum = source.expected_bytes or batch.limits["max_object_bytes"]
     deadline = time.monotonic() + batch.limits["timeout_seconds"]
@@ -312,6 +318,9 @@ def download(source: Source, target: Path, batch: Batch) -> str:
     resumable = study or (batch.adapter == "geo-series" and source.expected_sha256 is not None)
     offset = 0
     for attempt in range(batch.limits["retries"] + 1):
+        observation: Record = {"number": attempt + 1, "received_bytes": 0}
+        if observations is not None:
+            observations.append(observation)
         request: str | urllib.request.Request = source.url
         if offset:
             request = urllib.request.Request(source.url, headers={"Range": f"bytes={offset}-"})
@@ -341,6 +350,7 @@ def download(source: Source, target: Path, batch: Batch) -> str:
                 size = offset
                 with target.open("ab" if offset else "xb") as output:
                     while chunk := response.read(CHUNK):
+                        observation["received_bytes"] += len(chunk)
                         size += len(chunk)
                         if size > maximum or time.monotonic() > deadline:
                             raise ValueError("transfer exceeds byte or time budget")

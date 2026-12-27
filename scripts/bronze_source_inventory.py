@@ -13,6 +13,8 @@ import subprocess
 import sys
 import time
 import urllib.parse
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -125,6 +127,7 @@ VALIDATION_CODES = {
     "fixed payload request checkpoint incomplete": "payload_checkpoint_incomplete",
     "fixed payload current declaration differs": "payload_current_declaration_mismatch",
     "fixed payload time budget exhausted": "payload_time_budget",
+    "fixed payload timer unavailable": "payload_timer_unavailable",
     "fixed payload disk reserve unavailable": "payload_disk_reserve",
     "fixed payload size differs": "payload_size_mismatch",
     "fixed payload checksum comparison differs": "payload_checksum_comparison_mismatch",
@@ -721,6 +724,30 @@ def select_pxd016503(
     return selected
 
 
+def payload_timeout(_number: int, _frame: Any) -> None:
+    raise InventoryValidationError("fixed payload time budget exhausted")
+
+
+@contextmanager
+def payload_deadline(seconds: float) -> Iterator[None]:
+    """Interrupt blocking I/O on the required hosted Linux runtime."""
+    require(seconds > 0, "fixed payload time budget exhausted")
+    require(
+        signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0),
+        "fixed payload timer unavailable",
+    )
+    previous = signal.getsignal(signal.SIGALRM)
+    if previous is None:
+        raise InventoryValidationError("fixed payload timer unavailable")
+    signal.signal(signal.SIGALRM, payload_timeout)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
 def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
     """Observe fixed original bytes; retain no payload, location or content."""
     qualification: Record = {
@@ -746,73 +773,81 @@ def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
         limits = contract["limits"]
         deadline = time.monotonic() + limits["qualification_timeout_seconds"]
         attempts: list[Record] = qualification["attempts"]
-        for source, pin in selected:
-            attempt: Record = {
-                "opaque_object_id": pin["opaque_object_id"],
-                "source_record_sha256": pin["source_record_sha256"],
-                "source_file_category": pin["source_file_category"],
-                "declared_bytes": pin["source_size_bytes"],
-                "source_checksum": pin["source_checksum"],
-                "source_checksum_algorithm": None,
-                "download_attempted": False,
-                "status": "failed",
-            }
-            attempts.append(attempt)
-            path = work / "temporary-object"
-            try:
-                remaining = int(deadline - time.monotonic())
-                require(remaining > 0, "fixed payload time budget exhausted")
-                require(
-                    shutil.disk_usage(work).free
-                    >= (source.expected_bytes or 0) + limits["reserve_bytes"],
-                    "fixed payload disk reserve unavailable",
-                )
-                batch = acquisition.Batch(
-                    "pxd016503-byte-qualification",
-                    "fixed-pride-object",
-                    PXD016503_CONTRACT,
-                    PXD016503_CONTRACT_SHA256,
-                    contract["prior_evidence"]["projection_sha256"],
-                    (source,),
-                    {
-                        "max_object_bytes": limits["max_object_bytes"],
-                        "timeout_seconds": min(remaining, limits["object_timeout_seconds"]),
-                        "retries": limits["retries"],
-                    },
-                )
-                attempt["download_attempted"] = True
-                acquisition.download(source, path, batch)
-                require(path.stat().st_size == source.expected_bytes, "fixed payload size differs")
-                sha256 = hashlib.sha256()
-                sha1 = hashlib.sha1(usedforsecurity=False)
-                with path.open("rb") as stream:
-                    while block := stream.read(acquisition.CHUNK):
-                        require(time.monotonic() < deadline, "fixed payload time budget exhausted")
-                        sha256.update(block)
-                        sha1.update(block)
-                attempt.update(
-                    observed_sha256=sha256.hexdigest(),
-                    computed_sha1=sha1.hexdigest(),
-                    provider_literal_matches_computed_sha1=(
-                        sha1.hexdigest() == pin["source_checksum"].lower()
-                    ),
-                )
-                require(
-                    attempt["provider_literal_matches_computed_sha1"],
-                    "fixed payload checksum comparison differs",
-                )
-                attempt["status"] = "qualified"
-            except Exception as error:
-                # Preserve other objects, without disclosing provider error strings.
-                attempt.update(failure_fields(error, "payload_measurement"))
-            finally:
-                if path.exists():
-                    attempt["received_bytes"] = path.stat().st_size
-                    path.unlink()
-                attempt["temporary_object_removed"] = not path.exists()
+        with payload_deadline(limits["qualification_timeout_seconds"]):
+            for source, pin in selected:
+                attempt: Record = {
+                    "opaque_object_id": pin["opaque_object_id"],
+                    "source_record_sha256": pin["source_record_sha256"],
+                    "source_file_category": pin["source_file_category"],
+                    "declared_bytes": pin["source_size_bytes"],
+                    "source_checksum": pin["source_checksum"],
+                    "source_checksum_algorithm": None,
+                    "download_attempted": False,
+                    "status": "failed",
+                }
+                transfers: list[Record] = []
+                attempt["transfer_attempts"] = transfers
+                attempts.append(attempt)
+                path = work / "temporary-object"
+                try:
+                    remaining = int(deadline - time.monotonic())
+                    require(remaining > 0, "fixed payload time budget exhausted")
+                    require(
+                        shutil.disk_usage(work).free
+                        >= (source.expected_bytes or 0) + limits["reserve_bytes"],
+                        "fixed payload disk reserve unavailable",
+                    )
+                    batch = acquisition.Batch(
+                        "pxd016503-byte-qualification",
+                        "fixed-pride-object",
+                        PXD016503_CONTRACT,
+                        PXD016503_CONTRACT_SHA256,
+                        contract["prior_evidence"]["projection_sha256"],
+                        (source,),
+                        {
+                            "max_object_bytes": limits["max_object_bytes"],
+                            "timeout_seconds": min(remaining, limits["object_timeout_seconds"]),
+                            "retries": limits["retries"],
+                        },
+                    )
+                    attempt["download_attempted"] = True
+                    acquisition.download(source, path, batch, observations=transfers)
+                    require(
+                        path.stat().st_size == source.expected_bytes, "fixed payload size differs"
+                    )
+                    sha256 = hashlib.sha256()
+                    sha1 = hashlib.sha1(usedforsecurity=False)
+                    with path.open("rb") as stream:
+                        while block := stream.read(acquisition.CHUNK):
+                            require(
+                                time.monotonic() < deadline, "fixed payload time budget exhausted"
+                            )
+                            sha256.update(block)
+                            sha1.update(block)
+                    attempt.update(
+                        observed_sha256=sha256.hexdigest(),
+                        computed_sha1=sha1.hexdigest(),
+                        provider_literal_matches_computed_sha1=(
+                            sha1.hexdigest() == pin["source_checksum"].lower()
+                        ),
+                    )
+                    require(
+                        attempt["provider_literal_matches_computed_sha1"],
+                        "fixed payload checksum comparison differs",
+                    )
+                    attempt["status"] = "qualified"
+                except Exception as error:
+                    # Preserve other objects, without disclosing provider error strings.
+                    attempt.update(failure_fields(error, "payload_measurement"))
+                finally:
+                    if path.exists():
+                        attempt["file_bytes_at_cleanup"] = path.stat().st_size
+                        path.unlink()
+                    attempt["transferred_bytes"] = sum(item["received_bytes"] for item in transfers)
+                    attempt["temporary_object_removed"] = not path.exists()
         qualification["qualified_count"] = sum(row["status"] == "qualified" for row in attempts)
         qualification["qualified_bytes"] = sum(
-            row["received_bytes"] for row in attempts if row["status"] == "qualified"
+            row["file_bytes_at_cleanup"] for row in attempts if row["status"] == "qualified"
         )
         qualification["status"] = (
             "qualified"
@@ -823,7 +858,8 @@ def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
         qualification.update(failure_fields(error, stage))
     finally:
         metadata["payloads_downloaded"] = any(
-            row.get("received_bytes", 0) > 0 for row in qualification["attempts"]
+            any(item["received_bytes"] > 0 for item in row.get("transfer_attempts", []))
+            for row in qualification["attempts"]
         )
 
 
