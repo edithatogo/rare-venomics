@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "scope": "Historical public catalogue metadata in the shared guard. Consumer checks and actual receiving remain separate.",
+  "producer": "edithatogo/repository-standards",
+  "pr": 709,
+  "previous_consumer_pin": "21c97b2d69c622dde35599423f75c673e9c6e96d",
+  "producer_base": "90623eb0a9f1798f51375fdb745ee51cd0593403",
+  "merge_candidate": "f467017e2fd99e5c1a2abc00f80f29bfc5cd82fb",
+  "qualified_tree": "acf3c4d336c71ae3bf1c2328ae51b5ed8d26d966",
+  "pull_request": {
+    "commit": "34258bafd1b0213372c6720270b1f5230b2fdea7",
+    "separate_unqualified_job": {
+      "scope": "Separate pinned Dapane producer. Not qualified.",
+      "pr": 709,
+      "runs": [
+        [
+          51940379197,
+          160589339901,
+          "a82fbab60f21c8d8f61f6fe531420116e9d33b5e"
+        ],
+        [
+          52159223360,
+          161287958383,
+          "34258bafd1b0213372c6720270b1f5230b2fdea7"
+        ]
+      ],
+      "workflow": "a0ad419a25f7cbeba7d98776956d4b6de6d9fd9a",
+      "fixed": "91f97745c1daeff57a3717d4aba7c90521dab0af",
+      "failure": "Verify installed backport bytes and reject unresolved findings"
+    },
+    "qualified_check_jobs": {
+      "policy-gate": 161287958477,
+      "Analyze (actions)": 161287951785,
+      "Analyze (python)": 161287951448,
+      "privacy-and-secrets": 161287957476,
+      "behavioral-tests": 161287958098,
+      "canary-scan": 161287958460,
+      "conductor": 161287957570
+    },
+    "biostudies_step": {
+      "workflow_run": 52159223388,
+      "attempt": 1,
+      "job": 161287957818,
+      "source": "34258bafd1b0213372c6720270b1f5230b2fdea7",
+      "step": 7,
+      "result": "success",
+      "finished": "2026-12-27T19:24:45Z"
+    },
+    "observed_checks": 27,
+    "skipped": [
+      "python / dependency-audit"
+    ],
+    "neutral": []
+  },
+  "receiving_main": {
+    "commit": "8008037eb6c2d96091d7aa3c693f09c28ca1b516",
+    "separate_unqualified_job": null,
+    "qualified_check_jobs": {
+      "policy-gate": 161292966961,
+      "Analyze (actions)": 161292970744,
+      "Analyze (python)": 161292970367,
+      "privacy-and-secrets": 161292966664,
+      "behavioral-tests": 161292966426,
+      "canary-scan": 161292966654,
+      "conductor": 161292966642
+    },
+    "biostudies_step": {
+      "workflow_run": 52160785300,
+      "attempt": 1,
+      "job": 161292966271,
+      "source": "8008037eb6c2d96091d7aa3c693f09c28ca1b516",
+      "step": 7,
+      "result": "success",
+      "finished": "2026-12-27T19:37:06Z"
+    },
+    "observed_checks": 41,
+    "skipped": [
+      "recover",
+      "observe",
+      "observe-public-tests",
+      "dependency-review",
+      "python / dependency-audit"
+    ],
+    "neutral": []
+  },
+  "source_blobs": {
+    ".github/workflows/rare-venomics-routing-privacy-qualification.yml": "0823620c5630ed61564f915fd4de3c7512c4c23b",
+    "conductor/tracks/privacy_secrets_rollout_20261110/plan.md": "adb38ddc57c81f404a00443834bf897d9c09faf8",
+    "privacy/reviewed-findings.json": "9e056992223378d091ea4b5e03bc2d433331288f",
+    "privacy/reviewed-findings.md": "bb4efc31dce35afe749a49f27b399db5f8bd98f9",
+    "tests/test_secrets_rare_venomics_biostudies_review.py": "aae119c39e1fba7bab4f2b8b4377f6aaa6520fc0"
+  },
+  "unchanged_runtime_blobs": {
+    ".github/actions/privacy-secrets/action.yml": "d409f096125b6bd2edb882c5801ada18cfd08216",
+    "privacy/install.sh": "f3a1b082dc51ebda2e515679e112c05a6f0089f4",
+    "scripts/install_gitleaks.py": "f222255e027dafc2c28706fb49bed10c429171c8",
+    "scripts/privacy_guard.py": "1d79bef061ddc4ceaca759c51168e27d846fec71"
+  },
+  "registry": {
+    "previous_reviews": 368,
+    "current_reviews": 370,
+    "bytes": 257056,
+    "limit_bytes": 262144,
+    "retained_previous_reviews": true,
+    "producer_registry_sha256": "ec6c63ad9c6d642693ee104cdd5e99e17de034c615377b87aa8c71313fd91f04",
+    "merge_copy_reviews_for_this_source": 0
+  },
+  "source_review": {
+    "consumer": "edithatogo/rare-venomics",
+    "source": "c83f449d9552c76c4877328ac6a8afb92273a099",
+    "previous_receipt": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+    "identifier_role": "Public EMBL-EBI BioStudies study accession, corroborated by the earlier acquisition URL, study catalogue and Europe PMC article.",
+    "original_detections": 2,
+    "blocked_before": 2,
+    "blocked_after": 0,
+    "blocked_with_one_review": 1,
+    "blocked_staged": 2,
+    "blocked_temporary_merge": 2,
+    "changed_coordinates_rejected": true
+  },
+  "baseline": {
+    "consumer_source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "pr": 526,
+    "failed_strict_run": 52155185374,
+    "failed_history_check": {
+      "detected": 10,
+      "reviewed": 8,
+      "blocking": 2
+    },
+    "other_failure": "Run 52155185754 identified a stale pipeline inventory. The separate publisher candidate owns the repair."
+  },
+  "independent_review": [
+    "R06 checked the public identifier, retained source references and digest. The native tests confirmed the scanner coordinates.",
+    "R04 checked all five producer paths, exact matching, rejection controls and disclosure limits. No unresolved dissent."
+  ],
+  "local_interruption": "The clean-base repeat after the branch update lost terminal connectivity. No success is inferred. Retain the earlier receiving checks and the failed candidate check.",
+  "prior_failure_retained": true,
+  "consumer_receiving_claimed": false,
+  "dataset_publication": false,
+  "scientific_admission": false
+}

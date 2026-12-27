@@ -1,0 +1,167 @@
+name: Strict CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  schedule:
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strict-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime,development,unknown
+          comment-summary-in-pr: never
+
+  strict-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CARGO_BUILD_JOBS: '2'
+      VERIFY_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || 'HEAD^' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Install locked Python tooling
+        run: uv sync --project tools/hf-release --frozen --python 3.15.2
+      - name: Install pinned native verification tools
+        run: uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bootstrap.py --hosted-prebuilt
+      - name: Install pinned external privacy tooling for every strict execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          guard="$RUNNER_TEMP/atlas-privacy-source"
+          runtime="$RUNNER_TEMP/atlas-privacy-guard"
+          git clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$guard"
+          git -C "$guard" checkout --quiet --detach 21c97b2d69c622dde35599423f75c673e9c6e96d
+          uv venv --python 3.15.1 "$RUNNER_TEMP/atlas-privacy-bootstrap"
+          bash "$guard/privacy/install.sh" "$RUNNER_TEMP/atlas-privacy-bootstrap/bin/python" "$runtime"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/hooks.py install \
+            --privacy-root "$guard" --privacy-python "$runtime/venv/bin/python" --gitleaks "$runtime/bin/gitleaks"
+      - name: Replay actual staged native hook on the current PR merge tree
+        if: github.event_name == 'pull_request'
+        # The installed pre-commit hook invokes scripts/hooks.py, which runs verify.py.
+        env:
+          VERIFY_PLANNING_PR: ${{ github.base_ref == 'main' && '1' || '0' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          tree=$(git rev-parse 'HEAD^{tree}')
+          git merge-base --is-ancestor "$VERIFY_BASE" "$candidate"
+          mkdir -p artifacts/verification/ci
+          trap 'if [ -d artifacts/verification/latest ]; then cp -a artifacts/verification/latest/. artifacts/verification/ci/; fi' EXIT
+          git reset --soft "$VERIFY_BASE"
+          test "$(git write-tree)" = "$tree"
+          git -c user.name='GitHub Actions' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m 'CI native-hook replay' 2>&1 | tee artifacts/verification/ci/native-hook.log
+          test "$(git rev-parse 'HEAD^{tree}')" = "$tree"
+          printf '{"base":"%s","candidate":"%s","tree":"%s","replay_commit":"%s","hook_passed":true}\n' \
+            "$VERIFY_BASE" "$candidate" "$tree" "$(git rev-parse HEAD)" > artifacts/verification/ci/native-hook.json
+          git reset --hard "$candidate"
+      - name: Run strict verification
+        if: github.event_name != 'pull_request'
+        run: uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/ci
+      - name: Expose bounded diagnostics for failed hosted verification
+        if: failure()
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/verification/ci
+          status=0
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m ruff format --diff . \
+            > artifacts/verification/ci/python-format-diff.log 2>&1 || status=$?
+          if [ "$status" -gt 1 ]; then
+            printf 'Formatter diagnostic exited %s\n' "$status"
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path("artifacts/verification/ci")
+          for name in ("sesame-rust-format.log", "python-format-diff.log",
+                       "harness-tests.log", "patch-coverage.log"):
+              path = root / name
+              if not path.is_file():
+                  continue
+              with path.open("r", encoding="utf-8", errors="replace") as stream:
+                  text = stream.read(4 * 1024 * 1024)
+              if name == "harness-tests.log":
+                  lines = text.splitlines()
+                  spans = [i for i, line in enumerate(lines)
+                           if line.startswith(("FAIL:", "ERROR:", "Ran ", "FAILED ("))]
+                  text = "\n".join("\n".join(lines[i:i + 16]) for i in spans)
+              # Prefix every line so a diagnostic cannot become a workflow command.
+              text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+              print("diagnostic_file=" + name)
+              for line in text[:65536].splitlines():
+                  print("diagnostic: " + line)
+              if len(text) > 65536:
+                  print("diagnostic: [truncated; complete log remains in artifact]")
+          PY
+      - name: Inventory locked software components
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        with:
+          path: tools
+          format: spdx-json
+          output-file: artifacts/verification/ci/sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Publish measured coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+        with:
+          use_oidc: true
+          files: artifacts/verification/ci/rust-lcov.info,artifacts/verification/ci/sesame-rust-lcov.info,artifacts/verification/ci/python-coverage.xml
+          disable_search: true
+          fail_ci_if_error: true
+      - name: Preserve actual verification outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: strict-verification-${{ github.sha }}
+          path: artifacts/verification/ci
+          if-no-files-found: error
+          retention-days: 14
+
+  privacy-and-secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@21c97b2d69c622dde35599423f75c673e9c6e96d
+        with:
+          profile: repository
