@@ -330,8 +330,7 @@ def expected_identity() -> dict[str, str]:
     for key in ("source_revision", "event_head_sha"):
         require(re.fullmatch(r"[0-9a-f]{40}", identity[key]) is not None, f"invalid hosted {key}")
     require(
-        identity["reference_image"]
-        == "bioconductor/bioconductor_docker@sha256:"
+        identity["reference_image"] == "bioconductor/bioconductor_docker@sha256:"
         "67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
         "changed native image pin",
     )

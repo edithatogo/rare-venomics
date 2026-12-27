@@ -28,8 +28,17 @@ CELLS = (
     ("combined-strong-top", "4", "5", "top", 128),
 )
 TERMS = (
-    "block-01", "block-02", "block-03", "block-04", "block-05", "block-06",
-    "block-07", "block-08", "overlap", "high", "low",
+    "block-01",
+    "block-02",
+    "block-03",
+    "block-04",
+    "block-05",
+    "block-06",
+    "block-07",
+    "block-08",
+    "overlap",
+    "high",
+    "low",
 )
 ENVIRONMENT = {
     "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
@@ -52,9 +61,16 @@ def expected_plan():
     for replicate in range(1, 513):
         for name, layout, effect, selector, count in CELLS:
             if replicate <= count:
-                result.append((
-                    f"{name}--{replicate:04d}", name, layout, effect, selector, str(replicate),
-                ))
+                result.append(
+                    (
+                        f"{name}--{replicate:04d}",
+                        name,
+                        layout,
+                        effect,
+                        selector,
+                        str(replicate),
+                    )
+                )
     return result
 
 
@@ -74,8 +90,12 @@ def fixture_files(index, identity):
     files = {name: b"invented_engineering_fixture\n" for name in batches.COMMON_FILES}
     files["packages.tsv"] = table(
         ("package", "version"),
-        (("missMethyl", "1.44.0"), ("BiasedUrn", "2.0.12"),
-         ("limma", "3.66.0"), ("org.Hs.eg.db", "3.22.0")),
+        (
+            ("missMethyl", "1.44.0"),
+            ("BiasedUrn", "2.0.12"),
+            ("limma", "3.66.0"),
+            ("org.Hs.eg.db", "3.22.0"),
+        ),
     )
     for name in ("flat", "mapped", "pwf", "gsameth"):
         files[f"native-function-{name}.R"] = f"# invented {name} fixture\n".encode()
@@ -86,11 +106,13 @@ def fixture_files(index, identity):
     files["native-functions.tsv"] = table(("name", "sha256"), functions.items())
     files["planned.tsv"] = table(batches.PLAN_HEADER, plan)
     files["planned-results.tsv"] = table(
-        ("case_id", "set_id"), ((row[0], term) for row in plan for term in TERMS),
+        ("case_id", "set_id"),
+        ((row[0], term) for row in plan for term in TERMS),
     )
     files["assigned-cases.tsv"] = table(batches.PLAN_HEADER, owned)
     files["assigned-results.tsv"] = table(
-        ("case_id", "set_id"), ((row[0], term) for row in owned for term in TERMS),
+        ("case_id", "set_id"),
+        ((row[0], term) for row in owned for term in TERMS),
     )
     genes = [str(1000 + i) for i in range(128)]
     files["identities.tsv"] = table(
@@ -102,7 +124,8 @@ def fixture_files(index, identity):
         case = row[0]
         status = (
             ("computed", "native_error", "undefined_native")[number]
-            if number < 3 else "budget_not_run"
+            if number < 3
+            else "budget_not_run"
         )
         reason = "none" if status == "computed" else "invented_failure"
         if status == "budget_not_run":
@@ -110,15 +133,27 @@ def fixture_files(index, identity):
         else:
             data["selected.tsv"].append((case, "cg00000001"))
             data["truth-genes.tsv"].extend(
-                (case, gene, "TRUE", "8", "8", "1", "0.050000000000000003")
-                for gene in genes
+                (case, gene, "TRUE", "8", "8", "1", "0.050000000000000003") for gene in genes
             )
-        data["case-status.tsv"].append((
-            case, "0" if status == "budget_not_run" else "1", status, reason,
-        ))
-        values = ("NA",) * 6 if status == "budget_not_run" else (
-            "1.0000000000000000", "1", "1", "1.0000000000000002",
-            "0.00010000000000000001", "0.0011000000000000001",
+        data["case-status.tsv"].append(
+            (
+                case,
+                "0" if status == "budget_not_run" else "1",
+                status,
+                reason,
+            )
+        )
+        values = (
+            ("NA",) * 6
+            if status == "budget_not_run"
+            else (
+                "1.0000000000000000",
+                "1",
+                "1",
+                "1.0000000000000002",
+                "0.00010000000000000001",
+                "0.0011000000000000001",
+            )
         )
         data["native-results.tsv"].extend(
             (case, term, "64" if term in ("high", "low") else "16", *values, status)
@@ -168,7 +203,9 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         native = {
             "R_version": "4.5.2",
             "packages": {
-                "missMethyl": "1.44.0", "BiasedUrn": "2.0.12", "limma": "3.66.0",
+                "missMethyl": "1.44.0",
+                "BiasedUrn": "2.0.12",
+                "limma": "3.66.0",
                 "org.Hs.eg.db": "3.22.0",
             },
             "functions": {
@@ -189,8 +226,10 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             "schema": "meth-enrichment-known-truth-collection-v1",
             "identity": copy.deepcopy(self.identity),
             "reference": {
-                "outcome": "success", "artifact_id": "9000",
-                "sha256": batches.digest(anchor_bytes), "size_bytes": len(anchor_bytes),
+                "outcome": "success",
+                "artifact_id": "9000",
+                "sha256": batches.digest(anchor_bytes),
+                "size_bytes": len(anchor_bytes),
             },
             "batches": [],
         }
@@ -199,13 +238,18 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                 {
                     "schema": "meth-enrichment-known-truth-batch-receipt-v1",
                     "identity": copy.deepcopy(self.identity),
-                    "batch_index": index, "batch_count": 8, "planned_cases": 384,
-                    "planned_results": 4224, "status": "ready", "native_exit_code": 0,
+                    "batch_index": index,
+                    "batch_count": 8,
+                    "planned_cases": 384,
+                    "planned_results": 4224,
+                    "status": "ready",
+                    "native_exit_code": 0,
                     "native": copy.deepcopy(native),
                     "payload": {
                         "artifact_id": str(10000 + index),
                         "sha256": batches.digest(f"invented transport {index}".encode()),
-                        "size_bytes": 1234, "files": [],
+                        "size_bytes": 1234,
+                        "files": [],
                     },
                 }
             )
@@ -253,7 +297,8 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         for index, part in enumerate(partitions):
             counts = Counter(row[1] for row in part)
             self.assertEqual(
-                [counts[cell[0]] for cell in CELLS], [64, 64, 64, 64, 64, 16, 16, 16, 16],
+                [counts[cell[0]] for cell in CELLS],
+                [64, 64, 64, 64, 64, 16, 16, 16, 16],
             )
             for row in part:
                 self.assertIn(int(row[5]), range(index + 1, 513, 8))
@@ -262,7 +307,8 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             self.assertIn(case, {row[0] for row in partitions[owner]})
         for replicate in range(1, 129):
             owners = {
-                index for name, *_ in CELLS[3:]
+                index
+                for name, *_ in CELLS[3:]
                 for index, part in enumerate(partitions)
                 if any(row[0] == f"{name}--{replicate:04d}" for row in part)
             }
@@ -277,10 +323,12 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         self.assertFalse(receipt["native_computation_complete"])
         self.assertFalse(receipt["prior_attempts_included"])
         self.assertEqual(
-            receipt["scientific_assessment"], "pending_existing_full_family_rust_receiver",
+            receipt["scientific_assessment"],
+            "pending_existing_full_family_rust_receiver",
         )
         metadata = batches.key_values(
-            (self.output_directory / "metadata.tsv").read_bytes(), ("key", "value"),
+            (self.output_directory / "metadata.tsv").read_bytes(),
+            ("key", "value"),
         )
         self.assertEqual(metadata["execution_mode"], "assembled_disjoint_batches")
         self.assertEqual(metadata["budget_scope"], "per_native_R_invocation")
@@ -294,12 +342,14 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             self.assertFalse(receipt[hold])
         for index, files in enumerate(before):
             self.assertEqual(
-                batches.load_batch(self.collection_directory / f"batch-{index}"), files,
+                batches.load_batch(self.collection_directory / f"batch-{index}"),
+                files,
             )
         grouped = {}
         for files in before:
             for fields, line in batches.tsv(
-                files["native-results.tsv"], batches.DYNAMIC_HEADERS["native-results.tsv"],
+                files["native-results.tsv"],
+                batches.DYNAMIC_HEADERS["native-results.tsv"],
             ):
                 grouped.setdefault(fields[0], []).append(line)
         expected = (
@@ -317,7 +367,8 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             {"computed": 8, "native_error": 8, "undefined_native": 8, "budget_not_run": 3048},
         )
         self.assertEqual(
-            (self.output_directory / "streams.tsv").read_bytes(), before[0]["streams.tsv"],
+            (self.output_directory / "streams.tsv").read_bytes(),
+            before[0]["streams.tsv"],
         )
 
     def test_missing_batch_receipt_is_rejected(self):
@@ -347,8 +398,10 @@ class FixedBatchAssemblyTests(unittest.TestCase):
     def test_source_attempt_and_actual_helper_bindings_are_enforced(self):
         original = copy.deepcopy(self.collection)
         for key, value in (
-            ("source_revision", "3" * 40), ("run_attempt", "2"),
-            ("generator_sha256", "d" * 64), ("assembler_sha256", "e" * 64),
+            ("source_revision", "3" * 40),
+            ("run_attempt", "2"),
+            ("generator_sha256", "d" * 64),
+            ("assembler_sha256", "e" * 64),
         ):
             with self.subTest(key=key):
                 self.collection = copy.deepcopy(original)
@@ -372,7 +425,9 @@ class FixedBatchAssemblyTests(unittest.TestCase):
 
     def test_native_database_and_installation_closure_must_match_original_anchor(self):
         for key in (
-            "org_Hs_eg_db_sqlite_sha256", "installed_packages_sha256", "repositories_sha256",
+            "org_Hs_eg_db_sqlite_sha256",
+            "installed_packages_sha256",
+            "repositories_sha256",
         ):
             with self.subTest(key=key):
                 before = self.collection["batches"][0]["native"][key]
