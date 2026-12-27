@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "scope": "advisory_snapshot_reference",
+  "input_sha256": "f083d0ee6d9d41ff9faf358881e4d7bf4c726c7ef1fd83301c0029a80ab3bf75",
+  "inventory_sha256": "e9789fa15afff8bfebff4fc3e3d8d952165c50f4fda9331e451dbab1acbc52c0",
+  "protocol_sha256": "4d6d7d3cf7058ae6619bcf983dbde1142eb0db231c159bd55067e3e3be3ecefe",
+  "frozen_at": "2026-12-27T05:03:43Z",
+  "temporal_cutoffs": {
+    "development_end": "2026-12-19T23:59:59Z",
+    "calibration_end": "2026-12-25T23:59:59Z"
+  },
+  "provenance": {
+    "annotation_method": "agent_review",
+    "independent_review_claimed": true,
+    "human_review_claimed": false,
+    "candidate_predictions_seen": false,
+    "baseline_code_seen": false,
+    "implementation_participation": false
+  },
+  "records": [
+    {
+      "item_id": "issue:416",
+      "case_sha256": "4e4f5f57c3b803cffa39b85fc7844b4e676dd04f4901ff09c219b2a2b93195e1",
+      "family_id": "scorecard",
+      "split": "development",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "issue:417",
+      "case_sha256": "fac50248f48514e97947626b6ac17855cda51a6355bb9e6d9991ee5805e96c15",
+      "family_id": "scorecard",
+      "split": "development",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "issue:418",
+      "case_sha256": "82f9bc171306aa4d9bf6a9af24d9d8d13bf8b71274d788e1589b664f489bada5",
+      "family_id": "scorecard",
+      "split": "development",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-A01-REGISTRY-POLICY-AUDIT-01",
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "pr:419",
+      "case_sha256": "702c5b43c5467cf7b8ad2216f60241701d817de2a6db0be05949942677bebdc7",
+      "family_id": "discovery",
+      "split": "development",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci",
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-T00-MODULAR-LIFECYCLE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "run:50504389735",
+      "case_sha256": "3b5a00db97fc3c68562ecfef773b55b71adb222bb4bb1723e2fa4e0576bbd7ed",
+      "family_id": "workflow-health",
+      "split": "development",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci",
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "issue:461",
+      "case_sha256": "eb277c8aee431bb17c5410b9f7fc7b8e3394a508fe802bf1f33074b72ec54260",
+      "family_id": "public-context",
+      "split": "calibration",
+      "judgments": {
+        "label": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "precedent": {
+          "status": "unresolved",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "unresolved",
+          "relevant_ids": []
+        }
+      }
+    },
+    {
+      "item_id": "pr:471",
+      "case_sha256": "24f1180cf37f7bccee99910902c3751ac311963e6a81480df8bfbb916cbf07aa",
+      "family_id": "document-ocr",
+      "split": "calibration",
+      "judgments": {
+        "label": {
+          "status": "unresolved",
+          "relevant_ids": []
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-DOCUMENT-INTAKE-QUAL-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "pr:473",
+      "case_sha256": "90a580df9113255cea2fc833e8c53d44fcc7169560e9b466a37c6efafc1975c1",
+      "family_id": "skills",
+      "split": "calibration",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:dependencies",
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "positive",
+          "relevant_ids": [
+            "precedent:evidence"
+          ]
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "run:51430463481",
+      "case_sha256": "149f465c3b5f2745a136da888ab5d6a1685c8a0c5a2da735289b7fbb9e3d4d72",
+      "family_id": "public-context",
+      "split": "calibration",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci"
+          ]
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-OPEN-TOXICOLOGY-ROADMAP-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "issue:465",
+      "case_sha256": "7f230030d461288449d2ea144f20b965ce986537124f8d911e7d9b3175cbf4ad",
+      "family_id": "fair-assessment",
+      "split": "held_out",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "positive",
+          "relevant_ids": [
+            "precedent:bootstrap"
+          ]
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-ASSURANCE-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "pr:481",
+      "case_sha256": "77604222cb7108811d9e2702f8708b51daaf8efc63d1714f5d5ead01bfa8d782",
+      "family_id": "nextflow",
+      "split": "held_out",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci",
+            "label:dependencies",
+            "label:t00"
+          ]
+        },
+        "precedent": {
+          "status": "unresolved",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "unresolved",
+          "relevant_ids": []
+        }
+      }
+    },
+    {
+      "item_id": "pr:498",
+      "case_sha256": "576fac6a102cc1c260e4037bfcf9e51b077f4d753cb1d803bc950ec098140ab1",
+      "family_id": "gold-index",
+      "split": "held_out",
+      "judgments": {
+        "label": {
+          "status": "positive",
+          "relevant_ids": [
+            "label:ci"
+          ]
+        },
+        "precedent": {
+          "status": "positive",
+          "relevant_ids": [
+            "precedent:partial"
+          ]
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-T08-MEDALLION-CONTRACTS-01",
+            "package:WP-VENOMICS-RERUN-01"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "run:52026804091",
+      "case_sha256": "7a6692dce66d18c427d0f59789feeb876856e4ee716ce6b6778101f2d2e91a1d",
+      "family_id": "native-preservation",
+      "split": "held_out",
+      "judgments": {
+        "label": {
+          "status": "unresolved",
+          "relevant_ids": []
+        },
+        "precedent": {
+          "status": "none",
+          "relevant_ids": []
+        },
+        "package": {
+          "status": "positive",
+          "relevant_ids": [
+            "package:WP-T07-PERFORMANCE-RUST-01"
+          ]
+        }
+      }
+    }
+  ]
+}

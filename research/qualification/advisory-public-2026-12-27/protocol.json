@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "protocol_id": "public-advisory-snapshot-20261227-v1",
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "inventory_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "cohort_selection": "Purposeful bounded repository-maintainer snapshots covering engineering issues, pull requests and failed workflow jobs. Fixed before ranking. No participant payloads, comments, log bodies or third-party issues.",
+  "input_convention": "Exact current issue and pull request title and body, plus changed paths for pull requests. For a failed run use its display title and join workflow name, conclusion, failed job and failed-step names by newlines. Preserve source update and observation times.",
+  "task": "Given only the snapshot, select every directly relevant candidate from the full frozen inventory for each of the three kinds. Judge the concrete work requested or demonstrated. Do not infer the cause of a failure from its step name. Path ownership, mentioned context and historical handoffs alone do not imply relevance.",
+  "criteria": {
+    "label": "Topic or maintenance category directly covering the main work. Omit incidental references.",
+    "package": "A directly applicable work package whose objective or acceptance tests materially cover the deliverable or intervention. Include received precedents of the same work, not packages sharing vocabulary alone.",
+    "precedent": "A concrete prior response pattern or runbook applicable to this task on the evidence provided. A failed step with no cause does not imply a specific remedy."
+  },
+  "decisions": "Use positive with all relevant candidate IDs when justified, none for reviewed absence, unresolved for incomplete assessment or material ambiguity. Two blinded agent reviews examine all three kinds for every case. Keep only exact agreement on status and complete ID set. Other judgments remain unresolved. Do not expose predictions or change judgments after scoring.",
+  "provenance": "The reviewers share a model family. Their judgments are provisional. No independent human review, authenticated independence, original-triage chronology or prospective benchmark is established.",
+  "temporal_cutoffs": {
+    "development_end": "2026-12-19T23:59:59Z",
+    "calibration_end": "2026-12-25T23:59:59Z"
+  },
+  "groups": "Keep linked records and repeated failures together by subject. No threshold fitted. The inventory is a later snapshot and can include the task itself. No evidence of forward predictive performance.",
+  "top_k": 5,
+  "shortlist_per_kind": 10,
+  "methods": [
+    "lexical",
+    "minilm",
+    "hybrid_lexical",
+    "hybrid_minilm"
+  ],
+  "retrieval": "Use the maintained deterministic and lexical baseline, pinned MiniLM cross-encoder, BGE hybrid shortlist in lexical order, and the same reranker on that hybrid shortlist. No model selection or label action.",
+  "measures": [
+    "shortlist recall",
+    "recall at five",
+    "mean reciprocal rank",
+    "false suggestions",
+    "paired changes",
+    "missingness and abstention",
+    "CPU resource use"
+  ],
+  "unsupported": [
+    "maintainer correction rate",
+    "per-label calibration",
+    "generalization",
+    "historical completeness",
+    "label writes"
+  ],
+  "conservative_decision": "Retain deterministic precedence and no action. No claim of superiority or production enablement from this sample.",
+  "inventory_sha256": "e9789fa15afff8bfebff4fc3e3d8d952165c50f4fda9331e451dbab1acbc52c0",
+  "snapshot_sha256": "f083d0ee6d9d41ff9faf358881e4d7bf4c726c7ef1fd83301c0029a80ab3bf75",
+  "case_register": [
+    {
+      "id": 416,
+      "split": "development",
+      "family_id": "scorecard",
+      "item_id": "issue:416"
+    },
+    {
+      "id": 417,
+      "split": "development",
+      "family_id": "scorecard",
+      "item_id": "issue:417"
+    },
+    {
+      "id": 418,
+      "split": "development",
+      "family_id": "scorecard",
+      "item_id": "issue:418"
+    },
+    {
+      "id": 419,
+      "split": "development",
+      "family_id": "discovery",
+      "merge_sha": "9e39166b56f1f6869f22664c48e29ccb428603ee",
+      "item_id": "pr:419"
+    },
+    {
+      "id": 50504389735,
+      "split": "development",
+      "family_id": "workflow-health",
+      "run": {
+        "head": "6daba2b9f8f65b0c4ad664ed1d471245c82e08da",
+        "attempt": 1,
+        "workflow": ".github/workflows/repository-assurance.yml",
+        "jobs": [
+          155834543707
+        ]
+      },
+      "item_id": "run:50504389735"
+    },
+    {
+      "id": 461,
+      "split": "calibration",
+      "family_id": "public-context",
+      "item_id": "issue:461"
+    },
+    {
+      "id": 471,
+      "split": "calibration",
+      "family_id": "document-ocr",
+      "merge_sha": "a847f97b4cd3c75aa843560a8e51d488b2b81b9f",
+      "item_id": "pr:471"
+    },
+    {
+      "id": 473,
+      "split": "calibration",
+      "family_id": "skills",
+      "merge_sha": "1fda9bd06822dbafe39b375726d480682be2dab8",
+      "item_id": "pr:473"
+    },
+    {
+      "id": 51430463481,
+      "split": "calibration",
+      "family_id": "public-context",
+      "run": {
+        "head": "70090fb2b517d8d440561b1f5edc00abc5d4b4ac",
+        "attempt": 1,
+        "workflow": ".github/workflows/public-context-qualification.yml",
+        "jobs": [
+          158921736922
+        ]
+      },
+      "item_id": "run:51430463481"
+    },
+    {
+      "id": 465,
+      "split": "held_out",
+      "family_id": "fair-assessment",
+      "item_id": "issue:465"
+    },
+    {
+      "id": 481,
+      "split": "held_out",
+      "family_id": "nextflow",
+      "merge_sha": "29a9ef3d03b362a8caa3d451d8e85f90756407d5",
+      "item_id": "pr:481"
+    },
+    {
+      "id": 498,
+      "split": "held_out",
+      "family_id": "gold-index",
+      "merge_sha": "107aea3cfcafa65968b2ce5be88b56952efb514c",
+      "item_id": "pr:498"
+    },
+    {
+      "id": 52026804091,
+      "split": "held_out",
+      "family_id": "native-preservation",
+      "run": {
+        "head": "0a5bc4a0cd60460dbc59e007e230f84ad352ef24",
+        "attempt": 1,
+        "workflow": ".github/workflows/ci.yml",
+        "jobs": [
+          160863606723
+        ]
+      },
+      "item_id": "run:52026804091"
+    }
+  ]
+}

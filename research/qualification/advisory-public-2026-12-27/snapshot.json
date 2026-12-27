@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "issue:416",
+      "kind": "issue",
+      "title": "T00 assurance: reassess Scorecard Maintained age gate (alert #6)",
+      "current_text": "## Disposition — 19 December 2026\n\n[Code scanning alert #6](https://github.com/edithatogo/rare-venomics/security/code-scanning/6) is an OpenSSF Scorecard `MaintainedID` repository-age finding, reported high severity by the tool. There is no affected source file. The alert states the project was created within the last 90 days and explicitly says no remediation work is required for this score.\n\nGitHub repository metadata records creation at `2026-11-22T05:00:42Z`; the 90-day threshold is `2027-02-20T05:00:42.000Z` (20 February 2027, Brisbane). The repository is not archived. The 100 most recent main-history commits span 15–19 December 2026. [Receiving commit](https://github.com/edithatogo/rare-venomics/commit/8ea41a1e08dfd83c26bdb87172d5871688ed752f) and its [Strict CI](https://github.com/edithatogo/rare-venomics/actions/runs/50433858343), [repository assurance](https://github.com/edithatogo/rare-venomics/actions/runs/50433858608), and [Scorecard](https://github.com/edithatogo/rare-venomics/actions/runs/50433858329) runs passed. These are dated maintenance observations, not a claim of a clean scan.\n\n## Acceptance\n\n- [ ] Continue substantive maintenance and dependency/security review through existing T00 assurance and Renovate routes.\n- [ ] Inspect the first actual Scorecard run after the 90-day threshold. The existing [workflow](https://github.com/edithatogo/rare-venomics/blob/8ea41a1e08dfd83c26bdb87172d5871688ed752f/.github/workflows/scorecard.yml) runs on main pushes and Mondays at 19:23 UTC; the first scheduled opportunity after the threshold is 22 February UTC / 23 February 2027 Brisbane.\n- [ ] Verify the actual Maintained result and native GitHub alert state. Close this tracking issue when the age gate clears, or record and address any substantive maintenance finding that remains.\n\nDo not dismiss the current accurate age-based finding merely to improve the dashboard, synthesize commit history, disable Scorecard, suppress SARIF, or change security gates. No scientific acceptance, code remediation, or new workflow is required. Existing [software assurance policy](https://github.com/edithatogo/rare-venomics/blob/8ea41a1e08dfd83c26bdb87172d5871688ed752f/research/software-assurance.md) applies.",
+      "paths": [],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/issues/416",
+        "updated_at": "2026-12-19T02:57:02Z",
+        "observed_at": "2026-12-27T04:58:38Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "issue:417",
+      "kind": "issue",
+      "title": "T00 assurance: reconcile Scorecard Code-Review alert #5",
+      "current_text": "## Measured disposition — 19 December 2026\n\n[Alert #5](https://github.com/edithatogo/rare-venomics/security/code-scanning/5) is the repository-wide OpenSSF Scorecard Code-Review finding, not a source-code vulnerability. The [actual Scorecard run 50433858329](https://github.com/edithatogo/rare-venomics/actions/runs/50433858329) on receiving main `8ea41a1e08dfd83c26bdb87172d5871688ed752f` reports overall 7.5/10, Code-Review 0/10 (0/22 formally approved changesets), and CI-Tests 10/10 (22/22 merged PRs checked). The score is accurate for its human-review definition. CI and agent review are complementary controls, not independent human approval.\n\n## Verified compensating controls\n\nThe [active main ruleset 28329335](https://github.com/edithatogo/rare-venomics/rules/28329335) has no bypass actors; it prevents deletion and non-fast-forward updates, requires PRs, stale-review dismissal, resolution of review threads, current-base checks, and extra approval for unattributed changes. Required app-bound checks are strict-verification, privacy-and-secrets, dependency-review and codecov/patch. Formal mandatory human approval count is zero. [PR #414](https://github.com/edithatogo/rare-venomics/pull/414) provides a concrete example of substantive automated review, remediation and receiving verification; that example is not a claim that all 22 PRs had independent review.\n\nThis matches the existing [central sole-maintainer conformance standard](https://github.com/edithatogo/repository-standards/blob/main/docs/continuous-conformance-standard.md), [Scorecard standard](https://github.com/edithatogo/repository-standards/blob/main/docs/openssf-scorecard-standard.md), and [local assurance policy](https://github.com/edithatogo/rare-venomics/blob/8ea41a1e08dfd83c26bdb87172d5871688ed752f/research/software-assurance.md). No new exception or risk acceptance is inferred. Do not fabricate approvals, create proxy identities, weaken protections, or suppress SARIF to improve the score.\n\n## Follow-through\n\n- [x] Receive exact-source Scorecard measurements and active ruleset evidence.\n- [x] Reconcile the finding with the existing sole-maintainer policy and identify the residual limitation (absence of independent human approval).\n- [ ] Continue substantive independent agent review and strict verification; reconcile review coverage and exact-head review evidence under the existing T00 assurance route.\n- [ ] Reassess if the maintenance model changes or Scorecard recognises a different review mechanism. A higher human-review score requires genuine qualifying review, not artificial approvals.\n\nKeep native alert #5 open unless a later actual scan clears it or the owner explicitly chooses a documented alert-specific disposition. No code change or new gate is warranted solely by this finding. Related: #416 concerns the distinct repository-age finding; central estate follow-through is edithatogo/repository-standards#54.",
+      "paths": [],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/issues/417",
+        "updated_at": "2026-12-19T03:00:22Z",
+        "observed_at": "2026-12-27T04:58:38Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "issue:418",
+      "kind": "issue",
+      "title": "T00 assurance: reconcile Scorecard Branch-Protection alert #1",
+      "current_text": "## Measured disposition — 19 December 2026\n\n[Code scanning alert #1](https://github.com/edithatogo/rare-venomics/security/code-scanning/1) is a repository-level OpenSSF Scorecard Branch-Protection finding. The [actual Scorecard run 50433858329](https://github.com/edithatogo/rare-venomics/actions/runs/50433858329), job 155613614698, on receiving main `8ea41a1e08dfd83c26bdb87172d5871688ed752f` measured 4/10 for Branch-Protection, overall 7.5/10 and CI-Tests 10/10 (22/22 assessed merged PRs checked). The three reported warnings concern absence of mandatory approvers, mandatory CODEOWNERS review and independent last-push approval. Stale-review dismissal already passes; there is no source-code vulnerability to patch.\n\n## Actual protection readback\n\n[Ruleset 28329335](https://github.com/edithatogo/rare-venomics/rules/28329335) is active on refs/heads/main, with no bypass actors. Native rules prohibit deletion and non-fast-forward updates, require PRs, dismiss stale reviews, require review-thread resolution and extra approval for unattributed changes, and enforce up-to-date branches with four application-bound checks:\n\n- strict-verification (integration 15368)\n- privacy-and-secrets (integration 15368)\n- dependency-review (integration 15368)\n- codecov/patch (integration 254)\n\nHuman approving-review count is 0, mandatory CODEOWNERS review is false, and last-push approval is false. The classic branch-protection field reports disabled because the active controls are implemented through a repository ruleset; this is not evidence that main is unprotected.\n\nThe [pinned Scorecard evaluation](https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/checks/evaluation/branch_protection.go) places approving reviewers and last-push approval in tier 2, and CODEOWNERS review in tier 4. The same tier limitation is already documented for the central control plane in [the 16 December assessment](https://github.com/edithatogo/repository-standards/blob/main/conductor/code-scanning-remediation-20261216.md). The [central Scorecard standard](https://github.com/edithatogo/repository-standards/blob/main/docs/openssf-scorecard-standard.md) explicitly preserves the sole-maintainer model without mandatory second-person approval or CODEOWNERS dependency solely to increase the score.\n\n## Disposition and follow-through\n\n- [x] Receive actual scanner measurement and native active-ruleset evidence.\n- [x] Reconcile every warning with actual configuration and established policy; no compatible missing control identified among the reported warnings.\n- [ ] Retain normal protected PR integration, independent substantive agent review, exact-head/current-base evidence and weekly/push-triggered Scorecard surveillance.\n- [ ] Reassess if the maintenance model, ruleset or scoring implementation changes; verify any future changes against the actual native ruleset and subsequent scan.\n\nResidual risk: independent human sign-off is not mandated. Automated controls do not provide equivalent human independence. Keep the native alert open pending a genuine qualifying change or explicit owner-approved, documented alert-specific disposition. No new exception, false-positive declaration, administrative change, scanner suppression or score-gaming is inferred. Related local Code-Review issue #417 and central estate parent edithatogo/repository-standards#54.",
+      "paths": [],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/issues/418",
+        "updated_at": "2026-12-19T03:02:33Z",
+        "observed_at": "2026-12-27T04:58:39Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "pr:419",
+      "kind": "pull_request",
+      "title": "feat(t00): add scheduled discovery auto-PR intake job",
+      "current_text": "Adds least-privilege scheduled discovery-auto-pr job to medallion-graphrag-orchestrator.yml (runs only on schedule or workflow_dispatch with open_intake_pr=true on main, uses REST API without persisting git credentials, opens chore/discovery-intake-latest PR only when discovery-intake-report.json changes).",
+      "paths": [
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "scripts/tests/test_discovery_auto_pr.py"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/pull/419",
+        "updated_at": "2026-12-19T03:35:30Z",
+        "observed_at": "2026-12-27T04:58:40Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "run:50504389735",
+      "kind": "workflow_failure",
+      "title": "ci: deploy pinned merge-conflict-reconcile self-maintenance caller",
+      "current_text": "Repository assurance qualification\nfailure\nUniversal repository health qualification\nRun edithatogo/repository-standards/.github/actions/universal-health@fa7e62a63b4b703fd98df248b8c226c163ec709c",
+      "paths": [
+        ".github/workflows/repository-assurance.yml"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50504389735",
+        "updated_at": "2026-12-19T15:30:13Z",
+        "observed_at": "2026-12-27T04:58:42Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "issue:461",
+      "kind": "issue",
+      "title": "T08/T09: receive next public aggregate injury and costing source tranche",
+      "current_text": "## Owner-directed next capability tranche — 23 December 2026 (Cairns)\n\nContinue the existing T09/T08 public-only intake and Silver owners after protected receiving of [PR #460](https://github.com/edithatogo/rare-venomics/pull/460). This issue tracks the public aggregate extension, not a new Conductor track, new worker, publisher, scheduler or registry. Keep issue #398's original fixed 18-source denominator (0 complete, 17 pending, 1 rights hold) separate; do not add these rows to it. Main observed at `052ce446c0d07c45549a8b1f6213e207909a643c`. The current [four-job qualification](https://github.com/edithatogo/rare-venomics/actions/runs/51345559527) succeeded, but no protected receiving or new source preservation follows from that.\n\n## Newly reconciled public source metadata\n\n| Candidate (existing census IDs) | Primary provider evidence observed | Next exact receiving task |\n| --- | --- | --- |\n| QISU-INJURY-1999-2013 | [Queensland Open Data resource](https://www.data.qld.gov.au/dataset/injury-presentations-from-queensland-injury-surveillance-unit/resource/0bb0a37b-dd5f-4a00-9c74-c40946b27953), package cff87ca5-be36-4284-b4ae-bb08176d61e3, version 1.0, CC BY 3.0, metadata updated 6 May 2015. Nature of Injury, seven published age groups and All_ages; participating EDs, January 1999–December 2013. Portal reports datastore incomplete. Provider historical archive listing records 13,167 bytes, hash 5fa6492d69ead0939ba38300ce25d8856125c7d4 (algorithm not declared here), archive success 8 March 2022. | First small bounded original-byte candidate. Official listed original https://www.health.qld.gov.au/__data/assets/excel_doc/0027/437832/injury-presentations-report-99to13.xlsx ; historical provider cache separately https://www.data.qld.gov.au/dataset/cff87ca5-be36-4284-b4ae-bb08176d61e3/resource/0bb0a37b-dd5f-4a00-9c74-c40946b27953/archive/injury-presentations-report-99to13.xlsx . Do not substitute cache silently. Resolve current access and workbook-specific terms, exact bytes, SHA-256, complete sheet/cell inventory, units and suppressed values on Actions. No statewide incidence, unobserved missing cases, or patient identity inferred. |\n| AIHW-INJURY-2024-25 | [Official 27 November 2026 edition](https://www.aihw.gov.au/reports/injury/injury-in-australia/data), [contact with living things](https://www.aihw.gov.au/reports/injury/contact-with-living-things), [copyright](https://www.aihw.gov.au/copyright) updated 7 December 2026: CC BY 4.0 subject to logo, third-party and separate-notice exclusions. Public listings advertise national/state tables, ED/hospitalisations to 2024–25 and deaths to 2023–24. | Resolve the ordinary provider download link for the exact current national/state workbook editions; the parsed landing page did not expose the links. Do not guess. Scope to source-qualified aggregate clinical/epidemiological tables (including H16 where confirmed), with exact sheet/cell provenance, source case definition, rates and standard population labels, coding-era breaks, attribution and suppression. Do not equate broad contact-with-living-things with venomous-animal or Irukandji cases. Preserve source-linked original or rights-cleared projection rather than mirror excluded artwork. |\n| IHACPA-NHCDC-2023-24 | [Official appendix listing](https://www.ihacpa.gov.au/resources/national-hospital-cost-data-collection-public-sector-2023-24) updated 1 June 2026, XLSM advertised 1.2 MB. [General copyright terms](https://www.ihacpa.gov.au/about-ihacpa/who-we-are/corporate-information/copyright) restrict reproduction to unaltered personal/noncommercial/organisational use absent other permission. | Hold redistribution and public hosted payload admission until an exact asset-specific compatible rights basis is verified. No macro execution, secure portal access or custodian request. Distinguish resource costs, activity streams, currency/price year, classification version and funding quotes; no case-specific valuation without matching quantities. |\n| AIHW-SPENDING-2024-25 | [Official data listing](https://www.aihw.gov.au/reports/health-welfare-expenditure/health-system-spending-disease-injury-2024-25/data) and [edition notes](https://www.aihw.gov.au/reports/health-welfare-expenditure/health-system-spending-disease-injury-2024-25/report-editions). Public aggregate archive families cover 2013–14 to 2024–25; this edition revises methodology and supersedes earlier releases. | Select minimum relevant aggregate source only after exact identity, rights, size and extraction scope review. Do not acquire the large ZIP estate indiscriminately or mix incompatible editions. |\n\nAll are metadata observations, not actual byte acquisition, licensing of individual objects, scientific admission or completed systematic census.\n\n## Acceptance sequence\n\n1. Incumbent T09/T08 integrators reconcile path ownership, exact source identities, prior receipts and versioned census; retain every exclusion and unknown. Prioritise the small QISU object as the first concrete next source. Extend existing source-specific intake; no new generic downloader or service.\n2. Use only GitHub Actions to resolve provider metadata and obtain eligible exact public bytes, including approved rights and source notices, bounded file/member inventory, complete hashes and safe aggregate-only evidence. Preserve failed access and changed edition outcomes; keep the fixed 18-source inventory and systematic provider census separate. No private/request-only data.\n3. Preserve rights-cleared originals or source-linked references through the existing reviewed trusted publisher after exact current-main receiving; full immutable SHA-256 readback. No unapproved upload, no automatic source admission.\n4. Receive typed Silver projections with per-source grain, period, geography, age strata, source cell/column, suppression, units, denominator and mapping uncertainty. Compare against original exact source and test roundtrip/complete partition only where supported. No manufactured join to 2021 Census/SEIFA or extrapolation to unique people.\n5. Reuse the current modular hosted workflow only after protected receiving and owner release. New Gold analytical families require actual N0/N1, compatible denominators and method/rights gates. Platinum remains a logical product; no new infrastructure or expenditure. Existing graph relevance, panel and scientific holds stay open.\n\nThis is a handoff to the incumbent owners, not a second writer. The currently running Strict CI on #460 should finish without avoidable head changes. No analytical execution, workflow dispatch, source payload acquisition, publication or merge is claimed by opening this issue.\n",
+      "paths": [],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/issues/461",
+        "updated_at": "2026-12-23T14:45:12Z",
+        "observed_at": "2026-12-27T04:58:42Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "pr:471",
+      "kind": "pull_request",
+      "title": "Fix sparse OCR rendering for the document intake check",
+      "current_text": "## Document intake qualification\n\nThe [last main run](https://github.com/edithatogo/rare-venomics/actions/runs/50624402778) added an extra I to both synthetic specimen IDs in both OCR modes. This continues WP-DOCUMENT-INTAKE-QUAL-01 after #452.\n\nKeep the default automatic profile at 216 DPI and render the optional sparse profile at 400 DPI. The evaluator verifies the render settings before accepting a result. The PDF, input raster, reference answers, cell matching and pass criteria are unchanged.\n\n| Local replay using the original raster | Exact literals | Cells in position | Header flags |\n| --- | ---: | ---: | ---: |\n| Automatic at 216 DPI | 4/6 | 7/9 | 2/3 |\n| Sparse at 400 DPI | 6/6 | 9/9 | 2/3 |\n\nThe native control passed. The two OCR profiles share the same model files. The original comparison remains visible as a failed baseline. The change was tuned on this single synthetic page and gives no accuracy estimate for other documents.\n\n## Verification\n\n- 79 intake tests and 6 runtime tests passed, including rejection of stale render settings.\n- The Ubuntu 24.04 Poppler and Tesseract replay reproduced the original hosted fixture and manifest digests.\n- The package validator, path ownership check and receiving audit passed.\n- See the checked-in review for independent scoring replays, rejected counterexamples and scope limits.\n- The installed native hook passed its staged privacy scan and all 44 deep checks on the exact candidate tree.\n",
+      "paths": [
+        "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
+        "research/qualification/document-intake-2026-12-17/README.md",
+        "research/qualification/document-intake-2026-12-17/render-review-2026-12-25.json",
+        "scripts/document_intake.py",
+        "scripts/tests/test_document_intake.py",
+        "tools/document-intake/README.md",
+        "tools/document-intake/run_model.py",
+        "tools/document-intake/test_run_model.py"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/pull/471",
+        "updated_at": "2026-12-25T06:32:24Z",
+        "observed_at": "2026-12-27T04:58:44Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "pr:473",
+      "kind": "pull_request",
+      "title": "Pin the Ponytail v5.4.0 skills alongside Conductor",
+      "current_text": "## Pinned skill sources\n\nThis continues the supply-chain work in WP-ASSURANCE-01 after #468. Existing clones can use the command in `GEMINI.md`. Recursive clones use the two exact Git objects below.\n\n| Source | Git object | Skill files |\n| --- | --- | ---: |\n| [Gemini Conductor](https://github.com/gemini-cli-extensions/conductor/commit/6e8f9a860bcdd6a2c423473c12e745200688c633) | `6e8f9a860bcdd6a2c423473c12e745200688c633` | 6 |\n| [Ponytail v5.4.0](https://github.com/DietrichGebert/ponytail/releases/tag/v5.4.0) | `4b36f09c2754e7663f93afe1ee8b79b684e59356` | 7 |\n\nConductor is unchanged at the upstream tip observed on 25 December. Its most recent release tag predates its skills. Ponytail's latest stable release uses a lightweight tag. Both the tag and the package manifest identify v5.4.0. The older version in plain `git describe` comes from an annotated ancestor. Use `git describe --tags --exact-match` to check the release.\n\n## Verification and limits\n\nThe final candidate passed the native commit hook and all 44 deep checks. The repository scanner skips external submodule contents. No plugin code or hooks were activated. The installed payloads retain their own licenses.\n\nTwo independent read-only agent reviews checked the submodule sources and the corrected four-file diff (SHA-256 `73b73361d81d847fe4f56d601df84e5ab6c4d3e026763acb11130538c7395cfb`). R05-PIN-01 checked upstream URLs, exact tags and nested submodules. R06-P01 reconstructed both Git trees and the 13 skill entries. Neither found a blocking discrepancy. Their checks address reproducible source identity only.\n\nThe first local attempt changed the README, which broke the software preview's exact byte pin. The setup note moved to `GEMINI.md`. R05-PIN-03 and R06-P03 confirmed that the README and release manifest are unchanged and all four paths remain outside the curated archive. All 11 focused archive tests passed.\n\nR05-PIN-02 and R06-P02 remain open for the separate, manually disabled Repository assurance qualification. The older shared health action supports a single exact gitlink. Central support for both pins is needed before reactivating it. No workflow, permissions, protections or scanner settings changed.\n",
+      "paths": [
+        ".agents/plugins/ponytail",
+        ".gitmodules",
+        "GEMINI.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/pull/473",
+        "updated_at": "2026-12-25T07:37:33Z",
+        "observed_at": "2026-12-27T04:58:45Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "run:51430463481",
+      "kind": "workflow_failure",
+      "title": "docs(conductor): public-only toxinology capability roadmap",
+      "current_text": "Public context analytical qualification\nfailure\nnormalize\nRun synthetic source and summary controls",
+      "paths": [
+        ".github/workflows/public-context-qualification.yml"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/51430463481",
+        "updated_at": "2026-12-23T20:26:23Z",
+        "observed_at": "2026-12-27T04:58:46Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "issue:465",
+      "kind": "issue",
+      "title": "A04: restore FAIR assessment dependency compatibility after #458",
+      "current_text": "Root-owned ordinary dependency maintenance under existing `WP-ASSURANCE-01` / `A04.fair_research_software`; not a new work package or a second writer on the roadmap. Current observed main `755e2154a5b6e86a6c0bb412cd496f5c7d017a06`. The exact source for `tools/assurance-fair/requirements.txt` pins docutils 0.23.1 after merged #458 (`cdaf11e56e707c8328cebd96e78301bf55e42802`); the separately pinned howfairis 0.14.2 package requires docutils 0.16.*. #457 was closed without merge. This is an observed dependency compatibility failure, not a failed FAIR criteria assessment.\n\nEvidence: consolidated planning head `2607e3a3ea2c005432589050384cb0d24dabf6e5` [FAIR job 159049087678](https://github.com/edithatogo/rare-venomics/actions/runs/51467815773/job/159049087678) installs all 17 packages, then the actual environment check reports one incompatibility: howfairis requires docutils 0.16.* but 0.23.1 is installed. The assessment steps are skipped and the expected artifact is absent. The exact-head [Strict CI](https://github.com/edithatogo/rare-venomics/actions/runs/51467815848) passed including native-hook replay, privacy and dependency-review jobs; #463 and #464 also retain earlier advisory failures. Do not treat the advisory as passed or replace the failed score with an invented result.\n\nAcceptance: existing root assurance owner confirms current reservation/branch before editing; identify a supported, compatible, security-maintained upstream dependency combination or a qualified existing alternative under the same FAIR contract. Preserve the security update, hash-locking, original assessment semantics, explicit operational failure capture, native/protected checks and real review. Do not downgrade to the displaced dependency or relax the dependency check. Record source/version evidence and actual hosted install/check, assessment and artifact outcome; if no supported combination is demonstrated, record a hold. This issue is a receiving handoff only; no dependency edit, exploit reproduction, workflow dispatch or acceptance override is proposed here. Related #463; leave its data/discovery boundaries and planning scope unchanged.",
+      "paths": [],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/issues/465",
+        "updated_at": "2026-12-26T18:58:44Z",
+        "observed_at": "2026-12-27T04:58:46Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "pr:481",
+      "kind": "pull_request",
+      "title": "Qualify pinned Nextflow on GitHub Actions against the existing synthetic Silver checks",
+      "current_text": "## Scope\n\nSet up Nextflow 26.10.9 on an isolated standard GitHub runner with a pinned Temurin 21 runtime, CPython 3.15.2 and hash-checked Arrow and DuckDB wheels. The read-only job runs on relevant same-repository changes and manual dispatch from main. It compares the two existing invented Silver table fixtures to their direct commands.\n\nNo changes to the trusted publisher, discovery, sources, rights, production methods, clinical workloads or result index. No private data, new write permission, service or paid compute. The existing native commands remain available.\n\n## Evidence and receiving\n\n- [Run guide](https://github.com/edithatogo/rare-venomics/blob/1379c17e9d3dcb888194f2081957af5bdd4e74e9/tools/nextflow/README.md) and [independent review](https://github.com/edithatogo/rare-venomics/blob/1379c17e9d3dcb888194f2081957af5bdd4e74e9/research/qualification/nextflow-2026-12-26/README.md).\n- The clean baseline and installed-hook candidate passed full Strict verification. Fourteen focused tests passed with 98% branch-aware coverage of the driver.\n- The real pinned engine ran six local trials with stand-in programs. Cache reuse, changed control identity, held and stale inputs, a failed comparison and a fresh comparison on restart were observed. Timeouts and launch errors retain their disposition. Four local bootstrap checks rejected truncated or altered downloads.\n- The original hook caught a link in the pinned preview README. The development guide now links the run instructions, and both archive tests pass with the original manifest and root README.\n- Require the real hosted synthetic comparison, complete protected checks and the corresponding receiving-main evidence. A successful comparison establishes no production adoption or performance gain.\n- Reconcile the prior T00 bootstrap package from [PR 480](https://github.com/edithatogo/rare-venomics/pull/480) using its [source-bound receipt](https://github.com/edithatogo/rare-venomics/blob/1379c17e9d3dcb888194f2081957af5bdd4e74e9/research/qualification/bronze-bootstrap-2026-12-25/receiving.json). Registered Bronze examples cover all three streams. The wider backup remains open.\n\nThe optional workflow has its own rollback instructions and retains only synthetic evidence. No automatic change in milestone readiness follows.",
+      "paths": [
+        ".github/workflows/nextflow-qualification.yml",
+        "conductor/work-packages/WP-T00-BRONZE-BOOTSTRAP-01.json",
+        "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
+        "research/local-development.md",
+        "research/qualification/bronze-bootstrap-2026-12-25/receiving.json",
+        "research/qualification/nextflow-2026-12-26/README.md",
+        "research/qualification/nextflow-2026-12-26/review.json",
+        "scripts/nextflow_qualification.py",
+        "scripts/tests/test_nextflow_qualification.py",
+        "tools/nextflow/README.md",
+        "tools/nextflow/main.nf",
+        "tools/nextflow/nextflow.config",
+        "tools/nextflow/requirements.txt",
+        "tools/nextflow/setup.sh"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/pull/481",
+        "updated_at": "2026-12-26T02:02:07Z",
+        "observed_at": "2026-12-27T04:58:47Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "pr:498",
+      "kind": "pull_request",
+      "title": "feat(gold): reconcile the three streams and verify public metadata",
+      "current_text": "## What changes\n\nThis extends WP-T08-MEDALLION-CONTRACTS-01 on top of #495, #496 and #497. It reconciles the four reviewed Silver publications, six source manifests and 13 table addresses with the complete decision matrix. A separate evidence table indexes 15 prior report scopes across all three streams and related host-response work. Units, overlap, missing mappings and exclusions remain explicit.\n\nThe new public projection contains five typed tables, the Layer 3 metadata sidecar, a notice and the manifest. The publisher checks the graph, metadata, numerical and public artifacts from one successful main attempt. It regenerates the allowed files and compares every byte before the existing scoped write. It binds dry receiving to upload and verifies the immutable result. The cache verifies all eight objects and re-derives the stable metadata.\n\n## Boundaries\n\n- Keep all 450 scientific holds. A cold plan schedules 41 metadata checks in eight shards, holds 302 and marks 107 inapplicable. A fully matching warm plan reuses 41 without running a matrix.\n- Preserve both unchanged frozen consumers behind explicit manual opt-in on qualified main. Retain the complete numerical carrier under the existing Actions retention policy. Participant measurements, contrasts, numerical families and arbitrary provider text stay out of Hub publication.\n- Keep fresh replay, previous evidence, cache hits and attempted failures distinct. PR previews cannot publish or grant cache reuse.\n\n## Verification\n\n[Operator notes](https://github.com/edithatogo/rare-venomics/blob/2d143055202d12bb9c042746f4029a7103e1952a/research/qualification/medallion-gold-2026-12-26/README.md) · [Panel findings and repairs](https://github.com/edithatogo/rare-venomics/blob/2d143055202d12bb9c042746f4029a7103e1952a/research/qualification/medallion-gold-2026-12-26/review.json) · [Reviewed studies](https://github.com/edithatogo/rare-venomics/blob/2d143055202d12bb9c042746f4029a7103e1952a/research/qualification/medallion-gold-2026-12-26/study-reports.json)\n\n| Evidence | Result |\n| --- | --- |\n| Base `4d112ab5495779fd88fc3541e9d4f30688ae5345` | Received main |\n| Head `2d143055202d12bb9c042746f4029a7103e1952a` | Native hook passed |\n| Merge tree `3d679354fe3602bbfad6c2c932afac325fec422f` | Local staged replay and [hosted Strict](https://github.com/edithatogo/rare-venomics/actions/runs/52028027211) agree on 44 checks |\n| [Medallion preview](https://github.com/edithatogo/rare-venomics/actions/runs/52028027202) | Verified five typed tables, all 450 decisions, no scientific admission or numerical dispatch |\n| [Advisory recovery](https://github.com/edithatogo/rare-venomics/actions/runs/52028027188) | The [first attempt](https://github.com/edithatogo/rare-venomics/actions/runs/52024198375) exceeded the triage text limit. Shortening the new management summary restored the check without changing the reviewed code. |\n| Local verification | 102 focused tests and nine exercises with the pinned Arrow and DuckDB libraries |\n\n## Protected main and live verification\n\nThe [receiving revision](https://github.com/edithatogo/rare-venomics/commit/107aea3cfcafa65968b2ce5be88b56952efb514c) matches all 24 changed blobs and the tested merge tree. [Main Strict](https://github.com/edithatogo/rare-venomics/actions/runs/52029752559) passed all 44 checks. The [previously held dry run](https://github.com/edithatogo/rare-venomics/actions/runs/50565454444) failed before upload. The following observations establish the operational evidence requested in R06-G04 for this release.\n\n| Check | Observed result |\n| --- | --- |\n| [Registered archive](https://github.com/edithatogo/rare-venomics/actions/runs/52029752581) | Verified all 51 registered releases. All six Gold source manifest hashes match the inventory. Whole-source coverage remains open. |\n| [Cold execution](https://github.com/edithatogo/rare-venomics/actions/runs/52031327146) | All 18 jobs passed. All 41 eligible metadata checks completed in eight shards. The 302 holds and 107 inapplicable combinations account for every other cell. |\n| [First-results](https://github.com/edithatogo/rare-venomics/actions/runs/52031802714) and [VIT](https://github.com/edithatogo/rare-venomics/actions/runs/52031798861) | Fresh executions matched all five and three registered output files respectively. |\n| [Guarded publication](https://github.com/edithatogo/rare-venomics/actions/runs/52032522250) | Verified the same four producer archives in the dry run and upload. Wrote and read back all eight approved files, totalling 97,525 bytes. |\n| [Second publication](https://github.com/edithatogo/rare-venomics/actions/runs/52032931186) | Returned `already_published_verified`. All eight objects and the Hub revision remained unchanged. |\n| [Warm execution](https://github.com/edithatogo/rare-venomics/actions/runs/52032944475) | All 10 jobs passed. Reused 41 metadata checks with zero shards. Matched all five stable files byte for byte. Both original provider archives were reverified without a new numerical run. |\n\n[Public Gold release](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf/gold/medallion/v1/59e7533b673526a9ae3c7fc4ccbbbf10e66f98d16057a2f8fc4ca33952e7c700/6edf5f74413daca68a0fa14497dbb3365d9119276ec5b67284617c469666be35) at `d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf`. [Output manifest](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf/gold/medallion/v1/59e7533b673526a9ae3c7fc4ccbbbf10e66f98d16057a2f8fc4ca33952e7c700/6edf5f74413daca68a0fa14497dbb3365d9119276ec5b67284617c469666be35/output-manifest.json) · [Source conditions](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf/gold/medallion/v1/59e7533b673526a9ae3c7fc4ccbbbf10e66f98d16057a2f8fc4ca33952e7c700/6edf5f74413daca68a0fa14497dbb3365d9119276ec5b67284617c469666be35/NOTICE.md)\n\nIndependent readback matched all eight hashes and decoded the five typed tables. DuckDB 2.0.1 queried all five at the pinned revision. The 13 Silver table addresses matched the published sizes and Git LFS pointers. No participant measurements or numerical replay files were transferred to the Hub. The original numerical archives remain subject to GitHub retention. No new scientific admission, change to N1 or broader track closure follows.",
+      "paths": [
+        ".github/opengrep-reviewed-findings.json",
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/reusable-graphrag-build.yml",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/medallion-layout.md",
+        "research/qualification/medallion-gold-2026-12-26/README.md",
+        "research/qualification/medallion-gold-2026-12-26/review.json",
+        "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+        "research/qualification/scientific-gold-2026-12-19/README.md",
+        "scripts/factorial_pipeline.py",
+        "scripts/gold_result_index.py",
+        "scripts/medallion_gold.py",
+        "scripts/scientific_tranche_pipeline.py",
+        "scripts/tests/test_factorial_pipeline.py",
+        "scripts/tests/test_gold_result_index.py",
+        "scripts/tests/test_medallion_gold.py",
+        "scripts/tests/test_modular_workflows.py",
+        "scripts/tests/test_scientific_tranche_pipeline.py",
+        "tools/hf-release/gold_release.py",
+        "tools/hf-release/tests/test_gold_release.py",
+        "tools/hf-release/tests/test_gold_workflow.py"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/pull/498",
+        "updated_at": "2026-12-27T00:49:35Z",
+        "observed_at": "2026-12-27T04:58:48Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    },
+    {
+      "id": "run:52026804091",
+      "kind": "workflow_failure",
+      "title": "test(t07): receive native-reference evidence through the production contract",
+      "current_text": "Strict CI\nfailure\nstrict-verification\nReplay actual staged native hook on the current PR merge tree",
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "references": [],
+      "source": {
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/52026804091",
+        "updated_at": "2026-12-26T23:57:08Z",
+        "observed_at": "2026-12-27T04:58:49Z"
+      },
+      "actor_login": "edithatogo",
+      "actor_type": "User"
+    }
+  ]
+}

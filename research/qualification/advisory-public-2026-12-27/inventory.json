@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "catalogue": {
+    "schema_version": 1,
+    "candidates": [
+      {
+        "id": "label:ci",
+        "kind": "label",
+        "title": "CI and workflow infrastructure",
+        "text": "GitHub Actions workflows, runner configuration, verification jobs, native hooks, build tools and CI failures.",
+        "labels": [
+          "kind:maintenance"
+        ],
+        "paths": [
+          ".github/workflows/",
+          "scripts/verify.py",
+          "scripts/bootstrap.py"
+        ],
+        "references": [
+          "A07",
+          "A07.operational_maturity"
+        ]
+      },
+      {
+        "id": "label:dependencies",
+        "kind": "label",
+        "title": "Dependency maintenance",
+        "text": "Dependency updates, package lock files, vulnerability advisories, version compatibility and installing pinned runtime dependencies.",
+        "labels": [
+          "kind:dependencies"
+        ],
+        "paths": [
+          "requirements*.txt",
+          "requirements*.lock",
+          "uv.lock",
+          "Cargo.lock",
+          "**/requirements*.txt",
+          "**/requirements*.lock",
+          "**/uv.lock",
+          "**/Cargo.lock",
+          "renovate.json"
+        ],
+        "references": []
+      },
+      {
+        "id": "label:documentation",
+        "kind": "label",
+        "title": "Documentation and contributor guidance",
+        "text": "Improve README, contributor instructions, explanatory documentation, Markdown formatting and local documentation links. This topic does not authorise changing immutable evidence.",
+        "labels": [
+          "kind:documentation"
+        ],
+        "paths": [
+          "README.md",
+          "CONTRIBUTING.md"
+        ],
+        "references": []
+      },
+      {
+        "id": "label:t00",
+        "kind": "label",
+        "title": "T00 governance and engineering assurance",
+        "text": "Shared repository policy, engineering assurance, work-package ownership, context, operational telemetry and reproducibility evidence.",
+        "labels": [
+          "area:t00"
+        ],
+        "paths": [
+          "conductor/tracks/t00-*",
+          "conductor/work-packages/"
+        ],
+        "references": [
+          "T00",
+          "A07"
+        ]
+      },
+      {
+        "id": "label:t02",
+        "kind": "label",
+        "title": "T02 rare-disease analysis work",
+        "text": "The T02 Kabuki replication benchmark and its declared regional, pathway and result qualification work. A topical match does not confer scientific admission.",
+        "labels": [
+          "area:t02"
+        ],
+        "paths": [
+          "conductor/tracks/t02-kabuki/",
+          "scripts/t02_*"
+        ],
+        "references": [
+          "T02",
+          "T02.results"
+        ]
+      },
+      {
+        "id": "label:t06",
+        "kind": "label",
+        "title": "T06 reference portfolio",
+        "text": "T06 source reference metadata, source provenance and the bounded reference qualification portfolio. This topic does not authorise clinical or biological inference.",
+        "labels": [
+          "area:t06"
+        ],
+        "paths": [
+          "conductor/tracks/t06-toxin/",
+          "scripts/t06_*"
+        ],
+        "references": [
+          "T06"
+        ]
+      },
+      {
+        "id": "label:v01",
+        "kind": "label",
+        "title": "V01 clinical source documentation",
+        "text": "V01 clinical source reconciliation, source-literal information extraction documentation, annotation evaluation and provenance.",
+        "labels": [
+          "area:v01"
+        ],
+        "paths": [
+          "conductor/tracks/v01-toxinology/",
+          "scripts/v01_*"
+        ],
+        "references": [
+          "V01"
+        ]
+      },
+      {
+        "id": "precedent:bootstrap",
+        "kind": "precedent",
+        "title": "Inspect the pinned verification runtime",
+        "text": "A CI command cannot run because an executable or Python module is missing, installation failed, or the installed tool version differs from the required pin. Inspect bootstrap and the exact failed step before rerunning.",
+        "labels": [
+          "kind:maintenance",
+          "kind:dependencies"
+        ],
+        "paths": [],
+        "references": [
+          "research/ci-plan.md",
+          "scripts/bootstrap.py"
+        ]
+      },
+      {
+        "id": "precedent:formatting",
+        "kind": "precedent",
+        "title": "Inspect Markdown and source formatting",
+        "text": "MD013 line-length, Markdown layout, Ruff formatting or local-link verification failures require a source correction and the affected check. Preserve immutable source and execution evidence when deciding what may be edited.",
+        "labels": [
+          "kind:documentation",
+          "kind:maintenance"
+        ],
+        "paths": [],
+        "references": [
+          "research/ci-plan.md",
+          "scripts/check_contracts.py"
+        ]
+      },
+      {
+        "id": "precedent:coverage",
+        "kind": "precedent",
+        "title": "Inspect missing patch coverage",
+        "text": "Tests can pass while the patch coverage gate fails because changed branches or lines lack meaningful coverage. Inspect the actual coverage report and add a regression check for the changed behaviour.",
+        "labels": [
+          "kind:maintenance"
+        ],
+        "paths": [],
+        "references": [
+          "research/ci-plan.md",
+          "codecov.yml"
+        ]
+      },
+      {
+        "id": "precedent:provider",
+        "kind": "precedent",
+        "title": "Separate provider errors from negative findings",
+        "text": "A provider HTTP request times out, returns an access error or fails transport. Preserve the operational failure; it does not prove a source, recommendation or compliance feature is absent.",
+        "labels": [
+          "kind:maintenance"
+        ],
+        "paths": [],
+        "references": [
+          "research/software-assurance.md"
+        ]
+      },
+      {
+        "id": "precedent:evidence",
+        "kind": "precedent",
+        "title": "Reconcile source and receipt identities",
+        "text": "A receipt or source digest no longer matches the current file, commit or tested candidate. Check exact source, input and receiving evidence rather than copying an older successful result.",
+        "labels": [
+          "area:t00"
+        ],
+        "paths": [],
+        "references": [
+          "scripts/work_package_receiving_audit.py",
+          "conductor/workflow.md"
+        ]
+      },
+      {
+        "id": "precedent:partial",
+        "kind": "precedent",
+        "title": "Preserve the parent acceptance boundary",
+        "text": "A merged change completes only part of a larger issue or work package. Reconcile the accepted scope and remaining criteria; relevance or a partial link does not establish full completion.",
+        "labels": [
+          "area:t00"
+        ],
+        "paths": [],
+        "references": [
+          "conductor/workflow.md",
+          "conductor/policy/current.md"
+        ]
+      },
+      {
+        "id": "precedent:history",
+        "kind": "precedent",
+        "title": "Use current state before historical prose",
+        "text": "Older progress notes describe superseded blockers or completion states. Use the current source-bound Conductor dependencies and actual issue state, retaining dated history as evidence.",
+        "labels": [
+          "area:t00"
+        ],
+        "paths": [],
+        "references": [
+          "AGENTS.md",
+          "conductor/dependencies.json"
+        ]
+      }
+    ]
+  },
+  "package_sources": [
+    {
+      "path": "conductor/work-packages/WP-A01-REGISTRY-POLICY-AUDIT-01.json",
+      "sha256": "b4bf31026856c4391b33ca9427badbf1a01a59bddf0a357e37dade2c5d03f08d",
+      "candidate_id": "package:WP-A01-REGISTRY-POLICY-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A02-SUPPLY-CHAIN-AUDIT-01.json",
+      "sha256": "08f058842a138dbe85408a1f456bf0e7cf983506d34e2a0481c8bde098f2d370",
+      "candidate_id": "package:WP-A02-SUPPLY-CHAIN-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01.json",
+      "sha256": "b7d3fcdb26ef4b6b0e891fb3ae6f01a194aea961a8a5fb8224c68160e63eb4de",
+      "candidate_id": "package:WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
+      "sha256": "218ae69a9c8d2032ddf21c430f626dc13d614df19d3eae2661f7aef6294409d9",
+      "candidate_id": "package:WP-A04-A06-FAIR-RELEASE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A04-CII-READINESS-01.json",
+      "sha256": "b9088ec4d3804ad8e898b5d24d81ec1a711f2ad25c3fea31c095d87a713b59b8",
+      "candidate_id": "package:WP-A04-CII-READINESS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A04-HOSTED-GATES-REUSE-01.json",
+      "sha256": "0177fead50dd32e444c594dc75bad18c64a9e69af9ba4c6d4bc6115251e0c54a",
+      "candidate_id": "package:WP-A04-HOSTED-GATES-REUSE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A05-FUZZ-PARSERS-02.json",
+      "sha256": "67ee8fef62b256d02e75e3d14f982dc5b91ac91fb1f5f4c7d298a27afe164cac",
+      "candidate_id": "package:WP-A05-FUZZ-PARSERS-02"
+    },
+    {
+      "path": "conductor/work-packages/WP-A05-HOSTED-VERIFICATION-01.json",
+      "sha256": "d355219b3df1f90bd66404cdc224a363f6e1bbddcf54dceb0a7b77e9c67b9a61",
+      "candidate_id": "package:WP-A05-HOSTED-VERIFICATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A05-MUTATION-SUITE-02.json",
+      "sha256": "21acf4d63a1255aef03e84fcd0ea369bb2aef28245e81b25bcc90d11c13e36d3",
+      "candidate_id": "package:WP-A05-MUTATION-SUITE-02"
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+      "sha256": "c38caf13aaeeb480d8445ba8c4c3c1e39d7757f3e17ae874bbc7bbd5dc29ee19",
+      "candidate_id": "package:WP-A07-ADVISORY-RERANKER-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json",
+      "sha256": "d6ad922306d1837945f16c993800cfb7937514bc411a81c5d78c34484c62c59f",
+      "candidate_id": "package:WP-A07-FIXED-WINDOW-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-HOSTED-TELEMETRY-01.json",
+      "sha256": "93dd40e938fd0453ae98bc2b5fcded888a586336e1d81bab82cdbcfe88aeb796",
+      "candidate_id": "package:WP-A07-HOSTED-TELEMETRY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json",
+      "sha256": "5d145e57cfb1f98dbab0ca7ee383f07185c0091fc20c4d187b7b85a1b7a749c0",
+      "candidate_id": "package:WP-A07-OPS-TELEMETRY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json",
+      "sha256": "6abad753a6542b244fd3863b2908504af76379d9303a3b058f7ec59e3f11b072",
+      "candidate_id": "package:WP-A07-TEMPORAL-BASELINE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-A08-BIOCROISSANT-01.json",
+      "sha256": "e275fa0c9a6cddde99ddf29166d28d85460d5a8f4081a92000fa3d2cbe66fbc3",
+      "candidate_id": "package:WP-A08-BIOCROISSANT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "sha256": "7fc9540b4aa11fabae0a7e1c9ba12ede48706cffef0e31259f0e92e783abd23f",
+      "candidate_id": "package:WP-ASSURANCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+      "sha256": "e8f1fc0f8278740ce05f912d98267f3113d27f8daf0119737a764ab4177a8f12",
+      "candidate_id": "package:WP-ASSURANCE-PRIVACY-ADOPTION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
+      "sha256": "acebd222510ce4a54e323adfae37bf9456316efd043f24b041ec4e60bd6cfeaa",
+      "candidate_id": "package:WP-BIOMED-EMBEDDINGS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-COLAB-COMPUTE-DISPATCH-01.json",
+      "sha256": "b59240468168eab241cad92231ce6c9a40155dcd4c0f8ae917fdfee2a9c6fff3",
+      "candidate_id": "package:WP-COLAB-COMPUTE-DISPATCH-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-COLAB-R-01.json",
+      "sha256": "f1790d6f3c8b30ff50f6a1818090c0bdfecf9a803a34eaff1704441dfb1ba986",
+      "candidate_id": "package:WP-COLAB-R-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-COLAB-RESOURCE-01.json",
+      "sha256": "865842e802c6d08983be425e73390ac8ed2f35483cbb32e035eb96a1f26e3777",
+      "candidate_id": "package:WP-COLAB-RESOURCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
+      "sha256": "5ac350d7f069587739b1616d85316148ff62b2a56170b0ff0701c57feea27662",
+      "candidate_id": "package:WP-DENSE-RETRIEVAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
+      "sha256": "a34930a87d9e0a707f67669845ffddcd56d1b7778a93bc3d50b0f62c6126e17f",
+      "candidate_id": "package:WP-DOCUMENT-INTAKE-QUAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-EVIDENCE-PUBLICATION-05.json",
+      "sha256": "184cf1824fddb62367241d29eb01f29ad4099ecf3972ab4198f3320eb3f76e70",
+      "candidate_id": "package:WP-EVIDENCE-PUBLICATION-05"
+    },
+    {
+      "path": "conductor/work-packages/WP-KABUKI-CPG-01.json",
+      "sha256": "479ae45e44a5596957e84c367ca0b94a48171b7f1d670000a6179f4be0cc1a5e",
+      "candidate_id": "package:WP-KABUKI-CPG-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-LIMMA-FOLLOWON-01.json",
+      "sha256": "c5026c29021e49d3d74e6e98437e9ad060de3d3d50a8dae50ef3ffb27f065e08",
+      "candidate_id": "package:WP-LIMMA-FOLLOWON-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-LIMMA-PIN-REPAIR-01.json",
+      "sha256": "c4bb6410eb064c27abe13644a94c2f000650f9e661dfa2741972e9dc041dfa1f",
+      "candidate_id": "package:WP-LIMMA-PIN-REPAIR-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-MAINT-01.json",
+      "sha256": "425d4cfcc1652977ff0b0930a5bfa4952efaed1ec187d7a1c5f13b9a55a144ee",
+      "candidate_id": "package:WP-MAINT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-NUMERICAL-SYNC-01.json",
+      "sha256": "16017300b3285ed6bd3542ebc1555c9525b4ff559c26d405846f3090d22ac4c4",
+      "candidate_id": "package:WP-NUMERICAL-SYNC-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-OPEN-TOXICOLOGY-ROADMAP-01.json",
+      "sha256": "44a2a097f09ee070631414596f55d4fc99604b47f5c3aad4996fb95d0550e2f8",
+      "candidate_id": "package:WP-OPEN-TOXICOLOGY-ROADMAP-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-PARALLEL-RECEIVING-01.json",
+      "sha256": "16eee3b378415faee892034701890cb04b0eb347b97a929a086c43d53b719b7c",
+      "candidate_id": "package:WP-PARALLEL-RECEIVING-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
+      "sha256": "772727fbccb908c24b556a4092b0092d70d8ea4d9d29e1cef37f74cfbbd7b59e",
+      "candidate_id": "package:WP-RD-FOUNDATIONS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+      "sha256": "24d6c3393202a2f597332965df53307d23cf728611a0e76f507eecc35361019f",
+      "candidate_id": "package:WP-RD-NATIVE-PARITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "sha256": "35f9454b1439a55ec36bcd5d53a1e92bb0cc59e46b401bf126cb3308ef4ec5ea",
+      "candidate_id": "package:WP-RD-ORCHESTRATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+      "sha256": "1eda94de863860583042c3e0a76e145742d4e963391b3f8559d504755a09fa89",
+      "candidate_id": "package:WP-RD-STUDY-EVIDENCE-GRAPH-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-SCIENTIFIC-USE-06.json",
+      "sha256": "fbd3fe42156b5fc08c5e9b79217a5b4cc0b3b39e176ce4cd86e4b33e75d67a56",
+      "candidate_id": "package:WP-SCIENTIFIC-USE-06"
+    },
+    {
+      "path": "conductor/work-packages/WP-SECURITY-FUZZING-01.json",
+      "sha256": "7a6dff5b2f54bc2545d4cb534f9ef6d8d392c9416a2280f9b84d13882d43de2a",
+      "candidate_id": "package:WP-SECURITY-FUZZING-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-SYNTHETIC-GUARDS-01.json",
+      "sha256": "46142a8eab382329e3c8b53580925f78228ab9136600e27c80c1b7eb9f5c4a77",
+      "candidate_id": "package:WP-SYNTHETIC-GUARDS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T00-BRONZE-BOOTSTRAP-01.json",
+      "sha256": "0f8cbc2e9871da98bc41c135573956cd51d4503c5a9f59eec1fe13d150f6409f",
+      "candidate_id": "package:WP-T00-BRONZE-BOOTSTRAP-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
+      "sha256": "4d51d499deedfc0144d53f9431eb7b26f55ec4977fa074c1d9377a098e073424",
+      "candidate_id": "package:WP-T00-MODULAR-LIFECYCLE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
+      "sha256": "59ccd190c41d4c1d3918a77adace2694b7f0e8bd6ad08b910c45828e2f4eaabf",
+      "candidate_id": "package:WP-T00-NEXTFLOW-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T00-T01-207.json",
+      "sha256": "9554b5895f7ff6dc0940d965ae394bed96448a9eaec9c247833878eb983d39c4",
+      "candidate_id": "package:WP-T00-T01-207"
+    },
+    {
+      "path": "conductor/work-packages/WP-T01-MULTIDISEASE-INTAKE-01.json",
+      "sha256": "9efb34ac6eb66045a409a0601b6f4add9d119caec339093a200d3cd4b5883634",
+      "candidate_id": "package:WP-T01-MULTIDISEASE-INTAKE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T01-T07-HOSTED-QUAL-01.json",
+      "sha256": "59bf22f7e8b39aa829e121e14a0f107d985a6ce7d9f339eb434c4af139403956",
+      "candidate_id": "package:WP-T01-T07-HOSTED-QUAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-E1-COVARIATE-01.json",
+      "sha256": "22383f3daa9da42e293f746baabc8c2baa65823b5e6dd13a33ab413e55d802e4",
+      "candidate_id": "package:WP-T02-E1-COVARIATE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
+      "sha256": "2545f48d8e37371ec6807acb0abe35baf9bd7f06b29dfd38aa781bbd95c8af05",
+      "candidate_id": "package:WP-T02-HOSTED-WORKFLOW-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+      "sha256": "3e556ecb654fee08fd46100f1d8205364d6f1a58612a120217fa8a2073106eb9",
+      "candidate_id": "package:WP-T02-REGIONAL-PATHWAY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-SELECTED40-BUNDLE-BUILDER-01.json",
+      "sha256": "5db84d72a7f178d9e22151ac1da93a19fd6e361cf10b4b6f5451bacd7ecb87fc",
+      "candidate_id": "package:WP-T02-SELECTED40-BUNDLE-BUILDER-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-SENSITIVITY-AUDIT-01.json",
+      "sha256": "ada4d3825c560099e5781e05ebf6c0de454eb6e2fab70d0594535e61851ba268",
+      "candidate_id": "package:WP-T02-SENSITIVITY-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T03-CROSS-DISEASE-INFERENCE-01.json",
+      "sha256": "1cfffd70412f5623b9fca1dce3694058e2135e78d2a0819a4a41598e794a611f",
+      "candidate_id": "package:WP-T03-CROSS-DISEASE-INFERENCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T03-PROVENANCE-ADAPTER-01.json",
+      "sha256": "287d148d411d126b64315cc63deae720bae34b0a65dd8447cba8a826272a4158",
+      "candidate_id": "package:WP-T03-PROVENANCE-ADAPTER-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json",
+      "sha256": "71af036e8ef2fa67c688548ca1cb0d56394727987f2cd1d3c485dda644f66f0f",
+      "candidate_id": "package:WP-T03-SHARED-CONTROL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T03-T04-HOSTED-QUAL-01.json",
+      "sha256": "346c83b77544b62b65eb4ce9373322bfdfbdf0284c86135efe0a32ac65c1321f",
+      "candidate_id": "package:WP-T03-T04-HOSTED-QUAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T04-DERIVATIVE-HMC-AUDIT-01.json",
+      "sha256": "b0cd24f41a46e15f64a0747b3bbdb40f6e5a1c2448ac8c8d7828a06269e94119",
+      "candidate_id": "package:WP-T04-DERIVATIVE-HMC-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T04-HIERARCHICAL-CALIBRATION-01.json",
+      "sha256": "ede71b8800092b8119afa3d3c39598797890b29db49219719ed268609a57e6c2",
+      "candidate_id": "package:WP-T04-HIERARCHICAL-CALIBRATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T04-INCREMENTAL-REFIT-01.json",
+      "sha256": "7ef2ab0deb4ed83fe088e3d3086a8dde800a7140e4130d9caeb86a3c1ca8a465",
+      "candidate_id": "package:WP-T04-INCREMENTAL-REFIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T04-NEG-TRANSFER-GUARD-01.json",
+      "sha256": "3bc30243340cef7e6eb617828e4c7cabe35576e6ab8afabf75cb41f140ad5856",
+      "candidate_id": "package:WP-T04-NEG-TRANSFER-GUARD-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T04-SBC-GRADIENT-01.json",
+      "sha256": "313121ad4352e6178b9e7ef4b907d70fe97578b01e1446c64eadee62d01739e7",
+      "candidate_id": "package:WP-T04-SBC-GRADIENT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T05-CROSS-MODAL-BASELINES-01.json",
+      "sha256": "614664b32b7a578e42f58a69b31ad96a7903909fb815045346da377eac387ec5",
+      "candidate_id": "package:WP-T05-CROSS-MODAL-BASELINES-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T05-E6-ESCALATION-01.json",
+      "sha256": "cba085ab3f28691b96f5e8ffdae7dc28cce41d01e724ebd9c5d646d174bbe341",
+      "candidate_id": "package:WP-T05-E6-ESCALATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T05-N2-INCREMENTAL-INFO-01.json",
+      "sha256": "8f6687747fddcfe31d843060018edbd5a8540415440ef1eb57558878d66dc186",
+      "candidate_id": "package:WP-T05-N2-INCREMENTAL-INFO-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T05-REGULATORY-STRUCTURE-01.json",
+      "sha256": "412d2f72cce4dd980c0e975c854716032479a8388436a456966f5a22a5b3188a",
+      "candidate_id": "package:WP-T05-REGULATORY-STRUCTURE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T05-V01-V02-HOSTED-QUAL-01.json",
+      "sha256": "2745b8a580f2151b52e7e2fd061acd84f722f61a016129dbb70b7f9516a0b650",
+      "candidate_id": "package:WP-T05-V01-V02-HOSTED-QUAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-COMPLEMENT-PGX-01.json",
+      "sha256": "eea4d057f028f5567fa813c358e5541c39f6c2930023ae7b129d00b22ff3a44c",
+      "candidate_id": "package:WP-T06-COMPLEMENT-PGX-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-GENOTYPE-TOXIN-CONTRACT-01.json",
+      "sha256": "68a7104ffe56cae580f63beee52a936a502eefdfcc0e7ca454ea10f9ca1e510e",
+      "candidate_id": "package:WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-KINETIC-IDENTIFIABILITY-01.json",
+      "sha256": "1f19494f6bf13973d95f9fc1ce3e9c8f37fb864d557d70a54eee8fb15a35f4df",
+      "candidate_id": "package:WP-T06-KINETIC-IDENTIFIABILITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-PGX-HOSTED-QUAL-01.json",
+      "sha256": "17bf8bf8fae9357242853b0af504b50841f8e817cff012126e4ddf624c46e175",
+      "candidate_id": "package:WP-T06-PGX-HOSTED-QUAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-PGX-REPLAY-QC-01.json",
+      "sha256": "af031f1d777aaecc68344e16f98096d30fb706c8fddc8fbf577b590cb7fc7ec6",
+      "candidate_id": "package:WP-T06-PGX-REPLAY-QC-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-RIGHTS-01.json",
+      "sha256": "d9a85f6aa7fcdd3d74a887b15e759d680ad8979a1a3e293ffbc9bb61f9de0424",
+      "candidate_id": "package:WP-T06-RIGHTS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-SUSCEPTIBILITY-FEASIBILITY-01.json",
+      "sha256": "e83631c228a03bee644a3f42722a3b81194e4a9c733c649992b65c3193f06b9d",
+      "candidate_id": "package:WP-T06-SUSCEPTIBILITY-FEASIBILITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-BACKEND-PARITY-01.json",
+      "sha256": "799ee021ac95873b58b3a7e804684a9a126766f8e55ec2c01670b933df81ca2c",
+      "candidate_id": "package:WP-T07-BACKEND-PARITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-DPB-ATOMIC-01.json",
+      "sha256": "54114f145585eef18025ed49e0eca434667394a2747371779c26cb9198bf0e8c",
+      "candidate_id": "package:WP-T07-DPB-ATOMIC-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-INFERENCE-PARITY-01.json",
+      "sha256": "cd0281fe818f4cec598e62fd058f8a13fef63edbf9b5323370bda04372ea62ad",
+      "candidate_id": "package:WP-T07-INFERENCE-PARITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "sha256": "06fc5c09067ff93c454b74ab68dd04e4b0ff2d354ea3ce9191a1672aba28b54b",
+      "candidate_id": "package:WP-T07-PERFORMANCE-RUST-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json",
+      "sha256": "ff135f7732ea3450e2f23602d0f715c9c390ad45dc2b7f3c2c46391b30f83b74",
+      "candidate_id": "package:WP-T07-SESAME-PARITY-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-SESAME-SRS02-01.json",
+      "sha256": "f31194ad6530e09f1fc96f20bc209de3da16cef5d8c39c5acc55d255455a5867",
+      "candidate_id": "package:WP-T07-SESAME-SRS02-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-SESAME-SRS03-01.json",
+      "sha256": "1549485c3346c9c6d0fbda3e82db1595d47e085a00c93e5fe28d3234fdc7dc45",
+      "candidate_id": "package:WP-T07-SESAME-SRS03-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "sha256": "94c2b6836ec0032f1d4195237bebbc2e71c5899aaf01cf63f6f5ed795416791a",
+      "candidate_id": "package:WP-T08-MEDALLION-CONTRACTS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+      "sha256": "633d09bf3769cabd9c589a4d7ae106dff2888e26e099e0d84835b4f51a5f115c",
+      "candidate_id": "package:WP-T08-SEARCHRIGHT-CATALOGUE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "sha256": "61a18b1ec60872661eface50ec42b4a10cdf9149a0f16acee29c6aaada1c817e",
+      "candidate_id": "package:WP-T09-ENVENOMATION-INTAKE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "sha256": "864f1d83a6b6e88240ec9d3053f7fb3fe0764feab3049fd5a432c1441f13b541",
+      "candidate_id": "package:WP-T09-STORAGE-QUALIFICATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-AGENT-REVIEW-01.json",
+      "sha256": "de57280243d13ce68914d49ebf75c58836a965fc61ded5dc1ea2a296693d8a95",
+      "candidate_id": "package:WP-V01-AGENT-REVIEW-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
+      "sha256": "ad08ae82a1b5b8d1738dd52d2957a2f0e0d94661c26b2f331653077220a16c37",
+      "candidate_id": "package:WP-V01-CLINICAL-INFORMATION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-EXTRACTION-SUCCESSOR-01.json",
+      "sha256": "e44011efc7928b2248a488567ad84b190dcab9049656f2011275a780898d32fc",
+      "candidate_id": "package:WP-V01-EXTRACTION-SUCCESSOR-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-ISSUE30-01.json",
+      "sha256": "87f01e66c30393116801ada2acc73530b40e24f3abc89092ca047caeece712c2",
+      "candidate_id": "package:WP-V01-ISSUE30-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-MODEL-SYNTHESIS-01.json",
+      "sha256": "c321abf0b3a231e3a0f7fb60c92f2a2772f36ce0cd2e7d6511b779dc75d3a280",
+      "candidate_id": "package:WP-V01-MODEL-SYNTHESIS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-REFERENCE-01.json",
+      "sha256": "1766911b98d5be948ffa970052779c9486b8a8d3ea99971f3b90969614c7dd5a",
+      "candidate_id": "package:WP-V01-REFERENCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json",
+      "sha256": "b353daa0743f988c7f8c71d344451d53c9fa0aaa060144eb0e11e949daadcbc8",
+      "candidate_id": "package:WP-V01-REFERENCE-EVAL-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-SOURCE-METADATA-AUDIT-01.json",
+      "sha256": "0f8c17eda88a559fea43706fcaac2004ed049d2517b01fb2446e80f6c1cc9932",
+      "candidate_id": "package:WP-V01-SOURCE-METADATA-AUDIT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V01-V02-CONCORDANCE-01.json",
+      "sha256": "677376297d1d7e7614e639b34a19163f9ef57fdafb9e2c04dc0f5f8c1b89e246",
+      "candidate_id": "package:WP-V01-V02-CONCORDANCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-CROTALUS-SOURCE-01.json",
+      "sha256": "630d96a60b3d918aa0aeedeba6306ace1f2f5d8d899c762cf2df79086988971c",
+      "candidate_id": "package:WP-V02-CROTALUS-SOURCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-FOUNDATION-CLOSEOUT-01.json",
+      "sha256": "4b7bcbfbb1856ba4b312360830cab40d75ce00d07a582687493e50582cb00656",
+      "candidate_id": "package:WP-V02-FOUNDATION-CLOSEOUT-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-IRUKANDJI-FEASIBILITY-01.json",
+      "sha256": "b808baf82b163b0f354d5de73efd4fdcd8c23157110b5cd7cb84e50bcda0670f",
+      "candidate_id": "package:WP-V02-IRUKANDJI-FEASIBILITY-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-MOLECULAR-REFERENCE-01.json",
+      "sha256": "0d64709868286fd0844742ade0c811921908a5c4d21d8348652faca54c317b73",
+      "candidate_id": "package:WP-V02-MOLECULAR-REFERENCE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-SOURCE-ROUTE-01.json",
+      "sha256": "43a644704497a99fe6f6da35759a4dcc515a65cf64491c70e42f2c9a4bf8e7e2",
+      "candidate_id": "package:WP-V02-SOURCE-ROUTE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
+      "sha256": "90f6b9d3a7160dbce0825076fd0fcefd286c4a1c3d682ef25e74f2aaf9a312f8",
+      "candidate_id": "package:WP-V02-SOURCE-SEMANTICS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOM-CLINICAL-COMPLETION-01.json",
+      "sha256": "a2ca347d0612b66755cfce469457bfeaabda3bdfc17723011ce4a93d1aae5921",
+      "candidate_id": "package:WP-VENOM-CLINICAL-COMPLETION-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+      "sha256": "a0e0bebd63e8fbd6c3738b5820a4f0fcdc6af22b9cedb4b77eb5499b931daf9f",
+      "candidate_id": "package:WP-VENOM-EVIDENCE-RELEASE-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+      "sha256": "63617444dc0a696044c6af45ae576cc8a4ca4bc39fe54cc5e3f92f262f5e7aec",
+      "candidate_id": "package:WP-VENOM-HELPER-CONTRACTS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json",
+      "sha256": "d8d60b22a34c66c03a5d4f31e6b6283ef880509cb13322af62ff25f52419dc5a",
+      "candidate_id": "package:WP-VENOM-SOURCE-CONTRACTS-02"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-CURATION-02.json",
+      "sha256": "8baf3f4fa5240cd8abf1a21368ab4112a63b82c5cb5a0bf7014c4973677c5414",
+      "candidate_id": "package:WP-VENOMICS-CURATION-02"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-DESIGNS-01.json",
+      "sha256": "f9b172e271a25b11f1f0df730ea871b8c674555aa49269fdfefd7ed0ec1bcd18",
+      "candidate_id": "package:WP-VENOMICS-DESIGNS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-EVIDENCE-04.json",
+      "sha256": "a4599109fd048786b7968d92a8b6c4ba5b835b50e386540e130138f8d1412bec",
+      "candidate_id": "package:WP-VENOMICS-EVIDENCE-04"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-RERUN-01.json",
+      "sha256": "d82a444cf550b00010ffec5502ec8f6683bd94c373e8ba948af89b90ac024484",
+      "candidate_id": "package:WP-VENOMICS-RERUN-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-RESULTS-01.json",
+      "sha256": "cfbae123270b19f18bea35de7403f957bed41c542972c29d95944a206decbf30",
+      "candidate_id": "package:WP-VENOMICS-RESULTS-01"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03.json",
+      "sha256": "0f65574f3763d8bb6e388339e94cb9a93b697d0924c4b9592052aa5cb2ffe349",
+      "candidate_id": "package:WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03"
+    },
+    {
+      "path": "conductor/work-packages/WP-VENOMICS-SOURCES-01.json",
+      "sha256": "45e8f03fd4c3167aecec9581b9803603e23985f837878678eba20c2e563a6ddc",
+      "candidate_id": "package:WP-VENOMICS-SOURCES-01"
+    }
+  ]
+}
