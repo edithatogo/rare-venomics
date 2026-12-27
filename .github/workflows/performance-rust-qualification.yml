@@ -11,6 +11,9 @@ on:
       - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
+      - scripts/tests/meth_enrichment_known_truth.R
+      - scripts/tests/meth_enrichment_known_truth_batches.py
+      - scripts/tests/test_meth_enrichment_known_truth_batches.py
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -28,6 +31,9 @@ on:
       - scripts/tests/test_meth_enrichment_contract.py
       - scripts/tests/performance_reference_profile.R
       - scripts/tests/meth_enrichment_reference.R
+      - scripts/tests/meth_enrichment_known_truth.R
+      - scripts/tests/meth_enrichment_known_truth_batches.py
+      - scripts/tests/test_meth_enrichment_known_truth_batches.py
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -95,7 +101,76 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  en07-contracts:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+      - name: Receive the existing frozen Python controls environment
+        id: python-environment
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/en07-contracts
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'source_revision=%s\nrun_id=%s\nrun_attempt=%s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+            > artifacts/en07-contracts/source.txt
+          uv sync --project tools/hf-release --frozen --python 3.15.2 \
+            2>&1 | tee artifacts/en07-contracts/environment.log
+      - name: Check batch formatting, typing and focused controls before native work
+        run: |
+          set -euo pipefail
+          status=0
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff check scripts/tests/meth_enrichment_known_truth_batches.py \
+            scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            > artifacts/en07-contracts/ruff.log 2>&1 || status=1
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format --check scripts/tests/meth_enrichment_known_truth_batches.py \
+            scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            > artifacts/en07-contracts/format.log 2>&1 || status=1
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            pyright scripts/tests/meth_enrichment_known_truth_batches.py \
+            scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            > artifacts/en07-contracts/pyright.log 2>&1 || status=1
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m unittest discover -s scripts/tests \
+            -p test_meth_enrichment_known_truth_batches.py -v \
+            > artifacts/en07-contracts/controls.log 2>&1 || status=1
+          exit "$status"
+      - name: Retain the frozen formatter's read-only diagnostic patch
+        if: always() && steps.python-environment.outcome == 'success'
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          status=0
+          timeout --signal=TERM --kill-after=10s 60s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format --diff scripts/tests/meth_enrichment_known_truth_batches.py \
+            scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            > artifacts/en07-contracts/python-format.patch \
+            2> artifacts/en07-contracts/python-format.log || status=$?
+          printf 'exit_status=%s\nsource_mutated=false\n' "$status" \
+            > artifacts/en07-contracts/python-format-status.txt
+          test "$status" -le 1
+      - name: Retain source-bound preflight evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: en07-contracts-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/en07-contracts
+          if-no-files-found: error
+          retention-days: 14
+
   enrichment-and-profiles:
+    needs: en07-contracts
     if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -103,6 +178,11 @@ jobs:
       CARGO_BUILD_JOBS: '2'
       RUST_TEST_THREADS: '2'
       REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+      EN07_EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    outputs:
+      native_anchor_id: ${{ steps.upload-native-anchor.outputs.artifact-id }}
+      native_anchor_sha256: ${{ steps.upload-native-anchor.outputs.artifact-digest }}
+      native_anchor_size_bytes: ${{ steps.native-anchor.outputs.size_bytes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -177,7 +257,8 @@ jobs:
       - name: Build unchanged scientific APIs with diagnostic symbols
         run: |
           set -euo pipefail
-          rustup toolchain install 1.95.0 --profile minimal
+          rustup toolchain install 1.95.0 --profile minimal --component rustfmt
+          cargo +1.95.0 fmt --manifest-path tools/sesame-rs/Cargo.toml --all -- --check 2>&1 | tee artifacts/performance-profiles/rust-format.log
           cargo +1.95.0 build --release --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-enrichment --example qualify_enrichment -p meth-qc --features idat --example array_fixture
           rustc +1.95.0 --version --verbose > artifacts/performance-profiles/compiler.txt
           sha256sum tools/sesame-rs/target/release/examples/qualify_enrichment tools/sesame-rs/target/release/examples/array_fixture > artifacts/performance-profiles/binaries-sha256.txt
@@ -565,5 +646,908 @@ jobs:
             artifacts/reference-qualification/time-version.txt
             artifacts/reference-qualification/time-sha256.txt
             artifacts/reference-qualification/resource-limit.txt
+          if-no-files-found: error
+          retention-days: 14
+      - name: Bind the successful original native runtime for EN07
+        id: native-anchor
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          PYTHONPATH=scripts/tests python3 - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          def digest(path):
+              if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
+                  raise ValueError("invalid bounded identity file")
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def table(path):
+              if path.is_symlink() or not path.is_file() or path.stat().st_size > 1024**2:
+                  raise ValueError("invalid bounded native closure table")
+              with path.open(newline="", encoding="utf-8") as stream:
+                  return list(csv.DictReader(stream, delimiter="\t"))
+
+          def table_hash(path, columns):
+              ordered = sorted(tuple(row[column] for column in columns) for row in table(path))
+              value = "\t".join(columns) + "\n"
+              value += "".join("\t".join(row) + "\n" for row in ordered)
+              return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+          from meth_enrichment_known_truth_batches import expected_identity as identity
+          def native_identity(root, directory, original=False):
+              packages = {row["package"]: row["version"] for row in table(directory / "packages.tsv")}
+              pins = {"missMethyl": "1.44.0", "BiasedUrn": "2.0.12", "limma": "3.66.0",
+                      "org.Hs.eg.db": "3.22.0"}
+              if any(packages.get(key) != value for key, value in pins.items()):
+                  raise ValueError("native package identity mismatch")
+              aliases = {"flat": "getFlatAnnotation", "mapped": "getMappedEntrezIDs",
+                         "pwf": "estimatePWF", "gsameth": "gsameth"}
+              filename = "native-function-hashes.tsv" if original else "native-functions.tsv"
+              functions = {row["name"]: row["sha256"] for row in table(directory / filename)}
+              bodies = {}
+              for alias, source_name in aliases.items():
+                  name = source_name if original else alias
+                  observed = digest(directory / ("native-function-" + name + ".R"))
+                  if functions.get(name) != observed:
+                      raise ValueError("native function identity mismatch")
+                  bodies[alias] = observed
+              if original:
+                  rows = [row for row in table(directory / "native-installed-inputs.tsv")
+                          if row["package"] == "org.Hs.eg.db"
+                          and row["role"] == "annotation_database"
+                          and row["relative_path"] == "extdata/org.Hs.eg.sqlite"]
+                  if len(rows) != 1:
+                      raise ValueError("missing original annotation database identity")
+                  database = rows[0]["sha256"]
+                  session = root / "enrichment-session-info.txt"
+                  if session.is_symlink() or session.stat().st_size > 1024**2:
+                      raise ValueError("invalid original R session evidence")
+                  version = re.search(r"^R version ([0-9]+\.[0-9]+\.[0-9]+)\b",
+                                      session.read_text(encoding="utf-8"), re.MULTILINE)
+                  if version is None:
+                      raise ValueError("missing original R version")
+                  r_version = version.group(1)
+              else:
+                  metadata = {row["key"]: row["value"] for row in table(directory / "metadata.tsv")}
+                  database = metadata["org_Hs_eg_db_sqlite_sha256"]
+                  r_version = metadata["R_version"]
+              if re.fullmatch(r"[0-9a-f]{64}", database) is None:
+                  raise ValueError("invalid native database digest")
+              return {
+                  "R_version": r_version,
+                  "packages": pins,
+                  "functions": bodies,
+                  "org_Hs_eg_db_sqlite_sha256": database,
+                  "installed_packages_sha256": table_hash(root / "installed-packages.tsv",
+                                                          ("Package", "Version", "Built")),
+                  "repositories_sha256": table_hash(root / "repositories.tsv", ("repository", "url")),
+              }
+
+          root = Path("artifacts/reference-qualification")
+          anchor = {
+              "schema": "meth-enrichment-known-truth-native-anchor-v1",
+              "identity": identity(),
+              "native": native_identity(root, root / "meth-enrichment", original=True),
+          }
+          destination = Path("artifacts/known-truth-anchor")
+          destination.mkdir(parents=True, exist_ok=True)
+          name = "en07-native-anchor-{GITHUB_SHA}-{GITHUB_RUN_ID}-{GITHUB_RUN_ATTEMPT}.json".format_map(os.environ)
+          path = destination / name
+          raw = (json.dumps(anchor, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+          if len(raw) > 32768:
+              raise ValueError("native anchor exceeded its fixed size bound")
+          path.write_bytes(raw)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write("path=" + str(path) + "\n")
+              stream.write("sha256=" + hashlib.sha256(raw).hexdigest() + "\n")
+              stream.write("size_bytes=" + str(len(raw)) + "\n")
+          PY
+      - name: Retain the bounded original native anchor
+        id: upload-native-anchor
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          path: ${{ steps.native-anchor.outputs.path }}
+          archive: false
+          overwrite: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify the original anchor upload identity
+        env:
+          EXPECTED_SHA256: ${{ steps.native-anchor.outputs.sha256 }}
+          UPLOADED_SHA256: ${{ steps.upload-native-anchor.outputs.artifact-digest }}
+        run: test "$EXPECTED_SHA256" = "$UPLOADED_SHA256"
+
+  known-truth-batches:
+    needs: en07-contracts
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      BATCH_INDEX: ${{ matrix.batch }}
+      EN07_EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Run one fixed disjoint native batch
+        id: native-batch
+        timeout-minutes: 40
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          output="$GITHUB_WORKSPACE/artifacts/known-truth-batch"
+          mkdir -p "$output" "$RUNNER_TEMP/known-truth-empty-input"
+          docker pull "$REFERENCE_IMAGE"
+          docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$output/container.txt"
+          available_kib=$(awk '/MemAvailable:/ { print $2 }' /proc/meminfo)
+          memory_mib=$((available_kib * 85 / 100 / 1024))
+          test "$memory_mib" -ge 6144
+          printf 'memory_limit_mib=%s\nhost_available_kib=%s\n' "$memory_mib" "$available_kib" > "$output/resource-limit.txt"
+          test -x /usr/bin/time
+          /usr/bin/time --version > "$output/time-version.txt"
+          sha256sum /usr/bin/time > "$output/time-sha256.txt"
+          name="atlas-en07-batch-$BATCH_INDEX"
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          status=0
+          docker run --name "$name" --cpus=2 --memory="$memory_mib"m --pids-limit=256 \
+            -e BATCH_INDEX -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+            -v "/usr/bin/time:/native-tools/time:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/qualify_reference.R:/qualification.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts:/production-scripts:ro" \
+            -v "$RUNNER_TEMP/known-truth-empty-input:/input:ro" \
+            -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
+              mkdir -p /tmp/atlas-reference
+              /native-tools/time -v -o /output/install-resource.txt \
+                Rscript --vanilla /qualification.R /input /output install /tmp/atlas-reference \
+                > /output/install.log 2>&1
+              native_status=0
+              /native-tools/time -v -o /output/batch-resource.txt \
+                timeout --signal=TERM --kill-after=10s 600s \
+                Rscript --vanilla /production-scripts/tests/meth_enrichment_known_truth.R \
+                  --known-truth-batch "$BATCH_INDEX" /output/native \
+                > /output/native.log 2>&1 || native_status=$?
+              printf "native_exit_status=%s\n" "$native_status" > /output/native-execution.txt
+              test "$native_status" -eq 0
+            ' || status=$?
+          printf 'container_exit_status=%s\n' "$status" > "$output/container-execution.txt"
+          docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
+          exit "$status"
+      - name: Receive host-readable batch evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          output=artifacts/known-truth-batch
+          if [ -d "$output" ]; then
+            test ! -L artifacts
+            test ! -L "$output"
+            sudo chown -R --no-dereference "$(id -u):$(id -g)" "$output"
+          fi
+      - name: Bound and package the immutable native batch
+        id: pack-batch
+        if: always()
+        timeout-minutes: 3
+        env:
+          NATIVE_STEP_OUTCOME: ${{ steps.native-batch.outcome }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/tests python3 - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          def digest(path):
+              if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
+                  raise ValueError("invalid bounded identity file")
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def table(path):
+              if path.is_symlink() or not path.is_file() or path.stat().st_size > 1024**2:
+                  raise ValueError("invalid bounded native closure table")
+              with path.open(newline="", encoding="utf-8") as stream:
+                  return list(csv.DictReader(stream, delimiter="\t"))
+
+          def table_hash(path, columns):
+              ordered = sorted(tuple(row[column] for column in columns) for row in table(path))
+              value = "\t".join(columns) + "\n"
+              value += "".join("\t".join(row) + "\n" for row in ordered)
+              return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+          from meth_enrichment_known_truth_batches import expected_identity as identity
+          def native_identity(root, directory, original=False):
+              packages = {row["package"]: row["version"] for row in table(directory / "packages.tsv")}
+              pins = {"missMethyl": "1.44.0", "BiasedUrn": "2.0.12", "limma": "3.66.0",
+                      "org.Hs.eg.db": "3.22.0"}
+              if any(packages.get(key) != value for key, value in pins.items()):
+                  raise ValueError("native package identity mismatch")
+              aliases = {"flat": "getFlatAnnotation", "mapped": "getMappedEntrezIDs",
+                         "pwf": "estimatePWF", "gsameth": "gsameth"}
+              filename = "native-function-hashes.tsv" if original else "native-functions.tsv"
+              functions = {row["name"]: row["sha256"] for row in table(directory / filename)}
+              bodies = {}
+              for alias, source_name in aliases.items():
+                  name = source_name if original else alias
+                  observed = digest(directory / ("native-function-" + name + ".R"))
+                  if functions.get(name) != observed:
+                      raise ValueError("native function identity mismatch")
+                  bodies[alias] = observed
+              if original:
+                  rows = [row for row in table(directory / "native-installed-inputs.tsv")
+                          if row["package"] == "org.Hs.eg.db"
+                          and row["role"] == "annotation_database"
+                          and row["relative_path"] == "extdata/org.Hs.eg.sqlite"]
+                  if len(rows) != 1:
+                      raise ValueError("missing original annotation database identity")
+                  database = rows[0]["sha256"]
+                  session = root / "enrichment-session-info.txt"
+                  if session.is_symlink() or session.stat().st_size > 1024**2:
+                      raise ValueError("invalid original R session evidence")
+                  version = re.search(r"^R version ([0-9]+\.[0-9]+\.[0-9]+)\b",
+                                      session.read_text(encoding="utf-8"), re.MULTILINE)
+                  if version is None:
+                      raise ValueError("missing original R version")
+                  r_version = version.group(1)
+              else:
+                  metadata = {row["key"]: row["value"] for row in table(directory / "metadata.tsv")}
+                  database = metadata["org_Hs_eg_db_sqlite_sha256"]
+                  r_version = metadata["R_version"]
+              if re.fullmatch(r"[0-9a-f]{64}", database) is None:
+                  raise ValueError("invalid native database digest")
+              return {
+                  "R_version": r_version,
+                  "packages": pins,
+                  "functions": bodies,
+                  "org_Hs_eg_db_sqlite_sha256": database,
+                  "installed_packages_sha256": table_hash(root / "installed-packages.tsv",
+                                                          ("Package", "Version", "Built")),
+                  "repositories_sha256": table_hash(root / "repositories.tsv", ("repository", "url")),
+              }
+          import shutil
+          import zipfile
+
+          root = Path("artifacts/known-truth-batch")
+          directory = root / "native"
+          transport = Path("artifacts/known-truth-transport")
+          diagnostics = Path("artifacts/known-truth-diagnostics")
+          transport.mkdir(parents=True, exist_ok=True)
+          diagnostics.mkdir(parents=True, exist_ok=True)
+          index = int(os.environ["BATCH_INDEX"])
+          if index not in range(8):
+              raise ValueError("invalid fixed batch index")
+          receipt = {
+              "schema": "meth-enrichment-known-truth-batch-receipt-v1",
+              "identity": identity(), "batch_index": index, "batch_count": 8,
+              "planned_cases": 384, "planned_results": 4224,
+              "status": "unavailable", "native_exit_code": None, "native": None, "payload": None,
+          }
+          execution = root / "native-execution.txt"
+          if execution.is_file() and not execution.is_symlink() and execution.stat().st_size <= 128:
+              match = re.fullmatch(r"native_exit_status=([0-9]+)\n", execution.read_text())
+              if match:
+                  receipt["native_exit_code"] = int(match.group(1))
+          error = None
+          try:
+              if os.environ["NATIVE_STEP_OUTCOME"] != "success" or receipt["native_exit_code"] != 0:
+                  raise ValueError("native batch did not complete its bounded invocation")
+              from meth_enrichment_known_truth_batches import FILES
+              names = FILES
+              if directory.is_symlink() or not directory.is_dir():
+                  raise ValueError("invalid native batch directory")
+              paths = sorted(directory.iterdir())
+              if {path.name for path in paths} != names or len(paths) != 25:
+                  raise ValueError("native batch file inventory is incomplete or unexpected")
+              files = []
+              for path in paths:
+                  size = path.stat().st_size
+                  if path.is_symlink() or not path.is_file() or not 0 < size <= 32 * 1024**2:
+                      raise ValueError("native batch member exceeded its fixed bounds")
+                  files.append({"name": path.name, "size_bytes": size, "sha256": digest(path)})
+              if sum(item["size_bytes"] for item in files) > 64 * 1024**2:
+                  raise ValueError("native batch exceeded its expanded size bound")
+              receipt["native"] = native_identity(root, directory)
+              filename = "en07-payload-{GITHUB_SHA}-{GITHUB_RUN_ID}-{GITHUB_RUN_ATTEMPT}-".format_map(os.environ)
+              payload = transport / (filename + str(index) + ".zip")
+              with zipfile.ZipFile(payload, "x", compression=zipfile.ZIP_STORED) as archive:
+                  for path in paths:
+                      member = zipfile.ZipInfo(path.name, date_time=(1980, 1, 1, 0, 0, 0))
+                      member.create_system = 3
+                      member.external_attr = 0o100644 << 16
+                      member.compress_type = zipfile.ZIP_STORED
+                      with path.open("rb") as source, archive.open(member, "w") as target:
+                          shutil.copyfileobj(source, target, length=1024**2)
+              size = payload.stat().st_size
+              if not 0 < size <= 65 * 1024**2:
+                  raise ValueError("native batch exceeded its outer ZIP size bound")
+              with payload.open("rb") as stream:
+                  sha = hashlib.file_digest(stream, "sha256").hexdigest()
+              receipt["payload"] = {"artifact_id": None, "sha256": sha, "size_bytes": size, "files": files}
+              receipt["status"] = "prepared"
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                  stream.write("payload_path=" + str(payload) + "\nready=true\n")
+          except (OSError, ValueError, KeyError) as failure:
+              error = failure
+              receipt["reason"] = str(failure)[:512]
+
+          # Preserve bounded diagnostics even when native execution or packing fails.
+          inventory = []
+          used = 0
+          sources = []
+          if error is not None and directory.is_dir() and not directory.is_symlink():
+              sources += [("native", path) for path in sorted(directory.iterdir())[:64]]
+          if root.is_dir() and not root.is_symlink():
+              sources += [("runtime", path) for path in sorted(root.iterdir())[:64] if path.is_file()]
+          for kind, path in sources:
+              if path.is_symlink() or not path.is_file():
+                  continue
+              size = path.stat().st_size
+              cap = min(32 * 1024**2 if kind == "native" else 1024**2, 64 * 1024**2 - used)
+              retained = min(size, max(0, cap))
+              name = kind + "--" + path.name
+              if retained:
+                  with path.open("rb") as source, (diagnostics / name).open("wb") as target:
+                      remaining = retained
+                      while remaining:
+                          block = source.read(min(remaining, 1024**2))
+                          if not block:
+                              break
+                          target.write(block)
+                          remaining -= len(block)
+                  used += retained
+              inventory.append({"path": kind + "/" + path.name, "size_bytes": size,
+                                "retained_bytes": retained, "complete": retained == size})
+          (diagnostics / "diagnostic-inventory.json").write_text(
+              json.dumps(inventory, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          (transport / "draft.json").write_text(
+              json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+          if error is not None:
+              raise error
+          PY
+      - name: Upload the exact bounded batch payload
+        id: upload-batch
+        if: always() && steps.pack-batch.outputs.ready == 'true'
+        timeout-minutes: 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          path: ${{ steps.pack-batch.outputs.payload_path }}
+          archive: false
+          overwrite: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Bind the provider payload ID and digest to this batch
+        id: batch-receipt
+        if: always()
+        timeout-minutes: 2
+        env:
+          PAYLOAD_ID: ${{ steps.upload-batch.outputs.artifact-id }}
+          PAYLOAD_SHA256: ${{ steps.upload-batch.outputs.artifact-digest }}
+          UPLOAD_OUTCOME: ${{ steps.upload-batch.outcome }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/tests python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from meth_enrichment_known_truth_batches import expected_identity
+
+          index = int(os.environ["BATCH_INDEX"])
+          transport = Path("artifacts/known-truth-transport")
+          transport.mkdir(parents=True, exist_ok=True)
+          draft = transport / "draft.json"
+          if draft.is_file() and not draft.is_symlink() and draft.stat().st_size <= 32768:
+              receipt = json.loads(draft.read_text())
+          else:
+              receipt = {
+                  "schema": "meth-enrichment-known-truth-batch-receipt-v1",
+                  "identity": expected_identity(), "batch_index": index, "batch_count": 8,
+                  "planned_cases": 384, "planned_results": 4224,
+                  "status": "unavailable", "native_exit_code": None,
+                  "native": None, "payload": None, "reason": "packing_receipt_not_produced",
+              }
+          if receipt["status"] == "prepared":
+              payload = receipt["payload"]
+              valid = (os.environ["UPLOAD_OUTCOME"] == "success"
+                       and re.fullmatch(r"[1-9][0-9]*", os.environ["PAYLOAD_ID"]) is not None
+                       and os.environ["PAYLOAD_SHA256"] == payload["sha256"])
+              if valid:
+                  payload["artifact_id"] = os.environ["PAYLOAD_ID"]
+                  receipt["status"] = "ready"
+              else:
+                  receipt["status"] = "unavailable"
+                  receipt["payload"] = None
+                  receipt["reason"] = "payload_upload_failed_or_identity_mismatched"
+          name = "en07-receipt-{GITHUB_SHA}-{GITHUB_RUN_ID}-{GITHUB_RUN_ATTEMPT}-".format_map(os.environ)
+          path = transport / (name + str(index) + ".json")
+          raw = (json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+          if len(raw) > 32768:
+              raise ValueError("batch receipt exceeded its fixed size bound")
+          path.write_bytes(raw)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write("path=" + str(path) + "\n")
+          print(raw.decode())
+          if receipt["status"] != "ready":
+              raise SystemExit("batch unavailable; all assigned outcomes remain in the denominator")
+          PY
+      - name: Retain the bounded batch receipt
+        if: always() && steps.batch-receipt.outputs.path != ''
+        timeout-minutes: 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          path: ${{ steps.batch-receipt.outputs.path }}
+          archive: false
+          overwrite: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain bounded native and failed transport diagnostics
+        if: always()
+        timeout-minutes: 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: en07-diagnostics-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.batch }}
+          path: |
+            artifacts/known-truth-diagnostics
+            artifacts/known-truth-transport/draft.json
+            ${{ steps.upload-batch.outcome != 'success' && steps.pack-batch.outputs.payload_path || '' }}
+          if-no-files-found: error
+          retention-days: 14
+
+  known-truth-receiving:
+    if: always() && github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    needs: [enrichment-and-profiles, known-truth-batches]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: '2'
+      RUST_TEST_THREADS: '2'
+      EN07_EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        id: checkout
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Receive only this run and attempt's bounded batch receipts
+        id: download-receipts
+        timeout-minutes: 2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: en07-receipt-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}-*.json
+          path: artifacts/en07-receipts
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Receive the exact original native anchor artifact
+        id: download-anchor
+        if: always() && needs.enrichment-and-profiles.outputs.native_anchor_id != ''
+        timeout-minutes: 2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.enrichment-and-profiles.outputs.native_anchor_id }}
+          path: artifacts/en07-anchor-download
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Account for all fixed batches and bind exact payload requests
+        id: collection
+        if: always() && steps.checkout.outcome == 'success'
+        timeout-minutes: 2
+        env:
+          ORIGINAL_RESULT: ${{ needs.enrichment-and-profiles.result }}
+          BATCHES_RESULT: ${{ needs.known-truth-batches.result }}
+          RECEIPTS_RESULT: ${{ steps.download-receipts.outcome }}
+          ANCHOR_RESULT: ${{ steps.download-anchor.outcome }}
+          ANCHOR_ID: ${{ needs.enrichment-and-profiles.outputs.native_anchor_id }}
+          ANCHOR_SHA256: ${{ needs.enrichment-and-profiles.outputs.native_anchor_sha256 }}
+          ANCHOR_SIZE_BYTES: ${{ needs.enrichment-and-profiles.outputs.native_anchor_size_bytes }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          PYTHONPATH=scripts/tests python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+          from meth_enrichment_known_truth_batches import expected_identity, SCENARIOS, SETS
+
+          def unique_object(pairs):
+              result = {}
+              for key, value in pairs:
+                  if key in result:
+                      raise ValueError("duplicate JSON key")
+                  result[key] = value
+              return result
+
+          def read_json(raw):
+              return json.loads(raw, object_pairs_hook=unique_object)
+
+          def bounded_files(root, count, cap):
+              files = []
+              if root.exists():
+                  entries = list(root.rglob("*"))
+                  if len(entries) > 2 * count + 1:
+                      raise ValueError("downloaded artifact entry count exceeded")
+                  for path in entries:
+                      if path.is_symlink():
+                          raise ValueError("downloaded symbolic link rejected")
+                      if path.is_file():
+                          if not 0 < path.stat().st_size <= cap:
+                              raise ValueError("downloaded file size exceeded")
+                          files.append(path)
+              if len(files) > count:
+                  raise ValueError("downloaded artifact count exceeded")
+              return files
+
+          identity = expected_identity()
+          output = Path("artifacts/en07-collection")
+          output.mkdir(parents=True, exist_ok=True)
+          issues = []
+          receipts = {}
+          states = {index: {"batch_index": index, "status": "not_received_or_not_validated", "planned_cases": 384,
+                            "planned_results": 4224} for index in range(8)}
+          try:
+              for path in bounded_files(Path("artifacts/en07-receipts"), 8, 32768):
+                  value = read_json(path.read_bytes())
+                  if not isinstance(value, dict):
+                      raise ValueError("invalid receipt object")
+                  index = value.get("batch_index")
+                  if type(index) is not int or index not in range(8):
+                      raise ValueError("invalid batch index in downloaded receipt")
+                  if index in receipts:
+                      states[index]["status"] = "duplicate"
+                      raise ValueError("duplicate batch receipt")
+                  receipts[index] = value
+                  states[index]["status"] = value.get("status", "invalid")
+                  valid = (value.get("schema") == "meth-enrichment-known-truth-batch-receipt-v1"
+                           and value.get("identity") == identity and value.get("batch_count") == 8
+                           and value.get("planned_cases") == 384 and value.get("planned_results") == 4224
+                           and value.get("status") == "ready" and value.get("native_exit_code") == 0)
+                  if not valid:
+                      states[index]["status"] = "unavailable_or_invalid"
+                      states[index]["reason"] = str(value.get("reason", "receipt identity/status mismatch"))[:512]
+                      issues.append("batch " + str(index) + " unavailable or invalid")
+                      continue
+                  payload = value.get("payload", {})
+                  if (not isinstance(payload, dict)
+                          or not isinstance(payload.get("artifact_id"), str)
+                          or re.fullmatch(r"[1-9][0-9]*", str(payload.get("artifact_id", ""))) is None
+                          or re.fullmatch(r"[0-9a-f]{64}", str(payload.get("sha256", ""))) is None
+                          or type(payload.get("size_bytes")) is not int
+                          or not 0 < payload["size_bytes"] <= 65 * 1024**2):
+                      states[index]["status"] = "invalid_payload_binding"
+                      issues.append("batch " + str(index) + " has invalid payload binding")
+              if set(receipts) != set(range(8)):
+                  issues.append("missing one or more of the eight current-attempt receipts")
+              anchor_files = bounded_files(Path("artifacts/en07-anchor-download"), 1, 32768)
+              if len(anchor_files) != 1:
+                  raise ValueError("original native anchor not received")
+              raw = anchor_files[0].read_bytes()
+              anchor = read_json(raw)
+              if (not isinstance(anchor, dict)
+                      or hashlib.sha256(raw).hexdigest() != os.environ["ANCHOR_SHA256"]
+                      or len(raw) != int(os.environ["ANCHOR_SIZE_BYTES"])
+                      or anchor.get("schema") != "meth-enrichment-known-truth-native-anchor-v1"
+                      or anchor.get("identity") != identity):
+                  raise ValueError("original native anchor identity mismatch")
+              (output / "native-reference-anchor.json").write_bytes(raw)
+              for index, value in receipts.items():
+                  if value.get("status") == "ready" and value.get("native") != anchor.get("native"):
+                      states[index]["status"] = "native_identity_mismatch"
+                      issues.append("batch " + str(index) + " native runtime differs from original")
+          except (OSError, ValueError, TypeError, KeyError) as failure:
+              issues.append(str(failure)[:512])
+          for key in ("ORIGINAL_RESULT", "BATCHES_RESULT", "RECEIPTS_RESULT", "ANCHOR_RESULT"):
+              if os.environ[key] != "success":
+                  issues.append(key + "=" + os.environ[key])
+
+          if not issues:
+              ids = [receipts[index]["payload"]["artifact_id"] for index in range(8)]
+              hashes = [receipts[index]["payload"]["sha256"] for index in range(8)]
+              if (len(set(ids)) != 8 or len(set(hashes)) != 8 or os.environ["ANCHOR_ID"] in ids
+                      or re.fullmatch(r"[1-9][0-9]*", os.environ["ANCHOR_ID"]) is None):
+                  issues.append("payload and original anchor artifact identities must be distinct")
+          status = {
+              "schema": "meth-enrichment-known-truth-transport-v1", "identity": identity,
+              "planned_cases": 3072, "planned_set_outcomes": 33792,
+              "original_job_result": os.environ["ORIGINAL_RESULT"],
+              "batch_jobs_result": os.environ["BATCHES_RESULT"],
+              "batches": [states[index] for index in range(8)], "issues": issues,
+              "native_observation_counts_inferred": False,
+              "scientific_admission": False, "performance_acceptance": False,
+              "replacement_qualification": False, "production_default_changed": False,
+          }
+          Path("artifacts/en07-transport-status.json").write_text(
+              json.dumps(status, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+
+          # This ledger identifies unavailable evidence; it does not invent zero observations.
+          ledger = Path("artifacts/en07-transport-denominator.tsv")
+          with ledger.open("w", encoding="utf-8") as stream:
+              stream.write("batch_index\tcase_id\tset_id\ttransport_status\n")
+              for replicate in range(1, 513):
+                  index = (replicate - 1) % 8
+                  for scenario, _layout, _effect, _selection, replicates in SCENARIOS:
+                      if replicate > replicates:
+                          continue
+                      case = scenario + "--" + format(replicate, "04d")
+                      for set_id in SETS:
+                          stream.write(f"{index}\t{case}\t{set_id}\t{states[index]['status']}\n")
+          print(json.dumps(status, sort_keys=True))
+          if issues:
+              raise SystemExit("incomplete or incompatible current-attempt collection; no scientific assembly")
+          collection = {
+              "schema": "meth-enrichment-known-truth-collection-v1", "identity": identity,
+              "reference": {"outcome": "success", "artifact_id": os.environ["ANCHOR_ID"],
+                            "sha256": os.environ["ANCHOR_SHA256"],
+                            "size_bytes": int(os.environ["ANCHOR_SIZE_BYTES"])},
+              "batches": [receipts[index] for index in range(8)],
+          }
+          (output / "collection.json").write_text(
+              json.dumps(collection, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+              stream.write("artifact_ids=" + ",".join(ids) + "\nready=true\n")
+          PY
+      - name: Receive all eight payloads by exact immutable artifact ID
+        id: download-payloads
+        if: steps.collection.outputs.ready == 'true'
+        timeout-minutes: 4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ steps.collection.outputs.artifact_ids }}
+          path: artifacts/en07-payloads
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Verify all eight outer payloads and extract bounded native files
+        id: extract-payloads
+        if: steps.download-payloads.outcome == 'success' && steps.collection.outputs.ready == 'true'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import re
+          import stat
+          import zipfile
+          from pathlib import Path
+
+          collection_root = Path("artifacts/en07-collection")
+          collection = json.loads((collection_root / "collection.json").read_text())
+          entries = list(Path("artifacts/en07-payloads").rglob("*"))
+          if len(entries) > 25 or any(path.is_symlink() for path in entries):
+              raise ValueError("unexpected downloaded payload entries")
+          paths = [path for path in entries if path.is_file()]
+          if len(paths) != 8:
+              raise ValueError("all eight exact requested payloads must be present")
+          by_digest = {}
+          for path in paths:
+              if not 0 < path.stat().st_size <= 65 * 1024**2:
+                  raise ValueError("downloaded outer payload size exceeded")
+              with path.open("rb") as stream:
+                  sha = hashlib.file_digest(stream, "sha256").hexdigest()
+              if sha in by_digest:
+                  raise ValueError("duplicate downloaded payload")
+              by_digest[sha] = path
+          expected = {row["payload"]["sha256"] for row in collection["batches"]}
+          if set(by_digest) != expected or len(expected) != 8:
+              raise ValueError("missing, extra or mismatched payload digest")
+          received = []
+          total = 0
+          for receipt in collection["batches"]:
+              index = receipt["batch_index"]
+              payload = receipt["payload"]
+              path = by_digest[payload["sha256"]]
+              if path.stat().st_size != payload["size_bytes"]:
+                  raise ValueError("outer payload size differs from upload receipt")
+              files = payload["files"]
+              if len(files) != 25 or len({row["name"] for row in files}) != 25:
+                  raise ValueError("invalid batch file inventory")
+              by_name = {row["name"]: row for row in files}
+              if any(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", name) is None
+                     for name in by_name):
+                  raise ValueError("invalid native member basename")
+              destination = collection_root / ("batch-" + str(index))
+              destination.mkdir()
+              with zipfile.ZipFile(path) as archive:
+                  members = archive.infolist()
+                  if len(members) != 25 or len({member.filename for member in members}) != 25:
+                      raise ValueError("duplicate or unexpected ZIP entries")
+                  if {member.filename for member in members} != set(by_name):
+                      raise ValueError("ZIP inventory differs from upload receipt")
+                  expanded = sum(member.file_size for member in members)
+                  total += expanded
+                  if expanded > 64 * 1024**2 or total > 512 * 1024**2:
+                      raise ValueError("expanded payload size exceeded")
+                  for member in members:
+                      row = by_name[member.filename]
+                      if (not stat.S_ISREG(member.external_attr >> 16)
+                              or member.flag_bits & 1
+                              or member.compress_type != zipfile.ZIP_STORED
+                              or not 0 < member.file_size <= 32 * 1024**2
+                              or member.file_size != row["size_bytes"]):
+                          raise ValueError("invalid bounded native ZIP member")
+                      raw = archive.read(member)
+                      if (len(raw) != row["size_bytes"]
+                              or hashlib.sha256(raw).hexdigest() != row["sha256"]):
+                          raise ValueError("native member size or digest mismatch")
+                      (destination / member.filename).write_bytes(raw)
+              received.append({"batch_index": index, "artifact_id": payload["artifact_id"],
+                               "sha256": payload["sha256"], "size_bytes": payload["size_bytes"],
+                               "expanded_bytes": expanded, "members": 25})
+          Path("artifacts/en07-payload-receiving.json").write_text(
+              json.dumps({"identity": collection["identity"], "payloads": received,
+                          "expanded_bytes": total}, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Build the existing Rust receiver once for the full family
+        id: build-receiver
+        if: steps.extract-payloads.outcome == 'success'
+        timeout-minutes: 7
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: '1'
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 build --release --locked --manifest-path tools/sesame-rs/Cargo.toml \
+            -p meth-enrichment --example qualify_enrichment
+          rustc +1.95.0 --version --verbose > artifacts/en07-compiler.txt
+          sha256sum tools/sesame-rs/target/release/examples/qualify_enrichment > artifacts/en07-binary-sha256.txt
+          python3 --version > artifacts/en07-python-version.txt
+      - name: Assemble the fixed full family and receive it within the existing Rust bound
+        id: known-truth-receiver
+        if: steps.build-receiver.outcome == 'success'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          status=0
+          timeout --signal=TERM --kill-after=10s 180s bash -eu <<'EN07_RECEIVER' || status=$?
+            assembly_status=0
+            python3 scripts/tests/meth_enrichment_known_truth_batches.py \
+              --assemble artifacts/en07-collection artifacts/en07-derived \
+              > artifacts/en07-assembly.log 2>&1 || assembly_status=$?
+            printf "assembly_exit_status=%s\n" "$assembly_status" > artifacts/en07-execution.txt
+            test "$assembly_status" -eq 0
+            receiver_status=0
+            tools/sesame-rs/target/release/examples/qualify_enrichment \
+              --known-truth artifacts/en07-derived \
+              > artifacts/en07-rust.log 2>&1 || receiver_status=$?
+            printf "receiver_exit_status=%s\n" "$receiver_status" >> artifacts/en07-execution.txt
+            test "$receiver_status" -eq 0
+          EN07_RECEIVER
+          printf 'combined_exit_status=%s\n' "$status" >> artifacts/en07-execution.txt
+          exit "$status"
+      - name: Expose source-bound receiving and scientific summaries
+        id: receiving-summary
+        if: always()
+        timeout-minutes: 2
+        env:
+          ORIGINAL_RESULT: ${{ needs.enrichment-and-profiles.result }}
+          BATCHES_RESULT: ${{ needs.known-truth-batches.result }}
+          COLLECTION_RESULT: ${{ steps.collection.outcome }}
+          DOWNLOAD_RESULT: ${{ steps.download-payloads.outcome }}
+          EXTRACTION_RESULT: ${{ steps.extract-payloads.outcome }}
+          RECEIVER_RESULT: ${{ steps.known-truth-receiver.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("artifacts")
+          root.mkdir(exist_ok=True)
+          directory = root / "en07-derived"
+          receipt = {
+              "schema": "meth-enrichment-known-truth-execution-v2",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "event_head_sha": os.environ["EN07_EVENT_HEAD_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "planned_cases": 3072, "planned_set_outcomes": 33792,
+              "batch_count": 8, "partition_rule": "replicate_minus_one_modulo_8",
+              "original_job_result": os.environ["ORIGINAL_RESULT"],
+              "batch_jobs_result": os.environ["BATCHES_RESULT"],
+              "collection_result": os.environ["COLLECTION_RESULT"],
+              "payload_download_result": os.environ["DOWNLOAD_RESULT"],
+              "payload_extraction_result": os.environ["EXTRACTION_RESULT"],
+              "receiver_result": os.environ["RECEIVER_RESULT"],
+              "actual_observation_counts_inferred": False,
+              "scientific_admission": False, "sample_admission": False,
+              "performance_acceptance": False, "production_default_changed": False,
+              "replacement_qualification": False, "summaries": {},
+          }
+          execution = root / "en07-execution.txt"
+          receipt["execution_record"] = (
+              execution.read_text() if execution.is_file() and execution.stat().st_size <= 1024 else None
+          )
+          valid = True
+          if directory.is_dir() and not directory.is_symlink():
+              files = list(directory.iterdir())
+              bounded = (len(files) <= 64
+                         and all(path.is_file() and not path.is_symlink() for path in files)
+                         and sum(path.stat().st_size for path in files) <= 256 * 1024**2)
+              receipt["derived_view_within_retention_bound"] = bounded
+              if bounded:
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                      stream.write("derived_path=" + str(directory) + "\n")
+              else:
+                  valid = False
+          for name in (
+              "metadata.tsv", "known-truth-assembly.json", "known-truth-summary.tsv",
+              "known-truth-primary.tsv", "rust-known-truth-receipt.tsv",
+          ):
+              path = directory / name
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 32768:
+                  receipt["summaries"][name] = {"status": "missing_or_outside_bound"}
+                  valid = False
+                  print(name, "not received within its bounded summary contract")
+                  continue
+              raw = path.read_bytes()
+              receipt["summaries"][name] = {
+                  "status": "observed", "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+              }
+              print(name, json.dumps(receipt["summaries"][name], sort_keys=True))
+              print(raw.decode("utf-8"))
+          complete = valid and all(os.environ[key] == "success" for key in (
+              "ORIGINAL_RESULT", "BATCHES_RESULT", "COLLECTION_RESULT", "DOWNLOAD_RESULT",
+              "EXTRACTION_RESULT", "RECEIVER_RESULT",
+          ))
+          receipt["execution_status"] = (
+              "completed_receiving" if complete else "incomplete_or_failed_no_support"
+          )
+          receipt["statistical_assessment"] = (
+              "read_separate_primary_receipt" if complete else "assessment_unavailable_or_unqualified"
+          )
+          receipt["logs"] = {}
+          for path in list(root.glob("en07-*.log")):
+              if path.is_symlink() or not path.is_file() or path.name.endswith(".bounded.log"):
+                  continue
+              size = path.stat().st_size
+              with path.open("rb") as stream:
+                  raw = stream.read(1024**2)
+              retained = path.with_name(path.stem + ".bounded.log")
+              retained.write_bytes(raw)
+              receipt["logs"][path.name] = {
+                  "size_bytes": size, "retained_bytes": len(raw), "complete": size == len(raw),
+                  "retained_sha256": hashlib.sha256(raw).hexdigest(),
+              }
+          text = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+          (root / "en07-receiving-status.json").write_text(text, encoding="utf-8")
+          print(text)
+          if not complete:
+              raise SystemExit("EN07 receiving incomplete; all attempts and planned outcomes are retained")
+          PY
+      - name: Retain bounded assembled and failed receiving evidence
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: en07-receiving-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/en07-collection/collection.json
+            artifacts/en07-collection/native-reference-anchor.json
+            artifacts/en07-transport-status.json
+            artifacts/en07-transport-denominator.tsv
+            artifacts/en07-payload-receiving.json
+            artifacts/en07-receiving-status.json
+            artifacts/en07-execution.txt
+            artifacts/en07-*.bounded.log
+            artifacts/en07-compiler.txt
+            artifacts/en07-binary-sha256.txt
+            artifacts/en07-python-version.txt
+            ${{ steps.receiving-summary.outputs.derived_path }}
           if-no-files-found: error
           retention-days: 14
