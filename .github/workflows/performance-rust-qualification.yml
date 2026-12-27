@@ -200,9 +200,24 @@ jobs:
               report = json.loads(stderr.removeprefix(prefix))
           else:
               raise SystemExit("Conductor observation unavailable; original diagnostics retained")
-          errors = report.get("errors") if isinstance(report, dict) else None
+          authority_keys = {
+              "write_authorized", "scientific_acceptance",
+              "remote_state_verified", "status_mutation",
+          }
+          if not isinstance(report, dict) or set(report) != {"errors", "authority"}:
+              raise SystemExit("Conductor did not complete the actual changed-path check")
+          authority = report["authority"]
+          if (
+              not isinstance(authority, dict)
+              or set(authority) != authority_keys
+              or any(value is not False for value in authority.values())
+          ):
+              raise SystemExit("Conductor authority shape differs from the pinned engine")
+          errors = report["errors"]
           if not isinstance(errors, list) or any(not isinstance(x, str) for x in errors):
               raise SystemExit("Conductor observation malformed; original diagnostics retained")
+          if any(not error.startswith("unowned changed path: ") for error in errors):
+              raise SystemExit("Unexpected Conductor diagnostic; original evidence retained")
           if bool(errors) != (status != 0):
               raise SystemExit("Conductor exit status and diagnostics disagree")
           receipt = {
@@ -217,6 +232,7 @@ jobs:
               ).hexdigest(),
               "command_exit_status": status,
               "errors": errors,
+              "engine_authority": authority,
               "path_conflict_free": status == 0,
               "open_pr_snapshot": "not_supplied; integrator inspects live PRs separately",
               "ownership_clearance": False,
