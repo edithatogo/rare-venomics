@@ -307,6 +307,7 @@ jobs:
 
   gliner-shadow:
     name: Optional title extraction and label comparison
+    cache-mode: none
     if: >-
       github.repository_id == '1467227964' &&
       github.repository == 'edithatogo/rare-venomics' &&
