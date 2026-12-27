@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify retained reference bytes offline and reconcile selections for all 18 Bronze sources against the earlier review.",
+  "objective": "Restore shared repository verification after Wave 2. Check the original evidence, current parser, immutable records and installation outage that blocked the automatic Bronze prerequisite.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "archive/t08-preservation-20261227",
+  "branch": "fix/shared-health-and-bootstrap-20261227",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -62,7 +62,9 @@
     "Wire RV-A1 canary, add Bothrops proteomics Silver route, and receive 51981918396 contact-review.",
     "Check the retained ZIP and both members offline in approved private storage. Reject substitutes, checkout drift and CI. Keep comparison, rights and private custody separate.",
     "Reconcile 18 sources and five supporting reviews in both publisher scopes. Retain unknown totals and rights holds. Count missing selections separately. Verify the native hook, protected checks and main receipts.",
-    "Record both PXD021561 publisher declarations without changing the dated inventory, disclosure hold or selection. Keep T09.complete_dataset_backup open."
+    "Record both PXD021561 publisher declarations without changing the dated inventory, disclosure hold or selection. Keep T09.complete_dataset_backup open.",
+    "Keep both source receipts, verify the pinned multi-gitlink consumer, retain the previous package evidence and check the actual shared health outcome. Confirm the completed cleanup is inert and preserve all prior findings.",
+    "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately."
   ],
   "context": [
     "AGENTS.md",
@@ -213,7 +215,44 @@
         "tools/hf-release/reference_evidence.py",
         "tools/hf-release/tests/test_reference_evidence.py",
         "scripts/bronze_reconcile.py",
-        "scripts/tests/test_bronze_reconcile.py"
+        "scripts/tests/test_bronze_reconcile.py",
+        ".github/health-immutable-markdown.json",
+        ".github/workflows/a07-operational-telemetry.yml",
+        ".github/workflows/merge-conflict-reconcile.yml",
+        ".github/workflows/prune-merged-20261124.yml",
+        ".github/workflows/repository-assurance.yml",
+        "_typos.toml",
+        "conductor/tracks/t00-assurance/plan.md",
+        "conductor/tracks/t06-toxin/dynamics-evaluation.md",
+        "conductor/tracks/t06-toxin/index.md",
+        "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+        "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/ci-plan.md",
+        "research/qualification/merged-branch-maintenance-2026-11-24.md",
+        "research/qualification/public-context-silver-2026-12-23/README.md",
+        "research/qualification/universal-health-2026-12-27/README.md",
+        "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt",
+        "research/qualification/universal-health-2026-12-27/prior-source/ci-plan.md.txt",
+        "research/qualification/universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt",
+        "research/qualification/universal-health-2026-12-27/prior-source/test_actionlint_self_repository.py.txt",
+        "research/qualification/universal-health-2026-12-27/qualification.json",
+        "research/qualification/universal-health-2026-12-27/review.json",
+        "scripts/bootstrap.py",
+        "scripts/tests/test_a02_supply_chain_audit.py",
+        "scripts/tests/test_actionlint_self_repository.py",
+        "scripts/tests/test_prune_workflow.py",
+        "tools/assurance-fair/howfairis-compat/README.md",
+        "research/qualification/universal-health-2026-12-27/prior-source/actionlint-5295324.yaml.txt",
+        "research/qualification/universal-health-2026-12-27/wave-integration.json",
+        "research/qualification/context-outage-2026-12-27/README.md",
+        "research/qualification/context-outage-2026-12-27/qualification.json",
+        "research/qualification/context-outage-2026-12-27/review.json",
+        "scripts/repo_context.py",
+        "scripts/tests/test_repo_context.py"
       ]
     },
     {
@@ -546,8 +585,9 @@
     },
     {
       "kind": "implementation",
-      "path": ".github/actionlint.yaml",
-      "sha256": "6e3aac8c7c5832f4c3b4193efb1ee7005a1c632af006f52f2ee8bcd6fd9cf190"
+      "path": "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt",
+      "sha256": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac",
+      "source_sha": "7b9a4d06850993a2f5bd3169639e91438778d115"
     },
     {
       "kind": "implementation",
@@ -829,6 +869,47 @@
       "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json",
       "sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
       "source_sha": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/universal-health-2026-12-27/README.md",
+      "sha256": "8499b01b2f2b9b8bb85ca2baf7a6cfc369d8d4835d08fdb16abc4b136282265a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/universal-health-2026-12-27/review.json",
+      "sha256": "43c744e01ea1a564328bbd7b19104e0e3da3af2a4f76346e538b4b76c7a0a317"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/universal-health-2026-12-27/qualification.json",
+      "sha256": "6055223b4495a02245f44b13235ab79c036d2f95ba9f3f5c4bee59bd9bff69cd"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/universal-health-2026-12-27/prior-source/actionlint-5295324.yaml.txt",
+      "sha256": "6e3aac8c7c5832f4c3b4193efb1ee7005a1c632af006f52f2ee8bcd6fd9cf190",
+      "source_sha": "5295324c9b7d3dd90c51013abae1baf1c218bd6b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/universal-health-2026-12-27/wave-integration.json",
+      "sha256": "a3f2a0d8629be37b4ab0d57b7803cfa2a92c913794701400a9f49abafbe640ad"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/context-outage-2026-12-27/README.md",
+      "sha256": "8ef442c3fd14d3cbd5bd87b28921094b843e1a14ee54ffb2ba4ffd41ee2fcbb1"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/context-outage-2026-12-27/review.json",
+      "sha256": "de29090847c6d04a2fe81d9f558c2a008f3cc1f19705f81ecace76878b79203a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/context-outage-2026-12-27/qualification.json",
+      "sha256": "0cd2bd5d7ceae831afc6ecb16bdbced7c37af3ca7bedd020341ae1065127af2a"
     }
   ],
   "exclusions": [
@@ -891,7 +972,12 @@
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
     "Received PR #506 at 4eba5f99f8baafe17b5b697af8642aaddc7c5eb6, tree d73d9440c94aa1d939381366201dac75000f273b. Verified 13 changed blobs and Strict runs 52077942360 and 52080559345. Return only Assurance and T08 package record edits to the Assurance integrator. T08 retains preservation and T09 record ownership. No new authority over intake, restricted references or publishing.",
     "After preservation receiving in PR #506, transfer only the T09 package record to the aggregate intake integrator. Keep all source, rights, disclosure, private retention and registration checks. No additional contact records, participants or assays are admitted.",
-    "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4."
+    "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4.",
+    "Transfer the shared Actionlint configuration and affected package records to the medallion integrator for the shared health repair. The former parser configuration remains byte-identical in the historical source folder. No transfer of publication authority.",
+    "The local health review retains the previous provider state. Repository assurance was subsequently re-enabled externally on 27 December. Preserve both overlapping packages and the original QISU receipt. The decommissioned one-time cleanup has no active workflow. Preserve all coverage, clinical, permission and scientific holds.",
+    "The other session merged PR #509 at b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8, tree 9d348a1998c5e86631de922049e8591c798a1e2e. Verified all 11 incoming paths, PR Strict 52095349588 and main Strict 52096984908 attempt 2. The original install exhausted the two retries on HTTP 503. Main shared health still failed. This follow-up preserves both provider records and all prior work. The December 25 retry timing remains historical.",
+    "The subsequent contribution at 5295324c9b7d3dd90c51013abae1baf1c218bd6b supersedes the first cache proposal. Preserve both cache restrictions and the reviewed manifest. Keep both parser snapshots. Only the 1.17.1 configuration is active. No new exemptions, analysis or provider settings.",
+    "The two later peer contributions retain their own source and package authority. Integrate only the shared ownership notes and presentation changes here. Their source checks, actual delivery and scientific decisions remain separate. No approval of an archive, study, participant dataset or physiological claim follows from passing the engineering checks."
   ],
-  "pull_request": 506
+  "pull_request": null
 }

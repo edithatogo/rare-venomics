@@ -76,14 +76,24 @@ The [SeSAMe workspace][rx-workspace] already has five members, with a separate
 [catalogue package][rx-catalogue]. These are implemented capabilities, whose
 accepted scope must still be read from their specific receiving evidence.
 
-| Existing component | Relevant implemented boundary |
-| --- | --- |
-| `meth-types` | Named axes, checked dense views, flags and value origins; observed methylation views and scales. |
-| `meth-io` | Checked IDAT v3 and compressed input reading, probe/control assembly and identity checks. |
-| `meth-preprocess` | Q/C/D/P/B stages, masks, corrected values, replicate handling, summaries and named limma exchange. |
-| `meth-qc` | Raw MU/control summaries, negative-control detection, five HM450 metrics and bounded array receiving. |
-| `meth-enrichment` | Probe/gene mapping, fractional weights, probability weighting, sets, full-family BH and native-tail receiving. |
-| `tools/catalogue` | Source metadata intake, sample contracts, curated ontology context and bounded known-call pharmacogenomic lookup. |
+- **Existing component** `meth-types`
+  - **Relevant implemented boundary** Named axes, checked dense views, flags and
+    value origins; observed methylation views and scales.
+- **Existing component** `meth-io`
+  - **Relevant implemented boundary** Checked IDAT v3 and compressed input
+    reading, probe/control assembly and identity checks.
+- **Existing component** `meth-preprocess`
+  - **Relevant implemented boundary** Q/C/D/P/B stages, masks, corrected values,
+    replicate handling, summaries and named limma exchange.
+- **Existing component** `meth-qc`
+  - **Relevant implemented boundary** Raw MU/control summaries, negative-control
+    detection, five HM450 metrics and bounded array receiving.
+- **Existing component** `meth-enrichment`
+  - **Relevant implemented boundary** Probe/gene mapping, fractional weights,
+    probability weighting, sets, full-family BH and native-tail receiving.
+- **Existing component** `tools/catalogue`
+  - **Relevant implemented boundary** Source metadata intake, sample contracts,
+    curated ontology context and bounded known-call pharmacogenomic lookup.
 
 Do not count these as missing modules. The [PR #427/#438 archive][rx-receiving]
 receives bounded numerical, preprocessing, portability and allocation work;
@@ -306,13 +316,29 @@ output contract.
 **Alternatives and total cost.** These are source-based engineering
 judgements; no new timing or deployment experiment was performed.
 
-| Alternative | Present benefit and cost | Decision |
-| --- | --- | --- |
-| Retain both current Python summaries | Keeps the independent qualification and current execution identities; small, known duplication remains. | Choose now. |
-| Extract a small Python helper | Removes duplicate arithmetic without a new runtime or third-party dependency, but changes frozen numerical source and receipt provenance in both lanes. | First extraction option if a concrete need reopens E2. |
-| Add a bounded Rust implementation | May later provide a deployment, maintenance or performance benefit; also needs a qualified boundary, build/distribution path and both source closures. | No demonstrated advantage for these current summaries. |
-| Reuse an external package | The current code already reuses Python's standard-library statistics. Another package would still need the exact labels, omission semantics and source qualification. | No missing capability established. |
-| Add an unused prospective helper | Demonstrates an interface but leaves both active copies and adds another implementation to maintain. | Defer until an active caller is selected. |
+- **Alternative** Retain both current Python summaries
+  - **Present benefit and cost** Keeps the independent qualification and current
+    execution identities; small, known duplication remains.
+  - **Decision** Choose now.
+- **Alternative** Extract a small Python helper
+  - **Present benefit and cost** Removes duplicate arithmetic without a new
+    runtime or third-party dependency, but changes frozen numerical source and
+    receipt provenance in both lanes.
+  - **Decision** First extraction option if a concrete need reopens E2.
+- **Alternative** Add a bounded Rust implementation
+  - **Present benefit and cost** May later provide a deployment, maintenance or
+    performance benefit; also needs a qualified boundary, build/distribution
+    path and both source closures.
+  - **Decision** No demonstrated advantage for these current summaries.
+- **Alternative** Reuse an external package
+  - **Present benefit and cost** The current code already reuses Python's
+    standard-library statistics. Another package would still need the exact
+    labels, omission semantics and source qualification.
+  - **Decision** No missing capability established.
+- **Alternative** Add an unused prospective helper
+  - **Present benefit and cost** Demonstrates an interface but leaves both
+    active copies and adds another implementation to maintain.
+  - **Decision** Defer until an active caller is selected.
 
 **Existing validation remains valuable within its recorded scope.** The
 [T06 tests][e2-host-tests] independently compute transformed means with
@@ -578,15 +604,35 @@ do not make a port a prerequisite for already admitted scientific work.
 
 These are logical responsibilities, not instructions to create seven crates.
 
-| Responsibility | Reusable element | Meaning that must remain explicit |
-| --- | --- | --- |
-| Question and design | Estimand, contrasts, pairing and sampling structure | Biological unit, eligibility, independent replication and identifiability. |
-| Measurement semantics | Named axes, values, units, masks and references | Counts versus intensities/proportions; raw versus transformed state; specimen and subject identity. |
-| Computational primitives | Arrays, linear algebra, probability, optimisation, sequence, signal and graph operations | Numerical conventions, supported domains and failure behavior. |
-| Statistical methods | Likelihood, estimator, shrinkage, tests and uncertainty | Distribution/link, offsets, weights, priors and the actual null hypothesis. |
-| Assay methods | Measurement correction, feature assembly and assay QC | Chemistry/instrument, annotation and platform-specific bias. |
-| Analysis recipes | Ordered, versioned compositions for a stated question | Compatible inputs/options, complete test universe and validation split. |
-| Execution and evidence | CLI, workflow adapters, resources and receipts | Exact implementation/input identities and bounded qualification scope. |
+- **Responsibility** Question and design
+  - **Reusable element** Estimand, contrasts, pairing and sampling structure
+  - **Meaning that must remain explicit** Biological unit, eligibility,
+    independent replication and identifiability.
+- **Responsibility** Measurement semantics
+  - **Reusable element** Named axes, values, units, masks and references
+  - **Meaning that must remain explicit** Counts versus intensities/proportions;
+    raw versus transformed state; specimen and subject identity.
+- **Responsibility** Computational primitives
+  - **Reusable element** Arrays, linear algebra, probability, optimisation,
+    sequence, signal and graph operations
+  - **Meaning that must remain explicit** Numerical conventions, supported
+    domains and failure behavior.
+- **Responsibility** Statistical methods
+  - **Reusable element** Likelihood, estimator, shrinkage, tests and uncertainty
+  - **Meaning that must remain explicit** Distribution/link, offsets, weights,
+    priors and the actual null hypothesis.
+- **Responsibility** Assay methods
+  - **Reusable element** Measurement correction, feature assembly and assay QC
+  - **Meaning that must remain explicit** Chemistry/instrument, annotation and
+    platform-specific bias.
+- **Responsibility** Analysis recipes
+  - **Reusable element** Ordered, versioned compositions for a stated question
+  - **Meaning that must remain explicit** Compatible inputs/options, complete
+    test universe and validation split.
+- **Responsibility** Execution and evidence
+  - **Reusable element** CLI, workflow adapters, resources and receipts
+  - **Meaning that must remain explicit** Exact implementation/input identities
+    and bounded qualification scope.
 
 The recurring mathematical families are sequence/combinatorial algorithms,
 signal processing, regression, hierarchical inference, latent-variable models,
@@ -656,22 +702,66 @@ reference claims at that exact scope.
 | Parallel computation | [Rayon][oc-rayon] | Ordering, reduction semantics and thread budgets. |
 | R/Python bridges | [extendr][oc-extendr], [PyO3][oc-pyo3] | Conversion/runtime contracts; no automatic transfer of validation. |
 
-| Method area | Representative candidates | Availability boundary |
-| --- | --- | --- |
-| Regression and regularisation | [Linfa][oc-linfa], SmartCore | Representative methods; not every omics likelihood. |
-| Dimension reduction, clustering and classical ML | Linfa, SmartCore | Representative methods. |
-| Neural/differentiable machinery | [Burn][oc-burn], [Candle][oc-candle] | Infrastructure; a specific omics model/weights needs qualification. |
-| Normalization and transforms | [edge-rs][oc-edge], [rsdeseq2][oc-rsdeseq2], [rust_deseq2][oc-rust-deseq2], selected bixverse modules | Representative method-specific implementations. |
-| Differential analysis and empirical Bayes | Existing owner [limma-rust][oc-owner-limma], edge-rs, rsdeseq2, rust_deseq2 and separate [sinmojito implementation][oc-other-limma] | Representative implementations with different contracts and evidence. |
-| Mixed/hierarchical models | [epistat-mixed][oc-mixed], edge-rs NEBULA | Restricted; epistat-mixed documents one grouping factor. |
-| Mapping and single-cell quantification | [piscem-rs][oc-piscem], [alevin-fry][oc-alevin] | Representative specialist methods. |
-| Variant inference | [Varlociraptor][oc-varlociraptor] | Representative specialist inference with scenario-specific evaluation. |
-| Single-cell chromatin | [SnapATAC2][oc-snap], selected bixverse components | Representative methods; SnapATAC2 uses Python and Rust. |
-| Proteomics identification/quantification | [Sage][oc-sage] | Specialist application; not all protein-level statistical analysis. |
-| Mass-spectrum processing | [mzsignal][oc-mzsignal], mzpeaks, mzdata | Representative low-level methods; no complete XCMS-equivalence claim. |
-| Gene-set enrichment | [webgestalt_lib][oc-webgestalt], [GSEApy][oc-gseapy], bixverse | Representative methods; preserve each null and universe. |
-| Methylation suites and probe-aware analysis | Existing meth-* crates | Scoped components; no full independently qualified minfi/SeSAMe/missMethyl replacement established by this survey. |
-| General multi-omics integration | Linfa components, bixverse multimodal modules, neural frameworks | Components/specialised scope; no complete qualified MOFA+ replacement established here. |
+- **Method area** Regression and regularisation
+  - **Representative candidates** [Linfa][oc-linfa], SmartCore
+  - **Availability boundary** Representative methods; not every omics
+    likelihood.
+- **Method area** Dimension reduction, clustering and classical ML
+  - **Representative candidates** Linfa, SmartCore
+  - **Availability boundary** Representative methods.
+- **Method area** Neural/differentiable machinery
+  - **Representative candidates** [Burn][oc-burn], [Candle][oc-candle]
+  - **Availability boundary** Infrastructure; a specific omics model/weights
+    needs qualification.
+- **Method area** Normalization and transforms
+  - **Representative candidates** [edge-rs][oc-edge], [rsdeseq2][oc-rsdeseq2],
+    [rust_deseq2][oc-rust-deseq2], selected bixverse modules
+  - **Availability boundary** Representative method-specific implementations.
+- **Method area** Differential analysis and empirical Bayes
+  - **Representative candidates** Existing owner [limma-rust][oc-owner-limma],
+    edge-rs, rsdeseq2, rust_deseq2 and separate [sinmojito
+    implementation][oc-other-limma]
+  - **Availability boundary** Representative implementations with different
+    contracts and evidence.
+- **Method area** Mixed/hierarchical models
+  - **Representative candidates** [epistat-mixed][oc-mixed], edge-rs NEBULA
+  - **Availability boundary** Restricted; epistat-mixed documents one grouping
+    factor.
+- **Method area** Mapping and single-cell quantification
+  - **Representative candidates** [piscem-rs][oc-piscem],
+    [alevin-fry][oc-alevin]
+  - **Availability boundary** Representative specialist methods.
+- **Method area** Variant inference
+  - **Representative candidates** [Varlociraptor][oc-varlociraptor]
+  - **Availability boundary** Representative specialist inference with
+    scenario-specific evaluation.
+- **Method area** Single-cell chromatin
+  - **Representative candidates** [SnapATAC2][oc-snap], selected bixverse
+    components
+  - **Availability boundary** Representative methods; SnapATAC2 uses Python and
+    Rust.
+- **Method area** Proteomics identification/quantification
+  - **Representative candidates** [Sage][oc-sage]
+  - **Availability boundary** Specialist application; not all protein-level
+    statistical analysis.
+- **Method area** Mass-spectrum processing
+  - **Representative candidates** [mzsignal][oc-mzsignal], mzpeaks, mzdata
+  - **Availability boundary** Representative low-level methods; no complete
+    XCMS-equivalence claim.
+- **Method area** Gene-set enrichment
+  - **Representative candidates** [webgestalt_lib][oc-webgestalt],
+    [GSEApy][oc-gseapy], bixverse
+  - **Availability boundary** Representative methods; preserve each null and
+    universe.
+- **Method area** Methylation suites and probe-aware analysis
+  - **Representative candidates** Existing meth-* crates
+  - **Availability boundary** Scoped components; no full independently qualified
+    minfi/SeSAMe/missMethyl replacement established by this survey.
+- **Method area** General multi-omics integration
+  - **Representative candidates** Linfa components, bixverse multimodal modules,
+    neural frameworks
+  - **Availability boundary** Components/specialised scope; no complete
+    qualified MOFA+ replacement established here.
 
 Evaluate [bixverse-rs][oc-bixverse] before proposing another broad facade: it
 already exposes separately reusable crates and uses edge-rs for differential
@@ -696,14 +786,28 @@ The following are descriptive evidence categories, deliberately separate from
 the E1–E6 proposals and existing experiment/maturity labels. They add no
 canonical milestones, automatic gates or completed status.
 
-| Evidence category | Evidence to reuse or obtain for a selected claim |
-| --- | --- |
-| Source and method identity | Exact implementation, scientific procedure, options, source/licence and dependency scope. |
-| Computational correctness | Analytical cases, independent values, invariants, conditioning and boundary/error behavior. |
-| Reference compatibility | Pinned independent reference generation and complete intermediate/final comparisons under predeclared tolerances. |
-| Statistical calibration | Truth-known designs addressing bias, interval coverage, type-I error/FDR, power and relevant robustness. |
-| Assay and recipe qualification | Reference materials/benchmarks, correct identities/annotations and the complete measurement-to-result composition. |
-| Intended-use evidence | Held-out cohorts/platforms and applicable scientific/operational evidence for the precise proposed use. |
+- **Evidence category** Source and method identity
+  - **Evidence to reuse or obtain for a selected claim** Exact implementation,
+    scientific procedure, options, source/licence and dependency scope.
+- **Evidence category** Computational correctness
+  - **Evidence to reuse or obtain for a selected claim** Analytical cases,
+    independent values, invariants, conditioning and boundary/error behavior.
+- **Evidence category** Reference compatibility
+  - **Evidence to reuse or obtain for a selected claim** Pinned independent
+    reference generation and complete intermediate/final comparisons under
+    predeclared tolerances.
+- **Evidence category** Statistical calibration
+  - **Evidence to reuse or obtain for a selected claim** Truth-known designs
+    addressing bias, interval coverage, type-I error/FDR, power and relevant
+    robustness.
+- **Evidence category** Assay and recipe qualification
+  - **Evidence to reuse or obtain for a selected claim** Reference
+    materials/benchmarks, correct identities/annotations and the complete
+    measurement-to-result composition.
+- **Evidence category** Intended-use evidence
+  - **Evidence to reuse or obtain for a selected claim** Held-out
+    cohorts/platforms and applicable scientific/operational evidence for the
+    precise proposed use.
 
 Reuse evidence where its method, source, design and input domain match. Resolve
 defined gaps rather than repeating every historical experiment. Record support
@@ -816,14 +920,40 @@ maintenance benefit may justify a change without a speed claim.
 This table routes work, not status or path reservations. Each implementation
 must recheck the current package writers and live PRs before claiming paths.
 
-| Proposal | Existing work units | Existing owner and activation boundary |
-| --- | --- | --- |
-| E1: complete-run QC | P07, then applicable P09/P11 if reopened | The E1 demand decision retains the native route and defers a new Rust adapter. T07 reopens only for a named unmet consumer; RD keeps its orchestration implementation. |
-| E2: descriptive summaries | P01; relevant P03 measurement; P09/P11 | The E2 decision retains both frozen Python consumers and defers extraction until a concrete need justifies source/receipt requalification. T06 keeps study semantics; T07 receives any warranted shared boundary. P06 applies only to a performance claim. |
-| E3: measurement contracts | P01 and the selected consumer's P09/P11 | T07 retains types, I/O and method exchange; T08 retains catalogue/Silver schemas. A local checked type or existing file contract may suffice. |
-| E4: enrichment coverage | P08–P11 within their applicable scope | T07/meth-enrichment continues its existing mapping, bias, tails and family work. New platforms, regions or methods require a selected consumer and explicit scope. |
-| E5: specialist methods | P12 trigger, then P01 for an activated candidate | Existing numerical producers retain their methods. Limma stays with its external owner; T06/T07 retain the selected study/consumer boundary. No new method follows from catalogue availability. |
-| E6: workflow and wider methods | Existing T00 workflow lane; relevant P02/P10; P12 for later methods | T00 owns orchestration/Nextflow, T08 catalogue/Silver, T09 trusted publication and repository-standards F04 shared measurement policy. Reuse their received components. |
+- **Proposal** E1: complete-run QC
+  - **Existing work units** P07, then applicable P09/P11 if reopened
+  - **Existing owner and activation boundary** The E1 demand decision retains
+    the native route and defers a new Rust adapter. T07 reopens only for a named
+    unmet consumer; RD keeps its orchestration implementation.
+- **Proposal** E2: descriptive summaries
+  - **Existing work units** P01; relevant P03 measurement; P09/P11
+  - **Existing owner and activation boundary** The E2 decision retains both
+    frozen Python consumers and defers extraction until a concrete need
+    justifies source/receipt requalification. T06 keeps study semantics; T07
+    receives any warranted shared boundary. P06 applies only to a performance
+    claim.
+- **Proposal** E3: measurement contracts
+  - **Existing work units** P01 and the selected consumer's P09/P11
+  - **Existing owner and activation boundary** T07 retains types, I/O and method
+    exchange; T08 retains catalogue/Silver schemas. A local checked type or
+    existing file contract may suffice.
+- **Proposal** E4: enrichment coverage
+  - **Existing work units** P08–P11 within their applicable scope
+  - **Existing owner and activation boundary** T07/meth-enrichment continues its
+    existing mapping, bias, tails and family work. New platforms, regions or
+    methods require a selected consumer and explicit scope.
+- **Proposal** E5: specialist methods
+  - **Existing work units** P12 trigger, then P01 for an activated candidate
+  - **Existing owner and activation boundary** Existing numerical producers
+    retain their methods. Limma stays with its external owner; T06/T07 retain
+    the selected study/consumer boundary. No new method follows from catalogue
+    availability.
+- **Proposal** E6: workflow and wider methods
+  - **Existing work units** Existing T00 workflow lane; relevant P02/P10; P12
+    for later methods
+  - **Existing owner and activation boundary** T00 owns orchestration/Nextflow,
+    T08 catalogue/Silver, T09 trusted publication and repository-standards F04
+    shared measurement policy. Reuse their received components.
 
 The broader omics layers map onto those same responsibilities: measurement
 semantics and computational interfaces enter E3 only when needed; assay and

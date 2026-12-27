@@ -454,3 +454,42 @@ extend-glob = ['archive-companion.json']
 [type.t07_native_archive_crc32.extend-identifiers]
 'ba0a39cc' = 'ba0a39cc'
 '2ba1d5c1' = '2ba1d5c1'
+
+# Match only recorded expressions, source identifiers and schema terms.
+[type.cpic_expression]
+extend-glob = ['cpic-export-measurements-2026-12-26.json']
+extend-ignore-re = ['databas\\\\w\*']
+
+[type.publication_licence]
+extend-glob = ['publication-relationship-review-2026-12-26.json']
+extend-ignore-re = ['"record_license": "cc-by-nc-nd"']
+
+[type.detection_expression]
+extend-glob = ['matrix.py']
+extend-ignore-re = ['val\(\?:ue\)\?']
+
+[type.cpic_notation]
+extend-glob = [
+  'cpic_silver.py',
+  'test_cpic_silver.py',
+  'test_cpic_silver_release.py',
+  'cpic-normalization.json',
+]
+[type.cpic_notation.extend-identifiers]
+'ehr_priority_notation' = 'ehr_priority_notation'
+'non_null_ehr' = 'non_null_ehr'
+'ehr' = 'ehr'
+
+[type.retained_proteomics_note]
+extend-glob = ['proteomics-disposition.json']
+extend-ignore-re = ['unreviewed mis-mapping\.']
+
+[type.reviewed_graph_reference]
+extend-glob = ['confirmation.json']
+[type.reviewed_graph_reference.extend-identifiers]
+'30c471204f07daf38fa977ba' = '30c471204f07daf38fa977ba'
+
+[type.historical_workflow_digest]
+extend-glob = ['summary.json']
+[type.historical_workflow_digest.extend-identifiers]
+'5d526ba29336' = '5d526ba29336'

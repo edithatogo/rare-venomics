@@ -156,8 +156,52 @@ class ContextAdapterTests(unittest.TestCase):
             + "/scripts/work_packages.py"
         )
         self.assertEqual(get.call_args_list, [call(url, timeout=30)] * 3)
-        self.assertEqual(sleep.call_args_list, [call(1), call(4)])
+        self.assertEqual(sleep.call_args_list, [call(1), call(120)])
         self.assertTrue(all(error.closed for error in errors))
+
+    def test_last_permitted_get_can_survive_a_longer_provider_outage(self):
+        # All three former request times (0, 1, 3) failed on 27 December.
+        # This clock models recovery by the next observed success at 109s.
+        clock = 0
+        request_times = []
+
+        def pause(seconds):
+            nonlocal clock
+            clock += seconds
+
+        def provider(url, *, timeout):
+            request_times.append(clock)
+            if clock < 109:
+                raise self.http_error()
+            return io.BytesIO(self.payload)
+
+        with (
+            patch.object(repo_context, "urlopen", side_effect=provider) as get,
+            patch("time.sleep", side_effect=pause),
+        ):
+            target = repo_context.install_engine(self.root)
+            self.assertEqual(repo_context.install_engine(self.root), target)
+        self.assertEqual(request_times, [0, 1, 121])
+        self.assertEqual(get.call_args_list, [get.call_args_list[0]] * 3)
+        self.assertEqual(target.read_bytes(), self.payload)
+
+    def test_final_response_still_requires_the_pinned_bytes_after_the_maximum_wait(self):
+        with (
+            patch.object(
+                repo_context,
+                "urlopen",
+                side_effect=[
+                    self.http_error(retry_after="5"),
+                    self.http_error(),
+                    io.BytesIO(b"bad"),
+                ],
+            ),
+            patch("time.sleep") as sleep,
+            self.assertRaisesRegex(ValueError, "bytes differ"),
+        ):
+            repo_context.install_engine(self.root)
+        self.assertEqual(sleep.call_args_list, [call(5), call(120)])
+        self.assertFalse(repo_context.cache_path(self.root, self.lock).exists())
 
     def test_engine_stops_after_three_503s_or_an_unsupported_response(self):
         for code, wait, attempts in [
@@ -177,7 +221,7 @@ class ContextAdapterTests(unittest.TestCase):
                 self.assertIs(raised.exception, errors[-1])
                 self.assertTrue(all(error.closed for error in errors))
                 self.assertEqual(get.call_count, attempts)
-                self.assertEqual(sleep.call_args_list, [call(1), call(2)][: attempts - 1])
+                self.assertEqual(sleep.call_args_list, [call(1), call(120)][: attempts - 1])
                 self.assertFalse(repo_context.cache_path(self.root, self.lock).exists())
 
     def test_engine_refuses_ambiguous_retry_after_headers(self):

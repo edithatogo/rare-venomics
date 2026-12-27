@@ -123,15 +123,15 @@ package `WP-T06-PGX-HOSTED-QUAL-01` (PR #356).
 `T06.pgx_benchmark`, `T06.clinical_susceptibility_feasibility`, and
 `T06.results` remain `conditional`.
 
-[n2]:/research/releases/2026-12-11-venomics-first-results/N2.md#https://internal
-[sr]:/research/qualification/venomics-source-expansion-2026-12-11/README.md#https://internal
-[gse92866-n1]:/research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json#https://internal
-[gse92866-n2]:/research/releases/2026-12-11-venomics-vit-results/N2.md#https://internal
-[gse240503]:/research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md#https://internal
-[cur]:/research/qualification/venomics-curation-2026-12-11/README.md#https://internal
-[ft]:/research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md#https://internal
-[aud]:/research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md#https://internal
-[su]:/research/qualification/scientific-use-2026-12-12/README.md#https://internal
-[sui]:/research/qualification/scientific-use-2026-12-12/receiving.json#https://internal
-[ar]:/research/analyses/pgx-source-adjudication-2026-12-13/README.md#https://internal
-[pr304]:/research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json#https://internal
+[n2]: ../../../research/releases/2026-12-11-venomics-first-results/N2.md
+[sr]: ../../../research/qualification/venomics-source-expansion-2026-12-11/README.md
+[gse92866-n1]: ../../../research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json
+[gse92866-n2]: ../../../research/releases/2026-12-11-venomics-vit-results/N2.md
+[gse240503]: ../../../research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md
+[cur]: ../../../research/qualification/venomics-curation-2026-12-11/README.md
+[ft]: ../../../research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md
+[aud]: ../../../research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md
+[su]: ../../../research/qualification/scientific-use-2026-12-12/README.md
+[sui]: ../../../research/qualification/scientific-use-2026-12-12/receiving.json
+[ar]: ../../../research/analyses/pgx-source-adjudication-2026-12-13/README.md
+[pr304]: ../../../research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json

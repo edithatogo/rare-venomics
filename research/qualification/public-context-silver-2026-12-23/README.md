@@ -23,10 +23,15 @@ CC BY 4.0 with attribution and applicable source-specific exceptions.
 The reviewed manifest records their bytes and SHA-256; the corresponding
 producer receipts remain at the same revision.
 
-| Table | Input at pinned revision | Source grain |
-| --- | --- | --- |
-| Population | geography/national/sa3_meshblock_population_2021.csv | ASGS2021 spatial SA3, Census 2021 mesh-block-derived persons and dwellings |
-| SEIFA | seifa/national/seifa_profiles.csv | ASGS2021 SA3, included/excluded population and population-weighted area-score distribution |
+- **Table** Population
+  - **Input at pinned revision**
+    geography/national/sa3_meshblock_population_2021.csv
+  - **Source grain** ASGS2021 spatial SA3, Census 2021 mesh-block-derived
+    persons and dwellings
+- **Table** SEIFA
+  - **Input at pinned revision** seifa/national/seifa_profiles.csv
+  - **Source grain** ASGS2021 SA3, included/excluded population and
+    population-weighted area-score distribution
 
 The source-linked derived inputs are not current ERP, individual patient
 data, observed exposure denominators, or complete original-source mirrors.
@@ -133,10 +138,16 @@ The [23 December hosted run][context-run] at PR head
 normalization (158590505754) and summarization (158590852438). The provider
 reported these distinct artifact archives:
 
-| Artifact | ID | Bytes | Provider archive SHA-256 |
-| --- | --- | ---: | --- |
-| public-context-silver-1 | 17662098597 | 21878 | 5092785b4732c13b43d4058a1c925385d9cdddb67674b5adfc08e69ce3e51a25 |
-| public-context-summary-1 | 17663620928 | 865 | ada9f2a61d8fe328f80c945dce70a051fbc7580d3a9e557f5ddf036ee041aac2 |
+- **Artifact** public-context-silver-1
+  - **ID** 17662098597
+  - **Bytes** 21878
+  - **Provider archive SHA-256**
+    5092785b4732c13b43d4058a1c925385d9cdddb67674b5adfc08e69ce3e51a25
+- **Artifact** public-context-summary-1
+  - **ID** 17663620928
+  - **Bytes** 865
+  - **Provider archive SHA-256**
+    ada9f2a61d8fe328f80c945dce70a051fbc7580d3a9e557f5ddf036ee041aac2
 
 These are provider-reported archive identities and actual job outcomes,
 not a separate full artifact download/byte verification. The independent
@@ -189,11 +200,21 @@ The [expanded hosted run][aggregate-run] at source
 summarization and aggregate replay successfully. Its provider-reported
 archive identities were:
 
-| Artifact | ID | Bytes | Provider archive SHA-256 |
-| --- | --- | ---: | --- |
-| public-context-silver-1 | 17666967685 | 21879 | 5e24e0349590959e049c8bbb6bbf3f3c7a452866c18f7d9434117b45f14c3e30 |
-| public-context-summary-1 | 17667395950 | 866 | a1ffdd969782b9c2ae00025dcb901edfb1cbf0aeaafbe9ab4929814df85dab14 |
-| public-aggregate-replay-1 | 17666637437 | 3079 | fe1ebaee5f86354e862c10a43d0955ab00b2ff907172413d6946e46a4d4d3126 |
+- **Artifact** public-context-silver-1
+  - **ID** 17666967685
+  - **Bytes** 21879
+  - **Provider archive SHA-256**
+    5e24e0349590959e049c8bbb6bbf3f3c7a452866c18f7d9434117b45f14c3e30
+- **Artifact** public-context-summary-1
+  - **ID** 17667395950
+  - **Bytes** 866
+  - **Provider archive SHA-256**
+    a1ffdd969782b9c2ae00025dcb901edfb1cbf0aeaafbe9ab4929814df85dab14
+- **Artifact** public-aggregate-replay-1
+  - **ID** 17666637437
+  - **Bytes** 3079
+  - **Provider archive SHA-256**
+    fe1ebaee5f86354e862c10a43d0955ab00b2ff907172413d6946e46a4d4d3126
 
 These are job outcomes and provider archive metadata, not independently
 downloaded archive-byte verification. The separate FAIR advisory failed;
