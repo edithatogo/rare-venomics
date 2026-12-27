@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "observed_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+  "earlier_history": "research/qualification/bronze-bootstrap-2026-12-25/receiving.json",
+  "lock": {
+    "schema_version": 1,
+    "repository": "edithatogo/repository-standards",
+    "revision": "724e194448b56edec31b384528c1d054eb419a7e",
+    "path": "scripts/work_packages.py",
+    "sha256": "b1fb81aed5acad32d2f351aaae32aec0bfcb05435deb6aaf48f71e8ed4e0f746",
+    "size_bytes": 24519
+  },
+  "earlier_attempt": {
+    "run_id": 52096984908,
+    "attempt": 1,
+    "job_id": 161088816355,
+    "conclusion": "failure",
+    "status": 503,
+    "service_message": "Backend.max_conn reached",
+    "observations_utc": [
+      "2026-12-27T10:46:50.7497751Z",
+      "2026-12-27T10:46:51.7789169Z",
+      "2026-12-27T10:46:53.8502671Z"
+    ],
+    "publisher_run_id": 52096984923,
+    "publisher_attempt": 1,
+    "gate_artifact_id": 17971068191,
+    "gate": {
+      "schema_version": 1,
+      "status": "failed",
+      "source_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+      "scientific_admission": false,
+      "failure_type": "GateError",
+      "reason": "Strict CI completed without success: failure"
+    }
+  },
+  "new_attempt": {
+    "observed_after_utc": "2026-12-27T10:48:39.3366749Z",
+    "observed_by_utc": "2026-12-27T10:48:39.4954530Z",
+    "strict": {
+      "id": 52096984908,
+      "run_attempt": 2,
+      "strict_job_id": 161089454686,
+      "source_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+      "checks": 44,
+      "artifact_id": 17971242907,
+      "artifact_sha256": "8da6b62f790e3acebc00e8cecb940c76d4cbdfd402e7eb4f583bc5731818619b",
+      "receipt_sha256": "b0ef6ec85b32c88cd5b5dc8eb73be4306cb96d7fafab9b98bbfa0187a1b9b611",
+      "source_tree_sha256": "84a69dd86c4a2bd0b06369046690f36b72b87b771d2b87347a348d7a7ec5d43d",
+      "status": "passed"
+    },
+    "same_attempt_recovery": false
+  },
+  "isolated_patch": {
+    "base": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "tree": "91f0854040c18613a7b5fb8cbc4236cf2dbb8b5e",
+    "patch": "231460cbc4d9b9018e13a397e9a5cae5a4e2cae92ffce47efae36300e328bbf7",
+    "changed": {
+      "scripts/repo_context.py": "5897b7aeda16b74d22e6460f863d9a8485984f6b82272964a87b7d8b9bf2bd67",
+      "scripts/tests/test_repo_context.py": "2fcb550ab4cea92ef8d04abd9a278f4e67797162782ea37fc336a341e4433b6d"
+    }
+  },
+  "offline_tests": {
+    "suites": [
+      "test_repo_context",
+      "test_hosted_bootstrap",
+      "test_publisher_strict_gate"
+    ],
+    "tests": 42,
+    "before_failures": 3,
+    "before_errors": 1,
+    "after_failed": 0,
+    "covered_changed_lines": 3,
+    "missed_changed_lines": 0,
+    "request_times_seconds": [
+      0,
+      1,
+      121
+    ],
+    "simulated_available_after_seconds": 109,
+    "max_sleep_seconds": 125,
+    "maximum_requests": 3
+  },
+  "provider_outage_induced": false,
+  "publication_retry": false,
+  "observed_recovery_under_new_code": false,
+  "scientific_admission": false
+}

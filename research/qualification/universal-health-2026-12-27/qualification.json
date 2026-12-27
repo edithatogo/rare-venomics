@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "scope": "Local integration preview on a combined staging tree. No hosted or merged health acceptance.",
+  "base": "444a1a1a0ef3c52787e350ed93b3db7f1516e482",
+  "queued_tree": "796ca908d437e175f87ca2dfe949b6ae3b64e22b",
+  "reviewed_initial_tree": "3fe209567d3f2bfac618b9814e76c2c5f6c1cfa3",
+  "reviewed_initial_patch_sha256": "cb18471ebfc9c8a4ea19eb0870ca170c491b92de1c3c52752e5aa5f9085de00a",
+  "historical_repair_tree": "ba5481f82a5304178499d33e8bca906a58d0a25d",
+  "checked_tree": "b6683022e6c97efe99fadcad6694c754cdc48758",
+  "checked_files": {
+    ".github/actionlint.yaml": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103",
+    ".github/health-immutable-markdown.json": "f79371aae94d37cb739e2245a1b0ea3dfc28fc2dd1fdcf30518c06f2195a796a",
+    ".github/workflows/a07-operational-telemetry.yml": "5d17016971e4dc7727b6f0ada97733c0ca88caaa033423072434eb64c3d8525d",
+    ".github/workflows/merge-conflict-reconcile.yml": "ea35307d3cf5de4bd200b4b9a5ddfe3ccab943b5beb540e9d352e19300ca8717",
+    ".github/workflows/repository-assurance.yml": "2fbddb18ee57c2293f4635557a8fdff95f610a378b6d90c0e6b7597a6b4fd474",
+    "_typos.toml": "21bbf63ac21fb5d12773db4a7878aadf6ca45d04de0d681e5ff53feafb19556b",
+    "conductor/tracks/t06-toxin/dynamics-evaluation.md": "749a351faf2cb7bcb5066601d0cb30d79b5d659b13faf8db3b914cfdbd5469a4",
+    "conductor/tracks/t06-toxin/index.md": "90c5835515da2a32126d62e9317776c8407d647d5621c1b233cfde86e2a410c6",
+    "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md": "e452c2b726d38ea4af38212b4f0c67bbb226de642695c92aa61afbeb85a5a881",
+    "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md": "46296158cd36525fd10d43c5be8e3bb971e4c5ddb376e44b616b4d6b0481ee7c",
+    "research/ci-plan.md": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe",
+    "research/qualification/merged-branch-maintenance-2026-11-24.md": "2a8ce4e31634a76e43039044a551bfd000b6b23b6f892426c9d0fc13ba06ea26",
+    "research/qualification/public-context-silver-2026-12-23/README.md": "60f7dfb6aa578779cbf2a1a13c71e987d1e80e0fd57982fb4e75c34c84c41371",
+    "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac",
+    "research/qualification/universal-health-2026-12-27/prior-source/ci-plan.md.txt": "3da34b1073eedf6edfb2add9d92d7e7f6e7a38e32294688a6b29dd9c354a42e7",
+    "research/qualification/universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt": "bf3bb76899060e1a6500ee60349b0a004530d099aa407e8d69dceaf4e4f999f2",
+    "research/qualification/universal-health-2026-12-27/prior-source/test_actionlint_self_repository.py.txt": "741c41cedcc9e82afd3337988ac4e78ce749ea866f631295abed613cea2278cf",
+    "scripts/bootstrap.py": "ae497745fecc37171d888adba85ba0789c3e957ecf9e5ee4f298015ae539c970",
+    "scripts/tests/test_a02_supply_chain_audit.py": "471be2095dcdd95f622b497d0de745d69d508bc589351db98776efb9a68cc17f",
+    "scripts/tests/test_actionlint_self_repository.py": "8386af690fb6beccc6af2376da4c1734d18ca8863f3c24c62a15d3986f723908",
+    "scripts/tests/test_prune_workflow.py": "c6e94d885dcb41d7b93c41a59ce876a0484de2cc000cb82c33b999190c40a43c",
+    "tools/assurance-fair/howfairis-compat/README.md": "e0dbf954a961044710c420a2fb20dba109529db3b918c9abf63f9bb9f7591002"
+  },
+  "shared": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "94fc9496757c356bb6a8d1cd2036b7bae0939327",
+    "files": {
+      ".github/actions/universal-health/action.yml": "c2ae013f13e36784bcb524610e6c8dd5d3a4c5494cdffce15738c15a708dc6fd",
+      ".github/actions/universal-health/check.sh": "c22744bf6cec1ed09601126a4c4b0c2f6fc05ad9771a6d7be2210f9961350364",
+      ".github/actions/universal-health/install.sh": "3aaab00a07cb87129a24a558feaaddda24f32197b3f55a399c36fcd8e9829045",
+      ".github/actions/universal-health/yamllint.lock": "e7b8defddc98fee84674be043b4fb023d0f61a71b629994adafddbd22b5111b8",
+      "scripts/health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b",
+      "scripts/health_spelling_inventory.py": "00e6da1301c07638eab96f3f49376777d6bfed40b5140188de960eb11db568e8",
+      "tests/test_universal_health_gitlink.py": "b39ed603f12e2ad374e3c13400f4ab3658d84994a9d6bc7a129d37824470e1fb"
+    },
+    "gitlink_tests": 2,
+    "gitlinks": {
+      ".agents/plugins/conductor": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      ".agents/plugins/ponytail": "4b36f09c2754e7663f93afe1ee8b79b684e59356"
+    },
+    "gitlink_contents_scanned": false,
+    "consumer_setting": "disabled_manually",
+    "setting_observed_utc": "2026-12-27T09:31:52Z",
+    "provider_workflow_id": 445754373,
+    "provider_last_change": "2026-12-20T07:15:03Z",
+    "changed_setting": false
+  },
+  "checkout_retirement": {
+    "retired": ".github/workflows/prune-merged-20261124.yml",
+    "retained": "research/qualification/universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt",
+    "source_sha": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+    "sha256": "bf3bb76899060e1a6500ee60349b0a004530d099aa407e8d69dceaf4e4f999f2",
+    "runs": [
+      {
+        "run": 47815568412,
+        "revision": "5a10b8b3df8ab0d41df51f0fb2beea47e5033008",
+        "event": "push",
+        "attempt": 1,
+        "created": "2026-12-07T12:00:05Z",
+        "completed": "2026-12-07T12:02:11Z",
+        "job": 146616779140,
+        "name": "prune",
+        "status": "success"
+      },
+      {
+        "run": 48474810242,
+        "revision": "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
+        "event": "push",
+        "attempt": 1,
+        "created": "2026-12-10T04:49:07Z",
+        "completed": "2026-12-10T04:50:05Z",
+        "job": 148907668939,
+        "name": "prune",
+        "status": "success"
+      },
+      {
+        "run": 50624402855,
+        "revision": "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7",
+        "event": "push",
+        "attempt": 1,
+        "created": "2026-12-20T12:21:02Z",
+        "completed": "2026-12-20T13:13:11Z",
+        "job": 156209006071,
+        "name": "prune",
+        "status": "success"
+      }
+    ],
+    "identical_allowlist_rows": 44,
+    "branch_operations": false
+  },
+  "receiving": {
+    "references": 4,
+    "former_files": [
+      {
+        "path": ".github/actionlint.yaml",
+        "source_sha": "7b9a4d06850993a2f5bd3169639e91438778d115",
+        "sha256": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac",
+        "bytes": 6271,
+        "copy": "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt",
+        "replacement_sha256": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103"
+      },
+      {
+        "path": "scripts/tests/test_actionlint_self_repository.py",
+        "source_sha": "76c9aab265c2f405843202484722102ad1f0bf12",
+        "sha256": "741c41cedcc9e82afd3337988ac4e78ce749ea866f631295abed613cea2278cf",
+        "bytes": 5653,
+        "copy": "research/qualification/universal-health-2026-12-27/prior-source/test_actionlint_self_repository.py.txt",
+        "replacement_sha256": "8386af690fb6beccc6af2376da4c1734d18ca8863f3c24c62a15d3986f723908"
+      },
+      {
+        "path": "research/ci-plan.md",
+        "source_sha": "a1c39bd9b4a285acb6f59090e357f6094fac0a19",
+        "sha256": "3da34b1073eedf6edfb2add9d92d7e7f6e7a38e32294688a6b29dd9c354a42e7",
+        "bytes": 16612,
+        "copy": "research/qualification/universal-health-2026-12-27/prior-source/ci-plan.md.txt",
+        "replacement_sha256": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe"
+      }
+    ],
+    "replacement_bindings": 3,
+    "checked_evidence_entries": 1044,
+    "counts_are_preview_only": true
+  },
+  "controls": {
+    "focused_passes": 61,
+    "shared_suite": "passed",
+    "actionlint_version": "1.17.1",
+    "actionlint_binary_sha256": "974ee3de12fd7cdc77c0999de53aeab096aad9d002f9a87f168415a813d8e3e1",
+    "same_binary_as_shared": true,
+    "universal_log_sha256": "f4acc21db2ae44e6001042c8bf483f7add053bb3cd2dd5e4959008f6dea2ee51",
+    "markdown_scanned": 592,
+    "reviewed_immutable": 109,
+    "spelling_paths": 3701,
+    "spelling_binary_bodies_excluded": 12,
+    "spelling_config_bodies_excluded": 15,
+    "offline_links": {
+      "checked": 3026,
+      "excluded": 3171,
+      "failed": 0
+    },
+    "preserved_table_cells": 312,
+    "converted_tables": 18
+  },
+  "a01_findings": 0,
+  "a02": {
+    "workflows_scanned": 60,
+    "jobs_total": 133,
+    "step_jobs": 119,
+    "reusable_workflow_jobs": 14,
+    "harden_runner_jobs": 1,
+    "external_action_refs": 375,
+    "pinned_external_action_refs": 375,
+    "unpinned_external_action_refs": 0,
+    "local_action_refs": 11,
+    "checkout_steps": 121,
+    "checkout_persist_credentials_false": 121,
+    "lockfiles_checked": 3,
+    "lockfiles_valid": 3,
+    "locked_packages_total": 245,
+    "total_findings": 0,
+    "findings_by_code": {}
+  },
+  "a03": {
+    "summary": {
+      "total_tracked_entries": 3730,
+      "mutable_text_files_scanned": 3460,
+      "json_files_scanned": 1784,
+      "markdown_files_scanned": 538,
+      "workflow_files_scanned": 60,
+      "skipped_symlinks_or_gitlinks": 2,
+      "skipped_immutable_releases": 264,
+      "skipped_gitattributes_non_text": 3,
+      "skipped_binary_or_gzip": 1,
+      "skipped_immutable_markdown": 72,
+      "finding_count": 35,
+      "findings_by_code": {
+        "crlf_line_ending": 11,
+        "invalid_utf8": 1,
+        "missing_eof_newline": 23
+      }
+    },
+    "prior_findings": 61,
+    "link_targets": [
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "n2",
+        "path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+        "object_id": "dce3fe011039ed445b08450f24bb5a109bf74fe5"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "sr",
+        "path": "research/qualification/venomics-source-expansion-2026-12-11/README.md",
+        "object_id": "3a153a263ff296a123f60fc5997ce6a71b77204f"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "gse92866-n1",
+        "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json",
+        "object_id": "6b70940dc5c155c2965685d6483df709482378fa"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "gse92866-n2",
+        "path": "research/releases/2026-12-11-venomics-vit-results/N2.md",
+        "object_id": "f4b6adb05ce6bc62b85fab5d1e28a18316d3962d"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "gse240503",
+        "path": "research/releases/2026-12-11-t06-early-vit-originals/dataset-card.md",
+        "object_id": "a910f3c3ce70f3053f4a6dd6c9b76c8135325f33"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "cur",
+        "path": "research/qualification/venomics-curation-2026-12-11/README.md",
+        "object_id": "70ad10ce1fa483502881e7b71c610ce0c6af659d"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "ft",
+        "path": "research/qualification/venomics-source-followthrough-2026-12-12/t06/README.md",
+        "object_id": "b2431a6fe7f37696eac09ebaf4d48d68fc1620d1"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "aud",
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/README.md",
+        "object_id": "a3ac2a44252409dd90729d7e543044560b4a1e1a"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "su",
+        "path": "research/qualification/scientific-use-2026-12-12/README.md",
+        "object_id": "ed4c11ad1a6d00b76bee6308304bbed38a4d3f22"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "sui",
+        "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+        "object_id": "4ddce87f4e73f61a1a82d646c6882f46d8203592"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "ar",
+        "path": "research/analyses/pgx-source-adjudication-2026-12-13/README.md",
+        "object_id": "b426876f5fd7954ffab91eafdfd84d8b6cf80450"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/index.md",
+        "label": "pr304",
+        "path": "research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json",
+        "object_id": "d1c99d1def43043d99485c9e7b3681836a8adb68"
+      },
+      {
+        "source": "conductor/tracks/t06-toxin/dynamics-evaluation.md",
+        "label": "m",
+        "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json",
+        "object_id": "61d27584a58509308832e08f288907f2f2232a84"
+      }
+    ],
+    "retained_findings": [
+      {
+        "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv",
+        "bytes": 7478,
+        "sha256": "973d76fb49d2b38120cc52f842a7a2338cf6d44c544a21533a25384813f15bd6",
+        "source_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/analyses/venomics-clinical-completion-2026-12-13/N2.json"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/input_log2.csv",
+        "bytes": 375,
+        "sha256": "68b52b62b2d66ab95d97fec3ed3e8c2a07846484b6fe4225f469a23367101429",
+        "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL22841.scientific.soft.txt",
+        "bytes": 414674,
+        "sha256": "0ea637f7a27e577c9e5704f4dfc36804914e8aaa0b1dd8d2278787ab75988398",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL31258.scientific.soft.txt",
+        "bytes": 35884,
+        "sha256": "16800e53faa580fcc3f57815d8e27387604f4c81786c150f8f49654a8d917257",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL33158.scientific.soft.txt",
+        "bytes": 66077,
+        "sha256": "0c84c3c147f91c4b47529380fbd8225323180f7a8d01db6886de4b1cbda8190c",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL36322.scientific.soft.txt",
+        "bytes": 14842,
+        "sha256": "e35354eff9174e180af682f511095fc5b67904e35f785fa199604801b483af81",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v01/original-metadata.xml",
+        "bytes": 64412,
+        "sha256": "657665c2b10871bdafb9f11b66db85daf782a496595645dd89303967f820d0ff",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/v01-issue30-2026-12-12/reviews/final-integration-review.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/animals.csv",
+        "bytes": 1228,
+        "sha256": "5f0b6f6b52b2c5a8544d2ff3cd5044f84f43fbb20b9621d429ac607e3e3e14d2",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/file-index.csv",
+        "bytes": 23377,
+        "sha256": "024d058ae13163300b0b2075e1339a039b745ba755c8fc68054351acc920725c",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/morbakka-libraries.csv",
+        "bytes": 1742,
+        "sha256": "2cef40ccecb429b2bc6141acd11a10d51379213a38e7a8b45ebcb57873aee282",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v02/rna-libraries.csv",
+        "bytes": 3928,
+        "sha256": "b1a5817a22d0513e2b76d0a7f12a0035a65391c901ddfbad2a6567821fa7a46b",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "crlf_line_ending"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/venomics-curation-2026-12-11/evidence-index.json"
+      },
+      {
+        "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+        "bytes": 8595,
+        "sha256": "c6faa30126644d587f2a7a9c418b5da67d88389b83a4450c148c2be74954fb0e",
+        "source_sha": "19b6635bd68787cb9fd2ad394880a106bcce4227",
+        "findings": [
+          "invalid_utf8"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/contracts/v01-eatlas-source-snapshots-v1.json"
+      },
+      {
+        "path": "research/analyses/irukandji-clinical-information-2026-12-13/focused-coverage.json",
+        "bytes": 9483,
+        "sha256": "94fadfc347bfcc5aaef20ea455ac7b4ca09e245f404e3b6874b524657c657478",
+        "source_sha": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/releases/2026-12-13-irukandji-clinical-information/manifest.json"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/attempts/coverage-location-after.json",
+        "bytes": 12520,
+        "sha256": "007eb6ae137049c9cb4529f00c709f8e9143b5c1bc2a0e618e146eb304cc3619",
+        "source_sha": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_named_report",
+        "reference": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-coverage-repair.json"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/attempts/coverage-location-before.json",
+        "bytes": 12443,
+        "sha256": "ee541bebe3fab0f00f63512e35f4bb9b36d5e653d897da47a48ef5cad1021b77",
+        "source_sha": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_named_report",
+        "reference": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-coverage-repair.json"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-coverage-4869.json",
+        "bytes": 62798,
+        "sha256": "ffb8679dad041accbab48d68600b5e7aba4d52f240d4870e91373fcf91d97f61",
+        "source_sha": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-compatibility-review-4869.json"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-mirror-verification.json",
+        "bytes": 3789,
+        "sha256": "6155f64ee59326103dc7af5d9cc7482f54207c0b991132dd8f5d720526744013",
+        "source_sha": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/envenomation-omics-intake-2026-12-18/delivery-review.json"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/metadata.json",
+        "bytes": 1211,
+        "sha256": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+        "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/coverage.json",
+        "bytes": 11868,
+        "sha256": "df3c3a8dc457e50fcb1e8917242e9e797a3de234c0489f9b08623dab51003ee6",
+        "source_sha": "d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/rare-disease-foundations-2026-12-14/review-mapping-comparators.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/0ad08966368ad3558337bc71548d79bc2e09d35eeae3e9d118a8f4f93b366822.json",
+        "bytes": 1566,
+        "sha256": "0ad08966368ad3558337bc71548d79bc2e09d35eeae3e9d118a8f4f93b366822",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/106043fcd1b37d4a69a09f21e9b0258c8469045d3d3cacf9884a3a687dee5f42.json",
+        "bytes": 659,
+        "sha256": "106043fcd1b37d4a69a09f21e9b0258c8469045d3d3cacf9884a3a687dee5f42",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/b26df127522639acadaa7a7eb1790a17391ac91f32d4928d3d84435e38680ebe.json",
+        "bytes": 715,
+        "sha256": "b26df127522639acadaa7a7eb1790a17391ac91f32d4928d3d84435e38680ebe",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/b765a490fcbba13d8e0ced4765535b38d050d66a104edf0a5bfe09da0f711660.json",
+        "bytes": 1275,
+        "sha256": "b765a490fcbba13d8e0ced4765535b38d050d66a104edf0a5bfe09da0f711660",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/d047abfa5aa9c5512fce87377a4416e2d5549225f4546488d4ba18a8f272fc95.json",
+        "bytes": 1629,
+        "sha256": "d047abfa5aa9c5512fce87377a4416e2d5549225f4546488d4ba18a8f272fc95",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/eaa3893aab3b2a1a77ea780019933212fd6393a98f801f06d6b3ec5cced7e4bd.json",
+        "bytes": 952,
+        "sha256": "eaa3893aab3b2a1a77ea780019933212fd6393a98f801f06d6b3ec5cced7e4bd",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/eb66bd1209c13db8593f43e0dc6b204fde34de82d3c9a08199c47b8bf1182ea2.json",
+        "bytes": 953,
+        "sha256": "eb66bd1209c13db8593f43e0dc6b204fde34de82d3c9a08199c47b8bf1182ea2",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088.json",
+        "bytes": 39733,
+        "sha256": "ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "_typos.toml"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/efd8a621b007092a3eea7aa42cd31814383355012ee51cb313623e872e587f3d.json",
+        "bytes": 765,
+        "sha256": "efd8a621b007092a3eea7aa42cd31814383355012ee51cb313623e872e587f3d",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/f713979327caa2ae65ee15aff49c6e8ae90e891380301de90f908d2469cb3b35.json",
+        "bytes": 671,
+        "sha256": "f713979327caa2ae65ee15aff49c6e8ae90e891380301de90f908d2469cb3b35",
+        "source_sha": "b928db54caf42f9342e3f03afe998d7c49ffecfc",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/528b732d5e3610ba1f3dc6ecdc075469e3efd40df3408f2dd8ce774c28491655.json",
+        "bytes": 2293,
+        "sha256": "528b732d5e3610ba1f3dc6ecdc075469e3efd40df3408f2dd8ce774c28491655",
+        "source_sha": "a3078e97caf9f6f6c0bc7770918af8bf02858701",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/a6966756b4e2368e36b7c71a475017ba497375d6948e9409398c7bd9a450a70c.json",
+        "bytes": 6075,
+        "sha256": "a6966756b4e2368e36b7c71a475017ba497375d6948e9409398c7bd9a450a70c",
+        "source_sha": "a3078e97caf9f6f6c0bc7770918af8bf02858701",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/b11fe4e2e349864640bdc3391902aefa997d57c7027ff23717902f01fa68f949.json",
+        "bytes": 1550,
+        "sha256": "b11fe4e2e349864640bdc3391902aefa997d57c7027ff23717902f01fa68f949",
+        "source_sha": "a3078e97caf9f6f6c0bc7770918af8bf02858701",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+        "bytes": 161,
+        "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+        "source_sha": "a3078e97caf9f6f6c0bc7770918af8bf02858701",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json"
+      },
+      {
+        "path": "research/qualification/v01-agent-review-2026-12-13/patch-coverage.json",
+        "bytes": 718,
+        "sha256": "9f1956d310ace65858751ef53914aa698d0c88c4fe40dabe96876555661f99c3",
+        "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "conductor/work-packages/WP-V01-AGENT-REVIEW-01.json"
+      },
+      {
+        "path": "research/qualification/venom-source-contracts-2026-12-13/python-patch-coverage.json",
+        "bytes": 1561,
+        "sha256": "ff2cdd2b09c0a6e74cc308c05a42929bba313549422839d754ada63c8e606786",
+        "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+        "findings": [
+          "missing_eof_newline"
+        ],
+        "reference_basis": "prior_digest",
+        "reference": "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json"
+      }
+    ],
+    "changed_format_exemptions": false
+  },
+  "alint": {
+    "version": "0.24.0",
+    "release_action": "1fad28781688a54ab2c158e8fe31577298437383",
+    "cosign_installer": "881c63bd87e38389154debd8331404ce7ca8a3ab",
+    "cosign_version": "3.1.7",
+    "cosign_blob_checks": [
+      "keyless",
+      "kms"
+    ],
+    "signed_checksums_identity": "https://github.com/asamarts/alint/.github/workflows/release.yml@refs/tags/v0.24.0",
+    "release_checksums_sha256": "ba7fded2594ef71127ffac9feec60c45d12da552e638a4033d74bc84de876aae",
+    "signature_bundle_sha256": "d829d3bfbb4b53efce9167db8d7a2e44f396e4c37332aaa85cf848cfdc38f1fb",
+    "binary_sha256": "a63801774d0fc1de4c1aec5c4b8ba0decbab3719295c11a5934f66b610886bc2",
+    "sarif_sha256": "86882b886e2c49e913b052044a2277efde9605edd96fc27949ff0ca166a1b681",
+    "native_controls": {
+      "native_positive_control": true,
+      "advisory_warning_preserved": true,
+      "error_finding_fails": true,
+      "analysis_failure_fails": true,
+      "invalid_configuration_fails": true,
+      "installed_binary_matches_pinned_archive": true
+    },
+    "notes": 11,
+    "warnings": [
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "line": 66,
+        "target": ".github/workflows/reusable-discovery-intake.yml"
+      },
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "line": 168,
+        "target": ".github/workflows/reusable-silver-normalize.yml"
+      },
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "line": 177,
+        "target": ".github/workflows/reusable-graphrag-build.yml"
+      },
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "line": 189,
+        "target": ".github/workflows/reusable-analysis-tranche.yml"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "line": 85,
+        "target": ".github/workflows/catalogue-source-refresh.yml"
+      },
+      {
+        "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+        "line": 24,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      },
+      {
+        "path": ".github/workflows/t01-t07-qualification.yml",
+        "line": 81,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      },
+      {
+        "path": ".github/workflows/t02-selected40-bundle-check.yml",
+        "line": 49,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      },
+      {
+        "path": ".github/workflows/t03-t04-qualification.yml",
+        "line": 85,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      },
+      {
+        "path": ".github/workflows/t05-v01-v02-qualification.yml",
+        "line": 93,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      },
+      {
+        "path": ".github/workflows/t06-pgx-qualification.yml",
+        "line": 77,
+        "target": ".github/workflows/reusable-python-qualification.yml"
+      }
+    ],
+    "errors": 0,
+    "initial_download_recovered_http": 503
+  },
+  "repohealth": {
+    "version": "0.5.3",
+    "tag": "v0.1.0-alpha.1",
+    "tag_revision": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "reports": {
+      "preflight": {
+        "observed_utc": "2026-12-27T09:42:04Z",
+        "tree": "792d1f5ddfbc3015a84c027eda8d5d78d30e967a",
+        "tags_visible": 0,
+        "native_checks": 36,
+        "score": 81,
+        "max_score": 100,
+        "files_analyzed": 3727,
+        "report_sha256": "cd195d1addf73410adf0221c4dcd61f76f53bb71597417f9d553b8ff3163a838"
+      },
+      "tagged": {
+        "observed_utc": "2026-12-27T09:42:56Z",
+        "tree": "792d1f5ddfbc3015a84c027eda8d5d78d30e967a",
+        "tags_visible": 1,
+        "native_checks": 36,
+        "score": 83,
+        "max_score": 100,
+        "files_analyzed": 3727,
+        "report_sha256": "5ab90b4dbe56e93a0c535f3a1a6e7630aea849d25e12ad9b9dbe2b526453eaa4"
+      },
+      "retired": {
+        "observed_utc": "2026-12-27T09:45:57Z",
+        "tree": "b6683022e6c97efe99fadcad6694c754cdc48758",
+        "tags_visible": 1,
+        "native_checks": 36,
+        "score": 83,
+        "max_score": 100,
+        "files_analyzed": 3729,
+        "report_sha256": "e1ac839f904f6d094687810972cf296c4968a3b29fffbc44cca3decf92437d81"
+      }
+    },
+    "tag_only_change": "ACT-04",
+    "controls": {
+      "readme_present_detected": true,
+      "readme_absent_detected": true,
+      "nonexistent_path_fails": true,
+      "archive_checksum_verified": true
+    },
+    "binary_sha256": "906a3a7350950368c5118252d74e0c368b59d66166b3fc8a92c12f66c36704ff"
+  },
+  "scientific_admission": false,
+  "release": false,
+  "provider_acceptance": false,
+  "later_observation": {
+    "workflow_id": 445754373,
+    "state": "active",
+    "updated_at": "2026-12-27T09:41:30Z",
+    "source_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "event": "push",
+    "run_id": 52090791610,
+    "prior_consumer": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "workflow_conclusion": "failure",
+    "failed_jobs": {
+      "universal_health": 161068856148,
+      "opengrep": 161068856428
+    },
+    "source_assessment": "Prior workflow invocation. The changed shared consumer requires separate acceptance."
+  }
+}
