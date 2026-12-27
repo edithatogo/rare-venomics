@@ -1,6 +1,7 @@
 """Offline fixtures for fixed-source metadata qualification and private failure paths."""
 
 import copy
+import hashlib
 import io
 import json
 import os
@@ -10,7 +11,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -513,7 +514,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         with patch.dict(inv.LIMITS, max_line_bytes=1):
             self.assertEqual(inv.read_rows(path), ([], False))
 
-    def native_case(self, exit_code, timed_out, all_sources):
+    def native_case(self, exit_code, timed_out, all_sources, *, qualify_payloads=False):
         process = NativeProcess(exit_code, timed_out)
 
         def start(command, **kwargs):
@@ -539,7 +540,9 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             redirect_stdout(stdout),
             redirect_stderr(stderr),
         ):
-            inv.enumerate_sources(ROOT, self.work, self.sources, receipt)
+            inv.enumerate_sources(
+                ROOT, self.work, self.sources, receipt, qualify_payloads=qualify_payloads
+            )
         compiler.assert_called_once_with(
             ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
         )
@@ -567,6 +570,35 @@ class BronzeSourceInventoryTests(unittest.TestCase):
                 receipt = self.native_case(2, timed_out, False)
                 self.assertEqual(receipt["status"], "partial_metadata_inventory")
                 self.assertEqual(receipt["complete_primary_response_count"], 1)
+
+    def test_default_native_inventory_never_requests_payload_qualification(self):
+        with patch.object(inv, "qualify_pxd016503") as qualify:
+            receipt = self.native_case(0, False, True)
+        qualify.assert_not_called()
+        self.assertNotIn("payload_qualification", receipt)
+        self.assertNotIn("temporary_originals_cleanup_complete", receipt)
+
+    def test_optional_qualification_reuses_live_native_cache_before_cleanup(self):
+        def qualify(work, metadata, receipt):
+            self.assertEqual(work, self.work)
+            self.assertTrue((work / "cache").is_dir())
+            self.assertTrue((work / "native-output" / "requests.jsonl").is_file())
+            self.assertEqual(metadata["source_id"], "PXD016503")
+            self.assertEqual(metadata["status"], "complete_primary_response_enumerated")
+            self.assertIs(
+                metadata,
+                next(row for row in receipt["records"] if row["source_id"] == "PXD016503"),
+            )
+            (work / "temporary-object").write_bytes(SYNTHETIC_OPAQUE_MARKER.encode())
+            receipt["payload_qualification"] = {"status": "qualified"}
+
+        with patch.object(inv, "qualify_pxd016503", side_effect=qualify) as requested:
+            receipt = self.native_case(0, False, False, qualify_payloads=True)
+        requested.assert_called_once()
+        self.assertEqual(receipt["status"], "partial_metadata_inventory")
+        self.assertEqual(receipt["complete_primary_response_count"], 1)
+        self.assertEqual(receipt["payload_qualification"]["status"], "qualified")
+        self.assertTrue(receipt["temporary_originals_cleanup_complete"])
 
     def test_runtime_and_launch_failures_clean_private_work(self):
         for runtime in (SYNTHETIC_OPAQUE_MARKER, RUNTIME):
@@ -766,6 +798,725 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertFalse((target / "receipt.json").exists())
 
 
+class Pxd016503QualificationTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.work = self.base / "private-work"
+        self.fixture()
+
+    def fixture(self):
+        """Invent tiny originals and original metadata; never contact a provider."""
+        self.work.mkdir(exist_ok=True)
+        (self.work / "cache").mkdir(exist_ok=True)
+        (self.work / "native-output").mkdir(exist_ok=True)
+        self.project = {
+            "accession": "PXD016503",
+            "license": "Creative Commons Public Domain (CC0)",
+            "contacts": [SYNTHETIC_OPAQUE_MARKER],
+        }
+        self.raw_files, self.payloads, selection = [], {}, []
+        for index in range(12):
+            payload = f"invented original {index:02d}\n".encode()
+            name = f"{SYNTHETIC_OPAQUE_MARKER}-{index:02d}.raw"
+            url = "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2020/01/PXD016503/" + name
+            checksum = hashlib.sha1(payload, usedforsecurity=False).hexdigest()
+            if index == 0:
+                checksum = checksum.upper()
+            source = {
+                "projectAccessions": ["PXD016503"],
+                "fileName": name,
+                "publicFileLocations": [{"value": url}],
+                "fileSizeBytes": len(payload),
+                "checksum": checksum,
+                "fileCategory": {"value": "RAW" if index < 6 else "SEARCH"},
+            }
+            opaque = inv.acquisition.digest(inv.encoded(["PXD016503", name, [url]]))
+            selection.append(
+                {
+                    "opaque_object_id": opaque,
+                    "source_record_sha256": inv.acquisition.digest(inv.encoded(source)),
+                    "source_size_bytes": len(payload),
+                    "source_checksum": checksum,
+                    "source_checksum_declared": True,
+                    "source_checksum_algorithm": None,
+                    "source_file_category": source["fileCategory"]["value"],
+                    "filename_and_locations_disclosed": False,
+                    "download_verified": False,
+                }
+            )
+            self.raw_files.append(source)
+            self.payloads[opaque] = payload
+        self.contract = {
+            "source_id": "PXD016503",
+            "selection": selection,
+            "selected_count": 12,
+            "selected_bytes": sum(map(len, self.payloads.values())),
+            "project_response": {
+                "size_bytes": len(inv.encoded(self.project)),
+                "sha256": inv.acquisition.digest(inv.encoded(self.project)),
+            },
+            "rights": {
+                "source_license_value_sha256": inv.acquisition.digest(
+                    inv.encoded(self.project["license"])
+                ),
+            },
+            "prior_evidence": {
+                "projection_sha256": inv.acquisition.digest(
+                    json.dumps(selection, sort_keys=True, separators=(",", ":")).encode()
+                ),
+            },
+            "limits": {
+                "max_selected_bytes": 4_000_000_000,
+                "max_object_bytes": 279_922_303,
+                "reserve_bytes": 2_000_000_000,
+                "qualification_timeout_seconds": 900,
+                "object_timeout_seconds": 480,
+                "retries": 1,
+            },
+        }
+        self.metadata = {
+            "source_id": "PXD016503",
+            "status": "complete_primary_response_enumerated",
+            "files": copy.deepcopy(selection),
+            "payloads_downloaded": False,
+        }
+        self.write_responses()
+
+    def write_responses(self):
+        requests = []
+        for url, value in (
+            (inv.endpoint("PXD016503"), self.project),
+            (inv.endpoint("PXD016503", True), self.raw_files),
+        ):
+            raw = inv.encoded(value)
+            key = inv.acquisition.digest(url.encode())
+            (self.work / "cache" / (key + ".body")).write_bytes(raw)
+            requests.append(
+                {
+                    "url": url,
+                    "final_url": url,
+                    "request_id": key,
+                    "http_status": 200,
+                    "error": None,
+                    "cache_object": key + ".body",
+                    "cache_reused": False,
+                    "bytes": len(raw),
+                    "sha256": inv.acquisition.digest(raw),
+                }
+            )
+        (self.work / "native-output" / "requests.jsonl").write_bytes(b"".join(map(line, requests)))
+
+    def download(self, source, path, batch, *, observations=None):
+        self.assertEqual(source.accession, "PXD016503")
+        self.assertEqual(path, self.work / "temporary-object")
+        self.assertFalse(path.exists())
+        self.assertEqual(batch.batch_id, "pxd016503-byte-qualification")
+        self.assertEqual(batch.adapter, "fixed-pride-object")
+        self.assertEqual(batch.sources, (source,))
+        self.assertEqual(batch.batch_sha256, inv.PXD016503_CONTRACT_SHA256)
+        self.assertEqual(batch.ledger_sha256, self.contract["prior_evidence"]["projection_sha256"])
+        self.assertIsNone(source.expected_sha256)
+        self.assertEqual(
+            batch.limits,
+            {"max_object_bytes": 279_922_303, "timeout_seconds": 480, "retries": 1},
+        )
+        payload = self.payloads[source.name]
+        self.assertIsInstance(observations, list)
+        observations.append({"number": 1, "received_bytes": len(payload)})
+        path.write_bytes(payload)
+        return source.url
+
+    def qualify(self, *, downloader=None, free=10_000_000_000, clock=None):
+        report = {}
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with (
+            patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+            patch.object(
+                inv.acquisition, "download", side_effect=downloader or self.download
+            ) as get,
+            patch.object(inv.shutil, "disk_usage") as disk,
+            patch.object(inv.time, "monotonic", return_value=100, side_effect=clock),
+            redirect_stdout(stdout),
+            redirect_stderr(stderr),
+        ):
+            disk.return_value.free = free
+            inv.qualify_pxd016503(self.work, self.metadata, report)
+        self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(report).decode())
+        self.assertFalse((self.work / "temporary-object").exists())
+        return report["payload_qualification"], get
+
+    def test_real_contract_binds_complete_selection_and_separate_checksum_evidence(self):
+        contract = inv.load_pxd016503_contract(ROOT)
+        self.assertEqual(contract["source_id"], "PXD016503")
+        self.assertEqual((contract["selected_count"], len(contract["selection"])), (12, 12))
+        self.assertEqual(contract["selected_bytes"], 1_900_055_265)
+        self.assertEqual(
+            sum(row["source_size_bytes"] for row in contract["selection"]), 1_900_055_265
+        )
+        self.assertEqual(len({row["opaque_object_id"] for row in contract["selection"]}), 12)
+        compact = json.dumps(contract["selection"], sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(
+            inv.acquisition.digest(compact),
+            "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4",
+        )
+        self.assertNotEqual(
+            inv.acquisition.digest(inv.encoded(contract["selection"])),
+            inv.acquisition.digest(compact),
+        )
+        self.assertIn(inv.PXD016503_CONTRACT, inv.CODE)
+        self.assertEqual(contract["prior_evidence"]["artifact_id"], 17850522824)
+        self.assertIsNone(contract["checksum_comparison"]["provider_checksum_algorithm"])
+        self.assertFalse(contract["checksum_comparison"]["provider_checksum_algorithm_explicit"])
+        self.assertEqual(contract["limits"]["max_object_bytes"], 279_922_303)
+        for row in contract["selection"]:
+            self.assertIsNone(row["source_checksum_algorithm"])
+            self.assertFalse(row["download_verified"])
+            self.assertFalse(row["filename_and_locations_disclosed"])
+            self.assertNotIn("fileName", row)
+            self.assertNotIn("publicFileLocations", row)
+        for key in (
+            "contents_reviewed",
+            "disclosure_approved",
+            "publication",
+            "full_source_backup_complete",
+            "scientific_admission",
+        ):
+            self.assertFalse(contract[key])
+
+    def test_contract_byte_change_is_rejected_before_dependent_records(self):
+        root = self.base / "source"
+        path = root / inv.PXD016503_CONTRACT
+        path.parent.mkdir(parents=True)
+        path.write_bytes((ROOT / inv.PXD016503_CONTRACT).read_bytes() + b" ")
+        with patch.object(inv, "load_input") as inputs:
+            with self.assertRaisesRegex(ValueError, "reviewed receipt changed"):
+                inv.load_pxd016503_contract(root)
+        inputs.assert_not_called()
+
+    def test_contract_selection_rights_and_venom_classification_fail_closed(self):
+        original = json.loads((ROOT / inv.PXD016503_CONTRACT).read_bytes())
+        terms = {
+            "matched_accession": "PXD016503",
+            "label": original["rights"]["label"],
+            "sha256": original["project_response"]["sha256"],
+            "url": inv.endpoint("PXD016503"),
+            "status": 200,
+        }
+        changes = (
+            ("count", "fixed payload contract differs"),
+            ("duplicate", "fixed payload contract differs"),
+            ("bytes", "fixed payload contract differs"),
+            ("source", "fixed payload contract differs"),
+            ("rights-label", "fixed payload rights binding differs"),
+            ("rights-response", "fixed payload rights binding differs"),
+            ("rights-status", "fixed payload rights binding differs"),
+            ("human", "fixed payload source classification differs"),
+            ("cohort", "fixed payload source classification differs"),
+        )
+        for change, message in changes:
+            with self.subTest(change=change):
+                contract, declaration = copy.deepcopy(original), copy.deepcopy(terms)
+                source = {
+                    "source_id": "PXD016503",
+                    "human_clinical_source": False,
+                    "cohort_class": "venom_only",
+                }
+                if change == "count":
+                    contract["selected_count"] = 11
+                elif change == "duplicate":
+                    contract["selection"][1] = copy.deepcopy(contract["selection"][0])
+                elif change == "bytes":
+                    contract["selected_bytes"] += 1
+                elif change == "source":
+                    contract["source_id"] = "PXD021060"
+                elif change == "rights-label":
+                    declaration["label"] = "unknown"
+                elif change == "rights-response":
+                    declaration["sha256"] = "0" * 64
+                elif change == "rights-status":
+                    declaration["status"] = 404
+                elif change == "human":
+                    source["human_clinical_source"] = True
+                else:
+                    source["cohort_class"] = "clinical"
+                rights = {"records": [{"source_id": "PXD016503", "project_terms": declaration}]}
+                with (
+                    patch.object(inv.acquisition, "record", side_effect=[contract, rights]),
+                    patch.object(inv, "load_input", return_value=[source]),
+                ):
+                    with self.assertRaisesRegex(ValueError, message):
+                        inv.load_pxd016503_contract(ROOT)
+
+    def test_exact_selection_resolves_only_opaque_local_names_and_bound_https_routes(self):
+        selected = inv.select_pxd016503(self.work, self.metadata, self.contract)
+        self.assertEqual(len(selected), 12)
+        self.assertEqual(
+            sum(source.expected_bytes or 0 for source, _ in selected),
+            self.contract["selected_bytes"],
+        )
+        for index, (source, pin) in enumerate(selected):
+            self.assertEqual(source.name, self.contract["selection"][index]["opaque_object_id"])
+            self.assertEqual(source.expected_bytes, len(self.payloads[source.name]))
+            self.assertIsNone(source.expected_sha256)
+            self.assertEqual(
+                source.url,
+                self.raw_files[index]["publicFileLocations"][0]["value"].replace(
+                    "ftp://", "https://", 1
+                ),
+            )
+            self.assertEqual(pin, self.contract["selection"][index])
+
+    def test_routes_require_one_exact_provider_object(self):
+        row = copy.deepcopy(self.raw_files[0])
+        original = row["publicFileLocations"][0]["value"]
+        row["publicFileLocations"].append({"value": original.replace("ftp://", "https://", 1)})
+        self.assertEqual(inv.pxd016503_url(row), original.replace("ftp://", "https://", 1))
+        invalid = (
+            [],
+            [{"value": original.replace("ftp.pride.ebi.ac.uk", "example.invalid")}],
+            [{"value": original.replace("ftp://", "http://", 1)}],
+            [{"value": original.replace("PXD016503", "PXD021060")}],
+            [{"value": original + "?download=1"}],
+            [{"value": original + "#fragment"}],
+            [{"value": original.replace("ftp.pride.ebi.ac.uk", "ftp.pride.ebi.ac.uk:443")}],
+            [{"value": original.replace("/2020/01/", "/2020/../")}],
+            [{"value": original + ".different"}],
+            [{"value": original}, {"value": original.replace("/2020/01/", "/2020/02/")}],
+        )
+        for locations in invalid:
+            with self.subTest(locations=locations):
+                row["publicFileLocations"] = locations
+                with self.assertRaisesRegex(ValueError, "fixed payload route differs"):
+                    inv.pxd016503_url(row)
+        for name in ("", ".", "..", "parent/file.raw", "parent\\file.raw"):
+            with self.subTest(name=name):
+                row = copy.deepcopy(self.raw_files[0])
+                row["fileName"] = name
+                with self.assertRaisesRegex(ValueError, "fixed payload route differs"):
+                    inv.pxd016503_url(row)
+
+    def test_selection_rejects_changed_metadata_project_and_original_rows(self):
+        for change in (
+            "status",
+            "accession",
+            "pin",
+            "project",
+            "license",
+            "raw-row",
+            "missing-file",
+            "byte-total",
+            "object-bound",
+        ):
+            with self.subTest(change=change):
+                self.fixture()
+                if change == "status":
+                    self.metadata["status"] = "metadata_qualification_failed"
+                elif change == "accession":
+                    self.metadata["source_id"] = "PXD021060"
+                elif change == "pin":
+                    self.metadata["files"][0]["source_size_bytes"] += 1
+                elif change == "project":
+                    self.project["accession"] = "PXD021060"
+                elif change == "license":
+                    self.contract["rights"]["source_license_value_sha256"] = "0" * 64
+                elif change == "raw-row":
+                    self.raw_files[0]["fileSizeBytes"] += 1
+                elif change == "missing-file":
+                    self.raw_files.pop()
+                elif change == "byte-total":
+                    self.contract["selected_bytes"] += 1
+                else:
+                    self.contract["limits"]["max_object_bytes"] = 1
+                self.write_responses()
+                with patch.object(inv.acquisition, "download") as get:
+                    with self.assertRaises(ValueError):
+                        inv.select_pxd016503(self.work, self.metadata, self.contract)
+                get.assert_not_called()
+
+    def test_truncated_native_request_checkpoint_prevents_selection(self):
+        path = self.work / "native-output" / "requests.jsonl"
+        with path.open("ab") as stream:
+            stream.write(b'{"unfinished":')
+        with self.assertRaisesRegex(ValueError, "fixed payload request checkpoint incomplete"):
+            inv.select_pxd016503(self.work, self.metadata, self.contract)
+
+    def test_twelve_byte_observations_keep_unknown_algorithm_and_all_admission_holds(self):
+        original_projection = copy.deepcopy(self.metadata["files"])
+        qualification, get = self.qualify()
+        self.assertEqual(get.call_count, 12)
+        self.assertEqual(qualification["status"], "qualified")
+        self.assertEqual(qualification["qualified_count"], 12)
+        self.assertEqual(qualification["qualified_bytes"], self.contract["selected_bytes"])
+        self.assertEqual(self.metadata["files"], original_projection)
+        self.assertTrue(self.metadata["payloads_downloaded"])
+        for index, row in enumerate(qualification["attempts"]):
+            payload = self.payloads[row["opaque_object_id"]]
+            self.assertEqual(row["observed_sha256"], hashlib.sha256(payload).hexdigest())
+            self.assertEqual(
+                row["computed_sha1"], hashlib.sha1(payload, usedforsecurity=False).hexdigest()
+            )
+            self.assertEqual(row["file_bytes_at_cleanup"], len(payload))
+            self.assertEqual(row["transferred_bytes"], len(payload))
+            self.assertEqual(
+                row["transfer_attempts"], [{"number": 1, "received_bytes": len(payload)}]
+            )
+            self.assertEqual(row["source_checksum"], original_projection[index]["source_checksum"])
+            self.assertTrue(row["provider_literal_matches_computed_sha1"])
+            self.assertIsNone(row["source_checksum_algorithm"])
+            self.assertTrue(row["download_attempted"])
+            self.assertTrue(row["temporary_object_removed"])
+            self.assertNotIn("expected_sha256", row)
+            self.assertNotIn("independent_hash_match", row)
+        for key in (
+            "contents_reviewed",
+            "disclosure_approved",
+            "publication",
+            "full_source_backup_complete",
+            "scientific_admission",
+            "provider_checksum_algorithm_explicit",
+        ):
+            self.assertFalse(qualification[key])
+
+    def test_one_failed_transfer_or_comparison_preserves_other_eleven_receipts(self):
+        first = self.contract["selection"][0]["opaque_object_id"]
+        for failure, expected_code in (
+            ("transport", "unexpected_error"),
+            ("size", "payload_size_mismatch"),
+            ("checksum", "payload_checksum_comparison_mismatch"),
+        ):
+            with self.subTest(failure=failure):
+                self.fixture()
+
+                def download(source, path, batch, *, observations=None, failure_kind=failure):
+                    if source.name != first:
+                        return self.download(source, path, batch, observations=observations)
+                    payload = self.payloads[source.name]
+                    if failure_kind == "transport":
+                        observations.append({"number": 1, "received_bytes": 3})
+                        path.write_bytes(payload[:3])
+                        raise OSError(SYNTHETIC_OPAQUE_MARKER)
+                    raw = payload[:-1] if failure_kind == "size" else b"X" + payload[1:]
+                    observations.append({"number": 1, "received_bytes": len(raw)})
+                    path.write_bytes(raw)
+                    return source.url
+
+                qualification, get = self.qualify(downloader=download)
+                self.assertEqual(get.call_count, 12)
+                self.assertEqual(qualification["status"], "incomplete")
+                self.assertEqual(qualification["qualified_count"], 11)
+                self.assertEqual(
+                    qualification["qualified_bytes"],
+                    self.contract["selected_bytes"] - len(self.payloads[first]),
+                )
+                failed, *succeeded = qualification["attempts"]
+                self.assertEqual(failed["error_code"], expected_code)
+                self.assertEqual(failed["failure_stage"], "payload_measurement")
+                self.assertEqual(failed["status"], "failed")
+                self.assertTrue(all(row["status"] == "qualified" for row in succeeded))
+                self.assertTrue(
+                    all(row["temporary_object_removed"] for row in qualification["attempts"])
+                )
+                self.assertTrue(self.metadata["payloads_downloaded"])
+                if failure == "checksum":
+                    self.assertFalse(failed["provider_literal_matches_computed_sha1"])
+                    self.assertIn("observed_sha256", failed)
+                else:
+                    self.assertNotIn("observed_sha256", failed)
+
+    def test_disk_and_elapsed_time_holds_do_not_start_any_transfer(self):
+        for failure in ("disk", "deadline"):
+            with self.subTest(failure=failure):
+                self.fixture()
+                qualification, get = self.qualify(
+                    free=0 if failure == "disk" else 10_000_000_000,
+                    clock=[100] + [1001] * 12 if failure == "deadline" else None,
+                )
+                get.assert_not_called()
+                self.assertEqual(qualification["status"], "incomplete")
+                self.assertEqual(qualification["qualified_count"], 0)
+                self.assertEqual(qualification["qualified_bytes"], 0)
+                self.assertEqual(len(qualification["attempts"]), 12)
+                expected = "payload_disk_reserve" if failure == "disk" else "payload_time_budget"
+                self.assertTrue(
+                    all(row["error_code"] == expected for row in qualification["attempts"])
+                )
+                self.assertTrue(
+                    all(not row["download_attempted"] for row in qualification["attempts"])
+                )
+                self.assertFalse(self.metadata["payloads_downloaded"])
+
+    def test_hashing_deadline_removes_received_object_and_records_remaining_holds(self):
+        qualification, get = self.qualify(clock=[100, 100] + [1001] * 12)
+        self.assertEqual(get.call_count, 1)
+        self.assertEqual(qualification["status"], "incomplete")
+        self.assertEqual(qualification["qualified_count"], 0)
+        self.assertTrue(self.metadata["payloads_downloaded"])
+        first, *remaining = qualification["attempts"]
+        self.assertTrue(first["download_attempted"])
+        self.assertEqual(first["error_code"], "payload_time_budget")
+        self.assertTrue(first["temporary_object_removed"])
+        self.assertNotIn("observed_sha256", first)
+        self.assertTrue(all(not row["download_attempted"] for row in remaining))
+
+    def test_contract_and_selection_failures_preserve_closed_receipts_without_transfer(self):
+        for target, message, stage, code in (
+            (
+                "load_pxd016503_contract",
+                "fixed payload contract differs",
+                "payload_contract",
+                "payload_contract_mismatch",
+            ),
+            (
+                "select_pxd016503",
+                "fixed payload selection differs",
+                "payload_selection",
+                "payload_selection_mismatch",
+            ),
+        ):
+            with self.subTest(stage=stage):
+                report = {}
+                with (
+                    patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                    patch.object(inv, target, side_effect=inv.InventoryValidationError(message)),
+                    patch.object(inv.acquisition, "download") as get,
+                ):
+                    inv.qualify_pxd016503(self.work, self.metadata, report)
+                get.assert_not_called()
+                qualification = report["payload_qualification"]
+                self.assertEqual(qualification["status"], "failed")
+                self.assertEqual(qualification["attempts"], [])
+                self.assertEqual(qualification["failure_stage"], stage)
+                self.assertEqual(qualification["error_code"], code)
+                self.assertFalse(self.metadata["payloads_downloaded"])
+
+    def test_real_transport_preserves_retry_bytes_after_deleted_or_empty_output(self):
+        for mode in ("partial-retry", "oversize"):
+            with self.subTest(mode=mode):
+                self.fixture()
+                first_pin = self.contract["selection"][0]
+                first_url = self.raw_files[0]["publicFileLocations"][0]["value"].replace(
+                    "ftp://", "https://", 1
+                )
+                transferred = (
+                    b"part"
+                    if mode == "partial-retry"
+                    else self.payloads[first_pin["opaque_object_id"]] + b"x"
+                )
+                response = io.BytesIO(b"" if mode == "partial-retry" else transferred)
+                response.geturl = lambda url=first_url: url
+                response.getcode = lambda: 200
+                if mode == "partial-retry":
+                    response.read = Mock(
+                        side_effect=[transferred, OSError(SYNTHETIC_OPAQUE_MARKER)]
+                    )
+                seen = {}
+
+                def request(url, *, timeout, first=first_url, body=response, counts=seen):
+                    self.assertIsInstance(url, str)
+                    self.assertGreater(timeout, 0)
+                    counts[url] = counts.get(url, 0) + 1
+                    if url == first and counts[url] == 1:
+                        return body
+                    raise OSError(SYNTHETIC_OPAQUE_MARKER)
+
+                report = {}
+                stdout, stderr = io.StringIO(), io.StringIO()
+                with (
+                    patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                    patch.object(inv.acquisition.urllib.request, "build_opener") as build,
+                    patch.object(inv.shutil, "disk_usage") as disk,
+                    redirect_stdout(stdout),
+                    redirect_stderr(stderr),
+                ):
+                    build.return_value.open.side_effect = request
+                    disk.return_value.free = 10_000_000_000
+                    inv.qualify_pxd016503(self.work, self.metadata, report)
+                self.assertEqual(build.call_count, 12)
+                self.assertTrue(
+                    all(
+                        isinstance(call.args[0], inv.acquisition.NoRedirect)
+                        for call in build.call_args_list
+                    )
+                )
+                expected_calls = 24 if mode == "partial-retry" else 23
+                self.assertEqual(build.return_value.open.call_count, expected_calls)
+                qualification = report["payload_qualification"]
+                self.assertEqual(qualification["status"], "incomplete")
+                self.assertEqual(qualification["qualified_count"], 0)
+                self.assertEqual(qualification["qualified_bytes"], 0)
+                first, *remaining = qualification["attempts"]
+                expected_transfers = [{"number": 1, "received_bytes": len(transferred)}]
+                if mode == "partial-retry":
+                    expected_transfers.append({"number": 2, "received_bytes": 0})
+                    self.assertNotIn("file_bytes_at_cleanup", first)
+                else:
+                    self.assertEqual(first["file_bytes_at_cleanup"], 0)
+                self.assertEqual(first["transfer_attempts"], expected_transfers)
+                self.assertEqual(first["transferred_bytes"], len(transferred))
+                self.assertTrue(first["temporary_object_removed"])
+                self.assertTrue(all(row["transferred_bytes"] == 0 for row in remaining))
+                self.assertTrue(self.metadata["payloads_downloaded"])
+                self.assertTrue(response.closed)
+                self.assertFalse((self.work / "temporary-object").exists())
+                self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(report).decode())
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires hosted Linux signal timers")
+    def test_wall_deadline_interrupts_blocking_io_and_restores_the_previous_handler(self):
+        self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+
+        def previous_handler(_number, _frame):
+            self.fail("the previous handler must not receive the qualification deadline")
+
+        previous = inv.signal.signal(inv.signal.SIGALRM, previous_handler)
+        try:
+            with inv.payload_deadline(5):
+                self.assertIs(inv.signal.getsignal(inv.signal.SIGALRM), inv.payload_timeout)
+            self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+            self.assertIs(inv.signal.getsignal(inv.signal.SIGALRM), previous_handler)
+            with self.assertRaisesRegex(RuntimeError, SYNTHETIC_OPAQUE_MARKER):
+                with inv.payload_deadline(5):
+                    raise RuntimeError(SYNTHETIC_OPAQUE_MARKER)
+            self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+            self.assertIs(inv.signal.getsignal(inv.signal.SIGALRM), previous_handler)
+            with self.assertRaisesRegex(ValueError, "fixed payload time budget exhausted"):
+                with inv.payload_deadline(0.02):
+                    inv.time.sleep(1)
+            self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+            self.assertIs(inv.signal.getsignal(inv.signal.SIGALRM), previous_handler)
+        finally:
+            inv.signal.setitimer(inv.signal.ITIMER_REAL, 0)
+            inv.signal.signal(inv.signal.SIGALRM, previous)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires hosted Linux signal timers")
+    def test_deadline_rejects_an_active_timer_or_missing_handler_without_changing_them(self):
+        cases = (
+            (0, (0.0, 0.0), inv.signal.SIG_DFL, "fixed payload time budget exhausted"),
+            (1, (0.5, 0.0), inv.signal.SIG_DFL, "fixed payload timer unavailable"),
+            (1, (0.0, 0.5), inv.signal.SIG_DFL, "fixed payload timer unavailable"),
+            (1, (0.0, 0.0), None, "fixed payload timer unavailable"),
+        )
+        for seconds, timer, handler, message in cases:
+            with (
+                self.subTest(seconds=seconds, timer=timer, handler=handler),
+                patch.object(inv.signal, "getitimer", return_value=timer),
+                patch.object(inv.signal, "getsignal", return_value=handler),
+                patch.object(inv.signal, "setitimer") as set_timer,
+                patch.object(inv.signal, "signal") as set_handler,
+            ):
+                with self.assertRaisesRegex(ValueError, message):
+                    with inv.payload_deadline(seconds):
+                        self.fail("unavailable deadline must not enter the payload body")
+                set_timer.assert_not_called()
+                set_handler.assert_not_called()
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "requires hosted Linux signal timers")
+    def test_actual_wall_timeout_keeps_partial_transfer_evidence_and_cleans_the_original(self):
+        self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+        previous = inv.signal.getsignal(inv.signal.SIGALRM)
+        self.contract["limits"]["qualification_timeout_seconds"] = 1.5
+
+        def blocked_download(source, path, batch, *, observations=None):
+            self.assertGreater(batch.limits["timeout_seconds"], 0)
+            observations.append({"number": 1, "received_bytes": 4})
+            path.write_bytes(b"part")
+            inv.time.sleep(5)
+            return source.url
+
+        report = {}
+        stdout, stderr = io.StringIO(), io.StringIO()
+        try:
+            with (
+                patch.object(inv, "load_pxd016503_contract", return_value=self.contract),
+                patch.object(inv.acquisition, "download", side_effect=blocked_download) as get,
+                patch.object(inv.shutil, "disk_usage") as disk,
+                redirect_stdout(stdout),
+                redirect_stderr(stderr),
+            ):
+                disk.return_value.free = 10_000_000_000
+                inv.qualify_pxd016503(self.work, self.metadata, report)
+            get.assert_called_once()
+            self.assertEqual(inv.signal.getitimer(inv.signal.ITIMER_REAL), (0.0, 0.0))
+            self.assertEqual(inv.signal.getsignal(inv.signal.SIGALRM), previous)
+            qualification = report["payload_qualification"]
+            self.assertEqual(qualification["status"], "incomplete")
+            self.assertEqual(qualification["qualified_count"], 0)
+            self.assertEqual(len(qualification["attempts"]), 12)
+            first, *remaining = qualification["attempts"]
+            self.assertEqual(first["error_code"], "payload_time_budget")
+            self.assertEqual(first["transferred_bytes"], 4)
+            self.assertEqual(first["file_bytes_at_cleanup"], 4)
+            self.assertTrue(first["temporary_object_removed"])
+            self.assertTrue(all(not row["download_attempted"] for row in remaining))
+            self.assertTrue(self.metadata["payloads_downloaded"])
+            self.assertFalse((self.work / "temporary-object").exists())
+            self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
+            self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(report).decode())
+        finally:
+            inv.signal.setitimer(inv.signal.ITIMER_REAL, 0)
+            inv.signal.signal(inv.signal.SIGALRM, previous)
+
+    def test_main_default_and_optional_result_are_separate_from_metadata_success(self):
+        cases = (
+            (False, None, "fixed_native_subset_enumerated", 0),
+            (True, "qualified", "fixed_native_subset_enumerated", 0),
+            (True, "incomplete", "fixed_native_subset_enumerated", 1),
+            (True, "failed", "fixed_native_subset_enumerated", 1),
+            (True, None, "fixed_native_subset_enumerated", 1),
+            (True, "qualified", "partial_metadata_inventory", 1),
+        )
+        for index, (requested, payload_status, metadata_status, expected) in enumerate(cases):
+            with self.subTest(
+                requested=requested, payload=payload_status, metadata=metadata_status
+            ):
+                destination = self.base / f"main-{index}.json"
+                command = [
+                    "--source-revision",
+                    REVISION,
+                    "--work-dir",
+                    str(self.base / f"main-work-{index}"),
+                    "--receipt",
+                    str(destination),
+                ]
+                if requested:
+                    command.append("--qualify-pxd016503")
+
+                def enumerate_sources(
+                    root,
+                    work,
+                    sources,
+                    receipt,
+                    *,
+                    qualify_payloads=False,
+                    expected_request=requested,
+                    result=payload_status,
+                    metadata_result=metadata_status,
+                ):
+                    self.assertEqual(root, ROOT)
+                    self.assertEqual(qualify_payloads, expected_request)
+                    self.assertEqual([row["source_id"] for row in sources], list(inv.SOURCE_IDS))
+                    receipt["status"] = metadata_result
+                    if result is not None:
+                        receipt["payload_qualification"] = {"status": result}
+
+                with (
+                    patch.object(inv, "require_source") as guard,
+                    patch.object(inv, "enumerate_sources", side_effect=enumerate_sources) as native,
+                ):
+                    self.assertEqual(inv.main(command), expected)
+                native.assert_called_once()
+                self.assertEqual(guard.call_count, 2)
+                receipt = json.loads(destination.read_bytes())
+                self.assertEqual(receipt["status"], metadata_status)
+                self.assertIn(inv.PXD016503_CONTRACT, receipt["source_bindings"])
+                self.assertFalse(receipt["publication"])
+                self.assertFalse(receipt["scientific_admission"])
+                self.assertFalse(receipt["full_source_backup_complete"])
+
+
 class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
     @staticmethod
     def workflow_job(job_id: str) -> tuple[str, str]:
@@ -796,6 +1547,12 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 "bronze-source-inventory",
             ),
             (
+                "bronze-source-metadata",
+                "qualify_pxd016503_bytes",
+                "scripts/bronze_source_inventory.py",
+                "bronze-source-inventory",
+            ),
+            (
                 "pride-search-evidence",
                 "inspect_pride_search_evidence",
                 "tools/hf-release/pride_search_evidence.py",
@@ -822,9 +1579,14 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 condition = " ".join(
                     job.split("    if: >-\n", 1)[1].split("\n    runs-on:", 1)[0].split()
                 )
+                selector = (
+                    "(inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes)"
+                    if job_id == "bronze-source-metadata"
+                    else f"inputs.{option}"
+                )
                 self.assertEqual(
                     condition,
-                    f"inputs.{option} && "
+                    selector + " && "
                     "github.repository_id == '1467227964' && "
                     "github.ref == 'refs/heads/main' && "
                     "github.event_name == 'workflow_dispatch'",
@@ -868,6 +1630,20 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 self.assertIn("github.sha", upload)
                 self.assertIn("github.run_id", upload)
                 self.assertIn("github.run_attempt", upload)
+
+    def test_fixed_payload_option_reuses_one_manual_read_only_metadata_job(self):
+        workflow, job = self.workflow_job("bronze-source-metadata")
+        self.assertEqual(workflow.count("\n  bronze-source-metadata:\n"), 1)
+        self.assertEqual(workflow.count("python scripts/bronze_source_inventory.py"), 1)
+        self.assertIn("timeout-minutes: ${{ inputs.qualify_pxd016503_bytes && 55 || 40 }}", job)
+        self.assertIn("PXD016503_BYTES: ${{ inputs.qualify_pxd016503_bytes }}", job)
+        self.assertIn("qualification=()", job)
+        self.assertIn('if [[ "$PXD016503_BYTES" == "true" ]]; then', job)
+        self.assertIn("qualification=(--qualify-pxd016503)", job)
+        self.assertIn('"${qualification[@]}"', job)
+        self.assertNotIn("--url", job)
+        self.assertNotIn("--accession", job)
+        self.assertNotIn("--upload", job)
 
     def test_actual_current_source_shell_stops_on_stale_or_failed_git(self) -> None:
         import os
