@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Receive deterministic A01–A08 reports against the exact checkout and run. Reconcile work-package reservations and qualify the A07 read-only routing preflight with complete case accounting. Preserve wider assurance work and every independent release and science gate.",
+  "objective": "Qualify public input declarations for four existing read-only hosted profiles. Bind eligibility to exact bytes without identifiers in diagnostics. Receive the fixed T05 aggregate reference refresh separately. Keep all prior assurance, privacy and scientific holds.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,7 +13,7 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/conductor-assurance-20261227",
+  "branch": "fix/public-qualification-20261227",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -57,7 +57,9 @@
     "Verify the existing Conductor revision and the latest stable Ponytail release by exact Git object and upstream URL in a fresh recursive clone. Retain the external source boundary. A checkout does not activate either plugin or its hooks.",
     "Serial transfer of only the Assurance and T09 package manifests to the existing T09 root integrator for the 25 December supplement archive. No change to assurance gates.",
     "Rebuild A01 and A03 review documents, distinguish A07 advisory findings from typed budget violations and bind all fourteen deterministic outputs to the provider run, UTC day and checkout. Require a successful job plus independent readback. Preserve diagnostics for failed runs.",
-    "Keep held and review reservations, reject path collisions and unknown states, and exercise pinned full-token preflight through trusted main. Record all over-budget cases, actual inference failures and abstentions. Require a matching model receipt. Do not authorise labels, rank changes or scientific admission."
+    "Keep held and review reservations, reject path collisions and unknown states, and exercise pinned full-token preflight through trusted main. Record all over-budget cases, actual inference failures and abstentions. Require a matching model receipt. Do not authorise labels, rank changes or scientific admission.",
+    "Version 2 manifest checks bind mode, canonical package and exact digest. Reject conflicting nested rights, incomplete track coverage, unguarded overlaps, safety violations and ambiguous JSON. Preserve full qualification controls, historical outputs, reviewed public-only formats and the separate T02 scope.",
+    "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh."
   ],
   "context": [
     "AGENTS.md",
@@ -284,7 +286,32 @@
         "scripts/tests/test_work_package_receiving_audit.py",
         "scripts/triage_route_evaluation.py",
         "scripts/triage_route_model.py",
-        "scripts/work_package_receiving_audit.py"
+        "scripts/work_package_receiving_audit.py",
+        ".github/workflows/reusable-python-qualification.yml",
+        ".github/workflows/t01-t07-qualification.yml",
+        ".github/workflows/t03-t04-qualification.yml",
+        ".github/workflows/t05-v01-v02-qualification.yml",
+        ".github/workflows/t06-pgx-qualification.yml",
+        "conductor/tracks/t01-sources/index.md",
+        "conductor/tracks/t03-comparison/plan.md",
+        "conductor/tracks/t04-hierarchical/plan.md",
+        "conductor/tracks/t05-multiomics/plan.md",
+        "conductor/tracks/t06-toxin/plan.md",
+        "research/qualification/hosted-qualification-receiving-2026-12-27/README.md",
+        "research/qualification/hosted-qualification-receiving-2026-12-27/review.json",
+        "research/qualification/hosted-qualification-receiving-2026-12-27/synthetic.json",
+        "scripts/qualification_manifest.py",
+        "scripts/t01_t07_qualification_runner.py",
+        "scripts/t03_t04_qualification_runner.py",
+        "scripts/t05_v01_v02_qualification_runner.py",
+        "scripts/t06_pgx_qualification_runner.py",
+        "scripts/tests/test_modular_workflows.py",
+        "scripts/tests/test_qualification_manifest.py",
+        "scripts/tests/test_t01_t07_qualification_runner.py",
+        "scripts/tests/test_t03_t04_qualification_runner.py",
+        "scripts/tests/test_t05_multiomics_reconcile.py",
+        "scripts/tests/test_t05_v01_v02_qualification_runner.py",
+        "scripts/tests/test_t06_pgx_qualification_runner.py"
       ]
     },
     {
@@ -588,6 +615,21 @@
       "kind": "execution",
       "path": "research/qualification/assurance-receiving-2026-12-27/observations.json",
       "sha256": "40cea9a564cc63caff3fe5df3ae0aff54230448c232895679af2d910086d5bfd"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/hosted-qualification-receiving-2026-12-27/README.md",
+      "sha256": "11767182e3c437f3212fe3ad8bf34e767c6efbdacdf3196ccd998ecc44dad39f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/hosted-qualification-receiving-2026-12-27/review.json",
+      "sha256": "9a360c1674c988a310e2793631397d57c53609eece182c7fd9d8e3a0ce125231"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/hosted-qualification-receiving-2026-12-27/synthetic.json",
+      "sha256": "ab18cfb777030a12d877dba173f5140a6d60d4a5fc2a4a4bd2a57c40185a0102"
     }
   ],
   "exclusions": [
@@ -652,6 +694,8 @@
     "PR447 first hosted source c2740afb3f2f856f2084dc1cf34846ba551d22d3 passed the focused routing suites and real GLiNER comparison. Strict50566485439 preserved its staged and commit-range scanner finding on the full public tokenizers source revision at continuation receipt line62; no credential or scientific input was present. The value-preserving upstream_source_revision representation clarifies current provenance. The original commit and native failure remain retained, and historical findings require the existing independently reviewed central nonsecret procedure and explicit consumer receiving, without local exceptions, scanner changes or history rewrite. The three native Ruff-only source/test corrections preserve behavior and require fresh exact-source checks.",
     "20 December receiving dependency: the all-branch history scan requires the independently reviewed central PR618 decision, but PR443 still owns the proposed package-record handoff. The genuine privacy prerequisite is therefore delivered separately as WP-ASSURANCE-PRIVACY-ADOPTION-01 / PR449, through the existing explicit prerequisite rule. Its four previously unreserved adoption paths and new manifest have a sole integrator and separate acceptance. This Assurance candidate does not reserve those four paths or alter competing branches; inherit protected main, preserve PR443 incoming metadata and retain all native/hosted receiving gates.",
     "Package 2 reconciliation (2026-12-26, observed main a97322e77e5b295cda967bfcc4a57fa911ea9ef4): WP-ASSURANCE-01 remains active for open issues #420, #418, #417, #416 and wider A01-A08 controls. Receipt records PR #468 (cd50f4d490fdb6e13d56f516781aa03f0728d90e) FAIR software advisory assessment pass run 51702552993 alongside PR #473 (1fda9bd06822dbafe39b375726d480682be2dab8) merge runs Strict CI 51748205161 (cancelled) and Publish reviewed medallion release 51748205485 (failure); those non-passing merge runs are retained explicitly and not treated as passes. No scientific admission or milestone promotion follows.",
-    "27 December 2026. Return both package-record paths from the T08 integrator after receiving #500. The root integrator also resumes the four reviewed routing source and test paths. The #445 development comparison is received. Issue adjudication, held-out evaluation and the disabled universal health job remain open. No scheduler or writer is added."
+    "27 December 2026. Return both package-record paths from the T08 integrator after receiving #500. The root integrator also resumes the four reviewed routing source and test paths. The #445 development comparison is received. Issue adjudication, held-out evaluation and the disabled universal health job remain open. No scheduler or writer is added.",
+    "27 December 2026. Received the deterministic and routing increment in #502 at 44e8ed9d905223fdc351766317f6d078653e3354, tree 144618b2927c0e5a2f4a1a194dbe7ca2f0b5f949. All 21 blobs and 44 checks matched in PR Strict 52058000207 and main Strict 52059250876. Verified all 14 reports and the index in both 52058000241 and 52059250862. Retain 61 A03 findings and 28 advisories with zero budget violations. Run 52059302010 observed nine cases, two deterministic, three character holds, three token holds and one candidate. No failed predictions, label changes or status changes. The snapshot changed since 52049612283. Do not infer comparative utility or close independent evaluation.",
+    "Public metadata receipts and synthetic declaration checks confer no individual eligibility, actual covariance execution, scientific admission, license extension or new release authority. No participant values, arbitrary downloads, model scoring or empirical fitting. Rule and host changes outside these four profiles remain independent."
   ]
 }

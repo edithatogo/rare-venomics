@@ -498,7 +498,11 @@ class TestQualifyEndToEndAndGuards(unittest.TestCase):
 
             self.assertEqual(rc_b, 0)
             self.assertTrue(receipt_b["admitted_for_execution"])
-            self.assertEqual(receipt_b["manifest_path"], str(caller_dir / rel_manifest))
+            self.assertNotIn("manifest_path", receipt_b)
+            self.assertEqual(
+                receipt_b["actual_sha256"],
+                hashlib.sha256((caller_dir / rel_manifest).read_bytes()).hexdigest(),
+            )
             self.assertTrue(
                 (caller_dir / rel_bundle_out / runner.ADMITTED_BUNDLE_RECEIPT_NAME).is_file()
             )
@@ -701,12 +705,13 @@ class TestAdmittedBundleCheck(unittest.TestCase):
                         assert isinstance(cohort, dict)
                         if missing:
                             del cohort["control_sample_ids"]
-                            reason = "missing_control_sample_ids:GSE74432"
+                            reason = "missing_control_sample_ids:cohorts[2]"
                         else:
                             cohort["control_sample_ids"] = []
-                            reason = "empty_control_sample_ids:GSE74432"
+                            reason = "empty_control_sample_ids:cohorts[2]"
                         payload["shared_control_guard"] = guarded
-                        payload["shared_control_guard_method"] = "t03_shared_control_contrasts"
+                        if guarded:
+                            payload["shared_control_guard_method"] = "t03_shared_control_contrasts"
                         manifest = tmp_path / "manifest.json"
                         digest = _write_manifest(manifest, payload)
                         out_dir = tmp_path / "out"
@@ -766,13 +771,14 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertFalse(r_u["admitted_for_execution"])
             self.assertEqual(len(r_u["shared_control_pairs"]), 1)
             pair_u = r_u["shared_control_pairs"][0]
-            self.assertEqual(pair_u["cohort_a"], "GSE97362")
-            self.assertEqual(pair_u["cohort_b"], "GSE116300")
-            self.assertEqual(pair_u["disease_a"], "Kabuki")
-            self.assertEqual(pair_u["disease_b"], "Kabuki")
-            self.assertEqual(pair_u["overlapping_control_ids"], ["CTRL_A1"])
+            self.assertEqual(pair_u["cohort_a"], 0)
+            self.assertEqual(pair_u["cohort_b"], 1)
+            self.assertTrue(pair_u["same_disease"])
+            self.assertEqual(pair_u["overlap_count"], 1)
+            self.assertNotIn("overlapping_control_ids", pair_u)
+            self.assertNotIn("CTRL_A1", json.dumps(r_u))
             self.assertFalse(pair_u["guarded"])
-            self.assertIn("unguarded_shared_controls:GSE97362<->GSE116300:1", r_u["violations"])
+            self.assertIn("unguarded_shared_controls:cohorts[0]<->cohorts[1]:1", r_u["violations"])
 
             guarded = dict(same_disease_overlap)
             guarded["shared_control_guard"] = True
@@ -897,14 +903,12 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertIn("missing_or_invalid_protocol_hash", violations)
             self.assertTrue(any("restricted_data_rights:data_rights" in v for v in violations))
             self.assertTrue(any("non_public_data_rights:classification" in v for v in violations))
-            self.assertIn("forbidden_data_flag:contains_clinical_data=True", violations)
+            self.assertIn("forbidden_data_flag:contains_clinical_data", violations)
             self.assertTrue(
                 any("restricted_data_rights:cohorts[0].data_rights" in v for v in violations)
             )
-            self.assertIn("forbidden_data_flag:cohorts[0].private_data=True", violations)
-            self.assertTrue(
-                any("promotion_flag_violation:promotes_t04_results=True" in v for v in violations)
-            )
+            self.assertIn("forbidden_data_flag:cohorts[0].private_data", violations)
+            self.assertTrue(any("promotion_flag_violation" in v for v in violations))
 
     def test_cohort_validation_edge_cases(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -953,10 +957,10 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertIn("missing_cohort_id:cohorts[1]", v2)
             self.assertIn("missing_cohort_platform:cohorts[1]", v2)
             self.assertIn("missing_cohort_tissue:cohorts[1]", v2)
-            self.assertIn("invalid_cohort_disease:cohorts[1]", v2)
+            self.assertIn("missing_cohort_disease:cohorts[1]", v2)
             self.assertIn("invalid_control_sample_ids:cohorts[1]:must_be_list", v2)
-            self.assertIn("invalid_control_sample_id:C_DUP[1]:must_be_non_empty_string", v2)
-            self.assertIn("duplicate_cohort_id:C_DUP", v2)
+            self.assertIn("invalid_control_sample_id:cohorts[2][1]:must_be_non_empty_string", v2)
+            self.assertIn("duplicate_cohort_id:cohorts[3]", v2)
 
     def test_overlapping_shared_controls_cross_disease_unguarded_and_guarded(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

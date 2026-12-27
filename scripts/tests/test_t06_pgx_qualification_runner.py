@@ -485,9 +485,9 @@ class TestAdmittedAggregateCheck(unittest.TestCase):
             )
             self.assertEqual(rc, 1)
             self.assertFalse(receipt["admitted_for_hosted_execution"])
-            self.assertIn("closed_schema_unexpected_key:root.people", receipt["violations"])
+            self.assertIn("closed_schema_unexpected_key:root", receipt["violations"])
             self.assertIn(
-                f"issue117_safety_gate_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}:root.people",
+                f"issue117_safety_gate_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}",
                 receipt["violations"],
             )
 
@@ -519,11 +519,11 @@ class TestAdmittedAggregateCheck(unittest.TestCase):
             rc2, r2 = runner.run_admitted_aggregate_check(p2, d2, tmp_path / "out2")
             self.assertEqual(rc2, 1)
             self.assertIn(
-                "closed_schema_unexpected_key:root.safety_prohibitions.unexpected_flag",
+                "closed_schema_unexpected_key:root.safety_prohibitions",
                 r2["violations"],
             )
             self.assertIn(
-                f"closed_aggregate_contract_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}:root.people",
+                f"closed_aggregate_contract_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}",
                 r2["violations"],
             )
 

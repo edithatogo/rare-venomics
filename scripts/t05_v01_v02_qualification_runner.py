@@ -14,7 +14,14 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Literal, NoReturn, TypedDict, cast
+from typing import Final, Literal, TypedDict, cast
+
+from qualification_manifest import (
+    MISSING_DECISION,
+    NonStandardNumber,
+    loads_strict_json,
+    read_manifest,
+)
 
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-T05-V01-V02-HOSTED-QUALIFICATION-01"
@@ -229,11 +236,11 @@ class QualificationReceipt(TypedDict):
 
 
 class ManifestReceipt(TypedDict):
+    scientific_admission: Literal[False]
     schema_version: int
     work_package_id: str
     mode: Literal["check-manifest"]
-    manifest_path: str
-    expected_sha256: str
+    expected_sha256: str | None
     actual_sha256: str | None
     sha256_verified: bool
     strict_json_verified: bool
@@ -244,15 +251,6 @@ class ManifestReceipt(TypedDict):
     promotes_v01_results: Literal[False]
     promotes_v02_results: Literal[False]
     promotes_scientific_milestone: Literal[False]
-
-
-def _reject_json_constant(token: str) -> NoReturn:
-    raise ValueError(f"Non-standard JSON numeric token rejected: {token}")
-
-
-def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
 
 
 def dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
@@ -693,7 +691,14 @@ def _is_valid_source_rights_decision(decision: object) -> bool:
         return False
     decision_dict = cast(dict[object, object], decision)
     return (
-        decision_dict.get("status") == "admitted_public"
+        not set(decision_dict)
+        - {"status", "redistributable", "review_ref", "reviewer", "reviewed_at"}
+        and all(
+            _is_non_empty_str(decision_dict.get(k))
+            for k in ("reviewer", "reviewed_at")
+            if k in decision_dict
+        )
+        and decision_dict.get("status") == "admitted_public"
         and decision_dict.get("redistributable") is True
         and _is_non_empty_str(decision_dict.get("review_ref"))
     )
@@ -714,8 +719,12 @@ def _validate_license_eligibility(
     if lowered in HARD_REJECTED_LICENSES or any(
         token in lowered for token in HARD_REJECTED_LICENSE_SUBSTRINGS
     ):
-        return f"{field_label} declares disallowed or unresolved license {cleaned!r}"
+        return f"{field_label} declares disallowed or unresolved license"
 
+    if decision_value is not MISSING_DECISION and not _is_valid_source_rights_decision(
+        decision_value
+    ):
+        return f"{field_label} has invalid source_rights_decision"
     if cleaned in ELIGIBLE_OPEN_SPDX_LICENSES:
         return None
 
@@ -723,7 +732,7 @@ def _validate_license_eligibility(
         return None
 
     return (
-        f"{field_label} license {cleaned!r} is not in the eligible open SPDX allowlist "
+        f"{field_label} license is not in the eligible open SPDX allowlist "
         "and lacks a verified source_rights_decision "
         "(status='admitted_public', redistributable=true, review_ref)"
     )
@@ -734,7 +743,26 @@ def _is_valid_provenance(value: object) -> bool:
         return bool(value.strip())
     if isinstance(value, dict):
         raw_dict = cast(dict[object, object], value)
-        return any(_is_non_empty_str(item) for item in raw_dict.values())
+        source_keys = {
+            "source",
+            "source_id",
+            "url",
+            "doi",
+            "accession",
+            "repository",
+            "portal",
+            "provider",
+            "citation",
+            "manifest",
+            "reference",
+            "release",
+        }
+        keys = set(raw_dict)
+        return (
+            bool(keys & source_keys)
+            and keys <= source_keys | {"curated_by", "record_class"}
+            and all(_is_non_empty_str(item) for item in raw_dict.values())
+        )
     return False
 
 
@@ -745,8 +773,8 @@ def _scan_manifest_rights_and_markers(payload: object, *, prefix: str = "") -> l
         for key_obj, value in raw_dict.items():
             key = str(key_obj)
             path = f"{prefix}.{key}" if prefix else key
-            if key in PROHIBITED_BOOLEAN_FLAGS and value is True:
-                violations.append(f"Prohibited private/restricted data flag set: {path}=true")
+            if key in PROHIBITED_BOOLEAN_FLAGS and value is not False:
+                violations.append(f"Prohibited private/restricted data flag: {key}")
             violations.extend(_scan_manifest_rights_and_markers(value, prefix=path))
     elif isinstance(payload, list):
         raw_list = cast(list[object], payload)
@@ -756,9 +784,7 @@ def _scan_manifest_rights_and_markers(payload: object, *, prefix: str = "") -> l
         lowered = payload.lower()
         for marker in PROHIBITED_TEXT_MARKERS:
             if marker in lowered:
-                violations.append(
-                    f"Prohibited private/restricted data marker '{marker}' at {prefix}"
-                )
+                violations.append(f"Prohibited private/restricted data marker '{marker}'")
     return violations
 
 
@@ -768,6 +794,8 @@ def _validate_manifest_tracks(manifest: dict[str, object]) -> tuple[list[str], l
     raw_track = manifest.get("track")
 
     candidate_items: list[object]
+    if "tracks" in manifest and "track" in manifest:
+        return [], ["Manifest cannot declare both track and tracks"]
     if raw_tracks is not None:
         if not isinstance(raw_tracks, list) or not raw_tracks:
             return [], ["tracks must be a non-empty JSON array of track identifiers"]
@@ -781,8 +809,7 @@ def _validate_manifest_tracks(manifest: dict[str, object]) -> tuple[list[str], l
     for idx, item in enumerate(candidate_items):
         if not isinstance(item, str) or item not in ALLOWED_MANIFEST_TRACKS:
             violations.append(
-                f"Invalid track scope at index {idx}: {item!r} "
-                f"(allowed: {sorted(ALLOWED_MANIFEST_TRACKS)})"
+                f"Invalid track scope at index {idx} (allowed: {sorted(ALLOWED_MANIFEST_TRACKS)})"
             )
             continue
         if item not in verified_tracks:
@@ -797,10 +824,34 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
     tracks, track_violations = _validate_manifest_tracks(manifest)
     violations.extend(track_violations)
 
+    version = manifest.get("schema_version")
+    if type(version) is not int or version != SCHEMA_VERSION:
+        violations.append("Invalid manifest schema_version")
+    if not _is_non_empty_str(manifest.get("manifest_id")):
+        violations.append("Missing manifest_id")
+    if manifest.keys() - {
+        "schema_version",
+        "manifest_id",
+        "access_tier",
+        "public_only",
+        "license",
+        "source_rights_decision",
+        "provenance",
+        "sources",
+        "track",
+        "tracks",
+        "notes",
+        "promotes_t05_results",
+        "promotes_v01_results",
+        "promotes_v02_results",
+        "promotes_scientific_milestone",
+        *PROHIBITED_BOOLEAN_FLAGS,
+    }:
+        violations.append("Unexpected manifest fields")
+    if "notes" in manifest and not _is_non_empty_str(manifest["notes"]):
+        violations.append("Invalid notes")
     if manifest.get("access_tier") != "public":
-        violations.append(
-            f"access_tier must be 'public' for hosted execution; got {manifest.get('access_tier')!r}"
-        )
+        violations.append("access_tier must be 'public' for hosted execution")
     if manifest.get("public_only") is not True:
         violations.append("public_only must be explicitly true for hosted execution")
 
@@ -810,7 +861,7 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
 
     top_license_err = _validate_license_eligibility(
         manifest.get("license"),
-        manifest.get("source_rights_decision"),
+        manifest.get("source_rights_decision", MISSING_DECISION),
         field_label="Top-level license",
     )
     if top_license_err is not None:
@@ -822,17 +873,45 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
     if not isinstance(raw_sources, list) or not raw_sources:
         violations.append("sources must be a non-empty JSON array")
     else:
+        seen: set[str] = set()
+        scoped = 0
+        covered: set[str] = set()
         sources_list = cast(list[object], raw_sources)
         for idx, entry in enumerate(sources_list):
             if not isinstance(entry, dict):
                 violations.append(f"sources[{idx}] must be a JSON object")
                 continue
-            source_obj = cast(dict[object, object], entry)
-            if not _is_non_empty_str(source_obj.get("source_id")):
+            source_obj = cast(dict[str, object], entry)
+            if source_obj.keys() - {
+                "source_id",
+                "provenance",
+                "access_tier",
+                "source_rights_decision",
+                "license",
+                "track",
+                "tracks",
+                "notes",
+                *PROHIBITED_BOOLEAN_FLAGS,
+            }:
+                violations.append(f"Unexpected fields in sources[{idx}]")
+            if "notes" in source_obj and not _is_non_empty_str(source_obj["notes"]):
+                violations.append(f"Invalid notes in sources[{idx}]")
+            identifier = source_obj.get("source_id")
+            if not isinstance(identifier, str) or not identifier.strip():
                 violations.append(f"sources[{idx}].source_id must be a non-empty string")
+            elif identifier.strip() in seen:
+                violations.append(f"Duplicate sources[{idx}].source_id")
+            else:
+                seen.add(identifier.strip())
+            if "track" in source_obj or "tracks" in source_obj:
+                scoped += 1
+                source_tracks, errors = _validate_manifest_tracks(source_obj)
+                covered.update(source_tracks)
+                if errors or not set(source_tracks).issubset(tracks):
+                    violations.append(f"Invalid sources[{idx}] track scope")
             source_license_err = _validate_license_eligibility(
                 source_obj.get("license"),
-                source_obj.get("source_rights_decision"),
+                source_obj.get("source_rights_decision", MISSING_DECISION),
                 field_label=f"sources[{idx}].license",
             )
             if source_license_err is not None:
@@ -840,14 +919,18 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
             if not _is_valid_provenance(source_obj.get("provenance")):
                 violations.append(f"sources[{idx}].provenance must be a non-empty string or object")
             source_tier = source_obj.get("access_tier")
-            if source_tier is not None and source_tier != "public":
-                violations.append(
-                    f"sources[{idx}].access_tier must be 'public'; got {source_tier!r}"
-                )
+            if "access_tier" in source_obj and source_tier != "public":
+                violations.append(f"sources[{idx}].access_tier must be 'public'")
 
+        # An unscoped legacy list describes the manifest as a whole. Partial
+        # scoping must not be used to infer coverage of the remaining tracks.
+        if scoped and (scoped != len(sources_list) or covered != set(tracks)):
+            violations.append("Explicit source tracks must cover exactly the manifest tracks")
     violations.extend(_scan_manifest_rights_and_markers(manifest))
-    for promo_violation in find_promotion_flag_violations(manifest):
-        violations.append(f"Manifest promotion flag violation: {promo_violation}")
+    if any(
+        v is not False for key, v in manifest.items() if key.startswith("promotes_")
+    ) or find_promotion_flag_violations(manifest):
+        violations.append("Manifest promotion flag violation")
 
     return tracks, violations
 
@@ -873,14 +956,10 @@ def run_check_manifest(
     if not expected_hex_valid:
         violations.append("expected_sha256 must be a 64-character hexadecimal SHA-256 string")
 
-    manifest_is_symlink = manifest_path.is_symlink()
-    resolved_manifest_path = manifest_path.resolve()
-    if manifest_is_symlink or not resolved_manifest_path.is_file():
-        violations.append(
-            f"Manifest file not found or not a regular file: {resolved_manifest_path}"
-        )
+    raw_bytes = read_manifest(manifest_path)
+    if raw_bytes is None:
+        violations.append("Manifest file not found or not a regular file")
     else:
-        raw_bytes = resolved_manifest_path.read_bytes()
         actual_sha256 = _sha256_bytes(raw_bytes)
         if expected_hex_valid:
             if actual_sha256 == expected_sha256.lower():
@@ -893,8 +972,10 @@ def run_check_manifest(
 
         try:
             parsed = loads_strict_json(raw_bytes.decode("utf-8"))
-        except (UnicodeDecodeError, ValueError) as exc:
+        except NonStandardNumber as exc:
             violations.append(f"Strict RFC 8259 JSON validation failed: {exc}")
+        except ValueError:
+            violations.append("Strict RFC 8259 JSON validation failed: invalid document")
         else:
             strict_json_verified = True
             if not isinstance(parsed, dict):
@@ -905,11 +986,11 @@ def run_check_manifest(
                 violations.extend(payload_violations)
 
     receipt: ManifestReceipt = {
-        "schema_version": SCHEMA_VERSION,
-        "work_package_id": WORK_PACKAGE_ID,
+        "schema_version": 2,
+        "scientific_admission": False,
+        "work_package_id": "WP-T05-V01-V02-HOSTED-QUAL-01",
         "mode": "check-manifest",
-        "manifest_path": str(resolved_manifest_path),
-        "expected_sha256": expected_sha256,
+        "expected_sha256": expected_sha256.lower() if expected_hex_valid else None,
         "actual_sha256": actual_sha256,
         "sha256_verified": sha256_verified,
         "strict_json_verified": strict_json_verified,
@@ -991,7 +1072,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.command == "qualify":
             if args.timeout_seconds <= 0:
-                raise ValueError("timeout-seconds must be a positive integer")
+                print("timeout-seconds must be a positive integer", file=sys.stderr)
+                return 1
             receipt = run_qualify(
                 args.output_dir,
                 suite=cast(SuiteName, args.suite),
@@ -1035,7 +1117,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 0 if manifest_receipt["admitted_for_hosted_execution"] else 1
     except (FileExistsError, OSError, ValueError) as exc:
-        print(f"t05_v01_v02_qualification_runner error: {exc}", file=sys.stderr)
+        print(f"t05_v01_v02_qualification_runner error: {type(exc).__name__}", file=sys.stderr)
         return 1
 
 

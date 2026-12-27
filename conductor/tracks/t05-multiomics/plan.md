@@ -288,3 +288,19 @@ These are identifier comparisons, not participant or specimen links. No
 sample-wise inference is admitted. Resolve the source records or separately
 justify a disease-level design under batch A. Synthetic checks do not
 reevaluate sources, admit either modality or change milestone readiness.
+
+## Receiving the public pairing and ontology refresh
+
+The [read-only metadata mode][qualification-20261227] checks the same
+four series and five OLS terms as the historical audit. For Reactome it
+requires the exact human pathway `R-HSA-4839726` and the label
+“Chromatin organization”. It ignores unrelated ranked hits and rejects
+missing, conflicting or ambiguous identities. The pathway serves as a
+reference. It cannot select a testing family after seeing outcomes.
+
+Compare observed GSM totals against the earlier 7 and 25 for Sotos and
+57 and 36 for ADNP. Investigate changes before interpreting coverage.
+Retain unresolved pairing wherever the source cannot establish a link.
+No sample-wise inference or participant release follows from a refresh.
+
+[qualification-20261227]: ../../../research/qualification/hosted-qualification-receiving-2026-12-27/README.md

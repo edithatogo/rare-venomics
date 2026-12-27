@@ -174,3 +174,12 @@ calibration, scientific admission or N1 freeze. Existing T04/E5
 source/identifiability/independence and novelty gates are unchanged. Retain
 failure and resource evidence under the same experiment envelope and reviewed
 T09 publication path.
+
+## Checking the inputs to partial pooling
+
+The [shared T03 and T04 check][qualification-20261227] retains overlap
+counts and disease comparisons by manifest position. Eligibility cannot
+supply identifiable independent effects, validated covariance, calibrated
+intervals or permission to pool. Keep the T03 and T04 gates separate.
+
+[qualification-20261227]: ../../../research/qualification/hosted-qualification-receiving-2026-12-27/README.md
