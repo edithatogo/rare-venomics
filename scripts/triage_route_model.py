@@ -291,13 +291,16 @@ def _model(value: dict[str, Any]) -> Model:
     return Model(revision, tuple(assets))
 
 
-def _cases(value: dict[str, Any], policy_sha256: str) -> list[Case]:
-    if (
-        set(value)
-        != {"schema_version", "source_revision", "policy_sha256", "cases_sha256", "cases"}
-        or type(value.get("schema_version")) is not int
-        or value["schema_version"] != 1
-    ):
+def _cases(
+    value: dict[str, Any], policy_sha256: str, models_sha256: str | None = None
+) -> list[Case]:
+    version = value.get("schema_version")
+    keys = {"schema_version", "source_revision", "policy_sha256", "cases_sha256", "cases"}
+    if version == 2:
+        keys.add("models_sha256")
+        if models_sha256 is None or value.get("models_sha256") != models_sha256:
+            raise InputError("preflight_model_mismatch")
+    if set(value) != keys or type(version) is not int or version not in (1, 2):
         raise InputError("invalid_request_envelope")
     _hex(value["source_revision"], 40)
     _hex(value["cases_sha256"])
@@ -387,8 +390,27 @@ def _unit(vector: Sequence[float]) -> tuple[float, ...]:
     return tuple(value / magnitude for value in vector)
 
 
+def _compile_tokenizer(path: Path) -> Any:
+    """Use the same verified tokenizer and thread limit for preflight and inference."""
+    tokenizers: Any = importlib.import_module("tokenizers")
+    tokenizers.set_max_threads(1)
+    tokenizer: Any = tokenizers.Tokenizer.from_file(str(path))
+    tokenizer.truncation = tokenizers.Truncation(
+        max_length=MAX_TOKENS, strategy="longest_first", direction="right"
+    )
+    return tokenizer.compile()
+
+
+def _original_count(tokenizer: Any, text: str) -> int:
+    original: Any = tokenizer.encode(text, add_special_tokens=True, padding=None, truncation=None)
+    count = len(original.ids)
+    if count < 1:
+        raise ModelUnavailable("invalid_tokens")
+    return count
+
+
 class BgeBackend:
-    """Only this boundary imports optional ML wheels; no remote Python is loaded."""
+    """Only this boundary imports ONNX and NumPy; no remote Python is loaded."""
 
     def __init__(self, files: dict[str, Path]) -> None:
         for package in ("numpy", "onnxruntime", "tokenizers"):
@@ -400,15 +422,9 @@ class BgeBackend:
         os.environ["HF_HUB_OFFLINE"] = "1"
         numpy: Any = importlib.import_module("numpy")
         ort: Any = importlib.import_module("onnxruntime")
-        tokenizers: Any = importlib.import_module("tokenizers")
         ort.disable_telemetry_events()
         self._numpy: Any = numpy
-        tokenizers.set_max_threads(1)
-        tokenizer: Any = tokenizers.Tokenizer.from_file(str(files["tokenizer.json"]))
-        tokenizer.truncation = tokenizers.Truncation(
-            max_length=MAX_TOKENS, strategy="longest_first", direction="right"
-        )
-        self._tokenizer: Any = tokenizer.compile()
+        self._tokenizer: Any = _compile_tokenizer(files["tokenizer.json"])
         options: Any = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
@@ -431,9 +447,7 @@ class BgeBackend:
             raise ModelUnavailable("unexpected_model_inputs")
 
     def embed(self, text: str) -> Embedding:
-        original: Any = self._tokenizer.encode(
-            text, add_special_tokens=True, padding=None, truncation=None
-        )
+        original_count = _original_count(self._tokenizer, text)
         encoded: Any = self._tokenizer.encode(text, add_special_tokens=True, padding=None)
         token_count = len(encoded.ids)
         if not 1 <= token_count <= MAX_TOKENS:
@@ -450,11 +464,11 @@ class BgeBackend:
         if tuple(output.shape) != (1, token_count, DIMENSIONS):
             raise ModelUnavailable("unexpected_model_output")
         vector = _unit(cast(list[float], output[0, 0].tolist()))
-        return Embedding(vector, token_count, len(original.ids) > MAX_TOKENS)
+        return Embedding(vector, token_count, original_count > MAX_TOKENS)
 
 
-def create_backend(model: Model, cache_dir: Path, offline: bool) -> Backend:
-    """Actual weights are used only in the designated hosted Linux CPU job."""
+def _require_hosted(cache_dir: Path) -> None:
+    """Model assets are used only in the designated hosted Linux CPU job."""
     temporary = os.environ.get("RUNNER_TEMP")
     if (
         os.environ.get("GITHUB_ACTIONS") != "true"
@@ -466,6 +480,31 @@ def create_backend(model: Model, cache_dir: Path, offline: bool) -> Backend:
         or not _safe_path(cache_dir).is_relative_to(_safe_path(Path(temporary)))
     ):
         raise ModelUnavailable("unsupported_environment")
+
+
+def token_counter(models: Path, cache_dir: Path) -> tuple[dict[str, Any], Callable[[str], int]]:
+    """Measure complete inputs before constructing requests. Fetch no weights."""
+    _require_hosted(cache_dir)
+    manifest, digest = _read_json(models)
+    model = _model(manifest)
+    if (
+        importlib.metadata.version("tokenizers") != RUNTIME["tokenizers"]
+        or platform.python_version() != RUNTIME["python"]
+    ):
+        raise ModelUnavailable("runtime_version_mismatch")
+    asset = next(a for a in model.assets if a.path == "tokenizer.json")
+    files = _assets(Model(model.revision, (asset,)), cache_dir, False)
+    os.environ["TOKENIZERS_PARALLELISM"] = "false"
+    tokenizer = _compile_tokenizer(files[asset.path])
+    return {
+        "max_tokens": MAX_TOKENS,
+        "model_manifest_sha256": digest,
+        "tokenizer_sha256": asset.sha256,
+    }, lambda text: _original_count(tokenizer, text)
+
+
+def create_backend(model: Model, cache_dir: Path, offline: bool) -> Backend:
+    _require_hosted(cache_dir)
     return BgeBackend(_assets(model, cache_dir, offline))
 
 
@@ -514,7 +553,7 @@ def run(
     model_data, model_hash = _read_json(models)
     route_texts = _policy(route_data)
     model = _model(model_data)
-    cases = _cases(request_data, policy_hash)
+    cases = _cases(request_data, policy_hash, model_hash)
     receipt_path = output.with_name(f"{output.stem}.receipt.json")
     inputs = {_safe_path(path) for path in (requests, routes, models)}
     if any(_safe_path(path) in inputs for path in (output, receipt_path)):
@@ -653,6 +692,7 @@ def run(
         "cases": metrics,
     }
     _write_json(output, result)
+    receipt["predictions_sha256"] = hashlib.sha256(output.read_bytes()).hexdigest()
     _write_json(receipt_path, receipt)
     return result, receipt
 

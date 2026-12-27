@@ -187,6 +187,203 @@ class RoutingEvaluationTests(unittest.TestCase):
         self.assertEqual(2, observation["counts"]["input_holds"])
         self.assertEqual(0, observation["counts"]["eligible_model"])
 
+    def test_pinned_token_limit_counts_holds_and_binds_every_case(self):
+        models = self.root / "conductor/triage-models.json"
+        self.write(models, {})
+        self.write(
+            self.issues,
+            [
+                self.item(1, body="First proposal."),
+                self.item(2, body="Second proposal."),
+                self.item(3, title="README correction"),
+                self.item(4, body="x" * 5000),
+                self.item(5, state="closed"),
+            ],
+        )
+        budget = {
+            "tokenizer_sha256": "a" * 64,
+            "model_manifest_sha256": hashlib.sha256(models.read_bytes()).hexdigest(),
+            "max_tokens": 512,
+        }
+        with patch.object(routing.model, "token_counter") as counter:
+            # Count only complete unresolved inputs, never closed or already-held inputs.
+            calls = []
+
+            def count(text):
+                calls.append(text)
+                return 512 if "First" in text else 513
+
+            counter.return_value = (budget, count)
+            rc = routing.main(
+                [
+                    "prepare",
+                    "--root",
+                    str(self.root),
+                    "--source-revision",
+                    self.revision,
+                    "--issues",
+                    str(self.issues),
+                    "--output-dir",
+                    str(self.output),
+                    "--token-cache",
+                    str(self.directory / "cache"),
+                ]
+            )
+        self.assertEqual(0, rc)
+        self.assertEqual(2, len(calls))
+        manifest = json.loads((self.output / "cases.json").read_bytes())
+        requests = json.loads((self.output / "requests.json").read_bytes())
+        self.assertEqual(
+            [512, 513, None, None], [c["original_token_count"] for c in manifest["cases"]]
+        )
+        self.assertEqual(["issue-1"], [c["case_id"] for c in requests["cases"]])
+        self.assertEqual(routing.digest(manifest), requests["cases_sha256"])
+        self.assertNotIn("Second", json.dumps([manifest, requests]))
+        self.write(self.cases_path, manifest)
+        obs = self.observed(manifest, [self.prediction(manifest["cases"][0])])
+        self.assertEqual(obs["token_budget"], budget)
+        self.assertEqual(2, obs["counts"]["input_holds"])
+        self.assertEqual(4, obs["counts"]["total_cases"])
+        self.assertEqual(1, obs["counts"]["eligible_model"])
+        self.assertEqual("held_token_budget", obs["cases"][1]["status"])
+        self.assertFalse(obs["model_execution_verified"])
+        self.assertEqual(
+            1,
+            self.observed(manifest, [self.prediction(manifest["cases"][1])])["counts"][
+                "unexpected_predictions"
+            ],
+        )
+        for field, value in (
+            ("max_tokens", 513),
+            ("tokenizer_sha256", "invalid"),
+            ("model_manifest_sha256", None),
+        ):
+            with self.assertRaisesRegex(routing.RoutingError, "invalid_token_budget"):
+                routing._manifest({**manifest, "token_budget": {**budget, field: value}})
+        for index, value in [(0, None), (1, False), (2, 10), (3, 0), (1, 512), (0, 513)]:
+            bad = copy.deepcopy(manifest)
+            bad["cases"][index]["original_token_count"] = value
+            with self.assertRaises(routing.RoutingError):
+                routing._manifest(bad)
+
+    def test_measurement_binding_rejects_inconsistent_files_or_truncated_predictions(self):
+        models = self.root / "conductor/triage-models.json"
+        models.write_bytes(
+            (
+                Path(routing.__file__).resolve().parents[1] / "conductor/triage-models.json"
+            ).read_bytes()
+        )
+        policy = json.loads(models.read_bytes())["models"][0]
+        budget = {
+            "max_tokens": 512,
+            "model_manifest_sha256": hashlib.sha256(models.read_bytes()).hexdigest(),
+            "tokenizer_sha256": next(
+                row["sha256"] for row in policy["files"] if row["path"] == "tokenizer.json"
+            ),
+        }
+        self.write(self.issues, [self.item(), self.item(2, body="Oversize")])
+        with patch.object(
+            routing.model,
+            "token_counter",
+            return_value=(budget, lambda text: 513 if "Oversize" in text else 7),
+        ):
+            manifest, requests = routing.prepare(
+                self.root, self.revision, self.issues, token_cache=self.directory / "cache"
+            )
+        self.write(self.cases_path, manifest)
+        inputs = self.directory / "requests.json"
+        self.write(inputs, requests)
+
+        class Fake:
+            def embed(self, text):
+                descriptions = routing.model._policy(self_policy)
+                index = next((i for i, ref in enumerate(descriptions.values()) if text == ref), 0)
+                return routing.model.Embedding(
+                    tuple(float(i == index) for i in range(routing.model.DIMENSIONS)), 7, False
+                )
+
+        self_policy = self.policy
+        _, receipt = routing.model.run(
+            inputs,
+            self.root / routing.POLICY_PATH,
+            models,
+            self.predictions_path,
+            self.directory / "cache",
+            factory=lambda *_: Fake(),
+        )
+        result_path = self.predictions_path.with_suffix(".receipt.json")
+
+        def execute(folder):
+            return routing.main(
+                [
+                    "report",
+                    "--cases",
+                    str(self.cases_path),
+                    "--predictions",
+                    str(self.predictions_path),
+                    "--model-receipt",
+                    str(result_path),
+                    "--requests",
+                    str(inputs),
+                    "--output-dir",
+                    str(folder),
+                ]
+            )
+
+        self.assertEqual(0, execute(self.output))
+        obs = json.loads((self.output / "routing-observation.json").read_bytes())
+        self.assertFalse(obs["model_execution_verified"])
+        self.assertEqual(
+            hashlib.sha256(result_path.read_bytes()).hexdigest(),
+            obs["consistent_model_receipt_sha256"],
+        )
+        for change in (
+            {"models_sha256": "b" * 64},
+            {"model_files": []},
+            {"cases_sha256": "b" * 64},
+            {"requests_sha256": "c" * 64},
+            {"cases": [{**receipt["cases"][0], "token_count": 8}]},
+            {"cases": [{**receipt["cases"][0], "truncated": True}]},
+        ):
+            with self.subTest(changed=list(change)):
+                self.write(result_path, {**receipt, **change})
+                with self.assertRaises(routing.RoutingError):
+                    routing.check_model_receipt(obs, result_path, inputs)
+        failed = self.directory / "failed"
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(1, execute(failed))
+        rejected = json.loads((failed / "routing-observation.json").read_bytes())
+        self.assertIsNone(rejected["consistent_model_receipt_sha256"])
+        self.assertEqual(2, rejected["counts"]["total_cases"])
+
+    def test_token_budget_failure_never_releases_an_unmeasured_request(self):
+        self.write(self.issues, [self.item()])
+        self.write(self.root / "conductor/triage-models.json", {})
+
+        def fail(*args):
+            raise RuntimeError("private issue text")
+
+        def prepare():
+            return routing.prepare(
+                self.root, self.revision, self.issues, token_cache=self.directory / "cache"
+            )
+
+        with patch.object(routing.model, "token_counter", side_effect=fail):
+            with self.assertRaisesRegex(routing.RoutingError, "^tokenizer_preflight_unavailable$"):
+                prepare()
+        with patch.object(
+            routing.model, "token_counter", return_value=({"model_manifest_sha256": "b" * 64}, fail)
+        ):
+            with self.assertRaisesRegex(routing.RoutingError, "^tokenizer_preflight_failed$"):
+                prepare()
+        with patch.object(
+            routing.model,
+            "token_counter",
+            return_value=({"model_manifest_sha256": "b" * 64}, lambda _: 512),
+        ):
+            with self.assertRaisesRegex(routing.RoutingError, "^tokenizer_source_changed$"):
+                prepare()
+
     def test_closed_items_excluded_and_complete_page_not_a_census(self):
         manifest, requests = self.prepared([self.item(1, state="closed"), self.item(2, body=None)])
         self.assertEqual(2, manifest["input_count"])

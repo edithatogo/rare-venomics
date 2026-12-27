@@ -15,7 +15,9 @@ from typing import Any, cast
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-ACTIVE_STATUSES = frozenset({"active", "in_progress"})
+# Mirror RESERVED and STATUSES in the pinned central work-package engine.
+ACTIVE_STATUSES = frozenset({"active", "review", "held"})
+PACKAGE_STATUSES = ACTIVE_STATUSES | {"planned", "received"}
 
 NON_PROMOTED_SYNTHETIC_MILESTONES: tuple[str, ...] = (
     "T02.results",
@@ -52,17 +54,24 @@ class AuditFinding:
         }
 
 
-def _norm_path(raw: str) -> str:
-    return raw.strip().strip("/")
+def literal_reservation(path: str) -> bool:
+    """Reject globs, traversal and empty segments in a writer reservation."""
+    return (
+        bool(path)
+        and len(path) <= 1024
+        and not any(char in path for char in "\\:*?[]\x00\n\r")
+        and all(piece not in {"", ".", "..", ".git"} for piece in path.removesuffix("/").split("/"))
+    )
+
+
+def covers_path(owned: str, path: str) -> bool:
+    """Only a trailing slash reserves a directory in Conductor."""
+    return path == owned.rstrip("/") or (owned.endswith("/") and path.startswith(owned))
 
 
 def paths_overlap(left: str, right: str) -> bool:
-    """Return True if two repository-relative path reservations overlap."""
-    a = _norm_path(left)
-    b = _norm_path(right)
-    if a == b:
-        return True
-    return a.startswith(b + "/") or b.startswith(a + "/")
+    """Compare two literal writer reservations, including directory aliases."""
+    return covers_path(left, right.rstrip("/")) or covers_path(right, left.rstrip("/"))
 
 
 def _sha256_file(path: Path) -> str:
@@ -112,6 +121,10 @@ def audit_repository(
         pkg_id = str(pkg.get("id", "<unknown>"))
         status = str(pkg.get("status", "<unknown>"))
         status_counts[status] += 1
+        if status not in PACKAGE_STATUSES:
+            findings.append(
+                AuditFinding("invalid_package_status", pkg_id, "unknown package status")
+            )
 
         pr_num = pkg.get("pull_request")
         if pr_num is not None:
@@ -203,12 +216,15 @@ def audit_repository(
             for writer in writers:
                 owner = str(writer.get("owner", "unknown"))
                 for raw_path in cast(list[str], writer.get("paths", [])):
+                    if not literal_reservation(raw_path):
+                        findings.append(
+                            AuditFinding("invalid_reservation", pkg_id, "invalid writer path")
+                        )
+                        continue
                     active_reservations.append((pkg_id, owner, raw_path))
 
     for idx, (pkg_a, owner_a, path_a) in enumerate(active_reservations):
         for pkg_b, owner_b, path_b in active_reservations[idx + 1 :]:
-            if pkg_a == pkg_b:
-                continue
             if paths_overlap(path_a, path_b):
                 findings.append(
                     AuditFinding(

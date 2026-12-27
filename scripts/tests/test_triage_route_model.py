@@ -181,6 +181,17 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual([row["status"] for row in result["predictions"]], ["invalid", "ok"])
         self.assertNotIn("do not embed this", self.backend.seen)
 
+    def test_changed_model_is_rejected_before_loading_any_assets(self):
+        self.request_data.update(
+            schema_version=2, models_sha256=hashlib.sha256(self.models.read_bytes()).hexdigest()
+        )
+        self.write(self.requests, self.request_data)
+        self.models.write_bytes(self.models.read_bytes() + b" ")
+        with self.assertRaisesRegex(router.InputError, "preflight_model_mismatch"):
+            self.execute()
+        self.factory.assert_not_called()
+        self.assertFalse(self.output.exists())
+
     def test_token_truncation_abstains(self) -> None:
         self.backend.case_result = router.Embedding(basis(0), 512, True)
         result, receipt = self.execute()
@@ -631,6 +642,29 @@ class BackendTests(unittest.TestCase):
             "onnx/model.onnx": Path("/fake/model.onnx"),
             "tokenizer.json": Path("/fake/tokenizer.json"),
         }
+
+    def test_preflight_requests_only_pinned_tokenizer_and_counts_before_truncation(self) -> None:
+        path = ROOT / "conductor/triage-models.json"
+        self.original.ids = [0] * 513
+        with (
+            patch.object(router, "_require_hosted") as hosted,
+            patch.object(router, "_assets", return_value=self.files) as assets,
+        ):
+            policy, counter = router.token_counter(path, Path("/fake"))
+            hosted.assert_called_once_with(Path("/fake"))
+            model = assets.call_args.args[0]
+            self.assertEqual([a.path for a in model.assets], ["tokenizer.json"])
+            self.assertEqual(model.assets[0].sha256, policy["tokenizer_sha256"])
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(), policy["model_manifest_sha256"]
+            )
+            self.assertEqual(513, counter(SYNTHETIC_TEXT))
+            self.original.ids = []
+            with self.assertRaisesRegex(router.ModelUnavailable, "invalid_tokens"):
+                counter(SYNTHETIC_TEXT)
+            with patch.object(router.platform, "python_version", return_value="0"):
+                with self.assertRaisesRegex(router.ModelUnavailable, "runtime_version_mismatch"):
+                    router.token_counter(path, Path("/fake"))
 
     def test_cpu_threads_tokens_and_cls_normalization(self) -> None:
         backend = router.BgeBackend(self.files)

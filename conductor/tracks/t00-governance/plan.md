@@ -311,11 +311,17 @@ publisher; do not create a second scheduler or write path.
 
 ## 18 December — modular workflows, snapshots and registry decoupling
 
-- [ ] Converge GitHub Actions automation onto the four reusable
-  `workflow_call` modules (`T00.modular_workflows`) with scheduled discovery
-  auto-PR intake, versioned external snapshot pins, declarative registries
-  decoupled from runner code, and archival of `received` work packages to
-  unblock `MAX_PACKAGES = 100`: see [the GraphRAG and factorial
-  track][t08-graphrag-gov].
+- [x] Receive the reusable workflow spine, versioned snapshots and
+  declarative registries. The [dependency graph](../../dependencies.json)
+  records the completed scope of T00.modular_workflows. The trusted
+  publisher and protected consumers retain their separate boundaries.
+- [x] Resolve the package limit through the [shared engine][lifecycle].
+  It counts at most 100 unfinished and 1,000 total records. Received
+  packages keep their original evidence paths. Packages under review or
+  on hold keep their writer reservations.
 
+The [GraphRAG and factorial track][t08-graphrag-gov] retains its own
+data, analysis and receiving requirements.
+
+[lifecycle]: ../../workflow.md#18-december--modular-workflows-registries-and-snapshots
 [t08-graphrag-gov]: ../t08-graphrag-factorial/index.md

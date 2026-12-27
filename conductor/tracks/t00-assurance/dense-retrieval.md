@@ -40,7 +40,7 @@ to the shared observer, an allowlist and calibrated abstention.
   independent estimate of generalisation or label precision.
 - [x] Review failed matches and tie/identifier behaviour. Keep the baseline if
   dense retrieval adds no useful matches within the measured resource budget.
-- [ ] Integrate the accepted score adapter into the existing advisory shortlist
+- [x] Integrate the accepted score adapter into the existing advisory shortlist
   before reranking, retaining per-kind bounds and source/request hashes.
 - [ ] Freeze and judge genuinely held-out issue/PR/CI examples before enabling
   production routing or any narrowly allowed label writes.
@@ -64,8 +64,9 @@ MiniLM dense retrieval missed two of those queries; its hybrid ranking
 recovered them. This is a development comparison with two unjudged queries,
 not an independent quality estimate.
 
-`WP-A07-ADVISORY-RERANKER-01` continues the optional adapter, per-kind
-shortlist and independent task-evaluation work. Its substantive continuation
+`WP-A07-ADVISORY-RERANKER-01` received the optional adapter, bounded
+shortlist and reference comparison code in [PR #445][adapter]. Independent
+real-task evaluation remains open. Its substantive continuation
 reuses this retrieval core and preserves a separate lexical baseline.
 The shared encoder and model-lock ownership remain with
 `WP-T08-MEDALLION-CONTRACTS-01`. No A05/A07 or scientific milestone is
@@ -83,6 +84,7 @@ corresponding receipts. Archive only the accepted bounded package after
 current-base checks, native installed-hook replay, independent review and
 receiving-main verification.
 
+[adapter]: ../t00-advisory-reranker/plan.md#dense-adapter-continuation
 [pilot-pr]: https://github.com/edithatogo/rare-venomics/pull/371
 [receiving]:
   ../../../research/qualification/advisory-reranker-2026-12-17/receiving.json

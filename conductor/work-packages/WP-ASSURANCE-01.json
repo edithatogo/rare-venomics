@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification. Extend A07 with bounded repository triage observation and source-grounded decision-model evaluation and advisory label application stages. Continue with complete GLiNER score diagnostics, pinned-tokenizer routing repair and source-bound frozen-reference evaluation, without activating advisory labels.",
+  "objective": "Receive deterministic A01–A08 reports against the exact checkout and run. Reconcile work-package reservations and qualify the A07 read-only routing preflight with complete case accounting. Preserve wider assurance work and every independent release and science gate.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,7 +13,7 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "chore/pin-ponytail-skills",
+  "branch": "fix/conductor-assurance-20261227",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -55,7 +55,9 @@
     "25 December A04 / issue 465 continuation: preserve historical received #447 at 682c55dec6a9929eed90ffb8bf2cc15cf0313836 and existing root/fair_hub ownership. Qualify the proposed parser-compatible howfairis derivative from the existing exact upstream archive and reviewed source overlay, using the pinned build and dependency environment. Require actual backend package outputs, source and output hashes, parser regressions, environment check, existing native FAIR assessment with actual findings, failure-artifact and execution identity evidence, independent review and protected receiving. Do not replace original source or installation identity checks before an actual derivative build and readback. Historical FAIR failure and all other holds remain explicit.",
     "Actual first #468 build 51684682963/job 159768241923 and independent package byte readback establish the derivative wheel and source distribution identity, eight regression passes and compatible dependency environment. Preserve the legacy failed-job artifact and bind subsequent fresh builds to the independently verified wheel digest before installation; retain all native assessment, independent review and receiving-main gates.",
     "Verify the existing Conductor revision and the latest stable Ponytail release by exact Git object and upstream URL in a fresh recursive clone. Retain the external source boundary. A checkout does not activate either plugin or its hooks.",
-    "Serial transfer of only the Assurance and T09 package manifests to the existing T09 root integrator for the 25 December supplement archive. No change to assurance gates."
+    "Serial transfer of only the Assurance and T09 package manifests to the existing T09 root integrator for the 25 December supplement archive. No change to assurance gates.",
+    "Rebuild A01 and A03 review documents, distinguish A07 advisory findings from typed budget violations and bind all fourteen deterministic outputs to the provider run, UTC day and checkout. Require a successful job plus independent readback. Preserve diagnostics for failed runs.",
+    "Keep held and review reservations, reject path collisions and unknown states, and exercise pinned full-token preflight through trusted main. Record all over-budget cases, actual inference failures and abstentions. Require a matching model receipt. Do not authorise labels, rank changes or scientific admission."
   ],
   "context": [
     "AGENTS.md",
@@ -264,7 +266,25 @@
         "tools/assurance-fair/howfairis-compat/qualified-build.json",
         ".agents/plugins/ponytail",
         ".gitmodules",
-        "GEMINI.md"
+        "GEMINI.md",
+        "conductor/tracks/t00-advisory-reranker/plan.md",
+        "conductor/tracks/t00-assurance/dense-retrieval.md",
+        "conductor/tracks/t00-governance/plan.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/assurance-receiving-2026-12-27/README.md",
+        "research/qualification/assurance-receiving-2026-12-27/observations.json",
+        "research/qualification/assurance-receiving-2026-12-27/review.json",
+        "scripts/advisory_triage.py",
+        "scripts/assurance_receipts.py",
+        "scripts/tests/test_advisory_triage.py",
+        "scripts/tests/test_assurance_receipts.py",
+        "scripts/tests/test_triage_route_evaluation.py",
+        "scripts/tests/test_triage_route_model.py",
+        "scripts/tests/test_work_package_receiving_audit.py",
+        "scripts/triage_route_evaluation.py",
+        "scripts/triage_route_model.py",
+        "scripts/work_package_receiving_audit.py"
       ]
     },
     {
@@ -330,16 +350,12 @@
     {
       "owner": "qualification_design",
       "paths": [
-        "scripts/triage_route_evaluation.py",
-        "scripts/tests/test_triage_route_evaluation.py",
         "conductor/triage-routes.json"
       ]
     },
     {
       "owner": "routing_execution_review",
       "paths": [
-        "scripts/triage_route_model.py",
-        "scripts/tests/test_triage_route_model.py",
         "tools/triage-routing/",
         "conductor/triage-models.json"
       ]
@@ -557,13 +573,28 @@
       "path": "research/qualification/wp-reconciliation-2026-12-26/WP-ASSURANCE-01.json",
       "sha256": "31a67ff2f947d7c5e9b602afa1eec86b880a19e22c93487787490e81995f3249",
       "source_sha": "1fda9bd06822dbafe39b375726d480682be2dab8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/assurance-receiving-2026-12-27/README.md",
+      "sha256": "65f72aeb90b1fb43e92c470dc1b566923c3216dc46aa3313da6cb9e0a6363bb5"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-receiving-2026-12-27/review.json",
+      "sha256": "4b2c651e077264f51801158b9dcc3ea9351f722c2ea84d32864d9a602babfcb0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-receiving-2026-12-27/observations.json",
+      "sha256": "40cea9a564cc63caff3fe5df3ae0aff54230448c232895679af2d910086d5bfd"
     }
   ],
   "exclusions": [
     "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
     "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
     "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-    "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
+    "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
     "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
     "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
     "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -620,6 +651,7 @@
     "Only WP-ASSURANCE-01.json and the T09 package-record edit reservation return from WP-T09-ENVENOMATION-INTAKE-01/root for this bounded metadata handoff. PR443 is an observed concurrent writer of the T09 package record; do not receive this proposal before that reservation is released or its accepted incoming metadata is reconciled. Preserve its P1 source, branch and qualification. All other Assurance/T09 reservations, prior receipts and unresolved obligations remain unchanged.",
     "PR447 first hosted source c2740afb3f2f856f2084dc1cf34846ba551d22d3 passed the focused routing suites and real GLiNER comparison. Strict50566485439 preserved its staged and commit-range scanner finding on the full public tokenizers source revision at continuation receipt line62; no credential or scientific input was present. The value-preserving upstream_source_revision representation clarifies current provenance. The original commit and native failure remain retained, and historical findings require the existing independently reviewed central nonsecret procedure and explicit consumer receiving, without local exceptions, scanner changes or history rewrite. The three native Ruff-only source/test corrections preserve behavior and require fresh exact-source checks.",
     "20 December receiving dependency: the all-branch history scan requires the independently reviewed central PR618 decision, but PR443 still owns the proposed package-record handoff. The genuine privacy prerequisite is therefore delivered separately as WP-ASSURANCE-PRIVACY-ADOPTION-01 / PR449, through the existing explicit prerequisite rule. Its four previously unreserved adoption paths and new manifest have a sole integrator and separate acceptance. This Assurance candidate does not reserve those four paths or alter competing branches; inherit protected main, preserve PR443 incoming metadata and retain all native/hosted receiving gates.",
-    "Package 2 reconciliation (2026-12-26, observed main a97322e77e5b295cda967bfcc4a57fa911ea9ef4): WP-ASSURANCE-01 remains active for open issues #420, #418, #417, #416 and wider A01-A08 controls. Receipt records PR #468 (cd50f4d490fdb6e13d56f516781aa03f0728d90e) FAIR software advisory assessment pass run 51702552993 alongside PR #473 (1fda9bd06822dbafe39b375726d480682be2dab8) merge runs Strict CI 51748205161 (cancelled) and Publish reviewed medallion release 51748205485 (failure); those non-passing merge runs are retained explicitly and not treated as passes. No scientific admission or milestone promotion follows."
+    "Package 2 reconciliation (2026-12-26, observed main a97322e77e5b295cda967bfcc4a57fa911ea9ef4): WP-ASSURANCE-01 remains active for open issues #420, #418, #417, #416 and wider A01-A08 controls. Receipt records PR #468 (cd50f4d490fdb6e13d56f516781aa03f0728d90e) FAIR software advisory assessment pass run 51702552993 alongside PR #473 (1fda9bd06822dbafe39b375726d480682be2dab8) merge runs Strict CI 51748205161 (cancelled) and Publish reviewed medallion release 51748205485 (failure); those non-passing merge runs are retained explicitly and not treated as passes. No scientific admission or milestone promotion follows.",
+    "27 December 2026. Return both package-record paths from the T08 integrator after receiving #500. The root integrator also resumes the four reviewed routing source and test paths. The #445 development comparison is received. Issue adjudication, held-out evaluation and the disabled universal health job remain open. No scheduler or writer is added."
   ]
 }

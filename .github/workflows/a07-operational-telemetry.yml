@@ -195,8 +195,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/routing-inputs"
           gh api --method GET 'repos/edithatogo/rare-venomics/issues?state=open&sort=updated&direction=desc&per_page=100' \
             > "$RUNNER_TEMP/routing-inputs/issues.json"
-          tools/triage-routing/.venv/bin/python scripts/triage_route_evaluation.py prepare \
+      - name: Check full routing inputs against the pinned tokenizer without repository credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ulimit -v 4194304
+          timeout --signal=TERM --kill-after=10s 120s \
+            tools/triage-routing/.venv/bin/python scripts/triage_route_evaluation.py prepare \
             --root . --source-revision "$(git rev-parse HEAD)" \
+            --token-cache "$RUNNER_TEMP/routing-model-cache" \
             --issues "$RUNNER_TEMP/routing-inputs/issues.json" \
             --output-dir "$RUNNER_TEMP/routing-inputs/prepared"
       - name: Run bounded CPU inference on unresolved cases
@@ -222,6 +230,8 @@ jobs:
             report_status=0
             tools/triage-routing/.venv/bin/python scripts/triage_route_evaluation.py report \
               --cases "$cases" --predictions "$RUNNER_TEMP/routing-inputs/predictions.json" \
+              --requests "$RUNNER_TEMP/routing-inputs/prepared/requests.json" \
+              --model-receipt "$RUNNER_TEMP/routing-inputs/predictions.receipt.json" \
               --output-dir "$RUNNER_TEMP/routing-observation" || report_status=$?
             cat "$RUNNER_TEMP/routing-observation/routing-observation.md" >> "$GITHUB_STEP_SUMMARY"
             if [ -f "$RUNNER_TEMP/routing-inputs/predictions.receipt.json" ]; then

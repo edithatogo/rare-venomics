@@ -73,9 +73,7 @@ class AdvisoryTriageTests(unittest.TestCase):
             "objective": "Review retained setup artifact",
             "acceptance": ["Keep observed failures"],
             "milestones": ["A07.operational_maturity"],
-            "writers": [
-                {"owner": "fixture", "paths": ["scripts/local.py", ".github/workflows/**"]}
-            ],
+            "writers": [{"owner": "fixture", "paths": ["scripts/local.py", ".github/workflows/"]}],
         }
         self.package.write_text(json.dumps(self.package_data), encoding="utf-8")
         self.write(
@@ -233,6 +231,24 @@ class AdvisoryTriageTests(unittest.TestCase):
         self.assertNotIn("path", received["rule_matches"])
         rows = triage.finish(request)["items"][0]["rankings"]["package"]["lexical"]
         self.assertEqual(rows[0]["package_status"], "received")
+
+    def test_package_reservations_follow_conductor_literal_paths_and_statuses(self) -> None:
+        self.package.write_text(
+            json.dumps({**self.package_data, "writers": [{"paths": ["scripts/*.py"]}]})
+        )
+        with self.assertRaisesRegex(ValueError, "literal package"):
+            triage._packages(self.root)
+        self.assertFalse(triage._path_matches("scripts/local.py", "scripts"))
+        self.assertTrue(triage._path_matches("scripts/local.py", "scripts/"))
+        for state in ("held", "review", "planned", "in_progress"):
+            with self.subTest(state=state):
+                self.package.write_text(json.dumps({**self.package_data, "status": state}))
+                if state == "in_progress":
+                    with self.assertRaisesRegex(ValueError, "package status"):
+                        triage._packages(self.root)
+                else:
+                    packages, _ = triage._packages(self.root)
+                    self.assertEqual("scripts/local.py" in packages[0]["paths"], state != "planned")
 
     def test_model_reranks_remaining_candidates_without_decisions(self) -> None:
         request = self.request()
