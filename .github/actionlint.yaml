@@ -52,3 +52,17 @@ paths:
   ./.github/workflows/t01-lysosomal-metadata-search.yml:
     ignore:
       - '^reusable workflow call "\$/\.github/workflows/reusable-python-qualification\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'
+  # rhysd/actionlint 1.7.12 does not yet recognize the cache-mode job key
+  # enforced by kjanat/actionlint v1.17.1 in central universal-health.
+  .github/workflows/merge-conflict-reconcile.yml:
+    ignore:
+      - '^unexpected key "cache-mode" for "job" section\.'
+  ./.github/workflows/merge-conflict-reconcile.yml:
+    ignore:
+      - '^unexpected key "cache-mode" for "job" section\.'
+  .github/workflows/a07-operational-telemetry.yml:
+    ignore:
+      - '^unexpected key "cache-mode" for "job" section\.'
+  ./.github/workflows/a07-operational-telemetry.yml:
+    ignore:
+      - '^unexpected key "cache-mode" for "job" section\.'
