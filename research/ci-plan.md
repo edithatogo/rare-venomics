@@ -153,7 +153,7 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`21c97b2d69c622dde35599423f75c673e9c6e96d`, preserving commit-range/full-history
+`8008037eb6c2d96091d7aa3c693f09c28ca1b516`, preserving commit-range/full-history
 semantics, value-free findings and coverage-gap reporting. Received
 [central PR #566](https://github.com/edithatogo/repository-standards/pull/566)
 adds an exact historical review of a public Git provenance identifier in an
@@ -180,17 +180,28 @@ The received privacy installer uses an isolated **CPython 3.15.1** environment,
 including its version-bound Presidio wheels and source-pinned PyYAML 6.0.4.
 The canonical verification driver, publisher tools and their frozen commands
 remain on Python **3.15.2**. The hook passes the separately configured privacy
-interpreter to the scanner. The 232 KiB registry bound and independently
-reviewed additions came from the received producer; scanner matching,
-Gitleaks 8.30.1, full/staged/history semantics and failure propagation remain
-unchanged. Real hosted installation and the complete native hook qualify this
-combined dependency adoption.
+interpreter to the scanner. The 20 December producer used a 232 KiB review registry bound.
+Gitleaks 8.30.1, the isolated installer and the existing runtime pins remain
+unchanged for the current adoption.
+
+The [27 December producer](https://github.com/edithatogo/repository-standards/pull/709)
+binds two occurrences of one public BioStudies study identifier in an
+immutable commit. The [qualification record](qualification/biostudies-producer-receiving-2026-12-27/producer.json)
+identifies its tested tree, receiving commit, source tests and prior failure.
+The 257,056-byte registry retains the prior 368 reviews within the shared
+256 KiB limit. The separate central merge-copy mechanism requires an
+explicitly reviewed source, unchanged complete file and verified ancestry.
+Neither BioStudies occurrence has that permission. The native tests reject
+changed coordinates, a partial review, a separate merge and staged copies.
+The shared scanner also reports blocking rows before advisory rows.
+Full current, staged, range and history checks remain mandatory. This change
+confers no dataset approval or publication authority.
 
 Earlier exact reviews from central PR #408, [PR #442](
   https://github.com/edithatogo/repository-standards/pull/442
 ) and its [PR #445 fixture repair](
   https://github.com/edithatogo/repository-standards/pull/445
-) remain preserved. Exact historical reviews do not admit current staged
+) remain preserved. Exact historical reviews do not by themselves admit staged
 matches or another commit, path, line, rule or value. Current-source and actual
 staged-candidate scans remain strict; any additional unreviewed finding blocks.
 Original proof bytes and failed gate receipts remain preserved. The consumer
@@ -207,7 +218,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/21c97b2d69c622dde35599423f75c673e9c6e96d/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/8008037eb6c2d96091d7aa3c693f09c28ca1b516/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh

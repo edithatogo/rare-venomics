@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Receive the public advisory comparison and keep package search within existing input bounds. Preserve complete source identity, deterministic rules and the wider A01 through A08 obligations.",
+  "objective": "Receive the shared public catalogue provenance review for full-history verification before the registered Bronze publisher resumes. Keep the active advisory and provider evidence intact.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/bounded-advisory-package-views-20261227",
-  "pull_request": 507,
+  "branch": "fix/receive-catalogue-privacy-20261227",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -65,7 +65,9 @@
     "Compare the 13 frozen cases and report disagreements, resource costs, nonempty suggestions on negatives and the retention decision. Reproduce the earlier overlong public package failure and check the current revision. Preserve the full source digest, whole entries, both advisory paths, unmodified standalone dense text, strict input bounds and the frozen comparison. Reconcile both advisory catalogues with the read-only observer policy.",
     "Preserve the failed combined Markdown observation (run 52100765996) and the original repair receipts. Normalize only the four observed list markers in the active Bronze receiving guide, refresh its current pin and require new hosted validation; historical reports and source behavior remain unchanged.",
     "Preserve the completed Markdown pass and subsequent spelling findings from run 52101328550. Receive only finite file-scoped literal identifier/expression classifications in the existing spelling configuration, under the root T07 reservation. Preserve historical evidence and functional source bytes, all global dictionaries and scan scope. Require actual hosted validation, and retain the separate upstream HTTP 503 installation failure without weakening verification.",
-    "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving."
+    "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
+    "Adopt only the protected central PR 709 receiving revision 8008037eb6c2d96091d7aa3c693f09c28ca1b516 after matching all five producer paths and the tested tree. Pin the hook and both CI references together. Preserve the original hook and workflow bytes for the earlier PR 449 record.",
+    "Keep the two exact source reviews distinct from later merges, staged files and changed metadata. Require full current, staged, history and range checks, native hook replay on the exact merge tree, full Strict, all protected checks and matching receiving-main blobs. Keep both previous PR 526 failures and the separate publisher repair."
   ],
   "context": [
     "AGENTS.md",
@@ -350,7 +352,17 @@
         "scripts/dense_retrieval.py",
         ".github/health-immutable-markdown.json",
         "research/qualification/assurance-markdown-repair-2026-12-27/",
-        "tools/nextflow/README.md"
+        "tools/nextflow/README.md",
+        ".github/workflows/ci.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/ci-plan.md",
+        "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt",
+        "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/hooks.py.txt",
+        "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
+        "scripts/hooks.py"
       ]
     },
     {
@@ -739,7 +751,7 @@
     {
       "kind": "implementation",
       "path": "research/ci-plan.md",
-      "sha256": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe"
+      "sha256": "900e8058711b79f047fb33290ff3d97e0fd83708756f36ea40f6e8bc08f365e5"
     },
     {
       "kind": "implementation",
@@ -815,6 +827,21 @@
       "kind": "implementation",
       "path": "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
       "sha256": "7bf0fbcb8c0565f01a5aa506cb6f7c36afc2268eec263f2a02b4d75da2ee85be"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/hooks.py",
+      "sha256": "c70caf9c14a7744ac011c6ad93d1e43d6abf76696ce94a06b8d61ccb8cad7e7f"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "6e14cb2d2d27fb4a4c07da4116cd81f1c6474e804a07cacbe243c5cb25275466"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
+      "sha256": "08457b2ebd01de30f6c987e90d58c1d9d6b6bd512eedd759c1c9084390252057"
     }
   ],
   "exclusions": [
@@ -898,6 +925,7 @@
     "The current main and PR13a Health jobs fail on the old Ponytail gitlink applicability entry after PR517 changed the accepted object. Independently review the exact one-entry correspondence correction and retain both failures. Preserve the central health action, every scan and gate, the Conductor gitlink, the actual Ponytail update, all prior evidence and milestone states. Require fresh hosted Health, native Strict and receiving-main evidence.",
     "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes.",
     "27 December 2026: retain the observed cca4623b Health failure and the exact historical receipt CRC. Add only its independently reviewed basename-scoped spelling identity, preserving the complete prior configuration, all scanned files and the historical review bytes. Refresh current spelling implementation pins only. Fresh hosted receiving is required; no publication, original qualification, whole-backup completion or scientific acceptance follows.",
-    "Pass the four platform and mapping retrieval paths to T07 for the HTTP 503 failures in runs 52114164419 and 52121175248. Preserve all reference pins, deadlines, attempt outcomes and scientific holds."
+    "Pass the four platform and mapping retrieval paths to T07 for the HTTP 503 failures in runs 52114164419 and 52121175248. Preserve all reference pins, deadlines, attempt outcomes and scientific holds.",
+    "Root is the sole writer for the serial overlap on the Assurance, T07 and T08 records in PR 526. That draft holds its publisher changes while this prerequisite is received. Preserve all active peer work. The privacy prerequisite grants no dataset acceptance, Hub release or new scientific authority."
   ]
 }
