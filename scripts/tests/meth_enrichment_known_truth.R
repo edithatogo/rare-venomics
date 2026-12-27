@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Fixed EN07 falsification experiment, used only by the existing reference
-# exporter's --known-truth mode in its pinned hosted container.
+# Fixed EN07 falsification experiment. This standalone sidecar runs after the
+# unchanged original reference export in the same pinned hosted container.
 run_enrichment_known_truth <- function(output, generator, launcher) {
     started <- proc.time()[["elapsed"]]
     if(dir.exists(output) && length(list.files(output,all.files=TRUE,no..=TRUE)))
@@ -299,3 +299,10 @@ run_enrichment_known_truth <- function(output, generator, launcher) {
     cat("Known-truth native experiment: ",native_calls," calls; ",completed,
         " computed of 3072 planned cases; no qualification or promotion.\n",sep="")
 }
+
+args <- commandArgs(trailingOnly=TRUE)
+if(length(args)!=2L || !identical(args[1L],"--known-truth"))
+    stop("usage: meth_enrichment_known_truth.R --known-truth OUTPUT_DIR")
+launcher <- normalizePath(sub("^--file=","",
+    commandArgs()[grepl("^--file=",commandArgs())][1L]),mustWork=TRUE)
+run_enrichment_known_truth(args[2L],launcher,launcher)
