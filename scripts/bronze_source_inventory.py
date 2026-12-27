@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 import urllib.parse
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -78,9 +78,7 @@ INPUT: Record = {
     "publication": False,
     "scientific_admission": False,
 }
-PXD016503_CONTRACT = (
-    "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json"
-)
+PXD016503_CONTRACT = "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json"
 PXD016503_CONTRACT_SHA256 = "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
 CODE = [
     PXD016503_CONTRACT,
@@ -654,7 +652,7 @@ def pxd016503_url(row: Record) -> str:
     )
     urls: set[str] = set()
     for location in row["publicFileLocations"]:
-        parsed = urllib.parse.urlsplit(location["value"])
+        parsed = urllib.parse.urlsplit(cast(str, location["value"]))
         if parsed.scheme not in ("ftp", "https") or parsed.hostname != "ftp.pride.ebi.ac.uk":
             continue
         decoded = urllib.parse.unquote(parsed.path, errors="strict")
@@ -689,29 +687,32 @@ def select_pxd016503(
     source_files, _ = receive_response(work / "cache", endpoint("PXD016503", True), requests)
     require(
         isinstance(project, dict)
-        and project.get("accession") == "PXD016503"
+        and cast(Record, project).get("accession") == "PXD016503"
         and project_identity["size_bytes"] == contract["project_response"]["size_bytes"]
         and project_identity["sha256"] == contract["project_response"]["sha256"]
-        and acquisition.digest(encoded(project.get("license")))
+        and acquisition.digest(encoded(cast(Record, project).get("license")))
         == contract["rights"]["source_license_value_sha256"],
         "fixed payload current declaration differs",
     )
     require(
-        isinstance(source_files, list) and len(source_files) == contract["selected_count"],
+        isinstance(source_files, list)
+        and len(cast(list[Any], source_files)) == contract["selected_count"],
         "fixed payload selection differs",
     )
     selected: list[tuple[acquisition.Source, Record]] = []
-    for raw, pin in zip(source_files, contract["selection"], strict=True):
+    for raw, pin in zip(cast(list[Any], source_files), contract["selection"], strict=True):
         require(
             isinstance(raw, dict)
-            and acquisition.digest(encoded(raw)) == pin["source_record_sha256"],
+            and acquisition.digest(encoded(cast(Record, raw))) == pin["source_record_sha256"],
             "fixed payload selection differs",
         )
         size = acquisition.integer(pin["source_size_bytes"], contract["limits"]["max_object_bytes"])
         require(size > 0, "fixed payload selection differs")
         selected.append(
             (
-                acquisition.Source("PXD016503", pin["opaque_object_id"], pxd016503_url(raw), size),
+                acquisition.Source(
+                    "PXD016503", pin["opaque_object_id"], pxd016503_url(cast(Record, raw)), size
+                ),
                 pin,
             )
         )
@@ -729,7 +730,7 @@ def payload_timeout(_number: int, _frame: Any) -> None:
 
 
 @contextmanager
-def payload_deadline(seconds: float) -> Iterator[None]:
+def payload_deadline(seconds: float) -> Generator[None, None, None]:
     """Interrupt blocking I/O on the required hosted Linux runtime."""
     require(seconds > 0, "fixed payload time budget exhausted")
     require(
@@ -1012,9 +1013,7 @@ def main(argv: list[str] | None = None) -> int:
             for path in CODE
         }
         stage = "native_inventory"
-        enumerate_sources(
-            ROOT, work, sources, receipt, qualify_payloads=args.qualify_pxd016503
-        )
+        enumerate_sources(ROOT, work, sources, receipt, qualify_payloads=args.qualify_pxd016503)
         stage = "source_after"
         require_source(ROOT, args.source_revision)
         qualified = (
