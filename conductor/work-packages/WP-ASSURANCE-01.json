@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Qualify public input declarations for four existing read-only hosted profiles. Bind eligibility to exact bytes without identifiers in diagnostics. Receive the fixed T05 aggregate reference refresh separately. Keep all prior assurance, privacy and scientific holds.",
+  "objective": "Resolve the failed live T05 reference check under the existing public qualification boundary and preserve all earlier assurance obligations.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/public-qualification-20261227",
-  "pull_request": 503,
+  "branch": "fix/t05-human-pathway-20261227",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -59,7 +59,8 @@
     "Rebuild A01 and A03 review documents, distinguish A07 advisory findings from typed budget violations and bind all fourteen deterministic outputs to the provider run, UTC day and checkout. Require a successful job plus independent readback. Preserve diagnostics for failed runs.",
     "Keep held and review reservations, reject path collisions and unknown states, and exercise pinned full-token preflight through trusted main. Record all over-budget cases, actual inference failures and abstentions. Require a matching model receipt. Do not authorise labels, rank changes or scientific admission.",
     "Version 2 manifest checks bind mode, canonical package and exact digest. Reject conflicting nested rights, incomplete track coverage, unguarded overlaps, safety violations and ambiguous JSON. Preserve full qualification controls, historical outputs, reviewed public-only formats and the separate T02 scope.",
-    "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh."
+    "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh.",
+    "After the failed live run 52066925227, check the top-level Reactome class using both identifiers, parent type, human species and exact name. Require bounded diagnostics, all negative controls, protected checks and a new source-bound manual dispatch for any successful public metadata receipt."
   ],
   "context": [
     "AGENTS.md",
@@ -311,7 +312,10 @@
         "scripts/tests/test_t03_t04_qualification_runner.py",
         "scripts/tests/test_t05_multiomics_reconcile.py",
         "scripts/tests/test_t05_v01_v02_qualification_runner.py",
-        "scripts/tests/test_t06_pgx_qualification_runner.py"
+        "scripts/tests/test_t06_pgx_qualification_runner.py",
+        "research/qualification/t05-live-reference-2026-12-27/README.md",
+        "research/qualification/t05-live-reference-2026-12-27/qualification.json",
+        "research/qualification/t05-live-reference-2026-12-27/review.json"
       ]
     },
     {
@@ -630,6 +634,21 @@
       "kind": "execution",
       "path": "research/qualification/hosted-qualification-receiving-2026-12-27/synthetic.json",
       "sha256": "ab18cfb777030a12d877dba173f5140a6d60d4a5fc2a4a4bd2a57c40185a0102"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t05-live-reference-2026-12-27/README.md",
+      "sha256": "47cbe858eea4b5bb5d7ddd1441704f393bb17b96066eff7a8fedb12577ef626c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t05-live-reference-2026-12-27/review.json",
+      "sha256": "379938099d0c9ae447361b6608aefd4c7d4655afbecc709a36fb8c173821fd70"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t05-live-reference-2026-12-27/qualification.json",
+      "sha256": "473c645712e0b28cdd7afb87db3cb0b4799578573bf9ecadeaeb5b4f126f393d"
     }
   ],
   "exclusions": [
@@ -696,6 +715,8 @@
     "Package 2 reconciliation (2026-12-26, observed main a97322e77e5b295cda967bfcc4a57fa911ea9ef4): WP-ASSURANCE-01 remains active for open issues #420, #418, #417, #416 and wider A01-A08 controls. Receipt records PR #468 (cd50f4d490fdb6e13d56f516781aa03f0728d90e) FAIR software advisory assessment pass run 51702552993 alongside PR #473 (1fda9bd06822dbafe39b375726d480682be2dab8) merge runs Strict CI 51748205161 (cancelled) and Publish reviewed medallion release 51748205485 (failure); those non-passing merge runs are retained explicitly and not treated as passes. No scientific admission or milestone promotion follows.",
     "27 December 2026. Return both package-record paths from the T08 integrator after receiving #500. The root integrator also resumes the four reviewed routing source and test paths. The #445 development comparison is received. Issue adjudication, held-out evaluation and the disabled universal health job remain open. No scheduler or writer is added.",
     "27 December 2026. Received the deterministic and routing increment in #502 at 44e8ed9d905223fdc351766317f6d078653e3354, tree 144618b2927c0e5a2f4a1a194dbe7ca2f0b5f949. All 21 blobs and 44 checks matched in PR Strict 52058000207 and main Strict 52059250876. Verified all 14 reports and the index in both 52058000241 and 52059250862. Retain 61 A03 findings and 28 advisories with zero budget violations. Run 52059302010 observed nine cases, two deterministic, three character holds, three token holds and one candidate. No failed predictions, label changes or status changes. The snapshot changed since 52049612283. Do not infer comparative utility or close independent evaluation.",
-    "Public metadata receipts and synthetic declaration checks confer no individual eligibility, actual covariance execution, scientific admission, license extension or new release authority. No participant values, arbitrary downloads, model scoring or empirical fitting. Rule and host changes outside these four profiles remain independent."
+    "Public metadata receipts and synthetic declaration checks confer no individual eligibility, actual covariance execution, scientific admission, license extension or new release authority. No participant values, arbitrary downloads, model scoring or empirical fitting. Rule and host changes outside these four profiles remain independent.",
+    "Received #503 at 5d12c8018562d037446d580a695ba9f3fc781c28, tree 38e17dedd7b202a2069a00af3f6b5cf9f4eb2a62. Native and hosted Strict verified all 28 blobs and 44 checks through PR 52064659046 and main 52066603845. Independently checked six qualification archives on each checkout. Each set had 87 files, 26 offline stages, eight synthetic round-trip checks and 40 bounded metadata pages with zero molecular downloads. No scientific admission.",
+    "Retain the original failure and earlier public qualification results. No other public source, analysis, matching rule, sample disclosure, release manifest or scientific admission. The diagnosis uses a separate public response and cannot establish which bytes the failed job saw."
   ]
 }
