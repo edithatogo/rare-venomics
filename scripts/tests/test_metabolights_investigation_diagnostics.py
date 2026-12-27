@@ -210,7 +210,7 @@ class FixedInvestigationContractTests(unittest.TestCase):
             with (
                 patch.object(study, "ROOT", root),
                 patch.object(study.acq, "download") as download,
-                self.assertRaises(OSError),
+                self.assertRaisesRegex(ValueError, "record must be a bounded regular file"),
             ):
                 study.investigation_contact_contract()
             download.assert_not_called()

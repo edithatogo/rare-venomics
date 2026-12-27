@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "record_type": "current_main_527_source_reconciliation",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 398,
+  "pull_request": 525,
+  "status": "merged_main_source_preserved_receiving_main_and_owner_handoff_separate",
+  "old_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "new_base": {
+    "commit": "621ffdcd80c463ba699364dd240fad8809282955",
+    "tree": "1204673aa58c7d5b633afa9fc6ca39bd0ded0c92",
+    "leaves": 3867,
+    "merged_pr": 527,
+    "pr_head": "b198d04905e4156404380a55f253acfec314afab",
+    "merged_at": "2026-12-27T20:07:39Z",
+    "receiving_main_artifact_bytes_received": false
+  },
+  "incoming_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "git_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+      "change": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "git_blob": "cc7ae1107b784303de66a36c349a8faf9c0ebc5d",
+      "change": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+      "git_blob": "9d3f6d4a5a772e28b9d9660f5928f473085a4f31",
+      "change": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "git_blob": "d5321fb0793933cfa73a38f01b7862e2f93eeea6",
+      "change": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "git_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+      "change": "modified"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "git_blob": "2b0545e7e72c4bcd2f4b2350eb2c1759ce9fc698",
+      "change": "modified"
+    },
+    {
+      "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt",
+      "git_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+      "change": "added"
+    },
+    {
+      "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/hooks.py.txt",
+      "git_blob": "bbd6d8aca9c6868c13895f0538350c3eb9d7d097",
+      "change": "added"
+    },
+    {
+      "path": "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
+      "git_blob": "bca6ea25381ac18ab64417a0fa37c196c4be44c7",
+      "change": "added"
+    },
+    {
+      "path": "scripts/hooks.py",
+      "git_blob": "b8aee049286749e29772a1263eb38a4b3c869cd4",
+      "change": "modified"
+    }
+  ],
+  "actual_changed_path_overlap_with_t09_source": [],
+  "integration": "Overlay all ten accepted-main changes exactly. Keep the six independently reviewed T09 corrections, every historical source/failure/review record and all immutable source inventories. Canonical records and CI follow incoming main.",
+  "active_owners": {
+    "WP-ASSURANCE-01": {
+      "branch": "fix/receive-catalogue-privacy-20261227",
+      "paths": [
+        ".github/workflows/ci.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+      ]
+    },
+    "WP-T07-PERFORMANCE-RUST-01": {
+      "branch": "feat/qualify-evaluator-rollback-20261227",
+      "paths": [
+        ".github/opengrep-reviewed-findings.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+      ]
+    },
+    "WP-T08-MEDALLION-CONTRACTS-01": {
+      "branch": "feat/t08-bounded-silver-reads-20261227",
+      "paths": [
+        "_typos.toml"
+      ]
+    }
+  },
+  "inactive_proposal_reconciliation": {
+    "pending_t08": {
+      "expected_base_git_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+      "expected_base_sha256": "9b5e8e72efdd58dea3d2ef0e1a2b1c87b87d13eac69b5f71d5186b30ae090418",
+      "proposed_git_blob": "ef0f2a86d342e7d67baa78c0e8a7e98424c38339",
+      "proposed_sha256": "ad89593be52838e22137d1f57831dcd6abb3e4c2f4578a2eb3bc16bc4391e015",
+      "only_change": "Current SAST implementation hash; every incoming package field and historical record is preserved."
+    },
+    "pending_t09": "Canonical T09 blob8a067003f9103c94a92482a841cf23f176026330 is unchanged by PR527; refresh only the current typed-errno source and V4 map bindings in the inactive proposal.",
+    "pending_sast": "Canonical SAST declaration is unchanged by PR527; the reviewed 17-file inactive proposal remains source-bound. Actual finding identities and owner receiving are still required.",
+    "pending_ci": "The exact small patch remains inactive. Its independent review verifies the current incoming CI source and preserves both8008037eb6c2d96091d7aa3c693f09c28ca1b516 pins. WP-ASSURANCE-01 owns activation."
+  },
+  "parallel_work": {
+    "pr526": {
+      "head": "3d1bf439368935fb0961062640478221e5844edd",
+      "state": "open",
+      "draft": true,
+      "scope": "Compatible pipeline recovery; pending proposals must be reconciled again after its actual receiving."
+    },
+    "pr521": {
+      "head": "f0adda2bd966f2ef379f54a7532f3c553de9455d",
+      "scope": "Separate dependency version hunks; no takeover."
+    }
+  },
+  "observations_preserved": [
+    "PR525 initial failure52155174411",
+    "PR525 native failure52159778274",
+    "Prior premerge PR527 coordination recordbbc2d636371883b947bb054b6ad9ba49241dcec4",
+    "PXD016503 index11 ZIP receiving missing",
+    "PXD021561 initial0/34",
+    "Publisher51existing verified/16new failed/0new published",
+    "PMC3stored originals finite adoption pending"
+  ],
+  "limits": {
+    "merge_observation_is_not_new_main_test_acceptance": true,
+    "owner_handoff_inferred_from_merge": false,
+    "canonical_shared_edits_by_t09": false,
+    "artifact_byte_receiving": false,
+    "current_candidate_pass": false,
+    "publisher_transfer": false,
+    "whole_archive_complete": false,
+    "scientific_admission": false
+  }
+}

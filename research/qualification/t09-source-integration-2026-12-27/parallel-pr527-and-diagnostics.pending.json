@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "record_type": "parallel_pr_and_inactive_diagnostic_proposal",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 398,
+  "pull_request": 525,
+  "status": "inactive_until_incumbent_receiving_and_serial_handoff",
+  "candidate_at_observation": {
+    "commit": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "tree": "5339fa4188c6fe1c9f753c7e09ea8f972dfbb7cb"
+  },
+  "observed_incumbent": {
+    "pull_request": 527,
+    "commit": "b198d04905e4156404380a55f253acfec314afab",
+    "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "state": "open",
+    "draft": true,
+    "title": "Receive the reviewed BioStudies history records for the native and hosted checks",
+    "files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "git_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+        "change": "modified"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "git_blob": "cc7ae1107b784303de66a36c349a8faf9c0ebc5d",
+        "change": "modified"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "git_blob": "9d3f6d4a5a772e28b9d9660f5928f473085a4f31",
+        "change": "modified"
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "git_blob": "d5321fb0793933cfa73a38f01b7862e2f93eeea6",
+        "change": "modified"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "git_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+        "change": "modified"
+      },
+      {
+        "path": "research/ci-plan.md",
+        "git_blob": "2b0545e7e72c4bcd2f4b2350eb2c1759ce9fc698",
+        "change": "modified"
+      },
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt",
+        "git_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+        "change": "added"
+      },
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/hooks.py.txt",
+        "git_blob": "bbd6d8aca9c6868c13895f0538350c3eb9d7d097",
+        "change": "added"
+      },
+      {
+        "path": "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
+        "git_blob": "bca6ea25381ac18ab64417a0fa37c196c4be44c7",
+        "change": "added"
+      },
+      {
+        "path": "scripts/hooks.py",
+        "git_blob": "b8aee049286749e29772a1263eb38a4b3c869cd4",
+        "change": "modified"
+      }
+    ],
+    "actual_changed_path_overlap_with_32c03": []
+  },
+  "owner_boundary": "PR527 explicitly owns the central privacy receiving prerequisite for the frozen PR526 integrator; PR525 remains with the dataset session. The draft source trees are distinct. The intended diagnostic target ci.yml is reserved by the current PR527 candidate.",
+  "diagnostic_need": {
+    "run_id": 52159778274,
+    "job_id": 161289764910,
+    "failed_checks": [
+      "python-types",
+      "publisher-tests"
+    ],
+    "details_exposed_in_current_job_log": false,
+    "artifact_id": 17997375333,
+    "artifact_zip_bytes_received": false,
+    "existing_reader_status": "Unavailable: HTTP502 before executor process creation",
+    "existing_diagnostic_allowlist": [
+      "sesame-rust-format.log",
+      "python-format-diff.log",
+      "harness-tests.log",
+      "patch-coverage.log"
+    ]
+  },
+  "additive_proposal": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics.pending.patch",
+    "git_blob": "5c7f94412fb6e158330d6efc824c6f9fa90b0a08",
+    "size_bytes": 945,
+    "sha256": "a57578ac8934d4dcf28ec82cb481210d66f6f0f15d3c004f5898a864bfa891e3",
+    "canonical_target": ".github/workflows/ci.yml",
+    "applied": false,
+    "expected_original_git_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+    "expected_original_sha256": "f88c97f85bb57730951aa32031c2aaa8c0ff549c7a0e129f2d29cc3a8bea9b69",
+    "changes": [
+      "Include the existing python-types.log in the failure-only bounded display.",
+      "Include publisher-tests.log using the existing FAIL/ERROR/Ran/FAILED summary projection."
+    ],
+    "preserved": [
+      "Failure-only condition",
+      "Three-minute step limit",
+      "Four MiB input read bound",
+      "65536-character display bound per file",
+      "ANSI stripping",
+      "Diagnostic line prefix",
+      "All scanner revisions, rules and protections",
+      "Runtime versions",
+      "Native hook and every verification check",
+      "Workflow triggers, permissions, artifacts and release selection"
+    ]
+  },
+  "receiving_sequence": [
+    "Receive the incumbent PR527 through its own ordinary protections, retaining its two new immutable privacy source pins and exact historical source snapshots.",
+    "At the named CI owner's next receiving increment, regenerate this small diagnostic hunk against the accepted ci.yml if the existing artifact reader remains unavailable. This diagnostic step need not wait for publisher transfer completion.",
+    "Retain PR521's separate version-line update scope; reconcile actual accepted content without changing either candidate branch.",
+    "Refresh the affected current evidence bindings from their own accepted package records and obtain independent source review and actual hosted verification.",
+    "Read the actual type and publisher diagnostics before claiming those failures resolved.",
+    "Separately receive the compatible T08 PR526 pipeline integration and shared-record handback, then reconcile T09's pending publisher/package proposals against that accepted state."
+  ],
+  "superseded_local_preparation": "The earlier full-file diagnostic preview and duplicate historical privacy-record proposal were never activated. PR527 already contains the exact prior ci.yml and its received-history binding. They are not contributions in this assembly.",
+  "limits": {
+    "incumbent_received": false,
+    "canonical_ci_changed": false,
+    "privacy_producer_accepted_by_this_record": false,
+    "artifact_members_received": false,
+    "type_or_publisher_pass": false,
+    "archive_complete": false,
+    "scientific_admission": false
+  }
+}

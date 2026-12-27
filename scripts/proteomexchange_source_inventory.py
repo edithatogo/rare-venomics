@@ -723,8 +723,12 @@ def iprox_transport_diagnostic(error: OSError) -> Record:
         category, namespace = "os_error", "os_errno"
     if isinstance(reason, OSError):
         number = reason.errno
-        if type(number) is int and -(2**31) <= number <= 2**31 - 1:
-            code = number
+        if (
+            isinstance(number, int)
+            and not isinstance(number, bool)
+            and -(2**31) <= number <= 2**31 - 1
+        ):
+            code = int(number)
     return {
         "category": category,
         "code_namespace": namespace if code is not None else None,

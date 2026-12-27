@@ -620,6 +620,7 @@ class PrideListedQualificationTests(unittest.TestCase):
 
     def test_default_off_and_conflicting_modes_cannot_enter_any_listed_qualification(self):
         destination = self.base / "default.json"
+        work = self.base / "cli-work"
         with (
             patch.object(inv, "require_source"),
             patch.object(inv, "load_input", return_value=[]),
@@ -635,7 +636,7 @@ class PrideListedQualificationTests(unittest.TestCase):
                         "--source-revision",
                         REVISION,
                         "--work-dir",
-                        str(self.work),
+                        str(work),
                         "--receipt",
                         str(destination),
                     ]
@@ -660,7 +661,8 @@ class PrideListedQualificationTests(unittest.TestCase):
                     if other != accession
                 ],
             ]
-            for extra in conflicts:
+            for case, extra in enumerate(conflicts):
+                destination = self.base / f"conflict-{accession}-{case}.json"
                 with (
                     self.subTest(source=accession, conflicting=extra),
                     patch.object(inv, "require_source") as guard,
@@ -672,9 +674,9 @@ class PrideListedQualificationTests(unittest.TestCase):
                                 "--source-revision",
                                 REVISION,
                                 "--work-dir",
-                                str(self.work),
+                                str(work),
                                 "--receipt",
-                                str(self.base / "conflict.json"),
+                                str(destination),
                                 option,
                                 "0",
                                 *extra,
@@ -684,6 +686,8 @@ class PrideListedQualificationTests(unittest.TestCase):
                     )
                 guard.assert_not_called()
                 native.assert_not_called()
+                receipt = json.loads(destination.read_bytes())
+                self.assertEqual(receipt["error_code"], "payload_selectors_conflict")
             for index in ("-1", str(spec["selected_count"])):
                 with (
                     self.subTest(source=accession, invalid=index),
@@ -695,7 +699,7 @@ class PrideListedQualificationTests(unittest.TestCase):
                             "--source-revision",
                             REVISION,
                             "--work-dir",
-                            str(self.work),
+                            str(work),
                             "--receipt",
                             str(self.base / "invalid.json"),
                             option,
@@ -731,6 +735,7 @@ class PrideListedQualificationTests(unittest.TestCase):
                         receipt["listed_subset_qualification"] = {"status": result}
 
                 destination = self.base / f"{accession}-{case}.json"
+                work = self.base / f"cli-work-{accession}-{case}"
                 with (
                     patch.object(inv, "require_source") as guard,
                     patch.object(inv, "enumerate_sources", side_effect=enumeration),
@@ -745,7 +750,7 @@ class PrideListedQualificationTests(unittest.TestCase):
                             "--source-revision",
                             REVISION,
                             "--work-dir",
-                            str(self.work),
+                            str(work),
                             "--receipt",
                             str(destination),
                             f"--qualify-{accession.lower()}-object",

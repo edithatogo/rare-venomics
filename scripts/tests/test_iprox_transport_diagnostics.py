@@ -98,7 +98,7 @@ class IproxTransportDiagnosticTests(unittest.TestCase):
     def test_certificate_failure_is_distinct_from_other_tls_failure(self):
         cases = (
             (ssl.SSLCertVerificationError(1, DETAIL), "tls_certificate", 1),
-            (ssl.SSLError(ssl.SSL_ERROR_EOF, DETAIL), "tls", ssl.SSL_ERROR_EOF),
+            (ssl.SSLError(ssl.SSL_ERROR_EOF, DETAIL), "tls", int(ssl.SSL_ERROR_EOF)),
         )
         for reason, category, code in cases:
             with self.subTest(category=category):
@@ -107,6 +107,7 @@ class IproxTransportDiagnosticTests(unittest.TestCase):
                     observation["transport_failure"],
                     {"category": category, "code_namespace": "ssl_errno", "code": code},
                 )
+                self.assertIs(type(observation["transport_failure"]["code"]), int)
                 self.assertEqual(observation["failure_type"], "URLError")
 
     def test_wrapped_os_error_preserves_errno_without_filename_or_filename2(self):
@@ -147,7 +148,7 @@ class IproxTransportDiagnosticTests(unittest.TestCase):
         )
 
     def test_non_integer_or_unbounded_errno_cannot_enter_the_receipt(self):
-        for number in (True, 2**40, -(2**40), DETAIL, None):
+        for number in (True, False, 8.0, "8", 2**31, -(2**31) - 1, 2**40, -(2**40), DETAIL, None):
             reason = OSError(DETAIL)
             reason.errno = number
             with self.subTest(kind=type(number).__name__):
@@ -156,6 +157,18 @@ class IproxTransportDiagnosticTests(unittest.TestCase):
                     observation["transport_failure"],
                     {"category": "os_error", "code_namespace": None, "code": None},
                 )
+
+    def test_integer_errno_bounds_emit_only_plain_numeric_codes(self):
+        for number in (-(2**31), 0, 2**31 - 1):
+            reason = OSError(DETAIL)
+            reason.errno = number
+            with self.subTest(number=number):
+                observation = self.fail_head(px.urllib.error.URLError(reason))
+                self.assertEqual(
+                    observation["transport_failure"],
+                    {"category": "os_error", "code_namespace": "os_errno", "code": number},
+                )
+                self.assertIs(type(observation["transport_failure"]["code"]), int)
 
     def test_http_status_handling_stays_separate_and_closes_without_reading(self):
         for status in (301, 405, 503):

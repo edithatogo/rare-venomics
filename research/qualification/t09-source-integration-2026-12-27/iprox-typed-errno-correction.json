@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_typed_iprox_errno_correction",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t09_candidate_review",
+  "status": "source_independently_approved_for_integration_and_hosted_validation",
+  "contribution": {
+    "commit": "0e5f8751ab4456ce184e1cd93921ef2b683791fc",
+    "tree": "6109ac700f54178da29f6d253235430b5d9afbc9",
+    "parent": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "paths": [
+      {
+        "path": "scripts/proteomexchange_source_inventory.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd4bc49f42de40d68716e202ef85c6b6942c0f4f"
+      },
+      {
+        "path": "scripts/tests/test_iprox_transport_diagnostics.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9deb5577af3e81c2bf7fe530cf4a463d6eb185f"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "before": {
+        "git_blob": "7168f766df181ce0deb7fc653c791ce4b76baf53",
+        "size_bytes": 113960,
+        "sha256": "f6df7b80999c24b68c45ca6e6e68f6aed2218257621d832ac4f371f480d276e0"
+      },
+      "after": {
+        "git_blob": "bd4bc49f42de40d68716e202ef85c6b6942c0f4f",
+        "size_bytes": 114050,
+        "sha256": "fc16bb16587509f211c6b2d90c75af715f0d3aa23e737ee9d4f3ab10b65fbfbf"
+      }
+    },
+    {
+      "path": "scripts/tests/test_iprox_transport_diagnostics.py",
+      "before": {
+        "git_blob": "30e2aeff781212ceee435956c6d653424dbb4254",
+        "size_bytes": 13859,
+        "sha256": "82d431dbc4eeb6f17dc945096053eab0d7ddb7e6d95435d9f2b075ddd057ce17"
+      },
+      "after": {
+        "git_blob": "a9deb5577af3e81c2bf7fe530cf4a463d6eb185f",
+        "size_bytes": 14582,
+        "sha256": "5d7edd67589558dd6b259f6c0373ffd53d7be6a6dcf8f783da10dc698bee2fc4"
+      }
+    }
+  ],
+  "actual_failure": {
+    "run_id": 52159778274,
+    "run_attempt": 1,
+    "job_id": 161289764910,
+    "head_commit": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "full_decoded_log_received": true,
+    "size_bytes": 183695,
+    "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74",
+    "case": "test_certificate_failure_is_distinct_from_other_tls_failure",
+    "subtest": "tls",
+    "observed_enum": "SSLErrorNumber.SSL_ERROR_EOF",
+    "expected_code": 8,
+    "actual_code": null,
+    "actual_code_namespace": null,
+    "failure_retained": true,
+    "other_native_results": {
+      "python_format": "passed",
+      "python_types": "failed",
+      "harness_tests": "failed",
+      "publisher_tests": "failed",
+      "detailed_python_types_log_received": false,
+      "detailed_publisher_tests_log_received": false,
+      "reason_not_received": "Those detailed logs are absent from the current bounded failure printer. The RAM-only artifact reader failed before process start; no cause is inferred from the failure summaries."
+    },
+    "artifact": {
+      "artifact_id": 17997375333,
+      "name": "strict-verification-379306058aaef454f533ed3b5afa176937c36c09",
+      "size_bytes": 561234,
+      "sha256": "1f7e151a78d50226d5e487767d3a8cf43714235da978c05b2482fbe4622f4e2f",
+      "metadata_and_upload_log_verified": true,
+      "zip_and_member_crc_received": false,
+      "reader_outcome": "Executor capability returned HTTP 502 before the RAM-only standard-library process started."
+    }
+  },
+  "change": "Normalize typed integer enum error codes to built-in int after rejecting booleans and applying the unchanged signed-32-bit bounds. All other producer bytes remain unchanged.",
+  "authored_tests": {
+    "prior_cases": 13,
+    "new_cases": 1,
+    "total": 14,
+    "changes": "Strengthen the actual TLS enum regression with an exact plain-int assertion; extend rejection to both booleans, float, numeric string and adjacent out-of-bound values; check both permitted boundaries and zero.",
+    "execution": false
+  },
+  "bounded_current_consumer_search": {
+    "hash": "f6df7b80999c24b68c45ca6e6e68f6aed2218257621d832ac4f371f480d276e0",
+    "metadata_paths": [
+      "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v3.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+      "research/qualification/t09-source-integration-2026-12-27/current-hash-consumer-review.json",
+      ".github/opengrep-reviewed-findings.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-sast.json"
+    ],
+    "metadata_matches": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v3.json",
+        "matches": [
+          {
+            "json_path": "/files/187/sha256",
+            "value": "f6df7b80999c24b68c45ca6e6e68f6aed2218257621d832ac4f371f480d276e0"
+          }
+        ]
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "matches": [
+          {
+            "json_path": "/evidence/241/sha256",
+            "value": "f6df7b80999c24b68c45ca6e6e68f6aed2218257621d832ac4f371f480d276e0"
+          }
+        ]
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+        "matches": []
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-hash-consumer-review.json",
+        "matches": []
+      },
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "matches": []
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "matches": []
+      }
+    ],
+    "package_count": 107,
+    "package_matches": [],
+    "contract_count": 21,
+    "contract_matches": []
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_exact_source_type_fixture_and_preservation",
+    "actual_source_and_full_log_review": true,
+    "producer_inverse_verified": true,
+    "tests_executed": false,
+    "hosted_pass": false
+  },
+  "preservation": {
+    "modifications": 2,
+    "additions": 0,
+    "deletions": 0,
+    "other_leaves_exact": 4065,
+    "total_leaves": 4067,
+    "all_tls_validation_transport_cleanup_and_source_guards_unchanged": true,
+    "shared_metadata_and_contracts_unchanged": true
+  },
+  "limits": {
+    "local_project_execution": false,
+    "tests_executed": false,
+    "formatter_executed": false,
+    "provider_requests": false,
+    "ref_changes": false,
+    "workflow_dispatches": false,
+    "publication": false,
+    "scientific_admission": false,
+    "new_hosted_pass": false
+  },
+  "current_binding_action": {
+    "owner": "/root",
+    "required": [
+      "Record these exact source/test identities in the next integration map.",
+      "Rebind the current implementation entry in pending-t09-package.json to the corrected producer."
+    ],
+    "preserve": [
+      "All historical source reviews, maps and failed receipts.",
+      "All fixed source contracts, source inventories and current canonical package records."
+    ],
+    "scope": "The bounded scan covered the six named metadata interfaces, 107 canonical packages and 21 fixed contracts/plans; it is not an exhaustive repository-search claim."
+  }
+}

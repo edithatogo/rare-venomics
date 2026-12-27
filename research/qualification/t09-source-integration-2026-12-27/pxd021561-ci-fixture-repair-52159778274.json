@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_hosted_pxd021561_fixture_correction",
+  "status": "authored_source_correction_awaiting_independent_review_and_hosted_validation",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-ci-fixture-repair-52159778274.json",
+  "repository": "edithatogo/rare-venomics",
+  "author": "/root/t09_scope_review",
+  "pull_request": 525,
+  "base_commit": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+  "base_tree": "5339fa4188c6fe1c9f753c7e09ea8f972dfbb7cb",
+  "contribution": {
+    "commit": "c92d046cd72f8a0e261e4b7ff9946bc5390d7b94",
+    "tree": "eae5281327bafd0e266d3b52164b7f5fe063cc53",
+    "unreferenced": true,
+    "sole_parent": "32c03f03e496410fa9ffd2e707968f7225eef3b2"
+  },
+  "observed_failure": {
+    "workflow_run_id": 52159778274,
+    "run_attempt": 1,
+    "job_id": 161289764910,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52159778274",
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52159778274/job/161289764910",
+    "head_sha": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "job_name": "strict-verification",
+    "conclusion": "failure",
+    "failed_step": "Replay actual staged native hook on the current PR merge tree",
+    "log": {
+      "size_bytes": 183695,
+      "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74",
+      "complete_decoded_text_received": true,
+      "artifact_zip_received": false
+    },
+    "downstream_run_strict_verification": "skipped"
+  },
+  "diagnoses": [
+    {
+      "test_path": "scripts/tests/test_pxd021561_recovery.py",
+      "methods": [
+        "test_real_recovery_contract_retains_the_34_originals_and_two_groups",
+        "test_both_provider_manifests_keep_their_distinct_identity_and_role"
+      ],
+      "actual_failure": "The tests assumed the provider manifests occupied the last two object positions. The fixed contract is in opaque-object order; indices 32 and 33 are RAW originals, yielding raw_original and sizes 347635010 and 155191734.",
+      "authoritative_provider_manifest_rows": [
+        {
+          "index": 8,
+          "opaque_object_id": "1e3fa0cc6466075df8d61daf7605032f7176635952bbc754c3f0efd6fd5598db",
+          "role": "provider_manifest",
+          "source_file_category": null,
+          "source_size_bytes": 4466
+        },
+        {
+          "index": 21,
+          "opaque_object_id": "7f580a0c092fa0a1cc9a16c6ed56b5eea29c5dc94b8ab4d7286996772f88ba5f",
+          "role": "provider_manifest",
+          "source_file_category": null,
+          "source_size_bytes": 3896
+        }
+      ],
+      "correction": "Assert the declared provider-manifest rows as exact index/size pairs (8,4466) and (21,3896); qualify those two existing indices in the provider-manifest role test.",
+      "preserved": {
+        "objects": 34,
+        "indexed_objects": 32,
+        "selected_bytes": 5325693582,
+        "group_counts": [
+          23,
+          11
+        ],
+        "group_bytes": [
+          2597537052,
+          2728156530
+        ],
+        "order": "byte-identical fixed contract",
+        "producer": "unchanged"
+      }
+    },
+    {
+      "test_path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+      "method": "test_cleanup_failure_prevents_qualification_even_after_measured_success",
+      "actual_failure": "verified_count was 0 rather than 1.",
+      "source_explanation": "The unconditional Path.unlink fixture intercepted acquisition.download's initial target.unlink(missing_ok=True) before the first original request or measurement. That prevented the test from reaching its intended post-measurement cleanup failure.",
+      "correction": "Raise the synthetic original-0 unlink error only when that path exists. This permits the existing absent-target preparation and injects the error on the measured original's cleanup.",
+      "preserved_assertions": [
+        "result == 1",
+        "temporary_originals_cleanup_complete == false",
+        "verified_count == 1",
+        "unattempted_count == 1"
+      ],
+      "production_measurement_cleanup_and_final_acceptance": "unchanged"
+    }
+  ],
+  "bindings": [
+    {
+      "path": "scripts/tests/test_pxd021561_recovery.py",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "blob_sha": "043671ba6ebf71ab050c737ed55c6ae89368d398",
+        "size_bytes": 33647,
+        "sha256": "5cff705b84830dd4553ddec274767c1ee4c6f550ba54ddbe27dbaecfb1d7ace6"
+      },
+      "after": {
+        "blob_sha": "c6d3de90d2034cbaf03a0638ba56a0bd86c31b98",
+        "size_bytes": 33792,
+        "sha256": "5d143154b59783013704ccee2ab38693a30dbba69fa583eae197a6271cbcb763"
+      },
+      "test_count": 20
+    },
+    {
+      "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+      "mode": "100644",
+      "type": "blob",
+      "before": {
+        "blob_sha": "60a585266abfb9b0916b687c1ec4c317b72cc2c1",
+        "size_bytes": 20659,
+        "sha256": "a3df1cb1c1307a0849524000cc70c10e7bbc70d770ae62a38837f537b5b9d385"
+      },
+      "after": {
+        "blob_sha": "d5d2c92ea957aaea2cfe2db3717e7819a77b91e9",
+        "size_bytes": 20677,
+        "sha256": "846788ccf05878850ba1efd3c9519c4b7c8fb838f97c55ca02cf1564ba312cf8"
+      },
+      "test_count": 18
+    }
+  ],
+  "unchanged_source_context": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "blob_sha": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+      "changed": false
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "blob_sha": "3b4aac369e0fb28109ac563fd8e26c19ffbeb7bb",
+      "size_bytes": 129708,
+      "sha256": "10c595a8296022dd81d9723fd8c96427f62823badf604a6d8fa5d907e0ed2f26",
+      "changed": false
+    },
+    {
+      "path": "scripts/bronze_study_check.py",
+      "blob_sha": "a5b5c472afe997ca4f8f08bbefa4489c71f9f7fe",
+      "size_bytes": 103329,
+      "sha256": "a8e07bcc8266b0697e15675b274e5f2882d7588a4e0f12fbc57ad7881601f1bd",
+      "changed": false
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "blob_sha": "236bcaf14d4356ea7602de6dc3474acafac6abca",
+      "size_bytes": 33937,
+      "sha256": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06",
+      "changed": false
+    }
+  ],
+  "exact_text_hunks": [
+    {
+      "path": "scripts/tests/test_pxd021561_recovery.py",
+      "before": "        self.assertEqual(\n            [row[\"source_size_bytes\"] for row in contract[\"objects\"][-2:]], [4466, 3896]\n        )",
+      "after": "        self.assertEqual(\n            [\n                (index, row[\"source_size_bytes\"])\n                for index, row in enumerate(contract[\"objects\"])\n                if row[\"role\"] == \"provider_manifest\"\n            ],\n            [(8, 4466), (21, 3896)],\n        )"
+    },
+    {
+      "path": "scripts/tests/test_pxd021561_recovery.py",
+      "before": "        for index in (32, 33):",
+      "after": "        for index in (8, 21):"
+    },
+    {
+      "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+      "before": "            if path.name == \"original-0\":\n                raise OSError(\"synthetic cleanup failure\")",
+      "after": "            if path.name == \"original-0\" and path.exists():\n                raise OSError(\"synthetic cleanup failure\")"
+    }
+  ],
+  "verification": {
+    "actual_job_log_digest_matches": true,
+    "run_head_and_attempt_received": true,
+    "job_steps_received": true,
+    "remote_blob_readbacks_exact": true,
+    "reverse_hunk_reconstruction_exact": true,
+    "test_method_names_and_counts_unchanged": true,
+    "tree_preservation": {
+      "base_tree": "5339fa4188c6fe1c9f753c7e09ea8f972dfbb7cb",
+      "tree_sha": "eae5281327bafd0e266d3b52164b7f5fe063cc53",
+      "base_leaf_count": 4067,
+      "result_leaf_count": 4067,
+      "modifications": 2,
+      "additions": 0,
+      "deletions": 0,
+      "unchanged_leaf_count": 4065,
+      "changed_paths": [
+        "scripts/tests/test_pxd021561_publisher_supplements.py",
+        "scripts/tests/test_pxd021561_recovery.py"
+      ]
+    },
+    "project_code_execution": false,
+    "local_tests_run": false,
+    "formatter_run": false,
+    "typechecker_run": false,
+    "new_hosted_validation": null,
+    "independent_review": null,
+    "scope": "Two existing test files only; no production, contract, workflow, source admission, publisher, Conductor, scanner or branch changes."
+  },
+  "boundaries": {
+    "actual_failed_history_preserved": true,
+    "refs_changed": false,
+    "workflow_dispatched": false,
+    "original_requests": false,
+    "scientific_admission": false,
+    "publication": false,
+    "full_source_completion": false,
+    "review_is_not_a_hosted_pass": true
+  }
+}

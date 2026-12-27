@@ -215,7 +215,12 @@ class Pxd021561RecoveryTests(unittest.TestCase):
             [2_597_537_052, 2_728_156_530],
         )
         self.assertEqual(
-            [row["source_size_bytes"] for row in contract["objects"][-2:]], [4466, 3896]
+            [
+                (index, row["source_size_bytes"])
+                for index, row in enumerate(contract["objects"])
+                if row["role"] == "provider_manifest"
+            ],
+            [(8, 4466), (21, 3896)],
         )
         self.assertEqual(mode["source_binding_paths"], inv.CODE + [inv.PXD021561_RECOVERY_CONTRACT])
         self.assertEqual(mode["object_indices"], list(range(34)))
@@ -252,7 +257,7 @@ class Pxd021561RecoveryTests(unittest.TestCase):
             self.assertFalse(result[key])
 
     def test_both_provider_manifests_keep_their_distinct_identity_and_role(self):
-        for index in (32, 33):
+        for index in (8, 21):
             with self.subTest(index=index):
                 result, get = self.qualify(index)
                 self.assertEqual(get.call_count, 2)
