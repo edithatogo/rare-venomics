@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed-source byte qualification through existing T09 receivers",
+  "base_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+  "reviewed_pxd_revision": "eed2cf92968dfce1e01a9a6c2e5d3ab3cb2c9aea",
+  "reviewed_pxd_tree": "8fdccde1ce7fa689ecf724803c8632f9dbd4ee3a",
+  "implementation": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 49161,
+      "sha256": "fba47f317934f5eb0fed4c1b0a1699d610625c0430b6b6b158c8c7d3beae01bd"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "size_bytes": 27588,
+      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "size_bytes": 19737,
+      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 19585,
+      "sha256": "d87601a1805c227ab8a27cbf2454942593c8d54f9675b74949c4931f81686456"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 103603,
+      "sha256": "f1b8527e0ad9b37519763c94be5847a713dc104feb82f7413e5cba14ab1447bf"
+    },
+    {
+      "path": "scripts/qisu_public_source.py",
+      "size_bytes": 18180,
+      "sha256": "e60753ec20699b5a04aba21a154eb5c79c4cfaa56312e85a1caeee175caad355"
+    },
+    {
+      "path": "scripts/tests/test_qisu_public_source.py",
+      "size_bytes": 23884,
+      "sha256": "71478c0f31104ddf261e19291f8ea339b3d6aec2fa28f4d81dc86a5a8d8e4c88"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    }
+  ],
+  "source_evidence": {
+    "source_id": "PXD016503",
+    "contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "metadata_run": 51791614965,
+    "artifact_id": 17850522824,
+    "selected_objects": 12,
+    "selected_bytes": 1900055265,
+    "whole_source_completeness_established": false,
+    "project_rights": "Creative Commons Public Domain (CC0)",
+    "rights_scope": "Exact reviewed provider project declaration; separate file-content and disclosure decisions remain pending",
+    "provider_checksum_algorithm": null,
+    "comparison": "Preselected SHA-1 compatibility comparison and fresh observed SHA-256; no inferred provider algorithm",
+    "deposit_companion_review": {
+      "reviewer": "/root/t09_candidate_review",
+      "status": "metadata_and_notice_review_only",
+      "indexed_data_objects": 12,
+      "indexed_data_bytes": 1900055265,
+      "checksum_listed_objects": 13,
+      "checksum_listed_bytes": 1900056595,
+      "companion": {
+        "role": "Provider file manifest",
+        "declared_size_bytes": 1330,
+        "declared_checksum_algorithm": "MD5",
+        "declared_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "raw_bytes_verified": false,
+        "observed_raw_sha256": null,
+        "reader_text_bytes": 1329,
+        "reader_text_sha256": "e272627e8dbb5e4dbd39193c8ea2ed8b87d6697f7ddc0e4c504c75f198bbe8b2",
+        "representation_matches_declared_bytes": false,
+        "additional_data_objects_named": 0,
+        "additional_licence_or_restriction_notice_observed": false
+      },
+      "checksum_response_representation": {
+        "kind": "Connector-returned TSV text; not a hosted wire-body receipt",
+        "size_bytes": 803,
+        "sha256": "e61d62a0b8ddd82c73f6f66a4c039f0e4f54896535011e9bba8b5c018ab69eef"
+      },
+      "source_urls": [
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all",
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/count",
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD016503"
+      ],
+      "qualifier_selection_changed": false,
+      "required_later_receiving": "Bind the companion's actual raw-byte identity and explicit preservation disposition before whole-deposit completeness; do not count a twelve-file qualifier alone as receipt of all thirteen public objects",
+      "whole_source_completeness_established": false
+    },
+    "companion_implementation": {
+      "contract_path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+      "status": "source_reviewed_hosted_observation_pending",
+      "declared_bytes": 1330,
+      "provider_declared_algorithm": "MD5",
+      "provider_declared_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+      "separate_outcome": true,
+      "original_data_contract_changed": false,
+      "data_original_credit": 0,
+      "request_requires_original_source_selection_verified": true,
+      "timeout_seconds": 60,
+      "retries": 1,
+      "temporary_path_shared_sequentially": true,
+      "preexisting_original_is_not_deleted_or_attributed": true,
+      "actual_sha256_pending": true,
+      "contents_reviewed": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    "article_inventory_boundary": {
+      "reviewer": "/root/t09_scope_review",
+      "doi": "10.1016/j.jprot.2020.103680",
+      "pmid": "32028038",
+      "primary_preview_url": "https://www.sciencedirect.com/science/article/abs/pii/S1874391920300488",
+      "preview_representation": "Connector-extracted public preview text; not a complete article or HTTP wire-body receipt",
+      "preview_text_bytes": 14427,
+      "preview_text_sha256": "b1b9a5f618f6181590d6bcb4d557da689cd696752826716b866e9d2a4dc18fe9",
+      "additional_public_dataset_or_supplementary_object_identified": false,
+      "complete_article_supplement_inventory_observed": false,
+      "absence_of_other_objects_established": false,
+      "project_cc0_basis_unchanged": true,
+      "scope": "Proceed with exact thirteen-object PRIDE deposit receiving; retain the narrower incomplete article-inventory observation without inventing missing files or a private-data prerequisite"
+    },
+    "current_metadata_representation_check": {
+      "reviewer": "/root",
+      "project_response_bytes": 5541,
+      "project_response_sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+      "file_response_bytes": 13597,
+      "file_response_sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b",
+      "all_twelve_source_record_hashes_match": true,
+      "licence_value_hash_matches": true,
+      "kind": "Fresh connector-returned JSON strings; no original payload or hosted wire-body qualification"
+    }
+  },
+  "reviewers": [
+    {
+      "agent": "/root/t09_scope_review",
+      "role": "Source inventory, provider contract and authored regression tests",
+      "source_review": "Exact original 12-object projection and archive baseline checked from bounded hosted receipts",
+      "tests_authored": 20,
+      "tests_preexisting": 24,
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent source, repair and test review",
+      "reviewed_revision": "eed2cf92968dfce1e01a9a6c2e5d3ab3cb2c9aea",
+      "status": "approved_for_pxd_source_and_test_scope",
+      "remaining_actionable_findings": 0,
+      "hosted_tests_executed_by_reviewer": false
+    },
+    {
+      "agent": "/root",
+      "role": "Integrator and source-binding verification",
+      "source_sha256_method": "Standard-library hashing of connector-returned source strings held in RAM",
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Actual QISU metadata diagnosis and bounded compatibility repair",
+      "source_metadata": {
+        "run_id": 52092916707,
+        "package_bytes": 5225,
+        "package_sha256": "e55d2777c522783b6129d40e14c44dcb2827327aaaa437846c028a7086533697",
+        "resource_bytes": 2350,
+        "resource_sha256": "18d406b0abd14bdb5311b6476a86a57c67321b116353acaf7816649ff6575ddd"
+      },
+      "authored_revision": "58a01b860a05b565bd498ec427f3375e84659b73",
+      "tests_added": 4,
+      "tests_preexisting": 10,
+      "workbooks_requested": false,
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent combined source approval including QISU and its type repair",
+      "reviewed_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+      "reviewed_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent hosted-budget repair review",
+      "reviewed_revision": "a376ccbeadf7689d6f4b663801ab442caad2b771",
+      "reviewed_tree": "69aaef93b34396fec140433870df16fd1034feeb",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "scope": "Literal 55-minute job ceiling, existing assertion and accurate README; audit unchanged",
+      "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Independent repair review against actual Strict diagnostics",
+      "reviewed_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+      "reviewed_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "scope": "22 observed Pyright diagnostics and both Ruff collapses; runtime guards, deadlines, transfer accounting and cleanup preserved",
+      "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Companion receiver and synthetic regression author",
+      "revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+      "tests_preexisting": 44,
+      "tests_added": 11,
+      "tests_total": 55,
+      "project_execution": false
+    },
+    {
+      "agent": "/root/t09_scope_review",
+      "role": "Independent companion contract, receiver and regression review",
+      "reviewed_revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+      "reviewed_tree": "5014002fac70d9bb5c99c0865ddd58392bcde458",
+      "status": "approved_for_integration_and_hosted_validation",
+      "actionable_findings": 0,
+      "source_review_only": true
+    },
+    {
+      "agent": "/root/t07_next_ready",
+      "role": "Independent shared Markdown and current evidence integration review",
+      "reviewed_revision": "4135ffdd9acd6d04506080c314b4fb3b05ebc0f5",
+      "reviewed_tree": "7222fa843e250b79ac2731978d7f6da4f9b7cb90",
+      "status": "approved_for_serial_integration_hosted_receiving_pending",
+      "actionable_findings": 0,
+      "source_review_only": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "PXD-P2-01",
+      "severity": "P2",
+      "finding": "A read deadline checked after a blocking call could overrun the qualification wall-clock budget",
+      "resolution": "A bounded Linux real-time alarm interrupts blocking work and restores the previous signal handler; an existing timer is rejected without replacement",
+      "fixed_revision": "fa40a7ff3189195a1d0eef51e8e0135d258a8520",
+      "independently_reviewed": true,
+      "regression": "Authored Linux alarm regressions for hosted execution, including interruption of a synthetic blocking transfer"
+    },
+    {
+      "id": "PXD-P2-02",
+      "severity": "P2",
+      "finding": "A failed retry could delete an earlier partial file and hide transferred bytes",
+      "resolution": "An optional numeric observer in the existing transport counts every returned chunk across each attempt before rejection or write; final file size is recorded separately",
+      "fixed_revision": "fa40a7ff3189195a1d0eef51e8e0135d258a8520",
+      "independently_reviewed": true,
+      "regression": "Real transport against invented responses preserves partial-first-attempt bytes after retry deletion and oversized-chunk rejection"
+    },
+    {
+      "id": "PXD-BINDING-01",
+      "finding": "The PMC receiver binds the current acquisition helper independently of its historical reference",
+      "resolution": "Only CURRENT_ACQUISITION_SHA256 follows the reviewed helper; the historical BINDINGS value and original receipts remain unchanged",
+      "fixed_revision": "436ec80f59a53b94f9f7076fb74e6c5a1a5bbdd9",
+      "current_helper_sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624",
+      "historical_helper_sha256": "1d14841db968aedf71e8cd0b86d3f293446ccd2521717895a43c721c3444958b",
+      "independently_reviewed": true
+    },
+    {
+      "id": "QISU-COMPAT-01",
+      "finding": "The inspector compared the provider's historical metadata locator to the resolved asset URL; its fixture did not use the observed metadata representation",
+      "resolution": "Accept only the exact historical locator with the exact fixed HTTPS archiver target in both matching resource views, or the already supported direct HTTPS locator; reject conflicting declarations and keep actual requests fixed",
+      "fixed_revision": "58a01b860a05b565bd498ec427f3375e84659b73"
+    },
+    {
+      "id": "QISU-COMPAT-02",
+      "finding": "The actual CC-BY-3.0 package identifier was absent from the lowercase-only source allowlist",
+      "resolution": "Add only that observed alias, preserve the raw identifier and existing licence title, URL, resource-consistency and publication holds",
+      "fixed_revision": "58a01b860a05b565bd498ec427f3375e84659b73"
+    },
+    {
+      "id": "QISU-TYPE-01",
+      "finding": "Independent review identified likely strict-type unknown dictionary narrowing after archive validation; no CI failure was asserted",
+      "resolution": "Use the existing cast import to type the already validated archive declaration before the target lookup",
+      "fixed_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+      "runtime_behavior_changed": false,
+      "independently_reviewed": true
+    }
+  ],
+  "execution": {
+    "authored_test_status": "The parent c409 candidate passed hosted qualification; the added companion tests and combined candidate require a new run",
+    "repository_execution_location": "GitHub Actions only",
+    "local_repository_or_dataset_retention": false,
+    "candidate_native_hook": null,
+    "receiving_main": null,
+    "live_payload_observation": null
+  },
+  "required_next_evidence": [
+    "Combined current-base installed-hook replay and applicable hosted gates",
+    "Receiving-main source and gate verification",
+    "Explicit hosted observations for the twelve original data files, README companion and corrected QISU route",
+    "Independent receiving and exact reviewed publisher manifest before data publication"
+  ],
+  "publication": false,
+  "disclosure_approved": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false,
+  "reviewed_combined_source_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+  "reviewed_combined_source_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293",
+  "hosted_preflight_findings": [
+    {
+      "candidate_revision": "d1c0261405e7249d08ca99844e7e6fc38f0289e1",
+      "test_merge": "4debfd20a6f76d093fd5f09923a5c782d5d6a86b",
+      "deterministic_run": 52094485937,
+      "telemetry_run": 52094486110,
+      "artifact_id": 17970600104,
+      "artifact_bytes": 42072,
+      "artifact_sha256": "3ed0a68e6557d84cd9d52e5b9501aab89c59323a935ccc15f140e104ac1bd06c",
+      "artifact_crc_verified": true,
+      "budget_violations": 1,
+      "code": "invalid_timeout_minutes",
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "job": "bronze-source-metadata",
+      "finding": "The static workflow audit requires a literal positive integer; it rejects the conditional 55/40-minute expression",
+      "repair_revision": "a376ccbeadf7689d6f4b663801ab442caad2b771",
+      "repair": "Use one literal 55-minute job ceiling; keep the existing 30-minute native phase and 15-minute qualification deadline",
+      "original_metadata_job_ceiling_minutes": 40,
+      "new_metadata_job_ceiling_minutes": 55,
+      "audit_or_gate_changed": false
+    },
+    {
+      "candidate_revision": "46ce28322c86dd9e3bac9efc50dbad15b217661d",
+      "test_merge": "f7dde7de6e5fd26f263b534afbddc0b93fdeeecd",
+      "strict_run": 52094986129,
+      "run_attempt": 1,
+      "job_id": 161082495624,
+      "artifact_id": 17970683877,
+      "artifact_bytes": 522267,
+      "artifact_sha256": "57bdb6060a4f5e822a6f7f865253dc4f8b4577889c5564c7d5cd2873c1ea73a4",
+      "artifact_members": 63,
+      "expanded_bytes": 5629280,
+      "artifact_crc_verified": true,
+      "receipt_sha256": "4e7f12a14c18197ab6b059e7c4b751b7d4e0e92f9e9ca33578e3aedb5ab2152a",
+      "status": "failed",
+      "strict_checks": 44,
+      "checks_passed": 41,
+      "failed_checks": [
+        "contracts",
+        "python-format",
+        "python-types"
+      ],
+      "diagnostics": {
+        "markdown_lines": [
+          {
+            "line": 32,
+            "length": 87
+          },
+          {
+            "line": 65,
+            "length": 113
+          }
+        ],
+        "ruff_files": 1,
+        "pyright_errors": 22
+      },
+      "passed_evidence": {
+        "shared_harness_tests": 3216,
+        "shared_harness_skips": 5,
+        "isolated_toxicology_tests": 12,
+        "isolated_molecular_tests": 16,
+        "publisher_tests": 515,
+        "bronze_inventory_tests": 44,
+        "qisu_tests": 14,
+        "patch_lines_covered": 137,
+        "patch_lines_total": 137,
+        "patch_coverage_percent": 100
+      },
+      "installed_native_hook_success": false,
+      "source_repair_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+      "source_repair": "Explicit casts after existing shape guards, Generator return annotation and the two observed Ruff collapses",
+      "readme_repair": "Wrap paragraphs to the existing 80-column contract; retain and clarify evidence boundaries",
+      "runtime_guards_changed": false,
+      "audit_or_gate_changed": false,
+      "current_candidate_requires_new_hosted_evidence": true
+    }
+  ],
+  "receiving_base_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+  "reviewed_type_repair_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+  "reviewed_type_repair_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789",
+  "reviewed_companion_revision": "6418dec2a78470afa18984fe893b77cdb014b0d9",
+  "reviewed_companion_tree": "5014002fac70d9bb5c99c0865ddd58392bcde458",
+  "reviewed_markdown_integration_revision": "4135ffdd9acd6d04506080c314b4fb3b05ebc0f5",
+  "hosted_receiving_history": [
+    {
+      "candidate": {
+        "source_revision": "c409911eec65f26eead97e98fb72d2b1ee4ebe37",
+        "test_merge": "3935287f63df93c9b669f101d88f36512bdaee62",
+        "tree": "f40fd5a2f34064d25a67cdbf44029f446121b5e8",
+        "base": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+        "run": 52097863450,
+        "attempt": 1,
+        "artifact_id": 17972430353,
+        "artifact_bytes": 624978,
+        "artifact_sha256": "3f5f423e334254e6b5296ca49d0ada5e1ed48bf40055fec2c2a31a3b76a38271",
+        "artifact_members": 64,
+        "expanded_bytes": 7374188,
+        "crc_verified": true,
+        "receipt_sha256": "781ab04757837aeaaa9035f805c739bb50cf037a75d978c5c39304902e1ca872",
+        "source_tree_sha256": "87cc94122472a141bd3dd234fc83fbe05a1fad698a120ad20c34b88b0e4917fb",
+        "checks": 44,
+        "checks_passed": 44,
+        "full_scope": true,
+        "exemptions": 0,
+        "native_hook": {
+          "sha256": "c1ceb29b185dedcaa336022874f12b975b7fa946087db78e58343b9993f188fb",
+          "value": {
+            "base": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+            "candidate": "3935287f63df93c9b669f101d88f36512bdaee62",
+            "tree": "f40fd5a2f34064d25a67cdbf44029f446121b5e8",
+            "replay_commit": "8c9af95e1e2884d48452839a85a959ceb8877457",
+            "hook_passed": true
+          }
+        },
+        "harness_tests": 3216,
+        "harness_skips": 5,
+        "isolated_tests": [
+          12,
+          16
+        ],
+        "publisher_tests": 515,
+        "patch_coverage_percent": 100
+      },
+      "received_base": {
+        "source_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+        "run": 52096984908,
+        "attempt": 2,
+        "artifact_id": 17971242907,
+        "artifact_bytes": 621425,
+        "artifact_sha256": "8da6b62f790e3acebc00e8cecb940c76d4cbdfd402e7eb4f583bc5731818619b",
+        "artifact_members": 62,
+        "expanded_bytes": 7350732,
+        "crc_verified": true,
+        "receipt_sha256": "b0ef6ec85b32c88cd5b5dc8eb73be4306cb96d7fafab9b98bbfa0187a1b9b611",
+        "checks": 44,
+        "checks_passed": 44,
+        "harness_tests": 3192,
+        "harness_skips": 5,
+        "publisher_tests": 515,
+        "installed_hook_replay": "Skipped on push; candidate replay is separate",
+        "first_attempt": "Failed and retained; not overwritten by attempt2",
+        "publisher_run": 52096984923,
+        "publisher_attempt": 1,
+        "publisher_status": "Failed at prerequisite; publish skipped",
+        "publisher_reason": "Strict CI completed without success: failure"
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "scope": "Exact false-positive spelling classifications from the newly reached health stage",
+  "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+  "run": 52101328550,
+  "job": 161102694645,
+  "observed": {
+    "markdown_scanned_files": 591,
+    "markdown_immutable_files_not_linted": 101,
+    "markdown_findings": 0,
+    "typos_native_file_paths": 3667,
+    "typos_findings": 26,
+    "locations": {
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json": [
+        {
+          "line": 346,
+          "column": 45
+        },
+        {
+          "line": 360,
+          "column": 45
+        }
+      ],
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json": [
+        {
+          "line": 965,
+          "column": 41
+        }
+      ],
+      "research/qualification/methylation-silver-2026-12-26/matrix.py": [
+        {
+          "line": 38,
+          "column": 81
+        }
+      ],
+      "research/qualification/public-graphrag-relevance-2026-12-23/confirmation.json": [
+        {
+          "line": 43,
+          "column": 62
+        }
+      ],
+      "research/qualification/silver-multimodality-2026-12-26/cpic-normalization.json": [
+        {
+          "line": 54,
+          "column": 8
+        }
+      ],
+      "research/qualification/silver-multimodality-2026-12-26/proteomics-disposition.json": [
+        {
+          "line": 18,
+          "column": 350
+        }
+      ],
+      "research/qualification/wp-reconciliation-2026-12-26/summary.json": [
+        {
+          "line": 22,
+          "column": 66
+        }
+      ],
+      "scripts/cpic_silver.py": [
+        {
+          "line": 68,
+          "column": 13
+        },
+        {
+          "line": 68,
+          "column": 48
+        },
+        {
+          "line": 79,
+          "column": 19
+        },
+        {
+          "line": 608,
+          "column": 27
+        },
+        {
+          "line": 797,
+          "column": 10
+        },
+        {
+          "line": 813,
+          "column": 58
+        },
+        {
+          "line": 818,
+          "column": 20
+        },
+        {
+          "line": 819,
+          "column": 34
+        },
+        {
+          "line": 828,
+          "column": 26
+        },
+        {
+          "line": 828,
+          "column": 50
+        }
+      ],
+      "scripts/tests/test_cpic_silver.py": [
+        {
+          "line": 201,
+          "column": 26
+        },
+        {
+          "line": 201,
+          "column": 62
+        },
+        {
+          "line": 212,
+          "column": 32
+        },
+        {
+          "line": 230,
+          "column": 34
+        },
+        {
+          "line": 420,
+          "column": 5
+        },
+        {
+          "line": 426,
+          "column": 20
+        },
+        {
+          "line": 706,
+          "column": 72
+        }
+      ],
+      "tools/hf-release/tests/test_cpic_silver_release.py": [
+        {
+          "line": 141,
+          "column": 18
+        }
+      ]
+    }
+  },
+  "decision": {
+    "kind": "finite_file_scoped_literal_identifiers_and_expressions",
+    "categories": [
+      "Two retained regular-expression stems",
+      "An exact provider licence identifier",
+      "An optional suffix inside an active regular expression",
+      "An exact graph object identifier",
+      "Electronic health record fields and variables in four named files",
+      "Retained hyphenated wording in a disposition",
+      "An exact short digest in a historical reconciliation"
+    ],
+    "configuration_path": "_typos.toml",
+    "original": {
+      "size_bytes": 13207,
+      "sha256": "77a80fa44b8ebd7f8bc50a4064958f5eeaa9e787de08dc6c0b84ebab4d92258e"
+    },
+    "updated": {
+      "size_bytes": 14963,
+      "sha256": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345"
+    },
+    "existing_configuration_preserved_as_prefix": true,
+    "global_dictionary_changed": false,
+    "path_exclusions_added": false,
+    "source_or_evidence_bytes_rewritten": false,
+    "owner": "root",
+    "existing_owner_reservation": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json"
+  },
+  "separate_failure": {
+    "job": 161102694628,
+    "stage": "Install release signature verifier",
+    "cause": "The unchanged public-key download returned HTTP 503 after the configured six retries",
+    "action": "Retain failure and retry the unchanged verification on a qualified current revision; no verification bypass"
+  },
+  "validation": {
+    "independent_source_review": null,
+    "hosted_spelling_result": null,
+    "receiving_main": null,
+    "local_project_execution": false
+  },
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

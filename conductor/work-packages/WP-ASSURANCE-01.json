@@ -62,7 +62,10 @@
     "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh.",
     "After the failed live run 52066925227, check the top-level Reactome class using both identifiers, parent type, human species and exact name. Require bounded diagnostics, all negative controls, protected checks and a new source-bound manual dispatch for any successful public metadata receipt.",
     "The bounded public engineering panel covers 13 cases in ten families, five immutable inputs, four methods and three comparisons to one baseline. Check all 39 decisions and retain unavailable observations. Receive source-bound read-only hosted execution and replay before reporting agreement. Hold maintainer utility, independent quality and any automatic label policy.",
-    "Compare the 13 frozen cases and report disagreements, resource costs, nonempty suggestions on negatives and the retention decision. Reproduce the earlier overlong public package failure and check the current revision. Preserve the full source digest, whole entries, both advisory paths, unmodified standalone dense text, strict input bounds and the frozen comparison. Reconcile both advisory catalogues with the read-only observer policy."
+    "Compare the 13 frozen cases and report disagreements, resource costs, nonempty suggestions on negatives and the retention decision. Reproduce the earlier overlong public package failure and check the current revision. Preserve the full source digest, whole entries, both advisory paths, unmodified standalone dense text, strict input bounds and the frozen comparison. Reconcile both advisory catalogues with the read-only observer policy.",
+    "Preserve the failed combined Markdown observation (run 52100765996) and the original repair receipts. Normalize only the four observed list markers in the active Bronze receiving guide, refresh its current pin and require new hosted validation; historical reports and source behavior remain unchanged.",
+    "Preserve the completed Markdown pass and subsequent spelling findings from run 52101328550. Receive only finite file-scoped literal identifier/expression classifications in the existing spelling configuration, under the root T07 reservation. Preserve historical evidence and functional source bytes, all global dictionaries and scan scope. Require actual hosted validation, and retain the separate upstream HTTP 503 installation failure without weakening verification.",
+    "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving."
   ],
   "context": [
     "AGENTS.md",
@@ -79,7 +82,14 @@
     "conductor/triage-routes.json",
     "conductor/triage-models.json",
     "research/qualification/repository-routing-2026-12-17/README.md",
-    "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md"
+    "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md",
+    "research/qualification/assurance-markdown-repair-2026-12-27/repair.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/integration.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/list-style-followup.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/spelling-followup.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/accepted-main-reconciliation.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json"
   ],
   "writers": [
     {
@@ -331,7 +341,10 @@
         "research/qualification/advisory-public-2026-12-27/decision.md",
         "research/qualification/advisory-public-2026-12-27/receiving.json",
         "research/qualification/advisory-public-2026-12-27/result-review.json",
-        "scripts/dense_retrieval.py"
+        "scripts/dense_retrieval.py",
+        ".github/health-immutable-markdown.json",
+        "research/qualification/assurance-markdown-repair-2026-12-27/",
+        "tools/nextflow/README.md"
       ]
     },
     {
@@ -725,6 +738,51 @@
       "kind": "implementation",
       "path": "research/ci-plan.md",
       "sha256": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/health-immutable-markdown.json",
+      "sha256": "02854a4e4f3bfb6040412029aa945240c79603e9eb9002c9f72a3b4140c01bed"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/repair.json",
+      "sha256": "c0bf13c609680ae4b1e8fb174051a634f2f9edd59adba23b7c832b826666fff3"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/integration.json",
+      "sha256": "6922549b0ab6834eabc6c194221652c0f1a985b03abf3895d7242bdc698f0247"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/list-style-followup.json",
+      "sha256": "6c12c2ef46647b158ff781a2695b185c5eec5351015e1191678d04766becc41b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/spelling-followup.json",
+      "sha256": "1d7a734492fff4b3a9c575b66d2557fdccaa9ab4eda7857cf04d53bb111c9a14"
+    },
+    {
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/accepted-main-reconciliation.json",
+      "sha256": "d1135ad705e19b0c6b8ed7b36148a60ff2a30f6973438f7de5f6de99fe7513b0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
+      "sha256": "675e84de24db900ff0546005ad95cf2343f6119e61caf6a247f0603c417b15e2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
+      "sha256": "6d506f7a91edef36a93f09544ba0e27926ff750eaf01d2e8229bd0d88cf66e46"
     }
   ],
   "exclusions": [
@@ -801,6 +859,8 @@
     "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only.",
     "Received the advisory package fix and public comparison in PR #507 at 444a1a1a0ef3c52787e350ed93b3db7f1516e482, tree a3849efb8021411bfc115d402a8f5d4d2599713a. Strict runs 52084955526 and 52086380543 and 13 changed blobs were verified. The controlled panel informs an advisory decision only. Transfer the three active package records to the T09 integrator for serial reconciliation of issue #461.",
     "27 December 2026 Wave 2: .github/workflows/repository-assurance.yml updated to pin repository-standards 94fc9496757c356bb6a8d1cd2036b7bae0939327 (multi-gitlink universal-health declaring conductor and ponytail, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4656eeb75447c7c5f701826a5b9410e79. Re-enablement verified live on PR before any WP-A07-FIXED-WINDOW-01 transition.",
-    "The medallion integrator receives this shared assurance update on the Wave 2 candidate. The three updated implementation hashes are distinct from historical evidence and the actual hosted results must be checked separately."
+    "The medallion integrator receives this shared assurance update on the Wave 2 candidate. The three updated implementation hashes are distinct from historical evidence and the actual hosted results must be checked separately.",
+    "27 December 2026 bounded receiving repair: the existing root integrator serially receives formatting-only contributions for twelve active guides, including the T07 plan without PR511 additions. Preserve six independently classified historical reports at exact bytes through the existing immutable-Markdown mechanism, retaining all 95 prior declarations. Source f4e42294b50af9991813bb69b588f4684a2484d7 and T07 contribution 5e0951c5a6a863bc8deaa348c96b243ca376ea27 remain exact review boundaries. Refresh only seven current T08/T09 guide hashes; historical review bindings remain unchanged. No workflow, linter configuration, central action, source rights, release selection or scientific state changes. Actual current-base hosted gates and receiving remain required.",
+    "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation."
   ]
 }

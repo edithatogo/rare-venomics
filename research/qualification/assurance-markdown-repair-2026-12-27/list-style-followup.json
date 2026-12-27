@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "scope": "Four observed MD004 list marker findings in an active receiving guide",
+  "source_revision": "fe012714d9bc00de9754a3fb27d4fd5eb707c3ba",
+  "source_tree": "91c2ed4be32ddfe2613ae0af15cf1b23b8a7262b",
+  "observed_run": 52100765996,
+  "observed_job": 161100914840,
+  "conclusion": "failure",
+  "observed_summary": "4 issues in 1 file after the original 184 findings were resolved",
+  "findings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "line": 60,
+      "rule": "MD004/ul-style",
+      "expected": "dash",
+      "actual": "asterisk"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "line": 63,
+      "rule": "MD004/ul-style",
+      "expected": "dash",
+      "actual": "asterisk"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "line": 67,
+      "rule": "MD004/ul-style",
+      "expected": "dash",
+      "actual": "asterisk"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "line": 69,
+      "rule": "MD004/ul-style",
+      "expected": "dash",
+      "actual": "asterisk"
+    }
+  ],
+  "correction": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+    "prior_blob": "008135f17cad4f703a105b8ce721dbd69760fd2e",
+    "prior_sha256": "07e191847fe35dc8b5146a4e097d9a0b3a7f73e9ee3fa4bc0410f614dae87d37",
+    "size_bytes": 7981,
+    "sha256": "06f8731fc4151fa0dca0d72f226e76eeb92ad6329e1a58d38efc696937ba3d36",
+    "change": "Replace exactly four top-level asterisk list markers with dashes; preserve every remaining character, link and command"
+  },
+  "preserved": {
+    "earlier_repair_json": true,
+    "earlier_integration_json": true,
+    "historical_report_bytes": true,
+    "immutable_declarations": true,
+    "implementation_source_and_tests": true,
+    "workflow": true,
+    "md_rules_and_central_action": true
+  },
+  "execution": {
+    "current_candidate_hosted_lint": null,
+    "receiving_main": null,
+    "local_project_execution": false
+  },
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

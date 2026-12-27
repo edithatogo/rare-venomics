@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "scope": "Serially reconcile the already reviewed PR512 increment with received shared-health PR513 without changing the qualifier, its tests, selected originals or release decisions.",
+  "candidate_before": "2070608eefff6d32a3eb54dc01e26cbe70f061ea",
+  "common_base": "b79ba02e3c5a58d517bd796feea6c377b7bce96a",
+  "received_main": {
+    "commit": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+    "tree": "7839f405ec3881e9ea9f3870b04f7c3bd1467497",
+    "pull_request": 513,
+    "changed_paths": 32
+  },
+  "decisions": {
+    "spelling": {
+      "blob": "776efdd4f3011f3af0ee6eafb4b40a66c4d16e41",
+      "sha256": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345",
+      "same_in_both_candidates": true
+    },
+    "active_guide": {
+      "path": "tools/assurance-fair/howfairis-compat/README.md",
+      "retained_main_blob": "91111f76a736b51e704775e51068672d52246021",
+      "superseded_candidate_blob": "75c4806da468c119f8b5194167489dd668affe93",
+      "historical_candidate_repair": "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
+      "decision": "Retain the accepted main guide, which removes one redundant adjective to resolve the same line-width finding. Preserve the candidate-only line-break repair as historical evidence."
+    },
+    "packages": {
+      "method": "Apply only PR512 changes since the common base to the current main package records. Preserve current main additions, removals, ownership transfers, source snapshots and evidence. Do not restore transferred reservations.",
+      "t09_pull_request": 512,
+      "t08_pull_request": null,
+      "t08_branch": "fix/shared-health-and-bootstrap-20261227",
+      "coordinator": "root performs this serial metadata reconciliation under the existing T08 package-record reservation."
+    },
+    "source": {
+      "path": "scripts/bronze_source_inventory.py",
+      "blob": "8e3ae9ab07d73a6ed258e4270609633744f49c77",
+      "size_bytes": 49121,
+      "sha256": "7b5823547daeea4871d27227f4319a78dbcce089f863aa8cc1e6a5c0324792f3",
+      "changed_by_this_reconciliation": false
+    }
+  },
+  "preserved": {
+    "received_main_paths": [
+      {
+        "path": ".github/actionlint.yaml",
+        "sha": "48e02f408a0500d1084d44c94b284dcc46c86a32",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "_typos.toml",
+        "sha": "776efdd4f3011f3af0ee6eafb4b40a66c4d16e41",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/plan.md",
+        "sha": "dbcab6cbba57e0a5f82cf71301f95a0e4f89c199",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/dynamics-evaluation.md",
+        "sha": "796f1835b45275566328625d8a3ac476316698ec",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/tracks/t06-toxin/index.md",
+        "sha": "7f5eca0fae5d751e282c99453eb45183b752409e",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "sha": "bded8b77713d5df4ba14e2b5250bf12660393d8d",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+        "sha": "27006dbf12e6a16e4e8baacc8e9ff3b02353fc9b",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "sha": "0935ac57a86d1926b163bc038f75ca09123a060d",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha": "27f9adad9c7c4d6685f0a391b671d38b1957bea2",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+        "sha": "c33374462f30cb737514ff1b1739ad87e088060e",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "sha": "888f487c344d413bd0accc3d65333be2fe802a87",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "research/ci-plan.md",
+        "sha": "b02a02588e14d5196986815861816c2a92ab83ce",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/context-outage-2026-12-27/README.md",
+        "sha": "d426d77b7082b441bc91305d85d0c70d68c22f62",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/context-outage-2026-12-27/qualification.json",
+        "sha": "1c456cec7f96dcf21490e9d42299c262671bfc94",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/context-outage-2026-12-27/review.json",
+        "sha": "1306169a01c69e29644d16ea7dcd13ba800bd3e6",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/merged-branch-maintenance-2026-11-24.md",
+        "sha": "b585c143724d074c8befdbd9b8b2360fa62d156d",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/README.md",
+        "sha": "e044e97fe53533cf43db41ca631a7ad93a9347bc",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/prior-source/actionlint-5295324.yaml.txt",
+        "sha": "a1180654d23e8af7fa14e6fe045aca3c5c52b413",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/prior-source/actionlint.yaml.txt",
+        "sha": "833b784028cfd586103c31c108a1d9ae3afd204e",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/prior-source/ci-plan.md.txt",
+        "sha": "c851a04aafa8ba540727c4d587529145f6183d19",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt",
+        "sha": "c512057bfb215b3dccf9aca07254d997362aadd6",
+        "status": "renamed",
+        "previous_filename": ".github/workflows/prune-merged-20261124.yml"
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/prior-source/test_actionlint_self_repository.py.txt",
+        "sha": "521c8afeb4f89969c6c229eb27daaf2f6119629e",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/qualification.json",
+        "sha": "f0c32205758dc779ef6e2ff26ea35e42600237de",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/review.json",
+        "sha": "7ba00912665e1a461801e6792af662ec5e8efeb9",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "research/qualification/universal-health-2026-12-27/wave-integration.json",
+        "sha": "35241d6fcbb630816a61048438a666c0c2099c40",
+        "status": "added",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/bootstrap.py",
+        "sha": "029a9cc427c0e429b75623ce72a4e3680779cb2b",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/repo_context.py",
+        "sha": "abf910114a7ad17abe35b0088131bd19dbc11485",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/tests/test_a02_supply_chain_audit.py",
+        "sha": "b392f18dca8bc0674c12a9df37a99926e4e0becc",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/tests/test_actionlint_self_repository.py",
+        "sha": "f3d1c7b9da4cac846839ee5eb8bf9862e7e2a448",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/tests/test_prune_workflow.py",
+        "sha": "8bbe57f3b6d1e8d36eebb70f2b268aeaa99bb4bb",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "scripts/tests/test_repo_context.py",
+        "sha": "b8adfb4406bd6919312370859bfe04680b702c97",
+        "status": "modified",
+        "previous_filename": null
+      },
+      {
+        "path": "tools/assurance-fair/howfairis-compat/README.md",
+        "sha": "91111f76a736b51e704775e51068672d52246021",
+        "status": "modified",
+        "previous_filename": null
+      }
+    ],
+    "candidate_source_tests_workflow_and_fixed_contracts": "Unchanged from2070608eefff6d32a3eb54dc01e26cbe70f061ea.",
+    "prior_failed_native_observation": "research/qualification/pxd016503-byte-qualification-2026-12-27/format-followup.json",
+    "immutable_markdown_entries": 109,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "prior_candidate_observation": {
+    "observed_at_utc": "2026-12-27T12:19:36Z",
+    "head": "2070608eefff6d32a3eb54dc01e26cbe70f061ea",
+    "base": "b79ba02e3c5a58d517bd796feea6c377b7bce96a",
+    "strict_run": 52105990474,
+    "strict_status_at_observation": "in_progress",
+    "assurance_run": 52105990888,
+    "assurance": "All applicable jobs succeeded; bounded finding-identity diagnostic was skipped.",
+    "current_main_acceptance": false
+  },
+  "validation": {
+    "source_review": "Independent read-only conflict analysis completed; exact constructed blobs require review before branch update.",
+    "native_hook_receipt": null,
+    "current_base_hosted_checks": null,
+    "receiving_main": null
+  },
+  "publication": false,
+  "scientific_admission": false
+}
