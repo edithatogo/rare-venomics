@@ -1619,7 +1619,8 @@ jobs:
           retained_bounds = {}
           if bounds_directory.is_dir() and not bounds_directory.is_symlink():
               files = list(bounds_directory.iterdir())
-              limits = {"summary.json": 32768, "comparisons.tsv": 64 * 1024**2}
+              limits = {"summary.json": 32768, "summary.json.tmp": 32768,
+                        "comparisons.tsv": 64 * 1024**2}
               bounded = bool(files) and all(
                   path.name in limits and path.is_file() and not path.is_symlink()
                   and path.stat().st_size <= limits[path.name] for path in files
@@ -1652,7 +1653,7 @@ jobs:
                       and summary.get("planned_set_outcomes") == 33792
                       and summary.get("compared_cases") == 3072
                       and summary.get("compared_set_outcomes") == 33792
-                      and summary.get("source_revision_reported_by_github") == os.environ["GITHUB_SHA"]
+                      and summary.get("source_revision") == os.environ["GITHUB_SHA"]
                       and "comparisons.tsv" in retained_bounds
                       and isinstance(summary.get("comparison_file"), dict)
                       and all(summary["comparison_file"].get(key) == value
@@ -1665,6 +1666,7 @@ jobs:
                   print("independent numerical attribution")
                   print(raw.decode("utf-8"))
               except (ValueError, UnicodeError) as error:
+                  bounds_valid = False
                   receipt["independent_bounds_summary"] = {
                       **retained_bounds["summary.json"], "status": "invalid",
                       "error": str(error)[:1024],
