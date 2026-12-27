@@ -35,7 +35,7 @@ from typing import cast
 
 from acquisition_batch import NoRedirect
 from qualify_limma import digest, git, read_object, require
-from qualify_preprocessing import Q_TRACKS, check_source, checked_file, object_field
+from qualify_preprocessing import Q_TRACKS, check_source, checked_file, object_field, open_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "research/contracts/epic-platform-reference-v1.json"
@@ -128,8 +128,9 @@ def fetch_asset(pin: dict[str, object], target: Path) -> str:
     url = BASE_URL + cast(str, pin["path"])
     deadline = time.monotonic() + TIMEOUT_SECONDS
     opener = urllib.request.build_opener(NoRedirect())
-    with opener.open(url, timeout=30) as response, target.open("xb") as output:
-        require(response.geturl() == url and response.getcode() == 200, "unexpected response")
+    response = open_reference(opener, url, deadline)
+    with response, target.open("xb") as output:
+        require(response.url == url and response.status == 200, "unexpected response")
         declared = response.headers.get("Content-Length")
         require(declared is None or declared == str(size), "response length differs")
         total = 0

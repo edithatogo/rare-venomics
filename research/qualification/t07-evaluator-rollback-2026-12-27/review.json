@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t07-evaluator-rollback-2026-12-27",
+  "candidate_revision": "0aee40149072a64ea82a416bb101f09d352604ac",
+  "base_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/opengrep-reviewed-findings.json": "4d634332b02f0d0090f2c660f2d559c27c3aaf54d105c524a1319e14b8df726f",
+    ".github/workflows/native-methylaid-qc.yml": "6f6a010b20ca888031867fdf9861efdcc98ab264b335e2165ddf6fa1777d56f9",
+    "conductor/performance-harness-trial.json": "7013ef1eeba15043cda92ce5bed32f453e0a6ef26c5ca1b1ef1c5177e9ff10c8",
+    "scripts/tests/performance_harness_canary.py": "15ab6b3456e75ed6ff7205fc2545fc981eadf6d1daac6c74d66970281d2980d3",
+    "scripts/tests/performance_update.py": "738f565d5de44ab5c45d8e9a5d2894b445bf5d15ebd41fcc5a1765319b5ec9fb",
+    "scripts/tests/test_performance_harness_canary.py": "40d4d2f66d910b69a09cd44202ae57ef5e9dbdfb03ab6fec858d7d34d6867b2f",
+    "tools/hf-release/performance_evidence.py": "dc1e284712f5c850c72d8665d3f98fe200ee4db040d2faca7c9ff9e53f8353d1",
+    "tools/hf-release/tests/test_performance_evidence.py": "33131cb3b93cc951121d3d82163115335c741b598678fe86a63812efed99704e"
+  },
+  "tracked_diff_sha256": "1c6015c19bba72a56717f75fdc88b497773ae3ead8fd1634fd4a50847f232770",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Independent static methodology review of both window revisions and both evaluator revisions. Reproduced the four patch identities, compared the scheduled-control semantics with the inherited sign test and checked the historical block and both releases."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Independent static assurance review of the same two repair cycles, source files, verification and phase boundaries, eight archive identities and both runtime byte sets."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Recomputed all retained evaluations with the pinned engine. Ran the actual bounded upgrade and restoration locally on a previous synthetic observation. Added the reviewed source inventory digest for the changed adapter and verified all 15 entries. The scanner policy and dispositions are unchanged."
+    }
+  ],
+  "findings": [
+    {
+      "id": "W1",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can extra records or unknown fields alter a claimed successful family?",
+      "evidence": "tools/hf-release/performance_evidence.py",
+      "observation": "The first revision accepted an extra named block and unknown keys alongside otherwise valid pair summaries.",
+      "interpretation": "A claim of six comparable blocks must include exactly that family and its frozen fields.",
+      "recommended_action": "Enforce the workload namespace and exact comparison, summary and pair fields. Preserve unrelated job records, partial observations and failures.",
+      "status": "resolved"
+    },
+    {
+      "id": "W2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can the second schedule on a date replace a held first attempt?",
+      "evidence": "tools/hf-release/tests/test_performance_evidence.py",
+      "observation": "A held overall assessment could credit a second scheduled run on the same UTC day.",
+      "interpretation": "The initial observation cannot be replaced. Original and repeated attempts both belong in the denominator.",
+      "recommended_action": "Allow only the first scheduled run to contribute. Verify rejection before retaining both ineligible records.",
+      "status": "resolved"
+    },
+    {
+      "id": "W3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can a changed input reach the restored evaluator?",
+      "evidence": "scripts/tests/performance_update.py",
+      "observation": "All three evaluators initially shared a mutable measurement plan and receipt.",
+      "interpretation": "Mutation could change restoration inputs even on an exception.",
+      "recommended_action": "Start each phase from independent copies. Verify identical bytes and evaluation after mutation and after mutation followed by an exception.",
+      "status": "resolved"
+    },
+    {
+      "id": "W4",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Does the executable plan enforce the frozen limit?",
+      "evidence": "scripts/tests/test_performance_harness_canary.py",
+      "observation": "The protocol digest alone did not bind the effective command options.",
+      "interpretation": "An altered timeout could survive a rehashed record.",
+      "recommended_action": "Compare all operative limits and environments with the accepted pin. Require the exact 16-second eight-invocation budget. Bind the four replay files to both verification and the original envelope. Retain per-phase trial and restoration results.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Receive the fixed six-runner diagnostic archives, check all claims of day credit and rehearse an actual central evaluator change on one previously verified synthetic A/A observation. Keep the active harness, numerical contracts, publication selection and observed limma source unchanged.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "window.json"
+  ],
+  "decision": "R04 and R06 cleared the implementation at the seven reviewed source files. The sole following source-inventory edit changes the digest of the reviewed receiver. Receive the protected candidate and main runs before crediting the new hosted exercise.",
+  "adversarial_findings": [
+    "Six allocated jobs can split across runtime identities. A green job is insufficient for six comparable pairs.",
+    "A retry cannot create another day, a failed anchor cannot be discarded and a push is ineligible.",
+    "The original native fixture, chronological study, genuine updater and restored evaluator have different units of evidence."
+  ],
+  "strongest_alternative_explanation": "Queue placement and shared runtime availability can dominate the apparent differences. The observation window does not isolate a performance regression, even when individual pairs look faster.",
+  "attempted_falsification": [
+    "Rebuild all available block IDs and match both provider job views. Compare the recorded single-block and grouped receipts with the pinned evaluator without executing archived commands.",
+    "Inject split strata, unknown keys, zero digests, duplicate assignments, a changed cutoff, ties, uncontrolled failures and same-day replacement. Preserve unsuccessful history.",
+    "Exercise skipped work and a missing invocation using the new central stage checker. Mutate the real command limits in a synthetic rehashed receipt. Test fallback after an exception and after changes to both operands.",
+    "Rehash the three original preservation batches and verify the archived native and Rust input digests and both restoration flags."
+  ],
+  "decision_impact": "Retain the original consumer, the frozen window and all failures. The review does not qualify a default switch, an independent pair, performance benefit, human sample or research result.",
+  "limitations": [
+    "Read-only reviewers did not run project code. The integrator tested the repair separately. The comparison is an archived input replay.",
+    "A setup failure before the first phase or forced termination may leave only workflow logs. The update changes an evaluator and leaves the underlying collector, clinical admission and active canary alone.",
+    "The frozen scheduled study is still running. No new dates were selected or credited."
+  ],
+  "reviewed_patch_sha256": "e3e223dc406d61445de033fb804c3c294f010afabe3380c223cfc6eee92acfa1",
+  "prior_patch_sha256": "4b8b68d65ac3f96ba83442ae1c66573bb2e2fb0dd35b9e02b548e1d498afcb55",
+  "receiver_initial_sha256": "04302b76a430a5019ccf2c34d126c35dd5d01c8391ffd3d4a2b8cb77a30b519a",
+  "receiver_repaired_sha256": "5be25ba6ad49be03560a901bb458774fb37da0d27e582785c08e4a9c072c14df",
+  "source_inventory_refresh_patch_sha256": "130df74ff1ef9ca3272036c57a39744206fdb2b44712439761f31549145c257f"
+}

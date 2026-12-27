@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "scope": "Replay of existing public synthetic diagnostic records with file, source and command checks. No new measurement.",
+  "receiver": {
+    "base": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+    "tree": "3b495eda84c12e5cbc0897b9067b37f1fbb62f8f",
+    "patch": "82de8cae6554508ba90f2b8d88aeb9d5105a72f47610dfff21fdf8c15cd711a5",
+    "changed": {
+      ".github/workflows/performance-rust-qualification.yml": "1b52cc6e79f2dcd35974538b478c91fb77cd71a55481b7a4a3d8935d9e7d1f86",
+      "scripts/performance_profile.py": "8b4c83a347fd703cad5906020d4f38655a703311ce9713b2fca41a15b0598a12",
+      "scripts/tests/test_performance_profile.py": "eee846ce52cb0aa40bdbad11b11efe539371071504cf6ea6d2588bddc95e323a"
+    }
+  },
+  "offline_tests": 19,
+  "changed_lines_covered": 54,
+  "changed_lines": 54,
+  "source_and_binary_matches": [
+    "binaries-sha256.txt",
+    "compiler.txt",
+    "detection-10000-sha256.txt",
+    "detection-100000-sha256.txt",
+    "detection-baseline-binary.txt",
+    "detection-baseline-source.txt",
+    "detection-candidate-source.txt",
+    "detection-comparison-protocol.json",
+    "valgrind-version.txt"
+  ],
+  "runs": [
+    {
+      "run_id": 50599410143,
+      "artifact_id": 17356686936,
+      "artifact_sha256": "0782849fc56f773e3dee89853a1ff18d57a40b53f70ca48c0c7f882f40f7d159",
+      "expires_at": "2027-01-03T08:41:19Z",
+      "source": "d8677ac367e10e359c8a64f4a0078760747292ce",
+      "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "producer_receipt_sha256": "6bfc0a8278295c23a1c707ffb44fd3e1633242bc17f5846d6119e805bbf53a3f",
+      "source_inputs": {
+        "detection-comparison-protocol.json": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "detection-10000-sha256.txt": "d29a4bd51c6e6c2e4b3f6a8b7039c67b129c017801fceb3c82eb0aed6bf74eaf",
+        "detection-100000-sha256.txt": "868d7b499362ad699d5aef1231271ca6b4616677f749034844b572a074df10d4",
+        "detection-candidate-source.txt": "61d0071a2ed968eda95d0e15e7383e930e78d3079041e153b73ab0393c78880d",
+        "detection-baseline-source.txt": "bdbf6100f00eebccd70d0a116f3bee6c90acefe64027dd21da10ddf4f3073695",
+        "binaries-sha256.txt": "0e522466eb071230f4a5d69b168261e0e05a12c1e5fbba76ab3af0a002895640",
+        "detection-baseline-binary.txt": "a0647915443dcef137e39a464a1e90e050ece70ce86ff1d6d79f4e7ace5344ea",
+        "compiler.txt": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "valgrind-version.txt": "06bd4b41e0b515a43bbb6fa5d24e6596c4604fbc070ea04aa1dd8d2ad3035a53",
+        "native-tool-closure.txt": "aac8f5a99c3940c9c1831489659e5994a2836bdf8277cfb17a3eba38461e9273",
+        "detection-candidate-libraries.txt": "c3c4ed82f6557a03ab0a33141c4f1c4611baa891a4c51d4665631efa1ff011e0",
+        "detection-baseline-libraries.txt": "3d409206f7bec5cce93415ed55b583fb65e3fa3f6ec0a525839886351d0be527"
+      },
+      "exact_comparisons": 36,
+      "compiler": "1.95.0",
+      "target": "x86_64-unknown-linux-gnu",
+      "tool_versions": {
+        "libc6:amd64": "2.39-0ubuntu8.13",
+        "libc6-dbg:amd64": "2.39-0ubuntu8.13",
+        "valgrind": "1:3.22.0-0ubuntu3"
+      },
+      "allocations": {
+        "allocated_bytes": {
+          "baseline": 71798717,
+          "candidate": 21295626,
+          "delta": -50503091,
+          "nonincreasing": true
+        },
+        "allocated_blocks": {
+          "baseline": 1200413,
+          "candidate": 145,
+          "delta": -1200268,
+          "nonincreasing": true
+        },
+        "global_peak_bytes": {
+          "baseline": 29249632,
+          "candidate": 11454752,
+          "delta": -17794880,
+          "nonincreasing": true
+        }
+      },
+      "heap_profiles": {
+        "baseline": {
+          "diagnostic_only": true,
+          "performance_acceptance": false,
+          "scientific_admission": false,
+          "profile_sha256": "71c630487e4b5b62b4001cc11bf2d50317990aa5cce7c95194b4820d5ced5eb9",
+          "profile_bytes": 52244,
+          "program_points": 52,
+          "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
+          "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
+          "allocated_bytes": 71798717,
+          "allocated_blocks": 1200413,
+          "global_peak_bytes": 29249632,
+          "global_peak_blocks": 600009
+        },
+        "candidate": {
+          "diagnostic_only": true,
+          "performance_acceptance": false,
+          "scientific_admission": false,
+          "profile_sha256": "04bff4f3176139bc1083aaba831044bac55eafd35e9e69e9c0dc87ad7976b5f0",
+          "profile_bytes": 40048,
+          "program_points": 37,
+          "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
+          "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
+          "allocated_bytes": 21295626,
+          "allocated_blocks": 145,
+          "global_peak_bytes": 11454752,
+          "global_peak_blocks": 25
+        }
+      },
+      "allocation_control": {
+        "status": "passed",
+        "allocated_bytes_observed": 33558528,
+        "declared_payload_bytes": 33554432,
+        "copied_bytes_observed": 16777226,
+        "declared_copy_bytes": 16777216,
+        "scientific_admission": false,
+        "performance_acceptance": false
+      },
+      "resource_check": {
+        "schema_version": 1,
+        "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",
+        "ordering": "Planned alternating arm order, not observed timestamps.",
+        "protocol_sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "records": [
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "3e46e07a9f355edfe46f8f81f1eff01d925d1fdaf05a5283327f4c24a1e4be27",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7856
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "07c9f2fab80e70e23f5cede0507110cf1fb42c8060f206bcbce818871e95b622",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4096
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "41c684f701ff8a3c9614a932c43fa792ccc0a180d26262c6857c0a536bbf16bc",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4116
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "257dbdfff709de538377be9a0133d4474de6143ecdd06d92e7b0ff6b1c398ebb",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7900
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "c6ac2859f863baa8396820f255a19b174735012d7ada12c2df80982e749c3df7",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7840
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "5e79edae31c37865085219efc5ee739e71d7a81730d9853bf4023dceb2aae0fb",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4144
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "dede38f751db537aaaa4cdfe8bfab98c7db7eee7bf96d8ec04219662cc360351",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4144
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "c42b53b2d0a0aaefd994d55a13bab2503ede2f945e32737e2e02aeb32733528c",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7884
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "d64e78bc30e6b27c83879e1f226f2b6f0da3ff1569b894c9307afb78d8747d73",
+            "wall_centiseconds": 8,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51856
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "042b4a81eb9c6caa65e605bc6016b6de57e0c7a7edb5c0467c4bb24a09ca012e",
+            "wall_centiseconds": 4,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12544
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "6b520311cc6ea3fe50a7ff22b6885a659702d84c0dfa9be0bc3af4d5cd0d5f18",
+            "wall_centiseconds": 4,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12548
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "b9542b78ef05658d529816ceeb80520407994d6d1ea6dc61c3f9cfe0dd16cd98",
+            "wall_centiseconds": 8,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51804
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "013cec95fd09fdf6ba3077a089659d45f2ece6eecd82c98f0e67ba3d18e5caa3",
+            "wall_centiseconds": 8,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51916
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "ad010d6705840d5d47e90e99698827336219f8b5c70a4ca35b1492dc8d5c39e9",
+            "wall_centiseconds": 3,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12648
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "c284d58ecb656c440d5948ba1ced6d801ecea4e24bbaeb4b9020971e6812361a",
+            "wall_centiseconds": 3,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12576
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "1e0164839a2a5bc6d3e7e97086392aec8bc185903cc2d6399ed5ba5c8216b9e8",
+            "wall_centiseconds": 8,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51832
+          }
+        ],
+        "timing_inference": false,
+        "speedup_claim": false,
+        "performance_acceptance": false,
+        "scientific_admission": false
+      }
+    },
+    {
+      "run_id": 52051986268,
+      "artifact_id": 17953069478,
+      "artifact_sha256": "3e789eaab7bd134e95d04d2c6126de04eebc6b8a29a77c35303d423e0fd5ca96",
+      "expires_at": "2027-01-10T04:04:28Z",
+      "source": "6eea34ccf71e87a8b059420de7234faa8698d26a",
+      "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "producer_receipt_sha256": "1414a78b1b10ac5dadc94575885b74ce8dc280e6232e72345e01b25f70fa6afa",
+      "source_inputs": {
+        "detection-comparison-protocol.json": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "detection-10000-sha256.txt": "d29a4bd51c6e6c2e4b3f6a8b7039c67b129c017801fceb3c82eb0aed6bf74eaf",
+        "detection-100000-sha256.txt": "868d7b499362ad699d5aef1231271ca6b4616677f749034844b572a074df10d4",
+        "detection-candidate-source.txt": "61d0071a2ed968eda95d0e15e7383e930e78d3079041e153b73ab0393c78880d",
+        "detection-baseline-source.txt": "bdbf6100f00eebccd70d0a116f3bee6c90acefe64027dd21da10ddf4f3073695",
+        "binaries-sha256.txt": "0e522466eb071230f4a5d69b168261e0e05a12c1e5fbba76ab3af0a002895640",
+        "detection-baseline-binary.txt": "a0647915443dcef137e39a464a1e90e050ece70ce86ff1d6d79f4e7ace5344ea",
+        "compiler.txt": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "valgrind-version.txt": "06bd4b41e0b515a43bbb6fa5d24e6596c4604fbc070ea04aa1dd8d2ad3035a53",
+        "native-tool-closure.txt": "8502f45439ac3396cd373d901883343e9ec6eb824d71c546111e2333534c3397",
+        "detection-candidate-libraries.txt": "cd512fedd028470ebdfd3cffb21d4bb4d8ab70fcd84cebc6c00b2f823d1227da",
+        "detection-baseline-libraries.txt": "0bd0a54769a1b2f17264b2be1fb63ae6537f9f10d5a01bb3da537c22f70818c5"
+      },
+      "exact_comparisons": 36,
+      "compiler": "1.95.0",
+      "target": "x86_64-unknown-linux-gnu",
+      "tool_versions": {
+        "libc6:amd64": "2.39-0ubuntu8.14",
+        "libc6-dbg:amd64": "2.39-0ubuntu8.14",
+        "valgrind": "1:3.22.0-0ubuntu3"
+      },
+      "allocations": {
+        "allocated_bytes": {
+          "baseline": 71798717,
+          "candidate": 21295626,
+          "delta": -50503091,
+          "nonincreasing": true
+        },
+        "allocated_blocks": {
+          "baseline": 1200413,
+          "candidate": 145,
+          "delta": -1200268,
+          "nonincreasing": true
+        },
+        "global_peak_bytes": {
+          "baseline": 29249632,
+          "candidate": 11454752,
+          "delta": -17794880,
+          "nonincreasing": true
+        }
+      },
+      "heap_profiles": {
+        "baseline": {
+          "diagnostic_only": true,
+          "performance_acceptance": false,
+          "scientific_admission": false,
+          "profile_sha256": "dd4b3403327ca1820066ebdb74633a028486cae3b3620935006874cc7858598c",
+          "profile_bytes": 52244,
+          "program_points": 52,
+          "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
+          "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
+          "allocated_bytes": 71798717,
+          "allocated_blocks": 1200413,
+          "global_peak_bytes": 29249632,
+          "global_peak_blocks": 600009
+        },
+        "candidate": {
+          "diagnostic_only": true,
+          "performance_acceptance": false,
+          "scientific_admission": false,
+          "profile_sha256": "6dba3593893431c9a1bd81fe494f9fc4d2e30dfaa0a8175a6789f40a1547feb5",
+          "profile_bytes": 40056,
+          "program_points": 37,
+          "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
+          "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
+          "allocated_bytes": 21295626,
+          "allocated_blocks": 145,
+          "global_peak_bytes": 11454752,
+          "global_peak_blocks": 25
+        }
+      },
+      "allocation_control": {
+        "status": "passed",
+        "allocated_bytes_observed": 33558528,
+        "declared_payload_bytes": 33554432,
+        "copied_bytes_observed": 16777226,
+        "declared_copy_bytes": 16777216,
+        "scientific_admission": false,
+        "performance_acceptance": false
+      },
+      "resource_check": {
+        "schema_version": 1,
+        "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",
+        "ordering": "Planned alternating arm order, not observed timestamps.",
+        "protocol_sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "records": [
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "6a5aa5b954411234b9490bfd16189be9a3bb20e679e65739d86b5a8089a4bd7f",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7832
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "44068d3de827424032adce4c28835ea4e619f12e5de9c3600c908bdf954a03d9",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4160
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "6b5a9c4212e7ec3775a7b13561ebe8e035f76b27ae2a6b0e51da080383f19ad3",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4080
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "6e90632c7c642eb07f91f51fe1142ce8f184c428e78b3a3b5fa85d3521f101a6",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7832
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "8079aeedaa7235245f0bc20eef301d222e61d88b436b662ee77dff45af8ff8cb",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7844
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "cf0390ad2a3cb7aeadecf7f6a766d0627af66aaa73f49c4b1d33a6c6b55d6461",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4064
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "835e0521b98e17e1c26a09d8124740da90883ccd9d4c79f72d8e4449ad3f9ac3",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4096
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "7e3f93f87b5a4decb9621e6421fa953430418f5df8c265e545feb454affdc533",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7880
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "9fcce3d0baec5ae43137f1c39005a78a3c3dc03fd659b695312c7b33928bcbcc",
+            "wall_centiseconds": 11,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51816
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "012adc0f13b2f577dc066cf09e5d28e201fd2eaf95c3e2f2f20da192eca744e9",
+            "wall_centiseconds": 5,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12580
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "e687f304fe9a198a55d1e9ae8d5bc94b126bc63ff3e3bd7375ad90a01c7c034a",
+            "wall_centiseconds": 5,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12536
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "91a0e003444fc76ea5d9691579be4e68096dc93d1027455e3004d1e3c511ce0a",
+            "wall_centiseconds": 11,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51924
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "d4f139d7d1087f102ce5ec743a0e9c040ef1de5da16dd02f7d9337317a2dfe7f",
+            "wall_centiseconds": 11,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51800
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "49d5c052706fded038f000a2575186c44269215c3f2ad9211311588a6dc6c127",
+            "wall_centiseconds": 5,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12632
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "ac3873ef06e8b6c7044e1a7c94da30216027f2c152738561def4ed98687b50e0",
+            "wall_centiseconds": 5,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12608
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "489bc6163cb168fcb0950cad790bfade31dd65de481bd3ff4a77ad01d5449824",
+            "wall_centiseconds": 11,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51792
+          }
+        ],
+        "timing_inference": false,
+        "speedup_claim": false,
+        "performance_acceptance": false,
+        "scientific_admission": false
+      }
+    }
+  ],
+  "new_invocations": 0,
+  "execution_order_authenticated": false,
+  "cross_run_timing_comparable": false,
+  "independent_blocks_verified": false,
+  "speedup_claim": false,
+  "performance_acceptance": false,
+  "scientific_admission": false
+}

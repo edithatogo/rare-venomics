@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t07-platform-transport-2026-12-27",
+  "scope": "Temporary failure opening a fixed EPIC or EPICv2 annotation reference. No changes to acquisition permissions, inputs or scientific methods.",
+  "candidate_revision": "24dcb00c179892b4507d021a3a035950b600d54b",
+  "base_revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+  "candidate_kind": "Isolated two-file Git tree. The failure, reviewed changes and subsequent hosted observations have separate revisions.",
+  "reviewed_sources": {
+    "scripts/epic_reference.py": "3b3fa51f9c1fe8ecd8d8c5dc055d5919478d01bd25c4cd59d718ef81a688b8fc",
+    "scripts/tests/test_epic_reference.py": "7b6c4c499c51ed95ab460bdc8ac4fd334f090555ab36670c41e4378626c2c2b3"
+  },
+  "tracked_diff_sha256": "7227a4facf05cfafbeae68192b39a81ac8b12643d17b3ef8b0c0e56dd5bb4043",
+  "execution_mode": "Two independently scoped read-only agents plus integrator execution and verification.",
+  "evidence": [
+    "scripts/epic_reference.py",
+    "scripts/tests/test_epic_reference.py",
+    "scripts/tests/replay_technical_array_repair.py",
+    "research/contracts/epic-platform-reference-v1.json"
+  ],
+  "prior_failure": {
+    "run_id": 52114164419,
+    "job": 161143792214,
+    "head": "cd0bdc4437b7b7774fc4f8e404eda58bfd4f35e0",
+    "artifact_id": 17977906755,
+    "archive_sha256": "7255da74417976138555489b0aeb7d8c7887518cf9a3c5ba0df65986fce35349",
+    "receipt_sha256": "f0d89af8752460ca55c72553fa699d8778f1d561c418b5a38c738d51b7b31553",
+    "observation": {
+      "source_revision": "b3416d2b5134fd3c968902061dde259206a5c3cc",
+      "driver_sha256": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279",
+      "helper_sha256": {
+        "acquisition_batch.py": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624",
+        "qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5"
+      },
+      "status": "failed",
+      "scientific_admitted": false,
+      "error_type": "HTTPError",
+      "error": "HTTP Error 503: Backend.max_conn reached",
+      "generated_utc": "2026-12-27T13:16:38.337450+00:00"
+    },
+    "platforms_completed": 0
+  },
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Inspected technical callers, scratch lifetime, stop rules and reference pins."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Matched driver and helper digests to the baseline. Reviewed waits, errors, identity checks and the result log."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Read the failed provider receipt, compared Git sources and ran the test suites with warnings treated as errors."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P01-HTTP-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can a failed response be retried without replacing the reference?",
+      "evidence": "fetch_asset and ReferenceTransport",
+      "observation": "Up to three opens use one fixed URL and one deadline. Retries stop once the response has been opened. No partial download is resumed.",
+      "interpretation": "Rejecting a midstream 503 preserves the normal failure path. Neither redirects nor failed checks justify another open.",
+      "recommended_action": "Keep the original provider failure and require fresh hosted receiving.",
+      "status": "resolved"
+    },
+    {
+      "id": "P01-HTTP-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Does this bound every blocking call to 120 seconds?",
+      "evidence": "Reference transport, repair replay and Rare Disease foundations workflow",
+      "observation": "The deadline governs scheduling and acceptance of reads. A blocking read can return late. Separate outer limits apply to jobs and technical replay.",
+      "interpretation": "The 120-second per-asset check cannot interrupt an already blocked system call.",
+      "recommended_action": "Preserve outer limits. Report the deadline and the interruption mechanism separately.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "A request can fail after the body begins. Repeating it would conflate separate attempts and could leave partial bytes."
+  ],
+  "strongest_alternative_explanation": "The recorded outage could persist beyond the local wait or occur outside the request-opening step.",
+  "attempted_falsification": [
+    "Tried a third provider failure, duplicate and invalid waits, redirects, denials, deadline exhaustion and a late response body failure.",
+    "A response after the two waits still had to match the original size, digest and Git identity. A changed digest failed."
+  ],
+  "decision_impact": "Permit only the bounded 503 retry at connection setup. Retain the original failure and all numerical holds.",
+  "decision": "Both reviewers cleared the scoped change without dissent. Require new hosted observations for the changed driver.",
+  "limitations": [
+    "The failed record does not identify the precise request. A later successful run cannot establish that any production retry occurred.",
+    "Reviewers used static inspection. Local tests use invented data and mocked responses. These are neither new platform measurements nor scientific acceptance."
+  ],
+  "verification": {
+    "suites": [
+      "scripts/tests/test_epic_reference.py",
+      "scripts/tests/test_replay_technical_array_repair.py"
+    ],
+    "passed": 41,
+    "executed_changed_lines": 24,
+    "missed_changed_lines": 0,
+    "changed_line_coverage_scope": "scripts/epic_reference.py",
+    "offline": true
+  },
+  "controls": {
+    "max_opens": 3,
+    "backoff_seconds": [
+      1,
+      30
+    ],
+    "max_provider_wait_seconds": 30,
+    "per_asset_decision_deadline_seconds": 120,
+    "retry_statuses": [
+      503
+    ],
+    "follow_redirects": false,
+    "midstream_retries": false,
+    "scientific_admission": false
+  }
+}

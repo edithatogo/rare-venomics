@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -15,14 +16,16 @@ import platform
 import shlex
 import subprocess
 import tempfile
+import time
 import urllib.request
+from http.client import HTTPException
 from pathlib import Path
 from typing import cast
 
 from acquisition_batch import NoRedirect
 from bootstrap import RUST
 from qualify_limma import digest, git, read_object, require
-from qualify_preprocessing import check_source
+from qualify_preprocessing import check_source, open_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison"
@@ -235,17 +238,24 @@ def download_r(contract: Record, destination: Path) -> dict[str, str]:
     pins = cast(dict[str, dict[str, object]], contract["r_files"])
     hashes: dict[str, str] = {}
     opener = urllib.request.build_opener(NoRedirect())
+    # Both fixed R sources share one budget, even across retries.
+    deadline = time.monotonic() + 60
     for name, pin in pins.items():
         url = f"https://raw.githubusercontent.com/bioc/sesame/{contract['r_source_revision']}/R/{name}"
-        with opener.open(url, timeout=30) as response:
-            require(
-                response.geturl() == url and response.getcode() == 200, "R source redirect/status"
-            )
+        with open_reference(opener, url, deadline) as response:
+            require(response.url == url and response.status == 200, "R source redirect/status")
+            require(time.monotonic() < deadline, "R source deadline exceeded")
             raw = response.read(cast(int, pin["bytes"]) + 1)
+            require(time.monotonic() < deadline, "R source deadline exceeded")
+        require(
+            len(raw) == pin["bytes"] and hashlib.sha256(raw).hexdigest() == pin["sha256"],
+            "R source pin differs",
+        )
         path = destination / name
-        path.write_bytes(raw)
-        require(len(raw) == pin["bytes"] and digest(path) == pin["sha256"], "R source pin differs")
+        with path.open("xb") as output:
+            output.write(raw)
         hashes[name] = digest(path)
+        require(hashes[name] == pin["sha256"], "stored R source pin differs")
     return hashes
 
 
@@ -397,6 +407,8 @@ def main(argv: list[str] | None = None) -> int:
             args.native_source.resolve(), args.rscript.resolve(), output, contract, fixture
         )
         receipt["status"] = "passed_matched_rules_with_declared_legacy_divergence"
+    except HTTPException as error:
+        receipt.update(error_type=type(error).__name__, error="HTTP reference transfer failed")
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         receipt.update(error_type=type(error).__name__, error=str(error))
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")

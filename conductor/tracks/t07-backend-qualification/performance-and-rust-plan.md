@@ -48,6 +48,25 @@ disjoint execution of the existing case set; repeated partial attempts are not
 pooled. Broader supported-domain replacement, a justified dependency update
 with rollback and the prospectively frozen observation evidence retain their
 separate criteria.
+
+The subsequent disjoint runs completed the fixed experiment. In PR511,
+runs 52105432080, 52110884265 and 52119000090 returned the same 23 result
+tables as [main run 52121175200][en-received]. Count the 3,072 fixed cases
+and 33,792 set outcomes once. The seven completed batches from cancelled
+run 52114164386 agreed on their 2,688 cases and earned no further credit.
+
+Six of seven primary endpoints met their criteria. The combined strong
+threshold endpoint had 99 events in 128 cases. Its simultaneous interval
+(66.00% to 86.41%) crosses the required 80%, so the overall result remains
+inconclusive. The 14,522 diagnostic differences changed no Benjamini–Hochberg
+decisions in this experiment. This does not establish numerical equivalence.
+Retain the reference method and all 120 discrepancies from the separate
+native comparison. The [receiving evidence][en-disjoint] records the runs,
+archive identities, table hashes, partial attempt and endpoint results.
+
+[en-received]: https://github.com/edithatogo/rare-venomics/actions/runs/52121175200
+[en-disjoint]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/qualification.json
+
 The 20 December through 2 January observation window is assessed on
 3 January 2027 at 13:17 Australia/Brisbane. Only eligible scheduled,
 source-matched observations count; an assessment date does not promise a pass.
@@ -1071,11 +1090,25 @@ their current prerequisites.
 
 ## Executable work units
 
+The [receiving ledger][received-t07] bounds each completed item below.
+The first three increments support P02, the P04 retained fixture repairs,
+P07 arithmetic for the specified HM450 transport, the P09 compiler matrix
+and the two P10 consumers. P05 still requires separately scoped HM450
+method evidence. P07 retains wider corpus and caller profile work. P08
+retains statistical falsification and all original native residuals.
+P10's two consumers establish execution only. The observed schedule cannot
+establish six comparable runners. P12 distinguishes an evaluator rehearsal
+from a general runtime change or a completed observation period.
+
 ### P01 — Freeze the actual workload and evidence
 
-- [ ] Recheck current main, open PRs, package reservations and existing
+- [x] Recheck current main, open PRs, package reservations and existing
   upstream implementations. Identify concrete runtime callers, not just
   library imports or an old roadmap entry.
+- [x] Freeze the [synthetic detection workload][detection-profile] and
+  check all 43 scratch files on invented fixtures. Verify both dependency
+  locks and the installed executables around the existing comparison.
+  The PR and main runs must supply their own observations.
 - [ ] Create source/lock/input/oracle manifests with exact identities,
   supported options, sizes, seeds, thread budgets and expected full outputs.
 - [ ] Record existing timing coverage and unavailable metrics; preserve the
@@ -1087,11 +1120,11 @@ Exit: reviewed frozen workload and resource protocol; no benchmark claim.
 
 ### P02 — Receive the reusable central measurement contract
 
-- [ ] Use existing F04 paired evaluation and research evidence components.
+- [x] Use existing F04 paired evaluation and research evidence components.
   Map actual native/Python/R outputs and add only a missing bounded adapter.
 - [ ] Qualify input validation, units, process scope, parent/child identity,
   provenance and rejected stale/partial/malformed evidence.
-- [ ] Keep common code in repository-standards; retain local method workloads.
+- [x] Keep common code in repository-standards; retain local method workloads.
   Reference its exact reviewed revision and receiving evidence before adoption.
 
 Exit: centrally received capability or an explicit source/receiving hold.
@@ -1099,6 +1132,11 @@ Do not copy the shared engine into a second independent implementation.
 
 ### P03 — Profile and establish uninstrumented baselines
 
+- [x] Reconcile all [synthetic detection records][detection-profile] from
+  runs 50599410143 and 52051986268. Match the two source trees, six file
+  identities, command, wall time, peak RSS and exit status. Preserve four
+  warmups per job. Keep readings below display resolution in the family.
+- [ ] Require the same full log check on the next hosted PR and main jobs.
 - [ ] Add stage spans for parse, join, Q/C/D/P/B, views, QC, fit and export.
   Profile native subprocesses directly and record collection coverage.
 - [ ] Run separate diagnostic profiles and uninstrumented paired repetitions.
@@ -1110,15 +1148,17 @@ Do not copy the shared engine into a second independent implementation.
 
 Exit: reproducible baseline and sensitivity/noise report; initially advisory.
 
+[detection-profile]: ../../../research/qualification/t07-detection-profiles-2026-12-27/README.md
+
 ### P04 — Repair SeSAMe numerical and masking semantics
 
-- [ ] Execute SR-01/SR-02: pinned reference contract and independent stage-fed
+- [x] Execute SR-01/SR-02: pinned reference contract and independent stage-fed
   fixtures, including raw/Q/QC preservation and full metadata/control lineage.
-- [ ] Execute SR-03: complete D mapping, tie/extrapolation, RGdistort masking,
+- [x] Execute SR-03: complete D mapping, tie/extrapolation, RGdistort masking,
   derived-beta floors and every QC reader of these masks.
-- [ ] Execute SR-04/SR-05: shared background/control pools, P sparse semantics,
+- [x] Execute SR-04/SR-05: shared background/control pools, P sparse semantics,
   B robust estimation and separately qualified normal-exp tail arithmetic.
-- [ ] Execute SR-06: independent C address-lookup repair and new reference pin,
+- [x] Execute SR-06: independent C address-lookup repair and new reference pin,
   preserving the original failed comparison and direct R/Rust diagnostic.
 
 Exit: each supported component matches the independently frozen contract.
@@ -1126,13 +1166,14 @@ A partial dye correction, tolerance change or discarded mismatch is not done.
 
 ### P05 — Receive complete SeSAMe method parity
 
-- [ ] Execute SR-07: all six stages, both complete retained EPIC platforms and
-  separately scoped HM450 qualification, without dropping any field or probe.
-- [ ] Require exact masks, missingness, IDs/channels and threshold decisions;
+- [x] Execute SR-07 on the six retained stages, both complete EPIC platforms
+  and all three implementation pairs without dropping any field or probe.
+- [ ] Complete SR-07 for separately scoped HM450 method qualification.
+- [x] Require exact masks, missingness, IDs/channels and threshold decisions;
   apply original continuous tolerances and retain all residuals.
 - [ ] Execute SR-08: independent review, current-base installed-hook and full
   hosted checks; verify actual receiving-main source and artifacts.
-- [ ] Record supported options/platforms explicitly. Update only accepted
+- [x] Record supported options/platforms explicitly. Update only accepted
   optional Rust scope; native qualification and cohort admission stay distinct.
 
 Exit: complete bounded method acceptance or an enumerated remaining hold.
@@ -1140,6 +1181,10 @@ No automatic producer/default-method switch follows.
 
 ### P06 — Optimise only measured hotspots
 
+- [x] Verify the measured detection transport change against the frozen
+  baseline. Both synthetic runs report 36 successful output comparisons.
+  Replaying both heap profiles confirms the lower allocation counts and
+  bytes at global peak. Keep the two libc versions separate.
 - [ ] Rank whole-workload costs and compare avoided copies/work, bounded
   cache/layout/batching changes and thread budgets before new dependencies.
 - [ ] At the limma owner, examine factorisation reuse for identical effective
@@ -1156,7 +1201,7 @@ or a documented decision to retain the simpler implementation.
 
 - [ ] Execute QC-01/QC-02: source/licence disposition, actual caller profile,
   pinned MethylAid method and intermediate independent reference exports.
-- [ ] Execute QC-03 to QC-05: five metric calculations, complete-locus
+- [x] Execute QC-03 to QC-05: five metric calculations, complete-locus
   detection, exact equality flags and current serializer contract.
 - [ ] Execute QC-06: the technical corpus and independently supported platform
   scope. Carry QC-07/QC-08 performance, shadow and maturity work into P09-P12.
@@ -1183,7 +1228,7 @@ blanket clipping or alternative method disguised as compatibility.
 
 - [ ] Apply the migration plan's fault-oriented matrix: properties,
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
-- [ ] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
+- [x] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
   feature combinations, MSRV/current compiler and no-default-features.
 - [ ] Qualify actual supported architectures and thread budgets, error/state
   atomicity, reproducible outputs and documented unsupported cases.
@@ -1195,14 +1240,18 @@ No unsafe/FFI, new crate, runtime or dependency without an actual need.
 
 ### P10 — Inherit the central harness
 
-- [ ] Receive the central F04 implementation before advancing consumer pins.
+- [x] Receive the central F04 implementation before advancing consumer pins.
   Verify exact source/file digests through the existing adoption mechanism.
-- [ ] Demonstrate rejection of changed bytes, wrong versions, stale receipts
-  and attempted override of local numerical gates.
-- [ ] Execute rare-venomics consumer canary and an independently owned second
+- [x] Demonstrate rejection of changed bytes, wrong versions, stale receipts
+  and attempted override of local numerical gates on the named synthetic
+  QC canary. The [control record][gate-controls] separates seven rejections
+  on copies or references to the historical input from the invented cases.
+- [x] Execute rare-venomics consumer canary and an independently owned second
   actual consumer before generalising the reusable capability.
 - [ ] Feed later upgrades and drift into existing repository-standards
   maintenance, preserving ownership and local workloads.
+
+[gate-controls]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/gate-controls.json
 
 Exit: actual consumer receiving evidence. A central document or CI pass alone
 does not establish harness rollout.
@@ -1223,10 +1272,14 @@ publication decisions retain their separate authority and evidence.
 
 ### P12 — Sustain maturity and reconsider later libraries
 
-- [ ] Freeze an observation window and bounded recurring workloads; assess
+- [x] Freeze the independent consumer window and bounded recurring
+  workloads for 20 December through 2 January.
+- [ ] Retain failed dates and drift through the final assessment and assess
   regression sensitivity, false alarms, resource drift and artifact retention.
-- [ ] Perform one real dependency/reference update and rollback rehearsal.
-  Requalify affected methods, features and consumers.
+- [x] Perform the real evaluator update and rollback rehearsal on the
+  retained A/A input. The changed stage check rejected both invalid controls.
+- [ ] Receive the hosted rehearsal on the new PR and main. Requalify all
+  affected methods, features and consumers before any broader pin change.
 - [ ] Document end-to-end benefit, maintenance cost and unresolved limitations.
   Do not claim frontier-level robustness from a checklist or test count.
 - [ ] Reassess the [later-library roadmap][migration] only when its stated
@@ -1430,14 +1483,21 @@ limma-rust six-runner consumer; and preservation through the existing trusted
 publisher. The linked performance and migration documents describe the exact
 supported interfaces and residual method boundaries.
 
-Source completion does not mark these execution gates received:
+The [27 December receiving ledger][received-t07] reconciles these gates
+for the named 19 December increments. Checked items apply to the received
+fixtures and feature matrix of PRs 424, 427 and 438. Allocation was measured
+on the fixed transport fixture. No elapsed-time benefit or standalone
+native replacement follows. The ledger also retains cancelled Strict on
+PR 443's main commit and the later preservation runs.
 
-- [ ] Full current-base installed-hook, Strict, numerical and privacy checks.
-- [ ] Full native QC and enrichment families with retained failed attempts.
-- [ ] Both compiler versions and both architectures, all declared features.
-- [ ] Actual diagnostic profiles and an independently qualified optimisation.
+[received-t07]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/README.md
+
+- [x] Full current-base installed-hook, Strict, numerical and privacy checks.
+- [x] Full native QC and enrichment families with retained failed attempts.
+- [x] Both compiler versions and both architectures, all declared features.
+- [x] Actual diagnostic profiles and an independently qualified optimisation.
 - [ ] Six independent limma blocks and all fixed harness failure controls.
-- [ ] Source-bound original artifacts and immutable Hub readback.
+- [x] Source-bound original artifacts and immutable Hub readback.
 - [ ] Actual 14-day observation, update/rollback and supported-domain review.
 
 The independent urn recurrence stays diagnostic until its full native-tail
@@ -1600,8 +1660,8 @@ days, runtime/source drift and inconclusive hardware splits. Leave the
 observed limma source untouched during this window; manual/push runs and
 same-day retries earn no observation day.
 
-The six inherited repository-standards files on current central main are
-byte-identical to received revision
+On 20 December the six inherited repository-standards files on central
+main were byte-identical to received revision
 `613422dc046d858c39866e61bea6dcab67ebdd7f`. Keep that pin. A semantic-zero
 update or an incompatible older closure cannot satisfy the genuine
 update/requalification/rollback gate. Exercise it only for a justified actual

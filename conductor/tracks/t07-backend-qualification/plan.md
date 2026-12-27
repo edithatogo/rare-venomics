@@ -1387,14 +1387,21 @@ limma-rust six-runner consumer; and preservation through the existing trusted
 publisher. The linked performance and migration documents describe the exact
 supported interfaces and residual method boundaries.
 
-Source completion does not mark these execution gates received:
+The [27 December receiving ledger][received-t07] reconciles these gates
+for the named 19 December increments. Checked items apply to the received
+fixtures and feature matrix of PRs 424, 427 and 438. Allocation was measured
+on the fixed transport fixture. No elapsed-time benefit or standalone
+native replacement follows. The ledger also retains cancelled Strict on
+PR 443's main commit and the later preservation runs.
 
-- [ ] Full current-base installed-hook, Strict, numerical and privacy checks.
-- [ ] Full native QC and enrichment families with retained failed attempts.
-- [ ] Both compiler versions and both architectures, all declared features.
-- [ ] Actual diagnostic profiles and an independently qualified optimisation.
+[received-t07]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/README.md
+
+- [x] Full current-base installed-hook, Strict, numerical and privacy checks.
+- [x] Full native QC and enrichment families with retained failed attempts.
+- [x] Both compiler versions and both architectures, all declared features.
+- [x] Actual diagnostic profiles and an independently qualified optimisation.
 - [ ] Six independent limma blocks and all fixed harness failure controls.
-- [ ] Source-bound original artifacts and immutable Hub readback.
+- [x] Source-bound original artifacts and immutable Hub readback.
 - [ ] Actual 14-day observation, update/rollback and supported-domain review.
 
 The independent urn recurrence stays diagnostic until its full native-tail

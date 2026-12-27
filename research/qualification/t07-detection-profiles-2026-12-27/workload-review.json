@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t07-workload-identity-2026-12-27",
+  "candidate_revision": "dfa3c65daf972d7b65b1767fc673fb2fe2571c1b",
+  "base_revision": "efa0f2856c659ae112631fee4c504e00a9753116",
+  "tracked_diff_sha256": "dc6b481de6e6f55023618171fd1e35e00404b7938fafce70ec735a1423758917",
+  "reviewed_sources": {
+    ".github/workflows/performance-rust-qualification.yml": "54cc836e90eba2206e6ee1e8f85790588585e90c7f3757ce09b46e14b4e04ef3",
+    "scripts/performance_profile.py": "3e11c1344fa27d304546db58a699af295ecf8c3b98d0a08d601a76124b91ba6d",
+    "scripts/tests/test_performance_profile.py": "af9359c96493873fbf5a4eb80616254c419175953ed655bf2365691f2ae1fd5f"
+  },
+  "first_review": {
+    "base": "efa0f2856c659ae112631fee4c504e00a9753116",
+    "tree": "080aa018274d2f7733f09098f1d69826ec622dfd",
+    "patch": "dc2b14fff82ff0eabf90b3fb9851827daf1d2a894e6ffee0d3c7a65694b20309",
+    "changed": {
+      ".github/workflows/performance-rust-qualification.yml": "4bfd1d1877bc00ead6b40e042d926f3e6a1a211a7a30eee2d55f2387def1be1c",
+      "scripts/performance_profile.py": "7d167aa4fc9d83910cf32e415b3c692a24dc2b2b5649d1cb552385e6498b5168",
+      "scripts/tests/test_performance_profile.py": "828b4e9c2b8169b0a5790cc35af710664cebd68d8af6add3143ef3208e488609"
+    }
+  },
+  "scope": "The three-file change in this isolated tree checks the fixed generated workload and build copies. Later work package and integration changes have separate checks.",
+  "execution_mode": "Independent read-only agent contexts and integrator verification. All agents share a model family.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Static review and recheck of output denominators, oracle identity and file limits."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static review and recheck of build identity, retention, typing and coverage."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Ran tests, reproduced a linked lock acceptance before repair and compared generated build copies."
+    }
+  ],
+  "findings": [
+    {
+      "id": "P01-02",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Does the limit test isolate the file size?",
+      "evidence": "scripts/tests/test_performance_profile.py",
+      "observation": "The first oversized fixture also had a wrong digest.",
+      "interpretation": "The test could pass with no upper limit.",
+      "recommended_action": "Check both the exact 16 MiB boundary and one byte beyond, each with a matching digest.",
+      "status": "resolved"
+    },
+    {
+      "id": "P01-03",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Can both paths refer to the same lock?",
+      "evidence": "scripts/performance_profile.py",
+      "observation": "A linked parent made the same file serve both roles. The integrator reproduced the acceptance.",
+      "interpretation": "Leaf checks alone do not separate the two paths.",
+      "recommended_action": "Compare the two absolute descendant paths to their resolved paths and exercise a linked parent.",
+      "status": "resolved"
+    },
+    {
+      "id": "P01-04",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Is the reference directory set explicitly typed?",
+      "evidence": "scripts/performance_profile.py",
+      "observation": "The original empty set omitted its element type.",
+      "interpretation": "Strict checking needs the type on the empty container.",
+      "recommended_action": "Declare a set of strings. Run the type check again.",
+      "status": "resolved"
+    },
+    {
+      "id": "P01-05",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Do the installed copies match the recorded builds?",
+      "evidence": ".github/workflows/performance-rust-qualification.yml",
+      "observation": "The job recorded the two builds and executed installed copies.",
+      "interpretation": "An alternate binary can write identical exports.",
+      "recommended_action": "Verify the recorded build digests and compare both installed copies before and after profiling.",
+      "status": "resolved"
+    }
+  ],
+  "evidence": [
+    "workload.json",
+    "README.md",
+    "qualification.json"
+  ],
+  "decision": "Both reviewers rechecked the three updated files and cleared the corrections. A current protected readback is still required.",
+  "adversarial_findings": [
+    "A repeated directory alias can present one dependency lock for two roles.",
+    "A fixed count in a receipt cannot independently prove that all expected files exist."
+  ],
+  "strongest_alternative_explanation": "Identical terminal files could be written without executing the intended work. Check hosted job identity, command results and raw logs independently.",
+  "attempted_falsification": [
+    "Mutate each input, export and lock. Add an extra directory or output. Remove a run, a file or an input. Substitute links.",
+    "Change each build or installed copy separately and change each matched pair together.",
+    "Compare exact-limit and oversized data with the corresponding digests."
+  ],
+  "decision_impact": "The workload inventory now counts the 36 non-anchor comparisons from checked files. Keep the same comparator and allocations gate.",
+  "limitations": [
+    "Static reviews are separate from the integrator tests.",
+    "The synthetic fixtures carry no human observations. The tests establish no speedup, timing precision, method parity or admission."
+  ]
+}

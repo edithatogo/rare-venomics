@@ -360,6 +360,8 @@ jobs:
           PY
       - name: Compare detection allocations against the frozen baseline
         timeout-minutes: 10
+        env:
+          LC_ALL: C
         shell: bash
         run: |
           set -euo pipefail
@@ -370,6 +372,12 @@ jobs:
           install -m 755 performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$programs/baseline"
           binary="$programs/proposed"
           previous="$programs/baseline"
+          verify_detection_executables() {
+            sha256sum --check --strict --status "$output/binaries-sha256.txt" "$output/detection-baseline-binary.txt"
+            cmp tools/sesame-rs/target/release/examples/array_fixture "$binary"
+            cmp performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$previous"
+          }
+          verify_detection_executables
           work="$RUNNER_TEMP/detection-profile"
           mkdir "$work"
           ulimit -f 65536
@@ -438,12 +446,18 @@ jobs:
             cmp "$work/baseline-100000-0/detection.tsv" "$work/heap-$label/detection.tsv"
             cmp "$work/baseline-100000-0/background.tsv" "$work/heap-$label/background.tsv"
           done
+          verify_detection_executables
           PYTHONPATH=scripts python3 - <<'PY'
           import hashlib
           import json
           import os
           from pathlib import Path
-          from performance_profile import receive_dhat_profile
+          from performance_profile import (
+              receive_detection_resources, receive_detection_workload, receive_dhat_profile,
+          )
+          workload = receive_detection_workload(
+              Path(os.environ["RUNNER_TEMP"]) / "detection-profile", Path.cwd()
+          )
           root = Path("artifacts/performance-profiles")
           profiles = {
               arm: receive_dhat_profile(root / f"detection-100000-{arm}-dhat.json")
@@ -477,7 +491,9 @@ jobs:
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "profiles": profiles,
               "comparisons": comparisons,
-              "exact_output_comparisons": 36,
+              "unprofiled_resources": receive_detection_resources(root, Path(os.environ["RUNNER_TEMP"])),
+              "workload": workload,
+              "exact_output_comparisons": workload["exact_output_comparisons"],
               "source_inputs": {
                   name: hashlib.sha256((root / name).read_bytes()).hexdigest()
                   for name in evidence_names

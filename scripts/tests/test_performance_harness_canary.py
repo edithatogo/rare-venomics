@@ -8,14 +8,18 @@ separate hosted workflow steps.
 import copy
 import hashlib
 import io
+import os
+import runpy
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import performance_harness_canary as canary
+import performance_update as upgrade
 
 
 def blob(raw):
@@ -249,6 +253,24 @@ class PerformanceCanaryTests(unittest.TestCase):
         path.write_text("\n".join(path.read_text().splitlines()[:-1]) + "\n")
         with self.assertRaisesRegex(ValueError, "incomplete_or_reordered"):
             canary.qualified_oracle(self.root, self.oracle)
+
+    def test_passed_summary_cannot_override_any_failed_local_comparison(self):
+        self.native_bundle()
+        self.assertEqual(canary.qualified_oracle(self.root, self.oracle)["metric_rows"], 5)
+        comparison = self.oracle.parent / "summary-comparison.tsv"
+        header, *rows = comparison.read_text().splitlines()
+        for index, row in enumerate(rows):
+            for gate in ("numeric_pass", "flag_pass", "threshold_pass", "count_pass"):
+                fields = row.split("\t")
+                fields[header.split("\t").index(gate)] = "FALSE"
+                changed = rows.copy()
+                changed[index] = "\t".join(fields)
+                comparison.write_text("\n".join([header, *changed]) + "\n")
+                with (
+                    self.subTest(metric=fields[1], gate=gate),
+                    self.assertRaisesRegex(ValueError, "native_comparison_failed"),
+                ):
+                    canary.qualified_oracle(self.root, self.oracle)
 
     def test_changed_oracle_source_and_fixture_fail_closed(self):
         for changed in ("oracle", "source", "fixture", "receipt", "comparison"):
@@ -512,6 +534,359 @@ class PerformanceCanaryTests(unittest.TestCase):
         self.assertTrue(
             any("invented bounded failure" in item for item in record["attempt"]["limitations"])
         )
+
+
+class UpdateTests(unittest.TestCase):
+    """Invented measurements only. No command from a plan may run during a replay."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        self.bundle = self.root / "artifacts/performance-canary"
+        self.bundle.mkdir(parents=True)
+        (self.root / "artifacts/meth-qc").mkdir()
+        (self.root / "conductor").mkdir()
+        self.active = make_pin()
+        self.trial = make_pin([b"VALUE = 1\n"] * 2 + [b"VALUE = 2\n"])
+        self.trial.update(
+            revision="b" * 40, receiving_run_url=self.active["receiving_run_url"] + "2"
+        )
+        canary.write_json(self.root / canary.PIN_PATH, self.active)
+        canary.write_json(self.root / upgrade.TRIAL, self.trial)
+        self.env = {
+            "RUNNER_TEMP": str(self.root),
+            "RUNNER_ENVIRONMENT": "github-hosted",
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_JOB": "native-methylaid-qc",
+            "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+            "GITHUB_RUN_ID": "23",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_SHA": "c" * 40,
+        }
+        self.attempt = "github-23-1"
+        self.revision = self.env["GITHUB_SHA"]
+        self.verified = {
+            "envelope_valid": True,
+            "definition_identity_verified": True,
+            "attempt_id": self.attempt,
+            "run_id": "synthetic",
+            "local_artifacts": [],
+        }
+        self.record = {
+            "definition": {
+                "repository": self.env["GITHUB_REPOSITORY"],
+                "source_revision": self.revision,
+            },
+            "attempt": {
+                "id": self.attempt,
+                "execution_status": "passed",
+                "scientific_status": "not_assessed",
+                "publication_status": "not_published",
+            },
+            "run_id": "synthetic",
+        }
+        self.verified["envelope_sha256"] = canary.digest(canary.canonical(self.record))
+        arm = {"source_revision": self.revision, "env": copy.deepcopy(canary.PROTOCOL["env"])}
+        self.record["attempt"].update(evidence=[], outputs=[])
+        self.plan = {
+            "run_id": "synthetic",
+            "attempt_id": self.attempt,
+            "context_sha256": "d" * 64,
+            "protocol_sha256": canary.digest(canary.canonical(canary.PROTOCOL)),
+            "arms": {"baseline": arm, "candidate": copy.deepcopy(arm)},
+            "timeout_seconds": 2,
+            "repetitions": 3,
+            "warmups": 1,
+            "first_arm": "baseline",
+            "max_spread_basis_points": 2000,
+            "output_limit_bytes": 65536,
+        }
+        self.receipt = {
+            "collector_instrumentation_detected": False,
+            "observations": [
+                dict(
+                    arm=arm, iteration=iteration, wall_ns=i + 1, status="completed", stdout_bytes=1
+                )
+                for i, (arm, iteration) in enumerate(
+                    (arm, iteration)
+                    for arm in ("baseline", "candidate")
+                    for iteration in range(-1, 3)
+                )
+            ],
+        }
+        self.expected = dict(classification="inconclusive", acceptance_authorized=False)
+        for name, doc in (
+            ("plan.json", self.plan),
+            ("producer-pin.json", self.active),
+            ("raw-receipt.json", self.receipt),
+            ("evaluation.json", self.expected),
+        ):
+            self.attach(name, doc)
+        self.persist()
+        root_patch = patch.object(canary, "ROOT", self.root)
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+
+    def persist(self):
+        (self.bundle / "research-verification.json").write_bytes(canary.canonical(self.verified))
+
+    def attach(self, name, doc):
+        content = canary.canonical(doc)
+        (self.bundle / name).write_bytes(content)
+        index = self.verified["local_artifacts"]
+        index[:] = [r for r in index if r["locator"] != name]
+        index.append(dict(locator=name, sha256=canary.digest(content), size_bytes=len(content)))
+        refs = self.record["attempt"][
+            "outputs" if name in ("raw-receipt.json", "evaluation.json") else "evidence"
+        ]
+        refs[:] = [r for r in refs if r["locator"] != name]
+        refs.append(dict(locator=name, sha256=canary.digest(content)))
+        envelope = canary.canonical(self.record)
+        self.verified["envelope_sha256"] = canary.digest(envelope)
+        (self.bundle / "research-run.json").write_bytes(envelope)
+
+    def test_trial_requires_a_real_receive_and_only_one_permitted_change(self):
+        upgrade.verify_update(self.active, self.trial)
+        for key in ("revision", "receiving_run_url", "files"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                upgrade.verify_update(self.active, {**self.trial, key: self.active[key]})
+        for name in ("scripts/bounded_process.py", "scripts/research_evidence.py"):
+            changed = copy.deepcopy(self.trial)
+            next(f for f in changed["files"] if f["path"] == name)["sha256"] = "3" * 64
+            with self.assertRaises(ValueError):
+                upgrade.verify_update(self.active, changed)
+
+    def test_changed_verified_input_or_workflow_context_is_rejected(self):
+        def read(source=self.revision, attempt=self.attempt):
+            return upgrade.read_observation(self.bundle, self.active, source, attempt)
+
+        self.assertEqual(read()[0], self.plan)
+        for argument in ({"source": "d" * 40}, {"attempt": "github-23-2"}):
+            with self.assertRaises(ValueError):
+                read(**argument)
+        for key in ("envelope_valid", "definition_identity_verified", "envelope_sha256"):
+            old = self.verified[key]
+            self.verified[key] = False
+            self.persist()
+            with self.assertRaises(ValueError):
+                read()
+            self.verified[key] = old
+        self.verified["local_artifacts"].append(self.verified["local_artifacts"][0])
+        self.persist()
+        with self.assertRaises(ValueError):
+            read()
+        self.verified["local_artifacts"].pop()
+        self.persist()
+        (self.bundle / "plan.json").write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "changed_canary_file"):
+            read()
+        self.plan["arms"]["candidate"]["source_revision"] = "f" * 40
+        self.attach("plan.json", self.plan)
+        self.persist()
+        with self.assertRaisesRegex(ValueError, "different_source"):
+            read()
+
+    @staticmethod
+    def validate(stages, observed):
+        if sorted(stages) != sorted(observed):
+            raise ValueError("missing_required_stages")
+        if any(not o["bytes_processed"] for o in observed.values()):
+            raise ValueError("zero_work_stage")
+        return dict(
+            valid=True,
+            observed_stages=list(stages),
+            total_duration_ns=sum(o["duration_ns"] for o in observed.values()),
+            acceptance_authorized=False,
+        )
+
+    def test_effective_limits_must_match_even_after_self_consistent_rehash(self):
+        for field, wrong in (
+            ("timeout_seconds", 60),
+            ("max_spread_basis_points", 1000),
+            ("repetitions", 4),
+            ("warmups", True),
+            ("output_limit_bytes", 65537),
+            ("first_arm", "candidate"),
+            ("env", {}),
+        ):
+            candidate = copy.deepcopy(self.plan)
+            if field == "env":
+                for arm in candidate["arms"].values():
+                    arm[field] = wrong
+            else:
+                candidate[field] = wrong
+            self.attach("plan.json", candidate)
+            self.persist()
+            with (
+                self.subTest(field=field),
+                self.assertRaisesRegex(ValueError, "canary_budget_changed"),
+            ):
+                upgrade.read_observation(self.bundle, self.active, self.revision, self.attempt)
+
+    def test_rehashed_receipts_cannot_change_producer_or_grant_acceptance(self):
+        for filename, wrong, original in (
+            ("producer-pin.json", self.trial, self.active),
+            ("evaluation.json", {**self.expected, "acceptance_authorized": True}, self.expected),
+            ("evaluation.json", {**self.expected, "classification": "accepted"}, self.expected),
+        ):
+            self.attach(filename, wrong)
+            self.persist()
+            with (
+                self.subTest(file=filename, contents=wrong),
+                self.assertRaisesRegex(ValueError, "different_source_or_canary"),
+            ):
+                upgrade.read_observation(self.bundle, self.active, self.revision, self.attempt)
+            self.attach(filename, original)
+            self.persist()
+            _, _, restored = upgrade.read_observation(
+                self.bundle, self.active, self.revision, self.attempt
+            )
+            self.assertEqual(restored, self.expected)
+
+    def test_fresh_verification_table_does_not_replace_envelope_reference(self):
+        envelope = (self.bundle / "research-run.json").read_bytes()
+        self.attach("raw-receipt.json", {**self.receipt, "different": True})
+        (self.bundle / "research-run.json").write_bytes(envelope)
+        self.verified["envelope_sha256"] = canary.digest(envelope)
+        self.persist()
+        with self.assertRaisesRegex(ValueError, "changed_canary_file"):
+            upgrade.read_observation(self.bundle, self.active, self.revision, self.attempt)
+
+    def test_missing_zero_or_ambiguous_observations_never_qualify(self):
+        engine = Mock(validate_stage_coverage=self.validate)
+        self.assertEqual(upgrade.check_work(engine, self.receipt)["total_duration_ns"], 36)
+        for mutate in (
+            lambda rows: rows.pop(),
+            lambda rows: rows[0].update(arm="bad"),
+            lambda rows: rows[1].update(iteration=-1),
+            lambda rows: rows[0].update(wall_ns=True),
+            lambda rows: rows[0].update(wall_ns=0),
+            lambda rows: rows[0].update(stdout_bytes=0),
+        ):
+            original = copy.deepcopy(self.receipt)
+            mutate(original["observations"])
+            with self.subTest(control=mutate), self.assertRaises(ValueError):
+                upgrade.check_work(engine, original)
+        good = self.validate
+        for mode in ("wrong-rejection", "accepted", "wrong-sum"):
+
+            def validator(names, records, variant=mode):
+                try:
+                    result = good(names, records)
+                except ValueError:
+                    if variant == "accepted":
+                        return {}
+                    raise ValueError("other") from None
+                if variant == "wrong-sum":
+                    result["total_duration_ns"] += 1
+                return result
+
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                upgrade.check_work(Mock(validate_stage_coverage=validator), self.receipt)
+
+    def test_failure_always_returns_to_verified_old_code(self):
+        for mode in ("changed", "mutated", "mutated_then_raised", "trial_failed", "success"):
+            calls = []
+
+            @contextmanager
+            def loader(pin, directory, outcome=mode, log=calls):
+                log.append(pin["revision"])
+                engine = Mock(validate_stage_coverage=self.validate)
+                engine.evaluate_blocks.return_value = self.expected
+                if pin == self.trial:
+                    if outcome == "changed":
+                        engine.evaluate_blocks.return_value = {"acceptance_authorized": True}
+                    elif outcome == "trial_failed":
+                        raise ValueError("failed_to_load")
+                    elif outcome in ("mutated", "mutated_then_raised"):
+
+                        def modify(blocks, **kwargs):
+                            blocks[0][0]["unexpected"] = True
+                            blocks[0][1]["observations"][0]["wall_ns"] += 100
+                            if outcome == "mutated_then_raised":
+                                raise ValueError("candidate_failed_after_mutation")
+                            return self.expected
+
+                        engine.evaluate_blocks.side_effect = modify
+                else:
+
+                    def check_original(blocks, **kwargs):
+                        self.assertEqual(
+                            canary.canonical(blocks), canary.canonical([(self.plan, self.receipt)])
+                        )
+                        return self.expected
+
+                    engine.evaluate_blocks.side_effect = check_original
+                yield engine
+                engine.measure_block.assert_not_called()
+
+            with (
+                self.subTest(mode=mode),
+                patch.object(canary, "verified_engine", loader),
+                patch.object(canary, "receive_runtime"),
+                patch.dict(os.environ, self.env, clear=True),
+            ):
+                if mode == "success":
+                    upgrade.main()
+                    report = upgrade.load(self.root / "artifacts/meth-qc/performance-update.json")
+                    self.assertEqual(
+                        [o["step"] for o in report["checks"]], ["original", "trial", "restored"]
+                    )
+                    self.assertFalse(report["default_changed"] or report["scientific_admission"])
+                    self.assertEqual(report["additional_blocks"], 0)
+                else:
+                    with self.assertRaises(ValueError):
+                        upgrade.main()
+                    self.assertFalse(
+                        (self.root / "artifacts/meth-qc/performance-update.json").exists()
+                    )
+                    failed = self.root / "artifacts/meth-qc/performance-update-failure.json"
+                    checks = upgrade.load(failed)["checks"]
+                    self.assertEqual(
+                        [item["status"] for item in checks], ["passed", "failed", "passed"]
+                    )
+                    self.assertEqual(checks[0]["evaluation_sha256"], checks[2]["evaluation_sha256"])
+                    self.assertEqual(len({c["observation_sha256"] for c in checks}), 1)
+                    failed.unlink()
+                self.assertEqual(calls, ["a" * 40, "b" * 40, "a" * 40])
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            self.assertRaisesRegex(ValueError, "unexpected_workflow_context"),
+        ):
+            upgrade.main()
+
+    def test_command_rejects_non_hosted_run_before_fetch(self):
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(canary, "receive_runtime") as receive,
+        ):
+            with self.assertRaisesRegex(ValueError, "unexpected_workflow_context"):
+                runpy.run_path(upgrade.__file__, run_name="__main__")
+            receive.assert_not_called()
+
+    def test_prepared_runtime_reverified_on_restoration(self):
+        root = self.root / "prepared"
+        for row in self.active["files"]:
+            path = root / row["path"]
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(
+                b"VALUE = 1\n" if row["path"] in canary.MODULE_PATHS else b"verified fixture\n"
+            )
+        with canary.verified_engine(self.active, root) as engine:
+            self.assertEqual(engine.VALUE, 1)
+            with self.assertRaisesRegex(ValueError, "ambient_performance_module_collision"):
+                with canary.verified_engine(self.active, root):
+                    self.fail("nested engine")
+        with patch.object(canary.importlib.util, "spec_from_file_location", return_value=None):
+            with self.assertRaisesRegex(ValueError, "cannot_load_verified_engine"):
+                with canary.verified_engine(self.active, root):
+                    self.fail("loader unavailable")
+        self.assertTrue(all(name not in sys.modules for name in canary.MODULES))
+        (root / "scripts/research_evidence.py").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "producer_bytes_differ"):
+            with canary.verified_engine(self.active, root):
+                self.fail("invalid fallback")
 
 
 if __name__ == "__main__":

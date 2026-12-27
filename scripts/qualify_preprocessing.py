@@ -15,8 +15,11 @@ import struct
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from datetime import UTC, datetime
+from http.client import HTTPResponse
 from itertools import zip_longest
 from pathlib import Path
 from typing import cast
@@ -24,6 +27,7 @@ from typing import cast
 from qualify_limma import digest, git, read_object, require
 
 ROOT = Path(__file__).resolve().parents[1]
+REFERENCE_BACKOFF = (1, 30)
 CONTRACT = ROOT / "research/contracts/sesame-hm450-raw-q-v1.json"
 REPOSITORY = "https://github.com/zhou-lab/sesame.git"
 REFERENCE_COLUMNS = ["Probe_ID", "channel", "M_signal", "U_signal", "raw_beta", "q_mask", "q_beta"]
@@ -60,6 +64,33 @@ def revision(value: dict[str, object], key: str) -> str:
         f"invalid immutable revision: {key}",
     )
     return cast(str, item)
+
+
+def open_reference(
+    opener: urllib.request.OpenerDirector, url: str, deadline: float
+) -> HTTPResponse:
+    """Open a pinned source. The caller verifies the response and closes it."""
+    # A saturated source can refuse the request before any file is opened.
+    # Limit retries to that step and keep one deadline across all attempts.
+    retries = 0
+    while True:
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, "download deadline exceeded")
+        try:
+            return cast(HTTPResponse, opener.open(url, timeout=min(30, remaining)))
+        except urllib.error.HTTPError as error:
+            error.close()
+            if error.code != 503 or retries == len(REFERENCE_BACKOFF):
+                raise
+            waits = error.headers.get_all("Retry-After", ["0"])
+            if len(waits) != 1 or not re.fullmatch(r"[0-9]{1,2}", waits[0]):
+                raise
+            delay = max(REFERENCE_BACKOFF[retries], int(waits[0]))
+            if delay > max(REFERENCE_BACKOFF) or time.monotonic() + delay >= deadline:
+                raise
+            retries += 1
+            print(f"Reference HTTP 503. Retry {retries} in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
 
 
 def checked_file(path: Path, pin: dict[str, object]) -> str:

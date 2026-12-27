@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "limitation": "An upstream comparator can be wrong while every flag is true. Gate enforcement does not requalify that comparator or measure its accuracy.",
+  "scope": "P10 controls for the local synthetic QC receiver and evaluator trial only",
+  "inputs": {
+    "scripts/tests/test_performance_harness_canary.py": "3cb83703d10c46585c138200f19b2b25383ecb3d04a13ee100d2fca052d824cd",
+    "scripts/tests/performance_harness_canary.py": "15ab6b3456e75ed6ff7205fc2545fc981eadf6d1daac6c74d66970281d2980d3",
+    "scripts/tests/performance_update.py": "738f565d5de44ab5c45d8e9a5d2894b445bf5d15ebd41fcc5a1765319b5ec9fb",
+    "conductor/performance-harness.json": "27dc1044dd3f41463e7ff733a8fc9306e9f59e813d1b4f0a2f7a3678cf07a4a1",
+    "conductor/performance-harness-trial.json": "7013ef1eeba15043cda92ce5bed32f453e0a6ef26c5ca1b1ef1c5177e9ff10c8"
+  },
+  "historical_attempt": {
+    "source": "54cb5d777e10d3448d691fe15fff978f0874abef",
+    "attempt": "github-50502417641-1",
+    "artifact": 17315891712,
+    "observation_sha256": "c7acfd860e704668ecc514dee0205a5b7935bd3f2c707898e4d137536aee1eba",
+    "records_sha256": {
+      "artifact-hashes.json": "c8c3027122f5239b08c3722ff15014323f5e909f46a3ea9e92a5d96ccdbe894d",
+      "attempt.json": "25638bcbb08d51c722914c1ba6b49163d7e894be0e20ef6ee53b6cab18ca2395",
+      "environment.json": "388d51510fcb2ebf7d53b64ff23ca6fbc8f32020af473f1afcf19a095f8a170b",
+      "evaluation.json": "2a450d163dc8797a3a6d4980a85bde6d82aef3ddaf1ba847da3db3b18623f9e8",
+      "oracle-binding.json": "571b433a1ee17f0375e3795e52328d2765a3b6319a657e1f6ef836404c188eb1",
+      "parameters.json": "e893dd98098fa8e829485c3dcaffe4b33b3bc31cfaa0c237f2343d3c31193896",
+      "plan.json": "a5cc9e5a6ce1f43b1fc52d988e427d5f82d381d823d13c5e73a91d59d6b8487b",
+      "producer-pin.json": "7ba3e363ceee444ed6b06d5edaecd3e228b0b1f4cc519d3f43cd1d63e3eb27e3",
+      "protocol.json": "a5b2b24b86b7334cb7b6e2c960608745c407537362db53f9b06b96f41fb6032d",
+      "raw-receipt.json": "bf0e9a644d168a17977f5527e45d8b03506198f81f1bf59b3dbc9ccdb63ac791",
+      "receipt.json": "8927ce5ddb144a9da943c4aa07e31ba4e0348ee410ef50051a6831434b00208a",
+      "research-definition.json": "c98ec4209a6db9f45a4816c676ca36fd032db215d176f75e0c4f47b8b34690fa",
+      "research-run.json": "94af8bbb3078972f5a139c200f2e26f4f26b68640effbaa146f6227e41a62eb5",
+      "research-verification.json": "23c5063d89103d899cc4c5fabadc2716513944b99f03fbf6ff61691fdd128c59",
+      "source-closure.json": "b10a7d950d93416b794e611d8b5a738b1c9e7f1d2be38ad251f7532e4ed8f9fa"
+    },
+    "active": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+    "trial": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
+    "baseline_trial_restored_identical_before_and_after": true
+  },
+  "observed_rejections": {
+    "other_source": "unverified_or_stale_measurement",
+    "different_attempt": "unverified_or_stale_measurement",
+    "different_producer": "different_source_or_canary",
+    "evaluation_changed_bytes": "changed_canary_file",
+    "plan_changed_bytes": "changed_canary_file",
+    "raw-receipt_changed_bytes": "changed_canary_file",
+    "producer-pin_changed_bytes": "changed_canary_file"
+  },
+  "procedure": [
+    "Replay the unmodified sealed observation with both pinned versions and the restored evaluator. Match the historical qualification record.",
+    "Call read_observation with a distinct source, second attempt and trial in place of the original producer, separately.",
+    "In a fresh temporary copy append a single space to each of the four named JSON files in turn. Require rejection even though the JSON value is unchanged.",
+    "Replay the original after all controls, compare every file digest and require the identical evaluator decisions."
+  ],
+  "invented_controls": {
+    "metric_rows": 5,
+    "fields": [
+      "numeric_pass",
+      "flag_pass",
+      "threshold_pass",
+      "count_pass"
+    ],
+    "single_failures": 20,
+    "contradictory_top_level_status": "passed",
+    "expected_error": "native_comparison_failed",
+    "rehashed_controls": [
+      "trial as original producer",
+      "acceptance authorized",
+      "classification accepted"
+    ],
+    "expected_rehashed_error": "different_source_or_canary",
+    "rehashed_read_original_after_each": true,
+    "local_comparison_per_case": "Start each single flag change from the same five passing rows. The top-level receipt remains passed."
+  },
+  "tests": {
+    "suites": [
+      "scripts/tests/test_performance_profile.py",
+      "scripts/tests/test_performance_harness_canary.py",
+      "tools/hf-release/tests/test_performance_evidence.py"
+    ],
+    "passed": 89,
+    "coverage": {
+      "scope": "Production files in the entire isolated T07 candidate relative to the identified base. This controls increment itself changes tests and evidence only.",
+      "base_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+      "candidate_before_test_additions": "f387eb044245589bac886865a7fcb3df8afcf593",
+      "covered_changed_lines": 239,
+      "changed_lines": 239,
+      "files": [
+        "scripts/performance_profile.py",
+        "scripts/tests/performance_harness_canary.py",
+        "scripts/tests/performance_update.py",
+        "tools/hf-release/performance_evidence.py"
+      ]
+    }
+  },
+  "additional_measurements": 0,
+  "scientific_admission": false,
+  "performance_acceptance": false,
+  "default_changed": false
+}

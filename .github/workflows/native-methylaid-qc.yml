@@ -6,11 +6,13 @@ on:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
+      - scripts/tests/performance_update.py
       - scripts/tests/test_performance_harness_canary.py
       - scripts/experiment_pipeline.py
       - scripts/model_eval.py
       - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
+      - conductor/performance-harness-trial.json
       - scripts/native_cohort_qc.R
       - scripts/cohort_native_qc.py
       - scripts/tests/test_cohort_native_qc.py
@@ -29,11 +31,13 @@ on:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
+      - scripts/tests/performance_update.py
       - scripts/tests/test_performance_harness_canary.py
       - scripts/experiment_pipeline.py
       - scripts/model_eval.py
       - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
+      - conductor/performance-harness-trial.json
       - scripts/native_cohort_qc.R
       - scripts/cohort_native_qc.py
       - scripts/tests/test_cohort_native_qc.py
@@ -277,6 +281,12 @@ jobs:
           assert verified["scientific_status_verified"] is False
           assert verified["local_artifacts"]
           PY
+      - name: Requalify the evaluator and restore the accepted runtime
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 150s python3 -B scripts/tests/performance_update.py
       - name: Preserve the complete canary attempt
         if: always() && steps.performance-canary.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

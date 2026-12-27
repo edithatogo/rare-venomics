@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t07-detection-profiles-2026-12-27",
+  "candidate_revision": "3b495eda84c12e5cbc0897b9067b37f1fbb62f8f",
+  "base_revision": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/performance-rust-qualification.yml": "1b52cc6e79f2dcd35974538b478c91fb77cd71a55481b7a4a3d8935d9e7d1f86",
+    "scripts/performance_profile.py": "8b4c83a347fd703cad5906020d4f38655a703311ce9713b2fca41a15b0598a12",
+    "scripts/tests/test_performance_profile.py": "eee846ce52cb0aa40bdbad11b11efe539371071504cf6ea6d2588bddc95e323a"
+  },
+  "tracked_diff_sha256": "103d4134c54a99f2f86e6f0d68a023b90ea22ed73316ac68df53f9d19fe04c38",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Static patch and log review. Matched 32 commands, four warmups per job, resolution flags and 36 comparisons per run."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static workflow and log checks. Verified six distinct workload identities, twelve source bindings per job, allocation limits and failure retention."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Replayed both digest-verified synthetic archives, matched source manifests to Git and recomputed heap, copy and allocation counters."
+    }
+  ],
+  "findings": [
+    {
+      "id": "TP1",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Can display resolution be confused with no work?",
+      "evidence": "qualification.json",
+      "observation": "Eight and four records display zero centiseconds, including six and three after warmup.",
+      "interpretation": "These displays cannot support elapsed-time ratios.",
+      "recommended_action": "Retain and flag every displayed zero.",
+      "status": "resolved"
+    },
+    {
+      "id": "TP2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can an incomplete family earn credit?",
+      "evidence": "scripts/tests/test_performance_profile.py",
+      "observation": "All 16 commands per job matched. Missing, extra and mismatched records failed in tests. All allocation checks remain.",
+      "interpretation": "A failed read prevents a combined receipt. Raw files remain available.",
+      "recommended_action": "Require successful jobs and exact archives before crediting future observations.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Receive wall time and peak RSS records for the single-job synthetic detection comparison.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_performance_profile.py"
+  ],
+  "reviewed_patch_sha256": "82de8cae6554508ba90f2b8d88aeb9d5105a72f47610dfff21fdf8c15cd711a5",
+  "decision": "Clear for diagnostic receiving only.",
+  "adversarial_findings": [
+    "Identical command lines can appear in different jobs. Local inspection cannot authenticate a job.",
+    "A reduction in heap allocation can coexist with unchanged time."
+  ],
+  "strongest_alternative_explanation": "Timer resolution, libc drift, host or filesystem conditions may explain differences in elapsed observations.",
+  "attempted_falsification": [
+    "Drop, substitute and duplicate records. Change commands, units, exit status, protocol and workload.",
+    "Recompute both source inventories and diagnostic counters from their provider artifacts. Compare byte identities by role."
+  ],
+  "decision_impact": "Separate runtime strata. Retain all samples, including warmups. No timing or performance inference.",
+  "limitations": [
+    "One job per source, no established independent timing blocks or observed time order.",
+    "No estimate of real cohort cost or scientific acceptance."
+  ]
+}

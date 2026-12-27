@@ -1103,6 +1103,217 @@ def window_provider_runs(value: Record) -> list[Record]:
     return sorted(runs, key=lambda run: (run["created_at"], run["id"]))
 
 
+# Exact canonical protocol of the scheduled LM02 producer. This does not pin a
+# future window or promote the original timing claims.
+LM_PROTOCOL_SHA256 = "d82611a01b1489a230aed1d2e183c3abf02bfc78a4b74e081b0611b4ee7720c5"
+LM_BLOCKS = range(6)
+LM_BUDGET = 500
+
+
+def window_pair_ids(directory: Path, run: Record, cohort: Record) -> set[str]:
+    """Rebuild the named block IDs from both recorded views of provider jobs."""
+    selected = document((directory / "provider-jobs.json").read_bytes())
+    raw = document((directory / "provider-jobs.raw.json").read_bytes())
+    jobs = pipeline.records(raw.get("jobs"))
+    require(
+        type(raw.get("total_count")) is int
+        and raw["total_count"] == len(jobs) <= 100
+        and sum(str(job.get("name", "")).startswith("Named workload block") for job in jobs)
+        == len(LM_BLOCKS)
+        and set(selected) == {str(i) for i in LM_BLOCKS},
+        "partial window job assignment",
+    )
+    job_ids: set[int] = set()
+    runners: set[int] = set()
+    pair_ids: set[str] = set()
+    for block in LM_BLOCKS:
+        name = f"Named workload block {block}"
+        matching = [j for j in jobs if j.get("name") == name]
+        require(len(matching) == 1, "missing or repeated provider block")
+        job = matching[0]
+        fields = (
+            "id",
+            "runner_id",
+            "runner_name",
+            "name",
+            "run_id",
+            "run_attempt",
+            "head_sha",
+            "started_at",
+            "completed_at",
+            "html_url",
+        )
+        require(
+            set(fields) <= job.keys()
+            and canonical(selected[str(block)]) == canonical({k: job[k] for k in fields})
+            and type(job["id"]) is int
+            and job["id"] > 0
+            and job["id"] not in job_ids
+            and type(job["runner_id"]) is int
+            and job["runner_id"] > 0
+            and job["runner_id"] not in runners
+            and type(job["runner_name"]) is str
+            and bool(job["runner_name"].strip())
+            and type(job["run_id"]) is int
+            and job["run_id"] == run["id"]
+            and type(job["run_attempt"]) is int
+            and job["run_attempt"] == run["run_attempt"]
+            and job["head_sha"] == run["head_sha"]
+            and job.get("head_branch") == "main"
+            and job["html_url"]
+            == f"https://github.com/edithatogo/limma-rust/actions/runs/{run['id']}/job/{job['id']}"
+            and job.get("status") == "completed"
+            and job.get("conclusion") == "success"
+            and utc_timestamp(run["created_at"])
+            <= utc_timestamp(job["started_at"])
+            <= utc_timestamp(job["completed_at"])
+            <= utc_timestamp(cohort["maintenance"]["observed_at"]),
+            "window provider block identity or execution differs",
+        )
+        job_ids.add(job["id"])
+        runners.add(job["runner_id"])
+        assignment = {
+            **cohort["identity"],
+            "block": block,
+            "runner_name": job["runner_name"],
+            "job_name": name,
+        }
+        pair_ids.add(pipeline.digest(canonical(assignment)))
+    return pair_ids
+
+
+def validate_window_control(receipt: Record, mode: str, context: str, pair_ids: set[str]) -> None:
+    """Check the fixed six-block signals without inferring independence or speedup."""
+    rejected = mode in ("wrong-output", "skipped-work")
+    slow = mode == "slowdown"
+    expected = {
+        "schema_version": 1,
+        "budget_basis_points": LM_BUDGET,
+        "expected_pairs": 6,
+        "attempted_blocks": 6,
+        "observed_pairs": 6,
+        "usable_pairs": 0 if rejected else 6,
+        "at_budget": 0,
+        "above_budget": 6 if slow else 0,
+        "below_budget": 6 if mode == "normal" else 0,
+        "classification": "inconclusive"
+        if rejected
+        else ("regression_signal" if slow else "within_budget_signal"),
+        "acceptance_authorized": False,
+        "provenance_verified": False,
+    }
+    summaries = pipeline.records(receipt.get("block_summaries"))
+    require(
+        len(summaries) == 6
+        and canonical({k: v for k, v in receipt.items() if k != "block_summaries"})
+        == canonical(expected),
+        "qualified window control result differs",
+    )
+    disposition = {
+        "schema_version": 1,
+        "retained_observations": 8,
+        "independent_blocks_verified": False,
+        "provenance_verified": False,
+        "acceptance_authorized": False,
+        "rejection_reasons": ["stdout_oracle_mismatch"] if rejected else [],
+    }
+    seen: set[str] = set()
+    for summary in summaries:
+        pair = summary.get("pair")
+        require(
+            type(pair) is dict
+            and canonical({k: v for k, v in summary.items() if k != "pair"})
+            == canonical(disposition),
+            "qualified window block disposition differs",
+        )
+        pair = cast(Record, pair)
+        name = pipeline.hex_value(pair.get("pair_id"))
+        require(
+            set(pair)
+            == {
+                "pair_id",
+                "baseline_context",
+                "candidate_context",
+                "stable",
+                "oracle_match",
+                "baseline_ns",
+                "candidate_ns",
+            }
+            and name in pair_ids
+            and name not in seen
+            and pair.get("baseline_context") == pair.get("candidate_context") == context
+            and pair.get("stable") is True
+            and pair.get("oracle_match") is (not rejected)
+            and all(
+                type(pair.get(k)) is int and 0 < pair[k] <= 10**15
+                for k in ("baseline_ns", "candidate_ns")
+            ),
+            "qualified window pair identity or oracle differs",
+        )
+        seen.add(name)
+        # At n=6 the frozen one-sided sign rule requires all six strict
+        # directions. An equality at 5% cannot count for either signal.
+        delta = pair["candidate_ns"] * 10000 - pair["baseline_ns"] * (10000 + LM_BUDGET)
+        require(
+            rejected or (delta > 0 if slow else delta < 0), "qualified window direction differs"
+        )
+
+
+def validate_window_family(directory: Path, run: Record, cohort: Record, anchor: Record) -> None:
+    groups = cohort.get("comparisons_by_runtime_stratum")
+    original = anchor.get("comparisons_by_runtime_stratum")
+    require(
+        set(cohort)
+        == {
+            "schema_version",
+            "status",
+            "identity",
+            "expected_blocks",
+            "missing_blocks",
+            "distinct_provider_runner_assignments_observed",
+            "comparisons_by_runtime_stratum",
+            "maintenance",
+            "acceptance_authorized",
+            "scientific_admission",
+            "speedup_claim",
+            "producer_authentication_verified",
+            "durable_retention_verified",
+            "statistical_independence_attested",
+        }
+        and set(cohort["maintenance"]) == {"closure", "event", "observed_at", "window"}
+        and type(cohort.get("schema_version")) is int
+        and cohort["schema_version"] == 1
+        and cohort.get("status") == "collected"
+        and canonical(cohort.get("expected_blocks")) == canonical(list(LM_BLOCKS))
+        and cohort.get("missing_blocks") == []
+        and cohort.get("distinct_provider_runner_assignments_observed") is True
+        and all(
+            cohort.get(k) is False
+            for k in (
+                "statistical_independence_attested",
+                "durable_retention_verified",
+                "producer_authentication_verified",
+            )
+        )
+        and all(v.strip("0") for v in cohort["maintenance"]["closure"].values())
+        and cohort["maintenance"]["closure"]["protocol"] == LM_PROTOCOL_SHA256
+        and cohort["maintenance"]["closure"] == anchor["maintenance"]["closure"]
+        and type(groups) is dict
+        and type(original) is dict
+        and set(groups) == set(original)
+        and len(groups) == len(CASES) * len(MODES),
+        "window source, closure or complete comparison family differs",
+    )
+    groups = cast(Record, groups)
+    context = pipeline.hex_value(next(iter(groups)).split("/")[-1])
+    pair_ids = window_pair_ids(directory, run, cohort)
+    for case in CASES:
+        for mode in MODES:
+            item = groups.get(f"{case}/{mode}/{context}")
+            require(type(item) is dict, "missing or split window runtime stratum")
+            validate_window_control(cast(Record, item), mode, context, pair_ids)
+
+
 def validate_window(bundle: Path, source: Record) -> None:
     """Bind original diagnostic history without rerunning the maturity assessment."""
     members = cast(dict[str, int], source["zip_members"])
@@ -1225,6 +1436,30 @@ def validate_window(bundle: Path, source: Record) -> None:
     )
     qualified: set[str] = set()
     days: dict[str, list[int]] = {}
+    # Even a held first run is the anchor. Never promote a later observation
+    # into this role. Fully held histories still retain their partial artifacts.
+    anchor: Record = {}
+    if any(row.get("holds") == [] for row in observations):
+        first_run = runs[0]
+        require(first_run["id"] in available, "qualified window lacks original anchor")
+        anchor = document(
+            (bundle / WINDOW_HISTORY / f"run-{first_run['id']}" / "cohort.json").read_bytes()
+        )
+        validate_lm_cohort(
+            anchor,
+            {
+                **source,
+                "format": "lm_cohort_v1",
+                "run_id": first_run["id"],
+                "run_attempt": first_run["run_attempt"],
+                "source_revision": first_run["head_sha"],
+                "created_at": first_run["created_at"],
+            },
+        )
+        require(
+            utc_timestamp(anchor["maintenance"]["observed_at"]) <= assessed,
+            "anchor postdates its assessment",
+        )
     for run, row in zip(runs, observations, strict=True):
         day = run["created_at"][:10]
         days.setdefault(day, []).append(run["id"])
@@ -1244,6 +1479,7 @@ def validate_window(bundle: Path, source: Record) -> None:
                 run["status"] == "completed"
                 and run["conclusion"] == "success"
                 and run["run_attempt"] == 1
+                and len(days[day]) == 1
                 and run["head_sha"] == runs[0]["head_sha"]
                 and run["id"] in available,
                 "failed, repeated or missing history became a qualified observation",
@@ -1260,8 +1496,9 @@ def validate_window(bundle: Path, source: Record) -> None:
                 "created_at": run["created_at"],
             }
             validate_lm_cohort(cohort, child_source)
-            for name in ("provider-jobs.json", "provider-jobs.raw.json"):
-                document((bundle / WINDOW_HISTORY / f"run-{run['id']}" / name).read_bytes())
+            validate_window_family(
+                bundle / WINDOW_HISTORY / f"run-{run['id']}", run, cohort, anchor
+            )
             require(
                 utc_timestamp(cohort["maintenance"]["observed_at"]) <= assessed,
                 "qualified cohort postdates its assessment",

@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "p10-consumer-gates-2026-12-27",
+  "base_revision": "f387eb044245589bac886865a7fcb3df8afcf593",
+  "first_candidate": "f240be9e7e85c0e0ec9fdad1ccf5a8d22adceec9",
+  "first_patch_sha256": "b6092c12836f372ab0e9f287e20e2ae828685e2a01eea5f38e7af6e1d5df24d3",
+  "candidate_revision": "618598236b249571dcbbabb90d6e66b903d0667a",
+  "tracked_diff_sha256": "32336ec4f380d66a74d5d35e15a99a3b46bc456d6afda13f85b2c20e3f6a5510",
+  "reviewed_sources": {
+    "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md": "b8de4bcbe7429f6cbda42b533161da8415fa880729b9de13a67dcfacb0d1808e",
+    "research/qualification/t07-evaluator-rollback-2026-12-27/gate-controls.json": "0aadb62db26d486bccef8be198b94424064939322f5db0e95ca8616924a33f0e",
+    "scripts/tests/test_performance_harness_canary.py": "3cb83703d10c46585c138200f19b2b25383ecb3d04a13ee100d2fca052d824cd"
+  },
+  "candidate_kind": "Isolated evidence and test changes relative to the earlier evaluator candidate. Only gate-controls.json changed after independent review.",
+  "scope": "P10 gate enforcement on synthetic QC inputs and the recorded A/A attempt.",
+  "execution_mode": "Two independently scoped read-only agents inspected the initial candidate and historical evidence. The integrator ran the checks, clarified the scope and verified the corrected delta.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Reviewed individual comparison failures, metric coverage and false positive risk. Checked the five source and 15 historical file identities."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Checked envelope, observations, evaluator decisions and rehashed controls against those same files and the test log."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Ran the tests, seven additional controls and historical replays. Checked the evidence-only correction."
+    }
+  ],
+  "evidence": [
+    "gate-controls.json",
+    "qualification.json",
+    "scripts/tests/test_performance_harness_canary.py"
+  ],
+  "findings": [
+    {
+      "id": "P10-R04",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Can a passing summary conceal a failed local comparison?",
+      "evidence": "test_passed_summary_cannot_override_any_failed_local_comparison",
+      "observation": "Each of the four independent fields fails in turn on each of five metrics. The expected error comes from the numerical comparison check.",
+      "interpretation": "An incorrect upstream comparator that emits only passing flags remains outside this test.",
+      "recommended_action": "Limit the conclusion to gate enforcement and retain the original numerical requirements.",
+      "status": "resolved"
+    },
+    {
+      "id": "P10-R06",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Can internally consistent hashes authorize acceptance?",
+      "evidence": "test_rehashed_receipts_cannot_change_producer_or_grant_acceptance",
+      "observation": "Three changed records reached the semantic rejection and the restored originals were read again. The separate flag cases reconstruct clean rows on each iteration.",
+      "interpretation": "The original wording did not distinguish the two reset procedures.",
+      "recommended_action": "Describe restoration and reconstruction separately in the record.",
+      "status": "resolved"
+    },
+    {
+      "id": "P10-SCOPE",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "What do the 239 changed lines measure?",
+      "evidence": "Coverage log and four file paths in gate-controls.json",
+      "observation": "Both R04 and R06 identified that the coverage total belongs to the broader candidate. This change adds no production code.",
+      "interpretation": "Reporting the total without a base could attribute coverage to the wrong change.",
+      "recommended_action": "Record the broader baseline revision, integrated files and coverage scope. The integrator checked the amended record.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "Accept the bounded controls. Both reviewers cleared gate enforcement and requested coverage clarification. No unresolved dissent.",
+  "adversarial_findings": [
+    "A wrong underlying comparison can still be reported as passed by the upstream comparator."
+  ],
+  "strongest_alternative_explanation": "A test might pass because a changed file broke a digest or a schema before reaching the intended check.",
+  "attempted_falsification": [
+    "Recomputed the dependent hashes and asserted the semantic rejection. Required the comparison error for every failed metric and flag.",
+    "Repeated the unmodified replay after the seven input checks and compared the original files and decisions."
+  ],
+  "decision_impact": "Close the named P10 rejection checks only.",
+  "limitations": [
+    "The reviewers performed static inspection. The integrator ran the tests.",
+    "This exercise uses synthetic inputs and makes no new measurement or method qualification."
+  ]
+}
