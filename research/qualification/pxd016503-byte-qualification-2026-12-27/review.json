@@ -22,8 +22,8 @@
     },
     {
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "size_bytes": 19633,
-      "sha256": "4ac7f6bb83d690dbe922da6a48d60421f3be1283cb8cb612b528b0b90bc73ebc"
+      "size_bytes": 19586,
+      "sha256": "1f6f31e020d3803abf0b41b172fa01b86b5b1f0525e1b49985fe1578e4b40a62"
     },
     {
       "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
@@ -32,8 +32,8 @@
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 83462,
-      "sha256": "c4950d623dd46324e3302b5f29f7ec4c979dff5d01532489509eff86a8492cfc"
+      "size_bytes": 83415,
+      "sha256": "05ddc4b08d428a818191e22f05697d921a774374828eb7facc36fe62374d79ab"
     },
     {
       "path": "scripts/qisu_public_source.py",
@@ -106,6 +106,16 @@
       "status": "approved",
       "remaining_actionable_findings": 0,
       "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent hosted-budget repair review",
+      "reviewed_revision": "a376ccbeadf7689d6f4b663801ab442caad2b771",
+      "reviewed_tree": "69aaef93b34396fec140433870df16fd1034feeb",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "scope": "Literal 55-minute job ceiling, existing assertion and accurate README; audit unchanged",
+      "source_review_only": true
     }
   ],
   "findings": [
@@ -158,7 +168,7 @@
     }
   ],
   "execution": {
-    "authored_test_status": "not_yet_executed",
+    "authored_test_status": "hosted_results_pending",
     "repository_execution_location": "GitHub Actions only",
     "local_repository_or_dataset_retention": false,
     "candidate_native_hook": null,
@@ -175,5 +185,27 @@
   "scientific_admission": false,
   "full_source_backup_complete": false,
   "reviewed_combined_source_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
-  "reviewed_combined_source_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293"
+  "reviewed_combined_source_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293",
+  "hosted_preflight_findings": [
+    {
+      "candidate_revision": "d1c0261405e7249d08ca99844e7e6fc38f0289e1",
+      "test_merge": "4debfd20a6f76d093fd5f09923a5c782d5d6a86b",
+      "deterministic_run": 52094485937,
+      "telemetry_run": 52094486110,
+      "artifact_id": 17970600104,
+      "artifact_bytes": 42072,
+      "artifact_sha256": "3ed0a68e6557d84cd9d52e5b9501aab89c59323a935ccc15f140e104ac1bd06c",
+      "artifact_crc_verified": true,
+      "budget_violations": 1,
+      "code": "invalid_timeout_minutes",
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "job": "bronze-source-metadata",
+      "finding": "The static workflow audit requires a literal positive integer; it rejects the conditional 55/40-minute expression",
+      "repair_revision": "a376ccbeadf7689d6f4b663801ab442caad2b771",
+      "repair": "Use one literal 55-minute job ceiling; keep the existing 30-minute native phase and 15-minute qualification deadline",
+      "original_metadata_job_ceiling_minutes": 40,
+      "new_metadata_job_ceiling_minutes": 55,
+      "audit_or_gate_changed": false
+    }
+  ]
 }
