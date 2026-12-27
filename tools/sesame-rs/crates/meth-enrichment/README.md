@@ -194,9 +194,14 @@ Unit tests cover native feature aliases, first-duplicate semantics, missing
 annotation, multigene weights, preserved universes, malformed identities,
 incompatible builds, complete-family receipt, raw-p preservation, invalid
 probabilities, BH ties, bounded work and underflow. Independent sequence
-enumeration, analytic urn cases, monotone tails and exact discrete-null
-calibration falsify the recurrence without using it to generate its own
-expected values. Constant/short PWF tests complement the original-R grid.
+enumeration and analytic urn cases check the recurrence. The small discrete-null
+calibration grid obtains null masses from independent ordered-draw enumeration,
+then evaluates the candidate's rejection probability against those masses at
+the unchanged 1e-12 tolerance. A wrong but monotone tail vector is rejected
+against the analytic 4-red/4-white/4-draw probabilities: its false-positive
+probability is 69/70 at alpha 0.05. These finite cases do not establish
+probe-aware end-to-end statistical calibration. Constant/short PWF tests
+complement the original-R grid.
 The existing qualification example is also a Cargo test target. Its tests
 reject ambiguous value/error pairs and missing, duplicate or reordered
 precision-ladder rows, and verify that unavailable comparisons retain the

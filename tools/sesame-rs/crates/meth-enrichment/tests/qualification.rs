@@ -539,6 +539,16 @@ fn weighted_urn_matches_independent_small_sequence_enumeration() {
     );
 }
 
+fn finite_null_rejection_mass(tails: &[f64], null_mass: &[f64], alpha: f64) -> f64 {
+    assert_eq!(tails.len(), null_mass.len());
+    tails
+        .iter()
+        .zip(null_mass)
+        .filter(|(tail, _)| **tail <= alpha)
+        .map(|(_, &mass)| mass)
+        .sum()
+}
+
 #[test]
 fn weighted_urn_is_monotone_and_discrete_null_tails_are_calibrated() {
     for odds in [0.1, 0.5, 1.0, 2.0, 10.0] {
@@ -548,14 +558,28 @@ fn weighted_urn_is_monotone_and_discrete_null_tails_are_calibrated() {
         for pair in tails.windows(2) {
             assert!(pair[0] >= pair[1]);
         }
+        // The null distribution comes from independent ordered-draw paths.
+        let null_mass: Vec<f64> = (0..=4)
+            .map(|q| enumerate(4, 4, 4, odds, q) - enumerate(4, 4, 4, odds, q + 1))
+            .collect();
+        assert!(null_mass.iter().all(|mass| mass.is_finite() && *mass >= 0.0));
+        close(null_mass.iter().sum(), 1.0);
         for alpha in [0.01, 0.05, 0.25, 0.5, 1.0] {
-            let rejected: f64 = (0..=4)
-                .filter(|&q| tails[q] <= alpha)
-                .map(|q| tails[q] - tails.get(q + 1).copied().unwrap_or(0.0))
-                .sum();
+            let rejected = finite_null_rejection_mass(&tails, &null_mass, alpha);
             assert!(rejected <= alpha + 1e-12);
         }
     }
+}
+
+#[test]
+fn discrete_null_calibration_rejects_wrong_monotone_tails() {
+    // P(X=q) = choose(4,q) * choose(4,4-q) / choose(8,4).
+    let null_mass = [1.0, 16.0, 36.0, 16.0, 1.0].map(|count| count / 70.0);
+    let wrong_tails = [1.0, 0.001, 0.001, 0.001, 0.001];
+    assert!(wrong_tails.windows(2).all(|pair| pair[0] >= pair[1]));
+    let rejected = finite_null_rejection_mass(&wrong_tails, &null_mass, 0.05);
+    close(rejected, 69.0 / 70.0);
+    assert!(rejected > 0.05 + 1e-12);
 }
 
 #[test]

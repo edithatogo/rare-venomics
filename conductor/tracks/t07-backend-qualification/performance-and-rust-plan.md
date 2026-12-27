@@ -17,6 +17,38 @@ programme; they are not separate implementation queues.
 
 [rust-reconciled]: #bounded-implementation-sequence-and-owner-mapping
 
+## 27 December 2026: current completion boundary
+
+All ten original T07 milestones remain complete in the canonical
+[dependency graph][dependencies]. The active work package covers the later
+P01-P12 performance and Rust extension; it does not reopen the accepted native
+first-CpG route. Historical dated entries below retain their original source,
+qualification scope and failures.
+
+The reviewed native-reference preservation is now received through
+[PR501](https://github.com/edithatogo/rare-venomics/pull/501), main
+`6eea34ccf71e87a8b059420de7234faa8698d26a`. Main
+[Strict52051986248](https://github.com/edithatogo/rare-venomics/actions/runs/52051986248)
+passed all 44 checks, including 496 publisher tests, and
+[P1 run52051986268](https://github.com/edithatogo/rare-venomics/actions/runs/52051986268)
+passed all five jobs. The installed-hook replay passed on the same tree.
+The later explicit
+[publisher52054815259](https://github.com/edithatogo/rare-venomics/actions/runs/52054815259)
+received all 13 objects, totalling 10,072,281 bytes, with matching dry-run,
+publication and immutable readback inventories at
+[Hub revision544e5247](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/544e5247fb01bba466e7888472567cc19ee3afc7).
+The original archive and fixed prepublication companion remain unchanged.
+This completes that preservation increment; it is not another pending transfer.
+
+The next substantive correction is the independent finite-null calibration
+check described at the end of this plan. Broader probe-aware calibration,
+supported-domain replacement, a justified dependency update with rollback and
+the prospectively frozen observation evidence retain their separate criteria.
+The 20 December through 2 January observation window is assessed on
+3 January 2027 at 13:17 Australia/Brisbane. Only eligible scheduled,
+source-matched observations count; an assessment date does not promise a pass.
+
+
 ## 26 December 2026: Rust expansion review intake
 
 ### Purpose and receiving boundary
@@ -1758,3 +1790,56 @@ Native-envelope validation stays explicitly not applicable and
 
 [native-synthetic-history]: ../../../research/experiments/performance-evidence-history/2026-12-27-synthetic-canary.json
 [native-active-plan]: ../../../research/experiments/performance-evidence.json
+
+## 27 December — independent finite-null calibration
+
+### Defect and bounded correction
+
+At inspected main `444a1a1a0ef3c52787e350ed93b3db7f1516e482`, the existing
+small-urn calibration test inferred its null masses from adjacent candidate
+tail probabilities. A monotone candidate therefore supplied the distribution
+against which it was assessed. This was not independent calibration evidence,
+even though the separate sequence-enumeration comparison was independent.
+
+Continue the existing package on
+`impl/t07-enrichment-falsification-20261227`. In the existing Rust
+qualification test, obtain null masses from the independent ordered-draw
+enumeration. Apply the candidate's rejection rule to that separate distribution,
+retaining all five original odds, five alpha values and the 1e-12 tolerance.
+The shared test helper checks the complete matched axes.
+
+An analytic 4-red/4-white/4-draw control supplies masses
+`[1, 16, 36, 16, 1] / 70`. Deliberately wrong monotone tails
+`[1, 0.001, 0.001, 0.001, 0.001]` must show rejection probability 69/70
+at alpha 0.05. This directly checks that an incorrect monotone result can fail
+the repaired gate. The crate README states this finite scope and retains the
+larger probe-number, multi-gene and end-to-end statistical calibration holds.
+
+The correction changes no production numerical method, native fixture, backend,
+tolerance, dependency or workflow. Existing Cargo workspace tests, P1 compiler
+and architecture cells, full Strict verification, independent review, actual
+installed-hook replay and receiving-main checks qualify the exact candidate.
+A source edit alone is not a passing execution receipt.
+
+### Ownership and retained decisions
+
+Root integrates the T07/tail_gate test and README contribution, the T07/root
+plan and the T09/root package metadata serially. The exact qualification-test
+path was unreserved across the 107 inspected work-package records and is now
+reserved to tail_gate. Other writer reservations and the separate active
+intake candidates remain unchanged. This explicit cross-owner integration is
+not a claim of single-package coverage by the context checker.
+
+Central producer `94fc9496757c356bb6a8d1cd2036b7bae0939327` adds pyperf,
+stage-coverage and environment-comparability APIs. The current consumer calls
+the unchanged measurement/evaluation API and reports one inconclusive A/A
+block, without stage telemetry or verified hardware equivalence. Independent
+review found no present caller gap that requires those additions. Retain the
+received `613422dc046d858c39866e61bea6dcab67ebdd7f` pin and its fallback;
+a version-only rerun does not satisfy the genuine update/rollback criterion.
+E1 and E2 retain their completed retain/defer decisions.
+
+All canonical milestone states, original residuals and scientific/sample,
+performance and production-default holds remain unchanged. Broader P01-P12
+completion still requires its actual evidence, including a justified update
+and eligible dated observations.
