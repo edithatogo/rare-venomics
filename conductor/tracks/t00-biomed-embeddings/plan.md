@@ -5,12 +5,13 @@
 [WP-BIOMED-EMBEDDINGS-01](../../work-packages/WP-BIOMED-EMBEDDINGS-01.json)
 registers the biomedical model as a priority challenger, not an enabled
 encoder. Its gated access, optional runtime and scientific qualification
-form a distinct receiving boundary. The existing
+form a distinct receiving boundary. The shared
 [PR 371](https://github.com/edithatogo/rare-venomics/pull/371)
-owns the shared dense retrieval pilot. Do not edit that live candidate or
-duplicate its encoder, retrieval logic, model lock or advisory reranker.
-After PR 371 is received on main, recheck path ownership and extend the
-existing model lock and adapter in a reviewed follow-on increment.
+pilot was received at `d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7`.
+The [runtime check](../../../research/qualification/biomed-runtime-2026-12-27/README.md)
+records the receiving evidence, a later independent replay of the small
+encoders and a separate text-only runtime preflight. Keep the shared
+model lock and encoder unchanged until access and reference gates pass.
 
 The [candidate record][candidate] is non-executable intake metadata.
 The [qualification protocol][protocol] specifies the evidence gates.
@@ -30,8 +31,11 @@ The dependency graph remains the sole mutable readiness authority.
 - [x] Observe both immutable Hub revisions and listed asset sizes.
 - [ ] Verify the model-byte SHA-256, tokenizer/config access and
   hash-locked runtime. The Hub Git object IDs are not byte digests.
-- [ ] Receive the shared dense retrieval pilot on main; confirm its
-  actual model execution and existing validation boundaries.
+- [x] Receive the shared dense retrieval pilot on main and confirm its
+  actual small-encoder execution and development-only boundaries.
+- [x] Match the two public listings and verify the isolated, hash-locked
+  Python runtime locally without weights. Require separate hosted
+  preflight evidence and preserve the model access hold.
 
 ## Phase 2: optional CPU execution
 
@@ -47,8 +51,9 @@ The dependency graph remains the sole mutable readiness authority.
   download size, effective token truncation and vector index size.
 - [ ] Verify task prompts, finite unit vectors and matched 768/512/256
   dimension indexes; normalize truncated vectors in float32.
-- [ ] Record actual execution, numerical equivalence and independent
-  quality as separate dispositions. An unavailable route remains held.
+- [x] Record execution, numerical equivalence and independent quality
+  separately. The public runtime preflight ran locally. All three
+  biomedical model dispositions remain unverified and held.
 
 ## Phase 3: independent retrieval evaluation
 
@@ -70,7 +75,7 @@ The dependency graph remains the sole mutable readiness authority.
   publisher serialization contract and separately frozen scientific plan.
 - [ ] Consider medical imaging only for an actual eligible research
   consumer with independent modality-specific validation.
-- [ ] Hold bulk RNA-seq, methylation, venom proteomics and other assay
+- [x] Hold bulk RNA-seq, methylation, venom proteomics and other assay
   representations until a separate method and scientific protocol
   establishes suitability. Do not infer cross-assay equivalence.
 
