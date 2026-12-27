@@ -36,12 +36,18 @@ score remains 0.65 times BM25 plus 0.35 times clipped cosine similarity.
 Those scores have different scales. The weights do not establish calibrated
 importance or a threshold for declining to answer. Ties use the node ID.
 
-| Mode | Result |
-| --- | --- |
-| `identifier` | An exact match to a complete node ID scores 1. A missing ID returns no hits. |
-| `lexical` | BM25 on the indexed text, without vector scoring. |
-| `dense` | Clipped cosine in the indexed vector space. |
-| `hybrid` | The existing combined score. |
+- Mode: `identifier`
+  - Result: An exact match to a complete node ID scores 1. A missing ID
+    returns no hits.
+
+- Mode: `lexical`
+  - Result: BM25 on the indexed text, without vector scoring.
+
+- Mode: `dense`
+  - Result: Clipped cosine in the indexed vector space.
+
+- Mode: `hybrid`
+  - Result: The existing combined score.
 
 The deterministic hash vector is a development control. A learned query
 requires the exact model and embedding contract of the indexed data.

@@ -88,7 +88,8 @@
     "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
     "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
     "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
-    "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md"
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md",
+    "research/qualification/assurance-markdown-repair-2026-12-27/integration.json"
   ],
   "writers": [
     {
@@ -267,7 +268,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
-      "sha256": "34f9b06c65c7ec7a8e3ff6f56521d4436997e6b0f6fdacf6524eef0417724c89"
+      "sha256": "d5bfaada54c0efff798c1a781c4f00aa4b0d41dec4fa3f2093b8d4bb715d974f"
     },
     {
       "kind": "implementation",
@@ -297,7 +298,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/methylation-silver-2026-12-26/README.md",
-      "sha256": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee"
+      "sha256": "7454895699834efad789ff64f16645d29c202cc1204d7d669c8fb5299fc18d61"
     },
     {
       "kind": "implementation",
@@ -432,7 +433,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
-      "sha256": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce"
+      "sha256": "3c100ebf60c2e0ebabe577cf74da7ad32cc409da17fed8ce645109513f941b58"
     },
     {
       "kind": "acceptance",
@@ -697,7 +698,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/medallion-gold-2026-12-26/README.md",
-      "sha256": "6a5754515645628d9e0fe855a6bba15ab2ed721149c8f8c487b62d7d4cab8f6f"
+      "sha256": "bb179aa952a40ff3b97a43bce80454ad64c6ed2e676eb389b05cca087a63edb0"
     },
     {
       "kind": "implementation",
@@ -829,6 +830,11 @@
       "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json",
       "sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
       "source_sha": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/integration.json",
+      "sha256": "6922549b0ab6834eabc6c194221652c0f1a985b03abf3895d7242bdc698f0247"
     }
   ],
   "exclusions": [
@@ -891,7 +897,8 @@
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
     "Received PR #506 at 4eba5f99f8baafe17b5b697af8642aaddc7c5eb6, tree d73d9440c94aa1d939381366201dac75000f273b. Verified 13 changed blobs and Strict runs 52077942360 and 52080559345. Return only Assurance and T08 package record edits to the Assurance integrator. T08 retains preservation and T09 record ownership. No new authority over intake, restricted references or publishing.",
     "After preservation receiving in PR #506, transfer only the T09 package record to the aggregate intake integrator. Keep all source, rights, disclosure, private retention and registration checks. No additional contact records, participants or assays are admitted.",
-    "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4."
+    "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4.",
+    "27 December 2026 shared receiving repair: root integrates formatting-only edits to the active Gold, methylation, GraphRAG relevance and retention guides and refreshes their four current implementation hashes. Historical reviews and received execution records retain their original identities; the six exact historical Markdown declarations are separately justified in the Assurance repair record. No data, method, public release, consumer or scientific state changes."
   ],
   "pull_request": 506
 }

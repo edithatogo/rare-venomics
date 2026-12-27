@@ -41,11 +41,27 @@ Use the existing manual workflows. Each check needs a trusted checkout. Only
 the bounded receipt leaves the inspection step. No check here authorizes
 publication or changes a scientific selection.
 
-| Workflow and manual selection | Required comparison | Hold on failure |
-| --- | --- | --- |
-| Reusable Discovery Intake with `verify_public_study_files` | Four article files and 248 study files, each against its exact size and provider digest | Preserve each failed entry. No count or digest substitution. |
-| T06 pharmacogenomic reference qualification with `inspect_cpic_export` | Response identity, two pinned byte hashes, 24 COPY sections and aggregate indicators | No SQL execution, data values, replacement of prior selections or export upload. |
-| Publish to Hugging Face with `hosted-reference-check` | One later public [producer](https://github.com/edithatogo/rare-venomics/actions/runs/50624402656), two pinned members, resource inventory and notices | Preserve the original archive identity and the two separate rights holds. |
+- Workflow and manual selection: Reusable Discovery Intake with
+  `verify_public_study_files`
+  - Required comparison: Four article files and 248 study files, each against
+    its exact size and provider digest
+  - Hold on failure: Preserve each failed entry. No count or digest
+    substitution.
+
+- Workflow and manual selection: T06 pharmacogenomic reference qualification
+  with `inspect_cpic_export`
+  - Required comparison: Response identity, two pinned byte hashes, 24 COPY
+    sections and aggregate indicators
+  - Hold on failure: No SQL execution, data values, replacement of prior
+    selections or export upload.
+
+- Workflow and manual selection: Publish to Hugging Face with
+  `hosted-reference-check`
+  - Required comparison: One later public
+    [producer](https://github.com/edithatogo/rare-venomics/actions/runs/50624402656),
+    two pinned members, resource inventory and notices
+  - Hold on failure: Preserve the original archive identity and the two
+    separate rights holds.
 
 The study check uses 17 fixed groups, at most two in parallel. Each group
 totals at most 4,000,000,000 bytes. Each object needs its own space and a

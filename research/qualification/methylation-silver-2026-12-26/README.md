@@ -270,17 +270,51 @@ results from receiving the changed code below.
 See the [graph evaluation](../public-graphrag-relevance-2026-12-23/README.md)
 for retrieval modes, evidence limits and the independent relevance work.
 
-| Finding | Observation and repair |
-| --- | --- |
-| GR1 | Recheck every provider archive before treating retries as duplicates. Reject changed archive digests and incorrectly typed identifiers. |
-| GR2 | Match the complete result family inventory and preserve all attempts. The synthetic Parquet check retained three passing and two failed attempts. |
-| GR3 | A new graph seal could conceal an empty index. Reconstruct the deterministic indexes from the nodes. Link the earlier AIHW readback only to its exact release. |
-| GR4 | Reject an empty dataset set and boolean substitutes for numeric IDs. Reconcile the full plan even when there are no new shards. |
-| GR5 | Reuse identical download and verification steps. Check the matrix outcome against the expected work so a later failure cannot disappear. |
-| GR6 | Reject malformed, blank and duplicate evidence identities. The full catalogue check resolved 625 directed links to 19 evidence records. |
-| GR7 | Hold the two singleton stream references that lack datasets. Invalidate earlier case IDs when the execution contract changes. |
-| GR8 | Removing an entire received release or changing a reference into a dataset survived a new graph seal. Reconstruct Layer 0 from the source catalogue. The recheck rejected all 26 altered cases and 22 receipt substitutions. |
-| GR9 | A report with 24 IDs and no rankings passed the initial handoff. Match the scorer's digest, frozen cases, five methods per question and both sets of denominators. Keep the measured outcome separate from engineering acceptance. |
+- Finding: GR1
+  - Observation and repair: Recheck every provider archive before treating
+    retries as duplicates. Reject changed archive digests and incorrectly
+    typed identifiers.
+
+- Finding: GR2
+  - Observation and repair: Match the complete result family inventory and
+    preserve all attempts. The synthetic Parquet check retained three passing
+    and two failed attempts.
+
+- Finding: GR3
+  - Observation and repair: A new graph seal could conceal an empty index.
+    Reconstruct the deterministic indexes from the nodes. Link the earlier
+    AIHW readback only to its exact release.
+
+- Finding: GR4
+  - Observation and repair: Reject an empty dataset set and boolean
+    substitutes for numeric IDs. Reconcile the full plan even when there are
+    no new shards.
+
+- Finding: GR5
+  - Observation and repair: Reuse identical download and verification steps.
+    Check the matrix outcome against the expected work so a later failure
+    cannot disappear.
+
+- Finding: GR6
+  - Observation and repair: Reject malformed, blank and duplicate evidence
+    identities. The full catalogue check resolved 625 directed links to 19
+    evidence records.
+
+- Finding: GR7
+  - Observation and repair: Hold the two singleton stream references that lack
+    datasets. Invalidate earlier case IDs when the execution contract changes.
+
+- Finding: GR8
+  - Observation and repair: Removing an entire received release or changing a
+    reference into a dataset survived a new graph seal. Reconstruct Layer 0
+    from the source catalogue. The recheck rejected all 26 altered cases and
+    22 receipt substitutions.
+
+- Finding: GR9
+  - Observation and repair: A report with 24 IDs and no rankings passed the
+    initial handoff. Match the scorer's digest, frozen cases, five methods per
+    question and both sets of denominators. Keep the measured outcome separate
+    from engineering acceptance.
 
 | Metadata scope | Completed | Held | Inapplicable | Reused |
 | --- | ---: | ---: | ---: | ---: |

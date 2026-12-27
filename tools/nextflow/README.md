@@ -42,14 +42,30 @@ runs inside that runner. No scheduler or long-lived service is required.
    cmp native/glycomics.json verified/glycomics.json
    ```
 
-| Trial | Required observation |
-| --- | --- |
-| `cold` | Both table checks and the whole-output comparison complete. |
-| `warm` | Both table checks reuse their earlier task IDs. The comparison runs fresh. |
-| `held` | A held control stops the second branch with exit 42 before the comparison. |
-| `stale` | A wrong qualifier checksum stops that branch with exit 43. |
-| `mismatch` | A renewed control with unchanged size and modification time reruns only the second branch. An intentionally wrong reference stops comparison with exit 44. |
-| `restart` | Restoring the reference reuses the first and renewed second task. The comparison runs fresh and checks the whole family. |
+- Trial: `cold`
+  - Required observation: Both table checks and the whole-output comparison
+    complete.
+
+- Trial: `warm`
+  - Required observation: Both table checks reuse their earlier task IDs. The
+    comparison runs fresh.
+
+- Trial: `held`
+  - Required observation: A held control stops the second branch with exit 42
+    before the comparison.
+
+- Trial: `stale`
+  - Required observation: A wrong qualifier checksum stops that branch with
+    exit 43.
+
+- Trial: `mismatch`
+  - Required observation: A renewed control with unchanged size and
+    modification time reruns only the second branch. An intentionally wrong
+    reference stops comparison with exit 44.
+
+- Trial: `restart`
+  - Required observation: Restoring the reference reuses the first and renewed
+    second task. The comparison runs fresh and checks the whole family.
 
 Three intentional negative trials print Nextflow failure messages. The
 [driver][receiver] requires the exact failing task, exit code and absence of

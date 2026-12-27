@@ -79,7 +79,9 @@
     "conductor/triage-routes.json",
     "conductor/triage-models.json",
     "research/qualification/repository-routing-2026-12-17/README.md",
-    "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md"
+    "research/qualification/repository-routing-2026-12-17/evaluation-protocol.md",
+    "research/qualification/assurance-markdown-repair-2026-12-27/repair.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/integration.json"
   ],
   "writers": [
     {
@@ -334,7 +336,10 @@
         "research/qualification/advisory-public-2026-12-27/decision.md",
         "research/qualification/advisory-public-2026-12-27/receiving.json",
         "research/qualification/advisory-public-2026-12-27/result-review.json",
-        "scripts/dense_retrieval.py"
+        "scripts/dense_retrieval.py",
+        ".github/health-immutable-markdown.json",
+        "research/qualification/assurance-markdown-repair-2026-12-27/",
+        "tools/nextflow/README.md"
       ]
     },
     {
@@ -713,13 +718,28 @@
       "kind": "execution",
       "path": "research/qualification/advisory-public-2026-12-27/receiving.json",
       "sha256": "347cbc26693afbc38a78e2592529e6bbb90651c068099c996b29980503631ec7"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/health-immutable-markdown.json",
+      "sha256": "d9405369ed5e96ada4d8ff62c3ed00349d912ce85f12e0ec741b82c2aba85334"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/repair.json",
+      "sha256": "c0bf13c609680ae4b1e8fb174051a634f2f9edd59adba23b7c832b826666fff3"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/integration.json",
+      "sha256": "6922549b0ab6834eabc6c194221652c0f1a985b03abf3895d7242bdc698f0247"
     }
   ],
   "exclusions": [
     "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
     "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
     "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-    "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
+    "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
     "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
     "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
     "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -788,6 +808,7 @@
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
     "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only.",
     "Received the advisory package fix and public comparison in PR #507 at 444a1a1a0ef3c52787e350ed93b3db7f1516e482, tree a3849efb8021411bfc115d402a8f5d4d2599713a. Strict runs 52084955526 and 52086380543 and 13 changed blobs were verified. The controlled panel informs an advisory decision only. Transfer the three active package records to the T09 integrator for serial reconciliation of issue #461.",
-    "27 December 2026 Wave 2: .github/workflows/repository-assurance.yml updated to pin repository-standards 94fc9496757c356bb6a8d1cd2036b7bae0939327 (multi-gitlink universal-health declaring conductor and ponytail, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4656eeb75447c7c5f701826a5b9410e79. Re-enablement verified live on PR before any WP-A07-FIXED-WINDOW-01 transition."
+    "27 December 2026 Wave 2: .github/workflows/repository-assurance.yml updated to pin repository-standards 94fc9496757c356bb6a8d1cd2036b7bae0939327 (multi-gitlink universal-health declaring conductor and ponytail, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4656eeb75447c7c5f701826a5b9410e79. Re-enablement verified live on PR before any WP-A07-FIXED-WINDOW-01 transition.",
+    "27 December 2026 bounded receiving repair: the existing root integrator serially receives formatting-only contributions for twelve active guides, including the T07 plan without PR511 additions. Preserve six independently classified historical reports at exact bytes through the existing immutable-Markdown mechanism, retaining all 95 prior declarations. Source f4e42294b50af9991813bb69b588f4684a2484d7 and T07 contribution 5e0951c5a6a863bc8deaa348c96b243ca376ea27 remain exact review boundaries. Refresh only seven current T08/T09 guide hashes; historical review bindings remain unchanged. No workflow, linter configuration, central action, source rights, release selection or scientific state changes. Actual current-base hosted gates and receiving remain required."
   ]
 }
