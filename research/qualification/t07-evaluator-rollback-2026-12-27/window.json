@@ -1,0 +1,681 @@
+{
+  "evidence_as_of": "2026-12-27 10:18:56 UTC",
+  "anchor_run": 50607106263,
+  "anchor_source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+  "anchor_closure_available": false,
+  "provider_main": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+  "provider_main_protected": false,
+  "diagnostic_only": true,
+  "scheduled_days": 8,
+  "eligible_scheduled_days": 0,
+  "retained_rows": [
+    {
+      "run_id": 50607106263,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-20T09:22:46Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "failure",
+      "cohort_artifact": 17360397405,
+      "cohort_sha256": "e2700abc1d33cb5416eaea02c9329edc0bc9f1b82b5ef12ee57f4dd1f627bdd6",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 156155794394,
+          "artifact": 17357734110,
+          "sha256": "269e7ebdf5720dfc6bc46f731e38d686a63ac36607c9f5d98c57e799549f2239",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 1,
+          "job": 156155794427,
+          "artifact": 17359055362,
+          "sha256": "e30e3b65cf9fa433d98a1b57390799c4f1a50bd51305c642f69fa7f5f18e58a9",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 2,
+          "job": 156155794343,
+          "artifact": 17358995126,
+          "sha256": "36d20ba42ab2d755fe3e3b53f4a7b7ce6557028d9a27eef74ca5ca2a78113122",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 3,
+          "job": 156155794437,
+          "artifact": 17358058284,
+          "sha256": "5dcde0ce08fa4702b11659703a60f09b0a0032ec4c5ca51330e2912f1c79ec55",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 4,
+          "job": 156155794373,
+          "artifact": 17359625841,
+          "sha256": "2c208592ad3ab438d972995483e8686429fc592b583a5ba18478709c16033e83",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 5,
+          "job": 156155794413,
+          "artifact": 17359978599,
+          "sha256": "271a12b5cf8c6ac3996a7b027099a974280c64b8cc5f41951eed25a7563ffb2e",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 1,
+        "Intel(R) Xeon(R) 6975P-C": 5
+      },
+      "pairs_per_runtime": [
+        5,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 0,
+      "eligible_for_window": false,
+      "reason": "provider_failed"
+    },
+    {
+      "run_id": 50781419656,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-21T10:33:55Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "failure",
+      "cohort_artifact": 17428854831,
+      "cohort_sha256": "1661305296d8e20897570938bb2d065ca562399b26821dccde4dfa24a41089ca",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 156708604239,
+          "artifact": 17429376252,
+          "sha256": "08d9d24c96fb1f6f4b8d3a1dc9fd2d48c71ff751aa03a5197386fa342232ca5e",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 1,
+          "job": 156708604284,
+          "artifact": 17428578037,
+          "sha256": "ea71940e8b1806db5b7b51ef97267c940650d1f21d659e7ec9e2ae10a1335a31",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 2,
+          "job": 156708604266,
+          "artifact": 17428373702,
+          "sha256": "bb0d3f262f78ad0f2e4940083286b073cd01e261e757cecd0f8c1384a6ac5e3c",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 3,
+          "job": 156708604187,
+          "artifact": 17428952056,
+          "sha256": "e21184cb2bfc47b54a173e9f55d5c3511fe25b7ce353739c9a012ca2c81ef599",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 4,
+          "job": 156708604226,
+          "artifact": 17428319134,
+          "sha256": "f19f7e3f37c55270f01e2d281dc8cbb6d2744f967d107f8ec22ed54e50a69032",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 5,
+          "job": 156708604155,
+          "artifact": 17427879788,
+          "sha256": "dad17122fe86a6fc19dc939ed989ec380a6557cfad6ba17bdd13263af0e281c9",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "Intel(R) Xeon(R) 6975P-C": 2,
+        "AMD EPYC 7763 64-Core Processor": 1,
+        "AMD EPYC 9V45 96-Core Processor": 3
+      },
+      "pairs_per_runtime": [
+        3,
+        2,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 0,
+      "eligible_for_window": false,
+      "reason": "provider_failed"
+    },
+    {
+      "run_id": 51031110499,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-22T10:12:58Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "success",
+      "cohort_artifact": 17535381230,
+      "cohort_sha256": "1da1f9e38d61e0fb81b8c2ce78f1d0394a5558682cd9ff15185a1356edb0cf89",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 157555235027,
+          "artifact": 17535116731,
+          "sha256": "5f92e720ab2a952a463686e0b82c4bb9b75a149ad2ae130165c1921a283c0703",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 1,
+          "job": 157555234637,
+          "artifact": 17536071071,
+          "sha256": "648381c78d69380a0390391fe489874cd1a0c76d637dc6cc321a07f6e0be2e52",
+          "environment": "44c1711ba29a6d4d01207f173b4d5545a6dd4c06c3abbb4f3b2159bd03f1ae54"
+        },
+        {
+          "block": 2,
+          "job": 157555234714,
+          "artifact": 17535391062,
+          "sha256": "2f4961a08bf141335afccc421a194611f90d294ff397cc2c6ea09317bed1928c",
+          "environment": "18ddbfe3c94afaed1758bff3796b8c11bac89007ec5e7600b56e3ae2f2fb2258"
+        },
+        {
+          "block": 3,
+          "job": 157555235112,
+          "artifact": 17536061193,
+          "sha256": "ca399d9ccec402e5843a7b540ac33befede8f69b748affabc593d1eac3b65cc2",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 4,
+          "job": 157555234827,
+          "artifact": 17535322505,
+          "sha256": "a11e07a794b1d36ea1a1791501ecbde942ebe75f5b51049aaacdeeea12a29c33",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 5,
+          "job": 157555234794,
+          "artifact": 17534682558,
+          "sha256": "7a83642bbfd7a86734c8a764368224e739e417c7124474608b903be55ef2c8b8",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 3,
+        "INTEL(R) XEON(R) PLATINUM 8573C": 1,
+        "AMD EPYC 9V74 80-Core Processor": 2
+      },
+      "pairs_per_runtime": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 32,
+      "eligible_for_window": false,
+      "reason": "split_runtime"
+    },
+    {
+      "run_id": 51303768379,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-23T09:58:39Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "success",
+      "cohort_artifact": 17649074378,
+      "cohort_sha256": "ee2e9b4776799008347b754e8c4f7b010b4b48e683d3c237fd59914eecac2371",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 158485314278,
+          "artifact": 17651001254,
+          "sha256": "b59b1b6e92b6d2868ccd17c288f6d08002d77d804327100fb507e3c4d2fadfb8",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 1,
+          "job": 158485313786,
+          "artifact": 17649597920,
+          "sha256": "6f695ba05ec492a2f3e46610484e14501108bf232688a9c7766afc1249067c07",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 2,
+          "job": 158485313732,
+          "artifact": 17650241430,
+          "sha256": "d9988deaa5cc350182c476f120b4f0b2d83f7251e3b7bca29750304c6f15cc7b",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 3,
+          "job": 158485313772,
+          "artifact": 17650605650,
+          "sha256": "476d4fe0bc144978c00ff5d620839e03dfecac427113ebf0218893f07a89b573",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 4,
+          "job": 158485313850,
+          "artifact": 17650895284,
+          "sha256": "236d727475c82b71586dea3402132fd7b56297afcb031f499222c2faebcd330a",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 5,
+          "job": 158485314197,
+          "artifact": 17650720352,
+          "sha256": "88eda1bc3789d6d005ce5f7ea3a8717e108f4a5bbed92731b9bda3dd86246eb8",
+          "environment": "18ddbfe3c94afaed1758bff3796b8c11bac89007ec5e7600b56e3ae2f2fb2258"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 2,
+        "Intel(R) Xeon(R) 6975P-C": 1,
+        "AMD EPYC 9V45 96-Core Processor": 1,
+        "AMD EPYC 9V74 80-Core Processor": 2
+      },
+      "pairs_per_runtime": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 40,
+      "eligible_for_window": false,
+      "reason": "split_runtime"
+    },
+    {
+      "run_id": 51564784089,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-24T10:22:47Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "success",
+      "cohort_artifact": 17758887424,
+      "cohort_sha256": "9abd9355aa49bccb18df50ddbff01413313127deccf6ba2e26ba2ef7c598f82a",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 159368685515,
+          "artifact": 17759975303,
+          "sha256": "8e28b32e624a812da0eae0464f43ac26d41a055b923abdc54e60795efbfe0ff6",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 1,
+          "job": 159368685534,
+          "artifact": 17758848129,
+          "sha256": "7dadae626ef56e99d9dabf0093da9dba0698cd408c56927e1604b9e63a7d022c",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 2,
+          "job": 159368685526,
+          "artifact": 17759268010,
+          "sha256": "06ed88ddb3bcc1780eaf19135b5a70d8d3a7b1986d8c9c6e590135d84361d2ef",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 3,
+          "job": 159368685402,
+          "artifact": 17759516040,
+          "sha256": "d5a042d7035ea18a9bc9ac5feb21f8ac0b97b6d1b4fa4f177ee2c124e0f4279b",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 4,
+          "job": 159368685603,
+          "artifact": 17759272126,
+          "sha256": "1a61174668a6cdf332bda9220b3f34f941408f6c437558e9c179c85b1423374d",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 5,
+          "job": 159368685478,
+          "artifact": 17759392758,
+          "sha256": "2f41a2aa001a543fefe397b4abdc12115ec97234b1167a6ed1bbe50f6f80ee7d",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "AMD EPYC 9V74 80-Core Processor": 3,
+        "AMD EPYC 7763 64-Core Processor": 1,
+        "Intel(R) Xeon(R) 6975P-C": 2
+      },
+      "pairs_per_runtime": [
+        3,
+        2,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 24,
+      "eligible_for_window": false,
+      "reason": "split_runtime"
+    },
+    {
+      "run_id": 51770961375,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-25T10:31:39Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "failure",
+      "cohort_artifact": 17844259596,
+      "cohort_sha256": "bb1f803df23a63be171b9937307d8f9b0859acf67dc24eb1e4cd527ebf4dd088",
+      "block_artifacts": [
+        {
+          "block": 1,
+          "job": 160051771491,
+          "artifact": 17842713580,
+          "sha256": "d1670de2644620147e69854c7c8b3dc78f3f0152dc078d5c3a741d51748abe99",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 2,
+          "job": 160051771419,
+          "artifact": 17843995311,
+          "sha256": "4367a3013800fe66926d25d1e302c65d33cbf86c037f9e9d6c0c170583ef42cb",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 3,
+          "job": 160051771431,
+          "artifact": 17843907707,
+          "sha256": "32810ca4f6920d46dab8b50d00599f3599b64abcdb17441dc7c1a9f8cea1937e",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 4,
+          "job": 160051771468,
+          "artifact": 17844737019,
+          "sha256": "a3484301745ca7347ae8cf87ba4fc10c880d168199dd82d80fdaa776ae08f1a8",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 5,
+          "job": 160051771739,
+          "artifact": 17843657338,
+          "sha256": "49944713a3f57e95ad10b9a4748b27785f35cab4bccf354bd4eaddbf8bcbe951",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        }
+      ],
+      "missing_blocks": [
+        0
+      ],
+      "changed_within_day": [
+        "cpu"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 2,
+        "AMD EPYC 9V74 80-Core Processor": 2,
+        "AMD EPYC 9V45 96-Core Processor": 1
+      },
+      "pairs_per_runtime": [
+        2,
+        2,
+        1
+      ],
+      "recomputed_blocks": 5,
+      "matched_evaluations": 40,
+      "matched_cohort_groups": 0,
+      "eligible_for_window": false,
+      "reason": "provider_failed"
+    },
+    {
+      "run_id": 51931393893,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-26T09:57:58Z",
+      "source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+      "conclusion": "failure",
+      "cohort_artifact": 17905429138,
+      "cohort_sha256": "a9de9789d92ea0bdfa5d34bb3194d0c4d8d72f4050dc58dd6dccfa374917017f",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 160561067991,
+          "artifact": 17905796478,
+          "sha256": "24589f7d153030d14eece7a7125ce28e3487c8a94ea3fa47a0349a4acd6030c4",
+          "environment": "ba38c4fced528fee0ba0871b067fce92db15dbd06090bff2def82c36075e7bb2"
+        },
+        {
+          "block": 2,
+          "job": 160561068012,
+          "artifact": 17906135484,
+          "sha256": "b3d9545746bea9dd35d216c5b200905bca56507291b75f9b88cff8ca85b392eb",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        },
+        {
+          "block": 3,
+          "job": 160561068054,
+          "artifact": 17904869452,
+          "sha256": "98dec8549dfe515c1d2e203156f93641fd71ec7a242d1eb5a0a277f052a8c45f",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 4,
+          "job": 160561068013,
+          "artifact": 17905113102,
+          "sha256": "07848d0f2a5065709f6a0691b59723b375655c280be0dba69b69db4357e32535",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 5,
+          "job": 160561068034,
+          "artifact": 17904823950,
+          "sha256": "86c065ea5d3d6b86454b9de15a279f4eebc4b42a24db6c5c6dc58f2ab711e58a",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        }
+      ],
+      "missing_blocks": [
+        1
+      ],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "INTEL(R) XEON(R) PLATINUM 8573C": 1,
+        "Intel(R) Xeon(R) 6975P-C": 1,
+        "AMD EPYC 7763 64-Core Processor": 2,
+        "AMD EPYC 9V45 96-Core Processor": 1
+      },
+      "pairs_per_runtime": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "recomputed_blocks": 5,
+      "matched_evaluations": 40,
+      "matched_cohort_groups": 0,
+      "eligible_for_window": false,
+      "reason": "provider_failed"
+    },
+    {
+      "run_id": 52093564482,
+      "attempt": 1,
+      "event": "schedule",
+      "created_at": "2026-12-27T10:16:10Z",
+      "source": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+      "conclusion": "success",
+      "cohort_artifact": 17970415045,
+      "cohort_sha256": "f3bbcf53e9a0e2b534b09b7820cea35bf4c4ece5a5e3f2a966afef920a4d4b91",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 161077864948,
+          "artifact": 17968674473,
+          "sha256": "eadbdc673106cb200b016d8042bdf285e463a2c66c141a40539d59cf179e7de8",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 1,
+          "job": 161077864890,
+          "artifact": 17969507041,
+          "sha256": "7260a283edb51e64b3f20f961f2f4e69206162abb76fabdaf199363ff58a4cea",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 2,
+          "job": 161077864726,
+          "artifact": 17968769298,
+          "sha256": "470d79ef3967e0fcce82809de96099e9bccc4510bdc5d5ddea1b44a8f1535747",
+          "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+        },
+        {
+          "block": 3,
+          "job": 161077864707,
+          "artifact": 17969209064,
+          "sha256": "c21882411bda591f15dd050baf77af5c6c929890f7dff4441b94fe5172c6a6ed",
+          "environment": "ba38c4fced528fee0ba0871b067fce92db15dbd06090bff2def82c36075e7bb2"
+        },
+        {
+          "block": 4,
+          "job": 161077864811,
+          "artifact": 17968889269,
+          "sha256": "b03155150c13ea422e7e39d9a5361bd0a3dee7d776236552bc3eb191115dd035",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 5,
+          "job": 161077864794,
+          "artifact": 17970095559,
+          "sha256": "4a69c2a9fb62d71887b49acabfe7ad224cc74009554d8161e276dbf25ebe32f4",
+          "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu",
+        "kernel"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 1,
+        "AMD EPYC 9V74 80-Core Processor": 2,
+        "INTEL(R) XEON(R) PLATINUM 8573C": 1,
+        "AMD EPYC 9V45 96-Core Processor": 1,
+        "Intel(R) Xeon(R) 6975P-C": 1
+      },
+      "pairs_per_runtime": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 40,
+      "eligible_for_window": false,
+      "reason": "split_runtime"
+    },
+    {
+      "run_id": 51964414957,
+      "attempt": 1,
+      "event": "push",
+      "created_at": "2026-12-26T14:56:13Z",
+      "source": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+      "conclusion": "success",
+      "cohort_artifact": 17920650334,
+      "cohort_sha256": "1eb5bd0e38fe8228b02b3e9e1c77c859dee1f994efb9e89fb10e9d6b35d0a930",
+      "block_artifacts": [
+        {
+          "block": 0,
+          "job": 160665554710,
+          "artifact": 17918414633,
+          "sha256": "9c84583ad751cccc1c4bf2286fa5023daf9b74371b71b52d0265d24939e17636",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 1,
+          "job": 160665554802,
+          "artifact": 17918960850,
+          "sha256": "a1c7b8015c908ceb9f0125249d008133d5f32aa135ca97bec7c8a0ae0dd12758",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 2,
+          "job": 160665554717,
+          "artifact": 17918038841,
+          "sha256": "22ffaf0ca35940ac5cc9f8d37d066f141185220ee1e2ef97781d304fabe0432a",
+          "environment": "8cd686ae500976f71fd52aa67e91c71f4fef89ba20252dfe645fef66e1a6b731"
+        },
+        {
+          "block": 3,
+          "job": 160665554682,
+          "artifact": 17919020980,
+          "sha256": "596076c3726aea343c697ec1930ff9878d61f2365ef9c99f38a4f273a2bf9275",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        },
+        {
+          "block": 4,
+          "job": 160665554738,
+          "artifact": 17919119756,
+          "sha256": "dfb9dfc30d34c4b7a9c795eae9ff9372744a54089bbd130670ff507031ac0208",
+          "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+        },
+        {
+          "block": 5,
+          "job": 160665554735,
+          "artifact": 17919258522,
+          "sha256": "dfb181dcc2b7f66b523b6cb50fd84265f69121f369f9c5619280a2e67379569c",
+          "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+        }
+      ],
+      "missing_blocks": [],
+      "changed_within_day": [
+        "cpu"
+      ],
+      "processor_counts": {
+        "AMD EPYC 7763 64-Core Processor": 3,
+        "Intel(R) Xeon(R) 6973P-C": 1,
+        "AMD EPYC 9V45 96-Core Processor": 2
+      },
+      "pairs_per_runtime": [
+        3,
+        2,
+        1
+      ],
+      "recomputed_blocks": 6,
+      "matched_evaluations": 48,
+      "matched_cohort_groups": 24,
+      "eligible_for_window": false,
+      "reason": "non_schedule"
+    }
+  ],
+  "replayed_block_artifacts": 52,
+  "actual_invocations_verified": 3328,
+  "final_assessment": false,
+  "new_measurements": 0,
+  "performance_acceptance": false,
+  "scientific_admission": false,
+  "window_extension": false
+}

@@ -1,0 +1,184 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "t07-mapping-transport-2026-12-27",
+  "scope": "Fetch the two pinned R source files for the synthetic comparator. Share only the initial open with the EPIC reference reader. Keep the original reference, fixture and result checks.",
+  "candidate_revision": "451273f34f922f50ff43435b1a3c18e06200d913",
+  "base_revision": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+  "isolated_parent_tree": "524586971b1ada59883ba2073b4595f3dcfa8e92",
+  "tracked_diff_sha256": "58c0656aa80476adf7ba21def2255c311a99eef42afa43accaec8f24ebe04033",
+  "reviewed_sources": {
+    "scripts/epic_reference.py": "11b4c9e270263cd9efcd57e01ca6428a39eca7fee5d256dd4ec590fe9e78e7ef",
+    "scripts/qualify_mapping_comparators.py": "b4b939b7f769c525be6f00cd77c6373079ffe451a35b887f7b373671ab61a200",
+    "scripts/qualify_preprocessing.py": "9c49bc81647bd204cdf869d846f932809bbf9435cc3a9a28d472ddea35784d3f",
+    "scripts/tests/test_epic_reference.py": "d2e0cba9e72f61e99ca026919771f24327951ace085d7231cadd39ec6608478b",
+    "scripts/tests/test_qualify_mapping_comparators.py": "175e4f344d345d4b7988d60893d7c4a72e9db0949c53343a26f1093b1f5d32cd"
+  },
+  "candidate_kind": "Isolated five-file change on top of the projected T07 transport review. Check the reviewed file digests on integration.",
+  "preceding_transport_review": {
+    "path": "research/qualification/t07-platform-transport-2026-12-27/review.json",
+    "sha256": "bd6293d9d82cfc0ad22cef71747193900c138cdd78b131e12b52c934c3dfe5e1",
+    "scope": "Earlier EPIC-only implementation. The five digests in this record identify the shared version."
+  },
+  "execution_mode": "Two independent read-only reviews and integrator execution on simulated responses. The two provider attempts used the earlier implementation.",
+  "evidence": [
+    "scripts/epic_reference.py",
+    "scripts/qualify_mapping_comparators.py",
+    "scripts/qualify_preprocessing.py",
+    "scripts/tests/test_epic_reference.py",
+    "scripts/tests/test_qualify_mapping_comparators.py",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/contract.json",
+    ".github/workflows/rare-disease-foundations.yml"
+  ],
+  "historical_attempts": [
+    {
+      "envelope": {
+        "artifact_id": 17980119242,
+        "sha256": "c097217492b8e53d845aca8238d622342a2e9217545a409171a3c231df153708",
+        "source": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+        "run": 52121175248
+      },
+      "job": 161166175002,
+      "event": "push",
+      "attempt": 1,
+      "receipt": {
+        "schema_version": 1,
+        "scope": "invented_mapping_fixture_only",
+        "status": "failed",
+        "candidate_revision": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+        "contract_sha256": "8adca2e76794f9f3d70aaf956e2617ca9e8d8e581e1e52ab1710b6b5ef8d1a44",
+        "fixture_sha256": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+        "runtime_lock_sha256": "329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb",
+        "github_run_id": "52121175248",
+        "scientific_admission": false,
+        "production_mapping_qualified": false,
+        "raw_array_parity": false,
+        "error_type": "HTTPError",
+        "error": "HTTP Error 503: Backend.max_conn reached"
+      }
+    },
+    {
+      "run_id": 52121175248,
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "job": 161173090347,
+      "attempt": 2,
+      "event": "push",
+      "head": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+      "rev": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+      "tree": "98bcb3b1bfa9161dade6c0b76fb54cc6488203cc",
+      "job_outcome": "success",
+      "run_outcome": "success",
+      "artifact": 17981133138,
+      "digest": "2b5032b1b0c30a517e047413bf44b71320e4b2adbb5af27093f54687a0362588",
+      "sources": 19,
+      "reference_files": {
+        "mLiftOver.R": "bba9a81fffcf1951cf4a8c596cf9dba7c4dfd68d3a10d1e62a611cdd8011afab",
+        "sesame.R": "13d5a032e66aed56a9565c9453b82538945db94b3a42d95d6d2084b54c7aa1f1"
+      },
+      "files": 15,
+      "verified_replay": true,
+      "cells": [
+        12,
+        10
+      ],
+      "legacy_differences": 1,
+      "scientific_admission": false,
+      "production_mapping_qualified": false
+    }
+  ],
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Compared unchanged contracts, fixture, source pins, retry stops, earlier receipts and final repairs."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Checked lifetime, deadlines, error receipts, provenance, patch and source digests on both trees."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Verified both archive identities. Replayed the successful synthetic comparison and ran controlled negative and positive tests."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MAP-01",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Does the retry preserve the fixed comparison?",
+      "evidence": "download_r, open_reference and the two platform test suites",
+      "observation": "A 503 during open can recover within the shared deadline. Late, changed and truncated responses fail. The original fixture, identities and comparison remain unchanged.",
+      "interpretation": "This qualifies recovery behavior for simulated failures.",
+      "recommended_action": "Require new provider receipts for the changed paths.",
+      "status": "resolved"
+    },
+    {
+      "id": "MAP-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can interrupted HTTP reads skip the failed receipt?",
+      "evidence": "test_process_failures_are_not_success_receipts and the final HTTPException handler",
+      "observation": "An injected IncompleteRead escaped on the first tree. The repair preserves failure, exception type and a fixed message without copying response bytes. Both reviewers verified the amended files.",
+      "interpretation": "An interrupted read earns no comparison result and cannot start another transfer.",
+      "recommended_action": "Retain the regression case and the separate original failed attempt.",
+      "status": "resolved"
+    }
+  ],
+  "initial_review": {
+    "tree": "b8ad8dfe9fdb533d4a2992ccdb65992aa1877df1",
+    "tracked_diff_sha256": "59f9163bcdb9281464c722a66fc8c8166a6953f94ae7fb23cdec7776a24344dc",
+    "negative_control": "IncompleteRead raised without a receipt",
+    "changed_on_recheck": [
+      "scripts/qualify_mapping_comparators.py",
+      "scripts/tests/test_qualify_mapping_comparators.py"
+    ]
+  },
+  "adversarial_findings": [
+    "The original mapping attempt stopped before comparison. Truncated HTTP reads could also escape the original receipt handler."
+  ],
+  "attempted_falsification": [
+    "Reproduced the initial 503 without retries before applying the change.",
+    "Reproduced an escaping IncompleteRead before the final repair.",
+    "Rejected redirects, changed and excess bytes, short or interrupted payloads, duplicate or long waits and late opens and reads."
+  ],
+  "strongest_alternative_explanation": "The earlier rerun succeeded before this change. A temporary provider recovery explains it.",
+  "decision_impact": "Retain the failed attempt and synthetic recovery separately. The confirmed legacy divergence remains visible.",
+  "decision": "Both reviewers cleared the amended code for hosted synthetic qualification. Keep all method, raw array and scientific decisions separate.",
+  "limitations": [
+    "The deadline rejects late opens and reads. An active blocking socket call can return after the deadline.",
+    "Checks of provider job 161173090347 cover the earlier revision. They give no timing or availability guarantee for this implementation."
+  ],
+  "verification": {
+    "suites": [
+      "scripts/tests/test_epic_reference.py",
+      "scripts/tests/test_replay_technical_array_repair.py",
+      "scripts/tests/test_qualify_mapping_comparators.py",
+      "scripts/tests/test_preprocessing.py"
+    ],
+    "passed": 76,
+    "review_delta_executed_changed_lines": 42,
+    "cumulative_executed_changed_lines": 43,
+    "missed_changed_lines": 0,
+    "partial_branches_rejected": true,
+    "offline_tests": true
+  },
+  "controls": {
+    "max_opens_per_file": 3,
+    "backoff_seconds": [
+      1,
+      30
+    ],
+    "retry_statuses": [
+      503
+    ],
+    "max_provider_wait_seconds": 30,
+    "mapping_family_deadline_seconds": 60,
+    "platform_asset_deadline_seconds": 120,
+    "follow_redirects": false,
+    "midstream_retries": false,
+    "production_mapping_qualified": false,
+    "scientific_admission": false
+  }
+}

@@ -233,21 +233,32 @@ def inherited_engine(pin: dict[str, Any], runner_temp: Path) -> Iterator[ModuleT
     with tempfile.TemporaryDirectory(prefix="rv-performance-", dir=runner_temp) as directory:
         destination = Path(directory) / "runtime"
         receive_runtime(pin, destination)
-        try:
-            for name in MODULES:
-                path = destination / "scripts" / f"{name}.py"
-                item = next(row for row in pin["files"] if row["path"] == f"scripts/{name}.py")
-                verified_bytes(read_bytes(path), item)
-                spec = importlib.util.spec_from_file_location(name, path)
-                if spec is None or spec.loader is None:
-                    raise ValueError("cannot_load_verified_engine")
-                module = importlib.util.module_from_spec(spec)
-                sys.modules[name] = module
-                spec.loader.exec_module(module)
-            yield sys.modules["performance_measurement"]
-        finally:
-            for name in MODULES:
-                sys.modules.pop(name, None)
+        with verified_engine(pin, destination) as engine:
+            yield engine
+
+
+@contextmanager
+def verified_engine(pin: dict[str, Any], destination: Path) -> Iterator[ModuleType]:
+    """Load one complete runtime and unload it even after an unsuccessful replay."""
+    if any(name in sys.modules for name in MODULES):
+        raise ValueError("ambient_performance_module_collision")
+    for item in validate_pin(pin)["files"]:
+        verified_bytes(read_bytes(destination / item["path"]), item)
+    try:
+        for name in MODULES:
+            path = destination / "scripts" / f"{name}.py"
+            item = next(row for row in pin["files"] if row["path"] == f"scripts/{name}.py")
+            verified_bytes(read_bytes(path), item)
+            spec = importlib.util.spec_from_file_location(name, path)
+            if spec is None or spec.loader is None:
+                raise ValueError("cannot_load_verified_engine")
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+        yield sys.modules["performance_measurement"]
+    finally:
+        for name in MODULES:
+            sys.modules.pop(name, None)
 
 
 def tsv(raw: bytes, fields: tuple[str, ...] | None = None) -> list[dict[str, str]]:

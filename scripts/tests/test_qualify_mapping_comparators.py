@@ -12,8 +12,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from email.message import Message
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import qualify_mapping_comparators as q
@@ -210,19 +213,19 @@ class MappingReceivingTests(unittest.TestCase):
                 current = copy.deepcopy(contract)
                 response = MagicMock()
                 response.__enter__.return_value = response
-                response.geturl.return_value = (
+                response.url = (
                     "https://raw.githubusercontent.com/bioc/sesame/" + "a" * 40 + "/R/sesame.R"
                 )
-                response.getcode.return_value = 200
+                response.status = 200
                 response.read.return_value = body
                 if scenario == "size":
                     response.read.return_value = body[:-1]
                 if scenario == "hash":
                     current["r_files"]["sesame.R"]["sha256"] = "0" * 64
                 if scenario == "redirect":
-                    response.geturl.return_value = "https://example.invalid/"
+                    response.url = "https://example.invalid/"
                 if scenario == "status":
-                    response.getcode.return_value = 302
+                    response.status = 302
                 with patch.object(q.urllib.request, "build_opener") as opener:
                     opener.return_value.open.return_value = response
                     if scenario == "valid":
@@ -235,6 +238,101 @@ class MappingReceivingTests(unittest.TestCase):
                             q.download_r(current, self.root / scenario)
                     self.assertIsInstance(opener.call_args.args[0], q.NoRedirect)
 
+    def test_r_download_retries_open_only_and_keeps_one_family_deadline(self):
+        def unavailable():
+            headers = Message()
+            headers["Retry-After"] = "4"
+            error = HTTPError("https://example.invalid", 503, "busy", headers, io.BytesIO())
+            self.addCleanup(error.close)
+            return error
+
+        body = b"fixed"
+        pin = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
+        contract = {"r_source_revision": "a" * 40, "r_files": {"a.R": pin, "b.R": pin}}
+        url = "https://raw.githubusercontent.com/bioc/sesame/" + "a" * 40 + "/R/"
+
+        def ok(name):
+            response = MagicMock()
+            response.__enter__.return_value = response
+            response.url = url + name
+            response.status = 200
+            response.read.return_value = body
+            return response
+
+        with (
+            patch.object(q.urllib.request, "build_opener") as build,
+            patch("time.sleep") as sleep,
+            patch("time.monotonic", side_effect=[0, 0, 0, 4, 5, 6, 6, 6, 36, 36, 41]),
+        ):
+            # Both files share 60 seconds. The last open has only 24 seconds left.
+            busy = unavailable()
+            second = unavailable()
+            second.headers.replace_header("Retry-After", "30")
+            a = ok("a.R")
+            b = ok("b.R")
+            build.return_value.open.side_effect = [busy, a, second, b]
+            dest = self.root / "retry"
+            self.assertEqual(
+                q.download_r(contract, dest), {"a.R": pin["sha256"], "b.R": pin["sha256"]}
+            )
+            self.assertTrue(busy.fp.closed and second.fp.closed)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [4, 30])
+            self.assertEqual(
+                [c.args[0] for c in build.return_value.open.call_args_list],
+                [url + n for n in ("a.R", "a.R", "b.R", "b.R")],
+            )
+            self.assertEqual(build.return_value.open.call_args.kwargs["timeout"], 24)
+            for response in (a, b):
+                response.read.assert_called_once_with(len(body) + 1)
+
+        for cause in (
+            "read_error",
+            "incomplete",
+            "wrong_bytes",
+            "short_read",
+            "overrun",
+            "late_open",
+            "late_read",
+        ):
+            with (
+                self.subTest(cause=cause),
+                patch.object(q.urllib.request, "build_opener") as build,
+                patch("time.sleep") as sleep,
+                patch(
+                    "time.monotonic",
+                    side_effect=[
+                        0,
+                        0,
+                        0,
+                        4,
+                        60 if cause == "late_open" else 5,
+                        60 if cause == "late_read" else 6,
+                    ],
+                ),
+            ):
+                response = ok("a.R")
+                if cause == "read_error":
+                    response.read.side_effect = unavailable()
+                elif cause == "incomplete":
+                    response.read.side_effect = IncompleteRead(body[:-1], 1)
+                elif cause == "wrong_bytes":
+                    response.read.return_value = b"other"
+                elif cause == "short_read":
+                    response.read.return_value = body[:-1]
+                elif cause == "overrun":
+                    response.read.return_value = body + b"!"
+                build.return_value.open.side_effect = [unavailable(), response]
+                dest = self.root / cause
+                exception = {"read_error": HTTPError, "incomplete": IncompleteRead}
+                with self.assertRaises(exception.get(cause, ValueError)):
+                    q.download_r(contract, dest)
+                self.assertEqual(build.return_value.open.call_count, 2)
+                sleep.assert_called_once_with(4)
+                self.assertEqual(list(dest.iterdir()), [])
+                if cause == "late_open":
+                    response.read.assert_not_called()
+                response.__exit__.assert_called_once()
+
     def test_process_failures_are_not_success_receipts(self):
         q.run([sys.executable, "-c", "print('adapter-output')"], self.root / "success.log")
         self.assertEqual((self.root / "success.log").read_text(), "adapter-output\n")
@@ -245,6 +343,7 @@ class MappingReceivingTests(unittest.TestCase):
                 None,
                 ValueError("comparison failed"),
                 OSError("missing"),
+                IncompleteRead(b"interrupted response", 23),
                 subprocess.TimeoutExpired(["reference"], 300),
             )
         ):
@@ -267,6 +366,10 @@ class MappingReceivingTests(unittest.TestCase):
                 result = json.loads((output / "receipt.json").read_text())
                 self.assertIs(result["scientific_admission"], False)
                 self.assertEqual(result["status"] == "failed", error is not None)
+                if isinstance(error, IncompleteRead):
+                    self.assertEqual(result["error_type"], "IncompleteRead")
+                    self.assertNotIn("interrupted response", result["error"])
+                    self.assertNotIn("observations", result)
                 with self.assertRaises(FileExistsError):
                     q.main(arguments)
 

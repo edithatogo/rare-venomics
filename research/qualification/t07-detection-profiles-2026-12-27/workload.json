@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic detection input, export and executable identity for the existing single-runner comparison.",
+  "source": {
+    "contract": "research/contracts/performance-workloads-v1.json",
+    "contract_sha256": "0c4cd6f7cffe0035a3b761a2548540b0ed72eaeeb28a51b328a485ff7f42a33c",
+    "previous_profile_qualification_sha256": "1b15189f7ba7c10bd6c2c83f4b9d49e84eb2ef749b7e2c0b1cb7d6b6586da661",
+    "receiver": {
+      "base": "efa0f2856c659ae112631fee4c504e00a9753116",
+      "tree": "dfa3c65daf972d7b65b1767fc673fb2fe2571c1b",
+      "patch": "dc6b481de6e6f55023618171fd1e35e00404b7938fafce70ec735a1423758917",
+      "changed": {
+        ".github/workflows/performance-rust-qualification.yml": "54cc836e90eba2206e6ee1e8f85790588585e90c7f3757ce09b46e14b4e04ef3",
+        "scripts/performance_profile.py": "3e11c1344fa27d304546db58a699af295ecf8c3b98d0a08d601a76124b91ba6d",
+        "scripts/tests/test_performance_profile.py": "af9359c96493873fbf5a4eb80616254c419175953ed655bf2365691f2ae1fd5f"
+      }
+    },
+    "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+    "candidate": "Actual checkout recorded in detection-candidate-revision.txt. Verify both Git inventories and binary digests for every run.",
+    "source_inventory": [
+      "detection-baseline-source.txt",
+      "detection-candidate-source.txt"
+    ],
+    "build_inventory": [
+      "binaries-sha256.txt",
+      "detection-baseline-binary.txt"
+    ],
+    "lock": "tools/sesame-rs/Cargo.lock",
+    "lock_bytes": 1780,
+    "lock_sha256": "db522ec7826eb6fdd883537b232bb4abfb274e0f571e706addb5a05be00b08fa"
+  },
+  "fixture": {
+    "repetitions_after_warmup": 3,
+    "warmups_per_arm_and_size": 1,
+    "algorithm": "Deterministic generated rows, three designs in fixed order. No random draws.",
+    "protocol_sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+    "signals": {
+      "10000": {
+        "bytes": 320835,
+        "sha256": "d2abc44ca99b9b05e5e4e8bed93edaeb700a657a1638883ebdc9d02fce4e318c"
+      },
+      "100000": {
+        "bytes": 3208833,
+        "sha256": "260265bba061f43879b7bfea209f8b42dfcfdbd8b520f6618489c0da5f32bbac"
+      }
+    },
+    "negatives": {
+      "rows": 64,
+      "bytes": 1822,
+      "sha256": "824bd3802900819798be91ce97b8b72c560e3dd633d1f7f3f2975f85978c28d7"
+    },
+    "detection_sha256": {
+      "10000": "afa377a31114be65ae5e714e5b70dca569877f4acc76b888b566574cdb8e0e5e",
+      "100000": "3b163d64d2632f978bdda7005cd8152d917cff5cba224dc2a85a4cb54afb4b7b"
+    },
+    "background_sha256": "a95cd93db78c78402dd834bea9cee4df4b6961ce62969d0cdf67b67d49475f14"
+  },
+  "limits": {
+    "compiler": "1.95.0",
+    "runner": "ubuntu-24.04",
+    "provider": "GitHub Actions standard public",
+    "threads": "One serial detection command at a time. No process-tree CPU cap is asserted.",
+    "job_minutes": 45,
+    "comparison_step_minutes": 10,
+    "per_command_seconds": 60,
+    "profiled_command_seconds": 120,
+    "kill_grace_seconds": 10,
+    "inventory_member_max_bytes": 16777216,
+    "work_files": 43,
+    "output_directories": 20,
+    "uncompressed_inventory_ceiling_bytes": 721420288,
+    "diagnostic_retention_days": 14,
+    "stop": "Fail the step on a build digest, installed copy, lock, file inventory, comparison, timeout or allocation regression. Retain available failure diagnostics. No paid fallback."
+  },
+  "expected": {
+    "untimed_diagnostic_groups": 4,
+    "gnu_time_groups": 16,
+    "inputs": 3,
+    "export_files": 40,
+    "anchor_files": 4,
+    "output_comparisons": 36
+  },
+  "controls": {
+    "suites": 96,
+    "profile_tests": 26,
+    "covered_changed_lines": 257,
+    "missed": 0,
+    "coverage_scope": "Existing T07 harness, evaluator, publisher adapter and profile implementation combined, including prior changes.",
+    "file_mutations_rejected": 45,
+    "initial_linked_parent_test": "failed before correction",
+    "copy_check": {
+      "unchanged": 1,
+      "rejected": 6,
+      "scope": "Generated local byte strings. Both built and installed changes, including paired changes of a build and its copy.",
+      "function_sha256": "f860626a016dcf42f863ee1ac7e1a5b78ac62096bf5596d36bc61a7312e8628d"
+    }
+  },
+  "hosted_execution_observed": false,
+  "performance_acceptance": false,
+  "scientific_admission": false
+}

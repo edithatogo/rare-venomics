@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import resource
 import time
 import tracemalloc
@@ -312,4 +313,182 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
         "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
         **{names[key]: value for key, value in totals.items()},
+    }
+
+
+# The two received synthetic runs agree on all six distinct files. These hashes
+# bind a measurement workload, not a scientific or independently derived oracle.
+_DETECTION_ORACLE = {
+    10000: (
+        "d2abc44ca99b9b05e5e4e8bed93edaeb700a657a1638883ebdc9d02fce4e318c",
+        "afa377a31114be65ae5e714e5b70dca569877f4acc76b888b566574cdb8e0e5e",
+    ),
+    100000: (
+        "260265bba061f43879b7bfea209f8b42dfcfdbd8b520f6618489c0da5f32bbac",
+        "3b163d64d2632f978bdda7005cd8152d917cff5cba224dc2a85a4cb54afb4b7b",
+    ),
+}
+_NEGATIVES = "824bd3802900819798be91ce97b8b72c560e3dd633d1f7f3f2975f85978c28d7"
+_BACKGROUND = "a95cd93db78c78402dd834bea9cee4df4b6961ce62969d0cdf67b67d49475f14"
+_DETECTION_PROTOCOL = "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743"
+_DETECTION_LOCK = "db522ec7826eb6fdd883537b232bb4abfb274e0f571e706addb5a05be00b08fa"
+
+
+def _detection_member(path: Path, expected: str) -> dict[str, str | int]:
+    """Check a single regular file, limiting the read even if its size changes."""
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+        raise ValueError("missing or aliased detection file")
+    limit = 16 * 1024**2
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
+    if len(data) > limit or hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError("incorrect detection workload")
+    return {"bytes": len(data), "sha256": expected}
+
+
+def receive_detection_workload(work: Path, workspace: Path) -> dict[str, Any]:
+    """Recheck the files left by both arms and profilers after the timed interval."""
+    workspace = workspace.resolve()
+    for source in (workspace, workspace / "performance-baseline-source"):
+        lock = source / "tools/sesame-rs/Cargo.lock"
+        if lock.resolve() != lock:
+            raise ValueError("linked detection lock path")
+        _detection_member(lock, _DETECTION_LOCK)
+    inputs = {"negatives.tsv": _NEGATIVES}
+    exports: dict[str, str] = {}
+    anchors: set[str] = set()
+    for count, (signals, detection) in _DETECTION_ORACLE.items():
+        inputs[f"signals-{count}.tsv"] = signals
+        anchors.add(f"baseline-{count}-0")
+        for arm in ("baseline", "candidate"):
+            for repetition in range(4):
+                exports[f"{arm}-{count}-{repetition}"] = detection
+        exports[f"profile-{count}"] = detection
+    exports["heap-base"] = exports["heap-next"] = _DETECTION_ORACLE[100000][1]
+
+    if (
+        work.is_symlink()
+        or not work.is_dir()
+        or {p.name for p in work.iterdir()} != inputs.keys() | exports.keys()
+    ):
+        raise ValueError("unexpected detection inputs or runs")
+    files = {name: _detection_member(work / name, pin) for name, pin in inputs.items()}
+    comparisons = 0
+    for name, detection in exports.items():
+        folder = work / name
+        pair = {"detection.tsv": detection, "background.tsv": _BACKGROUND}
+        if (
+            folder.is_symlink()
+            or not folder.is_dir()
+            or {p.name for p in folder.iterdir()} != pair.keys()
+        ):
+            raise ValueError("unexpected detection outputs")
+        for filename, pin in pair.items():
+            files[f"{name}/{filename}"] = _detection_member(folder / filename, pin)
+            if name not in anchors:
+                comparisons += 1
+    return {
+        "cargo_lock_sha256": _DETECTION_LOCK,
+        "files": files,
+        "exact_output_comparisons": comparisons,
+    }
+
+
+def _detection_text(path: Path) -> bytes:
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("missing or linked diagnostic")
+    with path.open("rb") as stream:
+        raw = stream.read(16385)
+    if not 0 < len(raw) <= 16384:
+        raise ValueError("empty or oversized diagnostic")
+    return raw
+
+
+def _time_fields(raw: bytes, command: str) -> dict[str, int | bool]:
+    """GNU time -v on a timeout wrapper and its child, never a kernel clock."""
+    fields: dict[str, str] = {}
+    for line in raw.decode("ascii").splitlines():
+        label, sep, value = line.removeprefix("\t").partition(": ")
+        if not sep or not label or label in fields:
+            raise ValueError("malformed or duplicate timing field")
+        fields[label] = value
+    if fields.get("Command being timed") != f'"{command}"' or fields.get("Exit status") != "0":
+        raise ValueError("wrong command or failed measurement")
+    wall = re.fullmatch(
+        r"([0-9]{1,2}):([0-5][0-9])\.([0-9]{2})",
+        fields.get("Elapsed (wall clock) time (h:mm:ss or m:ss)", ""),
+    )
+    peak = fields.get("Maximum resident set size (kbytes)", "")
+    if not wall or not re.fullmatch("[1-9][0-9]{0,11}", peak):
+        raise ValueError("missing or invalid wall time or RSS")
+    minutes, seconds, fraction = map(int, wall.groups())
+    centiseconds = (60 * minutes + seconds) * 100 + fraction
+    return {
+        "wall_centiseconds": centiseconds,
+        "below_display_resolution": centiseconds == 0,
+        "peak_rss_kib": int(peak),
+    }
+
+
+def receive_detection_resources(directory: Path, runner_temp: Path) -> dict[str, Any]:
+    """Reconcile the complete GNU time family for one synthetic detection job."""
+    if not runner_temp.is_absolute() or directory.is_symlink() or not directory.is_dir():
+        raise ValueError("invalid diagnostic path")
+    if (
+        hashlib.sha256(
+            _detection_text(directory / "detection-comparison-protocol.json")
+        ).hexdigest()
+        != _DETECTION_PROTOCOL
+    ):
+        raise ValueError("unexpected detection protocol")
+    work = runner_temp / "detection-profile"
+    programs = runner_temp / "detection-binaries"
+    rows: list[dict[str, Any]] = []
+    expected: set[str] = set()
+    for count, (signals, detection) in _DETECTION_ORACLE.items():
+        hashes = _detection_text(directory / f"detection-{count}-sha256.txt")
+        if (
+            hashes
+            != (
+                f"{signals}  {work}/signals-{count}.tsv\n"
+                f"{_NEGATIVES}  {work}/negatives.tsv\n"
+                f"{detection}  {work}/baseline-{count}-0/detection.tsv\n"
+                f"{_BACKGROUND}  {work}/baseline-{count}-0/background.tsv\n"
+            ).encode()
+        ):
+            raise ValueError("changed synthetic inputs or reference export")
+        for repetition in range(4):
+            arms = ("baseline", "candidate")
+            for arm in arms if repetition % 2 == 0 else arms[::-1]:
+                name = f"detection-{count}-{repetition}-{arm}-resource.txt"
+                expected.add(name)
+                raw = _detection_text(directory / name)
+                binary = "baseline" if arm == "baseline" else "proposed"
+                command = (
+                    f"timeout --signal=TERM --kill-after=10s 60s {programs}/{binary} detect "
+                    f"{work}/signals-{count}.tsv {work}/negatives.tsv "
+                    f"{work}/{arm}-{count}-{repetition}"
+                )
+                rows.append(
+                    {
+                        "loci": count,
+                        "arm": arm,
+                        "iteration": repetition,
+                        "warmup": repetition == 0,
+                        "log_sha256": hashlib.sha256(raw).hexdigest(),
+                        **_time_fields(raw, command),
+                    }
+                )
+    if {p.name for p in directory.glob("detection-*-resource.txt")} != expected:
+        raise ValueError("extra timing record")
+    return {
+        "schema_version": 1,
+        "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",
+        "ordering": "Planned alternating arm order, not observed timestamps.",
+        "protocol_sha256": _DETECTION_PROTOCOL,
+        "records": rows,
+        "timing_inference": False,
+        "speedup_claim": False,
+        "performance_acceptance": False,
+        "scientific_admission": False,
     }

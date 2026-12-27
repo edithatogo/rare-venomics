@@ -11,8 +11,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from email.message import Message
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import epic_reference as q
@@ -126,17 +128,17 @@ class ContractAndInputs(unittest.TestCase):
             with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
                 response = MagicMock()
                 response.__enter__.return_value = response
-                response.geturl.return_value = q.BASE_URL + entry["path"]
-                response.getcode.return_value = 200
+                response.url = q.BASE_URL + entry["path"]
+                response.status = 200
                 response.headers = {"Content-Length": str(len(body))}
                 payload = body
                 current = copy.deepcopy(entry)
                 if scenario == "no_length":
                     response.headers = {}
                 elif scenario == "redirect":
-                    response.geturl.return_value = "https://example.org/elsewhere"
+                    response.url = "https://example.org/elsewhere"
                 elif scenario == "status":
-                    response.getcode.return_value = 206
+                    response.status = 206
                 elif scenario == "length":
                     response.headers["Content-Length"] = "999"
                 elif scenario == "oversized":
@@ -193,6 +195,113 @@ class ContractAndInputs(unittest.TestCase):
             path = Path(folder) / "table.gz"
             path.write_bytes(gzip.compress(b"x\r\na\r\n"))
             self.assertEqual(list(q.table_rows(path, ["x"], 1)), [["a"]])
+
+
+class ReferenceTransport(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        source = Path(tmp.name) / "source"
+        self.body = b"pinned bytes"
+        source.write_bytes(self.body)
+        self.entry = {**pin(source), "path": "EPIC/EPIC.ordering.tsv.gz"}
+        self.url = q.BASE_URL + self.entry["path"]
+        self.target = Path(tmp.name) / "target"
+        self.opener = self.enterContext(patch.object(q.urllib.request, "build_opener")).return_value
+        self.sleep = self.enterContext(patch.object(q.time, "sleep"))
+        self.log = self.enterContext(patch("sys.stderr", io.StringIO()))
+
+    def error(self, status=503, waits=()):
+        headers = Message()
+        for wait in waits:
+            headers["Retry-After"] = wait
+        error = HTTPError(self.url, status, "test", headers, io.BytesIO())
+        self.addCleanup(error.close)
+        return error
+
+    def response(self):
+        response = MagicMock()
+        response.url = self.url
+        response.status = 200
+        response.headers = {"Content-Length": str(self.entry["bytes"])}
+        response.read.side_effect = io.BytesIO(self.body).read
+        return response
+
+    def test_only_503_with_a_bounded_wait_can_retry(self):
+        for status, waits in (
+            (503, ["31"]),
+            (503, ["4.5"]),
+            (503, ["2", "2"]),
+            (503, ["invalid"]),
+            (403, []),
+            (302, []),
+            (404, []),
+        ):
+            with self.subTest(status=status, waits=waits):
+                self.opener.open.reset_mock()
+                error = self.error(status, waits)
+                self.opener.open.side_effect = error
+                with self.assertRaises(HTTPError) as caught:
+                    q.fetch_asset(self.entry, self.target)
+                self.assertIs(caught.exception, error)
+                self.assertTrue(error.closed)
+                self.opener.open.assert_called_once_with(self.url, timeout=30)
+                self.sleep.assert_not_called()
+                self.assertFalse(self.target.exists())
+
+    def test_persistent_503_preserves_the_last_error(self):
+        errors = [self.error() for _ in range(3)]
+        self.opener.open.side_effect = errors
+        with self.assertRaises(HTTPError) as caught:
+            q.fetch_asset(self.entry, self.target)
+        self.assertIs(caught.exception, errors[-1])
+        self.assertTrue(all(e.closed for e in errors))
+        self.assertEqual([c.args[0] for c in self.sleep.call_args_list], [1, 30])
+        self.assertEqual(self.log.getvalue().count("HTTP 503"), 2)
+        self.assertFalse(self.target.exists())
+
+    def test_recovery_keeps_pins_and_remaining_timeout(self):
+        first, second = self.error(waits=["4"]), self.error()
+        self.opener.open.side_effect = [first, second, self.response()]
+        # Last open has only 17 seconds left in the original 120-second window.
+        ticks = [0, 0, 29, 33, 73, 103, 104, 105, 106, 107]
+        with patch.object(q.time, "monotonic", side_effect=ticks):
+            self.assertEqual(q.fetch_asset(self.entry, self.target), self.entry["sha256"])
+        self.assertEqual(self.target.read_bytes(), self.body)
+        self.assertEqual([c.args[0] for c in self.sleep.call_args_list], [4, 30])
+        self.assertTrue(first.closed and second.closed)
+        self.assertEqual(
+            [(c.args, c.kwargs["timeout"]) for c in self.opener.open.call_args_list],
+            [((self.url,), 30), ((self.url,), 30), ((self.url,), 17)],
+        )
+
+    def test_retry_cannot_extend_the_deadline(self):
+        for ticks, error in (([0, 0, 119], HTTPError), ([0, 0, 118, 121], ValueError)):
+            with self.subTest(ticks=ticks), patch.object(q.time, "monotonic", side_effect=ticks):
+                self.opener.open.reset_mock()
+                self.sleep.reset_mock()
+                self.opener.open.side_effect = self.error()
+                with self.assertRaises(error):
+                    q.fetch_asset(self.entry, self.target)
+                self.assertFalse(self.target.exists())
+                self.opener.open.assert_called_once_with(self.url, timeout=30)
+                self.assertEqual(self.sleep.call_count, len(ticks) - 3)
+
+    def test_midstream_503_does_not_restart_a_download(self):
+        response = self.response()
+        response.read.side_effect = [self.body[:2], self.error()]
+        self.opener.open.return_value = response
+        with self.assertRaises(HTTPError):
+            q.fetch_asset(self.entry, self.target)
+        self.sleep.assert_not_called()
+        self.assertEqual(self.target.read_bytes(), self.body[:2])
+        self.opener.open.assert_called_once_with(self.url, timeout=30)
+
+    def test_recovery_never_waives_digest_verification(self):
+        self.opener.open.side_effect = [self.error(), self.response()]
+        with self.assertRaisesRegex(ValueError, "input hash differs"):
+            q.fetch_asset({**self.entry, "sha256": "0" * 64}, self.target)
+        self.assertEqual(self.opener.open.call_count, 2)
 
 
 class IdentityAndCensus(unittest.TestCase):

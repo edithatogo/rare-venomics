@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -326,6 +327,253 @@ class DhatTests(unittest.TestCase):
             with patch.object(Path, "stat", return_value=target.stat()):
                 with self.assertRaisesRegex(ValueError, "grew"):
                     profile.receive_dhat_profile(path)
+
+
+class DetectionResourceTests(unittest.TestCase):
+    """Invented log lines, real frozen protocol, no timings from a private workload."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.directory = Path(tmp.name)
+        self.base = Path("/fixture")
+        self.work = self.base / "detection-profile"
+        wf = profile.ROOT / ".github/workflows/performance-rust-qualification.yml"
+        source = wf.read_text().split('cat > "$output/detection-comparison-protocol.json"', 1)[1]
+        protocol = source.split("\n", 1)[1].split("\n          JSON", 1)[0]
+        self.protocol = self.directory / "detection-comparison-protocol.json"
+        self.protocol.write_text(
+            "\n".join(line.removeprefix("          ") for line in protocol.splitlines()) + "\n"
+        )
+        for count, (signals, detection) in profile._DETECTION_ORACLE.items():
+            (self.directory / f"detection-{count}-sha256.txt").write_text(
+                f"{signals}  {self.work}/signals-{count}.tsv\n"
+                f"{profile._NEGATIVES}  {self.work}/negatives.tsv\n"
+                f"{detection}  {self.work}/baseline-{count}-0/detection.tsv\n"
+                f"{profile._BACKGROUND}  {self.work}/baseline-{count}-0/background.tsv\n"
+            )
+            for iteration in range(4):
+                for arm, executable in (("baseline", "baseline"), ("candidate", "proposed")):
+                    t = "0:00.00" if count == 10000 else "0:00.05"
+                    name = self.directory / f"detection-{count}-{iteration}-{arm}-resource.txt"
+                    args = (
+                        f"timeout --signal=TERM --kill-after=10s 60s /fixture/detection-binaries/{executable} detect "
+                        f"{self.work}/signals-{count}.tsv {self.work}/negatives.tsv "
+                        f"{self.work}/{arm}-{count}-{iteration}"
+                    )
+                    name.write_text(
+                        f'\tCommand being timed: "{args}"\n'
+                        "\tUser time (seconds): 0.00\n"
+                        "\tSystem time (seconds): 0.00\n"
+                        f"\tElapsed (wall clock) time (h:mm:ss or m:ss): {t}\n"
+                        "\tMaximum resident set size (kbytes): 12345\n"
+                        "\tExit status: 0\n"
+                    )
+        self.log = self.directory / "detection-100000-1-candidate-resource.txt"
+
+    def receive(self):
+        return profile.receive_detection_resources(self.directory, self.base)
+
+    def test_complete_one_job_including_zero_display_and_warmups(self):
+        result = self.receive()
+        rows = result["records"]
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(sum(row["warmup"] for row in rows), 4)
+        self.assertEqual(sum(row["below_display_resolution"] for row in rows), 8)
+        self.assertEqual([r["wall_centiseconds"] for r in rows], [0] * 8 + [5] * 8)
+        self.assertEqual(len({r["log_sha256"] for r in rows}), 16)
+        self.assertEqual(
+            [row["arm"] for row in rows[:4]], ["baseline", "candidate", "candidate", "baseline"]
+        )
+        self.assertTrue(all(r["peak_rss_kib"] == 12345 for r in rows))
+        self.assertNotIn("/fixture", json.dumps(result))
+        for key in (
+            "speedup_claim",
+            "timing_inference",
+            "scientific_admission",
+            "performance_acceptance",
+        ):
+            self.assertIs(result[key], False)
+        self.log.write_text(self.log.read_text().replace("0:00.05", "0:10.20"))
+        self.assertEqual(self.receive()["records"][10]["wall_centiseconds"], 1020)
+
+    def test_wrong_command_exit_quantity_or_unit(self):
+        before = self.log.read_text()
+        for key, value in (
+            ("proposed", "baseline"),
+            ("candidate-100000-1", "candidate-100000-2"),
+            ("timeout", "valgrind"),
+            ("0:00.05", "0:60.01"),
+            ("0:00.05", "0:00.5"),
+            ("0:00.05", "-0:00.05"),
+            ("(kbytes)", "(bytes)"),
+            ("12345", "0"),
+            ("12345", "1.5"),
+            ("12345", "1234567890123"),
+            ("Exit status: 0", "Exit status: 124"),
+            ("Exit status: 0", "Exit status: 0\n\tExit status: 0"),
+            ("Exit status: 0", "unparsed"),
+            ("Exit status: 0", ""),
+        ):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.log.write_text(before.replace(key, value))
+                self.receive()
+
+    def test_complete_and_bounded(self):
+        with self.assertRaises(ValueError):
+            profile.receive_detection_resources(self.directory, Path("."))
+        extra = self.directory / "detection-10000-4-candidate-resource.txt"
+        extra.write_bytes(self.log.read_bytes())
+        with self.assertRaises(ValueError):
+            self.receive()
+        extra.unlink()
+        self.log.unlink()
+        with self.assertRaises(ValueError):
+            self.receive()
+        self.log.symlink_to(self.protocol)
+        with self.assertRaises(ValueError):
+            self.receive()
+        self.log.unlink()
+        for raw in (b"", b"a" * 16385):
+            with self.subTest(length=len(raw)), self.assertRaises(ValueError):
+                self.log.write_bytes(raw)
+                self.receive()
+
+    def test_admitting_a_different_reference_or_protocol_fails(self):
+        for path in (
+            self.protocol,
+            self.directory / "detection-10000-sha256.txt",
+            self.directory / "detection-100000-sha256.txt",
+        ):
+            before = path.read_bytes()
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                path.write_bytes(before[:-1])
+                self.receive()
+            path.write_bytes(before)
+
+
+class DetectionWorkloadTests(unittest.TestCase):
+    def setUp(self):
+        self.work = Path(self.enterContext(tempfile.TemporaryDirectory())) / "detection-profile"
+        self.work.mkdir()
+        self.workspace = self.work.parent
+        self.lock = self.workspace / "tools/sesame-rs/Cargo.lock"
+        self.prior = self.workspace / "performance-baseline-source/tools/sesame-rs/Cargo.lock"
+        for path in (self.lock, self.prior):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"frozen")
+        self.enterContext(patch.object(profile, "_DETECTION_LOCK", self.digest(b"frozen")))
+        self.enterContext(patch.object(profile, "_NEGATIVES", self.digest(b"negatives")))
+        self.enterContext(patch.object(profile, "_BACKGROUND", self.digest(b"background")))
+        pins = {}
+        (self.work / "negatives.tsv").write_bytes(b"negatives")
+        for count in (10000, 100000):
+            signals = f"signals-{count}".encode()
+            detection = f"export-{count}".encode()
+            pins[count] = (self.digest(signals), self.digest(detection))
+            (self.work / f"signals-{count}.tsv").write_bytes(signals)
+            runs = [f"{arm}-{count}-{i}" for arm in ("baseline", "candidate") for i in range(4)]
+            runs.append(f"profile-{count}")
+            if count == 100000:
+                runs.extend(("heap-base", "heap-next"))
+            for name in runs:
+                dest = self.work / name
+                dest.mkdir()
+                (dest / "detection.tsv").write_bytes(detection)
+                (dest / "background.tsv").write_bytes(b"background")
+        self.enterContext(patch.object(profile, "_DETECTION_ORACLE", pins))
+
+    @staticmethod
+    def digest(raw):
+        return hashlib.sha256(raw).hexdigest()
+
+    def receive(self):
+        return profile.receive_detection_workload(self.work, self.workspace)
+
+    def test_recounts_all_inputs_and_exports_including_reference_warmups(self):
+        result = self.receive()
+        self.assertEqual(result["exact_output_comparisons"], 36)
+        self.assertEqual(result["cargo_lock_sha256"], self.digest(b"frozen"))
+        files = result["files"]
+        self.assertEqual(len(files), 43)
+        self.assertEqual(sum("/" in name for name in files), 40)
+        for name, record in files.items():
+            data = (self.work / name).read_bytes()
+            self.assertEqual(record, {"bytes": len(data), "sha256": self.digest(data)})
+        self.assertNotIn(str(self.workspace), json.dumps(result))
+
+    def test_any_changed_file_or_dependency_lock_fails(self):
+        paths = [p for p in self.work.rglob("*") if p.is_file()] + [self.lock, self.prior]
+        self.assertEqual(len(paths), 45)
+        for path in paths:
+            with self.subTest(path=path.name):
+                data = path.read_bytes()
+                path.write_bytes(data + b"x")
+                with self.assertRaises(ValueError):
+                    self.receive()
+                path.write_bytes(data)
+
+    def test_skipped_replaced_or_extra_work_fails(self):
+        for source in ("candidate-10000-1", "heap-base/detection.tsv", "negatives.tsv"):
+            path = self.work / source
+            saved = path.rename(self.workspace / "saved")
+            with self.assertRaises(ValueError):
+                self.receive()
+            path.symlink_to(saved)
+            with self.assertRaises(ValueError):
+                self.receive()
+            path.unlink()
+            saved.rename(path)
+        for name in ("candidate-10000-4", "profile-100000/extra.tsv"):
+            path = self.work / name
+            path.touch()
+            with self.assertRaises(ValueError):
+                self.receive()
+            path.unlink()
+
+    def test_aliased_output_and_oversized_payload_fail(self):
+        out = self.work / "candidate-10000-3/detection.tsv"
+        out.unlink()
+        out.hardlink_to(self.work / "baseline-10000-0/detection.tsv")
+        with self.assertRaises(ValueError):
+            self.receive()
+        out.unlink()
+        with out.open("wb") as stream:
+            stream.truncate(16 * 1024**2 + 1)
+        with self.assertRaises(ValueError):
+            self.receive()
+
+    def test_matching_digest_cannot_bypass_the_byte_limit(self):
+        path = self.work / "signals-10000.tsv"
+        limit = 16 * 1024**2
+        block = b"t" * limit
+        path.write_bytes(block)
+        pin = self.digest(block)
+        self.assertEqual(profile._detection_member(path, pin), {"bytes": limit, "sha256": pin})
+        with path.open("ab") as stream:
+            stream.write(b"x")
+        with self.assertRaises(ValueError):
+            profile._detection_member(path, self.digest(block + b"x"))
+
+    def test_baseline_must_not_reuse_the_candidate_lock_via_a_linked_parent(self):
+        directory = self.prior.parent
+        directory.rename(self.workspace / "original-locks")
+        directory.symlink_to(self.lock.parent, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.receive()
+
+    def test_unexpected_directory_shape_or_linked_root_fails(self):
+        root = self.work
+        saved = root.rename(self.workspace / "original")
+        root.symlink_to(saved, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            self.receive()
+        root.unlink()
+        saved.rename(root)
+        (root / "heap-base").rename(self.workspace / "outside")
+        (root / "heap-base").touch()
+        with self.assertRaises(ValueError):
+            self.receive()
 
 
 if __name__ == "__main__":

@@ -163,6 +163,102 @@ def window_run(run_id=1000, created_at="2026-12-20T03:17:00Z", **changes):
     return run
 
 
+def synthetic_assignments(run):
+    keys = (
+        "id",
+        "runner_id",
+        "runner_name",
+        "name",
+        "run_id",
+        "run_attempt",
+        "head_sha",
+        "started_at",
+        "completed_at",
+        "html_url",
+    )
+    jobs = [
+        {
+            "id": run["id"] * 10 + block,
+            "runner_id": block + 1,
+            "runner_name": f"runner-{block}",
+            "name": f"Named workload block {block}",
+            "run_id": run["id"],
+            "run_attempt": run["run_attempt"],
+            "head_sha": run["head_sha"],
+            "started_at": run["created_at"],
+            "completed_at": run["created_at"],
+            "html_url": f"https://github.com/edithatogo/limma-rust/actions/runs/{run['id']}/job/{run['id'] * 10 + block}",
+            "head_branch": "main",
+            "status": "completed",
+            "conclusion": "success",
+        }
+        for block in range(6)
+    ]
+    return {str(i): {k: job[k] for k in keys} for i, job in enumerate(jobs)}, {
+        "total_count": 6,
+        "jobs": jobs,
+    }
+
+
+def synthetic_comparisons(run, identity, context="a" * 64):
+    jobs, _ = synthetic_assignments(run)
+    ids = [
+        hashlib.sha256(
+            evidence.canonical(
+                {
+                    **identity,
+                    "block": int(block),
+                    "runner_name": job["runner_name"],
+                    "job_name": job["name"],
+                }
+            )
+        ).hexdigest()
+        for block, job in jobs.items()
+    ]
+    result = {}
+    for case in ("complete", "missing"):
+        for mode in ("normal", "slowdown", "wrong-output", "skipped-work"):
+            rejected = mode in ("wrong-output", "skipped-work")
+            slow = mode == "slowdown"
+            result[f"{case}/{mode}/{context}"] = {
+                "schema_version": 1,
+                "expected_pairs": 6,
+                "observed_pairs": 6,
+                "attempted_blocks": 6,
+                "usable_pairs": 0 if rejected else 6,
+                "above_budget": 6 if slow else 0,
+                "below_budget": 6 if mode == "normal" else 0,
+                "at_budget": 0,
+                "budget_basis_points": 500,
+                "acceptance_authorized": False,
+                "provenance_verified": False,
+                "classification": "inconclusive"
+                if rejected
+                else ("regression_signal" if slow else "within_budget_signal"),
+                "block_summaries": [
+                    {
+                        "schema_version": 1,
+                        "pair": {
+                            "baseline_context": context,
+                            "candidate_context": context,
+                            "pair_id": pair_id,
+                            "baseline_ns": 1000,
+                            "candidate_ns": 1200 if slow else 1000,
+                            "stable": True,
+                            "oracle_match": not rejected,
+                        },
+                        "retained_observations": 8,
+                        "independent_blocks_verified": False,
+                        "provenance_verified": False,
+                        "acceptance_authorized": False,
+                        "rejection_reasons": ["stdout_oracle_mismatch"] if rejected else [],
+                    }
+                    for pair_id in ids
+                ],
+            }
+    return result
+
+
 def cohort_for_run(run):
     _plan, source = scheduled_source("lm_cohort_v1")
     source.update(
@@ -171,7 +267,22 @@ def cohort_for_run(run):
         source_revision=run["head_sha"],
         created_at=run["created_at"],
     )
-    return scheduled_cohort(source)
+    cohort = scheduled_cohort(source)
+    cohort.update(
+        schema_version=1,
+        status="collected",
+        expected_blocks=list(range(6)),
+        missing_blocks=[],
+        distinct_provider_runner_assignments_observed=True,
+        statistical_independence_attested=False,
+        durable_retention_verified=False,
+        producer_authentication_verified=False,
+        comparisons_by_runtime_stratum=synthetic_comparisons(run, cohort["identity"]),
+    )
+    cohort["maintenance"]["closure"]["protocol"] = (
+        "d82611a01b1489a230aed1d2e183c3abf02bfc78a4b74e081b0611b4ee7720c5"
+    )
+    return cohort
 
 
 def window_fixture(runs=None, cohorts=None):
@@ -199,8 +310,9 @@ def window_fixture(runs=None, cohorts=None):
         files[f"{prefix}/download-exit.txt"] = b"0\n" if cohort is not None else b"1\n"
         if cohort is not None:
             files[f"{prefix}/cohort.json"] = evidence.canonical(cohort)
-            files[f"{prefix}/provider-jobs.json"] = b"{}\n"
-            files[f"{prefix}/provider-jobs.raw.json"] = b"{}\n"
+            jobs, raw = synthetic_assignments(run)
+            files[f"{prefix}/provider-jobs.json"] = evidence.canonical(jobs)
+            files[f"{prefix}/provider-jobs.raw.json"] = evidence.canonical(raw)
         day = run["created_at"][:10]
         days.setdefault(day, []).append(run["id"])
         holds = [] if cohort is not None else ["missing_or_expired_cohort_artifact"]
@@ -841,6 +953,169 @@ class ScheduledEvidenceTests(unittest.TestCase):
                 unpack(root, files)
                 with self.assertRaisesRegex(evidence.pub.ReleaseError, "observation denominator"):
                     evidence.validate_contents(root, source)
+
+    def test_qualification_requires_complete_runtime_family_and_actual_controls(self):
+        run = window_run()
+        original = cohort_for_run(run)
+        groups = "comparisons_by_runtime_stratum"
+        normal = "complete/normal/" + "a" * 64
+        wrong = "missing/skipped-work/" + "a" * 64
+        slow = "missing/slowdown/" + "a" * 64
+
+        def split_family(c):
+            # Six submitted blocks in two strata cannot supply six comparable pairs.
+            values = c[groups]
+            for key, record in list(values.items()):
+                other = copy.deepcopy(record)
+                other["block_summaries"] = other["block_summaries"][3:]
+                record["block_summaries"] = record["block_summaries"][:3]
+                for item in (record, other):
+                    item.update(observed_pairs=3, attempted_blocks=3, classification="inconclusive")
+                values[key[:-64] + "b" * 64] = other
+
+        def first(c, key=normal):
+            return c[groups][key]["block_summaries"][0]
+
+        for mutation in (
+            split_family,
+            lambda c: c.update(missing_blocks=[2]),
+            lambda c: c.update(expected_blocks=[False, 1, 2, 3, 4, 5]),
+            lambda c: c.update(status="held"),
+            lambda c: c.update(distinct_provider_runner_assignments_observed=1),
+            lambda c: c.update(statistical_independence_attested=True),
+            lambda c: c["maintenance"]["closure"].update(protocol="b" * 64),
+            lambda c: c[groups].pop(wrong),
+            lambda c: c[groups].update(extra=c[groups][normal]),
+            lambda c: c[groups][normal].update(expected_pairs=6.0),
+            lambda c: c[groups][normal].update(observed_pairs=5),
+            lambda c: c[groups][normal].update(usable_pairs=5),
+            lambda c: c[groups][normal].update(budget_basis_points=501),
+            lambda c: c[groups][normal].update(below_budget=5),
+            lambda c: c[groups][normal].update(classification="inconclusive"),
+            lambda c: c[groups][wrong].update(classification="within_budget_signal"),
+            lambda c: c[groups][slow].update(acceptance_authorized=True),
+            lambda c: c[groups][slow].update(speedup_claim=True),
+            lambda c: first(c).update(speedup_claim=True),
+            lambda c: first(c)["pair"].update(acceptance_authorized=True),
+            lambda c: c.update(maturity_certified=True),
+            lambda c: c["maintenance"]["closure"].update(oracle="0" * 64),
+            lambda c: first(c, wrong).update(rejection_reasons=[]),
+            lambda c: first(c, wrong)["pair"].update(oracle_match=True),
+            lambda c: first(c, slow)["pair"].update(candidate_ns=1050),
+            lambda c: first(c)["pair"].update(candidate_ns=1060),
+            lambda c: first(c).update(retained_observations=7),
+            lambda c: first(c).update(pair=None),
+            lambda c: first(c)["pair"].update(stable=False),
+            lambda c: first(c)["pair"].update(baseline_ns=True),
+            lambda c: first(c)["pair"].update(candidate_context="b" * 64),
+            lambda c: first(c)["pair"].update(pair_id="f" * 64),
+            lambda c: c[groups][normal]["block_summaries"].__setitem__(1, first(c)),
+        ):
+            cohort = copy.deepcopy(original)
+            mutation(cohort)
+            _plan, source, files, report = window_fixture([run], {run["id"]: cohort})
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.validate_contents(root, source)
+                # A failed or split attempt remains a valid diagnostic archive.
+                report["observations"][0]["holds"] = ["original_observation_hold"]
+                report["qualified_distinct_days"] = []
+                refresh_window(source, files, report)
+                unpack(root, files)
+                self.assertEqual(evidence.validate_contents(root, source), [])
+
+    def test_qualified_provider_blocks_must_match_raw_distinct_assignments(self):
+        run = window_run()
+        for mutation in (
+            lambda jobs, raw: jobs.pop("1"),
+            lambda jobs, raw: jobs["0"].update(runner_name="other"),
+            lambda jobs, raw: (
+                raw["jobs"].append({"name": "Named workload block 6"}) or raw.update(total_count=7)
+            ),
+            lambda jobs, raw: raw.update(total_count=5),
+            lambda jobs, raw: raw["jobs"][1].update(conclusion="failure"),
+            lambda jobs, raw: raw["jobs"].__setitem__(1, raw["jobs"][0]),
+            lambda jobs, raw: raw["jobs"][0].update(run_attempt=True),
+            lambda jobs, raw: raw["jobs"][0].update(head_sha="3" * 40),
+            lambda jobs, raw: raw["jobs"][0].update(runner_id=2) or jobs["0"].update(runner_id=2),
+            lambda jobs, raw: raw["jobs"][0].update(id=10001) or jobs["0"].update(id=10001),
+            lambda jobs, raw: (
+                raw["jobs"][0].update(completed_at="2026-12-21T00:00:00Z")
+                or jobs["0"].update(completed_at="2026-12-21T00:00:00Z")
+            ),
+        ):
+            _plan, source, files, report = window_fixture([run], {1000: cohort_for_run(run)})
+            jobs, raw = synthetic_assignments(run)
+            mutation(jobs, raw)
+            prefix = f"{evidence.WINDOW_HISTORY}/run-1000"
+            files[f"{prefix}/provider-jobs.json"] = evidence.canonical(jobs)
+            files[f"{prefix}/provider-jobs.raw.json"] = evidence.canonical(raw)
+            refresh_window(source, files, report)
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.validate_contents(root, source)
+
+    def test_same_day_replacement_cannot_succeed_after_a_held_first_attempt(self):
+        first, second = window_run(), window_run(1001, "2026-12-20T09:33:00Z")
+        _plan, source, files, report = window_fixture(
+            [second, first], {run["id"]: cohort_for_run(run) for run in (first, second)}
+        )
+        report["observations"][0]["holds"] = ["original_failure"]
+        refresh_window(source, files, report)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            unpack(root, files)
+            with self.assertRaises(evidence.pub.ReleaseError):
+                evidence.validate_contents(root, source)
+            report["observations"][1]["holds"] = ["repeated_date"]
+            report["qualified_distinct_days"] = []
+            refresh_window(source, files, report)
+            unpack(root, files)
+            self.assertEqual(evidence.validate_contents(root, source), [])
+
+    def test_unrelated_workflow_jobs_do_not_add_a_block(self):
+        run = window_run()
+        _plan, source, files, report = window_fixture([run], {run["id"]: cohort_for_run(run)})
+        name = f"{evidence.WINDOW_HISTORY}/run-1000/provider-jobs.raw.json"
+        raw = json.loads(files[name])
+        raw["jobs"].append({"name": "Receive the named workload"})
+        raw["total_count"] += 1
+        files[name] = evidence.canonical(raw)
+        refresh_window(source, files, report)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            unpack(root, files)
+            self.assertEqual(evidence.validate_contents(root, source), [])
+
+    def test_qualified_day_needs_original_anchor_even_with_an_overall_hold(self):
+        runs = [window_run(), window_run(1001, "2026-12-21T03:17:00Z")]
+        for change in ("closure", "context", "missing", "held_anchor"):
+            cohorts = {v["id"]: cohort_for_run(v) for v in runs}
+            if change == "closure":
+                cohorts[1001]["maintenance"]["closure"]["oracle"] = "d" * 64
+            elif change == "context":
+                cohorts[1001]["comparisons_by_runtime_stratum"] = synthetic_comparisons(
+                    runs[1], cohorts[1001]["identity"], "b" * 64
+                )
+            elif change == "missing":
+                del cohorts[1000]
+            _plan, source, files, report = window_fixture(runs, cohorts)
+            if change == "held_anchor":
+                report["observations"][0]["holds"] = ["noisy_first_block"]
+                report["qualified_distinct_days"] = ["2026-12-21"]
+                refresh_window(source, files, report)
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                if change == "held_anchor":
+                    self.assertEqual(evidence.validate_contents(root, source), [])
+                else:
+                    with self.assertRaises(evidence.pub.ReleaseError):
+                        evidence.validate_contents(root, source)
 
     def test_structurally_complete_report_does_not_certify_maturity(self):
         start = evidence.utc_timestamp(evidence.LM_WINDOW["start_inclusive"])
