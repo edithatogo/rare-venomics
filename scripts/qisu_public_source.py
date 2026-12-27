@@ -97,7 +97,7 @@ def review_metadata(package: Record, resource: Record) -> Record:
         archiver = row.get("archiver", {})
         if not isinstance(archiver, dict):
             raise ValueError("invalid archive declaration")
-        target = archiver.get("url_redirected_to")
+        target = cast(Record, archiver).get("url_redirected_to")
         if target not in (None, URLS["original"]) or (
             row["url"] == HISTORICAL_ORIGINAL and target != URLS["original"]
         ):
