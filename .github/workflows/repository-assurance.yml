@@ -24,10 +24,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      # Accepted central gitlink and exact immutable-Markdown applicability.
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@fa7e62a63b4b703fd98df248b8c226c163ec709c
+      # Accepted central gitlinks and exact immutable-Markdown applicability.
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@94fc9496757c356bb6a8d1cd2036b7bae0939327
         with:
-          reviewed-gitlink: '.agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
+          reviewed-gitlink: |
+            .agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633
+            .agents/plugins/ponytail@4b36f09c2754e7663f93afe1ee8b79b684e59356
           reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
   alint:
     name: ALint repository structure
@@ -233,7 +235,7 @@ jobs:
   opengrep-python:
     name: Python SAST qualification
     # Existing central provisional gate; not yet a branch-required context.
-    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@fa7e62a63b4b703fd98df248b8c226c163ec709c
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@94fc9496757c356bb6a8d1cd2036b7bae0939327
     with:
       source_path: tools/hf-release
       reviewed_findings: .github/opengrep-reviewed-findings.json
@@ -578,12 +580,12 @@ jobs:
             --format cyclonedx-json --output "$RUNNER_TEMP/publisher-pip-audit.cyclonedx.json"
       - name: Inventory the actual frozen publisher runtime with package identities
         id: runtime-sbom
-        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@1cd424841dfd866950f5cef5c6ce0a1f33a1b57e
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@c4a65ab4656eeb75447c7c5f701826a5b9410e79
         with:
           output-directory: ${{ runner.temp }}/publisher-sbom
           source-revision: ${{ github.sha }}
       - name: Scan the actual locked publisher and verification runtime inventory
-        uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@94fc9496757c356bb6a8d1cd2036b7bae0939327
         with:
           sbom: ${{ steps.runtime-sbom.outputs.sbom }}
           mode: enforce
