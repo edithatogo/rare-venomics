@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# Fixed EN07 falsification experiment. This standalone sidecar runs after the
-# unchanged original reference export in the same pinned hosted container.
-run_enrichment_known_truth <- function(output, generator, launcher) {
+# Fixed EN07 falsification experiment. Monolithic and fixed disjoint batches
+# use the same native functions, global plan and layout/replicate RNG streams.
+run_enrichment_known_truth <- function(output, generator, launcher, batch_index=NULL) {
+    if(!is.null(batch_index))
+        stopifnot(is.integer(batch_index),length(batch_index)==1L,
+            !is.na(batch_index),batch_index>=0L,batch_index<8L)
     started <- proc.time()[["elapsed"]]
     if(dir.exists(output) && length(list.files(output,all.files=TRUE,no..=TRUE)))
         stop("Known-truth output must be empty")
@@ -66,6 +69,17 @@ run_enrichment_known_truth <- function(output, generator, launcher) {
     planned_sets <- c(sprintf("block-%02d",1:8),"overlap","high","low")
     emit(data.frame(case_id=rep(planned$case_id,each=11L),
         set_id=rep(planned_sets,times=nrow(planned))),"planned-results.tsv")
+    active_indices <- seq_len(nrow(planned))
+    if(!is.null(batch_index)) {
+        active_indices <- which((planned$replicate-1L) %% 8L==batch_index)
+        assigned <- planned[active_indices,,drop=FALSE]
+        stopifnot(nrow(assigned)==384L,
+            identical(as.integer(table(factor(assigned$scenario,
+                levels=scenarios$scenario))),c(rep(64L,5L),rep(16L,4L))))
+        emit(assigned,"assigned-cases.tsv")
+        emit(data.frame(case_id=rep(assigned$case_id,each=11L),
+            set_id=rep(planned_sets,times=nrow(assigned))),"assigned-results.tsv")
+    }
 
     # Actual unambiguous identifiers label invented relationships. This is not
     # a biological annotation or a claim that invented CpGs occur in hg19.
@@ -194,7 +208,7 @@ run_enrichment_known_truth <- function(output, generator, launcher) {
 
     native_calls <- 0L
     completed <- 0L
-    for(i in seq_len(nrow(planned))) {
+    for(i in active_indices) {
         case <- planned[i,]
         fixture <- layouts[[case$layout]]
         status <- "budget_not_run"
@@ -292,17 +306,34 @@ run_enrichment_known_truth <- function(output, generator, launcher) {
         R_version=as.character(getRversion()),
         standalone_qualification="false",replacement="false",scientific_admission="false",
         sample_admission="false",performance_acceptance="false",production_default_changed="false")
+    if(!is.null(batch_index))
+        metadata <- c(metadata,execution_mode="disjoint_batch",
+            batch_index=as.character(batch_index),batch_count="8",
+            partition_rule="replicate_minus_one_modulo_8",
+            assigned_cases="384",assigned_set_results="4224",
+            budget_scope="per_native_R_invocation")
     emit(data.frame(key=names(metadata),value=unname(metadata)),"metadata.tsv")
     files <- sort(list.files(output,full.names=TRUE))
     hashes <- vapply(files,sha256,character(1))
     writeLines(paste(hashes,basename(files),sep="  "),file.path(output,"sha256sums.txt"))
     cat("Known-truth native experiment: ",native_calls," calls; ",completed,
         " computed of 3072 planned cases; no qualification or promotion.\n",sep="")
+    if(!is.null(batch_index))
+        cat("Disjoint batch ",batch_index," of 8 owns 384 cases and 4224 set outcomes.\n",sep="")
 }
 
 args <- commandArgs(trailingOnly=TRUE)
-if(length(args)!=2L || !identical(args[1L],"--known-truth"))
-    stop("usage: meth_enrichment_known_truth.R --known-truth OUTPUT_DIR")
+batch_index <- NULL
+if(length(args)==2L && identical(args[1L],"--known-truth")) {
+    output <- args[2L]
+} else if(length(args)==3L && identical(args[1L],"--known-truth-batch") &&
+    grepl("^[0-7]$",args[2L])) {
+    batch_index <- as.integer(args[2L])
+    output <- args[3L]
+} else {
+    stop(paste("usage: meth_enrichment_known_truth.R --known-truth OUTPUT_DIR",
+        "or --known-truth-batch INDEX_0_TO_7 OUTPUT_DIR"))
+}
 launcher <- normalizePath(sub("^--file=","",
     commandArgs()[grepl("^--file=",commandArgs())][1L]),mustWork=TRUE)
-run_enrichment_known_truth(args[2L],launcher,launcher)
+run_enrichment_known_truth(output,launcher,launcher,batch_index)
