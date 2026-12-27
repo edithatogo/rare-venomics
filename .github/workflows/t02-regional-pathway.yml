@@ -5,7 +5,23 @@ on:
     branches: [main]
     paths:
       - .github/workflows/t02-regional-pathway.yml
+      - scripts/t02_dmr_pathway_harness.py
       - scripts/t02_regional_pathway_inference.py
+      - scripts/tests/t02_discovery_null.py
+      - scripts/tests/test_t02_discovery_null.py
+      - research/qualification/t02-discovery-null-2026-12-27/design.md
+      - scripts/t02_regional_pathway_runner.py
+      - scripts/tests/test_t02_regional_pathway_runner.py
+      - research/qualification/t02-hosted-workflow-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t02-regional-pathway.yml
+      - scripts/t02_dmr_pathway_harness.py
+      - scripts/t02_regional_pathway_inference.py
+      - scripts/tests/t02_discovery_null.py
+      - scripts/tests/test_t02_discovery_null.py
+      - research/qualification/t02-discovery-null-2026-12-27/design.md
       - scripts/t02_regional_pathway_runner.py
       - scripts/tests/test_t02_regional_pathway_runner.py
       - research/qualification/t02-hosted-workflow-2026-12-16/README.md
@@ -39,6 +55,7 @@ concurrency:
 
 jobs:
   t02-regional-pathway:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -86,5 +103,24 @@ jobs:
         with:
           name: t02-regional-pathway-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/t02-regional-pathway-out/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check paired synthetic nulls under discovery and generating correlations
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'qualify'
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/tests/t02_discovery_null.py > "$RUNNER_TEMP/t02-synthetic-null.json"
+      - name: Upload the complete synthetic grid
+        if: success() && (github.event_name != 'workflow_dispatch' || inputs.mode == 'qualify')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t02-synthetic-null-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/t02-synthetic-null.json
           if-no-files-found: error
           retention-days: 14

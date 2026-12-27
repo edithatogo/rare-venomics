@@ -20,10 +20,18 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Final, Literal, NoReturn, TypedDict, cast
+
+from t02_dmr_pathway_harness import benjamini_hochberg
+from t02_regional_pathway_runner import (
+    CohortInferenceOutput,
+    build_transfer_receipt,
+    run_qualify_synthetic,
+)
 
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-T02-SELECTED40-BUNDLE-BUILDER-01"
@@ -287,8 +295,17 @@ def _reject_json_constant(token: str) -> NoReturn:
 
 
 def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
+    """Reject non-finite constants and ambiguous nested declarations."""
+
+    def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        items = dict(pairs)
+        if len(items) != len(pairs):
+            raise ValueError("Duplicate JSON key")
+        return items
+
+    return cast(
+        object, json.loads(raw_text, parse_constant=_reject_json_constant, object_pairs_hook=unique)
+    )
 
 
 def dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
@@ -1668,6 +1685,128 @@ def _runner_environment(repo_root: Path) -> dict[str, str]:
     return env
 
 
+# Independent, ordered control for the selected40 synthetic fixture only.
+FIXTURE_REGIONS: Final[tuple[tuple[str, int, tuple[int, ...]], ...]] = (
+    ("chr1", 1, (1000, 1300, 1600, 1900)),
+    ("chr2", 5, (5000, 5400, 5800)),
+    ("chr3", 8, (9000, 9250, 9500)),
+    ("chr4", 11, (20000,)),
+    ("chr4", 12, (25000,)),
+)
+
+
+def _qualifies_family(cohort: CohortInferenceOutput, *, replication: bool) -> bool:
+    """Check both ordered families of the selected40 synthetic control before transfer."""
+    regions = cohort["regions"]
+    paths = cohort["pathways"]
+    region_ids = [
+        f"{chrom}:{positions[0]}-{positions[-1]}" for chrom, _, positions in FIXTURE_REGIONS
+    ]
+    if (
+        [r["region_id"] for r in regions] != region_ids
+        or [p["pathway_id"] for p in paths] != [f"R-HSA-{n:06d}" for n in range(1, 4)]
+        or cohort["missing_frozen_gene_ids"] != (["G6", "G7"] if replication else [])
+        or cohort["excluded_extra_gene_count"] != 0
+    ):
+        return False
+    for i, region in enumerate(regions):
+        chrom, first, positions = FIXTURE_REGIONS[i]
+        lost = replication and i == 1
+        count = len(positions)
+        present = [f"cg{n:08d}" for n in range(first, first + count) if not lost or n == first]
+        tested = i < 3 and not lost
+        status = (
+            "tested" if tested else "held_missing_probes" if lost else "held_insufficient_probes"
+        )
+        if (
+            region["chrom"] != chrom
+            or region["start_bp"] != positions[0]
+            or region["end_bp"] != positions[-1]
+            or region["present_probe_ids"] != present
+            or region["discovery_probe_count"] != count
+            or region["probe_count"] != count
+            or region["replication_probe_count"] != (len(present) if replication else None)
+            or region["observed_count"] != len(present)
+            or region["missing_count"] != count - len(present)
+            or region["status"] != status
+            or region["disposition"] != status
+            or region["missing_probe_ids"] != (["cg00000006", "cg00000007"] if lost else [])
+            or (region["p_brown"] is not None) != tested
+            or region["p_brown"] != region["p_value"]
+            or region["q_bh"] != region["bh_q_value"]
+        ):
+            return False
+    for i, path in enumerate(paths):
+        size = (4, 3, 2)[i]
+        status = (
+            "held_insufficient_genes"
+            if i == 2
+            else "held_missing_frozen_genes"
+            if replication
+            else "tested"
+        )
+        if (
+            path["set_size"] != size
+            or path["complement_size"] != 12 - size
+            or path["missing_set_size"] != 0
+            or path["missing_complement_size"] != (2 if replication else 0)
+            or path["disposition"] != status
+            or any(
+                (value is not None) != (status == "tested")
+                for value in (
+                    path["t_camera"],
+                    path["p_camera"],
+                    path["q_bh"],
+                    path["t_naive"],
+                    path["p_naive"],
+                )
+            )
+        ):
+            return False
+    regional_bh = benjamini_hochberg([r["p_brown"] for r in regions])
+    pathway_bh = benjamini_hochberg([r["p_camera"] for r in paths])
+    return (
+        cohort["total_regions"] == len(regions)
+        and cohort["held_regions"] == regional_bh["missing_count"]
+        and cohort["tested_regions"] == regional_bh["tested_count"]
+        and json.dumps(cohort["regional_bh"], sort_keys=True)
+        == json.dumps(regional_bh, sort_keys=True)
+        and json.dumps(cohort["pathway_bh"], sort_keys=True)
+        == json.dumps(pathway_bh, sort_keys=True)
+        and [r["q_bh"] for r in regions] == [b["q_bh"] for b in regional_bh["results"]]
+        and [r["q_bh"] for r in paths] == [b["q_bh"] for b in pathway_bh["results"]]
+    )
+
+
+def _competitive_family_matches(outputs: dict[str, dict[str, object]]) -> bool:
+    """Receive the fixed synthetic family and separately replay all transfer rows."""
+    try:
+        config = outputs["frozen-discovery-config.json"]
+        discovery = cast(CohortInferenceOutput, outputs["discovery-results.json"])
+        replication = cast(CohortInferenceOutput, outputs["replication-results.json"])
+        paths = cast(list[dict[str, object]], config["frozen_pathways"])
+        if (
+            config["frozen_gene_ids"] != sorted(f"G{i}" for i in range(1, 13))
+            or [path["gene_ids"] for path in paths]
+            != [["G1", "G2", "G3", "G4"], ["G10", "G8", "G9"], ["G11", "G12"]]
+            or not _qualifies_family(discovery, replication=False)
+            or not _qualifies_family(replication, replication=True)
+            or [path["pathway_id"] for path in paths]
+            != [p["pathway_id"] for p in discovery["pathways"]]
+        ):
+            return False
+        expected = build_transfer_receipt(discovery, replication, bh_alpha=0.05)
+        return (
+            expected["summary"]["matched_tested_pathways"] == 0
+            and expected["summary"]["pathway_direction_denominator"] == 0
+            and expected["summary"]["matched_tested_regions"] == 2
+            and json.dumps(outputs["transfer-receipt.json"], sort_keys=True, allow_nan=False)
+            == json.dumps(expected, sort_keys=True, allow_nan=False)
+        )
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+
+
 def run_verify_roundtrip(
     output_dir: Path,
     *,
@@ -1826,10 +1965,12 @@ def run_verify_roundtrip(
         payload = parsed_outputs.get(name)
         if payload is None:
             continue
-        if payload.get("promotes_t02_results") is not False:
-            promo_violations.append(
-                f"{name}:promotes_t02_results={payload.get('promotes_t02_results')!r}"
-            )
+        if (
+            payload.get("promotes_t02_results") is not False
+            or payload.get("scientific_admission") is not False
+            or payload.get("synthetic_roundtrip_fixture") is not True
+        ):
+            promo_violations.append(f"{name}:synthetic scope or non-promotion guard missing")
     record(
         "non_promotion_preserved",
         len(missing_files) == 0 and len(promo_violations) == 0,
@@ -1840,6 +1981,15 @@ def run_verify_roundtrip(
         ),
     )
 
+    expected_files = [
+        {
+            "path": item["path"].removeprefix("qualify-synthetic/"),
+            "bytes": item["bytes"],
+            "sha256": item["sha256"],
+        }
+        for item in artifacts
+        if item["path"] != "qualify-synthetic/execution-manifest.json"
+    ]
     manifest = parsed_outputs.get("execution-manifest.json")
     manifest_ok = (
         manifest is not None
@@ -1851,6 +2001,11 @@ def run_verify_roundtrip(
         and manifest.get("protocol_sha256") == EXPECTED_PROTOCOL_SHA256
         and manifest.get("requires_independent_receiving") is True
         and manifest.get("strict_json_verified") is True
+        and manifest.get("files") == expected_files
+        and manifest.get("file_count") == manifest.get("json_files_verified") == len(expected_files)
+        and [item["path"] for item in expected_files]
+        == sorted(set(REQUIRED_RUNNER_FILES) - {"execution-manifest.json"})
+        and _sha256_bytes(bundle_path.read_bytes()) == bundle_sha256
     )
     record(
         "execution_manifest_provenance",
@@ -1862,25 +2017,46 @@ def run_verify_roundtrip(
         ),
     )
 
+    # Internally consistent altered statistics can also reproduce their own
+    # adjusted values, transfers and digests. Recompute from the sealed input
+    # in this process, independently of the supplied runner executable.
+    replay_matches = False
+    if manifest_ok and strict_json_ok and not missing_files:
+        with tempfile.TemporaryDirectory() as scratch:
+            replay = run_qualify_synthetic(bundle_path, bundle_sha256, Path(scratch) / "expected")
+            # The manifest includes hashes and sizes of all four output files.
+            replay_matches = json.dumps(replay, sort_keys=True) == json.dumps(
+                manifest, sort_keys=True
+            )
+    record(
+        "sealed_fixture_replay",
+        replay_matches,
+        "Recomputed frozen configuration, both result families and transfer must match the sealed fixture.",
+    )
+
     frozen_cfg = parsed_outputs.get("frozen-discovery-config.json")
     frozen_region_count = 0
     frozen_membership_ok = False
     if frozen_cfg is not None and isinstance(frozen_cfg.get("frozen_regions"), list):
         raw_frozen = cast(list[object], frozen_cfg["frozen_regions"])
         frozen_region_count = len(raw_frozen)
-        observed_sets: set[frozenset[str]] = set()
-        for item in raw_frozen:
-            if isinstance(item, dict):
-                item_map = cast(Mapping[str, object], item)
-                raw_pids = item_map.get("probe_ids")
-                if isinstance(raw_pids, list):
-                    observed_sets.add(frozenset(str(pid) for pid in cast(list[object], raw_pids)))
-        expected_sets = {
-            frozenset({"cg00000001", "cg00000002", "cg00000003", "cg00000004"}),
-            frozenset({"cg00000005", "cg00000006", "cg00000007"}),
-            frozenset({"cg00000008", "cg00000009", "cg00000010"}),
-        }
-        frozen_membership_ok = expected_sets.issubset(observed_sets)
+        frozen_membership_ok = frozen_region_count == len(FIXTURE_REGIONS)
+        for item, (chrom, first, positions) in zip(raw_frozen, FIXTURE_REGIONS, strict=False):
+            if not isinstance(item, dict):
+                frozen_membership_ok = False
+                break
+            row = cast(dict[str, object], item)
+            ids = [f"cg{n:08d}" for n in range(first, first + len(positions))]
+            if (
+                row.get("chrom") != chrom
+                or row.get("probe_positions") != list(positions)
+                or row.get("discovery_probe_count") != len(ids)
+                or row.get("discovery_observed_count") != len(ids)
+                or row.get("probe_ids") != ids
+                or row.get("region_id") != f"{chrom}:{positions[0]}-{positions[-1]}"
+            ):
+                frozen_membership_ok = False
+                break
     record(
         "discovery_frozen_region_membership",
         frozen_membership_ok,
@@ -1893,6 +2069,11 @@ def run_verify_roundtrip(
 
     rep_results = parsed_outputs.get("replication-results.json")
     transfer_receipt = parsed_outputs.get("transfer-receipt.json")
+    record(
+        "discovery_frozen_competitive_family",
+        _competitive_family_matches(parsed_outputs),
+        "The selected40 fixture must keep all three pathways and hold both comparisons missing G6 and G7.",
+    )
     held_rep_count = 0
     held_transfer_count = 0
     if rep_results is not None and isinstance(rep_results.get("regions"), list):
@@ -1915,7 +2096,7 @@ def run_verify_roundtrip(
                     and len(cast(list[object], row_map["missing_probe_ids"])) > 0
                 ):
                     held_transfer_count += 1
-    held_ok = held_rep_count >= 1 and held_transfer_count >= 1
+    held_ok = held_rep_count == held_transfer_count == 1
     record(
         "explicit_held_missing_probes_preserved",
         held_ok,

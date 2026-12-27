@@ -753,6 +753,99 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                     runner.main(["unknown-subcommand"])
             self.assertEqual(ctx.exception.code, 2)
 
+    def synthetic_results(self, bundle):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            path, sha = _write_bundle(folder, bundle)
+            out = folder / "out"
+            runner.run_qualify_synthetic(path, sha, out)
+            return tuple(
+                json.loads((out / (name + ".json")).read_bytes())
+                for name in (
+                    "frozen-discovery-config",
+                    "discovery-results",
+                    "replication-results",
+                    "transfer-receipt",
+                )
+            )
+
+    def test_predeclared_measured_universe_excludes_replicate_only_genes_and_is_order_invariant(
+        self,
+    ):
+        bundle = _make_valid_bundle(include_residuals=True)
+        bundle["pathways"][0]["gene_ids"].append("only-in-replication")
+        frozen, discovery, replication, transfer = self.synthetic_results(bundle)
+        bundle["replication"]["genes"].append({"gene_id": "only-in-replication", "stat": 1e12})
+        for side in ("discovery", "replication"):
+            bundle[side]["genes"].reverse()
+            bundle[side]["probes"].reverse()
+        for item in bundle["pathways"]:
+            item["gene_ids"].reverse()
+        frozen2, discovery2, replication2, transfer2 = self.synthetic_results(bundle)
+        self.assertEqual(frozen, frozen2)
+        self.assertEqual(len(frozen["frozen_gene_ids"]), 10)
+        self.assertEqual(frozen["frozen_pathways"][0]["gene_ids"], ["G1", "G2", "G3", "G4"])
+        self.assertEqual(discovery, discovery2)
+        self.assertEqual({**replication, "excluded_extra_gene_count": 1}, replication2)
+        self.assertEqual(transfer, transfer2)
+        self.assertFalse(transfer["promotes_t02_results"])
+
+    def test_missing_measured_member_or_complement_holds_full_family(self):
+        for lost in ("G1", "G10"):
+            with self.subTest(lost=lost):
+                bundle = _make_valid_bundle(include_residuals=True)
+                genes = bundle["replication"]["genes"]
+                genes[:] = [gene for gene in genes if gene["gene_id"] != lost]
+                genes.append({"gene_id": "replacement", "stat": 1.2})
+                _, discovery, rep, transfer = self.synthetic_results(bundle)
+                self.assertEqual([lost], rep["missing_frozen_gene_ids"])
+                self.assertEqual(2, discovery["pathway_bh"]["tested_count"])
+                self.assertEqual(3, rep["pathway_bh"]["family_size"])
+                self.assertEqual(3, rep["pathway_bh"]["missing_count"])
+                for i, row in enumerate(rep["pathways"]):
+                    self.assertEqual(
+                        "held_missing_frozen_genes" if i < 2 else "held_insufficient_genes",
+                        row["disposition"],
+                    )
+                    self.assertEqual(10, row["gene_count"])
+                    self.assertEqual(int(lost == "G1" and i == 0), row["missing_set_size"])
+                    self.assertEqual(1, row["missing_set_size"] + row["missing_complement_size"])
+                    for key in ("t_camera", "p_camera", "p_naive", "q_bh"):
+                        self.assertIsNone(row[key])
+                self.assertEqual(0, transfer["summary"]["matched_tested_pathways"])
+                self.assertIsNone(transfer["summary"]["pathway_direction_concordance"])
+
+    def test_changed_locus_and_duplicate_markers_cannot_run(self):
+        for field, value in (("chrom", "chr9"), ("pos", 1234)):
+            with self.subTest(field=field):
+                bundle = _make_valid_bundle(include_residuals=True)
+                bundle["replication"]["probes"][1][field] = value
+                with self.assertRaisesRegex(ValueError, "coordinate"):
+                    self.synthetic_results(bundle)
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            runner.loads_strict_json(
+                '{"x":{"synthetic_roundtrip_fixture":false,"synthetic_roundtrip_fixture":true}}'
+            )
+
+    def test_zero_direction_does_not_remove_a_test_or_enter_the_direction_denominator(self):
+        _, disc, rep, initial = self.synthetic_results(_make_valid_bundle(include_residuals=True))
+        self.assertEqual(2, initial["summary"]["pathway_direction_denominator"])
+        for d, r in ((0.0, -2.0), (-2.0, -0.0), (0.0, 0.0)):
+            for cohort, t in ((disc, d), (rep, r)):
+                cohort["pathways"][0].update(t_camera=t, p_camera=0.001, q_bh=0.002)
+            transfer = runner.build_transfer_receipt(disc, rep, bh_alpha=0.05)
+            self.assertEqual(2, transfer["summary"]["matched_tested_pathways"])
+            self.assertEqual(1, transfer["summary"]["pathway_direction_denominator"])
+            entry = transfer["pathway_transfer"][0]
+            self.assertIsNone(entry["same_direction"])
+            self.assertFalse(entry["replicated_bh"])
+            self.assertFalse(entry["replicated_nominal"])
+        for key in ("regions", "pathways"):
+            reordered = copy.deepcopy(rep)
+            reordered[key].reverse()
+            with self.assertRaisesRegex(ValueError, "family mismatch"):
+                runner.build_transfer_receipt(disc, reordered, bh_alpha=0.05)
+
     def test_p1_frozen_discovery_regions_preserved_under_replication_probe_loss(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

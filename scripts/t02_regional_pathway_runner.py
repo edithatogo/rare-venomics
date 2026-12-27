@@ -97,6 +97,7 @@ class FrozenRegionDefinition(TypedDict):
     start: int
     end: int
     probe_ids: list[str]
+    probe_positions: list[int]
     discovery_probe_count: int
     discovery_observed_count: int
 
@@ -105,15 +106,19 @@ class FrozenDiscoveryConfig(TypedDict):
     schema_version: int
     work_package_id: str
     scope: str
-    config_origin: Literal["empirical_discovery_lock"]
+    config_origin: Literal["synthetic_discovery_lock"]
     protocol_sha256: str
     discovery_cohort_id: str
     promotes_t02_results: Literal[False]
+    scientific_admission: Literal[False]
+    synthetic_roundtrip_fixture: Literal[True]
     ar1_rho_estimation_method: str
     inter_gene_corr_estimation_method: str
     regional: t02_inf.RegionalInferenceConfig
     pathway: t02_inf.PathwayInferenceConfig
     frozen_regions: list[FrozenRegionDefinition]
+    frozen_gene_ids: list[str]
+    frozen_pathways: list[ValidatedPathway]
 
 
 class CohortRegionRow(TypedDict):
@@ -150,6 +155,8 @@ class CohortPathwayRow(TypedDict):
     gene_count: int
     set_size: int
     complement_size: int
+    missing_set_size: int
+    missing_complement_size: int
     df: int
     mean_inter_gene_corr: float
     vif: float | None
@@ -169,11 +176,15 @@ class CohortInferenceOutput(TypedDict):
     controls: int
     protocol_sha256: str
     promotes_t02_results: Literal[False]
+    scientific_admission: Literal[False]
+    synthetic_roundtrip_fixture: Literal[True]
     total_regions: int
     tested_regions: int
     held_regions: int
     regions: list[CohortRegionRow]
     regional_bh: BHResultSummary
+    missing_frozen_gene_ids: list[str]
+    excluded_extra_gene_count: int
     pathways: list[CohortPathwayRow]
     pathway_bh: BHResultSummary
 
@@ -238,6 +249,8 @@ class TransferReceipt(TypedDict):
     discovery_cohort_id: str
     replication_cohort_id: str
     promotes_t02_results: Literal[False]
+    scientific_admission: Literal[False]
+    synthetic_roundtrip_fixture: Literal[True]
     requires_independent_receiving: Literal[True]
     summary: TransferSummary
     regional_transfer: list[RegionalTransferEntry]
@@ -295,9 +308,19 @@ def dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
     return json.dumps(sanitized, indent=indent, allow_nan=False)
 
 
+def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return result
+
+
 def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
+    """Reject duplicate keys and non-finite constants before interpreting a bundle."""
+    return cast(
+        object,
+        json.loads(raw_text, parse_constant=_reject_json_constant, object_pairs_hook=_unique_keys),
+    )
 
 
 def verify_strict_json_file(path: Path) -> object:
@@ -589,6 +612,7 @@ def freeze_discovery_regions(
                 "start": region["start_bp"],
                 "end": region["end_bp"],
                 "probe_ids": ordered_ids,
+                "probe_positions": [probe_by_id[pid]["pos"] for pid in ordered_ids],
                 "discovery_probe_count": region["probe_count"],
                 "discovery_observed_count": region["observed_count"],
             }
@@ -671,7 +695,18 @@ def freeze_discovery_config(
         discovery["probes"], bin_max_gap_bp=DEFAULT_BIN_MAX_GAP_BP
     )
     ar1_rho = estimate_discovery_ar1_rho(discovery["probes"], bin_max_gap_bp=DEFAULT_BIN_MAX_GAP_BP)
-    mean_corr, corr_method = estimate_discovery_inter_gene_corr(discovery["genes"], pathways)
+    measured = {gene["gene_id"] for gene in discovery["genes"]}
+    # Freeze the measured set and the universe defining its competitive complement.
+    # An annotation that only appears in replication must never enter either.
+    frozen_pathways: list[ValidatedPathway] = [
+        {
+            "pathway_id": path["pathway_id"],
+            "pathway_name": path["pathway_name"],
+            "gene_ids": sorted(measured.intersection(path["gene_ids"])),
+        }
+        for path in pathways
+    ]
+    mean_corr, corr_method = estimate_discovery_inter_gene_corr(discovery["genes"], frozen_pathways)
     regional_cfg = t02_inf.validate_regional_config(
         {
             "bin_max_gap_bp": DEFAULT_BIN_MAX_GAP_BP,
@@ -689,33 +724,36 @@ def freeze_discovery_config(
     return {
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
-        "scope": "T02 discovery-locked empirical inference parameters",
-        "config_origin": "empirical_discovery_lock",
+        "scope": "T02 synthetic discovery-locked parameters",
+        "config_origin": "synthetic_discovery_lock",
         "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
         "discovery_cohort_id": discovery["cohort_id"],
         "promotes_t02_results": False,
+        "scientific_admission": False,
+        "synthetic_roundtrip_fixture": True,
         "ar1_rho_estimation_method": "discovery_within_bin_adjacent_effect_pearson",
         "inter_gene_corr_estimation_method": corr_method,
         "regional": regional_cfg,
         "pathway": pathway_cfg,
         "frozen_regions": frozen_regions,
+        "frozen_gene_ids": sorted(measured),
+        "frozen_pathways": frozen_pathways,
     }
 
 
 def _execute_cohort_inference(
     cohort: ValidatedCohort,
-    pathways: Sequence[ValidatedPathway],
-    regional_cfg: t02_inf.RegionalInferenceConfig,
-    pathway_cfg: t02_inf.PathwayInferenceConfig,
-    frozen_regions: Sequence[FrozenRegionDefinition],
+    config: FrozenDiscoveryConfig,
     *,
     is_replication: bool,
 ) -> CohortInferenceOutput:
     """Execute Brown DMR on frozen discovery regions and CAMERA with full-family BH."""
+    regional_cfg = config["regional"]
+    pathway_cfg = config["pathway"]
+    frozen_regions = config["frozen_regions"]
     probe_by_id = {probe["probe_id"]: probe for probe in cohort["probes"]}
     rho = regional_cfg["ar1_rho"]
     min_probes = regional_cfg["min_probes_per_bin"]
-    held_label = "held_missing_probes" if is_replication else "held_insufficient_probes"
 
     region_rows: list[CohortRegionRow] = []
     region_pvals: list[float | None] = []
@@ -726,6 +764,11 @@ def _execute_cohort_inference(
         missing_ids: list[str] = []
         for orig_idx, pid in enumerate(region["probe_ids"]):
             probe = probe_by_id.get(pid)
+            if probe is not None and (
+                probe["chrom"] != region["chrom"]
+                or probe["pos"] != region["probe_positions"][orig_idx]
+            ):
+                raise ValueError("Probe coordinate differs from the frozen discovery locus")
             if probe is not None and not probe["masked"] and probe["pval"] is not None:
                 present_ids.append(pid)
                 present_indices.append(orig_idx)
@@ -768,6 +811,11 @@ def _execute_cohort_inference(
                 }
             )
         else:
+            held_label = (
+                "held_missing_probes"
+                if is_replication and region["discovery_probe_count"] >= min_probes
+                else "held_insufficient_probes"
+            )
             region_pvals.append(None)
             region_rows.append(
                 {
@@ -804,19 +852,19 @@ def _execute_cohort_inference(
         row["q_bh"] = bh_entry["q_bh"]
         row["bh_q_value"] = bh_entry["q_bh"]
 
-    gene_index = {gene["gene_id"]: idx for idx, gene in enumerate(cohort["genes"])}
-    gene_stats = [gene["stat"] for gene in cohort["genes"]]
+    gene_index = {gid: i for i, gid in enumerate(config["frozen_gene_ids"])}
+    stats = {gene["gene_id"]: gene["stat"] for gene in cohort["genes"]}
+    missing = gene_index.keys() - stats.keys()
+    gene_stats = [] if missing else [stats[gid] for gid in gene_index]
     mean_corr = pathway_cfg["mean_inter_gene_corr"]
 
     pathway_rows: list[CohortPathwayRow] = []
     pathway_pvals: list[float | None] = []
-    for pathway in pathways:
-        set_indices = [gene_index[gid] for gid in pathway["gene_ids"] if gid in gene_index]
-        if (
-            len(gene_stats) >= MIN_PATHWAY_GENES
-            and len(set_indices) >= MIN_PATHWAY_GENES
-            and len(set_indices) < len(gene_stats)
-        ):
+    for pathway in config["frozen_pathways"]:
+        set_indices = [gene_index[gid] for gid in pathway["gene_ids"]]
+        missing_members = len(missing.intersection(pathway["gene_ids"]))
+        eligible = MIN_PATHWAY_GENES <= len(set_indices) < len(gene_index)
+        if eligible and not missing:
             cam = camera_competitive_test(gene_stats, set_indices, mean_corr)
             pathway_pvals.append(cam["p_camera"])
             pathway_rows.append(
@@ -826,6 +874,8 @@ def _execute_cohort_inference(
                     "gene_count": cam["gene_count"],
                     "set_size": cam["set_size"],
                     "complement_size": cam["complement_size"],
+                    "missing_set_size": 0,
+                    "missing_complement_size": 0,
                     "df": cam["df"],
                     "mean_inter_gene_corr": cam["mean_inter_gene_corr"],
                     "vif": cam["vif"],
@@ -843,9 +893,11 @@ def _execute_cohort_inference(
                 {
                     "pathway_id": pathway["pathway_id"],
                     "pathway_name": pathway["pathway_name"],
-                    "gene_count": len(gene_stats),
+                    "gene_count": len(gene_index),
                     "set_size": len(set_indices),
-                    "complement_size": len(gene_stats) - len(set_indices),
+                    "complement_size": len(gene_index) - len(set_indices),
+                    "missing_set_size": missing_members,
+                    "missing_complement_size": len(missing) - missing_members,
                     "df": 0,
                     "mean_inter_gene_corr": mean_corr,
                     "vif": None,
@@ -854,7 +906,9 @@ def _execute_cohort_inference(
                     "t_naive": None,
                     "p_naive": None,
                     "q_bh": None,
-                    "disposition": "held_insufficient_genes",
+                    "disposition": "held_missing_frozen_genes"
+                    if eligible
+                    else "held_insufficient_genes",
                 }
             )
 
@@ -870,17 +924,21 @@ def _execute_cohort_inference(
         "controls": cohort["controls"],
         "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
         "promotes_t02_results": False,
+        "scientific_admission": False,
+        "synthetic_roundtrip_fixture": True,
         "total_regions": len(region_rows),
         "tested_regions": regional_bh["tested_count"],
         "held_regions": regional_bh["missing_count"],
         "regions": region_rows,
         "regional_bh": regional_bh,
+        "missing_frozen_gene_ids": sorted(missing),
+        "excluded_extra_gene_count": len(stats.keys() - gene_index.keys()),
         "pathways": pathway_rows,
         "pathway_bh": pathway_bh,
     }
 
 
-def _build_transfer_receipt(
+def build_transfer_receipt(
     discovery: CohortInferenceOutput,
     replication: CohortInferenceOutput,
     *,
@@ -893,6 +951,8 @@ def _build_transfer_receipt(
     bh_rep_regions = 0
 
     for d_reg, r_reg in zip(discovery["regions"], replication["regions"], strict=True):
+        if d_reg["region_id"] != r_reg["region_id"]:
+            raise ValueError("Regional family mismatch")
         disc_p = d_reg["p_brown"]
         disc_q = d_reg["q_bh"]
         rep_p = r_reg["p_brown"]
@@ -903,7 +963,7 @@ def _build_transfer_receipt(
             and disc_p is not None
             and rep_p is not None
         )
-        if r_reg["status"] != "tested":
+        if r_reg["status"] == "held_missing_probes":
             transfer_status = "held_missing_probes"
         elif d_reg["status"] != "tested":
             transfer_status = "held_discovery_insufficient_probes"
@@ -957,6 +1017,8 @@ def _build_transfer_receipt(
     bh_rep_pathways = 0
 
     for d_path, r_path in zip(discovery["pathways"], replication["pathways"], strict=True):
+        if any(d_path[k] != r_path[k] for k in ("pathway_id", "set_size", "complement_size")):
+            raise ValueError("Pathway family mismatch")
         disc_t = d_path["t_camera"]
         disc_p = d_path["p_camera"]
         disc_q = d_path["q_bh"]
@@ -968,8 +1030,9 @@ def _build_transfer_receipt(
         )
         same_direction: bool | None
         entry_denom: int
-        if both_tested and disc_t is not None and rep_t is not None:
+        if both_tested:
             matched_tested_pathways += 1
+        if both_tested and disc_t is not None and rep_t is not None and disc_t != 0 and rep_t != 0:
             same_direction = (disc_t > 0.0) == (rep_t > 0.0)
             entry_denom = 1
             dir_denom += 1
@@ -1023,6 +1086,8 @@ def _build_transfer_receipt(
         "discovery_cohort_id": discovery["cohort_id"],
         "replication_cohort_id": replication["cohort_id"],
         "promotes_t02_results": False,
+        "scientific_admission": False,
+        "synthetic_roundtrip_fixture": True,
         "requires_independent_receiving": True,
         "summary": {
             "bh_alpha": bh_alpha,
@@ -1113,7 +1178,6 @@ def run_qualify_synthetic(
     )
     # Lock empirical correlation parameters and RegionBins strictly from discovery BEFORE replication.
     frozen_config = freeze_discovery_config(discovery, pathways)
-    frozen_regions = frozen_config["frozen_regions"]
 
     replication = _parse_cohort(
         bundle.get("replication"),
@@ -1125,21 +1189,15 @@ def run_qualify_synthetic(
 
     discovery_results = _execute_cohort_inference(
         discovery,
-        pathways,
-        frozen_config["regional"],
-        frozen_config["pathway"],
-        frozen_regions,
+        frozen_config,
         is_replication=False,
     )
     replication_results = _execute_cohort_inference(
         replication,
-        pathways,
-        frozen_config["regional"],
-        frozen_config["pathway"],
-        frozen_regions,
+        frozen_config,
         is_replication=True,
     )
-    transfer_receipt = _build_transfer_receipt(
+    transfer_receipt = build_transfer_receipt(
         discovery_results,
         replication_results,
         bh_alpha=frozen_config["regional"]["bh_alpha"],

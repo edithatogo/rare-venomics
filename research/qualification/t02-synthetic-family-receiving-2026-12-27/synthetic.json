@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic selected40 qualification only",
+  "python": "Python 3.15.2",
+  "tests": 104,
+  "source_tree": "a4b8ae7fe285e70d1a38d4ed4a5d0939658ebc4b",
+  "protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+  "bundle_sha256": "353d321449287540a7b8f1d658c92fff1d1d7f6c860d20e930dc0047188d7a45",
+  "synthetic_roundtrip_fixture": true,
+  "promotes_scientific_milestone": false,
+  "promotes_t02_results": false,
+  "all_checks_passed": true,
+  "files": [
+    {
+      "path": "discovery-results.json",
+      "bytes": 7890,
+      "sha256": "90da996cf59a20ece50b505144d2bb51ef1f883e327c89efa8ebf992657227ce"
+    },
+    {
+      "path": "frozen-discovery-config.json",
+      "bytes": 3170,
+      "sha256": "2b1592d7aa587e4675753eb97cd0cc926f2e9b4bf9bb5970b2a50798fa4fee93"
+    },
+    {
+      "path": "replication-results.json",
+      "bytes": 7581,
+      "sha256": "85f074155a13d144b9c99ae29f45bab9ff3f05779ae67add114724c761857b3c"
+    },
+    {
+      "path": "transfer-receipt.json",
+      "bytes": 5187,
+      "sha256": "59c8efa6047f2b3d56327acc11ada57c154ff725e80058f2c54a21a0f53fa82a"
+    }
+  ],
+  "scientific_admission": false,
+  "checks": [
+    "synthetic_fixture_labeled",
+    "qualify_synthetic_exit_zero",
+    "required_runner_outputs_present",
+    "strict_json_verified",
+    "non_promotion_preserved",
+    "execution_manifest_provenance",
+    "sealed_fixture_replay",
+    "discovery_frozen_region_membership",
+    "discovery_frozen_competitive_family",
+    "explicit_held_missing_probes_preserved"
+  ],
+  "summary": {
+    "bh_alpha": 0.05,
+    "total_regions": 5,
+    "tested_regions": 2,
+    "held_regions": 3,
+    "discovery_tested_regions": 3,
+    "replication_tested_regions": 2,
+    "matched_tested_regions": 2,
+    "nominal_replicated_regions": 2,
+    "bh_replicated_regions": 1,
+    "discovery_tested_pathways": 2,
+    "replication_tested_pathways": 0,
+    "matched_tested_pathways": 0,
+    "pathway_same_direction_count": 0,
+    "pathway_direction_denominator": 0,
+    "pathway_direction_concordance": null,
+    "nominal_replicated_pathways": 0,
+    "bh_replicated_pathways": 0
+  },
+  "regional_transfer": {
+    "tested": 2,
+    "held_missing_probes": 1,
+    "held_discovery_insufficient_probes": 2
+  },
+  "pathway_families": {
+    "discovery": {
+      "tested": 2,
+      "held_insufficient_genes": 1
+    },
+    "replication": {
+      "held_missing_frozen_genes": 2,
+      "held_insufficient_genes": 1
+    }
+  }
+}
