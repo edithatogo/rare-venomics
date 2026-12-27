@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Check the fixed Queensland aggregate source identified in issue #461 through the existing public intake. Preserve every reviewed original and the separate inventories of partial, failed and unapproved sources. Keep science, disclosure and release decisions independent.",
+  "objective": "Qualify the twelve fixed PXD016503 original objects through the existing native catalogue and receiving workflow, and repair the two observed QISU metadata compatibility defects. Preserve exact source, byte, rights and disclosure evidence, independent outcomes and the remaining complete-backup conditions.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -11,7 +11,7 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "feat/qisu-public-context-20261227",
+  "branch": "archive/t09-fixed-source-qualification-20261227",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -61,7 +61,12 @@
     "Refresh the declared hashes for the archive and PRIDE files. Add the existing rare disease publisher so the inventory names all 14 direct Python modules. Preserve all three historical finding dispositions. The PRIDE review cites the earlier source. The assurance workflow was manually disabled and no new scan result is claimed.",
     "PR 493 received at d566ee6423b7634897b23cbae07444288db9d25e. All 15 changed blobs matched. Run 51981760321 passed all 44 checks. The registered publisher 51981760383 verified 354 distinct Bronze objects. The manual archive run 51970944855 verified the same 31 originals in the five preservation releases. None of the 18 source inventories is complete.",
     "Read-only run 51981918396 matched 20 text files totalling 2,300,125 bytes. The 18 approved files had no new flags. The stricter field check was incomplete on both withheld files. The earlier reader recorded 12 populated fields there. Both stay excluded. There was no transfer or new disclosure approval.",
-    "For QISU-INJURY-1999-2013 verify the two fixed CKAN records, source-specific rights, the bounded workbook check and separate current original and historical portal-cache outcomes. Keep explicit source or transport holds. Require a protected-main read-only observation before making claims about current availability. Independently check both earlier public-context archives for #460."
+    "For QISU-INJURY-1999-2013 verify the two fixed CKAN records, source-specific rights, the bounded workbook check and separate current original and historical portal-cache outcomes. Keep explicit source or transport holds. Require a protected-main read-only observation before making claims about current availability. Independently check both earlier public-context archives for #460.",
+    "Receive the exact twelve-object PXD016503 declaration from native metadata run 51791614965: six RAW and six SEARCH objects, 1,900,055,265 declared bytes. Require the complete projected array, every original record, exact project response, reviewed CC0 field and nonhuman venom-only classification before any payload request. Preserve unlabelled provider checksum algorithms and independently observed SHA-256.",
+    "Use only the existing acquisition helper and discovery metadata job for the explicit default-off qualifier. Keep fixed provider routes, exact source sizes, sequential temporary originals, the 4 GB selected-byte ceiling, 2 GB disk reserve, a real 15-minute wall-clock interruption and complete retry-byte accounting. Emit only the bounded receipt and clean all temporary originals and provider caches.",
+    "Preserve QISU run 52092916707 as a held observation. Repair only the observed historical-locator/resolved-target correspondence and exact CC-BY-3.0 alias. Reject differing resource declarations, unreviewed destinations, changed edition or conflicting rights. Require new hosted observations after source receiving; retain workbook-specific rights and publication holds.",
+    "Preserve PR 501's verified thirteen-object native archive and the independently received five-release/31-original and 51-release/354-distinct-Bronze transfer receipts. Do not repeat unchanged transfers or count new byte qualification as publication. Keep issue 398 and T09.complete_dataset_backup open for incomplete inventories, per-file decisions and private reference conditions.",
+    "Receive this combined increment through independent source and test review, actual installed-hook replay, unchanged applicable hosted gates and receiving-main verification. Keep the PR 509 shared assurance repair with its incumbent and preserve all historical failed observations."
   ],
   "context": [
     "AGENTS.md",
@@ -90,7 +95,11 @@
     "conductor/tracks.md",
     "conductor/tracks/t08-graphrag-factorial/plan.md",
     "research/registries/discovery-intake-latest.json",
-    ".github/opengrep-reviewed-findings.json"
+    ".github/opengrep-reviewed-findings.json",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/README.md",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/review.json",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-context.json"
   ],
   "writers": [
     {
@@ -171,7 +180,8 @@
         "research/qualification/qisu-context-2026-12-27/qualification.json",
         "research/qualification/qisu-context-2026-12-27/review.json",
         "scripts/qisu_public_source.py",
-        "scripts/tests/test_qisu_public_source.py"
+        "scripts/tests/test_qisu_public_source.py",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/"
       ]
     }
   ],
@@ -601,7 +611,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "bdbe3a8d33a77b719068f26f6c7739ffc5f27eb0b00e8c20880dbf93024e0c43"
+      "sha256": "4ac7f6bb83d690dbe922da6a48d60421f3be1283cb8cb612b528b0b90bc73ebc"
     },
     {
       "kind": "execution",
@@ -686,7 +696,7 @@
     {
       "kind": "implementation",
       "path": "scripts/acquisition_batch.py",
-      "sha256": "d6ed25abce32338f06e6a14807638b46a59ee0033c354c4855a3be6d6ae1261c"
+      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
     },
     {
       "kind": "implementation",
@@ -696,7 +706,7 @@
     {
       "kind": "implementation",
       "path": "scripts/pmc_supplement_members.py",
-      "sha256": "875485e6fcfa9b98ae1240d357ac5b89af3e7a0d55d15b6aa942403b34ca532b"
+      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
     },
     {
       "kind": "implementation",
@@ -902,6 +912,46 @@
       "kind": "execution",
       "path": "research/qualification/qisu-context-2026-12-27/qualification.json",
       "sha256": "d94834f030940842b89c078aec98d7acd097db143af70165b948d62952e80ca8"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/bronze_source_inventory.py",
+      "sha256": "5943e74657aaabebe6452c1a3fb14ff339602444f17fce1ffc290ead240e9fea"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "sha256": "c4950d623dd46324e3302b5f29f7ec4c979dff5d01532489509eff86a8492cfc"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/qisu_public_source.py",
+      "sha256": "e60753ec20699b5a04aba21a154eb5c79c4cfaa56312e85a1caeee175caad355"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_qisu_public_source.py",
+      "sha256": "71478c0f31104ddf261e19291f8ea339b3d6aec2fa28f4d81dc86a5a8d8e4c88"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/README.md",
+      "sha256": "e7b54b3dcf9471228f52b1ac84f541efeb480428cc100507b98d83061f849731"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-context.json",
+      "sha256": "e1bec0ceb1fbf061181e7383dbfc60e12233f5e54fdce379d356dccb8f05b551"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/review.json",
+      "sha256": "76655a8bbe57add43305b1c2b50715f3103b5e2524e795f44d47485a33788e02"
     }
   ],
   "exclusions": [
@@ -964,7 +1014,8 @@
     "Following PR 496, root transfers only .github/opengrep-reviewed-findings.json to T08 for the Gold adapter source digest. No change to Bronze acquisition, analysis gates or reviewed findings. The shared publisher evidence also binds the new Gold dry receipt argument. All non-Gold jobs retain their original bytes.",
     "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds.",
     "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
-    "QISU is one of 40 public catalogue entries under #461 and cannot change the fixed 18-source denominator under #398. No publishing, participant processing, linkage, resource substitution, contact disclosure, release approval or inference. The previous T09 candidate #493 and the shared publisher retain their original scope. New ownership is limited to these inputs and the three affected package records."
+    "QISU is one of 40 public catalogue entries under #461 and cannot change the fixed 18-source denominator under #398. No publishing, participant processing, linkage, resource substitution, contact disclosure, release approval or inference. The previous T09 candidate #493 and the shared publisher retain their original scope. New ownership is limited to these inputs and the three affected package records.",
+    "27 December 2026 continuation: the existing T09/root writer retains its inventory, acquisition, PMC coupling, QISU, discovery workflow, tests and T09 record. Reserve only the new fixed-source qualification directory. No T08 reconciliation directory, peer package record, assurance workflow, release manifest, pipeline or scientific consumer is changed. Preserve every historical receipt and the separate ownership and acceptance boundaries of active PRs 509, 510 and 511."
   ],
   "pull_request": null
 }

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed-source byte qualification through existing T09 receivers",
+  "base_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+  "reviewed_pxd_revision": "eed2cf92968dfce1e01a9a6c2e5d3ab3cb2c9aea",
+  "reviewed_pxd_tree": "8fdccde1ce7fa689ecf724803c8632f9dbd4ee3a",
+  "implementation": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 42403,
+      "sha256": "5943e74657aaabebe6452c1a3fb14ff339602444f17fce1ffc290ead240e9fea"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "size_bytes": 27588,
+      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "size_bytes": 19737,
+      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 19633,
+      "sha256": "4ac7f6bb83d690dbe922da6a48d60421f3be1283cb8cb612b528b0b90bc73ebc"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 83462,
+      "sha256": "c4950d623dd46324e3302b5f29f7ec4c979dff5d01532489509eff86a8492cfc"
+    },
+    {
+      "path": "scripts/qisu_public_source.py",
+      "size_bytes": 18180,
+      "sha256": "e60753ec20699b5a04aba21a154eb5c79c4cfaa56312e85a1caeee175caad355"
+    },
+    {
+      "path": "scripts/tests/test_qisu_public_source.py",
+      "size_bytes": 23884,
+      "sha256": "71478c0f31104ddf261e19291f8ea339b3d6aec2fa28f4d81dc86a5a8d8e4c88"
+    }
+  ],
+  "source_evidence": {
+    "source_id": "PXD016503",
+    "contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "metadata_run": 51791614965,
+    "artifact_id": 17850522824,
+    "selected_objects": 12,
+    "selected_bytes": 1900055265,
+    "whole_source_completeness_established": false,
+    "project_rights": "Creative Commons Public Domain (CC0)",
+    "rights_scope": "Exact reviewed provider project declaration; separate file-content and disclosure decisions remain pending",
+    "provider_checksum_algorithm": null,
+    "comparison": "Preselected SHA-1 compatibility comparison and fresh observed SHA-256; no inferred provider algorithm"
+  },
+  "reviewers": [
+    {
+      "agent": "/root/t09_scope_review",
+      "role": "Source inventory, provider contract and authored regression tests",
+      "source_review": "Exact original 12-object projection and archive baseline checked from bounded hosted receipts",
+      "tests_authored": 20,
+      "tests_preexisting": 24,
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent source, repair and test review",
+      "reviewed_revision": "eed2cf92968dfce1e01a9a6c2e5d3ab3cb2c9aea",
+      "status": "approved_for_pxd_source_and_test_scope",
+      "remaining_actionable_findings": 0,
+      "hosted_tests_executed_by_reviewer": false
+    },
+    {
+      "agent": "/root",
+      "role": "Integrator and source-binding verification",
+      "source_sha256_method": "Standard-library hashing of connector-returned source strings held in RAM",
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Actual QISU metadata diagnosis and bounded compatibility repair",
+      "source_metadata": {
+        "run_id": 52092916707,
+        "package_bytes": 5225,
+        "package_sha256": "e55d2777c522783b6129d40e14c44dcb2827327aaaa437846c028a7086533697",
+        "resource_bytes": 2350,
+        "resource_sha256": "18d406b0abd14bdb5311b6476a86a57c67321b116353acaf7816649ff6575ddd"
+      },
+      "authored_revision": "58a01b860a05b565bd498ec427f3375e84659b73",
+      "tests_added": 4,
+      "tests_preexisting": 10,
+      "workbooks_requested": false,
+      "local_project_execution": false
+    },
+    {
+      "agent": "/root/t09_native_receiving",
+      "role": "Independent combined source approval including QISU and its type repair",
+      "reviewed_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+      "reviewed_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "source_review_only": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "PXD-P2-01",
+      "severity": "P2",
+      "finding": "A read deadline checked after a blocking call could overrun the qualification wall-clock budget",
+      "resolution": "A bounded Linux real-time alarm interrupts blocking work and restores the previous signal handler; an existing timer is rejected without replacement",
+      "fixed_revision": "fa40a7ff3189195a1d0eef51e8e0135d258a8520",
+      "independently_reviewed": true,
+      "regression": "Actual hosted Linux alarm tests, including interruption of a synthetic blocking transfer"
+    },
+    {
+      "id": "PXD-P2-02",
+      "severity": "P2",
+      "finding": "A failed retry could delete an earlier partial file and hide transferred bytes",
+      "resolution": "An optional numeric observer in the existing transport counts every returned chunk across each attempt before rejection or write; final file size is recorded separately",
+      "fixed_revision": "fa40a7ff3189195a1d0eef51e8e0135d258a8520",
+      "independently_reviewed": true,
+      "regression": "Real transport against invented responses preserves partial-first-attempt bytes after retry deletion and oversized-chunk rejection"
+    },
+    {
+      "id": "PXD-BINDING-01",
+      "finding": "The PMC receiver binds the current acquisition helper independently of its historical reference",
+      "resolution": "Only CURRENT_ACQUISITION_SHA256 follows the reviewed helper; the historical BINDINGS value and original receipts remain unchanged",
+      "fixed_revision": "436ec80f59a53b94f9f7076fb74e6c5a1a5bbdd9",
+      "current_helper_sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624",
+      "historical_helper_sha256": "1d14841db968aedf71e8cd0b86d3f293446ccd2521717895a43c721c3444958b",
+      "independently_reviewed": true
+    },
+    {
+      "id": "QISU-COMPAT-01",
+      "finding": "The inspector compared the provider's historical metadata locator to the resolved asset URL; its fixture did not use the observed metadata representation",
+      "resolution": "Accept only the exact historical locator with the exact fixed HTTPS archiver target in both matching resource views, or the already supported direct HTTPS locator; reject conflicting declarations and keep actual requests fixed",
+      "fixed_revision": "58a01b860a05b565bd498ec427f3375e84659b73"
+    },
+    {
+      "id": "QISU-COMPAT-02",
+      "finding": "The actual CC-BY-3.0 package identifier was absent from the lowercase-only source allowlist",
+      "resolution": "Add only that observed alias, preserve the raw identifier and existing licence title, URL, resource-consistency and publication holds",
+      "fixed_revision": "58a01b860a05b565bd498ec427f3375e84659b73"
+    },
+    {
+      "id": "QISU-TYPE-01",
+      "finding": "Independent review identified likely strict-type unknown dictionary narrowing after archive validation; no CI failure was asserted",
+      "resolution": "Use the existing cast import to type the already validated archive declaration before the target lookup",
+      "fixed_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+      "runtime_behavior_changed": false,
+      "independently_reviewed": true
+    }
+  ],
+  "execution": {
+    "authored_test_status": "not_yet_executed",
+    "repository_execution_location": "GitHub Actions only",
+    "local_repository_or_dataset_retention": false,
+    "candidate_native_hook": null,
+    "receiving_main": null,
+    "live_payload_observation": null
+  },
+  "required_next_evidence": [
+    "Current-base installed-hook replay and applicable hosted gates",
+    "Receiving-main source and gate verification",
+    "Explicit fixed-source hosted observation with original receipts"
+  ],
+  "publication": false,
+  "disclosure_approved": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false,
+  "reviewed_combined_source_revision": "6d3eebba024bceb4d9abb2b2ac2a2c33af79b3d0",
+  "reviewed_combined_source_tree": "77c5d4827e72641b4aa15cecac14697e78b9b293"
+}
