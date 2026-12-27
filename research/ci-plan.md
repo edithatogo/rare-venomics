@@ -180,7 +180,7 @@ The received privacy installer uses an isolated **CPython 3.15.1** environment,
 including its version-bound Presidio wheels and source-pinned PyYAML 6.0.4.
 The canonical verification driver, publisher tools and their frozen commands
 remain on Python **3.15.2**. The hook passes the separately configured privacy
-interpreter to the scanner. The 20 December producer used a 232 KiB review registry bound.
+interpreter to the scanner. The 20 December registry limit was 232 KiB.
 Gitleaks 8.30.1, the isolated installer and the existing runtime pins remain
 unchanged for the current adoption.
 
