@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "advisory-public-outcome-2026-12-27",
+  "candidate_revision": "2b8e908b5a108c3783b95216033dbab2cc6eb01f",
+  "base_revision": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+  "candidate_kind": "Result, interpretation and plan on the verified receiving source. Later package metadata has a separate identity.",
+  "reviewed_sources": {
+    "conductor/tracks/t00-advisory-reranker/plan.md": "453001c15964563c1a84565c20e0f314210f9ba22a1247d5bc6b928a7d3b8e92",
+    "research/qualification/advisory-public-2026-12-27/decision.md": "4e0d1615b8aefeee7da8a32408ff92bb1a8b4eb638edcfee680509b7b19f7c8b",
+    "research/qualification/advisory-public-2026-12-27/receiving.json": "347cbc26693afbc38a78e2592529e6bbb90651c068099c996b29980503631ec7"
+  },
+  "reviewed_patch_sha256": "bf0fa1cacc27c90b141c56b86323200b2c2b32f221efb0ee96fb27ca5939ea9a",
+  "tracked_diff_sha256": "7a999e4e145aa8cb5f69b98d9f752faeb13e2d9cbdc40cb60a0eaa4de0c38dff",
+  "scope": "Retrospective ranking agreement and decision to retain deterministic and lexical precedence. No quality or deployment qualification.",
+  "evidence": [
+    "decision.md",
+    "receiving.json",
+    "protocol.json",
+    "review.json"
+  ],
+  "receiving": {
+    "pr": 505,
+    "revision": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+    "tree": "cc9d48768fd2c66b9b9251949a1a8fd018f7d225",
+    "changed_blobs": 14,
+    "strict_pull_request": 52073312439,
+    "strict_main": 52075173471,
+    "checks": 44,
+    "advisory_main": 52075173358,
+    "public_panel": 52075612067
+  },
+  "execution_mode": "Two separate read-only agent reviews of retained evidence, from a shared model family. Neither reviewer supplied the original blind judgments. No new model execution or human review.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Recomputed ranks and metrics from the saved rankings and judgments for all kinds and splits. Verified the five member digests."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Matched main, provider receipt, 24 members, 17 bootstrap source files, frozen inputs, all metrics and process diagnostics. No fresh provider verification."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Verified the provider, checkout, tree, successful step and original archive. Replayed the three comparisons offline and checked counts from the saved ranks."
+    }
+  ],
+  "findings": [
+    {
+      "id": "AP1",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Are the denominators independent and complete?",
+      "evidence": "receiving.json",
+      "observation": "The 13 cases contribute 39 judgments. The shared baseline is identical in each pair. All four methods rank items on all nine explicit negatives.",
+      "interpretation": "The counts support descriptive agreement. They cannot establish calibrated abstention or utility.",
+      "recommended_action": "Retain all six unresolved judgments and measure maintainer feedback separately.",
+      "status": "resolved"
+    },
+    {
+      "id": "AP2",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can the retrospective cohort justify a label writer?",
+      "evidence": "decision.md",
+      "observation": "The inventory postdates the cases and the reranker truncated most pairs. Reviewers share a model family.",
+      "interpretation": "A ranking improvement could reflect identifiers, later terminology or shared bias.",
+      "recommended_action": "Keep the lexical default. Leave automatic action off and require independent future evidence.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "Retain both encoder and reranking comparisons as optional read-only evaluations. No new comparator, default routing change, threshold fit or labeling.",
+  "adversarial_findings": [
+    "A denominator restricted to positives would hide all nine negative failures.",
+    "Counting the baseline three times would overstate the number of independent observations."
+  ],
+  "strongest_alternative_explanation": "The four held-out snapshots can contain package names and terminology captured later by the catalogue. Reviewers can share errors.",
+  "attempted_falsification": [
+    "Reconcile the paired baseline and recompute all outcomes by split and kind from relevant sets and saved rankings.",
+    "Match retained evidence, process scope, truncation, provider source and false activation flags."
+  ],
+  "decision_impact": "Record the observed panel. Keep independent quality and activation open.",
+  "limitations": [
+    "No human reference, independently authenticated historical freeze or corrections.",
+    "Static reviewer checks used retained evidence. The integrator checked the live provider."
+  ]
+}

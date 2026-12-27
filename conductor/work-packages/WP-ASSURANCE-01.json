@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Receive the frozen public advisory comparison and the separate small-model retrieval prerequisite. Reconcile earlier public input checks without granting label, clinical or release authority. Preserve the wider A01 through A08 boundaries.",
+  "objective": "Receive the public advisory comparison and keep package search within existing input bounds. Preserve complete source identity, deterministic rules and the wider A01 through A08 obligations.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,7 +13,7 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "feat/frozen-advisory-comparison-20261227",
+  "branch": "fix/bounded-advisory-package-views-20261227",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -61,7 +61,8 @@
     "Version 2 manifest checks bind mode, canonical package and exact digest. Reject conflicting nested rights, incomplete track coverage, unguarded overlaps, safety violations and ambiguous JSON. Preserve full qualification controls, historical outputs, reviewed public-only formats and the separate T02 scope.",
     "Require the protected main-only T05 metadata mode to use four fixed GEO requests, five OLS identity checks and the reviewed human pathway. Reject conflicting transport, sample and reference identity. Verify exact output inventory, aggregate denominators, provenance and all hold flags before crediting a refresh.",
     "After the failed live run 52066925227, check the top-level Reactome class using both identifiers, parent type, human species and exact name. Require bounded diagnostics, all negative controls, protected checks and a new source-bound manual dispatch for any successful public metadata receipt.",
-    "The bounded public engineering panel covers 13 cases in ten families, five immutable inputs, four methods and three comparisons to one baseline. Check all 39 decisions and retain unavailable observations. Receive source-bound read-only hosted execution and replay before reporting agreement. Hold maintainer utility, independent quality and any automatic label policy."
+    "The bounded public engineering panel covers 13 cases in ten families, five immutable inputs, four methods and three comparisons to one baseline. Check all 39 decisions and retain unavailable observations. Receive source-bound read-only hosted execution and replay before reporting agreement. Hold maintainer utility, independent quality and any automatic label policy.",
+    "Compare the 13 frozen cases and report disagreements, resource costs, nonempty suggestions on negatives and the retention decision. Reproduce the earlier overlong public package failure and check the current revision. Preserve the full source digest, whole entries, both advisory paths, unmodified standalone dense text, strict input bounds and the frozen comparison. Reconcile both advisory catalogues with the read-only observer policy."
   ],
   "context": [
     "AGENTS.md",
@@ -326,7 +327,16 @@
         "research/qualification/advisory-public-2026-12-27/snapshot.json",
         "scripts/advisory_public_snapshot.py",
         "scripts/advisory_reranker.py",
-        "scripts/tests/test_advisory_public_snapshot.py"
+        "scripts/tests/test_advisory_public_snapshot.py",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/advisory-package-view-2026-12-27/README.md",
+        "research/qualification/advisory-package-view-2026-12-27/qualification.json",
+        "research/qualification/advisory-package-view-2026-12-27/review.json",
+        "research/qualification/advisory-public-2026-12-27/decision.md",
+        "research/qualification/advisory-public-2026-12-27/receiving.json",
+        "research/qualification/advisory-public-2026-12-27/result-review.json",
+        "scripts/dense_retrieval.py"
       ]
     },
     {
@@ -675,6 +685,36 @@
       "kind": "execution",
       "path": "research/qualification/advisory-public-2026-12-27/qualification.json",
       "sha256": "592dec3a7a47a50f0c8bc3d18261457f5872b0134f12d8e7fc3c014cf24c585c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/advisory-package-view-2026-12-27/README.md",
+      "sha256": "e29d911d733cc9a796438c1331cf4d7aa39a5e0dddd172b2151884b1dcc9d89d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/advisory-package-view-2026-12-27/review.json",
+      "sha256": "954e76e227187e05a90f46409000124d62552eaf1032b4044d3cc7d812b41013"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/advisory-package-view-2026-12-27/qualification.json",
+      "sha256": "d720f9825ceb2baed82d5fbf7be9d69d43b771a4f4857429a4d400042d507024"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/advisory-public-2026-12-27/decision.md",
+      "sha256": "4e0d1615b8aefeee7da8a32408ff92bb1a8b4eb638edcfee680509b7b19f7c8b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/advisory-public-2026-12-27/result-review.json",
+      "sha256": "43d81833374e7ad55d43806f1fc456e68e63a1b7c9756b23ff7c3a49edbe2f5a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/advisory-public-2026-12-27/receiving.json",
+      "sha256": "347cbc26693afbc38a78e2592529e6bbb90651c068099c996b29980503631ec7"
     }
   ],
   "exclusions": [
@@ -747,6 +787,7 @@
     "Received PR #504 at 2abdd6107aadcbef25aae3a9d5d8f90ba5a22612, tree 262d00e3d6e2ee8750210ebe78b9da1fefaff8fb. Native and hosted Strict PR 52069206434 and main 52070999143 verified all six changed files. Each qualification archive had 25 files across nine offline stages. After live OLS4 transport failure 52071049020 with no artifact, protected run 52071224088 produced four checked files (archive SHA-256 5f3b967e08860c4dfb4b761111bc2dc528419203ae0542bebdf3d99ccbf50b48). All ten requests succeeded for four GEO series, five OLS4 terms and one human Reactome pathway. Methylation BioSample coverage was absent for Sotos (7 records vs 25 RNA) and ADNP (57 vs 36). Both overlaps remain unknown. No participant linkage or scientific admission.",
     "The public comparison uses reviewed repository engineering metadata only on an explicit protected-main dispatch. It cannot alter triage, scientific readiness, access terms or the earlier public qualification controls. The separate shared pilot does not qualify the gated biomedical encoder.",
     "27 December 2026. Received PR #505 engineering changes at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. All 14 changed blobs matched. PR Strict 52073312439 verified the native hook. Main Strict 52075173471 matched the same tree and all 44 checks. The other engineering runs 52075173353, 52075173355, 52075173358, 52075173400, 52075173439, 52075173653 succeeded. Protected dispatch 52075612067 succeeded and reported artifact 17962921080. Assurance retains the comparison and all qualification decisions. Preserve the failed dispatches 52066925227 and 52071049020. Publisher 52070999114 on the earlier #504 verified 354 Bronze objects and left full source coverage unresolved.",
-    "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance."
+    "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
+    "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only."
   ]
 }

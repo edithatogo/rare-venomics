@@ -200,7 +200,7 @@ def _candidate(value: object, *, package: bool = False) -> dict[str, Any]:
         "id": _identifier(record.get("id"), "candidate.id"),
         "kind": kind,
         "title": _text(record.get("title"), "candidate.title", 500),
-        "text": _text(record.get("text"), "candidate.text", 16000),
+        "text": _text(record.get("text"), "candidate.text", dense.ADVISORY_TEXT),
         "labels": _labels(record.get("labels", [])),
         "paths": _paths(record.get("paths", []), "candidate.paths", 512),
         "references": _strings(record.get("references", []), "candidate.references", 128),
@@ -283,18 +283,21 @@ def _packages(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
             if not all(map(literal_reservation, paths)):
                 raise ValueError("Expected literal package paths")
             owned_paths.extend(paths)
+        text, view = dense.advisory_package_text(objective, acceptance)
         candidate = _candidate(
             {
                 "id": f"package:{package_id}",
                 "kind": "package",
                 "title": package_id,
-                "text": objective + ("\n" + "\n".join(acceptance) if acceptance else ""),
+                "text": text,
                 "paths": sorted(set(owned_paths)) if status in ACTIVE_STATUSES else [],
                 "references": [package_id, *milestones],
                 "package_status": status,
             },
             package=True,
         )
+        if view:
+            candidate["advisory_view"] = view
         candidates.append(candidate)
         sources.append(
             {
@@ -403,7 +406,8 @@ def _match_dense_corpus(
         if candidate["kind"] == "package":
             source = sources[candidate["id"]]
             if (
-                document.get("source_path") != source["path"]
+                document.get("advisory_view") != candidate.get("advisory_view")
+                or document.get("source_path") != source["path"]
                 or document.get("source_sha256") != source["sha256"]
             ):
                 raise ValueError("Dense package source bytes changed during preparation")
@@ -422,7 +426,7 @@ def prepare_dense_inputs(
     eligible = {row["id"] for row in baseline["items"] if not row["rules"]["skip_model"]}
     if not eligible or not (baseline["package_sources"] or catalogue["candidates"]):
         return None
-    corpus = dense.build_corpus(root, path if catalogue["candidates"] else None)
+    corpus = dense.build_corpus(root, path, advisory=True)
     packages, _ = _packages(root)
     candidates = [_candidate(value) for value in catalogue["candidates"]] + packages
     _match_dense_corpus(corpus, candidates, baseline["package_sources"])
@@ -487,6 +491,11 @@ def prepare(
         corpus, queries = inputs
         _match_dense_corpus(corpus, candidates, package_sources)
         retrieval = dense.retrieve(corpus, queries, dense_embeddings, top_k=len(candidates))
+    views = {
+        package["id"]: package.pop("advisory_view")
+        for package in packages
+        if "advisory_view" in package
+    }
     documents = {
         candidate["id"]: _tokens(candidate["title"] + "\n" + candidate["text"])
         for candidate in candidates
@@ -598,6 +607,7 @@ def prepare(
         "catalogue_sha256": json_sha256(catalog),
         "packages_sha256": json_sha256(package_sources),
         "package_sources": package_sources,
+        **({"package_views": views} if views else {}),
         "advisory_only": True,
         "input_scope": "caller_supplied_current_text",
         "top_k": top_k,
@@ -696,6 +706,12 @@ def validate_request(request: object) -> dict[str, Any]:
             raise ValueError("Duplicate package source")
         source_ids.add(source_id)
         source_paths.add(path)
+    if "package_views" in result:
+        views = _object(result["package_views"], "package views")
+        if not views or not set(views) <= source_ids:
+            raise ValueError("Advisory views require bound package sources")
+        for view in views.values():
+            dense.validate_package_view(view)
     items: list[dict[str, Any]] = []
     count = 0
     for raw in _list(result.get("items"), "request.items", MAX_ITEMS):
@@ -870,6 +886,8 @@ def finish(request: dict[str, Any], score_receipt: dict[str, Any] | None = None)
         "model": model,
         "items": items,
     }
+    if "package_views" in req:
+        result["package_views"] = req["package_views"]
     if "dense_retrieval" in req:
         result["dense_retrieval"] = req["dense_retrieval"]
     return result

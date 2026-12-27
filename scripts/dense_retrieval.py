@@ -23,6 +23,7 @@ MAX_PACKAGE_BYTES = 128 * 1024
 MAX_DOCUMENTS = 512
 MAX_QUERIES = 32
 MAX_TEXT = 32000
+ADVISORY_TEXT = 16000
 MAX_DIMENSIONS = 2048
 SCOPE = "development_queries_from_public_packages"
 ADVISORY_SCOPE = "development_advisory_snapshots"
@@ -133,9 +134,10 @@ def _ids(value: Any, maximum: int = MAX_DOCUMENTS) -> list[str]:
     return result
 
 
-def _rows(value: Record, field: str, maximum: int) -> list[Record]:
+def _rows(value: Record, field: str, maximum: int, *, allow_empty: bool = False) -> list[Record]:
     rows: Any = value.get(field)
-    if not isinstance(rows, list) or not 1 <= len(cast(list[Any], rows)) <= maximum:
+    minimum = 0 if allow_empty else 1
+    if not isinstance(rows, list) or not minimum <= len(cast(list[Any], rows)) <= maximum:
         raise ValueError(f"Invalid {field} count")
     result: list[Record] = []
     for row in cast(list[Any], rows):
@@ -161,6 +163,10 @@ def validate_corpus(corpus: Record) -> list[Record]:
             raise ValueError("Invalid document kind")
         _text(document.get("title"), "document title", 2048)
         _text(document.get("text"), "document text")
+        if "advisory_view" in document:
+            if document["kind"] != "package" or len(document["text"]) > ADVISORY_TEXT:
+                raise ValueError("Invalid document for advisory view")
+            validate_package_view(document["advisory_view"])
     return documents
 
 
@@ -194,7 +200,43 @@ def _git(root: Path, *args: str) -> bytes | None:
         return None
 
 
-def build_corpus(root: Path, catalogue: Path | None = None) -> Record:
+def validate_package_view(value: object) -> None:
+    """Decode omission counts separately from all text used for rankings."""
+    if not isinstance(value, dict) or set(cast(Record, value)) != {
+        "omitted_prefix_entries",
+        "acceptance_entries",
+    }:
+        raise ValueError("Invalid advisory view")
+    view = cast(Record, value)
+    total = _number(view["acceptance_entries"], 64, "acceptance count")
+    _number(view["omitted_prefix_entries"], total, "omitted prefix count")
+
+
+def advisory_package_text(
+    objective: str, acceptance: list[str]
+) -> tuple[str, dict[str, int] | None]:
+    """Keep the objective and the longest whole suffix in source order, without adding tokens."""
+    if len(acceptance) > 64 or len(set(acceptance)) != len(acceptance):
+        raise ValueError("Invalid advisory acceptance list")
+    fields = [objective, *acceptance]
+    if any("\x00" in _text(part, "advisory package field", 8000) for part in fields):
+        raise ValueError("Invalid advisory package field")
+    full = _text("\n".join(fields), "package text")
+    if len(full) <= ADVISORY_TEXT:
+        return full, None
+    # The bounded objective always fits. Positions do not imply priority.
+    remaining = ADVISORY_TEXT - len(objective)
+    omitted = len(acceptance)
+    while omitted and len(acceptance[omitted - 1]) + 1 <= remaining:
+        remaining -= len(acceptance[omitted - 1]) + 1
+        omitted -= 1
+    return "\n".join([objective, *acceptance[omitted:]]), {
+        "omitted_prefix_entries": omitted,
+        "acceptance_entries": len(acceptance),
+    }
+
+
+def build_corpus(root: Path, catalogue: Path | None = None, *, advisory: bool = False) -> Record:
     """Reuse the shared manifest, binding source bytes even on a dirty tree."""
     root = _safe_path(root).resolve(strict=True)
     manifest_raw = _read_bytes(root / MANIFEST_PATH)
@@ -247,9 +289,12 @@ def build_corpus(root: Path, catalogue: Path | None = None) -> Record:
         acceptance: Any = package.get("acceptance")
         if not isinstance(acceptance, list) or len(cast(list[Any], acceptance)) > 512:
             raise ValueError("Invalid acceptance list")
-        text = "\n".join(
-            [_text(package.get("objective"), "objective")]
-            + [_text(part, "acceptance") for part in cast(list[Any], acceptance)]
+        objective = _text(package.get("objective"), "objective")
+        criteria = [_text(part, "acceptance") for part in cast(list[Any], acceptance)]
+        text, view = (
+            advisory_package_text(objective, criteria)
+            if advisory
+            else ("\n".join([objective, *criteria]), None)
         )
         name, raw = sources[package_id]
         documents.append(
@@ -260,13 +305,14 @@ def build_corpus(root: Path, catalogue: Path | None = None) -> Record:
                 "text": _text(text, "package text"),
                 "package_status": _text(package.get("status"), "package status", 128),
                 **source_fields(name, raw),
+                **({"advisory_view": view} if view else {}),
             }
         )
     if catalogue is not None:
         path = _safe_path(catalogue if catalogue.is_absolute() else root / catalogue)
         name = _relative(path.relative_to(root).as_posix())
         raw = _read_bytes(path)
-        for candidate in _rows(_decode(raw), "candidates", MAX_DOCUMENTS):
+        for candidate in _rows(_decode(raw), "candidates", MAX_DOCUMENTS, allow_empty=advisory):
             if candidate.get("kind") not in ("label", "precedent"):
                 raise ValueError("Catalogue may add only labels and precedents")
             documents.append(
@@ -295,7 +341,7 @@ def prepare(root: Path, cases: Record, catalogue: Path | None = None) -> tuple[R
     scope = cases.get("evaluation_scope", SCOPE)
     if scope not in (SCOPE, ADVISORY_SCOPE):
         raise ValueError("Only public development cases are supported")
-    corpus = build_corpus(root, catalogue)
+    corpus = build_corpus(root, catalogue, advisory=scope == ADVISORY_SCOPE)
     if "queries_sha256" in cases:
         validate_queries(cases)
     queries = sealed(

@@ -1,0 +1,1492 @@
+{
+  "schema_version": 1,
+  "scope": "Retrospective agreement on public engineering metadata. These are reference judgments, not verified ground truth.",
+  "provider": {
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "id": 52075612067,
+    "workflow": ".github/workflows/advisory-triage.yml",
+    "event": "workflow_dispatch",
+    "head": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+    "source": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+    "created": "2026-12-27T07:32:50Z",
+    "started": "2026-12-27T07:32:50Z",
+    "updated": "2026-12-27T07:38:49Z",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "development-evaluation",
+        "id": 161020191822,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "archive": {
+    "name": "advisory-triage-52075612067-1",
+    "id": 17962921080,
+    "bytes": 2648282,
+    "sha256": "3d763a753768f287bce707a0b8e5a4cfef0919263d1c0a3b48ab191acc8f1ff8",
+    "expires": "2027-01-10T07:38:46Z"
+  },
+  "source_tree": "cc9d48768fd2c66b9b9251949a1a8fd018f7d225",
+  "bootstrap_files_checked": 17,
+  "archive_files_checked": 24,
+  "source_members": {
+    "bootstrap.json": {
+      "sha256": "2dcbd02cbd7262624afc603cb6fcb10ef72dc0bbf529b9aaa54788b1a89aea09",
+      "bytes": 2510
+    },
+    "public-panel/comparison.json": {
+      "sha256": "880d2313f9723ce7da8d24891ba25e50fcc6e937ebebec825a58b739172c777c",
+      "bytes": 403650
+    },
+    "public-panel/embeddings.json": {
+      "sha256": "95f32851ed8c55b79295bb41ca55662d6e147ef0675cb7f2ce37ab0c65f2e0d4",
+      "bytes": 1561582
+    },
+    "public-panel/hybrid-scores.json": {
+      "sha256": "bdfc7d3d8607a770fa291c9207dde3c9e275a453f44014d1aad914d9e85beefa",
+      "bytes": 41401
+    },
+    "public-panel/lexical-scores.json": {
+      "sha256": "31955da0b93d83d98f19656e0356ef2124e71fdcb7abe438e9144a2a56dbaaa3",
+      "bytes": 40166
+    }
+  },
+  "complete_replay": true,
+  "recalculated_from_ranks": true,
+  "reference_hash": "c599490ac5307b34dbf12cefc6b3133c73b109d094ded9cb184f201560597639",
+  "inventory_revision": "44e8ed9d905223fdc351766317f6d078653e3354",
+  "methods": [
+    {
+      "id": "lexical",
+      "ordering": "lexical",
+      "receipt_sha256": null,
+      "request_sha256": "620d5eedb1b754a72cd610f971e9ee78413fe55daf27e6af923b59771f5ab22b",
+      "selection_scope": "lexical",
+      "unavailable_reason": null
+    },
+    {
+      "id": "minilm",
+      "ordering": "model",
+      "receipt_sha256": "9895ce84d7772ed3bca95776fbb299a449c0f945027b0ea7ed7a167452131677",
+      "request_sha256": "620d5eedb1b754a72cd610f971e9ee78413fe55daf27e6af923b59771f5ab22b",
+      "selection_scope": "lexical",
+      "unavailable_reason": null
+    },
+    {
+      "id": "hybrid_lexical",
+      "ordering": "lexical",
+      "receipt_sha256": null,
+      "request_sha256": "72899aa1078003116e40f8e992453b709725c65e65c5a0a1c5bf540796f3090c",
+      "selection_scope": "development_advisory_snapshots",
+      "unavailable_reason": null
+    },
+    {
+      "id": "hybrid_minilm",
+      "ordering": "model",
+      "receipt_sha256": "b2d885d48fdb3953b350d11f250ccb70501686bcbbe2ba6d86e7209c8fbb1f01",
+      "request_sha256": "72899aa1078003116e40f8e992453b709725c65e65c5a0a1c5bf540796f3090c",
+      "selection_scope": "development_advisory_snapshots",
+      "unavailable_reason": null
+    }
+  ],
+  "evaluation_sha256": [
+    "68b5438831a8db7797c947a835878110d97070399df7cdc8384157efb3be77ab",
+    "63cf25c25fcab0d6a9fb9015d04b4af6ee3a718e839bc5435fd9f734d52715d0",
+    "bee54711c20154daa99a5fa6fceafddc292132d67c2dc30ba78805f7ab27d01b"
+  ],
+  "paired_criterion": "positive_reciprocal_rank_or_none_empty_ranking",
+  "shared_baseline_count": 1,
+  "top_k": 5,
+  "counts": {
+    "overall": {
+      "cases": 13,
+      "families": 10,
+      "kinds": {
+        "package": {
+          "judgments": {
+            "positive": 11,
+            "none": 0,
+            "unresolved": 2
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 49,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.5,
+              "mean_shortlist_recall": 0.5909090909090909,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.509090909090909,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 6,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 48,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.5909090909090909,
+              "mean_shortlist_recall": 0.5909090909090909,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.5681818181818182,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 6,
+              "topk_hits": 7,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 9,
+                "unresolved": 2
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 48,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.5909090909090909,
+              "mean_shortlist_recall": 0.6818181818181818,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.5282828282828282,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 7,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 9,
+                "unresolved": 2
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 48,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.5454545454545454,
+              "mean_shortlist_recall": 0.6818181818181818,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.5811688311688312,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 6,
+              "topk_hits": 7,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 8,
+                "unresolved": 2
+              }
+            }
+          }
+        },
+        "label": {
+          "judgments": {
+            "positive": 10,
+            "none": 1,
+            "unresolved": 2
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 38,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 10,
+              "topk_hits": 10,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 38,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 10,
+              "topk_hits": 10,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 38,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 10,
+              "topk_hits": 10,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 38,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 10,
+              "topk_hits": 10,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            }
+          }
+        },
+        "precedent": {
+          "judgments": {
+            "positive": 3,
+            "none": 8,
+            "unresolved": 2
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 50,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.6666666666666666,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.5,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 8,
+              "positive_missing_rankings": 0,
+              "top1_hits": 1,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 52,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 49,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.7777777777777778,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 8,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 52,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 8,
+                "unresolved": 2
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 53,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 0.6666666666666666,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.5,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 8,
+              "positive_missing_rankings": 0,
+              "top1_hits": 1,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 11,
+                "unresolved": 2
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 13,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 52,
+              "false_suggestions_evaluated_cases": 11,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.7777777777777778,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 8,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 55,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 8,
+                "unresolved": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "development": {
+      "cases": 5,
+      "families": 3,
+      "kinds": {
+        "package": {
+          "judgments": {
+            "positive": 5,
+            "none": 0,
+            "unresolved": 0
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 24,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 0.2,
+              "mean_shortlist_recall": 0.2,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.1,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 24,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 0.2,
+              "mean_shortlist_recall": 0.2,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.05,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 4,
+                "unresolved": 0
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 24,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 0.2,
+              "mean_shortlist_recall": 0.3,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.12222222222222223,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 4,
+                "unresolved": 0
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 24,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 0.1,
+              "mean_shortlist_recall": 0.3,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.07857142857142857,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 3,
+                "unresolved": 0
+              }
+            }
+          }
+        },
+        "label": {
+          "judgments": {
+            "positive": 5,
+            "none": 0,
+            "unresolved": 0
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 18,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 5,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 18,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 5,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 18,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 5,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 18,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 5,
+              "topk_hits": 5,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            }
+          }
+        },
+        "precedent": {
+          "judgments": {
+            "positive": 0,
+            "none": 5,
+            "unresolved": 0
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 22,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": null,
+              "mean_shortlist_recall": null,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": null,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 5,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 0,
+              "suggestions_at_k_on_resolved_cases": 22,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 22,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": null,
+              "mean_shortlist_recall": null,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": null,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 5,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 0,
+              "suggestions_at_k_on_resolved_cases": 22,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 25,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": null,
+              "mean_shortlist_recall": null,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": null,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 5,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 0,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 5,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 25,
+              "false_suggestions_evaluated_cases": 5,
+              "mean_recall_at_k": null,
+              "mean_shortlist_recall": null,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": null,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 5,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 0,
+              "suggestions_at_k_on_resolved_cases": 25,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5,
+                "unresolved": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "calibration": {
+      "cases": 4,
+      "families": 3,
+      "kinds": {
+        "package": {
+          "judgments": {
+            "positive": 3,
+            "none": 0,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            }
+          }
+        },
+        "label": {
+          "judgments": {
+            "positive": 2,
+            "none": 1,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            }
+          }
+        },
+        "precedent": {
+          "judgments": {
+            "positive": 1,
+            "none": 2,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 2,
+              "positive_missing_rankings": 0,
+              "top1_hits": 1,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.3333333333333333,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 2,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 2,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 2,
+              "positive_missing_rankings": 0,
+              "top1_hits": 1,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.3333333333333333,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 2,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 1,
+                "unchanged": 2,
+                "unresolved": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "held_out": {
+      "cases": 4,
+      "families": 4,
+      "kinds": {
+        "package": {
+          "judgments": {
+            "positive": 3,
+            "none": 0,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 13,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.5,
+              "mean_shortlist_recall": 0.8333333333333334,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.7000000000000001,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.8333333333333334,
+              "mean_shortlist_recall": 0.8333333333333334,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 2,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.8333333333333334,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.7333333333333334,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 2,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 12,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.8333333333333334,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 2,
+                "unresolved": 1
+              }
+            }
+          }
+        },
+        "label": {
+          "judgments": {
+            "positive": 3,
+            "none": 0,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 8,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 8,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 8,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 8,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 0,
+              "positive_missing_rankings": 0,
+              "top1_hits": 3,
+              "topk_hits": 3,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            }
+          }
+        },
+        "precedent": {
+          "judgments": {
+            "positive": 2,
+            "none": 1,
+            "unresolved": 1
+          },
+          "methods": {
+            "lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.5,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.25,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 13,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 1,
+                "unresolved": 1
+              }
+            },
+            "hybrid_lexical": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 14,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 0.5,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 0.25,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 0,
+              "topk_hits": 1,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 3,
+                "unresolved": 1
+              }
+            },
+            "hybrid_minilm": {
+              "available_rankings": 4,
+              "deterministic_only": 0,
+              "false_suggestions_at_k": 13,
+              "false_suggestions_evaluated_cases": 3,
+              "mean_recall_at_k": 1.0,
+              "mean_shortlist_recall": 1.0,
+              "missing_rankings": 0,
+              "missing_shortlists": 0,
+              "mrr": 1.0,
+              "none_empty_rankings": 0,
+              "none_missing_rankings": 0,
+              "none_nonempty_rankings": 1,
+              "positive_missing_rankings": 0,
+              "top1_hits": 2,
+              "topk_hits": 2,
+              "suggestions_at_k_on_resolved_cases": 15,
+              "paired_against_lexical": {
+                "improved": 2,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 1,
+                "unresolved": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "resources": {
+    "lexical-scores": {
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "pair_count": 302,
+      "elapsed_seconds": 22.714222854000013,
+      "inference_seconds": 22.546591377000027,
+      "max_tokens": 512,
+      "process_peak_rss_bytes": 654888960,
+      "tokenization": {
+        "maximum_original_pair_tokens": 5497,
+        "truncated_pairs": 213
+      },
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "offline": true
+    },
+    "hybrid-scores": {
+      "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+      "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+      "pair_count": 312,
+      "elapsed_seconds": 22.909239268999954,
+      "inference_seconds": 22.733021307000058,
+      "max_tokens": 512,
+      "process_peak_rss_bytes": 676593664,
+      "tokenization": {
+        "maximum_original_pair_tokens": 5497,
+        "truncated_pairs": 219
+      },
+      "intra_op_threads": 2,
+      "inter_op_threads": 1,
+      "offline": true
+    },
+    "embeddings": {
+      "document_chunks": 315,
+      "elapsed_seconds": 25.894676009000023,
+      "inference_seconds": 25.35315343100001,
+      "maximum_original_chunk_tokens": 717,
+      "peak_rss_bytes": 591147008,
+      "peak_rss_scope": "process_high_water_mark",
+      "query_chunks": 43,
+      "tokens_after_truncation": 55331,
+      "tokens_before_truncation": 55536,
+      "truncated_chunks": 1
+    }
+  },
+  "maintainer_corrections": null,
+  "known_abstention_threshold": null,
+  "reference_authenticated": false,
+  "human_reference": false,
+  "calibration_qualified": false,
+  "independent_quality_qualified": false,
+  "default_method_changed": false,
+  "label_writing_qualified": false,
+  "scientific_acceptance": false,
+  "writes_performed": false
+}

@@ -334,6 +334,130 @@ class AdvisoryTriageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             triage._object({1: "not a JSON key"}, "test")
 
+    def test_package_views_keep_exact_bound_and_complete_entries(self) -> None:
+        objective = "O" * 8000
+        exact, view = dense.advisory_package_text(objective, ["é" * 7999])
+        self.assertEqual(len(exact), 16000)
+        self.assertEqual(exact, objective + "\n" + "é" * 7999)
+        self.assertIsNone(view)
+        limited, view = dense.advisory_package_text(objective, ["é" * 8000])
+        self.assertEqual(limited, objective)
+        self.assertEqual(view, {"omitted_prefix_entries": 1, "acceptance_entries": 1})
+        self.assertEqual(dense.advisory_package_text("only", []), ("only", None))
+        self.assertNotIn("package_views", self.request())
+        for objective, criteria in (
+            ("o" * 8001, []),
+            ("o", ["a" * 8001]),
+            ("o", ["a\x00b"]),
+            ("o", ["x", "x"]),
+            ("o", [str(i) for i in range(65)]),
+            ("o", ["a" * 8000, "b" * 8000, "c" * 8000, "d" * 8000]),
+        ):
+            with self.subTest(length=len(objective)), self.assertRaises(ValueError):
+                dense.advisory_package_text(objective, criteria)
+
+    def test_long_package_has_one_advisory_view_and_full_source_identity(self) -> None:
+        entries = [
+            "omitted first" + "X" * 7970,
+            "keep this whole" + "Y" * 7900,
+            "final " + "Z" * 7800,
+        ]
+
+        def replace():
+            self.package.write_text(
+                json.dumps({**self.package_data, "acceptance": entries}), encoding="utf-8"
+            )
+
+        replace()
+        original = self.package.read_bytes()
+        request = self.request()
+        expected = "\n".join([self.package_data["objective"], *entries[1:]])
+        key = "package:WP-LOCAL-01"
+        view = {"omitted_prefix_entries": 1, "acceptance_entries": 3}
+        self.assertEqual(request["package_views"], {key: view})
+        self.assertEqual(triage.finish(request, receipt(request))["package_views"], {key: view})
+        for bad in (
+            {},
+            {"unknown": view},
+            {key: None},
+            {key: {**view, "more": 1}},
+            {key: {**view, "acceptance_entries": 65}},
+            {key: {**view, "acceptance_entries": True}},
+            *({key: {**view, "omitted_prefix_entries": n}} for n in (True, 0, -1, 4, "1")),
+        ):
+            altered = {**request, "package_views": bad}
+            altered["request_sha256"] = triage.request_digest(altered)
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                triage.validate_request(altered)
+        with self.assertRaises(ValueError):
+            triage.validate_request({k: v for k, v in request.items() if k != "package_views"})
+        unrelated = triage.prepare(
+            {
+                "schema_version": 1,
+                "items": [item(title="Search view", current_text="first acceptance entries")],
+            },
+            self.root,
+            self.catalogue,
+        )
+        self.assertNotIn(key, [row["id"] for row in unrelated["items"][0]["candidates"]])
+        self.assertEqual(triage.finish(unrelated)["package_views"], {key: view})
+
+        def package(doc):
+            return next(c for c in doc["items"][0]["candidates"] if c["kind"] == "package")
+
+        self.assertEqual(package(request)["text"], expected)
+        vectors = self.embeddings()
+        hybrid = self.dense_request(vectors)
+        self.assertEqual(package(hybrid)["text"], expected)
+        self.assertEqual(hybrid["package_views"], request["package_views"])
+        inputs = triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        assert inputs is not None
+        corpus, queries = inputs
+        direct, _ = dense.prepare(self.root, queries, self.catalogue_path)
+        self.assertEqual(direct, corpus)
+        self.assertEqual(direct["documents"][0]["advisory_view"], view)
+        for index, mutation in (
+            (0, {"advisory_view": {**view, "omitted_prefix_entries": 2}}),
+            (0, {"advisory_view": None}),
+            (1, {"advisory_view": view}),
+            (0, {"text": "x" * 16001}),
+        ):
+            altered = copy.deepcopy(corpus)
+            altered["documents"][index].update(mutation)
+            altered = dense.sealed(altered, "corpus_sha256")
+            with (
+                patch.object(dense, "build_corpus", return_value=altered),
+                self.assertRaises(ValueError),
+            ):
+                triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        self.assertEqual(package(hybrid)["paths"], package(request)["paths"])
+        standalone = dense.build_corpus(self.root)
+        self.assertEqual(
+            standalone["documents"][0]["text"],
+            "\n".join([self.package_data["objective"], *entries]),
+        )
+        self.assertEqual(self.package.read_bytes(), original)
+        scores = receipt(request)
+        entries[0] = "changed omitted" + "X" * 7950
+        replace()
+        changed = self.request()
+        self.assertEqual(package(changed)["text"], expected)
+        self.assertNotEqual(request["packages_sha256"], changed["packages_sha256"])
+        self.assertNotEqual(request["request_sha256"], changed["request_sha256"])
+        with self.assertRaises(ValueError):
+            triage.finish(changed, scores)
+        with self.assertRaises(ValueError):
+            self.dense_request(vectors)
+
+    def test_invalid_hidden_acceptance_still_fails(self) -> None:
+        for first in ("x" * 8001, " ", "x\x00y", "same", False):
+            with self.subTest(value=str(first)[:5]), self.assertRaises(ValueError):
+                entries = [first, "same", "a" * 8000, "b" * 8000]
+                self.package.write_text(
+                    json.dumps({**self.package_data, "acceptance": entries}), encoding="utf-8"
+                )
+                self.request()
+
     def test_catalogue_and_package_bounds_and_action_labels(self) -> None:
         for bad in (
             candidate(kind="package"),
@@ -776,6 +900,17 @@ class AdvisoryTriageTests(unittest.TestCase):
         self.snapshot["items"] = [item()]
         self.catalogue["candidates"] = []
         self.assertEqual(self.dense_request(self.embeddings())["pair_count"], 1)
+        inputs = triage.prepare_dense_inputs(self.snapshot, self.root, self.catalogue_path)
+        assert inputs is not None
+        corpus, queries = inputs
+        self.assertEqual(dense.prepare(self.root, queries, self.catalogue_path)[0], corpus)
+        self.assertEqual(dense.prepare(self.root, queries)[0], corpus)
+        with self.assertRaises(ValueError):
+            dense.build_corpus(self.root, self.catalogue_path)
+        for bad in ({}, {"candidates": None}, {"candidates": {}}):
+            self.write("catalogue.json", bad)
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                dense.prepare(self.root, queries, self.catalogue_path)
         self.package.unlink()
         self.catalogue_path = self.write("catalogue.json", self.catalogue)
         self.assertIsNone(
@@ -805,10 +940,12 @@ class AdvisoryTriageTests(unittest.TestCase):
                 )
         original_build = dense.build_corpus
 
-        def changed_catalogue(root: Path, path: Path | None = None) -> dict[str, Any]:
+        def changed_catalogue(
+            root: Path, path: Path | None = None, *, advisory: bool = False
+        ) -> dict[str, Any]:
             assert path is not None
             path.write_bytes(path.read_bytes() + b"\n")
-            return original_build(root, path)
+            return original_build(root, path, advisory=advisory)
 
         with (
             patch.object(dense, "build_corpus", side_effect=changed_catalogue),
