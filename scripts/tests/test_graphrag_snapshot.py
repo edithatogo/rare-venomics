@@ -236,7 +236,8 @@ class GraphSnapshotTests(unittest.TestCase):
         )
         self.assertIn(snapshot.graph.sfl.METHYLATION_RECEIPT, paths)
         self.assertIn(snapshot.graph.sfl.MULTIMODAL_RECEIPT, paths)
-        for name in ("received_expression", "received_pgx_reference"):
+        self.assertIn(snapshot.graph.sfl.PROTEOMICS_RECEIPT, paths)
+        for name in ("received_expression", "received_pgx_reference", "received_proteomics"):
             ref = snapshot.graph.sfl.received_publications(self.root)[name]
             assert ref is not None
             self.assertIn(ref["normalization_path"], paths)

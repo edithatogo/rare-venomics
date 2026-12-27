@@ -1,4 +1,4 @@
-"""Offline checks for the exact four read-only Silver publications."""
+"""Offline checks for the five reviewed Silver publications."""
 
 from __future__ import annotations
 
@@ -12,6 +12,13 @@ from unittest.mock import Mock, patch
 import receive_plan as check
 
 
+def requests(size, length):
+    return [
+        ("PartialContent_206", [f"bytes={a}-{b}"], [f"bytes {a}-{b}/{size}"], [str(b - a + 1)], [])
+        for a, b in ((size - 8, size - 1), (size - 8 - length, size - 9))
+    ]
+
+
 class TestReadback(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -19,17 +26,19 @@ class TestReadback(unittest.TestCase):
 
     def test_publication_rows_are_checked_at_their_own_revision(self):
         tables = check.selected(self.graph)
-        self.assertEqual(len(tables), 13)
-        self.assertEqual(len({uri for _, uri, _ in tables}), 13)
+        self.assertEqual(len(tables), 16)
+        self.assertEqual(len({uri for _, uri, _ in tables}), 16)
         answers = {
             "clinical_aggregate": [12, 1, 12],
             "methylation": [13_922_864, 17, 818_992],
             "source_index": [50],
             "pgx_reference": [214_764, 32, 16],
             "expression": [4_825_344, 192, 25_132],
+            "proteomics": [1302, 14, 93],
         }
         expected = {}
-        for _run, uri, obj in tables:
+        ranges = {}
+        for run, uri, obj in tables:
             self.assertEqual(uri.split("/", 5)[5], obj["path_in_repo"])
             name = obj["path_in_repo"].split("/")[-1].removesuffix(".parquet")
             family = "source_index" if name == "source_index" else obj["path_in_repo"].split("/")[1]
@@ -39,23 +48,59 @@ class TestReadback(unittest.TestCase):
                 else ("features", "sample_metadata", "feature_entity_map").index(name)
             )
             expected[uri] = answers[family][column]
+            _, length = check.TABLES[run][check.NAMES.index(name)]
+            ranges[uri] = requests(obj["size_bytes"], length)
         db = Mock()
+        queries = []
 
-        def query(sql, params):
+        def query(sql, params=None):
+            if sql == "CALL truncate_duckdb_logs()":
+                return None
+            if sql == check.GETS:
+                return Mock(fetchall=lambda: ranges[queries[-1]])
             self.assertEqual(sql, "SELECT count(*) FROM read_parquet(?)")
             (address,) = params
+            queries.append(address)
             return Mock(fetchall=lambda: [(expected[address],)])
 
         db.execute.side_effect = query
         with patch.object(check, "prefix", return_value=b"PAR1") as get:
             observed = check.read_tables(tables, db)
         self.assertEqual([r["rows"] for r in observed], [expected[uri] for _, uri, _ in tables])
-        self.assertEqual(db.execute.call_count, 13)
-        self.assertEqual(get.call_count, 13)
+        self.assertEqual(queries, list(expected))
+        self.assertEqual(sum(r["duckdb_bytes"] for r in observed), 115_168)
+        self.assertEqual(get.call_count, 16)
+        self.assertEqual(
+            check.gs.digest(sorted(observed, key=lambda row: row["uri_sha256"])),
+            "e4cd25f0c82fc0a86ee12126c62edbd491441adb43195c7ead93a0d721c76f40",
+        )
         for call, (_, uri, obj) in zip(get.call_args_list, tables, strict=True):
             url = uri.replace("hf://", "https://huggingface.co/").replace("@", "/resolve/")
             self.assertEqual(call.args, (url, obj["size_bytes"], 4))
         self.assertNotIn("hf://", json.dumps(observed))
+
+    def test_full_read_prefetch_retries_and_unaccounted_ranges_are_rejected(self):
+        good = requests(724, 541)
+        self.assertEqual(check.checked_bytes(good, 724, 541), 549)
+        for invalid in (
+            [],
+            good[:1],
+            good + good,
+            good[::-1],
+            requests(725, 541),
+            requests(724, 542),
+            [("PartialContent_206", ["bytes=0-723"], ["bytes 0-723/724"], ["724"], [])],
+        ):
+            with self.assertRaisesRegex(ValueError, "ranges"):
+                check.checked_bytes(invalid, 724, 541)
+        for index, replacement in enumerate(("OK_200", [], ["bytes 0-7/724"], ["9"], ["gzip"])):
+            trailer = list(good[0])
+            trailer[index] = replacement
+            with self.assertRaisesRegex(ValueError, "ranges"):
+                check.checked_bytes([tuple(trailer), good[1]], 724, 541)
+        for size, footer in ((724, 0), (724, 712), (2_000_000, 1_048_577)):
+            with self.assertRaisesRegex(ValueError, "footer"):
+                check.checked_bytes(requests(size, footer), size, footer)
 
     def test_omissions_uri_swaps_and_joint_resolver_drift_fail_closed(self):
         graph = copy.deepcopy(self.graph)
@@ -64,7 +109,7 @@ class TestReadback(unittest.TestCase):
             for n in graph["layers"]["layer_0_provenance"]["nodes"]
             if "received_silver" in n
         ]
-        self.assertEqual(len(refs), 4)
+        self.assertEqual(len(refs), 5)
         a, b, *_ = refs
         a["table_uris"]["features"] = b["table_uris"]["features"]
         with self.assertRaises(ValueError):

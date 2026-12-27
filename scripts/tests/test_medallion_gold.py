@@ -65,12 +65,14 @@ def observations(base):
     rows = []
     for run, uri, obj in check["selected"](base):
         name = Path(obj["path_in_repo"]).stem
+        count, footer = check["TABLES"][run][check["NAMES"].index(name)]
         rows.append(
             {
                 "run": run,
                 "table": name,
                 "uri_sha256": m.ep.digest(uri.encode()),
-                "rows": check["COUNTS"][run][check["NAMES"].index(name)],
+                "rows": count,
+                "duckdb_bytes": 8 + footer,
                 "range_status": 206,
                 "prefix_bytes": 4,
             }
@@ -83,7 +85,7 @@ def observations(base):
         "selection_sha256": check["ALLOWLIST"],
         "duckdb": "2.0.1",
         "tables": rows,
-        "scope": "public_prefix_and_count_only",
+        "scope": "public_prefix_and_footer_count_only",
         "scientific_admission": False,
     }
 
@@ -252,8 +254,15 @@ class GoldCatalogueTests(unittest.TestCase):
             all(r["scientific_status"] == "held" and not r["scientific_admission"] for r in rows)
         )
         self.assertEqual(sum(bool(r["evidence_sha256"]) for r in rows), 41)
-        self.assertEqual(len(self.table(m.SILVER)), 13)
-        self.assertEqual(len(self.table(m.BRONZE)), 6)
+        self.assertEqual(len(self.table(m.SILVER)), 16)
+        self.assertEqual(len(self.table(m.BRONZE)), 7)
+        publication_rows = [r for r in self.table(m.SILVER) if r["modality"] == "proteomics"]
+        self.assertEqual(len(publication_rows), 3)
+        self.assertEqual(
+            {row["mapping_hold"] for row in publication_rows}, {"held_no_pinned_uniprot_map"}
+        )
+        self.assertEqual({row["held_mapping_count"] for row in publication_rows}, {93})
+        self.assertEqual(sum(r["duckdb_bytes"] for r in self.table(m.SILVER)), 115_168)
         studies = self.table(m.STUDIES)
         self.assertEqual(len(studies), 15)
         self.assertEqual(len({r["study_scope"] for r in studies}), 15)
@@ -277,7 +286,7 @@ class GoldCatalogueTests(unittest.TestCase):
                 for r in studies
             )
         )
-        self.assertEqual(len({r["dataset_id"] for r in self.table(m.SILVER)}), 4)
+        self.assertEqual(len({r["dataset_id"] for r in self.table(m.SILVER)}), 5)
         self.assertEqual({r["historical_outputs"] for r in self.table(m.FAMILIES)}, {5, 3})
         self.assertTrue(
             all(
@@ -358,6 +367,8 @@ class GoldCatalogueTests(unittest.TestCase):
             ("snapshot_id", "d" * 64),
             ("extra", True),
             ("selection_sha256", "c" * 64),
+            ("scope", "public_prefix_and_count_only"),
+            ("tables", [{**row, "duckdb_bytes": 4} for row in self.check["tables"]]),
             ("tables", self.check["tables"][:-1]),
         ):
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -381,6 +392,24 @@ class GoldCatalogueTests(unittest.TestCase):
         write_json(self.g / "received-vit-results.json", vit)
         with self.assertRaisesRegex(ValueError, "historical family"):
             m.catalogue(self.g, RUN)
+
+    def test_review_must_preserve_its_scope_and_all_byte_totals(self):
+        review = m.load(ROOT, m.REVIEW)
+        for change in (
+            {"scientific_admission": True},
+            {"schema_version": True},
+            {"scope": "other"},
+            *(
+                {"evidence": {**review["evidence"], key: 0}}
+                for key in ("total_object_bytes", "prefix_bytes", "duckdb_bytes")
+            ),
+        ):
+            with (
+                self.subTest(change=change),
+                patch.object(m, "load", return_value={**review, **change}),
+                self.assertRaisesRegex(ValueError, "Silver review"),
+            ):
+                m.silver_lineage(self.base, self.check, REVISION)
 
     def test_earlier_status_only_failure_is_retained_and_never_substituted(self):
         self.stage()
@@ -587,6 +616,18 @@ class GoldCatalogueTests(unittest.TestCase):
                 m.prepare_cache(self.g, RUN)
             self.assertFalse((self.g / "existing-cells.json").exists())
             file.write_bytes(raw)
+        # A self-consistent content ID cannot override the reconstructed graph.
+        for key in ("input_graph_rev", "snapshot_id"):
+            revised = {k: v for k, v in doc.items() if k != "content_id"}
+            revised[key] = "f" * 64
+            revised["content_id"] = m.gold.digest(revised)
+            write_json(self.out / m.MANIFEST, revised)
+            self.hub.install(revised, self.out)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "cache identity"):
+                m.prepare_cache(self.g, RUN)
+            self.assertFalse((self.g / "existing-cells.json").exists())
+        write_json(self.out / m.MANIFEST, doc)
+        self.hub.install(doc, self.out)
         with self.assertRaisesRegex(ValueError, "unexpected public"):
             (self.out / "family.csv").write_bytes(b"synthetic")
             m.verify_public(self.out, doc)
