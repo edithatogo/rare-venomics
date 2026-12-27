@@ -10,6 +10,7 @@ import copy
 import tempfile
 import unittest
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from unittest.mock import patch
 
@@ -52,12 +53,12 @@ ENVIRONMENT = {
 }
 
 
-def table(header, rows):
+def table(header: Iterable[str], rows: Iterable[Iterable[str]]) -> bytes:
     return ("\t".join(header) + "\n" + "".join("\t".join(row) + "\n" for row in rows)).encode()
 
 
-def expected_plan():
-    result = []
+def expected_plan() -> list[tuple[str, ...]]:
+    result: list[tuple[str, ...]] = []
     for replicate in range(1, 513):
         for name, layout, effect, selector, count in CELLS:
             if replicate <= count:
@@ -74,7 +75,7 @@ def expected_plan():
     return result
 
 
-def manifest(files):
+def manifest(files: batches.NativeFiles) -> None:
     files["sha256sums.txt"] = "".join(
         f"{batches.digest(value)}  {name}\n"
         for name, value in sorted(files.items())
@@ -82,7 +83,7 @@ def manifest(files):
     ).encode()
 
 
-def fixture_files(index, identity):
+def fixture_files(index: int, identity: batches.Metadata) -> batches.NativeFiles:
     plan = expected_plan()
     owned = [row for row in plan if int(row[5]) in range(index + 1, 513, 8)]
     # Unparsed scientific tables are conspicuously invented. The real Rust
@@ -119,7 +120,7 @@ def fixture_files(index, identity):
         ("ordinal", "gene", "symbol"),
         ((str(i + 1), gene, f"INVENTED{i + 1}") for i, gene in enumerate(genes)),
     )
-    data = {name: [] for name in batches.DYNAMIC_HEADERS}
+    data: dict[str, list[tuple[str, ...]]] = {name: [] for name in batches.DYNAMIC_HEADERS}
     for number, row in enumerate(owned):
         case = row[0]
         status = (
@@ -161,7 +162,7 @@ def fixture_files(index, identity):
         )
     for name, header in batches.DYNAMIC_HEADERS.items():
         files[name] = table(header, data[name])
-    metadata = {
+    metadata: batches.Metadata = {
         "schema": "meth-enrichment-known-truth-v1",
         "planned_cases": "3072",
         "planned_set_results": "33792",
@@ -188,7 +189,7 @@ def fixture_files(index, identity):
 
 
 class FixedBatchAssemblyTests(unittest.TestCase):
-    def setUp(self):
+    def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name)
@@ -200,7 +201,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         self.addCleanup(self.environment.stop)
         self.identity = batches.expected_identity()
         self.files = [fixture_files(index, self.identity) for index in range(8)]
-        native = {
+        native: batches.JsonObject = {
             "R_version": "4.5.2",
             "packages": {
                 "missMethyl": "1.44.0",
@@ -216,13 +217,13 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             "installed_packages_sha256": "b" * 64,
             "repositories_sha256": "c" * 64,
         }
-        self.anchor = {
+        self.anchor: batches.JsonObject = {
             "schema": "meth-enrichment-known-truth-native-anchor-v1",
             "identity": copy.deepcopy(self.identity),
             "native": native,
         }
         anchor_bytes = batches.canonical_json(self.anchor)
-        self.collection = {
+        self.collection: batches.JsonObject = {
             "schema": "meth-enrichment-known-truth-collection-v1",
             "identity": copy.deepcopy(self.identity),
             "reference": {
@@ -255,7 +256,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             )
         self.refresh()
 
-    def refresh(self):
+    def refresh(self) -> None:
         for index, files in enumerate(self.files):
             manifest(files)
             self.collection["batches"][index]["payload"]["files"] = [
@@ -263,7 +264,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                 for name, value in sorted(files.items())
             ]
 
-    def write(self):
+    def write(self) -> None:
         (self.collection_directory / "collection.json").write_bytes(
             batches.canonical_json(self.collection)
         )
@@ -276,17 +277,17 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             for name, value in files.items():
                 (directory / name).write_bytes(value)
 
-    def receive(self):
+    def receive(self) -> batches.JsonObject:
         self.write()
         return batches.assemble(self.collection_directory, self.output_directory)
 
-    def replace_metadata(self, index, key, value):
+    def replace_metadata(self, index: int, key: str, value: str) -> None:
         metadata = batches.key_values(self.files[index]["metadata.tsv"], ("key", "value"))
         metadata[key] = value
         self.files[index]["metadata.tsv"] = table(("key", "value"), metadata.items())
         self.refresh()
 
-    def test_fixed_partition_and_paired_cells_cover_exact_frozen_axes(self):
+    def test_fixed_partition_and_paired_cells_cover_exact_frozen_axes(self) -> None:
         self.assertEqual(batches.frozen_plan(), expected_plan())
         partitions = [batches.assigned_plan(index) for index in range(8)]
         self.assertEqual([len(part) for part in partitions], [384] * 8)
@@ -314,7 +315,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             }
             self.assertEqual(len(owners), 1)
 
-    def test_valid_assembly_preserves_raw_rows_and_honest_missingness(self):
+    def test_valid_assembly_preserves_raw_rows_and_honest_missingness(self) -> None:
         before = copy.deepcopy(self.files)
         receipt = self.receive()
         self.assertEqual(receipt["native_calls"], 24)
@@ -345,7 +346,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                 batches.load_batch(self.collection_directory / f"batch-{index}"),
                 files,
             )
-        grouped = {}
+        grouped: dict[str, list[bytes]] = {}
         for files in before:
             for fields, line in batches.tsv(
                 files["native-results.tsv"],
@@ -371,12 +372,12 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             before[0]["streams.tsv"],
         )
 
-    def test_missing_batch_receipt_is_rejected(self):
+    def test_missing_batch_receipt_is_rejected(self) -> None:
         self.collection["batches"].pop()
         with self.assertRaisesRegex(ValueError, "eight batch receipts"):
             self.receive()
 
-    def test_missing_downloaded_payload_is_rejected_even_with_eight_receipts(self):
+    def test_missing_downloaded_payload_is_rejected_even_with_eight_receipts(self) -> None:
         self.write()
         directory = self.collection_directory / "batch-7"
         for path in directory.iterdir():
@@ -386,7 +387,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
             batches.assemble(self.collection_directory, self.output_directory)
         self.assertFalse(self.output_directory.exists())
 
-    def test_duplicate_batch_index_and_reused_provider_identity_are_rejected(self):
+    def test_duplicate_batch_index_and_reused_provider_identity_are_rejected(self) -> None:
         self.collection["batches"][7]["batch_index"] = 6
         with self.assertRaisesRegex(ValueError, "batch index"):
             self.receive()
@@ -395,7 +396,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "artifact identity"):
             self.receive()
 
-    def test_source_attempt_and_actual_helper_bindings_are_enforced(self):
+    def test_source_attempt_and_actual_helper_bindings_are_enforced(self) -> None:
         original = copy.deepcopy(self.collection)
         for key, value in (
             ("source_revision", "3" * 40),
@@ -413,7 +414,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "current native helper"):
             self.receive()
 
-    def test_common_stream_interval_and_native_body_changes_cannot_mix(self):
+    def test_common_stream_interval_and_native_body_changes_cannot_mix(self) -> None:
         original = copy.deepcopy(self.files)
         for name in ("streams.tsv", "intervals.tsv", "native-function-gsameth.R"):
             with self.subTest(name=name):
@@ -423,7 +424,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "common native input|body/hash"):
                     self.receive()
 
-    def test_native_database_and_installation_closure_must_match_original_anchor(self):
+    def test_native_database_and_installation_closure_must_match_original_anchor(self) -> None:
         for key in (
             "org_Hs_eg_db_sqlite_sha256",
             "installed_packages_sha256",
@@ -436,7 +437,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                     self.receive()
                 self.collection["batches"][0]["native"][key] = before
 
-    def test_false_native_counts_are_not_repaired_by_assembly(self):
+    def test_false_native_counts_are_not_repaired_by_assembly(self) -> None:
         self.replace_metadata(0, "native_calls", "4")
         with self.assertRaisesRegex(ValueError, "false batch native_calls"):
             self.receive()
@@ -445,7 +446,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "false batch native_computed"):
             self.receive()
 
-    def test_off_partition_duplicate_missing_and_partial_family_rows_are_rejected(self):
+    def test_off_partition_duplicate_missing_and_partial_family_rows_are_rejected(self) -> None:
         original = copy.deepcopy(self.files)
         mutations = (
             (
@@ -484,7 +485,7 @@ class FixedBatchAssemblyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, expected_error):
                     self.receive()
 
-    def test_unrun_cases_cannot_acquire_native_values(self):
+    def test_unrun_cases_cannot_acquire_native_values(self) -> None:
         lines = self.files[0]["native-results.tsv"].splitlines(keepends=True)
         fields = lines[34].decode().rstrip("\n").split("\t")
         self.assertEqual(fields[9], "budget_not_run")
@@ -495,13 +496,13 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unrun case contains native results"):
             self.receive()
 
-    def test_assigned_ledgers_cannot_drop_or_reassign_cases(self):
+    def test_assigned_ledgers_cannot_drop_or_reassign_cases(self) -> None:
         self.files[0]["assigned-cases.tsv"] = self.files[1]["assigned-cases.tsv"]
         self.refresh()
         with self.assertRaisesRegex(ValueError, "assigned case"):
             self.receive()
 
-    def test_provider_inventory_and_raw_manifest_are_independently_checked(self):
+    def test_provider_inventory_and_raw_manifest_are_independently_checked(self) -> None:
         self.collection["batches"][0]["payload"]["files"][0]["sha256"] = "d" * 64
         with self.assertRaisesRegex(ValueError, "payload member size/hash"):
             self.receive()
@@ -510,14 +511,14 @@ class FixedBatchAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "native hash mismatch"):
             self.receive()
 
-    def test_unavailable_native_batch_cannot_be_replaced_with_synthetic_rows(self):
+    def test_unavailable_native_batch_cannot_be_replaced_with_synthetic_rows(self) -> None:
         self.collection["batches"][0]["status"] = "unavailable"
         self.collection["batches"][0]["native_exit_code"] = 124
         with self.assertRaisesRegex(ValueError, "unavailable native batch"):
             self.receive()
         self.assertFalse(self.output_directory.exists())
 
-    def test_input_file_and_output_bounds_reject_without_overwriting(self):
+    def test_input_file_and_output_bounds_reject_without_overwriting(self) -> None:
         self.write()
         with patch.object(batches, "MAX_FILE_BYTES", 16):
             with self.assertRaisesRegex(ValueError, "input exceeds byte cap"):

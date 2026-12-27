@@ -11,7 +11,17 @@ import hashlib
 import json
 import os
 import re
+from collections.abc import Iterable
 from pathlib import Path
+from typing import Any, TypeAlias, TypeGuard, cast
+
+# JSON values remain heterogeneous at the transport boundary; the validators
+# below check their exact runtime shapes before assembling any native records.
+JsonObject: TypeAlias = dict[str, Any]
+NativeFiles: TypeAlias = dict[str, bytes]
+Metadata: TypeAlias = dict[str, str]
+GroupedRows: TypeAlias = dict[str, dict[str, list[bytes]]]
+ParsedRows: TypeAlias = dict[str, dict[str, list[list[str]]]]
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = ROOT / "scripts/tests/meth_enrichment_known_truth.R"
@@ -140,8 +150,11 @@ def tsv(value: bytes, header: tuple[str, ...]) -> list[tuple[list[str], bytes]]:
         "invalid TSV framing",
     )
     lines = value.splitlines(keepends=True)
-    require(lines and lines[0] == ("\t".join(header) + "\n").encode(), "unexpected TSV header")
-    result = []
+    require(
+        bool(lines) and lines[0] == ("\t".join(header) + "\n").encode(),
+        "unexpected TSV header",
+    )
+    result: list[tuple[list[str], bytes]] = []
     for line in lines[1:]:
         require(len(line) <= MAX_LINE_BYTES, "TSV line exceeds byte cap")
         fields = line[:-1].decode("utf-8").split("\t")
@@ -151,14 +164,14 @@ def tsv(value: bytes, header: tuple[str, ...]) -> list[tuple[list[str], bytes]]:
 
 
 def key_values(value: bytes, header: tuple[str, str]) -> dict[str, str]:
-    result = {}
+    result: Metadata = {}
     for fields, _ in tsv(value, header):
         require(fields[0] not in result, "duplicate TSV key")
         result[fields[0]] = fields[1]
     return result
 
 
-def encode_tsv(header: tuple[str, ...], rows) -> bytes:
+def encode_tsv(header: tuple[str, ...], rows: Iterable[Iterable[str]]) -> bytes:
     return ("\t".join(header) + "\n" + "".join("\t".join(row) + "\n" for row in rows)).encode()
 
 
@@ -177,9 +190,9 @@ def assigned_plan(index: int) -> list[tuple[str, ...]]:
     return [row for row in frozen_plan() if (int(row[5]) - 1) % BATCH_COUNT == index]
 
 
-def verify_manifest(files: dict[str, bytes]) -> None:
+def verify_manifest(files: NativeFiles) -> None:
     require(set(files) == FILES, "batch must contain exactly the 25 frozen input files")
-    declared = {}
+    declared: Metadata = {}
     for line in files["sha256sums.txt"].decode("ascii").splitlines():
         require(len(line) > 66 and line[64:66] == "  ", "invalid native SHA manifest")
         checksum, name = line[:64], line[66:]
@@ -194,7 +207,7 @@ def verify_manifest(files: dict[str, bytes]) -> None:
         require(digest(files[name]) == checksum, f"native hash mismatch: {name}")
 
 
-def load_batch(directory: Path) -> dict[str, bytes]:
+def load_batch(directory: Path) -> NativeFiles:
     require(directory.is_dir() and not directory.is_symlink(), "missing batch directory")
     require({path.name for path in directory.iterdir()} == FILES, "unexpected batch member set")
     files = {name: read_bounded(directory / name, MAX_FILE_BYTES) for name in sorted(FILES)}
@@ -203,7 +216,11 @@ def load_batch(directory: Path) -> dict[str, bytes]:
     return files
 
 
-def validate_batch(files: dict[str, bytes], index: int, helper_sha: str):
+def validate_batch(
+    files: NativeFiles,
+    index: int,
+    helper_sha: str,
+) -> tuple[Metadata, GroupedRows, dict[str, int]]:
     metadata = key_values(files["metadata.tsv"], ("key", "value"))
     for key, value in BATCH_METADATA.items():
         require(metadata.get(key) == value, f"invalid batch metadata: {key}")
@@ -246,8 +263,8 @@ def validate_batch(files: dict[str, bytes], index: int, helper_sha: str):
         "incomplete native gene identifiers",
     )
     owned = {row[0] for row in assigned}
-    grouped = {name: {case: [] for case in owned} for name in DYNAMIC_HEADERS}
-    parsed = {name: {case: [] for case in owned} for name in DYNAMIC_HEADERS}
+    grouped: GroupedRows = {name: {case: [] for case in owned} for name in DYNAMIC_HEADERS}
+    parsed: ParsedRows = {name: {case: [] for case in owned} for name in DYNAMIC_HEADERS}
     for name, header in DYNAMIC_HEADERS.items():
         for fields, raw in tsv(files[name], header):
             require(fields[0] in owned, f"off-partition dynamic row: {name}")
@@ -294,22 +311,30 @@ def validate_batch(files: dict[str, bytes], index: int, helper_sha: str):
     return metadata, grouped, status_counts
 
 
-def no_duplicate_keys(pairs):
-    result = {}
+def no_duplicate_keys(pairs: list[tuple[str, Any]]) -> JsonObject:
+    result: JsonObject = {}
     for key, value in pairs:
         require(key not in result, "duplicate JSON key")
         result[key] = value
     return result
 
 
-def json_object(value: bytes) -> dict:
+def is_json_object(value: object) -> TypeGuard[JsonObject]:
+    return isinstance(value, dict)
+
+
+def is_json_array(value: object) -> TypeGuard[list[Any]]:
+    return isinstance(value, list)
+
+
+def json_object(value: bytes) -> JsonObject:
     require(len(value) <= MAX_JSON_BYTES, "JSON exceeds byte cap")
-    result = json.loads(value, object_pairs_hook=no_duplicate_keys)
-    require(isinstance(result, dict), "JSON object required")
-    return result
+    result: object = json.loads(value, object_pairs_hook=no_duplicate_keys)
+    require(is_json_object(result), "JSON object required")
+    return cast(JsonObject, result)
 
 
-def canonical_json(value: dict) -> bytes:
+def canonical_json(value: JsonObject) -> bytes:
     return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
@@ -340,15 +365,15 @@ def expected_identity() -> dict[str, str]:
     return identity
 
 
-def checked_digest(value) -> bool:
+def checked_digest(value: object) -> bool:
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
-def artifact_id(value) -> bool:
+def artifact_id(value: object) -> bool:
     return isinstance(value, str) and re.fullmatch(r"[1-9][0-9]*", value) is not None
 
 
-def validate_native(native: dict, files: dict[str, bytes], metadata: dict[str, str]) -> None:
+def validate_native(native: JsonObject, files: NativeFiles, metadata: Metadata) -> None:
     require(
         set(native)
         == {
@@ -386,7 +411,12 @@ def validate_native(native: dict, files: dict[str, bytes], metadata: dict[str, s
         require(checked_digest(native[key]), f"invalid native closure digest: {key}")
 
 
-def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, identity: dict):
+def validate_collection(
+    collection: JsonObject,
+    anchor: JsonObject,
+    anchor_bytes: bytes,
+    identity: Metadata,
+) -> dict[int, JsonObject]:
     require(
         set(collection) == {"schema", "identity", "reference", "batches"}
         and collection["schema"] == "meth-enrichment-known-truth-collection-v1",
@@ -401,7 +431,7 @@ def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, ide
     require(anchor["identity"] == identity, "original reference source/run/attempt differs")
     reference = collection["reference"]
     require(
-        isinstance(reference, dict)
+        is_json_object(reference)
         and set(reference) == {"outcome", "artifact_id", "sha256", "size_bytes"}
         and reference["outcome"] == "success"
         and artifact_id(reference["artifact_id"])
@@ -412,11 +442,11 @@ def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, ide
     )
     receipts = collection["batches"]
     require(
-        isinstance(receipts, list) and len(receipts) == BATCH_COUNT,
+        is_json_array(receipts) and len(receipts) == BATCH_COUNT,
         "eight batch receipts required",
     )
-    indexed = {}
-    artifact_ids = {reference["artifact_id"]}
+    indexed: dict[int, JsonObject] = {}
+    artifact_ids: set[str] = {reference["artifact_id"]}
     receipt_keys = {
         "schema",
         "identity",
@@ -430,7 +460,7 @@ def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, ide
         "payload",
     }
     for receipt in receipts:
-        require(isinstance(receipt, dict) and set(receipt) == receipt_keys, "invalid batch receipt")
+        require(is_json_object(receipt) and set(receipt) == receipt_keys, "invalid batch receipt")
         require(
             receipt["schema"] == "meth-enrichment-known-truth-batch-receipt-v1"
             and receipt["identity"] == identity,
@@ -459,7 +489,7 @@ def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, ide
         )
         payload = receipt["payload"]
         require(
-            isinstance(payload, dict)
+            is_json_object(payload)
             and set(payload) == {"artifact_id", "sha256", "size_bytes", "files"}
             and artifact_id(payload["artifact_id"])
             and payload["artifact_id"] not in artifact_ids
@@ -474,16 +504,16 @@ def validate_collection(collection: dict, anchor: dict, anchor_bytes: bytes, ide
     return indexed
 
 
-def validate_inventory(payload: dict, files: dict[str, bytes]) -> None:
+def validate_inventory(payload: JsonObject, files: NativeFiles) -> None:
     members = payload["files"]
     require(
-        isinstance(members, list) and len(members) == len(FILES),
+        is_json_array(members) and len(members) == len(FILES),
         "incomplete payload inventory",
     )
-    seen = set()
+    seen: set[str] = set()
     for member in members:
         require(
-            isinstance(member, dict) and set(member) == {"name", "size_bytes", "sha256"},
+            is_json_object(member) and set(member) == {"name", "size_bytes", "sha256"},
             "invalid payload member record",
         )
         name = member["name"]
@@ -501,7 +531,7 @@ def validate_inventory(payload: dict, files: dict[str, bytes]) -> None:
     require(seen == FILES, "missing payload member")
 
 
-def assemble(collection_directory: Path, output_directory: Path) -> dict:
+def assemble(collection_directory: Path, output_directory: Path) -> JsonObject:
     require(
         collection_directory.is_dir() and not collection_directory.is_symlink(),
         "collection must be a regular directory",
@@ -535,10 +565,10 @@ def assemble(collection_directory: Path, output_directory: Path) -> dict:
     collection = json_object(collection_bytes)
     anchor = json_object(anchor_bytes)
     receipts = validate_collection(collection, anchor, anchor_bytes, identity)
-    inputs = []
-    metadata_rows = []
-    dynamic = {name: {} for name in DYNAMIC_HEADERS}
-    batches = []
+    inputs: list[NativeFiles] = []
+    metadata_rows: list[Metadata] = []
+    dynamic: GroupedRows = {name: {} for name in DYNAMIC_HEADERS}
+    batches: list[JsonObject] = []
     variable_metadata = {"batch_index", "native_calls", "native_computed"}
     for index in range(BATCH_COUNT):
         files = load_batch(collection_directory / f"batch-{index}")
@@ -594,8 +624,8 @@ def assemble(collection_directory: Path, output_directory: Path) -> dict:
         output[name] = ("\t".join(header) + "\n").encode() + b"".join(
             row for case in case_ids for row in dynamic[name][case]
         )
-    native_calls = sum(batch["native_calls"] for batch in batches)
-    native_computed = sum(batch["native_computed"] for batch in batches)
+    native_calls: int = sum(batch["native_calls"] for batch in batches)
+    native_computed: int = sum(batch["native_computed"] for batch in batches)
     aggregate_metadata = {
         key: value
         for key, value in metadata_rows[0].items()
@@ -615,7 +645,7 @@ def assemble(collection_directory: Path, output_directory: Path) -> dict:
         }
     )
     output["metadata.tsv"] = encode_tsv(("key", "value"), aggregate_metadata.items())
-    receipt = {
+    receipt: JsonObject = {
         "schema": "meth-enrichment-known-truth-assembly-v1",
         "identity": identity,
         "scope": "derived_view_of_eight_immutable_native_batches",
