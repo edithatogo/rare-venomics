@@ -646,14 +646,15 @@ pub(super) fn run(directory: &Path) -> Result<()> {
                 })
                 .unwrap_or("not_computed");
             if let (Some(p), Some(q), Some(original_p), Some(original_q)) = (
-                diagnostic_p, diagnostic_fdr, case.native[index].probability,
+                diagnostic_p,
+                diagnostic_fdr,
+                case.native[index].probability,
                 case.native[index].adjusted,
-            ) {
-                if !near(p, original_p) || !near(q, original_q)
-                    || (q <= 0.05) != (original_q <= 0.05)
-                {
-                    recurrence_mismatches += 1;
-                }
+            ) && (!near(p, original_p)
+                || !near(q, original_q)
+                || (q <= 0.05) != (original_q <= 0.05))
+            {
+                recurrence_mismatches += 1;
             }
             let format_value = |value: Option<f64>| value.map(|x| format!("{x:.17e}"))
                 .unwrap_or_else(|| "NA".to_owned());
