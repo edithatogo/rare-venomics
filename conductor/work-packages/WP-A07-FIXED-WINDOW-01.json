@@ -1,7 +1,7 @@
 {
   "id": "WP-A07-FIXED-WINDOW-01",
   "objective": "Extend the received A07 rate-versus-Markov comparator with an optional explicit UTC evaluation window so appended post-window observations cannot move the historical comparison. Reconcile the accepted PR372 package with source-bound receiving evidence while preserving legacy behavior, observation limits and hosted-only execution. Complete the remaining temporal-plan MD013 repair after PR451, retaining the historical native-tree and receiving distinctions.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A07.operational_maturity",
     "A05.advanced_verification"
@@ -35,7 +35,8 @@
     "research/ci-plan.md",
     "research/qualification/a07-fixed-window-2026-12-20/README.md",
     "research/qualification/a07-fixed-window-2026-12-20/review.json",
-    "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json"
+    "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json",
+    "research/qualification/a07-fixed-window-2026-12-20/universal-health-receiving-2026-12-27.json"
   ],
   "writers": [
     {
@@ -68,6 +69,18 @@
       "path": "research/qualification/a07-fixed-window-2026-12-20/continuation-2026-12-21.json",
       "sha256": "bdf9001cfba375757b2c98ff303f1863d657cc4b0a298118a6c9f3f97fb9863e",
       "source_sha": "682c55dec6a9929eed90ffb8bf2cc15cf0313836"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/a07-fixed-window-2026-12-20/universal-health-receiving-2026-12-27.json",
+      "sha256": "78de53520111336760428f43c27c8a68292f7b5c91c25ff0052667d4cd17fea0",
+      "source_sha": "c1625ddbfa8e51c4463e2aaa7c98d0b3fd06412a"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/a07-fixed-window-2026-12-20/universal-health-receiving-2026-12-27.json",
+      "sha256": "78de53520111336760428f43c27c8a68292f7b5c91c25ff0052667d4cd17fea0",
+      "source_sha": "243ac853d95a192a2886f4a7a5893b78688b47c4"
     }
   ],
   "exclusions": [
@@ -76,6 +89,7 @@
     "No neural training, model or weight selection, GPU or paid execution, live metadata acquisition, action-authority expansion, automatic labels, repairs, merging or milestone promotion by runtime output.",
     "No claim that a fixed window reconstructs replaced historical rows or missing attempts. The latest-attempt capture limitation remains; input totals may change while the retained analysis core remains invariant.",
     "No changes to conductor/dependencies.json, generated tracks.md, frozen scientific source snapshots, T05/T06 admission or historical local qualification. The additional dates are caller-selected retrospective controls, not an independently preregistered protocol.",
-    "PR451 merged the unchanged implementation at48d545ebe96ea8379d54bbe1653158f61dc86d1e. This same-package follow-up repairs its outstanding health failure; it does not rewrite the original review or erase cancelled receiving runs and the pre-merge/receiving tree difference. Current open PRs444,445,446,448,454,455 have no overlap with this repair's changed paths."
+    "PR451 merged the unchanged implementation at48d545ebe96ea8379d54bbe1653158f61dc86d1e. This same-package follow-up repairs its outstanding health failure; it does not rewrite the original review or erase cancelled receiving runs and the pre-merge/receiving tree difference. Current open PRs444,445,446,448,454,455 have no overlap with this repair's changed paths.",
+    "27 December 2026 bounded receiving: transitioned WP-A07-FIXED-WINDOW-01 from active to received after hosted universal-health passed on PR #513 acceptance (52104829053/161114025845) and receiving main 243ac853d95a192a2886f4a7a5893b78688b47c4 (assurance 52106939048/161120798939 and Strict CI 52106938759), with conductor/tracks/t00-assurance/temporal-evaluation.md unexcluded and unchanged. Preserves PR451/PR456 history; conductor/dependencies.json, A07.operational_maturity, A05.advanced_verification, and all scientific milestones remain unchanged."
   ]
 }
