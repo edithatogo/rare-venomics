@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scope": "Three independent agents reviewed local code or supplied metadata. The integrator ran all tests and direct source reads. No review granted disclosure, publication or scientific admission.",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "reviewed_patch": "22bb494a7379fc51e3b976892b54249f89a650e8e115083b5dc94a3c7e0e22f6",
+  "reviewed_sources": {
+    ".github/workflows/publish-hf.yml": "1844542509172a1f26ea53606272b4c101d35edcdc24d2148182f998d22a3362",
+    "research/experiments/source-delivery.md": "8a2b2925533f4ca3aa49ff224c64ee4a9fbb6eab22f09aa7d6ca0e942ce2c931",
+    "scripts/tests/test_bronze_reconcile.py": "c365b475520df51a3147244355cd37e6310d2c81af00ebb2420f3577da0ed9bb",
+    "scripts/tests/test_publisher_workdir.py": "646233d21481b0dfe52b50abfaacb7a04c8d206b7fca341db33eca1be3fe115d",
+    "tools/hf-release/pipeline.py": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb",
+    "tools/hf-release/tests/test_pipeline.py": "a98ccbfa78a35e5555afabc24a3afae9df7883edb607c043637b6dece9c541c1"
+  },
+  "earlier_checkpoint_patch": "e38a999454956b83c374da07da9d5ebba2ed31347ed72afbe9d5db86b3d4d65d",
+  "checkpoint_repair": "a0d10ca74b5441d7b87cf0fbdd701399b41a60cb47b90d3d191f0c26d8c9f562",
+  "selected_receipt_input_sha256": "00b4d50644e33b5b2b61ba1482b8f295c94cd9e4b0c8ee21fd95c4797787bd6c",
+  "findings": [
+    {
+      "reviewer": "R04",
+      "scope": "Interruption and file recovery",
+      "finding": "A stop while staging the initial failed snapshot could leave an old success visible.",
+      "repair": "Invalidate prior output after destination checks and before the first staged write. Both commands now reject stale success. The reviewer cleared this correction and checked two-reader ordering, byte and identity controls, cleanup and failed sibling retention.",
+      "limit": "A final short read can leave the downloader normally. The whole-file verifier still rejects that file. The integrator added the requested exhaustion regression."
+    },
+    {
+      "reviewer": "R05",
+      "scope": "Original provider and job identity",
+      "finding": "Incomplete batches and cancelled parent runs require per-file matching.",
+      "repair": "Reproduced all 147 selected artifact identity digests. Reconciled 224 approved paths against verified measurements, preserving all 133 failures in the selected receipts. Failed and repeated recovery jobs supply no duplicate credit.",
+      "limit": "Static metadata reconciliation does not establish a transfer."
+    },
+    {
+      "reviewer": "R06",
+      "scope": "Workflow timing and evidence",
+      "finding": "Initial interrupted lookups could leave no receipt. Unbounded inventory could consume the remaining job time.",
+      "repair": "Save an initial failed receipt on fresh and reused paths. Bound inventory to 15 minutes within the 120-minute job. Retain existing success and failure gates. The reviewer cleared both changes and checked the source recovery implementation.",
+      "limit": "Attempt counts are durable only after a release snapshot. Reconciliation and upload still depend on runner availability."
+    }
+  ],
+  "after_review": {
+    "code_patch": "0cc1ddcafa42321703cecb2670d3151ecb032cb71ae3abfa5660e8d9c7071b0a",
+    "changes": [
+      "Clarified the limit on retaining in-flight transfer counts.",
+      "Added the 13-response exhaustion test and a full-restart dry run. Both passed. Runtime sources and workflow are unchanged."
+    ],
+    "integrator_source_hashes": {
+      "research/qualification/bronze-transfer-recovery-2026-12-27/README.md": "2f61ae174b85b854529dd234873707a5f299a41cf90cf58581579f3b04c98941",
+      "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json": "ab4d7efb664f069c29f7edddaba851d9fe7b33e7b12a2242a1d6a91faf5fe6ea",
+      "research/experiments/source-delivery.md": "98211b248fbdc0616dc54b668c956cfe239529edb0e6f8de8e24185e8015999e",
+      "tools/hf-release/tests/test_pipeline.py": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178"
+    }
+  },
+  "status": "bounded_implementation_reviewed",
+  "hosted_recovery_proven": false,
+  "accepts_science": false,
+  "integration_review": {
+    "head": "b801aea8bfc80580535adb7eda5446cbf011ebd2",
+    "base": "621ffdcd80c463ba699364dd240fad8809282955",
+    "tree": "38a0111028c8216616964a891cb55d23cd426866",
+    "mode": "Independent read-only GitHub reviews by two agents",
+    "changes": [
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "reviewed": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb",
+        "updated": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "reviewed": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178",
+        "updated": "1f8025e0bd39d59ba4395c1878747e3bb396abbb640e13d955154fca64d73c1e"
+      },
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "reviewed": "f438906f5ee83244d133a3c83252d2f4b5f9db37a343186ac4dd8fe0ecca0476",
+        "updated": "b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "reviewed": "cdde55523b129518d90068de4bc6810ca2f5fd8bcf10ba58bf05e6887260f3e6",
+        "updated": "3cbc39a035d3ee179ddcd90d0f5809ceb34e79e44e17ad2932fff5d6761aebc7"
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "reviewed": "feda4177a461bde84c46705e75bb75bdc1f77a55fe6050c3ef3474509f2bd50a",
+        "updated": "7e9d1272554db272a4e8b3f777e1519ee42b296b761cc956aff58be6bbf55a3f"
+      },
+      {
+        "path": "research/experiments/source-delivery.md",
+        "reviewed": "4c23140e97bf5b535db546db964aedbe14f04e174de9eb27a0ef101eccbf0221",
+        "updated": "3fe5b0f3fba4af5be27b454b09d3cb686d498a0647283a96369b0c42d100e3eb"
+      }
+    ],
+    "findings": [
+      {
+        "role": "R04",
+        "observation": "The aggregate log could omit the warning for an archive-only selection.",
+        "repair": "Keep the scope line. Check complete and restricted logs with process exits zero and one."
+      },
+      {
+        "role": "R04",
+        "observation": "A substituted Hub path could pass a cardinality check before independent inventory.",
+        "repair": "Reject unexpected paths before publication. Require set equality for reuse and test substitutions for data, manifest and provenance."
+      },
+      {
+        "role": "R06",
+        "observation": "The 14 paths had one writer. The source inventory retained its three decisions. The original pipe preserved both exit codes.",
+        "limit": "The prior PR base was stale in GitHub metadata. Require a new installed-hook run on current main."
+      }
+    ],
+    "previous_run": 52166627009,
+    "reported_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "previous_run_credited": false,
+    "live_transfer_verified": false,
+    "follow_up": {
+      "head": "1709a5f305ef780a94d91fd159cc661b37773b69",
+      "mode": "Independent read-only review of the repaired files by R04 and R06. Both verified the scope warning and the remote path check. Live transfer remains a separate observation.",
+      "credit": false,
+      "hook": {
+        "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "candidate": "6e1148f5c89ef0d773797e75eb7eb740ed6115ed",
+        "tree": "ad8bd0f9364b267527ded07b48199e89a2c5f148",
+        "replay_commit": "eb362d0e238b27d3717744656f685050936ebc9f",
+        "hook_passed": true
+      },
+      "artifact": 18000075522,
+      "archive_sha256": "a66cb99dd2361bc98b5c48b6fda1d4750def27c28eba051f8f8be50e09a8f335",
+      "run": 52167161032,
+      "reviewed_change_count": 14,
+      "observed_change_count": 21,
+      "reason": "The native hook passed all 44 checks against the earlier base and 21 staged paths. The current main diff has 14. Require fresh installed-hook evidence on the actual parent of the candidate."
+    }
+  }
+}

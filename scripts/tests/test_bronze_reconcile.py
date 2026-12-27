@@ -6,6 +6,9 @@ import contextlib
 import copy
 import io
 import json
+import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -257,6 +260,23 @@ class ArchiveTests(unittest.TestCase):
                 result = self.check(pair)
                 self.assertEqual(result["status"], "held")
                 self.assertEqual(result["verified_releases"], result["registered"] - 1)
+
+    def test_interrupted_input_receipts_can_never_complete_the_archive(self):
+        for side in (0, 1):
+            for cut in (0, 1, len(self.plan.releases)):
+                with self.subTest(side=side, cut=cut):
+                    pair = copy.deepcopy(self.receipts)
+                    pair[side]["status"] = "failed"
+                    added = pair[side]["releases"][cut:]
+                    del pair[side]["releases"][cut:]
+                    result = self.check(pair)
+                    self.assertEqual(result["registered_status"], "held")
+                    self.assertEqual(result["verified_releases"], cut)
+                    key = "missing_inventory" if side else "missing_publication"
+                    self.assertEqual(result[key], sorted(x["release_id"] for x in added))
+                    self.assertFalse(result["bronze"]["transfer_complete"])
+                    self.assertFalse(result["whole_archive_complete"])
+                    self.assertFalse(result["scientific_admission"])
 
     def test_malformed_identity_and_partial_failure(self):
         pair = copy.deepcopy(self.receipts)
@@ -1741,6 +1761,51 @@ class ArchiveTests(unittest.TestCase):
         for step in ("receive", "analysis", "outputs"):
             block = job.split("id: " + step + "\n")[1].split("      - name:")[0]
             self.assertIn("inputs.target != 'hosted-archive'", block)
+
+    @unittest.skipUnless(
+        shutil.which("bash") and shutil.which("awk") and shutil.which("tee"), "POSIX tools"
+    )
+    def test_publisher_log_keeps_only_totals_and_preserves_failure(self):
+        workflow = (archive.ROOT / ".github/workflows/publish-hf.yml").read_text()
+        step = workflow.split("id: bronze\n")[1].split("id: bronze_artifact")[0]
+        capture = 'tee -a "$GITHUB_STEP_SUMMARY" |'
+        selection = (
+            "awk '/^[*][*](Scope limited|Registered transfers) / || /^Newly published / "
+            r"|| /^\[Inventory revision /'"
+        )
+        self.assertIn("set -euo pipefail", step)
+        self.assertIn(' --run-attempt "$GITHUB_RUN_ATTEMPT" |', step)
+        self.assertEqual(step.count(capture), 1)
+        self.assertEqual(step.split(capture)[1].strip().splitlines()[0].strip(), selection)
+        totals = "**Registered transfers held** — 1/2 releases"
+        counts = "Newly published 0 · Already present 1 · Pinned reuse 0."
+        revision = "[Inventory revision fixture](example)"
+        limited = "**Scope limited to the reviewed preservation batch.**"
+        body = [totals, "- Held release fixture", counts, revision, "unrelated details"]
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work) / "summary"
+            for code, prefix in ((0, []), (0, [limited]), (1, []), (1, [limited])):
+                target.write_text("earlier summary\n")
+                result = subprocess.run(
+                    [
+                        "bash",
+                        "-c",
+                        'set -euo pipefail; (cat; exit "$1") | ' + capture + " " + selection,
+                        "fixture",
+                        str(code),
+                    ],
+                    input="\n".join(prefix + body) + "\n",
+                    capture_output=True,
+                    text=True,
+                    env={"PATH": os.environ["PATH"], "GITHUB_STEP_SUMMARY": str(target)},
+                    check=False,
+                    timeout=10,
+                )
+                self.assertEqual(result.returncode, code)
+                self.assertEqual(result.stdout.splitlines(), [*prefix, totals, counts, revision])
+                self.assertEqual(
+                    target.read_text().splitlines(), ["earlier summary", *prefix, *body]
+                )
 
     def test_publisher_preserves_early_receipt_and_fails_on_bad_evidence(self):
         workflow = (archive.ROOT / ".github/workflows/publish-hf.yml").read_text()
