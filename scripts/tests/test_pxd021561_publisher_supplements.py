@@ -409,7 +409,7 @@ class PublisherSupplementTests(unittest.TestCase):
         original_unlink = Path.unlink
 
         def unlink(path, *args, **kwargs):
-            if path.name == "original-0":
+            if path.name == "original-0" and path.exists():
                 raise OSError("synthetic cleanup failure")
             return original_unlink(path, *args, **kwargs)
 
