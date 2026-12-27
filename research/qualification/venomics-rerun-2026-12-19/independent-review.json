@@ -11,7 +11,7 @@
     "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
     "scripts/venomics_requalification.py": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
     "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
-    "tools/hf-release/publisher.py": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+    "tools/hf-release/publisher.py": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
     "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
     "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
   },
@@ -198,5 +198,50 @@
     "new_execution_acceptance": false,
     "publication_credit_added": false,
     "hosted_checks_and_original_replay_requirements_unchanged": true
+  },
+  "publisher_formatting_binding_2026_12_27": {
+    "scope": "Current publisher identity after the exact hosted formatting patch. Earlier review records, before pins, scientific freezes, lane change sets and historical output families remain unchanged.",
+    "review_mode": "source_only",
+    "prepared_by": "/root",
+    "record_baseline_revision": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "previous_review": {
+      "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+      "size_bytes": 13614,
+      "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9"
+    },
+    "previous_publisher_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+    "publisher": {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "0b3da51b3876f3990d24a01789e2655fccc013d4",
+      "size_bytes": 89491,
+      "sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181"
+    },
+    "formatting_source_commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "actual_hosted_diagnostic": {
+      "run_id": 52155174411,
+      "job_id": 161275072517,
+      "conclusion": "failure",
+      "formatter_patch_only": true
+    },
+    "actual_independent_source_review": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/hosted-formatting-independent-review.json",
+      "git_blob": "06a93a098c176c80f834477abd19f8de6ac79156",
+      "size_bytes": 20873,
+      "sha256": "11e592e103bd450d750767346b88ab2cc051d04a026dd4b1537d843c769427d7",
+      "reviewer": "/root/t09_candidate_review",
+      "exact_formatter_patch_approved": true
+    },
+    "auxiliary_verifier": {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "git_blob": "07304258ce0523cdcbc1b30362a237e6009b6834",
+      "size_bytes": 12085,
+      "sha256": "b15ccdee582c3d620a27f656e6a20743daa9a5ee284b159e325a80b3aac9c174",
+      "reviewed_publisher_sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+      "original_baseline_publisher_sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea"
+    },
+    "tests_observed": false,
+    "new_execution_acceptance": false,
+    "scientific_admission": false,
+    "publication_credit_added": false
   }
 }

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_hash_consumer_review_after_hosted_formatting",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_scope_review",
+  "status": "bounded_static_assessment_no_binding_mutations",
+  "source_boundary": {
+    "pull_request": 525,
+    "head_commit": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "head_tree": "a7945bf919b53e723c8c58b29fd4ea9168e13ea3",
+    "format_only_successor": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "format_tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc"
+  },
+  "format_contribution": {
+    "commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "map": {
+      "git_blob": "66183b77194445fa0e7fd0ca6d2004acb4674d77",
+      "size_bytes": 19423,
+      "sha256": "49128825f5a146f792f7383040ca687f44eed1c38383dbccfa521d89fcf7e683"
+    },
+    "independent_review": {
+      "git_blob": "06a93a098c176c80f834477abd19f8de6ac79156",
+      "size_bytes": 20873,
+      "sha256": "11e592e103bd450d750767346b88ab2cc051d04a026dd4b1537d843c769427d7",
+      "reviewer": "/root/t09_candidate_review",
+      "exact_readback_and_all_19_after_identities_checked": true
+    }
+  },
+  "methods": {
+    "project_execution": false,
+    "source_review": "Read the affected producer, receiver, archive and current operational-consumer text; inspect their loaders and exact current-source comparisons. Read all 21 listed fixed contracts/plans and search their parsed values for the 19 pre-format implementation hashes.",
+    "search_result": "No current implementation digest consumer was found in those fixed contracts. The sole matching pre-format digest belongs to an attributed historical independent design review.",
+    "limit": "This is a bounded assessment of the explicitly listed interfaces, not a claim to have executed all repository checks or searched every historical document."
+  },
+  "required_current_publisher_refresh": {
+    "current_reviewed_publisher": {
+      "path": "tools/hf-release/publisher.py",
+      "size_bytes": 89491,
+      "sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+      "hunks": 1,
+      "git_blob": "0b3da51b3876f3990d24a01789e2655fccc013d4"
+    },
+    "prior_publisher": {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+      "size_bytes": 89509,
+      "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+    },
+    "consumers": [
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+        "size_bytes": 12085,
+        "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a",
+        "fields": [
+          "REVIEWED_PUBLISHER_SHA256"
+        ],
+        "required_value": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+        "preserve": {
+          "BASELINE_PUBLISHER_SHA256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea"
+        }
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+        "size_bytes": 13614,
+        "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9",
+        "fields": [
+          "reviewed_sha256[\"tools/hf-release/publisher.py\"]"
+        ],
+        "required_value": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+        "preserve": "All historical reviewer statements, before/source identities, execution observations and dated storage appendices. Record new source-only review separately."
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "4d0aa02403df8d5997dedb4b202958305586b97a",
+        "size_bytes": 7446,
+        "sha256": "78fd8bdf5630095bebf3cf4642f03c5a09214f62ac57f1a7ce2214ee281988a7",
+        "fields": [
+          "lanes[\"first-results\"].execution_changes[\"tools/hf-release/publisher.py\"].after",
+          "lanes.vit.execution_changes[\"tools/hf-release/publisher.py\"].after",
+          "support_bindings[\"research/qualification/venomics-rerun-2026-12-19/independent-review.json\"]"
+        ],
+        "required_value": "The two after fields use the final publisher SHA256; the dependent support field uses the exact final independent-review JSON SHA256.",
+        "preserve": "Both before fields, every other lane field, frozen outputs, old appendices and accepted execution change sets."
+      }
+    ],
+    "validating_caller": {
+      "path": "scripts/venomics_requalification.py",
+      "git_blob": "4633d486c76a9953373315e7f117c7ed8a00ef7f",
+      "size_bytes": 10385,
+      "sha256": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd"
+    },
+    "repairs_owned_by": "root integrator; no edits in this assessment"
+  },
+  "shared_current_metadata": {
+    "source_inventory_path": ".github/opengrep-reviewed-findings.json",
+    "actual_failure": "Reviewed source bytes changed",
+    "source_inventory_scope": "The observed declaration lists 15 sources while the actual scan covers 17; the two receiving modules need exact inventory entries and changed existing sources need final hashes. No new finding identity or acceptance is inferred.",
+    "missing_current_sources": [
+      "tools/hf-release/pride_preservation_receiving.py",
+      "tools/hf-release/pxd016503_recovery_receiving.py"
+    ],
+    "shared_owner": "WP-T07-PERFORMANCE-RUST-01/root until explicit serial handback",
+    "conductor_scope": "Current implementation evidence entries need exact final bytes where they bind changed files. The observed work-package audit printed exit 1 without detailed mismatch evidence; this record does not attribute its exact cause.",
+    "historical_reviews_or_findings_rewritten": false
+  },
+  "fixed_contract_assessment": {
+    "contract_count": 21,
+    "contracts": [
+      {
+        "path": "research/qualification/iprox-pmc13480627-metadata-2026-12-27/contract.json",
+        "git_blob": "0f0dbd4a0076ca0617468f3ee9c802f1b320b71a",
+        "size_bytes": 7099,
+        "sha256": "afe58e4f5339f44124c218c6de13e97cd9cd6b7219ac725a3456c1d8763520f6"
+      },
+      {
+        "path": "research/qualification/iprox-pmc13480627-result-head-2026-12-27/contract.json",
+        "git_blob": "220c8a10d8ec592d9e68bbf4e5afd310cf33f78d",
+        "size_bytes": 5244,
+        "sha256": "de2088c740ee057af6fc2e3e31df63adbeb226356c3965fae4ef22f45592d095"
+      },
+      {
+        "path": "research/qualification/massive-known-originals-2026-12-27/contract.json",
+        "git_blob": "2210a29ee8e367c14c16fac51b571675ec80c7aa",
+        "size_bytes": 10826,
+        "sha256": "ced3016e68e04b377390396437e5aea874ab9ce66508cc7b1fab39fe0f94bd11"
+      },
+      {
+        "path": "research/qualification/massive-source-metadata-2026-12-27/contract.json",
+        "git_blob": "67c4a7b046acd4e6e65411f2476b0adcdb8c8b18",
+        "size_bytes": 20453,
+        "sha256": "ee430f901560a0d0a7760f74ed04b8468c0950d007e775f7fd2ee50e6b0a7975"
+      },
+      {
+        "path": "research/qualification/metabolights-investigation-diagnostics-2026-12-27/contract.json",
+        "git_blob": "9932c2b85d62e2c2717df71362d6c01861d7f42f",
+        "size_bytes": 7643,
+        "sha256": "9e343df3ab7a0b5681adeb0d7f185e73c42521cafef4326de994c145791a4aca"
+      },
+      {
+        "path": "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+        "git_blob": "a4062961f90005ac3f7e84d7b3928fdbe32dddba",
+        "size_bytes": 18595,
+        "sha256": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f"
+      },
+      {
+        "path": "research/qualification/pmc-remaining-article-files-2026-12-27/contract.json",
+        "git_blob": "972c6b88a44d37783db9f1b56bf248ec4634c3b9",
+        "size_bytes": 7591,
+        "sha256": "a3d79b1a7a5aa9be841a9495db61dfeca3b730e665127295a26efd06fcb3caa6"
+      },
+      {
+        "path": "research/qualification/pride-publication-preparation-2026-12-27/receiving-contract.json",
+        "git_blob": "da5474ce703a50338e5d6f752a171ab30b2d46e4",
+        "size_bytes": 12237,
+        "sha256": "3b78076ef9da1e1acc9543af77ee593ba8e34f87eb582e18d0a4251b8fa27535"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+        "size_bytes": 1970,
+        "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+        "size_bytes": 9229,
+        "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+        "git_blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+        "size_bytes": 2533,
+        "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+        "git_blob": "41494cf90e88dd02b309dd03b565669266813ab5",
+        "size_bytes": 18139,
+        "sha256": "e8bc3bef509e65c94afdcb9f6e405cd912c524363a9817198fee2aa58e0727b6"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+        "git_blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+        "size_bytes": 22517,
+        "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+      },
+      {
+        "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+        "size_bytes": 29470,
+        "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf"
+      },
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "size_bytes": 23240,
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+      },
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/object-recovery-contract.json",
+        "git_blob": "993561b633272aed64a80ff3e3ac110c225a45a2",
+        "size_bytes": 6312,
+        "sha256": "95c1a22e31c7817ec2b55dbd2fdd8c7caf56a2056a77ebb696cc88e970f582ea"
+      },
+      {
+        "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json",
+        "git_blob": "311ec49c6b1312f9844d7f9fb22dca892c7a5628",
+        "size_bytes": 6736,
+        "sha256": "b285bbc6b252d87e23d685cb4e9796fa064de0e360aae68695e0f94f2ab732ca"
+      },
+      {
+        "path": "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+        "git_blob": "1375394b3d91c1c69939d0cdaf552c8495297262",
+        "size_bytes": 2863,
+        "sha256": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733"
+      },
+      {
+        "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+        "size_bytes": 30923,
+        "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+      },
+      {
+        "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+        "size_bytes": 25982,
+        "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+      },
+      {
+        "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+        "size_bytes": 36179,
+        "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+      }
+    ],
+    "additional_formatter_driven_static_contract_repairs_identified": [],
+    "producer_behavior": "Bronze, study and source-metadata producers read current implementation files to build the actual before/after source identity. Their fixed contracts bind unchanged source metadata, declarations, reviewed inputs and allowed path sets.",
+    "future_PRIDE_admission": "A later admitted job must bind its actual immutable source tree and complete implementation map, including the final formatted source. This is a new actual admission record, not permission to rewrite earlier maps.",
+    "protected_historical_records": [
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+        "field": "independent_design_review.scope[2].sha256",
+        "treatment": "Preserve the historical independent design identity exactly; it is not a pin for current execution."
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+        "field": "source_bundle",
+        "canonical_source_map_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+        "treatment": "Preserve the frozen fourteen-path historical source map and failed receipt. The receiver validates those actual historical jobs, not the current producer text."
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "field": "legacy PXD016503 twelve-path source binding comparison",
+        "canonical_source_map_sha256": "7d209433e6bea285ac70f37f064e95e0b24324366f9a485489427b14005aa9a2",
+        "treatment": "Retain the legacy historical transition unchanged."
+      }
+    ],
+    "unchanged_helper_current_pin": {
+      "consumer": {
+        "path": "scripts/pmc_supplement_members.py",
+        "git_blob": "d1b06cd452761c4ea1dd8ac7fb71fba30e45b78f",
+        "size_bytes": 19733,
+        "sha256": "f0b89aecfb51de44f1c0247e2ea0180632de6a450ad7946b956d40c3970f0ea0"
+      },
+      "provider": {
+        "path": "scripts/acquisition_batch.py",
+        "git_blob": "236bcaf14d4356ea7602de6dc3474acafac6abca",
+        "size_bytes": 33937,
+        "sha256": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06"
+      },
+      "field": "CURRENT_ACQUISITION_SHA256",
+      "value": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06",
+      "matches_actual_helper": true,
+      "formatter_changed_either_file": false,
+      "repair_required": false
+    }
+  },
+  "validation": {
+    "tests_executed": false,
+    "hosted_pass_claim": false,
+    "source_admission_created": false,
+    "publication": false,
+    "scientific_admission": false
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_publisher_formatter_binding_independent_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "approved_exact_current_binding_amendment_for_serial_integration",
+  "source_parent": {
+    "commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc",
+    "three_before_blobs_match_parent": true
+  },
+  "scope": "Three proposed current operational binding files only. Root will compose their final source tree; this review does not claim an already-sealed three-file commit.",
+  "files": [
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "before": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+        "size_bytes": 12085,
+        "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a"
+      },
+      "after": {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "git_blob": "07304258ce0523cdcbc1b30362a237e6009b6834",
+        "size_bytes": 12085,
+        "sha256": "b15ccdee582c3d620a27f656e6a20743daa9a5ee284b159e325a80b3aac9c174"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+        "size_bytes": 13614,
+        "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "git_blob": "b292a6576953df7f1d78e274e4968b05ca0233d6",
+        "size_bytes": 15874,
+        "sha256": "194b90de3b3ba7152ce822b9452cc88d94689b63599acc24793f43ad09d793bd"
+      }
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "before": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "4d0aa02403df8d5997dedb4b202958305586b97a",
+        "size_bytes": 7446,
+        "sha256": "78fd8bdf5630095bebf3cf4642f03c5a09214f62ac57f1a7ce2214ee281988a7"
+      },
+      "after": {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "git_blob": "b8e66ed41e66aa67d87f631354f3b1ca16058b21",
+        "size_bytes": 7446,
+        "sha256": "179ec9eee9d294fb730eab6475b70ccef94a4962df7b7c3f837a33912bd44731"
+      }
+    }
+  ],
+  "methods": [
+    "Fetch and independently rehash all six old/new Git texts in RAM and join each original blob to the exact cf0 parent tree.",
+    "Reconstruct the entire original verifier by reversing only its current publisher literal.",
+    "Remove only the new formatting appendix and reverse the one reviewed-code pin; ordinary JSON serialization reconstructs the complete original review text exactly.",
+    "Reverse only the two current publisher after pins and dependent review digest; reconstruct the complete original execution-bindings text exactly.",
+    "Join the appendix to the actual independently approved formatter record, actual formatted publisher bytes and exact proposed verifier bytes.",
+    "Read the unchanged existing consumer's strict addendum, reviewed-code, original-freeze and historical-output checks; do not execute them."
+  ],
+  "exact_delta": {
+    "verifier": {
+      "only_field": "REVIEWED_PUBLISHER_SHA256",
+      "before": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+      "after": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+      "original_baseline": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+      "every_other_byte_exact": true
+    },
+    "independent_review": {
+      "changed_field": "reviewed_sha256[tools/hf-release/publisher.py]",
+      "added_field": "publisher_formatting_binding_2026_12_27",
+      "previous_review_and_all_historical_appendices_preserved": true,
+      "complete_reverse_text_exact": true,
+      "source_only_failed_hosted_diagnostic_attribution_accurate": true,
+      "new_execution_or_scientific_approval": false
+    },
+    "execution_bindings": {
+      "changed_fields": [
+        "lanes.first-results.execution_changes[tools/hf-release/publisher.py].after",
+        "lanes.vit.execution_changes[tools/hf-release/publisher.py].after",
+        "support_bindings[research/qualification/venomics-rerun-2026-12-19/independent-review.json]"
+      ],
+      "independent_review_sha256": "194b90de3b3ba7152ce822b9452cc88d94689b63599acc24793f43ad09d793bd",
+      "complete_reverse_text_exact": true,
+      "original_before_values_output_families_and_execution_change_sets_exact": true
+    },
+    "no_hash_cycle": true
+  },
+  "source_review_join": {
+    "formatting_commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "formatting_review_git_blob": "06a93a098c176c80f834477abd19f8de6ac79156",
+    "formatting_review_size_bytes": 20873,
+    "formatting_review_sha256": "11e592e103bd450d750767346b88ab2cc051d04a026dd4b1537d843c769427d7",
+    "formatting_review_reviewer": "/root/t09_candidate_review",
+    "actual_formatter_diagnostic_run": 52155174411,
+    "actual_formatter_diagnostic_job": 161275072517,
+    "actual_diagnostic_conclusion": "failure",
+    "publisher_git_blob": "0b3da51b3876f3990d24a01789e2655fccc013d4",
+    "publisher_size_bytes": 89491,
+    "publisher_sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181"
+  },
+  "existing_consumer": {
+    "path": "scripts/venomics_requalification.py",
+    "git_blob": "4633d486c76a9953373315e7f117c7ed8a00ef7f",
+    "size_bytes": 10385,
+    "sha256": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
+    "unchanged": true,
+    "exact_addendum_support_reviewed_code_and_lane_sets_preserved": true,
+    "historical_freeze_and_complete_output_equality_guards_preserved": true,
+    "auxiliary_verifier_not_added_to_execution_change_sets": true
+  },
+  "findings": [],
+  "decision": {
+    "exact_three_files_approved": true,
+    "integrated_tree_and_current_bindings_still_root_owned": true,
+    "historical_reviews_and_source_failures_must_remain_exact": true,
+    "fresh_hosted_validation_required": true,
+    "local_project_or_test_execution": false,
+    "original_requests": false,
+    "refs_or_canonical_metadata_changed_by_reviewer": false,
+    "new_passing_check_or_execution_acceptance": false,
+    "publication_credit_added": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

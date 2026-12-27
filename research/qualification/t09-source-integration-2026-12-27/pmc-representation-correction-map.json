@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "record_type": "pmc_biostudies_representation_corrective_contribution",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "status": "source_only_corrective_delta_independently_approved",
+  "commit": "8fbfbe094e89bc69936f5e60e92b99bdb48ccc37",
+  "tree": "e45e465db159c7c2303d804cc235ab9bf1429473",
+  "parents": [
+    "5f99458d888c7067857a076cdbd9ee66909c88d8",
+    "ca5fbb3fd7c4e3a5a2f13d9c11f0538fc793f99c"
+  ],
+  "formatted_baseline": {
+    "commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc"
+  },
+  "files": [
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "git_blob": "abc9c6902229ed76d8759ad78195ee9c75555138",
+      "size_bytes": 27406,
+      "sha256": "0949483dc689d7f89645499afc2b338242984a239f42cffb9c7b43bbf61bc32b"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/scope-adoption.pending.json",
+      "git_blob": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+      "size_bytes": 56972,
+      "sha256": "c7c14f3e70ee3c0a96e1a925b684717f49d2c367f33f65c0ebb09b5790e066f4"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "82c4fbc4810f4fd97ba6e795220756cec4850dc4",
+      "size_bytes": 130920,
+      "sha256": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pmc_published_original_scope.py",
+      "git_blob": "0e278edf2cf5a03432fca5c97005aea5004d23a3",
+      "size_bytes": 34596,
+      "sha256": "38fca1bd80dcb02a2e0ddb86fb50d4fc6692476715207d236dbd4581be52afd1"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-record-id-representation.json",
+      "git_blob": "62ae63c444d9178586251773a32331b79e863157",
+      "size_bytes": 18545,
+      "sha256": "38d3176cf6c53deaddfe70b368978c562a2316d4486292fcaa10c028bdb1c00b"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+      "git_blob": "c218d442e13c4a5da99be34836441e0b8112a9da",
+      "size_bytes": 6077,
+      "sha256": "973c86f62d5d287071faf5fafdbc17592eac088307a3e45cfb3c6dcee2176f9a"
+    }
+  ],
+  "delta_from_unapproved_draft": {
+    "parent": "5f99458d888c7067857a076cdbd9ee66909c88d8",
+    "parent_leaves": 4050,
+    "current_leaves": 4051,
+    "added": [
+      "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json"
+    ],
+    "modified": [
+      "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-record-id-representation.json",
+      "research/qualification/pmc-published-original-scope-2026-12-27/scope-adoption.pending.json",
+      "tools/hf-release/envenomation_archive.py",
+      "tools/hf-release/tests/test_pmc_published_original_scope.py"
+    ],
+    "deleted": [],
+    "unchanged_parent_leaves": 4046
+  },
+  "delta_from_formatted_baseline": {
+    "changes": [
+      {
+        "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-record-id-representation.json",
+        "before": null,
+        "after": "62ae63c444d9178586251773a32331b79e863157",
+        "kind": "added"
+      },
+      {
+        "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+        "before": null,
+        "after": "c218d442e13c4a5da99be34836441e0b8112a9da",
+        "kind": "added"
+      },
+      {
+        "path": "research/qualification/pmc-published-original-scope-2026-12-27/scope-adoption.pending.json",
+        "before": "790599c675e82dae931edfc3b3b08f47188061d6",
+        "after": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+        "kind": "modified"
+      },
+      {
+        "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+        "before": "e6e2043b5cbede170d9fad27e3c86cf1f064f4b9",
+        "after": "abc9c6902229ed76d8759ad78195ee9c75555138",
+        "kind": "modified"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "before": "f2b5232ff66372f41d0b78ad2a874f76dde9be70",
+        "after": "82c4fbc4810f4fd97ba6e795220756cec4850dc4",
+        "kind": "modified"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pmc_published_original_scope.py",
+        "before": "550de8c48e043e7e480825d09540865aaa17ae5b",
+        "after": "0e278edf2cf5a03432fca5c97005aea5004d23a3",
+        "kind": "modified"
+      }
+    ],
+    "deleted": [],
+    "unchanged_leaves": 4045,
+    "current_leaves": 4051
+  },
+  "verification": {
+    "complete_remote_tree_readback": true,
+    "truncated": false,
+    "all_new_blob_readbacks_exact": true,
+    "source_inverse_original_exact": true,
+    "pending_inverse_original_exact": true,
+    "archive_inverse_formatted_baseline_exact": true,
+    "original_tests_and_assertions_preserved": true,
+    "historical_storage_bytes_unchanged": true,
+    "source_proof_reachable_via_second_parent": true,
+    "archive_current_bytes": 130920,
+    "archive_limit_bytes": 131072
+  },
+  "historical_failure": {
+    "commit": "5f99458d888c7067857a076cdbd9ee66909c88d8",
+    "finding_blob": "c218d442e13c4a5da99be34836441e0b8112a9da",
+    "accepted": false
+  },
+  "prospective_sast_update": {
+    "path": "tools/hf-release/envenomation_archive.py",
+    "git_blob": "82c4fbc4810f4fd97ba6e795220756cec4850dc4",
+    "size_bytes": 130920,
+    "sha256": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5",
+    "canonical_config_changed": false,
+    "owner": "Root serial integration; current shared reservations remain unchanged."
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_candidate_review",
+    "status": "approved_for_integration_and_hosted_validation",
+    "git_blob": "ca25c1394b733bece20b761d724b47dc85f76da2",
+    "size_bytes": 7539,
+    "sha256": "96d174e1069f136caaa76d9632ecfdeaaab53c49d1693d1afc466bf870f4df39",
+    "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-correction-independent-review.json",
+    "outside_reviewed_commit": true,
+    "source_only": true,
+    "tests_executed": false,
+    "scanner_receiving": false
+  },
+  "limitations": {
+    "project_execution": false,
+    "tests_executed": false,
+    "scanner_execution": false,
+    "historical_scanner_identity_inferred": false,
+    "new_receiving_or_publication_credit": false,
+    "refs_updated": false,
+    "workflow_dispatched": false,
+    "canonical_shared_metadata_changed": false
+  },
+  "previous_pending_map": {
+    "git_blob": "ca66de1514d878e513d63d35511471279cec4ff4",
+    "size_bytes": 6260,
+    "sha256": "365dbfe24cfb5660689542df3f8c0967cd980c2a1f6f83789e9a0ffe917f0cf8",
+    "unchanged": true
+  }
+}

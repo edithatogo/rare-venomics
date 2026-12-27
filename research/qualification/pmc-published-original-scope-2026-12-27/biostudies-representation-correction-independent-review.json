@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_pmc_representation_correction_independent_source_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "approved_exact_source_correction_for_integration_and_hosted_validation",
+  "boundary": {
+    "commit": "8fbfbe094e89bc69936f5e60e92b99bdb48ccc37",
+    "tree": "e45e465db159c7c2303d804cc235ab9bf1429473",
+    "ordered_parents": [
+      "5f99458d888c7067857a076cdbd9ee66909c88d8",
+      "ca5fbb3fd7c4e3a5a2f13d9c11f0538fc793f99c"
+    ],
+    "earlier_draft_status": "unapproved_due_to_retained_static_consumer_finding",
+    "prior_finding": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+      "git_blob": "c218d442e13c4a5da99be34836441e0b8112a9da",
+      "size_bytes": 6077,
+      "sha256": "973c86f62d5d287071faf5fafdbc17592eac088307a3e45cfb3c6dcee2176f9a"
+    }
+  },
+  "reviewed_files": [
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/scope-adoption.pending.json",
+      "git_blob": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+      "size_bytes": 56972,
+      "sha256": "c7c14f3e70ee3c0a96e1a925b684717f49d2c367f33f65c0ebb09b5790e066f4"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "82c4fbc4810f4fd97ba6e795220756cec4850dc4",
+      "size_bytes": 130920,
+      "sha256": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pmc_published_original_scope.py",
+      "git_blob": "0e278edf2cf5a03432fca5c97005aea5004d23a3",
+      "size_bytes": 34596,
+      "sha256": "38fca1bd80dcb02a2e0ddb86fb50d4fc6692476715207d236dbd4581be52afd1"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-record-id-representation.json",
+      "git_blob": "62ae63c444d9178586251773a32331b79e863157",
+      "size_bytes": 18545,
+      "sha256": "38d3176cf6c53deaddfe70b368978c562a2316d4486292fcaa10c028bdb1c00b"
+    }
+  ],
+  "immutable_evidence": {
+    "current_scope": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "git_blob": "abc9c6902229ed76d8759ad78195ee9c75555138",
+      "size_bytes": 27406,
+      "sha256": "0949483dc689d7f89645499afc2b338242984a239f42cffb9c7b43bbf61bc32b"
+    },
+    "historical_scope": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "git_blob": "e6e2043b5cbede170d9fad27e3c86cf1f064f4b9",
+      "size_bytes": 27406,
+      "sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108"
+    },
+    "historical_scope_commit": "df900bac9dfb1e0843caf541ebadf0a196be9fac",
+    "historical_scope_tree": "5ec4a1e0d8939dd685271553d96cc1880313e845",
+    "historical_storage": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/historical-immutable-storage-receiving.json",
+      "git_blob": "6599ee5a4a4a57b25fd81fdae41bf7b7bf228974",
+      "size_bytes": 3438,
+      "sha256": "4bd66fee56adb8a77335b11f49300d3b5ee7c72b88dce62be830e2b64976e079"
+    },
+    "storage_unchanged": true,
+    "current_scope_unchanged_from_unapproved_representation_draft": true,
+    "source_proof_retained_as_second_parent": true
+  },
+  "finding_resolution": {
+    "finding_id": "T09-PMC-REPRESENTATION-STORAGE-BINDING-01",
+    "old_guard": "pmc_scope_historical_immutable_readback",
+    "cause": "The historical storage digest was compared directly with the different clarified current source digest.",
+    "correction": "The frozen template now binds the historical representation separately. After receiving the exact current source bytes, the caller reverses only the quoted biostudies_record_id property key and requires the resulting digest to equal that historical identity. The immutable storage digest must equal the same validated historical identity.",
+    "exact_property_replacements": 3,
+    "inverse_bytes_equal_historical_source": true,
+    "reconstructed_historical_sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108",
+    "current_scope_sha256": "0949483dc689d7f89645499afc2b338242984a239f42cffb9c7b43bbf61bc32b",
+    "new_guard": "pmc_scope_representation",
+    "historical_storage_guard_preserved": true,
+    "broad_source_equivalence_or_policy_override": false,
+    "actual_runtime_execution": false
+  },
+  "source_delta": {
+    "pending_data_delta": "Only scope_review.historical_representation is added relative to the unapproved draft; proposed rows, predecessor nulls, rights, counts and original identities are unchanged.",
+    "archive_delta": "Exactly the current template blob/size/SHA fields, ten equivalence-check lines inside the PMC caller, and the historical-storage equality operand.",
+    "archive_full_inverse_to_unapproved_parent_exact": true,
+    "all_other_archive_functions_and_dispatch_branches_exact": true,
+    "all_existing_adoption_predecessor_immutable_readback_other15rows_rights_and_scientific_guards_preserved": true,
+    "public_identifiers_and_all_source_values_unchanged": true,
+    "archive_size_bytes": 130920,
+    "existing_context_bound_bytes": 131072,
+    "remaining_headroom_bytes": 152
+  },
+  "authored_test_review": {
+    "old_cases": 29,
+    "new_cases": 1,
+    "total_cases": 30,
+    "old_lines_preserved_in_order": true,
+    "test_full_inverse_exact": true,
+    "additions": [
+      "Import unittest.mock for a synthetic template-binding substitution.",
+      "Add assertions to the existing real-storage positive case proving that the historical and current scope digests differ and the historical binding matches storage.",
+      "Add a negative case that changes one public identifier and self-consistently rebinds synthetic current source/template inputs; the real representation guard must reject it."
+    ],
+    "validation_functions_mocked": false,
+    "synthetic_fixture_inputs_rebound": true,
+    "tests_executed": false
+  },
+  "full_tree_preservation": {
+    "against_first_parent": {
+      "added": 1,
+      "modified": 4,
+      "deleted": 0,
+      "unchanged_leaves": 4046,
+      "total_leaves": 4051
+    },
+    "added_path_is_exact_prior_independent_finding": true,
+    "source_and_storage_blobs_unchanged": true,
+    "canonical_configuration_workflows_conductor_active_coverage_and_unrelated_sources_unchanged": true
+  },
+  "record_review": {
+    "prior_failure_and_unapproved_draft_retained": true,
+    "corrective_review_was_pending_at_preparation": true,
+    "source_only_methods_and_pending_hosted_status_accurate": true,
+    "scanner_finding_identity_or_nonsecret_admission_not_inferred": true
+  },
+  "limits": {
+    "method": "Remote immutable Git object reads and bounded RAM-only text, JSON, SHA256 and exact inverse comparisons.",
+    "local_project_execution": false,
+    "tests_executed": false,
+    "formatter_executed": false,
+    "scanner_executed": false,
+    "original_requests": false,
+    "artifact_reextraction": false,
+    "canonical_edits": false,
+    "ref_changes": false,
+    "source_scope_adoption": false,
+    "receiving_acceptance": false,
+    "publication": false,
+    "scientific_admission": false,
+    "new_hosted_pass": false,
+    "later_requirement": "Fresh ordinary hosted validation and actual root/independent adoption and receiving remain required. This review closes only the concrete source-level representation/storage mismatch."
+  }
+}

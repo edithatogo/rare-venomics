@@ -1,0 +1,591 @@
+--- scripts/bronze_source_inventory.py
++++ scripts/bronze_source_inventory.py
+@@ -130,8 +130,7 @@
+ PRIDE_LISTED_SUBSETS: dict[str, Record] = {
+     "PXD056368": {
+         "contract": (
+-            "research/qualification/"
+-            "pxd056368-listed-byte-qualification-2026-12-27/contract.json"
++            "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json"
+         ),
+         "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe",
+         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD056368/",
+@@ -146,8 +145,7 @@
+     },
+     "PXD066016": {
+         "contract": (
+-            "research/qualification/"
+-            "pxd066016-listed-byte-qualification-2026-12-27/contract.json"
++            "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json"
+         ),
+         "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827",
+         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD066016/",
+@@ -162,8 +160,7 @@
+     },
+     "PXD073641": {
+         "contract": (
+-            "research/qualification/"
+-            "pxd073641-listed-byte-qualification-2026-12-27/contract.json"
++            "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json"
+         ),
+         "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc",
+         "base_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/",
+@@ -1733,8 +1730,7 @@
+         and len({item["name_sha256"] for item in objects}) == 34
+         and contract["role_counts"] == roles
+         and all(
+-            sum(item["role"] == role for item in objects) == count
+-            for role, count in roles.items()
++            sum(item["role"] == role for item in objects) == count for role, count in roles.items()
+         )
+         and all(
+             type(item["source_size_bytes"]) is int
+@@ -1990,9 +1986,7 @@
+     try:
+         require(type(index) is int and 0 <= index < 34, "fixed deposit object index differs")
+         contract = (
+-            load_pxd021561_recovery_contract(ROOT)
+-            if pxd021561
+-            else load_pxd021060_contract(ROOT)
++            load_pxd021561_recovery_contract(ROOT) if pxd021561 else load_pxd021060_contract(ROOT)
+         )
+         limits = cast(dict[str, int], contract["limits"])
+         stage = "deposit_selection"
+@@ -2364,9 +2358,7 @@
+     qualification["metadata_responses"] = [project_receipt, file_receipt]
+     objects = cast(list[Record], contract["objects"])
+     indexed = {
+-        item["name_sha256"]: item
+-        for item in objects
+-        if item["source_file_category"] is not None
++        item["name_sha256"]: item for item in objects if item["source_file_category"] is not None
+     }
+     current: set[str] = set()
+     for raw_row, native in zip(cast(list[Record], rows), metadata["files"], strict=True):
+@@ -2461,6 +2453,7 @@
+         for item in objects
+     }
+ 
++
+ def qualify_pride_listed_object(
+     work: Path, metadata: Record, report: Record, accession: str, index: int
+ ) -> None:
+@@ -2628,6 +2621,7 @@
+             for item in attempt["transfer_attempts"]
+         )
+ 
++
+ def enumerate_sources(
+     root: Path,
+     work: Path,
+@@ -2651,7 +2645,8 @@
+                 pxd021561_recovery_index is not None,
+                 listed_subset_selection is not None,
+             )
+-        ) <= 1,
++        )
++        <= 1,
+         "fixed payload selectors conflict",
+     )
+     if listed_subset_selection is not None:
+
+--- scripts/bronze_study_check.py
++++ scripts/bronze_study_check.py
+@@ -795,14 +795,12 @@
+         and directory["members"] == pin["expected_directory_entries"]
+         and directory["members"] <= ZIP_LIMITS["max_directory_entries"]
+         and all(
+-            directory[key] == 0
+-            for key in ("encrypted_members", "unsafe_paths", "nested_archives")
++            directory[key] == 0 for key in ("encrypted_members", "unsafe_paths", "nested_archives")
+         ),
+         "fixed ZIP directory differs",
+     )
+     identities: dict[tuple[int, str], list[str]] = {
+-        (row["size_bytes"], row["sha256"]): row["locator_sha256s"]
+-        for row in contract["raw_pairs"]
++        (row["size_bytes"], row["sha256"]): row["locator_sha256s"] for row in contract["raw_pairs"]
+     }
+     members: list[Record] = result["members"]
+     uncompressed_limit = ZIP_LIMITS["max_uncompressed_bytes"]
+@@ -1049,9 +1047,7 @@
+     pmc.require([row["source_id"] for row in contract["groups"]] == ids, "article set differs")
+     for group in contract["groups"]:
+         previous = [row for row in listing["records"] if row["source_id"] == group["source_id"]]
+-        registered = [
+-            row for row in catalogue["records"] if row["source_id"] == group["source_id"]
+-        ]
++        registered = [row for row in catalogue["records"] if row["source_id"] == group["source_id"]]
+         pmc.require(len(previous) == len(registered) == 1, "article source is ambiguous")
+         prior, source = previous[0], registered[0]
+         version = group["pmcid"] + ".1"
+@@ -1544,9 +1540,7 @@
+                 report["temporary_originals_cleanup_complete"] = False
+                 report["temporary_metadata_cleanup_complete"] = False
+         report["original_transferred_bytes"] = sum(
+-            attempt["received_bytes"]
+-            for entry in report["files"]
+-            for attempt in entry["attempts"]
++            attempt["received_bytes"] for entry in report["files"] for attempt in entry["attempts"]
+         )
+         report["payloads_downloaded"] = report["original_transferred_bytes"] > 0
+         report["elapsed_milliseconds"] = max(0, int((time.monotonic() - started) * 1000))
+
+--- scripts/proteomexchange_source_inventory.py
++++ scripts/proteomexchange_source_inventory.py
+@@ -970,17 +970,14 @@
+     sources = contract["spec"]["sources"]
+     require(
+         len(sources) == 2
+-        and tuple(
+-            (row["source_id"], row["provider_id"], row["provider_task"]) for row in sources
+-        )
++        and tuple((row["source_id"], row["provider_id"], row["provider_task"]) for row in sources)
+         == MASSIVE_FIXED_PAGES,
+         "fixed MassIVE page selection differs",
+     )
+     for row in sources:
+         require(
+             row["metadata_url"]
+-            == "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task="
+-            + row["provider_task"],
++            == "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=" + row["provider_task"],
+             "fixed MassIVE metadata route differs",
+         )
+     return contract
+@@ -1000,9 +997,7 @@
+     )
+     for selected in contract["spec"]["sources"]:
+         rights_rows = [
+-            row
+-            for row in terms["massive"]["records"]
+-            if row["source_id"] == selected["source_id"]
++            row for row in terms["massive"]["records"] if row["source_id"] == selected["source_id"]
+         ]
+         catalogue_rows = [
+             row for row in catalogue["records"] if row["source_id"] == selected["source_id"]
+@@ -1179,8 +1174,7 @@
+     )
+     for key in ("compliance_threshold", "inactive_threshold"):
+         require(
+-            isinstance(table[key], str)
+-            and len(table[key]) <= MASSIVE_LIMITS["max_field_chars"],
++            isinstance(table[key], str) and len(table[key]) <= MASSIVE_LIMITS["max_field_chars"],
+             "MassIVE metadata threshold differs",
+         )
+     raw_rows: object = table["row_data"]
+@@ -1396,9 +1390,7 @@
+                     error.close()
+             finally:
+                 signal.setitimer(signal.ITIMER_REAL, 0)
+-                item["elapsed_milliseconds"] = max(
+-                    0, int((time.monotonic() - page_started) * 1000)
+-                )
++                item["elapsed_milliseconds"] = max(0, int((time.monotonic() - page_started) * 1000))
+                 item["metadata_get_requests"] = len(attempts)
+                 try:
+                     target.unlink(missing_ok=True)
+@@ -1983,9 +1975,7 @@
+     require(isinstance(value, dict), "MassIVE metadata object differs")
+     table = cast(Record, value)
+     expected = {
+-        row["opaque_id"]: row
+-        for row in selected["files"]
+-        if row["https_route_sha256"] is not None
++        row["opaque_id"]: row for row in selected["files"] if row["https_route_sha256"] is not None
+     }
+     routes: dict[str, tuple[str, str]] = {}
+     for row in table["row_data"]:
+@@ -2322,9 +2312,7 @@
+     value = contract.get("spec")
+     require(isinstance(value, dict), "fixed iProX result HEAD contract differs")
+     spec = cast(Record, value)
+-    selected = [
+-        row for row in metadata["spec"]["declarations"] if row["accession"] == "MS:1002849"
+-    ]
++    selected = [row for row in metadata["spec"]["declarations"] if row["accession"] == "MS:1002849"]
+     require(
+         type(contract.get("schema_version")) is int
+         and contract["schema_version"] == 1
+
+--- scripts/tests/test_bronze_study_check.py
++++ scripts/tests/test_bronze_study_check.py
+@@ -74,11 +74,11 @@
+             "needs: discovery-intake",
+             "batch: ${{ fromJSON(inputs.qualify_pxd021561_supplements && "
+             "'[\"acs021561\"]' || inputs.inspect_investigation_contacts == 'all' && "
+-            "'[\"r36\", \"r153\"]' || "
++            '\'["r36", "r153"]\' || '
+             "inputs.inspect_investigation_contacts == 'r36' && '[\"r36\"]' || "
+             "inputs.inspect_investigation_contacts == 'r153' && '[\"r153\"]' || "
+             "inputs.qualify_remaining_article_files == 'all' && "
+-            "'[\"a0\", \"a1\", \"a2\", \"a3\"]' || "
++            '\'["a0", "a1", "a2", "a3"]\' || '
+             "inputs.qualify_remaining_article_files == '0' && '[\"a0\"]' || "
+             "inputs.qualify_remaining_article_files == '1' && '[\"a1\"]' || "
+             "inputs.qualify_remaining_article_files == '2' && '[\"a2\"]' || "
+
+--- scripts/tests/test_iprox_pmc13480627_metadata.py
++++ scripts/tests/test_iprox_pmc13480627_metadata.py
+@@ -353,6 +353,7 @@
+ 
+     def test_http_failures_have_one_attempt_and_no_alternate_or_header_request(self):
+         for status in (302, 503):
++
+             def fail(url, status=status):
+                 raise px.urllib.error.HTTPError(url, status, MARKER, {}, None)
+ 
+
+--- scripts/tests/test_massive_known_originals.py
++++ scripts/tests/test_massive_known_originals.py
+@@ -41,9 +41,7 @@
+                 is_xml = row["collection"] == "ccms_parameters"
+                 name = f"{LABEL}-{index}" + (".xml" if is_xml else ".tsv")
+                 row["name"] = name
+-                row["file_descriptor"] = (
+-                    f"f.{source['provider_id']}/{row['relative_path']}/{name}"
+-                )
++                row["file_descriptor"] = f"f.{source['provider_id']}/{row['relative_path']}/{name}"
+                 body = (
+                     b"<parameters><parameter>synthetic</parameter></parameters>\n"
+                     if is_xml
+@@ -414,8 +412,7 @@
+             self.assertFalse(row["original_retained_after_object_cleanup"])
+         self.assertTrue(
+             all(
+-                isinstance(call.args[0], px.acquisition.NoRedirect)
+-                for call in build.call_args_list
++                isinstance(call.args[0], px.acquisition.NoRedirect) for call in build.call_args_list
+             )
+         )
+         self.assertFalse(self.work.exists())
+
+--- scripts/tests/test_pmc_remaining_article_files.py
++++ scripts/tests/test_pmc_remaining_article_files.py
+@@ -572,8 +572,7 @@
+             "fail-fast: false",
+             "timeout-minutes: 55",
+             'case "$ARTICLE_FILES" in disabled|all|0|1|2|3)',
+-            '"$ZIP_MEMBERS" != "disabled" || "$VERIFY_STUDY" == "true" || '
+-            '"$RETRY_STUDY" == "true"',
++            '"$ZIP_MEMBERS" != "disabled" || "$VERIFY_STUDY" == "true" || "$RETRY_STUDY" == "true"',
+             "inputs.review_mtbls9306_zip_members == 'all'",
+             "needs.discovery-intake",
+             "path: ${{ runner.temp }}/study-receipt.json",
+
+--- scripts/tests/test_pride_listed_qualification.py
++++ scripts/tests/test_pride_listed_qualification.py
+@@ -396,6 +396,7 @@
+ 
+     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
+         for body in (b"x", b"x" * self.byte_count):
++
+             def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
+                 if source.name == "checksum-metadata":
+                     return self.download(source, path, batch, observations=observations)
+@@ -455,10 +456,7 @@
+         )
+         self.assertEqual(len(attempt["transfer_attempts"]), 2)
+         self.assertTrue(
+-            all(
+-                type(row["elapsed_milliseconds"]) is int
+-                for row in attempt["transfer_attempts"]
+-            )
++            all(type(row["elapsed_milliseconds"]) is int for row in attempt["transfer_attempts"])
+         )
+ 
+     def test_existing_transport_rejects_redirected_original_without_retry(self):
+@@ -810,9 +808,9 @@
+                 if position + 1 < len(ordered)
+                 else "inspect_bronze_source_metadata"
+             )
+-            block = workflow.split(f"      {option}:\n", 1)[1].split(
+-                f"      {next_option}:\n", 1
+-            )[0]
++            block = workflow.split(f"      {option}:\n", 1)[1].split(f"      {next_option}:\n", 1)[
++                0
++            ]
+             self.assertNotIn(option, call)
+             self.assertIn("type: choice", block)
+             self.assertIn("default: disabled", block)
+
+--- scripts/tests/test_proteomexchange_source_inventory.py
++++ scripts/tests/test_proteomexchange_source_inventory.py
+@@ -1599,8 +1599,7 @@
+         self.assertEqual(build.call_count, 2)
+         self.assertTrue(
+             all(
+-                isinstance(call.args[0], px.acquisition.NoRedirect)
+-                for call in build.call_args_list
++                isinstance(call.args[0], px.acquisition.NoRedirect) for call in build.call_args_list
+             )
+         )
+         receipt = self.receipt()
+
+--- scripts/tests/test_pxd021060_qualification.py
++++ scripts/tests/test_pxd021060_qualification.py
+@@ -337,9 +337,8 @@
+ 
+     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
+         for body in (b"x", b"x" * self.byte_count):
+-            def download(
+-                source, path, batch, *, observations, exact_size_restart=False, body=body
+-            ):
++
++            def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
+                 if source.name == "checksum-metadata":
+                     return self.download(source, path, batch, observations=observations)
+                 observations.append({"number": 1, "received_bytes": len(body)})
+@@ -398,10 +397,7 @@
+         )
+         self.assertEqual(len(attempt["transfer_attempts"]), 2)
+         self.assertTrue(
+-            all(
+-                type(row["elapsed_milliseconds"]) is int
+-                for row in attempt["transfer_attempts"]
+-            )
++            all(type(row["elapsed_milliseconds"]) is int for row in attempt["transfer_attempts"])
+         )
+ 
+     def test_existing_transport_rejects_redirected_original_without_retry(self):
+@@ -611,6 +607,7 @@
+             ("qualified", True, 1),
+         )
+         for index, (status, stale, expected) in enumerate(cases):
++
+             def enumeration(root, work, sources, receipt, *, result=status, **kwargs):
+                 self.assertEqual(kwargs, {"pxd021060_object_index": 33})
+                 receipt["status"] = "fixed_native_subset_enumerated"
+
+--- scripts/tests/test_pxd021561_publisher_supplements.py
++++ scripts/tests/test_pxd021561_publisher_supplements.py
+@@ -450,7 +450,7 @@
+         )
+         self.assertNotIn("qualify_pxd021561_supplements", trigger["workflow_call"]["inputs"])
+         job = raw.split("\n  public-study-check:\n", 1)[1]
+-        self.assertIn('inputs.qualify_pxd021561_supplements && \'["acs021561"]\'', job)
++        self.assertIn("inputs.qualify_pxd021561_supplements && '[\"acs021561\"]'", job)
+         for selector in (
+             "inspect_investigation_contacts",
+             "qualify_remaining_article_files",
+
+--- scripts/tests/test_pxd021561_recovery.py
++++ scripts/tests/test_pxd021561_recovery.py
+@@ -334,6 +334,7 @@
+ 
+     def test_wrong_size_and_wrong_md5_fail_and_cleanup(self):
+         for body in (b"x", b"x" * self.byte_count):
++
+             def download(source, path, batch, *, observations, exact_size_restart=False, body=body):
+                 if source.name == "checksum-metadata":
+                     return self.download(source, path, batch, observations=observations)
+@@ -626,6 +627,7 @@
+             ("qualified", True, 1),
+         )
+         for index, (status, stale, expected) in enumerate(cases):
++
+             def enumeration(root, work, sources, receipt, *, result=status, **kwargs):
+                 self.assertEqual(kwargs, {"pxd021561_recovery_index": 33})
+                 receipt["status"] = "fixed_native_subset_enumerated"
+
+--- tools/hf-release/envenomation_archive.py
++++ tools/hf-release/envenomation_archive.py
+@@ -562,8 +562,7 @@
+         },
+         "source_review": {
+             "path": (
+-                "research/qualification/pxd016503-publication-2026-12-27/"
+-                "file-release-review.json"
++                "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json"
+             ),
+             "size_bytes": 20037,
+             "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9",
+@@ -722,8 +721,7 @@
+             approval.get("provider_checksum_algorithms"),
+             {"data_originals": None, "provider_manifest_companion": "MD5"},
+         )
+-        and approval.get("qualification_source_bindings_sha256")
+-        == proof["source_bindings_sha256"]
++        and approval.get("qualification_source_bindings_sha256") == proof["source_bindings_sha256"]
+         and all(
+             approval.get(key) is False
+             for key in (
+@@ -765,8 +763,7 @@
+         },
+     }
+     require(
+-        same(row, expected_row)
+-        and sum(len(entry["files"]) for entry in coverage) == 268,
++        same(row, expected_row) and sum(len(entry["files"]) for entry in coverage) == 268,
+         "pxd_recovery_selected_source",
+     )
+     require(
+@@ -1830,8 +1827,7 @@
+     groups = pipeline.records(data["groups"])
+     measured = unique(pipeline.records(proof["objects"]), "opaque_object_id")
+     require(
+-        [row["original_group_id"] for row in manifests]
+-        == [row["group_id"] for row in groups]
++        [row["original_group_id"] for row in manifests] == [row["group_id"] for row in groups]
+         and len(manifests) == len(proof["groups"])
+         and len(measured) == data["selected_count"],
+         "pride_archive_fixed_groups",
+@@ -2433,9 +2429,7 @@
+                         "coverage-metabolights-raw-2026-12-27.json"
+                     ),
+                     "size_bytes": 115003,
+-                    "sha256": (
+-                        "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+-                    ),
++                    "sha256": ("b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"),
+                 },
+             )
+             and old["PXD016503"]["state"] == "pending"
+@@ -2682,7 +2676,9 @@
+             root, list(records.values()), evidence[target["evidence"]]
+         )
+         paths.extend(bound)
+-    elif grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH:
++    elif (
++        grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH
++    ):
+         _, bound = mtbls5430_raw_only_transition(
+             root, list(records.values()), evidence[grouped_target["evidence"]]
+         )
+
+--- tools/hf-release/pride_preservation_receiving.py
++++ tools/hf-release/pride_preservation_receiving.py
+@@ -387,8 +387,7 @@
+         else:
+             require(set(item) == {"number", "received_bytes"}, "pride_transfer_shape")
+     require(
+-        same(rows[-1]["received_bytes"], size)
+-        and same(value["transferred_bytes"], total),
++        same(rows[-1]["received_bytes"], size) and same(value["transferred_bytes"], total),
+         "pride_transfer_accounting",
+     )
+     if exact:
+@@ -571,8 +570,7 @@
+             )
+         elif spec["source_id"] == "PXD021561":
+             require(
+-                receipt["pxd021561_recovery_contract_sha256"]
+-                == spec["recovery_contract_sha256"],
++                receipt["pxd021561_recovery_contract_sha256"] == spec["recovery_contract_sha256"],
+                 "pride_matrix_contract",
+             )
+         else:
+@@ -831,9 +829,7 @@
+         source_id == "PXD021561"
+         and bound(root, admission_binding, [])["dialect"] == PXD021561_DIALECT
+     ):
+-        recovery = bound(
+-            root, PXD021561_RECOVERY, paths, expected_path=PXD021561_RECOVERY["path"]
+-        )
++        recovery = bound(root, PXD021561_RECOVERY, paths, expected_path=PXD021561_RECOVERY["path"])
+         require(
+             recovery["source_id"] == source_id
+             and recovery["dialect"] == PXD021561_DIALECT
+@@ -954,8 +950,7 @@
+         and len(measured) == data["selected_count"]
+         and sum(row["size_bytes"] for row in measured.values()) == data["selected_bytes"]
+         and (
+-            spec["dialect"] == "two_groups_one_job"
+-            or indices == set(range(spec["selected_count"]))
++            spec["dialect"] == "two_groups_one_job" or indices == set(range(spec["selected_count"]))
+         ),
+         "pride_complete_selected_source",
+     )
+
+--- tools/hf-release/publisher.py
++++ tools/hf-release/publisher.py
+@@ -855,10 +855,9 @@
+                     if received > obj["size_bytes"]:
+                         raise ReleaseError("source download exceeded expected bytes")
+                     stream.write(block)
+-            if (
+-                received < obj["size_bytes"]
+-                and getattr(response, "headers", {}).get("Content-Length") == str(obj["size_bytes"])
+-            ):
++            if received < obj["size_bytes"] and getattr(response, "headers", {}).get(
++                "Content-Length"
++            ) == str(obj["size_bytes"]):
+                 # Keep original bytes out of the transport exception and its receipts.
+                 raise IncompleteRead(b"", obj["size_bytes"] - received)
+         verify_file(part, obj)
+
+--- tools/hf-release/pxd016503_recovery_receiving.py
++++ tools/hf-release/pxd016503_recovery_receiving.py
+@@ -545,10 +545,7 @@
+         index = row["object_index"]
+         actual = attribution(row, by_index[index], reviewer)
+         run_key = (row["run_id"], row["run_attempt"])
+-        run = {
+-            key: actual[key]
+-            for key in ("source_revision", "run_status", "run_conclusion")
+-        }
++        run = {key: actual[key] for key in ("source_revision", "run_status", "run_conclusion")}
+         if run_key in run_metadata:
+             require(same(run_metadata[run_key], run), "pxd_inconsistent_run_metadata")
+         else:
+
+--- tools/hf-release/tests/test_pxd016503_recovery_receiving.py
++++ tools/hf-release/tests/test_pxd016503_recovery_receiving.py
+@@ -365,13 +365,13 @@
+                 if key == "job":
+                     self.value["objects"][1]["job_id"] = self.value["objects"][0]["job_id"]
+                 elif key == "artifact":
+-                    self.value["objects"][1]["artifact"]["id"] = (
+-                        self.value["objects"][0]["artifact"]["id"]
+-                    )
++                    self.value["objects"][1]["artifact"]["id"] = self.value["objects"][0][
++                        "artifact"
++                    ]["id"]
+                 else:
+-                    self.value["objects"][1]["receipt"]["path"] = (
+-                        self.value["objects"][0]["receipt"]["path"]
+-                    )
++                    self.value["objects"][1]["receipt"]["path"] = self.value["objects"][0][
++                        "receipt"
++                    ]["path"]
+                 self.reject("pxd_twelve_unique_jobs")
+                 self.value["objects"][1] = original
+ 
+@@ -567,9 +567,7 @@
+             with self.subTest(change=change):
+                 self.receipts[0]["records"] = copy.deepcopy(original)
+                 metadata = next(
+-                    row
+-                    for row in self.receipts[0]["records"]
+-                    if row["source_id"] == "PXD016503"
++                    row for row in self.receipts[0]["records"] if row["source_id"] == "PXD016503"
+                 )
+                 if change == "project":
+                     metadata["metadata_responses"][0]["sha256"] = "0" * 64
+
+--- tools/hf-release/tests/test_pxd021561_matrix_receiving.py
++++ tools/hf-release/tests/test_pxd021561_matrix_receiving.py
+@@ -43,8 +43,7 @@
+         }
+         entries = copy.deepcopy(fixed.admission["source_tree_entries"])
+         entries[receiver.PXD021561_RECOVERY["path"]] = {
+-            key: receiver.PXD021561_RECOVERY[key]
+-            for key in ("git_blob", "size_bytes", "sha256")
++            key: receiver.PXD021561_RECOVERY[key] for key in ("git_blob", "size_bytes", "sha256")
+         }
+         fixed.tree["source_tree_entries"] = copy.deepcopy(entries)
+         fixed.admission.update(
+
+--- tools/hf-release/tests/test_source_short_read.py
++++ tools/hf-release/tests/test_source_short_read.py
+@@ -43,8 +43,7 @@
+             "kind": "source_archive",
+             "accession": "GSE97362",
+             "source_url": (
+-                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/"
+-                "GSE97362/suppl/GSE97362_RAW.tar"
++                "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar"
+             ),
+             "cache_path": "synthetic.tar",
+             "path_in_repo": "bronze/synthetic.tar",
+

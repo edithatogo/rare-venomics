@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_final_draft_metadata_assembly_independent_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "approved_metadata_only_assembly_for_disjoint_draft_and_hosted_validation",
+  "candidate": {
+    "commit": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "tree": "a7945bf919b53e723c8c58b29fd4ea9168e13ea3",
+    "sole_parent": "c3cc42c34b9f430f7bc27955f5f83fc6ea76f3eb",
+    "parent_tree": "118eb89f934e8612a66e69f010a59377d7e8460d",
+    "current_base_commit": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "current_base_tree": "85f9c04f48760f11eedcc552ed0e36f382547171"
+  },
+  "scope": {
+    "exact_eight_added_metadata_records": true,
+    "full_prior_source_reviews_repeated": false,
+    "source_texts_rehashed_only_to_verify_current_metadata_bindings": true,
+    "new_source_or_scientific_acceptance": false
+  },
+  "methods": [
+    "Read immutable remote commit identities and complete recursive candidate, parent, current-base and historical b800 trees; compare leaf modes, types and Git blob identities in RAM.",
+    "Fetch and independently rehash all eight added metadata records. Read their status, ownership, historical evidence and receiving limits.",
+    "Join all 194 V2 manifest rows to the actual candidate tree and current-base identities, including sizes, modes, types and change classifications.",
+    "Compare each proposed canonical sidecar with the unchanged accepted canonical JSON, preserving existing findings, historical evidence, acceptance entries and current T07 ownership.",
+    "Rehash seventeen current or incoming implementation texts for the exact operational and proposed source pins, without executing or repeating their source reviews.",
+    "Join the retained c83 finding to the c3 repair map and actual independent repair review, then check the repaired publisher and dependent review hashes.",
+    "Compare serial receiving summaries to their retained PXD016503 and publisher records and the unchanged exact PXD021561 receiving identity. No fresh Actions artifact byte or CRC receiving is claimed by this pass.",
+    "No local files, project execution, tests, original-provider requests, branch changes, canonical metadata edits or workflow actions."
+  ],
+  "added_records": [
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-independent-review-c83f449d.json",
+      "git_blob": "f02c4325e1db94fc3937e0bcd5a5694caed912d6",
+      "size_bytes": 13916,
+      "sha256": "6aef5a9776c96c23630b99964e0d150f5d77146fdac52d7049035ea395fb7461"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v2.json",
+      "git_blob": "e083821f862390f179d93ed62743f3e241b825bc",
+      "size_bytes": 84648,
+      "sha256": "cfc99e4009513eecaf26924e951bade039cb1847ec0b4287d3005a09b7d9f76f"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-independent-review.json",
+      "git_blob": "975ecd38cfd89569bf7887673eea7c831ce8aeda",
+      "size_bytes": 7480,
+      "sha256": "4b6fd0b40db7885272ae47d32a62ef6ce778274fe0c6129145c9ec6a7ef7b6f3"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-map.json",
+      "git_blob": "899dc7afa85e29677b1cf3e6b249a697346085af",
+      "size_bytes": 9460,
+      "sha256": "47c4155d2b35b8704f7cdd1b4ad2080d4fb3ed5b70619949dcfe3f6a6f493bf5"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+      "git_blob": "eb68bb484f0905de8533eb47b3e836efeee127fb",
+      "size_bytes": 9811,
+      "sha256": "5cef8eba41bd48568e1892fa72fddb3ac76bf4867eab2b2e06d17050e47f9997"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+      "git_blob": "ae5cef52fb5bf057f333068f27bfd3d6cfcf1567",
+      "size_bytes": 93068,
+      "sha256": "68c135789fbc00894a6d0ecb571420687958679beefd51fb72ae1aeafb206196"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "git_blob": "fd53e38bd85ddf72de644cd6d3b117c6d1509589",
+      "size_bytes": 130299,
+      "sha256": "3c1566753ca1e94a603538dc633aa078d4bf6fc056c1c4dbbfd6fe6fac309795"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+      "git_blob": "fdeedf7c9412c056b35f36a6b29c63b3a13568d3",
+      "size_bytes": 7838,
+      "sha256": "cdc0abb86c4f29e6f30fa0a2db009ac9fa88bf0595c1248341da4a6ee1828630"
+    }
+  ],
+  "tree_preservation": {
+    "parent_leaves": 4041,
+    "candidate_leaves": 4049,
+    "delta_from_parent": {
+      "added": 8,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 4041
+    },
+    "delta_from_current_base": {
+      "added": 185,
+      "modified": 14,
+      "deleted": 0,
+      "unchanged": 3850,
+      "total_changed": 199
+    },
+    "incoming_pr524": {
+      "added": 15,
+      "modified": 21,
+      "deleted": 0,
+      "all_36_modes_types_and_blobs_exact": true
+    },
+    "canonical_conductor_leaves": 265,
+    "all_canonical_conductor_leaves_exact": true,
+    "canonical_sast_exact": true,
+    "current_pipeline_registered_inputs_and_coverage_exact": true,
+    "ownership_reassignment": false
+  },
+  "manifest_join": {
+    "manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v2.json",
+      "git_blob": "e083821f862390f179d93ed62743f3e241b825bc",
+      "size_bytes": 84648,
+      "sha256": "cfc99e4009513eecaf26924e951bade039cb1847ec0b4287d3005a09b7d9f76f"
+    },
+    "mapped_paths": 194,
+    "mapped_added": 180,
+    "mapped_modified": 14,
+    "mapped_deleted": 0,
+    "mapped_bytes": 8028402,
+    "all_rows_match_actual_tree_and_base": true,
+    "duplicate_paths": 0,
+    "additional_five_metadata_paths": [
+      "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v2.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json"
+    ],
+    "self_reference_or_hash_cycle_introduced": false,
+    "serial_handoff_manifest_binding_exact": true,
+    "proposed_t09_appended_manifest_binding_exact": true
+  },
+  "proposed_canonical_metadata": {
+    "status": "inactive_data_only",
+    "paths": [
+      {
+        "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "target_path": ".github/opengrep-reviewed-findings.json",
+        "git_blob": "eb68bb484f0905de8533eb47b3e836efeee127fb",
+        "size_bytes": 9811,
+        "sha256": "5cef8eba41bd48568e1892fa72fddb3ac76bf4867eab2b2e06d17050e47f9997",
+        "active": false,
+        "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      },
+      {
+        "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "target_path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "git_blob": "ae5cef52fb5bf057f333068f27bfd3d6cfcf1567",
+        "size_bytes": 93068,
+        "sha256": "68c135789fbc00894a6d0ecb571420687958679beefd51fb72ae1aeafb206196",
+        "active": false,
+        "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      },
+      {
+        "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "target_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "git_blob": "fd53e38bd85ddf72de644cd6d3b117c6d1509589",
+        "size_bytes": 130299,
+        "sha256": "3c1566753ca1e94a603538dc633aa078d4bf6fc056c1c4dbbfd6fe6fac309795",
+        "active": false,
+        "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      }
+    ],
+    "canonical_files_replaced": false,
+    "current_t07_reservations_and_transfer_notes_preserved": true,
+    "shared_path_handback_claimed": false,
+    "required_owner_boundary": "Actual source-bound PR524 receiving and a recorded serial release/assignment remain required before applying the overlapping canonical updates.",
+    "sast": {
+      "current_git_blob": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+      "current_sha256": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6",
+      "proposed": {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "git_blob": "eb68bb484f0905de8533eb47b3e836efeee127fb",
+        "size_bytes": 9811,
+        "sha256": "5cef8eba41bd48568e1892fa72fddb3ac76bf4867eab2b2e06d17050e47f9997"
+      },
+      "entries_before": 15,
+      "entries_after": 17,
+      "added_paths": [
+        "tools/hf-release/pride_preservation_receiving.py",
+        "tools/hf-release/pxd016503_recovery_receiving.py"
+      ],
+      "changed_existing_pins": [
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "removed_paths": [],
+      "existing_findings_and_dispositions_exact": true,
+      "existing_other_top_level_fields_exact": true,
+      "incoming_performance_pin": "dc1e284712f5c850c72d8665d3f98fe200ee4db040d2faca7c9ff9e53f8353d1",
+      "actual_future_scan_receiving_and_independent_disposition_pending": true,
+      "exact_set_gate_waived": false
+    },
+    "t08": {
+      "proposed": {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "git_blob": "ae5cef52fb5bf057f333068f27bfd3d6cfcf1567",
+        "size_bytes": 93068,
+        "sha256": "68c135789fbc00894a6d0ecb571420687958679beefd51fb72ae1aeafb206196"
+      },
+      "sole_json_change": "evidence[108].sha256 changes to the exact inactive proposed SAST digest.",
+      "all_other_json_fields_exact": true
+    },
+    "t09": {
+      "proposed": {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "git_blob": "fd53e38bd85ddf72de644cd6d3b117c6d1509589",
+        "size_bytes": 130299,
+        "sha256": "3c1566753ca1e94a603538dc633aa078d4bf6fc056c1c4dbbfd6fe6fac309795"
+      },
+      "prior_evidence_rows": 289,
+      "existing_evidence_rows_retained_in_order": 289,
+      "updated_existing_implementation_hashes": 15,
+      "changed_existing_historical_execution_rows": 0,
+      "appended_manifest_rows": 1,
+      "accepted_milestones_exclusions_and_existing_acceptance_entries_unchanged": true,
+      "additional_acceptance_entries": 3,
+      "additional_context_paths": 1,
+      "proposed_new_writer_paths": 35,
+      "existing_writer_paths_and_labels_unchanged": true,
+      "shared_paths_reclaimed": false,
+      "objective_and_draft_branch_updated": true,
+      "obsolete_current_pull_request_520_pointer_removed": true,
+      "historical_pr520_receiving_and_transfer_records_preserved": true,
+      "size_bytes": 130299,
+      "existing_context_byte_bound": 131072,
+      "byte_headroom": 773
+    },
+    "historical_wording_scope": "Earlier c83 and repair records retain their preparation-time outside-tree wording and pending review fields. The final V2 manifest and serial handoff expressly locate the proposals as inactive qualification data; their canonical targets remain exact."
+  },
+  "operational_binding_join": {
+    "retained_finding": "T09-C83-PUBLISHER-BINDINGS-01",
+    "retained_finding_record": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-independent-review-c83f449d.json",
+      "git_blob": "f02c4325e1db94fc3937e0bcd5a5694caed912d6",
+      "size_bytes": 13916,
+      "sha256": "6aef5a9776c96c23630b99964e0d150f5d77146fdac52d7049035ea395fb7461"
+    },
+    "repair_map": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-map.json",
+      "git_blob": "899dc7afa85e29677b1cf3e6b249a697346085af",
+      "size_bytes": 9460,
+      "sha256": "47c4155d2b35b8704f7cdd1b4ad2080d4fb3ed5b70619949dcfe3f6a6f493bf5"
+    },
+    "actual_independent_repair_review": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-independent-review.json",
+      "git_blob": "975ecd38cfd89569bf7887673eea7c831ce8aeda",
+      "size_bytes": 7480,
+      "sha256": "4b6fd0b40db7885272ae47d32a62ef6ce778274fe0c6129145c9ec6a7ef7b6f3"
+    },
+    "repair_commit": "c3cc42c34b9f430f7bc27955f5f83fc6ea76f3eb",
+    "historical_finding_not_rewritten": true,
+    "repair_map_preparation_status_retained_with_separate_actual_closure": true,
+    "three_repair_identities_match_candidate_and_manifest": true,
+    "current_publisher_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+    "both_venomics_after_pins_match": true,
+    "independent_review_support_sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9",
+    "proposed_t09_three_repair_pins_match": true,
+    "original_baseline_and_scientific_execution_history_not_reaccepted": true
+  },
+  "rehashed_current_metadata_targets": [
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "git_blob": "47884929992c3a126165221cba0232ab7f22b0cf",
+      "size_bytes": 12085,
+      "sha256": "1f45abcb6a2f9eb78c1911abaa0c541a256e33dba2abfe04b2f864510929659a"
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+      "git_blob": "ea469497db897f0a75fd007bae029384273152f4",
+      "size_bytes": 13614,
+      "sha256": "c2b9f7fed3888cdf5ed9e403a54c39fb342524abaa892a4c002a734e9943faa9"
+    },
+    {
+      "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+      "git_blob": "4d0aa02403df8d5997dedb4b202958305586b97a",
+      "size_bytes": 7446,
+      "sha256": "78fd8bdf5630095bebf3cf4642f03c5a09214f62ac57f1a7ce2214ee281988a7"
+    },
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "cbfe662c0b231f23f7dcd3a997b42fb971f3c92e",
+      "size_bytes": 103395,
+      "sha256": "2afadca30b4d70cfcbaafa7a653065c0fb2f88eb5c79eebebf2e59c56f225d69"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "git_blob": "6951d92e2bb10b1355fcde1df63dffa9eaf7a931",
+      "size_bytes": 58616,
+      "sha256": "88f6ef4d3604988c13f4b40ba4b09e2f4348a037dd3386c4107fd8628fab8a53"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "bb7e0d948e6e24c73b70ad2fdf3136f43300243a",
+      "size_bytes": 130642,
+      "sha256": "33201ac1ada5a03637759f0abd73a5450d41f3847e76adc867a68ddd6743bc44"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "c5994573cd69e7eb2c0e0ff7fe0efd92755df5e3",
+      "size_bytes": 46108,
+      "sha256": "1ea2a587cab2e20606d97a8db955e70254ef431247a6a5be67c247595944eda6"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "236bcaf14d4356ea7602de6dc3474acafac6abca",
+      "size_bytes": 33937,
+      "sha256": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "git_blob": "d1b06cd452761c4ea1dd8ac7fb71fba30e45b78f",
+      "size_bytes": 19733,
+      "sha256": "f0b89aecfb51de44f1c0247e2ea0180632de6a450ad7946b956d40c3970f0ea0"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "05f3b3221a3675ebabddddbff52d651b51f40c49",
+      "size_bytes": 129795,
+      "sha256": "4635df79852e447fe5c80c36ce0e1260b6cbd9e084ba31abd46bd347005c3b03"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "e2a49b1c87db88db62661e2e41a6c5d28a3a372a",
+      "size_bytes": 158443,
+      "sha256": "bbf13d76928bb614c96bcde4bb10cd2c29a215aedc4b41566244c46a75f73bf1"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+      "size_bytes": 89509,
+      "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "a6992a36069afda66ad474067c1c26205138b644",
+      "size_bytes": 114098,
+      "sha256": "4ebe7807f86c3481f8e14ec64b8c5a31396a408e1886850147565defc1d466f8"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "git_blob": "ab556557a5a9427012735ff61d5c7cd5db184372",
+      "size_bytes": 79893,
+      "sha256": "bcb0a8f497606ae1ea87b241f6c0d7e6bcd2408683b1bd86bb5c7af0937d4e93"
+    },
+    {
+      "path": "tools/hf-release/performance_evidence.py",
+      "git_blob": "27353712f9dafeec953488591dbaf17d7045ca78",
+      "size_bytes": 79869,
+      "sha256": "dc1e284712f5c850c72d8665d3f98fe200ee4db040d2faca7c9ff9e53f8353d1"
+    },
+    {
+      "path": "tools/hf-release/pride_preservation_receiving.py",
+      "git_blob": "690a7de18f4e45af9db85d1cb4e114259dd823e9",
+      "size_bytes": 38977,
+      "sha256": "85f28e3fd5bbf1db14ae1bdbb66255dffffa719de61da5e4a29d842fd3bf34be"
+    },
+    {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "git_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    }
+  ],
+  "receiving_summary_join": {
+    "independently_received_artifact_bytes_in_this_pass": false,
+    "retained_record_summaries_match": true,
+    "pxd016503": {
+      "actual_retained_job_receipts": 17,
+      "qualified_indices": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "qualified_data_bytes": 1305105071,
+      "failed_targeted_retry_indices": [
+        1,
+        2,
+        8
+      ],
+      "index11_job_success_kept_separate_from_pending_byte_receiving": true,
+      "index11_new_credit": 0,
+      "complete_twelve_object_claim": false
+    },
+    "pxd021561": {
+      "failed_grouped_run": 52143976483,
+      "selected": 34,
+      "qualified": 0,
+      "unchanged_retained_receiving": {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/initial-receiving-52143976483.json",
+        "git_blob": "08ae75c5c01692b00e6de741bd8dfcc46ac90609",
+        "size_bytes": 22600
+      },
+      "granular_execution_not_claimed": true
+    },
+    "publisher": {
+      "run": 52141100796,
+      "historical_failed_outcome_preserved": true,
+      "existing_verified_releases": 51,
+      "new_failed_releases": 16,
+      "new_input_releases_published": 0,
+      "complete_files_in_failed_releases": 3,
+      "complete_bytes_in_failed_releases": 932616041,
+      "precise_cause_not_inferred_from_generic_ReleaseError": true
+    },
+    "pmc": {
+      "historical_verified_originals": 3,
+      "bytes": 2140310,
+      "finite_scope_adoption": false
+    },
+    "completion_or_scientific_claim_added": false
+  },
+  "findings": [],
+  "decision": {
+    "exact_metadata_assembly_approved": true,
+    "limited_to_reviewed_588aaca56_tree": true,
+    "disjoint_draft_staging_compatible_with_retained_boundary": true,
+    "source_functional_review_repeated": false,
+    "unrestricted_integration_or_merge_acceptance": false,
+    "current_candidate_hosted_pass_claim": false,
+    "actual_main_receiving_or_shared_handback_claim": false,
+    "canonical_sidecars_activated": false,
+    "actual_original_qualification_or_publication_added": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false,
+    "followup": "Apply shared canonical proposals only after legitimate serial handback and fresh base checks; receive actual hosted diagnostics, exact-source qualification, publication and final inventory evidence. Subsequent source or formatting amendments need their own source-bound review."
+  }
+}

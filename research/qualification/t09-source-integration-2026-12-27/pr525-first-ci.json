@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_hosted_candidate_check_receipt",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 525,
+  "candidate_commit": "588aaca56f36b4273045d6d74a6394957e216b38",
+  "candidate_tree": "a7945bf919b53e723c8c58b29fd4ea9168e13ea3",
+  "receiving_base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "evaluated_pr_merge_commit": "96098a15ec2c7e8bef271cc1f719aae4c14cac33",
+  "evidence_method": "Complete UTF-8 job logs and API job/artifact metadata received through the GitHub connector; artifact ZIP bytes not received.",
+  "strict": {
+    "run_id": 52155174411,
+    "attempt": 1,
+    "conclusion": "failure",
+    "dependency_review": {
+      "job_id": 161275072129,
+      "conclusion": "success"
+    },
+    "native_hook": {
+      "job_id": 161275072517,
+      "conclusion": "failure",
+      "log": {
+        "size_bytes": 182823,
+        "sha256": "b79a9c817ee559277469a7684d480cdfc96b8adea4803650bc3c387209465358"
+      },
+      "actual_installed_hook_replay": true,
+      "staged_secret_findings": 2,
+      "ruff_reformat_files": 19,
+      "ruff_hunks": 49,
+      "deep_verification_reached": false
+    },
+    "privacy": {
+      "job_id": 161275072471,
+      "conclusion": "failure",
+      "log": {
+        "size_bytes": 125416,
+        "sha256": "b4135d9efe4ffb1182438c4f2bc17de8710dfbc27b851cea79d305465ce0bd4b"
+      },
+      "commit_range_secret_findings": 4,
+      "unique_reported_locations": 2,
+      "presidio_blocking_findings": 0,
+      "presidio_advisory_findings": 403
+    },
+    "artifact": {
+      "id": 17994521688,
+      "size_bytes": 10652,
+      "sha256": "2fc74500b53ab65bfa792f71149bd2e27552ba3e5d260c7ed8fc923a95624f1a",
+      "complete_byte_receiving": false
+    }
+  },
+  "reported_secret_locations": [
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "line": 325,
+      "rule": "generic-api-key"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/scope-adoption.pending.json",
+      "line": 134,
+      "rule": "generic-api-key"
+    }
+  ],
+  "receiving_audit": {
+    "run_id": 52155174294,
+    "attempt": 1,
+    "job_id": 161275071691,
+    "conclusion": "failure",
+    "step": "Run work-package receiving audit",
+    "log": {
+      "size_bytes": 26103,
+      "sha256": "14b2b93c3d34604c461732b6113cf8757a3eee0c8d2e6560d80e8344798ed988"
+    },
+    "observed_exit_code": 1,
+    "precise_findings_exposed_in_log": false,
+    "artifact": {
+      "id": 17994675874,
+      "size_bytes": 1344,
+      "sha256": "69e1e85ef9dc040097f2fc515ea389329a3d2cc8cb71476b226e222ce7416f2f",
+      "complete_byte_receiving": false
+    }
+  },
+  "next_action": "Apply the exact hosted formatter diff and independently assess the precise public BioStudies identifier finding using existing policy and source evidence. Preserve all failed outcomes and unchanged shared ownership.",
+  "limits": {
+    "source_tests_passed": false,
+    "scanner_finding_waiver": false,
+    "shared_ownership_transfer": false,
+    "archive_completion": false,
+    "scientific_admission": false
+  },
+  "repository_assurance": {
+    "run_id": 52155174712,
+    "conclusion": "failure",
+    "health": {
+      "job_id": 161275073396,
+      "conclusion": "failure",
+      "log": {
+        "size_bytes": 99864,
+        "sha256": "e3515284e6a83f2d37046b0519d3e67f88d933a0de3645ae80b08d551831291d"
+      },
+      "markdown_scanned_files": 630,
+      "markdown_issues": 0,
+      "spelling_reported_diagnostics": 16,
+      "spelling_affected_retained_files": 6,
+      "canonical_spelling_owner": "WP-T08-MEDALLION-CONTRACTS-01",
+      "canonical_config_unchanged": true
+    },
+    "sast": {
+      "job_id": 161275073439,
+      "conclusion": "failure",
+      "log": {
+        "size_bytes": 42186,
+        "sha256": "7be742c5e7079d79bb58321739dfcdbf2c7a04986e2b6091009196da189d86a4"
+      },
+      "diagnostic": "Reviewed source bytes changed",
+      "scanned_python_files": 17,
+      "declared_python_files": 15,
+      "reported_findings": 3,
+      "scanner_errors": 0,
+      "canonical_inventory_unchanged": true
+    },
+    "bounded_finding_identity": {
+      "job_id": 161275295258,
+      "conclusion": "failure",
+      "log": {
+        "size_bytes": 37026,
+        "sha256": "63214d0a8ad7e0bbf413623675255dcc9e019f63fbddaa09dc4c7e4d61c8f2ac"
+      },
+      "exact_declared_coverage_prerequisite_failed": true,
+      "accepted_new_finding_identities": 0
+    }
+  },
+  "artifact_reader_recheck": {
+    "result": "HTTP502 before process creation",
+    "project_execution": false,
+    "local_source_or_payload_retention": false
+  }
+}

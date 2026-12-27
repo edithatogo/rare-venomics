@@ -3,17 +3,19 @@
   "record_type": "t09_serial_receiving_handoff",
   "repository": "edithatogo/rare-venomics",
   "issue": 398,
-  "status": "disjoint_draft_preparation_not_complete",
+  "status": "disjoint_draft_ci_repairs_pending_receiving",
   "source": {
     "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
-    "reviewed_source_commit": "c3cc42c34b9f430f7bc27955f5f83fc6ea76f3eb",
-    "reviewed_source_tree": "118eb89f934e8612a66e69f010a59377d7e8460d",
+    "reviewed_component_base_commit": "8fbfbe094e89bc69936f5e60e92b99bdb48ccc37",
+    "reviewed_component_base_tree": "e45e465db159c7c2303d804cc235ab9bf1429473",
+    "publisher_binding_overlay": "research/qualification/t09-source-integration-2026-12-27/current-publisher-formatting-binding-map.json",
     "branch": "archive/t09-source-qualification-20261227",
+    "pull_request": 525,
     "manifest": {
-      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v2.json",
-      "git_blob": "e083821f862390f179d93ed62743f3e241b825bc",
-      "size_bytes": 84648,
-      "sha256": "cfc99e4009513eecaf26924e951bade039cb1847ec0b4287d3005a09b7d9f76f"
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v3.json",
+      "git_blob": "94970cbcc53d498b7d96d82ff8edccb868efb978",
+      "size_bytes": 96909,
+      "sha256": "cb250475318220da4949ee0b4e2439a04c9180716168493e84029ff647ed46e9"
     }
   },
   "preservation": {
@@ -27,29 +29,35 @@
     {
       "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
       "target_path": ".github/opengrep-reviewed-findings.json",
-      "git_blob": "eb68bb484f0905de8533eb47b3e836efeee127fb",
+      "git_blob": "3638e01354a824f21c504392cf7a66584bbac00c",
       "size_bytes": 9811,
-      "sha256": "5cef8eba41bd48568e1892fa72fddb3ac76bf4867eab2b2e06d17050e47f9997",
+      "sha256": "2a10df3559be6258d15eba658de9b82df9a0d18e66ab7042b3419404a4a996c0",
       "active": false,
-      "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      "required_before_application": "Named owner handback, exact current-base identity and fresh reconciliation after PR526. These are a1a0c9cc snapshots; never overwrite changed canonical records.",
+      "expected_base_git_blob": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+      "expected_base_sha256": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6"
     },
     {
       "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
       "target_path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-      "git_blob": "ae5cef52fb5bf057f333068f27bfd3d6cfcf1567",
+      "git_blob": "297aed0ef02273c77f68478f075be798b662bbd0",
       "size_bytes": 93068,
-      "sha256": "68c135789fbc00894a6d0ecb571420687958679beefd51fb72ae1aeafb206196",
+      "sha256": "e51746e1c31fab7f326022139b5c03759116cdcb965b4727585c2e835f96aeba",
       "active": false,
-      "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      "required_before_application": "Named owner handback, exact current-base identity and fresh reconciliation after PR526. These are a1a0c9cc snapshots; never overwrite changed canonical records.",
+      "expected_base_git_blob": "7bacb6a93db9a1d82da950edfeec5acd03b02224",
+      "expected_base_sha256": "52589ccb00259eb8a4c496ce433a7d37f66b999d4a0927b7340247f709cafd97"
     },
     {
       "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
       "target_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
-      "git_blob": "fd53e38bd85ddf72de644cd6d3b117c6d1509589",
+      "git_blob": "0aafbb284176b4e83a3727b2c2e783ca658b2169",
       "size_bytes": 130299,
-      "sha256": "3c1566753ca1e94a603538dc633aa078d4bf6fc056c1c4dbbfd6fe6fac309795",
+      "sha256": "197a633204f7836c1c06dee6db6e1949f32550c7d7a0460cf49f56bd73658b0a",
       "active": false,
-      "required_before_application": "Actual received PR524 increment and recorded serial release/assignment of the overlapping paths."
+      "required_before_application": "Named owner handback, exact current-base identity and fresh reconciliation after PR526. These are a1a0c9cc snapshots; never overwrite changed canonical records.",
+      "expected_base_git_blob": "8a067003f9103c94a92482a841cf23f176026330",
+      "expected_base_sha256": "6a2dbae0e73ef2a7eaabbd42391caae2eb92c7fec888e528193c8da52c05fcb6"
     }
   ],
   "reviews": {
@@ -62,7 +70,16 @@
       "/root/t09_scope_review",
       "/root/t07_next_ready"
     ],
-    "source_only": true
+    "source_only": true,
+    "formatter": "research/qualification/t09-source-integration-2026-12-27/hosted-formatting-independent-review.json",
+    "current_formatted_publisher_bindings": "research/qualification/t09-source-integration-2026-12-27/current-publisher-formatting-binding-independent-review.json",
+    "pmc_representation": {
+      "prior_finding": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+      "finding_id": "T09-PMC-REPRESENTATION-STORAGE-BINDING-01",
+      "correction_review": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-correction-independent-review.json",
+      "historical_storage_receipt_unchanged": true
+    },
+    "spelling_and_consumers": "research/qualification/t09-source-integration-2026-12-27/spelling-and-consumer-independent-review.json"
   },
   "actual_receiving": {
     "prior_t09_pr": 520,
@@ -125,27 +142,31 @@
     {
       "kind": "serial_ownership",
       "policy": "conductor/workflow.md sections3 and5",
-      "incumbent": "WP-T07-PERFORMANCE-RUST-01",
-      "requirement": "Receive the bounded PR524 increment, record exact source/main evidence, and release the needed SAST/T08/T09 reservations before assigning them to T09. Keep T02 and unrelated T07 reservations and scientific holds."
+      "requirement": "PR526 proposes the package-record transfer to T08, but accepted main has not received it. Preserve the incumbent T07 SAST and package reservations and T08 spelling ownership; require named receiving and transfer before canonical edits."
     },
     {
       "kind": "artifact_byte_reader",
-      "observed": "Execution environment offline; bounded reader fails with HTTP502 before process creation.",
-      "requirement": "Restore the existing RAM-only byte reader for complete ZIP/member identity and receipt receiving. API job success is not substituted for missing bytes."
+      "observed": "Execution environment remains offline; the existing RAM-only reader recheck fails with HTTP502 before process creation.",
+      "requirement": "Restore byte receiving for ZIP/member identity and complete source-bound receipts. API success and decoded job logs are not substituted for missing ZIP bytes."
+    },
+    {
+      "kind": "historical_secret_attribution",
+      "requirement": "Receive actual commit/line/matched-value digest identities through the established central review process. Public identifier representation was clarified, but historical attribution and scans remain pending; do not infer identities or waive findings."
     },
     {
       "kind": "source_and_transfer",
-      "requirement": "Receive the reviewed source repairs, execute the fixed qualifications and corrected publisher, and retain all source-specific disclosure, rights, provider-access and oversize holds."
+      "requirement": "Receive the final composed source, fixed qualifications and corrected publisher. Keep disclosure, rights, source availability and oversize holds."
     }
   ],
   "next_sequence": [
-    "Recheck live main, PRs and current path reservations; keep this one T09 candidate as disjoint draft work until the shared handback is recorded.",
-    "Receive index11 artifact bytes as soon as the existing RAM reader is available; that read is independent of the later source integration.",
-    "Complete actual PR524 source-bound receiving and serial handback, then apply the exact proposed shared source pins and final ownership records. Recheck all proposed bases before application.",
-    "Run the existing installed native-hook replay and complete hosted checks on the final current-base tree. Receive actual publisher SAST fingerprints and independent dispositions; do not waive the exact-set gate.",
-    "After protected main receiving, execute fixed source qualifications and corrected publication in existing Actions routes. Do not repeat unchanged failed transfers indefinitely.",
-    "Adopt the three finite PMC inventories only with actual predecessor, root, independent and immutable-storage evidence. A later PXD016503 transition after PMC adoption requires its own exact predecessor/dispatcher rebinding.",
-    "Reconcile all18 inventories against an immutable Hub revision; keep #398 and T09.complete_dataset_backup open until the existing complete-original contract is satisfied."
+    "Keep the single disjoint T09 draft and run the existing native/hosted gates for its actual current head; retain each failed outcome and correct only authorized source paths.",
+    "Receive PXD016503 index11 artifact bytes as soon as the existing reader is available. This is independent of source integration and adds no credit until full receiving.",
+    "Receive the incumbent PR526 pipeline increment through its protected route. Rebase T09 and regenerate the pending source pins/package proposals from the actual accepted base while retaining all new T08 records and ownership.",
+    "Obtain named SAST, spelling and package handbacks; apply only reviewed current-base changes. Receive actual exact scanner identities and independent dispositions with all gates enforced.",
+    "Receive the central historical nonsecret identities through the existing exact-finding process; require actual unchanged-rule staged, source and history scans.",
+    "After protected main receiving, execute fixed source qualifications and the corrected existing publisher. Do not repeatedly retry unchanged failures without new evidence.",
+    "Adopt the three PMC article-version inventories only through actual root, independent and immutable storage evidence. The clarified current review and unchanged historical storage review are joined through the exact representation-equivalence guard. A later PXD016503 transition still requires its own immediate predecessor/dispatcher rebind.",
+    "Keep #398 and T09.complete_dataset_backup open until all18 intended inventories reconcile at an immutable Hub revision under the existing completion contract."
   ],
   "limits": {
     "proposal_files_are_inactive_data": true,
@@ -160,6 +181,41 @@
     "combined_preservation_review": true,
     "publisher_binding_finding_resolved": true,
     "new_candidate_tests_executed_at_preparation": false,
-    "hosted_results": "Record subsequent actual runs against their exact GitHub candidate; no pass is inferred here."
+    "hosted_results": "Subsequent actual runs must be recorded against their exact candidate; no pass is inferred here.",
+    "hosted_formatter_patch_independently_verified": true,
+    "pmc_historical_current_binding_finding_resolved": true,
+    "spelling_proposal_independently_reviewed_but_inactive": true,
+    "prior_failed_hosted_checks_retained": true
+  },
+  "spelling_proposal": {
+    "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml",
+    "git_blob": "499a44f21f741c367cf58d325ba32643c541274f",
+    "size_bytes": 1907,
+    "sha256": "d9c0a086a49f7136f24028a97a4d6b28007c6f8ef12efdf827e2ca031d1adf7c",
+    "kind": "additive_sections_only",
+    "target_path": "_typos.toml",
+    "owner": "WP-T08-MEDALLION-CONTRACTS-01",
+    "active": false,
+    "receipt": "research/qualification/t09-source-integration-2026-12-27/spelling-dispositions.pending.json",
+    "independent_review": "research/qualification/t09-source-integration-2026-12-27/spelling-and-consumer-independent-review.json"
+  },
+  "actual_hosted_checks": {
+    "prior_head": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-first-ci.json",
+    "git_blob": "0838e7f3aa8fccaae1e43875b30de675d1105378",
+    "sha256": "b1af77d68551831cf2fa12734d477009b1fd9b855e2d1bd37a8a4797ab3b195b",
+    "strict_outcome": "failure",
+    "deep_verification_reached": false,
+    "shared_findings_and_historical_secret_attribution_held": true,
+    "corrected_candidate_pass_claimed": false
+  },
+  "parallel_work": {
+    "pull_request": 526,
+    "observed_head": "3d1bf439368935fb0961062640478221e5844edd",
+    "owner": "WP-T08-MEDALLION-CONTRACTS-01",
+    "reconciliation": "research/qualification/t09-source-integration-2026-12-27/parallel-pr526-reconciliation.json",
+    "actual_changed_path_overlap": 0,
+    "combined_runtime_qualified": false,
+    "current_metadata_proposals_require_fresh_reconciliation_after_receiving": true
   }
 }

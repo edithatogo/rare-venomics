@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_hosted_spelling_disposition_preparation",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "status": "inactive_clear_text_proposal_for_existing_T08_config_owner",
+  "source_boundary": {
+    "pull_request": 525,
+    "head_commit": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "head_tree": "a7945bf919b53e723c8c58b29fd4ea9168e13ea3",
+    "format_only_successor": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "format_tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc"
+  },
+  "diagnostic": {
+    "workflow_run_id": 52155174712,
+    "job_id": 161275073396,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52155174712/job/161275073396",
+    "source": "complete decoded hosted job log received through the repository connector",
+    "size_bytes": 99864,
+    "sha256": "e3515284e6a83f2d37046b0519d3e67f88d933a0de3645ae80b08d551831291d",
+    "markdown": {
+      "scanned_files": 630,
+      "issues": 0
+    },
+    "spelling": {
+      "reported_findings": 16,
+      "affected_files": 6
+    },
+    "artifact_zip_independently_received": false
+  },
+  "ownership": {
+    "canonical_config": {
+      "path": "_typos.toml",
+      "git_blob": "545a1b3be9536770713d83da502b5f87ffcb0fd0",
+      "size_bytes": 16016,
+      "sha256": "df88ed33c366c9d9c0d0fd2befafd3785fccfe755b2d278d44356f7de025c1c3",
+      "package": "WP-T08-MEDALLION-CONTRACTS-01",
+      "writer": "root",
+      "reservation_field": "writers[0].paths[119]",
+      "canonical_edited": false
+    },
+    "T08_record": {
+      "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "git_blob": "7bacb6a93db9a1d82da950edfeec5acd03b02224",
+      "size_bytes": 93068,
+      "sha256": "52589ccb00259eb8a4c496ce433a7d37f66b999d4a0927b7340247f709cafd97"
+    },
+    "T07_record": {
+      "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "git_blob": "ffdf6aafefd4ba73aba9706d057b37943de48108",
+      "size_bytes": 41354,
+      "sha256": "6b81d6312cdee7b9e19950dd10db85d81c9583bbeb52ab2fde81eda4e3d52265"
+    },
+    "distinction": "The current spelling configuration belongs to T08/root. T07/root separately reserves the shared source inventory and the T07, T08 and T09 package records. The reviewer agent named t07_next_ready is not that incumbent owner.",
+    "T07_separate_current_paths": [
+      ".github/opengrep-reviewed-findings.json",
+      "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+    ],
+    "T07_spelling_snapshot_only": "research/qualification/study-pipeline-2026-12-18/retained-typos-before-t07-2026-12-20/_typos.toml",
+    "canonical_or_shared_record_mutations_in_this_preparation": 0
+  },
+  "proposed_change": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml",
+    "git_blob": "499a44f21f741c367cf58d325ba32643c541274f",
+    "size_bytes": 1907,
+    "sha256": "d9c0a086a49f7136f24028a97a4d6b28007c6f8ef12efdf827e2ca031d1adf7c",
+    "mode": "additive TOML sections only, stored as non-autoloading data",
+    "canonical_application": "Append one newline and the exact proposal bytes to the bound baseline only after the existing T08 owner accepts the scoped change.",
+    "prospective_canonical_size_bytes": 17924,
+    "prospective_canonical_sha256": "fee8b37d2c8954da2c5820d0379a3f703b8e5acd8d20456d777bd1f3a25b897d",
+    "evidence_file_types": 6,
+    "proposal_file_types": 1,
+    "all_old_canonical_bytes_preserved_as_prefix": true,
+    "global_dictionary_edits": false,
+    "file_exclusions": false,
+    "scanner_rule_changes": false,
+    "self_text_handling": "A seventh type applies only to the unique proposal basename and lists the six exact structured identifiers appearing in this clear-text proposal. No encoding or broad exclusion hides the proposed text.",
+    "current_basename_occurrences": "Each of the six evidence basenames occurs exactly once among all 4,049 leaves of the observed candidate tree; the proposed basename is new."
+  },
+  "evidence_files": [
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.prepared.json",
+      "git_blob": "5a28548066e2848825dcc4d3ce5d69c31e98bd8c",
+      "size_bytes": 29737,
+      "sha256": "30f31ee4523d6c39f586d081e26801bacabf9565295bdcf73c4701c338b66fcf",
+      "reported_line_numbers": [
+        108
+      ],
+      "reported_findings": 1,
+      "proposed_type": "retained_t09_prepared_taxonomy",
+      "mechanism": "exact literal regular-expression match",
+      "rationale": "Exact scientific taxon string in a retained source-review preparation; not an English prose error.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/catalogue-refresh-c85e3d2d-attempt-2.json",
+      "git_blob": "91cfb6ff655797886cbe7fe68972e24ba9c1a61d",
+      "size_bytes": 10789,
+      "sha256": "33ecfafd615dda03a49772e2bfc5f6d7ca137b8bebf912c57696e473d6d1e3ca",
+      "reported_line_numbers": [
+        39
+      ],
+      "reported_findings": 1,
+      "proposed_type": "retained_t09_catalogue_attempt_two_crc32",
+      "mechanism": "exact identifier self-mapping",
+      "rationale": "Exact CRC32 identifier received from the historical archive; changing it would alter evidence.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/pride-search-b8005e67-attempt-1.log",
+      "git_blob": "9b2540bed11953a0f03dd471f13904267715b7f0",
+      "size_bytes": 23538,
+      "sha256": "d9d7c32ff1c6a94d3c3c315855589dad9d62d9a35dab4b752a5f882a26c96daa",
+      "reported_line_numbers": [
+        151,
+        154,
+        157,
+        160
+      ],
+      "reported_findings": 8,
+      "proposed_type": "retained_t09_search_checkout_uuid",
+      "mechanism": "exact literal regular-expression match",
+      "rationale": "One exact escaped UUID in four retained checkout cleanup commands; this is a temporary configuration filename, not a credential value.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-job-161237103760.log",
+      "git_blob": "a45b028f866752922aa5e4aca4a79514e8eea2fd",
+      "size_bytes": 185929,
+      "sha256": "2fa0b22eced9151d12372b346ae531285b5966966dfa02d78791942b7744e364",
+      "reported_line_numbers": [
+        182,
+        185,
+        188,
+        191
+      ],
+      "reported_findings": 4,
+      "proposed_type": "retained_t09_publisher_checkout_uuid",
+      "mechanism": "exact literal regular-expression match",
+      "rationale": "One exact escaped UUID in four retained checkout cleanup commands; this is a temporary configuration filename, not a credential value.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/sesame-failure-9cdf840a-attempt-1.log",
+      "git_blob": "44d6b10ea614e6220a09fb84ee6fef88a667dcae",
+      "size_bytes": 34609,
+      "sha256": "08ab93a2f1f7e508dd1460c10dca17be0019c33779dee327583886a8890921a8",
+      "reported_line_numbers": [
+        264
+      ],
+      "reported_findings": 1,
+      "proposed_type": "retained_t09_coloured_manifest_assignment",
+      "mechanism": "exact literal regular-expression match",
+      "rationale": "The reported token crosses the retained ANSI colour-control sequence and the start of an ordinary assignment; the original log remains unchanged.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-main-independent-receiving-b8005e67.json",
+      "git_blob": "3bbeef7a836f1e43ed3ec41f7369cfdc93b963a3",
+      "size_bytes": 9618,
+      "sha256": "ac338ca145c73af2bae4a5a1c1fb9a637b539520c5f9006f4642416d08eaf664",
+      "reported_line_numbers": [
+        209
+      ],
+      "reported_findings": 1,
+      "proposed_type": "retained_t09_pyright_information_count",
+      "mechanism": "exact literal regular-expression match",
+      "rationale": "The exact typed counter name and value belong to the retained report schema; this is not editable prose.",
+      "reported_lines_joined_to_retained_text": true,
+      "bytes_modified": false
+    }
+  ],
+  "validation_limits": {
+    "scope": "Exact text, basename, ownership and digest review in RAM.",
+    "project_code_executed": false,
+    "formatter_executed": false,
+    "spelling_checker_executed": false,
+    "new_hosted_gate_result": null,
+    "independent_proposal_review": null,
+    "canonical_config_activated": false,
+    "final_gate_requirement": "The ordinary complete-file hosted check remains required after owner integration. The existing failure is retained and no passing result is inferred."
+  }
+}
