@@ -1668,3 +1668,93 @@ Hosted execution of the exact candidate, installed-hook replay and
 receiving-main verification remain required before this increment is accepted.
 
 [tracked-companion-test]: ../../../tools/hf-release/tests/test_performance_evidence.py
+
+## 27 December — preserve the reviewed native-reference archive
+
+### Receive the attribution and validator prerequisite
+
+[PR499](https://github.com/edithatogo/rare-venomics/pull/499) was received at
+`30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517`, tree
+`2070041e0025a99349b243751eb82ceefd12e7e9`, on 27 December 2026.
+All four changed blobs matched the reviewed candidate, and all 24 concurrent
+PR498 Gold blobs remained unchanged. Main
+[Strict run52034706529](https://github.com/edithatogo/rare-venomics/actions/runs/52034706529)
+passed all 44 checks, including 496 publisher tests and the actual-companion
+regression. Main
+[P1 run52034706490](https://github.com/edithatogo/rare-venomics/actions/runs/52034706490)
+passed all five jobs. The premerge installed native-hook replay passed on the
+identical tree. The default publisher receiving run52034706499 passed with
+native performance publication skipped.
+
+This accepts the bounded attribution and production-validator increment.
+It does not establish archive transfer, full numerical replacement or broader
+T07 completion. The native recurrence remains unqualified for replacement;
+the retained full-family comparison and all scientific holds remain intact.
+
+### Exact selection and retained history
+
+The owner's instruction to incorporate the recommendations and implement the
+first track continues this existing package with the native-preservation batch.
+Use branch `archive/t07-native-reference-20261227` and the existing trusted
+`hosted-performance` publisher to `edithatogo/rare-omics-atlas`.
+
+Preserve the completed one-canary selection byte for byte in
+[the synthetic history][native-synthetic-history]: 1,547 bytes, original Git blob
+`3b63566ff9dbc83642f9e02bbf8272a2ea9f120e`, SHA256
+`ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729`.
+Its artifact17315891712 and already received publication remain historical.
+Keep the older eight-artifact selection and all published synthetic objects.
+
+The active [preservation plan][native-active-plan] selects only original
+artifact17315793746 from successful main-push run50502417613, attempt1, at
+`54cb5d777e10d3448d691fe15fff978f0874abef`. The original ZIP is 9,739,595 bytes,
+SHA256 `240462da13233675eea550b81d35a0b5e8bc80b692e03e0ccc94d44ce019fbd7`.
+Its exact 137-member inventory totals 65,955,204 expanded bytes and retains six
+named empty diagnostics. The plan's creation time is the producer run's
+`2026-12-19T15:03:18Z`, not the later artifact creation time.
+
+The accepted companion remains 169,506 bytes, SHA256
+`0cfe22ea7b3d66e2f3d5e90da85bef31bb859aef82a6158621f383d6ff78a014`.
+Keep its NOTICE, all seven licence texts, source reviews and historical unknowns
+unchanged. The provider expiry observed before this continuation is
+3 January 2027 at 01:28:02 Australia/Brisbane.
+
+Root remains the sole integrator. T07/root owns the new exact history path and
+the plan document, and T07/lifecycle_gate owns the focused test contribution.
+T09/root contributes its already reserved active plan and T07 package record
+serially. PR500's shared publisher and T08/T09 package edits remain with their
+existing owner; this candidate changes none of those overlapping paths.
+
+### Acceptance for this continuation
+
+1. Bind the existing real-companion regression to the actual active selection.
+   Check the selected companion pin against the retained bytes before calling
+   the production validator. Preserve all nine material assertions, historical
+   unknowns and false action/admission flags. Retain the synthetic assertions
+   against the exact historical snapshot and keep all other cases unchanged.
+2. Run the complete candidate through current-base hosted Strict verification,
+   the actual installed-hook replay, applicable P1 and independent review.
+   Receive the exact changed blobs and successful main checks before transfer.
+   The adapter, publisher, runtime and workflow require no implementation change.
+3. Keep main stable for the existing manual `hosted-performance` execution.
+   Its dry run must verify the original provider and unchanged archive plus
+   every retained member, then generate the complete 13-object batch.
+   Preserve source identity, native bounds and the existing runtime controls.
+4. Receive the unchanged ZIP, provider record, separate verification record,
+   exact plan, companion, NOTICE and seven licence texts through the existing
+   OIDC publisher. Retain no-overwrite and compare-and-swap behavior.
+   Require identical dry-run/publication inventories and independently read
+   back all 13 objects at the immutable Hub revision.
+5. Record the actual publisher source, run, object identities and immutable
+   readback outcome in the continuation receipt. A qualified candidate alone
+   is not a durable-preservation receipt. Keep the parent package active.
+
+The accepted companion is a fixed prepublication review snapshot:
+`publication_performed=false` remains unchanged even after later transfer.
+The execution receipt records that subsequent action. Scientific/sample
+admission, performance acceptance and default-backend changes remain false.
+Native-envelope validation stays explicitly not applicable and
+`measurement_complete=false`; no historical full-database identity is inferred.
+
+[native-synthetic-history]: ../../../research/experiments/performance-evidence-history/2026-12-27-synthetic-canary.json
+[native-active-plan]: ../../../research/experiments/performance-evidence.json

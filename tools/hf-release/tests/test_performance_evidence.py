@@ -284,10 +284,29 @@ def verifier_report(bundle, source):
 class ContractTests(unittest.TestCase):
     def test_observed_plan_and_synthetic_plan_keep_exact_archive_pins(self):
         actual = evidence.read_plan((evidence.ROOT / evidence.PLAN).read_bytes())
+        self.assertEqual(actual["purpose"], evidence.NATIVE_PURPOSE)
         self.assertEqual(len(actual["artifacts"]), 1)
-        self.assertEqual(actual["artifacts"][0]["artifact_id"], 17315891712)
-        self.assertEqual(len(actual["artifacts"][0]["zip_members"]), 15)
-        self.assertEqual(actual["artifacts"][0]["worker_schema_verification"], "executed")
+        self.assertEqual(actual["artifacts"][0]["artifact_id"], 17315793746)
+        self.assertEqual(actual["artifacts"][0]["format"], evidence.NATIVE_FORMAT)
+        self.assertEqual(len(actual["artifacts"][0]["zip_members"]), 137)
+        self.assertEqual(actual["artifacts"][0]["worker_schema_verification"], "not_applicable")
+        synthetic_path = (
+            evidence.ROOT
+            / "research/experiments/performance-evidence-history"
+            / "2026-12-27-synthetic-canary.json"
+        )
+        synthetic_raw = synthetic_path.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(synthetic_raw).hexdigest(),
+            "ea8d67892cd404f3781203d5583eab918d5abcc0c070078c8837b120bb696729",
+        )
+        synthetic = evidence.read_plan(synthetic_raw)
+        self.assertEqual(synthetic["purpose"], "synthetic_performance_evidence_preservation")
+        self.assertEqual(len(synthetic["artifacts"]), 1)
+        self.assertEqual(synthetic["artifacts"][0]["artifact_id"], 17315891712)
+        self.assertEqual(synthetic["artifacts"][0]["format"], "rv_canary_v1")
+        self.assertEqual(len(synthetic["artifacts"][0]["zip_members"]), 15)
+        self.assertEqual(synthetic["artifacts"][0]["worker_schema_verification"], "executed")
         historical_path = (
             evidence.ROOT
             / "research/experiments/performance-evidence-history"
@@ -1387,15 +1406,21 @@ class NativeReferenceTests(unittest.TestCase):
             return received
 
     def test_tracked_native_companion_satisfies_production_preservation_contract(self):
-        real_source = {
-            **evidence.NATIVE_SOURCE,
-            "zip_members": self.original["original_artifact"]["zip_members"],
-            "attribution_companion": {
+        plan = evidence.read_plan((evidence.ROOT / evidence.PLAN).read_bytes())
+        self.assertEqual(plan["purpose"], evidence.NATIVE_PURPOSE)
+        self.assertEqual(len(plan["artifacts"]), 1)
+        real_source = plan["artifacts"][0]
+        self.assertEqual(
+            real_source["zip_members"], self.original["original_artifact"]["zip_members"]
+        )
+        self.assertEqual(
+            real_source["attribution_companion"],
+            {
                 "path": evidence.NATIVE_COMPANION,
                 "size_bytes": len(self.original_raw),
                 "sha256": hashlib.sha256(self.original_raw).hexdigest(),
             },
-        }
+        )
         received, material = evidence.native_companion(evidence.ROOT, real_source)
         self.assertEqual(received, self.original)
         self.assertEqual(material[evidence.NATIVE_COMPANION], self.original_raw)
