@@ -127,22 +127,24 @@ jobs:
       - name: Check batch formatting, typing and focused controls before native work
         run: |
           set -euo pipefail
+          status=0
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             ruff check scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
-            > artifacts/en07-contracts/ruff.log 2>&1
+            > artifacts/en07-contracts/ruff.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             ruff format --check scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
-            > artifacts/en07-contracts/format.log 2>&1
+            > artifacts/en07-contracts/format.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             pyright scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
-            > artifacts/en07-contracts/pyright.log 2>&1
+            > artifacts/en07-contracts/pyright.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python -m unittest discover -s scripts/tests \
             -p test_meth_enrichment_known_truth_batches.py -v \
-            > artifacts/en07-contracts/controls.log 2>&1
+            > artifacts/en07-contracts/controls.log 2>&1 || status=1
+          exit "$status"
       - name: Retain the frozen formatter's read-only diagnostic patch
         if: always() && steps.python-environment.outcome == 'success'
         timeout-minutes: 2
@@ -659,24 +661,24 @@ jobs:
           import os
           import re
           from pathlib import Path
-          
+
           def digest(path):
               if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
                   raise ValueError("invalid bounded identity file")
               return hashlib.sha256(path.read_bytes()).hexdigest()
-          
+
           def table(path):
               if path.is_symlink() or not path.is_file() or path.stat().st_size > 1024**2:
                   raise ValueError("invalid bounded native closure table")
               with path.open(newline="", encoding="utf-8") as stream:
                   return list(csv.DictReader(stream, delimiter="\t"))
-          
+
           def table_hash(path, columns):
               ordered = sorted(tuple(row[column] for column in columns) for row in table(path))
               value = "\t".join(columns) + "\n"
               value += "".join("\t".join(row) + "\n" for row in ordered)
               return hashlib.sha256(value.encode("utf-8")).hexdigest()
-          
+
           from meth_enrichment_known_truth_batches import expected_identity as identity
           def native_identity(root, directory, original=False):
               packages = {row["package"]: row["version"] for row in table(directory / "packages.tsv")}
@@ -726,7 +728,7 @@ jobs:
                                                           ("Package", "Version", "Built")),
                   "repositories_sha256": table_hash(root / "repositories.tsv", ("repository", "url")),
               }
-          
+
           root = Path("artifacts/reference-qualification")
           anchor = {
               "schema": "meth-enrichment-known-truth-native-anchor-v1",
@@ -849,24 +851,24 @@ jobs:
           import os
           import re
           from pathlib import Path
-          
+
           def digest(path):
               if path.is_symlink() or not path.is_file() or path.stat().st_size > 32 * 1024**2:
                   raise ValueError("invalid bounded identity file")
               return hashlib.sha256(path.read_bytes()).hexdigest()
-          
+
           def table(path):
               if path.is_symlink() or not path.is_file() or path.stat().st_size > 1024**2:
                   raise ValueError("invalid bounded native closure table")
               with path.open(newline="", encoding="utf-8") as stream:
                   return list(csv.DictReader(stream, delimiter="\t"))
-          
+
           def table_hash(path, columns):
               ordered = sorted(tuple(row[column] for column in columns) for row in table(path))
               value = "\t".join(columns) + "\n"
               value += "".join("\t".join(row) + "\n" for row in ordered)
               return hashlib.sha256(value.encode("utf-8")).hexdigest()
-          
+
           from meth_enrichment_known_truth_batches import expected_identity as identity
           def native_identity(root, directory, original=False):
               packages = {row["package"]: row["version"] for row in table(directory / "packages.tsv")}
@@ -918,7 +920,7 @@ jobs:
               }
           import shutil
           import zipfile
-          
+
           root = Path("artifacts/known-truth-batch")
           directory = root / "native"
           transport = Path("artifacts/known-truth-transport")
@@ -981,7 +983,7 @@ jobs:
           except (OSError, ValueError, KeyError) as failure:
               error = failure
               receipt["reason"] = str(failure)[:512]
-          
+
           # Preserve bounded diagnostics even when native execution or packing fails.
           inventory = []
           used = 0
@@ -1162,7 +1164,7 @@ jobs:
           import re
           from pathlib import Path
           from meth_enrichment_known_truth_batches import expected_identity, SCENARIOS, SETS
-          
+
           def unique_object(pairs):
               result = {}
               for key, value in pairs:
@@ -1170,10 +1172,10 @@ jobs:
                       raise ValueError("duplicate JSON key")
                   result[key] = value
               return result
-          
+
           def read_json(raw):
               return json.loads(raw, object_pairs_hook=unique_object)
-          
+
           def bounded_files(root, count, cap):
               files = []
               if root.exists():
@@ -1190,7 +1192,7 @@ jobs:
               if len(files) > count:
                   raise ValueError("downloaded artifact count exceeded")
               return files
-          
+
           identity = expected_identity()
           output = Path("artifacts/en07-collection")
           output.mkdir(parents=True, exist_ok=True)
@@ -1252,7 +1254,7 @@ jobs:
           for key in ("ORIGINAL_RESULT", "BATCHES_RESULT", "RECEIPTS_RESULT", "ANCHOR_RESULT"):
               if os.environ[key] != "success":
                   issues.append(key + "=" + os.environ[key])
-          
+
           if not issues:
               ids = [receipts[index]["payload"]["artifact_id"] for index in range(8)]
               hashes = [receipts[index]["payload"]["sha256"] for index in range(8)]
@@ -1271,7 +1273,7 @@ jobs:
           }
           Path("artifacts/en07-transport-status.json").write_text(
               json.dumps(status, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
-          
+
           # This ledger identifies unavailable evidence; it does not invent zero observations.
           ledger = Path("artifacts/en07-transport-denominator.tsv")
           with ledger.open("w", encoding="utf-8") as stream:
@@ -1411,7 +1413,7 @@ jobs:
         run: |
           set -euo pipefail
           status=0
-          timeout --signal=TERM --kill-after=10s 180s bash -euc '
+          timeout --signal=TERM --kill-after=10s 180s bash -eu <<'EN07_RECEIVER' || status=$?
             assembly_status=0
             python3 scripts/tests/meth_enrichment_known_truth_batches.py \
               --assemble artifacts/en07-collection artifacts/en07-derived \
@@ -1424,7 +1426,7 @@ jobs:
               > artifacts/en07-rust.log 2>&1 || receiver_status=$?
             printf "receiver_exit_status=%s\n" "$receiver_status" >> artifacts/en07-execution.txt
             test "$receiver_status" -eq 0
-          ' || status=$?
+          EN07_RECEIVER
           printf 'combined_exit_status=%s\n' "$status" >> artifacts/en07-execution.txt
           exit "$status"
       - name: Expose source-bound receiving and scientific summaries
@@ -1445,7 +1447,7 @@ jobs:
           import json
           import os
           from pathlib import Path
-          
+
           root = Path("artifacts")
           root.mkdir(exist_ok=True)
           directory = root / "en07-derived"
