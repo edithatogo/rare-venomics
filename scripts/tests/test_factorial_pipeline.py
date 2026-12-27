@@ -510,7 +510,7 @@ class TestFactorialPipeline(unittest.TestCase):
                 *contract["selected_objects"].values(),
             ]
             lookup = {row["path_in_repo"]: ROOT / row["source_path"] for row in objects}
-            revision = contract["registration"].get("revision", "e" * 40)
+            revision = fp.HISTORICAL_REVISIONS[receiver]
             calls = []
             cache = tempfile.TemporaryDirectory()
             self.addCleanup(cache.cleanup)
@@ -544,9 +544,9 @@ class TestFactorialPipeline(unittest.TestCase):
                 mock.patch.dict(sys.modules, {"publisher": publisher}),
             ):
                 result = fp.receive_historical_result(receiver, revision)
-                if receiver == "first-results":
-                    with self.assertRaisesRegex(ValueError, "revision changed"):
-                        fp.receive_historical_result(receiver, "f" * 40)
+                self.assertEqual(result, fp.expected_historical_receipt(receiver, contract))
+                with self.assertRaisesRegex(ValueError, "revision changed"):
+                    fp.receive_historical_result(receiver, "f" * 40)
             self.assertEqual(len(calls), count + 2)
             self.assertEqual(result["family"]["expected"], count)
             self.assertEqual(result["family"]["complete"], count)

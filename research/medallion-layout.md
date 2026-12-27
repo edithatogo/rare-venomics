@@ -31,6 +31,23 @@ the current [Conductor readiness record](../conductor/dependencies.json).
 [venomics-results]: releases/2026-12-11-venomics-first-results/N2.md
 [t09-received]: qualification/t09-estate-schedule-2026-12-08.md
 
+## Gold catalogue and current publication boundary
+
+The [Gold catalogue][gold-catalogue] indexes earlier reviewed results in all
+three streams and related host-response work. It ties the four public
+Silver projections to six Bronze manifests. The decision index covers all
+450 planned cells. The graph sidecar records 41 eligible metadata checks
+and two historical families. Consult the run manifest for executed and reused
+metadata checks.
+
+GitHub retains the full, separately gated replay export under its artifact
+retention policy. The Hub receives a closed metadata projection at
+`gold/medallion/v1/<metadata_key>/<content_id>/`. Read the exact immutable
+revision from its verified publication receipt. The public files exclude
+numerical family outputs and participant values.
+
+[gold-catalogue]: qualification/medallion-gold-2026-12-26/README.md
+
 ## Layer contracts and initial setup status
 
 1. Layer: Bronze

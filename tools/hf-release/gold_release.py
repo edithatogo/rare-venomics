@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Retain a verified frozen-family Gold export through the existing Hub publisher."""
+"""Publish the independently rebuilt metadata catalogue. Keep numerical carriers on GitHub."""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -22,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import gold_result_index as gold  # noqa: E402
+import medallion_gold as catalogue  # noqa: E402
 import pipeline  # noqa: E402
 import publish_limma_replay_evidence as replay  # noqa: E402
 import publisher as pub  # noqa: E402
@@ -45,6 +47,7 @@ CODE = (
     "scripts/publisher_strict_gate.py",
     "scripts/publish_limma_replay_evidence.py",
     "scripts/gold_result_index.py",
+    "scripts/medallion_gold.py",
     "scripts/scientific_tranche_pipeline.py",
     WORKFLOW_PATH,
 )
@@ -59,6 +62,21 @@ def immutable(value: object) -> bool:
     return isinstance(value, str) and bool(re.fullmatch(r"[0-9a-f]{40}", value))
 
 
+def object_record(value: object) -> dict[str, Any]:
+    require(isinstance(value, dict), "expected provider object")
+    return cast(dict[str, Any], value)
+
+
+def source_inventory(value: object) -> tuple[str, ...]:
+    require(isinstance(value, tuple), "Gold source inventory differs")
+    paths = cast(tuple[object, ...], value)
+    require(
+        0 < len(paths) <= 1024 and all(isinstance(path, str) for path in paths),
+        "Gold source inventory differs",
+    )
+    return cast(tuple[str, ...], paths)
+
+
 def require_source(root: Path, revision: str, upload: bool) -> None:
     require(immutable(revision), "invalid Gold source revision")
     require(root.resolve() == ROOT.resolve(), "Gold source root differs")
@@ -68,6 +86,7 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
         (gate, "scripts/publisher_strict_gate.py"),
         (replay, "scripts/publish_limma_replay_evidence.py"),
         (gold, "scripts/gold_result_index.py"),
+        (catalogue, "scripts/medallion_gold.py"),
         (scientific, "scripts/scientific_tranche_pipeline.py"),
     ):
         require(
@@ -83,13 +102,7 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
         timeout=30,
     ).stdout.strip()
     require(current == revision, "Gold source revision differs from checkout")
-    paths = gold.source_paths(root)
-    require(
-        isinstance(paths, tuple)
-        and 0 < len(paths) <= 1024
-        and all(isinstance(path, str) for path in paths),
-        "Gold source inventory differs",
-    )
+    paths = source_inventory(gold.source_paths(root))
     require(paths == tuple(sorted(set(paths))), "Gold source inventory is not canonical")
     for path in (*CODE, *paths):
         pub.relative_path(path)
@@ -114,13 +127,22 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
 def read_api(path: str) -> dict[str, Any]:
     raw = gate.read_command(["gh", "api", f"repos/{gate.REPOSITORY}/{path}"], time.monotonic() + 30)
     require(0 < len(raw.encode()) <= MAX_JSON_BYTES, "provider response exceeds bound")
-    result = pipeline.load_json(raw.encode())
-    require(isinstance(result, dict), "provider response is not an object")
+    result = object_record(pipeline.load_json(raw.encode()))
     json.dumps(result, allow_nan=False)
-    return cast(dict[str, Any], result)
+    return result
 
 
-def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
+CARRIERS = {
+    "scientific": "medallion-scientific-gold-{run_id}-{attempt}",
+    "graph": "medallion-graphrag-snapshot-{attempt}",
+    "metadata": "medallion-factorial-reconciliation-{attempt}",
+    "public": "medallion-public-gold-{run_id}-{attempt}",
+}
+
+
+def source_artifact(
+    run_id: int, revision: str, role: str = "scientific"
+) -> tuple[replay.Artifact, int]:
     require(type(run_id) is int and run_id > 0, "invalid Gold run identity")
     require(immutable(revision), "invalid Gold provider source")
     run = read_api(f"actions/runs/{run_id}")
@@ -142,10 +164,9 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
     )
     require(run.get("event") in {"workflow_dispatch", "schedule"}, "Gold run event differs")
     for key in ("repository", "head_repository"):
-        repository = run.get(key)
+        repository = object_record(run.get(key))
         require(
-            isinstance(repository, dict)
-            and type(repository.get("id")) is int
+            type(repository.get("id")) is int
             and repository["id"] == gate.REPOSITORY_ID
             and repository.get("full_name") == gate.REPOSITORY,
             "Gold provider repository differs",
@@ -153,7 +174,8 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
     attempt = run.get("run_attempt")
     require(type(attempt) is int and attempt > 0, "Gold provider attempt differs")
     attempt = cast(int, attempt)
-    name = f"medallion-scientific-gold-{run_id}-{attempt}"
+    require(role in CARRIERS, "unknown Gold carrier")
+    name = CARRIERS[role].format(run_id=run_id, attempt=attempt)
     listing = read_api(f"actions/runs/{run_id}/artifacts?per_page=100")
     artifacts = listing.get("artifacts")
     count = listing.get("total_count")
@@ -161,16 +183,13 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
         isinstance(artifacts, list)
         and type(count) is int
         and 0 <= count <= 100
-        and len(artifacts) == count,
+        and len(cast(list[object], artifacts)) == count,
         "Gold artifact inventory is incomplete or exceeds bound",
     )
-    matches = [
-        item
-        for item in cast(list[Any], artifacts)
-        if isinstance(item, dict) and item.get("name") == name
-    ]
+    entries = [object_record(item) for item in cast(list[object], artifacts)]
+    matches = [item for item in entries if item.get("name") == name]
     require(len(matches) == 1, "Gold artifact is missing or duplicated")
-    artifact = cast(dict[str, Any], matches[0])
+    artifact = matches[0]
     artifact_id = artifact.get("id")
     size = artifact.get("size_in_bytes")
     digest = artifact.get("digest")
@@ -191,7 +210,7 @@ def source_artifact(run_id: int, revision: str) -> tuple[replay.Artifact, int]:
         "run_id": run_id,
         "head_revision": revision,
         "checkout_revision": revision,
-        "source_path": "gold-artifact.zip",
+        "source_path": "gold-artifact.zip" if role == "scientific" else f"{role}-artifact.zip",
         "size_bytes": cast(int, size),
         "sha256": cast(str, digest)[7:],
         "zip_members": {},
@@ -253,12 +272,11 @@ def extract_export(archive: Path, bundle: Path) -> None:
 
 
 def provider_receipt(bundle: Path, manifest: dict[str, Any]) -> dict[str, Any]:
-    result = scientific.verify_export_providers(bundle, manifest)
+    result = object_record(scientific.verify_export_providers(bundle, manifest))
     counts = manifest["index"]["status_counts"]
     expected = counts["passed"] + counts["cached"]
     require(
-        isinstance(result, dict)
-        and type(result.get("schema_version")) is int
+        type(result.get("schema_version")) is int
         and result.get("schema_version") == 1
         and result.get("content_id") == manifest["content_id"]
         and result.get("source_revision") == manifest["source_revision"]
@@ -275,7 +293,47 @@ def provider_receipt(bundle: Path, manifest: dict[str, Any]) -> dict[str, Any]:
         expected == 0 or result["unique_provider_runs_verified"] > 0,
         "Gold provider verification has no actual run",
     )
-    return cast(dict[str, Any], result)
+    return result
+
+
+def auxiliary_sources(run: catalogue.Run) -> dict[str, replay.Artifact]:
+    result: dict[str, replay.Artifact] = {}
+    for role in ("graph", "metadata", "public"):
+        source, attempt = source_artifact(run.run_id, run.revision, role)
+        require(attempt == run.attempt, "Gold auxiliary attempt changed")
+        result[role] = source
+    require(
+        len({r["artifact_id"] for r in result.values()}) == len(result), "duplicate Gold carrier"
+    )
+    return result
+
+
+def receive(work: Path, source: replay.Artifact, role: str) -> Path:
+    archive = work / source["source_path"]
+    bundle = work / role
+    replay.download_artifact(source, archive)
+    pub.verify_file(
+        archive,
+        {
+            "path_in_repo": source["source_path"],
+            "redistribution_basis": "Internal provider evidence only. No public redistribution.",
+            "size_bytes": source["size_bytes"],
+            "sha256": source["sha256"],
+        },
+    )
+    extract_export(archive, bundle)
+    return bundle
+
+
+def rebuild(
+    work: Path, scientific_dir: Path, run: catalogue.Run, carriers: dict[str, replay.Artifact]
+) -> tuple[Path, dict[str, Any]]:
+    paths = {role: receive(work, source, role) for role, source in carriers.items()}
+    output = work / "rebuilt"
+    expected = catalogue.build(paths["graph"], paths["metadata"], scientific_dir, output, run)
+    catalogue.verify_public(paths["public"], expected)
+    # Only the trusted, regenerated directory can supply publication bytes.
+    return output, expected
 
 
 def bundle_payloads(bundle: Path, manifest: dict[str, Any]) -> list[pub.Payload]:
@@ -284,12 +342,20 @@ def bundle_payloads(bundle: Path, manifest: dict[str, Any]) -> list[pub.Payload]
         isinstance(identity, str) and bool(re.fullmatch(r"[0-9a-f]{64}", identity)),
         "Gold content identity differs",
     )
-    prefix = f"gold/scientific-results/v1/{identity}/"
+    require(
+        manifest.get("record_type") == "medallion_gold"
+        and [o["path"] for o in manifest["objects"]]
+        == sorted(set(catalogue.FILES) - {catalogue.MANIFEST}),
+        "only the reviewed metadata catalogue may be published",
+    )
+    prefix = catalogue.public_prefix(manifest)
+    catalogue.verify_public(bundle, manifest)
     payloads = [
         pub.verify_file(
             pub.local_path(bundle, row["path"]),
             {
                 "path_in_repo": prefix + row["path"],
+                "redistribution_basis": "Reviewed disclosure-safe Gold catalogue metadata only.",
                 "size_bytes": row["size_bytes"],
                 "sha256": row["sha256"],
             },
@@ -317,7 +383,7 @@ def verify_immutable_export(
 ) -> dict[str, Any]:
     require(immutable(revision), "Gold readback revision is not immutable")
     require(not output.exists() and not output.is_symlink(), "Gold readback directory exists")
-    prefix = f"gold/scientific-results/v1/{manifest['content_id']}/"
+    prefix = catalogue.public_prefix(manifest)
     pub.local_path(output.absolute().parent, output.name)
     output.mkdir()
     pub.local_path(output.absolute().parent, output.name)
@@ -345,23 +411,23 @@ def verify_immutable_export(
             destination,
             {
                 "path_in_repo": payload.path_in_repo,
+                "redistribution_basis": "Reviewed disclosure-safe Gold catalogue metadata only.",
                 "size_bytes": payload.size_bytes,
                 "sha256": payload.sha256,
             },
         )
-    observed = gold.validate_export(output, source_revision=manifest["source_revision"])
-    require(observed == manifest, "Gold immutable typed export differs from reviewed export")
-    providers = provider_receipt(output, observed)
+    catalogue.verify_public(output, manifest)
     return {
         "schema_version": 1,
         "hub_revision": revision,
         "content_id": manifest["content_id"],
         "actual_object_bytes_verified": len(payloads),
-        "typed_index_rows": manifest["index"]["rows"],
-        "typed_index_status_counts": manifest["index"]["status_counts"],
-        "provider_verification": providers,
+        "typed_index_rows": manifest["tables"][catalogue.INDEX]["rows"],
+        "typed_index_status_counts": manifest["tables"][catalogue.INDEX]["status_counts"],
+        "metadata_run_counts": manifest["metadata"]["counts"],
+        "tables": manifest["tables"],
         "scientific_admission": False,
-        "result_scope": "existing_frozen_families_only",
+        "result_scope": catalogue.SCOPE,
     }
 
 
@@ -383,6 +449,42 @@ def occupied(api: HfApi, revision: str, payloads: list[pub.Payload]) -> bool:
     )
 
 
+def bind_dry_receipt(path: Path, current: dict[str, Any]) -> str:
+    """Bind the writer to the same source, attempt, four ZIPs and regenerated files."""
+    require(
+        path.absolute() == path.resolve(strict=True) and path.is_file(), "invalid Gold dry receipt"
+    )
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_JSON_BYTES + 1)
+    require(0 < len(raw) <= MAX_JSON_BYTES, "invalid Gold dry receipt size")
+    prior = object_record(pipeline.load_json(raw))
+    require(
+        prior.get("status") in {"dry_run_verified", "already_published_verified"},
+        "Gold dry receiving was not successful",
+    )
+    # Unrelated Hub commits can advance between steps. The writer rechecks
+    # the parent, occupation and exact object bytes under the normal CAS gate.
+    for key in (
+        "schema_version",
+        "source_revision",
+        "source_artifact",
+        "auxiliary_artifacts",
+        "scientific_export_id",
+        "source_run_attempt",
+        "content_id",
+        "result_scope",
+        "scientific_admission",
+        "provider_verification",
+        "objects",
+    ):
+        require(
+            json.dumps(prior.get(key), sort_keys=True, allow_nan=False)
+            == json.dumps(current[key], sort_keys=True, allow_nan=False),
+            "Gold dry selection changed",
+        )
+    return hashlib.sha256(raw).hexdigest()
+
+
 def preserve(
     root: Path,
     work: Path,
@@ -391,42 +493,36 @@ def preserve(
     upload: bool,
     receipt: dict[str, Any],
     *,
+    dry_receipt: Path | None = None,
     read_client: HfApi | None = None,
     write_client: HfApi | None = None,
 ) -> None:
     from huggingface_hub import HfApi
 
+    require(upload == (dry_receipt is not None), "Gold upload requires a dry receipt")
     require_source(root, revision, upload)
     require(not work.exists() and not work.is_symlink(), "Gold work directory already exists")
     require(not work.resolve().is_relative_to(root.resolve()), "Gold work overlaps source")
     pub.local_path(work.absolute().parent, work.name)
     require(
-        shutil.disk_usage(work.parent).free >= 4 * MAX_TOTAL_BYTES,
+        shutil.disk_usage(work.parent).free >= 12 * MAX_TOTAL_BYTES,
         "Gold work has insufficient free space",
     )
     source, attempt = source_artifact(run_id, revision)
     work.mkdir()
     try:
-        archive = work / "gold-artifact.zip"
-        bundle = work / "bundle"
-        replay.download_artifact(source, archive)
-        pub.verify_file(
-            archive,
-            {
-                "path_in_repo": "gold-artifact.zip",
-                "size_bytes": source["size_bytes"],
-                "sha256": source["sha256"],
-            },
-        )
-        extract_export(archive, bundle)
-        manifest = gold.validate_export(bundle, source_revision=revision)
+        run = catalogue.Run(revision, run_id, attempt)
+        bundle = receive(work, source, "scientific")
+        scientific_manifest = gold.validate_export(bundle, source_revision=revision)
         require(
-            manifest["orchestration_run_id"] == run_id
-            and manifest["orchestration_run_attempt"] == attempt,
+            scientific_manifest["orchestration_run_id"] == run_id
+            and scientific_manifest["orchestration_run_attempt"] == attempt,
             "Gold export belongs to a different provider run attempt",
         )
-        providers = provider_receipt(bundle, manifest)
-        payloads = bundle_payloads(bundle, manifest)
+        providers = provider_receipt(bundle, scientific_manifest)
+        carriers = auxiliary_sources(run)
+        rebuilt, manifest = rebuild(work, bundle, run, carriers)
+        payloads = bundle_payloads(rebuilt, manifest)
         reader = read_client if read_client is not None else HfApi(token=False)
         parent = target(reader)
         receipt.update(
@@ -434,19 +530,25 @@ def preserve(
             status="dry_run_verified",
             source_revision=revision,
             source_artifact=source,
+            auxiliary_artifacts=carriers,
+            scientific_export_id=scientific_manifest["content_id"],
             source_run_attempt=attempt,
             content_id=manifest["content_id"],
             hub_parent_commit=parent,
-            result_scope="existing_frozen_families_only",
+            result_scope=catalogue.SCOPE,
             scientific_admission=False,
-            typed_index_rows=manifest["index"]["rows"],
-            typed_index_status_counts=manifest["index"]["status_counts"],
+            typed_index_rows=manifest["tables"][catalogue.INDEX]["rows"],
+            typed_index_status_counts=manifest["tables"][catalogue.INDEX]["status_counts"],
+            metadata_run_counts=manifest["metadata"]["counts"],
+            replay_attempts=manifest["replay_attempts"],
             provider_verification=providers,
             objects=[
                 {"path_in_repo": p.path_in_repo, "size_bytes": p.size_bytes, "sha256": p.sha256}
                 for p in payloads
             ],
         )
+        if dry_receipt is not None:
+            receipt["dry_receipt_sha256"] = bind_dry_receipt(dry_receipt, receipt)
         if occupied(reader, parent, payloads):
             receipt["remote_objects"] = pub.verify_remote(
                 reader, pub.HUB_REPOSITORY, parent, payloads
@@ -462,7 +564,12 @@ def preserve(
                 again == source and again_attempt == attempt,
                 "Gold provider artifact changed before publication",
             )
-            receipt["provider_verification"] = provider_receipt(bundle, manifest)
+            require(
+                auxiliary_sources(run) == carriers,
+                "Gold auxiliary artifacts changed before publication",
+            )
+            receipt["provider_verification"] = provider_receipt(bundle, scientific_manifest)
+            catalogue.verify_public(rebuilt, manifest)
             writer = write_client if write_client is not None else HfApi()
             parent = target(writer)
             receipt["hub_parent_commit"] = parent
@@ -475,7 +582,7 @@ def preserve(
                 pub.commit_verified_payloads(
                     writer,
                     pub.HUB_REPOSITORY,
-                    "scientific-gold-" + manifest["content_id"][:32],
+                    "medallion-gold-" + manifest["content_id"][:32],
                     parent,
                     payloads,
                     payloads,
@@ -486,6 +593,7 @@ def preserve(
         receipt["remote_qualification"] = verify_immutable_export(
             payloads, manifest, cast(str, remote_revision), work / "remote"
         )
+        receipt["provider_verification"] = provider_receipt(bundle, scientific_manifest)
     finally:
         shutil.rmtree(work)
 
@@ -507,19 +615,28 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-id", required=True, type=int)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument("--dry-receipt", type=Path)
     parser.add_argument("--upload", action="store_true")
     args = parser.parse_args(argv)
     receipt: dict[str, Any] = {
         "schema_version": 1,
         "status": "failed",
         "scientific_admission": False,
-        "result_scope": "existing_frozen_families_only",
+        "result_scope": catalogue.SCOPE,
     }
     safe = False
     try:
         receipt_path(args.receipt, args.work)
         safe = True
-        preserve(ROOT, args.work, args.source_revision, args.run_id, args.upload, receipt)
+        preserve(
+            ROOT,
+            args.work,
+            args.source_revision,
+            args.run_id,
+            args.upload,
+            receipt,
+            dry_receipt=args.dry_receipt,
+        )
     except Exception as exc:
         receipt.update(status="failed", failure_type=type(exc).__name__)
         if isinstance(exc, (pub.ReleaseError, gate.GateError)):

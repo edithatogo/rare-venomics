@@ -1,5 +1,15 @@
 # Closed scientific replay and typed Gold receiving
 
+## Current Gold publication scope
+
+The [Gold catalogue][gold] supersedes this implementation's proposed public
+transfer of a full replay carrier. GitHub retains the complete scientific
+export for verification within its retention period. The public Hub receives
+only the reviewed metadata projection. All historical evidence below remains
+scoped to the 19 December design.
+
+[gold]: ../medallion-gold-2026-12-26/README.md
+
 This implementation extends the received metadata scheduler with two explicit
 scientific consumers: the original first-results family and the original VIT
 family. It does not register a new scientific question or reopen an original

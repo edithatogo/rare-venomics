@@ -15,6 +15,13 @@ import venomics_requalification as vreq
 ROOT = Path(__file__).resolve().parents[1]
 CODE = (
     "scripts/gold_result_index.py",
+    "scripts/medallion_gold.py",
+    "research/qualification/medallion-gold-2026-12-26/study-reports.json",
+    "research/registries/analysis-tranches.json",
+    "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+    "research/qualification/silver-multimodality-2026-12-26/receipt-review.json",
+    ".github/workflows/reusable-graphrag-build.yml",
+    ".github/workflows/reusable-analysis-tranche.yml",
     "scripts/scientific_tranche_pipeline.py",
     "scripts/experiment_pipeline.py",
     "scripts/factorial_pipeline.py",
@@ -216,7 +223,7 @@ def validate_row(value: object) -> dict[str, Any]:
     return row
 
 
-def _arrow() -> tuple[Any, Any]:
+def arrow_libraries() -> tuple[Any, Any]:
     pa = importlib.import_module("pyarrow")
     ep.require(pa.__version__ == PYARROW_VERSION, "unqualified Gold PyArrow version")
     return pa, importlib.import_module("pyarrow.parquet")
@@ -240,7 +247,7 @@ def write_index(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     keys = [(row["cell_id"], row["attempt_id"]) for row in ordered]
     ep.require(len(keys) == len(set(keys)), "duplicate result attempt")
     ep.require(not path.exists() and not path.is_symlink(), "Gold index already exists")
-    pa, pq = _arrow()
+    pa, pq = arrow_libraries()
     table = pa.Table.from_pylist(ordered, schema=arrow_schema(pa))
     with path.open("xb") as stream:
         pq.write_table(table, stream, compression="zstd", version="2.6")
@@ -267,7 +274,7 @@ def read_index(path: Path, expected_sha256: str, expected_size_bytes: int) -> li
         "Gold index size bound",
     )
     ep.model_eval.verify_artifact(path, expected_size_bytes, expected_sha256)
-    pa, pq = _arrow()
+    pa, pq = arrow_libraries()
     parquet = pq.ParquetFile(path)
     metadata = parquet.metadata
     ep.require(metadata is not None, "Gold Parquet metadata missing")
@@ -360,6 +367,10 @@ def validate_receipt(
         and receipt["scientific_admission"] is False,
         "scientific receipt binding differs",
     )
+    family = ep.mapping(
+        receipt["family"], {"unit", "expected", "complete", "held", "failed", "null"}
+    )
+    ep.require(family["unit"] == "registered_output_objects", "scientific family unit differs")
     row = row_for_receipt(receipt)
     if row["status"] in SUCCESS:
         ep.require(task["status"] == "ready", "held task cannot supply a cache result")

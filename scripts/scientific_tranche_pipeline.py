@@ -192,6 +192,26 @@ def build_plan(
 
 
 def validate_plan(plan: dict[str, Any], *, root: Path = ROOT, current: bool = True) -> None:
+    ep.mapping(
+        plan,
+        {
+            "schema_version",
+            "record_type",
+            "source_revision",
+            "orchestration_run_id",
+            "orchestration_run_attempt",
+            "execution_enabled",
+            "execute_frozen_replays_requested",
+            "metadata_plan_sha256",
+            "scientific_admission",
+            "scope",
+            "tasks",
+            "held_factorial_cells",
+            "registered_family_count",
+            "ready_family_count",
+            "payload_sha256",
+        },
+    )
     ep.require(
         type(plan["schema_version"]) is int
         and plan["schema_version"] == 1
@@ -218,7 +238,10 @@ def validate_plan(plan: dict[str, Any], *, root: Path = ROOT, current: bool = Tr
     ep.sha(plan["metadata_plan_sha256"])
     held = cast(list[dict[str, Any]], ep.sequence(plan["held_factorial_cells"]))
     ep.require(len(held) <= 100000, "unregistered factorial hold bound")
+    ep.require(len({row["cell_id"] for row in held}) == len(held), "duplicate factorial hold")
     for row in held:
+        ep.mapping(row, {"cell_id", "status", "tier", "reason_codes"})
+        ep.require(row["tier"] in {"exploratory_atlas", "confirmatory"}, "invalid held tier")
         ep.sha(row["cell_id"])
         ep.require(
             row["status"] == "held"
@@ -252,7 +275,8 @@ def validate_plan(plan: dict[str, Any], *, root: Path = ROOT, current: bool = Tr
         )
         if current:
             ep.require(
-                task == task_contract(task["consumer"], root), "scientific plan source changed"
+                ep.canonical(task) == ep.canonical(task_contract(task["consumer"], root)),
+                "scientific plan source changed",
             )
 
 
@@ -390,7 +414,7 @@ def artifact_identity(
         and artifact.get("name") == expected_name
         and type(artifact.get("size_in_bytes")) is int
         and 0 < artifact["size_in_bytes"] <= MAX_ARCHIVE
-        and type(artifact.get("expired")) is bool,
+        and artifact.get("expired") is False,
         "provider artifact identity differs",
     )
     provider_digest = ep.text(artifact.get("digest"))
@@ -666,9 +690,7 @@ def receive_archive(
     return receipt
 
 
-def download_artifact(
-    run: dict[str, Any], receiver: str, path: Path, api: JsonReader = github_json
-) -> dict[str, Any]:
+def registered_artifact(run: dict[str, Any], receiver: str, api: JsonReader) -> dict[str, Any]:
     inventory = api(f"repos/{gate.REPOSITORY}/actions/runs/{run['id']}/artifacts?per_page=100")
     artifacts = cast(list[dict[str, Any]], ep.sequence(inventory["artifacts"]))
     ep.require(
@@ -678,7 +700,14 @@ def download_artifact(
     expected_name = f"{CONSUMERS[receiver]['artifact_prefix']}-{run['head_sha']}-{run['id']}"
     matches = [row for row in artifacts if row["name"] == expected_name]
     ep.require(len(matches) == 1, "missing or ambiguous fixed result artifact")
-    artifact = matches[0]
+    return matches[0]
+
+
+def download_artifact(
+    run: dict[str, Any], receiver: str, path: Path, api: JsonReader = github_json
+) -> dict[str, Any]:
+    artifact = registered_artifact(run, receiver, api)
+    expected_name = artifact["name"]
     ep.require(
         artifact["expired"] is False
         and type(artifact["size_in_bytes"]) is int
@@ -740,6 +769,21 @@ def _matching_runs(task: dict[str, Any], source: str, api: JsonReader) -> list[d
     return runs
 
 
+def reusable_run(
+    prior: list[dict[str, Any]], receiver: str, api: JsonReader
+) -> dict[str, Any] | None:
+    """Prefer the latest available provider without mistaking expiry for a valid cache hit."""
+    for row in sorted(prior, key=lambda item: item["id"], reverse=True):
+        if row["status"] != "completed":
+            return row
+        if row["conclusion"] == "success":
+            expired = registered_artifact(row, receiver, api).get("expired")
+            ep.require(type(expired) is bool, "provider expiry unknown")
+            if not expired:
+                return row
+    return None
+
+
 def _execute_task(
     plan: dict[str, Any],
     receiver: str,
@@ -768,13 +812,7 @@ def _execute_task(
         return cached
     deadline = time.monotonic() + WAIT_SECONDS
     prior = _matching_runs(task, source, api)
-    active = [row for row in prior if row["status"] != "completed"]
-    successful = [
-        row for row in prior if row["status"] == "completed" and row["conclusion"] == "success"
-    ]
-    selected = (
-        max(successful or active, key=lambda row: row["id"]) if successful or active else None
-    )
+    selected = reusable_run(prior, receiver, api)
     launched = selected is None
     if selected is None:
         workflow = CONSUMERS[receiver]["workflow"]
@@ -855,7 +893,7 @@ def execute_task(
         return receipt
 
 
-def _public_object(
+def public_object(
     publisher: Any,
     hub: Any,
     revision: str,
@@ -919,7 +957,7 @@ def receive_remote_export(
 
         hub = HfApi(token=False)
     manifest_path = prefix + "/output-manifest.json"
-    cached = _public_object(publisher, hub, revision, manifest_path, limit=MAX_API)
+    cached = public_object(publisher, hub, revision, manifest_path, limit=MAX_API)
     manifest = document(cached)
     ep.require(
         manifest["content_id"] == prefix.removeprefix(gold.PREFIX)
@@ -951,7 +989,7 @@ def receive_remote_export(
     for row in rows:
         relative = ep.relative(row["path"])
         limit = gold.MAX_INDEX_BYTES if relative == gold.INDEX_NAME else gold.MAX_BYTES
-        remote = _public_object(
+        remote = public_object(
             publisher, hub, revision, prefix + "/" + relative, limit=limit, pin=row
         )
         target = output / relative
@@ -1048,7 +1086,7 @@ def restore_cached_attempt(
             ep.require(len(manifests) <= 32, "Gold cache catalogue exceeds reviewed bound")
     ep.require(len(manifests) == len(set(manifests)), "duplicate Gold cache manifest")
     for name in sorted(manifests):
-        remote = _public_object(publisher, hub, revision, name, limit=MAX_API)
+        remote = public_object(publisher, hub, revision, name, limit=MAX_API)
         manifest = document(remote)
         ep.require(
             manifest["content_id"]
@@ -1057,7 +1095,7 @@ def restore_cached_attempt(
             "Gold cache manifest identity differs",
         )
         pin = manifest["index"]
-        index_path = _public_object(
+        index_path = public_object(
             publisher,
             hub,
             revision,

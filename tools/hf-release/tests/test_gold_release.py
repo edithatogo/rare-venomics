@@ -59,7 +59,12 @@ class GoldPublicationTests(unittest.TestCase):
         self.events = []
         self.bytes = {
             "results_index.parquet": b"Invented typed-index stand-in; no scientific results\n",
-            "receipts/fixed-consumer.json": b'{"fixture":"provider-boundary-only"}\n',
+            "frozen_families.parquet": b"synthetic attempt metadata",
+            "study_evidence.parquet": b"reviewed study locators",
+            "silver_tables.parquet": b"synthetic table metadata",
+            "bronze_sources.parquet": b"synthetic source metadata",
+            "layer-3.json": b"{}",
+            "NOTICE.md": b"test scope",
         }
         self.manifest = {
             "schema_version": 1,
@@ -67,6 +72,16 @@ class GoldPublicationTests(unittest.TestCase):
             "orchestration_run_id": RUN_ID,
             "orchestration_run_attempt": ATTEMPT,
             "content_id": IDENTITY,
+            "metadata_key": "e" * 64,
+            "record_type": "medallion_gold",
+            "preview": False,
+            "scientific_admission": False,
+            "result_scope": release.catalogue.SCOPE,
+            "metadata": {"counts": {"metadata_completed": 0, "skipped_cached": 2}},
+            "tables": {
+                release.catalogue.INDEX: {"rows": 2, "status_counts": {"metadata_completed": 2}}
+            },
+            "replay_attempts": {"passed": 1, "held": 1},
             "index": {
                 "rows": 2,
                 "status_counts": {"passed": 1, "cached": 0, "held": 1, "failed": 0, "missing": 0},
@@ -100,6 +115,7 @@ class GoldPublicationTests(unittest.TestCase):
         self.remote = self.base / "hub-cache"
         self.remote.mkdir()
         self.remote_paths = {}
+        self.dry = self.base / "dry.json"
 
     def provider(self):
         return {
@@ -194,7 +210,7 @@ class GoldPublicationTests(unittest.TestCase):
         self.events.append("commit")
         self.assertIs(api, self.writer)
         self.assertEqual(repository, release.pub.HUB_REPOSITORY)
-        self.assertEqual(release_id, "scientific-gold-" + IDENTITY[:32])
+        self.assertEqual(release_id, "medallion-gold-" + IDENTITY[:32])
         self.assertEqual(parent, HUB_PARENT)
         self.assertEqual(payloads, complete)
         self.remember_payloads(payloads)
@@ -205,6 +221,13 @@ class GoldPublicationTests(unittest.TestCase):
         self.assertEqual(repository, release.pub.HUB_REPOSITORY)
         self.assertIn(revision, (HUB_PARENT, HUB_REVISION))
         return self.remote_paths[path]
+
+    def check_projection(self, directory, manifest):
+        self.assertEqual(manifest, self.manifest)
+        self.assertEqual(
+            json.loads((directory / "output-manifest.json").read_bytes()), self.manifest
+        )
+        self.assertEqual({p.name for p in directory.iterdir()}, set(release.catalogue.FILES))
 
     def prerequisites(self):
         patches = [
@@ -217,10 +240,23 @@ class GoldPublicationTests(unittest.TestCase):
             ),
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
             mock.patch.object(release.pub, "commit_verified_payloads", side_effect=self.committed),
+            mock.patch.object(release, "auxiliary_sources", return_value={"graph": self.source}),
+            mock.patch.object(
+                release,
+                "rebuild",
+                side_effect=lambda _work, bundle, _run, _sources: (bundle, self.manifest),
+            ),
+            mock.patch.object(
+                release.catalogue, "verify_public", side_effect=self.check_projection
+            ),
         ]
         handles = [patch.start() for patch in patches]
         for patch in reversed(patches):
             self.addCleanup(patch.stop)
+        receipt = {}
+        self.preserve(False, receipt)
+        self.dry.write_bytes(encoded(receipt))
+        self.events.clear()
         return handles
 
     def preserve(self, upload, receipt):
@@ -231,6 +267,7 @@ class GoldPublicationTests(unittest.TestCase):
             RUN_ID,
             upload,
             receipt,
+            dry_receipt=self.dry if upload else None,
             read_client=self.reader,
             write_client=self.writer,
         )
@@ -294,6 +331,51 @@ class GoldPublicationTests(unittest.TestCase):
         for run_id, revision in ((True, REVISION), (0, REVISION), (RUN_ID, "main")):
             with self.assertRaises(release.pub.ReleaseError):
                 release.source_artifact(run_id, revision)
+
+    def test_auxiliary_artifacts_are_fixed_distinct_and_locked_to_the_producer(self):
+        run, listing = self.api_records()
+        spec = release.catalogue.Run(REVISION, RUN_ID, ATTEMPT)
+        self.assertEqual(set(release.CARRIERS), {"graph", "public", "scientific", "metadata"})
+        names = [
+            template.format(run_id=RUN_ID, attempt=ATTEMPT)
+            for template in release.CARRIERS.values()
+        ]
+        records = [
+            {**listing["artifacts"][0], "id": i + 1, "name": name} for i, name in enumerate(names)
+        ]
+
+        def read(path):
+            return (
+                {"total_count": len(records), "artifacts": records} if "artifacts?" in path else run
+            )
+
+        with mock.patch.object(release, "read_api", side_effect=read):
+            result = release.auxiliary_sources(spec)
+            self.assertEqual(list(result), ["graph", "metadata", "public"])
+            self.assertEqual([row["artifact_name"] for row in result.values()], names[1:])
+            with self.assertRaises(ValueError):
+                release.auxiliary_sources(release.catalogue.Run(REVISION, RUN_ID, 1))
+            records[-1]["id"] = records[-2]["id"]
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                release.auxiliary_sources(spec)
+            records.pop()
+            with self.assertRaisesRegex(ValueError, "missing"):
+                release.auxiliary_sources(spec)
+            with self.assertRaisesRegex(ValueError, "unknown"):
+                release.source_artifact(RUN_ID, REVISION, "other")
+        with (
+            mock.patch.object(release, "receive", side_effect=lambda work, src, role: work / role),
+            mock.patch.object(release.catalogue, "build", return_value=self.manifest) as build,
+            mock.patch.object(release.catalogue, "verify_public") as verify,
+        ):
+            self.assertEqual(
+                release.rebuild(self.work, self.base, spec, result),
+                (self.work / "rebuilt", self.manifest),
+            )
+            build.assert_called_once_with(
+                self.work / "graph", self.work / "metadata", self.base, self.work / "rebuilt", spec
+            )
+            verify.assert_called_once_with(self.work / "public", self.manifest)
 
     def test_api_json_is_bounded_unique_and_object_shaped(self):
         with mock.patch.object(release.gate, "read_command", return_value='{"ok":true}') as read:
@@ -473,10 +555,9 @@ class GoldPublicationTests(unittest.TestCase):
         api.assert_not_called()
         self.assertEqual(receipt["status"], "dry_run_verified")
         self.assertEqual(receipt["source_artifact"]["sha256"], self.source["sha256"])
-        self.assertEqual(len(receipt["objects"]), 3)
-        self.assertEqual(
-            receipt["typed_index_status_counts"], self.manifest["index"]["status_counts"]
-        )
+        self.assertEqual(len(receipt["objects"]), len(release.catalogue.FILES))
+        self.assertEqual(receipt["typed_index_status_counts"], {"metadata_completed": 2})
+        self.assertEqual(receipt["metadata_run_counts"], self.manifest["metadata"]["counts"])
         self.assertFalse(receipt["scientific_admission"])
         self.assertNotIn("commit", self.events)
         self.assertFalse(self.work.exists())
@@ -505,14 +586,13 @@ class GoldPublicationTests(unittest.TestCase):
             "commit",
         ]
         self.assertEqual(self.events[: len(expected)], expected)
-        self.assertEqual(self.events.count("remote-byte"), 3)
+        self.assertEqual(self.events.count("remote-byte"), len(release.catalogue.FILES))
         self.assertEqual(receipt["hub_commit"], HUB_REVISION)
         remote = receipt["remote_qualification"]
-        self.assertEqual(remote["actual_object_bytes_verified"], 3)
+        self.assertEqual(remote["actual_object_bytes_verified"], len(release.catalogue.FILES))
         self.assertEqual(remote["typed_index_rows"], 2)
-        self.assertEqual(
-            remote["typed_index_status_counts"], self.manifest["index"]["status_counts"]
-        )
+        self.assertEqual(remote["typed_index_status_counts"], {"metadata_completed": 2})
+        self.assertEqual(remote["metadata_run_counts"], self.manifest["metadata"]["counts"])
         self.assertFalse(remote["scientific_admission"])
         self.assertFalse(self.work.exists())
 
@@ -550,7 +630,14 @@ class GoldPublicationTests(unittest.TestCase):
                     self.assertRaises(ValueError),
                 ):
                     release.preserve(
-                        self.root, self.work, REVISION, RUN_ID, True, {}, read_client=self.reader
+                        self.root,
+                        self.work,
+                        REVISION,
+                        RUN_ID,
+                        True,
+                        {},
+                        dry_receipt=self.dry,
+                        read_client=self.reader,
                     )
                 api.assert_not_called()
                 commit.assert_not_called()
@@ -586,7 +673,10 @@ class GoldPublicationTests(unittest.TestCase):
         strict.assert_not_called()
         self.assertEqual(receipt["status"], "already_published_verified")
         self.assertEqual(receipt["hub_verified_revision"], HUB_PARENT)
-        self.assertEqual(receipt["remote_qualification"]["actual_object_bytes_verified"], 3)
+        self.assertEqual(
+            receipt["remote_qualification"]["actual_object_bytes_verified"],
+            len(release.catalogue.FILES),
+        )
 
     def test_new_occupation_after_strict_requires_complete_readback_without_commit(self):
         self.prerequisites()
@@ -605,6 +695,43 @@ class GoldPublicationTests(unittest.TestCase):
             self.preserve(True, receipt)
         commit.assert_not_called()
         self.assertEqual(receipt["status"], "already_published_verified")
+
+    def test_dry_attempt_and_inventory_drift_stop_before_writer(self):
+        self.prerequisites()
+        initial = self.dry.read_bytes()
+        previous = json.loads(initial)
+        self.assertEqual(
+            release.bind_dry_receipt(self.dry, previous), hashlib.sha256(initial).hexdigest()
+        )
+        for key, change in (
+            ("status", "failed"),
+            ("source_run_attempt", 1),
+            ("objects", []),
+            ("auxiliary_artifacts", {}),
+            ("content_id", "f" * 64),
+            ("scientific_admission", 0),
+        ):
+            self.dry.write_bytes(encoded({**previous, key: change}))
+            with self.subTest(key=key), self.assertRaisesRegex(release.pub.ReleaseError, "dry"):
+                self.preserve(True, {})
+        self.assertNotIn("commit", self.events)
+        self.assertFalse(self.work.exists())
+        with self.assertRaisesRegex(release.pub.ReleaseError, "requires a dry receipt"):
+            release.preserve(self.root, self.work, REVISION, RUN_ID, True, {})
+        self.dry.write_bytes(initial)
+        linked = self.base / "symlink"
+        linked.symlink_to(self.dry)
+        with self.assertRaisesRegex(release.pub.ReleaseError, "invalid Gold dry"):
+            release.bind_dry_receipt(linked, previous)
+
+    def test_early_failure_keeps_the_metadata_scope(self):
+        path = self.base / "early.json"
+        with (
+            mock.patch.object(release, "require_source"),
+            mock.patch.object(release, "source_artifact", side_effect=ValueError()),
+        ):
+            self.assertEqual(release.main(self.arguments(path)), 1)
+        self.assertEqual(json.loads(path.read_bytes())["result_scope"], release.catalogue.SCOPE)
 
     def test_carrier_bytes_scope_disk_target_and_existing_work_are_checked(self):
         self.prerequisites()
@@ -656,6 +783,11 @@ class GoldPublicationTests(unittest.TestCase):
 
     def test_payload_and_remote_receiving_reconstruct_every_byte_and_typed_index(self):
         bundle = self.prepared_bundle()
+        projection = mock.patch.object(
+            release.catalogue, "verify_public", side_effect=self.check_projection
+        )
+        checked = projection.start()
+        self.addCleanup(projection.stop)
         payloads = release.bundle_payloads(bundle, self.manifest)
         self.assertEqual(
             [p.path_in_repo for p in payloads], sorted(p.path_in_repo for p in payloads)
@@ -676,8 +808,8 @@ class GoldPublicationTests(unittest.TestCase):
             self.assertEqual(
                 (output / "results_index.parquet").read_bytes(), self.bytes["results_index.parquet"]
             )
-            self.assertEqual(self.events.count("typed-export"), 1)
-            self.assertEqual(self.events.count("provider-verification"), 1)
+            self.assertEqual(checked.call_count, 2)
+            self.assertEqual(self.events.count("provider-verification"), 0)
             first = self.remote_paths[payloads[0].path_in_repo]
             raw = first.read_bytes()
             first.write_bytes(b"X" + raw[1:])
@@ -694,7 +826,9 @@ class GoldPublicationTests(unittest.TestCase):
         with (
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
             mock.patch.object(
-                release.gold, "validate_export", return_value={**self.manifest, "extra": 1}
+                release.catalogue,
+                "verify_public",
+                side_effect=release.pub.ReleaseError("typed export differs"),
             ),
             self.assertRaisesRegex(release.pub.ReleaseError, "typed export differs"),
         ):
@@ -748,7 +882,7 @@ class GoldPublicationTests(unittest.TestCase):
             return by_consumer[receiver]
 
         with (
-            mock.patch.object(release.gold, "_arrow", return_value=(pa, pq)),
+            mock.patch.object(release.gold, "arrow_libraries", return_value=(pa, pq)),
             mock.patch.object(release.scientific, "task_contract", side_effect=contract),
             mock.patch.object(release.scientific, "verify_provider_receipt") as provider,
             mock.patch.object(release.pub, "public_download", side_effect=self.remote_download),
@@ -757,19 +891,12 @@ class GoldPublicationTests(unittest.TestCase):
             self.assertEqual(manifest["index"]["status_counts"]["held"], 2)
             self.assertEqual(manifest["index"]["status_counts"]["passed"], 0)
             self.assertEqual(manifest["index"]["status_counts"]["cached"], 0)
-            payloads = release.bundle_payloads(bundle, manifest)
-            self.assertEqual(len(payloads), 5)
-            self.assertTrue(all("/families/" not in row.path_in_repo for row in payloads))
-            self.remember_payloads(payloads)
-            observed = release.verify_immutable_export(
-                payloads, manifest, HUB_REVISION, self.base / "real-contract-readback"
-            )
-            self.assertEqual(observed["typed_index_rows"], 2)
-            self.assertEqual(observed["actual_object_bytes_verified"], 5)
             self.assertEqual(
-                observed["provider_verification"]["actual_provider_receipts_verified"], 0
+                release.provider_receipt(bundle, manifest)["actual_provider_receipts_verified"], 0
             )
-            self.assertFalse(observed["scientific_admission"])
+            # Even an authentic all-held numerical carrier cannot be sent as public Gold.
+            with self.assertRaisesRegex(release.pub.ReleaseError, "only the reviewed metadata"):
+                release.bundle_payloads(bundle, manifest)
             provider.assert_not_called()
 
             index_path = bundle / release.gold.INDEX_NAME
@@ -788,12 +915,10 @@ class GoldPublicationTests(unittest.TestCase):
                 {key: value for key, value in manifest.items() if key != "content_id"}
             )
             (bundle / "output-manifest.json").write_bytes(release.gold.ep.canonical(manifest))
-            payloads = release.bundle_payloads(bundle, manifest)
-            self.remember_payloads(payloads)
             with self.assertRaisesRegex(ValueError, "partial family"):
-                release.verify_immutable_export(
-                    payloads, manifest, HUB_REVISION, self.base / "forged-contract-readback"
-                )
+                release.gold.validate_export(bundle)
+            with self.assertRaisesRegex(release.pub.ReleaseError, "only the reviewed metadata"):
+                release.bundle_payloads(bundle, manifest)
             provider.assert_not_called()
 
     def test_readback_parent_symlink_is_rejected_before_directory_creation(self):
@@ -817,13 +942,13 @@ class GoldPublicationTests(unittest.TestCase):
             str(receipt),
         ]
         if upload:
-            args.append("--upload")
+            args.extend(["--upload", "--dry-receipt", str(self.dry)])
         return args
 
     def test_cli_failure_preserves_observed_commit_and_sanitizes_untrusted_error_details(self):
         destination = self.base / "failure.json"
 
-        def failure(_root, _work, _revision, _run_id, _upload, receipt):
+        def failure(_root, _work, _revision, _run_id, _upload, receipt, *, dry_receipt):
             receipt.update(status="published_verified", hub_commit=HUB_REVISION)
             raise RuntimeError("do-not-copy-internal-values")
 
@@ -893,6 +1018,8 @@ class GoldPublicationTests(unittest.TestCase):
                 _run_id,
                 _upload,
                 receipt,
+                *,
+                dry_receipt,
                 scenario=scenario,
                 parent=parent,
                 destination=destination,
@@ -934,7 +1061,7 @@ class GoldPublicationTests(unittest.TestCase):
                 self.assertEqual(destination.read_text(), "owner receipt")
         destination = self.base / "success.json"
 
-        def complete(_root, _work, _revision, _run_id, _upload, receipt):
+        def complete(_root, _work, _revision, _run_id, _upload, receipt, *, dry_receipt):
             receipt.update(status="dry_run_verified")
 
         with mock.patch.object(release, "preserve", side_effect=complete):

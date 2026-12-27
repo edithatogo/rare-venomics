@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "research/analyses/irukandji-clinical-information-2026-12-13/README.md": "0befbe582669203dcf8f83b45fc17712871157c12932b857c7ea58deb76a1ead",
+    "research/analyses/irukandji-clinical-information-2026-12-13/release-review.json": "5f9f104acd6abf1b11ee38d192f1e135f1c5b9ec4c5d86a5a9a9053ef912a853",
+    "research/analyses/pgx-source-adjudication-2026-12-13/N2.json": "aea97d05de9a3666dc2a6c72dc9cf3c68c6a5a01fb2f4f0c075072fb2d2df644",
+    "research/analyses/pgx-source-adjudication-2026-12-13/README.md": "c28eb2ad26794fd53006bde12abcefc6ae91cfedabee05af01d02211fa3ba980",
+    "research/analyses/venomics-clinical-completion-2026-12-13/N2.json": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78",
+    "research/analyses/venomics-clinical-completion-2026-12-13/README.md": "512acd37c580eae43f32a1bb535c51916f1ee238079e6cbe3aba4f4f883e55d7",
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md": "7d054530b8e3c58af1cd4c736a88f61e628b51cf4a88b26b421c02f6797cead3",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.md": "9a31f0053c52f2caeb0f680fd34254108672a059c4cf7c18fdad2cba90aade6b",
+    "research/qualification/scientific-use-2026-12-12/README.md": "f1358664f65b1186ca83c9f004a5d7f2ccc325d609ca16f3aa6e82cbe48fe647",
+    "research/qualification/scientific-use-2026-12-12/receiving.json": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+    "research/releases/2026-12-11-venomics-first-results/N2.json": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+    "research/releases/2026-12-11-venomics-first-results/N2.md": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+    "research/releases/2026-12-11-venomics-vit-results/N2.json": "930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5",
+    "research/releases/2026-12-11-venomics-vit-results/N2.md": "06a55fb468c51b050ca50c9a66a5bbe1033d5e2c0a44591bcf67c38dd05c53cd"
+  },
+  "studies": [
+    {
+      "study_scope": "kabuki_cpg",
+      "stream": "rare_disease",
+      "dependency_group": "kabuki_discovery_replication",
+      "report_path": "research/qualification/kabuki-cpg-completion-2026-12-10.md",
+      "review_path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+      "denominator": 12,
+      "unit": "inference_cells",
+      "interpretation_limit": "Position-adjusted discovery models selected no sites. Clinical validation remains open.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "kabuki_regions",
+      "stream": "rare_disease",
+      "dependency_group": "kabuki_discovery_replication",
+      "report_path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "review_path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "denominator": 6,
+      "unit": "descriptive_panels",
+      "interpretation_limit": "The panels reuse the CpG fits. No regional significance tests were run.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "admission_timing",
+      "stream": "clinical_toxinology",
+      "dependency_group": "relative_admission",
+      "report_path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "denominator": 3,
+      "unit": "selected_markers",
+      "interpretation_limit": "Nested observation windows measure recorded ascertainment. Treatment efficacy was outside scope.",
+      "related_consumer": "first-results"
+    },
+    {
+      "study_scope": "australian_hospitalisation",
+      "stream": "clinical_toxinology",
+      "dependency_group": "aihw_administrative",
+      "report_path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "denominator": 168,
+      "unit": "selected_aihw_cell_literals",
+      "interpretation_limit": "Preserve suppression and overlapping margins. AVIP uses separate denominators.",
+      "related_consumer": "first-results"
+    },
+    {
+      "study_scope": "eAtlas_reporting_and_care",
+      "stream": "clinical_toxinology",
+      "dependency_group": "eAtlas",
+      "report_path": "research/analyses/venomics-clinical-completion-2026-12-13/README.md",
+      "review_path": "research/analyses/venomics-clinical-completion-2026-12-13/N2.json",
+      "denominator": 51,
+      "unit": "source_fields",
+      "interpretation_limit": "Source records do not establish distinct patients or clinical events.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "irukandji_documentation",
+      "stream": "clinical_toxinology",
+      "dependency_group": "eAtlas",
+      "report_path": "research/analyses/irukandji-clinical-information-2026-12-13/README.md",
+      "review_path": "research/analyses/irukandji-clinical-information-2026-12-13/release-review.json",
+      "denominator": 757,
+      "unit": "distinct_nonblank_field_value_units",
+      "interpretation_limit": "Clinical extraction validation and verified event linkage remain open.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "culprit_venom_profiles",
+      "stream": "comparative_venomics",
+      "dependency_group": "bothrops_linked_pilot",
+      "report_path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "denominator": 91,
+      "unit": "dependent_pairwise_distances",
+      "interpretation_limit": "Each summary reuses the same 91 animal pairs.",
+      "related_consumer": "first-results"
+    },
+    {
+      "study_scope": "linked_bothrops_pilot",
+      "stream": "comparative_venomics",
+      "dependency_group": "bothrops_linked_pilot",
+      "report_path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "denominator": 13,
+      "unit": "rank_associations",
+      "interpretation_limit": "One pilot is shared with clinical toxinology. No association passed multiplicity correction.",
+      "related_consumer": "first-results"
+    },
+    {
+      "study_scope": "linked_bothrops_extension",
+      "stream": "comparative_venomics",
+      "dependency_group": "bothrops_linked_pilot",
+      "report_path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md",
+      "review_path": "research/analyses/venomics-clinical-completion-2026-12-13/N2.json",
+      "denominator": 52,
+      "unit": "primary_comparisons",
+      "interpretation_limit": "The extension adds no independent pairs. No association passed multiplicity correction.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "bothrops_published_table",
+      "stream": "comparative_venomics",
+      "dependency_group": "bothrops_2018_table_2",
+      "report_path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "review_path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "denominator": 152,
+      "unit": "published_features",
+      "interpretation_limit": "Finite-table reproduction adds no independent animals.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "morbakka_reference_check",
+      "stream": "comparative_venomics",
+      "dependency_group": "morbakka_source_qa",
+      "report_path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "review_path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "denominator": 16,
+      "unit": "accession_records",
+      "interpretation_limit": "Source quality only. Label correspondence does not establish orthology.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "cell_response",
+      "stream": "related_host_response",
+      "dependency_group": "deposited_cell_response",
+      "report_path": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "denominator": 53826,
+      "unit": "input_features",
+      "interpretation_limit": "The deposited donor contexts do not establish population susceptibility.",
+      "related_consumer": "first-results"
+    },
+    {
+      "study_scope": "immunotherapy_response",
+      "stream": "related_host_response",
+      "dependency_group": "vit_paired",
+      "report_path": "research/releases/2026-12-11-venomics-vit-results/N2.md",
+      "review_path": "research/releases/2026-12-11-venomics-vit-results/N2.json",
+      "denominator": 18487,
+      "unit": "expression_features",
+      "interpretation_limit": "The descriptive comparison does not establish treatment efficacy.",
+      "related_consumer": "vit"
+    },
+    {
+      "study_scope": "pgx_relation_benchmark",
+      "stream": "related_host_response",
+      "dependency_group": "pgx_corpus",
+      "report_path": "research/qualification/scientific-use-2026-12-12/README.md",
+      "review_path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "denominator": 2871,
+      "unit": "source_relations",
+      "interpretation_limit": "The partial original benchmark held 36 relations. Clinical actionability remains outside scope.",
+      "related_consumer": null
+    },
+    {
+      "study_scope": "pgx_relation_adjudication",
+      "stream": "related_host_response",
+      "dependency_group": "pgx_corpus",
+      "report_path": "research/analyses/pgx-source-adjudication-2026-12-13/README.md",
+      "review_path": "research/analyses/pgx-source-adjudication-2026-12-13/N2.json",
+      "denominator": 36,
+      "unit": "selected_relations",
+      "interpretation_limit": "The separate agent reference leaves 10 unresolved. Do not pool with the original benchmark.",
+      "related_consumer": null
+    }
+  ]
+}

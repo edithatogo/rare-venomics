@@ -386,7 +386,11 @@ class TestModularWorkflows(unittest.TestCase):
                 return subprocess.run(
                     ["bash", "-c", script],
                     cwd=root,
-                    env={**os.environ, "RUNNER_TEMP": str(root / "runner")},
+                    env={
+                        **os.environ,
+                        "RUNNER_TEMP": str(root / "runner"),
+                        "GITHUB_OUTPUT": str(root / "outputs"),
+                    },
                     capture_output=True,
                     text=True,
                     check=False,
@@ -395,6 +399,10 @@ class TestModularWorkflows(unittest.TestCase):
             result = receive()
             self.assertEqual(result.returncode, 0, result.stderr)
             final = destination / "reconciliation.json"
+            self.assertEqual(
+                (root / "outputs").read_text().strip(),
+                "reconciliation-sha256=" + hashlib.sha256(final.read_bytes()).hexdigest(),
+            )
             received = json.loads(final.read_text())
             self.assertEqual(len(received["attempts"]), len(plan["shards"]) + 1)
             self.assertTrue(any(row["status"] == "failed" for row in received["attempts"]))
@@ -428,6 +436,7 @@ class TestModularWorkflows(unittest.TestCase):
                 "EXPECTED_SHARD_COUNT": "2",
                 "MATRIX_RESULT": "success",
             }
+            zero = {"EXPECTED_SHARD_COUNT": "0", "MATRIX_RESULT": "skipped"}
             for changes, expected_status in (
                 ({}, "metadata_complete"),
                 ({"HANDOFF_OUTCOME": "failure"}, "incomplete"),
@@ -437,12 +446,13 @@ class TestModularWorkflows(unittest.TestCase):
                 ({"MATRIX_RESULT": "failure"}, "incomplete"),
                 ({"MATRIX_RESULT": "skipped"}, "incomplete"),
                 ({"MATRIX_RESULT": "failure", "EXPECTED_SHARD_COUNT": "0"}, "incomplete"),
+                (zero, "metadata_complete"),
+                ({**zero, "ATTEMPTS_OUTCOME": "failure"}, "incomplete"),
+                ({**zero, "ATTEMPTS_OUTCOME": "skipped"}, "incomplete"),
+                ({**zero, "ATTEMPTS_OUTCOME": "cancelled"}, "incomplete"),
+                ({**zero, "GITHUB_RUN_ATTEMPT": "1"}, "incomplete"),
                 (
-                    {
-                        "ATTEMPTS_OUTCOME": "skipped",
-                        "EXPECTED_SHARD_COUNT": "0",
-                        "MATRIX_RESULT": "skipped",
-                    },
+                    {**zero, "GITHUB_RUN_ATTEMPT": "1", "ATTEMPTS_OUTCOME": "skipped"},
                     "metadata_complete",
                 ),
             ):
@@ -472,6 +482,7 @@ class TestModularWorkflows(unittest.TestCase):
             content = {
                 "source_revision": "a" * 40,
                 "orchestration_run_id": 123,
+                "orchestration_run_attempt": 2,
                 "execution_enabled": True,
             }
 
@@ -485,6 +496,7 @@ class TestModularWorkflows(unittest.TestCase):
                         **os.environ,
                         "GITHUB_SHA": "a" * 40,
                         "GITHUB_RUN_ID": "123",
+                        "GITHUB_RUN_ATTEMPT": "2",
                         "EXPECTED_PLAN_SHA256": hashlib.sha256(payload).hexdigest(),
                         **environment,
                     },
@@ -496,6 +508,15 @@ class TestModularWorkflows(unittest.TestCase):
             self.assertNotEqual(receive(GITHUB_SHA="b" * 40), 0)
             self.assertNotEqual(receive({"source_revision": "b" * 40}), 0)
             self.assertNotEqual(receive({"orchestration_run_id": 124}), 0)
+            self.assertNotEqual(receive({"orchestration_run_attempt": 1}), 0)
+            script = self.workflow_script(
+                "medallion-graphrag-orchestrator.yml", "Verify scientific reconciliation handoff"
+            )
+            self.assertEqual(receive(), 0)
+            self.assertNotEqual(receive({"orchestration_run_attempt": 1}), 0)
+            script = self.workflow_script(
+                "medallion-graphrag-orchestrator.yml", "Verify scientific execution handoff"
+            )
             self.assertNotEqual(receive({"execution_enabled": False}), 0)
             self.assertNotEqual(receive(EXPECTED_PLAN_SHA256="bad"), 0)
             self.assertNotEqual(receive(EXPECTED_PLAN_SHA256="c" * 64), 0)
