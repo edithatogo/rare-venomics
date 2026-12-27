@@ -122,8 +122,6 @@
         ".github/workflows/reusable-discovery-intake.yml",
         "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
         "conductor/index.md",
-        "tools/hf-release/reference_evidence.py",
-        "tools/hf-release/tests/test_reference_evidence.py",
         "scripts/pmc_supplement_members.py",
         "scripts/tests/test_pmc_supplement_members.py",
         ".github/workflows/model-reference-replay.yml",
@@ -155,8 +153,6 @@
         "scripts/tests/test_pgx_cpic_corpus.sh",
         ".github/workflows/t06-cpic-source.yml",
         "scripts/pgx_cpic_storage.jq",
-        "scripts/bronze_reconcile.py",
-        "scripts/tests/test_bronze_reconcile.py",
         "research/releases/2026-12-25-cpic-storage/",
         "scripts/pgx_cpic_export.py",
         "scripts/tests/test_pgx_cpic_export.py",
@@ -645,12 +641,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/reference_evidence.py",
-      "sha256": "78007caea79527c15449fc72180d64ee2a9be9dde1a5c89bfbd6c260eaf214c8"
+      "sha256": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_reference_evidence.py",
-      "sha256": "67244e65858da32209b288540e59d20317d8318a8f0f78fb70c94471bccb8f1a"
+      "sha256": "ecbf66a9a89c596b9f036446e360fc841bd77fc52e593b60b1b5a7a02241050d"
     },
     {
       "kind": "implementation",
@@ -845,7 +841,7 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "83cb680504bab8edceddccf791ebf7d545512ab91b6e5e20bbd6287e879eb0af"
+      "sha256": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec"
     },
     {
       "kind": "implementation",
@@ -855,7 +851,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "f25bea698b1d20b792e7cb2c0bd6b616a1212ee0b53b6dd55b54c922b61565a6"
+      "sha256": "0c2107a2cdcf0133de6352dbfc4ec12948bd536dc58c770369ce10782dfd22f6"
     },
     {
       "kind": "implementation",
@@ -941,7 +937,8 @@
     "26 December 2026 Package 2 serial handoff (rebased onto PR 493 d566ee64): root transfers WP-T08, WP-T09, conductor/dependencies.json, conductor/tracks.md, conductor/tracks/t08-graphrag-factorial/plan.md, conductor/work-packages/WP-ASSURANCE-01.json, and research/qualification/bronze-backup-reconciliation-2026-12-19/ to WP-T08-MEDALLION-CONTRACTS-01 to record T00.modular_workflows completion, 26 December hosted run receipts, and WP reconciliation. .github/opengrep-reviewed-findings.json remains with T09. All PR 488/493 Bronze evidence, contact-review files, and rights/private-reference holds remain intact.",
     "After PR 494, root transfers the layered graph script to T08. The original catalogue checksum, archive order, exclusion decisions and protected publication selection remain in force.",
     "Following PR 496, root transfers only .github/opengrep-reviewed-findings.json to T08 for the Gold adapter source digest. No change to Bronze acquisition, analysis gates or reviewed findings. The shared publisher evidence also binds the new Gold dry receipt argument. All non-Gold jobs retain their original bytes.",
-    "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds."
+    "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds.",
+    "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged."
   ],
   "pull_request": 493
 }

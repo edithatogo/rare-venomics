@@ -462,10 +462,111 @@ def fixed_coverage(
     for entry in fixed["sources"]:
         info = entry.pop("inventory")
         entry["expected_files"] = info["expected_files"]
+        entry["unverified_selections"] = entry["qualified_files"] - entry["verified_files"]
     fixed["qualified_transfers_complete"] = bool(selected["release_ids"]) and all(
         r["verified_files"] == r["qualified_files"] for r in fixed["sources"]
     )
     return fixed
+
+
+def check_source_register(plan: Plan, fixed: Record, pins: dict[str, str]) -> None:
+    """Reconcile the dated selection with the earlier review, even for a failed transfer."""
+    rid = "2026-12-26-bronze-inventory"
+    path = f"research/releases/{rid}/source-status.json"
+    previous = f"{reference.DIRECTORY}/administrative-review-2026-12-26.json"
+    (release,) = [r for r in plan.releases if r.id == rid]
+    (metadata,) = [o for o in release.manifest["objects"] if o.get("source_path") == path]
+    register = checked_document(plan.root, path, pins)
+    review = checked_document(plan.root, previous, pins)
+    current = index(register["records"], "source_id")
+    prior = index(review["records"], "source_id")
+    sources = index(fixed["sources"], "source_id")
+    if (
+        pins[path] != metadata["sha256"]
+        or pins[previous] != register["prior_register_sha256"]
+        or register["record_type"] != "bronze_source_status"
+        or review["record_type"] != "bronze_administrative_source_review"
+        or not current.keys() == prior.keys() == sources.keys()
+        or any(
+            doc["issue"] != 398
+            or doc["scientific_admission"] is not False
+            or doc["whole_archive_complete"] is not False
+            for doc in (review, register)
+        )
+    ):
+        raise ValueError("source register and prior review disagree")
+    reviews = index(register["further_review"], "path")
+    required = {
+        "repository-terms",
+        "declaration-cross-check",
+        "catalogue-disclosure-holds",
+        "article-correspondence",
+        "publication-relationship-review",
+    }
+    if reviews.keys() != {f"{reference.DIRECTORY}/{n}-2026-12-26.json" for n in required}:
+        raise ValueError("source register requires its five supporting reviews")
+    for name, binding in reviews.items():
+        pinned(plan.root, name, pins)
+        if pins[name] != binding["sha256"]:
+            raise ValueError("supporting source review changed")
+    for key, row in sources.items():
+        old, new = prior[key], current[key]
+        study = row.get("study_inventory", {})
+        additions = sum(group["selected"] for group in study.values())
+        earlier = old.get("earlier_listing", {})
+        projection = {k: v for k, v in earlier.items() if k != "technical_runs"}
+        published = old["published_non_image_count"]
+        # A successful selection can change transfer status, never the dated inventory decision.
+        state = "rights_hold" if old["status"] == "rights_hold" else "pending"
+        expected = {
+            "aliases": old["aliases"],
+            "prior_status": old["status"],
+            "registered_supplements_at_parent": old["registered_supplements"],
+            "published_non_image_count": published,
+            "additional_files_selected": additions,
+            "selected_objects": row["qualified_files"],
+            "whole_source_files": None,
+            "whole_source_complete": False,
+        }
+        if (
+            not readback.same({k: new[k] for k in expected}, expected)
+            or row["inventory_state"] != state
+            or row["expected_files"] is not None
+            or row["qualified_files"] != old["registered_supplements"] + additions
+            or old["complete_source_inventory"] is not False
+            or old["whole_source_files"] is not None
+            or not readback.same(
+                new.get("prior_declarations", {}),
+                {k: v for k, v in projection.items() if k != "projection_sha256"},
+            )
+            or (
+                "provider_listing_count" in fixed
+                and not readback.same(row.get("provider_listing", {}), projection)
+            )
+            or (
+                "article_listing" in row
+                and not readback.same(row["article_listing"].get("non_image_media"), published)
+            )
+        ):
+            raise ValueError("source selection disagrees with the administrative review")
+        deposit = study.get("current_deposit")
+        if deposit is not None:
+            baseline = old["current_deposit"]
+            if not readback.same(
+                new["current_deposit"],
+                {
+                    "edition": baseline["provider_revision"],
+                    "files": baseline["count"],
+                    "bytes": baseline["declared_bytes"],
+                    "verified_provider_sha256": deposit["matched_native_digest"],
+                    "selected_for_preservation": deposit["selected"],
+                    "article_supplements_excluded_from_deposit_count": True,
+                },
+            ):
+                raise ValueError("deposit and article scopes disagree")
+        elif "current_deposit" in new or "current_deposit" in old:
+            raise ValueError("unmeasured deposit in source register")
+    fixed["register_sources_checked"] = len(sources)
 
 
 def add_provider_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str]) -> None:
@@ -1556,6 +1657,9 @@ def source_coverage(
         "reference_members_unresolved": (
             0 if members["public_disposition"] == "accepted_exact_members" else members["declared"]
         ),
+        "private_reference_readback_unverified": (
+            0 if members["private_readback"] is True else members["declared"]
+        ),
         "cpic_storage_outstanding": storage["declared"] - storage["verified"],
         "registered_releases_outstanding": len(plan.releases) - len(verified),
     }
@@ -1703,6 +1807,7 @@ def reconcile(
                 "whole_archive_complete": False,
                 "scientific_admission": False,
             }
+        check_source_register(plan, report["fixed_sources"], report["input_sha256"])
         result["coverage"] = report
         if not report["fixed_sources"]["qualified_transfers_complete"]:
             result["status"] = "held"
@@ -1780,9 +1885,11 @@ def summary(result: Record) -> None:
     sources = coverage["fixed_sources"]["sources"]
     print(
         f"- Fixed register of {len(sources)} sources. "
+        f"Selections checked against the earlier review for {coverage['fixed_sources']['register_sources_checked']} sources. "
         f"Source–file references verified {sum(r['verified_files'] for r in sources)}/{sum(r['qualified_files'] for r in sources)}. "
         f"Unknown file totals {sum(r['expected_files'] is None for r in sources)}. "
-        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}."
+        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}. "
+        f"Unverified selections {sum(r['unverified_selections'] for r in sources)}."
     )
     studies = [
         row["study_inventory"]["current_deposit"] for row in sources if "study_inventory" in row

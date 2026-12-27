@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "review_id": "t08-bronze-readback-accounting-2026-12-27",
+  "candidate_revision": "5d12c8018562d037446d580a695ba9f3fc781c28",
+  "candidate_revision_scope": "Main base. Local Git trees and changed file hashes identify the staged candidates before attaching this review and updating the package evidence.",
+  "scope": "Engineering, public administrative records and synthetic controls. No private archive, raw study data, new release, scientific or clinical assessment.",
+  "execution_mode": "Three independent read-only Codex agent contexts inspected the same source and evidence index. Each reviewed its assigned scope again after corrections. The integrator verified remote checks and synthesized the findings.",
+  "reviewers": [
+    {
+      "agent": "/root/readback_review",
+      "role_id": "R05",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "agent": "/root/source_review",
+      "role_id": "R06",
+      "actual": true,
+      "read_only": true
+    },
+    {
+      "agent": "/root/governance_review",
+      "role_id": "R06",
+      "actual": true,
+      "read_only": true
+    }
+  ],
+  "evidence": {
+    "initial_tree": "1e2e1986d95555065ab997235a6e6da9459379ae",
+    "reviewed_tree": "7d4163129136b57f88e55bbc21a1a39bb871eee0",
+    "first_index_sha256": "9667ccdae14b86363163210bc3da6c0aad02d81919aba614b15017136ff8d4de",
+    "reviewed_index_sha256": "3ae26967d5983eb3e8e79c2118bf19c7266df90f8dffedccaeeef90c5726dc76",
+    "files": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "sha256": "3ee998997612c314e215c36e0b32f17e3626af23b3410b0aaaf190796755090e"
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "403ddf79855f86e3bec9983371b97a59f89fe74a66e43ad7abda1ece819b4b5b"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "sha256": "9f75210473729ba1f71f90c289a624fece1d21cbbfee0d7c61bf832c2869c033"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "sha256": "2e2ef8812455359d14d10b0f3a7a935ff164e342ae104f98d7551dc613d97647"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "sha256": "26fa07a17bcdd0607af4d19a74cf0988ef135e80e53e9c680095167e0b807f1e"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-components-2026-12-27.json",
+        "sha256": "86c4548d57f818bf787e12b339673628fcb886ec763be4c597d0a42bfaea0140"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md",
+        "sha256": "419a9a48828034c724b9181bad45c8dc50a04784f52242536e8668e544c7edcc"
+      },
+      {
+        "path": "scripts/bronze_reconcile.py",
+        "sha256": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "sha256": "0c2107a2cdcf0133de6352dbfc4ec12948bd536dc58c770369ce10782dfd22f6"
+      },
+      {
+        "path": "tools/hf-release/reference_evidence.py",
+        "sha256": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c"
+      },
+      {
+        "path": "tools/hf-release/tests/test_reference_evidence.py",
+        "sha256": "ecbf66a9a89c596b9f036446e360fc841bd77fc52e593b60b1b5a7a02241050d"
+      }
+    ],
+    "local_focused_tests": {
+      "command": "python -m unittest -v test_reference_evidence test_bronze_reconcile",
+      "runtime": "Python 3.15.2 with tools/hf-release/uv.lock",
+      "passed": 64,
+      "log_sha256": "eae63b82397794bccbd583dd4b27ef2cc46ec1268c6f3607d02d64d9a3cf547e"
+    },
+    "local_diff_coverage": {
+      "changed_lines": 83,
+      "missing": 0,
+      "branch_coverage": true,
+      "xml_sha256": "94d59301813c13a5d5e8b26547bf78c1361ffa78e88b5cbb7badd1382767cef9"
+    },
+    "recheck": "Both scopes. All 32 possible subsets of five releases in each. The source reviewer used in-memory fixtures with unrelated full-plan behavior simulated. The integrator ran both test modules."
+  },
+  "findings": [
+    {
+      "id": "hold",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Keep source holds independent of transfers.",
+      "evidence": [
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "Changing the state of the unselected rights-held source to pending passed the first cross-check.",
+      "interpretation": "A zero-file transfer could conceal the missing rights decision.",
+      "recommended_action": "Match the inventory state to the dated register in both scopes. Both now reject the change.",
+      "status": "resolved"
+    },
+    {
+      "id": "count",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Preserve unknown source totals.",
+      "evidence": [
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "An internally consistent one-file inventory for PMC6563188 could contradict both unchanged administrative records.",
+      "interpretation": "A selected supplement does not establish the source denominator.",
+      "recommended_action": "Require the active denominator and state to agree with the dated snapshot. The new tests reject both false completion and a supplied total on a pending row.",
+      "status": "resolved"
+    },
+    {
+      "id": "support",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Receive every supporting review.",
+      "evidence": [
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py"
+      ],
+      "observation": "A simulated omission after decoding the pinned register left the remaining hashes valid.",
+      "interpretation": "Checking only the supplied records misses a dropped review.",
+      "recommended_action": "Check all five paths as well as their hashes. Each omission was rejected independently.",
+      "status": "resolved"
+    },
+    {
+      "id": "paths",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Keep the example within private storage.",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md"
+      ],
+      "observation": "An empty shell variable could point the command at the filesystem root.",
+      "interpretation": "The example needed to fail before invoking the adapter.",
+      "recommended_action": "Require nonempty archive and directory variables. Stubbed shell calls now reject unset or empty values and retain spaces in valid arguments.",
+      "status": "resolved"
+    },
+    {
+      "id": "handoff",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Receive the previous owner before transferring reservations.",
+      "evidence": [
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/workflow.md"
+      ],
+      "observation": "The first handoff lacked the receiving outcome for PR 503.",
+      "interpretation": "A merged commit alone does not establish receipt.",
+      "recommended_action": "Bind 28 unchanged blobs, equal PR and main trees and 44 checks on each run. Preserve the separate failed manual qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "guide",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Use the current archive scope.",
+      "evidence": [
+        "conductor/tracks/t08-graphrag-factorial/plan.md"
+      ],
+      "observation": "The original link described four releases and eight selections.",
+      "interpretation": "It could understate the verification target.",
+      "recommended_action": "Point to the five-release selection and identify the earlier report as historical.",
+      "status": "resolved"
+    },
+    {
+      "id": "private",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Verify the original archive in an approved private environment.",
+      "evidence": [
+        "tools/hf-release/reference_evidence.py",
+        "tools/hf-release/tests/test_reference_evidence.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json"
+      ],
+      "observation": "The two comparison receipts identify a different carrier. Tests used invented bytes.",
+      "interpretation": "Neither proves current custody or a new private readback.",
+      "recommended_action": "Keep private readback and redistribution separately unresolved.",
+      "status": "held"
+    },
+    {
+      "id": "components",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Distinguish publisher metadata, project inventory and preservation.",
+      "evidence": [
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-components-2026-12-27.json"
+      ],
+      "observation": "Crossref and Figshare agree on two declared components totalling 1,424,704 bytes. DOI URLs and bare identifiers matched after normalization.",
+      "interpretation": "Neither a file read nor overlap with the project listing was established.",
+      "recommended_action": "Keep both declarations outside the approved transfer. Preserve the dated census.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "hold",
+    "count",
+    "support",
+    "paths",
+    "handoff",
+    "guide"
+  ],
+  "attempted_falsification": "The source reviewer reported 154 rejected contradictory cases in the corrected in-memory checks. Omitting the final release left eight verified and 23 unverified selections. A substituted carrier, checkout drift and CI could not earn private verification in synthetic checks.",
+  "strongest_alternative_explanation": "The two matching members could suggest current custody. Both hosted observations used the same other carrier. The 31 selected transfers could suggest source coverage, but none of the 18 complete source totals is known.",
+  "decision": "Accept the corrected engineering scope for receiving checks. Keep private retention, public rights and complete source coverage open.",
+  "decision_impact": "No change to registered selections, public permissions, the publishing workflow or Conductor milestone readiness.",
+  "limitations": [
+    "Tests used synthetic bytes. The original ZIP was unavailable.",
+    "Reviewers checked supplied administrative evidence. No live service or candidate receiving result was inferred from local tests.",
+    "Scientific gates and novelty checks do not apply to this engineering review."
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

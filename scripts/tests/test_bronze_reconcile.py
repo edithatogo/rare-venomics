@@ -485,6 +485,7 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(members["public_disposition"], "rights_hold")
         self.assertEqual(members["declared"], 2)
         self.assertIsNone(members["private_readback"])
+        self.assertEqual(coverage["outstanding"]["private_reference_readback_unverified"], 2)
         self.assertFalse(coverage["whole_archive_complete"])
         rows = coverage["fixed_sources"]["sources"]
         partial = [r for r in rows if r["status"] == "partially_archived"]
@@ -493,6 +494,90 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(all(r["verified_files"] > 0 for r in partial))
         with patch.object(archive.external, "read_coverage", return_value=([], [])):
             self.assertEqual(self.check(self.receipts)["status"], "held")
+
+    def test_register_checks_each_selection_without_crediting_linked_files(self):
+        path = "research/releases/2026-12-26-bronze-inventory/source-status.json"
+        prior = archive.reference.DIRECTORY + "/administrative-review-2026-12-26.json"
+        coverage = self.check(self.receipts)["coverage"]
+        fixed = coverage["fixed_sources"]
+        self.assertEqual(fixed["register_sources_checked"], 18)
+        self.assertEqual(sum(r["unverified_selections"] for r in fixed["sources"]), 0)
+        self.assertEqual(
+            sum(
+                group["source_linked_only"]
+                for row in fixed["sources"]
+                for group in row.get("study_inventory", {}).values()
+            ),
+            229,
+        )
+        register = json.loads((self.plan.root / path).read_bytes())
+        for ref in register["further_review"]:
+            self.assertEqual(coverage["input_sha256"][ref["path"]], ref["sha256"])
+        self.assertEqual(coverage["input_sha256"][prior], register["prior_register_sha256"])
+
+        def row(doc, source):
+            return archive.index(doc["records"], "source_id")[source]
+
+        for change in (
+            lambda d: d.update(prior_register_sha256="a" * 64),
+            lambda d: d["further_review"][0].update(sha256="0" * 64),
+            lambda d: d["further_review"].pop(),
+            lambda d: d["records"].pop(),
+            lambda d: d["records"].append(d["records"][0]),
+            lambda d: row(d, "PMC6563188").update(selected_objects=True),
+            lambda d: row(d, "PXD041548").update(whole_source_files=61),
+            lambda d: row(d, "MTBLS9306").update(registered_supplements_at_parent=3),
+            lambda d: row(d, "MTBLS5430").update(additional_files_selected=14),
+            lambda d: row(d, "MTBLS5430")["current_deposit"].update(files=179),
+            lambda d: row(d, "PMC8473211").update(current_deposit={}),
+            lambda d: row(d, "PXD021561")["prior_declarations"].update(files_missing_checksum=0),
+        ):
+            self.check_crosswalk_failure(path, change)
+        for change in (
+            lambda d: d.update(whole_archive_complete=True),
+            lambda d: row(d, "PXD041548")["earlier_listing"].update(projection_sha256="1" * 64),
+            lambda d: row(d, "PMC6563188").update(complete_source_inventory=True),
+        ):
+            self.check_crosswalk_failure(prior, change)
+
+    def test_both_scopes_hold_inventory_changes_that_contradict_the_register(self):
+        read = archive.external.read_coverage
+
+        def inconsistent(*args):
+            rows, evidence = read(*args)
+            target = archive.index(rows, "source_id")[key]
+            target["state"] = state
+            target["inventory"].update(complete=count is not None, expected_files=count)
+            return rows, evidence
+
+        for archive_only in (False, True):
+            receipts = copy.deepcopy(self.receipts)
+            if archive_only:
+                for doc in receipts:
+                    doc["releases"] = [
+                        r
+                        for r in doc["releases"]
+                        if r["release_id"] in archive.external.HOSTED_MANIFESTS
+                    ]
+            for key, state, count in (
+                ("10.1021/pr101208f", "pending", None),
+                ("PMC6563188", "complete", 1),
+                ("PMC6563188", "pending", 1),
+            ):
+                with (
+                    self.subTest(
+                        archive_only=archive_only, key=key, state=state, expected_files=count
+                    ),
+                    patch.object(archive.external, "read_coverage", side_effect=inconsistent),
+                ):
+                    report = archive.reconcile(
+                        self.plan, SOURCE, *receipts, archive_only=archive_only
+                    )
+                    self.assertEqual(report["registered_status"], "verified")
+                    self.assertEqual(report["failure_stage"], "source_coverage")
+                    self.assertEqual(report["status"], "held")
+                    self.assertNotIn("coverage", report)
+                    self.assertFalse(report["whole_archive_complete"])
 
     def test_complete_dispositions_require_the_historical_and_supplemental_rows(self):
         def supplement(d):
@@ -672,6 +757,8 @@ class ArchiveTests(unittest.TestCase):
         short = self.check(pair)
         self.assertEqual(short["status"], "held")
         fixed = short["coverage"]["fixed_sources"]
+        self.assertEqual(fixed["register_sources_checked"], 18)
+        self.assertEqual(sum(r["unverified_selections"] for r in fixed["sources"]), 23)
         self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 8)
         for row in fixed["sources"]:
             for group in row.get("study_inventory", {}).values():
@@ -1254,6 +1341,7 @@ class ArchiveTests(unittest.TestCase):
         self.assertNotIn("core", result["coverage"])
         fixed = result["coverage"]["fixed_sources"]
         self.assertTrue(fixed["qualified_transfers_complete"])
+        self.assertEqual(fixed["register_sources_checked"], 18)
         self.assertFalse(fixed["complete"])
         self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 31)
         self.assertEqual(sum(r["status"] == "partially_archived" for r in fixed["sources"]), 8)

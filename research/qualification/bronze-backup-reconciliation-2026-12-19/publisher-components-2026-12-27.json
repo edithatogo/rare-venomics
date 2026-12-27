@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "record_type": "publisher_component_declarations",
+  "reviewed_on": "2026-12-27",
+  "issue": 398,
+  "source_id": "PXD021561",
+  "article_doi": "10.1021/acs.jproteome.0c00737",
+  "inputs": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    }
+  ],
+  "scope": "Public registration and licence metadata only. The dated PMC census has no identifier for this article. Its counts remain unchanged.",
+  "method": "Query Figshare articles and collections by resource_doi. The one collection declares two components. The same two record IDs and DOIs appear in the collection and parent queries. Crossref has-part lists exactly those two DOIs. Both is-component-of and is-part-of point back to the parent after stripping the https://doi.org/ prefix and folding case.",
+  "parent_registration": {
+    "metadata_url": "https://api.crossref.org/works/10.1021/acs.jproteome.0c00737",
+    "observed_at": "2026-12-27T06:24:53+00:00",
+    "response_sha256": "1461afdd4397472dacb44691858e67c8217b8b7630cc173196d602a361dc379e"
+  },
+  "publisher_queries": [
+    {
+      "metadata_url": "https://api.figshare.com/v2/collections?resource_doi=10.1021%2Facs.jproteome.0c00737&page_size=50&page=1",
+      "observed_at": "2026-12-27T06:19:35+00:00",
+      "response_sha256": "4ee5809d7d97c45877413d92b294c6ae0d7a9077a929b0e7efc1182ba6ef5a03"
+    },
+    {
+      "metadata_url": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Facs.jproteome.0c00737&page_size=50&page=1",
+      "observed_at": "2026-12-27T06:19:35+00:00",
+      "response_sha256": "5f7e3b1be8fce2a779c143232e132333f9f9290b4fe1f39582797b43efe9c395"
+    }
+  ],
+  "collection": {
+    "metadata_url": "https://api.figshare.com/v2/collections/5258258",
+    "observed_at": "2026-12-27T06:20:38+00:00",
+    "response_sha256": "f17d7d8999921883dd8a67964b9230e5f3cf5bb627235096d59485d924f7fb31"
+  },
+  "collection_members": {
+    "metadata_url": "https://api.figshare.com/v2/collections/5258258/articles?page_size=50&page=1",
+    "observed_at": "2026-12-27T06:19:37+00:00",
+    "response_sha256": "677f40af86c331544e94d2523b54e754c84d3f83e1df3a532fa6908dbb51586e"
+  },
+  "component_count": 2,
+  "declared_bytes": 1424704,
+  "components": [
+    {
+      "component_registration": {
+        "metadata_url": "https://api.crossref.org/works/10.1021/acs.jproteome.0c00737.s002",
+        "observed_at": "2026-12-27T06:23:30+00:00",
+        "response_sha256": "5afa15da73d09306a1a0eb1dbdc029a4c3e43befc0e81744d306f1572552d151"
+      },
+      "publisher_record": {
+        "metadata_url": "https://api.figshare.com/v2/articles/13526342",
+        "observed_at": "2026-12-27T06:20:39+00:00",
+        "response_sha256": "36a4311cbd097b1f83b06c0f98d3033d29427c316c8cb3e8cfdc1441e05ca01a"
+      },
+      "publisher_version": 1,
+      "file_count": 1,
+      "format": "xlsx",
+      "declared_bytes": 776051,
+      "provider_md5": "b26165b3b6e84a20476da3c2de5932f2",
+      "name_sha256": "d7ef4edbeda8c0cd783b598aa5847381eb1fb81e536917e8025e267843b1a636",
+      "observed_file_sha256": null
+    },
+    {
+      "component_registration": {
+        "metadata_url": "https://api.crossref.org/works/10.1021/acs.jproteome.0c00737.s001",
+        "observed_at": "2026-12-27T06:23:30+00:00",
+        "response_sha256": "dff6c75adf4ec2498ea2144452d21c5e91ac2e7bafd45e0db2fe6bd2fab04ad8"
+      },
+      "publisher_record": {
+        "metadata_url": "https://api.figshare.com/v2/articles/13526339",
+        "observed_at": "2026-12-27T06:20:40+00:00",
+        "response_sha256": "3dea0a0539941e7dba41ae034fc42a51776c56536bca429f8dc6d980f08b6e64"
+      },
+      "publisher_version": 1,
+      "file_count": 1,
+      "format": "pdf",
+      "declared_bytes": 648653,
+      "provider_md5": "0024597f6842fe39b005d7d39d04933d",
+      "name_sha256": "c2e711c1f8e721de96fd93bae6420f14c4e8ca52b5f8c0d95e9a6ebc2ab80c1d",
+      "observed_file_sha256": null
+    }
+  ],
+  "digest_scope": "The MD5 labels come from matching computed_md5 and supplied_md5 fields. The response digests identify metadata. No file checksum was recomputed.",
+  "component_licence": "CC BY-NC 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "rights_scope": "Both version 1 component records carry this label. It requires attribution and restricts use to noncommercial purposes. The label establishes no rights over the parent article or independent deposit.",
+  "other_parent_checks": [
+    {
+      "source_id": "10.1021/pr101208f",
+      "article_doi": "10.1021/pr101208f",
+      "article_query": {
+        "metadata_url": "https://api.figshare.com/v2/articles?resource_doi=10.1021%2Fpr101208f&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:28+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "collection_query": {
+        "metadata_url": "https://api.figshare.com/v2/collections?resource_doi=10.1021%2Fpr101208f&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:29+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parent_record": {
+        "metadata_url": "https://api.crossref.org/works/10.1021/pr101208f",
+        "observed_at": "2026-12-27T06:23:36+00:00",
+        "response_sha256": "4cd2c7fe7e67baaeec19ef6cb14916584926fdd24062bf35edd0071f4a95d4e7"
+      }
+    },
+    {
+      "source_id": "PXD016503",
+      "article_doi": "10.1016/j.jprot.2020.103680",
+      "article_query": {
+        "metadata_url": "https://api.figshare.com/v2/articles?resource_doi=10.1016%2Fj.jprot.2020.103680&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:29+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "collection_query": {
+        "metadata_url": "https://api.figshare.com/v2/collections?resource_doi=10.1016%2Fj.jprot.2020.103680&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:29+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parent_record": {
+        "metadata_url": "https://api.crossref.org/works/10.1016/j.jprot.2020.103680",
+        "observed_at": "2026-12-27T06:23:42+00:00",
+        "response_sha256": "8dc3245e1ffe3d922e11d18954f3d43f4743ff1e191a6005c2c68fe031e965d5"
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "article_doi": "10.1016/j.actatropica.2026.108065",
+      "article_query": {
+        "metadata_url": "https://api.figshare.com/v2/articles?resource_doi=10.1016%2Fj.actatropica.2026.108065&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:30+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "collection_query": {
+        "metadata_url": "https://api.figshare.com/v2/collections?resource_doi=10.1016%2Fj.actatropica.2026.108065&page_size=50&page=1",
+        "observed_at": "2026-12-27T06:17:30+00:00",
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parent_record": {
+        "metadata_url": "https://api.crossref.org/works/10.1016/j.actatropica.2026.108065",
+        "observed_at": "2026-12-27T06:23:52+00:00",
+        "response_sha256": "87d5ba209f7ec7da820d88e1ae4dd5be67981b9e18155378dc5f13f07ea7f961"
+      }
+    }
+  ],
+  "other_parent_result": "For these three article DOIs both Figshare parent queries returned zero records and Crossref listed no relationships. This leaves their attachment counts unknown.",
+  "decision": "Keep both components outside the approved selection. Resolve overlap with the 32 project declarations, the missing provider checksum, noncommercial use and disclosure separately. No count is added to the project inventory.",
+  "file_downloads": 0,
+  "transfer_credit": 0,
+  "public_copy_approved": false,
+  "whole_source_complete": false,
+  "whole_source_files": null,
+  "scientific_admission": false
+}

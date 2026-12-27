@@ -441,7 +441,12 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.companion()
         out = self.base / "proof.json"
         args = ["--source-revision", REVISION, "--work", str(self.work), "--receipt", str(out)]
-        for flags in (["--compare-run", "13"], ["--compare-run", "12", "--upload"]):
+        for flags in (
+            ["--compare-run", "13"],
+            ["--compare-run", "12", "--upload"],
+            ["--private-readback", "copy.zip", "--upload"],
+            ["--private-readback", "copy.zip", "--compare-run", "12"],
+        ):
             with patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
                 ref.main(args + flags)
             self.assertFalse(out.exists())
@@ -450,6 +455,109 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.assertEqual(json.loads(out.read_bytes())["status"], "comparison_verified")
         self.api_factory.assert_not_called()
         self.commit.assert_not_called()
+
+    def private_args(self, carrier, out):
+        args = ["--source-revision", REVISION, "--work", str(self.work), "--receipt", str(out)]
+        return args + ["--private-readback", str(carrier)]
+
+    def test_private_readback_in_place_is_offline_bounded_and_cannot_grant_rights(self):
+        self.network()
+        carrier = self.base / "owner-location.zip"
+        carrier.write_bytes(self.archive)
+        out = self.base / "readback.json"
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(ref, "ROOT", self.root),
+            patch.object(ref, "require_checkout") as checked,
+        ):
+            self.assertEqual(ref.main(self.private_args(carrier, out)), 0)
+        self.assertEqual(checked.call_count, 2)
+        record = json.loads(out.read_bytes())
+        self.assertEqual(record["status"], "private_readback_verified")
+        self.assertTrue(record["private_archive_verified"])
+        self.assertRegex(record["checked_at_utc"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        self.assertEqual(record["archive_sha256"], digest(self.archive))
+        self.assertEqual(record["archive_size_bytes"], len(self.archive))
+        self.assertEqual(record["unique_members_crc_verified"], len(self.contents))
+        self.assertEqual(record["manifest_sha256"], digest(self.raw))
+        self.assertEqual(record["review_decision"], "rights_hold")
+        self.assertEqual(record["transfer_credit"], 0)
+        self.assertFalse(record["publication"] or record["scientific_admission"])
+        self.assertEqual(
+            record["members"],
+            [dict(name=n, size_bytes=size, sha256=sha) for n, (size, sha) in ref.MEMBERS.items()],
+        )
+        for excluded in (carrier.name, str(self.base), "sample-private", "SENTINEL", "GENE1"):
+            self.assertNotIn(excluded, out.read_text())
+        self.assertEqual(carrier.read_bytes(), self.archive)
+        self.assertFalse(self.work.exists())
+        for call in (self.run, self.download, self.strict, self.api_factory, self.commit):
+            call.assert_not_called()
+
+    def test_private_readback_rejects_repacked_or_misplaced_zip_ci_and_checkout_drift(self):
+        carrier = self.base / "private.zip"
+        linked = self.base / "link.zip"
+        linked.symlink_to(carrier)
+        inside = self.root / "tracked.zip"
+        inside.write_bytes(self.archive)
+        altered = dict(self.contents)
+        altered["sample-private.txt"] = b"X" * len(altered["sample-private.txt"])
+        repacked = archive_bytes(altered)
+        self.assertEqual(len(repacked), len(self.archive))
+        for case, path, data, env, checks in (
+            ("repacked", carrier, repacked, {}, 1),
+            ("linked", linked, self.archive, {}, 1),
+            ("inside", inside, self.archive, {}, 1),
+            ("actions", carrier, self.archive, {"GITHUB_ACTIONS": "true"}, 0),
+            ("ci", carrier, self.archive, {"CI": "true"}, 0),
+            ("checkout-drift", carrier, self.archive, {}, 2),
+        ):
+            carrier.write_bytes(data)
+            out = self.base / f"{case}.json"
+            with (
+                self.subTest(case=case),
+                patch.dict(os.environ, env, clear=True),
+                patch.object(ref, "ROOT", self.root),
+                patch.object(
+                    ref, "require_checkout", side_effect=[None, ValueError("PRIVATE")]
+                ) as guard,
+                patch.object(ref, "receive_carrier") as receiver,
+            ):
+                self.assertEqual(ref.main(self.private_args(path, out)), 1)
+                receiver.assert_not_called()
+                self.assertEqual(guard.call_count, checks)
+                record = json.loads(out.read_bytes())
+                self.assertFalse(record["private_archive_verified"])
+                self.assertEqual(record["status"], "failed")
+                self.assertNotIn("members", record)
+                self.assertNotIn("PRIVATE", out.read_text())
+                self.assertNotIn(str(self.base), out.read_text())
+                self.assertEqual(carrier.read_bytes(), data)
+                self.assertFalse(self.work.exists())
+
+    def test_readback_preserves_a_missing_input_path_and_rechecks_original_bytes(self):
+        carrier = self.base / "retained.zip"
+        out = self.base / "proof.json"
+        self.assertEqual(ref.main(self.private_args(carrier, carrier)), 1)
+        self.assertFalse(carrier.exists())
+        carrier.write_bytes(self.archive)
+        qualify = ref.qualify
+
+        def changed(*args):
+            result = qualify(*args)
+            carrier.write_bytes(b"changed")
+            return result
+
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(ref, "ROOT", self.root),
+            patch.object(ref, "require_checkout"),
+            patch.object(ref, "qualify", side_effect=changed),
+        ):
+            self.assertEqual(ref.main(self.private_args(carrier, out)), 1)
+        self.assertFalse(json.loads(out.read_bytes())["private_archive_verified"])
+        self.assertFalse(self.work.exists())
+        self.assertEqual(carrier.read_bytes(), b"changed")
 
     def test_only_two_exact_members_leave_carrier(self):
         archive = self.base / "carrier.zip"

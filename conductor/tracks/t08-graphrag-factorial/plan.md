@@ -42,11 +42,16 @@ scientific and external certification acceptance remain distinct.
   `scripts/dataset_backup_inventory.py` (audit + deterministic `plan-backup`,
   distinguishing unfinished work from received history; the immutable central
   context-engine pin owns capacity and validation).
-- [ ] Reconcile time-critical reference members individually: preserve exact
+- [~] Reconcile time-critical reference members individually. Preserve exact
   archive/member identity, verify private retention where required, resolve
   source-specific rights, and receive any eligible durable CI-readable release.
-  A replacement transport carrier is not the original archive; regenerated
-  or redacted bytes cannot silently replace historical pins.
+  Keep the original archive identity separate from a replacement carrier.
+  Preserve historical pins across any regeneration or redaction.
+  The [private readback procedure](../../../research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md#private-readback)
+  checks the retained ZIP in place. The last recorded private verification
+  is from 19 December. Both later comparisons used a different carrier.
+  Keep both members on hold pending a fresh read and terms for the two
+  historical resources.
 - [x] Verify the [49 registered inputs on 25 December](https://github.com/edithatogo/rare-venomics/actions/runs/51777934994).
   Of these, 36 releases contain 326 distinct objects under `bronze/` at their
   respective revisions. The 15 selected files in each earlier CPIC snapshot
@@ -72,8 +77,16 @@ scientific and external certification acceptance remain distinct.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
   Track missing and failed transfers independently of whole-source coverage.
-  Use [the receiving guide][bronze-receiving] for
-  the scoped `hosted-archive` and full `hosted-pipeline` checks.
+  Reconcile the eight earlier selections and 23 additions against the dated
+  register in both scopes. The 229 study and article locations that remain
+  linked to their sources are outside that transfer count.
+  For PXD021561 the [publisher collection][component-review] accounts for
+  two supplements under CC BY-NC 4.0. Their relationship to the 32 project
+  declarations and their disclosure status remain open. Preserve the dated
+  PMC census and the existing selection.
+  Use [the five-release selection][bronze-selection] for the scoped
+  `hosted-archive` and full `hosted-pipeline` checks. The
+  [25 December guide][bronze-receiving] explains the earlier report fields.
 - [ ] Reconcile the complete file inventory and the two private reference
   members before completing this milestone. A verified registered batch
   provides evidence only for its selected objects.
@@ -225,6 +238,8 @@ No storage/compute extension has a demonstrated workload requirement in this
 continuation. Continue measuring the immutable Parquet baseline before
 proposing Iceberg, DuckLake, array storage or distributed execution.
 
+[component-review]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-components-2026-12-27.json
+[bronze-selection]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md#receiving-the-selection
 [bronze-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md
 [bronze-verified]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md
 
