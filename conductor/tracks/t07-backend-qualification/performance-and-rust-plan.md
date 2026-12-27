@@ -2043,8 +2043,10 @@ interpretation remain unchanged.
 
 Keep the original `--known-truth OUTPUT_DIR` mode. Add the separate command:
 
-    Rscript --vanilla scripts/tests/meth_enrichment_known_truth.R \
-      --known-truth-batch INDEX OUTPUT_DIR
+```bash
+Rscript --vanilla scripts/tests/meth_enrichment_known_truth.R \
+  --known-truth-batch INDEX OUTPUT_DIR
+```
 
 The only batch indices are zero through seven. A case belongs to batch
 `(replicate - 1) % 8`, preserving each case's original identifier, scenario,
