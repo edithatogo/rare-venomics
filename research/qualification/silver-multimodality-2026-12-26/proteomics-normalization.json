@@ -1,0 +1,120 @@
+{
+  "biological_unit": "individual_culprit_snake_venom",
+  "citation": {
+    "doi": "10.1371/journal.pntd.0008299",
+    "pmc": "PMC7302866.1",
+    "authors": "Moura-da-Silva et al. 2020"
+  },
+  "contract": {
+    "alias_rules": "Normalize only BBATX_5 -> BATX_5 (row 4 col 19; row 122 cols 3 and 19) while preserving raw BBATX_5 as source_column_label in sample_metadata.parquet. Fail closed on any unfamiliar animal column.",
+    "closure_rules": "Total spectra (cols 2..15) close to 6000 and exclusive unique spectra (cols 18..31) close to 730 per animal within Decimal('1e-9'). Isoform sums match family totals and repeated summary rows (123..135); SVMP Total row 97 equals sum of rows (67, 74, 96).",
+    "exclusions": "Strictly exclude Control columns (cols 16 and 32) and all patient Table 1 variables from PMC7302866.1. Hold PXD043541, Alatina, Morbakka, Chironex, and glycomics.",
+    "feature_unit": "One normalized Bothrops atrox toxin isoform identifier (93 isoforms across 13 families; S1 isoforms equal S2 peptide sheets == 93; S2 Index caption reports 92).",
+    "mapping_rules": "Honest-null policy: uniprot_accession remains null in features.parquet and feature_entity_map.parquet with mapping_status held_no_pinned_uniprot_map.",
+    "processing": "Read cached XLSX cell values only via scripts/lysosomal_workbook_design.py; never evaluate formulas or scripts. Emit sorted zstd Parquet with only standard ARROW:schema file metadata.",
+    "rights": "CC BY 4.0 explicitly linked in PMC7302866.1 JATS metadata; Moura-da-Silva et al. 2020 and NLM attribution retained. See proteomics-NOTICE.md and releases/2026-12-11-v02-animal-originals/NOTICE.md.",
+    "sample_unit": "One individual culprit Bothrops atrox snake venom column (14 snakes; NCBITaxon:8725; venom_gland_flag false)."
+  },
+  "count_unit": "normalized_spectral_counts",
+  "dataset_id": "bothrops_atrox_pntd0008299",
+  "derivation_sha256": {
+    "research/registries/silver-layer-schemas.json": "dd992d9ead9fdbdff94d7c8f4841e76301cb1f39c1a5a013fce3c5a06487f58b",
+    "research/releases/2026-12-11-v02-animal-originals/manifest.json": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+    "scripts/lysosomal_workbook_design.py": "8b293d18b1a255bb9094bdcafc12cea9081d16945188878d602a3a3db53ea283",
+    "scripts/proteomics_silver.py": "91975b9b9f9c6e592a36193222e89399cb5b132daaa353060b4dc8cfad165fd0"
+  },
+  "files": {
+    "NOTICE.md": {
+      "sha256": "23a48d6cde663e04b4b162bc36418ea932ab05e6ede32ce67a9d47130e1f96ab",
+      "size_bytes": 3194
+    },
+    "feature_entity_map.parquet": {
+      "sha256": "456ce2491458f858caaf151bc896f1ffb3f8c9fd744f15e4a2d220c411e06151",
+      "size_bytes": 3814
+    },
+    "features.parquet": {
+      "sha256": "d6db6420e22e9be4cfeacb4571b942e22c943b7641bffd5ac4f62de87033d550",
+      "size_bytes": 12434
+    },
+    "sample_metadata.parquet": {
+      "sha256": "25beb4d29e5c371d1d935713e1762a59c3b311b17ba1a4dba775cad27cacdc19",
+      "size_bytes": 2473
+    }
+  },
+  "output_counts": {
+    "control_column_excluded": true,
+    "exclusive_closure": 730,
+    "families": 13,
+    "held_no_pinned_uniprot_map": 93,
+    "isoforms": 93,
+    "participant_measurements": false,
+    "patient_table1_excluded": true,
+    "rows": 1302,
+    "s1_isoforms": 93,
+    "s1_s2_isoform_sets_equal": true,
+    "s2_caption_reported_isoforms": 92,
+    "s2_isoform_sheets": 93,
+    "s2_peptide_rows": 89259,
+    "sample_aliases": [
+      {
+        "canonical": "BATX_5",
+        "column": 19,
+        "row": 4,
+        "source": "BBATX_5"
+      },
+      {
+        "canonical": "BATX_5",
+        "column": 3,
+        "row": 122,
+        "source": "BBATX_5"
+      },
+      {
+        "canonical": "BATX_5",
+        "column": 19,
+        "row": 122,
+        "source": "BBATX_5"
+      }
+    ],
+    "samples": 14,
+    "scientific_admission": false,
+    "sum_exclusive_unique_intensity": 10220.0,
+    "sum_intensity": 84000.0,
+    "total_closure": 6000,
+    "zero_exclusive_cells": 403,
+    "zero_total_cells": 551
+  },
+  "participant_measurements": false,
+  "profile": "proteomics_bothrops_spectral_counts_v1",
+  "query": {
+    "distinct_families": 13,
+    "distinct_isoforms": 93,
+    "distinct_samples": 14,
+    "held_no_pinned_uniprot_map": 93,
+    "joined_rows": 1302,
+    "result_sha256": "65c5dc7ccb01b2cce9d7791e32d48b877ccbf69c5e3a251c716fa0441df09764",
+    "sum_exclusive_unique_intensity": 10220.0,
+    "sum_intensity": 84000.0
+  },
+  "runtime": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "python": "3.15.2"
+  },
+  "s1_bytes": 52383,
+  "s1_sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9",
+  "s2_bytes": 4506432,
+  "s2_sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "pntd.0008299",
+  "source": {
+    "hub_repository": "edithatogo/rare-omics-atlas",
+    "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+    "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+    "notice_sha256": "af795108db0fa325986eb287214fe6b578c41dea7d2789a594eec8fae44f373b",
+    "release_id": "2026-12-11-v02-animal-originals",
+    "s1_path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+    "s2_path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx"
+  },
+  "taxon_id": "NCBITaxon:8725"
+}

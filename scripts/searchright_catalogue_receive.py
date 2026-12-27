@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import tempfile
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -715,6 +717,244 @@ def resolve_registered_rare_disease_reference(
     return result
 
 
+RV_A1_ACCESSION = "GSE191274"
+RV_A1_PROVIDER_URL = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274"
+RV_A1_EVIDENCE_SHA256 = "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+RV_A1_RIGHTS_POINTER = "/datasets/5"
+RV_A1_REGISTRATION_ID = "2026-12-10-rare-disease-processed-originals"
+RV_A1_MANIFEST_SHA256 = "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540"
+RV_A1_EDITION = "Jun 28 2022"
+RV_A1_FILE_BYTES = 4175499
+RV_A1_FILE_SHA256 = "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf"
+RV_A1_SYNTHETIC_FIXTURE_NOTE = (
+    "Searchright-shaped matching and mismatched observations are invented synthetic fixtures, "
+    "not newly received producer observations."
+)
+
+
+def _write_canonical_atomic(output_path: Path, payload: bytes) -> None:
+    require(not output_path.is_symlink(), "output path cannot be a symlink")
+    target = output_path.absolute()
+    require(target.resolve() == target, "linked or aliased output path")
+    require(not target.exists() or target.is_file(), "output path is not a regular file")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        dir=target.parent, prefix=f".{target.name}.", suffix=".tmp", delete=False
+    ) as handle:
+        tmp_path = Path(handle.name)
+        try:
+            handle.write(payload)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(tmp_path, target)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def _require_canary_match(result: Record, label_name: str) -> tuple[Record, list[Record]]:
+    require(result["decision"] == "existing_registration", f"{label_name} did not match")
+    registration = mapping(result["registration"])
+    files = sequence(result["file_selection"])
+    require(
+        result["provider_revision"] == RV_A1_EDITION
+        and result["provider_revision_kind"] == "source_last_update_date"
+        and result["rights_registry_pointer"] == RV_A1_RIGHTS_POINTER
+        and registration["id"] == RV_A1_REGISTRATION_ID
+        and registration["manifest_sha256"] == RV_A1_MANIFEST_SHA256
+        and len(files) == 1
+        and result["acquisition_authorised"] is False
+        and result["scientific_admission"] is False,
+        f"{label_name} violated reviewed registration invariants",
+    )
+    selected = mapping(files[0])
+    require(
+        selected["size_bytes"] == RV_A1_FILE_BYTES and selected["sha256"] == RV_A1_FILE_SHA256,
+        f"{label_name} selected unexpected file metadata",
+    )
+    return registration, [selected]
+
+
+def _require_canary_held(result: Record, label_name: str) -> None:
+    require(
+        result["decision"] == "held"
+        and result["registration"] is None
+        and result["file_selection"] == []
+        and result["acquisition_authorised"] is False
+        and result["scientific_admission"] is False,
+        f"{label_name} was not held cleanly",
+    )
+
+
+def run_rv_a1_canary(
+    source_revision: str,
+    output_path: Path | None = None,
+    *,
+    repository_root: Path = ROOT,
+) -> Record:
+    """Execute the bounded read-only RV-A1 replay canary and return its canonical receipt."""
+    revision = sha(source_revision, 40)
+    by_accession = resolve_registered_rare_disease_reference(
+        {"kind": "accession", "value": RV_A1_ACCESSION},
+        RV_A1_ACCESSION,
+        RV_A1_EVIDENCE_SHA256,
+        repository_root=repository_root,
+    )
+    by_url = resolve_registered_rare_disease_reference(
+        {"kind": "provider_url", "value": RV_A1_PROVIDER_URL},
+        RV_A1_ACCESSION,
+        RV_A1_EVIDENCE_SHA256,
+        repository_root=repository_root,
+    )
+    reg_accession, files_accession = _require_canary_match(by_accession, "manual_accession")
+    reg_url, files_url = _require_canary_match(by_url, "provider_url")
+    require(
+        reg_accession == reg_url
+        and files_accession == files_url
+        and by_accession["canonical_identity"] == by_url["canonical_identity"],
+        "manual accession and provider URL did not converge",
+    )
+
+    matching_observation: Record = {
+        "source": "geo",
+        "accession": RV_A1_ACCESSION,
+        "version": None,
+        "source_metadata": {"metadata_updated_at": RV_A1_EDITION},
+        "source_receipt_id": "invented-source-receipt",
+        "record_id": "invented-observation",
+        "selection": "candidate",
+        "rights_status": "unverified",
+        "file_availability": "unverified",
+        "scientific_admission": False,
+    }
+    by_searchright_match = resolve_registered_rare_disease_reference(
+        {"kind": "searchright", "observation": matching_observation},
+        RV_A1_ACCESSION,
+        RV_A1_EVIDENCE_SHA256,
+        repository_root=repository_root,
+    )
+    reg_sr, files_sr = _require_canary_match(by_searchright_match, "searchright_matching")
+    require(
+        reg_sr == reg_accession
+        and files_sr == files_accession
+        and by_searchright_match["canonical_identity"] == by_accession["canonical_identity"],
+        "matching synthetic Searchright fixture did not converge",
+    )
+
+    mismatched_observation: Record = {
+        **matching_observation,
+        "source_metadata": {"metadata_updated_at": "different edition"},
+    }
+    by_searchright_mismatch = resolve_registered_rare_disease_reference(
+        {"kind": "searchright", "observation": mismatched_observation},
+        RV_A1_ACCESSION,
+        RV_A1_EVIDENCE_SHA256,
+        repository_root=repository_root,
+    )
+    _require_canary_held(by_searchright_mismatch, "searchright_mismatched")
+
+    unknown_url = resolve_registered_rare_disease_reference(
+        {"kind": "provider_url", "value": "https://example.invalid"},
+        RV_A1_ACCESSION,
+        RV_A1_EVIDENCE_SHA256,
+        repository_root=repository_root,
+    )
+    _require_canary_held(unknown_url, "unknown_url")
+
+    try:
+        resolve_registered_rare_disease_reference(
+            {"kind": "accession", "value": RV_A1_ACCESSION},
+            RV_A1_ACCESSION,
+            "f" * 64,
+            repository_root=repository_root,
+        )
+    except ValueError as exc:
+        tampered_reason = str(exc)
+    else:
+        raise ValueError("tampered evidence digest was not rejected")
+
+    receipt: Record = {
+        "schema_version": 1,
+        "record_type": "rv_a1_canary_receipt",
+        "status": "rv_a1_canary_verified",
+        "source_revision": revision,
+        "accession": RV_A1_ACCESSION,
+        "provider_url": RV_A1_PROVIDER_URL,
+        "evidence_sha256": RV_A1_EVIDENCE_SHA256,
+        "rights_registry_pointer": RV_A1_RIGHTS_POINTER,
+        "registration_id": RV_A1_REGISTRATION_ID,
+        "manifest_sha256": RV_A1_MANIFEST_SHA256,
+        "selected_file_bytes": RV_A1_FILE_BYTES,
+        "selected_file_sha256": RV_A1_FILE_SHA256,
+        "synthetic_fixture_note": RV_A1_SYNTHETIC_FIXTURE_NOTE,
+        "checks": {
+            "manual_accession": {
+                "decision": by_accession["decision"],
+                "reason": by_accession["reason"],
+                "canonical_identity": by_accession["canonical_identity"],
+                "rights_registry_pointer": by_accession["rights_registry_pointer"],
+                "registration_id": reg_accession["id"],
+                "selected_file_count": len(files_accession),
+                "acquisition_authorised": by_accession["acquisition_authorised"],
+                "scientific_admission": by_accession["scientific_admission"],
+            },
+            "provider_url": {
+                "decision": by_url["decision"],
+                "reason": by_url["reason"],
+                "canonical_identity": by_url["canonical_identity"],
+                "rights_registry_pointer": by_url["rights_registry_pointer"],
+                "registration_id": reg_url["id"],
+                "selected_file_count": len(files_url),
+                "acquisition_authorised": by_url["acquisition_authorised"],
+                "scientific_admission": by_url["scientific_admission"],
+            },
+            "searchright_matching": {
+                "synthetic_fixture": True,
+                "not_newly_received_producer_observation": True,
+                "decision": by_searchright_match["decision"],
+                "reason": by_searchright_match["reason"],
+                "canonical_identity": by_searchright_match["canonical_identity"],
+                "observation_identity": by_searchright_match["observation_identity"],
+                "registration_id": reg_sr["id"],
+                "selected_file_count": len(files_sr),
+                "acquisition_authorised": by_searchright_match["acquisition_authorised"],
+                "scientific_admission": by_searchright_match["scientific_admission"],
+            },
+            "searchright_mismatched": {
+                "synthetic_fixture": True,
+                "not_newly_received_producer_observation": True,
+                "decision": by_searchright_mismatch["decision"],
+                "reason": by_searchright_mismatch["reason"],
+                "registration": by_searchright_mismatch["registration"],
+                "selected_file_count": len(sequence(by_searchright_mismatch["file_selection"])),
+                "acquisition_authorised": by_searchright_mismatch["acquisition_authorised"],
+                "scientific_admission": by_searchright_mismatch["scientific_admission"],
+            },
+            "unknown_url": {
+                "decision": unknown_url["decision"],
+                "reason": unknown_url["reason"],
+                "registration": unknown_url["registration"],
+                "selected_file_count": len(sequence(unknown_url["file_selection"])),
+                "acquisition_authorised": unknown_url["acquisition_authorised"],
+                "scientific_admission": unknown_url["scientific_admission"],
+            },
+            "tampered_evidence_sha256": {
+                "rejected": True,
+                "error_type": "ValueError",
+                "reason": tampered_reason,
+            },
+        },
+        "acquisition_authorised": False,
+        "publication": False,
+        "scientific_admission": False,
+    }
+    if output_path is not None:
+        _write_canonical_atomic(output_path, canonical(receipt) + b"\n")
+    return receipt
+
+
 def receive(
     export_path: Path,
     export_sha256: str,
@@ -909,13 +1149,54 @@ def receive(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--export", type=Path, required=True)
-    parser.add_argument("--export-sha256", required=True)
-    parser.add_argument("--producer-revision", required=True)
-    parser.add_argument("--profile", type=Path, required=True)
-    parser.add_argument("--source-revision", required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--rv-a1-canary", action="store_true")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--export", type=Path)
+    parser.add_argument("--export-sha256")
+    parser.add_argument("--producer-revision")
+    parser.add_argument("--profile", type=Path)
+    parser.add_argument("--source-revision")
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args(argv)
+    if args.rv_a1_canary:
+        receive_args = (
+            args.export,
+            args.export_sha256,
+            args.producer_revision,
+            args.profile,
+            args.output_dir,
+        )
+        try:
+            require(
+                all(value is None for value in receive_args),
+                "--rv-a1-canary cannot be combined with receive flags",
+            )
+            source_revision = args.source_revision
+            output_path = args.output
+            if source_revision is None or output_path is None:
+                raise ValueError("--source-revision and --output are required for --rv-a1-canary")
+            receipt = run_rv_a1_canary(source_revision, output_path, repository_root=ROOT)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(json.dumps({"status": "rejected", "reason": str(exc)}))
+            return 2
+        print(json.dumps(receipt, sort_keys=True))
+        return 0
+    if args.output is not None:
+        parser.error("--output is only valid with --rv-a1-canary")
+    missing = [
+        flag
+        for flag, value in (
+            ("--export", args.export),
+            ("--export-sha256", args.export_sha256),
+            ("--producer-revision", args.producer_revision),
+            ("--profile", args.profile),
+            ("--source-revision", args.source_revision),
+            ("--output-dir", args.output_dir),
+        )
+        if value is None
+    ]
+    if missing:
+        parser.error(f"the following arguments are required: {', '.join(missing)}")
     try:
         receipt = receive(
             args.export,
