@@ -129,6 +129,21 @@ is claimed.
 
 ## A03 — universal health
 
+The [27 December local qualification][current-health] adopts the shared
+multi-gitlink check and retires the completed one-time cleanup. The six
+central tools passed on a combined local tree. Preserve the 35 remaining
+file-format findings, native tool warnings and earlier observations.
+The provider setting changed outside this local qualification. Run
+[52090791610][prior-provider] retained the single-gitlink failure and a
+separate OpenGrep disposition mismatch on the previous workflow. No
+new required context or hosted acceptance follows from this preview.
+
+[prior-provider]:
+  https://github.com/edithatogo/rare-venomics/actions/runs/52090791610
+
+[current-health]:
+  ../../../research/qualification/universal-health-2026-12-27/README.md
+
 The accepted central six-tool universal-health route remains in place. The
 15 December continuation resolves the earlier ALint identity/download gap:
 `zeropier/alint` is the transferred `asamarts/alint` project. The pinned signed

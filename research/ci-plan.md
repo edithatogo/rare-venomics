@@ -39,7 +39,7 @@ or changed tools fail.
 | Development Python / uv | 3.15.2 / 0.13.15 | [Verifier](../scripts/verify.py), [CI](../.github/workflows/ci.yml), [hook](../scripts/hooks.py) |
 | Rust | 1.95.0 | [Bootstrap](../scripts/bootstrap.py), [toolchain](../rust-toolchain.toml) |
 | cargo-llvm-cov / cargo-audit | 0.8.7 / 0.23.0 | Bootstrap |
-| Gitleaks / actionlint | 8.30.1 / 1.7.12 | Bootstrap |
+| Gitleaks / actionlint | 8.30.1 / kjanat 1.17.1 | Bootstrap |
 | Ruff / Pyright | 0.15.13 / 1.1.414 | [Python project](../tools/hf-release/pyproject.toml) and frozen lock |
 | coverage / diff-cover | 7.18.0 / 11.0.5 | Python project and frozen lock |
 | pip-audit | 2.10.1 | Python project and frozen lock |

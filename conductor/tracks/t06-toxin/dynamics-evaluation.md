@@ -116,7 +116,7 @@ the existing research boundaries.
 
 [kp]: ../../work-packages/WP-T06-KINETIC-IDENTIFIABILITY-01.json
 [kin]: ../../../scripts/t06_kinetic_identifiability.py
-[m]:/research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json#https://internal
+[m]: ../../../research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json
 [lt]: ../../../research/language-dependency-triage.md
 [cc]: ../../capability-crosswalk.md
 [mosim]: https://arxiv.org/html/2504.07095v1

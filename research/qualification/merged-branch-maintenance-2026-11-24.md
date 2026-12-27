@@ -2,7 +2,7 @@
 
 The owner expressly requested pruning after verified integration. The native
 GitHub connector does not expose a branch-deletion operation. The [bounded
-trusted-main job](../../.github/workflows/prune-merged-20261124.yml) addresses
+trusted-main job][archived-job] addresses
 that existing maintenance task without broadening PR CI permissions or
 installing a standing privileged automation.
 
@@ -196,3 +196,16 @@ the bounded homepage and historical merged-ref maintenance increment.
 Unlisted and superseded refs remain retained. T00's conditional
 official-device milestone and each stream's scientific admission
 remain open.
+
+## 27 December 2026 — retain the completed operation as evidence
+
+The December maintenance finished on 7 December. Later workflow edits
+triggered the same allowlist again on 10 and 20 December. The final
+[workflow source][archived-job] is now a plain-text test fixture. Its
+SHA-256 matches the version at commit
+`4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7`. The historical run links,
+prior scope and outcomes above are unchanged. A future operation requires
+a new bounded decision. This change requests no ref deletion.
+
+[archived-job]:
+  universal-health-2026-12-27/prior-source/prune-merged-20261124.yml.txt

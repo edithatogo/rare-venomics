@@ -1,6 +1,6 @@
 # Proposed howfairis parser compatibility build
 
-Status: **unqualified detached candidate** for the existing root/fair_hub owner of
+Status: **unqualified detached candidate** for the root/fair_hub owner of
 WP-ASSURANCE-01 / A04 and issue #465. No runtime or lock has been switched.
 
 ## Source identity and scope
