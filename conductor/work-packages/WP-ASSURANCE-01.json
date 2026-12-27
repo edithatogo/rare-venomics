@@ -88,7 +88,8 @@
     "research/qualification/assurance-markdown-repair-2026-12-27/list-style-followup.json",
     "research/qualification/assurance-markdown-repair-2026-12-27/spelling-followup.json",
     "research/qualification/assurance-markdown-repair-2026-12-27/accepted-main-reconciliation.json",
-    "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json"
+    "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json"
   ],
   "writers": [
     {
@@ -235,7 +236,6 @@
         "CHANGELOG.md",
         ".bestpractices.json",
         "research/software-assurance.md",
-        "conductor/tracks/t00-assurance/plan.md",
         "conductor/tracks/t00-assurance/index.md",
         "research/qualification/assurance-followthrough-2026-12-16/README.md",
         "research/qualification/assurance-followthrough-2026-12-16/review.json",
@@ -254,7 +254,6 @@
         "scripts/triage_observer.py",
         "scripts/tests/test_triage_observer.py",
         "conductor/triage-policy.json",
-        ".github/workflows/a07-operational-telemetry.yml",
         "research/repository-decision-support.md",
         "research/qualification/repository-decision-support-2026-12-17/",
         "research/qualification/repository-routing-2026-12-17/",
@@ -266,7 +265,6 @@
         ".github/workflows/assurance-deterministic-gates.yml",
         "tools/hf-release/pipeline.py",
         "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json",
-        "tools/assurance-fair/howfairis-compat/README.md",
         "tools/assurance-fair/howfairis-compat/build_derivative.py",
         "tools/assurance-fair/howfairis-compat/howfairis-docutils.patch",
         "tools/assurance-fair/howfairis-compat/source-derivative-receipt.json",
@@ -728,6 +726,21 @@
     },
     {
       "kind": "implementation",
+      "path": ".github/actionlint.yaml",
+      "sha256": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_actionlint_self_repository.py",
+      "sha256": "8386af690fb6beccc6af2376da4c1734d18ca8863f3c24c62a15d3986f723908"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/ci-plan.md",
+      "sha256": "082b46d17e6073a2a56b8ac36f714b6ad944bf7ffb3eb7ba8551190eafa61abe"
+    },
+    {
+      "kind": "implementation",
       "path": ".github/health-immutable-markdown.json",
       "sha256": "02854a4e4f3bfb6040412029aa945240c79603e9eb9002c9f72a3b4140c01bed"
     },
@@ -765,6 +778,11 @@
       "kind": "acceptance",
       "path": "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
       "sha256": "675e84de24db900ff0546005ad95cf2343f6119e61caf6a247f0603c417b15e2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
+      "sha256": "6d506f7a91edef36a93f09544ba0e27926ff750eaf01d2e8229bd0d88cf66e46"
     }
   ],
   "exclusions": [
@@ -841,6 +859,8 @@
     "Received #505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, tree cc9d48768fd2c66b9b9251949a1a8fd018f7d225. Verified 14 changed blobs and Strict runs 52073312439 and 52075173471. Recorded advisory run 52075612067 after the blind inputs were frozen. No training, new model authority, prospective validation, automatic actions or eligibility changes. The long-record rule is a retrieval limit only.",
     "Received the advisory package fix and public comparison in PR #507 at 444a1a1a0ef3c52787e350ed93b3db7f1516e482, tree a3849efb8021411bfc115d402a8f5d4d2599713a. Strict runs 52084955526 and 52086380543 and 13 changed blobs were verified. The controlled panel informs an advisory decision only. Transfer the three active package records to the T09 integrator for serial reconciliation of issue #461.",
     "27 December 2026 Wave 2: .github/workflows/repository-assurance.yml updated to pin repository-standards 94fc9496757c356bb6a8d1cd2036b7bae0939327 (multi-gitlink universal-health declaring conductor and ponytail, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4656eeb75447c7c5f701826a5b9410e79. Re-enablement verified live on PR before any WP-A07-FIXED-WINDOW-01 transition.",
-    "27 December 2026 bounded receiving repair: the existing root integrator serially receives formatting-only contributions for twelve active guides, including the T07 plan without PR511 additions. Preserve six independently classified historical reports at exact bytes through the existing immutable-Markdown mechanism, retaining all 95 prior declarations. Source f4e42294b50af9991813bb69b588f4684a2484d7 and T07 contribution 5e0951c5a6a863bc8deaa348c96b243ca376ea27 remain exact review boundaries. Refresh only seven current T08/T09 guide hashes; historical review bindings remain unchanged. No workflow, linter configuration, central action, source rights, release selection or scientific state changes. Actual current-base hosted gates and receiving remain required."
+    "The medallion integrator receives this shared assurance update on the Wave 2 candidate. The three updated implementation hashes are distinct from historical evidence and the actual hosted results must be checked separately.",
+    "27 December 2026 bounded receiving repair: the existing root integrator serially receives formatting-only contributions for twelve active guides, including the T07 plan without PR511 additions. Preserve six independently classified historical reports at exact bytes through the existing immutable-Markdown mechanism, retaining all 95 prior declarations. Source f4e42294b50af9991813bb69b588f4684a2484d7 and T07 contribution 5e0951c5a6a863bc8deaa348c96b243ca376ea27 remain exact review boundaries. Refresh only seven current T08/T09 guide hashes; historical review bindings remain unchanged. No workflow, linter configuration, central action, source rights, release selection or scientific state changes. Actual current-base hosted gates and receiving remain required.",
+    "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation."
   ]
 }

@@ -19,6 +19,8 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_ENGINE_BYTES = 1024 * 1024
+# One fast retry, then give a saturated provider time to recover.
+ENGINE_BACKOFF_SECONDS = (1, 120)
 LOCK_PATH = "conductor/context-engine.json"
 MANIFEST_PATH = "conductor/work-packages.json"
 DAG_PATH = "conductor/dependencies.json"
@@ -90,14 +92,14 @@ def install_engine(root: Path) -> Path:
             break
         except HTTPError as error:
             error.close()
-            if error.code != 503 or retries == 2:
+            if error.code != 503 or retries == len(ENGINE_BACKOFF_SECONDS):
                 raise
             # Do not retry early on a long or unrecognised provider wait.
             waits = error.headers.get_all("Retry-After", ["0"])
             if len(waits) != 1 or not re.fullmatch(r"[0-5]", waits[0]):
                 raise
+            delay = max(ENGINE_BACKOFF_SECONDS[retries], int(waits[0]))
             retries += 1
-            delay = max(retries, int(waits[0]))
             print(f"Context engine HTTP 503. Retrying in {delay}s.", file=sys.stderr)
             time.sleep(delay)
     target.parent.mkdir(parents=True, exist_ok=True)

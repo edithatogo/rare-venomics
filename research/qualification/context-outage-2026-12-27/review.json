@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "context-outage-2026-12-27",
+  "candidate_revision": "91f0854040c18613a7b5fb8cbc4236cf2dbb8b5e",
+  "base_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    "scripts/repo_context.py": "5897b7aeda16b74d22e6460f863d9a8485984f6b82272964a87b7d8b9bf2bd67",
+    "scripts/tests/test_repo_context.py": "2fcb550ab4cea92ef8d04abd9a278f4e67797162782ea37fc336a341e4433b6d"
+  },
+  "tracked_diff_sha256": "60b7812c05b1961378e8bd1c98d9df1d6595f74645e278e9a456d450eed23300",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Static review of the source patch, tests, measurements and time limits."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static review of the three requests, fixed identity, eligibility and atomic installation."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Read the two provider attempts and the failed publisher gate. Ran the deterministic clock regression before and after the change."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R04-B01",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Could a short period of HTTP 503 responses exhaust all requests?",
+      "evidence": "scripts/tests/test_repo_context.py",
+      "observation": "The old calls at zero, one and three seconds failed. A separately started attempt installed the same pinned engine about 109 seconds later.",
+      "interpretation": "The earlier delays were too short for this trace. Its exact recovery time is unknown.",
+      "recommended_action": "Keep the first fast retry and delay the last permitted request by two minutes. Simulate an unavailable service through the 109th second.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-B01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Could a slower request grant new authority?",
+      "evidence": "scripts/repo_context.py",
+      "observation": "The URL, engine lock, two-retry limit, response closure, byte checks and atomic replacement stay fixed. The final permitted response can still contain bad bytes.",
+      "interpretation": "Timing alone cannot qualify returned content or bypass Strict.",
+      "recommended_action": "Check that wrong bytes after the maximum wait leave no cache. Preserve unsupported Retry-After outcomes and other HTTP failures.",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-B02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Does the observed second attempt prove automatic recovery?",
+      "evidence": "qualification.json",
+      "observation": "The later Strict and publication runs are separate attempts.",
+      "interpretation": "An outage can persist past all three permitted requests.",
+      "recommended_action": "Keep the prior receipt and qualify the new source separately. Claim only the simulated timing result.",
+      "status": "held"
+    }
+  ],
+  "scope": "T00 Strict installation of the locked Conductor reader before the Bronze eligibility check.",
+  "evidence": [
+    "qualification.json",
+    "README.md",
+    "scripts/tests/test_repo_context.py"
+  ],
+  "decision": "Both independent reviewers cleared the bounded retry change. The earlier attempt remains failed. Read the hosted run and Bronze receipts for each new revision.",
+  "adversarial_findings": [
+    "Both short waits can expire during the same outage.",
+    "A valid status after the longest wait need not have valid bytes."
+  ],
+  "strongest_alternative_explanation": "Provider service may have returned at any time after the failed attempt. Time alone cannot establish that the same job would have recovered.",
+  "attempted_falsification": [
+    "A fake provider remained unavailable for 109 seconds of simulated time. The prior implementation failed.",
+    "Duplicate and long server instructions, a wrong status, exhausted requests and altered content all retained failure outcomes."
+  ],
+  "decision_impact": "Request authority and final verification remain unchanged. A fresh ordinary run tests integration. A live outage is not induced.",
+  "limitations": [
+    "No upper bound on the service outage. A socket timeout does not bound total elapsed time.",
+    "No retries of byte verification, failing CI checks, uploads or publication. No transfer or scientific approval."
+  ]
+}

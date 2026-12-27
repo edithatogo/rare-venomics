@@ -108,16 +108,9 @@ class ActualRepositoryAuditTests(unittest.TestCase):
         }
         self.assertEqual({lf["path"] for lf in receipt["lockfiles"]}, set(expected_lock_counts))
 
-        finding_triples = {(f["code"], f["path"], f["subject"]) for f in receipt["findings"]}
-        self.assertIn(
-            (
-                "checkout_persist_credentials_not_false",
-                ".github/workflows/prune-merged-20261124.yml",
-                "job:prune",
-            ),
-            finding_triples,
-        )
-        self.assertFalse(any(code == "missing_harden_runner" for code, _, _ in finding_triples))
+        self.assertGreater(summary["checkout_steps"], 0)
+        self.assertEqual(summary["checkout_steps"], summary["checkout_persist_credentials_false"])
+        self.assertEqual(receipt["findings"], [])
 
         for lf in receipt["lockfiles"]:
             actual_sha = hashlib.sha256((REPO_ROOT / lf["path"]).read_bytes()).hexdigest()

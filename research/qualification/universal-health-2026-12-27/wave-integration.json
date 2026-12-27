@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "base": "43940f84ddb10a487c51e3c16087279de9330faf",
+  "incoming": "5295324c9b7d3dd90c51013abae1baf1c218bd6b",
+  "prior_candidate": "65ec682c485378fbdeaab1f6f17f00cab8548f11",
+  "engineering_tree": "cca0cae0c0bcd102b8a421cc7cb13dc34718c9c6",
+  "incoming_files_retained": {
+    ".github/workflows/a07-operational-telemetry.yml": "41a7558e53c7d4ee356608ecc17f43231acf1141ff29d6e3919be1c616d8fe54",
+    ".github/workflows/merge-conflict-reconcile.yml": "a6320f222d4d19d422b58c7c9ad02194bf49490da6f3ca76ee34863433b18da8",
+    ".github/opengrep-reviewed-findings.json": "4635bd3d8340e0a9844c6dc83aaa11640c61ac861cde6fe0c0d4fabe1215977f",
+    ".github/workflows/repository-assurance.yml": "c4b4f0cacc5101f5c62d81cdb3babe57ec0ac8182c2330c90bc7fc02e130a0b1"
+  },
+  "cache_mode": "none",
+  "historical_parser": "research/qualification/universal-health-2026-12-27/prior-source/actionlint-5295324.yaml.txt",
+  "incoming_parser_sha256": "6e3aac8c7c5832f4c3b4193efb1ee7005a1c632af006f52f2ee8bcd6fd9cf190",
+  "active_parser_sha256": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103",
+  "old_reviewed_inventory_sha256": "3ee998997612c314e215c36e0b32f17e3626af23b3410b0aaaf190796755090e",
+  "unchanged_file_inventory": 15,
+  "unchanged_disposition_count": 3,
+  "additional_exemptions": 0,
+  "analysis_errors": 0,
+  "reviewed_source_comparisons": [
+    {
+      "run_id": 52089638788,
+      "artifact_id": 17967669862,
+      "artifact_name": "opengrep-identities-9275853ed0e3556496337f3389f8622bf518ce23-52089638788-1",
+      "provider_job": 161065340756,
+      "head": "65ec682c485378fbdeaab1f6f17f00cab8548f11",
+      "source": "9275853ed0e3556496337f3389f8622bf518ce23",
+      "event": "pull_request",
+      "archive_sha256": "4b47821ab78ddfb3869e4b99922c825ce1b025fd9351394d4b865da350bb38a2",
+      "bytes": 1905,
+      "receipt_sha256": "6b426b213468076b4ecfc3bb5a45e49d677998fe6cd58e5e0e8e62c1f11367dd"
+    },
+    {
+      "run_id": 52090791610,
+      "artifact_id": 17968970806,
+      "artifact_name": "opengrep-identities-43940f84ddb10a487c51e3c16087279de9330faf-52090791610-1",
+      "provider_job": 161069092727,
+      "head": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "source": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "event": "push",
+      "archive_sha256": "453247709d88190efa13709768b0d29936affcf6fcc2a4d92f55635f402c7cff",
+      "bytes": 1904,
+      "receipt_sha256": "f03ca1048612536c2d5f4ae8a738011f9a7ff5687bda43c50a6595af5309bfe3"
+    },
+    {
+      "run_id": 52093074415,
+      "artifact_id": 17969995257,
+      "artifact_name": "opengrep-identities-73db5bfdb54dd67eb089bf78ded8208106586ec4-52093074415-1",
+      "provider_job": 161076306235,
+      "head": "8911d2084453bd0391335fdf2ac1f270828915d3",
+      "source": "73db5bfdb54dd67eb089bf78ded8208106586ec4",
+      "event": "pull_request",
+      "archive_sha256": "c928921b9b415a9d3cb663107d7a9e5e42a9d2449969cfe8e93d1a6501eb5593",
+      "bytes": 1905,
+      "receipt_sha256": "019d4c22de18218b8e93dd3f18fb4d0220deae0959b4b4f8f409c78adc970823"
+    }
+  ],
+  "provenance": {
+    "integrated_from": "65ec682c485378fbdeaab1f6f17f00cab8548f11",
+    "jobs": {
+      "hosted-silver": 161049084360,
+      "strict-gate": 161048955174
+    },
+    "source": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+    "verified_archive_commit": "b7f2229cf78d78644087c0ac40074fa8e7da0734",
+    "publisher_objects": 7,
+    "publisher_member_checks": 25,
+    "compared_publisher_fields": 13,
+    "replayed_canaries": [
+      52055570390,
+      52080559402
+    ],
+    "new_hub_write": false,
+    "scientific_admission": false,
+    "participant_measurements": false,
+    "checked_before_workflow_revision": "aadcb21bdc911b01bd9d4d399c993ae84ce06ebd"
+  },
+  "local_checks": {
+    "previous_actionlint": "1.7.12",
+    "previous_failures": [
+      "actionlint-version",
+      "workflow-lint",
+      "harness-tests"
+    ],
+    "bootstrap_actionlint": "1.17.1",
+    "local_actionlint_sha256": "974ee3de12fd7cdc77c0999de53aeab096aad9d002f9a87f168415a813d8e3e1",
+    "focused": 61,
+    "shared_health": 6
+  },
+  "hosted_accepted": false,
+  "scientific_admission": false,
+  "publication": false
+}

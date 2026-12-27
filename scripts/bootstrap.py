@@ -46,9 +46,9 @@ NATIVE_TOOLS = {
         "061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae",
     ),
     "actionlint": (
-        "1.7.12",
-        "rhysd/actionlint",
-        "433028cf0ba3c42163ea1a668dedce30fcdbe84fe912b1a5e288c006eab8a4f5",
+        "1.17.1",
+        "kjanat/actionlint",
+        "c6c7ddfbcce899c35bfc44a903c76df457c838d3e2a19ab149ee26459f09ed85",
     ),
 }
 

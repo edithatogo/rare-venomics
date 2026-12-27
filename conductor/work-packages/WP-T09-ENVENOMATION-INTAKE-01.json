@@ -111,7 +111,8 @@
     "research/qualification/assurance-markdown-repair-2026-12-27/spelling-followup.json",
     "research/qualification/assurance-markdown-repair-2026-12-27/accepted-main-reconciliation.json",
     "research/qualification/assurance-markdown-repair-2026-12-27/active-guide-followup.json",
-    "research/qualification/pxd016503-byte-qualification-2026-12-27/format-followup.json"
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/format-followup.json",
+    "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json"
   ],
   "writers": [
     {
@@ -154,7 +155,6 @@
         "tools/hf-release/pride_search_evidence.py",
         "scripts/ena_source_inventory.py",
         "scripts/tests/test_ena_source_inventory.py",
-        ".github/workflows/repository-assurance.yml",
         "scripts/dataset_backup_inventory.py",
         "scripts/tests/test_dataset_backup_inventory.py",
         "scripts/medallion_live_checks.py",
@@ -181,13 +181,9 @@
         "research/registries/discovery-intake-latest.json",
         "scripts/bronze_study_check.py",
         "scripts/tests/test_bronze_study_check.py",
-        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         ".github/workflows/rare-disease-foundations.yml",
         "research/releases/2026-12-26-bronze-inventory/",
         ".github/workflows/v01-public-source.yml",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/qisu-context-2026-12-27/README.md",
         "research/qualification/qisu-context-2026-12-27/qualification.json",
         "research/qualification/qisu-context-2026-12-27/review.json",
@@ -621,11 +617,6 @@
       "sha256": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"
     },
     {
-      "kind": "implementation",
-      "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "d87601a1805c227ab8a27cbf2454942593c8d54f9675b74949c4931f81686456"
-    },
-    {
       "kind": "execution",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json",
       "sha256": "78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"
@@ -707,18 +698,8 @@
     },
     {
       "kind": "implementation",
-      "path": "scripts/acquisition_batch.py",
-      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
-    },
-    {
-      "kind": "implementation",
       "path": "scripts/tests/test_acquisition_batch.py",
       "sha256": "9c3cd5d54cf33432a4e8977a12942b806109179831eb08c456a8c89143e329c4"
-    },
-    {
-      "kind": "implementation",
-      "path": "scripts/pmc_supplement_members.py",
-      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
     },
     {
       "kind": "implementation",
@@ -927,6 +908,21 @@
     },
     {
       "kind": "implementation",
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "sha256": "d87601a1805c227ab8a27cbf2454942593c8d54f9675b74949c4931f81686456"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/acquisition_batch.py",
+      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/pmc_supplement_members.py",
+      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
+    },
+    {
+      "kind": "implementation",
       "path": "scripts/bronze_source_inventory.py",
       "sha256": "7b5823547daeea4871d27227f4319a78dbcce089f863aa8cc1e6a5c0324792f3"
     },
@@ -999,6 +995,11 @@
       "kind": "acceptance",
       "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/format-followup.json",
       "sha256": "7b4f177bc6ecdcae86d99cc9d48891c8971eee60a1429a18a97cac72a24c3fe3"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
+      "sha256": "6d506f7a91edef36a93f09544ba0e27926ff750eaf01d2e8229bd0d88cf66e46"
     }
   ],
   "exclusions": [
@@ -1062,10 +1063,13 @@
     "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds.",
     "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
     "QISU is one of 40 public catalogue entries under #461 and cannot change the fixed 18-source denominator under #398. No publishing, participant processing, linkage, resource substitution, contact disclosure, release approval or inference. The previous T09 candidate #493 and the shared publisher retain their original scope. New ownership is limited to these inputs and the three affected package records.",
+    "Transfer the repository health declaration and T07 record to the medallion integrator for the shared health repair. Do not change the provider workflow setting. Source and scientific gates remain unchanged.",
+    "Received PR #508 at 43940f84ddb10a487c51e3c16087279de9330faf, tree 50180cb2ff03ae3eb8c9c75464194797b550c4bf. Verified PR Strict 52089354556, main Strict 52090791268 and all nine changed blobs. The separate QISU review 52092916707 received two catalogue responses but could not confirm the edition. Neither workbook was requested. No publication or admission.",
     "27 December 2026 continuation: the existing T09/root writer retains its inventory, acquisition, PMC coupling, QISU, discovery workflow, tests and T09 record. Reserve only the new fixed-source qualification directory. No T08 reconciliation directory, peer package record, assurance workflow, release manifest, pipeline or scientific consumer is changed. Preserve every historical receipt and the separate ownership and acceptance boundaries of active PRs 509, 510 and 511.",
     "27 December 2026 receiving continuation: PR 509 merged at b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8. Its candidate Strict passed while Universal Health retained document failures. Integrate that main revision without changing its received files. Preserve PR 512 Strict run 52094986129 (41/44; contracts, formatting and types failed) and its passing tests and patch coverage. Repair only the reported source diagnostics, current README and their evidence pins; require fresh hosted receiving evidence. Concurrent PRs 510 and 511 retain their separate ownership.",
     "27 December 2026 shared receiving repair: root refreshes only the current Bronze receiving guide, study receiving guide and coverage-note implementation hashes after formatting-only edits. Historical review and execution hashes remain unchanged. The Assurance record receives the repair of twelve guides and six exact historical Markdown declarations. This integration does not close any T09 source inventory or authorize a new publication.",
-    "27 December 2026 companion integration: the root integrator receives source 6418dec2a78470afa18984fe893b77cdb014b0d9 after independent review. All 44 previous inventory tests remain; 11 synthetic regressions are added. The discovery input description now names the README, with no workflow condition, permission or timing change. Preserve verified c409 Strict 52097863450 and native-hook 8c9af95e1e2884d48452839a85a959ceb8877457 as parent evidence. The combined source requires fresh hosted receiving. No data release is activated."
+    "27 December 2026 companion integration: the root integrator receives source 6418dec2a78470afa18984fe893b77cdb014b0d9 after independent review. All 44 previous inventory tests remain; 11 synthetic regressions are added. The discovery input description now names the README, with no workflow condition, permission or timing change. Preserve verified c409 Strict 52097863450 and native-hook 8c9af95e1e2884d48452839a85a959ceb8877457 as parent evidence. The combined source requires fresh hosted receiving. No data release is activated.",
+    "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation."
   ],
-  "pull_request": null
+  "pull_request": 512
 }
