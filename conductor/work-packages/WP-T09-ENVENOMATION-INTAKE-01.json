@@ -590,7 +590,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "950be865d64b275c1c8ea72c45180a7dfed6d93991ed7427a290edeefca35a9f"
+      "sha256": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"
     },
     {
       "kind": "implementation",
@@ -655,7 +655,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_silver_workflow.py",
-      "sha256": "d8499ee87ca87c1cc92cff4c4ef3b51b568620d2b16ad2f35b2c73cc9ae24481"
+      "sha256": "9ac3b91386ce142ed2814574f33c989a73b6375ffda8b5f2a81f86f14bed88d4"
     },
     {
       "kind": "implementation",
@@ -940,7 +940,8 @@
     "After PR 492, root receives the source inventory solely for the three Bronze file entries. No assurance configuration, finding disposition, workflow permission or prerequisite changes.",
     "26 December 2026 Package 2 serial handoff (rebased onto PR 493 d566ee64): root transfers WP-T08, WP-T09, conductor/dependencies.json, conductor/tracks.md, conductor/tracks/t08-graphrag-factorial/plan.md, conductor/work-packages/WP-ASSURANCE-01.json, and research/qualification/bronze-backup-reconciliation-2026-12-19/ to WP-T08-MEDALLION-CONTRACTS-01 to record T00.modular_workflows completion, 26 December hosted run receipts, and WP reconciliation. .github/opengrep-reviewed-findings.json remains with T09. All PR 488/493 Bronze evidence, contact-review files, and rights/private-reference holds remain intact.",
     "After PR 494, root transfers the layered graph script to T08. The original catalogue checksum, archive order, exclusion decisions and protected publication selection remain in force.",
-    "Following PR 496, root transfers only .github/opengrep-reviewed-findings.json to T08 for the Gold adapter source digest. No change to Bronze acquisition, analysis gates or reviewed findings. The shared publisher evidence also binds the new Gold dry receipt argument. All non-Gold jobs retain their original bytes."
+    "Following PR 496, root transfers only .github/opengrep-reviewed-findings.json to T08 for the Gold adapter source digest. No change to Bronze acquisition, analysis gates or reviewed findings. The shared publisher evidence also binds the new Gold dry receipt argument. All non-Gold jobs retain their original bytes.",
+    "26 December 2026 Wave 1 rebase onto PR 498: refreshes publish-hf.yml and test_silver_workflow.py digests for hosted-proteomics-silver while preserving PR 498's transfer of .github/opengrep-reviewed-findings.json to T08, all 18-source holds, contact-review disclosure_approved=false, and private-reference holds."
   ],
   "pull_request": 493
 }
