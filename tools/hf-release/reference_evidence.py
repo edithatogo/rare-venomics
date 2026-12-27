@@ -170,7 +170,7 @@ def require_approval(review: Record) -> None:
     )
 
 
-def require_source(root: Path, revision: str, upload: bool) -> None:
+def require_checkout(root: Path, revision: str) -> None:
     pipeline.hex_value(revision, 40)
     require(root.resolve() == ROOT.resolve(), "reference checkout differs")
     for module, path in (
@@ -185,14 +185,6 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
             and Path(module.__file__).resolve() == pub.local_path(root, path),
             "reference code is outside the source checkout",
         )
-    require(
-        os.environ.get("GITHUB_ACTIONS") == "true"
-        and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
-        and os.environ.get("RUNNER_OS") == "Linux"
-        and os.environ.get("GITHUB_REPOSITORY") == gate.REPOSITORY
-        and os.environ.get("GITHUB_REPOSITORY_ID") == str(gate.REPOSITORY_ID),
-        "reference qualification requires the repository hosted runner",
-    )
     head = subprocess.check_output(
         ["git", "-C", str(root), "rev-parse", "HEAD"], text=True, timeout=30
     ).strip()
@@ -209,6 +201,18 @@ def require_source(root: Path, revision: str, upload: bool) -> None:
         capture_output=True,
         timeout=30,
     )
+
+
+def require_source(root: Path, revision: str, upload: bool) -> None:
+    require(
+        os.environ.get("GITHUB_ACTIONS") == "true"
+        and os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted"
+        and os.environ.get("RUNNER_OS") == "Linux"
+        and os.environ.get("GITHUB_REPOSITORY") == gate.REPOSITORY
+        and os.environ.get("GITHUB_REPOSITORY_ID") == str(gate.REPOSITORY_ID),
+        "reference qualification requires the repository hosted runner",
+    )
+    require_checkout(root, revision)
     if upload:
         gate.require_context(revision)
         gate.require_current_source(revision, time.monotonic() + 30)
@@ -297,11 +301,7 @@ def validate_fields(directory: Path) -> Record:
     return {"denominator_rows": len(eligible), "gene_pair_rows": count, "schema_verified": True}
 
 
-def qualify(
-    archive: Path, directory: Path, manifest: pub.Manifest, *, comparison: bool = False
-) -> tuple[list[pub.Payload], Record]:
-    record = COMPARISON if comparison else SOURCE
-    source = artifact_source(record)
+def verify_carrier(archive: Path, record: Record) -> None:
     pub.verify_file(
         archive,
         cast(
@@ -314,6 +314,14 @@ def qualify(
             },
         ),
     )
+
+
+def qualify(
+    archive: Path, directory: Path, manifest: pub.Manifest, *, comparison: bool = False
+) -> tuple[list[pub.Payload], Record]:
+    record = COMPARISON if comparison else SOURCE
+    source = artifact_source(record)
+    verify_carrier(archive, record)
     with zipfile.ZipFile(archive) as zipped:
         items = zipped.infolist()
         require(
@@ -434,11 +442,7 @@ def require_comparison(root: Path, revision: str) -> None:
     gate.require_current_source(revision, time.monotonic() + 30)
 
 
-def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
-    """Check public producer evidence only. This route cannot build or commit a release."""
-    require_comparison(root, revision)
-    work = pub.local_path(work.absolute().parent, work.name)
-    require_empty_work(root, work)
+def inspection_manifest(root: Path, receipt: Record) -> pub.Manifest:
     raw = pub.local_path(root, MANIFEST_PATH).read_bytes()
     manifest, review = read_contract(
         raw,
@@ -446,13 +450,55 @@ def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
         pub.local_path(root, NOTICE_PATH).read_bytes(),
     )
     receipt.update(
-        publication=False,
-        private_archive_verified=False,
         original_artifact_id=SOURCE["artifact_id"],
-        compared_artifact=COMPARISON,
         review_decision=review["decision"],
         manifest_sha256=pipeline.digest(raw),
     )
+    return manifest
+
+
+def member_records(payloads: list[pub.Payload]) -> list[Record]:
+    return [
+        {"name": Path(p.path_in_repo).name, "size_bytes": p.size_bytes, "sha256": p.sha256}
+        for p in payloads
+    ]
+
+
+def private_readback(root: Path, work: Path, revision: str, archive: Path, receipt: Record) -> None:
+    """Read a retained ZIP in place in approved private storage. Never acquire or publish."""
+    receipt.update(publication=False, private_archive_verified=False, transfer_credit=0)
+    require(not os.getenv("GITHUB_ACTIONS") and not os.getenv("CI"), "private readback in CI")
+    require_checkout(root, revision)
+    archive = pub.local_path(archive.absolute().parent, archive.name)
+    require(not archive.resolve().is_relative_to(root.resolve()), "archive inside checkout")
+    work = pub.local_path(work.absolute().parent, work.name)
+    require_empty_work(root, work)
+    manifest = inspection_manifest(root, receipt)
+    work.mkdir(mode=0o700)
+    try:
+        payloads, _ = qualify(archive, work / "selected", manifest)
+        verify_carrier(archive, SOURCE)
+        require_checkout(root, revision)
+    finally:
+        shutil.rmtree(work)
+    receipt.update(
+        status="private_readback_verified",
+        private_archive_verified=True,
+        checked_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        archive_sha256=SOURCE["sha256"],
+        archive_size_bytes=SOURCE["size_bytes"],
+        unique_members_crc_verified=SOURCE["member_count"],
+        members=member_records(payloads),
+    )
+
+
+def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
+    """Check public producer evidence only. This route cannot build or commit a release."""
+    require_comparison(root, revision)
+    work = pub.local_path(work.absolute().parent, work.name)
+    require_empty_work(root, work)
+    manifest = inspection_manifest(root, receipt)
+    receipt.update(publication=False, private_archive_verified=False, compared_artifact=COMPARISON)
     work.mkdir(mode=0o700)
     try:
         payloads, checks = receive_carrier(work, manifest, comparison=True)
@@ -461,10 +507,7 @@ def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
             status="comparison_verified",
             member_checks=checks,
             resource_table_sha256=RESOURCE_SHA256,
-            members=[
-                {"name": Path(p.path_in_repo).name, "size_bytes": p.size_bytes, "sha256": p.sha256}
-                for p in payloads
-            ],
+            members=member_records(payloads),
         )
     finally:
         shutil.rmtree(work)
@@ -575,8 +618,18 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--upload", action="store_true")
     mode.add_argument("--compare-run", choices=[str(COMPARISON["run_id"])])
+    mode.add_argument(
+        "--private-readback",
+        type=Path,
+        metavar="ZIP",
+        help="Offline verification of an owner-retained copy in an approved private environment",
+    )
     args = parser.parse_args(argv)
     destination = receipt_path(args.receipt, args.work)
+    if args.private_readback is not None and destination.is_relative_to(
+        args.private_readback.resolve()
+    ):
+        return 1
     receipt: Record = {
         "schema_version": 1,
         "status": "failed",
@@ -588,7 +641,9 @@ def main(argv: list[str] | None = None) -> int:
         "whole_archive_publication": False,
     }
     try:
-        if args.compare_run:
+        if args.private_readback is not None:
+            private_readback(ROOT, args.work, args.source_revision, args.private_readback, receipt)
+        elif args.compare_run:
             compare(ROOT, args.work, args.source_revision, receipt)
         else:
             preserve(ROOT, args.work, args.source_revision, args.upload, receipt)

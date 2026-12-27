@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive the RV-A1 review canary, proteomics Silver route and contact-review evidence.",
+  "objective": "Verify retained reference bytes offline and reconcile selections for all 18 Bronze sources against the earlier review.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/unblock-rva1-proteomics-contact-20261226",
+  "branch": "archive/t08-preservation-20261227",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -61,7 +61,10 @@
     "PR 495 merged at 0ac670bfe6428c835e607bea0228f6930a729487. Main run 52006308942 passed 44 checks. Run 52006373674 verified 450 decisions. Run 52010293710 verified nine graph objects at 882d65c399444fcde3c2aa14c344cd9aefd9e0b4.",
     "Verify 13 table counts and four-byte ranges on the metadata graph for four publications from six manifests. Keep 25 planned descriptors and 710 texts unchanged. Reject stale graphs and caches. Preserve mapping and scientific holds.",
     "Verify all holds and replay attempts. Keep numerical families in Actions. Rebuild the eight public files and verify immutable readback and warm reuse.",
-    "Wire RV-A1 canary, add Bothrops proteomics Silver route, and receive 51981918396 contact-review."
+    "Wire RV-A1 canary, add Bothrops proteomics Silver route, and receive 51981918396 contact-review.",
+    "Verify only the original retained carrier and the two exact members in an approved private environment. Test rejection of substituted bytes, changed checkout and CI. Keep private readback, public rights and public comparison independent. Synthetic results give no private credit.",
+    "Check the source register and its five supporting records in both Bronze receipt scopes. Preserve unknown totals, count unverified selections separately and keep T09.complete_dataset_backup open. Verify the hook, protected checks, receiving blobs and the trusted main publisher.",
+    "Account for the two publisher component declarations for PXD021561. Preserve the dated PMC census, project listing, disclosure hold and selection. Provider metadata cannot establish observed file bytes."
   ],
   "context": [
     "AGENTS.md",
@@ -86,7 +89,8 @@
     "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md",
     "research/qualification/methylation-silver-2026-12-26/implementation-review.json",
     "research/qualification/methylation-silver-2026-12-26/verified-matrices.json",
-    "research/qualification/methylation-silver-2026-12-26/publication-receiving.json"
+    "research/qualification/methylation-silver-2026-12-26/publication-receiving.json",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md"
   ],
   "writers": [
     {
@@ -208,7 +212,13 @@
         "scripts/proteomics_silver.py",
         "scripts/tests/test_proteomics_silver.py",
         "tools/hf-release/proteomics_silver_release.py",
-        "tools/hf-release/tests/test_proteomics_silver_release.py"
+        "tools/hf-release/tests/test_proteomics_silver_release.py",
+        "tools/hf-release/reference_evidence.py",
+        "tools/hf-release/tests/test_reference_evidence.py",
+        "scripts/bronze_reconcile.py",
+        "scripts/tests/test_bronze_reconcile.py",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
       ]
     },
     {
@@ -587,7 +597,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "85bd08291a81d3ee157527acd00e175235ed1ebd8d1aad8c4789d81ba21cca6f"
+      "sha256": "403ddf79855f86e3bec9983371b97a59f89fe74a66e43ad7abda1ece819b4b5b"
     },
     {
       "kind": "implementation",
@@ -767,7 +777,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "13d611b3d01ab19ede0b03c3477ab6f87a30fc77bc6cdbbec57c6be334cc15a7"
+      "sha256": "3ee998997612c314e215c36e0b32f17e3626af23b3410b0aaaf190796755090e"
     },
     {
       "kind": "execution",
@@ -778,6 +788,46 @@
       "kind": "execution",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.md",
       "sha256": "ac8d3fe3e9371b10244ed6f6b91a0ed67bd96184b4f97ab37d1dc2455dc7efc2"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/reference_evidence.py",
+      "sha256": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_reference_evidence.py",
+      "sha256": "ecbf66a9a89c596b9f036446e360fc841bd77fc52e593b60b1b5a7a02241050d"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/bronze_reconcile.py",
+      "sha256": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "sha256": "0c2107a2cdcf0133de6352dbfc4ec12948bd536dc58c770369ce10782dfd22f6"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md",
+      "sha256": "419a9a48828034c724b9181bad45c8dc50a04784f52242536e8668e544c7edcc"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-components-2026-12-27.json",
+      "sha256": "86c4548d57f818bf787e12b339673628fcb886ec763be4c597d0a42bfaea0140"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/preservation-review-2026-12-27.md",
+      "sha256": "a80a437a18896999d30fba002299b8d300685a98d86954fa70f2578ca471986d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/preservation-review-2026-12-27.json",
+      "sha256": "07467ebc8f8a30aada8f1dce74b961c9b63165408ce5a06b287fc1428b821489"
     }
   ],
   "exclusions": [
@@ -833,7 +883,9 @@
     "PR #498 on 107aea3cfcafa65968b2ce5be88b56952efb514c received all 24 changed blobs, Strict 52029752559 (44 passed), Bronze 52029752581 and Gold 52031327146. Metadata-only publication 52032522250 at Hub d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf was read back. Run 52032931186 refused overwrite and 52032944475 reused the receipt. All 450 scientific decisions remain held. No participant values or numerical families were published.",
     "Reconcile PR #500 with PR #499 on 30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517. Independent read-only R05 and R06 checks of 1cfa0628a40650321e93ca6047c0646523fce33e found the stale Gold handoff and no code conflict. This repair updates the package handoff only. Publication, live canary execution, disclosure and scientific admission remain separate.",
     "27 December 2026. Received #500 at 0bab8cfc0ede361d783a4e68c44c4a0c0db75419, exact tree fac975e0df01b2f96b1cc9b29cdc0835646eb97d. All 20 changed blobs match. PR Strict 52053901100 covered those changes plus seven unchanged T07 paths. Main Strict 52055570382 verifies the same source. RV-A1 runs 52053901131 and 52055570390 reproduced all six registration checks. This receives only the canary, reviewed Silver adapter and contact review. Preserve the two withheld files and separate rights, publication and scientific gates. Transfer both this record and WP-ASSURANCE-01.json to the assurance integrator for this handoff.",
-    "27 December 2026. Hand the reusable Python qualification workflow, four manifest callers and modular workflow test to the assurance integrator. Their six earlier hashes and Git revision are preserved in hosted-qualification-receiving-2026-12-27/synthetic.json. Current implementation hashes follow the updated files. This changes no publisher, queue, archival eligibility or scientific milestone."
+    "27 December 2026. Hand the reusable Python qualification workflow, four manifest callers and modular workflow test to the assurance integrator. Their six earlier hashes and Git revision are preserved in hosted-qualification-receiving-2026-12-27/synthetic.json. Current implementation hashes follow the updated files. This changes no publisher, queue, archival eligibility or scientific milestone.",
+    "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
+    "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance."
   ],
-  "pull_request": 500
+  "pull_request": null
 }

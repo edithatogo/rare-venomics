@@ -18,16 +18,52 @@ participant-independent, but source-specific terms for HM450.address v1.13.1
 and KYCG.HM450.Mask.20220123 have not been established. Installed package
 licences and the later 20240513 mask record do not close that dependency.
 
-The existing owner-controlled private archive receipt records preservation of
-the replacement carrier and exact member identities. No private locator is
-published here. The GitHub acquisition source expires on
-2026-12-23T13:16:03Z. The adapter has no arbitrary replacement URL, private
-Library credential, regenerated-byte fallback or whole-archive publication.
-An expired source produces a failed receipt; an already published exact release
-can instead be verified at an immutable Hub revision without downloading the
-expired carrier.
+The [19 December receipt](https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7860722137)
+records a readback from private storage. GitHub artifact 16289190101 expired
+on 23 December. [Two checks](reference-comparison-2026-12-26.json) of a
+different carrier matched both members. Neither check read the retained ZIP.
 
-## Qualification behavior
+The [January 2022 package guidance][license] covers redistribution of package
+code. The [Hub guidance from that edition][hub] explains where providers keep
+the data. Neither document grants redistribution of the EH7317 and EH7319
+resources used here. Both public holds remain in force.
+
+[license]: https://github.com/Bioconductor/pkgrevdocs/blob/2dae5c1fe7c2f6377b588dde14e60351a81a5abb/description-file.Rmd#L61-L79
+[hub]: https://github.com/Bioconductor/pkgrevdocs/blob/2dae5c1fe7c2f6377b588dde14e60351a81a5abb/non-software-packages.Rmd#L23-L30
+
+## Private readback
+
+Use only an approved private environment with a clean, reviewed checkout
+and the frozen dependencies already installed. Keep the original ZIP and
+the receipt outside the checkout. Set `OWNER_ZIP` to the retained file and
+`PRIVATE_DIR` to a private directory. Use fresh paths for the work directory
+and receipt. Keep shell tracing disabled and private paths out of public logs.
+
+~~~sh
+umask 077
+uv run --offline --frozen --project tools/hf-release --python 3.15.2 \
+  python tools/hf-release/reference_evidence.py \
+  --source-revision "$(git rev-parse HEAD)" \
+  --private-readback "${OWNER_ZIP:?}" \
+  --work "${PRIVATE_DIR:?}/readback-work" \
+  --receipt "${PRIVATE_DIR:?}/readback.json"
+~~~
+
+The adapter reads the original in place, verifies its 53,089,906 bytes and
+SHA-256 before and after inspection, checks all 102 ZIP entries and CRCs,
+and verifies both selected members against [their pins](reference-members.json).
+It removes the temporary extracts. An altered ZIP fails even when the two
+members still match. The command has no download, credential or upload step
+and rejects CI, comparison and upload modes.
+
+Keep the receipt private. A successful `private_readback_verified` receipt
+records the check time and byte identities. Evidence of custody comes from
+the private storage record. The hosted reconciliation leaves private readback
+unknown and counts both members separately from the public rights decision.
+Review the storage record and the receipt together. Neither conveys transfer
+credit or scientific approval.
+
+## Hosted qualification
 
 Use an approved free standard GitHub-hosted Linux runner for the source-bound
 checkout. The adapter verifies repository identity, source HEAD, tracked clean
