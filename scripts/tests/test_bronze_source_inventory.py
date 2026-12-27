@@ -1635,7 +1635,7 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
         workflow, job = self.workflow_job("bronze-source-metadata")
         self.assertEqual(workflow.count("\n  bronze-source-metadata:\n"), 1)
         self.assertEqual(workflow.count("python scripts/bronze_source_inventory.py"), 1)
-        self.assertIn("timeout-minutes: ${{ inputs.qualify_pxd016503_bytes && 55 || 40 }}", job)
+        self.assertIn("timeout-minutes: 55", job)
         self.assertIn("PXD016503_BYTES: ${{ inputs.qualify_pxd016503_bytes }}", job)
         self.assertIn("qualification=()", job)
         self.assertIn('if [[ "$PXD016503_BYTES" == "true" ]]; then', job)

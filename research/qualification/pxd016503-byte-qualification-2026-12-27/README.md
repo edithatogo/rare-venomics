@@ -42,8 +42,9 @@ and the fixed payload observation. The ordinary metadata option remains
 available independently; every default and reusable-call route remains off for
 payload acquisition.
 
-The selected job has a 55-minute ceiling; ordinary metadata execution retains
-40 minutes. The native phase keeps its existing 30-minute limit. The additional
+The existing metadata job has a literal 55-minute ceiling, increased from
+40 minutes to accommodate the optional qualification and cleanup. Its native
+phase keeps the existing 30-minute limit for every invocation. The additional
 qualification has a 15-minute wall-clock alarm, at most one retry and one
 temporary original at a time. The alarm interrupts blocking reads and restores
 the previous handler. An existing active timer is retained and qualification

@@ -224,7 +224,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.qualify_pxd016503_bytes && 55 || 40 }}
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:
