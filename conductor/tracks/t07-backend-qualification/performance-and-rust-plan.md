@@ -76,6 +76,7 @@ The [SeSAMe workspace][rx-workspace] already has five members, with a separate
 [catalogue package][rx-catalogue]. These are implemented capabilities, whose
 accepted scope must still be read from their specific receiving evidence.
 
+<!-- markdownlint-disable MD013 -->
 | Existing component | Relevant implemented boundary |
 | --- | --- |
 | `meth-types` | Named axes, checked dense views, flags and value origins; observed methylation views and scales. |
@@ -84,6 +85,7 @@ accepted scope must still be read from their specific receiving evidence.
 | `meth-qc` | Raw MU/control summaries, negative-control detection, five HM450 metrics and bounded array receiving. |
 | `meth-enrichment` | Probe/gene mapping, fractional weights, probability weighting, sets, full-family BH and native-tail receiving. |
 | `tools/catalogue` | Source metadata intake, sample contracts, curated ontology context and bounded known-call pharmacogenomic lookup. |
+<!-- markdownlint-enable MD013 -->
 
 Do not count these as missing modules. The [PR #427/#438 archive][rx-receiving]
 receives bounded numerical, preprocessing, portability and allocation work;
@@ -306,6 +308,7 @@ output contract.
 **Alternatives and total cost.** These are source-based engineering
 judgements; no new timing or deployment experiment was performed.
 
+<!-- markdownlint-disable MD013 -->
 | Alternative | Present benefit and cost | Decision |
 | --- | --- | --- |
 | Retain both current Python summaries | Keeps the independent qualification and current execution identities; small, known duplication remains. | Choose now. |
@@ -313,6 +316,7 @@ judgements; no new timing or deployment experiment was performed.
 | Add a bounded Rust implementation | May later provide a deployment, maintenance or performance benefit; also needs a qualified boundary, build/distribution path and both source closures. | No demonstrated advantage for these current summaries. |
 | Reuse an external package | The current code already reuses Python's standard-library statistics. Another package would still need the exact labels, omission semantics and source qualification. | No missing capability established. |
 | Add an unused prospective helper | Demonstrates an interface but leaves both active copies and adds another implementation to maintain. | Defer until an active caller is selected. |
+<!-- markdownlint-enable MD013 -->
 
 **Existing validation remains valuable within its recorded scope.** The
 [T06 tests][e2-host-tests] independently compute transformed means with
@@ -578,6 +582,7 @@ do not make a port a prerequisite for already admitted scientific work.
 
 These are logical responsibilities, not instructions to create seven crates.
 
+<!-- markdownlint-disable MD013 -->
 | Responsibility | Reusable element | Meaning that must remain explicit |
 | --- | --- | --- |
 | Question and design | Estimand, contrasts, pairing and sampling structure | Biological unit, eligibility, independent replication and identifiability. |
@@ -587,6 +592,7 @@ These are logical responsibilities, not instructions to create seven crates.
 | Assay methods | Measurement correction, feature assembly and assay QC | Chemistry/instrument, annotation and platform-specific bias. |
 | Analysis recipes | Ordered, versioned compositions for a stated question | Compatible inputs/options, complete test universe and validation split. |
 | Execution and evidence | CLI, workflow adapters, resources and receipts | Exact implementation/input identities and bounded qualification scope. |
+<!-- markdownlint-enable MD013 -->
 
 The recurring mathematical families are sequence/combinatorial algorithms,
 signal processing, regression, hierarchical inference, latent-variable models,
@@ -640,6 +646,7 @@ Before adoption, pin the selected source/version, supported functions,
 compiler/features, runtime dependencies and licences; reproduce the relevant
 reference claims at that exact scope.
 
+<!-- markdownlint-disable MD013 -->
 | Foundation area | Existing candidates | Qualification focus |
 | --- | --- | --- |
 | Genomic formats | [noodles][oc-noodles], [rust-htslib][oc-htslib] | Native code versus C HTSlib binding; exact format scope. |
@@ -655,7 +662,9 @@ reference claims at that exact scope.
 | Graphs and neighbours | [petgraph][oc-petgraph], [hnsw_rs][oc-hnsw], [kiddo][oc-kiddo] | Approximation and dimensionality; kiddo targets low-dimensional work. |
 | Parallel computation | [Rayon][oc-rayon] | Ordering, reduction semantics and thread budgets. |
 | R/Python bridges | [extendr][oc-extendr], [PyO3][oc-pyo3] | Conversion/runtime contracts; no automatic transfer of validation. |
+<!-- markdownlint-enable MD013 -->
 
+<!-- markdownlint-disable MD013 -->
 | Method area | Representative candidates | Availability boundary |
 | --- | --- | --- |
 | Regression and regularisation | [Linfa][oc-linfa], SmartCore | Representative methods; not every omics likelihood. |
@@ -672,6 +681,7 @@ reference claims at that exact scope.
 | Gene-set enrichment | [webgestalt_lib][oc-webgestalt], [GSEApy][oc-gseapy], bixverse | Representative methods; preserve each null and universe. |
 | Methylation suites and probe-aware analysis | Existing meth-* crates | Scoped components; no full independently qualified minfi/SeSAMe/missMethyl replacement established by this survey. |
 | General multi-omics integration | Linfa components, bixverse multimodal modules, neural frameworks | Components/specialised scope; no complete qualified MOFA+ replacement established here. |
+<!-- markdownlint-enable MD013 -->
 
 Evaluate [bixverse-rs][oc-bixverse] before proposing another broad facade: it
 already exposes separately reusable crates and uses edge-rs for differential
@@ -696,6 +706,7 @@ The following are descriptive evidence categories, deliberately separate from
 the E1–E6 proposals and existing experiment/maturity labels. They add no
 canonical milestones, automatic gates or completed status.
 
+<!-- markdownlint-disable MD013 -->
 | Evidence category | Evidence to reuse or obtain for a selected claim |
 | --- | --- |
 | Source and method identity | Exact implementation, scientific procedure, options, source/licence and dependency scope. |
@@ -704,6 +715,7 @@ canonical milestones, automatic gates or completed status.
 | Statistical calibration | Truth-known designs addressing bias, interval coverage, type-I error/FDR, power and relevant robustness. |
 | Assay and recipe qualification | Reference materials/benchmarks, correct identities/annotations and the complete measurement-to-result composition. |
 | Intended-use evidence | Held-out cohorts/platforms and applicable scientific/operational evidence for the precise proposed use. |
+<!-- markdownlint-enable MD013 -->
 
 Reuse evidence where its method, source, design and input domain match. Resolve
 defined gaps rather than repeating every historical experiment. Record support
@@ -816,6 +828,7 @@ maintenance benefit may justify a change without a speed claim.
 This table routes work, not status or path reservations. Each implementation
 must recheck the current package writers and live PRs before claiming paths.
 
+<!-- markdownlint-disable MD013 -->
 | Proposal | Existing work units | Existing owner and activation boundary |
 | --- | --- | --- |
 | E1: complete-run QC | P07, then applicable P09/P11 if reopened | The E1 demand decision retains the native route and defers a new Rust adapter. T07 reopens only for a named unmet consumer; RD keeps its orchestration implementation. |
@@ -824,6 +837,7 @@ must recheck the current package writers and live PRs before claiming paths.
 | E4: enrichment coverage | P08–P11 within their applicable scope | T07/meth-enrichment continues its existing mapping, bias, tails and family work. New platforms, regions or methods require a selected consumer and explicit scope. |
 | E5: specialist methods | P12 trigger, then P01 for an activated candidate | Existing numerical producers retain their methods. Limma stays with its external owner; T06/T07 retain the selected study/consumer boundary. No new method follows from catalogue availability. |
 | E6: workflow and wider methods | Existing T00 workflow lane; relevant P02/P10; P12 for later methods | T00 owns orchestration/Nextflow, T08 catalogue/Silver, T09 trusted publication and repository-standards F04 shared measurement policy. Reuse their received components. |
+<!-- markdownlint-enable MD013 -->
 
 The broader omics layers map onto those same responsibilities: measurement
 semantics and computational interfaces enter E3 only when needed; assay and
