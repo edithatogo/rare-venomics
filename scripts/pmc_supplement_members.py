@@ -32,9 +32,9 @@ WORKFLOW_PATH = ".github/workflows/reusable-discovery-intake.yml"
 REPOSITORY = "edithatogo/rare-venomics"
 REPOSITORY_ID = "1467227964"
 INSPECTION_ID = "pmc-supplement-exact-member-inspection-2026-12-19"
-# The acquisition receipt retains its original helper digest. The new runtime
-# adds partial reads for pinned study files only. Keep the two checks separate.
-CURRENT_ACQUISITION_SHA256 = "d6ed25abce32338f06e6a14807638b46a59ee0033c354c4855a3be6d6ae1261c"
+# The acquisition receipt retains its original helper digest. The current runtime
+# adds pinned-study resume and optional numeric transfer observations. Keep them separate.
+CURRENT_ACQUISITION_SHA256 = "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
 BINDINGS = {
     "byte_receiving": (
         RECEIVING_PATH,
