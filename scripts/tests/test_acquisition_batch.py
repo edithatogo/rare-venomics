@@ -935,9 +935,10 @@ class FixedPrideRestartTests(unittest.TestCase):
         for arguments, expected in cases:
             response = self.response(self.payload, **arguments)
             response.read = Mock(side_effect=AssertionError("invalid response body"))
-            with self.subTest(arguments=arguments), self.assertRaises(
-                batcher.ExactTransferError
-            ) as error:
+            with (
+                self.subTest(arguments=arguments),
+                self.assertRaises(batcher.ExactTransferError) as error,
+            ):
                 self.transfer([response])
             self.assertEqual(error.exception.error_code, expected)
             self.assertEqual(self.request.call_count, 1)
@@ -1022,8 +1023,9 @@ class FixedPrideRestartTests(unittest.TestCase):
             (self.source, replace(self.batch, limits={**self.batch.limits, "retries": 2}), True),
         ]
         for source, batch, flag in cases:
-            with self.subTest(source=source, flag=flag), self.assertRaisesRegex(
-                ValueError, "exact restart requires"
+            with (
+                self.subTest(source=source, flag=flag),
+                self.assertRaisesRegex(ValueError, "exact restart requires"),
             ):
                 self.transfer([], source=source, batch=batch, exact=flag)
             self.request.assert_not_called()

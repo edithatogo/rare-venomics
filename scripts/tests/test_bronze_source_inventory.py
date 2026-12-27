@@ -2671,7 +2671,9 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 )
                 selector = (
                     "(inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes || "
-                    "inputs.qualify_pxd021561_bytes)"
+                    "inputs.qualify_pxd021561_bytes || "
+                    "(inputs.recover_pxd016503_object && "
+                    "inputs.recover_pxd016503_object != 'disabled'))"
                     if job_id == "bronze-source-metadata"
                     else f"inputs.{option}"
                 )
@@ -2822,9 +2824,7 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
         self.assertIn("          - all", choice)
         for index in range(12):
             self.assertIn(f"          - '{index}'", choice)
-            self.assertIn(
-                f"inputs.recover_pxd016503_object == '{index}' && '[{index}]'", job
-            )
+            self.assertIn(f"inputs.recover_pxd016503_object == '{index}' && '[{index}]'", job)
         self.assertIn("'[-1]'", job)
         self.assertIn("fail-fast: false", job)
         self.assertIn("max-parallel: 2", job)
@@ -3104,12 +3104,21 @@ class Pxd016503RecoveryTests(unittest.TestCase):
         ):
             destination = self.base / f"recovery-main-{index}.json"
 
-            def enumerate_sources(root, work, sources, receipt, *, pxd016503_recovery_index):
+            def enumerate_sources(
+                root,
+                work,
+                sources,
+                receipt,
+                *,
+                pxd016503_recovery_index,
+                data_status=data,
+                companion_status=companion,
+            ):
                 self.assertEqual(pxd016503_recovery_index, 3)
                 receipt.update(
                     status="fixed_native_subset_enumerated",
-                    pxd016503_recovery={"status": data},
-                    companion_qualification={"status": companion},
+                    pxd016503_recovery={"status": data_status},
+                    companion_qualification={"status": companion_status},
                 )
 
             with (

@@ -501,3 +501,24 @@ extend-ignore-re = ['unreviewed mis-mapping']
 extend-glob = ['summary.json']
 [type.received_work_package_digest.extend-identifiers]
 '5d526ba29336' = '5d526ba29336'
+
+# Exact provider filename retained in the dated PRIDE source census.
+[type.retained_pride_census_filename]
+extend-glob = ['census.json']
+extend-ignore-re = ['"VenomProteomeList-NP_2nd-DIArun\.xlsx"']
+
+# Exact scientific name retained in the fixed PXD016503 source review.
+[type.retained_pxd016503_taxonomy]
+extend-glob = ['file-release-review.json']
+extend-ignore-re = ['"Bitis arietans"']
+
+# Exact CRC32 from the independently received preflight archive.
+[type.retained_t09_preflight_crc32]
+extend-glob = ['preflight-receiving.json']
+[type.retained_t09_preflight_crc32.extend-identifiers]
+'a2ba4200' = 'a2ba4200'
+
+# Exact Pyright summary in the retained failed Strict diagnostic.
+[type.retained_t09_strict_pyright_summary]
+extend-glob = ['strict-99b18945-python-types.log']
+extend-ignore-re = ['3 errors, 0 warnings, 0 informations']

@@ -696,13 +696,10 @@ def _mtbls9306_raw_transition(
             "are selected separately; the remaining article hold is unchanged."
         )
     if raw_only:
-        prior_path = (
-            "research/qualification/envenomation-archive-2026-12-18/"
-            + (
-                "coverage-mtbls9306-raw-first-2026-12-27.json"
-                if remaining
-                else "coverage-2026-12-26.json"
-            )
+        prior_path = "research/qualification/envenomation-archive-2026-12-18/" + (
+            "coverage-mtbls9306-raw-first-2026-12-27.json"
+            if remaining
+            else "coverage-2026-12-26.json"
         )
         record_type = (
             "mtbls9306_remaining_raw_only_preservation_transition"

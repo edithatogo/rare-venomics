@@ -66,86 +66,104 @@ class ReuseSpdxAuditTests(unittest.TestCase):
         self.assertEqual(cov["scripts_mismatched"], 0)
         self.assertEqual(cov["workflow_mismatched"], 0)
         self.assertEqual(cov["code_coverage_ratio"], 1.0)
-        self.assertEqual(cov["scripts_reviewed_method_covered"], 1)
-        self.assertEqual(cov["total_code_files_reviewed_method_covered"], 1)
+        self.assertEqual(cov["scripts_reviewed_method_covered"], 2)
+        self.assertEqual(cov["total_code_files_reviewed_method_covered"], 2)
         self.assertEqual(
-            cov["total_code_files_apache_covered"] + 1,
+            cov["total_code_files_apache_covered"] + 2,
             cov["total_code_files_covered"],
         )
         self.assertEqual(cov["total_code_files_covered"], cov["total_code_files_checked"])
 
-    def test_only_named_native_exporter_has_reviewed_gpl_coverage(self) -> None:
+    def test_only_named_native_references_have_reviewed_gpl_coverage(self) -> None:
+        self.assertEqual(
+            audit.REVIEWED_METH_ENRICHMENT_PATHS,
+            {
+                "scripts/tests/meth_enrichment_reference.R",
+                "scripts/tests/meth_enrichment_known_truth.R",
+            },
+        )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             audit._make_valid_fixture(root)
-            _write(
-                root / audit.METH_ENRICHMENT_REFERENCE_PATH,
-                "# SPDX-License-Identifier: GPL-2.0-only\n",
-            )
+            for relative in audit.REVIEWED_METH_ENRICHMENT_PATHS:
+                _write(root / relative, "# SPDX-License-Identifier: GPL-2.0-only\n")
             report = audit.audit_repository(root)
             self.assertTrue(report["all_checks_passed"], report["findings"])
             coverage = report["coverage_summary"]
-            self.assertEqual(coverage["scripts_reviewed_method_covered"], 1)
-            self.assertEqual(coverage["total_code_files_reviewed_method_covered"], 1)
+            self.assertEqual(coverage["scripts_reviewed_method_covered"], 2)
+            self.assertEqual(coverage["total_code_files_reviewed_method_covered"], 2)
             self.assertEqual(coverage["scripts_apache_covered"], 1)
             self.assertEqual(coverage["workflow_apache_covered"], 1)
             self.assertEqual(coverage["total_code_files_apache_covered"], 2)
-            self.assertEqual(coverage["total_code_files_covered"], 3)
+            self.assertEqual(coverage["total_code_files_covered"], 4)
             self.assertEqual(coverage["code_coverage_ratio"], 1.0)
 
-    def test_native_exporter_wrong_or_missing_original_notice_is_rejected(self) -> None:
-        for notice in (
-            "",
-            "Apache-2.0",
-            "GPL-2.0-or-later",
-            "GPL-3.0-only",
-            "GPL-2.0-only OR MIT",
-            "GPL-2.0-only\n# SPDX-License-Identifier: Apache-2.0",
-        ):
-            with self.subTest(notice=notice), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                audit._make_valid_fixture(root)
-                path = root / audit.METH_ENRICHMENT_REFERENCE_PATH
-                _write(path, f"# SPDX-License-Identifier: {notice}\n")
-                report = audit.audit_repository(root)
-                self.assertFalse(report["all_checks_passed"])
-                mismatches = [
-                    item["path"]
-                    for item in report["findings"]
-                    if item["code"] == "code_license_mismatch"
-                ]
-                self.assertEqual(mismatches, [audit.METH_ENRICHMENT_REFERENCE_PATH])
-                self.assertEqual(report["coverage_summary"]["scripts_reviewed_method_covered"], 0)
-
-    def test_companion_or_toml_override_cannot_hide_exporter_relicensing(self) -> None:
-        for override in ("companion", "toml"):
-            with self.subTest(override=override), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
-                audit._make_valid_fixture(root)
-                path = root / audit.METH_ENRICHMENT_REFERENCE_PATH
-                _write(path, "# SPDX-License-Identifier: GPL-3.0-only\n")
-                if override == "companion":
-                    _write(Path(str(path) + ".license"), "SPDX-License-Identifier: GPL-2.0-only\n")
-                else:
-                    reuse = root / "REUSE.toml"
-                    _write(
-                        reuse,
-                        reuse.read_text(encoding="utf-8")
-                        + "\n[[annotations]]\n"
-                        + f'path = "{audit.METH_ENRICHMENT_REFERENCE_PATH}"\n'
-                        + 'precedence = "toml"\n'
-                        + 'SPDX-FileCopyrightText = "Synthetic mutation"\n'
-                        + 'SPDX-License-Identifier = "GPL-2.0-only"\n'
-                        + 'SPDX-FileComment = "Intentional override failure control."\n',
+    def test_native_references_wrong_or_missing_original_notice_is_rejected(self) -> None:
+        for relative in sorted(audit.REVIEWED_METH_ENRICHMENT_PATHS):
+            for notice in (
+                "",
+                "Apache-2.0",
+                "GPL-2.0-or-later",
+                "GPL-3.0-only",
+                "GPL-2.0-only OR MIT",
+                "GPL-2.0-only\n# SPDX-License-Identifier: Apache-2.0",
+            ):
+                with (
+                    self.subTest(path=relative, notice=notice),
+                    tempfile.TemporaryDirectory() as tmp,
+                ):
+                    root = Path(tmp)
+                    audit._make_valid_fixture(root)
+                    _write(root / relative, f"# SPDX-License-Identifier: {notice}\n")
+                    report = audit.audit_repository(root)
+                    self.assertFalse(report["all_checks_passed"])
+                    mismatches = [
+                        item["path"]
+                        for item in report["findings"]
+                        if item["code"] == "code_license_mismatch"
+                    ]
+                    self.assertEqual(mismatches, [relative])
+                    self.assertEqual(
+                        report["coverage_summary"]["scripts_reviewed_method_covered"], 0
                     )
-                report = audit.audit_repository(root)
-                self.assertFalse(report["all_checks_passed"])
-                mismatches = [
-                    item for item in report["findings"] if item["code"] == "code_license_mismatch"
-                ]
-                self.assertEqual(len(mismatches), 1)
-                self.assertEqual(mismatches[0]["path"], audit.METH_ENRICHMENT_REFERENCE_PATH)
-                self.assertIn("original notice matches=False", mismatches[0]["detail"])
+
+    def test_companion_or_toml_override_cannot_hide_reference_relicensing(self) -> None:
+        for relative in sorted(audit.REVIEWED_METH_ENRICHMENT_PATHS):
+            for override in ("companion", "toml"):
+                with (
+                    self.subTest(path=relative, override=override),
+                    tempfile.TemporaryDirectory() as tmp,
+                ):
+                    root = Path(tmp)
+                    audit._make_valid_fixture(root)
+                    path = root / relative
+                    _write(path, "# SPDX-License-Identifier: GPL-3.0-only\n")
+                    if override == "companion":
+                        _write(
+                            Path(str(path) + ".license"), "SPDX-License-Identifier: GPL-2.0-only\n"
+                        )
+                    else:
+                        reuse = root / "REUSE.toml"
+                        _write(
+                            reuse,
+                            reuse.read_text(encoding="utf-8")
+                            + "\n[[annotations]]\n"
+                            + f'path = "{relative}"\n'
+                            + 'precedence = "toml"\n'
+                            + 'SPDX-FileCopyrightText = "Synthetic mutation"\n'
+                            + 'SPDX-License-Identifier = "GPL-2.0-only"\n'
+                            + 'SPDX-FileComment = "Intentional override failure control."\n',
+                        )
+                    report = audit.audit_repository(root)
+                    self.assertFalse(report["all_checks_passed"])
+                    mismatches = [
+                        item
+                        for item in report["findings"]
+                        if item["code"] == "code_license_mismatch"
+                    ]
+                    self.assertEqual(len(mismatches), 1)
+                    self.assertEqual(mismatches[0]["path"], relative)
+                    self.assertIn("original notice matches=False", mismatches[0]["detail"])
 
     def test_gpl_exception_cannot_expand_by_name_directory_or_workflow(self) -> None:
         other_paths = (
@@ -154,11 +172,16 @@ class ReuseSpdxAuditTests(unittest.TestCase):
             "scripts/tests/meth_enrichment_reference.R.backup",
             "scripts/tests/meth_enrichment_reference_v2.R",
             ".github/workflows/meth_enrichment_reference.R",
+            "scripts/meth_enrichment_known_truth.R",
+            "scripts/tests/sub/meth_enrichment_known_truth.R",
+            "scripts/tests/meth_enrichment_known_truth.R.backup",
+            "scripts/tests/meth_enrichment_known_truth_v2.R",
+            ".github/workflows/meth_enrichment_known_truth.R",
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             audit._make_valid_fixture(root)
-            for relative in (audit.METH_ENRICHMENT_REFERENCE_PATH, *other_paths):
+            for relative in (*audit.REVIEWED_METH_ENRICHMENT_PATHS, *other_paths):
                 _write(root / relative, "# SPDX-License-Identifier: GPL-2.0-only\n")
             report = audit.audit_repository(root)
             self.assertFalse(report["all_checks_passed"])
@@ -168,8 +191,8 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                 if item["code"] == "code_license_mismatch"
             }
             self.assertEqual(mismatches, set(other_paths))
-            self.assertEqual(report["coverage_summary"]["scripts_reviewed_method_covered"], 1)
-            self.assertEqual(report["coverage_summary"]["workflow_mismatched"], 1)
+            self.assertEqual(report["coverage_summary"]["scripts_reviewed_method_covered"], 2)
+            self.assertEqual(report["coverage_summary"]["workflow_mismatched"], 2)
 
     def test_verify_controls_and_cli_subcommands(self) -> None:
         controls = audit.run_verify_controls()

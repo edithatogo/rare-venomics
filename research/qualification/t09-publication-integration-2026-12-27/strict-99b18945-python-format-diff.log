@@ -1,0 +1,94 @@
+--- scripts/bronze_source_inventory.py
++++ scripts/bronze_source_inventory.py
+@@ -1180,9 +1180,7 @@
+                 acquisition.download(
+                     source, path, batch, observations=transfers, exact_size_restart=True
+                 )
+-                require(
+-                    path.stat().st_size == source.expected_bytes, "fixed payload size differs"
+-                )
++                require(path.stat().st_size == source.expected_bytes, "fixed payload size differs")
+                 sha256 = hashlib.sha256()
+                 sha1 = hashlib.sha1(usedforsecurity=False)
+                 with path.open("rb") as stream:
+@@ -1615,12 +1613,8 @@
+                 if outcome["qualified_count"] == group["selected_count"]
+                 else "incomplete"
+             )
+-        qualification["qualified_count"] = sum(
+-            group["qualified_count"] for group in outcomes
+-        )
+-        qualification["qualified_bytes"] = sum(
+-            group["qualified_bytes"] for group in outcomes
+-        )
++        qualification["qualified_count"] = sum(group["qualified_count"] for group in outcomes)
++        qualification["qualified_bytes"] = sum(group["qualified_bytes"] for group in outcomes)
+         qualification["status"] = (
+             "qualified"
+             if all(group["status"] == "qualified" for group in outcomes)
+
+--- scripts/tests/test_acquisition_batch.py
++++ scripts/tests/test_acquisition_batch.py
+@@ -935,9 +935,10 @@
+         for arguments, expected in cases:
+             response = self.response(self.payload, **arguments)
+             response.read = Mock(side_effect=AssertionError("invalid response body"))
+-            with self.subTest(arguments=arguments), self.assertRaises(
+-                batcher.ExactTransferError
+-            ) as error:
++            with (
++                self.subTest(arguments=arguments),
++                self.assertRaises(batcher.ExactTransferError) as error,
++            ):
+                 self.transfer([response])
+             self.assertEqual(error.exception.error_code, expected)
+             self.assertEqual(self.request.call_count, 1)
+@@ -1022,8 +1023,9 @@
+             (self.source, replace(self.batch, limits={**self.batch.limits, "retries": 2}), True),
+         ]
+         for source, batch, flag in cases:
+-            with self.subTest(source=source, flag=flag), self.assertRaisesRegex(
+-                ValueError, "exact restart requires"
++            with (
++                self.subTest(source=source, flag=flag),
++                self.assertRaisesRegex(ValueError, "exact restart requires"),
+             ):
+                 self.transfer([], source=source, batch=batch, exact=flag)
+             self.request.assert_not_called()
+
+--- scripts/tests/test_bronze_source_inventory.py
++++ scripts/tests/test_bronze_source_inventory.py
+@@ -2822,9 +2822,7 @@
+         self.assertIn("          - all", choice)
+         for index in range(12):
+             self.assertIn(f"          - '{index}'", choice)
+-            self.assertIn(
+-                f"inputs.recover_pxd016503_object == '{index}' && '[{index}]'", job
+-            )
++            self.assertIn(f"inputs.recover_pxd016503_object == '{index}' && '[{index}]'", job)
+         self.assertIn("'[-1]'", job)
+         self.assertIn("fail-fast: false", job)
+         self.assertIn("max-parallel: 2", job)
+
+--- tools/hf-release/envenomation_archive.py
++++ tools/hf-release/envenomation_archive.py
+@@ -696,13 +696,10 @@
+             "are selected separately; the remaining article hold is unchanged."
+         )
+     if raw_only:
+-        prior_path = (
+-            "research/qualification/envenomation-archive-2026-12-18/"
+-            + (
+-                "coverage-mtbls9306-raw-first-2026-12-27.json"
+-                if remaining
+-                else "coverage-2026-12-26.json"
+-            )
++        prior_path = "research/qualification/envenomation-archive-2026-12-18/" + (
++            "coverage-mtbls9306-raw-first-2026-12-27.json"
++            if remaining
++            else "coverage-2026-12-26.json"
+         )
+         record_type = (
+             "mtbls9306_remaining_raw_only_preservation_transition"
+
+4 files would be reformatted, 449 files already formatted

@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_actual_ci_followup",
+  "repository": "edithatogo/rare-venomics",
+  "head_under_review": "99b1894549d3d61789cc475054c7245686cf34e3",
+  "evaluation_revision": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+  "evaluation_tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+  "next_base_revision": "01d71e515b30da734c4fb17d2056882494eb0c1b",
+  "next_base_tree": "98bcb3b1bfa9161dade6c0b76fb54cc6488203cc",
+  "prior_main_strict": {
+    "reviewer": "/root/t07_next_ready",
+    "run_id": 52118629392,
+    "job_id": 161158063661,
+    "source_revision": "e3d620453e449800baf52756afe9fead6795cdeb",
+    "coverage_base": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "checks_passed": 44,
+    "checks_total": 44,
+    "not_applicable": 0,
+    "artifact_id": 17979579195,
+    "artifact_size_bytes": 623464,
+    "artifact_sha256": "446c084e433c1759c9e00f9e151c40a6dc5c9ea9abadc505ce36d1a2d59e54c9",
+    "members": 62,
+    "expanded_bytes": 7367393,
+    "receipt_size_bytes": 17973,
+    "receipt_sha256": "5177f271e1402d44d35b9405636ec58d9925b63bd84e0caae66a8a5dab84cf8c",
+    "receipt_crc32": "beed0c2e",
+    "all_bytes_and_member_identities_verified_in_ram": true,
+    "clean_source": true,
+    "native_pr_hook_claimed": false
+  },
+  "source_review_of_combined129": {
+    "reviewer": "/root/t07_next_ready",
+    "commit": "99b1894549d3d61789cc475054c7245686cf34e3",
+    "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+    "parents": [
+      "252fc24185f4773e37f989402adc0740c42b4a45",
+      "e3d620453e449800baf52756afe9fead6795cdeb"
+    ],
+    "approved_for_integration_and_hosted_validation": true,
+    "added": 98,
+    "changed": 31,
+    "removed": 0,
+    "main_leaves_preserved": 3685,
+    "PR519_nonoverlap_preserved": 19,
+    "RAW_map_paths_exact": 92,
+    "recovery_paths_exact": 8,
+    "ci_repair_paths_exact": 4,
+    "venomics_paths_exact": 2,
+    "T09_implementation_pins_refreshed": 51,
+    "T09_evidence_added": 23,
+    "T09_prior_execution_preserved": 61,
+    "T08_current_main_metadata_and_history_preserved": true,
+    "sast_source_pins_exact": 15,
+    "historical_preflight_and_failures_preserved": true,
+    "concrete_findings": [],
+    "execution_claimed": false,
+    "publication": false
+  },
+  "sast_rebinding": {
+    "reviewer": "/root/t07_next_ready",
+    "configuration": {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "git_blob": "eb4044be06e1e56a830a420a1a62c3079e2b59a4",
+      "size_bytes": 9487,
+      "sha256": "892d790da93c17647892316ab0022ad9e44246d5923d4f32961a61244c7b1b62"
+    },
+    "receiving": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-receiving-99b18945.json",
+      "git_blob": "7130ae21d7e6a5ec02bdfd05992c7f6a7167b498",
+      "size_bytes": 7086,
+      "sha256": "459438fc9068710e2259cce78015cf4068835e2cb61ba5e38bfaf0515fb77040"
+    },
+    "projection": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-99b18945.json",
+      "git_blob": "857e51d34a3f80fbf2e716e9620e70bf2ac30ee8",
+      "size_bytes": 5372,
+      "sha256": "07fb0204da9c1e5c7642ff56baf491d5084ffba97786e485135928046e06a5ca"
+    },
+    "approved": true,
+    "all15_source_pins_and_scope_unchanged": true,
+    "third_finding_unchanged": true,
+    "only_two_observed_fingerprints_and_reasons_changed": true,
+    "gate_failure_retained": true,
+    "fresh_equality_pending": true,
+    "final_configuration": {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "git_blob": "e3f1998e400ca6b28956bba4b6c88bc5323e33d1",
+      "size_bytes": 9487,
+      "sha256": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
+    },
+    "additional_archive_source_pin_change": "Only the exact hosted formatter hunk changes the archive source digest to c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5; all actual findings and other pins are unchanged.",
+    "final_configuration_independently_approved_by": "/root/t07_next_ready"
+  },
+  "spelling_repair": {
+    "initial_independent_review": {
+      "reviewer": "/root",
+      "approved_for_integration_and_hosted_validation": true,
+      "source": {
+        "path": "_typos.toml",
+        "git_blob": "47eda69ce0d86c9041867e01f385f0dd5c0ca74e",
+        "size_bytes": 15578,
+        "sha256": "240d58d1fd65f6f563fc8783829232473e51a337bfd1b559d87c8aebfc3c1031"
+      },
+      "review_record": {
+        "path": "research/qualification/t09-publication-integration-2026-12-27/spelling-followup-review.json",
+        "git_blob": "7e352cfbb6f4adeba0ea4476f8b1bf6ef55754b9",
+        "size_bytes": 6904,
+        "sha256": "d852a2d5052f0b0dd74e7a67483fef71effe7e0deb89891cfc942cbc9b4baa15"
+      },
+      "entire_prior_14963_bytes_exact_prefix": true,
+      "appended_lines": 16,
+      "only_three_basename_scoped_literal_exceptions": true,
+      "global_dictionary_and_scan_coverage_unchanged": true,
+      "all_original_metadata_unchanged": true,
+      "toml_static_parse_passed": true,
+      "local_project_execution": false
+    },
+    "final_configuration": {
+      "path": "_typos.toml",
+      "size_bytes": 15799,
+      "sha256": "20a795a72b2f4748e0ee36e1a9036d14ada6fbc4d29a64f4e2522a242a76b8a0",
+      "git_blob": "d562e4e9bb54b4101822316fcd1b3fb03eadf9d7"
+    },
+    "final_increment": "The exact retained Pyright three-error summary is recognized only in strict-99b18945-python-types.log, using the existing literal basename-scoped mechanism.",
+    "entire_prior_15578_bytes_preserved": true,
+    "additional_bytes": 221,
+    "root_static_toml_readback_verified": true,
+    "no_global_dictionary_or_whole_file_exclusions": true,
+    "original_evidence_bytes_unchanged": true
+  },
+  "graph_repair": {
+    "reviewer": "/root",
+    "source": {
+      "path": "scripts/layered_hybrid_graphrag.py",
+      "git_blob": "1f9ad9c1940c99ae4a5679159038a76f171adc78",
+      "size_bytes": 46462,
+      "sha256": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
+    },
+    "approved_for_integration_and_hosted_validation": true,
+    "only_one_current_study_hash_replaced": true,
+    "guard_and_frozen_question_files_unchanged": true,
+    "independent_study_delta_reviewer": "/root/t09_scope_review",
+    "study_delta_only_pipeline_evidence_hash": true,
+    "all_twelve_study_definitions_unchanged": true,
+    "local_project_execution": false,
+    "author_commit": "e1cc773f0b5585581ed8c5024e582fb2ad0bb174",
+    "author_tree": "bc494ed206d9c448c2d57cfed4c1510eec036317",
+    "independent_reviewer": "/root/t09_scope_review",
+    "observed_run_id": 52119813229,
+    "observed_jobs": [
+      161162044502,
+      161162044541
+    ],
+    "observed_error": "Public study evidence differs from the reviewed catalogue",
+    "only_study_delta": "/evidence/2/sha256, the storage-only pipeline evidence reference",
+    "canonical_guard_and_frozen_question_files_unchanged": true
+  },
+  "workflow_fixture": {
+    "reviewer": "/root",
+    "approved_for_integration_and_hosted_validation": true,
+    "identity": {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "636a48c7264d2f6b9a630cc0cf3fc141547b2b86",
+      "size_bytes": 157889,
+      "sha256": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f"
+    },
+    "old_blob": "05881f84361f086193b79f5ce4320a5c253da5c5",
+    "old_sha256": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2",
+    "diff": {
+      "first_changed_line": 2674,
+      "before": [
+        "                    \"inputs.qualify_pxd021561_bytes)\""
+      ],
+      "after": [
+        "                    \"inputs.qualify_pxd021561_bytes || \"",
+        "                    \"(inputs.recover_pxd016503_object && \"",
+        "                    \"inputs.recover_pxd016503_object != 'disabled'))\""
+      ],
+      "unchanged_prefix_lines": 2673,
+      "unchanged_suffix_lines": 525
+    },
+    "exact_recovery_selector_and_full_equality_preserved": true,
+    "runtime_workflow_unchanged": true,
+    "outside_fourteen_producer_bindings": true,
+    "local_project_execution": false,
+    "hosted_result_pending": false,
+    "actual_failed_subtests": 3,
+    "correction_hosted_result_pending": true,
+    "additional_final_corrections": "Exact hosted formatter hunk and two keyword-only loop-value defaults, independently reviewed by /root/t07_next_ready."
+  },
+  "observed_mapping_service_failure": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/mapping-service-failure-99b18945.json",
+    "git_blob": "43ffbf5ccb54a1f5801124e34d44f748023c4112",
+    "size_bytes": 6941,
+    "sha256": "e63025a01406accb2adaea79d44217ebe344946b5cffb3508a882b050c9004ac"
+  },
+  "source_files": [
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "git_blob": "e3f1998e400ca6b28956bba4b6c88bc5323e33d1",
+      "size_bytes": 9487,
+      "sha256": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-receiving-99b18945.json",
+      "git_blob": "7130ae21d7e6a5ec02bdfd05992c7f6a7167b498",
+      "size_bytes": 7086,
+      "sha256": "459438fc9068710e2259cce78015cf4068835e2cb61ba5e38bfaf0515fb77040"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-99b18945.json",
+      "git_blob": "857e51d34a3f80fbf2e716e9620e70bf2ac30ee8",
+      "size_bytes": 5372,
+      "sha256": "07fb0204da9c1e5c7642ff56baf491d5084ffba97786e485135928046e06a5ca"
+    },
+    {
+      "path": "_typos.toml",
+      "size_bytes": 15799,
+      "sha256": "20a795a72b2f4748e0ee36e1a9036d14ada6fbc4d29a64f4e2522a242a76b8a0",
+      "git_blob": "d562e4e9bb54b4101822316fcd1b3fb03eadf9d7"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/spelling-followup-review.json",
+      "git_blob": "7e352cfbb6f4adeba0ea4476f8b1bf6ef55754b9",
+      "size_bytes": 6904,
+      "sha256": "d852a2d5052f0b0dd74e7a67483fef71effe7e0deb89891cfc942cbc9b4baa15"
+    },
+    {
+      "path": "scripts/layered_hybrid_graphrag.py",
+      "git_blob": "1f9ad9c1940c99ae4a5679159038a76f171adc78",
+      "size_bytes": 46462,
+      "sha256": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/mapping-service-failure-99b18945.json",
+      "git_blob": "43ffbf5ccb54a1f5801124e34d44f748023c4112",
+      "size_bytes": 6941,
+      "sha256": "e63025a01406accb2adaea79d44217ebe344946b5cffb3508a882b050c9004ac"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+      "size_bytes": 77824,
+      "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+      "size_bytes": 79662,
+      "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+    },
+    {
+      "path": "scripts/tests/test_acquisition_batch.py",
+      "git_blob": "3cd48160e96fad72046b48b5f3e8fa6b7e75f21b",
+      "size_bytes": 50346,
+      "sha256": "e04fe6b63704f317e641be9d97f1112fc094687b45474d1d5fffb8a53cb9a0fc"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "636a48c7264d2f6b9a630cc0cf3fc141547b2b86",
+      "size_bytes": 157889,
+      "sha256": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f"
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "size_bytes": 36560,
+      "sha256": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f",
+      "git_blob": "0eba6dc843b83ab87e170132f47371e66f997749"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-99b18945.json",
+      "git_blob": "a85297f8fb03abc4f52dbf5f6e763afb4826553c",
+      "size_bytes": 18224,
+      "sha256": "87c1ccd66bc2ed185b12bdba61a9c98ef9f26c8eba69caa23fdb801484f5118f"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-99b18945.json",
+      "git_blob": "6ccbc30d82d6ed57f67f1c24395564e59a88d8d6",
+      "size_bytes": 28525,
+      "sha256": "a209295788d9a02184cc273910abe1ffc2d5e3beaaff789682eacde48d050f97"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format-diff.log",
+      "git_blob": "9d82acd99cc62f474d0387f6026c54710408b3a7",
+      "size_bytes": 4232,
+      "sha256": "cc611d8aada7f8ec87cb7c6c10dfc451205f34158f04068d774d352b6b96837a"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format.log",
+      "git_blob": "a6f4b398ed7684ae878106c8bb9b5d3960dff1d9",
+      "size_bytes": 284,
+      "sha256": "e227396cfdea26ddb93038923b6ca5cda32991722e86c93ec933c953b020acc9"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-lint.log",
+      "git_blob": "77c49dd369f08636bbdcafc9b6cd9e1e3af3e82c",
+      "size_bytes": 930,
+      "sha256": "70040ed2c2e0a69c2c1e3c6755f91f6b36e1de2c89b91b956e1b4b4e92ff84a3"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-types.log",
+      "git_blob": "926d0e308a4cc493e5e4aa147929377a33e968fb",
+      "size_bytes": 801,
+      "sha256": "88e8643408d7ade17e9c948aa7fe378346e669d31527db854c49b636d1b4135b"
+    }
+  ],
+  "current_implementation_pin_updates": [
+    {
+      "package": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "changes": [
+        {
+          "path": "scripts/tests/test_acquisition_batch.py",
+          "before": "43a7853063e573902fe7bcba0ba0380fa126ee56ad530b97a0995973e5c46d3a",
+          "after": "e04fe6b63704f317e641be9d97f1112fc094687b45474d1d5fffb8a53cb9a0fc"
+        },
+        {
+          "path": "scripts/layered_hybrid_graphrag.py",
+          "before": "827d9bfb3733ed69d026457e469470b7fee17f5893e8063b9d04bfbe672a415e",
+          "after": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
+        },
+        {
+          "path": "tools/hf-release/envenomation_archive.py",
+          "before": "9eb5da40e6805eb98b1015876e2f21a80401737799fe41b4408856802413c1cb",
+          "after": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+        },
+        {
+          "path": "scripts/bronze_source_inventory.py",
+          "before": "21be3ab21030c36afcea2832eb31db82fb949a0d80d129c1353fb07a5901d2c1",
+          "after": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+        },
+        {
+          "path": "scripts/tests/test_bronze_source_inventory.py",
+          "before": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2",
+          "after": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f"
+        },
+        {
+          "path": "scripts/proteomexchange_source_inventory.py",
+          "before": "7cf695e09ee004454072e47f7fe246b5a5f5f6b85ddd808bb6c37d2b2e6377cc",
+          "after": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"
+        },
+        {
+          "path": ".github/opengrep-reviewed-findings.json",
+          "before": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721",
+          "after": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
+        }
+      ]
+    },
+    {
+      "package": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "changes": [
+        {
+          "path": "scripts/layered_hybrid_graphrag.py",
+          "before": "827d9bfb3733ed69d026457e469470b7fee17f5893e8063b9d04bfbe672a415e",
+          "after": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
+        },
+        {
+          "path": ".github/opengrep-reviewed-findings.json",
+          "before": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721",
+          "after": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
+        }
+      ]
+    },
+    {
+      "package": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "changes": [
+        {
+          "path": "_typos.toml",
+          "before": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345",
+          "after": "20a795a72b2f4748e0ee36e1a9036d14ada6fbc4d29a64f4e2522a242a76b8a0"
+        }
+      ]
+    }
+  ],
+  "strict_receiving": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-99b18945.json",
+    "git_blob": "a85297f8fb03abc4f52dbf5f6e763afb4826553c",
+    "size_bytes": 18224,
+    "sha256": "87c1ccd66bc2ed185b12bdba61a9c98ef9f26c8eba69caa23fdb801484f5118f"
+  },
+  "historical_records_preserved": true,
+  "source_payload_and_notice_identities_unchanged": true,
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "fresh_hosted_and_current_main_receiving_required": true,
+  "status": "source_reviewed_pending_fresh_hosted_receiving",
+  "current_main_changes": {
+    "pull_requests": [
+      517,
+      511
+    ],
+    "gitlink": {
+      "path": ".agents/plugins/ponytail",
+      "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+    },
+    "latest_received_files": [
+      {
+        "path": ".github/workflows/performance-rust-qualification.yml",
+        "git_blob": "ec627950256ceca78c89c0ee7731ecbcb6789972",
+        "status": "modified"
+      },
+      {
+        "path": "REUSE.toml",
+        "git_blob": "0ad8033925fad43af905e7ab800c7053ae5d3283",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+        "git_blob": "beedbf90610b6d362b073478d47945690008544f",
+        "status": "modified"
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "git_blob": "0f1a7b9fc9f9b89b5ee25fe2253f4d566d2f2db2",
+        "status": "modified"
+      },
+      {
+        "path": "scripts/a04_reuse_spdx_audit.py",
+        "git_blob": "84a0806f944335dad84a2ca1050a44cfd8eee64a",
+        "status": "modified"
+      },
+      {
+        "path": "scripts/tests/meth_enrichment_known_truth.R",
+        "git_blob": "66ce17e7b05da5372e66221cfd88be88bd2f8ad5",
+        "status": "added"
+      },
+      {
+        "path": "scripts/tests/meth_enrichment_known_truth_batches.py",
+        "git_blob": "3acf6ad9f6de603b9a883cb2424649da64c3fb44",
+        "status": "added"
+      },
+      {
+        "path": "scripts/tests/test_a04_reuse_spdx_audit.py",
+        "git_blob": "bf41fcbafc807ddc7e3206cf23f1d301fe9857b3",
+        "status": "modified"
+      },
+      {
+        "path": "scripts/tests/test_meth_enrichment_known_truth_batches.py",
+        "git_blob": "9ffe16950d1c7463aa599357c0e0a81cdfddf0fa",
+        "status": "added"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-enrichment/README.md",
+        "git_blob": "70209a86f709040c889eee2672aac9767972e08b",
+        "status": "modified"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+        "git_blob": "b5dd2d81f1550a7cb3a6f5d0fc9fa5b64aa42295",
+        "status": "modified"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment/known_truth.rs",
+        "git_blob": "1370ff812702082db967cd0f7b01e9f7805c0071",
+        "status": "added"
+      },
+      {
+        "path": "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
+        "git_blob": "885f582216c21ee57fd46b6ebb3b5c28b7b85d15",
+        "status": "modified"
+      }
+    ],
+    "all_outside_current_overlay": true,
+    "preservation_required": true
+  },
+  "component_source_approvals": {
+    "reviewer": "/root/t07_next_ready",
+    "runtime_and_tests": {
+      "commit": "7545e86675d8ac016535d50a37dcbcb8a8efb214",
+      "tree": "11d7a9e262c49ce8ef8ca727dbaee7bfa2f7e95d",
+      "files": [
+        {
+          "path": "scripts/bronze_source_inventory.py",
+          "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+          "size_bytes": 79662,
+          "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+        },
+        {
+          "path": "scripts/tests/test_acquisition_batch.py",
+          "git_blob": "3cd48160e96fad72046b48b5f3e8fa6b7e75f21b",
+          "size_bytes": 50346,
+          "sha256": "e04fe6b63704f317e641be9d97f1112fc094687b45474d1d5fffb8a53cb9a0fc"
+        },
+        {
+          "path": "scripts/tests/test_bronze_source_inventory.py",
+          "git_blob": "636a48c7264d2f6b9a630cc0cf3fc141547b2b86",
+          "size_bytes": 157889,
+          "sha256": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f"
+        }
+      ],
+      "only_actual_formatter_hunks_callback_defaults_and_exact_workflow_fixture": true,
+      "unrelated_leaves_preserved": 3811
+    },
+    "archive": {
+      "commit": "9fd6e2c288485239db388695092aa53ffd638bb9",
+      "tree": "d87c1f00bd29ac800878c12f92d9617cf92226c3",
+      "file": {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+        "size_bytes": 77824,
+        "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+      },
+      "exact_hosted_formatter_hunk_only": true
+    },
+    "iprox": {
+      "file": {
+        "path": "scripts/proteomexchange_source_inventory.py",
+        "size_bytes": 36560,
+        "sha256": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f",
+        "git_blob": "0eba6dc843b83ab87e170132f47371e66f997749"
+      },
+      "only_parse_iprox_report_changed": true,
+      "all_three_runtime_type_validations_before_casts": true,
+      "all_original_limits_project_taxonomy_membership_and_return_values_preserved": true
+    },
+    "source_integration_and_hosted_validation_approved": true,
+    "local_execution": false,
+    "future_pass_claimed": false
+  },
+  "strict_outcome": {
+    "checks": 44,
+    "passed": 40,
+    "failed": [
+      "python-lint",
+      "python-format",
+      "python-types",
+      "harness-tests"
+    ],
+    "publisher_tests_passed": 593,
+    "native_hook_success": false
+  },
+  "other_actual_outcomes": [
+    {
+      "run_id": 52119813589,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52119813181,
+      "name": "Reviewed public catalogue refresh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813111,
+      "name": "Nextflow synthetic qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813210,
+      "name": "Verify six exact public GEO platform supplements",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813180,
+      "name": "A07 advisory reranker pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813229,
+      "name": "Medallion GraphRAG Orchestrator",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52119813224,
+      "name": "Bounded public methylation source byte qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813249,
+      "name": "A07 hosted operational telemetry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813238,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813189,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52119813267,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52119813177,
+      "name": "Rare Disease foundations",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "rare_disease_subjobs": {
+    "synthetic_integration": "failed_HTTP_503_Backend.max_conn_reached",
+    "sesame_repair_parity": "success",
+    "platform_references": "success"
+  },
+  "future_pxd_recovery": {
+    "producer_binding_count": 14,
+    "only_producer_change": "scripts/bronze_source_inventory.py formatting",
+    "producer_sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+    "prospective_map_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "initial_and_intermediate_maps_unchanged": true,
+    "actual_recovery_receiving_pending": true,
+    "inactive_future_receiver_is_not_integrated_here": true
+  }
+}

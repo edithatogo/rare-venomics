@@ -1180,9 +1180,7 @@ def qualify_pxd016503_recovery(work: Path, metadata: Record, report: Record, ind
                 acquisition.download(
                     source, path, batch, observations=transfers, exact_size_restart=True
                 )
-                require(
-                    path.stat().st_size == source.expected_bytes, "fixed payload size differs"
-                )
+                require(path.stat().st_size == source.expected_bytes, "fixed payload size differs")
                 sha256 = hashlib.sha256()
                 sha1 = hashlib.sha1(usedforsecurity=False)
                 with path.open("rb") as stream:
@@ -1615,12 +1613,8 @@ def qualify_pxd021561(work: Path, metadata: Record, report: Record) -> None:
                 if outcome["qualified_count"] == group["selected_count"]
                 else "incomplete"
             )
-        qualification["qualified_count"] = sum(
-            group["qualified_count"] for group in outcomes
-        )
-        qualification["qualified_bytes"] = sum(
-            group["qualified_bytes"] for group in outcomes
-        )
+        qualification["qualified_count"] = sum(group["qualified_count"] for group in outcomes)
+        qualification["qualified_bytes"] = sum(group["qualified_bytes"] for group in outcomes)
         qualification["status"] = (
             "qualified"
             if all(group["status"] == "qualified" for group in outcomes)

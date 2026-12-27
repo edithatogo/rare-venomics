@@ -490,10 +490,11 @@ def require_iprox_source(root: Path, revision: str) -> None:
 
 def parse_iprox_report(raw: bytes) -> list[Record]:
     require(0 < len(raw) <= IPROX_LIMITS["max_object_bytes"], "iProX metadata budget differs")
-    value: Record = json.loads(raw.decode("utf-8"))
+    parsed: object = json.loads(raw.decode("utf-8"))
+    require(isinstance(parsed, dict), "iProX public nonhuman project binding differs")
+    value = cast(Record, parsed)
     require(
-        isinstance(value, dict)
-        and value.get("accession")
+        value.get("accession")
         == {
             "accession": "MS:1001919",
             "name": "ProteomeXchange accession number",
@@ -512,13 +513,15 @@ def parse_iprox_report(raw: bytes) -> list[Record]:
         ],
         "iProX public nonhuman project binding differs",
     )
-    files = cast(list[Record], value.get("dataFiles"))
-    require(isinstance(files, list) and len(files) == 33, "iProX file count differs")
-    for row in files:
-        require(
-            isinstance(row, dict) and set(row) == {"accession", "name", "value"},
-            "iProX file fields differ",
-        )
+    raw_files: object = value.get("dataFiles")
+    require(isinstance(raw_files, list), "iProX file count differs")
+    files = cast(list[object], raw_files)
+    require(len(files) == 33, "iProX file count differs")
+    validated: list[Record] = []
+    for raw_row in files:
+        require(isinstance(raw_row, dict), "iProX file fields differ")
+        row = cast(Record, raw_row)
+        require(set(row) == {"accession", "name", "value"}, "iProX file fields differ")
         term, locator = row["accession"], row["value"]
         require(
             isinstance(term, str)
@@ -534,7 +537,8 @@ def parse_iprox_report(raw: bytes) -> list[Record]:
             is not None,
             "iProX HTTPS file declaration differs",
         )
-    ordered = sorted(files, key=lambda row: row["value"])
+        validated.append(row)
+    ordered = sorted(validated, key=lambda row: row["value"])
     require(
         len({row["value"] for row in ordered}) == 33
         and {

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "record_type": "source_bound_literal_spelling_followup",
+  "prepared_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "author": "/root/t07_next_ready",
+  "status": "authored_awaiting_independent_integrator_review_and_hosted_validation",
+  "source": {
+    "head": "99b1894549d3d61789cc475054c7245686cf34e3",
+    "evaluation_revision": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+    "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa"
+  },
+  "observed_failure": {
+    "run_id": 52119813589,
+    "run_attempt": 1,
+    "job_id": 161161816158,
+    "job_name": "Universal repository health qualification",
+    "conclusion": "failure",
+    "markdown_issue_count": 0,
+    "spelling_finding_count": 5,
+    "exit_code": 2,
+    "findings": [
+      {
+        "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+        "lines": [
+          4791,
+          5628,
+          6172
+        ],
+        "finding_category": "provider_filename_component",
+        "literal_sha256": "0ba842b2642102b639eca9541917b5ddd4a300c43dd320f1653d740c041516a0",
+        "original_text_retained_at_referenced_path": true
+      },
+      {
+        "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+        "lines": [
+          67
+        ],
+        "finding_category": "scientific_genus_name",
+        "literal_sha256": "ff7999b7d3a2de094b8b4014c3e646414a6bb86e73cf798a8aba2e7d7d9c0709",
+        "original_text_retained_at_referenced_path": true
+      },
+      {
+        "path": "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+        "lines": [
+          101
+        ],
+        "finding_category": "retained_crc32_identifier",
+        "literal_sha256": "3e9ef4ea4604c1acde7247a219684baf5c97b1ef7701f1fbd0ca8bab46c71844",
+        "original_text_retained_at_referenced_path": true
+      }
+    ]
+  },
+  "configuration": {
+    "path": "_typos.toml",
+    "before": {
+      "git_blob": "776efdd4f3011f3af0ee6eafb4b40a66c4d16e41",
+      "size_bytes": 14963,
+      "sha256": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345"
+    },
+    "after": {
+      "git_blob": "47eda69ce0d86c9041867e01f385f0dd5c0ca74e",
+      "size_bytes": 15578,
+      "sha256": "240d58d1fd65f6f563fc8783829232473e51a337bfd1b559d87c8aebfc3c1031"
+    },
+    "change": "Append only three existing-style basename-specific literal exception blocks; preserve every previous configuration byte.",
+    "appended_lines": 16,
+    "original_configuration_preserved_exactly": true,
+    "global_dictionary_changed": false,
+    "global_ignore_changed": false,
+    "entire_file_exclusion_added": false,
+    "scanner_scope_changed": false,
+    "original_scientific_provider_and_crc_bytes_changed": false
+  },
+  "literal_scope": {
+    "provider_filename": "The entire quoted provider filename is an exact regex literal, with the full stop escaped; no provider token or suffix is accepted globally.",
+    "taxonomy": "The entire quoted scientific name is the only ignored text in the shared file-release-review.json basename. This keeps the four existing review files in scan coverage and does not ignore arbitrary taxonomy or prose.",
+    "crc32": "Only the exact received CRC identifier from the referenced preflight record is accepted in its unique basename.",
+    "basename_inventory": [
+      {
+        "basename": "census.json",
+        "paths": [
+          "research/qualification/pride-remaining-source-census-2026-12-27/census.json"
+        ]
+      },
+      {
+        "basename": "file-release-review.json",
+        "paths": [
+          "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
+          "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+          "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+          "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json"
+        ]
+      },
+      {
+        "basename": "preflight-receiving.json",
+        "paths": [
+          "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json"
+        ]
+      }
+    ]
+  },
+  "original_data_bindings": [
+    {
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+      "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+      "size_bytes": 313611,
+      "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100",
+      "exact_occurrences": 3,
+      "unchanged": true,
+      "literal_sha256": "0ba842b2642102b639eca9541917b5ddd4a300c43dd320f1653d740c041516a0"
+    },
+    {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+      "git_blob": "aaf557d3a34746008716ae6c64db21421735d56c",
+      "size_bytes": 20037,
+      "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9",
+      "exact_occurrences": 1,
+      "unchanged": true,
+      "literal_sha256": "ff7999b7d3a2de094b8b4014c3e646414a6bb86e73cf798a8aba2e7d7d9c0709"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+      "git_blob": "3f84bc1692038845bff9c7c5bda0223003f05f99",
+      "size_bytes": 7138,
+      "sha256": "a70b2a65549a8dbefc8f8affb252d6c36f5ed7fe4dd1a9838db9f249d45d3e2e",
+      "exact_occurrences": 1,
+      "unchanged": true,
+      "literal_sha256": "3e9ef4ea4604c1acde7247a219684baf5c97b1ef7701f1fbd0ca8bab46c71844"
+    }
+  ],
+  "current_package_pin": {
+    "package_path": "conductor/work-packages/WP-ASSURANCE-01.json",
+    "package_git_blob": "24649441078dd66babeb0df85fcb11a00ac6ef58",
+    "package_status": "active",
+    "evidence_index": 63,
+    "kind": "implementation",
+    "path": "_typos.toml",
+    "before_sha256": "58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345",
+    "after_sha256": "240d58d1fd65f6f563fc8783829232473e51a337bfd1b559d87c8aebfc3c1031",
+    "historical_execution_or_acceptance_entries_to_change": 0,
+    "mutation_performed": false
+  },
+  "ownership": {
+    "existing_active_path_owner": "WP-T08-MEDALLION-CONTRACTS-01/root",
+    "delegated_by": "/root",
+    "reservation_changed": false
+  },
+  "preparation": {
+    "remote_blob_readback_exact": true,
+    "local_repository_retention": false,
+    "local_dataset_retention": false,
+    "project_execution": false,
+    "typos_execution": false,
+    "tests_executed": false,
+    "ref_updated": false,
+    "workflow_dispatched": false,
+    "source_records_rewritten": false
+  },
+  "independent_review": {
+    "requested_reviewer": "/root",
+    "status": "pending"
+  },
+  "receiving": {
+    "fresh_actual_hosted_health_required": true,
+    "actual_failure_preserved": true,
+    "no_passing_result_claimed": true,
+    "publication": false,
+    "scientific_admission": false
+  }
+}

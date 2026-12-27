@@ -136,7 +136,8 @@
     "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
     "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
     "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
-    "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json"
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
+    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json"
   ],
   "writers": [
     {
@@ -760,7 +761,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_acquisition_batch.py",
-      "sha256": "43a7853063e573902fe7bcba0ba0380fa126ee56ad530b97a0995973e5c46d3a"
+      "sha256": "e04fe6b63704f317e641be9d97f1112fc094687b45474d1d5fffb8a53cb9a0fc"
     },
     {
       "kind": "implementation",
@@ -920,7 +921,7 @@
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "827d9bfb3733ed69d026457e469470b7fee17f5893e8063b9d04bfbe672a415e"
+      "sha256": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
     },
     {
       "kind": "implementation",
@@ -930,7 +931,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/envenomation_archive.py",
-      "sha256": "9eb5da40e6805eb98b1015876e2f21a80401737799fe41b4408856802413c1cb"
+      "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
     },
     {
       "kind": "implementation",
@@ -985,7 +986,7 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_source_inventory.py",
-      "sha256": "21be3ab21030c36afcea2832eb31db82fb949a0d80d129c1353fb07a5901d2c1"
+      "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
     },
     {
       "kind": "implementation",
@@ -995,7 +996,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "sha256": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2"
+      "sha256": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f"
     },
     {
       "kind": "implementation",
@@ -1465,7 +1466,7 @@
     {
       "kind": "implementation",
       "path": "scripts/proteomexchange_source_inventory.py",
-      "sha256": "7cf695e09ee004454072e47f7fe246b5a5f5f6b85ddd808bb6c37d2b2e6377cc"
+      "sha256": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"
     },
     {
       "kind": "implementation",
@@ -1480,7 +1481,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721"
+      "sha256": "2391e45ea77662125e3ab22c0c98a4251f7f43e1ea1b06d2e7062d149fb531c3"
     },
     {
       "kind": "execution",
@@ -1616,6 +1617,61 @@
       "kind": "acceptance",
       "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
       "sha256": "6a259992c85b15320a09f350c9d96cb0bf30207a3cf6d36d3415dee1cf0a7739"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-receiving-99b18945.json",
+      "sha256": "459438fc9068710e2259cce78015cf4068835e2cb61ba5e38bfaf0515fb77040"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-99b18945.json",
+      "sha256": "07fb0204da9c1e5c7642ff56baf491d5084ffba97786e485135928046e06a5ca"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/spelling-followup-review.json",
+      "sha256": "d852a2d5052f0b0dd74e7a67483fef71effe7e0deb89891cfc942cbc9b4baa15"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/mapping-service-failure-99b18945.json",
+      "sha256": "e63025a01406accb2adaea79d44217ebe344946b5cffb3508a882b050c9004ac"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-99b18945.json",
+      "sha256": "87c1ccd66bc2ed185b12bdba61a9c98ef9f26c8eba69caa23fdb801484f5118f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-99b18945.json",
+      "sha256": "a209295788d9a02184cc273910abe1ffc2d5e3beaaff789682eacde48d050f97"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format-diff.log",
+      "sha256": "cc611d8aada7f8ec87cb7c6c10dfc451205f34158f04068d774d352b6b96837a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format.log",
+      "sha256": "e227396cfdea26ddb93038923b6ca5cda32991722e86c93ec933c953b020acc9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-lint.log",
+      "sha256": "70040ed2c2e0a69c2c1e3c6755f91f6b36e1de2c89b91b956e1b4b4e92ff84a3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-types.log",
+      "sha256": "88e8643408d7ade17e9c948aa7fe378346e669d31527db854c49b636d1b4135b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+      "sha256": "eec93ee51ab85ef0c8af48b56fa2164cc25669a02609ad8418b96fe964f8ce8d"
     }
   ],
   "exclusions": [
@@ -1689,7 +1745,8 @@
     "27 December 2026: following received PR512 at cf892d9e737730cc55844e115ca044b9c10dae51, root serially takes only the OpenGrep source inventory, Bronze reconciler and its test, and existing Bronze reconciliation directory from T08 for this reviewed preservation increment. The root remains the sole branch integrator; delegated agents contribute independently reviewed unreferenced objects. Preserve every other reservation, historical evidence, existing publisher workflow, source rights hold, default-off selector and scientific milestone. Main remains stable until the first PXD016503 current-main qualification finishes; its actual frozen twelve-path receipt remains distinct from later thirteen-path source checks.",
     "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
     "27 December 2026: retain the entire failed PR520 preflight and initial PXD016503 receipt. The active RAW-only transition is 31 to 66 to 91 to 255; PXD016503 remains unregistered. The independently reviewed per-object recovery supersedes repeating the unchanged bulk qualifier, while preserving its legacy twelve-binding evidence and validator. All twelve new recovery indices require complete successful fourteen-binding receiving before a separate future publication transition. This amendment changes no scientific or full-archive acceptance.",
-    "27 December 2026: PR519 received main at e3d620453e449800baf52756afe9fead6795cdeb. Root preserves all nineteen nonoverlapping incoming files and reconciles the T08 package from that current version, retaining its objective, branch, acceptance, context, evidence and exclusions. Only the already authorized four-path transfer, shared current implementation pins and this integration record are added. All historical execution records remain exact; new hosted, native-hook and current-main receiving are required."
+    "27 December 2026: PR519 received main at e3d620453e449800baf52756afe9fead6795cdeb. Root preserves all nineteen nonoverlapping incoming files and reconciles the T08 package from that current version, retaining its objective, branch, acceptance, context, evidence and exclusions. Only the already authorized four-path transfer, shared current implementation pins and this integration record are added. All historical execution records remain exact; new hosted, native-hook and current-main receiving are required.",
+    "27 December 2026: retain the complete failed 99b18945 native replay, all 40 passed and four failed checks, its 593 passing publisher cases and both independent isolated harness groups. The observed graph catalogue mismatch, full workflow-selector fixture, loop callback captures, runtime-validating JSON typing and actual formatter hunks receive separate source review. Actual scanner identities and literal spelling classifications remain bounded to the received evidence. Preserve incoming PR 517 and all 13 PR 511 paths. Every original source, notice, failed/cancelled outcome and scientific limit remains unchanged; require fresh hosted and current-main receiving before publication or qualification."
   ],
   "pull_request": 520
 }
