@@ -7,15 +7,23 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any, TypedDict, cast
 
+from qualification_manifest import loads_strict_json
+
+MAX_RESPONSE_BYTES = 4 * 1024 * 1024
+REACTOME_ID = "R-HSA-4839726"
+REACTOME_NAME = "Chromatin organization"
+ADNP_LABEL = "ADNP-related multiple congenital anomalies - intellectual disability - autism spectrum disorder"
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR_DEFAULT = "research/qualification/t05-sotos-adnp-reconciliation-2026-12-13"
 
@@ -64,11 +72,18 @@ def default_fetcher(url: str, *, timeout: int = 30) -> FetchResult:
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = response.read()
+            if response.geturl() != url:
+                raise RuntimeError("Unreviewed metadata redirect")
+            lengths = response.headers.get_all("Content-Length", [])
+            body = response.read(MAX_RESPONSE_BYTES + 1)
+            if lengths and lengths != [str(len(body))]:
+                raise RuntimeError("Incomplete or ambiguous metadata response length")
             status = int(getattr(response, "status", 200))
     except urllib.error.HTTPError as exc:
         with exc:
-            body = exc.read()
+            if exc.url != url:
+                raise RuntimeError("Unreviewed metadata redirect") from None
+            body = exc.read(MAX_RESPONSE_BYTES + 1)
             status = int(exc.code)
     return FetchResult(
         url=url,
@@ -98,6 +113,10 @@ def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, int, set[str]]:
                     raise RuntimeError("Invalid GEO SOFT sample accession")
                 gsm = header[1]
                 gsms.add(gsm)
+        elif re.match(r"!\s*Sample\s*_\s*geo\s*_\s*accession", line, re.IGNORECASE):
+            declared = re.fullmatch(r"!\s*Sample\s*_\s*geo\s*_\s*accession\s*=\s*(GSM[0-9]+)", line)
+            if not declared or declared[1] != gsm:
+                raise RuntimeError("GEO sample accession disagrees with its record")
         elif gsm and re.match(r"!\s*Sample\s*_\s*relation", line, re.IGNORECASE):
             if not re.search(r"Bio\s*Sample|SAM(?:N|EA|D)[0-9]", line, re.IGNORECASE):
                 continue
@@ -115,17 +134,94 @@ def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, int, set[str]]:
     return len(gsms), len(covered), biosamples
 
 
-def _record(provenance: list[ProvenanceRecord], label: str, res: FetchResult) -> None:
+def _fetch(
+    fetcher: Fetcher, provenance: list[ProvenanceRecord], label: str, url: str
+) -> FetchResult:
+    res = fetcher(url)
+    if (
+        res.url != url
+        or len(res.body) > MAX_RESPONSE_BYTES
+        or hashlib.sha256(res.body).hexdigest() != res.sha256
+        or type(res.status) is not int
+    ):
+        raise RuntimeError("Invalid metadata response identity, integrity or size")
+    try:
+        when = datetime.fromisoformat(res.fetched_at_utc)
+    except ValueError:
+        raise RuntimeError("Invalid metadata response time") from None
+    if when.tzinfo != UTC or when.isoformat() != res.fetched_at_utc:
+        raise RuntimeError("Metadata response time must be canonical UTC")
     provenance.append(
         {
             "label": label,
-            "url": res.url,
+            "url": url,
             "status": res.status,
             "bytes": len(res.body),
             "sha256": res.sha256,
-            "fetched_at_utc": res.fetched_at_utc,
+            "fetched_at_utc": when.isoformat(),
         }
     )
+    return res
+
+
+def _records(data: object, key: str) -> list[dict[str, object]]:
+    if isinstance(data, dict):
+        items = cast(dict[str, object], data).get(key)
+        if isinstance(items, list) and all(isinstance(v, dict) for v in cast(list[object], items)):
+            return cast(list[dict[str, object]], items)
+    raise RuntimeError("Unexpected ontology response structure")
+
+
+def _ontology_term(body: bytes, query: str, expected: str) -> dict[str, str]:
+    payload = loads_strict_json(body.decode("utf-8"))
+    response = (
+        cast(dict[str, object], payload).get("response") if isinstance(payload, dict) else None
+    )
+    matches = [d for d in _records(response, "docs") if d.get("obo_id") == expected]
+    prefix = expected.partition(":")[0]
+    key = expected.replace(":", "_")
+    iri = "http://purl.obolibrary.org/obo/" + key
+    labels = (query, ADNP_LABEL) if expected == "MONDO:0014379" else (query,)
+    if (
+        len(matches) != 1
+        or matches[0].get("iri") != iri
+        or matches[0].get("label") not in labels
+        or matches[0].get("is_obsolete", False) is not False
+        or matches[0].get("type", "class") != "class"
+        or matches[0].get("ontology_name", prefix.lower()) != prefix.lower()
+        or matches[0].get("ontology_prefix", prefix) != prefix
+        or matches[0].get("short_form", key) != key
+    ):
+        raise RuntimeError(f"OLS4 did not return expected ontology term {expected} unambiguously")
+    return {"obo_id": expected, "label": str(matches[0]["label"]), "iri": iri}
+
+
+def _chromatin_pathway(body: bytes) -> dict[str, str]:
+    payload = loads_strict_json(body.decode("utf-8"))
+    matches = [
+        (group, item)
+        for group in _records(payload, "results")
+        for item in _records(group, "entries")
+        if item.get("stId") == REACTOME_ID
+    ]
+    if len(matches) != 1:
+        raise RuntimeError("Expected exactly one human chromatin organization pathway")
+    group, item = matches[0]
+    name = item.get("name")
+    if (
+        not isinstance(name, str)
+        or group.get("typeName", "Pathway") != "Pathway"
+        or item.get("type", "Pathway") != "Pathway"
+        or item.get("exactType", "Pathway") != "Pathway"
+        or item.get("id", REACTOME_ID) != REACTOME_ID
+        or item.get("species", ["Homo sapiens"]) != ["Homo sapiens"]
+    ):
+        raise RuntimeError("Inconsistent human pathway identity")
+    # Strip only the service's matched highlighting spans, never arbitrary markup.
+    cleaned = re.sub(r'<span class="highlighting"\s*>([^<>]*)</span>', r"\1", name)
+    if " ".join(cleaned.split()) != REACTOME_NAME:
+        raise RuntimeError("Unexpected label for the human chromatin organization pathway")
+    return {"stId": REACTOME_ID, "name": REACTOME_NAME}
 
 
 def run_reconciliation(
@@ -143,10 +239,8 @@ def run_reconciliation(
     for cohort, meth_gse, rna_gse, parent_gse in COHORT_PAIRS:
         meth_url = f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={meth_gse}&targ=gsm&form=text&view=brief"
         rna_url = f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={rna_gse}&targ=gsm&form=text&view=brief"
-        m_res = active_fetcher(meth_url)
-        _record(provenance, f"geo_soft:{meth_gse}", m_res)
-        r_res = active_fetcher(rna_url)
-        _record(provenance, f"geo_soft:{rna_gse}", r_res)
+        m_res = _fetch(active_fetcher, provenance, f"geo_soft:{meth_gse}", meth_url)
+        r_res = _fetch(active_fetcher, provenance, f"geo_soft:{rna_gse}", rna_url)
         if m_res.status != 200 or r_res.status != 200:
             raise RuntimeError(f"GEO fetch failed for {cohort}: {m_res.status}/{r_res.status}")
         m_cnt, m_covered, m_bio = parse_geo_soft_biosamples(
@@ -189,44 +283,24 @@ def run_reconciliation(
             {"q": query, "ontology": ontology, "exact": "true", "rows": "5"}
         )
         url = f"https://www.ebi.ac.uk/ols4/api/search?{params}"
-        res = active_fetcher(url)
-        _record(provenance, f"ols4:{ontology}:{query}", res)
+        res = _fetch(active_fetcher, provenance, f"ols4:{ontology}:{query}", url)
         if res.status != 200:
             raise RuntimeError(f"OLS4 query failed for {ontology}/{query}: HTTP {res.status}")
-        payload = cast(dict[str, Any], json.loads(res.body.decode("utf-8")))
-        docs = cast(
-            list[dict[str, Any]],
-            cast(dict[str, Any], payload.get("response", {})).get("docs", []),
-        )
-        matched = next((d for d in docs if d.get("obo_id") == expected_obo_id), None)
-        if matched is None or not matched.get("label") or not matched.get("iri"):
-            raise RuntimeError(
-                f"OLS4 did not return expected ontology term {expected_obo_id} for {query!r}"
-            )
         ols_terms.append(
             {
                 "ontology": ontology.upper(),
                 "query": query,
-                "obo_id": str(matched["obo_id"]),
-                "label": str(matched["label"]),
-                "iri": str(matched["iri"]),
+                **_ontology_term(res.body, query, expected_obo_id),
             }
         )
 
     reactome_url = "https://reactome.org/ContentService/search/query?" + urllib.parse.urlencode(
         {"query": "chromatin organization", "species": "Homo sapiens", "types": "Pathway"}
     )
-    r_res = active_fetcher(reactome_url)
-    _record(provenance, "reactome:chromatin_organization", r_res)
+    r_res = _fetch(active_fetcher, provenance, "reactome:chromatin_organization", reactome_url)
     if r_res.status != 200:
         raise RuntimeError(f"Reactome query failed: HTTP {r_res.status}")
-    r_json = cast(dict[str, Any], json.loads(r_res.body.decode("utf-8")))
-    reactome_entries: list[dict[str, str]] = []
-    for grp in cast(list[dict[str, Any]], r_json.get("results", []))[:1]:
-        for item in cast(list[dict[str, Any]], grp.get("entries", []))[:3]:
-            reactome_entries.append(
-                {"stId": str(item.get("stId", "")), "name": str(item.get("name", ""))}
-            )
+    reactome_entries = [_chromatin_pathway(r_res.body)]
 
     pairing_report = {
         "schema_version": 2,
@@ -234,10 +308,11 @@ def run_reconciliation(
         "cohorts": pair_rows,
     }
     ontology_report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "scope": "T05.03 live MONDO/UBERON/CL/GO/Reactome ontology freeze",
         "ols4_terms": ols_terms,
         "reactome_pathways": reactome_entries,
+        "analysis_family_admitted": False,
     }
 
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -276,9 +351,12 @@ def run_reconciliation(
     readme_lines.extend(
         [
             "",
-            f"- Frozen OLS4 ontology terms: {len(ols_terms)}.",
-            f"- Frozen Reactome pathways: {len(reactome_entries)}.",
-            f"- SHA-256-pinned HTTP requests logged: {len(provenance)}.",
+            "The exact Reactome identifier and label select one reference pathway.",
+            "Search rank does not define an analysis family. No analysis was admitted.",
+            "",
+            f"- The audit matched {len(ols_terms)} OLS4 terms.",
+            f"- It matched {len(reactome_entries)} Reactome pathway.",
+            f"- It logged {len(provenance)} HTTP responses with SHA-256 digests.",
             "",
         ]
     )
@@ -303,5 +381,13 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _cli() -> int:
+    try:
+        return main()
+    except (OSError, ValueError, RuntimeError, HTTPException) as exc:
+        print(f"T05 metadata reconciliation failed ({type(exc).__name__})", file=sys.stderr)
+        return 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(_cli())

@@ -267,3 +267,12 @@ rank, df, complete families, held cases and covariance verified.
   track][t08-graphrag-t03].
 
 [t08-graphrag-t03]: ../t08-graphrag-factorial/index.md
+
+## Checking control overlap before comparison
+
+The [manifest check][qualification-20261227] now tests every pair of
+declared control sets. Reusing a control needs a named joint-contrast
+guard. This is a declaration. Receive the actual covariance-aware fit,
+complete family and independent cohort review separately before inference.
+
+[qualification-20261227]: ../../../research/qualification/hosted-qualification-receiving-2026-12-27/README.md

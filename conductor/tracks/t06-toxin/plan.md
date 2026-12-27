@@ -628,3 +628,12 @@ in the [dependency graph](../../dependencies.json).
   edges to Layer 3: see [the GraphRAG and factorial track][t08-graphrag-t06].
 
 [t08-graphrag-t06]: ../t08-graphrag-factorial/index.md
+
+## Checking public aggregate inputs
+
+The [PGx manifest check][qualification-20261227] preserves the minimal
+aggregate format. Conflicting record level, access or safety declarations
+fail. A supplied safety block must be complete. A positive check grants
+no source rights, clinical use or susceptibility inference.
+
+[qualification-20261227]: ../../../research/qualification/hosted-qualification-receiving-2026-12-27/README.md

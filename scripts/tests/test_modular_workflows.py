@@ -658,6 +658,66 @@ class TestModularWorkflows(unittest.TestCase):
                 elif rel_path.endswith("t03-t04-qualification.yml"):
                     self.assertIn("inputs.bundle_path", str(job["with"]["manifest_path"]))
 
+    def test_t05_public_metadata_only_runs_for_fixed_protected_main_dispatch(self):
+        command = self.workflow_script(
+            "reusable-python-qualification.yml", "Execute allowlisted qualification profile"
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            app = root / "python3"
+            app.write_text('#!/bin/sh\nprintf "%s\\n" "$*"\n')
+            app.chmod(0o755)
+            env = {
+                **os.environ,
+                "PATH": folder + os.pathsep + os.environ["PATH"],
+                "PROFILE": "t05-v01-v02",
+                "EVENT_NAME": "workflow_dispatch",
+                "INPUT_MODE": "public-metadata",
+                "INPUT_SUITE": "t05",
+                "MANIFEST_PATH": "",
+                "EXPECTED_SHA256": "",
+                "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+                "GITHUB_REPOSITORY_ID": "1467227964",
+                "GITHUB_REF": "refs/heads/main",
+                "GITHUB_REF_PROTECTED": "true",
+                "RUNNER_TEMP": folder,
+            }
+
+            def run(**kwargs):
+                return subprocess.run(
+                    ["bash", "-c", command],
+                    env=dict(env, **kwargs),
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+
+            target = "scripts/t05_multiomics_reconcile.py"
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(
+                f"{target} --out-dir {folder}/t05-v01-v02-qualification-out", result.stdout
+            )
+            self.assertIn("test_qualification_manifest.py", result.stdout)
+            for field in (
+                "GITHUB_REPOSITORY",
+                "GITHUB_REPOSITORY_ID",
+                "GITHUB_REF",
+                "GITHUB_REF_PROTECTED",
+                "MANIFEST_PATH",
+                "EXPECTED_SHA256",
+                "INPUT_SUITE",
+            ):
+                with self.subTest(field=field):
+                    result = run(**{field: "other"})
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertNotIn(target, result.stdout)
+            for event in ("push", "pull_request"):
+                result = run(EVENT_NAME=event)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertNotIn(target, result.stdout)
+                self.assertIn("qualification_runner.py qualify", result.stdout)
+
     def test_python_qualification_rejects_invalid_profiles_and_maps_known_ones(self) -> None:
         reusable = yaml.safe_load(
             (ROOT / REUSABLE_PYTHON_QUALIFICATION).read_text(encoding="utf-8")

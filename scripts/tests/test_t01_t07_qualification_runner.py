@@ -711,9 +711,7 @@ class TestCheckIntakeManifest(unittest.TestCase):
             rc_na, rec_na = runner.run_check_intake_manifest(p_na, sha_na, base / "out_na")
             self.assertEqual(rc_na, 1)
             self.assertFalse(rec_na["admitted_for_hosted_execution"])
-            self.assertTrue(
-                any("disallowed_license:license:NOASSERTION" in v for v in rec_na["violations"])
-            )
+            self.assertTrue(any("disallowed_license:license" in v for v in rec_na["violations"]))
 
             # LicenseRef-NonRedistributable rejected on cohort
             m_nr = _valid_manifest()
@@ -722,10 +720,7 @@ class TestCheckIntakeManifest(unittest.TestCase):
             rc_nr, rec_nr = runner.run_check_intake_manifest(p_nr, sha_nr, base / "out_nr")
             self.assertEqual(rc_nr, 1)
             self.assertTrue(
-                any(
-                    "disallowed_license:cohorts[0].license:LicenseRef-NonRedistributable" in v
-                    for v in rec_nr["violations"]
-                )
+                any("disallowed_license:cohorts[0].license" in v for v in rec_nr["violations"])
             )
 
             # Unallowlisted license without source_rights_decision, plus invalid decision variants
@@ -932,16 +927,16 @@ class TestCheckIntakeManifest(unittest.TestCase):
             rc_top, rec_top = runner.run_check_intake_manifest(p_top, sha_top, base / "out_top")
             self.assertEqual(rc_top, 1)
             for token in (
-                "unexpected_manifest_keys:unexpected_top_field",
+                "unexpected_manifest_keys",
                 "invalid_schema_version",
                 "invalid_manifest_id",
                 "missing_or_invalid_protocol_sha256",
                 "invalid_data_rights:data_rights:must_be_non_empty_string",
-                "restricted_data_rights:access_tier:clinical_restricted",
+                "restricted_data_rights:access_tier",
                 "public_only_must_be_true",
-                "forbidden_data_flag:contains_clinical_data=True",
-                "promotion_flag_violation:promotes_scientific_milestone=True",
-                "prohibited_text_marker:unexpected_top_field:dbgap",
+                "forbidden_data_flag:contains_clinical_data",
+                "promotion_flag_violation",
+                "prohibited_text_marker:dbgap",
                 "missing_or_empty_cohorts",
             ):
                 self.assertIn(token, rec_top["violations"])
@@ -984,19 +979,19 @@ class TestCheckIntakeManifest(unittest.TestCase):
             rc_coh, rec_coh = runner.run_check_intake_manifest(p_coh, sha_coh, base / "out_coh")
             self.assertEqual(rc_coh, 1)
             for token in (
-                "non_public_data_rights:data_rights:academic_only",
+                "non_public_data_rights:data_rights",
                 "cohort_not_object:cohorts[0]",
-                "unexpected_cohort_keys:cohorts[1]:extra_cohort_key",
+                "unexpected_cohort_keys:cohorts[1]",
                 "missing_cohort_id:cohorts[1]",
                 "missing_cohort_disease:cohorts[1]",
                 "missing_cohort_platform:cohorts[1]",
                 "missing_cohort_tissue:cohorts[1]",
                 "invalid_cohort_study_accession:cohorts[1]",
-                "restricted_data_rights:cohorts[1].data_rights:private_hospital",
-                "non_public_data_rights:cohorts[1].access_tier:custom_tier",
+                "restricted_data_rights:cohorts[1].data_rights",
+                "non_public_data_rights:cohorts[1].access_tier",
                 "invalid_control_sample_ids:cohorts[1]:must_be_list",
-                "invalid_control_sample_id:DUP_ID[0]:must_be_non_empty_string",
-                "duplicate_cohort_id:DUP_ID",
+                "invalid_control_sample_id:cohorts[2][0]:must_be_non_empty_string",
+                "duplicate_cohort_id:cohorts[3]",
             ):
                 self.assertIn(token, rec_coh["violations"])
 

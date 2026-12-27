@@ -133,7 +133,7 @@ jobs:
                 RUN_MODE="${INPUT_MODE:-qualify}"
                 RUN_SUITE="${INPUT_SUITE:-all}"
               fi
-              python3 -m unittest scripts/tests/test_t01_t07_qualification_runner.py -v
+              python3 -m unittest scripts/tests/test_t01_t07_qualification_runner.py scripts/tests/test_qualification_manifest.py -v
               out_dir="${RUNNER_TEMP}/t01-t07-qualification-out"
               if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
                 case "${RUN_SUITE}" in
@@ -169,7 +169,7 @@ jobs:
                 RUN_MODE="${INPUT_MODE:-qualify}"
                 RUN_SUITE="${INPUT_SUITE:-all}"
               fi
-              python3 -m unittest scripts/tests/test_t03_t04_qualification_runner.py -v
+              python3 -m unittest scripts/tests/test_t03_t04_qualification_runner.py scripts/tests/test_qualification_manifest.py -v
               out_dir="${RUNNER_TEMP}/t03-t04-qualification-out"
               if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
                 case "${RUN_SUITE}" in
@@ -204,6 +204,8 @@ jobs:
                 RUN_MODE="${INPUT_MODE:-qualify}"
                 RUN_SUITE="${INPUT_SUITE:-all}"
               fi
+              python3 -m unittest scripts/tests/test_t05_v01_v02_qualification_runner.py \
+                scripts/tests/test_t05_multiomics_reconcile.py scripts/tests/test_qualification_manifest.py -v
               out_dir="${RUNNER_TEMP}/t05-v01-v02-qualification-out"
               if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
                 case "${RUN_SUITE}" in
@@ -213,10 +215,20 @@ jobs:
                     exit 1
                     ;;
                 esac
-                python3 -m unittest scripts/tests/test_t05_v01_v02_qualification_runner.py -v
                 python3 scripts/t05_v01_v02_qualification_runner.py qualify \
                   --output-dir "${out_dir}" \
                   --suite "${RUN_SUITE}"
+              elif [ "${RUN_MODE}" = "public-metadata" ]; then
+                if [ "${GITHUB_REPOSITORY}" != "edithatogo/rare-venomics" ] ||
+                   [ "${GITHUB_REPOSITORY_ID}" != "1467227964" ] ||
+                   [ "${GITHUB_REF}" != "refs/heads/main" ] ||
+                   [ "${GITHUB_REF_PROTECTED}" != "true" ] ||
+                   [ "${RUN_SUITE}" != "t05" ] ||
+                   [ -n "${MANIFEST_PATH}" ] || [ -n "${EXPECTED_SHA256}" ]; then
+                  echo "Public metadata requires the fixed T05 sources on protected main" >&2
+                  exit 1
+                fi
+                python3 scripts/t05_multiomics_reconcile.py --out-dir "${out_dir}"
               elif [ "${RUN_MODE}" = "check-manifest" ]; then
                 if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
                   echo "check-manifest mode requires manifest_path and expected_sha256" >&2
@@ -240,7 +252,7 @@ jobs:
                 RUN_MODE="${INPUT_MODE:-qualify}"
                 RUN_SUITE="${INPUT_SUITE:-all}"
               fi
-              python -m unittest scripts/tests/test_t06_pgx_qualification_runner.py -v
+              python -m unittest scripts/tests/test_t06_pgx_qualification_runner.py scripts/tests/test_qualification_manifest.py -v
               out_dir="${RUNNER_TEMP}/t06-pgx-qualification-out"
               if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
                 case "${RUN_SUITE}" in
