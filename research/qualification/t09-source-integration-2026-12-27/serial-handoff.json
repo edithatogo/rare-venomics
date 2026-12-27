@@ -6,27 +6,29 @@
   "status": "disjoint_draft_ci_repairs_pending_receiving",
   "source": {
     "base": "621ffdcd80c463ba699364dd240fad8809282955",
-    "reviewed_component_base_commit": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
-    "reviewed_component_base_tree": "ca02dacadb296dc00bf824cab1933f23343032bf",
+    "reviewed_component_base_commit": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "reviewed_component_base_tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1",
     "publisher_binding_overlay": "research/qualification/t09-source-integration-2026-12-27/current-publisher-formatting-binding-map.json",
     "branch": "archive/t09-source-qualification-20261227",
     "pull_request": 525,
     "manifest": {
-      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
-      "git_blob": "37b62c648c34d8078f80e4389d2e778e03f9a60e",
-      "size_bytes": 113294,
-      "sha256": "27099414c9fba515d5d1b2bf9d141525052ec948521fe0f5176c74b6ab3e54a8"
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v6.json",
+      "git_blob": "0f891e9c818b6a5551f22eb211f94f62fa83a6a7",
+      "size_bytes": 117917,
+      "sha256": "f1a6d78facf36576511bd3a60baf944b37d30c304efaccd33536a6e228b3e5c1"
     },
     "native_failure_correction_maps": [
       "research/qualification/t09-source-integration-2026-12-27/native-fixture-correction-32c03f03.json",
       "research/qualification/t09-source-integration-2026-12-27/pxd021561-ci-fixture-repair-52159778274.json",
       "research/qualification/t09-source-integration-2026-12-27/iprox-typed-errno-correction.json",
       "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-correction-06f53cd8.json",
-      "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json"
+      "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json",
+      "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-repair-5591b776.json"
     ],
     "incoming_main_tree": "1204673aa58c7d5b633afa9fc6ca39bd0ded0c92",
     "incoming_main_reconciliation": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
-    "receiver_fixture_contribution": "c109b91569f95d73d2768aedd75ab4f0347ef37e"
+    "receiver_fixture_contribution": "c109b91569f95d73d2768aedd75ab4f0347ef37e",
+    "typed_list_contribution": "ff4db451defd1a43d924b9b7364439b8d300461c"
   },
   "preservation": {
     "canonical_sast_unchanged": true,
@@ -62,9 +64,9 @@
     {
       "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
       "target_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
-      "git_blob": "bb6e726a20143dcd3f03016d2037f6830f2f199d",
+      "git_blob": "fc22fab265c2dfdfb1501eac107d96cc55bdd3bc",
       "size_bytes": 130299,
-      "sha256": "81b78bae09ee926b9402f99a998781538d6ae3c645823e20f21f5fc0e8a138f1",
+      "sha256": "1959de48743a775543f83b4c32547467efb2c8fcf1553538796a21af4c03ee79",
       "active": false,
       "required_before_application": "Named owner handback and exact current-base reconciliation. These remain main 621ffd snapshots. After PR526 receiving, retain its incoming pipeline, workflow, reconciliation-test identities and ownership records before composing the T09 proposal.",
       "expected_base_git_blob": "8a067003f9103c94a92482a841cf23f176026330",
@@ -98,9 +100,11 @@
     "typed_errno": "research/qualification/t09-source-integration-2026-12-27/iprox-typed-errno-correction.json",
     "inactive_ci_diagnostics": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics-independent-review.json",
     "prior_v4_assembly": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-06f53cd8.json",
-    "latest_native_failure_observation": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8-independent-review.json",
+    "latest_native_failure_observation": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776-independent-review.json",
     "receiving_fixture": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-independent-review.json",
-    "coordination_editorial": "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json"
+    "coordination_editorial": "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json",
+    "prior_v5_assembly": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-5591b776.json",
+    "acs_typed_list": "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-independent-review.json"
   },
   "actual_receiving": {
     "prior_t09_pr": 520,
@@ -176,12 +180,12 @@
     },
     {
       "kind": "omitted_failure_diagnostics",
-      "requirement": "Receive actual python-types.log and publisher-tests.log members, or have the incumbent CI owner receive the independently reviewed failure-only diagnostic patch. The known failed check statuses do not identify the missing detailed causes."
+      "requirement": "The latest observed type check still failed with details unprinted. Receive the actual type diagnostic through artifact bytes or the reviewed bounded CI display patch if the source-reviewed typed-list correction does not clear it. Publisher tests passed on V5; this is separate from publisher workflow transfer and immutable archive receiving."
     }
   ],
   "next_sequence": [
-    "Receive the reviewed one-line receiver fixture and editorial correction on the current draft, preserving the full 06f53cd8 failed observation. Require fresh hosted checks; do not infer a publisher or type-check pass.",
-    "Restore the existing artifact reader or have the current Assurance CI owner receive the bounded display patch. Inspect actual type and publisher details and correct only demonstrated defects. Artifact 17998859118 is the current complete native receipt archive to receive.",
+    "Receive the independently reviewed typed-list expression and its current source/map bindings. Retain V5's actual 41/44 result, including the publisher pass, and require fresh ordinary hosted checks for this successor.",
+    "Restore the existing artifact reader or have the Assurance CI owner receive the reviewed bounded display patch. Receive the actual native artifact and any remaining detailed failures. The latest V5 artifact is 18001535614; do not substitute declared API identities for complete ZIP/member verification.",
     "Receive PXD016503 index11 artifact bytes through the restored reader, with independent ZIP and member verification before adding qualification credit.",
     "Receive PR526 through its own protected path. Reconcile T09 against its actual received source and package changes; preserve its new pipeline, publisher workflow and reconciliation-test identities.",
     "Obtain named shared-path handbacks. Apply the reviewed current bindings, finite spelling decisions and actual scanner identities with all existing gates retained. The native harness currently identifies 14 T09 canonical hash mismatches.",
@@ -219,7 +223,7 @@
       "checks_total": 44
     },
     "prior_v3_combined_preservation_review": true,
-    "current_assembly_review": "Pending exact created V5 tree; all completed V4 and component reviews remain separately bound.",
+    "current_assembly_review": "Pending exact created V6 tree; completed V5 and component reviews remain separately bound.",
     "current_main_527_source_reconciled": true,
     "prior_v4_combined_preservation_review": true,
     "v5_mapped_paths": 233,
@@ -228,7 +232,22 @@
       "all_18_receiver_cases_retained": true,
       "coordination_record_one_space": true
     },
-    "actual_v5_hosted_result": null
+    "actual_v5_hosted_result": {
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+      "outcome": "failure",
+      "checks_passed": 41,
+      "checks_total": 44,
+      "publisher_tests": "passed"
+    },
+    "prior_v5_combined_preservation_review": true,
+    "v6_mapped_paths": 239,
+    "v6_source_changes": {
+      "production_files": 1,
+      "typed_list_expression_only": true,
+      "existing_runtime_guard_preserved": true,
+      "new_test_cases": 0
+    },
+    "actual_v6_hosted_result": null
   },
   "spelling_proposal": {
     "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml",
@@ -243,22 +262,22 @@
     "independent_review": "research/qualification/t09-source-integration-2026-12-27/spelling-and-consumer-independent-review.json"
   },
   "actual_hosted_checks": {
-    "prior_head": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
-    "evaluation_commit": "302dfdf559a80ae100460ddc147533f384849f80",
-    "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
-    "git_blob": "0318aa750d44d63703cdd17f5b6a579ba5724f5e",
-    "sha256": "b924666456fbada6453272da9ea2d5045ea0df3e14f295e34ce82524b0671320",
-    "strict_run": 52166046794,
-    "strict_job": 161309873849,
+    "prior_head": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "evaluation_commit": "10cef19dd06d4e3d04db8242097ce31cd99ad4cd",
+    "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+    "git_blob": "56d598d4e3c1bd84ae6bb0c084a5a8b13dd88fb8",
+    "sha256": "e70bde827de2accf42d0fc7906fa3b034b3d6acf745d546e3e6c800990603732",
+    "strict_run": 52170343089,
+    "strict_job": 161323768376,
     "strict_outcome": "failure",
-    "checks_passed": 40,
+    "checks_passed": 41,
     "checks_total": 44,
     "failed_checks": [
       "contracts",
       "python-types",
-      "harness-tests",
-      "publisher-tests"
+      "harness-tests"
     ],
+    "publisher_tests": "passed",
     "shared_harness": {
       "tests": 3603,
       "failures": 1,
@@ -269,8 +288,10 @@
     },
     "history_secrets": "passed",
     "privacy_job": "success",
+    "health_literal_findings": 38,
+    "editorial_finding_resolved": true,
     "corrected_successor_pass_claimed": false,
-    "omitted_type_and_publisher_diagnostic_members_received": false,
+    "omitted_type_diagnostic_received": false,
     "artifact_zip_received": false
   },
   "parallel_work": {
@@ -317,6 +338,14 @@
       "native_job": 161309873849,
       "status": "actual_commit_range_privacy_and_native_history_checks_passed",
       "scope": "Applies to the observed source. All prior failures remain historical evidence; the next source still requires ordinary fresh checks."
+    },
+    {
+      "kind": "publisher_test_check",
+      "source": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+      "native_job": 161323768376,
+      "status": "actual_aggregate_publisher_check_passed",
+      "scope": "No individual executed-case count was printed. This unit-check pass is distinct from original transfers, release publication or whole-source completion."
     }
   ]
 }

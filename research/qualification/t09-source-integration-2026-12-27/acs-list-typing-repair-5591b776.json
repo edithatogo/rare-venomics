@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_acs_metadata_list_type_contribution",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "status": "unreferenced_source_only_awaiting_independent_review_and_hosted_validation",
+  "parent": {
+    "commit": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1"
+  },
+  "contribution": {
+    "commit": "ff4db451defd1a43d924b9b7364439b8d300461c",
+    "tree": "fd311ad5f4b5a1876451c31a066471319d4a2b1e",
+    "files": [
+      {
+        "path": "scripts/bronze_study_check.py",
+        "before": {
+          "blob_sha": "a5b5c472afe997ca4f8f08bbefa4489c71f9f7fe",
+          "size_bytes": 103329,
+          "sha256": "a8e07bcc8266b0697e15675b274e5f2882d7588a4e0f12fbc57ad7881601f1bd"
+        },
+        "after": {
+          "size_bytes": 103372,
+          "sha256": "788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f",
+          "blob_sha": "c9eebb95926beb9603e861266d8fb53876582316"
+        }
+      }
+    ]
+  },
+  "change": {
+    "function": "acs_supplement_projection",
+    "original_line": 1931,
+    "before": "    pmc.require(isinstance(files, list) and len(files) == 1, \"publisher file count differs\")",
+    "after": "    pmc.require(\n        isinstance(files, list) and len(cast(list[object], files)) == 1,\n        \"publisher file count differs\",\n    )",
+    "summary": "Give the list element type explicitly before len() in the existing short-circuit guard.",
+    "source_diagnosis": "The bare isinstance(files, list) narrowing is used by len before the later list[object] cast. The explicit cast supplies the element type at that first use under strict checking.",
+    "diagnostic_attribution": null,
+    "missing_hosted_python_types_diagnostic_received": false,
+    "preserve": [
+      "The isinstance check runs first.",
+      "The exact length comparison and require error message are unchanged.",
+      "The existing typing.cast import is reused.",
+      "The cast returns the same object at runtime.",
+      "The later casts, returned projection, request routing, limits, cleanup and all other source bytes are unchanged."
+    ],
+    "format_basis": "Ordinary multiline pmc.require shape already present in the source; the new condition line is 72 columns. No formatter was run."
+  },
+  "preservation": {
+    "parent_leaves": 4091,
+    "child_leaves": 4091,
+    "modified_paths": [
+      "scripts/bronze_study_check.py"
+    ],
+    "added_paths": [],
+    "deleted_paths": [],
+    "unchanged_leaves": 4090,
+    "full_tree_received": true,
+    "source_readback_exact": true
+  },
+  "serial_metadata_followup": {
+    "owner": "/root; canonical ownership and handback requirements remain unchanged",
+    "current_pending_t09_implementation": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "git_blob": "bb6e726a20143dcd3f03016d2037f6830f2f199d",
+      "source_path": "scripts/bronze_study_check.py",
+      "old_sha256": "a8e07bcc8266b0697e15675b274e5f2882d7588a4e0f12fbc57ad7881601f1bd",
+      "proposed_sha256": "788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f",
+      "edited": false
+    },
+    "current_integration_map": "Retain the V5 map as historical evidence and bind the new source identity only in the later current integration map.",
+    "sast": "The current pending-sast.json has no bronze_study_check.py source entry; this contribution does not change that inventory or scan scope.",
+    "fixed_contract_assessment": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-hash-consumer-review.json",
+      "git_blob": "937ec4124de0c4b9cd220e86dcfcc225e3287b0e",
+      "size_bytes": 14922,
+      "sha256": "99d8733aed717bf8bb17d1f9e282f0bec5b8124d34286151b669407e831bc7d1",
+      "application": "The prior 21-contract review found no formatter-driven fixed-contract repair. This source-only annotation change does not alter those declarations; actual future producer source maps must receive the current bytes. Historical review maps remain unchanged."
+    },
+    "publisher_consumers_changed": false
+  },
+  "validation": {
+    "complete_old_and_new_texts_compared_in_ram": true,
+    "exact_forward_and_reverse_single_hunk": true,
+    "source_git_blob_readback_exact": true,
+    "complete_parent_and_child_trees_received": true,
+    "project_execution": false,
+    "formatter_execution": false,
+    "typechecker_execution": false,
+    "test_execution": false,
+    "provider_or_original_requests": false,
+    "refs_moved": false,
+    "workflow_dispatched": false,
+    "current_native_result_replaced": false,
+    "hosted_pass_claimed": false
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_candidate_review",
+    "status": "pending"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_acs_list_type_independent_source_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "decision": "approved_for_integration_and_fresh_hosted_validation",
+  "scope": "The one-file ACS list-element type correction and its exact immutable contribution; source review only.",
+  "parent": {
+    "commit": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1"
+  },
+  "contribution": {
+    "commit": "ff4db451defd1a43d924b9b7364439b8d300461c",
+    "tree": "fd311ad5f4b5a1876451c31a066471319d4a2b1e",
+    "ordered_parents": [
+      "5591b776c9d8b81b791d7c76e1dbf1edc677df8e"
+    ]
+  },
+  "author_map": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-repair-5591b776.json",
+    "git_blob": "f810d49983b0b5f6961f98a4b96e8c16d54966d7",
+    "size_bytes": 4838,
+    "sha256": "ac967a3a7f7d24b5e50ef480a73c0217ba62a48a055243c1a1b93bd1d342b116"
+  },
+  "source": {
+    "path": "scripts/bronze_study_check.py",
+    "before": {
+      "git_blob": "a5b5c472afe997ca4f8f08bbefa4489c71f9f7fe",
+      "size_bytes": 103329,
+      "sha256": "a8e07bcc8266b0697e15675b274e5f2882d7588a4e0f12fbc57ad7881601f1bd"
+    },
+    "after": {
+      "git_blob": "c9eebb95926beb9603e861266d8fb53876582316",
+      "size_bytes": 103372,
+      "sha256": "788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f"
+    }
+  },
+  "findings": [],
+  "static_type_assessment": {
+    "configuration": {
+      "path": "pyproject.toml",
+      "git_blob": "fce4cbb7acd4cb9fae4494b7acdc313ca0b70ea9",
+      "sha256": "bec28c4f0d68b15a123ac12b8497d19b4e542c585591f56876e687ffccd8ddaa",
+      "mode": "strict",
+      "python_version": "3.11",
+      "producer_included": true
+    },
+    "original_dataflow": "Record is dict[str, Any]. files is obtained through value.get(\"files\"). Bare isinstance(files, list) does not supply an element type for the immediately following len(files); the list[object] cast previously appeared only after this first use.",
+    "correction": "The existing cast import now supplies list[object] at that length check, eliminating that source-level unknown generic argument exposure. It does not add a suppression or weaken a validation condition.",
+    "actual_python_types_diagnostic_received": false,
+    "actual_diagnostic_attribution": null,
+    "typechecker_executed": false,
+    "hosted_outcome": "pending"
+  },
+  "runtime_preservation": {
+    "exact_old_expression": "isinstance(files, list) and len(files) == 1",
+    "exact_new_expression": "isinstance(files, list) and len(cast(list[object], files)) == 1",
+    "isinstance_still_first": true,
+    "non_lists_still_short_circuit": true,
+    "cast_returns_same_object": true,
+    "length_evaluation_and_comparison_unchanged": true,
+    "exact_error_message": "publisher file count differs",
+    "later_projection_and_casts_unchanged": true,
+    "imports_unchanged": true,
+    "requests_limits_rights_source_checks_cleanup_unchanged": true
+  },
+  "byte_and_tree_verification": {
+    "complete_before_and_after_text_received": true,
+    "exact_forward_and_reverse_reconstruction": true,
+    "logical_change": "One in-expression cast; the same require call uses ordinary multiline formatting.",
+    "source_mode": "100644",
+    "source_type": "blob",
+    "modified_paths": [
+      "scripts/bronze_study_check.py"
+    ],
+    "added_paths": [],
+    "deleted_paths": [],
+    "parent_leaves": 4091,
+    "child_leaves": 4091,
+    "unchanged_leaves": 4090,
+    "complete_remote_trees_received": true,
+    "trees_truncated": false,
+    "all_other_source_tests_workflows_contracts_and_canonical_metadata_exact": true
+  },
+  "current_binding_followup": {
+    "inspection_boundary": "The exact V5 integration map, pending T09 and SAST records, canonical T09 package, fixed ACS contract, ACS source review and focused test were read. This is a finite consumer check, not an exhaustive repository scan.",
+    "current_matches": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+        "pointer": "/files/206",
+        "action": "Retain V5 as historical evidence; bind the new source blob, byte count and SHA256 in the next current integration map."
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "pointer": "/evidence/91",
+        "action": "Refresh the current implementation SHA256 to 788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f during root-owned serial metadata integration."
+      }
+    ],
+    "pending_sast_has_study_source_entry": false,
+    "canonical_t09": {
+      "pointer": "/evidence/91",
+      "retained_sha256": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de",
+      "action": "Preserve the current incumbent record until its authorized receiving/handoff; this review makes no canonical edit or acceptance."
+    },
+    "fixed_acs_contract_unchanged": true,
+    "fixed_acs_contract_contains_old_or_new_source_hash": false,
+    "historical_acs_source_review_retained": true,
+    "producer_source_bindings": "The producer calculates source_bindings_before/after from the actual files at execution. Future source admissions and receipts must bind the new bytes; historical receipts and source reviews retain their original identities.",
+    "consumer_records": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+        "git_blob": "37b62c648c34d8078f80e4389d2e778e03f9a60e",
+        "size_bytes": 113294,
+        "sha256": "27099414c9fba515d5d1b2bf9d141525052ec948521fe0f5176c74b6ab3e54a8"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "git_blob": "bb6e726a20143dcd3f03016d2037f6830f2f199d",
+        "size_bytes": 130299,
+        "sha256": "81b78bae09ee926b9402f99a998781538d6ae3c645823e20f21f5fc0e8a138f1"
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "git_blob": "3638e01354a824f21c504392cf7a66584bbac00c",
+        "size_bytes": 9811,
+        "sha256": "2a10df3559be6258d15eba658de9b82df9a0d18e66ab7042b3419404a4a996c0"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "git_blob": "8a067003f9103c94a92482a841cf23f176026330",
+        "size_bytes": 126752,
+        "sha256": "6a2dbae0e73ef2a7eaabbd42391caae2eb92c7fec888e528193c8da52c05fcb6"
+      },
+      {
+        "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json",
+        "git_blob": "311ec49c6b1312f9844d7f9fb22dca892c7a5628",
+        "size_bytes": 6736,
+        "sha256": "b285bbc6b252d87e23d685cb4e9796fa064de0e360aae68695e0f94f2ab732ca"
+      },
+      {
+        "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/source-review.json",
+        "git_blob": "3f6dc33338f6343ab807572f27c4bebfc5e20a90",
+        "size_bytes": 9393,
+        "sha256": "77bca88b3b8a4ef7a2333198b44d34a15403cc7bb8fd029e061144f470968134"
+      },
+      {
+        "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+        "git_blob": "d5d2c92ea957aaea2cfe2db3717e7819a77b91e9",
+        "size_bytes": 20677,
+        "sha256": "846788ccf05878850ba1efd3c9519c4b7c8fb838f97c55ca02cf1564ba312cf8"
+      }
+    ]
+  },
+  "limits": {
+    "project_execution": false,
+    "formatter_execution": false,
+    "typechecker_execution": false,
+    "test_execution": false,
+    "provider_or_original_request": false,
+    "workflow_dispatch": false,
+    "branch_or_ref_change": false,
+    "production_edit_by_reviewer": false,
+    "canonical_metadata_edit": false,
+    "complete_ci_failure_cause_claimed": false,
+    "hosted_pass_claimed": false,
+    "qualification_or_publication_credit": false
+  }
+}
