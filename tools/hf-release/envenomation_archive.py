@@ -70,9 +70,9 @@ PMC_SCOPE_REVIEW_PATH = PMC_SCOPE_DIRECTORY + "scope-adoption.json"
 PMC_SCOPE_PREDECESSOR_PATH = PMC_SCOPE_DIRECTORY + "predecessor-receiving.json"
 PMC_SCOPE_TEMPLATE = {
     "path": PMC_SCOPE_DIRECTORY + "scope-adoption.pending.json",
-    "git_blob": "790599c675e82dae931edfc3b3b08f47188061d6",
+    "git_blob": "1fdc56358ff84398dbb42a82bceedcc0de2c2382",
     "size_bytes": 56337,
-    "sha256": "eb9b93e69ebfad351f13ec030ba4cf04b41a7bd5a0193e433f374fe3b6efe964",
+    "sha256": "dc29c2e0ad444d73f768c1d74e6549544ec68fb16a8a6eb2df1624a6760ca8c2",
 }
 BATCH_LIMIT = 4_000_000_000
 # The manual publisher may select only these reviewed, preservation-only manifests.
