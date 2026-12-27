@@ -258,3 +258,24 @@ evidence before claiming deployment, numerical execution or a cache hit.
 No broader scientific status changes here.
 
 [gold]: ../../../research/qualification/medallion-gold-2026-12-26/README.md
+
+## 27 December Wave 2 receiving
+
+The non-participant *Bothrops atrox* proteomics Silver dataset (`pntd.0008299`,
+CC BY 4.0) is now published via [`hosted-proteomics-silver`][prot-run] at
+immutable Hub revision `b7f2229cf78d78644087c0ac40074fa8e7da0734` (release
+`silver-prot-bothrops-ddd40a2a4ac22ed7bb999c90e3`). All 7/7 remote objects and
+DuckDB 2.0.1 `hf://` query parity (`1,302` rows, `14` samples, `93` isoforms,
+`13` families, `0` Control or participant rows, nullable `uniprot_accession`)
+are recorded in [proteomics receiving][prot-recv]. `GraphRAG` snapshot and
+`receive_plan.py` remain unchanged in this PR.
+
+Both receiving-main read-only RV-A1 canary executions (`52055570390` on
+`0bab8cf` and `52080559402` on `4eba5f9`) verified `GSE191274` with
+`acquisition_authorised: false` and `scientific_admission: false` in
+[RV-A1 receiving][rva1-recv]. `WP-T08-SEARCHRIGHT-CATALOGUE-01` transitions to
+`received`.
+
+[prot-run]: https://github.com/edithatogo/rare-venomics/actions/runs/52084566052
+[prot-recv]: ../../../research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json
+[rva1-recv]: ../../../research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-receiving-2026-12-27.json

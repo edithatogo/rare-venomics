@@ -1,7 +1,7 @@
 {
   "id": "WP-T08-SEARCHRIGHT-CATALOGUE-01",
   "objective": "Reuse Searchright's pinned public dataset discovery export in the existing catalogue and trusted publisher workflow, preserving reusable metadata snapshots and explicit candidate, source-failure and scientific-admission boundaries.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T08.api_catalogue",
     "T09.metadata_publication"
@@ -113,7 +113,7 @@
     {
       "kind": "implementation",
       "path": ".github/actionlint.yaml",
-      "sha256": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac"
+      "sha256": "6e3aac8c7c5832f4c3b4193efb1ee7005a1c632af006f52f2ee8bcd6fd9cf190"
     },
     {
       "kind": "implementation",
@@ -214,6 +214,24 @@
       "kind": "implementation",
       "path": "research/qualification/searchright-catalogue-2026-12-18/relationship-projection-20261220.md",
       "sha256": "76572c159ef28e0869f9aac7ac50cadd229d8f49938ab6d008df08ac34858c1f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-receiving-2026-12-27.json",
+      "sha256": "bb12fdec267dcc049d21c89372fc12b6cc1570ca5e6b2ac2dfc809fed947074c",
+      "source_sha": "70667f4f65816ca0f35467e5c71659a1c74cb5ff"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-receiving-2026-12-27.json",
+      "sha256": "bb12fdec267dcc049d21c89372fc12b6cc1570ca5e6b2ac2dfc809fed947074c",
+      "source_sha": "0bab8cfc0ede361d783a4e68c44c4a0c0db75419"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-receiving-2026-12-27.json",
+      "sha256": "bb12fdec267dcc049d21c89372fc12b6cc1570ca5e6b2ac2dfc809fed947074c",
+      "source_sha": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6"
     }
   ],
   "exclusions": [
