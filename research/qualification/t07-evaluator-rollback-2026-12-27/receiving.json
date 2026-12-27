@@ -254,7 +254,15 @@
       "synthetic_replay_reproduced": true,
       "performance_acceptance": false,
       "scientific_admission": false,
-      "production_update_authorised": false
+      "production_update_authorised": false,
+      "evaluation_counts": {
+        "source_member": "evaluation.json",
+        "source_member_sha256": "91d7af815ca13f6c1d63da8e314b1213d161f7c7203f40c6d62e45158d90dc2f",
+        "expected_pairs": 1,
+        "observed_pairs": 1,
+        "usable_pairs": 0,
+        "attempted_blocks": 1
+      }
     },
     "push": {
       "provider": {
@@ -404,7 +412,15 @@
       "synthetic_replay_reproduced": true,
       "performance_acceptance": false,
       "scientific_admission": false,
-      "production_update_authorised": false
+      "production_update_authorised": false,
+      "evaluation_counts": {
+        "source_member": "evaluation.json",
+        "source_member_sha256": "ee3032ee838f8bccc7a85959fb393630cb6f68d6e742ef2cfd07bfc1a8ddf446",
+        "expected_pairs": 1,
+        "observed_pairs": 1,
+        "usable_pairs": 1,
+        "attempted_blocks": 1
+      }
     }
   },
   "replay_scope": "One synthetic A/A block per run. Replay the same input under the original, trial and restored evaluator. Each replay reproduced the three decisions and both rejected controls. The two blocks have distinct run and source identities. Neither contributes a new calendar observation.",

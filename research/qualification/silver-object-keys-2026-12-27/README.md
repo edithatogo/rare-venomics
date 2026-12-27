@@ -25,8 +25,9 @@ with its identifier, and the identifier must also be unique on its own.
 All 93 biological mappings remain on hold.
 
 Workbooks vary in length. The reader checks the declared row count and
-distinct source row numbers for each edition, source and gene. Row numbers
-start at two or later and may have gaps. Editions may share a mapping.
+distinct source row numbers for each edition, source and gene. In each
+reviewed group, the first source row must be two. Later rows may have
+gaps. Editions may share a mapping.
 The separate 50-row methylation file index must equal the reviewed
 release plan. It adds no observations.
 
