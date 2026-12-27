@@ -4,13 +4,13 @@
   "repository": "edithatogo/rare-venomics",
   "prepared_on": "2026-12-27",
   "author": "/root/t07_next_ready",
-  "status": "source_only_proposal_awaiting_independent_review_and_hosted_receiving",
+  "status": "source_only_corrective_proposal_awaiting_independent_review_and_hosted_receiving",
   "base": {
     "commit": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
     "tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc",
     "formatting_source_review_git_blob": "06a93a098c176c80f834477abd19f8de6ac79156"
   },
-  "purpose": "Clarify the public bibliographic identifier role in two derived PMC scope documents, retain every literal identifier and immutable original, and rebind the existing frozen consumer without changing scanner policy or scientific acceptance.",
+  "purpose": "Clarify the public bibliographic identifier role in two derived PMC scope documents, retain every literal and immutable original, and explicitly validate historical/current representation equivalence before the unchanged historical storage readback can support a later adoption.",
   "representation": {
     "prior_property": "biostudies_accession",
     "current_property": "biostudies_record_id",
@@ -65,9 +65,9 @@
         "sha256": "eb9b93e69ebfad351f13ec030ba4cf04b41a7bd5a0193e433f374fe3b6efe964"
       },
       "after": {
-        "git_blob": "1fdc56358ff84398dbb42a82bceedcc0de2c2382",
-        "size_bytes": 56337,
-        "sha256": "dc29c2e0ad444d73f768c1d74e6549544ec68fb16a8a6eb2df1624a6760ca8c2"
+        "git_blob": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+        "size_bytes": 56972,
+        "sha256": "c7c14f3e70ee3c0a96e1a925b684717f49d2c367f33f65c0ebb09b5790e066f4"
       }
     },
     {
@@ -78,9 +78,22 @@
         "sha256": "2ac204c11228b2264a9a3052529721236d37f014b7404e37548887a79c94c08d"
       },
       "after": {
-        "git_blob": "49c6ffe2e973591f1806d0c1d5ba9f0c71b0034b",
-        "size_bytes": 130569,
-        "sha256": "d10fa22724db9252dd2ffd46ba49533684b583bc603bc85a7370b8f7fca2e839"
+        "git_blob": "82c4fbc4810f4fd97ba6e795220756cec4850dc4",
+        "size_bytes": 130920,
+        "sha256": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5"
+      }
+    },
+    {
+      "path": "tools/hf-release/tests/test_pmc_published_original_scope.py",
+      "before": {
+        "git_blob": "550de8c48e043e7e480825d09540865aaa17ae5b",
+        "size_bytes": 33175,
+        "sha256": "4c6f5fe373779378e4263f85e9359a0461b75170eb57e653af398383ab559eef"
+      },
+      "after": {
+        "git_blob": "0e278edf2cf5a03432fca5c97005aea5004d23a3",
+        "size_bytes": 34596,
+        "sha256": "38fca1bd80dcb02a2e0ddb86fb50d4fc6692476715207d236dbd4581be52afd1"
       }
     }
   ],
@@ -92,29 +105,81 @@
     "unchanged_leaves": 4048,
     "source_git_blob": "abc9c6902229ed76d8759ad78195ee9c75555138",
     "remote_readback_exact": true,
-    "purpose": "Provide an immutable commit/tree containing the clarified source review before binding it from the pending template. This proof is unreferenced and grants no execution or admission."
+    "purpose": "Provide an immutable commit/tree containing the clarified source review before binding it from the pending template. This proof is unreferenced and grants no execution or admission.",
+    "retained_as_additional_parent_in_corrective_child": true
   },
   "consumer_closure": {
     "source_document_inverse": "Replacing the three clarified property names with their prior names reconstructs the complete original 27,406-byte source review exactly.",
-    "pending_document_inverse": "Restoring the three prior property names and the original scope_review binding reconstructs the complete original 56,337-byte pending template exactly.",
+    "pending_document_inverse": "Restoring the three prior property names and the complete original scope_review binding reconstructs the original 56,337-byte pending template exactly; the added historical_representation is inside that binding.",
     "pending_source_binding_fields_updated": [
       "git_blob",
       "sha256",
       "commit",
-      "tree"
+      "tree",
+      "historical_representation"
     ],
-    "pending_source_binding_size_unchanged": true,
+    "current_source_binding_size_unchanged": true,
+    "historical_source_binding": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "git_blob": "e6e2043b5cbede170d9fad27e3c86cf1f064f4b9",
+      "size_bytes": 27406,
+      "sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108",
+      "commit": "df900bac9dfb1e0843caf541ebadf0a196be9fac",
+      "tree": "5ec4a1e0d8939dd685271553d96cc1880313e845",
+      "property_key_change": {
+        "original": "biostudies_accession",
+        "current": "biostudies_record_id",
+        "occurrences": 3
+      },
+      "all_values_and_other_bytes_unchanged": true
+    },
     "archive_constant": "PMC_SCOPE_TEMPLATE",
-    "archive_changes": [
+    "archive_constant_fields_updated": [
       "git_blob",
+      "size_bytes",
       "sha256"
     ],
-    "archive_template_size_unchanged": true,
-    "archive_inverse": "Replacing only the two current template identity literals reconstructs the complete formatted 130,569-byte parent archive source exactly.",
-    "all_archive_function_bodies_unchanged": true,
-    "archive_and_focused_test_have_no_direct_lookup_of_prior_property": true,
+    "archive_runtime_delta": "After the exact current scope review is received, reverse only the quoted biostudies_record_id property key to biostudies_accession in its bytes and require the resulting SHA-256 to equal the independently frozen historical source identity. The historical storage receipt must then equal that validated historical identity; current and historical identities are never substituted for one another.",
+    "exact_equivalence_observed_in_ram": {
+      "property_occurrences": 3,
+      "original_size_bytes": 27406,
+      "current_size_bytes": 27406,
+      "reverse_bytes_equal_original": true
+    },
+    "immutable_storage": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/historical-immutable-storage-receiving.json",
+      "git_blob": "6599ee5a4a4a57b25fd81fdae41bf7b7bf228974",
+      "size_bytes": 3438,
+      "sha256": "4bd66fee56adb8a77335b11f49300d3b5ee7c72b88dce62be830e2b64976e079",
+      "unchanged": true,
+      "scope_review_sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108"
+    },
+    "guard_names": [
+      "pride_binding_size",
+      "pride_binding_digest",
+      "pmc_scope_frozen_proposal",
+      "pmc_scope_representation",
+      "pmc_scope_readback_binding",
+      "pmc_scope_historical_immutable_readback"
+    ],
+    "archive_inverse": "Remove only the ten added equivalence-check lines, restore the historical storage equality operand, and restore the three template identity fields: the complete formatted 130,569-byte cf0 archive is reproduced exactly.",
+    "other_archive_function_bodies_unchanged": true,
+    "archive_byte_bound": {
+      "limit_bytes": 131072,
+      "current_bytes": 130920,
+      "headroom_bytes": 152,
+      "limit_unchanged": true
+    },
     "focused_suite": "tools/hf-release/tests/test_pmc_published_original_scope.py",
-    "existing_fixture_behavior": "The suite reads the real current pending template and its bound source-review path; it contains no old label or hard-coded old template/source digest.",
+    "focused_tests": {
+      "total_authored_cases": 30,
+      "original_cases": 29,
+      "new_cases": 1,
+      "positive_case": "The existing real-storage positive test now explicitly verifies that its immutable storage hash differs from the current clarified source hash and equals the historical binding.",
+      "negative_case": "A self-consistently rebound synthetic current source/template with a changed public identifier is rejected by the real representation-equivalence guard; validators and original storage bytes are unchanged.",
+      "all_original_assertions_preserved": true,
+      "no_execution": true
+    },
     "source_review_root_adoption": false,
     "predecessor_commit": null,
     "predecessor_tree": null,
@@ -278,15 +343,17 @@
   },
   "independent_review": {
     "reviewer": "/root/t09_candidate_review",
-    "status": "pending",
-    "actual_independent_review": false
+    "status": "pending_corrective_delta_review",
+    "actual_independent_review": false,
+    "prior_blocking_review_preserved": true
   },
   "integration_requirements": [
-    "Receive independent review of these exact derived representations, inverse comparisons and frozen consumer bindings.",
+    "Receive independent review of the exact corrective source, unchanged storage receipt, frozen representation binding, focused tests and preserved blocking finding.",
     "Retain original failed scans and obtain actual historical commit/value identities through the existing private-report and public-hash boundary in authorized hosted execution.",
     "Use the normal central exact-finding process if historical admission is needed; no target-local allowlist or staged admission is introduced here.",
     "Refresh only prospective current archive/source/template implementation pins when root integrates this contribution; retain historical contribution maps and source approvals at their original identities.",
-    "Require actual unchanged-rule staged, source and history scans and normal native/hosted checks on the final candidate. No scan result is predicted or claimed."
+    "Require actual unchanged-rule staged, source and history scans and normal native/hosted checks on the final candidate. No scan result is predicted or claimed.",
+    "Retain the source-proof commit as explicit ancestry and preserve the unapproved 5f99458 draft and c218d442 finding as historical evidence."
   ],
   "limits": {
     "project_execution": false,
@@ -301,5 +368,27 @@
     "publication": false,
     "scientific_admission": false,
     "full_source_backup_complete": false
+  },
+  "corrective_history": {
+    "unapproved_draft": {
+      "commit": "5f99458d888c7067857a076cdbd9ee66909c88d8",
+      "tree": "fa4fb82aee98f629aa7912f527722ff297430f59",
+      "proposal_blob": "f2b75b4845e74d478c6d57454152f28c678a583a",
+      "accepted": false
+    },
+    "independent_finding": {
+      "reviewer": "/root/t09_candidate_review",
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+      "git_blob": "c218d442e13c4a5da99be34836441e0b8112a9da",
+      "size_bytes": 6077,
+      "sha256": "973c86f62d5d287071faf5fafdbc17592eac088307a3e45cfb3c6dcee2176f9a",
+      "blocking_guard": "pmc_scope_historical_immutable_readback",
+      "actual_old_operand_sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108",
+      "actual_current_operand_sha256": "0949483dc689d7f89645499afc2b338242984a239f42cffb9c7b43bbf61bc32b",
+      "finding": "The earlier draft compared the historical storage receipt directly with the clarified current source identity; these exact hashes differ, so adoption would reject.",
+      "execution": false
+    },
+    "authorization": "Root authorized a narrow exact historical/current equivalence binding while retaining the immutable storage receipt, original equality guard and source byte cap.",
+    "corrected_boundary_review_pending": true
   }
 }

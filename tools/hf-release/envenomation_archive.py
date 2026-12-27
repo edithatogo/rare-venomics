@@ -70,9 +70,9 @@ PMC_SCOPE_REVIEW_PATH = PMC_SCOPE_DIRECTORY + "scope-adoption.json"
 PMC_SCOPE_PREDECESSOR_PATH = PMC_SCOPE_DIRECTORY + "predecessor-receiving.json"
 PMC_SCOPE_TEMPLATE = {
     "path": PMC_SCOPE_DIRECTORY + "scope-adoption.pending.json",
-    "git_blob": "1fdc56358ff84398dbb42a82bceedcc0de2c2382",
-    "size_bytes": 56337,
-    "sha256": "dc29c2e0ad444d73f768c1d74e6549544ec68fb16a8a6eb2df1624a6760ca8c2",
+    "git_blob": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+    "size_bytes": 56972,
+    "sha256": "c7c14f3e70ee3c0a96e1a925b684717f49d2c367f33f65c0ebb09b5790e066f4",
 }
 BATCH_LIMIT = 4_000_000_000
 # The manual publisher may select only these reviewed, preservation-only manifests.
@@ -2263,6 +2263,16 @@ def pmc_published_original_scope_transition(
     )
     scope_binding = receiving.record(review["scope_review"])
     scope = receiving.bound(root, scope_binding, paths, expected_path=scope_binding["path"])
+    scope_original = scope_binding["historical_representation"]
+    require(
+        pipeline.digest(
+            pub.local_path(root, scope_binding["path"])
+            .read_bytes()
+            .replace(b'"biostudies_record_id":', b'"biostudies_accession":')
+        )
+        == scope_original["sha256"],
+        "pmc_scope_representation",
+    )
     historical_binding = receiving.record(review["historical_source_inventory"]["binding"])
     historical = receiving.bound(
         root, historical_binding, paths, expected_path=historical_binding["path"]
@@ -2380,7 +2390,7 @@ def pmc_published_original_scope_transition(
     require(
         revision != "0" * 40
         and review["immutable_readback_requirement"]["hub_revision"] == revision
-        and storage["scope_review_sha256"] == scope_binding["sha256"]
+        and storage["scope_review_sha256"] == scope_original["sha256"]
         and storage["inventory_status"] == "complete"
         and storage["matched_originals"] == 3
         and storage["total_bytes"] == 2_140_310

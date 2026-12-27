@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "record_type": "pmc_biostudies_representation_independent_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "representation_preservation_verified_consumer_repair_required",
+  "contribution": {
+    "commit": "5f99458d888c7067857a076cdbd9ee66909c88d8",
+    "tree": "fa4fb82aee98f629aa7912f527722ff297430f59",
+    "sole_parent": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "parent_tree": "38ab497b01c10d3b452175d26f27484e3e6cd6bc",
+    "map": {
+      "git_blob": "db4413eb6380f42d468ddde3c622a75954dfa7f0",
+      "size_bytes": 3870,
+      "sha256": "1b9611c3ace487b2cbbba0e32f6547b65e0e94a420d9e1ab4bc248964f8f10e0"
+    }
+  },
+  "verified": {
+    "all_four_candidate_blobs_fetched_and_rehashed": true,
+    "parent_and_proof_full_remote_trees_read": true,
+    "modified": 3,
+    "added": 1,
+    "deleted": 0,
+    "unchanged_parent_leaves": 4046,
+    "total_leaves": 4050,
+    "source_review_key_changes": 3,
+    "pending_template_key_changes": 3,
+    "prior_key": "biostudies_accession",
+    "clarified_key": "biostudies_record_id",
+    "all_three_literal_public_ids_unchanged": true,
+    "all_original_provider_metadata_urls_checksums_receipts_rights_decisions_and_source_counts_unchanged": true,
+    "complete_source_document_inverse_exact": true,
+    "complete_pending_document_inverse_exact_after_four_scope_binding_reversions": true,
+    "complete_archive_inverse_exact_after_two_template_pin_reversions": true,
+    "all_archive_functions_and_formatting_unchanged": true,
+    "focused_fixture_has_no_old_key_or_old_hardcoded_source_template_digest": true,
+    "no_pending_adoption_or_predecessor_promoted": true
+  },
+  "finding": {
+    "id": "T09-PMC-REPRESENTATION-STORAGE-BINDING-01",
+    "severity": "integration_blocker",
+    "classification": "deterministic_source_inspection_of_frozen_consumer",
+    "source_path": "tools/hf-release/envenomation_archive.py",
+    "source_git_blob": "49c6ffe2e973591f1806d0c1d5ba9f0c71b0034b",
+    "source_size_bytes": 130569,
+    "source_sha256": "d10fa22724db9252dd2ffd46ba49533684b583bc603bc85a7370b8f7fca2e839",
+    "function": "pmc_published_original_scope_transition",
+    "guard_line": 2383,
+    "existing_comparison": "storage[\"scope_review_sha256\"] == scope_binding[\"sha256\"]",
+    "rejection": "pmc_scope_historical_immutable_readback",
+    "immutable_historical_storage": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/historical-immutable-storage-receiving.json",
+      "git_blob": "6599ee5a4a4a57b25fd81fdae41bf7b7bf228974",
+      "size_bytes": 3438,
+      "sha256": "4bd66fee56adb8a77335b11f49300d3b5ee7c72b88dce62be830e2b64976e079",
+      "scope_review_sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108"
+    },
+    "current_clarified_scope_review": {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/source-review.json",
+      "git_blob": "abc9c6902229ed76d8759ad78195ee9c75555138",
+      "size_bytes": 27406,
+      "sha256": "0949483dc689d7f89645499afc2b338242984a239f42cffb9c7b43bbf61bc32b"
+    },
+    "equality_is_false": true,
+    "effect": "The fixed current scope digest changed, while the actual immutable storage receipt correctly retains the historical scope digest. A populated adoption record cannot satisfy this unchanged equality. The existing synthetic happy-path fixture reads the same real current documents and therefore also requires a correction.",
+    "observed_test_failure": false,
+    "actual_execution_performed": false,
+    "required_correction": [
+      "Keep the immutable storage receipt and its historical scope-review identity exact.",
+      "Bind the historical scope review separately from the current clarified representation through a narrowly fixed, independently reviewed equivalence.",
+      "Retain the immutable readback validation rather than removing its digest relation or relabelling the historical receipt.",
+      "Update only the necessary frozen template/current consumer bindings and focused regressions; require separate actual hosted validation."
+    ],
+    "other_concrete_findings": []
+  },
+  "proof_reachability": {
+    "proof_commit": "ca5fbb3fd7c4e3a5a2f13d9c11f0538fc793f99c",
+    "proof_tree": "dc1d06e7aa8e61d6a38ca7169b222bed8549f44b",
+    "proof_sole_parent": "cf0d6f5e19e4171e8750900dad95e3ff48d9b930",
+    "candidate_and_proof_are_siblings": true,
+    "proof_only_changes_source_review": true,
+    "proof_unchanged_leaves": 4048,
+    "pmc_consumer": "pmc_published_original_scope_transition calls pride_preservation_receiving.bound, which validates local path, integer size and SHA256 and parses the JSON.",
+    "scope_proof_commit_loaded_via_local_git_by_this_path": false,
+    "stricter_scope_proof_ancestry_check_in_this_path": false,
+    "root_adoption_still_binds_the_complete_frozen_scope_review_object": true,
+    "recommended_retention": "Retain the proof commit as an additional parent of the eventual integrated successor so its exact commit/tree remain reachable. This is durable provenance retention and does not resolve the storage/current-digest mismatch."
+  },
+  "evidence_limits": {
+    "historical_scanner_identity_and_exact_match_digest_still_pending": true,
+    "current_label_change_is_not_historical_scanner_admission": true,
+    "scanner_configuration_or_allowlist_changed": false,
+    "representation_record_historical_scanner_receiving_not_independently_repeated_in_this_pass": true,
+    "original_provider_payloads_not_requested": true,
+    "no_historical_receipt_rewrite": true
+  },
+  "decision": {
+    "final_consumer_closure_approved": false,
+    "source_representation_value_preservation_verified": true,
+    "corrected_successor_independent_review_required": true,
+    "no_canonical_or_ref_edits_by_reviewer": true,
+    "no_project_or_test_execution": true,
+    "no_new_scanner_pass_or_receiving_acceptance": true,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

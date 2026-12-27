@@ -6,6 +6,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/hf-release"))
@@ -256,6 +257,14 @@ class PMCPublishedOriginalScopeTests(unittest.TestCase):
         return fixture, pmc_coverage
 
     def test_three_public_inventories_complete_with_broader_history_unchanged(self):
+        # The received storage receipt must retain the original representation identity.
+        self.assertEqual(
+            self.storage["scope_review_sha256"],
+            self.review["scope_review"]["historical_representation"]["sha256"],
+        )
+        self.assertNotEqual(
+            self.storage["scope_review_sha256"], self.review["scope_review"]["sha256"]
+        )
         result, paths = self.call()
         self.assertEqual(result["source_ids"], list(SOURCES))
         self.assertEqual(result["complete_published_original_sources"], 3)
@@ -518,6 +527,23 @@ class PMCPublishedOriginalScopeTests(unittest.TestCase):
         self.seal()
         with self.assertRaisesRegex(ValueError, "pmc_scope_independent_review"):
             self.call()
+
+    def test_current_representation_cannot_rebind_changed_public_identifiers(self):
+        scope_binding = self.review["scope_review"]
+        target = self.root / scope_binding["path"]
+        raw = target.read_bytes().replace(b"S-EPMC6563188", b"S-EPMC6563189")
+        self.assertNotEqual(raw, target.read_bytes())
+        target.write_bytes(raw)
+        scope_binding.update(size_bytes=len(raw), sha256=digest(raw), git_blob="f" * 40)
+        template = copy.deepcopy(self.template)
+        template["scope_review"].update(size_bytes=len(raw), sha256=digest(raw), git_blob="f" * 40)
+        template_binding = self.write(archive.PMC_SCOPE_TEMPLATE["path"], template)
+        # Rebind only synthetic inputs; real identity, predecessor and storage guards remain.
+        with mock.patch.dict(archive.PMC_SCOPE_TEMPLATE, template_binding):
+            self.refresh_predecessor()
+            self.seal()
+            with self.assertRaisesRegex(ValueError, "pmc_scope_representation"):
+                self.call()
 
     def test_existing_immutable_readback_cannot_be_replaced_by_metadata_or_another_revision(self):
         original = copy.deepcopy(self.review["immutable_readback"])
