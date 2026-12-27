@@ -77,6 +77,7 @@ Preserve the following starting evidence without repeating completed work:
 
 Priority discovery leads (not newly verified acquisitions):
 
+<!-- markdownlint-disable MD013 -->
 | Domain | Public sources to census |
 | --- | --- |
 | CSIRO and marine data | CSIRO Data Access Portal and marine IPT, eAtlas, AODN/IMOS, Research Data Australia, Keesingia gigas sightings/strandings, Jellyfish Database Initiative, public forecasting artifacts |
@@ -85,6 +86,7 @@ Priority discovery leads (not newly verified acquisitions):
 | Biomedical context | Publicly licensed observational study tables, public article/metadata repositories, accession discovery and existing qualified reference metadata; no unrestricted molecular payload sweep |
 | Economic/population | ABS population, geography and SEIFA; AIHW utilisation, IHACPA public cost and pricing releases, MBS/PBS, public workforce, transport/retrieval and published utility/cost estimates |
 | Research discovery | DataCite, Crossref, PubMed, Europe PMC, institutional repositories and existing Searchright provider/catalogue contracts |
+<!-- markdownlint-enable MD013 -->
 
 Resolve aliases and scope by primary provider, not search-result count.
 Include negative searches, failed providers, pagination and cutoff coverage.
@@ -141,6 +143,7 @@ private or controlled sources.
 
 ### Ownership and capability sequence
 
+<!-- markdownlint-disable MD013 -->
 | Turn grouping | Incumbent owner | Deliverable and receiving checkpoint |
 | --- | --- | --- |
 | 1 | V02 with T08 | Reconcile prior study-level inventory and existing coverage receipts; write a bounded clinical/biodiversity evidence question, scope and exclusion register. No live search or molecular-source expansion. |
@@ -151,6 +154,7 @@ private or controlled sources.
 | 6 | T08 Silver | Use existing typed metadata/aggregate contracts and installed hosted runtime; qualify grain, missingness, provenance, replay and query correctness. No new schema or database unless demonstrated necessary. |
 | 7 | T08 retrieval, only if justified | Compare ordinary structured and lexical retrieval against any existing graph alternative on representative safe clinical/biodiversity evidence questions. Require verified edges and citations, no molecular-function graph or inferred links. |
 | 8 | Root integrator | Reconcile actual receipts, independently scoped agent-panel findings, current-base native-hook/hosted checks and protected receiving-main verification; report bounded coverage, residual gaps and next approved question. |
+<!-- markdownlint-enable MD013 -->
 
 These groupings are proposed turn-sized capability checkpoints, not separate
 PRs, fixed time estimates, actual agent assignments or new milestone IDs.
@@ -183,6 +187,7 @@ Use the canonical [dependencies](../../dependencies.json) and existing active
 packages; their owners integrate changes to reserved paths. Independent,
 already-admitted studies retain their existing scoped prerequisites.
 
+<!-- markdownlint-disable MD013 -->
 | Order | Existing owner/milestone | Minimum receiving output |
 | --- | --- | --- |
 | P0 discovery | T08.api_catalogue; V01.source_metadata; V02.source_feasibility; T06.toxicology_sources | Dated provider/alias census, explicit public-only eligibility and completeness ledger |
@@ -191,6 +196,7 @@ already-admitted studies retain their existing scoped prerequisites.
 | P1 evidence retrieval | T08.layered_hybrid_graphrag; T01.ontology_context | Qualified provenance/entity/context graph, cited retrieval evaluation and immutable snapshots |
 | P1 analysis | T00.modular_workflows; T08.factorial_analysis_pipeline; V01/V02/T06 science owners | Compatible cells only, frozen study contracts, exact-input hosted execution, full uncertainty and negative results |
 | P2 synthesis | Existing Gold, N0–N3 and publication owners | Cross-study synthesis and conditional Platinum products with reproducible source-to-result lineage |
+<!-- markdownlint-enable MD013 -->
 
 Keep separate source, byte, method, scientific, disclosure and publication
 gates. The fixed 18-source package and active T08 medallion package remain the
@@ -207,6 +213,7 @@ multiplicity and validation before admission. Factorial planning enumerates
 compatible cells, not every possible pair. Mark non-estimable/held cells and
 report full families. Exploratory outputs are not confirmatory evidence.
 
+<!-- markdownlint-disable MD013 -->
 | Family and owner | Planned analyses subject to public-data feasibility |
 | --- | --- |
 | V01 clinical | Syndrome/diagnostic certainty, symptoms, chronology, clinical course, care pathways, utilisation, outcomes and documentation uncertainty; source-stratified descriptive analysis and evidence synthesis; prognostic validation or comparative treatment assessment only with independent eligible observations and credible confounding control |
@@ -216,6 +223,7 @@ report full families. Exploratory outputs are not confirmatory evidence.
 | V01 economic / burden | Resource use and cost-of-illness from compatible public aggregates; direct medical costs, retrieval/transport, workforce and societal costs where evidenced; cost year, currency, perspective and unit definitions; incidence/prevalence-based burden, DALY/QALY estimates only with defensible duration, disability/utility and population evidence |
 | V01 health services and policy | Budget impact, service capacity, equity and remoteness, access scenarios, prevention and clinical-service evaluations using public aggregates; scenario and probabilistic sensitivity, structural uncertainty, external validation and value-of-information where parameters support them |
 | Cross-stream synthesis | Systematic/scoping reviews, evidence maps, meta-analysis or narrative synthesis as appropriate, overlap-safe estimates, heterogeneity and transportability; publication-quality evidence tables with traceable claims |
+<!-- markdownlint-enable MD013 -->
 
 Use aggregate geographic linkage at compatible vintages; never infer
 individual residence/exposure or causality from area-level relationships.
@@ -235,6 +243,7 @@ pinned published interface and a named consumer; obtain actual producer and
 receiver verification, licence compatibility, numeric/semantic parity and
 source evidence. Reuse a simple export or method before adding runtime coupling.
 
+<!-- markdownlint-disable MD013 -->
 | Existing repository | Candidate reuse and boundary |
 | --- | --- |
 | [searchright](https://github.com/edithatogo/searchright) | Existing discovery/catalogue integration; reproducible literature searches, export IDs, prior-art and bibliometrics |
@@ -248,6 +257,7 @@ source evidence. Reuse a simple export or method before adding runtime coupling.
 | [careops-sim](https://github.com/edithatogo/careops-sim) | Conditional aggregate service-capacity and DES scenario model; no clinical simulation claim or individual data; compare simple spreadsheet/analytical baseline first |
 | [limma-rust](https://github.com/edithatogo/limma-rust) | Existing qualified numerical boundary only for supported, relevant already-approved statistical methods; no unqualified method extension |
 | [repository-standards](https://github.com/edithatogo/repository-standards) | Canonical Conductor, CI, governance, medallion profiles, release and provenance; propose shared improvements upstream rather than fork |
+<!-- markdownlint-enable MD013 -->
 
 Private clinical registry/simulation projects and private datasets are out
 of scope as sources and dependencies; only public documentation or publicly
@@ -343,6 +353,7 @@ publication failure and the independent relevance hold remain distinct.
 
 ### Evidence required before a technology change
 
+<!-- markdownlint-disable MD013 -->
 | Candidate | Trigger for evaluation, not automatic adoption |
 | --- | --- |
 | Iceberg, DuckLake or another transactional table format | A named consumer repeatedly needs atomic row/table updates, concurrent commits, incremental evolution or large-table maintenance that immutable files plus the existing single writer cannot meet. Measure update frequency, writer contention/conflicts, rewrite amplification, bytes scanned and recovery. |
@@ -351,6 +362,7 @@ publication failure and the independent relevance hold remain distinct.
 | Distributed compute, GPU or larger runner | A frozen admitted workload repeatedly exceeds a reviewed standard-runner time, memory or disk budget after profiling, batching, shard sizing and reuse. Compare scientifically equivalent whole-family outputs and actual end-to-end resource/cost evidence; paid compute requires separate authority. |
 | Additional scheduler, queue or orchestration service | Measured backlog, recovery, workflow constraints or throughput cannot be addressed with existing Actions concurrency, artifact handoffs and bounded retry/reconciliation. Distinguish provider queue delay, source failure and compute time. |
 | New storage service, repository or permanent serving endpoint | Demonstrated rights/availability, durability, access or service-level need not met by the existing eligible immutable Hub/release route. Verify actual terms, object limits, access and transfer requirements; no private mirror workaround. |
+<!-- markdownlint-enable MD013 -->
 
 Use the existing [T07 performance plan][performance-plan] and central
 F04 measurement contract rather than establish another benchmark engine.
@@ -444,6 +456,7 @@ with modality screening and provider-native assay-field searches where
 supported. Record the actual translation and exclusions for each provider;
 do not assume equivalent indexing.
 
+<!-- markdownlint-disable MD013 -->
 | Coverage tier | Source | Qualification decision |
 | --- | --- | --- |
 | A | GEO DataSets, OmicsDI, DataCite | Existing collection adapters; qualify exact live producer and receiver revision, preserve provider-specific failures. |
@@ -451,6 +464,7 @@ do not assume equivalent indexing.
 | C | EWAS Catalog, EWAS Data Hub and relevant public epigenomic catalogues | Assess public availability, terms, study-level linkage and data versus association-only records; source-linked metadata where appropriate. |
 | D | Zenodo, Figshare and institutional deposits | First use DataCite coverage; add native discovery only for demonstrated gaps and lawful metadata access. |
 | E | PubMed, Europe PMC and Crossref | Existing scholarly discovery route where qualified; reconcile publications, dataset accessions and public supplement references. No claim that papers themselves contain methylation datasets. |
+<!-- markdownlint-enable MD013 -->
 
 Maintain a reviewed provider-by-scope coverage matrix. For each search retain
 native query, profile/version, producer and consumer revisions, source
@@ -472,6 +486,7 @@ A turn ends at the next verifiable artifact, independent review/receiving
 gate or external hold. Recheck current main, open PRs, path reservations
 and exact prior receipts at every continuation.
 
+<!-- markdownlint-disable MD013 -->
 | Slice | Incumbent owner | Output and acceptance | Indicative turns |
 | --- | --- | --- | --- |
 | M0 Protocol | T08 + T06, root integrator | Reviewed scope, vocabulary version, provider census, public-only rules, search/screening and completion contract; preserve historic profile. | 1 |
@@ -482,6 +497,7 @@ and exact prior receipts at every continuation.
 | M5 Screening and reconciliation | T08 + T06, T01/V01/V02 consultation | Each candidate receives measured-modality, relevance, access/rights and duplication disposition. Verify primary study identity and publication/dataset/version relationships; distinguish samples, assays, subjects and cohorts; do not infer independent recruitment. | 1–3 initially; repeat bounded review batches |
 | M6 Preservation and catalogue | T09.metadata_publication, T09.complete_dataset_backup, T08.silver_feature_lake | Exact metadata export and reviewed profiles archived using the existing trusted publisher; source-linked or separately approved original-object dispositions; immutable readback and typed catalogue replay. | 2–4 initially; source-dependent |
 | M7 Coverage closure | T08/T06/T09 | Dated coverage report; all planned strata/providers reconciled, failed/partial/unsupported and unknown coverage explicit, role-separated panel review and receiving evidence. Repeat only changed or unresolved partitions on later refresh. | 1–2 |
+<!-- markdownlint-enable MD013 -->
 
 M0 and M1 may proceed in parallel on disjoint paths; M2 waits for applicable
 producer compatibility, M3 for protected profile receiving, M5 can screen
@@ -529,6 +545,7 @@ privacy review, and the exclusions in section 1 before any receiving action.
 The next concrete delivery is a reviewed, finite metadata/aggregate evidence
 increment, not a bulk payload acquisition or automated analysis campaign.
 
+<!-- markdownlint-disable MD013 -->
 | Handoff | Current owner | Required evidence before progression |
 | --- | --- | --- |
 | Discovery and screening | T08/Searchright with T06 or V02 | Reviewed finite scope and provider coverage; exact revision-bound outcomes, including failures, exclusions and unknowns. |
@@ -536,6 +553,7 @@ increment, not a bulk payload acquisition or automated analysis campaign.
 | Pipeline receiving | T08 with applicable T01/T07/T06 owners | Existing typed Silver and registered consumer contracts; qualified fixture controls, provenance, missingness and applicable method/admission evidence. |
 | Hosted execution | T00/T08 with scientific owner | Existing eligible descriptive/observational aggregate analysis interface; frozen question, input identities and exact hosted run/output receipts. Retain null, failed and held outcomes. |
 | Interpretation | T06 or V02/V01 with role-separated panel | Inspect complete verified aggregate outputs, bias, uncertainty, applicability and limitations. Record dissent and N2 separately; no automatic scientific, clinical or publication acceptance. |
+<!-- markdownlint-enable MD013 -->
 
 Use the existing `catalogue-source-refresh.yml`, `publish-hf.yml`,
 `research/experiments/pipeline.json` and applicable existing modular
@@ -578,6 +596,7 @@ Use the [T08 specification](spec.md), [T08 plan](plan.md), existing T09
 publisher and T00 workflow spine. Root coordinates the incumbent package
 owners; these are acceptance slices, not new tracks or readiness IDs.
 
+<!-- markdownlint-disable MD013 -->
 | Slice | Existing owner | Smallest independently verifiable deliverable |
 | --- | --- | --- |
 | RV-A1 | T01 / T08 catalogue | Manual accession or provider URL and Searchright use one reviewed registration and existing manifest path. Preserve provider revision, file selection, rights, aliases, duplicates and held dispositions. |
@@ -588,6 +607,7 @@ owners; these are acceptance slices, not new tracks or readiness IDs.
 | RV-A6 | T02–T05 / T08 | Declare an approved method, version, parameters and whole-eligible-atlas or subset selector; freeze its resolved cohort/feature set, comparability, linkage, exclusions and required grain. Extend beyond pairwise where qualified. |
 | RV-A7 | T00 / T08 | Reuse the existing planner, runner and sole publisher. Advance compatible ready work on reviewed arrival or schedule; use immutable inputs and relevant method/annotation identities to skip unchanged work. Preserve complete result families and all held or failed outcomes. |
 | RV-A8 | T02–T05 / T08 | Qualify reusable rare-disease effect synthesis, pathway enrichment and observational network/module analyses; add multi-view methods only when suitable inputs and validation support them. |
+<!-- markdownlint-enable MD013 -->
 
 ### Fastest route to useful automation
 
