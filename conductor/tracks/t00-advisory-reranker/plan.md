@@ -36,15 +36,20 @@ CLI accepts separately reviewed current-text snapshots for future evaluation.
   queries and embedding receipt to the resulting reranker request.
 - [x] Preserve deterministic priority, Renovate bypass, per-kind/total bounds,
   absent-work handling, abstention and all no-action fields.
-- [ ] Observe the integrated focused tests, actual cold/offline-warm encoder
+- [x] Observe the integrated focused tests, actual cold/offline-warm encoder
   and cached reranker on the current candidate.
-- [ ] Receive independent exact-source review, native-hook/Strict/provider
+- [x] Receive independent exact-source review, native-hook/Strict/provider
   qualification and the resulting main-tree verification.
 
-The candidate runs only the existing committed development cases on the
-existing public CPU workflow. Record post-merge outcomes in the PR/CI evidence
-record and reconcile them with the next substantive package. All downstream
-task-quality and label-policy phases remain open.
+The [PR #445 receipt][dense-received] records the received adapter and
+reference evaluator at e23798046b84b0835ecefe3e6e26034762da7697.
+Main runs 50656818015 (advisory), 50656818035 (dense CPU) and 50656818061
+(Strict) succeeded. The separately disabled repository assurance workflow
+did not run. These development results leave task quality and label policy
+open.
+
+[dense-received]:
+  ../../../research/qualification/wp-reconciliation-2026-12-26/WP-A07-ADVISORY-RERANKER-01.json
 
 ## Phase 2: real-task qualification
 
@@ -56,9 +61,9 @@ task-quality and label-policy phases remain open.
   family boundaries, missingness and the explicit limits of declared provenance.
 - [x] Complete independent exact-source review and repair the four identified
   input-integrity findings; retain the exact reviewed source identities.
-- [ ] Complete current-base hosted/native qualification of this substantive
+- [x] Complete current-base hosted/native qualification of this substantive
   addition through the existing candidate.
-- [ ] Receive the qualified current candidate and verify its main-tree results.
+- [x] Receive the qualified current candidate and verify its main-tree results.
 
 The [reference protocol][reference-protocol] distinguishes positive, explicit
 negative and unresolved judgments for labels, packages and precedents. It

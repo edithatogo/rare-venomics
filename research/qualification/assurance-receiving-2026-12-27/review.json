@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "assurance-receiving-2026-12-27",
+  "candidate_revision": "7f74b6003834c2db9e35bdbf847e6924c69c2998",
+  "base_revision": "30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/a07-operational-telemetry.yml": "c0eb70de7f247488bddbd3befdffc13997964b8007143f9e4101b0008994f149",
+    ".github/workflows/assurance-deterministic-gates.yml": "5c1c3d1011f94f7bc80f597b61a8339ffe22a9eb8af4354878f136e74d12c321",
+    "scripts/advisory_triage.py": "ae9db7f3fc0badf7105c58b197e1bed161662643ba6468bbd9482a4cd39110fa",
+    "scripts/assurance_receipts.py": "0132b649b8e630b56ab4cdc77caf510909a3b7359ecda694dce1088d389a733a",
+    "scripts/tests/test_advisory_triage.py": "7b9f767f9a6e05637da1346ed57cd625037e8542f1236b3cd8b4e57d2764abda",
+    "scripts/tests/test_assurance_receipts.py": "80ebd3d52103bc875bae0bafb193c0e2c8ede4855a2aef8a7ff210cb33f5e087",
+    "scripts/tests/test_triage_route_evaluation.py": "a35fc6136a74c43dac5856ee0312a53602e7a0883717d668a7a9fc22b4edcca5",
+    "scripts/tests/test_triage_route_model.py": "cb4da9bb451d8b8ac476a4b780b6c0082bc0ea5d8ccc65e94e935212bdd25346",
+    "scripts/tests/test_work_package_receiving_audit.py": "536fa525f84620d62b3ff46c2191b95e833e478e7f5fecb81fc9317b1f9c593f",
+    "scripts/triage_route_evaluation.py": "a516967f2bb6a1719a9c7e8efeaed6f91cf99d6245b2dea10dae148696b4136a",
+    "scripts/triage_route_model.py": "1bd92b767a2e665ac48c386d92aa180ca93684d89b65cadca930a92e330620f2",
+    "scripts/work_package_receiving_audit.py": "f13ae29779d2b881d3cec46fc0432ad2ba9837008cbc571bdda389565f8d431c"
+  },
+  "tracked_diff_sha256": "afc1584cd9757fc00ff3207aa1986ed624586608942ecf69c0a3a840ce227611",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R06",
+      "role": "Reproducibility and governance",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Separate read-only source inspection, findings and repair recheck"
+    },
+    {
+      "role_id": "integrator",
+      "role": "Execution and reconciliation",
+      "mode": "Checked downloads, rehearsal, tests and repository history"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R06-1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Do reviews match their producers?",
+      "evidence": "scripts/assurance_receipts.py",
+      "observation": "A01 and A03 reviews could disagree with the underlying audits.",
+      "interpretation": "An inventory alone cannot establish agreement.",
+      "recommended_action": "Regenerate both objects from their audit bytes, require equality and check typed findings.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can a missing budget look like a pass?",
+      "evidence": "scripts/tests/test_assurance_receipts.py",
+      "observation": "Budget and advisory counts have different meanings.",
+      "interpretation": "Zero violations requires an explicit typed count and nested non-admission flag.",
+      "recommended_action": "Enforce these fields, the expected date and checkout.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-3",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can held paths be reassigned?",
+      "evidence": "scripts/work_package_receiving_audit.py and scripts/advisory_triage.py",
+      "observation": "Prior path and status checks differed from central ownership.",
+      "interpretation": "Competing writers could receive the same assignment.",
+      "recommended_action": "Preserve held and review reservations. Reject wildcards, unknown states and conflicts.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-4",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Are tokenizer decisions bound to the model?",
+      "evidence": "scripts/triage_route_model.py and scripts/triage_route_evaluation.py",
+      "observation": "The first preflight left model identity insufficiently bound.",
+      "interpretation": "A mismatched request invalidates the denominator.",
+      "recommended_action": "Bind the manifest before inference and reconcile the request, token counts, predictions and model receipt afterward.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Does upload prove acceptance?",
+      "evidence": ".github/workflows/assurance-deterministic-gates.yml",
+      "observation": "The upload step retains failed runs.",
+      "interpretation": "An archive can contain failure evidence.",
+      "recommended_action": "Verify provider success and index readback together for each delivery.",
+      "status": "held"
+    }
+  ],
+  "scope": "Receiving evidence for A01–A08, retained path ownership and read-only A07 routing. No change to release permissions or scientific admission.",
+  "evidence": [
+    "observations.json",
+    "README.md",
+    "research/qualification/wp-reconciliation-2026-12-26/WP-A07-ADVISORY-RERANKER-01.json"
+  ],
+  "decision": "Qualify the corrected software through the native and hosted gates. Retain the original failed run and the no-write decision.",
+  "adversarial_findings": [
+    "A complete archive can contain failed reports.",
+    "Dropping long examples inflates routing coverage."
+  ],
+  "strongest_alternative_explanation": "Abstaining at 0.8 can match an empty reference without learning any positive class. The token limit repair leaves utility unmeasured.",
+  "attempted_falsification": [
+    "Perturb receipt identities, member hashes, derived reviews and budget types.",
+    "Exercise held owners and duplicate path writers.",
+    "Test token boundaries, post-check truncation, request drift and model mismatch."
+  ],
+  "decision_impact": "Require every case in the denominator and all current-source gates. No label, write or cohort decision.",
+  "limitations": [
+    "Shared model family. The independent reviewer inspected code and did not rerun tests or hosted jobs.",
+    "Live observations preceded this implementation. They are development evidence only.",
+    "This bundle cannot attest the disabled shared health workflow or independent benchmark accuracy."
+  ]
+}

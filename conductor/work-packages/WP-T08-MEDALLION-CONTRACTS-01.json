@@ -177,7 +177,6 @@
         "tools/hf-release/tests/test_cpic_silver_release.py",
         "tools/hf-release/tests/test_expression_silver_release.py",
         "research/qualification/silver-multimodality-2026-12-26/",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         ".github/workflows/reusable-python-qualification.yml",
         ".github/workflows/t01-t07-qualification.yml",
@@ -193,7 +192,6 @@
         "conductor/dependencies.json",
         "conductor/tracks.md",
         "conductor/tracks/t08-graphrag-factorial/plan.md",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
         "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
         "conductor/work-packages/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
@@ -839,7 +837,8 @@
     "After PR 496, T08 receives the T09 source inventory for the Gold adapter hash only. Preserve every scanner setting and finding disposition.",
     "26 December 2026 Wave 1 (PR #500, rebased onto PR #498): wires read-only RV-A1 GSE191274 canary harness into catalogue-source-refresh.yml (WP-T08-SEARCHRIGHT-CATALOGUE-01 kept active pending live hosted receiving in Wave 2), adds the 5th Silver modality (non-participant Bothrops atrox pntd.0008299 proteomics, CC BY 4.0, excluding Control and patient Table 1) with hosted-proteomics-silver in publish-hf.yml and OpenGrep pin (15/15 tools/hf-release/*.py), and receives the 20-file contact-review artifacts from run 51981918396 (disclosure_approved=false, scientific_admission=false, Issue #398 open).",
     "PR #498 on 107aea3cfcafa65968b2ce5be88b56952efb514c received all 24 changed blobs, Strict 52029752559 (44 passed), Bronze 52029752581 and Gold 52031327146. Metadata-only publication 52032522250 at Hub d4dd2b2cf0e803ff89cb81085c3d2182dd48d5bf was read back. Run 52032931186 refused overwrite and 52032944475 reused the receipt. All 450 scientific decisions remain held. No participant values or numerical families were published.",
-    "Reconcile PR #500 with PR #499 on 30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517. Independent read-only R05 and R06 checks of 1cfa0628a40650321e93ca6047c0646523fce33e found the stale Gold handoff and no code conflict. This repair updates the package handoff only. Publication, live canary execution, disclosure and scientific admission remain separate."
+    "Reconcile PR #500 with PR #499 on 30d4e216f26fe921cfb3d3a82c8d2b5e5ff12517. Independent read-only R05 and R06 checks of 1cfa0628a40650321e93ca6047c0646523fce33e found the stale Gold handoff and no code conflict. This repair updates the package handoff only. Publication, live canary execution, disclosure and scientific admission remain separate.",
+    "27 December 2026. Received #500 at 0bab8cfc0ede361d783a4e68c44c4a0c0db75419, exact tree fac975e0df01b2f96b1cc9b29cdc0835646eb97d. All 20 changed blobs match. PR Strict 52053901100 covered those changes plus seven unchanged T07 paths. Main Strict 52055570382 verifies the same source. RV-A1 runs 52053901131 and 52055570390 reproduced all six registration checks. This receives only the canary, reviewed Silver adapter and contact review. Preserve the two withheld files and separate rights, publication and scientific gates. Transfer both this record and WP-ASSURANCE-01.json to the assurance integrator for this handoff."
   ],
   "pull_request": 500
 }

@@ -1,5 +1,25 @@
 # A01–A08 execution plan
 
+## 27 December 2026 — receiving and operational controls
+
+The [review and execution record][current-qualification] separates the
+verified PR #445 development results from unobserved task accuracy. Keep
+the rejected routing predictions in the denominator. Use the complete
+pinned token count to hold over-budget cases before inference. Keep all
+inference errors and inconsistent observation receipts as failed checks.
+Retain label abstention at 0.8. Independent adjudication and calibration
+are prerequisites for any label writer.
+
+Require a successful job and a matching inventory of the fourteen
+deterministic outputs when receiving new A01–A08 reports. A failed job
+can still upload diagnostic files. Check the repository, workflow, run,
+attempt, UTC day and actual checkout, including the merge revision on a PR.
+The A08 recorded date identifies its validator baseline. A07 advisories
+remain visible separately from budget violations.
+
+[current-qualification]:
+  ../../../research/qualification/assurance-receiving-2026-12-27/README.md
+
 ## 16 December — published preview and citation readback
 
 The existing WP-ASSURANCE-01 receives the [software publication][publication].

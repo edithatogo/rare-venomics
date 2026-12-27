@@ -13,6 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, NoReturn, cast
 
+import triage_route_model as model
 from triage_observer import (
     ALLOWED_LABELS,
     API_REPOSITORY,
@@ -327,7 +328,7 @@ def _item(value: object, policy: dict[str, Any]) -> tuple[dict[str, Any], str, i
 
 
 def prepare(
-    root: Path, source_revision: str, issues: Path
+    root: Path, source_revision: str, issues: Path, *, token_cache: Path | None = None
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Return a controlled manifest and ephemeral unresolved-case text requests."""
     root = _plain(root)
@@ -340,6 +341,14 @@ def prepare(
     identities: set[int] = set()
     numbers: set[int] = set()
     closed = 0
+    budget = None
+    counter = None
+    models = root / "conductor/triage-models.json"
+    if token_cache is not None:
+        try:
+            budget, counter = model.token_counter(models, token_cache)
+        except Exception:
+            raise RoutingError("tokenizer_preflight_unavailable") from None
     for row in rows:
         case, text, identity, number, state = _item(row, policy)
         if identity in identities or number in numbers:
@@ -349,6 +358,14 @@ def prepare(
         if state == "closed":
             closed += 1
             continue
+        if counter is not None:
+            try:
+                count = counter(text) if case["eligible_model"] else None
+            except Exception:
+                raise RoutingError("tokenizer_preflight_failed") from None
+            case["original_token_count"] = count
+            if count is not None and count > model.MAX_TOKENS:
+                case.update(eligible_model=False, eligibility_reason="token_budget")
         cases.append(case)
         if case["eligible_model"]:
             requests.append(
@@ -358,8 +375,11 @@ def prepare(
         raise RoutingError("source_changed")
     cases.sort(key=lambda row: row["case_id"])
     requests.sort(key=lambda row: row["case_id"])
+    if budget and _load(models)[1] != budget["model_manifest_sha256"]:
+        raise RoutingError("tokenizer_source_changed")
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2 if budget else 1,
+        **({"token_budget": budget} if budget else {}),
         "repository": REPOSITORY,
         "repository_id": REPOSITORY_ID,
         "source": source,
@@ -371,8 +391,10 @@ def prepare(
         "snapshot_freshness": "unverified",
         "cases": cases,
     }
+    _manifest(manifest)
     return manifest, {
-        "schema_version": 1,
+        "schema_version": manifest["schema_version"],
+        **({"models_sha256": budget["model_manifest_sha256"]} if budget else {}),
         "source_revision": source_revision,
         "policy_sha256": policy_hash,
         "cases_sha256": digest(manifest),
@@ -382,10 +404,11 @@ def prepare(
 
 def _manifest(value: object) -> dict[str, Any]:
     manifest = _object(value)
+    measured = manifest.get("schema_version") == 2
     if (
-        set(manifest) != MANIFEST_KEYS
+        set(manifest) != (MANIFEST_KEYS | {"token_budget"} if measured else MANIFEST_KEYS)
         or type(manifest.get("schema_version")) is not int
-        or manifest["schema_version"] != 1
+        or manifest["schema_version"] not in (1, 2)
         or manifest.get("repository") != REPOSITORY
         or type(manifest.get("repository_id")) is not int
         or manifest["repository_id"] != REPOSITORY_ID
@@ -400,6 +423,16 @@ def _manifest(value: object) -> dict[str, Any]:
         != ("incomplete" if manifest["input_count"] == MAX_ITEMS else "reported_page_complete")
     ):
         raise RoutingError("invalid_manifest")
+    if measured:
+        budget = _object(manifest["token_budget"])
+        if (
+            set(budget) != {"max_tokens", "model_manifest_sha256", "tokenizer_sha256"}
+            or type(budget["max_tokens"]) is not int
+            or budget["max_tokens"] != model.MAX_TOKENS
+            or not _sha(budget["model_manifest_sha256"])
+            or not _sha(budget["tokenizer_sha256"])
+        ):
+            raise RoutingError("invalid_token_budget")
     source = _object(manifest["source"])
     if (
         set(source) != {"revision", "working_tree_dirty", "evaluator_sha256"}
@@ -416,8 +449,15 @@ def _manifest(value: object) -> dict[str, Any]:
             row.get("deterministic_route"),
             row.get("deterministic_labels"),
         )
+        count = row.get("original_token_count")
+        needs_count = measured and route == "other" and row.get("input_truncated") is False
+        if (needs_count and (type(count) is not int or count < 1)) or (
+            not needs_count and count is not None
+        ):
+            raise RoutingError("invalid_token_count")
+        over_limit = count is not None and count > model.MAX_TOKENS
         if (
-            set(row) != CASE_KEYS
+            set(row) != (CASE_KEYS | {"original_token_count"} if measured else CASE_KEYS)
             or not isinstance(case_id, str)
             or not re.fullmatch(r"(?:issue|pr)-[1-9][0-9]{0,18}", case_id)
             or not isinstance(route, str)
@@ -426,11 +466,14 @@ def _manifest(value: object) -> dict[str, Any]:
             or not _sha(row.get("source_input_sha256"))
             or type(row.get("input_truncated")) is not bool
             or type(row.get("eligible_model")) is not bool
-            or row["eligible_model"] != (route == "other" and not row["input_truncated"])
+            or row["eligible_model"]
+            != (route == "other" and not row["input_truncated"] and not over_limit)
             or row.get("eligibility_reason")
             != (
                 "unresolved"
                 if row["eligible_model"]
+                else "token_budget"
+                if over_limit
                 else "truncated_input"
                 if route == "other"
                 else "deterministic"
@@ -528,7 +571,7 @@ def report(cases: Path, predictions: Path) -> dict[str, Any]:
         if case["deterministic_route"] != "other":
             status = "deterministic"
         elif not case["eligible_model"]:
-            status = "held_truncated_input"
+            status = f"held_{case['eligibility_reason']}"
         elif envelope_status != "valid":
             status = envelope_status
         else:
@@ -538,7 +581,9 @@ def report(cases: Path, predictions: Path) -> dict[str, Any]:
         "total_cases": len(observations),
         "deterministic": sum(row["status"] == "deterministic" for row in observations),
         "eligible_model": sum(row["eligible_model"] for row in observations),
-        "input_holds": sum(row["status"] == "held_truncated_input" for row in observations),
+        "input_holds": sum(
+            row["status"] in {"held_truncated_input", "held_token_budget"} for row in observations
+        ),
         "valid_candidates": sum(row["status"] == "advisory_candidate" for row in observations),
         "model_abstentions": sum(row["status"] == "held_model_abstention" for row in observations),
         "missing_predictions": sum(
@@ -566,6 +611,7 @@ def report(cases: Path, predictions: Path) -> dict[str, Any]:
         "repository": REPOSITORY,
         "repository_id": REPOSITORY_ID,
         "mode": "observe_only",
+        **({"token_budget": manifest["token_budget"]} if "token_budget" in manifest else {}),
         "source": manifest["source"],
         "policy_sha256": manifest["policy_sha256"],
         "cases_sha256": cases_hash,
@@ -582,6 +628,49 @@ def report(cases: Path, predictions: Path) -> dict[str, Any]:
         "scientific_acceptance": False,
         "status_transitions": [],
     }
+
+
+def check_model_receipt(observation: dict[str, Any], path: Path, requests: Path) -> None:
+    """Check consistency of hosted preflight and execution, without authenticating a model."""
+    raw, receipt_hash = _load(path)
+    receipt = _object(raw)
+    budget = _object(observation.get("token_budget"))
+    request_hash = _load(requests)[1]
+    tokenizers = [
+        _object(asset).get("sha256")
+        for asset in _rows(receipt.get("model_files"))
+        if _object(asset).get("path") == "tokenizer.json"
+    ]
+    expected = [case for case in observation["cases"] if case["eligible_model"]]
+    executed = [_object(case) for case in _rows(receipt.get("cases"))]
+    if (
+        receipt.get("mode") != "observe_only"
+        or receipt.get("candidate_only") is not True
+        or receipt.get("calibrated") is not False
+        or receipt.get("models_sha256") != budget["model_manifest_sha256"]
+        or tokenizers != [budget["tokenizer_sha256"]]
+        or _object(receipt.get("limits")).get("max_tokens") != budget["max_tokens"]
+        or receipt.get("source_revision") != observation["source"]["revision"]
+        or receipt.get("requests_sha256") != request_hash
+        or any(
+            not _sha(receipt.get(key)) or receipt[key] != observation[key]
+            for key in ("policy_sha256", "cases_sha256", "predictions_sha256")
+        )
+        or receipt.get("runtime_status") != ("ready" if expected else "not_requested")
+        or len(executed) != len(expected)
+    ):
+        raise RoutingError("inconsistent_model_receipt")
+    for case, metric in zip(expected, executed, strict=True):
+        if (
+            metric.get("status") != "ok"
+            or metric.get("truncated") is not False
+            or type(metric.get("token_count")) is not int
+            or metric.get("token_count") != case["original_token_count"]
+            or metric.get("route") != case["candidate_route"]
+            or any(metric.get(k) != case[k] for k in ("case_id", "input_sha256"))
+        ):
+            raise RoutingError("inconsistent_case_receipt")
+    observation["consistent_model_receipt_sha256"] = receipt_hash
 
 
 REFERENCE_SPLITS = ("development", "calibration", "held_out")
@@ -922,6 +1011,7 @@ def main(argv: list[str] | None = None) -> int:
     prepare_parser.add_argument("--root", type=Path, required=True)
     prepare_parser.add_argument("--source-revision", required=True)
     prepare_parser.add_argument("--issues", type=Path, required=True)
+    prepare_parser.add_argument("--token-cache", type=Path)
     prepare_parser.add_argument("--output-dir", type=Path, required=True)
     for name in ("report", "evaluate"):
         report_parser = commands.add_parser(name)
@@ -930,6 +1020,9 @@ def main(argv: list[str] | None = None) -> int:
         report_parser.add_argument("--output-dir", type=Path, required=True)
         if name == "evaluate":
             report_parser.add_argument("--reference", type=Path, required=True)
+        else:
+            report_parser.add_argument("--model-receipt", type=Path)
+            report_parser.add_argument("--requests", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "prepare":
@@ -937,7 +1030,9 @@ def main(argv: list[str] | None = None) -> int:
             output = _plain(args.output_dir)
             if output.is_relative_to(root):
                 raise RoutingError("ephemeral_output_inside_checkout")
-            manifest, requests = prepare(root, args.source_revision, args.issues)
+            manifest, requests = prepare(
+                root, args.source_revision, args.issues, token_cache=args.token_cache
+            )
             _write(output, "cases.json", canonical(manifest) + b"\n")
             _write(output, "requests.json", canonical(requests) + b"\n")
             return 0
@@ -955,9 +1050,21 @@ def main(argv: list[str] | None = None) -> int:
             counts = evaluation["observation_counts"]
         else:
             observation = report(args.cases, args.predictions)
+            if args.model_receipt or args.requests:
+                try:
+                    if not (args.model_receipt and args.requests):
+                        raise RoutingError("incomplete_receipt_arguments")
+                    check_model_receipt(observation, args.model_receipt, args.requests)
+                except (OSError, RoutingError):
+                    observation["consistent_model_receipt_sha256"] = None
             _write(args.output_dir, "routing-observation.json", canonical(observation) + b"\n")
             _write(args.output_dir, "routing-observation.md", render_markdown(observation).encode())
             counts = observation["counts"]
+            if (args.model_receipt or args.requests) and not observation[
+                "consistent_model_receipt_sha256"
+            ]:
+                print("Routing model receipt is missing or inconsistent.", file=sys.stderr)
+                return 1
         return int(
             any(
                 counts[key]

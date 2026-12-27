@@ -77,9 +77,39 @@ def _make_clean_repo(tmp_path: Path) -> tuple[Path, str]:
 class WorkPackageReceivingAuditTests(unittest.TestCase):
     def test_paths_overlap_exact_prefix_and_disjoint(self) -> None:
         self.assertTrue(audit.paths_overlap("scripts/a.py", "scripts/a.py"))
-        self.assertTrue(audit.paths_overlap("scripts", "scripts/a.py"))
-        self.assertTrue(audit.paths_overlap("scripts/a.py", "scripts"))
+        self.assertTrue(audit.paths_overlap("scripts/", "scripts/a.py"))
+        self.assertTrue(audit.paths_overlap("scripts/a.py", "scripts/"))
+        self.assertTrue(audit.paths_overlap("scripts/", "scripts"))
+        self.assertFalse(audit.paths_overlap("scripts", "scripts/a.py"))
         self.assertFalse(audit.paths_overlap("scripts/a.py", "scripts/ab.py"))
+
+    def test_reserved_states_and_intra_package_writer_conflicts(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root, _ = _make_clean_repo(Path(temporary))
+            path = root / "conductor/work-packages/WP-ACTIVE-01.json"
+            package = json.loads(path.read_text())
+            package["writers"].append({"owner": "other", "paths": ["scripts/"]})
+            for state in ("active", "held", "review", "planned", "in_progress"):
+                with self.subTest(status=state):
+                    _write_json(path, {**package, "status": state})
+                    report = audit.audit_repository(root, guarded_milestones=("T02.results",))
+                    codes = [row["code"] for row in report["findings"]]
+                    if state == "planned":
+                        self.assertTrue(report["audit_passed"])
+                    elif state == "in_progress":
+                        self.assertEqual(codes, ["invalid_package_status"])
+                    else:
+                        self.assertEqual(codes, ["active_writer_overlap"] * 2)
+
+    def test_reserved_paths_are_literal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _ = _make_clean_repo(Path(tmp))
+            path = root / "conductor/work-packages/WP-ACTIVE-01.json"
+            pkg = json.loads(path.read_bytes())
+            pkg["writers"][0]["paths"] = ["scripts/*", "../outside", ".git/objects", "scripts//"]
+            _write_json(path, pkg)
+            result = audit.audit_repository(root, guarded_milestones=("T02.results",))
+            self.assertEqual([x["code"] for x in result["findings"]], ["invalid_reservation"] * 4)
 
     def test_clean_synthetic_repo_and_cli_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

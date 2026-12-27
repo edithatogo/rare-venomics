@@ -16,7 +16,12 @@ from pathlib import Path
 from typing import Any, cast
 
 import dense_retrieval as dense
-from work_package_receiving_audit import ACTIVE_STATUSES
+from work_package_receiving_audit import (
+    ACTIVE_STATUSES,
+    PACKAGE_STATUSES,
+    covers_path,
+    literal_reservation,
+)
 
 SCHEMA_VERSION = 1
 HASH_ENCODING = "canonical-json-utf8-v1"
@@ -266,13 +271,18 @@ def _packages(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
             raise ValueError("Conductor package bytes exceed the total bound")
         package_id = _identifier(record.get("id"), "package.id")
         status = _text(record.get("status", "unknown"), "package.status", 32)
+        if status not in PACKAGE_STATUSES:
+            raise ValueError("Invalid package status")
         objective = _text(record.get("objective"), "package.objective", 8000)
         acceptance = _strings(record.get("acceptance", []), "package.acceptance", 64, 8000)
         milestones = _strings(record.get("milestones", []), "package.milestones", 64)
         owned_paths: list[str] = []
         for raw_writer in _list(record.get("writers", []), "package.writers", 64):
             writer = _object(raw_writer, "package.writer")
-            owned_paths.extend(_paths(writer.get("paths", []), "package.paths", 512))
+            paths = _paths(writer.get("paths", []), "package.paths", 512)
+            if not all(map(literal_reservation, paths)):
+                raise ValueError("Expected literal package paths")
+            owned_paths.extend(paths)
         candidate = _candidate(
             {
                 "id": f"package:{package_id}",
@@ -303,7 +313,7 @@ def _tokens(text: str) -> set[str]:
 def _path_matches(path: str, pattern: str) -> bool:
     if any(char in pattern for char in "*?["):
         return fnmatchcase(path, pattern)
-    return path == pattern.rstrip("/") or path.startswith(pattern.rstrip("/") + "/")
+    return covers_path(pattern, path)
 
 
 def _match_reasons(item: dict[str, Any], candidate: dict[str, Any], query: str) -> list[str]:
