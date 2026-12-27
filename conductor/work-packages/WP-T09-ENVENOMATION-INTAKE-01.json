@@ -137,7 +137,11 @@
     "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
     "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
     "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
-    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json"
+    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+    "research/qualification/t09-publication-integration-2026-12-27/ponytail-gitlink-followup.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json"
   ],
   "writers": [
     {
@@ -926,7 +930,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "f6b37b2ab17c0b4eddc8e56b1dc150bce2a928a874687497a4281750e2465b1a"
+      "sha256": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5"
     },
     {
       "kind": "implementation",
@@ -1672,6 +1676,26 @@
       "kind": "acceptance",
       "path": "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
       "sha256": "eec93ee51ab85ef0c8af48b56fa2164cc25669a02609ad8418b96fe964f8ce8d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ponytail-gitlink-followup.json",
+      "sha256": "707551afcf865f352485b5c6c0fc8219e67108f569890018870d7913d951bf8b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+      "sha256": "1da1daac2f5e005c55280b7cc9a0fbe7183bb702bd0cf75679f381cbc9b8bd0d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+      "sha256": "55ac16702c760497035a5d0e725bf56d99492527fb218bac25abe1bc709c7282"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
+      "sha256": "ee82ef23fb4492576e4187407a32d061766206b0b207b0059465147166bcd5c1"
     }
   ],
   "exclusions": [
@@ -1746,7 +1770,9 @@
     "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
     "27 December 2026: retain the entire failed PR520 preflight and initial PXD016503 receipt. The active RAW-only transition is 31 to 66 to 91 to 255; PXD016503 remains unregistered. The independently reviewed per-object recovery supersedes repeating the unchanged bulk qualifier, while preserving its legacy twelve-binding evidence and validator. All twelve new recovery indices require complete successful fourteen-binding receiving before a separate future publication transition. This amendment changes no scientific or full-archive acceptance.",
     "27 December 2026: PR519 received main at e3d620453e449800baf52756afe9fead6795cdeb. Root preserves all nineteen nonoverlapping incoming files and reconciles the T08 package from that current version, retaining its objective, branch, acceptance, context, evidence and exclusions. Only the already authorized four-path transfer, shared current implementation pins and this integration record are added. All historical execution records remain exact; new hosted, native-hook and current-main receiving are required.",
-    "27 December 2026: retain the complete failed 99b18945 native replay, all 40 passed and four failed checks, its 593 passing publisher cases and both independent isolated harness groups. The observed graph catalogue mismatch, full workflow-selector fixture, loop callback captures, runtime-validating JSON typing and actual formatter hunks receive separate source review. Actual scanner identities and literal spelling classifications remain bounded to the received evidence. Preserve incoming PR 517 and all 13 PR 511 paths. Every original source, notice, failed/cancelled outcome and scientific limit remains unchanged; require fresh hosted and current-main receiving before publication or qualification."
+    "27 December 2026: retain the complete failed 99b18945 native replay, all 40 passed and four failed checks, its 593 passing publisher cases and both independent isolated harness groups. The observed graph catalogue mismatch, full workflow-selector fixture, loop callback captures, runtime-validating JSON typing and actual formatter hunks receive separate source review. Actual scanner identities and literal spelling classifications remain bounded to the received evidence. Preserve incoming PR 517 and all 13 PR 511 paths. Every original source, notice, failed/cancelled outcome and scientific limit remains unchanged; require fresh hosted and current-main receiving before publication or qualification.",
+    "The current main and PR13a Health jobs fail on the old Ponytail gitlink applicability entry after PR517 changed the accepted object. Independently review the exact one-entry correspondence correction and retain both failures. Preserve the central health action, every scan and gate, the Conductor gitlink, the actual Ponytail update, all prior evidence and milestone states. Require fresh hosted Health, native Strict and receiving-main evidence.",
+    "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes."
   ],
   "pull_request": 520
 }

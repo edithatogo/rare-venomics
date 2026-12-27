@@ -853,7 +853,9 @@ class ArchiveTests(unittest.TestCase):
         read = archive.external.read_coverage
 
         def inconsistent(*args):
-            rows, evidence = read(*args)
+            # Validate predecessors unchanged before altering the current result.
+            with patch.object(archive.external, "read_coverage", read):
+                rows, evidence = read(*args)
             target = archive.index(rows, "source_id")[key]
             target["state"] = state
             target["inventory"].update(complete=count is not None, expected_files=count)

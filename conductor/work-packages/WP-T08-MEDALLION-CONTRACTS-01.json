@@ -101,7 +101,10 @@
     "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json",
     "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
     "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
-    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json"
+    "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+    "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json"
   ],
   "writers": [
     {
@@ -487,7 +490,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_silver_feature_lake.py",
-      "sha256": "fcbc357578476fe34c5e2834b58523c8aff649edf7b047e175c3bd6bf773fd3d"
+      "sha256": "603e23103816109f423303ba75f4fa7424cb4fed3d2ad358dae7b66adc057579"
     },
     {
       "kind": "implementation",
@@ -843,7 +846,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "f6b37b2ab17c0b4eddc8e56b1dc150bce2a928a874687497a4281750e2465b1a"
+      "sha256": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5"
     },
     {
       "kind": "implementation",
@@ -951,6 +954,21 @@
       "kind": "acceptance",
       "path": "research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
       "sha256": "eec93ee51ab85ef0c8af48b56fa2164cc25669a02609ad8418b96fe964f8ce8d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+      "sha256": "1da1daac2f5e005c55280b7cc9a0fbe7183bb702bd0cf75679f381cbc9b8bd0d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+      "sha256": "55ac16702c760497035a5d0e725bf56d99492527fb218bac25abe1bc709c7282"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
+      "sha256": "ee82ef23fb4492576e4187407a32d061766206b0b207b0059465147166bcd5c1"
     }
   ],
   "exclusions": [
@@ -1028,7 +1046,8 @@
     "27 December 2026: following received PR512 at cf892d9e737730cc55844e115ca044b9c10dae51, root serially takes only the OpenGrep source inventory, Bronze reconciler and its test, and existing Bronze reconciliation directory from T08 for this reviewed preservation increment. The root remains the sole branch integrator; delegated agents contribute independently reviewed unreferenced objects. Preserve every other reservation, historical evidence, existing publisher workflow, source rights hold, default-off selector and scientific milestone. Main remains stable until the first PXD016503 current-main qualification finishes; its actual frozen twelve-path receipt remains distinct from later thirteen-path source checks.",
     "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
     "27 December 2026: serial T09 integration preserves the complete PR519 bounded-read package at e3d620453e449800baf52756afe9fead6795cdeb. Retain its objective, branch, acceptance, incoming context and evidence. The four previously transferred preservation paths remain with T09; refresh only current shared implementation hashes and append the exact integration record. No T08 execution result or scientific acceptance is changed.",
-    "27 December 2026: serial T09 follow-up refreshes only the current graph study-binding and exact-source scanner implementation pins, with its separately reviewed source/receiving record. Preserve all current main T07 enrichment and Ponytail changes, T08 metadata and historical evidence. No scientific or complete-backup milestone is changed."
+    "27 December 2026: serial T09 follow-up refreshes only the current graph study-binding and exact-source scanner implementation pins, with its separately reviewed source/receiving record. Preserve all current main T07 enrichment and Ponytail changes, T08 metadata and historical evidence. No scientific or complete-backup milestone is changed.",
+    "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes."
   ],
   "pull_request": 519
 }
