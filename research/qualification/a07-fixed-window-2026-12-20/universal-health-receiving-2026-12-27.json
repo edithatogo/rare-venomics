@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A07-FIXED-WINDOW-01",
+  "recorded_date_utc": "2026-12-27",
+  "disposition": "received_bounded_fixed_window_and_health_repair",
+  "scientific_admission": false,
+  "participant_measurements": false,
+  "preserved_historical_commits": [
+    {
+      "pull_request": 451,
+      "merge_sha": "48d545ebe96ea8379d54bbe1653158f61dc86d1e",
+      "note": "Initial fixed-window implementation merge retained verbatim."
+    },
+    {
+      "pull_request": 456,
+      "head_sha": "5dc4f9a0040bfdcee6635b432355e5f9857bb0f0",
+      "merge_sha": "8a82f212ed4dc386fa41d0a7743272a934554946",
+      "note": "Temporal plan MD013 repair retained verbatim."
+    },
+    {
+      "pull_request": 509,
+      "merge_sha": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+      "note": "Restored .github/workflows/repository-assurance.yml and multi-gitlink action pin."
+    },
+    {
+      "pull_request": 513,
+      "head_sha": "c1625ddbfa8e51c4463e2aaa7c98d0b3fd06412a",
+      "merge_sha": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+      "note": "Completed shared repository health fixes and turned main assurance green."
+    }
+  ],
+  "temporal_plan_verification": {
+    "path": "conductor/tracks/t00-assurance/temporal-evaluation.md",
+    "git_blob": "8b481d18eabcde3d3c2bcc6cffce4f14561d5478",
+    "sha256": "d453225255795c30b409e8760f784f7d6a98a506a332aeda712f3b8cca9ea86d",
+    "in_immutable_markdown_exclusions": false,
+    "availability_rule_unchanged": true
+  },
+  "universal_health_acceptance": {
+    "pull_request": 513,
+    "head_sha": "c1625ddbfa8e51c4463e2aaa7c98d0b3fd06412a",
+    "assurance_run_id": 52104829053,
+    "universal_health_job_id": 161114025845,
+    "universal_health_action_revision": "94fc9496757c356bb6a8d1cd2036b7bae0939327",
+    "conclusion": "success"
+  },
+  "universal_health_receiving_main": {
+    "main_sha": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+    "assurance_run_id": 52106939048,
+    "universal_health_job_id": 161120798939,
+    "strict_ci_run_id": 52106938759,
+    "conclusion": "success"
+  },
+  "canonical_milestones_unchanged": [
+    "A07.operational_maturity",
+    "A05.advanced_verification"
+  ]
+}
