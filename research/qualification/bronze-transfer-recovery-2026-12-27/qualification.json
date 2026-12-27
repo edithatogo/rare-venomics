@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T08-MEDALLION-CONTRACTS-01",
+  "scope": "Failure receiving, offline interruption exercises and bounded direct source reads.",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "source_transitions": [
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "previous": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6",
+      "updated": "1844542509172a1f26ea53606272b4c101d35edcdc24d2148182f998d22a3362"
+    },
+    {
+      "path": "research/experiments/source-delivery.md",
+      "previous": "4d8571db8fb1d3ea0d5e778ac5d592ce8579b34ae1ddba58e27961159bf20db6",
+      "updated": "98211b248fbdc0616dc54b668c956cfe239529edb0e6f8de8e24185e8015999e"
+    },
+    {
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "previous": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5",
+      "updated": "c365b475520df51a3147244355cd37e6310d2c81af00ebb2420f3577da0ed9bb"
+    },
+    {
+      "path": "scripts/tests/test_publisher_workdir.py",
+      "previous": "24bd837afb9623f003e758b7bfadeba29f6339c75f63b99f9795fff56fdf8c68",
+      "updated": "646233d21481b0dfe52b50abfaacb7a04c8d206b7fca341db33eca1be3fe115d"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "previous": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "updated": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "previous": "0d9ff48071be8083816fca0930dadd429967258761acc2dbcf0bcb674c432d1e",
+      "updated": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178"
+    }
+  ],
+  "unchanged_dependencies": {
+    "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+    "scripts/bronze_study_check.py": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de",
+    "scripts/pmc_supplement_members.py": "fbe87737fe7f86a267cac1a9ba900f3e9e71d48909891449da221b03b3a9f8d8",
+    "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+    "scripts/bronze_reconcile.py": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0",
+    "research/experiments/pipeline.json": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176"
+  },
+  "code_patch_sha256": "0cc1ddcafa42321703cecb2670d3151ecb032cb71ae3abfa5660e8d9c7071b0a",
+  "selection": {
+    "scope": "Selected receipts only. Count a verified file once per approved provider path. Preserve all parent outcomes.",
+    "records_sha256": "92a3effc0880e829fde00460ab7ad6a0b5db62bad3105386d94a6441d25ebf51",
+    "attempts": [
+      {
+        "run": 51887104092,
+        "attempt": 1,
+        "conclusion": "failure",
+        "receipts": 16,
+        "incomplete": 16,
+        "observed_verified": 115,
+        "observed_failed": 133,
+        "selected_verified": 93,
+        "selected_bytes": 21647022025
+      },
+      {
+        "run": 51908937384,
+        "attempt": 1,
+        "conclusion": "cancelled",
+        "receipts": 67,
+        "incomplete": 0,
+        "observed_verified": 67,
+        "observed_failed": 0,
+        "selected_verified": 67,
+        "selected_bytes": 16322519617
+      },
+      {
+        "run": 51930415568,
+        "attempt": 1,
+        "conclusion": "cancelled",
+        "receipts": 10,
+        "incomplete": 0,
+        "observed_verified": 10,
+        "observed_failed": 0,
+        "selected_verified": 10,
+        "selected_bytes": 2567496241
+      },
+      {
+        "run": 51932579042,
+        "attempt": 1,
+        "conclusion": "failure",
+        "receipts": 53,
+        "incomplete": 0,
+        "observed_verified": 53,
+        "observed_failed": 0,
+        "selected_verified": 53,
+        "selected_bytes": 16349890301
+      },
+      {
+        "run": 51932579042,
+        "attempt": 2,
+        "conclusion": "success",
+        "receipts": 1,
+        "incomplete": 0,
+        "observed_verified": 1,
+        "observed_failed": 0,
+        "selected_verified": 1,
+        "selected_bytes": 192235251
+      }
+    ],
+    "totals": {
+      "receipts": 147,
+      "incomplete": 16,
+      "observed_verified": 246,
+      "observed_failed": 133,
+      "selected_verified": 224,
+      "selected_bytes": 57079163435
+    },
+    "unique_payload_hashes": 218,
+    "review": "Independent static reconciliation by R05. Archived bytes were not checked by this review."
+  },
+  "receiving": {
+    "provider": {
+      "id": 52141100796,
+      "job_id": 161237103760,
+      "attempt": 1,
+      "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "event": "push",
+      "status": "failure",
+      "job": "failure",
+      "run_start": "2026-12-27T16:56:03Z",
+      "started": "2026-12-27T17:13:51Z",
+      "ended": "2026-12-27T17:54:34Z",
+      "acquisition": {
+        "name": "Acquire and publish registered eligible input releases",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-27T17:20:15Z",
+        "completed_at": "2026-12-27T17:53:29Z"
+      },
+      "inventory": {
+        "name": "Inventory approved releases at immutable Hub revisions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-27T17:53:29Z",
+        "completed_at": "2026-12-27T17:54:27Z"
+      },
+      "artifact_id": 17991945341,
+      "created": "2026-12-27T17:54:28Z",
+      "expires": "2027-03-27T16:56:03Z",
+      "digest": "437dec43603c32b952454de0262453fa3cfe2735cf2fc9e8c72ec2c7ace8d79d"
+    },
+    "strict_run": 52141100749,
+    "strict_artifact": 17989338869,
+    "secondary_artifact": 17991448032,
+    "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+    "reconciliation_sha256": "c17185ba59a6e4bec8b8a8b86412ecc577ebfc3c71e6b46ed4855103e63744af",
+    "replay_identical": true,
+    "registered": 67,
+    "verified_releases": 51,
+    "verified_entries": 839,
+    "declared_entries": 1079,
+    "added_releases_verified": 0,
+    "stopped_releases": 16,
+    "source_fetches": 19,
+    "earlier_connection_refusals": 3,
+    "terminal_release_errors": 16,
+    "cached_files": 3,
+    "cached_bytes": 932616041,
+    "source_removed_bytes": 0,
+    "minimum_free_before_bytes": 89350287360,
+    "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+    "after_unrelated_writes": "8385b2fcf88485cd3aea781f2ff53b08ac6686d1",
+    "absent_paths": 240,
+    "root_cause": "Final exception details were not retained. A short read is one reproduced failure mode."
+  },
+  "synthetic": {
+    "scope": "Offline built-in synthetic fixtures over the 67 registered inputs. No download, publication or scientific admission.",
+    "inputs": 67,
+    "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+    "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "patch_sha256": "0cc1ddcafa42321703cecb2670d3151ecb032cb71ae3abfa5660e8d9c7071b0a",
+    "held_prefixes": 136,
+    "prefix_range": [
+      0,
+      67
+    ],
+    "interrupted_staged_write_kept_prior": [
+      [
+        "publish-inputs",
+        0
+      ],
+      [
+        "publish-inputs",
+        1
+      ],
+      [
+        "publish-inputs",
+        51
+      ],
+      [
+        "publish-inputs",
+        52
+      ],
+      [
+        "publish-inputs",
+        66
+      ],
+      [
+        "publish-inputs",
+        67
+      ],
+      [
+        "inventory-inputs",
+        0
+      ],
+      [
+        "inventory-inputs",
+        1
+      ],
+      [
+        "inventory-inputs",
+        51
+      ],
+      [
+        "inventory-inputs",
+        52
+      ],
+      [
+        "inventory-inputs",
+        66
+      ],
+      [
+        "inventory-inputs",
+        67
+      ]
+    ],
+    "complete_pair_verified": true,
+    "simulated": true
+  },
+  "direct_checks": [
+    {
+      "stage": "intermediate",
+      "pipeline_sha256": "50a564d28a11ae3b57c4292aa099af8b46d0f30c60fbd8b4afd7364e6e1373be",
+      "elapsed_ms": 178750,
+      "inputs": [
+        {
+          "sha256": "e6bc3a4bdcfa74250aa6332094f540fbce3107bd3f7386c544e9b763aa776389",
+          "expected_bytes": 85657945,
+          "attempts": [
+            {
+              "number": 1,
+              "received_bytes": 85657945
+            }
+          ],
+          "transport": "public-study-check",
+          "status": "verified",
+          "stage": "cache",
+          "received_bytes": 85657945
+        },
+        {
+          "sha256": "b92d680e9932b34186a1587005943456e0a9812ed72a8b187149591de283cde9",
+          "expected_bytes": 190947425,
+          "attempts": [
+            {
+              "number": 1,
+              "received_bytes": 49759781
+            },
+            {
+              "number": 2,
+              "received_bytes": 0
+            },
+            {
+              "number": 3,
+              "received_bytes": 0
+            },
+            {
+              "number": 4,
+              "received_bytes": 0
+            },
+            {
+              "number": 5,
+              "received_bytes": 0
+            },
+            {
+              "number": 6,
+              "received_bytes": 141187644
+            }
+          ],
+          "transport": "public-study-check",
+          "status": "verified",
+          "stage": "cache",
+          "received_bytes": 190947425
+        }
+      ]
+    },
+    {
+      "stage": "final",
+      "pipeline_sha256": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb",
+      "elapsed_ms": 500749,
+      "inputs": [
+        {
+          "sha256": "8597d12adbba9f44761de30d22de6eb8b3a763cb55740668971eab1ba09a69c7",
+          "expected_bytes": 98424384,
+          "attempts": [
+            {
+              "number": 1,
+              "received_bytes": 5055782
+            },
+            {
+              "number": 2,
+              "received_bytes": 93368602
+            }
+          ],
+          "transport": "public-study-check",
+          "status": "verified",
+          "stage": "cache",
+          "received_bytes": 98424384
+        },
+        {
+          "sha256": "df7ea3140c4ae818ac19597c972cc27d45f01644a29536bf89c9d6da9d50c965",
+          "expected_bytes": 426134320,
+          "attempts": [
+            {
+              "number": 1,
+              "received_bytes": 147103780
+            },
+            {
+              "number": 2,
+              "received_bytes": 71687715
+            },
+            {
+              "number": 3,
+              "received_bytes": 36151715
+            },
+            {
+              "number": 4,
+              "received_bytes": 0
+            },
+            {
+              "number": 5,
+              "received_bytes": 0
+            },
+            {
+              "number": 6,
+              "received_bytes": 168159715
+            },
+            {
+              "number": 7,
+              "received_bytes": 3031395
+            }
+          ],
+          "transport": "public-study-check",
+          "status": "verified",
+          "stage": "cache",
+          "received_bytes": 426134320
+        }
+      ]
+    }
+  ],
+  "repeated_source_observation": {
+    "scope": "One preliminary study-reader check repeated one file below. It adds no distinct object.",
+    "expected": 85657945,
+    "sha256": "e6bc3a4bdcfa74250aa6332094f540fbce3107bd3f7386c544e9b763aa776389",
+    "parts": [
+      0,
+      0,
+      20999782,
+      0,
+      0,
+      64658163
+    ],
+    "elapsed_ms": 145440
+  },
+  "direct_files": 4,
+  "direct_bytes": 801164074,
+  "tests": {
+    "modules": {
+      "test_pipeline": 80,
+      "test_bronze_reconcile": 42,
+      "test_publisher_workdir": 2,
+      "test_publisher_strict_gate": 17,
+      "test_bronze_study_check": 29,
+      "test_acquisition_batch": 36,
+      "test_publisher": 49
+    },
+    "passed": 255,
+    "changed_statements": 95,
+    "uncovered_statements": 0,
+    "changed_branches": 38,
+    "uncovered_branches": 0,
+    "workflow_budget_violations": 0,
+    "workflow_advisories": 27,
+    "workflow_count": 60,
+    "job_count": 135
+  },
+  "hosted_recovery_proven": false,
+  "payloads_retained": false,
+  "publication": false,
+  "complete_archive": false,
+  "scientific_admission": false
+}

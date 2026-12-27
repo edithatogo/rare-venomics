@@ -258,6 +258,23 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual(result["status"], "held")
                 self.assertEqual(result["verified_releases"], result["registered"] - 1)
 
+    def test_interrupted_input_receipts_can_never_complete_the_archive(self):
+        for side in (0, 1):
+            for cut in (0, 1, len(self.plan.releases)):
+                with self.subTest(side=side, cut=cut):
+                    pair = copy.deepcopy(self.receipts)
+                    pair[side]["status"] = "failed"
+                    added = pair[side]["releases"][cut:]
+                    del pair[side]["releases"][cut:]
+                    result = self.check(pair)
+                    self.assertEqual(result["registered_status"], "held")
+                    self.assertEqual(result["verified_releases"], cut)
+                    key = "missing_inventory" if side else "missing_publication"
+                    self.assertEqual(result[key], sorted(x["release_id"] for x in added))
+                    self.assertFalse(result["bronze"]["transfer_complete"])
+                    self.assertFalse(result["whole_archive_complete"])
+                    self.assertFalse(result["scientific_admission"])
+
     def test_malformed_identity_and_partial_failure(self):
         pair = copy.deepcopy(self.receipts)
         del pair[0]["releases"][self.published]["source_cache_cleanup"]
