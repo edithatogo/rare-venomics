@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "contract_id": "pxd016503-transient-byte-qualification-2026-12-27",
+  "source_id": "PXD016503",
+  "catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "prior_evidence": {
+    "run_id": 51791614965,
+    "run_attempt": 1,
+    "source_revision": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+    "artifact_id": 17850522824,
+    "artifact_size_bytes": 26441,
+    "artifact_sha256": "3f7e600e344cac5a2a3ab2eb540b390eba600323f0689ed9ad9e60d660f319d7",
+    "member": "bronze-source-inventory-receipt.json",
+    "member_size_bytes": 146253,
+    "member_sha256": "95e9a5c6253bd6d05a6b0f0d4d319c949d1b0eeff12c2f9df946d982de604db5",
+    "projection_sha256": "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4",
+    "projection_serialization": "compact sorted-key JSON, original array order, no terminal newline"
+  },
+  "project_response": {
+    "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503",
+    "size_bytes": 5541,
+    "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842"
+  },
+  "files_response": {
+    "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all",
+    "size_bytes": 13597,
+    "sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b"
+  },
+  "rights": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+    "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+    "observed": "2026-12-26T01:11:31+00:00",
+    "label": "Creative Commons Public Domain (CC0)",
+    "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+    "applies_to": "provider project declaration only",
+    "human_clinical_source": false
+  },
+  "transport": {
+    "host": "ftp.pride.ebi.ac.uk",
+    "schemes_in_verified_metadata": [
+      "ftp",
+      "https"
+    ],
+    "request_scheme": "https",
+    "scheme_only_conversion": true,
+    "redirects": 0,
+    "local_filename": "temporary-object"
+  },
+  "limits": {
+    "max_selected_bytes": 4000000000,
+    "max_object_bytes": 279922303,
+    "reserve_bytes": 2000000000,
+    "qualification_timeout_seconds": 900,
+    "object_timeout_seconds": 480,
+    "retries": 1
+  },
+  "checksum_comparison": {
+    "computed_algorithms": [
+      "sha256",
+      "sha1"
+    ],
+    "provider_checksum_algorithm": null,
+    "provider_checksum_algorithm_explicit": false,
+    "interpretation": "A preselected observed SHA-1 comparison with the unlabelled provider literal is separate from the first observed SHA-256; neither changes the provider declaration."
+  },
+  "selected_count": 12,
+  "selected_bytes": 1900055265,
+  "selection": [
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+      "source_checksum": "dbbc5351e267463be7c3caefe67d80921244363a",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+      "source_size_bytes": 270146282
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+      "source_checksum": "7b5594d9bca65c16f32b6743938102dc3637667c",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+      "source_size_bytes": 251352395
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+      "source_checksum": "0a3bc8baac0389bd221f23fe1b5730d7d6b12e9a",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+      "source_size_bytes": 256607913
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+      "source_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+      "source_size_bytes": 60689752
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+      "source_checksum": "1ea2d421b3bedd850742156c802211adc51c82dd",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+      "source_size_bytes": 279922303
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+      "source_checksum": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+      "source_size_bytes": 251745202
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+      "source_checksum": "770db15202fa9a91279a9f447f65ace9907be382",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+      "source_size_bytes": 58093516
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+      "source_checksum": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "RAW",
+      "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+      "source_size_bytes": 269869156
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+      "source_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+      "source_size_bytes": 42456534
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+      "source_checksum": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+      "source_size_bytes": 49817573
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+      "source_checksum": "f1fad39d950315a5316f7ced89c0bf2e63d4fc4b",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+      "source_size_bytes": 64821287
+    },
+    {
+      "download_verified": false,
+      "filename_and_locations_disclosed": false,
+      "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+      "source_checksum": "b0286bf046d8817ad2d20400cbd1d1fbc882da3a",
+      "source_checksum_algorithm": null,
+      "source_checksum_declared": true,
+      "source_file_category": "SEARCH",
+      "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+      "source_size_bytes": 44533352
+    }
+  ],
+  "acquisition_scope": "transient hosted identity measurement only",
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "publication": false,
+  "full_source_backup_complete": false,
+  "scientific_admission": false
+}

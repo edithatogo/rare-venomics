@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_markdown_representation_and_applicability_repair",
+  "reviewed_on": "2026-12-27",
+  "status": "source_prepared_awaiting_independent_candidate_review_and_hosted_receiving",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+  "base_tree": "9d348a1998c5e86631de922049e8591c798a1e2e",
+  "observed_failure": {
+    "run_id": 52095350162,
+    "job_id": 161083539961,
+    "reviewed_pr": 509,
+    "reviewed_pr_head": "2a08f5e719d4911ef406977acef025ec7b9bf56d",
+    "markdown_files_scanned": 596,
+    "immutable_objects_not_linted": 95,
+    "diagnostics": {
+      "MD013": 148,
+      "MD036": 35,
+      "MD034": 1,
+      "total": 184,
+      "affected_files": 18
+    },
+    "original_failure_preserved": true
+  },
+  "policy": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "94fc9496757c356bb6a8d1cd2036b7bae0939327",
+    "applicability_path": "conductor/wave2-62-universal-health.md",
+    "applicability_blob": "fa68e8f54961d862acf4ac0faa4a8157e59dc488",
+    "schema_path": "schemas/health-immutable-markdown.schema.json",
+    "schema_blob": "41728550d5d718928bc37c51cf1f8cd47635e665",
+    "validator_path": "scripts/health_immutable_markdown.py",
+    "validator_blob": "2c3273dae582bf7625e67fee1e0419cf54f31655",
+    "rule": "Classify exact historical artifacts from retained evidence. A dated directory or historical implementation hash alone does not exempt current documentation. Only Markdown style lint omits the declared bytes; other applicability and rejection checks remain."
+  },
+  "actual_applicability_review_roles": [
+    {
+      "agent": "/root/t09_scope_review",
+      "role": "Lead source/applicability reviewer, subsequently formatting contributor",
+      "scope": "Exact failed job, central contract, affected paths, owners and hash coupling; active guides versus historical artifacts.",
+      "actual": true
+    },
+    {
+      "agent": "/root/t09_scope_review/health_evidence",
+      "role": "Independent historical-evidence reviewer in a separate read-only context",
+      "scope": "Seven Bronze, coverage, advisory and retention documents; exact evidence bindings; distinguished three historical reports from four active guides.",
+      "actual": true
+    }
+  ],
+  "review_limits": "Separate agent contexts with shared model limitations. The lead later authored this formatting candidate. These earlier applicability reviews are not independent review of the completed candidate; root's complete-diff review and hosted receiving remain pending.",
+  "ownership_readback": {
+    "main_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+    "open_prs": [
+      {
+        "number": 512,
+        "head": "c409911eec65f26eead97e98fb72d2b1ee4ebe37",
+        "branch": "archive/t09-fixed-source-qualification-20261227"
+      },
+      {
+        "number": 511,
+        "head": "d0ff1244ceeadb9ce103f1975132ed43a8c99dd3",
+        "branch": "impl/t07-enrichment-falsification-20261227"
+      },
+      {
+        "number": 510,
+        "head": "8911d2084453bd0391335fdf2ac1f270828915d3",
+        "branch": "fix/biomed-cpu-preflight-20261227"
+      }
+    ],
+    "authorized_path_overlap": false,
+    "excluded_t07_plan": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+    "t07_owner": "WP-T07-PERFORMANCE-RUST-01/root and active PR511",
+    "package_records_edited": false
+  },
+  "active_document_repair": {
+    "method": "Replace only tables containing observed MD013 findings with wrapped labelled lists. Retain each column label, cell text, field order and row order. Rewrap the howfairis status sentence and mark its existing upstream URL as an explicit autolink.",
+    "document_count": 11,
+    "converted_tables": 21,
+    "converted_data_rows": 114,
+    "baseline_findings_targeted_by_edits": 100,
+    "baseline_findings_covered_by_historical_applicability": 51,
+    "excluded_t07_baseline_findings": 33,
+    "changes": [
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/open-toxinology-roadmap.md",
+        "old_git_blob": "e494f188c0e08293e35c1429da8d1c1c2e34e09d",
+        "old_sha256": "378a8f12576d46a1b98a41c9f8d7ce36edab2be46a91fb84084a35031a467e0d",
+        "new_sha256": "800800188c58cc4142af659176dbbcd858124cb8a4b502dd4d61e0a03015bad5",
+        "old_size_bytes": 53312,
+        "new_size_bytes": 57000,
+        "table_blocks": 9,
+        "table_rows": 59,
+        "field_count": 166,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+        "old_git_blob": "824bc4a3a4686725490b9e8582f8a588c5198b36",
+        "old_sha256": "4c4ba84242454290c08aaa298c83ac2aea40cc120c720eb6b62ab53f6d4f9108",
+        "new_sha256": "07e191847fe35dc8b5146a4e097d9a0b3a7f73e9ee3fa4bc0410f614dae87d37",
+        "old_size_bytes": 7879,
+        "new_size_bytes": 7981,
+        "table_blocks": 2,
+        "table_rows": 5,
+        "field_count": 13,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md",
+        "old_git_blob": "cbd585386d281ee14ed169c932914313ae07cb88",
+        "old_sha256": "bab6abaf3e60c44c0dfd27bf6ce17a552fabfc5b7c368a1ab7ff9c7dec7d8536",
+        "new_sha256": "04c776fd7a9566f815ced2a1fc204d6c2a63aa9ce30248497e6988b736e39dfe",
+        "old_size_bytes": 4522,
+        "new_size_bytes": 4677,
+        "table_blocks": 1,
+        "table_rows": 3,
+        "field_count": 9,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+        "old_git_blob": "262511e906d843c73877bac3da50b85eb03744dd",
+        "old_sha256": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c",
+        "new_sha256": "cd3d6ce341960444e5df53709236b4e6ed32a95913b022f1e70cd3856f5c3445",
+        "old_size_bytes": 3313,
+        "new_size_bytes": 3392,
+        "table_blocks": 1,
+        "table_rows": 3,
+        "field_count": 9,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/medallion-gold-2026-12-26/README.md",
+        "old_git_blob": "6553d7ab422c4806437be0f8daff078deed8698f",
+        "old_sha256": "6a5754515645628d9e0fe855a6bba15ab2ed721149c8f8c487b62d7d4cab8f6f",
+        "new_sha256": "bb179aa952a40ff3b97a43bce80454ad64c6ed2e676eb389b05cca087a63edb0",
+        "old_size_bytes": 7350,
+        "new_size_bytes": 7510,
+        "table_blocks": 1,
+        "table_rows": 8,
+        "field_count": 16,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+        "old_git_blob": "2253dbb3e7a08d3c41a299b0ca0d7275ca27bf74",
+        "old_sha256": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee",
+        "new_sha256": "7454895699834efad789ff64f16645d29c202cc1204d7d669c8fb5299fc18d61",
+        "old_size_bytes": 21820,
+        "new_size_bytes": 22150,
+        "table_blocks": 1,
+        "table_rows": 9,
+        "field_count": 18,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/public-context-silver-2026-12-23/README.md",
+        "old_git_blob": "77363c0381c96d3d9c9d3acd3705103b05d1527f",
+        "old_sha256": "4da9c5f55a5d37ebe2c0077b2a1a80d2a69eebae587c121ddb69a9b631c82dd2",
+        "new_sha256": "7dbb0821611392072898f0bc7cc4e710c764fcee08a71d38aba3a3f3be5655b9",
+        "old_size_bytes": 15329,
+        "new_size_bytes": 15486,
+        "table_blocks": 3,
+        "table_rows": 7,
+        "field_count": 26,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+        "old_git_blob": "b5fbf15ddf85437bf6ee14010575706d6fcd61d2",
+        "old_sha256": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce",
+        "new_sha256": "3c100ebf60c2e0ebabe577cf74da7ad32cc409da17fed8ce645109513f941b58",
+        "old_size_bytes": 13607,
+        "new_size_bytes": 13638,
+        "table_blocks": 1,
+        "table_rows": 4,
+        "field_count": 8,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
+        "old_git_blob": "643ec94f871f280506573968e8763fb9ec2ede69",
+        "old_sha256": "34f9b06c65c7ec7a8e3ff6f56521d4436997e6b0f6fdacf6524eef0417724c89",
+        "new_sha256": "d5bfaada54c0efff798c1a781c4f00aa4b0d41dec4fa3f2093b8d4bb715d974f",
+        "old_size_bytes": 9059,
+        "new_size_bytes": 9351,
+        "table_blocks": 1,
+        "table_rows": 10,
+        "field_count": 20,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "tools/assurance-fair/howfairis-compat/README.md",
+        "old_git_blob": "fd0617fb1880cbc8f36f5ca66df9b281f242e08f",
+        "old_sha256": "3399548238cfb789f110d76a22426eec4dde93e327ddcf73c74f692351e563f8",
+        "new_sha256": "6238090e466550c3c0c4814b009f0cc249d8b7354052bd3de05a97da9f4143c0",
+        "old_size_bytes": 5997,
+        "new_size_bytes": 5999,
+        "table_blocks": 0,
+        "table_rows": 0,
+        "field_count": 0,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      },
+      {
+        "path": "tools/nextflow/README.md",
+        "old_git_blob": "1be4fee9be4aef4a6f00b0cbf6c45c0e020cc087",
+        "old_sha256": "eaf02603c69538cc223ae70218560e9d118e2e73435954cb8033d9b3b2a0e197",
+        "new_sha256": "08aff85cea2964288f08767b283b82e899097764aa0fe14f78643baa7ae1def4",
+        "old_size_bytes": 5790,
+        "new_size_bytes": 5950,
+        "table_blocks": 1,
+        "table_rows": 6,
+        "field_count": 12,
+        "code_fences_preserved": true,
+        "inline_code_preserved": true,
+        "link_and_url_order_preserved": true
+      }
+    ]
+  },
+  "in_memory_checks": {
+    "table_cell_text_and_order_preserved": true,
+    "inline_code_sequences_preserved": true,
+    "fenced_command_blocks_preserved": true,
+    "links_and_url_sequences_preserved": true,
+    "inverse_transformation_restored_original_utf8_documents": true,
+    "original_declaration_prefix_and_entry_order_preserved": true,
+    "base_tree_modes_and_blobs_verified": true,
+    "project_code_or_tests_executed": false,
+    "native_lint_executed": false,
+    "rendered_html_equivalence_claimed": false
+  },
+  "current_evidence_handoffs": [
+    {
+      "package": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "package_git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+      "json_pointer": "/evidence/7/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/rd-hub-retention-2026-12-20/README.md",
+      "old_sha256": "34f9b06c65c7ec7a8e3ff6f56521d4436997e6b0f6fdacf6524eef0417724c89",
+      "new_sha256": "d5bfaada54c0efff798c1a781c4f00aa4b0d41dec4fa3f2093b8d4bb715d974f"
+    },
+    {
+      "package": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "package_git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+      "json_pointer": "/evidence/13/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/methylation-silver-2026-12-26/README.md",
+      "old_sha256": "cf0ed052085b1e28c44df8b691263b02895daa4908076751f4b035db585829ee",
+      "new_sha256": "7454895699834efad789ff64f16645d29c202cc1204d7d669c8fb5299fc18d61"
+    },
+    {
+      "package": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "package_git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+      "json_pointer": "/evidence/40/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/public-graphrag-relevance-2026-12-23/README.md",
+      "old_sha256": "a8c1158a57c1c448cf1ac4b55d97cf2f2b2c20caf537770d2c5f3bab76d224ce",
+      "new_sha256": "3c100ebf60c2e0ebabe577cf74da7ad32cc409da17fed8ce645109513f941b58"
+    },
+    {
+      "package": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "package_git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+      "json_pointer": "/evidence/93/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/medallion-gold-2026-12-26/README.md",
+      "old_sha256": "6a5754515645628d9e0fe855a6bba15ab2ed721149c8f8c487b62d7d4cab8f6f",
+      "new_sha256": "bb179aa952a40ff3b97a43bce80454ad64c6ed2e676eb389b05cca087a63edb0"
+    },
+    {
+      "package": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "package_git_blob": "371a7cad969fba57ed88dd9fffbddb087e028387",
+      "json_pointer": "/evidence/52/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-25.md",
+      "old_sha256": "44336352a50a1d01d8b5f62a13c17eee4cfabcce51af129cb2c37228b8cf1c5c",
+      "new_sha256": "cd3d6ce341960444e5df53709236b4e6ed32a95913b022f1e70cd3856f5c3445"
+    },
+    {
+      "package": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "package_git_blob": "371a7cad969fba57ed88dd9fffbddb087e028387",
+      "json_pointer": "/evidence/64/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md",
+      "old_sha256": "4c4ba84242454290c08aaa298c83ac2aea40cc120c720eb6b62ab53f6d4f9108",
+      "new_sha256": "07e191847fe35dc8b5146a4e097d9a0b3a7f73e9ee3fa4bc0410f614dae87d37"
+    },
+    {
+      "package": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "package_git_blob": "371a7cad969fba57ed88dd9fffbddb087e028387",
+      "json_pointer": "/evidence/97/sha256",
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-receiving-2026-12-26.md",
+      "old_sha256": "bab6abaf3e60c44c0dfd27bf6ce17a552fabfc5b7c368a1ab7ff9c7dec7d8536",
+      "new_sha256": "04c776fd7a9566f815ced2a1fc204d6c2a63aa9ce30248497e6988b736e39dfe"
+    }
+  ],
+  "handoff_rule": "Pointers describe the inspected base only. Match exact paths and old hashes in the then-current packages before serial updates after PR512. Preserve newer incumbent fields and historical review hashes; do not apply array indexes blindly.",
+  "preserved_historical_bindings": [
+    "The earlier Bronze guide hash 66428b0dc20caea2d2b5b11903b9428dcc9ae1b03c577c0eef38641094c31e90 remains in its historical review.",
+    "Study and archive panel records retain the guide versions actually reviewed.",
+    "Gold, methylation, GraphRAG and Nextflow reviews retain historical implementation identities."
+  ],
+  "receiving": {
+    "independent_candidate_review": "pending",
+    "installed_hook_and_current_base_hosted_checks": "pending integrator receiving",
+    "fresh_universal_health": "not executed by this contribution",
+    "prior_failures_overwritten": false,
+    "branch_ref_pr_or_workflow_mutation": false,
+    "scientific_or_milestone_transition": false,
+    "publication_performed": false,
+    "local_repository_or_dataset_retention": false
+  },
+  "historical_applicability": {
+    "declaration": {
+      "path": ".github/health-immutable-markdown.json",
+      "old_git_blob": "b7cf20082ee9b1766d9ce6d095c38ee8a5bab2b6",
+      "old_sha256": "79272127f825d073f0bce5e388ada12cae0aa47a7062efa6ae2478f43844e763",
+      "new_sha256": "d9405369ed5e96ada4d8ff62c3ed00349d912ce85f12e0ec741b82c2aba85334",
+      "old_size_bytes": 17659,
+      "new_size_bytes": 18780,
+      "old_entries": 95,
+      "new_entries": 101,
+      "existing_entry_order_and_bytes_preserved": true
+    },
+    "selection_basis": "Existing exact-object mechanism applied to retained completed decisions, panel findings, execution reports and independent reviews with verified bindings. No directory, filename-date, active-guide or generic hash-only exemption.",
+    "additions": [
+      {
+        "path": "research/qualification/advisory-public-2026-12-27/decision.md",
+        "sha256": "4e0d1615b8aefeee7da8a32408ff92bb1a8b4eb638edcfee680509b7b19f7c8b",
+        "git_blob": "28ddb0c643d211be384102b392e657c4f7196c8b",
+        "historical_role": "Completed public-advisory evaluation decision",
+        "basis": "The retained independent result review pins the decision bytes; the work package records the completed evaluation.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+            "git_blob": "2a8839731077b151ec579d9dec8e5b7a64cbc193",
+            "json_pointer": "/evidence/52",
+            "kind": "implementation",
+            "sha256": "4e0d1615b8aefeee7da8a32408ff92bb1a8b4eb638edcfee680509b7b19f7c8b"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/advisory-public-2026-12-27/result-review.json",
+          "git_blob": "57cfde61e0868e016fc9b8d7e0810e435901fe29",
+          "direct_markdown_hash_pointer": "/reviewed_sources/research/qualification/advisory-public-2026-12-27/decision.md"
+        },
+        "source_bytes_modified": false
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-panel-2026-12-25.md",
+        "sha256": "f277abfffac36ce81af9d9e9f50f403d0bcb79b4da2523afa73740f96646b57d",
+        "git_blob": "51314635e55463050c3a2958f0da14f628c29f35",
+        "historical_role": "Completed Bronze panel finding and integration report",
+        "basis": "The panel preserves findings and failed-attempt history and directs operations to the separate active receiving guide. The companion supports its historical role; the direct Markdown hash binding is in the work package.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+            "git_blob": "371a7cad969fba57ed88dd9fffbddb087e028387",
+            "json_pointer": "/evidence/70",
+            "kind": "implementation",
+            "sha256": "f277abfffac36ce81af9d9e9f50f403d0bcb79b4da2523afa73740f96646b57d"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-review-2026-12-25.json",
+          "git_blob": "ee1ff34a5d32e74c613c37d5652c868bd26608c2",
+          "direct_markdown_hash_pointer": null
+        },
+        "source_bytes_modified": false
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.md",
+        "sha256": "ac8d3fe3e9371b10244ed6f6b91a0ed67bd96184b4f97ab37d1dc2455dc7efc2",
+        "git_blob": "1ea4ded3bcffef1bc8ade5b2b3eecd6c1e46871c",
+        "historical_role": "Completed contact-review receiving execution report",
+        "basis": "The document records completed receiving run 51981918396 attempt 1. The companion binds execution inputs; the direct Markdown hash binding is in the work package.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+            "git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+            "json_pointer": "/evidence/110",
+            "kind": "execution",
+            "sha256": "ac8d3fe3e9371b10244ed6f6b91a0ed67bd96184b4f97ab37d1dc2455dc7efc2"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json",
+          "git_blob": "58dc066bbffdf0ec1e6659c42cefbe953e786296",
+          "direct_markdown_hash_pointer": null
+        },
+        "source_bytes_modified": false
+      },
+      {
+        "path": "research/qualification/methylation-silver-2026-12-26/receiving-review.md",
+        "sha256": "2014450ab35e651f4e66a5f8437fe0478231d76545fa02d4dd28550249b9d266",
+        "git_blob": "8c51a20d61bd38276affa1027eac170ac4ad32e2",
+        "historical_role": "Retained independent methylation receiving review",
+        "basis": "The companion review pins the Markdown bytes as retained evidence; active usage remains in the separately formatted README.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+            "git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+            "json_pointer": "/evidence/49",
+            "kind": "acceptance",
+            "sha256": "2014450ab35e651f4e66a5f8437fe0478231d76545fa02d4dd28550249b9d266"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/methylation-silver-2026-12-26/receiving-review.json",
+          "git_blob": "7dd2eda7538f4fdb6b12feda80a350db31b96ce4",
+          "direct_markdown_hash_pointer": "/evidence/retained_sha256/receiving-review.md"
+        },
+        "source_bytes_modified": false
+      },
+      {
+        "path": "research/qualification/methylation-silver-2026-12-26/review.md",
+        "sha256": "1ba8c561962f246b50734517cbe8cb938601104ebc3a74b9830e33a4dcc44a4f",
+        "git_blob": "66bcaeb7debab434b8018399a9b60eb1e49cbd19",
+        "historical_role": "Retained methylation technical and disclosure review",
+        "basis": "The companion review pins the Markdown bytes as retained evidence; active usage remains in the separately formatted README.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+            "git_blob": "ee70ba0ea35941125fb26c9c634d532cfc3dc9cc",
+            "json_pointer": "/evidence/18",
+            "kind": "acceptance",
+            "sha256": "1ba8c561962f246b50734517cbe8cb938601104ebc3a74b9830e33a4dcc44a4f"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/methylation-silver-2026-12-26/review.json",
+          "git_blob": "1409c23b2c82dc1ce16326f1e221300b2115b598",
+          "direct_markdown_hash_pointer": "/evidence/retained_sha256/review.md"
+        },
+        "source_bytes_modified": false
+      },
+      {
+        "path": "research/qualification/nextflow-2026-12-26/README.md",
+        "sha256": "20de19acf0834bef8285f253eedef839a6c28b757545cb2e28c198e9c16864f2",
+        "git_blob": "b9876c86d7ff15f560bc763ebc6aa3d8d66277bf",
+        "historical_role": "Received Nextflow qualification report for PR481",
+        "basis": "The received work package preserves the qualification paths as history and releases reservations. The active tools/nextflow/README.md is formatted separately.",
+        "package_bindings": [
+          {
+            "path": "conductor/work-packages/WP-T00-NEXTFLOW-01.json",
+            "git_blob": "807e77e4ea9c93cd5c5cd79fdd458e125da8138f",
+            "json_pointer": "/evidence/0",
+            "kind": "implementation",
+            "sha256": "20de19acf0834bef8285f253eedef839a6c28b757545cb2e28c198e9c16864f2"
+          }
+        ],
+        "companion": {
+          "path": "research/qualification/nextflow-2026-12-26/receiving.json",
+          "git_blob": "f6e67015e4e64abbe690db0831232edddef68a40",
+          "direct_markdown_hash_pointer": null
+        },
+        "source_bytes_modified": false
+      }
+    ]
+  }
+}

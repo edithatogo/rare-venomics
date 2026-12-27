@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "scope": "Receive the actual failed hook check and apply its two formatter changes",
+  "parent_candidate": "b2456fe25f360a35135b4ab4343d9996070c3fdf",
+  "test_merge": "a997053c1014f909bdf602cf576e5000a49fd612",
+  "receiving_main": "b79ba02e3c5a58d517bd796feea6c377b7bce96a",
+  "observation": {
+    "run_id": 52103946014,
+    "run_attempt": 1,
+    "job_id": 161111236596,
+    "conclusion": "failure",
+    "artifact_id": 17975150134,
+    "artifact_bytes": 521664,
+    "artifact_sha256": "4d86f7fe7ffb2efa4eee5a69b539b97746a1dfc12c9750fa6d1197f14146a1a2",
+    "members": 63,
+    "expanded_bytes": 5629240,
+    "crc_verified": true,
+    "receipt_sha256": "3ecb31a6f633d6df373c7ad40485640123bdac1f8b973944a2bf32b7ba1c8ee8",
+    "source_tree_sha256": "bdba52b5e8a4931d6448fc4eff234418ca55b141f3e8b23bd7a9d8901ecb2f3d",
+    "checks": 44,
+    "passed": 43,
+    "failed_checks": [
+      "python-format"
+    ],
+    "verification_scope": "full",
+    "exemptions": 0,
+    "harness_tests": 3227,
+    "harness_skips": 5,
+    "isolated_tests": [
+      12,
+      16
+    ],
+    "publisher_tests": 515,
+    "changed_lines": 190,
+    "changed_line_coverage_percent": 100,
+    "installed_native_hook": "Failed on formatting; no passing replay commit produced"
+  },
+  "repair": {
+    "path": "scripts/bronze_source_inventory.py",
+    "before_blob": "97bcb0bf32afde101efbb641ffc52a20a44a92ac",
+    "before_size_bytes": 49161,
+    "before_sha256": "fba47f317934f5eb0fed4c1b0a1699d610625c0430b6b6b158c8c7d3beae01bd",
+    "after": {
+      "size_bytes": 49121,
+      "sha256": "7b5823547daeea4871d27227f4319a78dbcce089f863aa8cc1e6a5c0324792f3"
+    },
+    "hunks": [
+      {
+        "before": "        and contract[\"limits\"] == {\n            \"timeout_seconds\": 60,",
+        "after": "        and contract[\"limits\"]\n        == {\n            \"timeout_seconds\": 60,"
+      },
+      {
+        "before": "        qualified = (\n            not args.qualify_pxd016503\n            or all(\n                receipt.get(key, {}).get(\"status\") == \"qualified\"\n                for key in (\"payload_qualification\", \"companion_qualification\")\n            )\n        )",
+        "after": "        qualified = not args.qualify_pxd016503 or all(\n            receipt.get(key, {}).get(\"status\") == \"qualified\"\n            for key in (\"payload_qualification\", \"companion_qualification\")\n        )"
+      }
+    ],
+    "origin": "Exact ruff format --diff diagnostic from the hosted job. No local formatter or project execution."
+  },
+  "preserved": {
+    "functional_behavior": true,
+    "tests": true,
+    "source_contracts": true,
+    "workflow": true,
+    "rights_and_publication_decisions": true,
+    "prior_evidence": true
+  },
+  "validation": {
+    "current_candidate_native_hook": null,
+    "current_candidate_hosted_gates": null,
+    "receiving_main": null,
+    "local_project_execution": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

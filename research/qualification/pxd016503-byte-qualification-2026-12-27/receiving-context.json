@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-27T10:15:00Z",
+  "status": "partial_receiving_with_explicit_holds",
+  "qisu": {
+    "pull_request": 508,
+    "head": "7a3f28636f014719eb06dfa48b465a372f18c304",
+    "merge": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "reviewed_tree": "50180cb2ff03ae3eb8c9c75464194797b550c4bf",
+    "changed_blobs_received": 9,
+    "candidate_strict": {
+      "run_id": 52089354556,
+      "artifact_id": 17968098916,
+      "artifact_bytes": 623781,
+      "artifact_sha256": "412b3e4874c7f6b88a19f4a6163abbd29186674a0e947f390b916ba9c3420126",
+      "patch_lines_covered": 219,
+      "patch_lines_total": 219,
+      "strict_checks": 44,
+      "installed_native_hook": {
+        "status": "passed",
+        "test_merge": "e1db61ad2f5913565b361b57c065353e14935c6c",
+        "replay_commit": "794437d18ce9cc9aaa0d5d363ff4a0d5fb0d04ec"
+      }
+    },
+    "receiving_strict": {
+      "run_id": 52090791268,
+      "artifact_id": 17969610715,
+      "artifact_bytes": 621535,
+      "artifact_sha256": "1803f14d782cd74b1cfba4fed9455b6088627f22edb61a083f01658930487792",
+      "harness_tests": 3192,
+      "harness_skips": 5,
+      "publisher_tests": 515,
+      "patch_lines_covered": 219,
+      "patch_lines_total": 219,
+      "strict_checks": 44,
+      "installed_native_hook": {
+        "status": "skipped_on_push",
+        "candidate_replay_recorded_separately": true
+      }
+    },
+    "observation": {
+      "run_id": 52092916707,
+      "attempt": 1,
+      "source_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+      "artifact_id": 17969391855,
+      "archive_bytes": 999,
+      "archive_sha256": "3e872f3b951de8acb1825e042e56c3a23d2c1b830ef3a2d9bb12ec22d71815d0",
+      "member_bytes": 2018,
+      "member_sha256": "1ef8ba9cc9467099a557541ce4deaafd8e740c3ffb7061607ca75cf849973d78",
+      "receipt": {
+        "source_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+        "run_id": "52092916707",
+        "attempt": "1",
+        "schema_version": 1,
+        "source": "QISU-INJURY-1999-2013",
+        "package_id": "cff87ca5-be36-4284-b4ae-bb08176d61e3",
+        "resource_id": "0bb0a37b-dd5f-4a00-9c74-c40946b27953",
+        "census_sha256": "ae9279a76818c03bddd32c73f8b0fc47d147b016740bdccee0d7d4eb5aeee348",
+        "adapter_sha256": "42c5c25c41ca7572e951a588dd1f1710af8a3d9616d86c3b02d563e1214c4a6e",
+        "requests": {
+          "package": {
+            "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=cff87ca5-be36-4284-b4ae-bb08176d61e3",
+            "state": "observed",
+            "observed_at": "2026-12-27T10:10:43.367461+00:00",
+            "http_status": 200,
+            "bytes": 5225,
+            "sha256": "e55d2777c522783b6129d40e14c44dcb2827327aaaa437846c028a7086533697"
+          },
+          "resource": {
+            "url": "https://www.data.qld.gov.au/api/3/action/resource_show?id=0bb0a37b-dd5f-4a00-9c74-c40946b27953",
+            "state": "observed",
+            "observed_at": "2026-12-27T10:10:44.067907+00:00",
+            "http_status": 200,
+            "bytes": 2350,
+            "sha256": "18d406b0abd14bdb5311b6476a86a57c67321b116353acaf7816649ff6575ddd"
+          },
+          "original": {
+            "url": "https://www.health.qld.gov.au/__data/assets/excel_doc/0027/437832/injury-presentations-report-99to13.xlsx",
+            "state": "not_requested"
+          },
+          "cache": {
+            "url": "https://www.data.qld.gov.au/dataset/cff87ca5-be36-4284-b4ae-bb08176d61e3/resource/0bb0a37b-dd5f-4a00-9c74-c40946b27953/archive/injury-presentations-report-99to13.xlsx",
+            "state": "not_requested"
+          }
+        },
+        "status": "held",
+        "reason": "different_or_unresolved_edition",
+        "original_cache_byte_equality": null,
+        "source_inventory_complete": false,
+        "workbook_specific_rights_reviewed": false,
+        "rights_cleared_for_publication": false,
+        "archive_complete": false,
+        "fixed_18_denominator_changed": false,
+        "raw_payload_retained": false,
+        "scientific_admission": false,
+        "clinical_inference": false,
+        "publication": false
+      }
+    },
+    "diagnosis": {
+      "source_metadata_hashes_reproduced": true,
+      "edition_change_established": false,
+      "failures": [
+        "historical catalogue locator differs from its recorded fixed HTTPS destination",
+        "observed CC-BY-3.0 identifier absent from lowercase-only allowlist"
+      ],
+      "source_repair_required": true,
+      "workbook_available": null,
+      "original_cache_byte_equality": null
+    }
+  },
+  "native_reference_preservation": {
+    "pull_request": 501,
+    "source_revision": "6eea34ccf71e87a8b059420de7234faa8698d26a",
+    "run_id": 52054815259,
+    "attempt": 1,
+    "status": "published_verified",
+    "objects": 13,
+    "total_bytes": 10072281,
+    "dataset": "edithatogo/rare-omics-atlas",
+    "immutable_revision": "544e5247fb01bba466e7888472567cc19ee3afc7",
+    "artifact_id": 17953802779,
+    "artifact_bytes": 62967,
+    "artifact_sha256": "2a5f23dacbbb7935069e547cd7af8233622d894d3e94b41cbb51acffa709327c",
+    "all_objects_read_back": true,
+    "scientific_acceptance": false
+  },
+  "archive_selection": {
+    "run_id": 52084743539,
+    "attempt": 1,
+    "source_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+    "selected_releases": 5,
+    "verified_releases": 5,
+    "selected_originals": 31,
+    "accompanying_objects": 12,
+    "declared_objects": 43,
+    "declared_bytes": 10907118,
+    "artifact_id": 17966821409,
+    "artifact_bytes": 20138,
+    "artifact_sha256": "af500967b4ede3a9721afc99e0d3cbfd06ee2e055c25a4509c68e40f1305ba8d",
+    "reconciliation_member_bytes": 12101,
+    "reconciliation_member_sha256": "83830286e7fc14c65a22bda60a11282108298bb2eaaf994a271722989bbb7844",
+    "all_selected_transfers_complete": true,
+    "new_publications": 0,
+    "new_source_bytes": 0,
+    "observed_hub_head_revision": "b7f2229cf78d78644087c0ac40074fa8e7da0734"
+  },
+  "registered_transfers": {
+    "run_id": 52086380650,
+    "attempt": 1,
+    "source_revision": "444a1a1a0ef3c52787e350ed93b3db7f1516e482",
+    "registered_releases": 51,
+    "verified_releases": 51,
+    "distinct_objects": 837,
+    "bronze_releases": 38,
+    "distinct_bronze_objects": 354,
+    "distinct_bronze_bytes": 51253069712,
+    "artifact_id": 17968361424,
+    "artifact_bytes": 109471,
+    "artifact_sha256": "0d019507456a0be57d2a14611fa93d2edeb5f85745766c5d7646971ae5a7a304",
+    "reconciliation_member_bytes": 61943,
+    "reconciliation_member_sha256": "fc594e33aa6a65dcfd8af9168c320c8162165b6f0abe0b723d2e6a2d55a943de",
+    "plan_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28",
+    "all_registered_transfers_complete": true,
+    "new_publications": 0,
+    "new_source_bytes": 0,
+    "observed_hub_head_revision": "b7f2229cf78d78644087c0ac40074fa8e7da0734",
+    "explicit_reuse_releases_keep_prior_revisions": 7
+  },
+  "whole_source_backup": {
+    "issue": 398,
+    "source_records": 18,
+    "partial_records": 8,
+    "inventory_pending_records": 9,
+    "rights_hold_records": 1,
+    "whole_source_expected_counts": null,
+    "archive_complete": false,
+    "qualification_adds_transfer_credit": false
+  },
+  "assurance": {
+    "run_id": 52090791610,
+    "source_revision": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "failed_checks": [
+      "Universal Health",
+      "OpenGrep"
+    ],
+    "incumbent_pull_request": 509,
+    "gate_waiver": false
+  },
+  "boundaries": {
+    "historical_evidence_modified": false,
+    "private_material_published": false,
+    "workbook_specific_rights_reviewed": false,
+    "disclosure_approved": false,
+    "scientific_admission": false,
+    "full_t09_complete": false
+  }
+}

@@ -46,6 +46,11 @@ on:
         required: false
         type: boolean
         default: false
+      qualify_pxd016503_bytes:
+        description: Measure twelve PXD016503 originals and their README; retain identity receipts
+        required: false
+        type: boolean
+        default: false
       inspect_bronze_source_metadata:
         description: Receive fixed Bronze source metadata with private provider paths
         required: false
@@ -214,12 +219,12 @@ jobs:
   bronze-source-metadata:
     name: Receive fixed Bronze source metadata
     if: >-
-      inputs.inspect_bronze_source_metadata &&
+      (inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes) &&
       github.repository_id == '1467227964' &&
       github.ref == 'refs/heads/main' &&
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:
@@ -242,16 +247,23 @@ jobs:
           enable-cache: false
       - name: Install the pinned native catalogue toolchain
         run: rustup toolchain install 1.95.0 --profile minimal
-      - name: Receive fixed source metadata and preserve individual dispositions
+      - name: Receive fixed source metadata and requested byte observations
         shell: bash
+        env:
+          PXD016503_BYTES: ${{ inputs.qualify_pxd016503_bytes }}
         run: |
           set -euo pipefail
+          qualification=()
+          if [[ "$PXD016503_BYTES" == "true" ]]; then
+            qualification=(--qualify-pxd016503)
+          fi
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python scripts/bronze_source_inventory.py \
             --source-revision "$GITHUB_SHA" \
             --work-dir "$RUNNER_TEMP/bronze-source-inventory-work" \
-            --receipt "$RUNNER_TEMP/bronze-source-inventory-receipt.json"
-      - name: Preserve only the projected source metadata receipt
+            --receipt "$RUNNER_TEMP/bronze-source-inventory-receipt.json" \
+            "${qualification[@]}"
+      - name: Preserve only the projected metadata and requested identity receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
