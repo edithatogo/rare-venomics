@@ -1,0 +1,92 @@
+{
+  "source": "ed76a2ce8d48ab40eb02d20b98e887f3a88356a1",
+  "workflow": ".github/workflows/repository-assurance.yml",
+  "provider_attempts": [
+    {
+      "run": 52177450807,
+      "source": "ed76a2ce8d48ab40eb02d20b98e887f3a88356a1",
+      "attempt": 1,
+      "job": 161346764395,
+      "expires": "2027-01-26T21:56:56Z",
+      "artifact": 18002283518,
+      "sha256": "148fe468392451e33c20393983f65ab2df2d237d050884d25a89cad5d004dae2",
+      "local": "dry_run_verified",
+      "read_only": "failed",
+      "error": "HfHubHTTPError",
+      "http_status": 429,
+      "plan": "eb5e029a5970e8a05742447446fdc134c9f5aeb5aa825164a5ac1440005af23d",
+      "release_count": 0,
+      "step_completed": "2026-12-27T21:56:56Z",
+      "raw_sha256": {
+        "metadata-local-validation.json": "53b9837540cf2371c9da3d4e72c608e063152a08c659e8e10338abaac99913e5",
+        "metadata-read-only-validation.json": "9d2bd8f474e97c4599b97ca70757ebfb5eb01d7aa1c3901c2478fb2eb2cd839e"
+      }
+    },
+    {
+      "run": 52177450807,
+      "source": "ed76a2ce8d48ab40eb02d20b98e887f3a88356a1",
+      "attempt": 2,
+      "job": 161348962986,
+      "expires": "2027-01-26T22:04:30Z",
+      "artifact": 18003098217,
+      "sha256": "f71c193effb124c978436acb86648628ffb99272113573540f63e43c285661da",
+      "local": "dry_run_verified",
+      "read_only": "complete",
+      "status": "remote_verified",
+      "plan": "eb5e029a5970e8a05742447446fdc134c9f5aeb5aa825164a5ac1440005af23d",
+      "manifest": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+      "release_count": 1,
+      "release": "2026-12-11-assurance-metadata",
+      "remote_objects": 5,
+      "local_objects": 6,
+      "registered_objects": 4,
+      "hub": "054db3d1b8e2bf9efb9afc69f907db4e0153f71c",
+      "fixed_revision": "2d950e9df47000e35efdaa61681150156bc25805",
+      "step_completed": "2026-12-27T22:02:59Z",
+      "raw_sha256": {
+        "metadata-local-validation.json": "6c5f0785d731e253fff42b7378528c42f1278385f09327b783e69239de8bba5f",
+        "metadata-read-only-validation.json": "17e0533929a526221a0350bb0364d591d708d0758c3ae1a00ff52d0179723d94"
+      }
+    }
+  ],
+  "automatic_recovery_observed": false,
+  "local_controls": {
+    "python": "3.15.2",
+    "pipeline_tests": 85,
+    "planning_tests": 72,
+    "changed_coverage": {
+      "pipeline": {
+        "executed_lines": 25,
+        "branch_exits": 12
+      },
+      "rare_disease_evidence": {
+        "executed_lines": 4,
+        "branch_exits": 2
+      }
+    },
+    "batch_revision": {
+      "lines": 24,
+      "branch_exits": 12
+    },
+    "reviewed_full_index_python_diff_sha256": "8cc77886dbb06a6c33ca797dd4e49add64ce2bbc77d4d2f5979098abe7a28a31"
+  },
+  "independent_static_review": [
+    "R04",
+    "R06"
+  ],
+  "previous_source_sha256": {
+    "tools/hf-release/pipeline.py": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+    "tools/hf-release/tests/test_pipeline.py": "1f8025e0bd39d59ba4395c1878747e3bb396abbb640e13d955154fca64d73c1e",
+    "tools/hf-release/rare_disease_evidence.py": "eb7a2bd36d9adeaae98afbefffb74cca2f94cd524906f405e5f77bca4231a5ec",
+    "tools/hf-release/tests/test_rare_disease_evidence.py": "4f3e447db8ce4f765c9f2a1d6f57e2825e5a31d511354d9521116bcedaf5541f",
+    ".github/opengrep-reviewed-findings.json": "b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc"
+  },
+  "source_sha256": {
+    "tools/hf-release/pipeline.py": "1d6d13ef590a42a3c7712f8d07c991578d567525947c57745f9a7ec1b84703f2",
+    "tools/hf-release/tests/test_pipeline.py": "9a9281aea7d4da36955405cade53c5c7cfe94aec9e47a88e931021731da6c376",
+    "tools/hf-release/rare_disease_evidence.py": "e013d50aeb56fd4377fa562bb51805bb72f61856fc555f372962f8646fdb3ef5",
+    "tools/hf-release/tests/test_rare_disease_evidence.py": "33397d04c870b2d25115ef5f91a4879cb08c33b324a88bf416f2ba99b2d4e043",
+    ".github/opengrep-reviewed-findings.json": "1cf7069957f17401b4f0b075c0c5bee669699f92d4ce7fe847cbe120807be6df"
+  },
+  "scientific_admission": false
+}

@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T07-PERFORMANCE-RUST-01",
+  "identity": {
+    "pull_request": 524,
+    "base": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "head": "680599e2e5807e7caafdfe6858801863353f60da",
+    "hosted_candidate": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+    "receiving_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+    "merged_at": "2026-12-27T18:15:59Z",
+    "changed_blobs_verified": 36,
+    "changed_blobs": {
+      ".github/opengrep-reviewed-findings.json": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+      ".github/workflows/native-methylaid-qc.yml": "258c933b3faeac9a007726f936f8e71bc142a5d4",
+      ".github/workflows/performance-rust-qualification.yml": "987db0ff983eb92a92f6e01749ce962d9cfee113",
+      "conductor/performance-harness-trial.json": "3eedd3b56fcbde52399d10bdbbe6a8f68bd26419",
+      "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md": "4d92e3b545677582700b362f427bf13b229af8af",
+      "conductor/tracks/t07-backend-qualification/plan.md": "6aa21aa99c7781ccffbe73746e048e460690584e",
+      "conductor/work-packages/WP-ASSURANCE-01.json": "d7863c98bb75b65a76f7c50b896a63385cb9b58e",
+      "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json": "6e35337e5f8b38206e68eab449c07f9e15b62565",
+      "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json": "ffdf6aafefd4ba73aba9706d057b37943de48108",
+      "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "7bacb6a93db9a1d82da950edfeec5acd03b02224",
+      "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "8a067003f9103c94a92482a841cf23f176026330",
+      "research/qualification/t07-detection-profiles-2026-12-27/README.md": "7d81ee52399cd120991012abe0c6adc56e2b4a77",
+      "research/qualification/t07-detection-profiles-2026-12-27/qualification.json": "57a69fa67b7b1198b459884b2cc5a54f504edfa6",
+      "research/qualification/t07-detection-profiles-2026-12-27/review.json": "2de28dbaf2f3a69e5e6426c2f44c1c25d30f78dd",
+      "research/qualification/t07-detection-profiles-2026-12-27/workload-review.json": "5684b1ef0d4fb856ffd8fa91074b578a7bda7cea",
+      "research/qualification/t07-detection-profiles-2026-12-27/workload.json": "45178784610cf2712f2b370b4e4d13f01e81a75a",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/README.md": "afc7d0bf5b8a24f567b57010e5adaa8bb6d5ff3a",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/gate-controls.json": "d3834bc146eb672c5c09d2dab9459ab8d70f4690",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/gate-review.json": "397e8ba6e3354e8ee3c89dd8629c154ac5c6099d",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/qualification.json": "c03b6b4c73eaa5931eb3f89082552869a7edd640",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/review.json": "057364f82b5d8cad5e86846c1737e53777ac3c52",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/window.json": "43fcf5b5f181be6558de1dfbf7804562bc93702c",
+      "research/qualification/t07-platform-transport-2026-12-27/mapping-review.json": "bd34dff10e92038e7ef5534b82f2adc9f8528918",
+      "research/qualification/t07-platform-transport-2026-12-27/review.json": "b266bcbd1eacb497afabe513d435b4822fd54068",
+      "scripts/epic_reference.py": "51edb7e3864085ac02864b985545f4bb53c8f77b",
+      "scripts/performance_profile.py": "ff21084f7ecc0ee5ed5fbdfb1c9638e37342fa8d",
+      "scripts/qualify_mapping_comparators.py": "26c5352901034826474b3ed3b5403947768cdd8e",
+      "scripts/qualify_preprocessing.py": "1428217a31e2f64950e16739715f09eaa5e6e8c3",
+      "scripts/tests/performance_harness_canary.py": "8d02425b6d3beed2f8f00ddb2643207130665f94",
+      "scripts/tests/performance_update.py": "ea832f7dbe8c352d23b4204dd764679018545915",
+      "scripts/tests/test_epic_reference.py": "188e17ae244dc1a630a5af7638c498ce5b696e9b",
+      "scripts/tests/test_performance_harness_canary.py": "d441c395aa805202277c4332d315503a9192d044",
+      "scripts/tests/test_performance_profile.py": "f62d1223e9ceb67247d52a0e84457f56e7c6157e",
+      "scripts/tests/test_qualify_mapping_comparators.py": "026f2d8eacc8e01bf2a9979615e52f21c222fe63",
+      "tools/hf-release/performance_evidence.py": "27353712f9dafeec953488591dbaf17d7045ca78",
+      "tools/hf-release/tests/test_performance_evidence.py": "2c7cf0a513c788914df592d4619a374f7e5aeae7"
+    },
+    "local_hook_receipt_sha256": "4c41b1e99ec041e9788ead83a15ca73dc17c2dfdf9aa3e2c6839cc7a9811c37f",
+    "required_checks": {
+      "strict-verification": {
+        "id": 161241653852,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:40:24Z"
+      },
+      "dependency-review": {
+        "id": 161241653682,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:26:09Z"
+      },
+      "privacy-and-secrets": {
+        "id": 161241653481,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:26:04Z"
+      },
+      "codecov/patch": {
+        "id": 161247680781,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:40:38Z"
+      }
+    },
+    "strict_pr": {
+      "id": 52144757989,
+      "pull_request": 524,
+      "source_revision": "680599e2e5807e7caafdfe6858801863353f60da",
+      "checks": 44,
+      "artifact_id": 17990837923,
+      "artifact_sha256": "010e516b3ca0fa064e54301105b9c166ef479500bff7b5e10435de8e77f6e449",
+      "receipt_sha256": "f29cac4d43af6d08ba436852495661c104e95c0c549266a6222401a4364870d2",
+      "source_tree_sha256": "34fabf6f735f609bfbb117d7600ba22ec1bcc57a59865015c4d229ad4d0b0ed7",
+      "native_hook": {
+        "base": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "candidate": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+        "tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+        "replay_commit": "95304d4a0865f36949de85032bbcce5396e077c7",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "strict_main": {
+      "id": 52150970589,
+      "source_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "checks": 44,
+      "artifact_id": 17993646738,
+      "artifact_sha256": "017c18d70271670fd68d07cbc26cc32dc56b0ab6c3221d0011a072c2611d6c80",
+      "receipt_sha256": "89837a01845a915152e6901bcbf2363a2230b3eb6775f216284a43091443f60b",
+      "source_tree_sha256": "34fabf6f735f609bfbb117d7600ba22ec1bcc57a59865015c4d229ad4d0b0ed7",
+      "status": "passed"
+    }
+  },
+  "decision": "received_synthetic_detection_run_evidence",
+  "scope": "Each hosted run has 16 observations including four warmups. Retain zero centisecond reports below display resolution. Preserve source identities and the full comparison separately for each run. The recorded order follows the plan and does not authenticate timestamps.",
+  "runs": {
+    "pull_request": {
+      "provider": {
+        "event": "pull_request",
+        "head": "680599e2e5807e7caafdfe6858801863353f60da",
+        "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+        "run_id": 52144757996,
+        "attempt": 1,
+        "job_id": 161241832416,
+        "artifact_id": 17991870667,
+        "archive_sha256": "302b7e32500b4c894dcef99d64c8b2ebca76dd86946bdc4bbd34b89d43442d5c",
+        "member_index_sha256": "3dd3f403d3d1a766a9e10e924b5bbcd1f90c22b00236619c60f18340b1c8533f",
+        "members": 154
+      },
+      "source_inputs": {
+        "detection-comparison-protocol.json": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "detection-10000-sha256.txt": "d29a4bd51c6e6c2e4b3f6a8b7039c67b129c017801fceb3c82eb0aed6bf74eaf",
+        "detection-100000-sha256.txt": "868d7b499362ad699d5aef1231271ca6b4616677f749034844b572a074df10d4",
+        "detection-candidate-source.txt": "0e2b8622d92443ee5dd5a6b38b9991c9320829968d1b437d716c1ccc5b89ef63",
+        "detection-baseline-source.txt": "bdbf6100f00eebccd70d0a116f3bee6c90acefe64027dd21da10ddf4f3073695",
+        "binaries-sha256.txt": "92eecda6622bc737c8b5adb8b568b91dd9ff2e0e69289ef43661981570e9cc53",
+        "detection-baseline-binary.txt": "a0647915443dcef137e39a464a1e90e050ece70ce86ff1d6d79f4e7ace5344ea",
+        "compiler.txt": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "valgrind-version.txt": "06bd4b41e0b515a43bbb6fa5d24e6596c4604fbc070ea04aa1dd8d2ad3035a53",
+        "native-tool-closure.txt": "8502f45439ac3396cd373d901883343e9ec6eb824d71c546111e2333534c3397",
+        "detection-candidate-libraries.txt": "6657410ee1ff7a1e81af555a15ba33dd6f8d1128b384c8df75117813eb47ffd0",
+        "detection-baseline-libraries.txt": "da36d7487a094fa795a6c773cbd257a15fd02b43991770f9658a12b0e3d6b5cd"
+      },
+      "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "native_receipt_sha256": "fd055fe87e4bc05e2a5268355ff3943e44085edbb3638c83e7c118a265a1cf6e",
+      "logs": {
+        "schema_version": 1,
+        "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",
+        "ordering": "Planned alternating arm order, not observed timestamps.",
+        "protocol_sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "records": [
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "1365b13f0a4ba701f26de7b043b2f7dddd25a67533d2fc2108a81fbcaa58893a",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7772
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "94c21a68d0c191a1df84597f01b3e0573fa788cc7e928d55a52960d8bbdf6222",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 4024
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "f5f26f00eeda03ea2f90999e7e5b36a34bcb44be272bde34263c579a93787921",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4048
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "7f62a62e8c581dc32881952d41d89c10c785e7c6be67334f1167755f247f76a9",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7744
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "766584d5c1da90974e7bdaa4ee967d203be1e38f9273776fa82f625e264754b2",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7680
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "c0da48f1a6c3eb1299c91f34d20d4149162e603f73066d6d2e27e2a4da37c20d",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 3984
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "26d12e4393dca20378ed955a2d12bfb0bec6afd099201d93fad1253644b576fa",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4032
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "bfbde137f277c08c6ea86316b6a9a2262a47cfdb5a7a4ddb0cc3b57215e380f3",
+            "wall_centiseconds": 1,
+            "below_display_resolution": false,
+            "peak_rss_kib": 7752
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "9b957cca2386a4f3f4aae35b3d7ce17e642a17b0e50ad9a140e878b43e8f9f95",
+            "wall_centiseconds": 12,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51784
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "cb61906ca4ac85583df53731509ce8c473e3043e329c44ef3847ca1bd663cd48",
+            "wall_centiseconds": 6,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12520
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "e00cb34d9a639719002238bc873dfcd810d1a67f4831fdc1a2372d8aa9513903",
+            "wall_centiseconds": 6,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12500
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "1c776b35af7168eb4e7f11ca7ab5e6567ddbece52cdd55bd2118ce68d827a940",
+            "wall_centiseconds": 12,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51728
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "e880738e42fb34bef1e7740dc85267d656864262cf810ac194cd78c404a1c567",
+            "wall_centiseconds": 12,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51768
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "a92de289e7a2a0a35c2ec3ddf8ea05db44a49b0e817c4442362dfff0f3965c03",
+            "wall_centiseconds": 6,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12476
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "a470ed8e796546f47007d2c9954b283667fc0e2527e1c6642d4bea7bd0faefa1",
+            "wall_centiseconds": 6,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12440
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "48e5d3d4bebdd1b3cdd0fedb59488d732e14a28f13d1bd7e2e13a45f3a22f956",
+            "wall_centiseconds": 13,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51652
+          }
+        ],
+        "timing_inference": false,
+        "speedup_claim": false,
+        "performance_acceptance": false,
+        "scientific_admission": false
+      },
+      "workload": {
+        "run_id": 52144757996,
+        "revision": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+        "attempt": 1,
+        "receipt_sha256": "fd055fe87e4bc05e2a5268355ff3943e44085edbb3638c83e7c118a265a1cf6e",
+        "distinct_sizes_by_digest": {
+          "d2abc44ca99b9b05e5e4e8bed93edaeb700a657a1638883ebdc9d02fce4e318c": 320835,
+          "260265bba061f43879b7bfea209f8b42dfcfdbd8b520f6618489c0da5f32bbac": 3208833,
+          "824bd3802900819798be91ce97b8b72c560e3dd633d1f7f3f2975f85978c28d7": 1822,
+          "afa377a31114be65ae5e714e5b70dca569877f4acc76b888b566574cdb8e0e5e": 520344,
+          "a95cd93db78c78402dd834bea9cee4df4b6961ce62969d0cdf67b67d49475f14": 170,
+          "3b163d64d2632f978bdda7005cd8152d917cff5cba224dc2a85a4cb54afb4b7b": 5202755
+        },
+        "total_workload_bytes": 65448291,
+        "file_count": 43,
+        "export_count": 40,
+        "comparisons": 36,
+        "locks": 2,
+        "scientific_admission": false,
+        "performance_acceptance": false
+      },
+      "rejected_controls": {
+        "missing": 16,
+        "failed_exit": 16,
+        "changed_valid_measurement": 16
+      }
+    },
+    "push": {
+      "provider": {
+        "event": "push",
+        "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "run_id": 52150970522,
+        "attempt": 1,
+        "job_id": 161261727004,
+        "artifact_id": 17993108660,
+        "archive_sha256": "909e676bb0dd4fcbadf71a1344b07853113c204eeb520ebaf054fa437743906e",
+        "member_index_sha256": "40782d5afc3c58e3577abc71ddae6b212b6c3ab7b266bc7553935830f99a5d27",
+        "members": 154
+      },
+      "source_inputs": {
+        "detection-comparison-protocol.json": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "detection-10000-sha256.txt": "d29a4bd51c6e6c2e4b3f6a8b7039c67b129c017801fceb3c82eb0aed6bf74eaf",
+        "detection-100000-sha256.txt": "868d7b499362ad699d5aef1231271ca6b4616677f749034844b572a074df10d4",
+        "detection-candidate-source.txt": "0e2b8622d92443ee5dd5a6b38b9991c9320829968d1b437d716c1ccc5b89ef63",
+        "detection-baseline-source.txt": "bdbf6100f00eebccd70d0a116f3bee6c90acefe64027dd21da10ddf4f3073695",
+        "binaries-sha256.txt": "92eecda6622bc737c8b5adb8b568b91dd9ff2e0e69289ef43661981570e9cc53",
+        "detection-baseline-binary.txt": "a0647915443dcef137e39a464a1e90e050ece70ce86ff1d6d79f4e7ace5344ea",
+        "compiler.txt": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "valgrind-version.txt": "06bd4b41e0b515a43bbb6fa5d24e6596c4604fbc070ea04aa1dd8d2ad3035a53",
+        "native-tool-closure.txt": "8502f45439ac3396cd373d901883343e9ec6eb824d71c546111e2333534c3397",
+        "detection-candidate-libraries.txt": "baf22b01f30d9bbd8b5c86b4837e5ee9b7720b643325709b627efc0b3047996b",
+        "detection-baseline-libraries.txt": "99543f50dcd54da0f081658e854389ead0dcdd9a7287dce80e177bbd78640e9a"
+      },
+      "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "native_receipt_sha256": "7b6d4ae4e01753fdc6bab1272b2e7796171360db10205278e5a573ee2c24fd85",
+      "logs": {
+        "schema_version": 1,
+        "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",
+        "ordering": "Planned alternating arm order, not observed timestamps.",
+        "protocol_sha256": "1ecec58d6da086f12d5c8551c3a1b530191134083fd10afbde61898cebd93743",
+        "records": [
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "6647333b4e0ca7494230f0cd2fda421c4c916a3e7175f17b7f21cfa406359cd2",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7828
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "2dd513e6652d147415a52a10b034a3d7d4c645bd3e2e57621cc2330e4d584735",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4056
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "7d6385bff92793c510ceae421ed0923da826f07930f31930cbb517978776767e",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4012
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "1912ac138db039bee7e183cdd24c51aeef23d301a5aa2227e1332142145acee8",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7888
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "b44f3bf455c4f7d4ad25c5b3f7371ea1c2806326676ffb53a0f753ce41881eac",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7792
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "77eeb1a314e5d8466aff97e96720214999e5d642ea10f6434c030b54b058248e",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4012
+          },
+          {
+            "loci": 10000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "d4401d851116851da6471d68a3953fcc099e42090ab4c32b19371c0fc4340d54",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 4180
+          },
+          {
+            "loci": 10000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "fc4c7895760aaa07b51f85c9e32cfcb2e0daf7604847a93e7151de53970882c2",
+            "wall_centiseconds": 0,
+            "below_display_resolution": true,
+            "peak_rss_kib": 7752
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "e45efefc628cf74e43c604a878b1191a4939407d5ea517b585b003fbf2656f6e",
+            "wall_centiseconds": 9,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51788
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 0,
+            "warmup": true,
+            "log_sha256": "3a1f8d1b53b348bdddf88ee16ebe60962ae043550a840e38f242d28be3e90529",
+            "wall_centiseconds": 4,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12648
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "aadd8e85951c2c262062251f44c68be1d7df0bcfa36c31ceb12466f7a91e36e4",
+            "wall_centiseconds": 4,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12644
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 1,
+            "warmup": false,
+            "log_sha256": "a8001083215fc4c5f15da6ff5c939292bdc8d24c46fda2a33a13bc6054ba7620",
+            "wall_centiseconds": 9,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51732
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "f874680ed45b0c3a0db65cc9ddcccde445c92ec211e83232d6c2c36e67007456",
+            "wall_centiseconds": 9,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51808
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 2,
+            "warmup": false,
+            "log_sha256": "6fc0d9f2e6a0f627d9ad69f0c32820d253ed4a5cf9098bef25dc92af5fd8b442",
+            "wall_centiseconds": 4,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12544
+          },
+          {
+            "loci": 100000,
+            "arm": "candidate",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "488647f8f62441fe6c947b025fab7f1ba877a091f886be01571cb4fe89200f1e",
+            "wall_centiseconds": 3,
+            "below_display_resolution": false,
+            "peak_rss_kib": 12628
+          },
+          {
+            "loci": 100000,
+            "arm": "baseline",
+            "iteration": 3,
+            "warmup": false,
+            "log_sha256": "aabeeebc5ebae05f4a5c8975dc962614ab611cf12eb1b963a8e9d816302d8240",
+            "wall_centiseconds": 9,
+            "below_display_resolution": false,
+            "peak_rss_kib": 51808
+          }
+        ],
+        "timing_inference": false,
+        "speedup_claim": false,
+        "performance_acceptance": false,
+        "scientific_admission": false
+      },
+      "workload": {
+        "run_id": 52150970522,
+        "revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "attempt": 1,
+        "receipt_sha256": "7b6d4ae4e01753fdc6bab1272b2e7796171360db10205278e5a573ee2c24fd85",
+        "distinct_sizes_by_digest": {
+          "d2abc44ca99b9b05e5e4e8bed93edaeb700a657a1638883ebdc9d02fce4e318c": 320835,
+          "260265bba061f43879b7bfea209f8b42dfcfdbd8b520f6618489c0da5f32bbac": 3208833,
+          "824bd3802900819798be91ce97b8b72c560e3dd633d1f7f3f2975f85978c28d7": 1822,
+          "afa377a31114be65ae5e714e5b70dca569877f4acc76b888b566574cdb8e0e5e": 520344,
+          "a95cd93db78c78402dd834bea9cee4df4b6961ce62969d0cdf67b67d49475f14": 170,
+          "3b163d64d2632f978bdda7005cd8152d917cff5cba224dc2a85a4cb54afb4b7b": 5202755
+        },
+        "total_workload_bytes": 65448291,
+        "file_count": 43,
+        "export_count": 40,
+        "comparisons": 36,
+        "locks": 2,
+        "scientific_admission": false,
+        "performance_acceptance": false
+      },
+      "rejected_controls": {
+        "missing": 16,
+        "failed_exit": 16,
+        "changed_valid_measurement": 16
+      }
+    }
+  },
+  "control_scope": "For each log in a temporary copy, omit the file, change the GNU time exit code to 124 and increment the recorded maximum resident size in KiB by one. Reject the first two during parsing. A valid changed measurement must differ from the authenticated result. Restore the file and reproduce the original result.",
+  "workload_sizes": [
+    10000,
+    100000
+  ],
+  "timing_logs_checked": 32,
+  "warmups_retained": 8,
+  "order_proved": false,
+  "performance_acceptance": false,
+  "timing_inference": false,
+  "speedup_claim": false,
+  "scientific_admission": false,
+  "publication": false,
+  "additional_qualified_days": 0
+}

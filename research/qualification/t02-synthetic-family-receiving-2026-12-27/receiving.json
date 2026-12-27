@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T02-HOSTED-WORKFLOW-01",
+  "scope": "Synthetic qualification and selected40 round trip only. Preserve the separate regional and pathway protocol, scientific admission and calibration holds.",
+  "decision": "received_synthetic_workflow",
+  "identity": {
+    "pull_request": 523,
+    "base": "39b6e6d0b03075fee0718fa0e7af5753360889d4",
+    "head": "219a2d03c5955a49fcdae54cd76f29dd82d06130",
+    "hosted_candidate": "dd09b5c682766052d752f7906d28a1787b4ba8df",
+    "receiving_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+    "tree": "3f878e3a4aa943e5a4e308481c38bca723212c98",
+    "merged_at": "2026-12-27T16:04:10Z",
+    "changed_blobs_verified": 22,
+    "changed_blobs": {
+      ".github/workflows/t02-regional-pathway.yml": "86e1ad305fe09887b99c02920009678394f5e51a",
+      "conductor/tracks/t02-kabuki/index.md": "cd3e28c803f4f031f6288b8ad2b8034d93831a0b",
+      "conductor/work-packages/WP-RD-ORCHESTRATION-01.json": "d152e081e99a99433ebf0234d6452d56108d17d4",
+      "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json": "cb0f754eb6e7b10a66a9046b7755916fe61a0928",
+      "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json": "a756ad75bb67bdfd9c4f4a6b3c192fd521caf7e2",
+      "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json": "11bb40f3061e0055230a88de0c535b26f59261b9",
+      "research/qualification/t02-discovery-null-2026-12-27/README.md": "47ec3b43c960d5d4176d46f9ce8dc5bc57e2458b",
+      "research/qualification/t02-discovery-null-2026-12-27/design.md": "75efddfaa70f09a91ca6b2a25b87dc4480193bed",
+      "research/qualification/t02-discovery-null-2026-12-27/reference.py": "7324e3f36e7716254bcaafd916c3d8f9951dd53f",
+      "research/qualification/t02-discovery-null-2026-12-27/review.json": "7986cf5fcb12a18d883db790691bc4121215f79d",
+      "research/qualification/t02-discovery-null-2026-12-27/synthetic.json": "82db08392effde2fb12c312592491b7b618431dd",
+      "research/qualification/t02-synthetic-family-receiving-2026-12-27/README.md": "755581047494218b22f1d94ec567e0f91cc6d31a",
+      "research/qualification/t02-synthetic-family-receiving-2026-12-27/review.json": "9d3f434f9221c67a3996f124fe94fbd68f57d825",
+      "research/qualification/t02-synthetic-family-receiving-2026-12-27/synthetic.json": "ff9263e6a847c44162c84a8d46fc9c385f630967",
+      "scripts/t02_regional_pathway_inference.py": "a3cf1d82a290e24be9d2a3d0c35bba388d81b1be",
+      "scripts/t02_regional_pathway_runner.py": "b87ac8ef064f1b44cbd38a862d4659498966194e",
+      "scripts/t02_selected40_bundle_builder.py": "0435e1ba34d0d064cc947ea190f71b1b7ff96aec",
+      "scripts/tests/t02_discovery_null.py": "8b4eace84a7f65deef25fd14eeee04985f0ef144",
+      "scripts/tests/test_t02_discovery_null.py": "9244ef9442153e96e95ee141b4edf984fa282c3d",
+      "scripts/tests/test_t02_regional_pathway_inference.py": "dcb19815909fbaa1896c8c9a17909effb829b407",
+      "scripts/tests/test_t02_regional_pathway_runner.py": "8b8a63aba5f524f59d8000202dc17e5cd825ffbe",
+      "scripts/tests/test_t02_selected40_bundle_builder.py": "b0c0dcfcaad74f71887e685f3a3943f5eb8cc3bd"
+    },
+    "local_hook_receipt_sha256": "0749c84c54d4bfa0bbad9a489bdbf254beb0dc8b35ccb71e9d855fc5ac8354ac",
+    "required_checks": {
+      "strict-verification": {
+        "id": 161204220520,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T16:03:00Z"
+      },
+      "dependency-review": {
+        "id": 161204220184,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T15:51:18Z"
+      },
+      "privacy-and-secrets": {
+        "id": 161204220620,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T15:52:21Z"
+      },
+      "codecov/patch": {
+        "id": 161209163277,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T16:03:45Z"
+      }
+    },
+    "strict_pr": {
+      "id": 52133067132,
+      "pull_request": 523,
+      "source_revision": "219a2d03c5955a49fcdae54cd76f29dd82d06130",
+      "checks": 44,
+      "artifact_id": 17986520673,
+      "artifact_sha256": "d406c5f8449e4bb57897f4029bcdeaede3c7b38809699dea95dbe48b4bd95dbf",
+      "receipt_sha256": "438d41288d8f4259882e83e9a82f67acab9550c1cde6052c01f26a94c52560ad",
+      "source_tree_sha256": "3473e089837db82d65a11a00df05210dc5ceadbae632e682ff32237f79861d63",
+      "native_hook": {
+        "base": "39b6e6d0b03075fee0718fa0e7af5753360889d4",
+        "candidate": "dd09b5c682766052d752f7906d28a1787b4ba8df",
+        "tree": "3f878e3a4aa943e5a4e308481c38bca723212c98",
+        "replay_commit": "f71aecbc80dc5e6a28e759e4490ee1617a203ce0",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "strict_main": {
+      "id": 52134675390,
+      "source_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+      "checks": 44,
+      "artifact_id": 17987266112,
+      "artifact_sha256": "a32ee058187206a87a8abf3f78732361cf23f4b84c64273c36ac1b559cfcd91b",
+      "receipt_sha256": "97c94c5af756882c1f2bc5a0ca7ee30318c680c8eab5e8aad99cd1e97531da4e",
+      "source_tree_sha256": "3473e089837db82d65a11a00df05210dc5ceadbae632e682ff32237f79861d63",
+      "status": "passed"
+    }
+  },
+  "observations": {
+    "pull_request": {
+      "t02-regional-pathway": {
+        "run_id": 52133067177,
+        "attempt": 1,
+        "job": {
+          "name": "t02-regional-pathway",
+          "id": 161204220486,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-regional-pathway.yml",
+        "checkout": "dd09b5c682766052d752f7906d28a1787b4ba8df",
+        "archive": {
+          "name": "t02-regional-pathway-dd09b5c682766052d752f7906d28a1787b4ba8df-52133067177",
+          "id": 17984673408,
+          "bytes": 18887,
+          "sha256": "4be417bac0691b0d271df1edb2d3c10993d4394dc4ca23a1367c11ff500b63e8",
+          "expires": "2027-01-10T15:51:26Z"
+        },
+        "members_verified": 12,
+        "missing_or_changed_rejected": 24
+      },
+      "t02-synthetic-null": {
+        "run_id": 52133067177,
+        "attempt": 1,
+        "job": {
+          "name": "t02-regional-pathway",
+          "id": 161204220486,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-regional-pathway.yml",
+        "checkout": "dd09b5c682766052d752f7906d28a1787b4ba8df",
+        "archive": {
+          "name": "t02-synthetic-null-dd09b5c682766052d752f7906d28a1787b4ba8df-52133067177-1",
+          "id": 17985791593,
+          "bytes": 4188,
+          "sha256": "25dff53bc7ef5d2b48534b77c01569e44cd9000dbeb5b6fa3ab23b30a3da00be",
+          "expires": "2027-01-10T15:51:52Z"
+        },
+        "members_verified": 1,
+        "missing_or_changed_rejected": 2
+      },
+      "t02-selected40-bundle-check": {
+        "run_id": 52133067146,
+        "attempt": 1,
+        "job": {
+          "name": "T02 selected40 bundle unit tests and round-trip check / Run allowlisted Python qualification profile",
+          "id": 161204220437,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-selected40-bundle-check.yml",
+        "checkout": "dd09b5c682766052d752f7906d28a1787b4ba8df",
+        "archive": {
+          "name": "t02-selected40-bundle-check-dd09b5c682766052d752f7906d28a1787b4ba8df-52133067146",
+          "id": 17985516170,
+          "bytes": 14460,
+          "sha256": "a7ed9a4af4cbccf837a6e1accbe76f1cbd900a3f19d67210c2b64b0c49b1d78c",
+          "expires": "2027-01-10T15:51:19Z"
+        },
+        "members_verified": 15,
+        "missing_or_changed_rejected": 30
+      }
+    },
+    "push": {
+      "t02-regional-pathway": {
+        "run_id": 52134675240,
+        "attempt": 1,
+        "job": {
+          "name": "t02-regional-pathway",
+          "id": 161209352717,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-regional-pathway.yml",
+        "checkout": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+        "archive": {
+          "name": "t02-regional-pathway-2e1d287149bfb5cf06594dbd46c69d8ccf146ffc-52134675240",
+          "id": 17985847028,
+          "bytes": 18887,
+          "sha256": "067773f90964cb58ac7dd1233eb6fd0fea99b668f11dfe182204f189583c98a7",
+          "expires": "2027-01-10T16:04:22Z"
+        },
+        "members_verified": 12,
+        "missing_or_changed_rejected": 24
+      },
+      "t02-synthetic-null": {
+        "run_id": 52134675240,
+        "attempt": 1,
+        "job": {
+          "name": "t02-regional-pathway",
+          "id": 161209352717,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-regional-pathway.yml",
+        "checkout": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+        "archive": {
+          "name": "t02-synthetic-null-2e1d287149bfb5cf06594dbd46c69d8ccf146ffc-52134675240-1",
+          "id": 17986420597,
+          "bytes": 4188,
+          "sha256": "daccbc5fd4d018727968dd4ff9c502b8d6cb9876498f7780d4f6fa0c095aeec2",
+          "expires": "2027-01-10T16:05:09Z"
+        },
+        "members_verified": 1,
+        "missing_or_changed_rejected": 2
+      },
+      "t02-selected40-bundle-check": {
+        "run_id": 52134675264,
+        "attempt": 1,
+        "job": {
+          "name": "T02 selected40 bundle unit tests and round-trip check / Run allowlisted Python qualification profile",
+          "id": 161209352181,
+          "conclusion": "success"
+        },
+        "workflow": ".github/workflows/t02-selected40-bundle-check.yml",
+        "checkout": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+        "archive": {
+          "name": "t02-selected40-bundle-check-2e1d287149bfb5cf06594dbd46c69d8ccf146ffc-52134675264",
+          "id": 17986185937,
+          "bytes": 14460,
+          "sha256": "d1a5ad4b13ccc0192d414187046e863a56dbc2f834f3cc921f81d54272072e4d",
+          "expires": "2027-01-10T16:04:26Z"
+        },
+        "members_verified": 15,
+        "missing_or_changed_rejected": 30
+      }
+    }
+  },
+  "files_per_revision": 28,
+  "negative_controls_per_revision": 56,
+  "method": "Verified archive and member identities, then compared the complete bytes to local synthetic replay. The local round trip used the fixed hosted output directory in the two path-bearing records and recomputed the dependent manifest digest before comparison. Each file was also omitted and changed separately.",
+  "members": {
+    "t02-regional-pathway": {
+      "calibration/README.md": {
+        "bytes": 1288,
+        "sha256": "a838be1216aa068b5b19da28d91bed91c7d2adfffa33a88394df9e7f0acf9d9a"
+      },
+      "calibration/falsification-checks.json": {
+        "bytes": 2996,
+        "sha256": "9926dd6c1abd9acd5c5fec2b4a5112b2bdf59dc7b4641748e794c7b1518cf87e"
+      },
+      "calibration/pathway-bh.json": {
+        "bytes": 7522,
+        "sha256": "86d5323f0a38cef769a82165a7b844aece93928bd15aa8306953ce8dbbe80eea"
+      },
+      "calibration/pathway-results.json": {
+        "bytes": 19545,
+        "sha256": "4308f91db87ded6bd408abb0d03e4a9b75fd42c4d4624319a6405383a0ccbd0c"
+      },
+      "calibration/pathway-transfer.json": {
+        "bytes": 11160,
+        "sha256": "d418ac51cd1f15b3ec434c544a87903995a2c99700646fcbd175501783762e52"
+      },
+      "calibration/regional-bh.json": {
+        "bytes": 29887,
+        "sha256": "7726dce3daa4f92741c11adb955af5fe9c7a9b540f98f09a6e62883f21873aa5"
+      },
+      "calibration/regional-results.json": {
+        "bytes": 95001,
+        "sha256": "fefc1be288dbbb9d36289843e2d6f44c9261bba0d980d60f1ab270a7e307e77a"
+      },
+      "calibration/regional-transfer.json": {
+        "bytes": 45618,
+        "sha256": "b26b15c7f19b5565623d3bea86f61836071837f37afab12660b3958bbd76aad2"
+      },
+      "freeze/README.md": {
+        "bytes": 973,
+        "sha256": "10bac95d301219ddb18d2105eacb90d59d113c7951eb1dc93a6cdd4bab1ac2e6"
+      },
+      "freeze/inference-config.json": {
+        "bytes": 316,
+        "sha256": "392c0f7ddf2da848cc01b9a22b08e0e8f0294002d000df3b530207eb8cc11bdb"
+      },
+      "freeze/method-spec.json": {
+        "bytes": 998,
+        "sha256": "c470d47199d42e34ce3232b6e5f714ce44ffa403ba6557a54e26338cc3448944"
+      },
+      "qualification-receipt.json": {
+        "bytes": 2209,
+        "sha256": "4fff8411351f044807e9ae3b5dd404f5f62d9a76197ac3d8ab741bb24283cc0c"
+      }
+    },
+    "t02-selected40-bundle-check": {
+      "bundle/t02-selected40-admitted-bundle.json": {
+        "bytes": 9863,
+        "sha256": "353d321449287540a7b8f1d658c92fff1d1d7f6c860d20e930dc0047188d7a45"
+      },
+      "bundle/t02-selected40-bundle-receipt.json": {
+        "bytes": 3207,
+        "sha256": "43c6e31cf7373d91b777d82941006316ba5fa186077cb5d75d30b523bbc83271"
+      },
+      "fixtures/gse116300-synthetic-replication.csv": {
+        "bytes": 579,
+        "sha256": "b8c1a8dbc250d26e3439d60d6c13d9386f4c2138268038abdbfdc9f8391485ec"
+      },
+      "fixtures/gse116300-synthetic-replication.csv.provenance.json": {
+        "bytes": 1007,
+        "sha256": "a8461a1b217f7e68040a986dd2b9614c3da58ffe45fd4c6132cd1574013f5079"
+      },
+      "fixtures/gse97362-synthetic-discovery.tsv": {
+        "bytes": 635,
+        "sha256": "b93af016eaf34828a08cf05eb8963fb3a747a2338453f1e2a451db8cf928de3d"
+      },
+      "fixtures/gse97362-synthetic-discovery.tsv.provenance.json": {
+        "bytes": 1102,
+        "sha256": "df848c1c00d943624ff8fe512e4c851e560d1765b9e1b1c145543f03fa9597f9"
+      },
+      "fixtures/selected40-pathways.json": {
+        "bytes": 885,
+        "sha256": "72360e2b769ee1b674827545b77542d0b84e16fbe8b32cb23a9fef6b1fc931d7"
+      },
+      "fixtures/selected40-regions.tsv": {
+        "bytes": 240,
+        "sha256": "177761efbf7d522d03cf374ee0c630cefcaf5cd5a784d30c535b05752955696e"
+      },
+      "fixtures/selected40-sample-sheet.json": {
+        "bytes": 8857,
+        "sha256": "d64dfb3ca9fb962fbfafc576dd326f0ec02b1cd8a1231d581e60d146d216f275"
+      },
+      "qualify-synthetic/discovery-results.json": {
+        "bytes": 7890,
+        "sha256": "90da996cf59a20ece50b505144d2bb51ef1f883e327c89efa8ebf992657227ce"
+      },
+      "qualify-synthetic/execution-manifest.json": {
+        "bytes": 1765,
+        "sha256": "6c7e728d6930679ad5f7e5f19e9d68dab631b5b12e30e12ecdc9addec9ed80c2"
+      },
+      "qualify-synthetic/frozen-discovery-config.json": {
+        "bytes": 3170,
+        "sha256": "2b1592d7aa587e4675753eb97cd0cc926f2e9b4bf9bb5970b2a50798fa4fee93"
+      },
+      "qualify-synthetic/replication-results.json": {
+        "bytes": 7581,
+        "sha256": "85f074155a13d144b9c99ae29f45bab9ff3f05779ae67add114724c761857b3c"
+      },
+      "qualify-synthetic/transfer-receipt.json": {
+        "bytes": 5187,
+        "sha256": "59c8efa6047f2b3d56327acc11ada57c154ff725e80058f2c54a21a0f53fa82a"
+      },
+      "t02-selected40-roundtrip-receipt.json": {
+        "bytes": 3265,
+        "sha256": "0f0538307584ae082ad3008ac4927323afb0e79126ea3deeedcfa8a5182a2acf"
+      }
+    },
+    "t02-synthetic-null": {
+      "t02-synthetic-null.json": {
+        "bytes": 42290,
+        "sha256": "026a8442b2f3b0c2c494cdab7cdf777a2f80c89922dd6279e750e9b269241538"
+      }
+    }
+  },
+  "real_clinical_data": false,
+  "scientific_admission": false,
+  "promotes_t02_results": false,
+  "calibration_accepted": false,
+  "publication": false
+}

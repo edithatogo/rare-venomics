@@ -90,6 +90,53 @@ def observations(base):
     }
 
 
+def key_observation(check):
+    """Independent public totals. Vary retry counts without changing the table identities."""
+    publications = []
+    for run, size, rows, samples, features, index in (
+        (50564610729, 7241, 12, 1, 12, 0),
+        (51935104915, 156180115, 13922864, 17, 818992, 50),
+        (51975054632, 14266021, 4825344, 192, 25132, 0),
+        (51977204997, 944767, 214764, 32, 16, 0),
+        (52084566052, 18721, 1302, 14, 93, 0),
+    ):
+        attempts = {"features": 1, "sample_metadata": 2, "feature_entity_map": 3}
+        if index:
+            attempts["source_index"] = 1
+        publications.append(
+            {
+                "publication_run_id": run,
+                "objects": len(attempts),
+                "bytes_verified": size,
+                "fetch_attempts": attempts,
+                "factual_index_rows": index,
+                "joined_rows": rows,
+                "sample_metadata_keys": samples,
+                "feature_map_keys": features,
+                "distinct_observation_keys": rows,
+                "grain": "workbook_rows" if run == 51977204997 else "complete_rectangle",
+            }
+        )
+    return {
+        "schema_version": 1,
+        "source_revision": REVISION,
+        "workflow_run_id": RUN.run_id,
+        "attempt": RUN.attempt,
+        "snapshot_id": check["snapshot_id"],
+        "input_graph_rev": check["input_graph_rev"],
+        "range_check_sha256": m.gold.digest(check),
+        "selection_sha256": check["selection_sha256"],
+        "verified": True,
+        "publications": publications,
+        "pyarrow": "26.0.1",
+        "duckdb": "2.0.1",
+        "scope": "public_table_integrity_and_key_coverage",
+        "participant_measurements": False,
+        "cross_publication_linkage": False,
+        "scientific_admission": False,
+    }
+
+
 def write_json(path, record):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(m.ep.canonical(record))
@@ -154,6 +201,9 @@ class GoldCatalogueTests(unittest.TestCase):
         self.enterContext(patch.object(m, "public_hub", return_value=self.hub))
         self.enterContext(patch.object(publisher, "public_download", side_effect=self.hub.download))
         write_json(self.g / "silver-range-check.json", self.check)
+        self.keys = self.g / "silver-key-check.json"
+        self.key_check = key_observation(self.check)
+        write_json(self.keys, self.key_check)
         write_json(self.g / "graphrag-metadata-snapshot.json", self.base)
         write_json(self.g / "graphrag-snapshot.json", self.graph)
         write_json(self.g / "received-first-results.json", self.historical["first-results"])
@@ -233,6 +283,8 @@ class GoldCatalogueTests(unittest.TestCase):
                 0,
             )
         manifest = m.load(self.out, m.MANIFEST)
+        self.assertEqual(manifest["silver_check_sha256"], m.gold.digest(self.check))
+        self.assertEqual(manifest["silver_key_check_sha256"], m.gold.digest(self.key_check))
         m.verify_public(self.out, manifest)
         self.assertEqual(set(m.FILES), {f.name for f in self.out.iterdir()})
         self.assertEqual(
@@ -338,6 +390,61 @@ class GoldCatalogueTests(unittest.TestCase):
         self.assertEqual(self.table(m.INDEX), rows)
         self.assertEqual(self.hub.read, [m.MANIFEST, *m.METADATA, m.FAMILIES, "NOTICE.md"] * 2)
 
+    def test_only_same_attempt_key_coverage_can_authorize_a_cache_lookup_or_build(self):
+        self.keys.unlink()
+        with patch.object(m, "public_hub") as client:
+            for fn in (lambda: m.prepare_cache(self.g, RUN), self.build):
+                with self.assertRaises(FileNotFoundError):
+                    fn()
+            client.assert_not_called()
+        self.assertFalse(self.out.exists())
+        self.assertFalse((self.g / "gold-cache.json").exists())
+        write_json(self.keys, {**self.key_check, "attempt": 1})
+        with self.assertRaisesRegex(ValueError, "Silver"):
+            m.prepare_cache(self.g, RUN)
+
+    def test_key_coverage_rejects_rebound_denominators_and_extra_fields(self):
+        tables, _ = m.silver_lineage(self.base, self.check, REVISION)
+
+        def reject(record):
+            write_json(self.keys, record)
+            with self.assertRaises(ValueError):
+                m.silver_key_digest(self.g, RUN, self.check, tables)
+
+        for key in self.key_check:
+            with self.subTest(field=key):
+                reject({**self.key_check, key: None})
+        reject({**self.key_check, "free_text": "withheld"})
+        results = self.key_check["publications"]
+        for wrong in (
+            results[::-1],
+            results[:-1],
+            results + results[:1],
+            [results[0]] * len(results),
+            [None] * len(results),
+        ):
+            reject({**self.key_check, "publications": wrong})
+        for i, row in enumerate(results):
+            for key, value in row.items():
+                with self.subTest(group=i, field=key):
+                    damaged = copy.deepcopy(self.key_check)
+                    damaged["publications"][i][key] = True if value == 1 else None
+                    reject(damaged)
+        attempts = results[0]["fetch_attempts"]
+        for wrong in (
+            {**attempts, "extra": 1},
+            {"features": 2},
+            *({**attempts, "features": value} for value in (0, 4, True, 1.0, None, "1")),
+        ):
+            damaged = copy.deepcopy(self.key_check)
+            damaged["publications"][0]["fetch_attempts"] = wrong
+            reject(damaged)
+        self.assertEqual(self.key_check["range_check_sha256"], m.gold.digest(self.check))
+        write_json(self.keys, self.key_check)
+        reordered = {**self.check, "tables": self.check["tables"][::-1]}
+        with self.assertRaisesRegex(ValueError, "Silver"):
+            m.silver_key_digest(self.g, RUN, reordered, tables)
+
     def test_pr_preview_is_never_public_or_a_cache_source(self):
         for name in (
             "received-first-results.json",
@@ -348,7 +455,11 @@ class GoldCatalogueTests(unittest.TestCase):
         write_json(self.g / "graphrag-snapshot.json", self.base)
         self.stage(self.cold, self.base)
         preview = m.Run(REVISION, 25, 2, True)
+        with self.assertRaisesRegex(ValueError, "Silver"):
+            m.catalogue(self.g, preview)
+        self.keys.unlink()
         doc = self.build(preview)
+        self.assertIsNone(doc["silver_key_check_sha256"])
         self.assertEqual(doc["historical_families"], 0)
         self.assertEqual(
             [row["historical_revision"] for row in self.table(m.FAMILIES)], [None, None]

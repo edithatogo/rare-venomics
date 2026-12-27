@@ -1,0 +1,68 @@
+{
+  "scope": "Public GEO and PRIDE metadata transport",
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "source_transitions": [
+    {
+      "path": ".github/workflows/catalogue-source-refresh.yml",
+      "previous": "8c14b40da89000bea3ffbe6f913b9776926786d88854490d114aabc6bf7c0dae",
+      "updated": "f50393c1e962fd64aaad1c9d0a1db9a3e2a08f943f465df97a7b836ea5d0c494"
+    },
+    {
+      "path": "software-release-manifest.json",
+      "previous": "ce61230e147e4c7422131bf916c06b8be8a239ec80ae63042b261bff334d6223",
+      "updated": "e8ee954cf60461093bc4bc9b3305c893b6423f7d3e8ad9ff1a95eca36b651496"
+    },
+    {
+      "path": "tools/catalogue/README.md",
+      "previous": "067530961c990726439e692003ed6b781bb30342d22304edf7b0b06a9e738227",
+      "updated": "0af677dff46f75b5598a1569df4badd2090659fa314cc40a8f3cee2ea6cd1476"
+    },
+    {
+      "path": "tools/catalogue/src/main.rs",
+      "previous": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d",
+      "updated": "bb94676ef6237eaf40d32e4ab67c4f8bdbbbf3d13532db656fe9a9d726e83028"
+    }
+  ],
+  "control": "Rust 1.95.0 with locked dependencies. Existing intake, receipt and cache contracts. No new runtime or package.",
+  "local": {
+    "release_tests": 38,
+    "main_binary_tests": 5,
+    "clippy_warnings": 0,
+    "changed_executable_lines": 134,
+    "changed_lines_covered": 131,
+    "uncovered": [
+      "Invalid API JSON decoding",
+      "Live SOFT series and sample calls"
+    ],
+    "synthetic_receipts": 3,
+    "software_manifest_verified": true
+  },
+  "checks": [
+    "The loopback fixture returned 404, then a short HTTP 200, then the full response. Only the last response was available offline.",
+    "Repeated 404s exhausted all three attempts without falling back to a valid prior response. The existing cache stayed intact.",
+    "An API 404 and a complete but malformed SOFT response each stopped after one attempt.",
+    "The new retry condition rejected changed addresses, responses over the byte cap and other terminal HTTP errors.",
+    "The exact workflow initializer emitted different receipts for three attempts at the same run and source SHA."
+  ],
+  "independent_review": [
+    {
+      "role": "R04",
+      "mode": "Independent agent, static review",
+      "patch_sha256": "d3a8bd9fd1de4ebad5b471daf04316ca5bf137ea34f542556fc601e694b62335",
+      "finding": "Exact ESummary, series, sample and count checks remain in force. Persistent delays can still exhaust the 20 minute job limit."
+    },
+    {
+      "role": "R06",
+      "mode": "Independent agent, static review",
+      "patch_sha256": "d3a8bd9fd1de4ebad5b471daf04316ca5bf137ea34f542556fc601e694b62335",
+      "finding": "Manifest and trigger scope verified. The previous artifact name did not distinguish retries. Bind the workflow attempt."
+    },
+    {
+      "role": "R06",
+      "mode": "Independent agent, static review of follow-up",
+      "patch_sha256": "d76d6813748d65f5fd125bb113ae7c7ffdbc6f124fe4d1533b441eb7ff8757a4",
+      "finding": "The receipt and artifact identify the run and attempt. No repository consumer relies on the prior name. External consumers were not tested."
+    }
+  ],
+  "remaining": "Verify a fresh protected run by source revision, provider run, job, attempt, artifact ID and digest. The live provider may still return fewer than 35. A metadata refresh gives no scientific or publication credit."
+}

@@ -1247,16 +1247,140 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(receipt["releases"][0]["status"], "failed")
 
-    def test_hub_throttle_status_is_preserved_at_both_inventory_boundaries(self):
-        failure = HfHubHTTPError(
+    @staticmethod
+    def lookup_error(code=429, **headers):
+        return HfHubHTTPError(
             "unsafe-message",
             response=Response(
-                429,
+                code,
                 request=Request("GET", "https://example.invalid/unsafe-path"),
-                headers={"X-Error-Message": "unsafe-header"},
+                headers={"X-Error-Message": "unsafe-header", **headers},
                 content=b"unsafe-body",
             ),
         )
+
+    def test_batch_head_recovers_once_without_repeating_a_release(self):
+        for headers, seconds in (
+            ({}, 301),
+            ({"Retry-After": "0"}, 1),
+            ({"RateLimit": '"api";r=0;t=120'}, 121),
+            ({"RateLimit": '"api";r=0;t=5', "Retry-After": "30"}, 31),
+            ({"RateLimit": '"api";r=0;t=31', "Retry-After": "30"}, 32),
+            ({"RateLimit": '"api";r=4;t=31', "Retry-After": "2"}, 3),
+        ):
+            expected = {"http_status": 429, "wait_seconds": seconds}
+            head = self.hub.repo_info()
+            with (
+                self.subTest(seconds=seconds),
+                patch.object(transport.time, "sleep") as wait,
+                patch.object(
+                    self.hub, "repo_info", side_effect=[self.lookup_error(**headers), head]
+                ) as lookup,
+            ):
+                code, receipt = self.invoke("inventory-inputs")
+                wait.assert_called_once_with(seconds)
+                self.assertEqual(
+                    lookup.call_args_list,
+                    [call(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)] * 2,
+                )
+                self.assertEqual(code, 0)
+                self.assertEqual(receipt["status"], "complete")
+                self.assertEqual(receipt["hub_revision_retry"], expected)
+                self.assertEqual(receipt["hub_revision"], head.sha)
+                self.assertEqual(len(receipt["releases"]), 1)
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+        head = self.hub.repo_info()
+        with (
+            patch.object(self.hub, "repo_info", side_effect=[self.lookup_error(), head, head]),
+            patch.object(transport.time, "sleep") as wait,
+        ):
+            code, receipt = self.invoke("publish-inputs", "--upload")
+        self.assertEqual(code, 0)
+        wait.assert_called_once_with(301)
+        self.assertEqual(len(self.hub.calls), 1)
+        self.assertEqual(receipt["releases"][0]["status"], "published_verified")
+        self.assertEqual(receipt["hub_revision"], head.sha)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
+
+    def test_batch_head_rejects_unusable_hints_and_other_errors(self):
+        for error in (
+            self.lookup_error(403),
+            self.lookup_error(503),
+            self.lookup_error(**{"Retry-After": "301"}),
+            self.lookup_error(**{"Retry-After": "bad"}),
+            self.lookup_error(RateLimit="unsafe-invalid"),
+            self.lookup_error(RateLimit='"api";r=0;t=1, "api";r=0;t=900'),
+            self.lookup_error(RateLimit='"api";r=0;t=1 invalid'),
+            self.lookup_error(RateLimit='invalid "api";r=0;t=1'),
+            self.lookup_error(**{"Retry-After": "1, 900"}),
+            self.lookup_error(RateLimit='"api";r=0;t=301'),
+        ):
+            with (
+                self.subTest(error=error.response.status_code),
+                patch.object(self.hub, "repo_info", side_effect=error) as lookup,
+                patch.object(transport.time, "sleep") as wait,
+            ):
+                code, receipt = self.invoke("publish-inputs", "--upload")
+                self.assertEqual(code, 1)
+                lookup.assert_called_once()
+                wait.assert_not_called()
+                self.assertNotIn("hub_revision_retry", receipt)
+                self.assertEqual(receipt["http_status"], error.response.status_code)
+                self.assertEqual(receipt["releases"], [])
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.assertEqual(self.hub.calls, [])
+
+    def test_batch_head_retry_keeps_interruptions_and_exhaustion_failed(self):
+        with (
+            patch.object(self.hub, "repo_info", side_effect=self.lookup_error()) as lookup,
+            patch.object(transport.time, "sleep", side_effect=KeyboardInterrupt),
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            self.invoke("publish-inputs", "--upload")
+        lookup.assert_called_once()
+        stopped = json.loads((self.work / "receipt.json").read_bytes())
+        self.assertEqual(stopped["status"], "failed")
+        self.assertEqual(stopped["releases"], [])
+        self.assertEqual(stopped["hub_revision_retry"], {"http_status": 429, "wait_seconds": 301})
+        for last in (self.lookup_error(), self.lookup_error(503), SimpleNamespace(sha="bad")):
+            with (
+                patch.object(transport.time, "sleep") as wait,
+                patch.object(self.hub, "repo_info", side_effect=[self.lookup_error(), last]) as get,
+            ):
+                code, receipt = self.invoke("inventory-inputs")
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["hub_revision_retry"], stopped["hub_revision_retry"])
+                self.assertNotIn("hub_revision", receipt)
+                self.assertEqual(receipt["releases"], [])
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+                if isinstance(last, HfHubHTTPError):
+                    self.assertEqual(receipt["http_status"], last.response.status_code)
+                self.assertEqual(get.call_count, 2)
+                wait.assert_called_once_with(301)
+
+    def test_batch_head_never_retries_a_release_lookup_or_a_pinned_read(self):
+        with (
+            patch.object(transport.time, "sleep") as wait,
+            patch.object(
+                self.hub, "repo_info", side_effect=[self.hub.repo_info(), self.lookup_error()]
+            ) as get,
+        ):
+            code, receipt = self.invoke("publish-inputs", "--upload")
+            self.assertEqual(code, 1)
+            self.assertEqual(receipt["releases"][0]["http_status"], 429)
+            self.assertNotIn("hub_revision_retry", receipt)
+            self.assertEqual(get.call_count, 2)
+            get.reset_mock()
+            code, receipt = self.invoke("inventory-inputs", "--revision", self.hub.head)
+            self.assertEqual(code, 0)
+            get.assert_not_called()
+            wait.assert_not_called()
+            self.assertNotIn("hub_revision_retry", receipt)
+        self.assertEqual(self.hub.calls, [])
+
+    def test_hub_throttle_status_is_preserved_at_both_inventory_boundaries(self):
+        failure = self.lookup_error()
         with patch.object(transport, "inspect_input", side_effect=failure):
             code, receipt = self.invoke("inventory-inputs")
         self.assertEqual(code, 1)

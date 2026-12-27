@@ -1204,6 +1204,53 @@ class BundleReceivingTests(PublicBundleFixture):
         self.assertEqual(received, observed)
         self.offline_git(self.root, "worktree", "remove", "--force", str(checkout))
 
+    def test_batch_head_retry_remains_bound_through_both_planning_inventories(self):
+        folder = self.copy_bundle()
+        whole_path = folder / "rare-disease-hub-inventory.json.whole-release.json"
+        combined_path = folder / "rare-disease-hub-inventory.json"
+        whole = evidence.read_json(whole_path)
+        combined = evidence.read_json(combined_path)
+
+        def receive():
+            write_json(whole_path, whole)
+            combined["whole_release_receipt_sha256"] = evidence.digest(whole_path.read_bytes())
+            write_json(combined_path, combined)
+            return evidence.validate_inventories(evidence.ROOT, folder, self.frozen)
+
+        original = receive()
+        key = "hub_revision_retry"
+        retry = {"http_status": 429, "wait_seconds": 1}
+        for delay in (301, 90, 1):
+            whole[key] = combined[key] = {**retry, "wait_seconds": delay}
+            self.assertEqual(receive(), original)
+        for bad in (
+            {"wait_seconds": 1},
+            {**retry, "extra": "unreviewed"},
+            {**retry, "http_status": 403},
+            {**retry, "http_status": 429.0},
+            {**retry, "wait_seconds": True},
+            {**retry, "wait_seconds": 1.0},
+            {**retry, "wait_seconds": 0},
+            {**retry, "wait_seconds": 302},
+            None,
+            [],
+        ):
+            with self.subTest(bad=bad), self.assertRaises(evidence.pub.ReleaseError):
+                whole[key] = combined[key] = bad
+                receive()
+        whole[key] = retry
+        for wait in (True, 1.0, 2):
+            with self.subTest(wait=wait), self.assertRaises(evidence.pub.ReleaseError):
+                combined[key] = {**retry, "wait_seconds": wait}
+                receive()
+        del combined[key]
+        with self.assertRaises(evidence.pub.ReleaseError):
+            receive()
+        del whole[key]
+        combined[key] = retry
+        with self.assertRaises(evidence.pub.ReleaseError):
+            receive()
+
     def test_closed_inventory_rejects_unreviewed_fields_and_incomplete_scope(self):
         for kind in (
             "whole-extra",

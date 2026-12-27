@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "decision": "received_bounded_evaluator_rehearsal",
+  "identity": {
+    "pull_request": 524,
+    "base": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "head": "680599e2e5807e7caafdfe6858801863353f60da",
+    "hosted_candidate": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+    "receiving_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+    "merged_at": "2026-12-27T18:15:59Z",
+    "changed_blobs_verified": 36,
+    "changed_blobs": {
+      ".github/opengrep-reviewed-findings.json": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+      ".github/workflows/native-methylaid-qc.yml": "258c933b3faeac9a007726f936f8e71bc142a5d4",
+      ".github/workflows/performance-rust-qualification.yml": "987db0ff983eb92a92f6e01749ce962d9cfee113",
+      "conductor/performance-harness-trial.json": "3eedd3b56fcbde52399d10bdbbe6a8f68bd26419",
+      "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md": "4d92e3b545677582700b362f427bf13b229af8af",
+      "conductor/tracks/t07-backend-qualification/plan.md": "6aa21aa99c7781ccffbe73746e048e460690584e",
+      "conductor/work-packages/WP-ASSURANCE-01.json": "d7863c98bb75b65a76f7c50b896a63385cb9b58e",
+      "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json": "6e35337e5f8b38206e68eab449c07f9e15b62565",
+      "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json": "ffdf6aafefd4ba73aba9706d057b37943de48108",
+      "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json": "7bacb6a93db9a1d82da950edfeec5acd03b02224",
+      "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json": "8a067003f9103c94a92482a841cf23f176026330",
+      "research/qualification/t07-detection-profiles-2026-12-27/README.md": "7d81ee52399cd120991012abe0c6adc56e2b4a77",
+      "research/qualification/t07-detection-profiles-2026-12-27/qualification.json": "57a69fa67b7b1198b459884b2cc5a54f504edfa6",
+      "research/qualification/t07-detection-profiles-2026-12-27/review.json": "2de28dbaf2f3a69e5e6426c2f44c1c25d30f78dd",
+      "research/qualification/t07-detection-profiles-2026-12-27/workload-review.json": "5684b1ef0d4fb856ffd8fa91074b578a7bda7cea",
+      "research/qualification/t07-detection-profiles-2026-12-27/workload.json": "45178784610cf2712f2b370b4e4d13f01e81a75a",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/README.md": "afc7d0bf5b8a24f567b57010e5adaa8bb6d5ff3a",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/gate-controls.json": "d3834bc146eb672c5c09d2dab9459ab8d70f4690",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/gate-review.json": "397e8ba6e3354e8ee3c89dd8629c154ac5c6099d",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/qualification.json": "c03b6b4c73eaa5931eb3f89082552869a7edd640",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/review.json": "057364f82b5d8cad5e86846c1737e53777ac3c52",
+      "research/qualification/t07-evaluator-rollback-2026-12-27/window.json": "43fcf5b5f181be6558de1dfbf7804562bc93702c",
+      "research/qualification/t07-platform-transport-2026-12-27/mapping-review.json": "bd34dff10e92038e7ef5534b82f2adc9f8528918",
+      "research/qualification/t07-platform-transport-2026-12-27/review.json": "b266bcbd1eacb497afabe513d435b4822fd54068",
+      "scripts/epic_reference.py": "51edb7e3864085ac02864b985545f4bb53c8f77b",
+      "scripts/performance_profile.py": "ff21084f7ecc0ee5ed5fbdfb1c9638e37342fa8d",
+      "scripts/qualify_mapping_comparators.py": "26c5352901034826474b3ed3b5403947768cdd8e",
+      "scripts/qualify_preprocessing.py": "1428217a31e2f64950e16739715f09eaa5e6e8c3",
+      "scripts/tests/performance_harness_canary.py": "8d02425b6d3beed2f8f00ddb2643207130665f94",
+      "scripts/tests/performance_update.py": "ea832f7dbe8c352d23b4204dd764679018545915",
+      "scripts/tests/test_epic_reference.py": "188e17ae244dc1a630a5af7638c498ce5b696e9b",
+      "scripts/tests/test_performance_harness_canary.py": "d441c395aa805202277c4332d315503a9192d044",
+      "scripts/tests/test_performance_profile.py": "f62d1223e9ceb67247d52a0e84457f56e7c6157e",
+      "scripts/tests/test_qualify_mapping_comparators.py": "026f2d8eacc8e01bf2a9979615e52f21c222fe63",
+      "tools/hf-release/performance_evidence.py": "27353712f9dafeec953488591dbaf17d7045ca78",
+      "tools/hf-release/tests/test_performance_evidence.py": "2c7cf0a513c788914df592d4619a374f7e5aeae7"
+    },
+    "local_hook_receipt_sha256": "4c41b1e99ec041e9788ead83a15ca73dc17c2dfdf9aa3e2c6839cc7a9811c37f",
+    "required_checks": {
+      "strict-verification": {
+        "id": 161241653852,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:40:24Z"
+      },
+      "dependency-review": {
+        "id": 161241653682,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:26:09Z"
+      },
+      "privacy-and-secrets": {
+        "id": 161241653481,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:26:04Z"
+      },
+      "codecov/patch": {
+        "id": 161247680781,
+        "kind": "check_run",
+        "state": "pass",
+        "completed_at": "2026-12-27T17:40:38Z"
+      }
+    },
+    "strict_pr": {
+      "id": 52144757989,
+      "pull_request": 524,
+      "source_revision": "680599e2e5807e7caafdfe6858801863353f60da",
+      "checks": 44,
+      "artifact_id": 17990837923,
+      "artifact_sha256": "010e516b3ca0fa064e54301105b9c166ef479500bff7b5e10435de8e77f6e449",
+      "receipt_sha256": "f29cac4d43af6d08ba436852495661c104e95c0c549266a6222401a4364870d2",
+      "source_tree_sha256": "34fabf6f735f609bfbb117d7600ba22ec1bcc57a59865015c4d229ad4d0b0ed7",
+      "native_hook": {
+        "base": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "candidate": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+        "tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+        "replay_commit": "95304d4a0865f36949de85032bbcce5396e077c7",
+        "hook_passed": true
+      },
+      "status": "passed"
+    },
+    "strict_main": {
+      "id": 52150970589,
+      "source_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "checks": 44,
+      "artifact_id": 17993646738,
+      "artifact_sha256": "017c18d70271670fd68d07cbc26cc32dc56b0ab6c3221d0011a072c2611d6c80",
+      "receipt_sha256": "89837a01845a915152e6901bcbf2363a2230b3eb6775f216284a43091443f60b",
+      "source_tree_sha256": "34fabf6f735f609bfbb117d7600ba22ec1bcc57a59865015c4d229ad4d0b0ed7",
+      "status": "passed"
+    }
+  },
+  "work_package_id": "WP-T07-PERFORMANCE-RUST-01",
+  "evidence": {
+    "pull_request": {
+      "provider": {
+        "repository": "edithatogo/rare-venomics",
+        "repository_id": 1467227964,
+        "id": 52144757983,
+        "workflow": ".github/workflows/native-methylaid-qc.yml",
+        "event": "pull_request",
+        "head": "680599e2e5807e7caafdfe6858801863353f60da",
+        "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+        "created": "2026-12-27T17:25:16Z",
+        "started": "2026-12-27T17:25:16Z",
+        "updated": "2026-12-27T17:30:37Z",
+        "attempt": 1,
+        "jobs": [
+          {
+            "name": "native-methylaid-qc",
+            "id": 161241653272,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "authenticated_source_files": {
+        "scripts/tests/performance_harness_canary.py": "15ab6b3456e75ed6ff7205fc2545fc981eadf6d1daac6c74d66970281d2980d3",
+        "scripts/tests/performance_update.py": "738f565d5de44ab5c45d8e9a5d2894b445bf5d15ebd41fcc5a1765319b5ec9fb",
+        "conductor/performance-harness.json": "27dc1044dd3f41463e7ff733a8fc9306e9f59e813d1b4f0a2f7a3678cf07a4a1",
+        "conductor/performance-harness-trial.json": "7013ef1eeba15043cda92ce5bed32f453e0a6ef26c5ca1b1ef1c5177e9ff10c8",
+        ".github/workflows/native-methylaid-qc.yml": "6f6a010b20ca888031867fdf9861efdcc98ab264b335e2165ddf6fa1777d56f9"
+      },
+      "records": {
+        "screen": {
+          "workflow_run": 52144757983,
+          "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "head": "680599e2e5807e7caafdfe6858801863353f60da",
+          "event": "pull_request",
+          "artifact_id": 17990870021,
+          "archive_sha256": "ec83d4266b0ffcb3882022568888995d50af390d00b11544a9c77e197e7057dc",
+          "members": 33,
+          "kind": "screen",
+          "technical_positions": 2,
+          "original_input_count": 1,
+          "source_files": 4,
+          "native_restorations": 2,
+          "screen_sha256": "50bc6af25454d91f7dab91a6fc9338abf4a2a3cb3f2bfadf2f1a70d5730ff710",
+          "sample_admission": false,
+          "scientific_admission": false,
+          "production_default_changed": false,
+          "upgrade": {
+            "additional_blocks": 0,
+            "attempt_id": "github-52144757983-1",
+            "checks": [
+              {
+                "evaluation_sha256": "1462170084df54d0aa2afc25077489cbfe7861a0b66112d8751e18e784b35685",
+                "observation_sha256": "c35fd37236b6916002af06ec4b43ba99654a05eaab2c3a64d281b8edec3d7932",
+                "pin_sha256": "b8826cc098537e111f4cf07fd90fea7d348b1a7c9e7a5a5b3a51f08b4393b246",
+                "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+                "status": "passed",
+                "step": "original"
+              },
+              {
+                "coverage_sha256": "9fbe11db358003dda01d563fd6eaeba66235e6649536fdc14de72ef210df316e",
+                "evaluation_sha256": "1462170084df54d0aa2afc25077489cbfe7861a0b66112d8751e18e784b35685",
+                "invocations": 8,
+                "observation_sha256": "c35fd37236b6916002af06ec4b43ba99654a05eaab2c3a64d281b8edec3d7932",
+                "pin_sha256": "67a7017368566eba2fe85085a586b5ecf6302235b40761e91090f8dcc9aa9dfb",
+                "rejected_controls": [
+                  "missing_required_stages",
+                  "zero_work_stage"
+                ],
+                "revision": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
+                "status": "passed",
+                "step": "trial"
+              },
+              {
+                "evaluation_sha256": "1462170084df54d0aa2afc25077489cbfe7861a0b66112d8751e18e784b35685",
+                "observation_sha256": "c35fd37236b6916002af06ec4b43ba99654a05eaab2c3a64d281b8edec3d7932",
+                "pin_sha256": "b8826cc098537e111f4cf07fd90fea7d348b1a7c9e7a5a5b3a51f08b4393b246",
+                "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+                "status": "passed",
+                "step": "restored"
+              }
+            ],
+            "default_changed": false,
+            "observation_sha256": "c35fd37236b6916002af06ec4b43ba99654a05eaab2c3a64d281b8edec3d7932",
+            "performance_acceptance": false,
+            "run_id": "sha256:4245f38b5e2fb6510f3e99d6970a753fac6d5d440104f4b8db0a581bf85e962a",
+            "schema_version": 1,
+            "scientific_admission": false,
+            "scope": "Single-block replay of the verified synthetic A/A canary. No command execution or new elapsed observation.",
+            "source_revision": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+            "speedup_claim": false
+          },
+          "artifact_name": "meth-qc-summary-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "archive_bytes": 21613,
+          "expires_at": "2027-01-10T17:30:34Z"
+        },
+        "native": {
+          "workflow_run": 52144757983,
+          "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "head": "680599e2e5807e7caafdfe6858801863353f60da",
+          "event": "pull_request",
+          "artifact_id": 17990630628,
+          "archive_sha256": "65d49e46a54d06afd5986ff1870939f787c422dc0653d5320b6712cf5788009a",
+          "members": 8,
+          "kind": "native",
+          "exit_code": 0,
+          "artifact_name": "native-methylaid-qc-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "archive_bytes": 3868,
+          "expires_at": "2027-01-10T17:30:33Z"
+        },
+        "canary": {
+          "workflow_run": 52144757983,
+          "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "head": "680599e2e5807e7caafdfe6858801863353f60da",
+          "event": "pull_request",
+          "artifact_id": 17989717872,
+          "archive_sha256": "1b96ab3b242e5ee993118349c2e2aec006b8ad1cb96f72cda09198ee09b8a14b",
+          "members": 15,
+          "kind": "canary",
+          "checked_artifacts": 11,
+          "invocations": 8,
+          "decision": "inconclusive",
+          "acceptance_authorized": false,
+          "artifact_name": "performance-canary-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+          "archive_bytes": 17096,
+          "expires_at": "2027-01-10T17:30:32Z"
+        }
+      },
+      "member_sha256": {
+        "artifact-hashes.json": "422cab9cd361df3c2c65632136dcbfd257d3417cf5ebf478f9ac978b9ae37303",
+        "attempt.json": "0ac3aac502c0384071f04a79c1f26945c1c4c75f06288389fa07ab462e26b234",
+        "environment.json": "3eccd791b044ed99b727a098df065ce2ab281f297add0abe69618a02314a25d3",
+        "evaluation.json": "91d7af815ca13f6c1d63da8e314b1213d161f7c7203f40c6d62e45158d90dc2f",
+        "oracle-binding.json": "571b433a1ee17f0375e3795e52328d2765a3b6319a657e1f6ef836404c188eb1",
+        "parameters.json": "5474f3a76cecd8ffb2bc9071981756dbcf0ded1106e2fd8b32b72a564a81bb90",
+        "plan.json": "fab2fe6fc75fd306e853548614fecfd7994272f5c331a9d93b37bd9211d5cb41",
+        "producer-pin.json": "7ba3e363ceee444ed6b06d5edaecd3e228b0b1f4cc519d3f43cd1d63e3eb27e3",
+        "protocol.json": "a5b2b24b86b7334cb7b6e2c960608745c407537362db53f9b06b96f41fb6032d",
+        "raw-receipt.json": "f66a8dd286032fe8992358a6d57aa19a073187eedad99297144355915fd95962",
+        "receipt.json": "21e2ebb134ee68167e16533dfff00c49fc0144c9565121d7724431d1817bc3e4",
+        "research-definition.json": "6086761f390a14989f8b667140fed0ebda6fc98f743c3a76b539f96d7bd87389",
+        "research-run.json": "918cd8d48a53b2391064711730fedadea7a1d8fd112eb97d2e3bad91b0b65727",
+        "research-verification.json": "c1e4d9575c8dd565b5a814d36e1bba597dd599dc8665178367bf892550a6cd31",
+        "source-closure.json": "031c860634bd36c22ad5463ff2ac5f9e0fa785f16b2f56f94873bdbadc229ac0"
+      },
+      "evaluation_receipt_sha256": "40fd85760684df8f0c2cb1067a3a70a04b0f952d82ed5447a9f7615d1f62aae7",
+      "synthetic_replay_reproduced": true,
+      "performance_acceptance": false,
+      "scientific_admission": false,
+      "production_update_authorised": false
+    },
+    "push": {
+      "provider": {
+        "repository": "edithatogo/rare-venomics",
+        "repository_id": 1467227964,
+        "id": 52150970576,
+        "workflow": ".github/workflows/native-methylaid-qc.yml",
+        "event": "push",
+        "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+        "created": "2026-12-27T18:16:02Z",
+        "started": "2026-12-27T18:16:02Z",
+        "updated": "2026-12-27T18:21:11Z",
+        "attempt": 1,
+        "jobs": [
+          {
+            "name": "native-methylaid-qc",
+            "id": 161261558187,
+            "conclusion": "success"
+          }
+        ]
+      },
+      "authenticated_source_files": {
+        "scripts/tests/performance_harness_canary.py": "15ab6b3456e75ed6ff7205fc2545fc981eadf6d1daac6c74d66970281d2980d3",
+        "scripts/tests/performance_update.py": "738f565d5de44ab5c45d8e9a5d2894b445bf5d15ebd41fcc5a1765319b5ec9fb",
+        "conductor/performance-harness.json": "27dc1044dd3f41463e7ff733a8fc9306e9f59e813d1b4f0a2f7a3678cf07a4a1",
+        "conductor/performance-harness-trial.json": "7013ef1eeba15043cda92ce5bed32f453e0a6ef26c5ca1b1ef1c5177e9ff10c8",
+        ".github/workflows/native-methylaid-qc.yml": "6f6a010b20ca888031867fdf9861efdcc98ab264b335e2165ddf6fa1777d56f9"
+      },
+      "records": {
+        "screen": {
+          "workflow_run": 52150970576,
+          "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "event": "push",
+          "artifact_id": 17993056842,
+          "archive_sha256": "b55de1760c2a6a607677fbc3e33744b678ac629db8a85ab4150766391d927ca0",
+          "members": 33,
+          "kind": "screen",
+          "technical_positions": 2,
+          "original_input_count": 1,
+          "source_files": 4,
+          "native_restorations": 2,
+          "screen_sha256": "5278366f5f7e1c6039242355caf01e1666071a5aee63fc3a50b35da45a691aac",
+          "sample_admission": false,
+          "scientific_admission": false,
+          "production_default_changed": false,
+          "upgrade": {
+            "additional_blocks": 0,
+            "attempt_id": "github-52150970576-1",
+            "checks": [
+              {
+                "evaluation_sha256": "0df836137d7ba21bcf0d11ec3232a555dcb25464ac5c045f6b80f2ca787cd96f",
+                "observation_sha256": "44c711f9049f5d9aed1699cdc5c9933b33a3f3c21d8393b570f043c619f16839",
+                "pin_sha256": "b8826cc098537e111f4cf07fd90fea7d348b1a7c9e7a5a5b3a51f08b4393b246",
+                "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+                "status": "passed",
+                "step": "original"
+              },
+              {
+                "coverage_sha256": "a07f49ec1078a9e0b31ecd87e614ccf7a4d72b1133791909c885dd9af57f1eb6",
+                "evaluation_sha256": "0df836137d7ba21bcf0d11ec3232a555dcb25464ac5c045f6b80f2ca787cd96f",
+                "invocations": 8,
+                "observation_sha256": "44c711f9049f5d9aed1699cdc5c9933b33a3f3c21d8393b570f043c619f16839",
+                "pin_sha256": "67a7017368566eba2fe85085a586b5ecf6302235b40761e91090f8dcc9aa9dfb",
+                "rejected_controls": [
+                  "missing_required_stages",
+                  "zero_work_stage"
+                ],
+                "revision": "17dd98be1b5e9851b19c79e0b6d622bd420e1992",
+                "status": "passed",
+                "step": "trial"
+              },
+              {
+                "evaluation_sha256": "0df836137d7ba21bcf0d11ec3232a555dcb25464ac5c045f6b80f2ca787cd96f",
+                "observation_sha256": "44c711f9049f5d9aed1699cdc5c9933b33a3f3c21d8393b570f043c619f16839",
+                "pin_sha256": "b8826cc098537e111f4cf07fd90fea7d348b1a7c9e7a5a5b3a51f08b4393b246",
+                "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+                "status": "passed",
+                "step": "restored"
+              }
+            ],
+            "default_changed": false,
+            "observation_sha256": "44c711f9049f5d9aed1699cdc5c9933b33a3f3c21d8393b570f043c619f16839",
+            "performance_acceptance": false,
+            "run_id": "sha256:0d63653a43ae5294df7b3bb826c4c8ee18ef7233133de1361e7fa58260021987",
+            "schema_version": 1,
+            "scientific_admission": false,
+            "scope": "Single-block replay of the verified synthetic A/A canary. No command execution or new elapsed observation.",
+            "source_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+            "speedup_claim": false
+          },
+          "artifact_name": "meth-qc-summary-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "archive_bytes": 21618,
+          "expires_at": "2027-01-10T18:21:06Z"
+        },
+        "canary": {
+          "workflow_run": 52150970576,
+          "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "event": "push",
+          "artifact_id": 17992886910,
+          "archive_sha256": "ca3ca1f0721b3efbb34ff5f744319546f597fa25dc05fb8c7ddac13572a53857",
+          "members": 15,
+          "kind": "canary",
+          "checked_artifacts": 11,
+          "invocations": 8,
+          "decision": "inconclusive",
+          "acceptance_authorized": false,
+          "artifact_name": "performance-canary-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "archive_bytes": 17084,
+          "expires_at": "2027-01-10T18:21:04Z"
+        },
+        "native": {
+          "workflow_run": 52150970576,
+          "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "event": "push",
+          "artifact_id": 17992384469,
+          "archive_sha256": "2482bdd28f32ae6c352f2ed03e441dde3205c2b5d94390b43704e4cc0569a846",
+          "members": 8,
+          "kind": "native",
+          "exit_code": 0,
+          "artifact_name": "native-methylaid-qc-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+          "archive_bytes": 3867,
+          "expires_at": "2027-01-10T18:21:05Z"
+        }
+      },
+      "member_sha256": {
+        "artifact-hashes.json": "c1a084bf5750199dc7f8ebe6e4bfd5b31885393418b917919f24522683ce6c78",
+        "attempt.json": "a99f226654106da0b0e6709181867d5125d0d349ec367aa19935994af24b4f7c",
+        "environment.json": "388d51510fcb2ebf7d53b64ff23ca6fbc8f32020af473f1afcf19a095f8a170b",
+        "evaluation.json": "ee3032ee838f8bccc7a85959fb393630cb6f68d6e742ef2cfd07bfc1a8ddf446",
+        "oracle-binding.json": "571b433a1ee17f0375e3795e52328d2765a3b6319a657e1f6ef836404c188eb1",
+        "parameters.json": "8dd1637e3cedccc2dfef6a6639d4f4bedda07f13ffddff9240d308725e7a36a4",
+        "plan.json": "c456ef5435dee55b8709edc0585ffe4fb1f06c5c37256a78e84a0e81773209ae",
+        "producer-pin.json": "7ba3e363ceee444ed6b06d5edaecd3e228b0b1f4cc519d3f43cd1d63e3eb27e3",
+        "protocol.json": "a5b2b24b86b7334cb7b6e2c960608745c407537362db53f9b06b96f41fb6032d",
+        "raw-receipt.json": "5dac0ef53a5dcd8d7f9232e3cf22f99eb60e314af307a28bd54c33c588fec716",
+        "receipt.json": "46456c99048c22ab01f857ce4579696899a738c66fa0424a84d9fab54a9bd5ed",
+        "research-definition.json": "1404bc3000d85108be69d2a698ba3fe0d356675126b1e15fa11d2836b419caa0",
+        "research-run.json": "24336ad6d898043438a0243d8dccdec8d7f2839eef8f2ec2607f67fd085e39d0",
+        "research-verification.json": "bb240aedec13bbf00ccb939e1cb9fe62a9ac6e76d25ad19d885736cd831cc244",
+        "source-closure.json": "acd3c04c6eed480d3a4f0b6d674cec1e58cec158539ee4780eb71becd908bb42"
+      },
+      "evaluation_receipt_sha256": "7fcb2add90d431d6533ae4df3595717a4b6945ae15443d98a709bc25da9cfe8f",
+      "synthetic_replay_reproduced": true,
+      "performance_acceptance": false,
+      "scientific_admission": false,
+      "production_update_authorised": false
+    }
+  },
+  "replay_scope": "One synthetic A/A block per run. Replay the same input under the original, trial and restored evaluator. Each replay reproduced the three decisions and both rejected controls. The two blocks have distinct run and source identities. Neither contributes a new calendar observation.",
+  "additional_qualified_days": 0,
+  "production_pin_updated": false,
+  "method_acceptance": false,
+  "performance_acceptance": false,
+  "scientific_admission": false,
+  "publication": false
+}
