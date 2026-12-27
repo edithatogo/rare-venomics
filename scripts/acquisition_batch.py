@@ -39,6 +39,21 @@ PMC_SUPPLEMENTS = {
 }
 
 
+EXACT_TRANSFER_CODES = frozenset(
+    {"response_route", "response_status", "content_length_invalid", "byte_budget", "time_budget"}
+)
+
+
+class ExactTransferError(ValueError):
+    """Expose a fixed transport category without provider strings."""
+
+    def __init__(self, code: str) -> None:
+        if code not in EXACT_TRANSFER_CODES:
+            raise ValueError("invalid exact transfer category")
+        super().__init__(code)
+        self.error_code = code
+
+
 def digest(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
@@ -303,8 +318,21 @@ def download(
     batch: Batch,
     *,
     observations: list[Record] | None = None,
+    exact_size_restart: bool = False,
 ) -> str:
     """Bound URL, bytes, elapsed time and retries; do not emit source contents."""
+    if type(exact_size_restart) is not bool or (
+        exact_size_restart
+        and (
+            batch.batch_id != "pxd016503-object-recovery"
+            or batch.adapter != "fixed-pride-object"
+            or type(source.expected_bytes) is not int
+            or source.expected_bytes <= 0
+            or source.expected_bytes > batch.limits["max_object_bytes"]
+            or batch.limits["retries"] != 1
+        )
+    ):
+        raise ValueError("exact restart requires the fixed bounded object")
     maximum = source.expected_bytes or batch.limits["max_object_bytes"]
     deadline = time.monotonic() + batch.limits["timeout_seconds"]
     handler = BioStudiesRedirect(source) if batch.adapter == "pmc-supplements" else NoRedirect()
@@ -319,6 +347,14 @@ def download(
     offset = 0
     for attempt in range(batch.limits["retries"] + 1):
         observation: Record = {"number": attempt + 1, "received_bytes": 0}
+        attempt_started = time.monotonic() if exact_size_restart else 0.0
+        if exact_size_restart:
+            observation.update(
+                response_status=None,
+                response_content_length=None,
+                elapsed_milliseconds=0,
+                outcome="started",
+            )
         if observations is not None:
             observations.append(observation)
         request: str | urllib.request.Request = source.url
@@ -331,9 +367,22 @@ def download(
                 request, timeout=min(120, batch.limits["timeout_seconds"])
             ) as response:
                 effective_url = response.geturl()
+                if exact_size_restart:
+                    status = response.getcode()
+                    if type(status) is not int or not 100 <= status <= 599:
+                        raise ExactTransferError("response_status")
+                    observation["response_status"] = status
+                    length = response.getheader("Content-Length")
+                    if length is not None:
+                        length = length.strip()
+                        if not length.isascii() or not length.isdecimal() or len(length) > 20:
+                            raise ExactTransferError("content_length_invalid")
+                        observation["response_content_length"] = int(length)
                 if effective_url != source.url and not (
                     isinstance(handler, BioStudiesRedirect) and handler.allows(effective_url)
                 ):
+                    if exact_size_restart:
+                        raise ExactTransferError("response_route")
                     raise ValueError("source response differs")
                 if response.getcode() == 200:
                     # A server may ignore Range and send a complete replacement.
@@ -346,28 +395,62 @@ def download(
                     or response.getheader("Content-Range")
                     != f"bytes {offset}-{maximum - 1}/{maximum}"
                 ):
+                    if exact_size_restart:
+                        raise ExactTransferError("response_status")
                     raise ValueError("source response differs")
+                if exact_size_restart and observation["response_content_length"] not in (
+                    None,
+                    maximum,
+                ):
+                    observation["outcome"] = "declared_length_mismatch"
+                    raise IncompleteRead(b"", maximum)
                 size = offset
                 with target.open("ab" if offset else "xb") as output:
-                    while chunk := response.read(CHUNK):
+                    while chunk := response.read(
+                        min(CHUNK, maximum - size + 1) if exact_size_restart else CHUNK
+                    ):
                         observation["received_bytes"] += len(chunk)
                         size += len(chunk)
                         if size > maximum or time.monotonic() > deadline:
+                            if exact_size_restart:
+                                raise ExactTransferError(
+                                    "byte_budget" if size > maximum else "time_budget"
+                                )
                             raise ValueError("transfer exceeds byte or time budget")
                         output.write(chunk)
+                if exact_size_restart and size != maximum:
+                    raise IncompleteRead(b"", maximum - size)
                 if resumable and size < maximum and attempt < batch.limits["retries"]:
                     raise IncompleteRead(b"", maximum - size)
+            if exact_size_restart:
+                observation["outcome"] = "complete"
             return effective_url
+        except ExactTransferError as exc:
+            observation["outcome"] = exc.error_code
+            raise
         except (OSError, IncompleteRead) as exc:
-            if study and isinstance(exc, urllib.error.HTTPError):
+            if exact_size_restart:
+                if observation["outcome"] == "started":
+                    observation["outcome"] = (
+                        "short_response"
+                        if isinstance(exc, IncompleteRead)
+                        else "socket_timeout"
+                        if isinstance(exc, TimeoutError)
+                        else "http_error"
+                        if isinstance(exc, urllib.error.HTTPError)
+                        else "transport_error"
+                    )
+                if isinstance(exc, urllib.error.HTTPError):
+                    observation["response_status"] = exc.code
+            if (study or exact_size_restart) and isinstance(exc, urllib.error.HTTPError):
                 exc.close()
             if (
                 attempt == batch.limits["retries"]
                 or time.monotonic() >= deadline
-                or (isinstance(exc, IncompleteRead) and not resumable)
+                or (isinstance(exc, IncompleteRead) and not (resumable or exact_size_restart))
             ):
                 raise
-            if study and isinstance(exc, urllib.error.HTTPError):
+            if (study or exact_size_restart) and isinstance(exc, urllib.error.HTTPError):
                 if exc.code not in (408, 429, 500, 502, 503, 504):
                     raise
                 # Leave explicit long or date-based provider holds to a later run.
@@ -385,6 +468,13 @@ def download(
                 offset = target.stat().st_size
                 if offset >= maximum:
                     raise
+        finally:
+            if exact_size_restart:
+                observation["elapsed_milliseconds"] = max(
+                    0, int((time.monotonic() - attempt_started) * 1000)
+                )
+                if observation["outcome"] == "started":
+                    observation["outcome"] = "interrupted"
     raise ValueError("retry budget did not permit acquisition")
 
 

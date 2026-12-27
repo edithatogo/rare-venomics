@@ -24,10 +24,15 @@ which remain pending. The accepted source proposal's 31 paths are preserved
 exactly in this integration. The historical 23-object study release and preceding
 PXD016503/MTBLS9306 review and manifest bytes are unchanged.
 
-| Accepted source record | Git blob | SHA256 |
-| --- | --- | --- |
-| file-release-review.json | `014da1977b27cc58320ffbc73193976bc66bc6c0` | `b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51` |
-| release-map.json | `e624046b93338175bd778bc3a57611e400dbd8cc` | `6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a` |
+| Source record | file-release-review.json |
+| --- | --- |
+| Git blob | `014da1977b27cc58320ffbc73193976bc66bc6c0` |
+| SHA256 | `b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51` |
+
+| Source record | release-map.json |
+| --- | --- |
+| Git blob | `e624046b93338175bd778bc3a57611e400dbd8cc` |
+| SHA256 | `6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a` |
 
 ## Source scope and individual measurements
 
@@ -45,13 +50,19 @@ qualification download was repeated to prepare this increment.
 
 The retained run context is explicit:
 
-| Measurement context | Verified originals selected here | Retained overall context |
-| --- | ---: | --- |
-| Initial run 51887104092, attempt 1 | 59 | Failed run/jobs; 105 initial original attempts failed |
-| Checkpoint 51908937384, attempt 1 | 41 | Individually successful jobs in a cancelled run |
-| Continuation 51930415568, attempt 1 | 10 | Individually successful jobs in a cancelled run |
-| Final run 51932579042, attempt 1 | 53 | Individually successful jobs in a failed run |
-| Retry 51932579042, attempt 2 | 1 | Individually successful retry |
+| Context | Run / attempt | Verified originals | Overall outcome |
+| --- | --- | ---: | --- |
+| Initial | 51887104092 / 1 | 59 | Failed |
+| Checkpoint | 51908937384 / 1 | 41 | Cancelled |
+| Continuation | 51930415568 / 1 | 10 | Cancelled |
+| Final | 51932579042 / 1 | 53 | Failed |
+| Retry | 51932579042 / 2 | 1 | Successful retry |
+
+The initial run and jobs failed; 105 initial original attempts failed.
+Checkpoint and continuation originals came from individually successful jobs
+in cancelled runs. The final run's selected originals came from individually
+successful jobs in a failed run. The last original came from an individually
+successful retry.
 
 The source record also retains the two later failed attempts. The validator joins
 each successful original to its actual run, attempt, artifact, job and selector.

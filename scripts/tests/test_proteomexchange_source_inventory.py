@@ -974,7 +974,6 @@ class IproxMetadataTests(unittest.TestCase):
         self.assertTrue(observation["prior_display_size_conflict"])
 
 
-
 class IproxReceivingTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory(prefix="iprox header fixture ")

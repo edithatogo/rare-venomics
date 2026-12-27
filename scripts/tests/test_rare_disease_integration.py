@@ -20,7 +20,7 @@ import studies_orchestrator as orchestration
 ROOT = batch.ROOT
 CATALOGUE = (
     ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
 )
 # Historical whole-release evidence seeds an explicitly synthetic current-plan
 # fixture below. It remains unchanged and is never a fresh Hub observation.

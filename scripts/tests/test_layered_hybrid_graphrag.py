@@ -28,8 +28,8 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertFalse(snap["scientific_admission"])
         sources = snap["layers"]["layer_0_provenance"]["nodes"]
         received = [node for node in sources if "received_silver" in node]
-        self.assertEqual(len(received), 4)
-        self.assertEqual(len({n["received_silver"]["publication_run_id"] for n in received}), 4)
+        self.assertEqual(len(received), 5)
+        self.assertEqual(len({n["received_silver"]["publication_run_id"] for n in received}), 5)
         for ref in lhg.sfl.received_publications(ROOT).values():
             assert ref is not None
             manifests = ref.get("source_manifests")
@@ -113,6 +113,8 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
 
     def test_provenance_binds_every_reviewed_source(self) -> None:
         plan = lhg.sfl.plan_silver_layers(ROOT)
+        with self.assertRaisesRegex(ValueError, "Missing reviewed Silver"):
+            lhg._provenance(ROOT, {**plan, "received_proteomics": None})
         name = "received_pgx_reference"
         ref = plan[name]
         sources = ref["source_manifests"]

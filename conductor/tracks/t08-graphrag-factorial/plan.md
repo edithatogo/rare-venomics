@@ -115,14 +115,14 @@ scientific and external certification acceptance remain distinct.
   The [public catalogue evaluation](../../../research/qualification/public-graphrag-relevance-2026-12-23/README.md)
   covers metadata and file links. It leaves biological relevance, numerical
   validation and clinical use open.
-- [ ] Publish and independently receive immutable HF Parquet/index snapshots;
-  verify actual DuckDB Silver queries and bounded remote reads in hosted
-  execution. Existing Bronze HTTP range checks and metadata hybrid queries
-  do not establish this Silver acceptance.
-  The [four publication records](../../../research/qualification/silver-multimodality-2026-12-26/README.md#4-public-silver-receipts-in-the-graph)
-  cover 13 Parquet tables. Check the public addresses on the metadata
-  snapshot before historical results enter Layer 3. A successful count can
-  use footer metadata. Keep the mapping, method and sample holds above.
+- [~] Publish and independently receive immutable HF Parquet and index
+  snapshots. Verify actual DuckDB Silver queries and bounded remote reads
+  in hosted execution. The [five publication records][silver-reads] cover
+  16 tables. Compare the exact graph, signatures, counts and logged GET
+  ranges before historical results enter Layer 3. A pass covers metadata
+  only. Keep the mapping, method and sample holds above.
+
+[silver-reads]: ../../../research/qualification/silver-multimodality-2026-12-26/README.md#how-to-verify-a-run
 
 ## Phase 3 — Modular workflow architecture (`T00.modular_workflows`)
 
@@ -267,8 +267,8 @@ immutable Hub revision `b7f2229cf78d78644087c0ac40074fa8e7da0734` (release
 `silver-prot-bothrops-ddd40a2a4ac22ed7bb999c90e3`). All 7/7 remote objects and
 DuckDB 2.0.1 `hf://` query parity (`1,302` rows, `14` samples, `93` isoforms,
 `13` families, `0` Control or participant rows, nullable `uniprot_accession`)
-are recorded in [proteomics receiving][prot-recv]. `GraphRAG` snapshot and
-`receive_plan.py` remain unchanged in this PR.
+are recorded in [proteomics receiving][prot-recv]. PR #509 left the graph
+and its reader unchanged.
 
 Both receiving-main read-only RV-A1 canary executions (`52055570390` on
 `0bab8cf` and `52080559402` on `4eba5f9`) verified `GSE191274` with
@@ -279,3 +279,13 @@ Both receiving-main read-only RV-A1 canary executions (`52055570390` on
 [prot-run]: https://github.com/edithatogo/rare-venomics/actions/runs/52084566052
 [prot-recv]: ../../../research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json
 [rva1-recv]: ../../../research/qualification/searchright-catalogue-2026-12-18/rv-a1-canary-receiving-2026-12-27.json
+
+## 27 December public Silver readback
+
+Layer 0 now binds five receipts to seven Bronze manifests. The Gold
+catalogue requires all 16 observed table counts and byte totals. The
+metadata key includes the reviewed ranges and the code that checks them.
+Before claiming reuse, verify the exact main run, the published immutable
+catalogue and a second run with the same key. Count a zero-shard run only
+when it reconstructs all 41 eligible metadata receipts. The 450 scientific
+holds and the source inventory requirements remain in force.

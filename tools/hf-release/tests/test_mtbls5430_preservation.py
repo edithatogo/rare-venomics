@@ -309,9 +309,7 @@ class GroupedRawPreservationTests(GroupedRawPreservationFixture):
             with self.subTest(source=source_id):
                 self.grouped_coverage = copy.deepcopy(original)
                 row = next(
-                    row
-                    for row in self.grouped_coverage["records"]
-                    if row["source_id"] == source_id
+                    row for row in self.grouped_coverage["records"] if row["source_id"] == source_id
                 )
                 row["inventory"]["unresolved"] = "changed"
                 self.assert_grouped_rejected()

@@ -61,8 +61,8 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/studies_orchestrator.py run --mode "$REQUESTED_MODE" \
             --hub-inventory "$inventory" --out "$output" \
-            --catalogue research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json \
-            --catalogue-sha256 b092c22b26b126961b409f4ba99728c4d53b2d349d6e8064993f5a725d582ccd
+            --catalogue research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json \
+            --catalogue-sha256 6285f70b77a67b02d34275e12c1c0cddafdf91c298f6ab0bca867a539c8092eb
       - name: Seal and receive the public graph and study output manifest
         if: always()
         shell: bash

@@ -48,30 +48,21 @@ class TestDatasetBackupInventory(unittest.TestCase):
             "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad",
         )
         previous = {row["source_id"]: row for row in json.loads(historical.read_bytes())["records"]}
-        pxd = json.loads(coverage_path.with_name("coverage-2026-12-27.json").read_bytes())
-        predecessor = {row["source_id"]: row for row in pxd["records"]}
         first_raw = json.loads(
-            coverage_path.with_name("coverage-pxd016503-mtbls9306-2026-12-27.json").read_bytes()
+            coverage_path.with_name("coverage-mtbls9306-raw-first-2026-12-27.json").read_bytes()
         )
         first_stage = {row["source_id"]: row for row in first_raw["records"]}
         remaining = json.loads(
-            coverage_path.with_name(
-                "coverage-pxd016503-mtbls9306-all-raw-2026-12-27.json"
-            ).read_bytes()
+            coverage_path.with_name("coverage-mtbls9306-raw-all-2026-12-27.json").read_bytes()
         )
         remaining_stage = {row["source_id"]: row for row in remaining["records"]}
         self.assertEqual(len(rows), 18)
         self.assertEqual(rows.keys(), previous.keys())
-        self.assertEqual(rows.keys(), predecessor.keys())
         self.assertEqual(sum(len(row["files"]) for row in previous.values()), 31)
-        self.assertEqual(sum(len(row["files"]) for row in predecessor.values()), 44)
-        self.assertEqual(sum(len(row["files"]) for row in first_stage.values()), 79)
-        self.assertEqual(sum(len(row["files"]) for row in remaining_stage.values()), 104)
-        self.assertEqual(sum(len(row["files"]) for row in rows.values()), 268)
-        for key, row in predecessor.items():
-            if key != "PXD016503":
-                self.assertEqual(row, previous[key])
-        for stage, prior in ((first_stage, predecessor), (remaining_stage, first_stage)):
+        self.assertEqual(sum(len(row["files"]) for row in first_stage.values()), 66)
+        self.assertEqual(sum(len(row["files"]) for row in remaining_stage.values()), 91)
+        self.assertEqual(sum(len(row["files"]) for row in rows.values()), 255)
+        for stage, prior in ((first_stage, previous), (remaining_stage, first_stage)):
             self.assertEqual(stage.keys(), prior.keys())
             for key, row in stage.items():
                 if key != "MTBLS9306":
@@ -82,11 +73,11 @@ class TestDatasetBackupInventory(unittest.TestCase):
         for key, row in rows.items():
             if key != "MTBLS5430":
                 self.assertEqual(row, remaining_stage[key])
-            if key not in ("PXD016503", "MTBLS9306", "MTBLS5430"):
+            if key not in ("MTBLS9306", "MTBLS5430"):
                 self.assertEqual(row, previous[key])
         mouse = rows["MTBLS9306"]
         self.assertEqual(len(first_stage["MTBLS9306"]["files"]), 45)
-        self.assertEqual(first_stage["MTBLS9306"]["files"][:10], predecessor["MTBLS9306"]["files"])
+        self.assertEqual(first_stage["MTBLS9306"]["files"][:10], previous["MTBLS9306"]["files"])
         self.assertEqual(len(mouse["files"]), 70)
         self.assertEqual(mouse["files"][:45], first_stage["MTBLS9306"]["files"])
         self.assertEqual(mouse["state"], "pending")
@@ -102,9 +93,11 @@ class TestDatasetBackupInventory(unittest.TestCase):
         self.assertIn("contact TXT", grouped["inventory"]["unresolved"])
         complete = rows["PXD016503"]["inventory"]["complete"]
         self.assertIs(type(complete), bool)
+        self.assertFalse(complete)
+        self.assertEqual(rows["PXD016503"], previous["PXD016503"])
         self.assertEqual(rows["PXD016503"]["state"], "complete" if complete else "pending")
         self.assertEqual(rows["PXD016503"]["inventory"]["expected_files"], 13 if complete else None)
-        self.assertEqual(len(rows["PXD016503"]["files"]), 13)
+        self.assertEqual(len(rows["PXD016503"]["files"]), 0)
         self.assertEqual(summary["pending_envenomation_sources"], 17 - int(complete))
         self.assertEqual(summary["envenomation_source_count"], 18)
         self.assertEqual(summary["unresolved_envenomation_sources"], 18 - int(complete))
@@ -121,8 +114,8 @@ class TestDatasetBackupInventory(unittest.TestCase):
     def test_real_repository_audit_and_plan(self) -> None:
         summary = dbi.audit_backup_inventory(ROOT)
         self.assertEqual(summary["hub_repository"], "edithatogo/rare-omics-atlas")
-        self.assertGreaterEqual(summary["total_registered_releases"], 68)
-        self.assertGreaterEqual(summary["unpiped_release_count"], 44)
+        self.assertGreaterEqual(summary["total_registered_releases"], 67)
+        self.assertGreaterEqual(summary["unpiped_release_count"], 43)
         self.assertEqual(summary["core_dataset_count"], 29)
         self.assert_current_source_counts(summary)
         self.assertEqual(summary["envenomation_coverage_path"], dbi.archive.COVERAGE_PATH)
@@ -438,9 +431,8 @@ class TestDatasetBackupInventory(unittest.TestCase):
 
     def test_ordered_transitions_reject_rebound_other_source_decision(self) -> None:
         for filename in (
-            "coverage-2026-12-27.json",
-            "coverage-pxd016503-mtbls9306-2026-12-27.json",
-            "coverage-pxd016503-mtbls9306-all-raw-2026-12-27.json",
+            "coverage-mtbls9306-raw-first-2026-12-27.json",
+            "coverage-mtbls9306-raw-all-2026-12-27.json",
             Path(dbi.archive.COVERAGE_PATH).name,
         ):
             with self.subTest(coverage=filename), tempfile.TemporaryDirectory() as tmp:
@@ -472,11 +464,7 @@ class TestDatasetBackupInventory(unittest.TestCase):
                     if record["evidence"] == selected["evidence"]:
                         record["evidence_sha256"] = digest
                 path.write_text(json.dumps(coverage), encoding="utf-8")
-                expected = (
-                    "PXD transition changes another source"
-                    if filename == "coverage-2026-12-27.json"
-                    else "coverage evidence digest differs"
-                )
+                expected = "coverage evidence digest differs"
                 with self.assertRaisesRegex(ValueError, expected):
                     dbi._envenomation_coverage(root, relative)
 

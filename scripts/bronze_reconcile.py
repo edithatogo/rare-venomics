@@ -477,7 +477,16 @@ def source_preservation_deposits(
     rows = index(coverage["records"], "source_id")
     transitions: dict[str, Record] = {}
     grouped, raw = rows.get("MTBLS5430"), rows.get("MTBLS9306")
-    if grouped is not None and grouped["evidence"] == external.MTBLS5430_REVIEW_PATH:
+    if grouped is not None and grouped["evidence"] == external.MTBLS5430_RAW_ONLY_REVIEW_PATH:
+        row = grouped
+        receive = external.mtbls5430_raw_only_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_REMAINING_RAW_ONLY_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_remaining_raw_only_transition
+    elif raw is not None and raw["evidence"] == external.MTBLS9306_RAW_ONLY_REVIEW_PATH:
+        row = raw
+        receive = external.mtbls9306_raw_only_transition
+    elif grouped is not None and grouped["evidence"] == external.MTBLS5430_REVIEW_PATH:
         row = grouped
         receive = external.mtbls5430_transition
     elif raw is not None and raw["evidence"] == external.MTBLS9306_REMAINING_REVIEW_PATH:
@@ -1441,7 +1450,11 @@ def article_listings(root: Path, ref: Record, fixed: Record, pins: dict[str, str
         additions = row.get("study_inventory", {})
         new_articles = additions.get("article", {}).get("selected", 0)
         deposit = row.get("deposit_preservation", {}).get("selected", 0)
-        n = row["qualified_files"] - sum(group["selected"] for group in additions.values()) - deposit
+        n = (
+            row["qualified_files"]
+            - sum(group["selected"] for group in additions.values())
+            - deposit
+        )
         state = item["status"]
         if not readback.same(item["previously_qualified"], n):
             raise ValueError("registered attachment count changed")

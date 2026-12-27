@@ -13,7 +13,7 @@ Record = dict[str, Any]
 CATALOGUE_PATH = "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
 COVERAGE_PATH = (
     "research/qualification/envenomation-archive-2026-12-18/"
-    "coverage-pxd016503-mtbls9306-mtbls5430-2026-12-27.json"
+    "coverage-metabolights-raw-2026-12-27.json"
 )
 MTBLS9306_REVIEW_PATH = (
     "research/qualification/envenomation-archive-2026-12-18/"
@@ -28,6 +28,19 @@ MTBLS5430_REVIEW_PATH = (
     "mtbls5430-raw-inventory-review-2026-12-27.json"
 )
 MTBLS5430_RELEASE_MAP_SHA256 = "6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a"
+MTBLS9306_RAW_ONLY_REVIEW_PATH = (
+    "research/qualification/envenomation-archive-2026-12-18/"
+    "mtbls9306-raw-only-inventory-review-2026-12-27.json"
+)
+MTBLS9306_REMAINING_RAW_ONLY_REVIEW_PATH = (
+    "research/qualification/envenomation-archive-2026-12-18/"
+    "mtbls9306-raw-only-remaining-inventory-review-2026-12-27.json"
+)
+MTBLS5430_RAW_ONLY_REVIEW_PATH = (
+    "research/qualification/envenomation-archive-2026-12-18/"
+    "mtbls5430-raw-only-inventory-review-2026-12-27.json"
+)
+MTBLS5430_ACTIVE_MAP_SHA256 = "eb43b336c46998b988546ec4f6fe212abc1df5768d0f799314868f937249ec65"
 BATCH_LIMIT = 4_000_000_000
 # The manual publisher may select only these reviewed, preservation-only manifests.
 # This also pins any notice and metadata in the batches, not just original files.
@@ -37,23 +50,22 @@ HOSTED_MANIFESTS = {
     "2026-12-18-envenomation-omics-intake": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
     "2026-12-25-pmc-supplements": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
     "2026-12-26-bronze-inventory": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
-    "2026-12-27-pxd016503-originals": "3ab35d6852652c698465b6025637ac0b207c15bbb078a4aee8701eb6247d5b8c",
-    "2026-12-27-mtbls9306-raw-originals": "2afad425c227cb25e0572eb9241639a00f6e069f359696db8eca691d11017f9b",
-    "2026-12-27-mtbls9306-raw-remaining": "378d25dfaaa58ec7924d031421f17c20824dd0c1f8bbe7c56f2db094edf5a8e4",
-    "2026-12-27-mtbls5430-raw-batch-03": "bca7212ce449b1da1ed96b5e626b91fd2f7e9d442be76e22210676164b848b61",
-    "2026-12-27-mtbls5430-raw-batch-04": "d846ad72f45fd1eb878ea7eadea9b54f310f7bd7e49c693836fc4d8157236e9c",
-    "2026-12-27-mtbls5430-raw-batch-05": "2f33724ba9671a254edf24ecd0b855ccf442e8cf2444d8caecf43b1acbc17dcb",
-    "2026-12-27-mtbls5430-raw-batch-06": "f88e95498121635d677ff0474fb6bd72e16245400d8f5e5fe9146e763a28cc5e",
-    "2026-12-27-mtbls5430-raw-batch-07": "2284c53723d020fa2503a5bd2eceda27517a8e1975704e8982a723f81be1837e",
-    "2026-12-27-mtbls5430-raw-batch-08": "d1995289b0b4ae349ad1d129a1d01fd7bbd615627b240517711086ca420e1be9",
-    "2026-12-27-mtbls5430-raw-batch-09": "d2afc78c7cb80efa434ee33f548411421f7785735e48bc82985194929ce84e1c",
-    "2026-12-27-mtbls5430-raw-batch-10": "8f8c558a56f8104e2b56a24d8e0c4217a741ed4fbc2ff871c5b5930565085da9",
-    "2026-12-27-mtbls5430-raw-batch-11": "105f07edd6a73cbd273cccdcf92e57eb6b667c3612c84a777622730d4c877153",
-    "2026-12-27-mtbls5430-raw-batch-12": "45e8d99f06db277d7be9e95c6f6cc32d4ad539f913d935ea15e0759da21157e2",
-    "2026-12-27-mtbls5430-raw-batch-13": "11c2d64a0761d857c7f781e763b8829ef0ab3c603b86279fa70075fc39037981",
-    "2026-12-27-mtbls5430-raw-batch-14": "b700866539f7467b963d459fa91cc92655504536f822ee20b80bdc09913c45f6",
-    "2026-12-27-mtbls5430-raw-batch-15": "37fce310ca0cbfd437d105738b1d51106efdcecc1bec0ad1e7afaa47f57f0268",
-    "2026-12-27-mtbls5430-raw-batch-16": "e06413368d6a3199a0028c768532e8b9b00b32af63b6770e8b492444749e28e5",
+    "2026-12-27-mtbls9306-raw-originals": "bac7efed898ef82c586b6457a67ffda8e2786ed5b38acbf82c88225fcd26167a",
+    "2026-12-27-mtbls9306-raw-remaining": "548592352c1d1c78e55c713632c55f7896b35ea138013cdbbfa1684ff06a0c86",
+    "2026-12-27-mtbls5430-raw-batch-03": "c6e895851959516829242340883f994261ac3f3d04ca0f947d2a31f5a504505d",
+    "2026-12-27-mtbls5430-raw-batch-04": "869d67dfeee8005237ebbfeaf60a3d723e81613a6043a764a302a9725f21f8ab",
+    "2026-12-27-mtbls5430-raw-batch-05": "33556983a5c5b40e3f57a3420b2a905a2f587cae40932d3db9579571218c8a06",
+    "2026-12-27-mtbls5430-raw-batch-06": "6d067ee22fbb36d95f89d4978ff1015cce7bba8687d4e97e1201e9b90398f3cc",
+    "2026-12-27-mtbls5430-raw-batch-07": "7485cbbf73e533a578b773697ac6bd6c371b9db1fb322fb843c3529045b84470",
+    "2026-12-27-mtbls5430-raw-batch-08": "e5770ee8fa499ebc79ddc521b3c12d0570d3777c5e438c2c86df4e5cdd7a6085",
+    "2026-12-27-mtbls5430-raw-batch-09": "ec6bbc54bfb86e4ef37a55404132babf9e3301562abca47e4b3f7fd960423d5f",
+    "2026-12-27-mtbls5430-raw-batch-10": "f5f9999736a0345773caa1261b08c80574a113e8834a15320edacbbf61572c09",
+    "2026-12-27-mtbls5430-raw-batch-11": "650dc54d050d404945cd4de56fb7818126706c32508ab0f87faa28ac43322115",
+    "2026-12-27-mtbls5430-raw-batch-12": "83bad9fbe84326e266121e785cd14b08ae8965e0833bf2812e65aa4fcb9b0000",
+    "2026-12-27-mtbls5430-raw-batch-13": "c6d0047411019b83ba2749774a741246b19411b99c972b0ffbc07ecca8149ccb",
+    "2026-12-27-mtbls5430-raw-batch-14": "dedf33ef79640f81944d87c7d899080afd64c9b02f94d6e7a800dd45f73e8e8a",
+    "2026-12-27-mtbls5430-raw-batch-15": "325207eca7e2a3a58eb77563547742d22c92835f8fc3961af321909f763d3099",
+    "2026-12-27-mtbls5430-raw-batch-16": "f197aa667756fca2600d373d0dd4395ab37733e3ab3200b7a9c8f9a57cd02303",
 }
 SOURCE_KINDS = {"source_archive", "external_source"}
 
@@ -428,7 +440,8 @@ def pxd016503_transition(
             size = declaration["source_size_bytes"]
             checksum = measurement(seen, size, "file_bytes_at_cleanup")
             require(
-                seen["source_record_sha256"] == declaration["source_record_sha256"]
+                seen["source_record_sha256"]
+                == declaration["source_record_sha256"]
                 == original["review_binding"]["source_record_sha256"]
                 == approved["source_record_sha256"]
                 and seen["source_file_category"] == declaration["source_file_category"]
@@ -615,8 +628,27 @@ def mtbls9306_remaining_transition(
     return _mtbls9306_raw_transition(root, coverage, review, remaining=True)
 
 
+def mtbls9306_raw_only_transition(
+    root: Path, coverage: list[Record], review: Record
+) -> tuple[Record, list[str]]:
+    """Receive the fixed first RAW tranche without selecting unqualified PXD originals."""
+    return _mtbls9306_raw_transition(root, coverage, review, remaining=False, raw_only=True)
+
+
+def mtbls9306_remaining_raw_only_transition(
+    root: Path, coverage: list[Record], review: Record
+) -> tuple[Record, list[str]]:
+    """Receive the fixed second RAW tranche after its RAW-only first predecessor."""
+    return _mtbls9306_raw_transition(root, coverage, review, remaining=True, raw_only=True)
+
+
 def _mtbls9306_raw_transition(
-    root: Path, coverage: list[Record], review: Record, *, remaining: bool
+    root: Path,
+    coverage: list[Record],
+    review: Record,
+    *,
+    remaining: bool,
+    raw_only: bool = False,
 ) -> tuple[Record, list[str]]:
     """Share the exact per-file checks between two independently frozen source decisions."""
     import pipeline
@@ -663,6 +695,23 @@ def _mtbls9306_raw_transition(
             "Whole-source completeness remains unproven. Three article attachments "
             "are selected separately; the remaining article hold is unchanged."
         )
+    if raw_only:
+        prior_path = (
+            "research/qualification/envenomation-archive-2026-12-18/"
+            + (
+                "coverage-mtbls9306-raw-first-2026-12-27.json"
+                if remaining
+                else "coverage-2026-12-26.json"
+            )
+        )
+        record_type = (
+            "mtbls9306_remaining_raw_only_preservation_transition"
+            if remaining
+            else "mtbls9306_raw_only_preservation_transition"
+        )
+    manifest_status = (
+        "source_qualified_awaiting_publication" if raw_only else "received_public_preservation"
+    )
     paths: list[str] = []
 
     def require(condition: bool, message: str) -> None:
@@ -722,13 +771,32 @@ def _mtbls9306_raw_transition(
         ),
         "RAW transition changes another source or its predecessor",
     )
-    if remaining:
+    predecessor: Record | None
+    if raw_only:
         require(
-            old[source_id]["evidence"] == MTBLS9306_REVIEW_PATH,
+            review.get("unqualified_pxd_state_unchanged") is True,
+            "RAW-only transition must preserve the unqualified PXD source",
+        )
+    if remaining:
+        first_review_path = MTBLS9306_RAW_ONLY_REVIEW_PATH if raw_only else MTBLS9306_REVIEW_PATH
+        require(
+            old[source_id]["evidence"] == first_review_path,
             "RAW second tranche lacks its exact first-tranche predecessor",
         )
-        prior_review = pipeline.load_json(pub.local_path(root, MTBLS9306_REVIEW_PATH).read_bytes())
-        predecessor, _ = mtbls9306_transition(root, previous_rows, prior_review)
+        prior_review = pipeline.load_json(pub.local_path(root, first_review_path).read_bytes())
+        if raw_only:
+            predecessor, _ = mtbls9306_raw_only_transition(root, previous_rows, prior_review)
+        else:
+            predecessor, _ = mtbls9306_transition(root, previous_rows, prior_review)
+    elif raw_only:
+        require(
+            review["prior_coverage"]["sha256"]
+            == "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad"
+            and sum(len(row["files"]) for row in previous_rows) == 31
+            and old["PXD016503"]["files"] == [],
+            "RAW-only preservation requires the exact historical unselected PXD baseline",
+        )
+        predecessor = None
     else:
         pxd_review = pipeline.load_json(
             pub.local_path(root, old["PXD016503"]["evidence"]).read_bytes()
@@ -780,7 +848,7 @@ def _mtbls9306_raw_transition(
     pub.validate_manifest(manifest)
     require(
         manifest["release_id"] == release_id
-        and manifest["preparation_status"] == "received_public_preservation"
+        and manifest["preparation_status"] == manifest_status
         and review["manifest"]["sha256"] == HOSTED_MANIFESTS[release_id]
         and len(manifest["objects"]) == count + 1
         and all(
@@ -877,7 +945,21 @@ def _mtbls9306_raw_transition(
 def mtbls5430_transition(
     root: Path, coverage: list[Record], review: Record
 ) -> tuple[Record, list[str]]:
-    """Receive the exact fourteen original RAW groups after both MTBLS9306 tranches."""
+    """Retain the historical PXD-dependent grouped-source qualification contract."""
+    return _mtbls5430_transition(root, coverage, review, raw_only=False)
+
+
+def mtbls5430_raw_only_transition(
+    root: Path, coverage: list[Record], review: Record
+) -> tuple[Record, list[str]]:
+    """Receive the exact grouped originals after both RAW-only source transitions."""
+    return _mtbls5430_transition(root, coverage, review, raw_only=True)
+
+
+def _mtbls5430_transition(
+    root: Path, coverage: list[Record], review: Record, *, raw_only: bool
+) -> tuple[Record, list[str]]:
+    """Share unchanged source and whole-file group checks between exact predecessor paths."""
     import pipeline
     import publisher as pub
 
@@ -886,6 +968,24 @@ def mtbls5430_transition(
     prior_path = (
         "research/qualification/envenomation-archive-2026-12-18/"
         "coverage-pxd016503-mtbls9306-all-raw-2026-12-27.json"
+    )
+    if raw_only:
+        prior_path = (
+            "research/qualification/envenomation-archive-2026-12-18/"
+            "coverage-mtbls9306-raw-all-2026-12-27.json"
+        )
+    predecessor_path = (
+        MTBLS9306_REMAINING_RAW_ONLY_REVIEW_PATH if raw_only else MTBLS9306_REMAINING_REVIEW_PATH
+    )
+    record_type = (
+        "mtbls5430_grouped_raw_only_preservation_transition"
+        if raw_only
+        else "mtbls5430_grouped_preservation_transition"
+    )
+    map_path = directory + ("publication-map.json" if raw_only else "release-map.json")
+    map_sha = MTBLS5430_ACTIVE_MAP_SHA256 if raw_only else MTBLS5430_RELEASE_MAP_SHA256
+    manifest_status = (
+        "source_qualified_awaiting_publication" if raw_only else "received_public_preservation"
     )
     paths: list[str] = []
 
@@ -917,7 +1017,7 @@ def mtbls5430_transition(
         return pipeline.load_json(raw)
 
     require(
-        review.get("record_type") == "mtbls5430_grouped_preservation_transition"
+        review.get("record_type") == record_type
         and type(review.get("schema_version")) is int
         and review["schema_version"] == 1
         and review.get("source_id") == source_id
@@ -940,25 +1040,50 @@ def mtbls5430_transition(
         len(current) == 18
         and current.keys() == old.keys()
         and all(same(row, current[key]) for key, row in old.items() if key != source_id)
-        and old["MTBLS9306"]["evidence"] == MTBLS9306_REMAINING_REVIEW_PATH
+        and old["MTBLS9306"]["evidence"] == predecessor_path
         and same(
             review["source_catalogue"],
             {"path": CATALOGUE_PATH, "sha256": previous["catalogue_sha256"]},
         ),
         "Grouped RAW transition changes another source or its predecessor",
     )
-    prior_review = pipeline.load_json(
-        pub.local_path(root, MTBLS9306_REMAINING_REVIEW_PATH).read_bytes()
-    )
-    predecessor, _ = mtbls9306_remaining_transition(root, previous_rows, prior_review)
+    prior_review = pipeline.load_json(pub.local_path(root, predecessor_path).read_bytes())
+    if raw_only:
+        predecessor, _ = mtbls9306_remaining_raw_only_transition(root, previous_rows, prior_review)
+    else:
+        predecessor, _ = mtbls9306_remaining_transition(root, previous_rows, prior_review)
     require(
         review["file_review"]["sha256"]
         == "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51"
-        and review["release_map"]["sha256"] == MTBLS5430_RELEASE_MAP_SHA256,
+        and review["release_map"]["sha256"] == map_sha,
         "Grouped RAW approved source decision or release map differs",
     )
     approval = receive(review["file_review"], directory + "file-release-review.json")
-    release_map = receive(review["release_map"], directory + "release-map.json")
+    release_map = receive(review["release_map"], map_path)
+    if raw_only:
+        require(
+            review.get("unqualified_pxd_state_unchanged") is True
+            and release_map.get("record_type") == "fixed_original_batch_publication_map"
+            and release_map.get("status") == "source_qualified_awaiting_publication"
+            and release_map["original_source_proposal"]["sha256"] == MTBLS5430_RELEASE_MAP_SHA256,
+            "RAW-only grouped publication lacks its exact original source proposal",
+        )
+        original_map = receive(
+            release_map["original_source_proposal"], directory + "release-map.json"
+        )
+        require(
+            same(
+                [
+                    {key: value for key, value in group.items() if key != "manifest"}
+                    for group in pipeline.records(release_map["groups"])
+                ],
+                [
+                    {key: value for key, value in group.items() if key != "manifest"}
+                    for group in pipeline.records(original_map["groups"])
+                ],
+            ),
+            "RAW-only publication changes an original group, order, notice or byte bound",
+        )
     require(
         approval["source_id"] == source_id
         and approval["decision"]
@@ -989,8 +1114,7 @@ def mtbls5430_transition(
     require(
         review["source_adoption"]["reviewer"] == "/root"
         and review["source_adoption"]["decision"] == "approved_exact_final_adoption"
-        and review["source_adoption"]["source_commit"]
-        == "b8d3ff797dee0cfa60e89a94b91181e30390ec9c"
+        and review["source_adoption"]["source_commit"] == "b8d3ff797dee0cfa60e89a94b91181e30390ec9c"
         and review["source_adoption"]["hosted_execution_claimed"] is False,
         "Grouped RAW source adoption lacks its completed independent review",
     )
@@ -1089,7 +1213,7 @@ def mtbls5430_transition(
         ]
         require(
             manifest["release_id"] == release_id
-            and manifest["preparation_status"] == "received_public_preservation"
+            and manifest["preparation_status"] == manifest_status
             and group["manifest"]["sha256"] == HOSTED_MANIFESTS[release_id]
             and same(
                 manifest["source_review"],
@@ -1337,7 +1461,25 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
     grouped_target = records.get("MTBLS5430")
     raw_target = records.get("MTBLS9306")
     target = records.get("PXD016503")
-    if grouped_target is not None and grouped_target["evidence"] == MTBLS5430_REVIEW_PATH:
+    if grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH:
+        _, bound = mtbls5430_raw_only_transition(
+            root, list(records.values()), evidence[grouped_target["evidence"]]
+        )
+        paths.extend(bound)
+    elif (
+        raw_target is not None
+        and raw_target["evidence"] == MTBLS9306_REMAINING_RAW_ONLY_REVIEW_PATH
+    ):
+        _, bound = mtbls9306_remaining_raw_only_transition(
+            root, list(records.values()), evidence[raw_target["evidence"]]
+        )
+        paths.extend(bound)
+    elif raw_target is not None and raw_target["evidence"] == MTBLS9306_RAW_ONLY_REVIEW_PATH:
+        _, bound = mtbls9306_raw_only_transition(
+            root, list(records.values()), evidence[raw_target["evidence"]]
+        )
+        paths.extend(bound)
+    elif grouped_target is not None and grouped_target["evidence"] == MTBLS5430_REVIEW_PATH:
         _, bound = mtbls5430_transition(
             root, list(records.values()), evidence[grouped_target["evidence"]]
         )

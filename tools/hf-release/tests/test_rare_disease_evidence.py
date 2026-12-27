@@ -35,7 +35,7 @@ HUB_PARENT = "d" * 40
 HUB_COMMIT = "e" * 40
 CATALOGUE = (
     evidence.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
 )
 
 

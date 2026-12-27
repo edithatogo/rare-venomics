@@ -1,0 +1,376 @@
+{
+  "schema_version": 2,
+  "review_id": "t08-bounded-silver-metadata-2026-12-27",
+  "candidate_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+  "candidate_revision_scope": "Base of the engineering review. The initial and revised indexes precede the layout and intake corrections. The final source list below excludes the panel record and package handoff.",
+  "scope": "Public storage metadata, immutable publication identity, declared HTTP ranges and Gold cache integrity. No participant content, mapping or scientific analysis.",
+  "execution_mode": "Three independent read-only Codex agent contexts inspected the first two common indexes. A fourth reviewed the administrative records and layout change. The catalogue and metadata reviewers rechecked the two-file intake correction. Same model family. Exact model build unavailable. The integrator ran the synthetic loopback controls. No reviewer ran a hosted job.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "agent": "/root/footer_audit",
+      "actual": true,
+      "read_only": true,
+      "scope": "DuckDB and HTTP traces"
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/catalogue_audit",
+      "actual": true,
+      "read_only": true,
+      "scope": "Provenance, contributor identity and exclusions"
+    },
+    {
+      "role_id": "R05",
+      "agent": "/root/metadata_audit",
+      "actual": true,
+      "read_only": true,
+      "scope": "Cross-review of Gold cache, schema and graph consistency"
+    },
+    {
+      "role_id": "R06",
+      "agent": "/root/governance_review",
+      "actual": true,
+      "read_only": true,
+      "scope": "Package handoff preview, documentation and footer field correction"
+    }
+  ],
+  "evidence": {
+    "initial_base": "43940f84ddb10a487c51e3c16087279de9330faf",
+    "initial_tree": "ce00274fc05ea1092bad7d078ba7bb6dd52bf6a0",
+    "reviewed_tree": "947ab1a3e0689fbc8e75f5968dd2932311798d5a",
+    "post_review_edit": {
+      "path": "research/medallion-layout.md",
+      "sha256": "b4821d77339107ea686c4f2c39c5fe9ef0e7872bde3f15ae44dd1da5a675531c",
+      "description": "The current layout guide carries the catalogue and compatibility updates. The dated Gold guide stays as received. The administrative review also corrected the field name for the three footer lengths."
+    },
+    "first_index_sha256": "a9f8d657518de6b175f4cfc3f88d368aac555eb65673a1ab8a440fa868d55fef",
+    "reviewed_index_sha256": "d9cdc0c60a833735bc8aef951fa7f1c2bbae372a9c213b5af99d7ddd5d1249b2",
+    "files": [
+      {
+        "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "sha256": "d02160366cbe6e8a1da753f97297338ef6328d7f506e3f8f5bba76565e1326a5",
+        "size": 29184
+      },
+      {
+        "path": "conductor/dependencies.json",
+        "sha256": "1a1cc9d1605db3c2da2d62a0a909131c1096c9bac956aec962e3de4606b082c1",
+        "size": 104636
+      },
+      {
+        "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "sha256": "7540d03b1e71d276031eb9011ec570dce0dcbf932f46a0c64ac48ff0d7f30ac7",
+        "size": 18587
+      },
+      {
+        "path": "research/medallion-layout.md",
+        "sha256": "ca129705a3b0653e6c0aa4118be2ee1e3f7d922bc029c0e496aca31621a05dc3",
+        "size": 19160
+      },
+      {
+        "path": "research/qualification/medallion-gold-2026-12-26/README.md",
+        "sha256": "4718c601c71128c8a108ad3ba0220e248c59c93ac9251c5ec537f3254c0e418e",
+        "size": 7882
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/README.md",
+        "sha256": "5781373a5a7551143f8d3c26449ab721de826bd666037ee516ad06914a09633f",
+        "size": 6461
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
+        "sha256": "48cefe10d79180f263241419b3998ed28b1db85b6b7fd1f707b1f8b2dcad8ebf",
+        "size": 417
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+        "sha256": "06ebd16244999cfbc32288780c32617cc0271fc2bb43181a36947149dc2ae493",
+        "size": 6541
+      },
+      {
+        "path": "research/qualification/silver-multimodality-2026-12-26/test_receive_plan.py",
+        "sha256": "67087e9eb254a69028b40b9f2edc4ad6c6f1387340b8a3a1887a519a84153f6e",
+        "size": 8235
+      },
+      {
+        "path": "scripts/factorial_pipeline.py",
+        "sha256": "bb47f7dde11af9fc9d55ee48ff9678f4ab6b97fb17b144027e0b05bbdf2c1038",
+        "size": 39451
+      },
+      {
+        "path": "scripts/gold_result_index.py",
+        "sha256": "9a4897f990be19d417adb763fdd14ce6cfb3f939d8270aeb0781c3f3bae91c2f",
+        "size": 25059
+      },
+      {
+        "path": "scripts/medallion_gold.py",
+        "sha256": "1ac0bcf2699fe81fd4ff1bdd6949a7ab4e98c3cf59052f0d968c5f3e7121ef84",
+        "size": 39702
+      },
+      {
+        "path": "scripts/silver_feature_lake.py",
+        "sha256": "0f15b7e2f82349df62b96f885182a5892fc03a30d6a0c1894e7122913ff1ece2",
+        "size": 35159
+      },
+      {
+        "path": "scripts/tests/test_factorial_pipeline.py",
+        "sha256": "abf9c84f592dee42279f93259bab826a97a1277fa69a0b45bf1af1fafc4ed43d",
+        "size": 31705
+      },
+      {
+        "path": "scripts/tests/test_graphrag_snapshot.py",
+        "sha256": "d30552e0bc0353e8b8a3d69cf1f227361ab2bcf2d248ef0ad81242c6b381487c",
+        "size": 32248
+      },
+      {
+        "path": "scripts/tests/test_layered_hybrid_graphrag.py",
+        "sha256": "46432c2e20b1ede8b10ba60a82e92c1bc14d8c783637158d2a85be0329cf81d9",
+        "size": 31159
+      },
+      {
+        "path": "scripts/tests/test_medallion_gold.py",
+        "sha256": "ad753f55683e0f25a556c17ba456fdfb29a6707490f9e19b1ccda1c6b547b87d",
+        "size": 28951
+      },
+      {
+        "path": "scripts/tests/test_silver_feature_lake.py",
+        "sha256": "8c14c2104c18d117504029a5e3367d7a919a9426fbcb24e3e518640df50c0a98",
+        "size": 41989
+      }
+    ],
+    "file_manifest_sha256": "d935dfdb99211133ebe2ec3d734f907e08ba36626e53efed74a81dfa3907b286",
+    "index_rule": "Sorted UTF-8 lines of lowercase SHA-256, two spaces, path and LF.",
+    "local_focused_tests": {
+      "command": "python -B -m unittest test_silver_feature_lake test_layered_hybrid_graphrag test_graphrag_snapshot test_medallion_gold test_modular_workflows test_receive_plan test_gold_result_index test_gold_release test_gold_workflow test_graphrag_workflow test_factorial_pipeline",
+      "runtime": "Python 3.15.2, PyArrow 26.0.1, DuckDB 2.0.1",
+      "tests": 150,
+      "log_sha256": "82d0621c9dc78d2bf9d5d8faf48534818d8ecd44fad6833975d0d1c9b8e22a5b",
+      "negative_controls_rejected": 112,
+      "regression_failures_before_fixes": 13,
+      "regression_failures_after_fixes": 0
+    },
+    "loopback": {
+      "scope": "Invented Parquet tables on loopback with redirects and lower-case range headers. Compared logged GET lengths to server bodies. Missing range support and a changed total failed.",
+      "object_bytes": [
+        724,
+        9168,
+        60085,
+        4487476
+      ],
+      "logged_bytes": [
+        549,
+        561,
+        569,
+        1993
+      ]
+    },
+    "inputs": {
+      "documents": 710,
+      "unchanged_document_list_sha256": "e0dbbdf063c20ee49d9697daf8c03279e6e3c82c284fd9bf22ba62e81edc631f",
+      "unchanged_queries_sha256": "700b672905968df6ae825f23ac97c03a09cc609a98d6940f5a9074423d509165",
+      "selected_addresses_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+      "prior_projections": 4,
+      "received_projections": 5,
+      "previous_publication_review": "research/qualification/silver-multimodality-2026-12-26/receipt-review.json",
+      "new_receipt": "research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json",
+      "new_receipt_sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
+      "trailer_bytes_each": 8,
+      "footer_lengths": [
+        1636,
+        1618,
+        1893
+      ],
+      "trailer_sha256": [
+        "ecb1ff2ee1af2149937a7459e5a77b40dfc5854dd490f89e8526d47dd96d902b",
+        "33e0d60405536dd0fa1ff50f1a367cb485cca2d2c3132155451f52a4ab62624c",
+        "f6a344e7e2bf2eec04484246a051401a7ea86ef93df78a2bc9c9c35a45ea6674"
+      ]
+    },
+    "intake_recheck": {
+      "tree": "eeac73312571ca6799f253aa9635d99472c3cd6f",
+      "index_sha256": "6648359d552fd3069b45b5a64d3d9a8c0a811d2981f4bbe65fe1852131579549",
+      "previous_tree": "4686fe0c3c01c8398a72ae6ba2059d58c7b6325c",
+      "previous_index_sha256": "f41507165e25bb97f9040b86bcb0de8ffef4d1249895707915a559232128fde7",
+      "reviewers": [
+        "/root/catalogue_audit",
+        "/root/metadata_audit"
+      ],
+      "changed_files": [
+        {
+          "path": "scripts/silver_feature_lake.py",
+          "sha256": "68eb4860befc37a1c77bb60bbf4eb630a54fc04df13ff47739708708f090e8e6",
+          "size": 35437
+        },
+        {
+          "path": "scripts/tests/test_silver_feature_lake.py",
+          "sha256": "fcbc357578476fe34c5e2834b58523c8aff649edf7b047e175c3bd6bf773fd3d",
+          "size": 42796
+        }
+      ],
+      "incorrectly_accepted_before": 12,
+      "incorrectly_accepted_after": 0,
+      "malformed_cases": 13,
+      "additional_R06_invalid_cases": 58,
+      "R05_invalid_cases": 77,
+      "tests": 150,
+      "negative_controls_rejected": 112,
+      "log_sha256": "965fd4a375eb5d6fe9ded03a96847ef9b8c3494698cef642985192cc96b2d080",
+      "red_log_sha256": "6fa1986368c77bb6bc7e1dde653f7fb18654a1d0859645052c8513803f0d9415",
+      "final_sources": 17,
+      "final_manifest_sha256": "d7940f333a7318542a53422980fc8f33103a9a2cc866089a7559114585ce5bb3",
+      "manifest_rule": "Use the earlier files list, omit the dated Gold README, substitute the current layout guide and these two corrected files."
+    }
+  },
+  "findings": [
+    {
+      "id": "ranges",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Limit byte claims to observed headers.",
+      "evidence": [
+        "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
+        "research/qualification/silver-multimodality-2026-12-26/test_receive_plan.py",
+        "research/qualification/silver-multimodality-2026-12-26/README.md"
+      ],
+      "observation": "A 206 response could cover a full small file. DuckDB reports the response headers after counting. The reader reviewer accepted 16 valid pairs and rejected 256 simulated variants, including extra GETs and changed lengths.",
+      "interpretation": "Declared response sizes cover successful logged GETs. Unlogged retries and redirects can add traffic.",
+      "recommended_action": "Require both exact ranges and identity encoding. Describe validated lengths and the limits of the measurement. Rechecked with DuckDB 2.0.1 and invented logs.",
+      "status": "resolved"
+    },
+    {
+      "id": "key",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Invalidate the metadata cache when its verifier changes.",
+      "evidence": [
+        "scripts/factorial_pipeline.py",
+        "scripts/gold_result_index.py",
+        "scripts/tests/test_factorial_pipeline.py"
+      ],
+      "observation": "Two reviewers independently reproduced unchanged keys after a review-only change. The separate result inventory did not bind the metadata plan.",
+      "interpretation": "The changed graph already excludes the older catalogue. An isolated future review change could still reuse a previous key.",
+      "recommended_action": "Share the reader inputs between both inventories. The reviewers rechecked six and seven independent input mutations in synthetic plans. Every change invalidated the key.",
+      "status": "resolved"
+    },
+    {
+      "id": "scope",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Require a complete review of the observed set.",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "scripts/tests/test_medallion_gold.py",
+        "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json"
+      ],
+      "observation": "Correct digests could accompany inconsistent byte totals, version or scope. The catalogue reviewer rejected eight malformed reviews after repair.",
+      "interpretation": "The digests protected individual rows but left the summary unconstrained.",
+      "recommended_action": "Recompute all three totals and compare the entire review canonically. Rechecked against the independent 16-table commitments.",
+      "status": "resolved"
+    },
+    {
+      "id": "cache",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Verify graph identity independently of the content ID.",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "scripts/tests/test_medallion_gold.py"
+      ],
+      "observation": "A rehashed manifest could claim a different graph while matching the expected metadata bytes. The reviewer found no stale file reuse.",
+      "interpretation": "An internally consistent ID alone permits a contradictory provenance claim.",
+      "recommended_action": "Require the reconstructed graph revision and snapshot ID. Metadata review accepted the control and rejected both rehashed contradictions and stale files using mocked transport.",
+      "status": "resolved"
+    },
+    {
+      "id": "exclusions",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Keep publication exclusions explicit on future pins.",
+      "evidence": [
+        "scripts/silver_feature_lake.py",
+        "scripts/tests/test_silver_feature_lake.py"
+      ],
+      "observation": "Changing a receipt already failed its checksum. Deliberately replacing the trusted digest could admit a conflicting counter.",
+      "interpretation": "The recorded publication has seven verified objects and zero excluded rows. A future pin still needs the same checks.",
+      "recommended_action": "Check all exclusion counters, object totals and the producing gate. The catalogue reviewer rejected six missing or changed records and seven contradictory re-pins.",
+      "status": "resolved"
+    },
+    {
+      "id": "compatibility",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Account for the additional required integer column.",
+      "evidence": [
+        "scripts/medallion_gold.py",
+        "research/medallion-layout.md"
+      ],
+      "observation": "An in-memory Arrow comparison found that earlier named columns remained readable. Exact schema equality failed.",
+      "interpretation": "Only the five-receipt catalogue includes duckdb_bytes.",
+      "recommended_action": "Check for field presence and use column names across releases. Preserve absent values as unknown. Rechecked with PyArrow 26.0.1.",
+      "status": "resolved"
+    },
+    {
+      "id": "history",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Separate current scope from historical counts.",
+      "evidence": [
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "conductor/dependencies.json"
+      ],
+      "observation": "Before receipt integration the plan described four releases. PR #509 supplied the fifth publication receipt.",
+      "interpretation": "Five reviewed releases account for seven source manifests. This does not grant scientific admission.",
+      "recommended_action": "Update current counts and retain the dated four-release record. The catalogue reviewer checked the merged receipt against the reviewed bytes.",
+      "status": "resolved"
+    },
+    {
+      "id": "intake-counters",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Require exact integer counters, distinct file names and a completed gate with scientific admission false.",
+      "evidence": [
+        "scripts/silver_feature_lake.py",
+        "scripts/tests/test_silver_feature_lake.py"
+      ],
+      "observation": "The pinned original passed. After deliberate re-pinning the earlier reader accepted 12 of 13 invalid variants. Boolean and decimal zeros compared equal to integer zero. Duplicate paths and contradictory gate flags could also pass.",
+      "interpretation": "The existing receipt remained byte-identical. A replacement digest alone cannot validate the meaning of its fields.",
+      "recommended_action": "Check exact types, unique paths and the nested gate. Both reviewers reproduced rejection after correction. The valid catalogue retained both logical digests and the changed source invalidated the synthetic cache key.",
+      "status": "resolved"
+    },
+    {
+      "id": "hosted",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Obtain an actual same-revision hosted receipt.",
+      "evidence": [
+        "research/qualification/silver-multimodality-2026-12-26/README.md",
+        "conductor/tracks/t08-graphrag-factorial/plan.md"
+      ],
+      "observation": "The 150 tests and loopback controls did not exercise the hosted Hub route.",
+      "interpretation": "No current hosted, publication or cache reuse credit follows from this panel.",
+      "recommended_action": "Receive the identified workflow artifacts, remote publication and subsequent matching cache run independently.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "ranges",
+    "key",
+    "scope",
+    "cache",
+    "exclusions",
+    "compatibility",
+    "history",
+    "intake-counters"
+  ],
+  "attempted_falsification": "Replaced ranges, changed pinned inputs in isolation, omitted source records, modified declared totals and rehashed inconsistent cache manifests. Synthetic checks did not use live participant data.",
+  "strongest_alternative_explanation": "A footer can reproduce a count without reading a single data page. A small prefetch can also return the entire file under status 206. Authoritative file identities remain a separate publication check.",
+  "decision": "Accept the corrected engineering scope for hosted verification. Hold execution and publication claims pending their own evidence.",
+  "decision_impact": "No broader milestone, scientific, clinical or biological eligibility change. All 450 scientific decisions stay held.",
+  "limitations": [
+    "R01 to R04 are outside this administrative review. No new cohort, clinical, assay or numerical claim was evaluated.",
+    "Counts cover validated response lengths after successful reads. They exclude transport overhead and any activity absent from the logs.",
+    "No private retention, source completeness, new live read, warm cache or publication was verified by the panel."
+  ],
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

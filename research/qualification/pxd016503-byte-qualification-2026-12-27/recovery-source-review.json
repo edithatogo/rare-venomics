@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pxd016503_object_recovery_source_review",
+  "review_date": "2026-12-27",
+  "source_id": "PXD016503",
+  "prepared_by": "/root/t09_scope_review",
+  "base": {
+    "commit": "252fc24185f4773e37f989402adc0740c42b4a45",
+    "tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+    "receiving_main": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a"
+  },
+  "status": "source_reviewed_pending_final_delta_and_hosted_validation",
+  "scope": "An opt-in bounded recovery of the twelve already reviewed fixed PXD016503 data objects, one per existing hosted job, with the existing fixed README companion. No new source, route, payload, publication or scientific admission.",
+  "observed_failure": {
+    "run_id": 52112616047,
+    "run_attempt": 1,
+    "job_id": 161138893550,
+    "artifact_id": 17978106876,
+    "artifact_size_bytes": 28752,
+    "artifact_sha256": "71cb22aa3e37afe293fd190333f5f2aec9acac01fd9f28d4816114111927ec38",
+    "receipt_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+    "receipt_size_bytes": 157255,
+    "receipt_sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+    "overall_status": "failed",
+    "source_after_error": "current_main_mismatch",
+    "data_outcomes": {
+      "qualified": 1,
+      "size_mismatch": 3,
+      "unexpected_error": 1,
+      "unattempted_time_budget": 7
+    },
+    "companion_qualified": true,
+    "all_temporary_cleanup_reported": true,
+    "receiving_credit": 0,
+    "remote_truncation_cause": "unknown; exception text and per-attempt timings were not retained"
+  },
+  "control_flow_findings": [
+    "The existing helper retries a normal short EOF for supported resumable sources; the fixed PRIDE source was not in that path. Its short file therefore reached the qualifier's size check outside the retry loop.",
+    "The observed one-mebibyte gap between transferred and retained bytes in the unexpected-error row is compatible with the existing post-read/pre-write deadline check. This is an inference, not an identified exception or remote cause.",
+    "The original shared 900-second wall deadline left seven data objects unattempted. Independent fixed-object jobs isolate that budget and preserve separate outcomes.",
+    "The original failed receipt, original twelve-object contract and companion contract remain unchanged and cannot be credited as a successful recovery receipt."
+  ],
+  "implementation": {
+    "helper_mode": "exact_size_restart; keyword-only false by default; accepted only for fixed-pride-object / pxd016503-object-recovery / positive bounded expected size / one retry",
+    "transport": "same existing no-redirect opener; restart from zero; no Range; safe numeric/status/enum diagnostics; short EOF and declared-length mismatch may consume the single retry",
+    "selector": {
+      "workflow_input": "recover_pxd016503_object",
+      "default": "disabled",
+      "choices": [
+        "disabled",
+        "all",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "cli": "--recover-pxd016503-object",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matrix": "fixed literal lookup",
+      "existing_job": "bronze-source-metadata",
+      "max_parallel": 2,
+      "fail_fast": false
+    },
+    "bounds": {
+      "object_deadline_seconds": 480,
+      "companion_deadline_seconds": 60,
+      "retries": 1,
+      "selected_bytes": 1900055265,
+      "max_object_bytes": 279922303,
+      "max_selected_bytes": 4000000000,
+      "reserve_bytes": 2000000000,
+      "existing_job_timeout_minutes": 55
+    },
+    "validation": "All twelve current native rows and the source/project/licence bindings are checked before choosing one fixed object. Exact measured size, fresh SHA256 and separate SHA1 compatibility comparison are required. The provider algorithm remains undeclared.",
+    "receiving": "The new pxd016503_recovery record is distinct from the failed original whole-batch record. Source-before and source-after/current-main guards remain mandatory. Recovery binds the thirteen current source paths plus its exact recovery contract; original failed twelve-path history is preserved.",
+    "cleanup": "Exclusive temporary file, per-attempt transferred-byte accounting, final retained-byte accounting, independent companion result and existing raw-cache cleanup. A cleanup failure cannot produce a qualified object.",
+    "compatibility": "Existing callers, default seven-source enumeration, both existing payload selectors, historical contracts, current-main guards, prior publication data and source-specific rights decisions are retained. Recovery is mutually exclusive with the two existing payload modes.",
+    "coupled_pin": "Only CURRENT_ACQUISITION_SHA256 and its explanatory comment in pmc_supplement_members.py follow the new helper. Historical source bindings and execution receipts remain unchanged."
+  },
+  "actual_ci_repairs": {
+    "run_id": 52115171253,
+    "artifact_id": 17978846516,
+    "artifact_size_bytes": 540559,
+    "artifact_sha256": "c4eee734099bdd85c129482d9e7f35089c36b90eb64146989f60b120ee8c0f2a",
+    "format_diff_blob": "878734569c55fab8680f09a1120198201683b60d",
+    "type_log_blob": "67f4664cc2ab458127b9585a3dcb4646c0727f7e",
+    "changes": "Explicit list[Record] group outcomes and retry observations in the existing PXD021561 qualifier, retaining the same dict/list values and behavior; actual Ruff hunks in its existing tests. The prior two-selector guard is replaced by the required three-selector guard.",
+    "prior_checks": "failed; not reclassified by this authored repair",
+    "other_ci_repairs": "Root and the publication candidate author retain their separately assigned source/test scopes."
+  },
+  "authored_validation": {
+    "acquisition_cases_before": 25,
+    "acquisition_cases_after": 36,
+    "inventory_cases_before": 75,
+    "inventory_cases_after": 89,
+    "added_cases": 25,
+    "tests_removed": 0,
+    "coverage_topics": [
+      "normal short EOF and exact restart",
+      "declared-length mismatch and malformed headers",
+      "permanent and transient HTTP outcomes",
+      "partial first transfer then failing second attempt",
+      "safe numeric diagnostics and no exception-text disclosure",
+      "exact route and bounded byte rejection",
+      "wall alarm interruption, cleanup and restoration",
+      "source selection, current-main before/after and checksum holds",
+      "fixed workflow choices, matrix bounds and disabled defaults",
+      "native receipt/cache integration and cleanup",
+      "existing caller compatibility"
+    ],
+    "execution_performed": false,
+    "formatter_performed": false,
+    "typechecker_performed": false,
+    "project_or_original_requests_performed": false
+  },
+  "independent_review": {
+    "reviewer": "/root/t07_next_ready",
+    "reviewed_commit": "09c14f1de44c1e01e6fa1030e5bc1d3227de05dd",
+    "reviewed_tree": "6031f900baf58018661ecf270bb4d7a9c2b8cbdd",
+    "decision": "approved_subject_to_eight_test_blank_line_corrections",
+    "reviewed_scope": "Exact eight-path delta and seven source bindings; all 3,782 incumbent entries retained; all 25 new authored tests; default compatibility, fixed restart, route, deadline, cleanup, current-main, selection and matrix controls.",
+    "concrete_findings": {
+      "functional": 0,
+      "type_or_binding": 0,
+      "formatting": "Two extra method separators in acquisition tests; four extra method separators and two missing top-level class separators in inventory tests."
+    },
+    "resolution": "Only the eight identified blank-line boundaries changed in the two test files; their exact pins are updated in source_files. Runtime, workflow, contract, limits and existing test logic are unchanged.",
+    "final_delta_verification": "pending",
+    "execution_performed": false
+  },
+  "integration_sequence": [
+    "Receive independent review of these exact blobs.",
+    "Root composes approved source/test changes with the separate RAW-only publication candidate and rebinds its current source inventory and Conductor records.",
+    "Receive applicable exact-tree hosted checks and receiving-main before any recovery qualification.",
+    "Use fixed diagnostic index 3 only if root chooses that bounded next run; evaluate its actual receipt before a broader fixed matrix.",
+    "Do not admit later PXD publication without a separately reviewed complete set of actual successful recovery receipts."
+  ],
+  "source_files": [
+    {
+      "path": "scripts/acquisition_batch.py",
+      "blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+      "size_bytes": 31797,
+      "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+    },
+    {
+      "path": "scripts/tests/test_acquisition_batch.py",
+      "blob": "1a39ea2348633c12923f03774b6bf2fe7170b121",
+      "size_bytes": 50308,
+      "sha256": "43a7853063e573902fe7bcba0ba0380fa126ee56ad530b97a0995973e5c46d3a"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "blob": "0bfddb4d39bc2dbe643270262c2f94ed8dda14b0",
+      "size_bytes": 79744,
+      "sha256": "21be3ab21030c36afcea2832eb31db82fb949a0d80d129c1353fb07a5901d2c1"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "blob": "05881f84361f086193b79f5ce4320a5c253da5c5",
+      "size_bytes": 157584,
+      "sha256": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+      "size_bytes": 22984,
+      "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "blob": "b35317fddb09a8b6d42f478b70cb87526fc34949",
+      "size_bytes": 19733,
+      "sha256": "fbe87737fe7f86a267cac1a9ba900f3e9e71d48909891449da221b03b3a9f8d8"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+      "blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+      "size_bytes": 2533,
+      "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+    }
+  ],
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}

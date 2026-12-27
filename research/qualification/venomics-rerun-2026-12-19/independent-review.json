@@ -11,7 +11,7 @@
     "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
     "scripts/venomics_requalification.py": "ab5c2b43f74e987913d84bf474005bf653f3e2af2bf2fbc9447006217f608bdd",
     "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
-    "tools/hf-release/publisher.py": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
+    "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
     "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
     "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
   },
@@ -80,5 +80,56 @@
     "previous_publisher_sha256": "a728818af70082ae2068b27f070b373ec48b64f57d2581c15f897f43518ea223",
     "publisher_sha256": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
     "receiving_review": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-verified-panel-2026-12-26.json"
+  },
+  "publisher_storage_binding_2026_12_27": {
+    "scope": "Current source identity for storage-only publisher additions and its explicit tuple annotation. No replay input, numerical consumer, interpretation, original freeze, historical output or execution acceptance is changed.",
+    "review_mode": "source_only",
+    "prepared_by": "/root/t09_candidate_review",
+    "record_baseline_revision": "252fc24185f4773e37f989402adc0740c42b4a45",
+    "previous_review_sha256": "168cdb8b4ab5f330b6be5c38ec16a645e891639acac3fb1c190f5fba81d8a455",
+    "previous_bindings_sha256": "468006da0dfcbf0acf7f65c09c2c13fbbd537dfde3253313475325bc4b2ed817",
+    "previous_publisher_sha256": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
+    "publisher": {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676",
+      "size_bytes": 89133,
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
+    },
+    "source_comparison": {
+      "original_source_urls_retained": true,
+      "exact_added_source_urls": 237,
+      "pxd016503_routes": 13,
+      "mtbls9306_routes": 60,
+      "mtbls5430_routes": 164,
+      "all_source_outside_reviewed_url_tuple_unchanged": true,
+      "type_annotation": "tuple[str, ...]",
+      "executable_functions_unchanged": true
+    },
+    "registration_scope": "The 224 individually qualified MetaboLights RAW originals have separate source-reviewed candidate registrations. The 13 PXD016503 data/companion routes remain outside active registration; this record grants no PXD receiving or publication credit.",
+    "storage_source_review": {
+      "candidate_commit": "cf3a2d5fc1162d3bb0ae78280b3d104b2664a9c9",
+      "candidate_tree": "da8c7d6a89c3d0282e8c04d5242ddec8b13be52f",
+      "integration_map_git_blob": "4788e8dd5f8a310887a4bc27677be2f2990c648a",
+      "integration_map_sha256": "1555e8f786ebb92430a183d79bb0b4089049d497643fdb0926f90e6eef3878d3",
+      "independent_source_reviewer": "/root/t09_scope_review",
+      "execution_claimed": false
+    },
+    "auxiliary_verifier": {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9",
+      "size_bytes": 12085,
+      "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da",
+      "reviewed_publisher_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+      "original_baseline_publisher_sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+      "only_reviewed_publisher_pin_changed": true,
+      "added_to_lane_execution_change_set": false
+    },
+    "historical_review_scope": "All earlier reviewer statements and storage amendments retain their own recorded revisions. Their records, original before pins, scientific freezes and complete historical output families are preserved.",
+    "new_scientific_freeze": false,
+    "scientific_admission": false,
+    "numerical_execution_observed": false,
+    "tests_observed": false,
+    "new_execution_acceptance": false,
+    "hosted_checks_and_original_replay_requirements_unchanged": true
   }
 }

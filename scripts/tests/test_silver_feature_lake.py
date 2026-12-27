@@ -50,7 +50,7 @@ class TestSilverFeatureLake(unittest.TestCase):
         plan = sfl.plan_silver_layers(ROOT)
         src = ROOT / sfl.MULTIMODAL_RECEIPT
         record = json.loads(src.read_bytes())
-        self.assertEqual(len(sfl.received_publications()), 4)
+        self.assertEqual(len(sfl.received_publications()), 5)
         self.assertEqual(
             hashlib.sha256(src.read_bytes()).hexdigest(),
             "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332",
@@ -111,7 +111,87 @@ class TestSilverFeatureLake(unittest.TestCase):
         self.assertEqual(cpic["held_unpinned_hgnc_genes"], 16)
         self.assertEqual(plan["received_expression"]["held_no_pinned_entrez_map"], 25035)
         self.assertIn("2026-12-25-cpic-storage", cpic["source_manifests"])
-        self.assertNotIn("received_proteomics", plan)
+
+    def test_fifth_receipt_requires_its_own_source_profile_and_exclusions(self) -> None:
+        ref = sfl.received_publications(ROOT)["received_proteomics"]
+        assert ref is not None
+        path = Path(ref["receipt_path"])
+        receipt = json.loads((ROOT / path).read_bytes())
+        check = receipt["independent_remote_verification"]
+        profile = path.with_name("proteomics-normalization.json")
+        source = "2026-12-11-v02-animal-originals"
+        manifest = Path(f"research/releases/{source}/manifest.json")
+        self.assertEqual(ref["publication_run_id"], 52084566052)
+        self.assertEqual(ref["hub_revision"], "b7f2229cf78d78644087c0ac40074fa8e7da0734")
+        self.assertEqual(ref["normalization_path"], profile.as_posix())
+        self.assertEqual(
+            ref["normalization_id"], hashlib.sha256((ROOT / profile).read_bytes()).hexdigest()
+        )
+        self.assertEqual(
+            ref["source_manifests"],
+            {source: hashlib.sha256((ROOT / manifest).read_bytes()).hexdigest()},
+        )
+        self.assertEqual(ref["objects"], receipt["objects"])
+        self.assertEqual(ref["held_no_pinned_uniprot_map"], 93)
+        self.assertEqual(ref["joined_rows"], 1302)
+        self.assertEqual(check["query"], json.loads((ROOT / profile).read_bytes())["query"])
+        self.assertEqual(
+            {f"{name}.parquet" for name in ref["table_uris"]}, set(check["table_row_counts"])
+        )
+        for key in ("scientific_admission", "participant_measurements", "fresh_execution"):
+            self.assertIs(ref[key], False)
+        for key in ("publication_verified", "remote_read_verified"):
+            self.assertIs(ref[key], True)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertIsNone(sfl.received_publications(root)["received_proteomics"])
+            for file in (path, profile, manifest):
+                (root / file).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / file, root / file)
+            self.assertEqual(sfl.received_publications(root)["received_proteomics"], ref)
+            for file in (path, profile, manifest):
+                (root / file).write_bytes(b"{}")
+                with self.assertRaises(ValueError):
+                    sfl.received_publications(root)
+                shutil.copyfile(ROOT / file, root / file)
+            gate = receipt["strict_gate"]
+            objects = receipt["objects"]
+            malformed = (
+                {"participant_measurements": True},
+                {"scientific_admission": True},
+                {"status": "held"},
+                {"strict_gate": {**gate, "strict_conclusion": "failure"}},
+                {"strict_gate": {**gate, "strict_status": "in_progress"}},
+                {"strict_gate": {**gate, "scientific_admission": True}},
+                {"strict_gate": {**gate, "scientific_admission": 0}},
+                {"objects": objects[:-1]},
+                {"objects": objects[:-1] + [objects[-2]]},
+                {"independent_remote_verification": {**check, "direct_byte_downloads_verified": 6}},
+                {
+                    "independent_remote_verification": {
+                        **check,
+                        "direct_byte_downloads_verified": 7.0,
+                    }
+                },
+                {"independent_remote_verification": {**check, "total_objects": 7.0}},
+                {"independent_remote_verification": {**check, "total_objects": 1}},
+                *(
+                    {"independent_remote_verification": {**check, key: value}}
+                    for key in ("participant_rows", "control_matching_rows", "venom_gland_rows")
+                    for value in (1, False, 0.0)
+                ),
+            )
+            for case, changes in enumerate(malformed):
+                raw = json.dumps({**receipt, **changes}).encode()
+                (root / path).write_bytes(raw)
+                with (
+                    self.subTest(case=case, field=next(iter(changes))),
+                    mock.patch.object(
+                        sfl, "PROTEOMICS_RECEIPT_SHA256", hashlib.sha256(raw).hexdigest()
+                    ),
+                    self.assertRaisesRegex(ValueError, "proteomics"),
+                ):
+                    sfl.received_publications(root)
 
     def test_joint_receipt_requires_both_profiles_and_all_four_manifests(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

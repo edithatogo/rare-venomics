@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from http.client import HTTPException
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from urllib.parse import urlsplit
 
 import acquisition_batch as acquisition
@@ -114,7 +114,7 @@ IPROX_LIMITS = {
     "head_timeout_seconds": 10,
     "total_timeout_seconds": 420,
 }
-IPROX_SPEC = {
+IPROX_SPEC: Record = {
     "project": PROJECT,
     "provider_project": PROVIDER_PROJECT,
     "provider_subproject": "IPX0005955001",
@@ -490,7 +490,7 @@ def require_iprox_source(root: Path, revision: str) -> None:
 
 def parse_iprox_report(raw: bytes) -> list[Record]:
     require(0 < len(raw) <= IPROX_LIMITS["max_object_bytes"], "iProX metadata budget differs")
-    value = json.loads(raw.decode("utf-8"))
+    value: Record = json.loads(raw.decode("utf-8"))
     require(
         isinstance(value, dict)
         and value.get("accession")
@@ -512,7 +512,7 @@ def parse_iprox_report(raw: bytes) -> list[Record]:
         ],
         "iProX public nonhuman project binding differs",
     )
-    files = value.get("dataFiles")
+    files = cast(list[Record], value.get("dataFiles"))
     require(isinstance(files, list) and len(files) == 33, "iProX file count differs")
     for row in files:
         require(
@@ -639,10 +639,11 @@ def receive_iprox_headers(work: Path, receipt: Record) -> None:
             (source,),
             IPROX_LIMITS,
         )
-        receipt["metadata_transport"] = []
+        metadata_transport: list[Record] = []
+        receipt["metadata_transport"] = metadata_transport
         signal.setitimer(signal.ITIMER_REAL, IPROX_LIMITS["timeout_seconds"])
         try:
-            acquisition.download(source, target, batch, observations=receipt["metadata_transport"])
+            acquisition.download(source, target, batch, observations=metadata_transport)
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
         require(
@@ -660,10 +661,11 @@ def receive_iprox_headers(work: Path, receipt: Record) -> None:
         }
         rows = parse_iprox_report(raw)
         receipt["declaration_projection_sha256"] = IPROX_DECLARATIONS_SHA256
-        receipt["files"] = []
+        file_observations: list[Record] = []
+        receipt["files"] = file_observations
         for row in rows:
             observation = iprox_header_observation(row)
-            receipt["files"].append(observation)
+            file_observations.append(observation)
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 observation["failure_type"] = "TotalTimeBudget"
@@ -680,8 +682,8 @@ def receive_iprox_headers(work: Path, receipt: Record) -> None:
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous)
-        observations = receipt.get("files") or []
-        known = [
+        observations = cast(list[Record], receipt.get("files") or [])
+        known: list[int] = [
             row["provider_declared_size_bytes"]
             for row in observations
             if row["status"] == "head_size_received"

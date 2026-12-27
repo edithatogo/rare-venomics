@@ -215,13 +215,9 @@ class RemainingRawPreservationTests(RemainingRawPreservationFixture):
 
     def test_first_tranche_originals_remain_exact_and_payload_sets_stay_distinct(self):
         self.remaining_receive()
-        before = [
-            row for row in self.raw_manifest["objects"] if row["kind"] == "external_source"
-        ]
+        before = [row for row in self.raw_manifest["objects"] if row["kind"] == "external_source"]
         after = [
-            row
-            for row in self.remaining_manifest["objects"]
-            if row["kind"] == "external_source"
+            row for row in self.remaining_manifest["objects"] if row["kind"] == "external_source"
         ]
         self.assertFalse(
             {row["source_url"] for row in before} & {row["source_url"] for row in after}

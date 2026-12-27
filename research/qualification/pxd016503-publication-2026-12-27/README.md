@@ -96,7 +96,8 @@ distinct in the current receipt.
 
 At this PXD-only preparation stage, the archive batch has six releases and
 forty-four selected originals; the wider pipeline has fifty-two registered
-releases. A separately reviewed RAW successor extends that selection. These are registration
+releases. A separately reviewed RAW successor extends that selection.
+These are registration
 and selection counts, not successful publication observations. Existing
 unrelated source, reference and scientific holds remain in force.
 

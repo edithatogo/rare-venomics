@@ -72,10 +72,11 @@
     "Preserve the failed combined Markdown observation (run 52100765996) and the original repair receipts. Normalize only the four observed list markers in the active Bronze receiving guide, refresh its current pin and require new hosted validation; historical reports and source behavior remain unchanged.",
     "Preserve the completed Markdown pass and subsequent spelling findings from run 52101328550. Receive only finite file-scoped literal identifier/expression classifications in the existing spelling configuration, under the root T07 reservation. Preserve historical evidence and functional source bytes, all global dictionaries and scan scope. Require actual hosted validation, and retain the separate upstream HTTP 503 installation failure without weakening verification.",
     "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
-    "Receive PR512's exact native-hook and main results, then independently receive the complete initial PXD016503 data and README byte artifact before main advances. Retain every original failure, source identity, checksum declaration, observed SHA-256 and cleanup outcome; replace pending publication identities only from actual received evidence.",
+    "Retain PR512's separately received native-hook and main results and the complete failed initial PXD016503 data/README artifact. The one successful data object, separately qualified README and seven complete metadata responses are historical observations within an incomplete payload and current-main failure; never relabel them as complete qualification. Keep that original twelve-source-binding receipt immutable. Independently qualified MetaboLights preservation may proceed after its own protected receiving without awaiting unrelated PRIDE recovery.",
     "Register 224 approved RAW originals as the separate 35-file and 25-file MTBLS9306 releases and fourteen original MTBLS5430 inventory groups. Preserve source-specific EMBL-EBI terms, opaque-content limitations, contact-bearing exclusions, original measurement failures and distinct run conclusions. Keep every release below the unchanged 4 GB limit and reuse the existing 2 GB disk reserve, serial publisher, verified-cache cleanup, immutable parent checks and complete readback.",
     "Combine the independently reviewed publication and later source-check implementations on current main, preserving all unrelated entries. Require the actual installed native-hook replay, all applicable protected hosted checks and receiving-main evidence. Any changed SAST source pin or positional finding identity requires its own exact-source review and actual hosted diagnostic; no new scanner exemption or prospective acceptance.",
-    "After receiving, use the existing publisher for the exact selected releases and separately run the default-off PXD021561 byte qualifier and iProX HEAD inspection. Preserve the first PXD016503 twelve-path receipt; later source evidence cannot replace it. A successful workflow, metadata response or HEAD result is not original-byte preservation, full-source completion, rights clearance or scientific admission."
+    "After protected receiving, use the existing publisher for the exact 224 independently qualified MetaboLights RAW additions and verify all immutable remote objects. Separately execute only reviewed default-off PRIDE recovery and iProX HEAD jobs on current main, preserving their exact source contracts and actual outcomes. Receive the complete PXD016503 recovery before any new PXD publication; do not repeat the unchanged bulk qualifier as a substitute. PXD021561 execution must use the independently received shared transfer behavior and its own fixed limits. Metadata, HEAD or workflow success alone cannot establish original-byte preservation, rights, full-source completion or scientific admission.",
+    "Retain the first 101-path publication preflight and all actual failed gates. Resolve the independently observed inactive dependency, type, formatting and exact-source finding mismatches, and require fresh installed-hook, hosted and receiving-main evidence. A metadata-only source census or an unexecuted implementation is not successful qualification."
   ],
   "context": [
     "AGENTS.md",
@@ -128,7 +129,14 @@
     "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
     "research/qualification/mtbls5430-raw-preservation-2026-12-27/release-map.json",
     "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
-    "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json"
+    "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+    "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+    "research/qualification/pride-remaining-source-census-2026-12-27/review.json",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
+    "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json"
   ],
   "writers": [
     {
@@ -239,7 +247,10 @@
         "tools/hf-release/tests/test_pxd_preservation.py",
         "tools/hf-release/tests/test_mtbls9306_preservation.py",
         "tools/hf-release/tests/test_mtbls9306_remaining_preservation.py",
-        "tools/hf-release/tests/test_mtbls5430_preservation.py"
+        "tools/hf-release/tests/test_mtbls5430_preservation.py",
+        "research/qualification/pride-remaining-source-census-2026-12-27/",
+        "research/qualification/metabolights-raw-publication-2026-12-27/",
+        "tools/hf-release/tests/test_metabolights_raw_only_preservation.py"
       ]
     }
   ],
@@ -489,17 +500,17 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
-      "sha256": "0f25d856c58f246f0ca33fc97d0b3c6a1f1b3bb88e08f3878cf5aed223aa1ea8"
+      "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
-      "sha256": "168cdb8b4ab5f330b6be5c38ec16a645e891639acac3fb1c190f5fba81d8a455"
+      "sha256": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
-      "sha256": "468006da0dfcbf0acf7f65c09c2c13fbbd537dfde3253313475325bc4b2ed817"
+      "sha256": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4"
     },
     {
       "kind": "implementation",
@@ -604,12 +615,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/rare_disease_evidence.py",
-      "sha256": "cba324fbbbc9329d62773a89882fcac217bdfccfdc87bc65285e976ca8ccaca6"
+      "sha256": "eb7a2bd36d9adeaae98afbefffb74cca2f94cd524906f405e5f77bca4231a5ec"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
-      "sha256": "c83650c3a2e294bf9f131bb170eaeae3b99aafaf2367d12099a4e1dd5b18e457"
+      "sha256": "4f3e447db8ce4f765c9f2a1d6f57e2825e5a31d511354d9521116bcedaf5541f"
     },
     {
       "kind": "execution",
@@ -749,7 +760,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_acquisition_batch.py",
-      "sha256": "9c3cd5d54cf33432a4e8977a12942b806109179831eb08c456a8c89143e329c4"
+      "sha256": "43a7853063e573902fe7bcba0ba0380fa126ee56ad530b97a0995973e5c46d3a"
     },
     {
       "kind": "implementation",
@@ -904,7 +915,7 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "1327012e0af04def56f939dac7b17c525737056261beab83c2c0458db031f2d5"
+      "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"
     },
     {
       "kind": "implementation",
@@ -914,22 +925,22 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "7741bd6d37251e82550059f68867facfdad8f8c843c0bcb9f048f61258b77617"
+      "sha256": "f6b37b2ab17c0b4eddc8e56b1dc150bce2a928a874687497a4281750e2465b1a"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/envenomation_archive.py",
-      "sha256": "8b81f7de94d7b47748a857f093ed7a4d1450d7fc8eaf59489a1a72d323222fce"
+      "sha256": "9eb5da40e6805eb98b1015876e2f21a80401737799fe41b4408856802413c1cb"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_envenomation_archive.py",
-      "sha256": "e7f1a508453990fa40e384c699a3072269bed596b14c4b67c1f0b4e51f5eaa87"
+      "sha256": "5f471002ce7b6ebc94708c20a5a61945fa4a8263a12e9368bd31338057b45e79"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_dataset_backup_inventory.py",
-      "sha256": "94b52393635e1df85884bfaf9a7879af799ff753e8b862d2357a060803f18edf"
+      "sha256": "94fd8389d8453294cb2faa93aa4a777b573aaaf5d4e82ec2b46b6f1811ccea1d"
     },
     {
       "kind": "acceptance",
@@ -959,22 +970,22 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "7db4af3130a270447e2d054b604497150bf6bd8dd5c8d7f044c26f691675df67"
+      "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
     },
     {
       "kind": "implementation",
       "path": "scripts/acquisition_batch.py",
-      "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+      "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
     },
     {
       "kind": "implementation",
       "path": "scripts/pmc_supplement_members.py",
-      "sha256": "2a5e060584359525df56b1cb2676af7435e5f9d1d773f372682ef475bd2baf3a"
+      "sha256": "fbe87737fe7f86a267cac1a9ba900f3e9e71d48909891449da221b03b3a9f8d8"
     },
     {
       "kind": "implementation",
       "path": "scripts/bronze_source_inventory.py",
-      "sha256": "67f529279f3b0a4727d68adf29b3a8ac1629cc0ccc19d51f93cec15b71bc63c4"
+      "sha256": "21be3ab21030c36afcea2832eb31db82fb949a0d80d129c1353fb07a5901d2c1"
     },
     {
       "kind": "implementation",
@@ -984,7 +995,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "sha256": "66c3c14797343e08bfd5d85687b5b2a62a63bc406766b30db16ced875a40b918"
+      "sha256": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2"
     },
     {
       "kind": "implementation",
@@ -1054,17 +1065,17 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/rare-disease-orchestration.yml",
-      "sha256": "f38cec44c695663a8931e155cad6b1da7f9b4effcfbe8cfef7391978cf06f46f"
+      "sha256": "9114b0d019fd1ca636132abf2fa01cc541872853df0a1fefbefff7dc42285c01"
     },
     {
       "kind": "implementation",
       "path": "research/experiments/pipeline.json",
-      "sha256": "083355c0dce821a8e375ad1478956d0abbd44a2a5e7efe3a3f85a73bef190edb"
+      "sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176"
     },
     {
       "kind": "implementation",
       "path": "research/experiments/rare-disease-orchestration.md",
-      "sha256": "67ea8c4b2b977fa0c38267ef558e1ceacf7a867c7dc28c72e3acb893e0c3ee75"
+      "sha256": "ff7c28379172f975b24ea37f267f70dbed0e88c0bc653d3f383f75d6c61937dd"
     },
     {
       "kind": "implementation",
@@ -1134,7 +1145,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/mtbls5430-raw-preservation-2026-12-27/README.md",
-      "sha256": "22a498a04f146b4648daa7bfc65816f218bf05538bd2887b8f9cd264f59d05d5"
+      "sha256": "3b574b3d911f3ade40bd9c40ec34f8ec22504cb478220dfbb3cb1e65ef337499"
     },
     {
       "kind": "implementation",
@@ -1179,7 +1190,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/pxd016503-publication-2026-12-27/README.md",
-      "sha256": "fafe5c7ca740b6f986b34f36e8a6caad228dfbe0e74d8d7aaf8b00869074f1dd"
+      "sha256": "7902bed285b127d4af39916cd92c59352568c0614195091f169f291b7c7896e8"
     },
     {
       "kind": "implementation",
@@ -1189,12 +1200,12 @@
     {
       "kind": "implementation",
       "path": "research/registries/dataset-backup-inventory.json",
-      "sha256": "2b459c0fb1a7a4fcfe76af12a6ce362494ceb660aba5f13b4e5f1ea1b17b8f92"
+      "sha256": "8a25b28c29bf723b39c455e805a35524e24b66034771a2b246309cd556a9eaa2"
     },
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-03/manifest.json",
-      "sha256": "bca7212ce449b1da1ed96b5e626b91fd2f7e9d442be76e22210676164b848b61"
+      "sha256": "c6e895851959516829242340883f994261ac3f3d04ca0f947d2a31f5a504505d"
     },
     {
       "kind": "implementation",
@@ -1204,7 +1215,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-04/manifest.json",
-      "sha256": "d846ad72f45fd1eb878ea7eadea9b54f310f7bd7e49c693836fc4d8157236e9c"
+      "sha256": "869d67dfeee8005237ebbfeaf60a3d723e81613a6043a764a302a9725f21f8ab"
     },
     {
       "kind": "implementation",
@@ -1214,7 +1225,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-05/manifest.json",
-      "sha256": "2f33724ba9671a254edf24ecd0b855ccf442e8cf2444d8caecf43b1acbc17dcb"
+      "sha256": "33556983a5c5b40e3f57a3420b2a905a2f587cae40932d3db9579571218c8a06"
     },
     {
       "kind": "implementation",
@@ -1224,7 +1235,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-06/manifest.json",
-      "sha256": "f88e95498121635d677ff0474fb6bd72e16245400d8f5e5fe9146e763a28cc5e"
+      "sha256": "6d067ee22fbb36d95f89d4978ff1015cce7bba8687d4e97e1201e9b90398f3cc"
     },
     {
       "kind": "implementation",
@@ -1234,7 +1245,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-07/manifest.json",
-      "sha256": "2284c53723d020fa2503a5bd2eceda27517a8e1975704e8982a723f81be1837e"
+      "sha256": "7485cbbf73e533a578b773697ac6bd6c371b9db1fb322fb843c3529045b84470"
     },
     {
       "kind": "implementation",
@@ -1244,7 +1255,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-08/manifest.json",
-      "sha256": "d1995289b0b4ae349ad1d129a1d01fd7bbd615627b240517711086ca420e1be9"
+      "sha256": "e5770ee8fa499ebc79ddc521b3c12d0570d3777c5e438c2c86df4e5cdd7a6085"
     },
     {
       "kind": "implementation",
@@ -1254,7 +1265,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-09/manifest.json",
-      "sha256": "d2afc78c7cb80efa434ee33f548411421f7785735e48bc82985194929ce84e1c"
+      "sha256": "ec6bbc54bfb86e4ef37a55404132babf9e3301562abca47e4b3f7fd960423d5f"
     },
     {
       "kind": "implementation",
@@ -1264,7 +1275,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-10/manifest.json",
-      "sha256": "8f8c558a56f8104e2b56a24d8e0c4217a741ed4fbc2ff871c5b5930565085da9"
+      "sha256": "f5f9999736a0345773caa1261b08c80574a113e8834a15320edacbbf61572c09"
     },
     {
       "kind": "implementation",
@@ -1274,7 +1285,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-11/manifest.json",
-      "sha256": "105f07edd6a73cbd273cccdcf92e57eb6b667c3612c84a777622730d4c877153"
+      "sha256": "650dc54d050d404945cd4de56fb7818126706c32508ab0f87faa28ac43322115"
     },
     {
       "kind": "implementation",
@@ -1284,7 +1295,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-12/manifest.json",
-      "sha256": "45e8d99f06db277d7be9e95c6f6cc32d4ad539f913d935ea15e0759da21157e2"
+      "sha256": "83bad9fbe84326e266121e785cd14b08ae8965e0833bf2812e65aa4fcb9b0000"
     },
     {
       "kind": "implementation",
@@ -1294,7 +1305,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-13/manifest.json",
-      "sha256": "11c2d64a0761d857c7f781e763b8829ef0ab3c603b86279fa70075fc39037981"
+      "sha256": "c6d0047411019b83ba2749774a741246b19411b99c972b0ffbc07ecca8149ccb"
     },
     {
       "kind": "implementation",
@@ -1304,7 +1315,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-14/manifest.json",
-      "sha256": "b700866539f7467b963d459fa91cc92655504536f822ee20b80bdc09913c45f6"
+      "sha256": "dedf33ef79640f81944d87c7d899080afd64c9b02f94d6e7a800dd45f73e8e8a"
     },
     {
       "kind": "implementation",
@@ -1314,7 +1325,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-15/manifest.json",
-      "sha256": "37fce310ca0cbfd437d105738b1d51106efdcecc1bec0ad1e7afaa47f57f0268"
+      "sha256": "325207eca7e2a3a58eb77563547742d22c92835f8fc3961af321909f763d3099"
     },
     {
       "kind": "implementation",
@@ -1324,7 +1335,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls5430-raw-batch-16/manifest.json",
-      "sha256": "e06413368d6a3199a0028c768532e8b9b00b32af63b6770e8b492444749e28e5"
+      "sha256": "f197aa667756fca2600d373d0dd4395ab37733e3ab3200b7a9c8f9a57cd02303"
     },
     {
       "kind": "implementation",
@@ -1334,7 +1345,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json",
-      "sha256": "2afad425c227cb25e0572eb9241639a00f6e069f359696db8eca691d11017f9b"
+      "sha256": "bac7efed898ef82c586b6457a67ffda8e2786ed5b38acbf82c88225fcd26167a"
     },
     {
       "kind": "implementation",
@@ -1344,7 +1355,7 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-mtbls9306-raw-remaining/manifest.json",
-      "sha256": "378d25dfaaa58ec7924d031421f17c20824dd0c1f8bbe7c56f2db094edf5a8e4"
+      "sha256": "548592352c1d1c78e55c713632c55f7896b35ea138013cdbbfa1684ff06a0c86"
     },
     {
       "kind": "implementation",
@@ -1354,42 +1365,42 @@
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-pxd016503-originals/manifest.json",
-      "sha256": "3ab35d6852652c698465b6025637ac0b207c15bbb078a4aee8701eb6247d5b8c"
+      "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256"
     },
     {
       "kind": "implementation",
       "path": "research/releases/2026-12-27-pxd016503-originals/NOTICE.md",
-      "sha256": "c204025e9dba0bd407a3f005bf725a6bd1fefd603b7d2732615d4a483594cae8"
+      "sha256": "39ac266970be0845a01f1072e15cd3de6eee5d0ea2f5cec946018425f3c70ca6"
     },
     {
       "kind": "implementation",
       "path": "research/study-evidence/studies.json",
-      "sha256": "1694a950a22cc5f523878b8cc8a88824093c0a925bd184bdb106ce7164cf921a"
+      "sha256": "d7d6607adb55248e91ba0fdd955fffa3bac952d7175712a98fa29321d5e946e6"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_batch.py",
-      "sha256": "ac90d66757bfa2e5b412c713be3be4ebcaa6c38f78ebd658fc748d6c84609289"
+      "sha256": "24c485633dfc797b3fb735a7a529ddc70ebb92774b029f9a6d0a84a9db306e19"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_graph.py",
-      "sha256": "12c8bb789295eac38cd65a9e8397011827ea816ec7bada7ed0c0819585e03fc3"
+      "sha256": "020fdc4eb734a401ee71a57271b70d48f8bb11522890c966421cc5e1c5aece4f"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_integration.py",
-      "sha256": "120f94e8c01d06f8faaaeeae012a7cb4b1dc7eadb6e18d231eaf1f09e62e8787"
+      "sha256": "542fecf5ec4c4e2bc75e73c4b0e1ac07f701e68ed1aed898b0ab3b0b2357f3dd"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/publisher.py",
-      "sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe"
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_mtbls5430_preservation.py",
-      "sha256": "34901ace1e594c42a74f5496fc9bedc1a2c5991f6fc82bc428fad7d956b3be25"
+      "sha256": "3a71f0b429be3a13d999425f29d01519b86bde6485d8799c16624da21a418b58"
     },
     {
       "kind": "implementation",
@@ -1399,12 +1410,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_mtbls9306_remaining_preservation.py",
-      "sha256": "c445f1bcf5587e31e6c77f1d909672762ae570bcdbc2526d626709bed22094e0"
+      "sha256": "6932ee6c4a815c2234cd6065c21731c0c56078e6b576fe101ee54fe98dad7bbf"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_publisher.py",
-      "sha256": "44559933c59d984935e4902101191e602dc1fa8a6c1565a736d93e40ac49376d"
+      "sha256": "0feb03436ee8b93df895021a4eb260165f41f37c414e4df5acc8636733ba9591"
     },
     {
       "kind": "implementation",
@@ -1454,12 +1465,12 @@
     {
       "kind": "implementation",
       "path": "scripts/proteomexchange_source_inventory.py",
-      "sha256": "9d6e078b33469adf1bb927fe8890c626d306275d086e3be517102c3e2c103829"
+      "sha256": "7cf695e09ee004454072e47f7fe246b5a5f5f6b85ddd808bb6c37d2b2e6377cc"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_proteomexchange_source_inventory.py",
-      "sha256": "72356c87391e65dcdfe887cb372776de44983a2bbd8f403fb01b9843d379c0d4"
+      "sha256": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179"
     },
     {
       "kind": "implementation",
@@ -1469,7 +1480,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "1b9befacec2682d1cab4086bd760b8104948f3f6a1e8a2b171d34aa32e280c6b"
+      "sha256": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721"
     },
     {
       "kind": "execution",
@@ -1490,6 +1501,121 @@
       "kind": "acceptance",
       "path": "research/qualification/t09-publication-integration-2026-12-27/review.json",
       "sha256": "ba197c2a3ac28873e1c21484c278f9b91f46fb77015055193eb976bf1c49c495"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-metabolights-raw-profile.json",
+      "sha256": "aa390763f5db0c75e9591c056a853a2cee9aa5eacb5ceb15820f88cf87550bc2"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-metabolights-raw-receiving.json",
+      "sha256": "86882928abadc9f96d2be116bf8d6e07c8316af58dd39fe7ac3a9eaea523dc70"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json",
+      "sha256": "6285f70b77a67b02d34275e12c1c0cddafdf91c298f6ab0bca867a539c8092eb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+      "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-all-2026-12-27.json",
+      "sha256": "89ecd71600612e55663d0c26b61facb48f5960f812b6e6c7f059ae015e4d0709"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-first-2026-12-27.json",
+      "sha256": "7c7b17db6ee6a9cb168bdd1067d3df19e4b021446a2f8cc9b282261ffdab8082"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/mtbls5430-raw-only-inventory-review-2026-12-27.json",
+      "sha256": "ff9dd4a051752b91d6d01eee508d7e0c06214b890b6f46c637e001a851264885"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-inventory-review-2026-12-27.json",
+      "sha256": "a7f5d3608c91f100079931498416d2ef3eb803ad6543058145ff31180689a107"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-remaining-inventory-review-2026-12-27.json",
+      "sha256": "c30dcd5420f1176b725881561409eb4e07df7966c5d64854e16be11cc847e7c8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/metabolights-raw-publication-2026-12-27/README.md",
+      "sha256": "48c2e4c1214bef883818f644071b5cc0d53607187272dcb7f8886fbfa7e76a18"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/mtbls5430-raw-preservation-2026-12-27/publication-map.json",
+      "sha256": "eb43b336c46998b988546ec4f6fe212abc1df5768d0f799314868f937249ec65"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_metabolights_raw_only_preservation.py",
+      "sha256": "f4d765e310286e7b96c87ebd4dc9e8b8878672758282aa3e02871cb65b3af71f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+      "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-source-review.json",
+      "sha256": "7355e00f78e593724528ece880ab22a3bcfa53dc76281f6a277cb334c849d97c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
+      "sha256": "bfce17a83921c2cee587e186dcaf72f37d2c46c0c1aa211c03ec9d209f0ea771"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/review.json",
+      "sha256": "808d1a9a9a494cf54ca47e1058828ad3e5227b2fdf26af709acd0b64ec7dcf83"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-preflight.json",
+      "sha256": "cd4bd193b9bb382ebea5f0103c058f5e33eeb068ed39ebd93acadc8a36a73805"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+      "sha256": "a70b2a65549a8dbefc8f8affb252d6c36f5ed7fe4dd1a9838db9f249d45d3e2e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ci-source-repair-review.json",
+      "sha256": "5064fd2048e9dda3c77860ac2e422c89c88a672d685ab750d620011de0972580"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+      "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+      "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
+      "sha256": "1555e8f786ebb92430a183d79bb0b4089049d497643fdb0926f90e6eef3878d3"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+      "sha256": "6a259992c85b15320a09f350c9d96cb0bf30207a3cf6d36d3415dee1cf0a7739"
     }
   ],
   "exclusions": [
@@ -1561,7 +1687,9 @@
     "27 December 2026 companion integration: the root integrator receives source 6418dec2a78470afa18984fe893b77cdb014b0d9 after independent review. All 44 previous inventory tests remain; 11 synthetic regressions are added. The discovery input description now names the README, with no workflow condition, permission or timing change. Preserve verified c409 Strict 52097863450 and native-hook 8c9af95e1e2884d48452839a85a959ceb8877457 as parent evidence. The combined source requires fresh hosted receiving. No data release is activated.",
     "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation.",
     "27 December 2026: following received PR512 at cf892d9e737730cc55844e115ca044b9c10dae51, root serially takes only the OpenGrep source inventory, Bronze reconciler and its test, and existing Bronze reconciliation directory from T08 for this reviewed preservation increment. The root remains the sole branch integrator; delegated agents contribute independently reviewed unreferenced objects. Preserve every other reservation, historical evidence, existing publisher workflow, source rights hold, default-off selector and scientific milestone. Main remains stable until the first PXD016503 current-main qualification finishes; its actual frozen twelve-path receipt remains distinct from later thirteen-path source checks.",
-    "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened."
+    "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
+    "27 December 2026: retain the entire failed PR520 preflight and initial PXD016503 receipt. The active RAW-only transition is 31 to 66 to 91 to 255; PXD016503 remains unregistered. The independently reviewed per-object recovery supersedes repeating the unchanged bulk qualifier, while preserving its legacy twelve-binding evidence and validator. All twelve new recovery indices require complete successful fourteen-binding receiving before a separate future publication transition. This amendment changes no scientific or full-archive acceptance.",
+    "27 December 2026: PR519 received main at e3d620453e449800baf52756afe9fead6795cdeb. Root preserves all nineteen nonoverlapping incoming files and reconciles the T08 package from that current version, retaining its objective, branch, acceptance, context, evidence and exclusions. Only the already authorized four-path transfer, shared current implementation pins and this integration record are added. All historical execution records remain exact; new hosted, native-hook and current-main receiving are required."
   ],
-  "pull_request": null
+  "pull_request": 520
 }

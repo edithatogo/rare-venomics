@@ -12,7 +12,7 @@ provider file-manifest companion is retained at
 `bronze/pride/PXD016503/README.txt`.
 
 Source accession: PXD016503. Source project:
-https://www.ebi.ac.uk/pride/archive/projects/PXD016503
+<https://www.ebi.ac.uk/pride/archive/projects/PXD016503>
 
 The immutable release manifest retains the exact reviewed provider locator,
 verified size and SHA-256 for each object. The provider explicitly declares MD5

@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Restore shared repository verification after Wave 2. Check the original evidence, current parser, immutable records and installation outage that blocked the automatic Bronze prerequisite.",
+  "objective": "Verify remote Silver counts and Gold cache reuse.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "fix/shared-health-and-bootstrap-20261227",
+  "branch": "feat/t08-bounded-silver-reads-20261227",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -65,7 +65,8 @@
     "Record both PXD021561 publisher declarations without changing the dated inventory, disclosure hold or selection. Keep T09.complete_dataset_backup open.",
     "Keep both source receipts, verify the pinned multi-gitlink consumer, retain the previous package evidence and check the actual shared health outcome. Confirm the completed cleanup is inert and preserve all prior findings.",
     "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately.",
-    "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving."
+    "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
+    "Verify signatures, counts and exact logged trailer and footer ranges at 16 addresses from five receipts. Reject stale cache and graph identities. Require hosted evidence. Keep all scientific holds."
   ],
   "context": [
     "AGENTS.md",
@@ -94,7 +95,12 @@
     "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-README.md",
     "research/qualification/assurance-markdown-repair-2026-12-27/integration.json",
     "research/qualification/assurance-markdown-repair-2026-12-27/accepted-main-reconciliation.json",
-    "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json"
+    "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
+    "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
+    "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.md",
+    "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+    "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json"
   ],
   "writers": [
     {
@@ -224,7 +230,6 @@
         "conductor/tracks/t06-toxin/dynamics-evaluation.md",
         "conductor/tracks/t06-toxin/index.md",
         "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
         "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/ci-plan.md",
@@ -366,7 +371,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
-      "sha256": "056b02b308efa90765a8cf51d7d2f3e90990720c35f821f78e4db5433c766b52"
+      "sha256": "d02160366cbe6e8a1da753f97297338ef6328d7f506e3f8f5bba76565e1326a5"
     },
     {
       "kind": "implementation",
@@ -396,12 +401,12 @@
     {
       "kind": "implementation",
       "path": "scripts/factorial_pipeline.py",
-      "sha256": "7d08906edc1bf7c5802b5719194cf6e5fb2c2dabc408e3b762eb4a228505af6a"
+      "sha256": "bb47f7dde11af9fc9d55ee48ff9678f4ab6b97fb17b144027e0b05bbdf2c1038"
     },
     {
       "kind": "implementation",
       "path": "scripts/gold_result_index.py",
-      "sha256": "8dad664f164c566e108ab33b2395dcef4adc61a71ef081a585937160063718f4"
+      "sha256": "9a4897f990be19d417adb763fdd14ce6cfb3f939d8270aeb0781c3f3bae91c2f"
     },
     {
       "kind": "implementation",
@@ -421,7 +426,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_factorial_pipeline.py",
-      "sha256": "a4638b988421658037b04a6f9352e0830a9353706ecd827587c257d1a2581e91"
+      "sha256": "abf9c84f592dee42279f93259bab826a97a1277fa69a0b45bf1af1fafc4ed43d"
     },
     {
       "kind": "implementation",
@@ -431,12 +436,12 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_graphrag_snapshot.py",
-      "sha256": "962fdf9e5e4dcdea9113a58637d8f5e3dae660801a7b4ea377f904998845cf2c"
+      "sha256": "d30552e0bc0353e8b8a3d69cf1f227361ab2bcf2d248ef0ad81242c6b381487c"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_layered_hybrid_graphrag.py",
-      "sha256": "90e5c166a153a9cd01387741b493f09cead4f8c1295db28aa33ae96685423e26"
+      "sha256": "46432c2e20b1ede8b10ba60a82e92c1bc14d8c783637158d2a85be0329cf81d9"
     },
     {
       "kind": "implementation",
@@ -476,12 +481,12 @@
     {
       "kind": "implementation",
       "path": "scripts/silver_feature_lake.py",
-      "sha256": "e3675bdd009cb431f92dc3615c00b2f2566677fccccab8f8910208288bb346eb"
+      "sha256": "68eb4860befc37a1c77bb60bbf4eb630a54fc04df13ff47739708708f090e8e6"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_silver_feature_lake.py",
-      "sha256": "e7d6d07c40c395d12f655a3bdf26d3b0ac4d653e4f5dbd70e8d36a6dfc11c4c2"
+      "sha256": "fcbc357578476fe34c5e2834b58523c8aff649edf7b047e175c3bd6bf773fd3d"
     },
     {
       "kind": "implementation",
@@ -521,7 +526,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/silver-multimodality-2026-12-26/README.md",
-      "sha256": "52e21e9c256a60e6c2c5ae659b9e84416e3302ce1028dfa9258ceb557766d5af"
+      "sha256": "5781373a5a7551143f8d3c26449ab721de826bd666037ee516ad06914a09633f"
     },
     {
       "kind": "implementation",
@@ -627,7 +632,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "d25f3bd1d070ad03a36f4f93075329bee6a97dde217f39db4ecd5dbdc9fdda9e"
+      "sha256": "7540d03b1e71d276031eb9011ec570dce0dcbf932f46a0c64ac48ff0d7f30ac7"
     },
     {
       "kind": "implementation",
@@ -692,17 +697,17 @@
     {
       "kind": "implementation",
       "path": "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
-      "sha256": "c5bf65a09b3c4906cb7ef4e90e9e83167570a6b812d15d44bdcfd2a735aa675f"
+      "sha256": "06ebd16244999cfbc32288780c32617cc0271fc2bb43181a36947149dc2ae493"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/silver-multimodality-2026-12-26/test_receive_plan.py",
-      "sha256": "cde36c01f688ff0adb280dc838e9c5cbc6505eaa5e5a238f68a600e940224d68"
+      "sha256": "67087e9eb254a69028b40b9f2edc4ad6c6f1387340b8a3a1887a519a84153f6e"
     },
     {
       "kind": "implementation",
       "path": "scripts/medallion_gold.py",
-      "sha256": "231803d36e74b9cb35c48d53b44a72274002258a598c173252e249bf959760df"
+      "sha256": "1ac0bcf2699fe81fd4ff1bdd6949a7ab4e98c3cf59052f0d968c5f3e7121ef84"
     },
     {
       "kind": "implementation",
@@ -717,7 +722,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_medallion_gold.py",
-      "sha256": "fec7bb2a1fc97594d34b42c77c685fb625a827753f2a548832477e4224589552"
+      "sha256": "ad753f55683e0f25a556c17ba456fdfb29a6707490f9e19b1ccda1c6b547b87d"
     },
     {
       "kind": "implementation",
@@ -737,7 +742,7 @@
     {
       "kind": "implementation",
       "path": "research/medallion-layout.md",
-      "sha256": "abba230a9ac833fd2ff3fea2aa4c1633ec42062680317e7860cfcecf069d8515"
+      "sha256": "b4821d77339107ea686c4f2c39c5fe9ef0e7872bde3f15ae44dd1da5a675531c"
     },
     {
       "kind": "implementation",
@@ -807,7 +812,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "1b9befacec2682d1cab4086bd760b8104948f3f6a1e8a2b171d34aa32e280c6b"
+      "sha256": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721"
     },
     {
       "kind": "execution",
@@ -832,12 +837,12 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "1327012e0af04def56f939dac7b17c525737056261beab83c2c0458db031f2d5"
+      "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "7741bd6d37251e82550059f68867facfdad8f8c843c0bcb9f048f61258b77617"
+      "sha256": "f6b37b2ab17c0b4eddc8e56b1dc150bce2a928a874687497a4281750e2465b1a"
     },
     {
       "kind": "implementation",
@@ -920,6 +925,26 @@
       "kind": "acceptance",
       "path": "research/qualification/assurance-markdown-repair-2026-12-27/shared-health-main-reconciliation.json",
       "sha256": "6d506f7a91edef36a93f09544ba0e27926ff750eaf01d2e8229bd0d88cf66e46"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
+      "sha256": "48cefe10d79180f263241419b3998ed28b1db85b6b7fd1f707b1f8b2dcad8ebf"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.md",
+      "sha256": "fa4d8b39b06c72c8755627f0f9489a1c4bc1dd309b3ad4ad31aa5f508c215ac9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-panel-2026-12-27.json",
+      "sha256": "62c142c14b6c8ad8ec1717b94e5972286ccb9d7c76f85641dfd73a2dda94a2b2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+      "sha256": "6a259992c85b15320a09f350c9d96cb0bf30207a3cf6d36d3415dee1cf0a7739"
     }
   ],
   "exclusions": [
@@ -988,11 +1013,15 @@
     "The other session merged PR #509 at b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8, tree 9d348a1998c5e86631de922049e8591c798a1e2e. Verified all 11 incoming paths, PR Strict 52095349588 and main Strict 52096984908 attempt 2. The original install exhausted the two retries on HTTP 503. Main shared health still failed. This follow-up preserves both provider records and all prior work. The December 25 retry timing remains historical.",
     "The subsequent contribution at 5295324c9b7d3dd90c51013abae1baf1c218bd6b supersedes the first cache proposal. Preserve both cache restrictions and the reviewed manifest. Keep both parser snapshots. Only the 1.17.1 configuration is active. No new exemptions, analysis or provider settings.",
     "The two later peer contributions retain their own source and package authority. Integrate only the shared ownership notes and presentation changes here. Their source checks, actual delivery and scientific decisions remain separate. No approval of an archive, study, participant dataset or physiological claim follows from passing the engineering checks.",
+    "Received shared verification from PR #513 at 243ac853d95a192a2886f4a7a5893b78688b47c4, tree 7839f405ec3881e9ea9f3870b04f7c3bd1467497. All 32 changed paths matched. GitHub reported 36 paths against b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8. PR Strict 52104828643 used that older base. The separate post-merge installed-hook replay at ee55fd001227c1037844d9ebae9213a9114567a9 used the actual parent b79ba02e3c5a58d517bd796feea6c377b7bce96a. Both passed the same 44 checks as main Strict 52106938759. Local receipt SHA-256 3d8b0b4aa699943610825aae67a7e62a365ef69cb05e528600f279b472fbd33e.",
+    "Received PR #512 at cf892d9e737730cc55844e115ca044b9c10dae51, tree 070c65e8e639e3733bcde85131bc307bcd478a9d. All 23 changed paths matched. PR Strict 52107849298 passed the installed hook and 44 checks. Main Strict 52110272710 passed the same 44 checks.",
+    "Release the temporary T08 reservation on the T07 package record after the shared verification repair in PR #513. The T07 record stays unchanged here. The T07 work and its acceptance remain independent.",
     "PR #514 arrived during CI for #513. Retain all five incoming changes from b79ba02e3c5a58d517bd796feea6c377b7bce96a and the reviewed Nextflow guide identity. The full shared check found a separate 82-character line in the updated compatibility README. Delete the redundant adjective there and preserve the incoming link. The earlier candidate 41c27108711c99f5eff704822d6cfcf3c27baab4 and its local and hosted observations are historical. Receive only the shared spelling rules from #512 at 9dc041a23660da14d5df849acf96cd3730e307b6 with digest 58d3c6af943ee22b7b4cd35f65318db434b4d6ee8d9c366e92092e1e88929345. Retain the narrower file scope, original identifiers and both independent source branches. This handoff does not receive #511, #512 or their scientific claims.",
     "27 December 2026 shared receiving repair: root integrates formatting-only edits to the active Gold, methylation, GraphRAG relevance and retention guides and refreshes their four current implementation hashes. Historical reviews and received execution records retain their original identities; the six exact historical Markdown declarations are separately justified in the Assurance repair record. No data, method, public release, consumer or scientific state changes.",
     "27 December 2026: root serially reconciles PR512 with received PR513 at 243ac853d95a192a2886f4a7a5893b78688b47c4 under the existing T08 package-record reservation. Retain all accepted shared-health changes, current package ownership transfers and both independent source histories. The shared spelling blob is identical; retain main's active compatibility guide. Preserve the current T09 qualifier, tests, fixed declarations and prior failed observations. Require fresh exact-current-base hosted checks, actual native-hook receiving and receiving-main verification before live qualification. No source publication or scientific admission follows from this reconciliation.",
     "27 December 2026: following received PR512 at cf892d9e737730cc55844e115ca044b9c10dae51, root serially takes only the OpenGrep source inventory, Bronze reconciler and its test, and existing Bronze reconciliation directory from T08 for this reviewed preservation increment. The root remains the sole branch integrator; delegated agents contribute independently reviewed unreferenced objects. Preserve every other reservation, historical evidence, existing publisher workflow, source rights hold, default-off selector and scientific milestone. Main remains stable until the first PXD016503 current-main qualification finishes; its actual frozen twelve-path receipt remains distinct from later thirteen-path source checks.",
-    "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened."
+    "While the first PXD016503 run52112616047 was active on cf892d9, external documentation PR516 advanced main to dd27e2a1145e4cb037c0f130b8e3238f147eed9a. Preserve both received A07 documentation paths and the complete original run outcome. All twelve qualifier source bindings remain unchanged, but a failed final current-main check cannot be accepted as a successful qualifier. Repeat on the latest received main if required and finalize the pending preservation records only from actual successful evidence. The original prospective cf892d9 integration sequence is superseded by this explicit receiving requirement; no runtime gate is weakened.",
+    "27 December 2026: serial T09 integration preserves the complete PR519 bounded-read package at e3d620453e449800baf52756afe9fead6795cdeb. Retain its objective, branch, acceptance, incoming context and evidence. The four previously transferred preservation paths remain with T09; refresh only current shared implementation hashes and append the exact integration record. No T08 execution result or scientific acceptance is changed."
   ],
-  "pull_request": null
+  "pull_request": 519
 }

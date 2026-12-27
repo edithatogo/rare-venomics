@@ -394,6 +394,12 @@ class Contracts(unittest.TestCase):
             obj for obj in released if obj["source_url"] == companion["source_url"]
         ]
         self.assertEqual(released_notice["md5"], companion["declared_checksum"])
+        registered = json.loads((root / "research/experiments/pipeline.json").read_bytes())
+        self.assertNotIn(
+            manifest["release_id"], {row["id"] for row in registered["input_releases"]}
+        )
+        with self.assertRaises(publisher.ReleaseError):
+            publisher.validate_manifest(manifest)
 
     def test_mtbls5430_raw_sources_preserve_original_groups_and_receipts(self):
         root = BASE.parents[1]
@@ -402,7 +408,21 @@ class Contracts(unittest.TestCase):
         review_sha256 = "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51"
         self.assertEqual(hashlib.sha256(review_bytes).hexdigest(), review_sha256)
         review = json.loads(review_bytes)
-        groups = json.loads((directory / "release-map.json").read_bytes())["groups"]
+        publication_map = json.loads((directory / "publication-map.json").read_bytes())
+        original_map_bytes = (directory / "release-map.json").read_bytes()
+        self.assertEqual(
+            hashlib.sha256(original_map_bytes).hexdigest(),
+            "6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a",
+        )
+        original_groups = json.loads(original_map_bytes)["groups"]
+        groups = publication_map["groups"]
+        self.assertEqual(
+            [{key: value for key, value in group.items() if key != "manifest"} for group in groups],
+            [
+                {key: value for key, value in group.items() if key != "manifest"}
+                for group in original_groups
+            ],
+        )
         self.assertEqual(
             [group["original_inventory_batch"] for group in groups], list(range(3, 17))
         )
@@ -420,12 +440,14 @@ class Contracts(unittest.TestCase):
                 publisher.validate_manifest(manifest)
                 self.assertEqual(manifest["release_id"], release_id)
                 self.assertEqual(manifest["source_review"]["sha256"], review_sha256)
+                self.assertEqual(
+                    manifest["preparation_status"], "source_qualified_awaiting_publication"
+                )
+                self.assertTrue(manifest["release_registered"])
                 reviewed = [
                     row for row in review["files"] if row["original_inventory_batch"] == batch
                 ]
-                originals = [
-                    obj for obj in manifest["objects"] if obj["kind"] == "external_source"
-                ]
+                originals = [obj for obj in manifest["objects"] if obj["kind"] == "external_source"]
                 urls = {obj["source_url"] for obj in originals}
                 self.assertEqual(
                     [obj["source_url"] for obj in originals],
@@ -538,9 +560,7 @@ class Contracts(unittest.TestCase):
                 manifest_path = root / "research/releases" / release_id / "manifest.json"
                 manifest = json.loads(manifest_path.read_bytes())
                 publisher.validate_manifest(manifest)
-                originals = [
-                    obj for obj in manifest["objects"] if obj["kind"] == "external_source"
-                ]
+                originals = [obj for obj in manifest["objects"] if obj["kind"] == "external_source"]
                 selected = {obj["source_url"]: obj for obj in originals}
                 paths = {obj["path_in_repo"] for obj in originals}
                 hashes = {obj["sha256"] for obj in originals}

@@ -20,7 +20,7 @@ import rare_disease_batch as batch
 
 INVENTORY = (
     batch.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json"
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
 )
 
 

@@ -126,7 +126,7 @@ CPIC_WORKBOOK_SOURCES = (
 CPIC_WORKBOOK_SOURCES_20261211 = tuple(
     url.replace("2026-10-26", "2026-12-11") for url in CPIC_WORKBOOK_SOURCES
 )
-REVIEWED_DATA_SOURCES = (
+REVIEWED_DATA_SOURCES: tuple[str, ...] = (
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/Table1.XLSX",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/Table2.XLSX",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC10851270.1/Table3.XLSX",

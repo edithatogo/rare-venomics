@@ -38,7 +38,7 @@ counts, and redistribution terms.
 - Processing boundary: zero normalization, transformation, imputation, DEG
   analysis, or scientific `N1` freeze.
 
-## 3. Proteomics (held)
+## 3. Proteomics scope on 26 December
 
 Status: `held_requires_dedicated_method_qualification`. No forced or unreviewed
 peptide/UniProt Silver tables were created.
@@ -58,11 +58,19 @@ peptide/UniProt Silver tables were created.
 
 ## 4. Public Silver receipts in the graph
 
-The [publication record](publication-receiving-2026-12-26.json) identifies
-the expression and CPIC releases. The Silver plan now lists them with the
-AIHW aggregate and GSE299394 cell lines. The 25 planned descriptors keep
-their previous status. Only the four received records supply published
-table addresses.
+The [first joint record](publication-receiving-2026-12-26.json) identifies
+the expression and CPIC releases. The [27 December receipt][fifth]
+covers one non-participant projection from the animal originals after
+the earlier disposition. Its [source notice](proteomics-NOTICE.md)
+applies. All 93 unpinned mappings remain held. The remaining source files
+keep their earlier disposition.
+
+With the AIHW aggregate and GSE299394 cell lines, five received records
+supply public addresses. The 25 planned descriptors keep their previous
+status. The change adds only provenance to Layer 0. It leaves the text
+index, scientific holds and study relationships unchanged.
+
+[fifth]: proteomics-publication-receiving-2026-12-27.json
 
 Layer 0 stores one record per publication. The expression record points to
 one source manifest. The first two CPIC manifests each select 15 workbooks.
@@ -76,7 +84,7 @@ and counts the publication once. This choice gives no source priority.
 Use the same run and attempt for the Silver plan and graph archives.
 Check the producing jobs, checkout and archive digests before opening them.
 
-1. Compare the four publication IDs, object digests, immutable revisions
+1. Compare the five publication IDs, object digests, immutable revisions
    and table URIs in `silver-plan.json` with the graph's Layer 0 records.
    Keep the 50-row factual source index separate from the cell-line tables.
 2. In the graph archive, check `silver-range-check.json` against the
@@ -84,17 +92,28 @@ Check the producing jobs, checkout and archive digests before opening them.
    After the main workflow adds historical results, use
    `graphrag-metadata-snapshot.json`. The input graph revision must still
    agree with the final snapshot.
-3. Expect 13 distinct address hashes, 13 HTTP 206 responses and a DuckDB
-   count for each table. The [reader](receive_plan.py) checks the address
-   set before any request. The 52 bytes cover the explicit four-byte
-   prefixes only. DuckDB can answer from a footer or fetch a whole small
-   file. The receipt supplies no total for that traffic.
+3. Expect 16 distinct address hashes. For each, the [reader](receive_plan.py)
+   verifies the four-byte signature, then counts rows with DuckDB 2.0.1
+   at the immutable `hf://` address. It disables prefetch, full-download
+   fallback and external file caching. HTTP 206 alone can still cover a
+   whole small file. Require the two exact GET ranges for the eight-byte
+   trailer and the reviewed footer, including the total file size, identity
+   encoding and both declared response lengths.
+4. Compare the rows sorted by `uri_sha256` with the [review][ranges].
+   A pass covers 64 signature bytes and 115,168 declared bytes across
+   files totalling 171,416,865 bytes. DuckDB reports response headers.
+   After each count the reader sums validated `Content-Length` values
+   for logged GETs. This check cannot cap traffic in advance or measure
+   unlogged retries, headers or redirects. A missing observation, extra
+   logged GET or incorrect count fails the check. Never publish HTTP logs.
+
+[ranges]: bounded-read-review-2026-12-27.json
 
 The reader runs on same-repository pull requests to main and on the main
 schedule or manual run. A caught reader exception stops the job before
 upload. The reader logs only the exception class and a false verification
 flag. Setup failure or cancellation may leave no receipt. A missing or
 failed receipt gives no credit. The checks leave row integrity, joins and
-biological interpretation to their separate reviews. The
-[implementation review](receipt-review.json) records offline tests,
-earlier publication evidence and remaining holds.
+biological interpretation to their separate reviews. The [earlier
+review](receipt-review.json) covers the original 13 addresses and their
+explicit signature probes. It supplies no DuckDB byte total.

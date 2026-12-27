@@ -546,7 +546,7 @@ class ArchiveTests(unittest.TestCase):
         ):
             self.check_crosswalk_failure(prior, change)
 
-    def test_pxd_deposit_preserves_the_historical_row_and_both_receiving_scopes(self):
+    def test_unqualified_pxd_retains_zero_credit_in_both_receiving_scopes(self):
         register_path = "research/releases/2026-12-26-bronze-inventory/source-status.json"
         historical = json.loads((archive.ROOT / register_path).read_bytes())
         frozen = archive.index(historical["records"], "source_id")["PXD016503"]
@@ -563,33 +563,23 @@ class ArchiveTests(unittest.TestCase):
                             for row in doc["releases"]
                             if row["release_id"] in archive.external.HOSTED_MANIFESTS
                         ]
-                result = archive.reconcile(
-                    self.plan, SOURCE, *receipts, archive_only=archive_only
-                )
+                result = archive.reconcile(self.plan, SOURCE, *receipts, archive_only=archive_only)
                 self.assertEqual(result["status"], "verified")
                 coverage = result["coverage"]
                 fixed = coverage["fixed_sources"]
                 row = archive.index(fixed["sources"], "source_id")["PXD016503"]
-                self.assertEqual(row["qualified_files"], 13)
-                self.assertEqual(row["verified_files"], 13)
-                self.assertEqual(row["expected_files"], 13 if self.pxd_complete else None)
-                self.assertEqual(
-                    row["deposit_preservation"],
-                    {
-                        "data_originals": 12,
-                        "provider_manifest_companions": 1,
-                        "selected": 13,
-                        "selected_bytes": 1_900_056_595,
-                        "hub_verified": 13,
-                    },
-                )
+                self.assertEqual(row["qualified_files"], 0)
+                self.assertEqual(row["verified_files"], 0)
+                self.assertIsNone(row["expected_files"])
+                self.assertNotIn("deposit_preservation", row)
+                self.assertEqual(row["status"], "inventory_pending")
+                self.assertFalse(self.pxd_complete)
                 self.assertEqual(fixed["register_sources_checked"], 18)
                 self.assertFalse(result["whole_archive_complete"])
                 self.assertFalse(result["scientific_admission"])
                 self.assertIn(register_path, coverage["input_sha256"])
-                self.assertIn(
-                    "research/qualification/pxd016503-publication-2026-12-27/"
-                    "byte-receiving.json",
+                self.assertNotIn(
+                    "research/qualification/pxd016503-publication-2026-12-27/byte-receiving.json",
                     coverage["input_sha256"],
                 )
                 if not archive_only:
@@ -604,23 +594,22 @@ class ArchiveTests(unittest.TestCase):
             frozen,
         )
 
-    def test_missing_pxd_publication_retains_other_receipts_without_deposit_credit(self):
+    def test_unregistered_pxd_receipts_cannot_supply_source_credit(self):
         pair = copy.deepcopy(self.receipts)
-        pair[1]["releases"] = [
-            row
-            for row in pair[1]["releases"]
-            if row["release_id"] != "2026-12-27-pxd016503-originals"
-        ]
+        for document in pair:
+            unregistered = copy.deepcopy(document["releases"][0])
+            unregistered["release_id"] = "2026-12-27-pxd016503-originals"
+            document["releases"].append(unregistered)
         result = self.check(pair)
         self.assertEqual(result["status"], "held")
         self.assertFalse(result["whole_archive_complete"])
         fixed = result["coverage"]["fixed_sources"]
         rows = archive.index(fixed["sources"], "source_id")
         self.assertEqual(fixed["register_sources_checked"], 18)
-        self.assertEqual(rows["PXD016503"]["qualified_files"], 13)
+        self.assertEqual(rows["PXD016503"]["qualified_files"], 0)
         self.assertEqual(rows["PXD016503"]["verified_files"], 0)
-        self.assertEqual(rows["PXD016503"]["status"], "transfer_failed")
-        self.assertEqual(rows["PXD016503"]["deposit_preservation"]["hub_verified"], 0)
+        self.assertEqual(rows["PXD016503"]["status"], "inventory_pending")
+        self.assertNotIn("deposit_preservation", rows["PXD016503"])
         self.assertEqual(
             sum(row["verified_files"] for key, row in rows.items() if key != "PXD016503"),
             255,
@@ -688,15 +677,15 @@ class ArchiveTests(unittest.TestCase):
 
     def test_independent_raw_and_historical_study_publication_failures_keep_actual_credit(self):
         for missing, total, old_data, new_raw, current_data in (
-            (("2026-12-27-mtbls9306-raw-originals",), 233, 7, 25, 32),
-            (("2026-12-27-mtbls9306-raw-remaining",), 243, 7, 35, 42),
-            (("2026-12-26-bronze-inventory",), 245, 0, 60, 60),
+            (("2026-12-27-mtbls9306-raw-originals",), 220, 7, 25, 32),
+            (("2026-12-27-mtbls9306-raw-remaining",), 230, 7, 35, 42),
+            (("2026-12-26-bronze-inventory",), 232, 0, 60, 60),
             (
                 (
                     "2026-12-27-mtbls9306-raw-originals",
                     "2026-12-27-mtbls9306-raw-remaining",
                 ),
-                208,
+                195,
                 7,
                 0,
                 7,
@@ -812,7 +801,7 @@ class ArchiveTests(unittest.TestCase):
                     row = rows["MTBLS5430"]
                     self.assertEqual(
                         sum(item["verified_files"] for item in fixed["sources"]),
-                        268 - missing_files,
+                        255 - missing_files,
                     )
                     self.assertEqual(row["qualified_files"], 178)
                     self.assertEqual(row["verified_files"], 178 - missing_files)
@@ -827,16 +816,16 @@ class ArchiveTests(unittest.TestCase):
                     )
                     self.assertEqual(row["current_deposit_selection"]["source_linked_only"], 1)
                     self.assertEqual(rows["MTBLS9306"]["deposit_preservation"]["hub_verified"], 60)
-                    self.assertEqual(rows["PXD016503"]["deposit_preservation"]["hub_verified"], 13)
+                    self.assertEqual(rows["PXD016503"]["verified_files"], 0)
                     self.assertFalse(result["whole_archive_complete"])
 
     def test_old_study_and_article_failures_cannot_be_counted_as_new_grouped_raw_failures(self):
         for missing, total, old_data, source_objects in (
-            (("2026-12-26-bronze-inventory",), 245, 0, 165),
-            (("2026-12-25-pmc-supplements",), 265, 13, 177),
+            (("2026-12-26-bronze-inventory",), 232, 0, 165),
+            (("2026-12-25-pmc-supplements",), 252, 13, 177),
             (
                 ("2026-12-26-bronze-inventory", "2026-12-25-pmc-supplements"),
-                242,
+                229,
                 0,
                 164,
             ),
@@ -971,12 +960,12 @@ class ArchiveTests(unittest.TestCase):
                 if s["source_id"] != "PXD016503"
             )
         )
-        self.assertEqual(sum(s["verified_files"] for s in fixed["sources"]), 268)
+        self.assertEqual(sum(s["verified_files"] for s in fixed["sources"]), 255)
         self.assertFalse(fixed["complete"])
         self.assertEqual(
             coverage["outstanding"]["unknown_fixed_file_totals"], 18 - int(self.pxd_complete)
         )
-        self.assertEqual(report["registered"], 68)
+        self.assertEqual(report["registered"], 67)
         self.assertNotIn("scope_limit", json.dumps(observations))
         text = io.StringIO()
         with contextlib.redirect_stdout(text):
@@ -1086,16 +1075,14 @@ class ArchiveTests(unittest.TestCase):
         self.assertNotIn("matched to provider checksums", output.getvalue())
         pair = copy.deepcopy(self.receipts)
         pair[1]["releases"] = [
-            row
-            for row in pair[1]["releases"]
-            if row["release_id"] != "2026-12-26-bronze-inventory"
+            row for row in pair[1]["releases"] if row["release_id"] != "2026-12-26-bronze-inventory"
         ]
         short = self.check(pair)
         self.assertEqual(short["status"], "held")
         fixed = short["coverage"]["fixed_sources"]
         self.assertEqual(fixed["register_sources_checked"], 18)
         self.assertEqual(sum(r["unverified_selections"] for r in fixed["sources"]), 23)
-        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 245)
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 232)
         for row in fixed["sources"]:
             for group in row.get("study_inventory", {}).values():
                 self.assertEqual(group["hub_verified"], 0)
@@ -1558,7 +1545,7 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(
             (fixed["article_media_declared"], fixed["article_media_unqualified"]), (47, 36)
         )
-        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 268)
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 255)
         self.assertEqual(
             sum("non_image_media" in r["article_listing"] for r in fixed["sources"]), 12
         )
@@ -1674,8 +1661,8 @@ class ArchiveTests(unittest.TestCase):
             doc["releases"] = [r for r in doc["releases"] if r["release_id"] in ids]
         result = targeted(receipts)
         self.assertEqual(result["verification_scope"], "reviewed_archive_batch")
-        self.assertEqual(result["registered"], 22)
-        self.assertEqual(result["verified_releases"], 22)
+        self.assertEqual(result["registered"], 21)
+        self.assertEqual(result["verified_releases"], 21)
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["plan_sha256"], self.plan.sha256)
         self.assertTrue(result["bronze"]["transfer_complete"])
@@ -1685,16 +1672,16 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(fixed["qualified_transfers_complete"])
         self.assertEqual(fixed["register_sources_checked"], 18)
         self.assertFalse(fixed["complete"])
-        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 268)
+        self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 255)
         self.assertEqual(
             sum(r["status"] == "partially_archived" for r in fixed["sources"]),
-            9 - int(self.pxd_complete),
+            8,
         )
         self.assertEqual(
             sum(r["status"] == "fully_archived" for r in fixed["sources"]), int(self.pxd_complete)
         )
         self.assertEqual(sum(r["status"] == "rights_hold" for r in fixed["sources"]), 1)
-        self.assertEqual(sum(r["status"] == "inventory_pending" for r in fixed["sources"]), 8)
+        self.assertEqual(sum(r["status"] == "inventory_pending" for r in fixed["sources"]), 9)
         self.assertEqual(targeted(self.receipts)["status"], "held")
         self.assertEqual(self.check(receipts)["status"], "held")
         with contextlib.redirect_stdout(io.StringIO()) as stream:
@@ -1715,7 +1702,7 @@ class ArchiveTests(unittest.TestCase):
                     entries[-1]["status"] = failure
                 held = targeted(pair)
                 self.assertEqual(held["status"], "held")
-                self.assertEqual(held["verified_releases"], 21)
+                self.assertEqual(held["verified_releases"], 20)
                 self.assertFalse(held["bronze"]["transfer_complete"])
                 short = held["coverage"]["fixed_sources"]
                 self.assertFalse(short["qualified_transfers_complete"])

@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_raw_publication_and_recovery_integration",
+  "prepared_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "integrator": "/root",
+  "status": "source_reviewed_pending_fresh_hosted_receiving",
+  "base": {
+    "revision": "e3d620453e449800baf52756afe9fead6795cdeb",
+    "tree": "e0b9143951a59a3414c7ae0b9135f54581e401a2",
+    "received_pull_request": 519,
+    "prior_received_revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "branch_parent": "252fc24185f4773e37f989402adc0740c42b4a45",
+    "integration_method": "preserve both parents and all current-main files outside the reviewed overlay",
+    "main_delta_paths": 20,
+    "only_overlap": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+  },
+  "prior_main_receiving": {
+    "revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "strict_run_id": 52113552970,
+    "strict_job_id": 161141824488,
+    "checks_passed": 44,
+    "checks_total": 44,
+    "artifact_id": 17978324136,
+    "artifact_size_bytes": 623070,
+    "artifact_sha256": "606daee648d6cc8ea439d7423141e3eaaac834876c6325ec690cf303d61979a1",
+    "member_count": 62,
+    "expanded_bytes": 7365882,
+    "receipt_sha256": "9bba27e4b3d8bced28de050d15e191ddbfa61da53b25bf7cdecaf50d0785b7fb",
+    "receipt_size_bytes": 17978,
+    "source_tree_sha256": "6838568827618e3f83774c1e49c0d759e264182309c7328215d068b82a075b45",
+    "all_member_checks_received_in_ram": true,
+    "assurance_run_id": 52113553347,
+    "assurance_conclusion": "success",
+    "scope": "push verification of this historical revision; not a fresh pull-request hook or current successor pass"
+  },
+  "failed_preflight": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+    "size_bytes": 7138,
+    "sha256": "a70b2a65549a8dbefc8f8affb252d6c36f5ed7fe4dd1a9838db9f249d45d3e2e",
+    "git_blob": "3f84bc1692038845bff9c7c5bda0223003f05f99",
+    "head": "252fc24185f4773e37f989402adc0740c42b4a45",
+    "evaluation_revision": "00766d610e063f163b3fc20b715cda250ce90146",
+    "tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+    "strict_run_id": 52115171253,
+    "checks_passed": 40,
+    "checks_total": 44,
+    "failed_checks": [
+      "python-format",
+      "python-types",
+      "harness-tests",
+      "publisher-tests"
+    ],
+    "other_failures": [
+      "Markdown formatting",
+      "exact-source SAST review identities",
+      "inactive grouped preservation dependency",
+      "FAIR operational HTTP 503 with null assessment fields"
+    ],
+    "independent_reviewer": "/root/t07_next_ready",
+    "preserved": true
+  },
+  "raw_publication": {
+    "map": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
+      "size_bytes": 39331,
+      "sha256": "1555e8f786ebb92430a183d79bb0b4089049d497643fdb0926f90e6eef3878d3",
+      "git_blob": "4788e8dd5f8a310887a4bc27677be2f2990c648a"
+    },
+    "commit": "cf3a2d5fc1162d3bb0ae78280b3d104b2664a9c9",
+    "tree": "da8c7d6a89c3d0282e8c04d5242ddec8b13be52f",
+    "path_count": 92,
+    "independent_reviewer": "/root/t09_scope_review",
+    "approved_for_integration_and_hosted_validation": true,
+    "final_map_amendment": "Review-only final map; all 92 file identities retained from the independently approved contribution.",
+    "selected_originals_chain": [
+      31,
+      66,
+      91,
+      255
+    ],
+    "additional_provider_paths": 224,
+    "distinct_additional_payload_hashes": 218,
+    "additional_original_bytes": 57079163435,
+    "additional_releases": 16,
+    "archive_releases": 21,
+    "pipeline_registrations": 67,
+    "pxd016503_registered": false,
+    "mtbls9306": {
+      "additional_paths": 60,
+      "distinct_payload_hashes": 54,
+      "original_bytes": 5588731771,
+      "selected_deposit_files": 67,
+      "declared_deposit_files": 70,
+      "held": "two ZIP objects and contact TXT; article objects remain separate"
+    },
+    "mtbls5430": {
+      "additional_paths": 164,
+      "distinct_payload_hashes": 164,
+      "original_bytes": 51490431664,
+      "original_inventory_groups": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "selected_deposit_files": 177,
+      "declared_deposit_files": 178,
+      "held": "contact TXT; article ZIP remains separate"
+    },
+    "all_prior_source_decisions_object_identities_groups_notices_and_failed_measurements_preserved": true,
+    "all_other_seventeen_source_rows_preserved": true,
+    "legacy_pxd_first_proposal_and_profiles_preserved_inactive": true,
+    "source_rights": "Source-specific EMBL-EBI terms; no CC0 or article-license substitution.",
+    "contents_reviewed": false,
+    "immutable_publication_pending": true,
+    "scientific_admission": false,
+    "whole_archive_complete": false
+  },
+  "pxd016503_recovery": {
+    "approval": {
+      "reviewer": "/root/t07_next_ready",
+      "commit": "2d10852d6a92b2833c159efe97cd758a848491b9",
+      "tree": "934088266c897e9cd2cbbb13f3e96d10645fc447",
+      "parent": "09c14f1de44c1e01e6fa1030e5bc1d3227de05dd",
+      "review_blob": "009f81f40a676c1a1ea961ccaa2e432f7bbf359e",
+      "review_size": 10455,
+      "review_sha256": "7355e00f78e593724528ece880ab22a3bcfa53dc76281f6a277cb334c849d97c",
+      "source_paths": 8,
+      "added_cases": 25,
+      "all_runtime_guards_preserved": true,
+      "final_delta_only_eight_test_blank_lines_and_review_fields": true,
+      "approved_for_hosted_validation": true,
+      "execution_claimed": false,
+      "publication": false
+    },
+    "paths": [
+      {
+        "path": "scripts/acquisition_batch.py",
+        "git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+        "size_bytes": 31797,
+        "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+      },
+      {
+        "path": "scripts/tests/test_acquisition_batch.py",
+        "git_blob": "1a39ea2348633c12923f03774b6bf2fe7170b121",
+        "size_bytes": 50308,
+        "sha256": "43a7853063e573902fe7bcba0ba0380fa126ee56ad530b97a0995973e5c46d3a"
+      },
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "git_blob": "0bfddb4d39bc2dbe643270262c2f94ed8dda14b0",
+        "size_bytes": 79744,
+        "sha256": "21be3ab21030c36afcea2832eb31db82fb949a0d80d129c1353fb07a5901d2c1"
+      },
+      {
+        "path": "scripts/tests/test_bronze_source_inventory.py",
+        "git_blob": "05881f84361f086193b79f5ce4320a5c253da5c5",
+        "size_bytes": 157584,
+        "sha256": "60c645e6bf7dbf51c0f5f7a08079e88247eb09f7d6a07f9503c23aea81392fc2"
+      },
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+        "size_bytes": 22984,
+        "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+      },
+      {
+        "path": "scripts/pmc_supplement_members.py",
+        "git_blob": "b35317fddb09a8b6d42f478b70cb87526fc34949",
+        "size_bytes": 19733,
+        "sha256": "fbe87737fe7f86a267cac1a9ba900f3e9e71d48909891449da221b03b3a9f8d8"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+        "git_blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+        "size_bytes": 2533,
+        "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-source-review.json",
+        "git_blob": "009f81f40a676c1a1ea961ccaa2e432f7bbf359e",
+        "size_bytes": 10455,
+        "sha256": "7355e00f78e593724528ece880ab22a3bcfa53dc76281f6a277cb334c849d97c"
+      }
+    ],
+    "initial_failed_receipt": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+      "git_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+      "size_bytes": 157255,
+      "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54"
+    },
+    "initial_receiving": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
+      "size_bytes": 14494,
+      "sha256": "bfce17a83921c2cee587e186dcaf72f37d2c46c0c1aa211c03ec9d209f0ea771",
+      "git_blob": "64f62f194578a119aa6dcaa32b94e9b5bc1a0df1"
+    },
+    "initial_data_objects_qualified": 1,
+    "initial_data_objects_total": 12,
+    "initial_outcome": "incomplete payload plus failed final current-main gate",
+    "new_source_binding_count": 14,
+    "legacy_source_binding_count": 12,
+    "legacy_receipt_and_validator_unchanged": true,
+    "mode": "manual default-off fixed indices 0 through 11 or all; one whole-file restart after a bounded short transfer",
+    "hard_object_deadline_seconds": 480,
+    "independent_readme_deadline_seconds": 60,
+    "maximum_parallel_jobs_per_run": 2,
+    "serialize_manual_runs": true,
+    "aggregate_parallel_jobs_limit": 2,
+    "redirects": false,
+    "range_requests": false,
+    "new_transport_backend": false,
+    "release_ceiling_bytes": 4000000000,
+    "disk_reserve_bytes": 2000000000,
+    "provider_unknown_checksum_algorithm_preserved": true,
+    "actual_per_object_receiving_pending": true,
+    "publication_requires": "All twelve distinct fixed indices from actual successful source-bound recovery jobs, exact shared fourteen-source binding map, complete size and SHA256 checks, separately qualified consistent README and cleanup; a later independent 255-to-268 publication transition."
+  },
+  "ci_source_repair": {
+    "record": {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ci-source-repair-review.json",
+      "size_bytes": 2938,
+      "sha256": "5064fd2048e9dda3c77860ac2e422c89c88a672d685ab750d620011de0972580",
+      "git_blob": "d0cbfa101d332cad1dbc2200a76eb857d14659fb"
+    },
+    "independent_review": {
+      "reviewer": "/root/t07_next_ready",
+      "status": "approved_for_integration_and_hosted_validation",
+      "identities": [
+        {
+          "path": "scripts/proteomexchange_source_inventory.py",
+          "size_bytes": 36283,
+          "sha256": "7cf695e09ee004454072e47f7fe246b5a5f5f6b85ddd808bb6c37d2b2e6377cc",
+          "git_blob": "b572d14477c19bf1182f3275d89f012af9cfa99c"
+        },
+        {
+          "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+          "size_bytes": 53505,
+          "sha256": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179",
+          "git_blob": "d28a75208da7e3e6002452b65cd31d7c80479d5d"
+        },
+        {
+          "path": "tools/hf-release/publisher.py",
+          "size_bytes": 89133,
+          "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+          "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676"
+        },
+        {
+          "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+          "size_bytes": 12085,
+          "sha256": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da",
+          "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9"
+        }
+      ],
+      "iprox_runtime_guards_retained": true,
+      "iprox_list_aliases_identity_retained": true,
+      "publisher_only_annotation_change": true,
+      "verifier_only_current_pin_change": true,
+      "tests_only_actual_formatter_blank_line": true,
+      "hosted_execution_claimed": false,
+      "fresh_sast_receiving_required": true
+    }
+  },
+  "venomics_bindings": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_for_integration_and_hosted_validation",
+    "paths": [
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "size_bytes": 7446,
+        "sha256": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4",
+        "git_blob": "c33ccc2a8a531868c9acad7fe24a11cce6ae264a"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "size_bytes": 9308,
+        "sha256": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870",
+        "git_blob": "469a96ddbd19d89125784cd20b8d0f72312d870b"
+      }
+    ],
+    "map": {
+      "path": "separate-venomics-amendment-map",
+      "size_bytes": 6825,
+      "sha256": "85366c6b5f35d6fc77c4dd57d0178cd1d262c269483cd71e8ae4d8a2a2bd3f2b",
+      "git_blob": "09549415b5891452398558b15dbb706a4a018d00"
+    },
+    "historical_before_output_reviewer_and_finite_change_sets_preserved": true,
+    "local_project_execution": false,
+    "hosted_receiving_pending": true
+  },
+  "evidence_files": [
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
+      "size_bytes": 14494,
+      "sha256": "bfce17a83921c2cee587e186dcaf72f37d2c46c0c1aa211c03ec9d209f0ea771",
+      "git_blob": "64f62f194578a119aa6dcaa32b94e9b5bc1a0df1"
+    },
+    {
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/review.json",
+      "size_bytes": 3097,
+      "sha256": "808d1a9a9a494cf54ca47e1058828ad3e5227b2fdf26af709acd0b64ec7dcf83",
+      "git_blob": "9d6869f98f8c7b19a51a74700b03cbb6c3ed05f8"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-preflight.json",
+      "size_bytes": 5372,
+      "sha256": "cd4bd193b9bb382ebea5f0103c058f5e33eeb068ed39ebd93acadc8a36a73805",
+      "git_blob": "7ef718a8e5f2fb40bb3bb5f2c25dbcb33a81fd67"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+      "size_bytes": 7138,
+      "sha256": "a70b2a65549a8dbefc8f8affb252d6c36f5ed7fe4dd1a9838db9f249d45d3e2e",
+      "git_blob": "3f84bc1692038845bff9c7c5bda0223003f05f99"
+    },
+    {
+      "path": "research/qualification/t09-publication-integration-2026-12-27/ci-source-repair-review.json",
+      "size_bytes": 2938,
+      "sha256": "5064fd2048e9dda3c77860ac2e422c89c88a672d685ab750d620011de0972580",
+      "git_blob": "d0cbfa101d332cad1dbc2200a76eb857d14659fb"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+      "git_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+      "size_bytes": 157255,
+      "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54"
+    },
+    {
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+      "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+      "size_bytes": 313611,
+      "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100"
+    }
+  ],
+  "remaining_source_census": {
+    "files": 4,
+    "explicit_md5_declarations": 141,
+    "publicly_listed_objects": 138,
+    "whole_file_groups": 23,
+    "listed_original_bytes": 70936699994,
+    "unlocated_declarations": 3,
+    "unlocated_declared_bytes": 19520,
+    "status": "metadata census only; routes and original bytes unqualified",
+    "reviewers": {
+      "author": "/root/t07_next_ready",
+      "independent": "/root"
+    },
+    "all_manifest_projections_groups_order_md5_and_native_joins_verified_in_ram": true,
+    "no_source_rights_publication_or_scientific_promotion": true
+  },
+  "current_sast": {
+    "path": ".github/opengrep-reviewed-findings.json",
+    "git_blob": "7733c10514b30b7afc5929c2d0d5b25b2af9ee2e",
+    "sha256": "15aa014e08747144618b8f85fd89563eaf6edb009f29d0d9b74b82e661378721",
+    "size_bytes": 7797,
+    "scanned_source_count": 15,
+    "actual_first_diagnostic_run_id": 52115171760,
+    "actual_first_diagnostic_job_id": 161147203243,
+    "actual_first_diagnostic_artifact_id": 17977644703,
+    "first_diagnostic_publisher_sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+    "current_publisher_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+    "fresh_actual_scanner_receiving_required": true,
+    "reviewed_prior_fingerprints_do_not_claim_a_successor_pass": true,
+    "no_scan_exemption_or_guard_change": true
+  },
+  "coordination": {
+    "serial_integrator": "/root",
+    "transferred_from_T08": [
+      ".github/opengrep-reviewed-findings.json",
+      "scripts/bronze_reconcile.py",
+      "scripts/tests/test_bronze_reconcile.py",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+    ],
+    "current_main_T08_objective_branch_acceptance_context_exclusions_and_new_evidence_retained": true,
+    "historical_execution_and_acceptance_entries_retained": true,
+    "only_current_implementation_pins_refreshed": true,
+    "unrelated_main_files_preserved": true
+  },
+  "receiving_requirements": [
+    "Review the exact integrated tree and both reconciled Conductor packages independently before moving the branch ref.",
+    "Run all applicable hosted gates and actual installed native-hook replay at the exact current base. Receive any new exact-source diagnostic rather than inventing findings or suppressions.",
+    "Complete protected receiving and verify actual merged current-main results before activating original-data operations.",
+    "Use the existing serialized publisher and immutable parent/readback checks to preserve the 224 previously qualified RAW originals, receiving actual file hashes and destination revisions.",
+    "Run the new fixed-index PRIDE recovery only on the then-current received main, serialize manual invocations and retain each successful or failed job outcome.",
+    "Only a later separately reviewed source-bound transition may register PXD016503 originals. Retain QISU's held outcome and all other source-specific rights, size, metadata and scientific holds.",
+    "Reconcile actual publication and qualification against the fixed eighteen-source inventory. Keep issue398 and complete-dataset backup open while required source preservation or decisions remain unresolved."
+  ],
+  "execution_boundaries": {
+    "local_repository_retention": false,
+    "local_dataset_retention": false,
+    "local_project_execution": false,
+    "all_project_execution": "GitHub Actions",
+    "new_publisher": false,
+    "new_storage_backend": false,
+    "new_paid_runner": false,
+    "source_review_is_executed_test_evidence": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

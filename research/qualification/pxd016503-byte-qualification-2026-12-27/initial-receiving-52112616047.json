@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "record_type": "received_failed_original_byte_qualification",
+  "prepared_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "source_id": "PXD016503",
+  "status": "historical_failure_received",
+  "run": {
+    "id": 52112616047,
+    "attempt": 1,
+    "job_id": 161138893550,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/52112616047",
+    "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "source_tree": "070c65e8e639e3733bcde85131bc307bcd478a9d",
+    "conclusion": "failure",
+    "started_at_utc": "2026-12-27T13:03:37.635398+00:00",
+    "completed_at_utc": "2026-12-27T13:20:27.765192+00:00",
+    "input": {
+      "qualify_pxd016503_bytes": true
+    }
+  },
+  "artifact": {
+    "id": 17978106876,
+    "size_bytes": 28752,
+    "sha256": "71cb22aa3e37afe293fd190333f5f2aec9acac01fd9f28d4816114111927ec38",
+    "member_count": 1,
+    "all_members_size_crc_and_sha256_verified": true
+  },
+  "receipt": {
+    "member": "bronze-source-inventory-receipt.json",
+    "retained_path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+    "git_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+    "size_bytes": 157255,
+    "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+    "crc32": "bff1eea6"
+  },
+  "independent_receiving": {
+    "integrator": "/root",
+    "reviewer": "/root/t07_next_ready",
+    "both_independently_verified_complete_archive": true,
+    "source_bindings_count": 12,
+    "source_bindings_canonical_sha256": "7d209433e6bea285ac70f37f064e95e0b24324366f9a485489427b14005aa9a2",
+    "original_source_bindings_verified": true,
+    "scope": "Artifact integrity, exact source attribution and historical observed outcomes; no acceptance of complete payload or current-main qualification."
+  },
+  "outer_outcome": {
+    "status": "failed",
+    "failure": "fixed_metadata_boundary_failed",
+    "failure_stage": "source_after",
+    "error_code": "current_main_mismatch",
+    "native_exit_code": 0,
+    "native_complete_primary_response_count": 7
+  },
+  "main_advance": {
+    "pull_request": 516,
+    "merged_at_utc": "2026-12-27T13:10:55Z",
+    "previous_main": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "new_main": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "changed_paths": [
+      "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json",
+      "research/qualification/a07-fixed-window-2026-12-20/universal-health-receiving-2026-12-27.json"
+    ],
+    "all_twelve_bound_implementation_paths_unchanged": true,
+    "current_main_gate_retained": true,
+    "does_not_explain_incomplete_payload_alone": true
+  },
+  "payload_qualification": {
+    "attempts": [
+      {
+        "declared_bytes": 270146282,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 90815761,
+        "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+        "source_checksum": "dbbc5351e267463be7c3caefe67d80921244363a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 0
+          },
+          {
+            "number": 2,
+            "received_bytes": 90815761
+          }
+        ],
+        "transferred_bytes": 90815761
+      },
+      {
+        "computed_sha1": "7b5594d9bca65c16f32b6743938102dc3637667c",
+        "declared_bytes": 251352395,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 251352395,
+        "observed_sha256": "673bfa6db96841cc51ba8a17c00c1da192627c32692b6205c6de4cc5172aef5a",
+        "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "7b5594d9bca65c16f32b6743938102dc3637667c",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 251352395
+          }
+        ],
+        "transferred_bytes": 251352395
+      },
+      {
+        "declared_bytes": 256607913,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 250431762,
+        "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+        "source_checksum": "0a3bc8baac0389bd221f23fe1b5730d7d6b12e9a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 250431762
+          }
+        ],
+        "transferred_bytes": 250431762
+      },
+      {
+        "declared_bytes": 60689752,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 13743763,
+        "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+        "source_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 13743763
+          }
+        ],
+        "transferred_bytes": 13743763
+      },
+      {
+        "declared_bytes": 279922303,
+        "download_attempted": true,
+        "error_code": "unexpected_error",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 140509184,
+        "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+        "source_checksum": "1ea2d421b3bedd850742156c802211adc51c82dd",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 141557760
+          }
+        ],
+        "transferred_bytes": 141557760
+      },
+      {
+        "declared_bytes": 251745202,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+        "source_checksum": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 58093516,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+        "source_checksum": "770db15202fa9a91279a9f447f65ace9907be382",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 269869156,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+        "source_checksum": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 42456534,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+        "source_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 49817573,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+        "source_checksum": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 64821287,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+        "source_checksum": "f1fad39d950315a5316f7ced89c0bf2e63d4fc4b",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 44533352,
+        "download_attempted": false,
+        "error_code": "payload_time_budget",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+        "source_checksum": "b0286bf046d8817ad2d20400cbd1d1fbc882da3a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [],
+        "transferred_bytes": 0
+      }
+    ],
+    "contents_reviewed": false,
+    "contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "disclosure_approved": false,
+    "full_source_backup_complete": false,
+    "provider_checksum_algorithm_explicit": false,
+    "publication": false,
+    "qualified_bytes": 251352395,
+    "qualified_count": 1,
+    "scientific_admission": false,
+    "source_id": "PXD016503",
+    "status": "incomplete"
+  },
+  "companion_qualification": {
+    "computed_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+    "contents_reviewed": false,
+    "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "declared_bytes": 1330,
+    "declared_md5_matches": true,
+    "disclosure_approved": false,
+    "download_attempted": true,
+    "file_bytes_at_cleanup": 1330,
+    "full_source_backup_complete": false,
+    "observed_bytes": 1330,
+    "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+    "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+    "publication": false,
+    "scientific_admission": false,
+    "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+    "source_checksum_algorithm": "MD5",
+    "source_file_credit": 0,
+    "source_id": "PXD016503",
+    "source_selection_verified": true,
+    "status": "qualified",
+    "temporary_object_removed": true,
+    "transfer_attempts": [
+      {
+        "number": 1,
+        "received_bytes": 1330
+      }
+    ],
+    "transferred_bytes": 1330
+  },
+  "summary": {
+    "selected_data_count": 12,
+    "qualified_data_count": 1,
+    "qualified_data_bytes": 251352395,
+    "attempted_data_count": 5,
+    "transfer_attempt_count": 6,
+    "received_transfer_bytes": 747901441,
+    "unattempted_data_count": 7
+  },
+  "cleanup": {
+    "raw_metadata_cleanup_complete": true,
+    "temporary_originals_cleanup_complete": true,
+    "all_original_removal_flags": true,
+    "companion_removed": true
+  },
+  "interpretation": {
+    "remote_short_transfer_cause": "not established by the retained receipt",
+    "short_completed_files": 3,
+    "partial_measurement_failure_count": 1,
+    "partial_received_bytes_and_file_bytes_are_distinct": true,
+    "unchanged_bulk_replay_sufficient": false,
+    "required_next_step": "Separately review and receive fixed per-object recovery with bounded exact-size restart retry; preserve the original twelve-path failure as history and require new actual complete source-bound evidence before publication."
+  },
+  "boundaries": {
+    "qualification_accepted": false,
+    "original_payloads_retained_locally": false,
+    "raw_payload_uploaded_by_qualifier": false,
+    "contents_reviewed": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}
