@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_publication_and_source_integration",
+  "prepared_on": "2026-12-27",
+  "integrator": "/root",
+  "status": "inactive_draft_pending_actual_qualification_and_hosted_receiving",
+  "repository": "edithatogo/rare-venomics",
+  "base": {
+    "revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+    "tree": "4d3b2644513e8d46195e3c4d3e4c504edcbc27b4",
+    "previous_received_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+    "external_documentation_pull_request": 516,
+    "external_delta": {
+      "added": [
+        "research/qualification/a07-fixed-window-2026-12-20/universal-health-receiving-2026-12-27.json"
+      ],
+      "changed": [
+        "conductor/work-packages/WP-A07-FIXED-WINDOW-01.json"
+      ],
+      "removed": [],
+      "preserved": 3711
+    }
+  },
+  "publication_contribution": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/contribution-map.json",
+    "git_blob": "7bfe992860728da88347804d203f487d7ad97d4f",
+    "size_bytes": 34001,
+    "sha256": "3cde221d3941709f609541378098ce31ca4964c982fb3c1d6629c81711743a0f",
+    "commit": "2587aa9c2323857f2561eacbc789b99457176501",
+    "tree": "e89a5c05bf10d8edf30947623ed2bf1ee73864aa",
+    "files": 80,
+    "source_reviews": {
+      "runtime_and_authored_suites": {
+        "reviewer": "/root/t09_scope_review",
+        "status": "approved_for_inactive_integration_and_hosted_validation",
+        "files": {
+          "archive": "ac7c3c6bf49c6c4b2b9c397afabba64b0becad24",
+          "bronze": "c22583ed57b26eec13fae4b28feefd79545e87d4",
+          "publisher": "61ed09e12fa521b51be3591c7e0c85389c82e5ca",
+          "verifier": "686c120025065319e17f9bfa68a53b9a87d96d18",
+          "grouped_tests": "4b238b5a3e1fd84f67010cdfb85f51d8293f7304",
+          "bronze_tests": "d5146f0c519ebc74c2787b6df5e19df6b5677e53"
+        },
+        "confirmed": [
+          "all164 source rows and manifest identities",
+          "unchanged seventeen prior source rows and fourteen prior MTBLS5430 objects",
+          "unchanged PXD transition and first/remaining RAW guard shells",
+          "independent per-release RAW credit versus old study and article copies",
+          "authored tests, no execution"
+        ],
+        "concrete_findings": []
+      },
+      "publisher": {
+        "reviewer": "/root",
+        "blob": "61ed09e12fa521b51be3591c7e0c85389c82e5ca",
+        "size_bytes": 89116,
+        "sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+        "exact_url_additions": 237,
+        "pxd_originals_and_companion": 13,
+        "mtbls9306_originals": 60,
+        "mtbls5430_originals": 164,
+        "comments_added": 4,
+        "other_bytes_unchanged": true,
+        "existing_functions": 19,
+        "class_definitions_unchanged": true,
+        "rights_source_mapping_verified": true,
+        "execution_claimed": false,
+        "hosted_positional_sast_rebinding_required": true
+      },
+      "source_adoption": {
+        "reviewer": "/root",
+        "decision": "approved_exact_final_adoption",
+        "source_commit": "b8d3ff797dee0cfa60e89a94b91181e30390ec9c",
+        "source_tree": "b151d4a6e934a4d4434aec3169bd3477abd636f1",
+        "review_blob": "014da1977b27cc58320ffbc73193976bc66bc6c0",
+        "release_map_blob": "e624046b93338175bd778bc3a57611e400dbd8cc",
+        "accepted_source_paths": 31,
+        "all_source_payload_and_notice_identities_preserved": true,
+        "preparation_history": "Pending final-adoption phrases in the source files describe their preparation-time state. Root completed and approved the exact final adoption before integration.",
+        "execution_claimed": false
+      },
+      "planning": {
+        "reviewer": "/root/t09_candidate_review",
+        "exact_readbacks": 6,
+        "errors": [],
+        "retained_catalogue_and_scientific_definitions": true,
+        "pins_verified": true,
+        "no_execution": true
+      },
+      "existing_regressions": {
+        "reviewer": "/root/t09_candidate_review",
+        "status": "approved_for_inactive_integration_and_hosted_validation",
+        "exact_readbacks": 3,
+        "files": [
+          {
+            "path": "tools/hf-release/tests/test_publisher.py",
+            "sha": "7aacf87c17843a7d9b14636d7fcd1657e636221e",
+            "size_bytes": 65404,
+            "sha256": "44559933c59d984935e4902101191e602dc1fa8a6c1565a736d93e40ac49376d"
+          },
+          {
+            "path": "tools/hf-release/tests/test_envenomation_archive.py",
+            "sha": "c21b93a2c24c88a0b782a5209db402b2ee9c45ff",
+            "size_bytes": 41110,
+            "sha256": "e7f1a508453990fa40e384c699a3072269bed596b14c4b67c1f0b4e51f5eaa87"
+          },
+          {
+            "path": "scripts/tests/test_dataset_backup_inventory.py",
+            "sha": "b3a8acacb7d72b950b7640fbe3b00715c88b93ee",
+            "size_bytes": 23841,
+            "sha256": "94b52393635e1df85884bfaf9a7879af799ff753e8b862d2357a060803f18edf"
+          }
+        ],
+        "prior_methods_retained": true,
+        "coverage_chain": [
+          31,
+          44,
+          79,
+          104,
+          268
+        ],
+        "source_hold_denominators_retained": true,
+        "manifest_group_membership_and_actual_receipts_preserved": true,
+        "nested_proof_paths_complete": true,
+        "no_execution": true,
+        "concrete_findings": []
+      }
+    }
+  },
+  "later_source_contribution": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/review.json",
+    "independent_approval": {
+      "reviewer": "/root/t07_next_ready",
+      "commit": "829f5c357512d857ae553c3832635a86f85f4224",
+      "tree": "71c4e332b9f10e98465660ec90351f5077dd7331",
+      "parent": "cf892d9e737730cc55844e115ca044b9c10dae51",
+      "review_blob": "a4bd8473f05123bbc051dda958d81f7c7abfdcad",
+      "review_bytes": 19005,
+      "review_sha256": "b24f8e0721b3ec63a95c2a21b78de54497d8448a1dd2c7047b297654fe01a55d",
+      "approved": true,
+      "changed_paths": 14,
+      "preserved_unrelated_entries": 3707,
+      "contributor_blobs_reused": 12,
+      "commuting_workflow_patches_verified": true,
+      "pxd016503_helpers_preserved": 8,
+      "original_pxd_tests": 55,
+      "new_pxd_tests": 20,
+      "original_iprox_tests": 32,
+      "new_iprox_tests": 16,
+      "historical_prospective_conditions_preserved": 4,
+      "execution": false,
+      "receiving_main": false,
+      "publication": false
+    }
+  },
+  "root_receiving_records": {
+    "files": [
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-main.json",
+        "bytes": 9148,
+        "sha256": "93d4cfdd75df014ae0b67fdb3e340087ebfceb488e7d2a8d16978cb1ae1c137e",
+        "blob": "64cab0f8f91357ce7fc4a682664d80678a083d6b"
+      },
+      {
+        "path": "research/qualification/qisu-context-2026-12-27/receiving-source-matching.json",
+        "bytes": 4176,
+        "sha256": "357185276fa0409cb77d1a9cdb45b9bba9117e303561272321429546e438af56",
+        "blob": "4abfbbee3e6fae789fc2bf0df800dc2c16e1777d"
+      }
+    ],
+    "independent_review": {
+      "reviewer": "/root/t07_next_ready",
+      "approved": true,
+      "files": [
+        {
+          "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-main.json",
+          "bytes": 9148,
+          "sha256": "93d4cfdd75df014ae0b67fdb3e340087ebfceb488e7d2a8d16978cb1ae1c137e",
+          "blob": "64cab0f8f91357ce7fc4a682664d80678a083d6b"
+        },
+        {
+          "path": "research/qualification/qisu-context-2026-12-27/receiving-source-matching.json",
+          "bytes": 4176,
+          "sha256": "357185276fa0409cb77d1a9cdb45b9bba9117e303561272321429546e438af56",
+          "blob": "4abfbbee3e6fae789fc2bf0df800dc2c16e1777d"
+        }
+      ],
+      "main_check_rows_match": true,
+      "qisu_receipt_reconstructs_exact_observed_bytes": true
+    }
+  },
+  "sast_preflight": {
+    "reviewer": "/root/t07_next_ready",
+    "approved": true,
+    "scope": "pin-only draft preflight",
+    "path": ".github/opengrep-reviewed-findings.json",
+    "bytes": 8317,
+    "sha256": "1b9befacec2682d1cab4086bd760b8104948f3f6a1e8a2b171d34aa32e280c6b",
+    "blob": "fc3fe7f02a9161d51c1d4224f158d071736283b4",
+    "only_three_hash_lines_changed": true,
+    "all_target_blobs_rehashed": true,
+    "other_twelve_pins_and_three_findings_unchanged": true,
+    "hosted_acceptance": false
+  },
+  "publisher_source_review": {
+    "bytes": 89116,
+    "sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+    "blob": "61ed09e12fa521b51be3591c7e0c85389c82e5ca",
+    "all_19_function_segments_byte_identical": true,
+    "removed_functions": [],
+    "identity_functions_unchanged": true,
+    "reviewer": "/root",
+    "source_execution": false,
+    "new_urls": 237,
+    "raw_urls_match_exact_independently_reviewed_224": true,
+    "no_prior_urls_removed": true,
+    "pxd016503_urls": [
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_BA-Whole-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_PC1-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_BA4-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024978.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_PC3-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_BA2-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024983.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/ORB190913_PC-Whole-01.raw",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024985.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024979.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024977.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/F024984.dat",
+      "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/README.txt"
+    ],
+    "only_literal_allowlist_urls_and_four_comments_added": true,
+    "comment_lines": [
+      "# Exact PXD016503 deposit originals and its separate provider file manifest.",
+      "# Exact reviewed MTBLS9306 revision-2 RAW preservation tranche.",
+      "# Exact remaining 25 MTBLS9306 RAW paths; preserve the first 35-file decision.",
+      "# Exact MTBLS5430 RAW originals in the source-reviewed original inventory groups."
+    ],
+    "every_other_publisher_byte_unchanged": true,
+    "pxd_13_urls_exactly_match_pending_reviewed_manifest": true,
+    "pending_pxd_identity_receipt_blocks_activation": true
+  },
+  "scope": {
+    "pxd_originals_pending": 13,
+    "pxd_data_originals": 12,
+    "pxd_companion": 1,
+    "mtbls9306": {
+      "first_raw_paths": 35,
+      "remaining_raw_paths": 25,
+      "combined_payload_hashes": 54,
+      "combined_raw_bytes": 5588731771,
+      "current_selected_deposit": 67,
+      "declared_deposit_files": 70,
+      "separate_article_objects": 3,
+      "held_deposit_objects": "two ZIP files and contact TXT"
+    },
+    "mtbls5430": {
+      "raw_paths": 164,
+      "distinct_payload_hashes": 164,
+      "raw_bytes": 51490431664,
+      "whole_file_release_groups": 14,
+      "original_inventory_batches": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "maximum_original_bytes": 426134320,
+      "release_ceiling_bytes": 4000000000,
+      "current_selected_deposit": 177,
+      "declared_deposit_files": 178,
+      "separate_article_objects": 1,
+      "held_deposit_objects": "contact TXT",
+      "individual_receipt_contexts": [
+        {
+          "run_id": 51887104092,
+          "run_attempt": 1,
+          "conclusion": "failure",
+          "objects": 59
+        },
+        {
+          "run_id": 51908937384,
+          "run_attempt": 1,
+          "conclusion": "cancelled",
+          "objects": 41
+        },
+        {
+          "run_id": 51930415568,
+          "run_attempt": 1,
+          "conclusion": "cancelled",
+          "objects": 10
+        },
+        {
+          "run_id": 51932579042,
+          "run_attempt": 1,
+          "conclusion": "failure",
+          "objects": 53
+        },
+        {
+          "run_id": 51932579042,
+          "run_attempt": 2,
+          "conclusion": "success",
+          "objects": 1
+        }
+      ]
+    },
+    "selected_archive_originals": 268,
+    "archive_releases": 22,
+    "pipeline_registrations": 68,
+    "scientific_admission": false,
+    "publication": false,
+    "whole_archive_complete": false
+  },
+  "execution_boundaries": {
+    "local_repository_retention": false,
+    "local_dataset_retention": false,
+    "local_project_execution": false,
+    "authored_tests_are_execution_evidence": false,
+    "new_publisher": false,
+    "new_storage_backend": false,
+    "new_paid_runner": false,
+    "scientific_consumer_change": false
+  },
+  "coordination": {
+    "serial_writer": "root",
+    "transferred_from_T08": [
+      ".github/opengrep-reviewed-findings.json",
+      "scripts/bronze_reconcile.py",
+      "scripts/tests/test_bronze_reconcile.py",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/"
+    ],
+    "other_reservations_unchanged": true,
+    "external_main_advance": {
+      "observed_revision": "dd27e2a1145e4cb037c0f130b8e3238f147eed9a",
+      "initial_run_id": 52112616047,
+      "initial_run_source": "cf892d9e737730cc55844e115ca044b9c10dae51",
+      "initial_run_status_at_preparation": "in_progress",
+      "all_twelve_qualification_binding_paths_unchanged": true,
+      "do_not_reclassify_a_current_main_failure_as_acceptance": true
+    },
+    "prospective_sequence_amendment": {
+      "superseded_record": "research/qualification/t09-source-integration-2026-12-27/review.json",
+      "superseded_field": "sequencing_decision.mandatory_sequence[0]",
+      "reason": "An unrelated documentation PR advanced main after the initial cf892d9 qualification began. Preserve the original run and enforce the unchanged final current-main check. Any necessary repeat runs on the latest received main with the same twelve source bindings; the earlier prospective revision is not treated as fulfilled.",
+      "runtime_gates_changed": false
+    }
+  },
+  "receiving_requirements": [
+    "Preserve the complete initial PXD016503 run outcome, including any final current-main failure and each actual data/README observation.",
+    "Receive current main and, if required, rerun the unchanged fixed qualifier on that current revision. Accept only an actual successful source-bound twelve-path receipt, complete per-object checks and cleanup.",
+    "Finalize all PXD016503 identities from accepted evidence, preserving the failed attempt and the fixed twelve-path binding digest. Recompute the dependent manifest, pipeline, studies, catalogue and profile identities.",
+    "Retain every MetaboLights source decision, observed per-file receipt, original inventory group and independently held object. Existing verified Bronze objects remain immutable references.",
+    "Review the exact combined source and any actual hosted SAST finding identities independently; complete installed-hook replay, all applicable protected hosted checks and receiving-main verification.",
+    "After receiving, use the existing publisher and separate default-off later source checks. Preserve independent job outcomes; HEAD metadata is not byte qualification and byte qualification is not immutable publication.",
+    "Reconcile actual immutable Hub readback against the fixed eighteen-source inventory. Keep issue398 and complete-dataset backup open while intended files or source decisions remain unresolved."
+  ],
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

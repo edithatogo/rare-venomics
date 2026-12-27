@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "record_type": "dated_successor_primary_provider_metadata_census",
+  "observed_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "scope": "Four already catalogued PRIDE deposits; public metadata, explicit checksum denominators and directory membership only.",
+  "representation_rule": "All new response sizes and SHA-256 values describe exact connector-returned UTF-8 text held in RAM on 2026-12-27. HTTP status was not exposed and is unknown; HTTP wire-body identities were not verified. Historical project terms retain their own dates/statuses. No original-byte observation, content review, publication or transfer credit follows from these metadata responses.",
+  "source_body_dump_included": false,
+  "historical_records_modified": false,
+  "retained_bindings": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json",
+      "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+      "git_blob": "dbbeffa3ecd27bc5f7e807eddc0c66b9200874cf",
+      "size_bytes": 7438,
+      "sha256": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+      "git_blob": "1fed60fb2f8a9a3cc99911e1f558f4adad851836",
+      "size_bytes": 30140,
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+      "git_blob": "ae285b7b5032aa829e26b432898c0ce37e3487c6",
+      "size_bytes": 28508,
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "PXD021561",
+      "status": "indexed_checksum_and_directory_membership_closed",
+      "primary_responses": [
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561/files/all",
+          "representation": "connector_returned_JSON_text",
+          "size_bytes": 37512,
+          "sha256": "170f6d2e2656ba9e0d16922205fbe66c1579ca8919c1656ce9ad2aab61b91dcb"
+        },
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021561",
+          "representation": "connector_returned_explicit_MD5_inventory_text",
+          "size_bytes": 2486,
+          "sha256": "eb7202893e501a9145008c00336d0466c0330d1a839a9383c920dcc2fc1d8c66"
+        },
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/",
+          "representation": "connector_rendered_directory_text",
+          "size_bytes": 2422,
+          "sha256": "b9b734263f5343386e6795849bb113578919e01761d694e442463e6b1e82f1a1"
+        },
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561",
+          "representation": "connector_returned_JSON_text",
+          "size_bytes": 6036,
+          "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1"
+        }
+      ],
+      "indexed_inventory": {
+        "scope": "Complete returned files/all array",
+        "count": 32,
+        "declared_bytes": 5325685220,
+        "category_counts": {
+          "SEARCH": 9,
+          "RAW": 21,
+          "OTHER": 1,
+          "EXPERIMENTAL DESIGN": 1
+        },
+        "missing_checksum_literals": 1,
+        "checksum_algorithm_declared_in_file_API": null
+      },
+      "checksum_inventory": {
+        "provider_declared_algorithm": "MD5",
+        "header": [
+          "File-Name",
+          "File-MD5Checksum",
+          "File-Size"
+        ],
+        "count": 34,
+        "declared_bytes": 5325693582,
+        "maximum_object_bytes": 530636432,
+        "all_entries_have_32_hex_MD5": true,
+        "selected_objects_above_4_GB": 0
+      },
+      "directory_inventory": {
+        "count": 34,
+        "numeric_byte_total_from_rounded_listing": null
+      },
+      "closure": {
+        "indexed_members_absent_from_checksum_count": 0,
+        "indexed_declared_size_mismatches": 0,
+        "directory_members_absent_from_checksum_count": 0,
+        "checksum_members_absent_from_directory_count": 0,
+        "additional_checksum_objects": [
+          {
+            "name": "README.txt",
+            "declared_size_bytes": 4466,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "7a828b1016ca33301e34abddd1b31d3c",
+            "listed_in_directory": true,
+            "observed_listed_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/README.txt",
+            "raw_bytes_verified": false
+          },
+          {
+            "name": "checksum.txt",
+            "declared_size_bytes": 3896,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "c782f40e8ccff62f9a8869f8429b3f61",
+            "listed_in_directory": true,
+            "observed_listed_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/checksum.txt",
+            "raw_bytes_verified": false
+          }
+        ],
+        "complete_current_directory_membership_observed": true
+      },
+      "prior_project_terms": {
+        "source": "administrative-review-2026-12-26.json",
+        "observed": "2026-12-26T01:11:33+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561",
+        "status": 200,
+        "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1",
+        "label": "Creative Commons Public Domain (CC0)",
+        "freshly_requested_for_this_census": true
+      },
+      "source_catalogue": {
+        "human_clinical_source": false,
+        "cohort_class": "venom_only",
+        "venom_taxa": [
+          "Bothrops alcatraz"
+        ]
+      },
+      "taxonomy_status": "No new taxonomy resolution claimed by this metadata census",
+      "next_requirement": "Independent receiving of the exact fixed qualifier, hosted byte observations and later reviewed publisher/readback.",
+      "fixed_preparation_contract": {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+        "groups": [
+          {
+            "group_id": "group-01",
+            "selected_count": 23,
+            "selected_bytes": 2597537052
+          },
+          {
+            "group_id": "group-02",
+            "selected_count": 11,
+            "selected_bytes": 2728156530
+          }
+        ]
+      },
+      "notice_discrepancy": "The historical README's spaced workbook name differs from the current API/directory/explicit-MD5 basename; the latter three agree. No raw notice bytes have been qualified.",
+      "notice_representations": [
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/checksum.txt",
+          "representation": "connector_returned_notice_text_not_original_bytes",
+          "size_bytes": 3895,
+          "sha256": "c182e795a89241d84d8018653ece41278c5aa3068a2f91f2487e25c3deca0495"
+        },
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/README.txt",
+          "representation": "connector_returned_notice_text_not_original_bytes",
+          "size_bytes": 4465,
+          "sha256": "c30c50a96e7be2f0fdda0fd5fdca6df8ce72ab9d4a2356429b1a79fb29ffebec"
+        }
+      ],
+      "notice_request_limits": []
+    },
+    {
+      "source_id": "PXD021060",
+      "status": "indexed_checksum_and_directory_membership_closed",
+      "primary_responses": [
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060/files/all",
+          "representation": "connector_returned_JSON_text",
+          "size_bytes": 37065,
+          "sha256": "4ebe267239df376c3dda2488722ee84c2515434f9a7d14736b600e90a97102b9"
+        },
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021060",
+          "representation": "connector_returned_explicit_MD5_inventory_text",
+          "size_bytes": 2008,
+          "sha256": "2e19fba0ba23701fdb091cb66d148e9ab64613da41cfa805abb2d63002554886"
+        },
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD021060/",
+          "representation": "connector_rendered_directory_text",
+          "size_bytes": 1664,
+          "sha256": "983bf1c80f8bb3f724841eec531b1459fd1733039d5abf3ad19531817e5eaeb4"
+        }
+      ],
+      "indexed_inventory": {
+        "scope": "Complete returned files/all array",
+        "count": 33,
+        "declared_bytes": 25685631568,
+        "category_counts": {
+          "RAW": 29,
+          "SEARCH": 3,
+          "EXPERIMENTAL DESIGN": 1
+        },
+        "missing_checksum_literals": 1,
+        "checksum_algorithm_declared_in_file_API": null
+      },
+      "checksum_inventory": {
+        "provider_declared_algorithm": "MD5",
+        "header": [
+          "File-Name",
+          "File-MD5Checksum",
+          "File-Size"
+        ],
+        "count": 34,
+        "declared_bytes": 25685635044,
+        "maximum_object_bytes": 1529183264,
+        "all_entries_have_32_hex_MD5": true,
+        "selected_objects_above_4_GB": 0
+      },
+      "directory_inventory": {
+        "count": 34,
+        "numeric_byte_total_from_rounded_listing": null
+      },
+      "closure": {
+        "indexed_members_absent_from_checksum_count": 0,
+        "indexed_declared_size_mismatches": 0,
+        "directory_members_absent_from_checksum_count": 0,
+        "checksum_members_absent_from_directory_count": 0,
+        "additional_checksum_objects": [
+          {
+            "name": "README.txt",
+            "declared_size_bytes": 3476,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "9d0bd9aa1a9fe43c0b8cc4bde5274988",
+            "listed_in_directory": true,
+            "observed_listed_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD021060/README.txt",
+            "raw_bytes_verified": false
+          }
+        ],
+        "complete_current_directory_membership_observed": true
+      },
+      "prior_project_terms": {
+        "source": "administrative-review-2026-12-26.json",
+        "observed": "2026-12-26T01:11:32+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060",
+        "status": 200,
+        "sha256": "a8d115a84d31e2f46890748111ad682610b76aeb9f80cb2e10523377174757e6",
+        "label": "Creative Commons Public Domain (CC0)",
+        "freshly_requested_for_this_census": false
+      },
+      "source_catalogue": {
+        "human_clinical_source": false,
+        "cohort_class": "venom_only",
+        "venom_taxa": [
+          "Daboia russelii"
+        ]
+      },
+      "taxonomy_status": "No new taxonomy resolution claimed by this metadata census",
+      "next_requirement": "Separate finite whole-file grouping and fixed contract for this larger deposit; the PXD021561 selector does not admit it.",
+      "notice_representations": [],
+      "notice_request_limits": [
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD021060/README.txt",
+          "observed_on": "2026-12-27",
+          "connector_error": "target_unreachable",
+          "http_status": null,
+          "response_size_bytes": null,
+          "response_sha256": null,
+          "inference": "The connector did not return this notice; no HTTP status or raw-file absence is established."
+        }
+      ]
+    },
+    {
+      "source_id": "PXD066016",
+      "status": "checksum_denominator_known_companion_route_unresolved",
+      "primary_responses": [
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016/files/all",
+          "representation": "connector_returned_JSON_text",
+          "size_bytes": 31533,
+          "sha256": "425ea63228c145594b76e48e08c2b5a07faf5c91c6ac621e1ca37805b3fcb490"
+        },
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD066016",
+          "representation": "connector_returned_explicit_MD5_inventory_text",
+          "size_bytes": 2445,
+          "sha256": "0f126af31313d47a79f1db99a0b9c463cf4876bec87a5ba7da0fc6ae2cdb94eb"
+        },
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD066016/",
+          "representation": "connector_rendered_directory_text",
+          "size_bytes": 2451,
+          "sha256": "4ee81805d8b85cc34ed03ac6b59c1bd3b7c0fe75986ab44386aded09158169d7"
+        }
+      ],
+      "indexed_inventory": {
+        "scope": "Complete returned files/all array",
+        "count": 27,
+        "declared_bytes": 28222763663,
+        "category_counts": {
+          "RAW": 25,
+          "SEARCH": 1,
+          "FASTA": 1
+        },
+        "missing_checksum_literals": 27,
+        "checksum_algorithm_declared_in_file_API": null
+      },
+      "checksum_inventory": {
+        "provider_declared_algorithm": "MD5",
+        "header": [
+          "File-Name",
+          "File-MD5Checksum",
+          "File-Size"
+        ],
+        "count": 28,
+        "declared_bytes": 28222768838,
+        "maximum_object_bytes": 1288292561,
+        "all_entries_have_32_hex_MD5": true,
+        "selected_objects_above_4_GB": 0
+      },
+      "directory_inventory": {
+        "count": 27,
+        "numeric_byte_total_from_rounded_listing": null
+      },
+      "closure": {
+        "indexed_members_absent_from_checksum_count": 0,
+        "indexed_declared_size_mismatches": 0,
+        "directory_members_absent_from_checksum_count": 0,
+        "checksum_members_absent_from_directory_count": 1,
+        "additional_checksum_objects": [
+          {
+            "name": "submission.px",
+            "declared_size_bytes": 5175,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "67a190217aa23d83e283972a505c4f44",
+            "listed_in_directory": false,
+            "observed_listed_url": null,
+            "raw_bytes_verified": false
+          }
+        ],
+        "complete_current_directory_membership_observed": false
+      },
+      "prior_project_terms": {
+        "source": "administrative-review-2026-12-26.json",
+        "observed": "2026-12-26T01:11:37+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016",
+        "status": 200,
+        "sha256": "d1dd07f626e8d377e69347ec8a6e777cc6989651f4bcc007c7adb4e7d664857d",
+        "label": "Creative Commons Public Domain (CC0)",
+        "freshly_requested_for_this_census": false
+      },
+      "source_catalogue": {
+        "human_clinical_source": false,
+        "cohort_class": "venom_apparatus",
+        "venom_taxa": [
+          "Bombus terrestris"
+        ]
+      },
+      "taxonomy_status": "No new taxonomy resolution claimed by this metadata census",
+      "next_requirement": "Resolve the provider route and original-byte identity of checksum-listed submission.px before whole-deposit preservation.",
+      "notice_representations": [],
+      "notice_request_limits": []
+    },
+    {
+      "source_id": "PXD073641",
+      "status": "checksum_denominator_known_companion_route_unresolved",
+      "primary_responses": [
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641/files/all",
+          "representation": "connector_returned_JSON_text",
+          "size_bytes": 46465,
+          "sha256": "a4b761ed5d8731db5b2d588bb7f6224709069082ef6036e1ce6a68590cf90a08"
+        },
+        {
+          "requested_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD073641",
+          "representation": "connector_returned_explicit_MD5_inventory_text",
+          "size_bytes": 3157,
+          "sha256": "5f77e74ccb043061cb17e7f2ecd742955976f60207f24f2a9d03f79c27d38b6c"
+        },
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/",
+          "representation": "connector_rendered_directory_text",
+          "size_bytes": 3034,
+          "sha256": "e52e7f55860367247da4a2f7a58d5ca68ec5b7ea84819066160d380f8a1382ca"
+        }
+      ],
+      "indexed_inventory": {
+        "scope": "Complete returned files/all array",
+        "count": 41,
+        "declared_bytes": 11323823414,
+        "category_counts": {
+          "SEARCH": 8,
+          "RAW": 18,
+          "OTHER": 13,
+          "FASTA": 1,
+          "EXPERIMENTAL DESIGN": 1
+        },
+        "missing_checksum_literals": 41,
+        "checksum_algorithm_declared_in_file_API": null
+      },
+      "checksum_inventory": {
+        "provider_declared_algorithm": "MD5",
+        "header": [
+          "File-Name",
+          "File-MD5Checksum",
+          "File-Size"
+        ],
+        "count": 43,
+        "declared_bytes": 11323839794,
+        "maximum_object_bytes": 1298700042,
+        "all_entries_have_32_hex_MD5": true,
+        "selected_objects_above_4_GB": 0
+      },
+      "directory_inventory": {
+        "count": 42,
+        "numeric_byte_total_from_rounded_listing": null
+      },
+      "closure": {
+        "indexed_members_absent_from_checksum_count": 0,
+        "indexed_declared_size_mismatches": 0,
+        "directory_members_absent_from_checksum_count": 0,
+        "checksum_members_absent_from_directory_count": 1,
+        "additional_checksum_objects": [
+          {
+            "name": "checksum.txt",
+            "declared_size_bytes": 6011,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "0a60ea81cebdeec70a70a6dad626c79e",
+            "listed_in_directory": true,
+            "observed_listed_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/checksum.txt",
+            "raw_bytes_verified": false
+          },
+          {
+            "name": "submission.px",
+            "declared_size_bytes": 10369,
+            "declared_checksum_algorithm": "MD5",
+            "declared_checksum": "b919d01c55e79167d3446864cd43f7c0",
+            "listed_in_directory": false,
+            "observed_listed_url": null,
+            "raw_bytes_verified": false
+          }
+        ],
+        "complete_current_directory_membership_observed": false
+      },
+      "prior_project_terms": {
+        "source": "administrative-review-2026-12-26.json",
+        "observed": "2026-12-26T01:11:38+00:00",
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641",
+        "status": 200,
+        "sha256": "10519d8803a559be83cb8d3ade71b98382ce233ca71e8b54d58273151e36c352",
+        "label": "Creative Commons Public Domain (CC0)",
+        "freshly_requested_for_this_census": false
+      },
+      "source_catalogue": {
+        "human_clinical_source": false,
+        "cohort_class": "venom_only",
+        "venom_taxa": [
+          "Naja kaouthia",
+          "Naja fuxi",
+          "Naja spp."
+        ]
+      },
+      "taxonomy_status": "retained_unresolved_source_discrepancy",
+      "next_requirement": "Resolve the provider route and original-byte identity of checksum-listed submission.px before whole-deposit preservation.",
+      "taxonomy_evidence": {
+        "retained_catalogue_statement": "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+        "primary_reference": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+        "fresh_taxonomy_reassessment": false
+      },
+      "notice_representations": [
+        {
+          "requested_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/checksum.txt",
+          "representation": "connector_returned_notice_text_not_original_bytes",
+          "size_bytes": 6010,
+          "sha256": "24a735fa8affc1aa5c08d59c2918e25128ccab8cb3f147e2b4d1d95f7fc58495"
+        }
+      ],
+      "notice_request_limits": []
+    }
+  ],
+  "retained_other_deposit": {
+    "source_id": "PXD057613",
+    "alias": "MSV000096324",
+    "evidence_date": "2026-12-26",
+    "freshly_requested_for_this_census": false,
+    "source": "repository-terms-2026-12-26.json",
+    "primary_landing_page": {
+      "url": "https://massive.ucsd.edu/ProteoSAFe/QueryMSV?id=MSV000096324",
+      "observed": "2026-12-26T02:15:19+00:00",
+      "status": 200,
+      "sha256": "ed8e75dced4a7d9c94f9ff47d7cefc45d4763c31efc86126fd483bb77a6a7cfd"
+    },
+    "primary_project_url": "https://massive.ucsd.edu/ProteoSAFe/proxi/v0.1/datasets/MSV000096324",
+    "provider_label": "CC0 1.0",
+    "declared_files": 8,
+    "declared_bytes": 5597237231,
+    "maximum_object_bytes": 4625825721,
+    "provider_declared_checksum_algorithm": null,
+    "files_missing_native_checksum": 8,
+    "status": "One complete original exceeds the unchanged 4 GB bound; exact independent checksums remain absent from retained evidence.",
+    "object_splitting_or_higher_bound_authorized": false,
+    "transfer_credit": 0
+  },
+  "no_change_boundaries": {
+    "native_registry_sources": 7,
+    "workflows_dispatched": false,
+    "repository_or_dataset_execution": false,
+    "local_repository_or_dataset_retention": false,
+    "original_data_downloads": 0,
+    "publisher_added": false,
+    "publication_approved": false,
+    "scientific_admission": false,
+    "complete_dataset_backup_claimed": false
+  }
+}

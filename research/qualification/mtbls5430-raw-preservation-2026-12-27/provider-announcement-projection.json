@@ -1,0 +1,1985 @@
+{
+  "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/MTBLS5430.announcement.json",
+  "repository_revision": 2,
+  "repository_revision_datetime": "2025-09-07T09:19:26.494780",
+  "public_release_date": "2022-09-21T00:00:00",
+  "name": "Longitudinal metabolomics and lipidomics analyses reveal markers of envenoming by Bothrops asper and Daboia russelii in an experimental murine model",
+  "license": "https://www.ebi.ac.uk/about/terms-of-use/",
+  "license_name": "EMBL-EBI Terms of Use",
+  "source_classification": {
+    "organism": "Mus musculus",
+    "taxonomy_id": 10090,
+    "material": "blood plasma",
+    "public_nonhuman_source": true
+  },
+  "raw_declarations": [
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_24h_5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_BA_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_DR_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC6.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_QC6.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/NEG/x02102022x_JF_Lip_NEG_blank3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_24h_5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_BA_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_DR_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC6.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_QC6.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/LIPIDOMICS/POS/x02102022x_JF_Lip_POS_blank3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_24h_5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_BA_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_DR_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC6.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_QC6.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/NEG/x02012022x_JF_NEG_blank3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_24h_5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_BA_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_Cont3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_1h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_24h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_3h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_DR_6h_3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC4.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC4.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC5.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC5.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC6.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_QC6.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank1.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank1.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank2.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank2.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    },
+    {
+      "name": "FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank3.raw",
+      "url_list": [
+        "ftp://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS5430/FILES/RAW_FILES/METABOLOMICS/POS/x02012022x_JF_POS_blank3.raw"
+      ],
+      "extension": ".raw",
+      "format": {
+        "source": "MS",
+        "accession": "MS:1000563",
+        "name": "Thermo RAW format"
+      }
+    }
+  ]
+}

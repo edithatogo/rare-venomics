@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "review_id": "pxd040300-iprox-head-source-preparation-2026-12-27",
+  "authored_on": "2026-12-27",
+  "contributor": "/root/t07_next_ready",
+  "status": "authored_pending_independent_implementation_review_and_hosted_validation",
+  "parent_commit": "578cc61606881ce0f120892f967353cb605e9715",
+  "base_tree": "2c2d21ab20efc41437b74c3e6dc76e373c4b1bbc",
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "integrator": "root",
+  "objective": "Extend the existing fixed announcement receiver with a separately selected public metadata HEAD mode for the exact 33 already-reviewed PXD040300 original HTTPS routes.",
+  "source_bindings": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "size_bytes": 36098,
+      "sha256": "9d6e078b33469adf1bb927fe8890c626d306275d086e3be517102c3e2c103829"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "size_bytes": 53506,
+      "sha256": "72356c87391e65dcdfe887cb372776de44983a2bbd8f403fb01b9843d379c0d4"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 20384,
+      "sha256": "8f79660fe0dc832d5dd1edd27d449b15db77fa1f6df3dc6d4cf0e26a207b633e"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+      "size_bytes": 2863,
+      "sha256": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/review.json",
+      "size_bytes": 17600,
+      "sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c"
+    }
+  ],
+  "evidence_review": {
+    "commit": "578cc61606881ce0f120892f967353cb605e9715",
+    "path": "research/qualification/pxd040300-source-review-2026-12-27/review.json",
+    "git_blob": "28c3d5abc75ca5821956a557a60970ae0192ac73",
+    "size_bytes": 17600,
+    "sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+    "independent_reviewer": "/root/t09_scope_review",
+    "actual_review_status": "approved_bounded_metadata_and_source_terms_only",
+    "scope": "Current policy, scoped CNHPP agreement, original browser record and all 34 UI rows, historical bindings, affirmative CC BY inference, explicit unknown sizes/checksums and over-bound SEARCH. The reviewer did not independently retrieve the API response body.",
+    "new_header_implementation_reviewed": false
+  },
+  "existing_reuse": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "scope": "Same source/runtime/current-main guards, fixed contract binding, opaque receipt writer, external-work path checks and cleanup; the original announcement branch remains separate."
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "5cdd4d3a3d9ab006fa2b030c4b74442d0a6ea6e5",
+      "scope": "Unmodified bounded metadata GET and NoRedirect handler. No additional publisher or acquisition framework."
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "scope": "Same existing read-only main-only job, fixed runtime and 15-minute job ceiling, with one new explicit default-off manual input. Other jobs, seven-native-seed selection, 55-minute ceilings, credentials and publishers remain unchanged."
+    }
+  ],
+  "current_public_source_contract": {
+    "method": "GET https://www.iprox.cn/proxi/datasets/PXD040300",
+    "metadata_projection_sha256": "a9b998feb3fc8525532079fd096b9369a39a9e05f889804d27f0b2880be3931b",
+    "metadata_projection_is_not_wire_identity": true,
+    "runtime_actual_response_byte_hash_required": true,
+    "originals": 33,
+    "original_categories": {
+      "RAW": 32,
+      "SEARCH": 1
+    },
+    "additional_ui_xml_companions": 1,
+    "metadata_companion_route_unresolved": true,
+    "license": "CC-BY-4.0",
+    "provider_checksum_algorithm": null,
+    "provider_payload_checksums": null,
+    "size_claim": "A successful HEAD provides a declared Content-Length for the identity representation, not verified payload bytes.",
+    "checksum_claim": "ETag is never inferred to be MD5. Presence of checksum headers is recorded only as an unqualified boolean, while checksum and algorithm fields remain null.",
+    "source_body_requests_during_authoring": 0,
+    "original_head_requests_during_authoring": 0
+  },
+  "boundaries": {
+    "metadata_max_bytes": 1048576,
+    "metadata_timeout_seconds": 60,
+    "metadata_retries": 0,
+    "head_timeout_seconds_per_object": 10,
+    "head_attempts_per_object": 1,
+    "total_metadata_and_head_budget_seconds": 420,
+    "existing_job_timeout_minutes": 15,
+    "ordinary_head_only": true,
+    "redirects": false,
+    "range_get_or_get_fallback": false,
+    "credentials": false,
+    "raw_or_search_payload_body_reads": false,
+    "numeric_size_requires_unique_positive_content_length": true,
+    "content_encoding_must_be_identity": true,
+    "transfer_encoding_rejected": true,
+    "html_header_representation_rejected": true,
+    "independent_partial_and_unattempted_file_outcomes": true,
+    "raw_metadata_cleanup_required": true,
+    "original_names_contacts_urls_excluded_from_run_receipt": true,
+    "first_search_display_oversize_hold_retained": true,
+    "maximum_release_bytes": 4000000000,
+    "raw_payload_format_decoder_required_for_metadata": false,
+    "new_private_consent_or_author_permission_required": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "preserved_original_announcement": {
+    "contract_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
+    "contract_sha256": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889",
+    "original_input": "inspect_proteomexchange_source_metadata",
+    "changed_main_behavior": "One new CLI branch is dispatched only by --inspect-iprox-file-headers; the original path remains the default.",
+    "original_functions": [
+      {
+        "function": "require",
+        "unchanged": true
+      },
+      {
+        "function": "canonical",
+        "unchanged": true
+      },
+      {
+        "function": "source_identity",
+        "unchanged": true
+      },
+      {
+        "function": "require_source",
+        "unchanged": true
+      },
+      {
+        "function": "one",
+        "unchanged": true
+      },
+      {
+        "function": "attribute",
+        "unchanged": true
+      },
+      {
+        "function": "file_identity",
+        "unchanged": true
+      },
+      {
+        "function": "parse_report",
+        "unchanged": true
+      },
+      {
+        "function": "new_external",
+        "unchanged": true
+      },
+      {
+        "function": "write_receipt",
+        "unchanged": true
+      }
+    ],
+    "old_tests_preserved": 32,
+    "original_http_locators_not_rewritten_or_requested": true
+  },
+  "authored_tests": {
+    "new_methods": 16,
+    "total_methods": 48,
+    "methods": [
+      "test_real_review_and_contract_bind_current_https_metadata_without_pin_substitution",
+      "test_foreign_project_human_taxonomy_http_route_and_membership_drift_are_rejected",
+      "test_extra_source_paths_are_tracked_under_the_original_current_main_guard",
+      "test_fixed_header_contract_and_review_digest_cannot_be_replaced",
+      "test_head_reads_no_body_and_does_not_promote_etag_or_md5_headers",
+      "test_missing_ambiguous_encoded_or_html_size_headers_remain_held",
+      "test_http_failure_or_changed_response_has_no_get_retry_or_exception_disclosure",
+      "test_small_search_head_declaration_does_not_clear_the_prior_oversize_hold",
+      "test_real_entry_point_receives_33_sizes_with_no_payload_and_cleans_metadata",
+      "test_one_failed_head_keeps_other_sizes_and_null_complete_total",
+      "test_source_change_or_api_drift_fails_without_hidden_head_requests",
+      "test_initial_and_final_current_main_failures_preserve_the_boundary",
+      "test_total_budget_keeps_every_unattempted_row_explicit",
+      "test_actual_head_alarm_preserves_partial_results_and_restores_handler",
+      "test_actual_metadata_alarm_prevents_heads_and_still_cleans",
+      "test_cleanup_failure_prevents_success_and_existing_receipt_is_untouched"
+    ],
+    "actual_wire_body_fixture": false,
+    "fixture_scope": "Metadata constructed from the reviewed public projection plus invented headers; no original RAW/SEARCH fixture. The real review/contract/projection test has no production-pin substitution.",
+    "controls": [
+      "unmodified old 32 tests",
+      "real retained metadata and contract pin",
+      "project/provider/nonhuman/membership/HTTPS validation",
+      "extra source closure",
+      "HEAD only with body-read rejection",
+      "unique numeric identity-length semantics",
+      "HTTP failure and no GET fallback",
+      "ETag and Content-MD5 unqualified",
+      "over-bound SEARCH preservation",
+      "all-33 and independent partial outcomes",
+      "current-main failure before/after metadata",
+      "total and actual per-phase alarm behavior",
+      "cleanup and exclusive receipt path"
+    ],
+    "executed_by_contributor": false,
+    "hosted_run": null
+  },
+  "workflow_selection": {
+    "new_input": "inspect_iprox_file_headers",
+    "default": false,
+    "previous_input_count": 10,
+    "this_candidate_input_count": 11,
+    "count_after_serial_pxd021561_overlay": 12,
+    "official_github_maximum_top_level_dispatch_inputs": 25,
+    "documented_on": "2026-12-27",
+    "documentation_url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs",
+    "rejects_both_announcement_and_head_modes": true
+  },
+  "integration": {
+    "unreferenced_only": true,
+    "refs_or_pull_requests_modified": false,
+    "workflow_dispatched": false,
+    "source_review_and_first_publication_candidates_kept_distinct": true,
+    "prerequisite": "Complete the first PXD016503 plus 35-RAW publication under its frozen 12-binding source map before integrating this workflow change or PXD021561.",
+    "ownership": "Root owns the existing receiver, its tests and reusable workflow. Root must reserve this new qualification directory and overlay both future workflow diffs serially.",
+    "current_pr512_head_observed": "2070608eefff6d32a3eb54dc01e26cbe70f061ea",
+    "current_pr512_replaced": false,
+    "receiving_requirement": "Independent source review, exact combined-tree hosted gates/native hook, receiving-main verification, then explicit HEAD dispatch. Later original qualification and immutable publisher readback remain separate.",
+    "local_repository_execution_or_files": false
+  }
+}

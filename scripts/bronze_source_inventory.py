@@ -87,7 +87,23 @@ PXD016503_COMPANION_SHA256 = "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c
 PXD016503_COMPANION_URL = (
     "https://ftp.pride.ebi.ac.uk/pride/data/archive/2020/02/PXD016503/README.txt"
 )
+PXD021561_CONTRACT = "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json"
+PXD021561_CONTRACT_SHA256 = "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+PXD021561_BASE = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/"
+PXD021561_CHECKSUM_URL = "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021561"
+PXD021561_LIMITS = {
+    "max_group_bytes": 4_000_000_000,
+    "max_object_bytes": 530_636_432,
+    "max_metadata_bytes": 16_384,
+    "reserve_bytes": 2_000_000_000,
+    "qualification_timeout_seconds": 900,
+    "group_timeout_seconds": 420,
+    "object_timeout_seconds": 420,
+    "metadata_timeout_seconds": 60,
+    "retries": 1,
+}
 CODE = [
+    PXD021561_CONTRACT,
     PXD016503_CONTRACT,
     PXD016503_COMPANION_CONTRACT,
     "scripts/bronze_source_inventory.py",
@@ -125,9 +141,20 @@ FAILURE_STAGES = frozenset(
         "companion_contract",
         "companion_measurement",
         "companion_cleanup",
+        "deposit_contract",
+        "deposit_selection",
+        "deposit_measurement",
+        "deposit_cleanup",
     },
 )
 VALIDATION_CODES = {
+    "fixed deposit contract differs": "deposit_contract_mismatch",
+    "fixed deposit selection differs": "deposit_selection_mismatch",
+    "fixed deposit checksum inventory differs": "deposit_inventory_mismatch",
+    "fixed deposit checksum differs": "deposit_checksum_mismatch",
+    "fixed deposit temporary path occupied": "deposit_temporary_path_occupied",
+    "fixed deposit metadata bound": "deposit_metadata_bound",
+    "fixed payload selectors conflict": "payload_selectors_conflict",
     "fixed companion declaration differs": "companion_contract_mismatch",
     "fixed companion temporary path occupied": "companion_temporary_path_occupied",
     "fixed companion size differs": "companion_size_mismatch",
@@ -1013,6 +1040,397 @@ def qualify_pxd016503(work: Path, metadata: Record, report: Record) -> None:
         )
 
 
+def pxd021561_identity(row: Record) -> Record:
+    """Bind source identity without freezing the provider's download counters."""
+    locations = cast(list[Record], row["publicFileLocations"])
+    return {
+        "projectAccessions": row["projectAccessions"],
+        "fileName": row["fileName"],
+        "fileSizeBytes": row["fileSizeBytes"],
+        "category": row["fileCategory"]["value"],
+        "checksum": row["checksum"],
+        "locations": sorted(cast(str, item["value"]) for item in locations),
+    }
+
+
+def load_pxd021561_contract(root: Path) -> Record:
+    """Keep this deposit's reviewed selection separate from PXD016503."""
+    contract = acquisition.record(
+        acquisition.local_path(root, PXD021561_CONTRACT),
+        expected_digest=PXD021561_CONTRACT_SHA256,
+    )
+    objects = cast(list[Record], contract["objects"])
+    groups = cast(list[Record], contract["groups"])
+    by_id = {item["opaque_object_id"]: item for item in objects}
+    grouped = [key for group in groups for key in group["opaque_object_ids"]]
+    require(
+        contract["source_id"] == "PXD021561"
+        and contract["indexed_count"] == 32
+        and contract["selected_count"] == len(objects) == len(by_id) == 34
+        and contract["selected_bytes"]
+        == sum(item["source_size_bytes"] for item in objects)
+        == 5_325_693_582
+        and len({item["name_sha256"] for item in objects}) == 34
+        and all(
+            type(item["source_size_bytes"]) is int
+            and 0 < item["source_size_bytes"] <= PXD021561_LIMITS["max_object_bytes"]
+            and re.fullmatch(r"[0-9a-f]{64}", item["opaque_object_id"]) is not None
+            and re.fullmatch(r"[0-9a-f]{64}", item["name_sha256"]) is not None
+            and re.fullmatch(r"[0-9a-f]{32}", item["declared_md5"]) is not None
+            for item in objects
+        )
+        and contract["provider_base_url"] == PXD021561_BASE
+        and contract["checksum_inventory_url"] == PXD021561_CHECKSUM_URL
+        and contract["declared_checksum_algorithm"] == "MD5"
+        and [group["group_id"] for group in groups] == ["group-01", "group-02"]
+        and len(grouped) == len(set(grouped)) == 34
+        and set(grouped) == by_id.keys()
+        and all(
+            group["selected_count"] == len(group["opaque_object_ids"])
+            and group["selected_bytes"]
+            == sum(by_id[key]["source_size_bytes"] for key in group["opaque_object_ids"])
+            <= 4_000_000_000
+            for group in groups
+        )
+        and contract["limits"] == PXD021561_LIMITS
+        and all(type(value) is int for value in contract["limits"].values())
+        and all(
+            contract[key] is False
+            for key in (
+                "contents_reviewed",
+                "disclosure_approved",
+                "publication",
+                "full_source_backup_complete",
+                "scientific_admission",
+            )
+        ),
+        "fixed deposit contract differs",
+    )
+    rights = acquisition.record(
+        acquisition.local_path(root, contract["rights"]["path"]),
+        expected_digest=contract["rights"]["sha256"],
+    )
+    (review,) = [row for row in rights["records"] if row["source_id"] == "PXD021561"]
+    terms = review["project_terms"]
+    require(
+        terms["matched_accession"] == "PXD021561"
+        and terms["label"]
+        == contract["project_selection"]["license"]
+        == "Creative Commons Public Domain (CC0)"
+        and terms["sha256"] == contract["metadata_reference"]["project"]["sha256"]
+        and terms["url"] == endpoint("PXD021561")
+        and terms["status"] == 200,
+        "fixed payload rights binding differs",
+    )
+    (source,) = [row for row in load_input(root) if row["source_id"] == "PXD021561"]
+    require(
+        source["human_clinical_source"] is False and source["cohort_class"] == "venom_only",
+        "fixed payload source classification differs",
+    )
+    return contract
+
+
+def pxd021561_checksum_names(raw: bytes, contract: Record) -> dict[str, str]:
+    """Read only the explicit provider MD5 table, with exact complete membership."""
+    tokens = raw.decode("utf-8").split()
+    objects = cast(list[Record], contract["objects"])
+    expected = {item["name_sha256"]: item for item in objects}
+    require(
+        tokens[:3] == ["File-Name", "File-MD5Checksum", "File-Size"]
+        and len(tokens) == 3 + 3 * len(objects),
+        "fixed deposit checksum inventory differs",
+    )
+    names: dict[str, str] = {}
+    for offset in range(3, len(tokens), 3):
+        name, checksum, size = tokens[offset : offset + 3]
+        require(
+            re.fullmatch(r"[A-Za-z0-9_.-]{1,255}", name) is not None
+            and name not in (".", "..")
+            and re.fullmatch(r"[0-9a-f]{32}", checksum) is not None
+            and re.fullmatch(r"[1-9][0-9]{0,12}", size) is not None,
+            "fixed deposit checksum inventory differs",
+        )
+        pin = expected.get(acquisition.digest(name.encode()))
+        require(
+            pin is not None
+            and pin["declared_md5"] == checksum
+            and pin["source_size_bytes"] == int(size)
+            and pin["opaque_object_id"] not in names,
+            "fixed deposit checksum inventory differs",
+        )
+        assert pin is not None
+        names[pin["opaque_object_id"]] = name
+    require(len(names) == len(objects), "fixed deposit checksum inventory differs")
+    return names
+
+
+def select_pxd021561(
+    work: Path, metadata: Record, contract: Record, qualification: Record
+) -> dict[str, acquisition.Source]:
+    """Validate the native source, current terms and complete MD5 closure first."""
+    require(
+        metadata["source_id"] == "PXD021561"
+        and metadata["status"] == "complete_primary_response_enumerated"
+        and metadata["source_file_count"] == contract["indexed_count"]
+        and len(metadata["files"]) == contract["indexed_count"],
+        "fixed deposit selection differs",
+    )
+    requests, complete = read_rows(work / "native-output" / "requests.jsonl")
+    require(complete, "fixed payload request checkpoint incomplete")
+    project, project_receipt = receive_response(work / "cache", endpoint("PXD021561"), requests)
+    rows, file_receipt = receive_response(work / "cache", endpoint("PXD021561", True), requests)
+    require(
+        isinstance(project, dict)
+        and {key: cast(Record, project).get(key) for key in contract["project_selection"]}
+        == contract["project_selection"]
+        and isinstance(rows, list)
+        and len(cast(list[Any], rows)) == contract["indexed_count"],
+        "fixed payload current declaration differs",
+    )
+    qualification["metadata_responses"] = [project_receipt, file_receipt]
+    objects = cast(list[Record], contract["objects"])
+    indexed = {item["name_sha256"]: item for item in objects if item["role"] != "provider_manifest"}
+    current: set[str] = set()
+    for raw_row, native in zip(cast(list[Record], rows), metadata["files"], strict=True):
+        name = raw_row["fileName"]
+        require(
+            isinstance(name, str)
+            and re.fullmatch(r"[A-Za-z0-9_.-]{1,255}", name) is not None
+            and name not in (".", ".."),
+            "fixed deposit selection differs",
+        )
+        pin = indexed.get(acquisition.digest(name.encode()))
+        require(
+            pin is not None
+            and acquisition.digest(encoded(pxd021561_identity(raw_row)))
+            == pin["source_identity_sha256"]
+            and acquisition.digest(encoded(raw_row)) == native["source_record_sha256"]
+            and pin["opaque_object_id"] not in current,
+            "fixed deposit selection differs",
+        )
+        assert pin is not None
+        current.add(pin["opaque_object_id"])
+    require(len(current) == len(indexed), "fixed deposit selection differs")
+    qualification["native_selection_sha256"] = acquisition.digest(encoded(metadata["files"]))
+    limits = contract["limits"]
+    path = work / "checksum-metadata"
+    require(not path.exists() and not path.is_symlink(), "fixed deposit temporary path occupied")
+    transfers: list[Record] = []
+    qualification["metadata_transfer_attempts"] = transfers
+    qualification["metadata_cleanup_complete"] = False
+    owned = False
+    names: dict[str, str] = {}
+    try:
+        with payload_deadline(limits["metadata_timeout_seconds"]):
+            require(
+                shutil.disk_usage(work).free
+                >= limits["max_metadata_bytes"] + limits["reserve_bytes"],
+                "fixed payload disk reserve unavailable",
+            )
+            source = acquisition.Source("PXD021561", "checksum-metadata", PXD021561_CHECKSUM_URL)
+            batch = acquisition.Batch(
+                "pxd021561-checksum-metadata",
+                "fixed-pride-object",
+                PXD021561_CONTRACT,
+                PXD021561_CONTRACT_SHA256,
+                PXD021561_CONTRACT_SHA256,
+                (source,),
+                {
+                    "max_object_bytes": limits["max_metadata_bytes"],
+                    "timeout_seconds": limits["metadata_timeout_seconds"],
+                    "retries": limits["retries"],
+                },
+            )
+            owned = True
+            acquisition.download(source, path, batch, observations=transfers)
+            require(
+                path.stat().st_size <= limits["max_metadata_bytes"],
+                "fixed deposit metadata bound",
+            )
+            raw = path.read_bytes()
+            qualification["checksum_inventory_response"] = {
+                "source_url": PXD021561_CHECKSUM_URL,
+                "size_bytes": len(raw),
+                "sha256": acquisition.digest(raw),
+                "wire_bytes_verified": True,
+                "redirect_observed": False,
+                "cache_reused": False,
+            }
+            names = pxd021561_checksum_names(raw, contract)
+    finally:
+        qualification["metadata_transferred_bytes"] = sum(
+            item["received_bytes"] for item in transfers
+        )
+        if owned and path.exists():
+            path.unlink()
+        qualification["metadata_cleanup_complete"] = not path.exists() and not path.is_symlink()
+    return {
+        item["opaque_object_id"]: acquisition.Source(
+            "PXD021561",
+            item["opaque_object_id"],
+            PXD021561_BASE + names[item["opaque_object_id"]],
+            item["source_size_bytes"],
+        )
+        for item in objects
+    }
+
+
+def qualify_pxd021561(work: Path, metadata: Record, report: Record) -> None:
+    """Receive two independent whole-file groups; retain only bounded identities."""
+    qualification: Record = {
+        "source_id": "PXD021561",
+        "contract_sha256": PXD021561_CONTRACT_SHA256,
+        "status": "failed",
+        "source_selection_verified": False,
+        "source_checksum_algorithm": "MD5",
+        "qualified_count": 0,
+        "qualified_bytes": 0,
+        "groups": [],
+        "contents_reviewed": False,
+        "disclosure_approved": False,
+        "publication": False,
+        "full_source_backup_complete": False,
+        "scientific_admission": False,
+    }
+    report["pxd021561_qualification"] = qualification
+    stage = "deposit_contract"
+    try:
+        contract = load_pxd021561_contract(ROOT)
+        limits = contract["limits"]
+        deadline = time.monotonic() + limits["qualification_timeout_seconds"]
+        qualification["selected_count"] = contract["selected_count"]
+        qualification["selected_bytes"] = contract["selected_bytes"]
+        qualification["role_counts"] = contract["role_counts"]
+        qualification["groups"] = [
+            {
+                "group_id": group["group_id"],
+                "selected_count": group["selected_count"],
+                "selected_bytes": group["selected_bytes"],
+                "status": "held",
+                "attempts": [],
+                "qualified_count": 0,
+                "qualified_bytes": 0,
+            }
+            for group in contract["groups"]
+        ]
+        stage = "deposit_selection"
+        selected = select_pxd021561(work, metadata, contract, qualification)
+        qualification["source_selection_verified"] = True
+        objects = {item["opaque_object_id"]: item for item in contract["objects"]}
+        for group, outcome in zip(contract["groups"], qualification["groups"], strict=True):
+            group_deadline = min(deadline, time.monotonic() + limits["group_timeout_seconds"])
+            for key in group["opaque_object_ids"]:
+                source, pin = selected[key], objects[key]
+                transfers: list[Record] = []
+                attempt: Record = {
+                    "opaque_object_id": key,
+                    "role": pin["role"],
+                    "source_file_category": pin["source_file_category"],
+                    "declared_bytes": source.expected_bytes,
+                    "source_checksum_algorithm": "MD5",
+                    "source_checksum": pin["declared_md5"],
+                    "status": "failed",
+                    "download_attempted": False,
+                    "transfer_attempts": transfers,
+                }
+                outcome["attempts"].append(attempt)
+                path = work / "temporary-object"
+                try:
+                    require(
+                        not path.exists() and not path.is_symlink(),
+                        "fixed deposit temporary path occupied",
+                    )
+                    remaining = min(
+                        limits["object_timeout_seconds"], int(group_deadline - time.monotonic())
+                    )
+                    with payload_deadline(remaining):
+                        require(
+                            shutil.disk_usage(work).free
+                            >= pin["source_size_bytes"] + limits["reserve_bytes"],
+                            "fixed payload disk reserve unavailable",
+                        )
+                        batch = acquisition.Batch(
+                            "pxd021561-byte-qualification",
+                            "fixed-pride-object",
+                            PXD021561_CONTRACT,
+                            PXD021561_CONTRACT_SHA256,
+                            PXD021561_CONTRACT_SHA256,
+                            (source,),
+                            {
+                                "max_object_bytes": limits["max_object_bytes"],
+                                "timeout_seconds": remaining,
+                                "retries": limits["retries"],
+                            },
+                        )
+                        attempt["download_attempted"] = True
+                        acquisition.download(source, path, batch, observations=transfers)
+                        attempt["observed_bytes"] = path.stat().st_size
+                        require(
+                            attempt["observed_bytes"] == pin["source_size_bytes"],
+                            "fixed payload size differs",
+                        )
+                        sha256 = hashlib.sha256()
+                        md5 = hashlib.md5(usedforsecurity=False)
+                        with path.open("rb") as stream:
+                            while block := stream.read(acquisition.CHUNK):
+                                sha256.update(block)
+                                md5.update(block)
+                        attempt.update(
+                            observed_sha256=sha256.hexdigest(),
+                            computed_md5=md5.hexdigest(),
+                            declared_md5_matches=md5.hexdigest() == pin["declared_md5"],
+                        )
+                        require(attempt["declared_md5_matches"], "fixed deposit checksum differs")
+                        attempt["status"] = "qualified"
+                except Exception as error:
+                    attempt.update(**failure_fields(error, "deposit_measurement"))
+                finally:
+                    try:
+                        if attempt["download_attempted"] and path.exists():
+                            attempt["file_bytes_at_cleanup"] = path.stat().st_size
+                            path.unlink()
+                    except Exception as error:
+                        attempt.update(status="failed", **failure_fields(error, "deposit_cleanup"))
+                    attempt["transferred_bytes"] = sum(item["received_bytes"] for item in transfers)
+                    attempt["temporary_object_removed"] = (
+                        not path.exists() and not path.is_symlink()
+                    )
+            attempts = outcome["attempts"]
+            outcome["qualified_count"] = sum(row["status"] == "qualified" for row in attempts)
+            outcome["qualified_bytes"] = sum(
+                row["observed_bytes"] for row in attempts if row["status"] == "qualified"
+            )
+            outcome["qualified_role_counts"] = {
+                role: sum(row["status"] == "qualified" and row["role"] == role for row in attempts)
+                for role in contract["role_counts"]
+            }
+            outcome["status"] = (
+                "qualified"
+                if outcome["qualified_count"] == group["selected_count"]
+                else "incomplete"
+            )
+        qualification["qualified_count"] = sum(
+            group["qualified_count"] for group in qualification["groups"]
+        )
+        qualification["qualified_bytes"] = sum(
+            group["qualified_bytes"] for group in qualification["groups"]
+        )
+        qualification["status"] = (
+            "qualified"
+            if all(group["status"] == "qualified" for group in qualification["groups"])
+            else "incomplete"
+        )
+    except Exception as error:
+        qualification.update(**failure_fields(error, stage))
+    finally:
+        metadata["payloads_downloaded"] = any(
+            item["received_bytes"] > 0
+            for group in qualification["groups"]
+            for row in group["attempts"]
+            for item in row["transfer_attempts"]
+        )
+
+
 def external_path(path: Path, *, absent: bool = True) -> Path:
     result = acquisition.local_path(path.absolute().parent, path.name)
     require(
@@ -1031,7 +1449,11 @@ def enumerate_sources(
     receipt: Record,
     *,
     qualify_payloads: bool = False,
+    qualify_pxd021561_bytes: bool = False,
 ) -> None:
+    require(
+        not (qualify_payloads and qualify_pxd021561_bytes), "fixed payload selectors conflict"
+    )
     work = external_path(work)
     work.mkdir(mode=0o700)
     receipt["raw_metadata_cleanup_complete"] = False
@@ -1102,13 +1524,16 @@ def enumerate_sources(
         if qualify_payloads:
             (selected,) = [row for row in rows if row["source_id"] == "PXD016503"]
             qualify_pxd016503(work, selected, receipt)
+        if qualify_pxd021561_bytes:
+            (selected,) = [row for row in rows if row["source_id"] == "PXD021561"]
+            qualify_pxd021561(work, selected, receipt)
     finally:
         try:
             shutil.rmtree(work)
         finally:
             complete = not work.exists() and not work.is_symlink()
             receipt["raw_metadata_cleanup_complete"] = complete
-        if qualify_payloads:
+        if qualify_payloads or qualify_pxd021561_bytes:
             receipt["temporary_originals_cleanup_complete"] = complete
         require(complete, "metadata work cleanup is incomplete")
 
@@ -1128,6 +1553,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--qualify-pxd016503", action="store_true")
+    parser.add_argument("--qualify-pxd021561", action="store_true")
     parser.add_argument("--work-dir", required=True, type=Path)
     parser.add_argument("--receipt", required=True, type=Path)
     args = parser.parse_args(argv)
@@ -1152,6 +1578,10 @@ def main(argv: list[str] | None = None) -> int:
         destination = external_path(args.receipt)
         work = external_path(args.work_dir)
         require(not destination.is_relative_to(work), "receipt is inside ephemeral work")
+        require(
+            not (args.qualify_pxd016503 and args.qualify_pxd021561),
+            "fixed payload selectors conflict",
+        )
         stage = "source_before"
         require_source(ROOT, args.source_revision)
         stage = "input_contract"
@@ -1162,13 +1592,18 @@ def main(argv: list[str] | None = None) -> int:
             for path in CODE
         }
         stage = "native_inventory"
-        enumerate_sources(ROOT, work, sources, receipt, qualify_payloads=args.qualify_pxd016503)
+        if args.qualify_pxd021561:
+            enumerate_sources(ROOT, work, sources, receipt, qualify_pxd021561_bytes=True)
+        else:
+            enumerate_sources(ROOT, work, sources, receipt, qualify_payloads=args.qualify_pxd016503)
         stage = "source_after"
         require_source(ROOT, args.source_revision)
         qualified = not args.qualify_pxd016503 or all(
             receipt.get(key, {}).get("status") == "qualified"
             for key in ("payload_qualification", "companion_qualification")
         )
+        if args.qualify_pxd021561:
+            qualified = receipt.get("pxd021561_qualification", {}).get("status") == "qualified"
         code = int(receipt["status"] != "fixed_native_subset_enumerated" or not qualified)
     except Exception as error:
         # Never print native provider exception strings, command output or source paths.

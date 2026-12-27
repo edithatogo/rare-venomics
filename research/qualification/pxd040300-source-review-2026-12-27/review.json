@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "review_id": "pxd040300-public-source-metadata-2026-12-27",
+  "reviewed_on": "2026-12-27",
+  "date_timezone": "Australia/Brisbane",
+  "author_agent": "/root/t07_next_ready",
+  "review_kind": "primary_public_metadata_and_source_terms",
+  "source_revision": "b2456fe25f360a35135b4ab4343d9996070c3fdf",
+  "package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "integrator": "root",
+  "status": "source_reuse_supported_metadata_partial_original_bytes_unqualified",
+  "source": {
+    "source_id": "PXD040300",
+    "provider_project": "IPX0005955000",
+    "provider_subproject": "IPX0005955001",
+    "title": "Proteome alteration of envenomed muscle in mice and the antidotal effect of a novel metalloproteinase inhibitor from Sinonatrix annularis",
+    "project_url": "https://www.iprox.cn/page/project.html?id=IPX0005955000",
+    "api_project_link": "https://www.iprox.org/page/project.html?id=IPX0005955000",
+    "public_date": "2023-02-21",
+    "subproject_release_display": "2023-02-21 11:06:23",
+    "exact_submission_date": null,
+    "institution": "College of Basic Medical Sciences, Nanchang University",
+    "cohort_class": "nonhuman_host_response",
+    "human_clinical_source": false,
+    "api_species": {
+      "name": "Mus <genus>",
+      "taxon_id": "10088"
+    },
+    "ui_species_display": "Mus (Mus musculus)",
+    "specimen": "envenomed mouse muscle",
+    "catalogue_classification_preserved": true,
+    "biological_independence_verified": false,
+    "interpretation": "The deposited proteomics concern mouse muscle. The snake serum/inhibitor is an intervention, not a deposited snake-serum cohort. Genus-level API taxonomy and the more specific UI label are retained separately."
+  },
+  "rights": {
+    "dataset_license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_use_supported": true,
+    "source_redistribution_supported_with_attribution": true,
+    "basis": {
+      "policy_url": "https://www.iprox.cn/page/iproxDataLisence.html",
+      "read_on": "2026-12-27",
+      "rule": "The dataset policy assigns CC0 to submissions since 2023-03-23 and CC BY 4.0 to earlier datasets.",
+      "inference": "The public release on 2023-02-21 predates the policy threshold and supports the earlier CC BY 4.0 term for this edition. An exact submission date was not observed.",
+      "project_specific_license_field_observed": false,
+      "project_specific_license_field_required_for_this_policy_basis": false,
+      "observed_policy_http_body_sha256": null,
+      "observed_policy_http_body_bytes": null
+    },
+    "cnhpp_agreement": {
+      "url": "https://www.iprox.cn/page/CNHPPDataLisence.pdf",
+      "read_on": "2026-12-27",
+      "scope": "Separate agreement for named Chinese Human Proteome Project consortium data and collaborating parties, including confidentiality and use conditions.",
+      "project_cnhpp_designation_established": false,
+      "conclusion": "No inspected source establishes CNHPP designation for this public Nanchang University mouse-muscle record. The separate agreement was considered and does not supply a demonstrated source-specific exception to the general dataset policy here."
+    },
+    "redistribution_conditions": [
+      "Retain source attribution, project title, accession, repository URL and CC BY 4.0 notice.",
+      "Identify changes and keep actual object provenance when redistributing an eligible object.",
+      "Keep the separate site-content terms and third-party material outside this dataset licence finding."
+    ],
+    "exact_payload_notice_inspection_performed": false,
+    "publication_authorized_by_this_review": false
+  },
+  "primary_observations": [
+    {
+      "id": "public_project_and_subproject_ui",
+      "source_urls": [
+        "https://www.iprox.cn/page/project.html?id=IPX0005955000"
+      ],
+      "source_url_qualification": "The subproject identity was viewed through the project UI; no unobserved standalone subproject URL is invented.",
+      "existing_browser_run": "https://agent.tinyfish.ai/runs/3051f170-bf6b-48c9-953b-3bf6c412e6c1",
+      "method": "Reused the completed public-page browser observation supplied by the parent; no new paid automation.",
+      "visible_file_count": 34,
+      "visible_original_count": 33,
+      "visible_category_counts": {
+        "RAW": 32,
+        "SEARCH": 1,
+        "XML": 1
+      },
+      "total_size_display": "51.87 GB",
+      "total_exact_bytes": null,
+      "original_http_body_bytes": null,
+      "original_http_body_sha256": null,
+      "projection_identity": {
+        "representation": "JSON.stringify of the ordered ordinal/filename/category/display_size array, followed by one LF; derived from the retained browser observation, not provider wire bytes.",
+        "bytes": 3317,
+        "sha256": "1fba3e7c738032c4d4396a351b91f9c63f54600b21266262208814400b7166a6"
+      }
+    },
+    {
+      "id": "official_documented_proxi_dataset_api",
+      "documentation_url": "https://www.iprox.cn/page/helpEn.html",
+      "documentation_section": "8.3 RESTful Web Service APIs",
+      "swagger_url": "https://www.iprox.cn/proxi/swagger-ui.html",
+      "specification_url": "https://www.iprox.cn/proxi/v2/api-docs",
+      "method": "GET",
+      "request_url": "https://www.iprox.cn/proxi/datasets/PXD040300",
+      "observation_method": "Executed the documented GET /datasets/{identifier} through the official public Swagger UI.",
+      "http_status": 200,
+      "response_header_date": "Sun, 27 Dec 2026 11:46:50 GMT",
+      "top_level_fields": [
+        "accession",
+        "title",
+        "contacts",
+        "instruments",
+        "species",
+        "publications",
+        "summary",
+        "modifications",
+        "keywords",
+        "datasetLink",
+        "dataFiles"
+      ],
+      "data_file_count": 33,
+      "data_file_category_counts": {
+        "RAW": 32,
+        "SEARCH": 1
+      },
+      "data_file_entry_fields": [
+        "accession",
+        "name",
+        "value"
+      ],
+      "original_https_uri_count": 33,
+      "exact_byte_size_fields_observed": false,
+      "checksum_fields_observed": false,
+      "checksum_algorithm_fields_observed": false,
+      "license_fields_observed": false,
+      "submission_or_publication_date_fields_observed": false,
+      "xml_companion_in_data_files": false,
+      "rendered_json_characters": 8984,
+      "rendered_json_ascii_only": true,
+      "rendered_json_sha256": null,
+      "http_body_bytes": null,
+      "http_body_sha256": null,
+      "projection_identity": {
+        "representation": "JSON.stringify of the ordered accession/name/value dataFiles projection, followed by one LF. This is metadata-projection identity, not raw HTTP response identity.",
+        "bytes": 5113,
+        "sha256": "ad50037e9251431df788a6513ca5b1f5c99da2674e7d71cecf91fdfd7c21ff0c"
+      }
+    }
+  ],
+  "inventory": {
+    "observed_file_count": 34,
+    "original_file_count": 33,
+    "metadata_companion_count": 1,
+    "original_https_prefix": "https://download.iprox.org/IPX0005955000/IPX0005955001/",
+    "exact_declared_original_bytes": null,
+    "exact_declared_deposit_bytes": null,
+    "provider_checksum_algorithm": null,
+    "checksum_observation_scope": "No checksum or algorithm field was exposed in the inspected UI table or documented dataset API response; this is not a claim that the provider has no checksum elsewhere.",
+    "files": [
+      {
+        "ordinal": 1,
+        "filename": "P20190500590_F8.msf",
+        "category": "SEARCH",
+        "display_size": "6.67G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 2,
+        "filename": "P20190500590_F1.raw",
+        "category": "RAW",
+        "display_size": "2.31G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 3,
+        "filename": "P20190500590_F1_20190802164123.raw",
+        "category": "RAW",
+        "display_size": "2.31G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 4,
+        "filename": "P20190500590_F1_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.13M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 5,
+        "filename": "P20190500590_F1_LOAD_20190802162808.raw",
+        "category": "RAW",
+        "display_size": "16.57M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 6,
+        "filename": "P20190500590_F2.raw",
+        "category": "RAW",
+        "display_size": "2.12G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 7,
+        "filename": "P20190500590_F2_20190802185338.raw",
+        "category": "RAW",
+        "display_size": "2.12G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 8,
+        "filename": "P20190500590_F2_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.95M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 9,
+        "filename": "P20190500590_F2_LOAD_20190802184203.raw",
+        "category": "RAW",
+        "display_size": "17.8M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 10,
+        "filename": "P20190500590_F3.raw",
+        "category": "RAW",
+        "display_size": "2.7G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 11,
+        "filename": "P20190500590_F3_20190802210531.raw",
+        "category": "RAW",
+        "display_size": "2.7G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 12,
+        "filename": "P20190500590_F3_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.05M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 13,
+        "filename": "P20190500590_F3_LOAD_20190802205359.raw",
+        "category": "RAW",
+        "display_size": "17.45M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 14,
+        "filename": "P20190500590_F4.raw",
+        "category": "RAW",
+        "display_size": "3.04G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 15,
+        "filename": "P20190500590_F4_20190802231727.raw",
+        "category": "RAW",
+        "display_size": "3.04G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 16,
+        "filename": "P20190500590_F4_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.37M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 17,
+        "filename": "P20190500590_F4_LOAD_20190802230541.raw",
+        "category": "RAW",
+        "display_size": "18.04M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 18,
+        "filename": "P20190500590_F5.raw",
+        "category": "RAW",
+        "display_size": "3.11G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 19,
+        "filename": "P20190500590_F5_20190803012910.raw",
+        "category": "RAW",
+        "display_size": "3.11G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 20,
+        "filename": "P20190500590_F5_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.22M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 21,
+        "filename": "P20190500590_F5_LOAD_20190803011738.raw",
+        "category": "RAW",
+        "display_size": "18M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 22,
+        "filename": "P20190500590_F6.raw",
+        "category": "RAW",
+        "display_size": "3.12G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 23,
+        "filename": "P20190500590_F6_20190803034054.raw",
+        "category": "RAW",
+        "display_size": "3.12G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 24,
+        "filename": "P20190500590_F6_LOAD.raw",
+        "category": "RAW",
+        "display_size": "17.95M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 25,
+        "filename": "P20190500590_F6_LOAD_20190803032919.raw",
+        "category": "RAW",
+        "display_size": "17.94M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 26,
+        "filename": "P20190500590_F7.raw",
+        "category": "RAW",
+        "display_size": "2.99G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 27,
+        "filename": "P20190500590_F7_20190803055237.raw",
+        "category": "RAW",
+        "display_size": "2.99G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 28,
+        "filename": "P20190500590_F7_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.02M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 29,
+        "filename": "P20190500590_F7_LOAD_20190803054104.raw",
+        "category": "RAW",
+        "display_size": "18.13M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 30,
+        "filename": "P20190500590_F8.raw",
+        "category": "RAW",
+        "display_size": "3.07G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 31,
+        "filename": "P20190500590_F8_20190803080423.raw",
+        "category": "RAW",
+        "display_size": "3.07G",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 32,
+        "filename": "P20190500590_F8_LOAD.raw",
+        "category": "RAW",
+        "display_size": "18.21M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 33,
+        "filename": "P20190500590_F8_LOAD_20190803075247.raw",
+        "category": "RAW",
+        "display_size": "17.95M",
+        "exact_bytes": null
+      },
+      {
+        "ordinal": 34,
+        "filename": "IPX0005955001.xml",
+        "category": "XML",
+        "display_size": "13.89K",
+        "exact_bytes": null
+      }
+    ],
+    "xml_companion": {
+      "filename": "IPX0005955001.xml",
+      "display_size": "13.89K",
+      "exact_bytes": null,
+      "direct_download_url": null,
+      "project_xml_url": "https://www.iprox.cn/FAF016Controller/readXml.jsonp?fileId=file_1676949636993_xml",
+      "project_xml_received": false,
+      "project_xml_and_subproject_xml_byte_equivalence": null,
+      "interpretation": "The project XML link and listed subproject XML are distinct observations. Their equivalence is unknown; do not count a thirty-fifth object."
+    },
+    "route_rule": "For each of the 33 RAW/SEARCH rows, the API explicitly declared original_https_prefix + filename. The XML row has no observed direct URL.",
+    "original_route_verification": {
+      "declared_https_count": 33,
+      "head_requests": 0,
+      "payload_requests": 0,
+      "transport_verified": false
+    },
+    "provider_checksums_for_all_rows": null,
+    "provider_checksum_algorithms_for_all_rows": null
+  },
+  "preservation": {
+    "max_release_bytes": 4000000000,
+    "complete_deposit_qualified": false,
+    "originals_downloaded": 0,
+    "original_payload_bytes_received": 0,
+    "original_payload_head_requests": 0,
+    "checksum_verified_originals": 0,
+    "immutable_hub_readback": false,
+    "oversize_objects": [
+      {
+        "filename": "P20190500590_F8.msf",
+        "category": "SEARCH",
+        "display_size": "6.67G",
+        "exact_bytes": null,
+        "hold": "Displayed size exceeds the existing 4 GB release ceiling under either common decimal or binary interpretation. An unchanged whole-file release cannot fit.",
+        "splitting_or_increased_bound_authorized": false
+      }
+    ],
+    "remaining_prerequisites": [
+      "Receive exact per-object Content-Length or another documented exact-size declaration using ordinary public metadata access on the 33 declared HTTPS routes.",
+      "Preserve absent provider checksum and algorithm observations explicitly; a later measured SHA-256 must be labelled as locally observed transport identity rather than a provider checksum.",
+      "Resolve the listed subproject XML companion route and exact identity without assuming it equals the separate project XML link.",
+      "Retain the over-bound SEARCH object hold and distinguish any later bounded RAW qualification from whole-deposit completion.",
+      "Require source-bound hosted qualification and the existing publisher's separate immutable remote readback before claiming preservation."
+    ],
+    "permission_or_private_consent_hold_added": false,
+    "binary_decoder_prerequisite_added": false
+  },
+  "historical_bindings": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "disposition": "Unchanged historical catalogue; this dated review is a successor observation, not a rewrite of its original rights unknowns."
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "git_blob": "ae285b7b5032aa829e26b432898c0ce37e3487c6",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b",
+      "disposition": "Unchanged historical policy receipt; its 26 December HTTP hashes are not attributed to the current response."
+    }
+  ],
+  "delivery": {
+    "parent_commit": "b2456fe25f360a35135b4ab4343d9996070c3fdf",
+    "existing_package_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+    "package_blob_observed": "8e3478de69ee998ee647cb332846dd8962ceb99a",
+    "root_serial_integration_required": true,
+    "independent_review_status": "pending",
+    "authored_tests": 0,
+    "executed_tests": 0,
+    "hosted_qualification_run": null,
+    "refs_updated": false,
+    "workflow_dispatched": false,
+    "local_repository_or_dataset_files_created": false,
+    "source_or_workflow_code_changed": false,
+    "publication_or_scientific_admission_claimed": false
+  }
+}

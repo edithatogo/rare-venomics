@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_public_original_preservation_review",
+  "reviewed_on": "2026-12-27",
+  "source_id": "MTBLS9306",
+  "provider_revision": 2,
+  "decision": "approved_for_unchanged_public_preservation_pending_hosted_receiving",
+  "scope": "The exact 25 remaining public revision-2 RAW source paths below, already measured in the initial and recovery hosted runs. This is a separate source decision and release proposal; the existing 35-file review, manifest and measured evidence remain unchanged. No new original request or binary decoding was performed.",
+  "source_evidence": [
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "blob": "69676b3002b52aae8b4541843234c3e10e983b87",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "blob": "9039384011e121485b19b5cf9481c5134e436464",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+      "blob": "5b286cdddaa67ee8a6a74d736ed3878b78fca253",
+      "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json",
+      "blob": "385b49246d84e20e897f514a21b22da36750105e",
+      "sha256": "d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0"
+    }
+  ],
+  "prior_35_selection": {
+    "review": {
+      "path": "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+      "git_blob": "bc9ff5959d9521d5f85036f2cbb35b0a35130843",
+      "sha256": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0"
+    },
+    "manifest": {
+      "path": "research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json",
+      "git_blob": "9ff96693dac05f574f31ff041b3780d97bbf0958",
+      "sha256": "2afad425c227cb25e0572eb9241639a00f6e069f359696db8eca691d11017f9b"
+    },
+    "provider_paths": 35,
+    "unique_payload_sha256": 32,
+    "selected_bytes": 3171514960,
+    "changed": false,
+    "publication_not_inferred": true
+  },
+  "provider_announcement": {
+    "url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/MTBLS9306.announcement.json",
+    "observed_date": "2026-12-27",
+    "size_bytes": 53141,
+    "sha256": "dbcae38b13539c0bde8232eb0308f6559a279883b83332c751466407a05d065e",
+    "matches_retained_response": true,
+    "repository_revision": 2,
+    "revision_timestamp": "2025-09-08T09:36:36.391566",
+    "public_since": "2024-01-18",
+    "organism": "Mus musculus",
+    "taxon_id": 10090,
+    "specimen": "blood plasma",
+    "raw_files": 60,
+    "declared_terms": "EMBL-EBI Terms of Use"
+  },
+  "rights": {
+    "declared_terms": "EMBL-EBI Terms of Use",
+    "terms_url": "https://www.ebi.ac.uk/about/terms-of-use/",
+    "terms_last_revised": "2026-10-14",
+    "licensing_policy_url": "https://www.ebi.ac.uk/licencing/",
+    "basis": "The source announcement expressly assigns the EMBL-EBI Terms. The current terms permit redistribution without added EBI restrictions while retaining attribution, original-owner terms and applicable third-party rights. The licensing policy expressly covers back records under those Terms.",
+    "cc0": false,
+    "article_licence_inherited": false,
+    "unchanged_originals": true,
+    "attribution_required": true,
+    "preserve_notices": true,
+    "contrary_file_specific_restriction_observed": false
+  },
+  "disclosure": {
+    "classification": "public_nonhuman_mouse_study_originals",
+    "contents_reviewed": false,
+    "container": "opaque",
+    "assertion_that_embedded_personal_fields_are_absent": false,
+    "assertion_that_embedded_notices_are_absent": false,
+    "known_raw_contact_finding": false,
+    "decision": "The exact declared nonhuman public instrument originals may be preserved unchanged with provenance and notices. This decision does not extract or publish new identifying metadata and does not replace the opaque screen with a content-inspection claim.",
+    "other_text_archive_and_document_holds_unchanged": true
+  },
+  "selection": {
+    "provider_paths": 25,
+    "unique_payload_sha256": 22,
+    "selected_bytes": 2417216811,
+    "maximum_object_bytes": 109778300,
+    "release_byte_ceiling": 4000000000,
+    "disk_reserve_bytes": 2000000000,
+    "initial_receipt_objects": 17,
+    "recovery_receipt_objects": 8,
+    "duplicate_payload_paths_retained": true,
+    "prior_35_path_overlap": 0,
+    "prior_35_payload_hash_overlap": 0
+  },
+  "selection_basis": {
+    "frozen_inventory_selector": {
+      "source_id": "MTBLS9306",
+      "origin": "current_deposit",
+      "role": "raw_data",
+      "format": "raw",
+      "batch": 2
+    },
+    "prior_selection_is_exact_batch_1_raw_subset": true,
+    "original_batch_1": {
+      "total_objects": 39,
+      "total_bytes": 3966106251,
+      "raw_objects": 35,
+      "raw_bytes": 3171514960
+    },
+    "original_batch_2": {
+      "total_objects": 31,
+      "total_bytes": 2417295149,
+      "raw_objects": 25,
+      "raw_bytes": 2417216811
+    },
+    "reason_for_separate_release": "The two scoped RAW selections follow the retained whole-file acquisition batches. Their combined 60 originals total 5,588,731,771 bytes and require separate releases under the existing 4,000,000,000-byte ceiling.",
+    "historical_hold": "Instrument file. The checksum matches, but embedded operator identity, notices and third-party terms remain unassessed.",
+    "contrary_raw_file_specific_finding_observed": false,
+    "scope_decision": "Apply the same exact-source nonhuman preservation basis as the prior 35-file review to these separately enumerated 25 originals. Preserve opaque screens and original notices; do not convert unassessed embedded content into an absence claim."
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "decision": "approved_for_this_exact_preservation_selection",
+    "mode": "retained_source_and_measurement_evidence_review",
+    "actual_receipts_joined_by": "locator_sha256",
+    "per_file_attempts_independently_checked": 25,
+    "per_file_attempts_verified": 25,
+    "initial_run_and_job_failure_preserved": true,
+    "recovery_run_cancellation_preserved": true,
+    "fresh_announcement_fetch_independently_repeated": false,
+    "new_original_requests": 0,
+    "local_project_execution": false
+  },
+  "files": [
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Con-6.raw",
+      "locator_sha256": "28b0940ff9a0519557b2afafe670fd7f79566cd9ee23ce05ce7da1d012c28b2b",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Con-6.raw",
+      "format": "raw",
+      "size_bytes": 98424384,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "8597d12adbba9f44761de30d22de6eb8b3a763cb55740668971eab1ba09a69c7",
+      "observed_sha256": "8597d12adbba9f44761de30d22de6eb8b3a763cb55740668971eab1ba09a69c7",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-28b0940ff9a05195.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-1.raw",
+      "locator_sha256": "48796927be78d79af13fd415f7912060d76bbb180d28c6f61c03db79804a51da",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-1.raw",
+      "format": "raw",
+      "size_bytes": 97451319,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "6ba7e96e8e14a9968fe1ad4991b3d97652c77460211b12bd473e4888320a437c",
+      "observed_sha256": "6ba7e96e8e14a9968fe1ad4991b3d97652c77460211b12bd473e4888320a437c",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-48796927be78d79a.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-2.raw",
+      "locator_sha256": "edbf48c092fa34909471a044565e5991ce97485ace28161160ae2a6f46603a0c",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-2.raw",
+      "format": "raw",
+      "size_bytes": 95652086,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36",
+      "observed_sha256": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-edbf48c092fa3490.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-3.raw",
+      "locator_sha256": "299a1557d9f31ccba0ca6203c6d56a495c88458b9daa052472a691c000dda6cd",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-3.raw",
+      "format": "raw",
+      "size_bytes": 91850151,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "c3c6d12fb84ce1dfe3bba1f513376a4fec3aec9f71ce2492ad595291230b9434",
+      "observed_sha256": "c3c6d12fb84ce1dfe3bba1f513376a4fec3aec9f71ce2492ad595291230b9434",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 26,
+        "artifact_id": 17897532780,
+        "job_id": 160489483230
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-299a1557d9f31ccb.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-4.raw",
+      "locator_sha256": "a70cd365ab9f2b6565a64d6d649908aae4874bca236f2fa7789fb2e4a5095fdf",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-4.raw",
+      "format": "raw",
+      "size_bytes": 96805731,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "observed_sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-a70cd365ab9f2b65.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-5.raw",
+      "locator_sha256": "7ff1ebf957bd4993a6ee64bb3eadead51a2b178b8b388907c9c10d338b98fd5f",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-5.raw",
+      "format": "raw",
+      "size_bytes": 91454361,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "31409764c4be44f44819fe15be376f769c7c09693a798ce2c554e2cabfc73388",
+      "observed_sha256": "31409764c4be44f44819fe15be376f769c7c09693a798ce2c554e2cabfc73388",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 27,
+        "artifact_id": 17896823828,
+        "job_id": 160489482806
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7ff1ebf957bd4993.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPA-6.raw",
+      "locator_sha256": "9a8f6ab7cae2cd32148c9606bc57cf6239108d8d65197a0ff3e089f121d1e835",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPA-6.raw",
+      "format": "raw",
+      "size_bytes": 91744859,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "286a02b54ab366dfbea9bb8a7a6a51ff1b0a08ab91c1e69d4d0cf2d95546b742",
+      "observed_sha256": "286a02b54ab366dfbea9bb8a7a6a51ff1b0a08ab91c1e69d4d0cf2d95546b742",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-9a8f6ab7cae2cd32.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-1.raw",
+      "locator_sha256": "77761dba586025d1a48584458c52eb1492a59e0cd8bdc749b7eb76c4b22f34ac",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-1.raw",
+      "format": "raw",
+      "size_bytes": 95824397,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "c3dcc6388195636cd1c1d2938d9555a2376ac277edac895bd2bb1266a2d58818",
+      "observed_sha256": "c3dcc6388195636cd1c1d2938d9555a2376ac277edac895bd2bb1266a2d58818",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 28,
+        "artifact_id": 17897652412,
+        "job_id": 160489482820
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-77761dba586025d1.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-2.raw",
+      "locator_sha256": "dd3ce6ad04981f07c7afc1a1d24a817b5a43164c0f57d12145aa4983e5e69ea0",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-2.raw",
+      "format": "raw",
+      "size_bytes": 94594715,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "7dda1e1801cb309b17d5e5aa35f5eda01f90fc291b98452d44fd8badd46b9c16",
+      "observed_sha256": "7dda1e1801cb309b17d5e5aa35f5eda01f90fc291b98452d44fd8badd46b9c16",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-dd3ce6ad04981f07.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-3.raw",
+      "locator_sha256": "f538f452a570d55a007644ef806fb6f46c8ab25810829209c4ce815fa8840972",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-3.raw",
+      "format": "raw",
+      "size_bytes": 96802320,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "87b272aad0daf745b92efd00a963ae0864e4f8509a4c8ed32635a3f595b0109c",
+      "observed_sha256": "87b272aad0daf745b92efd00a963ae0864e4f8509a4c8ed32635a3f595b0109c",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-f538f452a570d55a.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-4.raw",
+      "locator_sha256": "47cd9a035c87b2b5577c9ea0852ec790cf8d4c9abbb44719ba4dc33c227a49a7",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-4.raw",
+      "format": "raw",
+      "size_bytes": 96805731,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "observed_sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-47cd9a035c87b2b5.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-5.raw",
+      "locator_sha256": "ef5a853517b1844cf2468a41884070ee1ed8e91126280df92649abbb2a512c0f",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-5.raw",
+      "format": "raw",
+      "size_bytes": 103617851,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "3e464b6966c5af6c0513760660484de5a3bdda4da64c0bc0a0decd188da1aa8a",
+      "observed_sha256": "3e464b6966c5af6c0513760660484de5a3bdda4da64c0bc0a0decd188da1aa8a",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 29,
+        "artifact_id": 17897822009,
+        "job_id": 160489482817
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-ef5a853517b1844c.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPH-6.raw",
+      "locator_sha256": "37f6fa3ea1ded765ce4fa575bc71e8097953408bf6ebbd5f38e8c50b60b74852",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPH-6.raw",
+      "format": "raw",
+      "size_bytes": 103246247,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "70a57acf86820caa7cbf8f3899a32c6cf77752ca47dc6b6f3aff1e0fecad5fe9",
+      "observed_sha256": "70a57acf86820caa7cbf8f3899a32c6cf77752ca47dc6b6f3aff1e0fecad5fe9",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-37f6fa3ea1ded765.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-1.raw",
+      "locator_sha256": "18c593be1ade37a1db4b9eef9b0c465965f77c951db3b0707e3b1e3d06b71d17",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-1.raw",
+      "format": "raw",
+      "size_bytes": 94113335,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "e2d1ac847cb3c1de44e1596ccc1c3aa91f0848388707f673b7a7f4e2c247b553",
+      "observed_sha256": "e2d1ac847cb3c1de44e1596ccc1c3aa91f0848388707f673b7a7f4e2c247b553",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 30,
+        "artifact_id": 17897279786,
+        "job_id": 160489482892
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-18c593be1ade37a1.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-2.raw",
+      "locator_sha256": "e622e7741076259c3a894203274c43b0f0fa228dcd7d127d58e990b67254bbf7",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-2.raw",
+      "format": "raw",
+      "size_bytes": 95652086,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36",
+      "observed_sha256": "4b2723c94128ab2de2dba00c53681080d9cf2b753e47544bb8abbaca80e1eb36",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-e622e7741076259c.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-3.raw",
+      "locator_sha256": "409057fb766c0249825e19432eb48b28d9d4e9fe81d6e0aac32bb6f6180858c6",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-3.raw",
+      "format": "raw",
+      "size_bytes": 92540564,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "11a6e6e3ee28691a2d5f49010ff0833c2b9215b2f5ea69233989c279da8970ad",
+      "observed_sha256": "11a6e6e3ee28691a2d5f49010ff0833c2b9215b2f5ea69233989c279da8970ad",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-409057fb766c0249.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-4.raw",
+      "locator_sha256": "64d8ac0551de36f023ed9d761a2f5a82d2d4a61baa0039031f609ec8bb5578ba",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-4.raw",
+      "format": "raw",
+      "size_bytes": 96805731,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "observed_sha256": "1a7bf03b1d7952bd6d338f639d5e0ea3ec95517539557e0e6cc4587d245bd698",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 31,
+        "artifact_id": 17897364524,
+        "job_id": 160489483398
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-64d8ac0551de36f0.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-5.raw",
+      "locator_sha256": "7d65ece438b2f652fad082bc8fd522a73ab8cd175203700949f40a1d0d9647be",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-5.raw",
+      "format": "raw",
+      "size_bytes": 90736145,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "0848f0d41104c00526a3f1e768af8e7e193d47527515e7c22ca4a75434d86de4",
+      "observed_sha256": "0848f0d41104c00526a3f1e768af8e7e193d47527515e7c22ca4a75434d86de4",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-7d65ece438b2f652.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-HAPP-6.raw",
+      "locator_sha256": "c21fa12c79bf7423c414be6b80a34978f051a2fd8583dae2b4492f89d17baaed",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-HAPP-6.raw",
+      "format": "raw",
+      "size_bytes": 91622721,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "5cadbd8cfd7bae94ded41615c37bac0fb567c5f2f28f3e78aab5bef5cdbe9837",
+      "observed_sha256": "5cadbd8cfd7bae94ded41615c37bac0fb567c5f2f28f3e78aab5bef5cdbe9837",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-c21fa12c79bf7423.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-1.raw",
+      "locator_sha256": "83605bab31927c6a16f3e7758ba87af1ea98f3e07097bbc8d26f68f908c3ec84",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-1.raw",
+      "format": "raw",
+      "size_bytes": 109778300,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "633ee23c7a59c23ba0eb6cee31d6bab4bd7d0802601f4ce4ac1a86af5aba3223",
+      "observed_sha256": "633ee23c7a59c23ba0eb6cee31d6bab4bd7d0802601f4ce4ac1a86af5aba3223",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-83605bab31927c6a.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-2.raw",
+      "locator_sha256": "d6749e50c1eb7a3431c148d99144480bd418f98f4de19324261c6144e95d0c7e",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-2.raw",
+      "format": "raw",
+      "size_bytes": 98694138,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "66260425c350fbc6041fae6d2290046f9a8dff3644194c841c822f2e16c1cc04",
+      "observed_sha256": "66260425c350fbc6041fae6d2290046f9a8dff3644194c841c822f2e16c1cc04",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-d6749e50c1eb7a34.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-3.raw",
+      "locator_sha256": "9d5d03b12e5e698f2c6012d6e073f322ebc2b76bc31008b17c6c1f99c1deb7b7",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-3.raw",
+      "format": "raw",
+      "size_bytes": 101243478,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "94ba966bb2cbc00c03c2cb452d61d3bcbf151cd312fc8993a3d8d9c645a0f92b",
+      "observed_sha256": "94ba966bb2cbc00c03c2cb452d61d3bcbf151cd312fc8993a3d8d9c645a0f92b",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 32,
+        "artifact_id": 17897567130,
+        "job_id": 160489484277
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-9d5d03b12e5e698f.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-4.raw",
+      "locator_sha256": "4f459b72c1a4b6aa85c61015a6d7ef93839cc2584c998294e2f491eb33a27440",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-4.raw",
+      "format": "raw",
+      "size_bytes": 99559465,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "46bd3c3ecddc76067efb5cf12d042cf3532a7d671a0cc76954d5cffd6dcb230c",
+      "observed_sha256": "46bd3c3ecddc76067efb5cf12d042cf3532a7d671a0cc76954d5cffd6dcb230c",
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 33,
+        "artifact_id": 17897827783,
+        "job_id": 160489484406
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-4f459b72c1a4b6aa.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-5.raw",
+      "locator_sha256": "876c68d7ecfa9d06152f70c5b876da0e7be59abc0a4b6b7b0f6f17082d681a1d",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-5.raw",
+      "format": "raw",
+      "size_bytes": 96891127,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "3b4008624b7113cc4349787da9cdb44c308b0f0f836a916f72abd2bc59892eee",
+      "observed_sha256": "3b4008624b7113cc4349787da9cdb44c308b0f0f836a916f72abd2bc59892eee",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-876c68d7ecfa9d06.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "source_url": "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS9306/FILES/RAW_FILES/POS/positive-Mod-6.raw",
+      "locator_sha256": "740faf09f44340fcc57c56758a7f21aca11631ae72cb44fdaeb0decab59d7d26",
+      "provider_revision": 2,
+      "provider_path": "FILES/RAW_FILES/POS/positive-Mod-6.raw",
+      "format": "raw",
+      "size_bytes": 95305569,
+      "native_algorithm": "SHA-256",
+      "native_checksum": "74c209bf76f3a08e9cacdf46fb733249aee51bf51a5f3f5dd3101228688524de",
+      "observed_sha256": "74c209bf76f3a08e9cacdf46fb733249aee51bf51a5f3f5dd3101228688524de",
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "observed_screen": {
+        "container": "opaque",
+        "contents_reviewed": false
+      },
+      "path_in_repo": "bronze/metabolights/MTBLS9306/revision-2/RAW/object-740faf09f44340fc.raw",
+      "decision": "approved_for_unchanged_public_preservation",
+      "source_terms": "EMBL-EBI Terms of Use",
+      "scientific_admission": false
+    }
+  ],
+  "historical_preservation": {
+    "study_files_json_unchanged": true,
+    "existing_23_original_release_unchanged": true,
+    "prior_35_review_and_manifest_unchanged": true,
+    "old_hold_flags_unchanged": true,
+    "measurement_bytes_unchanged": true
+  },
+  "integration": {
+    "proposed_release_id": "2026-12-27-mtbls9306-raw-remaining",
+    "new_manifest_required": true,
+    "additive_source_transition_required": true,
+    "existing_publisher_required": true,
+    "exact_source_urls_required": true,
+    "consumer_stages": [],
+    "fresh_qualification_download_required": false,
+    "publisher_byte_verification_required": true,
+    "immutable_readback_required": true,
+    "branch_or_pipeline_registration_performed": false,
+    "proposal_implementation_review_pending": true
+  },
+  "status": {
+    "source_review_complete": true,
+    "release_registered": false,
+    "publication": false,
+    "publication_verified": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "remaining_scope": {
+    "current_deposit_files": 70,
+    "current_deposit_raw_files": 60,
+    "raw_paths_in_this_review": 25,
+    "raw_paths_in_prior_review": 35,
+    "combined_raw_payload_hashes": 54,
+    "raw_paths_outside_both_reviews": 0,
+    "current_deposit_selected_if_both_releases_are_verified": 67,
+    "other_source_objects_not_approved_by_this_review": true,
+    "current_deposit_unselected_after_both": 3,
+    "unselected_objects": [
+      {
+        "format": "zip",
+        "count": 2,
+        "decision": "Member-level notices and disclosure remain unassessed; retain the existing source-linked decisions."
+      },
+      {
+        "format": "txt",
+        "count": 1,
+        "decision": "The investigation record has an actual recorded contact/notice finding; retain its existing source-linked decision."
+      }
+    ],
+    "already_selected_article_objects_separate": 3,
+    "complete_deposit_preservation": false
+  },
+  "measurement_receipt_contexts": [
+    {
+      "actual_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "original_batch": 2,
+      "source_revision": "290f54f404053a135d9261a4c94718355e71bb87",
+      "run_conclusion": "failure",
+      "job_conclusion": "failure",
+      "artifact_digest": "sha256:2fa966dbc87da925840ffce0bf408fec114a6d9fd6ccfb7459c92162ae086b68",
+      "member_sha256": {
+        "study-receipt.json": "18118dc37b013856c8cd42a135b2babe2cb0948329e18fad8c6baf3d53e70ec5"
+      },
+      "verified_file_locators": [
+        "28b0940ff9a0519557b2afafe670fd7f79566cd9ee23ce05ce7da1d012c28b2b",
+        "48796927be78d79af13fd415f7912060d76bbb180d28c6f61c03db79804a51da",
+        "edbf48c092fa34909471a044565e5991ce97485ace28161160ae2a6f46603a0c",
+        "a70cd365ab9f2b6565a64d6d649908aae4874bca236f2fa7789fb2e4a5095fdf",
+        "9a8f6ab7cae2cd32148c9606bc57cf6239108d8d65197a0ff3e089f121d1e835",
+        "dd3ce6ad04981f07c7afc1a1d24a817b5a43164c0f57d12145aa4983e5e69ea0",
+        "f538f452a570d55a007644ef806fb6f46c8ab25810829209c4ce815fa8840972",
+        "47cd9a035c87b2b5577c9ea0852ec790cf8d4c9abbb44719ba4dc33c227a49a7",
+        "37f6fa3ea1ded765ce4fa575bc71e8097953408bf6ebbd5f38e8c50b60b74852",
+        "e622e7741076259c3a894203274c43b0f0fa228dcd7d127d58e990b67254bbf7",
+        "409057fb766c0249825e19432eb48b28d9d4e9fe81d6e0aac32bb6f6180858c6",
+        "7d65ece438b2f652fad082bc8fd522a73ab8cd175203700949f40a1d0d9647be",
+        "c21fa12c79bf7423c414be6b80a34978f051a2fd8583dae2b4492f89d17baaed",
+        "83605bab31927c6a16f3e7758ba87af1ea98f3e07097bbc8d26f68f908c3ec84",
+        "d6749e50c1eb7a3431c148d99144480bd418f98f4de19324261c6144e95d0c7e",
+        "876c68d7ecfa9d06152f70c5b876da0e7be59abc0a4b6b7b0f6f17082d681a1d",
+        "740faf09f44340fcc57c56758a7f21aca11631ae72cb44fdaeb0decab59d7d26"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 26,
+        "artifact_id": 17897532780,
+        "job_id": 160489483230
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:aad258fbfc14d309626b40e3cc362ae84ff2e92d5c955f37f505c3b7e4b41aa0",
+      "member_sha256": {
+        "study-receipt.json": "df19d0b0e8dcab5cb64a6b0577001399a6bc28ac540e2e8a1c7e6206ea35259f"
+      },
+      "verified_file_locators": [
+        "299a1557d9f31ccba0ca6203c6d56a495c88458b9daa052472a691c000dda6cd"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 27,
+        "artifact_id": 17896823828,
+        "job_id": 160489482806
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:076e04b29871463723f903550a89a065945a5a26b6b340e99a8c45dfcae562ec",
+      "member_sha256": {
+        "study-receipt.json": "02a5c7839d7941284ae5f7e1eda05c51e509cde202045efdc84eb675bf760272"
+      },
+      "verified_file_locators": [
+        "7ff1ebf957bd4993a6ee64bb3eadead51a2b178b8b388907c9c10d338b98fd5f"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 28,
+        "artifact_id": 17897652412,
+        "job_id": 160489482820
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:f0a269c01ff3d2a3614808a4dbc4902f832c0b98b46882220e12fff793f1e361",
+      "member_sha256": {
+        "study-receipt.json": "c58fc01b58c2ee6540d3c77917bbb824ce0c6ee3560239d9aa26df458604136c"
+      },
+      "verified_file_locators": [
+        "77761dba586025d1a48584458c52eb1492a59e0cd8bdc749b7eb76c4b22f34ac"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 29,
+        "artifact_id": 17897822009,
+        "job_id": 160489482817
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:5a913b6ace44cc91ad2a0eb29d125b1773c7b62bc7d8d3514f2f8923aee9ca45",
+      "member_sha256": {
+        "study-receipt.json": "0bcc3c799c3b8a2d7aa982eaa2e6b3e1d036dc72cbd3665748b24b4be6b74acd"
+      },
+      "verified_file_locators": [
+        "ef5a853517b1844cf2468a41884070ee1ed8e91126280df92649abbb2a512c0f"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 30,
+        "artifact_id": 17897279786,
+        "job_id": 160489482892
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:8945532d7df2fb9f9201e8cd3b7a00024123e88693d4dafa004e2824b4a34bf0",
+      "member_sha256": {
+        "study-receipt.json": "6e026871b8f5ed60d061dfd6cd6ee8ef91dfd31fbec47aa1f7b94fba240649cf"
+      },
+      "verified_file_locators": [
+        "18c593be1ade37a1db4b9eef9b0c465965f77c951db3b0707e3b1e3d06b71d17"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 31,
+        "artifact_id": 17897364524,
+        "job_id": 160489483398
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:7158de4753ade99d5f8deea64eb40f0d26d187a440f17ff9414e908ab879026f",
+      "member_sha256": {
+        "study-receipt.json": "54c180cd68dc6072e8c39070ceaa70621feb55a09c88f6c7e536afe5987248dd"
+      },
+      "verified_file_locators": [
+        "64d8ac0551de36f023ed9d761a2f5a82d2d4a61baa0039031f609ec8bb5578ba"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 32,
+        "artifact_id": 17897567130,
+        "job_id": 160489484277
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:43536d906ff35f35dd082f27076acb35f7f1b92b4ba990bfc15113421d7d8712",
+      "member_sha256": {
+        "study-receipt.json": "0ef39992f162a74da38f671cd902c2bf24f89d9bfa1d06477b5c3b5a30032bbe"
+      },
+      "verified_file_locators": [
+        "9d5d03b12e5e698f2c6012d6e073f322ebc2b76bc31008b17c6c1f99c1deb7b7"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    },
+    {
+      "actual_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 33,
+        "artifact_id": 17897827783,
+        "job_id": 160489484406
+      },
+      "original_batch": 2,
+      "source_revision": "9db17c1b0d4d2ffedc7338a0380fad4a3a99808c",
+      "run_conclusion": "cancelled",
+      "job_conclusion": "success",
+      "artifact_digest": "sha256:d464e439edce6edcd5ad74617e5e9d433c662b4e538c2c4665c45ddfcb39744c",
+      "member_sha256": {
+        "study-receipt.json": "d2483bedbfbc2f6629a3fb6ae534b6dee87fe54f582ca0c9788c448509bc509f"
+      },
+      "verified_file_locators": [
+        "4f459b72c1a4b6aa85c61015a6d7ef93839cc2584c998294e2f491eb33a27440"
+      ],
+      "credited_status": "Only the listed individual verified attempts are credited. Run and job conclusions remain as observed."
+    }
+  ]
+}

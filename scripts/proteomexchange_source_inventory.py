@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Receive one revisioned ProteomeXchange announcement; never fetch its data files."""
+"""Receive fixed announcement or iProX HEAD metadata without original payload bodies."""
 
 from __future__ import annotations
 
@@ -9,10 +9,15 @@ import os
 import platform
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -92,6 +97,49 @@ CODE = (
     "tools/hf-release/uv.lock",
 )
 Record = dict[str, Any]
+
+IPROX_DIRECTORY = "research/qualification/pxd040300-source-review-2026-12-27"
+IPROX_REVIEW_PATH = IPROX_DIRECTORY + "/review.json"
+IPROX_CONTRACT_PATH = IPROX_DIRECTORY + "/header-contract.json"
+IPROX_IMPLEMENTATION_PATH = IPROX_DIRECTORY + "/header-implementation-review.json"
+IPROX_REVIEW_SHA256 = "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c"
+IPROX_DECLARATIONS_SHA256 = "a9b998feb3fc8525532079fd096b9369a39a9e05f889804d27f0b2880be3931b"
+IPROX_INVENTORY_ID = "iprox-fixed-original-headers-2026-12-27"
+IPROX_API_URL = "https://www.iprox.cn/proxi/datasets/PXD040300"
+IPROX_LOCATOR_PREFIX = "https://download.iprox.org/IPX0005955000/IPX0005955001/"
+IPROX_LIMITS = {
+    "max_object_bytes": 1024 * 1024,
+    "timeout_seconds": 60,
+    "retries": 0,
+    "head_timeout_seconds": 10,
+    "total_timeout_seconds": 420,
+}
+IPROX_SPEC = {
+    "project": PROJECT,
+    "provider_project": PROVIDER_PROJECT,
+    "provider_subproject": "IPX0005955001",
+    "request_url": IPROX_API_URL,
+    "file_locator_namespace": IPROX_LOCATOR_PREFIX,
+    "declared_original_file_count": 33,
+    "declared_category_counts": EXPECTED_CATEGORIES,
+    "declaration_projection_sha256": IPROX_DECLARATIONS_SHA256,
+    "declaration_projection_convention": (
+        "Sort exact accession/name/value dictionaries by value; UTF-8 JSON with "
+        "sorted keys, compact separators, ASCII escapes and no trailing newline."
+    ),
+    "source_review_sha256": IPROX_REVIEW_SHA256,
+    "maximum_release_bytes": 4_000_000_000,
+    "limits": IPROX_LIMITS,
+    "metadata_method": "GET",
+    "original_method": "HEAD",
+    "original_body_reads": False,
+    "original_get_fallback": False,
+    "redirects": False,
+    "provider_checksums_qualified": False,
+    "publication": False,
+    "scientific_admission": False,
+}
+IPROX_EXTRA_CODE = (IPROX_REVIEW_PATH, IPROX_CONTRACT_PATH, IPROX_IMPLEMENTATION_PATH)
 
 
 def require(condition: bool, message: str) -> None:
@@ -395,12 +443,359 @@ def write_receipt(path: Path, receipt: Record) -> None:
         stream.write(data)
 
 
+def iprox_source_identity(root: Path) -> Record:
+    identity = source_identity(root)
+    review = acquisition.record(
+        acquisition.local_path(root, IPROX_REVIEW_PATH),
+        expected_digest=IPROX_REVIEW_SHA256,
+    )
+    require(
+        review["source"]["source_id"] == PROJECT
+        and review["source"]["cohort_class"] == "nonhuman_host_response"
+        and review["source"]["human_clinical_source"] is False
+        and review["rights"]["dataset_license"] == "CC-BY-4.0"
+        and review["rights"]["source_use_supported"] is True,
+        "fixed iProX source review differs",
+    )
+    contract = acquisition.record(acquisition.local_path(root, IPROX_CONTRACT_PATH))
+    require(
+        type(contract.get("schema_version")) is int
+        and contract["schema_version"] == 1
+        and contract.get("inventory_id") == IPROX_INVENTORY_ID
+        and canonical(contract.get("spec")) == canonical(IPROX_SPEC),
+        "fixed iProX header contract differs",
+    )
+    for name in IPROX_EXTRA_CODE:
+        path = acquisition.local_path(root, name)
+        require(path.is_file() and path.stat().st_size <= 4 * 1024 * 1024, "source file differs")
+        raw = path.read_bytes()
+        identity["files"].append(
+            {"path": name, "sha256": acquisition.digest(raw), "size_bytes": len(raw)}
+        )
+    identity["announcement_contract_sha256"] = identity["contract_sha256"]
+    identity["contract_sha256"] = acquisition.digest((root / IPROX_CONTRACT_PATH).read_bytes())
+    identity["source_review_sha256"] = IPROX_REVIEW_SHA256
+    return identity
+
+
+def require_iprox_source(root: Path, revision: str) -> None:
+    require_source(root, revision)
+    subprocess.run(
+        ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *IPROX_EXTRA_CODE],
+        check=True,
+        capture_output=True,
+        timeout=30,
+    )
+
+
+def parse_iprox_report(raw: bytes) -> list[Record]:
+    require(0 < len(raw) <= IPROX_LIMITS["max_object_bytes"], "iProX metadata budget differs")
+    value = json.loads(raw.decode("utf-8"))
+    require(
+        isinstance(value, dict)
+        and value.get("accession")
+        == {
+            "accession": "MS:1001919",
+            "name": "ProteomeXchange accession number",
+            "value": PROJECT,
+        }
+        and value.get("datasetLink")
+        == {
+            "accession": "MS:1002837",
+            "name": "iProX dataset URI",
+            "value": "https://www.iprox.org/page/project.html?id=IPX0005955000",
+        }
+        and value.get("species")
+        == [
+            {"accession": "MS:1001469", "name": "Mus <genus>"},
+            {"accession": "MS:1001467", "name": "10088"},
+        ],
+        "iProX public nonhuman project binding differs",
+    )
+    files = value.get("dataFiles")
+    require(isinstance(files, list) and len(files) == 33, "iProX file count differs")
+    for row in files:
+        require(
+            isinstance(row, dict) and set(row) == {"accession", "name", "value"},
+            "iProX file fields differ",
+        )
+        term, locator = row["accession"], row["value"]
+        require(
+            isinstance(term, str)
+            and term in CATEGORIES
+            and row["name"] == CATEGORIES[term][0]
+            and isinstance(locator, str)
+            and len(locator) <= LIMITS["max_locator_chars"]
+            and locator.startswith(IPROX_LOCATOR_PREFIX)
+            and re.fullmatch(
+                r"[A-Za-z0-9][A-Za-z0-9_.-]{0,255}",
+                locator.removeprefix(IPROX_LOCATOR_PREFIX),
+            )
+            is not None,
+            "iProX HTTPS file declaration differs",
+        )
+    ordered = sorted(files, key=lambda row: row["value"])
+    require(
+        len({row["value"] for row in ordered}) == 33
+        and {
+            category: sum(CATEGORIES[row["accession"]][1] == category for row in ordered)
+            for category in EXPECTED_CATEGORIES
+        }
+        == EXPECTED_CATEGORIES
+        and acquisition.digest(canonical(ordered)) == IPROX_DECLARATIONS_SHA256,
+        "iProX reviewed file membership differs",
+    )
+    return ordered
+
+
+def iprox_header_observation(row: Record) -> Record:
+    return {
+        "file_id": acquisition.digest(("iprox-public-https-uri\0" + row["value"]).encode()),
+        "category": CATEGORIES[row["accession"]][1],
+        "status": "held",
+        "head_requests": 0,
+        "head_http_status": None,
+        "provider_declared_size_bytes": None,
+        "provider_declared_checksum": None,
+        "provider_declared_checksum_algorithm": None,
+        "head_checksum_header_present": None,
+        "etag_present": None,
+        "raw_bytes_verified": False,
+        "original_body_read": False,
+        "within_release_size_limit": None,
+        "prior_display_oversize_hold": row["accession"] == "MS:1002849",
+    }
+
+
+def head_iprox_object(row: Record, observation: Record) -> None:
+    request = urllib.request.Request(
+        row["value"], method="HEAD", headers={"Accept-Encoding": "identity"}
+    )
+    opener = urllib.request.build_opener(acquisition.NoRedirect())
+    observation["head_requests"] = 1
+    try:
+        with opener.open(request, timeout=IPROX_LIMITS["head_timeout_seconds"]) as response:
+            observation["head_http_status"] = response.getcode()
+            require(
+                response.geturl() == row["value"] and response.getcode() == 200,
+                "iProX HEAD response differs",
+            )
+            lengths = response.headers.get_all("Content-Length", [])
+            require(
+                len(lengths) == 1
+                and re.fullmatch(r"[0-9]{1,19}", lengths[0]) is not None
+                and 0 < int(lengths[0]) <= 2**63 - 1
+                and response.getheader("Transfer-Encoding") is None
+                and response.getheader("Content-Encoding", "identity").lower() == "identity",
+                "iProX HEAD size semantics differ",
+            )
+            content_type = response.getheader("Content-Type", "")
+            require(
+                len(content_type) <= 256
+                and content_type.split(";", 1)[0].strip().lower()
+                not in {"text/html", "application/xhtml+xml"},
+                "iProX HEAD returned an HTML representation",
+            )
+            size = int(lengths[0])
+            observation.update(
+                status="head_size_received",
+                provider_declared_size_bytes=size,
+                size_source="HEAD_Content-Length",
+                within_release_size_limit=size <= IPROX_SPEC["maximum_release_bytes"],
+                head_checksum_header_present=any(
+                    response.getheader(name) is not None
+                    for name in ("Content-MD5", "Digest", "Content-Digest", "Repr-Digest")
+                ),
+                etag_present=response.getheader("ETag") is not None,
+            )
+            # Header declarations do not verify payload content or lift the SEARCH hold.
+            if observation["prior_display_oversize_hold"] and size <= 4_000_000_000:
+                observation["prior_display_size_conflict"] = True
+    except urllib.error.HTTPError as error:
+        observation.update(head_http_status=error.code, failure_type=type(error).__name__)
+        error.close()
+    except (OSError, ValueError, HTTPException) as error:
+        observation["failure_type"] = type(error).__name__
+
+
+def iprox_timeout(_signum: int, _frame: Any) -> None:
+    raise TimeoutError("iProX metadata phase exceeded its fixed wall-clock budget")
+
+
+def receive_iprox_headers(work: Path, receipt: Record) -> None:
+    require(signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0), "existing timer is active")
+    previous = signal.signal(signal.SIGALRM, iprox_timeout)
+    deadline = time.monotonic() + IPROX_LIMITS["total_timeout_seconds"]
+    started = time.monotonic()
+    try:
+        target = work / "iprox-metadata.json"
+        source = acquisition.Source(PROJECT, target.name, IPROX_API_URL)
+        batch = acquisition.Batch(
+            IPROX_INVENTORY_ID,
+            "iprox-headers-metadata",
+            IPROX_CONTRACT_PATH,
+            receipt["source_identity"]["contract_sha256"],
+            "",
+            (source,),
+            IPROX_LIMITS,
+        )
+        receipt["metadata_transport"] = []
+        signal.setitimer(signal.ITIMER_REAL, IPROX_LIMITS["timeout_seconds"])
+        try:
+            acquisition.download(source, target, batch, observations=receipt["metadata_transport"])
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        require(
+            target.resolve() == target
+            and target.is_file()
+            and target.stat().st_size <= IPROX_LIMITS["max_object_bytes"],
+            "iProX metadata file identity differs",
+        )
+        raw = target.read_bytes()
+        receipt["metadata_response"] = {
+            "request_url": IPROX_API_URL,
+            "size_bytes": len(raw),
+            "sha256": acquisition.digest(raw),
+            "hash_meaning": "actual_metadata_response_bytes_not_original_file_content",
+        }
+        rows = parse_iprox_report(raw)
+        receipt["declaration_projection_sha256"] = IPROX_DECLARATIONS_SHA256
+        receipt["files"] = []
+        for row in rows:
+            observation = iprox_header_observation(row)
+            receipt["files"].append(observation)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                observation["failure_type"] = "TotalTimeBudget"
+                continue
+            signal.setitimer(
+                signal.ITIMER_REAL, min(IPROX_LIMITS["head_timeout_seconds"], remaining)
+            )
+            try:
+                head_iprox_object(row, observation)
+            except TimeoutError:
+                observation.update(status="held", failure_type="TimeoutError")
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+        observations = receipt.get("files") or []
+        known = [
+            row["provider_declared_size_bytes"]
+            for row in observations
+            if row["status"] == "head_size_received"
+        ]
+        receipt["received_size_count"] = len(known)
+        receipt["held_size_count"] = 33 - len(known)
+        receipt["unattempted_file_count"] = 33 - sum(
+            row["head_requests"] > 0 for row in observations
+        )
+        receipt["known_declared_bytes_sum"] = sum(known)
+        receipt["exact_declared_original_bytes"] = sum(known) if len(known) == 33 else None
+        receipt["head_requests"] = sum(row["head_requests"] for row in observations)
+        receipt["metadata_and_head_elapsed_seconds"] = round(time.monotonic() - started, 6)
+        receipt["metadata_get_requests"] = len(receipt.get("metadata_transport", []))
+
+
+def iprox_main(args: argparse.Namespace) -> int:
+    try:
+        work = new_external(args.work_dir)
+        destination = new_external(args.receipt)
+        require(
+            work != destination
+            and not destination.is_relative_to(work)
+            and not work.is_relative_to(destination),
+            "work and receipt must be separate external paths",
+        )
+    except (OSError, ValueError):
+        return 1
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    run_attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    receipt: Record = {
+        "schema_version": 1,
+        "inventory_id": IPROX_INVENTORY_ID,
+        "status": "failed",
+        "source_revision": (
+            args.source_revision if re.fullmatch(r"[0-9a-f]{40}", args.source_revision) else None
+        ),
+        "run_id": run_id if run_id.isdigit() else None,
+        "run_attempt": run_attempt if run_attempt.isdigit() else None,
+        "started_at_utc": datetime.now(UTC).isoformat(),
+        "project": PROJECT,
+        "provider_project": PROVIDER_PROJECT,
+        "denominator_scope": "33 reviewed original HTTPS routes; separate XML unresolved",
+        "expected_original_file_count": 33,
+        "visible_ui_file_count": 34,
+        "metadata_companion_count": 1,
+        "metadata_companion_route": None,
+        "current_repository_inventory_complete": False,
+        "files": None,
+        "received_size_count": 0,
+        "held_size_count": 33,
+        "exact_declared_original_bytes": None,
+        "metadata_get_requests": 0,
+        "head_requests": 0,
+        "raw_files_downloaded": 0,
+        "original_payload_bytes_read": 0,
+        "raw_metadata_retained": False,
+        "provider_file_paths_retained": False,
+        "provider_names_contacts_and_descriptions_retained": False,
+        "file_id_meaning": "SHA256_of_domain_separated_HTTPS_URI_not_file_content",
+        "provider_checksums_verified_against_raw_bytes": False,
+        "head_checksum_headers_qualified": False,
+        "licence": "CC-BY-4.0",
+        "source_rights_basis": IPROX_REVIEW_SHA256,
+        "maximum_release_bytes": 4_000_000_000,
+        "search_display_oversize_hold": True,
+        "publication": False,
+        "scientific_admission": False,
+        "production_accepted": False,
+        "complete_dataset_backup": False,
+    }
+    created = False
+    try:
+        require_iprox_source(ROOT, args.source_revision)
+        receipt["source_identity"] = iprox_source_identity(ROOT)
+        work = new_external(work)
+        work.mkdir(mode=0o700)
+        created = True
+        require(work.resolve() == work and not work.is_symlink(), "work directory identity differs")
+        receive_iprox_headers(work, receipt)
+        require_iprox_source(ROOT, args.source_revision)
+        receipt["status"] = (
+            "metadata_headers_received"
+            if receipt["received_size_count"] == 33
+            else "metadata_headers_partial"
+        )
+    except Exception as error:
+        receipt.update(status="failed", failure_type=type(error).__name__)
+    finally:
+        if created:
+            try:
+                shutil.rmtree(work)
+            except OSError:
+                receipt.update(status="failed", cleanup_failed=True)
+            receipt["raw_metadata_retained"] = work.exists() or work.is_symlink()
+            if receipt["raw_metadata_retained"]:
+                receipt.update(status="failed", cleanup_failed=True)
+        receipt["completed_at_utc"] = datetime.now(UTC).isoformat()
+    try:
+        write_receipt(destination, receipt)
+    except (OSError, ValueError):
+        return 1
+    return 0 if receipt["status"] == "metadata_headers_received" else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-revision", required=True)
     parser.add_argument("--work-dir", required=True, type=Path)
     parser.add_argument("--receipt", required=True, type=Path)
+    parser.add_argument("--inspect-iprox-file-headers", action="store_true")
     args = parser.parse_args(argv)
+    if args.inspect_iprox_file_headers:
+        return iprox_main(args)
     try:
         work = new_external(args.work_dir)
         destination = new_external(args.receipt)

@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "scope": "PXD021561 exact fixed deposit qualification through the existing T09 metadata reader and acquisition transport",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "base_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+  "base_tree": "630cb392724c291e81e59e213dce69cd695b022d",
+  "state": "unreferenced_contribution_for_independent_review",
+  "implementation": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 69385,
+      "sha256": "905e36ee3b932aec0a0291327cfb710aa0af2dc8e70fde9cce76257d43f23ad7"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 138317,
+      "sha256": "66c3c14797343e08bfd5d85687b5b2a62a63bc406766b30db16ced875a40b918"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "size_bytes": 20006,
+      "sha256": "115eb3bc3044ee380c454291f6d79d8c90e575ce513d7a7fdda9d9711fbcadb2"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/README.md",
+      "size_bytes": 8613,
+      "sha256": "9a3d1cd45e71930c0bf174a33e491bfeb8b8db2a5f9f2318cdd88676434a7f90"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/provider-census-2026-12-27.json",
+      "size_bytes": 22009,
+      "sha256": "ab00b810d8acc52e2ef7b0f7d51912884e7becab836381fa7d7c43fbd46d150f"
+    }
+  ],
+  "hash_method": "SHA-256 of exact UTF-8 source strings in RAM; no local repository or dataset files and no repository process.",
+  "source_contract": {
+    "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+    "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+    "indexed_objects": 32,
+    "checksum_and_directory_objects": 34,
+    "selected_bytes": 5325693582,
+    "maximum_object_bytes": 530636432,
+    "provider_declared_checksum_algorithm": "MD5",
+    "role_counts": {
+      "raw_original": 21,
+      "search_original": 9,
+      "indexed_metadata": 1,
+      "community_metadata": 1,
+      "provider_manifest": 2
+    },
+    "groups": [
+      {
+        "group_id": "group-01",
+        "selected_count": 23,
+        "selected_bytes": 2597537052
+      },
+      {
+        "group_id": "group-02",
+        "selected_count": 11,
+        "selected_bytes": 2728156530
+      }
+    ],
+    "observed_metadata": "Connector-returned text only; actual HTTP wire and original-byte qualification pending.",
+    "fixed_selection_comparison": {
+      "indexed": 32,
+      "checksum": 34,
+      "issues": [],
+      "method": "In-memory comparison of reviewed connector metadata and authored fixed JSON, without repository or payload execution."
+    },
+    "checksum_literals_in_native_projection_relabelled": false,
+    "historical_notices_used_as_original_byte_receipts": false
+  },
+  "author_static_review": {
+    "completed": true,
+    "independent": false,
+    "findings": [
+      "Fixed contract binds 34 name digests, explicit MD5 values, sizes, roles and two deterministic whole-file groups.",
+      "Current native project/file responses must be freshly verified and agree with fixed project CC0, organism and indexed identity fields before the explicit MD5 metadata request; that complete response must match before original requests.",
+      "Only mutable nonidentity metadata such as download counters may vary; complete actual responses and native projections retain their own hashes.",
+      "The existing no-redirect download helper and its numeric retry observations, verified metadata cache reader and Linux deadline context are reused unchanged.",
+      "The original PXD016503 qualifier and companion functions, contracts and object maximum remain unchanged.",
+      "Default and reusable-call routes do not invoke the new payload option; selecting both PXD payload options fails before native execution.",
+      "Originals remain temporary, are not unpacked or executed, and are never included in the exclusive receipt artifact.",
+      "Independent failed, held and qualified group outcomes preserve partial transfers, per-role counts and cleanup failure without publishing or claiming source backup completeness."
+    ],
+    "original_functions_identical": [
+      "load_pxd016503_contract",
+      "pxd016503_url",
+      "select_pxd016503",
+      "payload_timeout",
+      "payload_deadline",
+      "load_pxd016503_companion_contract",
+      "qualify_pxd016503_companion",
+      "qualify_pxd016503"
+    ],
+    "unchanged_components": [
+      {
+        "path": "scripts/acquisition_batch.py",
+        "sha256": "b8aefe89b6e818ef35f3740504b67c9fa5ad30bf2e5d30eebf0b0ef4747f2624"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+      }
+    ],
+    "native_registry_count": 7,
+    "Rust_source_changed": false,
+    "existing_publisher_changed": false,
+    "additional_publisher_added": false
+  },
+  "workflow_boundary": {
+    "path": ".github/workflows/reusable-discovery-intake.yml",
+    "job": "bronze-source-metadata",
+    "new_manual_input": "qualify_pxd021561_bytes",
+    "input_default": false,
+    "reusable_call_input_added": false,
+    "prior_manual_input_count": 10,
+    "new_manual_input_count": 11,
+    "github_com_supported_input_count": 25,
+    "primary_limit_sources": [
+      "https://github.blog/changelog/2025-12-04-actions-workflow-dispatch-workflows-now-support-25-inputs/",
+      "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs"
+    ],
+    "literal_timeout_minutes": 55,
+    "fixed_native_phase_timeout_seconds": 1800,
+    "new_deposit_limits": {
+      "max_group_bytes": 4000000000,
+      "max_object_bytes": 530636432,
+      "max_metadata_bytes": 16384,
+      "reserve_bytes": 2000000000,
+      "qualification_timeout_seconds": 900,
+      "group_timeout_seconds": 420,
+      "object_timeout_seconds": 420,
+      "metadata_timeout_seconds": 60,
+      "retries": 1
+    },
+    "historical_audit_constraint": {
+      "source_path": "research/qualification/pxd016503-byte-qualification-2026-12-27/review.json",
+      "source_revision": "e22e10ad58268dbad016dc79e63368d1e3c35067",
+      "run_id": 52094485937,
+      "finding": "The existing workflow audit rejects conditional timeout expressions; retain its literal positive integer requirement.",
+      "historical_evidence_only": true,
+      "current_candidate_pass_claimed": false
+    }
+  },
+  "authored_tests": {
+    "path": "scripts/tests/test_bronze_source_inventory.py",
+    "preexisting_count": 55,
+    "added_count": 20,
+    "total_count": 75,
+    "added": [
+      "test_new_optional_deposit_reuses_native_cache_and_outer_cleanup",
+      "test_real_contract_and_deterministic_groups_use_actual_tracked_bytes",
+      "test_changed_contract_bytes_fail_before_rights_or_source_receiving",
+      "test_checksum_table_requires_label_and_exact_unique_membership",
+      "test_current_source_drift_prevents_checksum_request_and_all_payloads",
+      "test_mutable_counters_keep_identity_but_actual_response_hashes_change",
+      "test_changed_checksum_metadata_stops_before_payloads_with_cleanup",
+      "test_success_separates_each_group_data_and_companion_roles",
+      "test_failed_data_or_companion_keeps_other_group_success_and_partial_bytes",
+      "test_disk_hold_and_occupied_paths_never_overwrite_existing_bytes",
+      "test_group_deadline_preserves_the_next_group_within_total_budget",
+      "test_cleanup_failure_prevents_reuse_and_remains_failed",
+      "test_actual_transport_retry_records_both_attempts_without_retaining_originals",
+      "test_checksum_metadata_redirect_is_rejected_before_reading_body",
+      "test_contract_failure_retains_closed_receipt_before_any_request",
+      "test_metadata_cleanup_failure_holds_both_groups_without_payloads",
+      "test_metadata_transfer_bound_records_rejected_bytes_before_payloads",
+      "test_actual_object_alarm_preserves_partial_bytes_and_next_group",
+      "test_direct_combined_selectors_stop_before_work_or_native_execution",
+      "test_main_requires_new_qualification_success_and_rejects_combined_selectors"
+    ],
+    "amended_existing": [
+      "test_default_native_inventory_never_requests_payload_qualification",
+      "test_manual_receivers_preserve_source_and_receipt_boundaries",
+      "test_fixed_payload_option_reuses_one_manual_read_only_metadata_job"
+    ],
+    "real_contract_loader_mocked_in_real_contract_test": false,
+    "synthetic_fixture_scope": "Tiny invented response and original bytes; explicit loader patch only inside qualification unit fixtures. Real tracked contract receiving test remains unmocked.",
+    "actual_tests_executed": false,
+    "execution_location_required": "GitHub Actions",
+    "installed_native_hook_replay": null,
+    "hosted_candidate_gates": null,
+    "receiving_main": null
+  },
+  "conductor_serial_handoff": {
+    "active_integrator": "root",
+    "package_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+    "package_mutated_by_this_contribution": false,
+    "required_new_root_reservation": "research/qualification/pxd021561-byte-qualification-2026-12-27/",
+    "new_context": [
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/README.md",
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/source-review.json",
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/provider-census-2026-12-27.json"
+    ],
+    "current_pin_updates": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "old_sha256": "d87601a1805c227ab8a27cbf2454942593c8d54f9675b74949c4931f81686456",
+        "new_sha256": "115eb3bc3044ee380c454291f6d79d8c90e575ce513d7a7fdda9d9711fbcadb2"
+      },
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "old_sha256": "fba47f317934f5eb0fed4c1b0a1699d610625c0430b6b6b158c8c7d3beae01bd",
+        "new_sha256": "905e36ee3b932aec0a0291327cfb710aa0af2dc8e70fde9cce76257d43f23ad7"
+      },
+      {
+        "path": "scripts/tests/test_bronze_source_inventory.py",
+        "old_sha256": "f1b8527e0ad9b37519763c94be5847a713dc104feb82f7413e5cba14ab1447bf",
+        "new_sha256": "66c3c14797343e08bfd5d85687b5b2a62a63bc406766b30db16ced875a40b918"
+      }
+    ],
+    "constraint": "Apply by matching exact current path and old hash during serial integration; preserve parallel writer work, historical evidence and ownership."
+  },
+  "independent_review": null,
+  "execution": {
+    "local_project_execution": false,
+    "local_repository_or_dataset_retention": false,
+    "original_payload_downloads": 0,
+    "workflow_dispatches": 0,
+    "branch_or_ref_updates": 0,
+    "current_candidate_test_pass_claimed": false
+  },
+  "required_next_evidence": [
+    "Independent review of the immutable contribution and exact content pins",
+    "Serial integration after PR512 receiving, with current T09 context/reservation and evidence pins",
+    "Current-base installed native-hook replay and all applicable hosted gates",
+    "Receiving-main verification before the default-off manual original observation",
+    "Independent actual-byte receipt review, later existing-publisher manifest and immutable remote readback before preservation credit"
+  ],
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}
