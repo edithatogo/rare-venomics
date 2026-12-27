@@ -547,7 +547,7 @@
     {
       "kind": "implementation",
       "path": ".github/actionlint.yaml",
-      "sha256": "5f20bfe7f708624bbd00e1d866d383c0883158b6a0ed3c7303589f83a48a17ac"
+      "sha256": "6e3aac8c7c5832f4c3b4193efb1ee7005a1c632af006f52f2ee8bcd6fd9cf190"
     },
     {
       "kind": "implementation",
@@ -592,7 +592,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "403ddf79855f86e3bec9983371b97a59f89fe74a66e43ad7abda1ece819b4b5b"
+      "sha256": "d25f3bd1d070ad03a36f4f93075329bee6a97dde217f39db4ecd5dbdc9fdda9e"
     },
     {
       "kind": "implementation",
@@ -772,7 +772,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "3ee998997612c314e215c36e0b32f17e3626af23b3410b0aaaf190796755090e"
+      "sha256": "4635bd3d8340e0a9844c6dc83aaa11640c61ac861cde6fe0c0d4fabe1215977f"
     },
     {
       "kind": "execution",
@@ -823,6 +823,12 @@
       "kind": "acceptance",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/preservation-review-2026-12-27.json",
       "sha256": "07467ebc8f8a30aada8f1dce74b961c9b63165408ce5a06b287fc1428b821489"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json",
+      "sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
+      "source_sha": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6"
     }
   ],
   "exclusions": [
@@ -884,7 +890,8 @@
     "27 December 2026. After PR 505, root transfers reference_evidence.py, bronze_reconcile.py and their two tests from T09 to T08 for private readback and source reconciliation. Keep public upload, acquisition, CI permissions, scientific admission and all release selections unchanged.",
     "27 December 2026. After PR 505 at d1a2567c76c75ee3967d7cb779664d8c2cc59668, root transfers only the Assurance and T08 package record edit reservations to T08. All qualification paths remain with Assurance.",
     "Received PR #506 at 4eba5f99f8baafe17b5b697af8642aaddc7c5eb6, tree d73d9440c94aa1d939381366201dac75000f273b. Verified 13 changed blobs and Strict runs 52077942360 and 52080559345. Return only Assurance and T08 package record edits to the Assurance integrator. T08 retains preservation and T09 record ownership. No new authority over intake, restricted references or publishing.",
-    "After preservation receiving in PR #506, transfer only the T09 package record to the aggregate intake integrator. Keep all source, rights, disclosure, private retention and registration checks. No additional contact records, participants or assays are admitted."
+    "After preservation receiving in PR #506, transfer only the T09 package record to the aggregate intake integrator. Keep all source, rights, disclosure, private retention and registration checks. No additional contact records, participants or assays are admitted.",
+    "27 December 2026 Wave 2 receiving (on 444a1a1): records live hosted-proteomics-silver run 52084566052 (HF b7f2229c..., 7/7 remote objects, DuckDB 2.0.1 parity 65c5dc7c..., participant_measurements=false, scientific_admission=false), verifies live RV-A1 canary runs 52055570390 and 52080559402 (WP-T08-SEARCHRIGHT-CATALOGUE-01 -> received), and updates repository-assurance.yml pins to repository-standards 94fc9496 (multi-gitlink universal-health, reusable-opengrep-sast, grype-scan) and publisher-runtime-sbom c4a65ab4."
   ],
   "pull_request": 506
 }

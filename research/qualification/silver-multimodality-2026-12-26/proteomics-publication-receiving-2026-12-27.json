@@ -1,0 +1,133 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": 17965493322,
+      "crc_valid": true,
+      "members": {
+        "dry-run.json": "234d723f132139f17800114ff69d94bfc8497848af39561af551dfc39c7c8af5",
+        "publication.json": "e01c519632378e54d8187c06b88ff9c175ce744dad0fb5ad17682443f4e3affd"
+      },
+      "name": "silver-publication-4eba5f99f8baafe17b5b697af8642aaddc7c5eb6-52084566052-1",
+      "zip_sha256": "d4b6ce640690cf214470aadf7ac52466afb12f04e02276e8d2a158ca649b3f15",
+      "zip_size_bytes": 2118437
+    },
+    {
+      "artifact_id": 17965178902,
+      "crc_valid": true,
+      "members": {
+        "publisher-strict-gate.json": "0a24a5ac722fb151313cd31009b6ccff80d74224bc311d05ae90ed203470d985"
+      },
+      "name": "publisher-strict-gate-4eba5f99f8baafe17b5b697af8642aaddc7c5eb6-52084566052-1",
+      "zip_sha256": "2daa7a6cff0add4190e877c90160ee4702a328dbc2309ef81b1bfd8a2b5002d8",
+      "zip_size_bytes": 370
+    }
+  ],
+  "dataset_id": "bothrops_atrox_pntd0008299",
+  "exclusions": [
+    "Control and patient Table 1 rows are strictly excluded.",
+    "Non-participant Bothrops atrox proteomics only; zero participant measurements.",
+    "GraphRAG snapshot and receive_plan.py remain unchanged in this PR."
+  ],
+  "hub_commit": "b7f2229cf78d78644087c0ac40074fa8e7da0734",
+  "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/b7f2229cf78d78644087c0ac40074fa8e7da0734",
+  "hub_parent_commit": "917af7ff813175fb29741d5ee1e93cbbfafe29f9",
+  "hub_repository": "edithatogo/rare-omics-atlas",
+  "independent_remote_verification": {
+    "control_matching_rows": 0,
+    "direct_byte_downloads_verified": 7,
+    "duckdb_version": "2.0.1",
+    "non_null_uniprot_accession": 0,
+    "null_uniprot_accession": 93,
+    "participant_rows": 0,
+    "pyarrow_version": "26.0.1",
+    "python_version": "3.15.2",
+    "query": {
+      "distinct_families": 13,
+      "distinct_isoforms": 93,
+      "distinct_samples": 14,
+      "held_no_pinned_uniprot_map": 93,
+      "joined_rows": 1302,
+      "result_sha256": "65c5dc7ccb01b2cce9d7791e32d48b877ccbf69c5e3a251c716fa0441df09764",
+      "sum_exclusive_unique_intensity": 10220.0,
+      "sum_intensity": 84000.0
+    },
+    "table_row_counts": {
+      "feature_entity_map.parquet": 93,
+      "features.parquet": 1302,
+      "sample_metadata.parquet": 14
+    },
+    "total_objects": 7,
+    "uniprot_accession_nullable": true,
+    "venom_gland_rows": 0
+  },
+  "jobs": {
+    "hosted-silver": 161049084360,
+    "strict-gate": 161048955174
+  },
+  "modality": "proteomics",
+  "normalization_id": "ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918",
+  "objects": [
+    {
+      "path_in_repo": "silver/proteomics/bothrops_atrox_pntd0008299/ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918/features.parquet",
+      "sha256": "d6db6420e22e9be4cfeacb4571b942e22c943b7641bffd5ac4f62de87033d550",
+      "size_bytes": 12434
+    },
+    {
+      "path_in_repo": "silver/proteomics/bothrops_atrox_pntd0008299/ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918/sample_metadata.parquet",
+      "sha256": "25beb4d29e5c371d1d935713e1762a59c3b311b17ba1a4dba775cad27cacdc19",
+      "size_bytes": 2473
+    },
+    {
+      "path_in_repo": "silver/proteomics/bothrops_atrox_pntd0008299/ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918/feature_entity_map.parquet",
+      "sha256": "456ce2491458f858caaf151bc896f1ffb3f8c9fd744f15e4a2d220c411e06151",
+      "size_bytes": 3814
+    },
+    {
+      "path_in_repo": "silver/proteomics/bothrops_atrox_pntd0008299/ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918/NOTICE.md",
+      "sha256": "23a48d6cde663e04b4b162bc36418ea932ab05e6ede32ce67a9d47130e1f96ab",
+      "size_bytes": 3194
+    },
+    {
+      "path_in_repo": "silver/proteomics/bothrops_atrox_pntd0008299/ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918/normalization.json",
+      "sha256": "ddd40a2a4ac22ed7bb999c90e37500fa366e6ce028f9eed356e9eb2c7cc53918",
+      "size_bytes": 5388
+    },
+    {
+      "path_in_repo": "releases/silver-prot-bothrops-ddd40a2a4ac22ed7bb999c90e3/manifest.json",
+      "sha256": "0418e5b3678e10b0d3c139b1ff9b67c15828a28385f5860f66a3d8e5e7786ccc",
+      "size_bytes": 3024
+    },
+    {
+      "path_in_repo": "releases/silver-prot-bothrops-ddd40a2a4ac22ed7bb999c90e3/provenance.json",
+      "sha256": "8c1236b551496c20de445fc1874390404bc8252afd157113340d2b863c1a4977",
+      "size_bytes": 2337
+    }
+  ],
+  "observed_date": "2026-12-27",
+  "participant_measurements": false,
+  "producer_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "record_type": "proteomics_silver_publication_receiving",
+  "release_id": "silver-prot-bothrops-ddd40a2a4ac22ed7bb999c90e3",
+  "run_id": 52084566052,
+  "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52084566052",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_license": "CC-BY-4.0",
+  "source_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "status": "published_verified",
+  "strict_gate": {
+    "elapsed_seconds": 0.668,
+    "polls": 1,
+    "schema_version": 1,
+    "scientific_admission": false,
+    "source_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+    "status": "passed",
+    "strict_conclusion": "success",
+    "strict_run_attempt": 1,
+    "strict_run_id": 52080559345,
+    "strict_status": "completed",
+    "strict_workflow_id": 426826710
+  },
+  "target": "hosted-proteomics-silver",
+  "workflow": ".github/workflows/publish-hf.yml"
+}

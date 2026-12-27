@@ -7,8 +7,8 @@
   "implementation": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 42403,
-      "sha256": "5943e74657aaabebe6452c1a3fb14ff339602444f17fce1ffc290ead240e9fea"
+      "size_bytes": 42534,
+      "sha256": "22eda2d9f85e04fb51ab38d6e377aab0e91dccaab267bf6eb4b727171b0d091c"
     },
     {
       "path": "scripts/acquisition_batch.py",
@@ -57,7 +57,41 @@
     "project_rights": "Creative Commons Public Domain (CC0)",
     "rights_scope": "Exact reviewed provider project declaration; separate file-content and disclosure decisions remain pending",
     "provider_checksum_algorithm": null,
-    "comparison": "Preselected SHA-1 compatibility comparison and fresh observed SHA-256; no inferred provider algorithm"
+    "comparison": "Preselected SHA-1 compatibility comparison and fresh observed SHA-256; no inferred provider algorithm",
+    "deposit_companion_review": {
+      "reviewer": "/root/t09_candidate_review",
+      "status": "metadata_and_notice_review_only",
+      "indexed_data_objects": 12,
+      "indexed_data_bytes": 1900055265,
+      "checksum_listed_objects": 13,
+      "checksum_listed_bytes": 1900056595,
+      "companion": {
+        "role": "Provider file manifest",
+        "declared_size_bytes": 1330,
+        "declared_checksum_algorithm": "MD5",
+        "declared_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "raw_bytes_verified": false,
+        "observed_raw_sha256": null,
+        "reader_text_bytes": 1329,
+        "reader_text_sha256": "e272627e8dbb5e4dbd39193c8ea2ed8b87d6697f7ddc0e4c504c75f198bbe8b2",
+        "representation_matches_declared_bytes": false,
+        "additional_data_objects_named": 0,
+        "additional_licence_or_restriction_notice_observed": false
+      },
+      "checksum_response_representation": {
+        "kind": "Connector-returned TSV text; not a hosted wire-body receipt",
+        "size_bytes": 803,
+        "sha256": "e61d62a0b8ddd82c73f6f66a4c039f0e4f54896535011e9bba8b5c018ab69eef"
+      },
+      "source_urls": [
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all",
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/count",
+        "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD016503"
+      ],
+      "qualifier_selection_changed": false,
+      "required_later_receiving": "Bind the companion's actual raw-byte identity and explicit preservation disposition before whole-deposit completeness; do not count a twelve-file qualifier alone as receipt of all thirteen public objects",
+      "whole_source_completeness_established": false
+    }
   },
   "reviewers": [
     {
@@ -116,6 +150,16 @@
       "remaining_actionable_findings": 0,
       "scope": "Literal 55-minute job ceiling, existing assertion and accurate README; audit unchanged",
       "source_review_only": true
+    },
+    {
+      "agent": "/root/t09_candidate_review",
+      "role": "Independent repair review against actual Strict diagnostics",
+      "reviewed_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+      "reviewed_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789",
+      "status": "approved",
+      "remaining_actionable_findings": 0,
+      "scope": "22 observed Pyright diagnostics and both Ruff collapses; runtime guards, deadlines, transfer accounting and cleanup preserved",
+      "source_review_only": true
     }
   ],
   "findings": [
@@ -168,7 +212,7 @@
     }
   ],
   "execution": {
-    "authored_test_status": "hosted_results_pending",
+    "authored_test_status": "Previous-source hosted tests passed; repaired current candidate awaits a new run",
     "repository_execution_location": "GitHub Actions only",
     "local_repository_or_dataset_retention": false,
     "candidate_native_hook": null,
@@ -206,6 +250,64 @@
       "original_metadata_job_ceiling_minutes": 40,
       "new_metadata_job_ceiling_minutes": 55,
       "audit_or_gate_changed": false
+    },
+    {
+      "candidate_revision": "46ce28322c86dd9e3bac9efc50dbad15b217661d",
+      "test_merge": "f7dde7de6e5fd26f263b534afbddc0b93fdeeecd",
+      "strict_run": 52094986129,
+      "run_attempt": 1,
+      "job_id": 161082495624,
+      "artifact_id": 17970683877,
+      "artifact_bytes": 522267,
+      "artifact_sha256": "57bdb6060a4f5e822a6f7f865253dc4f8b4577889c5564c7d5cd2873c1ea73a4",
+      "artifact_members": 63,
+      "expanded_bytes": 5629280,
+      "artifact_crc_verified": true,
+      "receipt_sha256": "4e7f12a14c18197ab6b059e7c4b751b7d4e0e92f9e9ca33578e3aedb5ab2152a",
+      "status": "failed",
+      "strict_checks": 44,
+      "checks_passed": 41,
+      "failed_checks": [
+        "contracts",
+        "python-format",
+        "python-types"
+      ],
+      "diagnostics": {
+        "markdown_lines": [
+          {
+            "line": 32,
+            "length": 87
+          },
+          {
+            "line": 65,
+            "length": 113
+          }
+        ],
+        "ruff_files": 1,
+        "pyright_errors": 22
+      },
+      "passed_evidence": {
+        "shared_harness_tests": 3216,
+        "shared_harness_skips": 5,
+        "isolated_toxicology_tests": 12,
+        "isolated_molecular_tests": 16,
+        "publisher_tests": 515,
+        "bronze_inventory_tests": 44,
+        "qisu_tests": 14,
+        "patch_lines_covered": 137,
+        "patch_lines_total": 137,
+        "patch_coverage_percent": 100
+      },
+      "installed_native_hook_success": false,
+      "source_repair_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+      "source_repair": "Explicit casts after existing shape guards, Generator return annotation and the two observed Ruff collapses",
+      "readme_repair": "Wrap paragraphs to the existing 80-column contract; retain and clarify evidence boundaries",
+      "runtime_guards_changed": false,
+      "audit_or_gate_changed": false,
+      "current_candidate_requires_new_hosted_evidence": true
     }
-  ]
+  ],
+  "receiving_base_revision": "b728e5d2729f878e36ca2dd8ce0e8c5ef41df0b8",
+  "reviewed_type_repair_revision": "df95df94e4be7b3960a858881d717a8763299acc",
+  "reviewed_type_repair_tree": "5df84f8a7bbc2042fe4c448bce8a73e06d2b7789"
 }
