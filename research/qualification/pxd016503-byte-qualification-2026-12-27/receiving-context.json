@@ -13,21 +13,30 @@
       "artifact_id": 17968098916,
       "artifact_bytes": 623781,
       "artifact_sha256": "412b3e4874c7f6b88a19f4a6163abbd29186674a0e947f390b916ba9c3420126",
-      "native_checks": 44,
       "patch_lines_covered": 219,
-      "patch_lines_total": 219
+      "patch_lines_total": 219,
+      "strict_checks": 44,
+      "installed_native_hook": {
+        "status": "passed",
+        "test_merge": "e1db61ad2f5913565b361b57c065353e14935c6c",
+        "replay_commit": "794437d18ce9cc9aaa0d5d363ff4a0d5fb0d04ec"
+      }
     },
     "receiving_strict": {
       "run_id": 52090791268,
       "artifact_id": 17969610715,
       "artifact_bytes": 621535,
       "artifact_sha256": "1803f14d782cd74b1cfba4fed9455b6088627f22edb61a083f01658930487792",
-      "native_checks": 44,
       "harness_tests": 3192,
       "harness_skips": 5,
       "publisher_tests": 515,
       "patch_lines_covered": 219,
-      "patch_lines_total": 219
+      "patch_lines_total": 219,
+      "strict_checks": 44,
+      "installed_native_hook": {
+        "status": "skipped_on_push",
+        "candidate_replay_recorded_separately": true
+      }
     },
     "observation": {
       "run_id": 52092916707,
