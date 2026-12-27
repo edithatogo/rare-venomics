@@ -222,7 +222,6 @@
         "scripts/tests/test_qisu_public_source.py",
         "research/qualification/pxd016503-byte-qualification-2026-12-27/",
         "scripts/bronze_reconcile.py",
-        "scripts/tests/test_bronze_reconcile.py",
         "research/qualification/bronze-backup-reconciliation-2026-12-19/",
         "research/releases/2026-12-27-pxd016503-originals/",
         "research/qualification/pxd016503-publication-2026-12-27/",
@@ -344,7 +343,7 @@
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json","sha256":"50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md","sha256":"ea2db069ea533662a186a9d440a8a011d4aa910d2795c39d2d6f03d02a56ee01"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25-review.json","sha256":"5f865cec0274ecb46623c044b35c9a37b475374f59946d35bb7483f4e0eefdc1"},
-    {"kind":"implementation","path":".github/workflows/publish-hf.yml","sha256":"fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"},
+    {"kind":"implementation","path":".github/workflows/publish-hf.yml","sha256":"feda4177a461bde84c46705e75bb75bdc1f77a55fe6050c3ef3474509f2bd50a"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json","sha256":"78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-rights-2026-12-26.json","sha256":"fb9cedbeca4126b59a302b1491e5815506394fc435986e6f58e447acadb4fb91"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json","sha256":"d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"},
@@ -394,7 +393,7 @@
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/study-files.json","sha256":"2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"},
     {"kind":"implementation","path":"scripts/bronze_reconcile.py","sha256":"3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"},
     {"kind":"implementation","path":"scripts/layered_hybrid_graphrag.py","sha256":"7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"},
-    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5"},
+    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"cdde55523b129518d90068de4bc6810ca2f5fd8bcf10ba58bf05e6887260f3e6"},
     {"kind":"implementation","path":"tools/hf-release/envenomation_archive.py","sha256":"c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"},
     {"kind":"implementation","path":"tools/hf-release/tests/test_envenomation_archive.py","sha256":"5f471002ce7b6ebc94708c20a5a61945fa4a8263a12e9368bd31338057b45e79"},
     {"kind":"implementation","path":"scripts/tests/test_dataset_backup_inventory.py","sha256":"94fd8389d8453294cb2faa93aa4a777b573aaaf5d4e82ec2b46b6f1811ccea1d"},
@@ -505,7 +504,7 @@
     {"kind":"implementation","path":"scripts/proteomexchange_source_inventory.py","sha256":"f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"},
     {"kind":"implementation","path":"scripts/tests/test_proteomexchange_source_inventory.py","sha256":"a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179"},
     {"kind":"implementation","path":"research/qualification/t09-source-integration-2026-12-27/review.json","sha256":"b24f8e0721b3ec63a95c2a21b78de54497d8448a1dd2c7047b297654fe01a55d"},
-    {"kind":"implementation","path":".github/opengrep-reviewed-findings.json","sha256":"b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6"},
+    {"kind":"implementation","path":".github/opengrep-reviewed-findings.json","sha256":"f438906f5ee83244d133a3c83252d2f4b5f9db37a343186ac4dd8fe0ecca0476"},
     {"kind":"execution","path":"research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-main.json","sha256":"93d4cfdd75df014ae0b67fdb3e340087ebfceb488e7d2a8d16978cb1ae1c137e"},
     {"kind":"execution","path":"research/qualification/qisu-context-2026-12-27/receiving-source-matching.json","sha256":"357185276fa0409cb77d1a9cdb45b9bba9117e303561272321429546e438af56"},
     {"kind":"acceptance","path":"research/qualification/t09-publication-integration-2026-12-27/contribution-map.json","sha256":"3cde221d3941709f609541378098ce31ca4964c982fb3c1d6629c81711743a0f"},
@@ -628,7 +627,9 @@
     "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes.",
     "27 December 2026: retain the observed cca4623b Health failure and the exact historical receipt CRC. Add only its independently reviewed basename-scoped spelling identity, preserving the complete prior configuration, all scanned files and the historical review bytes. Refresh current spelling implementation pins only. Fresh hosted receiving is required; no publication, original qualification, whole-backup completion or scientific acceptance follows.",
     "Independently checked PR #520 at b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4, tree c6fc03c836c8bb7dc8235c3a60caa1c80723d61a. Verified 150 paths, PR Strict 52135978646 and main Strict 52141100749. Transfer the affected work package records to T07 and retain all scientific and receiving limits.",
-    "Transfer the source inventory and affected package records to T07 for the performance evidence reader update. The 27 December trial ledger retains both inventory digests. All three dispositions are unchanged. No scope, scanner or publication permission changes."
+    "Transfer the source inventory and affected package records to T07 for the performance evidence reader update. The 27 December trial ledger retains both inventory digests. All three dispositions are unchanged. No scope, scanner or publication permission changes.",
+    "Received the failed PR 520 publisher outcome at b8005e67. T08 owns the shared workflow and reconciliation test update. All 16 preservation releases, 224 whole-file identities and prior holds remain fixed.",
+    "Retain the exact pipeline.py inventory update when reconciling new T09 contributions. Preserve all three reviewed findings and require the full checks on each receiving tree."
   ],
   "pull_request": 520
 }

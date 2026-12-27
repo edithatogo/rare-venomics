@@ -273,7 +273,8 @@ jobs:
       github.event_name == 'schedule' ||
       github.event_name == 'push')
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # Keep time for inventory, reconciliation and receipt upload after source acquisition.
+    timeout-minutes: 120
     permissions:
       contents: read
       actions: read
@@ -328,6 +329,7 @@ jobs:
           fi
       - name: Acquire and publish registered eligible input releases
         id: inputs
+        timeout-minutes: 90
         continue-on-error: true
         env:
           ARCHIVE_RELEASES: ${{ steps.environment.outputs.releases }}
@@ -351,6 +353,7 @@ jobs:
             --receipt "$PIPELINE_WORK/receipts/input-publication.json"
       - name: Inventory approved releases at immutable Hub revisions
         id: inventory
+        timeout-minutes: 15
         env:
           ARCHIVE_RELEASES: ${{ steps.environment.outputs.releases }}
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
@@ -376,7 +379,9 @@ jobs:
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bronze_reconcile.py \
             --scope "$BRONZE_SCOPE" --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \
-            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" |
+            tee -a "$GITHUB_STEP_SUMMARY" |
+            awk '/^[*][*]Registered transfers / || /^Newly published / || /^\[Inventory revision /'
       - name: Preserve Bronze receipts before downstream processing
         id: bronze_artifact
         continue-on-error: true

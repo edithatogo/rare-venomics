@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "Three independent agents reviewed local code or supplied metadata. The integrator ran all tests and direct source reads. No review granted disclosure, publication or scientific admission.",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "reviewed_patch": "22bb494a7379fc51e3b976892b54249f89a650e8e115083b5dc94a3c7e0e22f6",
+  "reviewed_sources": {
+    ".github/workflows/publish-hf.yml": "1844542509172a1f26ea53606272b4c101d35edcdc24d2148182f998d22a3362",
+    "research/experiments/source-delivery.md": "8a2b2925533f4ca3aa49ff224c64ee4a9fbb6eab22f09aa7d6ca0e942ce2c931",
+    "scripts/tests/test_bronze_reconcile.py": "c365b475520df51a3147244355cd37e6310d2c81af00ebb2420f3577da0ed9bb",
+    "scripts/tests/test_publisher_workdir.py": "646233d21481b0dfe52b50abfaacb7a04c8d206b7fca341db33eca1be3fe115d",
+    "tools/hf-release/pipeline.py": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb",
+    "tools/hf-release/tests/test_pipeline.py": "a98ccbfa78a35e5555afabc24a3afae9df7883edb607c043637b6dece9c541c1"
+  },
+  "earlier_checkpoint_patch": "e38a999454956b83c374da07da9d5ebba2ed31347ed72afbe9d5db86b3d4d65d",
+  "checkpoint_repair": "a0d10ca74b5441d7b87cf0fbdd701399b41a60cb47b90d3d191f0c26d8c9f562",
+  "selected_receipt_input_sha256": "00b4d50644e33b5b2b61ba1482b8f295c94cd9e4b0c8ee21fd95c4797787bd6c",
+  "findings": [
+    {
+      "reviewer": "R04",
+      "scope": "Interruption and file recovery",
+      "finding": "A stop while staging the initial failed snapshot could leave an old success visible.",
+      "repair": "Invalidate prior output after destination checks and before the first staged write. Both commands now reject stale success. The reviewer cleared this correction and checked two-reader ordering, byte and identity controls, cleanup and failed sibling retention.",
+      "limit": "A final short read can leave the downloader normally. The whole-file verifier still rejects that file. The integrator added the requested exhaustion regression."
+    },
+    {
+      "reviewer": "R05",
+      "scope": "Original provider and job identity",
+      "finding": "Incomplete batches and cancelled parent runs require per-file matching.",
+      "repair": "Reproduced all 147 selected artifact identity digests. Reconciled 224 approved paths against verified measurements, preserving all 133 failures in the selected receipts. Failed and repeated recovery jobs supply no duplicate credit.",
+      "limit": "Static metadata reconciliation does not establish a transfer."
+    },
+    {
+      "reviewer": "R06",
+      "scope": "Workflow timing and evidence",
+      "finding": "Initial interrupted lookups could leave no receipt. Unbounded inventory could consume the remaining job time.",
+      "repair": "Save an initial failed receipt on fresh and reused paths. Bound inventory to 15 minutes within the 120-minute job. Retain existing success and failure gates. The reviewer cleared both changes and checked the source recovery implementation.",
+      "limit": "Attempt counts are durable only after a release snapshot. Reconciliation and upload still depend on runner availability."
+    }
+  ],
+  "after_review": {
+    "code_patch": "0cc1ddcafa42321703cecb2670d3151ecb032cb71ae3abfa5660e8d9c7071b0a",
+    "changes": [
+      "Clarified the limit on retaining in-flight transfer counts.",
+      "Added the 13-response exhaustion test and a full-restart dry run. Both passed. Runtime sources and workflow are unchanged."
+    ],
+    "integrator_source_hashes": {
+      "research/qualification/bronze-transfer-recovery-2026-12-27/README.md": "2f61ae174b85b854529dd234873707a5f299a41cf90cf58581579f3b04c98941",
+      "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json": "ab4d7efb664f069c29f7edddaba851d9fe7b33e7b12a2242a1d6a91faf5fe6ea",
+      "research/experiments/source-delivery.md": "98211b248fbdc0616dc54b668c956cfe239529edb0e6f8de8e24185e8015999e",
+      "tools/hf-release/tests/test_pipeline.py": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178"
+    }
+  },
+  "status": "bounded_implementation_reviewed",
+  "hosted_recovery_proven": false,
+  "accepts_science": false
+}

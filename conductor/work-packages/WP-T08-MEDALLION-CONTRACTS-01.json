@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify remote Silver counts and Gold cache reuse.",
+  "objective": "Recover interrupted downloads of reviewed MetaboLights originals through the existing protected Bronze publisher. Preserve the registered plan, full-file and immutable readback checks, and failed transfer evidence.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -10,7 +10,7 @@
     "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "feat/t08-bounded-silver-reads-20261227",
+  "branch": "fix/resume-reviewed-bronze-20261227",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -66,7 +66,8 @@
     "Keep both source receipts, verify the pinned multi-gitlink consumer, retain the previous package evidence and check the actual shared health outcome. Confirm the completed cleanup is inert and preserve all prior findings.",
     "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately.",
     "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
-    "Verify signatures, counts and exact logged trailer and footer ranges at 16 addresses from five receipts. Reject stale cache and graph identities. Require hosted evidence. Keep all scientific holds."
+    "Verify signatures, counts and exact logged trailer and footer ranges at 16 addresses from five receipts. Reject stale cache and graph identities. Require hosted evidence. Keep all scientific holds.",
+    "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main."
   ],
   "context": [
     "AGENTS.md",
@@ -252,7 +253,20 @@
         "research/qualification/context-outage-2026-12-27/qualification.json",
         "research/qualification/context-outage-2026-12-27/review.json",
         "scripts/repo_context.py",
-        "scripts/tests/test_repo_context.py"
+        "scripts/tests/test_repo_context.py",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/experiments/source-delivery.md",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/review.json",
+        "scripts/tests/test_bronze_reconcile.py",
+        "scripts/tests/test_publisher_workdir.py",
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/tests/test_pipeline.py",
+        ".github/opengrep-reviewed-findings.json"
       ]
     },
     {
@@ -597,7 +611,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"
+      "sha256": "feda4177a461bde84c46705e75bb75bdc1f77a55fe6050c3ef3474509f2bd50a"
     },
     {
       "kind": "implementation",
@@ -812,7 +826,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6"
+      "sha256": "f438906f5ee83244d133a3c83252d2f4b5f9db37a343186ac4dd8fe0ecca0476"
     },
     {
       "kind": "execution",
@@ -842,7 +856,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "d51f28b3d2b398cc306ff338520a09bf2a2e1cafdb692b7d4871e97416f3ead5"
+      "sha256": "cdde55523b129518d90068de4bc6810ca2f5fd8bcf10ba58bf05e6887260f3e6"
     },
     {
       "kind": "implementation",
@@ -970,6 +984,41 @@
       "kind": "implementation",
       "path": "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
       "sha256": "7bf0fbcb8c0565f01a5aa506cb6f7c36afc2268eec263f2a02b4d75da2ee85be"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/experiments/source-delivery.md",
+      "sha256": "4c23140e97bf5b535db546db964aedbe14f04e174de9eb27a0ef101eccbf0221"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_publisher_workdir.py",
+      "sha256": "646233d21481b0dfe52b50abfaacb7a04c8d206b7fca341db33eca1be3fe115d"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "5cbfa561c2cd06e56c61c32afc529f7fa26abf27e887906f12ca8888b4d645cb"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "sha256": "b2a3cec980a9f05bb002cc398b8fc747f0a6744e2efc7c7285ad2a6517a05178"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
+      "sha256": "2f61ae174b85b854529dd234873707a5f299a41cf90cf58581579f3b04c98941"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/review.json",
+      "sha256": "d080c65f79c5c02ff108fe0b6103c9509a1a8a44141239e30fd8208b3bea2625"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
+      "sha256": "ab4d7efb664f069c29f7edddaba851d9fe7b33e7b12a2242a1d6a91faf5fe6ea"
     }
   ],
   "exclusions": [
@@ -1051,7 +1100,11 @@
     "27 December 2026: preserve the actual failed native replay of 13a0363f, its 43 passing checks and four shared-harness test errors. Independently reviewed corrections retain all existing assertions and production guards: validate recursive predecessor evidence before the Bronze test changes the current result, and copy the full reviewed evidence closure into the Silver temporary fixture. Root retains the existing T09 and T08 path reservations. Preserve the separately received PR522 workflow correction at main 4880b2fc and all earlier source, evidence and acceptance fields. Require fresh native and hosted receiving before publication; no complete-backup or scientific milestone changes.",
     "27 December 2026: retain the observed cca4623b Health failure and the exact historical receipt CRC. Add only its independently reviewed basename-scoped spelling identity, preserving the complete prior configuration, all scanned files and the historical review bytes. Refresh current spelling implementation pins only. Fresh hosted receiving is required; no publication, original qualification, whole-backup completion or scientific acceptance follows.",
     "Independently checked PR #519 at e3d620453e449800baf52756afe9fead6795cdeb, tree e0b9143951a59a3414c7ae0b9135f54581e401a2. Verified 20 paths, PR Strict 52116088111 and main Strict 52118629392. Transfer the affected work package records to T07 and retain all scientific and receiving limits.",
-    "Assurance receives the CI plan and prior privacy package record for the separate historical review prerequisite. Keep PR 526 frozen at 3d1bf439368935fb0961062640478221e5844edd until receiving. Resume on the qualified main revision with all publisher changes preserved."
+    "Assurance receives the CI plan and prior privacy package record for the separate historical review prerequisite. Keep PR 526 frozen at 3d1bf439368935fb0961062640478221e5844edd until receiving. Resume on the qualified main revision with all publisher changes preserved.",
+    "No source addition, approval change, participant-level release, scientific admission or archive-completeness claim. Pre-merge checks include two direct sample pairs at distinct pipeline digests. An interrupted runner can lose unsaved evidence. Keep all prior T08 acceptance limits.",
+    "PR 526 first ran repository assurance on 3d1bf439. Run 52155185754 stopped at the source inventory comparison. Update only the pipeline.py digest in the existing 15-file inventory and require new protected checks. The current publisher and transport eligibility rules stay fixed.",
+    "PR 527 received at 621ffdcd80c463ba699364dd240fad8809282955, tree 1204673aa58c7d5b633afa9fc6ca39bd0ded0c92. Strict PR 52161847881 and main 52164473961 verified all 44 checks. All ten received blobs match. Assurance keeps the CI plan and prior privacy package. T08 receives the shared package records for PR 526.",
+    "The recorded transport qualification covers the original six source transitions at 3d1bf439. The receiving change adds a bounded job log of the existing public transfer totals and immutable inventory revision. Keep release-level diagnostics in the existing summary. Test successful and failed pipes and preserve the full result and gate. No new source, upload, release or credential path is introduced."
   ],
-  "pull_request": 519
+  "pull_request": 526
 }
