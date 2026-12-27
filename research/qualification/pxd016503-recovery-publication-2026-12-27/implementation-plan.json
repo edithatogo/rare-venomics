@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_publication_implementation_plan",
+  "status": "inactive_receiver_source_reviewed_awaiting_hosted_validation_and_actual_recovery",
+  "prepared_by": "/root/t09_scope_review",
+  "date": "2026-12-27",
+  "runtime_implemented": true,
+  "tests_executed": false,
+  "current_candidate_preserved": {
+    "commit": "cf3a2d5fc1162d3bb0ae78280b3d104b2664a9c9",
+    "tree": "da8c7d6a89c3d0282e8c04d5242ddec8b13be52f",
+    "reviewed_map_git_blob": "4788e8dd5f8a310887a4bc27677be2f2990c648a",
+    "reviewed_map_sha256": "1555e8f786ebb92430a183d79bb0b4089049d497643fdb0926f90e6eef3878d3",
+    "selected_source_objects": 255,
+    "archive_releases": 21,
+    "pipeline_inputs": 67,
+    "pxd_selected": 0,
+    "modified_by_this_contribution": false,
+    "combined_commit": "99b1894549d3d61789cc475054c7245686cf34e3",
+    "combined_tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+    "isolated_parent_commit": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+    "isolated_parent_tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+    "new_contribution_changes_only_its_qualification_directory": true,
+    "all_fourteen_producer_blobs_match_current_parent": true
+  },
+  "legacy_preservation": {
+    "validator": "tools/hf-release/envenomation_archive.py::pxd016503_transition",
+    "legacy_twelve_path_receiving": "research/qualification/pxd016503-publication-2026-12-27/byte-receiving.json",
+    "old_pxd_first_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-27.json",
+    "old_unregistered_release": "2026-12-27-pxd016503-originals",
+    "rule": "Retain the legacy validator, old PXD-first coverage/receiving/manifest and synthetic fixtures. Never synthesize a twelve-path receipt from fourteen-path jobs or convert the failed original attempt into success."
+  },
+  "future_transition": {
+    "record_type": "pxd016503_object_recovery_preservation_transition",
+    "prior_coverage": {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+      "git_blob": "eb5865f9b3433f35c7f593e9f7f18957644afc47",
+      "size_bytes": 115003,
+      "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+    },
+    "prior_validator": "mtbls5430_raw_only_transition",
+    "proposed_review_path": "research/qualification/envenomation-archive-2026-12-18/pxd016503-recovery-inventory-review-2026-12-27.json",
+    "proposed_coverage_path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-pxd016503-recovery-2026-12-27.json",
+    "proposed_new_release_id": "2026-12-27-pxd016503-recovery-originals",
+    "proposed_manifest_path": "research/releases/2026-12-27-pxd016503-recovery-originals/manifest.json",
+    "release_name_reason": "A distinct future release leaves the never-activated original PXD proposal unchanged and unregistered.",
+    "source_objects_before": 255,
+    "source_objects_after": 268,
+    "archive_releases_before": 21,
+    "archive_releases_after": 22,
+    "pipeline_inputs_before": 67,
+    "pipeline_inputs_after": 68,
+    "added_data_originals": 12,
+    "added_provider_manifest_companions": 1,
+    "added_source_objects": 13,
+    "added_source_bytes": 1900056595,
+    "unchanged_source_rows": 17,
+    "unchanged_metabolights_raw_originals": 224,
+    "publication_receipts_required_before_hub_credit": true,
+    "actual_transition_decision": null,
+    "generic_inventory_complete": null
+  },
+  "minimal_patch_structure": [
+    {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "change": "Promote the independently reviewed inactive receiver into the existing hf-release source boundary, with its fixed contract retained. The receiving module itself does not register or publish a release."
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "change": "Add one source-specific pxd016503_recovery_transition alongside the preserved legacy validator. Reuse existing bound JSON, exact-type, digest, opaque-row, manifest and proof-path helpers. Validate the fixed RAW-only predecessor, the independently received twelve-job bundle and the consistent companion directly; never adapt them into a fictitious legacy receipt. Route only the new fixed review/coverage path to this helper."
+    },
+    {
+      "path": "scripts/bronze_reconcile.py",
+      "change": "Extend the existing fixed PXD deposit proof handling to the separately validated recovery transition. Retain actual per-release verified-set accounting and all 17 other source decisions; no acquisition, general downloader or article denominator changes."
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd016503_recovery_receiving.py",
+      "change": "Promote the 29 authored metadata fixtures into normal publisher-test discovery, update only their root/import location, and add the distinct later archive/manifest integration cases. Preserve legacy PXD and RAW-only suites."
+    },
+    {
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "change": "Add independent PXD release missing/failure/duplicate readback cases in both full and archive scope. A failed new PXD readback cannot subtract any of the current 255 verified source objects or credit its 13 objects."
+    },
+    {
+      "path": "research/experiments/pipeline.json and exact current storage catalogue/studies/registry bindings",
+      "change": "Only after actual receiving and source review, append the one concrete new manifest and current coverage pointer, then make the ordinary administrative triple rebind. Preserve all prior accepted profile history, study definitions, consumers and registrations."
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "change": "No new URL or transport change is required. All 13 exact public routes already exist in the independently reviewed allowlist; reuse the normal immutable manifest publisher and independent readback."
+    }
+  ],
+  "receipt_validation_order": [
+    "Reject pending, null, synthetic or unreviewed actual receiving decisions.",
+    "Verify the exact design/source bundle and data/companion/recovery contract bindings.",
+    "Verify each retained artifact/member identity against actual completed successful per-job metadata, retaining its real run conclusion and attempt.",
+    "Require exactly the twelve distinct integer indices and their corresponding opaque objects; no missing, duplicate, substituted or extra accepted job.",
+    "Validate the emitted before/after current-main flags, top-level native status, complete metadata selection, exact fourteen-path map and cleanup.",
+    "Join the single qualified object in each job to the frozen source row, exact final size, newly observed SHA256 and separate SHA1 compatibility result. Retain every transfer attempt without treating transferred bytes as final file size.",
+    "Require every accepted job's separately qualified README and common observed SHA256/declared MD5/size identity; count one companion and zero extra data files.",
+    "Bind those thirteen independently received identities into the new source-specific file review and normal manifest, using only the exact existing approved locator map.",
+    "Receive the exact RAW-only predecessor and preserve all seventeen other rows byte-for-byte before adding the new PXD row.",
+    "Keep registration, source-census decision, publication readback and scientific admission separate."
+  ],
+  "completeness": {
+    "deposit_census_evidence": "The immutable data contract supplies twelve indexed objects; the companion contract binds the primary checksum listing's thirteen deposit objects and 1,900,056,595 bytes, including one separately declared README. These are finite public-deposit evidence, not proof of all outputs of the associated study.",
+    "pending_design_decision": null,
+    "future_bounded_decision": "After the actual thirteen identities and the dated source-specific census are independently received, the current schema can record expected_files=13 and inventory.complete=true for that explicitly bounded public PRIDE deposit. Preserve a separate whole-study/all-media claim as false. If the receiving decision is not yet made, keep expected_files null and complete false while the observed object identities remain independently usable.",
+    "no_hypothetical_prerequisites": "Do not add imagined hidden/private outputs or author permission as a condition for this reviewed public CC0 deposit. Retain any actual separately identified public object or concrete restriction if it emerges.",
+    "whole_archive_complete": false,
+    "scientific_admission": false,
+    "transfer_rule": "Neither a true bounded inventory denominator nor registration proves publication; remote verified receipts remain mandatory for archived-file credit."
+  },
+  "remaining_actual_work": [
+    "Independent source/fixture review and any concrete corrections, followed by actual hosted fixture validation.",
+    "Actual successful bounded recovery jobs on received main with the approved fourteen-file producer bundle; record any failed or superseded attempts separately.",
+    "Independent source-tree, run/job/upload/artifact/member attribution and all twelve fresh object digests plus consistent fresh companion identity.",
+    "Separately reviewed file-release decision and future 255-to-268 manifest/coverage transition, with the existing publisher and its exact source locators.",
+    "Normal test discovery integration, exact-tree hosted gates, receiving-main, immutable publication and independent Hub readback before publication credit."
+  ],
+  "no_actions_performed": {
+    "current_candidate_modified": false,
+    "reference_updated": false,
+    "workflow_dispatched": false,
+    "original_requested": false,
+    "project_executed": false,
+    "publication_performed": false
+  },
+  "synthetic_validation_plan": {
+    "status": "29_focused_cases_authored_not_executed",
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+    "fixture_inputs": "Only frozen public metadata and invented run/job/artifact IDs and measured payload SHA256 values. The initial failed receipt is copied as metadata to construct synthetic receiving records; those mutations never replace historical evidence. No original bytes are requested, allocated or decoded.",
+    "cases": [
+      "test_valid_twelve_jobs_yield_thirteen_identities_without_activation",
+      "test_successful_jobs_preserve_failed_or_cancelled_run_conclusions",
+      "test_missing_index_is_not_complete",
+      "test_duplicate_index_is_not_complete",
+      "test_boolean_negative_and_out_of_range_indices_are_rejected",
+      "test_duplicate_job_artifact_and_receipt_are_rejected",
+      "test_legacy_or_rebound_receiving_source_map_is_rejected",
+      "test_actual_source_tree_is_required_independently_of_receipt_claims",
+      "test_initial_failed_receipt_cannot_supply_a_recovery_object",
+      "test_job_attribution_cannot_be_replaced_by_internal_success",
+      "test_upload_step_must_link_the_actual_job_and_artifact",
+      "test_same_run_attempt_cannot_have_conflicting_terminal_outcomes",
+      "test_source_before_after_cleanup_and_native_failure_are_rejected",
+      "test_per_job_source_map_cannot_substitute_current_source_claims",
+      "test_wrong_opaque_identity_and_provider_algorithm_are_rejected",
+      "test_missing_fresh_sha256_and_sha1_incompatibility_are_rejected",
+      "test_partial_first_transfer_and_success_retain_total_and_final_bytes",
+      "test_transfer_sum_and_retry_cap_are_enforced",
+      "test_transfer_diagnostics_are_closed_and_typed",
+      "test_companion_must_be_present_consistent_and_separate",
+      "test_native_project_rights_and_all_twelve_rows_remain_bound",
+      "test_preparer_cannot_supply_the_independent_receiving_approval",
+      "test_pending_receiving_and_scientific_promotion_are_rejected",
+      "test_independent_review_must_cover_exact_selected_projection",
+      "test_bound_receipt_edit_cannot_reuse_accepted_digest",
+      "test_duplicate_json_keys_fail_even_after_hash_rebinding",
+      "test_receipt_path_must_stay_in_the_fixed_new_directory",
+      "test_inventory_decision_is_separate_from_receipt_acceptance",
+      "test_inactive_template_is_not_receiving_evidence"
+    ],
+    "actual_observed_test_result": null
+  },
+  "independent_design_review": {
+    "status": "source_and_fixtures_approved_for_later_integration_and_hosted_validation",
+    "reviewer": "/root/t07_next_ready",
+    "actual_decision": "approved",
+    "scope": [
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+        "blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+        "size_bytes": 22517,
+        "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+        "blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+        "size_bytes": 17603,
+        "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+        "blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+        "size_bytes": 25314,
+        "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+        "blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+        "size_bytes": 27734,
+        "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+      }
+    ],
+    "final_test_amendment": "The negative map case recomputes the changed map's claimed digest before rejection, then restores the fixed digest. All 29 cases otherwise unchanged.",
+    "execution_performed": false,
+    "actual_receiving_or_publication_approved": false
+  },
+  "prior_design": {
+    "commit": "51ab381296d1ce92231fdabce210e5b5c74ee06e",
+    "tree": "44b630f3311e68699a2ca1a7a9af308c712baf69",
+    "immutable_design_files_unchanged": true
+  },
+  "implemented_boundary": {
+    "module": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+    "function": "receive(root, binding)",
+    "reads": "Only bounded, locally retained JSON metadata that the caller independently received and hash-bound. The validator has no network, subprocess, write, publication or registration path.",
+    "shared_helpers": [
+      "pipeline.load_json",
+      "pipeline.hex_value",
+      "pipeline.records",
+      "pipeline.digest",
+      "publisher.local_path"
+    ],
+    "source_map_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "receives": "Exactly twelve independently successful object jobs with attributable artifacts and exact reviewed source-tree bindings, plus one consistent separately qualified companion observed in all twelve jobs. Initial failed receipt credit remains zero.",
+    "output": "An identity proof for twelve data objects and one companion, with actual per-job metadata and proof paths. It does not declare deposit inventory completeness, publish, alter the 255-object predecessor, or admit scientific analysis.",
+    "input_template": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+    "actual_job_artifact_and_original_sha256_values": null
+  },
+  "future_transition_validation_cases": [
+    {
+      "case": "edited_predecessor_or_other_source_row",
+      "expect": "Reject any rewrite of the 255-object RAW-only proof."
+    },
+    {
+      "case": "new_manifest_wrong_source_locator_identity_or_notice",
+      "expect": "Reject using existing exact source and normal manifest checks."
+    },
+    {
+      "case": "independent_PXD_Hub_readback_failure",
+      "expect": "Keep all 255 previous source objects credited; new thirteen receive zero or actual independently verified credit under existing release rules."
+    },
+    {
+      "case": "bounded_inventory_true_without_Hub_readback",
+      "expect": "No publication credit and no whole-study, whole-archive or scientific promotion."
+    },
+    {
+      "case": "legacy_and_RAW_only_suites",
+      "expect": "Retain all historical positive/negative fixtures and current 255-object behavior unchanged."
+    }
+  ],
+  "hosted_test_discovery": {
+    "current_automatic_discovery": false,
+    "reason": "The isolated qualification directory is outside existing scripts/tests and tools/hf-release/tests discovery, and outside current Ruff source inclusion. Current PR520 CI results do not validate this draft.",
+    "current_gate": {
+      "source": "scripts/verify.py",
+      "check": "publisher-tests",
+      "command": "python -m coverage run --append -m unittest discover -s tools/hf-release/tests -v"
+    },
+    "minimal_later_integration": {
+      "module_destination": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "test_destination": "tools/hf-release/tests/test_pxd016503_recovery_receiving.py",
+      "required_changes": "Promote the reviewed module and fixtures into existing hf-release discovery, adjust the test root/import to the established directory, and call the source-specific receiver from the distinct future archive transition. Retain this isolated draft as history.",
+      "expected_existing_checks": [
+        "python-lint",
+        "python-format",
+        "publisher-tests",
+        "python-coverage",
+        "ordinary complete Strict CI and receiving-main"
+      ],
+      "new_workflow_required": false
+    },
+    "optional_explicit_hosted_draft_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s research/qualification/pxd016503-recovery-publication-2026-12-27 -p test_receive.py -v",
+    "command_executed": false,
+    "claim_limit": "An explicit isolated hosted fixture run, if authorized later, is distinct from normal discovery and exact-tree integrated gates. No passing result is recorded here."
+  }
+}

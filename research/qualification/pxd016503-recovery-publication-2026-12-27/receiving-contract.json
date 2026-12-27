@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_publication_receiving_contract",
+  "status": "inactive_implementation_awaiting_hosted_validation_and_actual_recovery",
+  "prepared_by": "/root/t09_scope_review",
+  "date": "2026-12-27",
+  "runtime_implemented": true,
+  "source_id": "PXD016503",
+  "boundary": "Define a future source-specific receiving gate and additive 255-to-268 storage transition. No current candidate, runtime, registration, original, workflow or reference is changed by this design.",
+  "source_bundle": {
+    "reviewed_commit": "7545e86675d8ac016535d50a37dcbcb8a8efb214",
+    "reviewed_tree": "11d7a9e262c49ce8ef8ca727dbaee7bfa2f7e95d",
+    "independent_source_reviewer": "/root/t07_next_ready",
+    "decision": "approved_for_serial_integration_and_hosted_validation",
+    "path_count": 14,
+    "source_bindings": {
+      ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+      "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+      "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+      "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+      "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+      "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+      "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+    },
+    "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "serialization": "UTF-8 compact sorted-key JSON, no terminal newline",
+    "files": [
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "size_bytes": 23240,
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+        "size_bytes": 9229,
+        "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+        "size_bytes": 1970,
+        "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+      },
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+        "size_bytes": 79662,
+        "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+      },
+      {
+        "path": "scripts/acquisition_batch.py",
+        "git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+        "size_bytes": 31797,
+        "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+        "size_bytes": 1235,
+        "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+        "size_bytes": 42766,
+        "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+        "size_bytes": 22422,
+        "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+      },
+      {
+        "path": "tools/catalogue/src/main.rs",
+        "git_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+        "size_bytes": 14304,
+        "sha256": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+      },
+      {
+        "path": "tools/catalogue/src/lib.rs",
+        "git_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+        "size_bytes": 12028,
+        "sha256": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450"
+      },
+      {
+        "path": "tools/catalogue/Cargo.toml",
+        "git_blob": "28dfd2c595c710c3d3775848a96b9e85bff075ea",
+        "size_bytes": 501,
+        "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b"
+      },
+      {
+        "path": "tools/catalogue/Cargo.lock",
+        "git_blob": "89ace256d32e0abdbf751b39fc32d6d8485abe08",
+        "size_bytes": 43571,
+        "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794"
+      },
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+        "size_bytes": 22984,
+        "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+        "git_blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+        "size_bytes": 2533,
+        "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+      }
+    ],
+    "actual_qualifying_revisions": null,
+    "qualification_receiving": null,
+    "current_source_bytes_must_not_substitute_for_historical_receipt_bindings": true,
+    "rebinding_rule": "This exact approved source bundle is preparatory. If integrated or hosted-format repairs change any of its fourteen files, amend and independently review the expected map before accepting receipts; preserve earlier bundle/failed observations rather than silently comparing to the current checkout.",
+    "combined_verification": {
+      "commit": "7545e86675d8ac016535d50a37dcbcb8a8efb214",
+      "tree": "11d7a9e262c49ce8ef8ca727dbaee7bfa2f7e95d",
+      "all_fourteen_git_blobs_exact": true,
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "verified_by": "/root/t09_scope_review",
+      "independent_reviewer": "/root/t07_next_ready",
+      "decision": "approved_for_integration_and_fresh_hosted_validation",
+      "execution_performed": false,
+      "source_correction": {
+        "run_id": 52119813267,
+        "job_id": 161161814926,
+        "artifact_id": 17980813139,
+        "formatter_log_blob": "9d82acd99cc62f474d0387f6026c54710408b3a7",
+        "formatter_log_sha256": "cc611d8aada7f8ec87cb7c6c10dfc451205f34158f04068d774d352b6b96837a",
+        "changed_producer_paths": [
+          "scripts/bronze_source_inventory.py"
+        ],
+        "test_paths_outside_producer_map": true
+      }
+    },
+    "prior_source_bundle": {
+      "reviewed_commit": "2d10852d6a92b2833c159efe97cd758a848491b9",
+      "reviewed_tree": "934088266c897e9cd2cbbb13f3e96d10645fc447",
+      "source_bindings_sha256": "77e0f757f3122175acab74eb1c46bc9ea64edfa0bccf75f07263d4d1e49df59b",
+      "combined_verification": {
+        "commit": "99b1894549d3d61789cc475054c7245686cf34e3",
+        "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+        "all_fourteen_git_blobs_exact": true,
+        "source_bindings_sha256": "77e0f757f3122175acab74eb1c46bc9ea64edfa0bccf75f07263d4d1e49df59b",
+        "verified_by": "/root/t09_scope_review",
+        "execution_performed": false
+      },
+      "supersession_reason": "Actual hosted formatter hunks changed only producer source whitespace. The original reviewed bundle and failed receipt remain unchanged."
+    }
+  },
+  "original_contracts": {
+    "data": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    "companion": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    "recovery": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+      "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+    }
+  },
+  "initial_failed_receipt": {
+    "run_id": 52112616047,
+    "run_attempt": 1,
+    "job_id": 161138893550,
+    "artifact_id": 17978106876,
+    "git_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+    "size_bytes": 157255,
+    "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+    "overall_status": "failed",
+    "source_after_error": "current_main_mismatch",
+    "individually_measured_data_objects": 1,
+    "accepted_objects": 0,
+    "can_supply_recovery_success": false,
+    "can_supply_recovery_companion_success": false,
+    "remote_error_cause": "not established",
+    "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json"
+  },
+  "denominator": {
+    "indexed_data_objects": 12,
+    "provider_manifest_companions": 1,
+    "deposit_objects": 13,
+    "declared_data_bytes": 1900055265,
+    "declared_companion_bytes": 1330,
+    "declared_deposit_bytes": 1900056595,
+    "scope": "The exact public PRIDE deposit census bound by the data and companion contracts at the reviewed observation boundary.",
+    "whole_study_output_denominator_established": false,
+    "unknown_or_private_outputs_required": false
+  },
+  "receiving_envelope": {
+    "record_type": "pxd016503_object_recovery_receiving",
+    "active_status_required": "independently_received",
+    "object_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unique_object_index_required": true,
+    "unique_opaque_object_id_required": true,
+    "twelve_accepted_job_receipts_required": true,
+    "external_receipt_identity_fields": [
+      "source_revision",
+      "run_id",
+      "run_attempt",
+      "job_id",
+      "workflow_path",
+      "event",
+      "job_name",
+      "job_status",
+      "job_conclusion",
+      "run_conclusion",
+      "artifact_id",
+      "artifact_name",
+      "artifact_size_bytes",
+      "artifact_sha256",
+      "member_path",
+      "member_size_bytes",
+      "member_sha256",
+      "retained_receipt_path"
+    ],
+    "source_revision_rule": "Each accepted receipt's source revision, run and attempt must match independently received GitHub job/artifact metadata and a specifically recorded qualifying revision. The fourteen-path map must be byte-exact for every accepted job; equal current checkout bytes alone are insufficient.",
+    "job_status_required": "completed",
+    "job_conclusion_required": "success",
+    "workflow_path_required": ".github/workflows/reusable-discovery-intake.yml",
+    "event_required": "workflow_dispatch",
+    "run_conclusion_rule": "Retain the actual workflow-run conclusion. A failed or cancelled matrix run does not invalidate an independently completed successful object job whose receipt, artifact and all source checks pass; do not relabel its run as success.",
+    "run_attempts_rule": "The twelve accepted objects may come from separate bounded invocations or attempts. Select exactly one independently verified receipt per index; retain every other failed, superseded or duplicate observation separately without additional credit.",
+    "artifact_name_pattern": "bronze-source-metadata-{source_revision}-{run_id}-{run_attempt}-pxd016503-{object_index}",
+    "member_name": "bronze-source-inventory-receipt.json",
+    "all_actual_identities_non_null": true,
+    "synthetic_fixture_receipts_acceptable": false,
+    "source_receiving_decision_required": true,
+    "artifact_job_attribution": "Retain actual linkage from the job's existing upload-step metadata/log or returned artifact identifier. Run-level artifact membership alone is insufficient when several matrix jobs share a run.",
+    "attribution_record": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/job-artifact-attribution.json",
+      "record_type": "pxd016503_recovery_job_artifact_attribution",
+      "status": "independently_received",
+      "job_count": 12,
+      "scope": "Separately bound, independently received projection of actual GitHub run/job/artifact metadata and producer upload-step evidence; no network request is made by the validator.",
+      "source_revision_evidence": "One independently received revision/tree record per qualifying source revision, with the exact fourteen immutable Git blob IDs and SHA256 bindings. Actual job metadata must refer to those revisions."
+    },
+    "independent_review_record": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/independent-receiving-review.json",
+      "record_type": "pxd016503_recovery_independent_review",
+      "status": "approved_actual_receiving",
+      "approved_projection_fields": [
+        "source_id",
+        "qualification_source_bindings",
+        "qualification_source_bindings_sha256",
+        "actual_qualifying_revisions",
+        "objects",
+        "companion_identity",
+        "initial_failed_receipt",
+        "attribution"
+      ],
+      "reviewer_must_differ_from_preparer": true
+    }
+  },
+  "producer_receipt": {
+    "schema_version": 1,
+    "inventory_id": "envenomation-fixed-source-metadata-2026-12-19",
+    "status": "fixed_native_subset_enumerated",
+    "source_before_validated": true,
+    "source_after_validated": true,
+    "recovery_contract_sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "native_exit_code": 0,
+    "native_timed_out": false,
+    "complete_primary_response_count": 7,
+    "raw_metadata_cleanup_complete": true,
+    "temporary_originals_cleanup_complete": true,
+    "false_fields": [
+      "publication",
+      "scientific_admission",
+      "full_source_backup_complete",
+      "provider_errors_disclosed",
+      "filename_and_locations_disclosed"
+    ],
+    "absent_failure_fields": [
+      "failure",
+      "failure_stage",
+      "error_code"
+    ],
+    "run_id_and_attempt_encoding": "Canonical decimal strings equal to the independently received positive integer identifiers.",
+    "native_runtime": "Exact reviewed rustc 1.95.0 family checked by the producer; retain the full emitted runtime string."
+  },
+  "provider_selection": {
+    "source_id": "PXD016503",
+    "status": "complete_primary_response_enumerated",
+    "source_file_count": 12,
+    "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+    "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+    "files_rule": "The complete twelve-row native files array must exactly equal the frozen data contract selection in original order. Metadata download_verified=false and rights_review_complete=false are preserved declarations, not failures of the separately qualified payload.",
+    "metadata_responses": [
+      {
+        "role": "project",
+        "size_bytes": 5541,
+        "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842"
+      },
+      {
+        "role": "files_all",
+        "size_bytes": 13597,
+        "sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b"
+      }
+    ],
+    "response_rule": "Match the exact two approved provider metadata endpoints from the frozen contract, byte counts and SHA256, no observed redirect, and no stale cache reuse. All twelve selection rows are rechecked for every object job."
+  },
+  "object_qualification": {
+    "record_key": "pxd016503_recovery",
+    "record_type": "fixed_pxd016503_object_recovery",
+    "source_id": "PXD016503",
+    "contract_sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "data_contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "indexed_objects": 12,
+    "selected_count": 1,
+    "status": "qualified",
+    "qualified_count": 1,
+    "object_index_rule": "An actual integer, excluding boolean, in 0..11; index selects exactly the corresponding frozen source row.",
+    "attempts_length": 1,
+    "row_identity_fields": [
+      "opaque_object_id",
+      "source_record_sha256",
+      "source_file_category",
+      "source_checksum"
+    ],
+    "declared_bytes_rule": "Equal frozen source_size_bytes for that index; qualified_bytes and file_bytes_at_cleanup equal the same value.",
+    "observed_sha256_rule": "Required lowercase 64-hex fresh digest from the accepted job; unavailable before receiving. Do not derive it from a provider literal, fixture, earlier failed job or filename.",
+    "computed_sha1_rule": "Required lowercase 40-hex; equal the unchanged provider literal case-insensitively; provider_literal_matches_computed_sha1 is true.",
+    "source_checksum_algorithm": null,
+    "provider_checksum_algorithm_explicit": false,
+    "download_attempted": true,
+    "temporary_object_removed": true,
+    "false_fields": [
+      "contents_reviewed",
+      "disclosure_approved",
+      "publication",
+      "scientific_admission",
+      "full_source_backup_complete"
+    ],
+    "transfer_attempts": {
+      "minimum": 1,
+      "maximum": 2,
+      "numbering": "Consecutive positive integers starting at 1, excluding booleans.",
+      "fields": [
+        "number",
+        "received_bytes",
+        "response_status",
+        "response_content_length",
+        "elapsed_milliseconds",
+        "outcome"
+      ],
+      "numeric_rule": "All byte counts and elapsed milliseconds are nonnegative integers excluding booleans; status is null or an integer 100..599; length is null or a nonnegative integer.",
+      "total_rule": "transferred_bytes equals the sum of received_bytes across all attempts. It remains distinct from final file_bytes_at_cleanup; retain every retry's bytes.",
+      "successful_last_attempt": {
+        "outcome": "complete",
+        "response_status": 200,
+        "received_bytes": "exact declared file size",
+        "response_content_length": "null or exact declared file size"
+      },
+      "retry_rule": "At most one from-zero retry. Retain earlier safe numeric/enum diagnostics without inferring remote cause; no Range or reused prefix is admitted.",
+      "unknown_error_text_or_locator_fields_allowed": false
+    }
+  },
+  "companion_qualification": {
+    "record_key": "companion_qualification",
+    "required_in_each_accepted_job": true,
+    "status": "qualified",
+    "source_id": "PXD016503",
+    "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+    "source_selection_verified": true,
+    "download_attempted": true,
+    "declared_bytes": 1330,
+    "observed_bytes": 1330,
+    "file_bytes_at_cleanup": 1330,
+    "source_checksum_algorithm": "MD5",
+    "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+    "computed_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+    "declared_md5_matches": true,
+    "source_file_credit": 0,
+    "temporary_object_removed": true,
+    "observed_sha256_rule": "Every accepted job supplies a fresh lowercase 64-hex SHA256; all twelve accepted companion digests must agree. Retain all per-job observations, publish one companion object, and never count it as a data original.",
+    "false_fields": [
+      "contents_reviewed",
+      "disclosure_approved",
+      "publication",
+      "scientific_admission",
+      "full_source_backup_complete"
+    ],
+    "transferred_bytes_rule": "Preserve the independent companion transfer-attempt list and exact sum; final measured bytes stay separate.",
+    "initial_failed_receipt_cannot_supply_missing_companion": true,
+    "accepted_job_observation_fields": [
+      "object_index",
+      "run_id",
+      "run_attempt",
+      "job_id",
+      "receipt_sha256",
+      "observed_bytes",
+      "observed_sha256",
+      "transferred_bytes",
+      "transfer_attempts"
+    ]
+  },
+  "rights_and_disclosure": {
+    "basis": "Reuse the already reviewed source-specific nonhuman venom-only project CC0 decision and the exact approved source-locator map. Preserve provider checksum algorithm unknown, opaque binary contents, and the reviewed README role.",
+    "existing_review": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+      "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9"
+    },
+    "existing_source_map": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+      "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+    },
+    "future_actual_receipt_and_file_review_binding": null,
+    "contents_reviewed": false,
+    "binary_decode_required_by_this_design": false,
+    "scientific_admission": false,
+    "new_blanket_user_or_author_permission_required": false
+  },
+  "activation": {
+    "actual_data_sha256": null,
+    "actual_receiving_decision": null,
+    "current_registration": false,
+    "publication": false,
+    "scientific_admission": false,
+    "whole_archive_complete": false
+  }
+}

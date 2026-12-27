@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "record_type": "root_receiving_of_complete_pxd016503_attempt",
+  "prepared_on": "2026-12-27",
+  "reviewer": "root",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "git_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "run_id": 52143904576,
+  "run_attempt": 1,
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "independent_record": {
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-run-52143904576-attempt-1.json",
+    "git_blob": "72d16b8be2ff67a3403218a960f1cf0de932c54f",
+    "size_bytes": 58413,
+    "sha256": "9393933db804b0f45f2c22d0f8f7dd2b5623fd7c5992d7f6ee1f798ff88c0772"
+  },
+  "method": "Root independently received all twelve complete artifact archives in RAM, verified archive and sole-member byte lengths, CRC32, SHA256 and Git object identities, rehashed the fourteen exact historical producer blobs, compared source and cleanup flags and exact data measurements with the independent table, and checked each original job log and uploaded artifact identity.",
+  "rows": [
+    {
+      "object_index": 0,
+      "job_id": 161238978068,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17990465175,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-0",
+        "size_bytes": 27640,
+        "sha256": "04aecd8e59ffa5605baf4b34e6206e7ca935d1cf319d0a422ce506ab4e8fc7e0"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-0.json",
+        "git_blob": "b0e3838db23317b6ff09553b8e8188476a81f3c0",
+        "size_bytes": 149998,
+        "sha256": "d143a941952a37f00d6c6d63f972ee51e843356d934348b64ad84da50a2b378a",
+        "crc32": 2038796571,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 270146282,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 1,
+      "job_id": 161238977912,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17990275233,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-1",
+        "size_bytes": 27680,
+        "sha256": "4f04078ba0ea973a615b8cb578addd61d8db3e5d7e6c695e7f4b134f2ac7566d"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-1.json",
+        "git_blob": "15cc395cc124ce6443d30d536451bbda48d2f0c2",
+        "size_bytes": 150179,
+        "sha256": "6f0321530b79b58ba18b69f261d6dfe5acb1b0c02ab48bf826f753657380f354",
+        "crc32": 3888468001,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 2,
+      "job_id": 161238977959,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17989933787,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-2",
+        "size_bytes": 27669,
+        "sha256": "c0a685d189388b6c5f14e69d91f36a5eec131680f3626e3f52057ea6df7d7c99"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-2.json",
+        "git_blob": "55fee36347755348a00b83cb71a681b1cdc84b74",
+        "size_bytes": 150113,
+        "sha256": "93bbecc6340c639c96f2f6c1aa812ae3f366588c8cbaf229a5ce9f2d11dc63e9",
+        "crc32": 2023409779,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 3,
+      "job_id": 161238978014,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17989479121,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-3",
+        "size_bytes": 27695,
+        "sha256": "7a14b5c6b3cd970c427d881a0ac1db74aea09cd6065f3b99ee156c7b11b6fdd2"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-3.json",
+        "git_blob": "a85ffe5461114cb4c1edc7b667e0e718e6b5db60",
+        "size_bytes": 150241,
+        "sha256": "95ca766890da83662c8123e4d44ec2c049544da11a18d41c2f1adc9c84f973fd",
+        "crc32": 2251793078,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 60689752,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 4,
+      "job_id": 161238977950,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17989004730,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-4",
+        "size_bytes": 27666,
+        "sha256": "14f01e35f7d29d02f809e0b6eac399a985d223e43eb68620ec361f79e36e7d44"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-4.json",
+        "git_blob": "f8719a069db7cf4e9542eb8728d405752ac33d19",
+        "size_bytes": 150068,
+        "sha256": "f59229c493a450ac7accdace9dd126e620dbf90a3dd855e35d7863fc9f68fccf",
+        "crc32": 4023542774,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 5,
+      "job_id": 161238978078,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17991135174,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-5",
+        "size_bytes": 27694,
+        "sha256": "c987e9e749388d81c1e86b51d6b9cf24c04026066d01b707b9e5b18cd3f11a35"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-5.json",
+        "git_blob": "146bf399399fbff1cc2e4ef2f5962a7f29ab3fdf",
+        "size_bytes": 150259,
+        "sha256": "f5081de07e6276b725ed4af4ed356098b9abf2dddd0e3788f36ed82377f72b5e",
+        "crc32": 3746007429,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 251745202,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 6,
+      "job_id": 161238978050,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17989524740,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-6",
+        "size_bytes": 27649,
+        "sha256": "78d19ee97f31c6c85f838812498c49a98547495d9907a499f8b19825da05f975"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-6.json",
+        "git_blob": "ac15ff5e242b9dac217273020f22b925d45bc17b",
+        "size_bytes": 149994,
+        "sha256": "2427858fd2b140d5d654fdf442b7e0de04fb410cb55b7afced576a2496d4254c",
+        "crc32": 63513165,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 58093516,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 7,
+      "job_id": 161238977886,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17990662504,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-7",
+        "size_bytes": 27647,
+        "sha256": "391fa9400b42c66e60cee5ed0e023977b02d9c68c9d706a00a02429885521c0c"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-7.json",
+        "git_blob": "8b53930ad72900b04aabed63901a17df6605d143",
+        "size_bytes": 149998,
+        "sha256": "6b671ba6f23d0f432f990b0f8cee60d22cc63a3892c3203ab87e42f87e033fd1",
+        "crc32": 1044027955,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 269869156,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 8,
+      "job_id": 161238977996,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17990157597,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-8",
+        "size_bytes": 27637,
+        "sha256": "ce737f714f2a7424d1476e2dfe4cbcd62c6b20a2b5f91195f4888ea137636b20"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-8.json",
+        "git_blob": "71c23f62e07eaa594eae6f5ce47b092f884882ba",
+        "size_bytes": 150053,
+        "sha256": "3420ab228564bd6ad5a27862ad3b551ba4990e1bb2b2e01abbe6003168e20188",
+        "crc32": 1257298748,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 9,
+      "job_id": 161238977871,
+      "job_conclusion": "success",
+      "artifact": {
+        "id": 17990622064,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-9",
+        "size_bytes": 27649,
+        "sha256": "0bfb5a53e942a1e7feaaa772f2cff5b93f0bf859c81507a7f5f1c4aff0e37665"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-9.json",
+        "git_blob": "7687675fe2eaa24ba8e247a68eb74f11345f6ca0",
+        "size_bytes": 149993,
+        "sha256": "d142099160ce9ae1dc890b2c846ccf4508c9af922789b8d33d2d024b9a927a41",
+        "crc32": 3505237139,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 1,
+      "qualified_bytes": 49817573,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 10,
+      "job_id": 161238977946,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17991315031,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-10",
+        "size_bytes": 27659,
+        "sha256": "5987a6d35bbba2cbeda6d05d250fbf57d8b60d59c2b9e8eebe10191555ad521e"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-10.json",
+        "git_blob": "0a75246fcd727928bf6c70e67a3c3739b8ce8993",
+        "size_bytes": 150119,
+        "sha256": "22b8b65d9d1d1949872751f12293b16492fa19a3ce6b7f37b58f6bbb9c331b0b",
+        "crc32": 679011507,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    },
+    {
+      "object_index": 11,
+      "job_id": 161238977962,
+      "job_conclusion": "failure",
+      "artifact": {
+        "id": 17990583864,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-11",
+        "size_bytes": 27662,
+        "sha256": "10f7c711f4dab86b007e0de7258416aa6977542b874fbc733605b21633b5ca4b"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-11.json",
+        "git_blob": "7dd716262c55f2cf1e3c209c7f86fbeeb21d0d63",
+        "size_bytes": 150112,
+        "sha256": "a97027b52bde8be8b09ccd0571f4b081c6368153a91e9ac3caa991905ba7c4a3",
+        "crc32": 709690301,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "archive_member_sources_observations_cleanup_upload_verified": true
+    }
+  ],
+  "source_blobs_rehashed": 14,
+  "full_artifacts_received": 12,
+  "qualified_data_bytes": 960361481,
+  "successful_indices": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    9
+  ],
+  "failed_indices": [
+    1,
+    2,
+    4,
+    8,
+    10,
+    11
+  ],
+  "readme_identity_agrees_across_all_twelve": true,
+  "full_matrix_accepted": false,
+  "publication": false,
+  "scientific_admission": false,
+  "whole_source_backup_complete": false,
+  "local_original_payload_requests": 0,
+  "local_repository_or_data_files_written": 0
+}

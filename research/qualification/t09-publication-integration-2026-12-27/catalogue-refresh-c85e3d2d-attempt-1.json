@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_refresh_failed_attempt_receiving",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "evaluation_merge": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+  "run_id": 52135978522,
+  "run_attempt": 1,
+  "job_id": 161214318885,
+  "status": "failure",
+  "artifact": {
+    "id": 17987421966,
+    "size_bytes": 72355,
+    "sha256": "1ed11bbe4df2e28f0f4018e6c2cbf030b8681bf2121152456b6ae175413cbbcd",
+    "members": [
+      {
+        "name": "catalogue-refresh-receipt.json",
+        "size_bytes": 3074,
+        "sha256": "4b317acf05babf8a8389f4fb113c091fe37f8279c51716014df50362795dc593",
+        "crc32": "1913ed19"
+      },
+      {
+        "name": "catalogue-refresh-tables/assays.jsonl",
+        "size_bytes": 897071,
+        "sha256": "8ee80d8dbac200f9807189ac67784acc174b96b357f8a6645b8d4d4a2d724d4b",
+        "crc32": "a02def25"
+      },
+      {
+        "name": "catalogue-refresh-tables/datasets.jsonl",
+        "size_bytes": 35298,
+        "sha256": "6f929f6e0aa53ee5a57e7c22ce6673f8b6accdebb21585143d29bc665ac5dcfa",
+        "crc32": "2883f922"
+      },
+      {
+        "name": "catalogue-refresh-tables/files.jsonl",
+        "size_bytes": 1072512,
+        "sha256": "ce6c34630fca6b6257c028e62e2e12903dd68eb704144dc953bb90b7cb4ac4c9",
+        "crc32": "ea0f2b4e"
+      },
+      {
+        "name": "catalogue-refresh-tables/requests.jsonl",
+        "size_bytes": 77989,
+        "sha256": "f6db0d860c64e50f2820e4347f00f4d815d7161bbc3f141d429b3ad8e32e9820",
+        "crc32": "acf1c6da"
+      },
+      {
+        "name": "catalogue-refresh-tables/summary.json",
+        "size_bytes": 1157,
+        "sha256": "9e84b8b9b7269c55f06081ebda4ff67d007aba791874d8d12be8d4ca662ec016",
+        "crc32": "1f8a7c95"
+      }
+    ],
+    "expanded_bytes": 2087101,
+    "all_crc_passed": true,
+    "job_upload_id_size_digest_match": true
+  },
+  "receipt": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/catalogue-receipt-c85e3d2d-attempt-1.json",
+    "git_blob": "67126c556be36c068b81e82338e14fcbccb8a4a1",
+    "size_bytes": 3074,
+    "sha256": "4b317acf05babf8a8389f4fb113c091fe37f8279c51716014df50362795dc593"
+  },
+  "job_log": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/catalogue-refresh-c85e3d2d-attempt-1.log",
+    "git_blob": "7f049b14250d6735b0dbf9b0bf34e1b32fe350ea",
+    "size_bytes": 52822,
+    "sha256": "a5704cf4b544ee9bf5a774f0fb1238f5a141883d2bf26fa0992169cb48931017"
+  },
+  "outcome": {
+    "schema_version": 1,
+    "scope": "reviewed_public_metadata_only",
+    "status": "not_completed",
+    "source_revision": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+    "github_run_id": "52135978522",
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "cargo_lock_sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+    "scientific_admission": false,
+    "publication": false,
+    "raw_cache_retained": false,
+    "command_exit": 2,
+    "outputs": [
+      {
+        "path": "datasets.jsonl",
+        "sha256": "6f929f6e0aa53ee5a57e7c22ce6673f8b6accdebb21585143d29bc665ac5dcfa",
+        "size_bytes": 35298,
+        "retention": "actions_artifact",
+        "artifact_relative_path": "catalogue-refresh-tables/datasets.jsonl"
+      },
+      {
+        "path": "assays.jsonl",
+        "sha256": "8ee80d8dbac200f9807189ac67784acc174b96b357f8a6645b8d4d4a2d724d4b",
+        "size_bytes": 897071,
+        "retention": "actions_artifact",
+        "artifact_relative_path": "catalogue-refresh-tables/assays.jsonl"
+      },
+      {
+        "path": "files.jsonl",
+        "sha256": "ce6c34630fca6b6257c028e62e2e12903dd68eb704144dc953bb90b7cb4ac4c9",
+        "size_bytes": 1072512,
+        "retention": "actions_artifact",
+        "artifact_relative_path": "catalogue-refresh-tables/files.jsonl"
+      },
+      {
+        "path": "requests.jsonl",
+        "sha256": "f6db0d860c64e50f2820e4347f00f4d815d7161bbc3f141d429b3ad8e32e9820",
+        "size_bytes": 77989,
+        "retention": "actions_artifact",
+        "artifact_relative_path": "catalogue-refresh-tables/requests.jsonl"
+      },
+      {
+        "path": "summary.json",
+        "sha256": "9e84b8b9b7269c55f06081ebda4ff67d007aba791874d8d12be8d4ca662ec016",
+        "size_bytes": 1157,
+        "retention": "actions_artifact",
+        "artifact_relative_path": "catalogue-refresh-tables/summary.json"
+      }
+    ],
+    "summary": {
+      "catalogued_accession_count": 22,
+      "completed_at_unix_ms": 1798388952956,
+      "distinct_assay_accessions": 2252,
+      "elapsed_seconds": 684.676671027,
+      "extra_accessions": [
+        "GSE199836",
+        "GSE104812",
+        "GSE62219",
+        "GSE132181",
+        "GSE83334",
+        "GSE27097"
+      ],
+      "failed_accession_count": 13,
+      "file_metadata_rows": 4440,
+      "independent_cohort_count": null,
+      "limitations": [
+        "Seed inventory, not an exhaustive rare-disease survey",
+        "GEO assay identifiers are not independent participants",
+        "SuperSeries/subseries memberships can repeat assays",
+        "File URLs are source-declared listings, not fresh download checks",
+        "Scientific admission and sample phenotypes require separate curation",
+        "Raw API/SOFT cache is excluded from public catalogue; contacts and personal traits are not exported"
+      ],
+      "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+      "request_receipts": 127,
+      "requested_accession_count": 35,
+      "schema_version": 1,
+      "series_assay_membership_rows": 2319,
+      "started_at_unix_ms": 1798388268279,
+      "status": "complete_with_failures",
+      "tool_version": "0.1.0"
+    }
+  },
+  "request_status_counts": {
+    "200": 114,
+    "404": 12,
+    "502": 1
+  },
+  "diagnosis": {
+    "observed": "Provider metadata responses did not satisfy the unchanged catalogue contract; thirteen of thirty-five accessions failed.",
+    "provider_root_cause": "not_established",
+    "source_defect": "not_established",
+    "prior_success": [
+      {
+        "id": 52132833873,
+        "name": "Reviewed public catalogue refresh",
+        "conclusion": "success"
+      }
+    ],
+    "code_or_gate_change": false
+  },
+  "retry": {
+    "proposed": "One unchanged retry of the failed catalogue job only, preserving this failed attempt.",
+    "dispatched": false,
+    "success": null
+  },
+  "limits": {
+    "native_verification": false,
+    "current_main_receiving": false,
+    "publication": false,
+    "scientific_admission": false,
+    "whole_archive_complete": false
+  }
+}

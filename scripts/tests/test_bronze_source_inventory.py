@@ -2673,7 +2673,15 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                     "(inputs.inspect_bronze_source_metadata || inputs.qualify_pxd016503_bytes || "
                     "inputs.qualify_pxd021561_bytes || "
                     "(inputs.recover_pxd016503_object && "
-                    "inputs.recover_pxd016503_object != 'disabled'))"
+                    "inputs.recover_pxd016503_object != 'disabled') || "
+                    "(inputs.qualify_pxd021060_object && "
+                    "inputs.qualify_pxd021060_object != 'disabled') || "
+                    "(inputs.qualify_pxd056368_object && "
+                    "inputs.qualify_pxd056368_object != 'disabled') || "
+                    "(inputs.qualify_pxd066016_object && "
+                    "inputs.qualify_pxd066016_object != 'disabled') || "
+                    "(inputs.qualify_pxd073641_object && "
+                    "inputs.qualify_pxd073641_object != 'disabled'))"
                     if job_id == "bronze-source-metadata"
                     else f"inputs.{option}"
                 )
@@ -2735,7 +2743,7 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
         self.assertIn("qualification=(--qualify-pxd016503)", job)
         self.assertIn("PXD021561_BYTES: ${{ inputs.qualify_pxd021561_bytes }}", job)
         self.assertIn('if [[ "$PXD021561_BYTES" == "true" ]]; then', job)
-        self.assertIn("qualification+=(--qualify-pxd021561)", job)
+        self.assertIn('qualification+=(--recover-pxd021561-object "$RECOVERY_OBJECT")', job)
         self.assertIn('"${qualification[@]}"', job)
         self.assertNotIn("--url", job)
         self.assertNotIn("--accession", job)

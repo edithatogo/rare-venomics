@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_merged_main_strict_independent_receiving",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "source_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "coverage_base_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "run_id": 52141100749,
+  "run_attempt": 1,
+  "event": "push",
+  "ref": "refs/heads/main",
+  "job_id": 161230027214,
+  "status": "passed",
+  "artifact": {
+    "id": 17988369280,
+    "size_bytes": 632946,
+    "sha256": "8b11e040ff1c3ae30f10c1bbbbb8e3bc552316b223ee8f527f38506f959469a9",
+    "member_count": 62,
+    "expanded_bytes": 7450215,
+    "all_member_crc32_and_sha256_verified": true,
+    "exact_upload_identity_matched": true
+  },
+  "receipt": {
+    "git_blob": "35dc00874357499d3ecf06f3d7c4b3c34627e5e0",
+    "size_bytes": 17978,
+    "sha256": "a809037e0bea8eb16058bf09918c250d9b2829370173ea0afc8fe5c414228377"
+  },
+  "verification": {
+    "scope": "full",
+    "source_tree_sha256": "738ac8411dfbea3356d75ff3d6e93f970b46cb2e637c09c0975a15afd0cb1932",
+    "required_checks": 44,
+    "passed_checks": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "dirty_paths": [],
+    "elapsed_seconds": 1013.332,
+    "all_44_log_members_received": true,
+    "shared_harness": {
+      "tests_run": 3334,
+      "skipped": 5,
+      "result": "success"
+    },
+    "isolated_tests": [
+      12,
+      16
+    ],
+    "publisher_tests": 593,
+    "patch_coverage_percent": 96
+  },
+  "main_execution": "Direct scripts/verify.py --deep; PR-only native-hook replay skipped and native-hook files correctly absent.",
+  "privacy": {
+    "job_id": 161230027607,
+    "status": "success",
+    "git_history_findings": 0,
+    "source": [
+      {
+        "status": "advisory_findings",
+        "files_selected": 150,
+        "files_scanned": 150,
+        "coverage_complete": true,
+        "blocking_findings": 0,
+        "advisory_findings": 342,
+        "skipped_count": 0
+      }
+    ]
+  },
+  "reviewers": [
+    {
+      "agent": "/root",
+      "decision": "accepted"
+    },
+    {
+      "agent": "/root/t07_next_ready",
+      "decision": "accepted",
+      "basis": "independent complete artifact, source/workflow, upload log and main readback"
+    }
+  ],
+  "admission": "The fixed four pre-reviewed qualification modes may execute at this exact main source. Receiving byte evidence and publication remain separate.",
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

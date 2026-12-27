@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "record_type": "five_pride_publication_template_source_review",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "status": "prepared_for_independent_review",
+  "base": {
+    "commit": "4a45b25f0f206709c816ae5d8c6487b9239f8a52",
+    "tree": "4b7546102117a0a0bf3601b934df69b0239a9b55"
+  },
+  "scope": "Six added preparation documents only. No production source, workflow, tests, source contracts, registry, current coverage, manifests or historical evidence are changed.",
+  "bindings": [
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/plan.json",
+      "git_blob": "e4a05a3e0279841ed0d50c33de3594ebe91f8397",
+      "size_bytes": 20630,
+      "sha256": "dd1c7ec0c1166326f4f3e90c5b8abf011a5cba6436d2cac0bcac0866d3cd512f"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/receiving-template.json",
+      "git_blob": "5d504ae72782e26a59c03f2b71e3da368923fa9a",
+      "size_bytes": 238530,
+      "sha256": "93067e9bb41ea1cbede3c114a1c955e503e5fae3b32ee066607a7eb47cb03429"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/manifest-templates.json",
+      "git_blob": "77fc16a74f74197f117200a9a9ddca1560136c98",
+      "size_bytes": 281818,
+      "sha256": "915642906db56b526ee28155684d050c39ea2cacf481e09e4817bc8d5712f46a"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/coverage-transition.pending.json",
+      "git_blob": "a373f19e3c799baafcb3c12c6fc860774459e3d9",
+      "size_bytes": 8335,
+      "sha256": "d082262ef7a1c78d2554eb85101d3d6e5b14eec528c853c47e26bd94dc5fe27b"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/README.md",
+      "git_blob": "32b8c46768db5e29efb8c032188c173c94c059cb",
+      "size_bytes": 7731,
+      "sha256": "591f65a480eda1234a56c97155e475421664ccf8311f4acf0658951330f7fd86"
+    }
+  ],
+  "qualification_contracts": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+      "size_bytes": 29470,
+      "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf"
+    },
+    {
+      "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+      "size_bytes": 30923,
+      "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+    },
+    {
+      "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+      "size_bytes": 25982,
+      "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+    },
+    {
+      "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+      "size_bytes": 36179,
+      "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+    }
+  ],
+  "validation": {
+    "method": "In-memory JSON/source comparison only; no repository code execution",
+    "sources": [
+      {
+        "source_id": "PXD021561",
+        "receiving_objects": 34,
+        "manifest_groups": 2,
+        "exact_members_and_order": true,
+        "all_actual_fields_null": true,
+        "held_declarations_preserved": true
+      },
+      {
+        "source_id": "PXD021060",
+        "receiving_objects": 34,
+        "manifest_groups": 8,
+        "exact_members_and_order": true,
+        "all_actual_fields_null": true,
+        "held_declarations_preserved": true
+      },
+      {
+        "source_id": "PXD056368",
+        "receiving_objects": 35,
+        "manifest_groups": 2,
+        "exact_members_and_order": true,
+        "all_actual_fields_null": true,
+        "held_declarations_preserved": true
+      },
+      {
+        "source_id": "PXD066016",
+        "receiving_objects": 27,
+        "manifest_groups": 9,
+        "exact_members_and_order": true,
+        "all_actual_fields_null": true,
+        "held_declarations_preserved": true
+      },
+      {
+        "source_id": "PXD073641",
+        "receiving_objects": 42,
+        "manifest_groups": 4,
+        "exact_members_and_order": true,
+        "all_actual_fields_null": true,
+        "held_declarations_preserved": true
+      }
+    ],
+    "originals": 172,
+    "manifest_groups": 25,
+    "executable_manifest_count": 0,
+    "active_source_paths_changed": 0
+  },
+  "source_findings": {
+    "existing_transport_sufficient": true,
+    "existing_exact_url_entries_for_these_five_sources": 0,
+    "new_downloader_needed": false,
+    "publisher_function_change_needed": false,
+    "new_receiving_adapters_still_required": "One finite grouped adapter and one finite object-matrix adapter; preparation specifies exact fields/attribution but does not implement or activate them.",
+    "publisher_allowlist_and_registry_changes_pending_actual_reviews": true,
+    "exact_current_predecessor_and_source_map_pending": true,
+    "actual_payload_sha256_values_filled": 0,
+    "actual_receiving_identities_filled": 0,
+    "declared_md5_fields_are_not_actual_receipt_hashes": true,
+    "affirmative_project_CC0_preserved": true,
+    "three_unlocated_declarations_held": true,
+    "linked_MTBLS11304_and_taxonomy_holds_preserved": true,
+    "all_existing_human_rights_and_scientific_boundaries_unchanged": true
+  },
+  "independent_review": {
+    "reviewer": null,
+    "status": "pending",
+    "decision": null
+  },
+  "integration": {
+    "root_owns_ref_plan_coverage_and_dispatch": true,
+    "unreferenced_only": true,
+    "parallel_producer_edits": false,
+    "shared_workflow_edit": false,
+    "active_manifests_registered": 0,
+    "serial_overlay": "Only this new qualification directory; combine without replacing any concurrent source or workflow bytes."
+  },
+  "acceptance": {
+    "tests_run": false,
+    "metadata_requests": 0,
+    "original_requests": 0,
+    "qualified_files": 0,
+    "actual_artifacts_received": 0,
+    "registration": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_source_backup": false
+  }
+}

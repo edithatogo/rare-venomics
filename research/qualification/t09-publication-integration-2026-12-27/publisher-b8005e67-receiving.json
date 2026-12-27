@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_actual_publisher_receiving",
+  "status": "received_failed_publication_retained",
+  "repository": "edithatogo/rare-venomics",
+  "reviewer": "/root",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "run_id": 52141100796,
+  "run_attempt": 1,
+  "job_id": 161237103760,
+  "run_conclusion": "failure",
+  "job_conclusion": "failure",
+  "source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "git_blob": "3bcfb62585ec41bc8b1236e2b582e6132a7b96e9",
+      "size_bytes": 41162,
+      "sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "git_blob": "a097b1b93e44e5f3e24a5e88d432b38bd8e2e571",
+      "size_bytes": 114002,
+      "sha256": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"
+    },
+    {
+      "path": "scripts/bronze_reconcile.py",
+      "git_blob": "4d3b8afe0a0ee14d2b1c8684dc3c30ce84176572",
+      "size_bytes": 96092,
+      "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"
+    },
+    {
+      "path": "tools/hf-release/pyproject.toml",
+      "git_blob": "953e5bd26bc2f34a3e7873467bb3fa70623b089b",
+      "size_bytes": 499,
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676",
+      "size_bytes": 89133,
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "14022f49524ef0abefe5d928b1919d0dc2d3711e",
+      "size_bytes": 42973,
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    }
+  ],
+  "artifact": {
+    "id": 17991945341,
+    "name": "bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1",
+    "artifact_bytes": 113372,
+    "artifact_sha256": "437dec43603c32b952454de0262453fa3cfe2735cf2fc9e8c72ec2c7ace8d79d",
+    "members": [
+      {
+        "name": "bronze-reconciliation.json",
+        "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-bronze-reconciliation.json",
+        "git_blob": "3553429d2f94a4ab4b1cb63b672074632305f73c",
+        "size_bytes": 76000,
+        "sha256": "c17185ba59a6e4bec8b8a8b86412ecc577ebfc3c71e6b46ed4855103e63744af",
+        "crc32": 3354686576
+      },
+      {
+        "name": "input-publication.json",
+        "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-input-publication.json",
+        "git_blob": "60a43b99d52cbef586f18913703a7bf20e6f5f01",
+        "size_bytes": 87349,
+        "sha256": "f688b2cd431551c36168366d24b5b7b1ddaddf2ded24ae4d4746455eac496224",
+        "crc32": 475025000
+      },
+      {
+        "name": "inventory.json",
+        "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-inventory.json",
+        "git_blob": "2c27770f12aa8639ab9c8a9e17ec53b69ea7ed5e",
+        "size_bytes": 761782,
+        "sha256": "a2e6a808b3f71c4770d390e17caaf4727db818712877c2a8690e1a64363798bf",
+        "crc32": 411975941
+      }
+    ],
+    "expanded_bytes": 925131,
+    "downloaded_by": "/root",
+    "complete_zip_size_and_sha256_verified": true,
+    "all_member_crc_length_and_sha256_verified": true,
+    "member_utf8_and_json_read_completely": true,
+    "job_upload_identity_verified": true,
+    "byte_receiving_before_execution_environment_became_offline": true
+  },
+  "job_log": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-job-161237103760.log",
+    "git_blob": "a45b028f866752922aa5e4aca4a79514e8eea2fd",
+    "size_bytes": 185929,
+    "sha256": "2fa0b22eced9151d12372b346ae531285b5966966dfa02d78791942b7744e364"
+  },
+  "source_plan_and_all_67_release_sets_matched": true,
+  "publication": {
+    "registered": 67,
+    "existing": 44,
+    "reused": 7,
+    "verified_releases": 51,
+    "published": 0,
+    "failed": 16,
+    "verified_entries": 839,
+    "verified_distinct_objects": 837,
+    "verified_distinct_bytes": 51272825215,
+    "hub_inventory_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+    "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+    "failures": [
+      {
+        "release_id": "2026-12-27-mtbls9306-raw-originals",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS9306/revision-2/RAW/object-3d024517c8ca67bd.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls9306-raw-remaining",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS9306/revision-2/RAW/object-28b0940ff9a05195.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-03",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-e05337d8af88af5c.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-04",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-b1c23a9a45c43cf6.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-05",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-d8338601551cd4a0.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-06",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "created_cache_file": true,
+                "status": "verified"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-720eb929ed8c58a9.raw"
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-e635b6936f406b14.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 415422916,
+          "newly_fetched_files": 1,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-07",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-07c9fd519e1632b8.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-08",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "errno": 111,
+                "failure_type": "URLError",
+                "reason_type": "ConnectionRefusedError",
+                "retry_delay_seconds": 1,
+                "retry_scheduled": true,
+                "status": "failed"
+              },
+              {
+                "attempt": 2,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-0368adeb1eb973e3.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-09",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-8825c87868d38658.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-10",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "created_cache_file": true,
+                "status": "verified"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-6b4119ed2664d863.raw"
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-f6f5bab0c3c5f13b.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 314821121,
+          "newly_fetched_files": 1,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-11",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-a6578a8c3b6518bf.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-12",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "errno": 111,
+                "failure_type": "URLError",
+                "reason_type": "ConnectionRefusedError",
+                "retry_delay_seconds": 1,
+                "retry_scheduled": true,
+                "status": "failed"
+              },
+              {
+                "attempt": 2,
+                "created_cache_file": true,
+                "status": "verified"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-c7dccb0ea111e18f.raw"
+          },
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "errno": 111,
+                "failure_type": "URLError",
+                "reason_type": "ConnectionRefusedError",
+                "retry_delay_seconds": 1,
+                "retry_scheduled": true,
+                "status": "failed"
+              },
+              {
+                "attempt": 2,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-d4e2f328cbcd0f4e.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 202372004,
+          "newly_fetched_files": 1,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-13",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-22b55c1e3d6501a6.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-14",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-c428b57fd4477395.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-15",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-66fc6da411228739.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      },
+      {
+        "release_id": "2026-12-27-mtbls5430-raw-batch-16",
+        "failure_type": "ReleaseError",
+        "source_fetches": [
+          {
+            "attempts": [
+              {
+                "attempt": 1,
+                "failure_type": "ReleaseError",
+                "retry_scheduled": false,
+                "status": "failed"
+              }
+            ],
+            "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-45ce617d9749c01a.raw"
+          }
+        ],
+        "source_cache_cleanup": {
+          "newly_fetched_bytes": 0,
+          "newly_fetched_files": 0,
+          "removed_bytes": 0,
+          "removed_files": 0,
+          "retained": [],
+          "status": "retained_until_verified"
+        }
+      }
+    ],
+    "complete_files_fetched_in_failed_releases": 3,
+    "complete_bytes_fetched_in_failed_releases": 932616041,
+    "failure_cause_limit": "Generic ReleaseError does not identify the precise cause of each failure. The separately proposed short-EOF correction has source and synthetic test justification; it is not proof that all sixteen historical failures were short responses.",
+    "other_output_publication": "Zero new registered input releases does not imply no downstream output or catalogue publication."
+  },
+  "finite_pmc_existing_originals": {
+    "files": [
+      {
+        "source_id": "PMC6563188",
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+        "size_bytes": 92224,
+        "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+        "observed_status": "verified",
+        "verification_method": "lfs_sha256",
+        "observed_hash": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+        "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3"
+      },
+      {
+        "source_id": "PMC8618272",
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+        "size_bytes": 62439,
+        "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+        "observed_status": "verified",
+        "verification_method": "lfs_sha256",
+        "observed_hash": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+        "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3"
+      },
+      {
+        "source_id": "PMC8473211",
+        "release_id": "2026-12-25-pmc-supplements",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+        "size_bytes": 1985647,
+        "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+        "observed_status": "verified",
+        "verification_method": "lfs_sha256",
+        "observed_hash": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+        "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3"
+      }
+    ],
+    "total_bytes": 2140310,
+    "meaning": "Actual immutable inventory reports the same three complete original-file LFS identities. This record performs no new original request and does not activate the proposed finite scope."
+  },
+  "fixed_sources": {
+    "count": 18,
+    "complete": false,
+    "sources": [
+      {
+        "source_id": "PMC6563188",
+        "status": "partially_archived",
+        "qualified_files": 1,
+        "verified_files": 1,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PMC8618272",
+        "status": "partially_archived",
+        "qualified_files": 1,
+        "verified_files": 1,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD041548",
+        "status": "partially_archived",
+        "qualified_files": 2,
+        "verified_files": 2,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PRJNA855360",
+        "status": "partially_archived",
+        "qualified_files": 1,
+        "verified_files": 1,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "MTBLS9306",
+        "status": "transfer_failed",
+        "qualified_files": 70,
+        "verified_files": 10,
+        "unverified_selections": 60
+      },
+      {
+        "source_id": "MTBLS5430",
+        "status": "transfer_failed",
+        "qualified_files": 178,
+        "verified_files": 14,
+        "unverified_selections": 164
+      },
+      {
+        "source_id": "PMC8473211",
+        "status": "partially_archived",
+        "qualified_files": 1,
+        "verified_files": 1,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PMC9503785",
+        "status": "partially_archived",
+        "qualified_files": 1,
+        "verified_files": 1,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "10.1021/pr101208f",
+        "status": "rights_hold",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD016503",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD021561",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD021060",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD056368",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD040300",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD066016",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD057613",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PXD073641",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      },
+      {
+        "source_id": "PMC13480627",
+        "status": "inventory_pending",
+        "qualified_files": 0,
+        "verified_files": 0,
+        "unverified_selections": 0
+      }
+    ]
+  },
+  "independent_review": {
+    "reviewer": "/root/t07_next_ready",
+    "source_and_receipt_content_and_actual_job_log_review_completed": true,
+    "independent_fresh_zip_byte_verification": false,
+    "limitation": "The independent reviewer inspected all retained JSON bodies and actual job/upload metadata and logs. The execution environment became unavailable before a second full ZIP/CRC read."
+  },
+  "limits": {
+    "original_payload_requests_by_root": 0,
+    "project_or_test_execution_by_root": false,
+    "new_publication_by_this_record": false,
+    "scope_adoption": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  }
+}

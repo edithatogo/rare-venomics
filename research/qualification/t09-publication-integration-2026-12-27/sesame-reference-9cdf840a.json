@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "record_type": "unchanged_reference_transport_retry_receiving",
+  "repository": "edithatogo/rare-venomics",
+  "run_id": 52129649427,
+  "run_attempt": 2,
+  "job_id": 161194508694,
+  "candidate_head": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+  "evaluation_merge": "e4ea87c2c499c35c42163a1f862642418f967888",
+  "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127",
+  "base": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+  "previous_failure_record": "research/qualification/t09-publication-integration-2026-12-27/sesame-reference-9cdf-attempt1.json",
+  "source_or_tolerances_changed": false,
+  "artifact": {
+    "id": 17985295601,
+    "artifact_bytes": 39988,
+    "artifact_sha256": "22b8a9ffc7d955f9758b1fe54697f67fa6f8f8fa8e78c109c5410e75b1b611f5",
+    "member_count": 8,
+    "expanded_bytes": 375101,
+    "members": [
+      {
+        "path": "native-build.log",
+        "size_bytes": 27387,
+        "crc32_unsigned": 1043301887,
+        "sha256": "026501466ce84bc9440fdcb5da89e7e85aa68478799603367faee8ff3038e5b4"
+      },
+      {
+        "path": "serial-install.log",
+        "size_bytes": 52993,
+        "crc32_unsigned": 2454673059,
+        "sha256": "10aef18ef4e3ed9a79dcc59bdf8740608c2bedcff1698d457a26a35d1b184de8"
+      },
+      {
+        "path": "runtime-install.log",
+        "size_bytes": 19467,
+        "crc32_unsigned": 2260241432,
+        "sha256": "b04ce832f95ff3de3dbf5a76a9f7e97f0e71b2aa1951cc8d0808cd331cfdfbbe"
+      },
+      {
+        "path": "source-hashes.json",
+        "size_bytes": 945,
+        "crc32_unsigned": 887819017,
+        "sha256": "489e159878235d6723caa4720ce5fe9ddfc6aa845483151e10c88488dce09995"
+      },
+      {
+        "path": "stage-input-output-sha256.txt",
+        "size_bytes": 258,
+        "crc32_unsigned": 2930632104,
+        "sha256": "0f8e292dbbc4e2c4c581707bd5d862e2504f4ff25d36d0e9206594f1fe7a1259"
+      },
+      {
+        "path": "technical-arrays/python-profile.json",
+        "size_bytes": 60932,
+        "crc32_unsigned": 1792171673,
+        "sha256": "b3ff468389bd696b6c322a67b5cd5cf3e62d7a08413165053237cb8b49e07f6d"
+      },
+      {
+        "path": "technical-arrays/receipt.json",
+        "size_bytes": 209702,
+        "crc32_unsigned": 3256963848,
+        "sha256": "07bd9402f8030639c9acafa884e537dd29e33e08212620453de04e7484297b9c"
+      },
+      {
+        "path": "transport-tests.log",
+        "size_bytes": 3417,
+        "crc32_unsigned": 3080058349,
+        "sha256": "c7d907c9c3ccb99de7bd617481ed49fbd5302d3dcf68be5a5d00c0aecef1f523"
+      }
+    ]
+  },
+  "source_hashes": {
+    "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+    "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+    "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+    "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+    "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+    "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+    "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+    "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+    "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+    "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5",
+    "preprocessCore_1.72.0.tar.gz": "4472052371147cfbf91d223eb15f3b030d236de9b4bba6b58a205c368d53884d"
+  },
+  "receipt_summary": {
+    "schema_version": 1,
+    "scope": "two_frozen_public_GM12878_technical_arrays_only",
+    "status": "passed",
+    "scientific_admission": false,
+    "production_admission": false,
+    "raw_rehosting": false,
+    "per_probe_values_retained": false,
+    "parity_accepted": false,
+    "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "supplementary_contract_sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+    "github_run_id": "52129649427",
+    "github_run_attempt": "2",
+    "source_revision": "e4ea87c2c499c35c42163a1f862642418f967888",
+    "full_families_validated": true,
+    "numerical_comparison_passed": true,
+    "python_profile_sha256": "b3ff468389bd696b6c322a67b5cd5cf3e62d7a08413165053237cb8b49e07f6d",
+    "elapsed_seconds": 814.484215
+  },
+  "receiver": "/root",
+  "method": "Complete bounded artifact received and all eight members hashed and CRC-checked in RAM; the full technical receipt was parsed as data.",
+  "limits": {
+    "only_existing_frozen_public_technical_arrays": true,
+    "new_source_qualification": false,
+    "publication": false,
+    "scientific_admission": false,
+    "production_admission": false,
+    "parity_accepted": false
+  }
+}

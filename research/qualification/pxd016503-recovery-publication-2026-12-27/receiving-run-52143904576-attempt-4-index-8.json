@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_independent_retry_receiving",
+  "status": "independently_received_failed_retry",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "repository": "edithatogo/rare-venomics",
+  "source_id": "PXD016503",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "git_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "run": {
+    "id": 52143904576,
+    "attempt": 4,
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+    "created_at": "2026-12-27T17:18:33Z",
+    "updated_at": "2026-12-27T18:00:02Z",
+    "metadata_identity": {
+      "representation": "received connector JSON text encoded as UTF-8",
+      "size_bytes": 13591,
+      "sha256": "facbd0675c9a7df0779593924ff36136184c1542819d45e33d4670d25e74bf68"
+    }
+  },
+  "job": {
+    "id": 161254199662,
+    "name": "Receive fixed Bronze source metadata (8)",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_id": 52143904576,
+    "metadata_identity": {
+      "representation": "compact JSON serialization of the received requested-job projection",
+      "size_bytes": 1326,
+      "sha256": "cdfb0a2db85ae35e2af5c36167a8f43a4c473b22f64688d234a4c08ec292a9b5"
+    }
+  },
+  "artifact": {
+    "id": 17991766185,
+    "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-4-pxd016503-8",
+    "size_bytes": 27680,
+    "sha256": "a5975a7c9895e10d8c452f194358002452f4786350db68fbbdeec1e94e6b5026",
+    "member_count": 1,
+    "expanded_bytes": 150110
+  },
+  "receipt": {
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-4-index-8.json",
+    "git_blob": "386667811e748862d7ff3f3c79c2725c4b2a3200",
+    "size_bytes": 150110,
+    "sha256": "dd1d562b1fc2e4ae1ac5c5f2aece3eb321d6837f7d88c181fb5c790c6c0a3b70",
+    "crc32": 2614002391,
+    "member_name": "bronze-source-inventory-receipt.json"
+  },
+  "upload_step": {
+    "conclusion": "success",
+    "actual_id_size_and_sha256_match": true,
+    "evidence": {
+      "representation": "received_job_log_text_encoded_as_utf8",
+      "size_bytes": 25513,
+      "sha256": "50f8a7ea9dcfe64156755df010e49e1e25b893f653ffb9c106b1526ed8107235"
+    }
+  },
+  "source_basis": {
+    "qualification_source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "source_bindings": {
+      ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+      "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+      "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+      "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+      "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+      "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+      "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+      "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+      "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+    },
+    "all_fourteen_bindings_match_actual_b800_tree": true,
+    "source_before_validated": true,
+    "source_after_validated": true,
+    "native_exit_code": 0,
+    "native_timed_out": false,
+    "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "complete_primary_response_count": 7,
+    "not_enumerated_source_count": 11,
+    "pinned_project_and_files_responses_match": true,
+    "original_twelve_declarations_and_selected_index_match": true
+  },
+  "recovery": {
+    "attempts": [
+      {
+        "declared_bytes": 42456534,
+        "download_attempted": true,
+        "error_code": "payload_short_response",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 28063763,
+        "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+        "source_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 480,
+            "number": 1,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          },
+          {
+            "elapsed_milliseconds": 22546,
+            "number": 2,
+            "outcome": "short_response",
+            "received_bytes": 28063763,
+            "response_content_length": 42456534,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 28063763
+      }
+    ],
+    "contents_reviewed": false,
+    "contract_sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "data_contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "disclosure_approved": false,
+    "full_source_backup_complete": false,
+    "indexed_objects": 12,
+    "object_index": 8,
+    "provider_checksum_algorithm_explicit": false,
+    "publication": false,
+    "qualified_bytes": 0,
+    "qualified_count": 0,
+    "record_type": "fixed_pxd016503_object_recovery",
+    "scientific_admission": false,
+    "selected_count": 1,
+    "source_id": "PXD016503",
+    "status": "failed"
+  },
+  "companion": {
+    "computed_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+    "contents_reviewed": false,
+    "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "declared_bytes": 1330,
+    "declared_md5_matches": true,
+    "disclosure_approved": false,
+    "download_attempted": true,
+    "file_bytes_at_cleanup": 1330,
+    "full_source_backup_complete": false,
+    "observed_bytes": 1330,
+    "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+    "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+    "publication": false,
+    "scientific_admission": false,
+    "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+    "source_checksum_algorithm": "MD5",
+    "source_file_credit": 0,
+    "source_id": "PXD016503",
+    "source_selection_verified": true,
+    "status": "qualified",
+    "temporary_object_removed": true,
+    "transfer_attempts": [
+      {
+        "number": 1,
+        "received_bytes": 1330
+      }
+    ],
+    "transferred_bytes": 1330
+  },
+  "cleanup": {
+    "raw_metadata_cleanup_complete": true,
+    "temporary_originals_cleanup_complete": true
+  },
+  "preceding_history": {
+    "commit": "426ef8da0c3908843fc29505fed64e357a08908b",
+    "initial_receiving": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-run-52143904576-attempt-1.json",
+      "git_blob": "72d16b8be2ff67a3403218a960f1cf0de932c54f",
+      "size_bytes": 58413,
+      "sha256": "9393933db804b0f45f2c22d0f8f7dd2b5623fd7c5992d7f6ee1f798ff88c0772"
+    },
+    "same_index_failed_receipt": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-8.json",
+      "git_blob": "71c23f62e07eaa594eae6f5ce47b092f884882ba",
+      "size_bytes": 150053,
+      "sha256": "3420ab228564bd6ad5a27862ad3b551ba4990e1bb2b2e01abbe6003168e20188",
+      "crc32": 1257298748,
+      "member_name": "bronze-source-inventory-receipt.json"
+    },
+    "all_preceding_receipts_and_decisions_unchanged": true
+  },
+  "method": {
+    "complete_archive_and_member_sizes_sha256_crc32_verified": true,
+    "actual_completed_run_job_upload_attribution_verified": true,
+    "exact_source_contract_native_metadata_readme_and_retry_joins_verified": true,
+    "raw_receipt_remote_readback_exact": true,
+    "local_repository_or_dataset_files_created": false,
+    "project_or_test_execution": false,
+    "original_requests_by_reviewer": 0
+  },
+  "scope": {
+    "received_job_indices": [
+      8
+    ],
+    "actual_run_attempt": 4,
+    "carried_forward_jobs_are_not_new_execution_evidence": true,
+    "other_jobs_or_later_attempts_received_here": false,
+    "previously_received_successful_indices_retained": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "new_qualified_object_count": 0,
+    "new_qualified_bytes": 0,
+    "all_twelve_data_objects_qualified": false
+  },
+  "interpretation": "The explicit index 8 retry failed. Its first request ended with a zero-byte transport error; its second HTTP200 response ended short. Both transfer observations and the original failed receipt are retained, with zero data qualification credit. README success does not qualify the incomplete data object. Copied status rows in this run attempt are not new execution evidence.",
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_fixed_qualification_receiving",
+  "kind": "iprox-head",
+  "run_id": 52143904576,
+  "run_attempt": 1,
+  "job_id": 161238977831,
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "artifact": {
+    "id": 17989986931,
+    "size_bytes": 3838,
+    "sha256": "d961bec1ec659b3adbc7570e9ad84e25a264ef1b8f8ad16806bdf1a81e3b1668",
+    "member_count": 1,
+    "expanded_bytes": 25272,
+    "members": [
+      {
+        "path": "proteomexchange-source-inventory-receipt.json",
+        "size_bytes": 25272,
+        "sha256": "1536c1f4ad5dc027a34e3018fba2b288205c6a1d89f5276e1d2278929dc011ca",
+        "crc32": 3906012198
+      }
+    ],
+    "every_member_crc32_and_sha256_verified": true,
+    "exact_job_upload_identity_matched": true
+  },
+  "source_map": {
+    "paths": 13,
+    "canonical_map_sha256": "10645618235c22db68cc6c979167981f6884844aa58edc87a535ee4203b69a50",
+    "source_sha256": {
+      ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-implementation-review.json": "feb7441fea170197428e5109dae0f347e103bd542d39fcb457c8475871e14156",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+      "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733",
+      "research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json": "719345a0874cef9fb2bcf55901c589d03bc8aaa745d0ec3470e5bbd12a28deb0",
+      "research/qualification/pxd040300-source-review-2026-12-27/review.json": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+      "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+      "scripts/proteomexchange_source_inventory.py": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f",
+      "scripts/tests/test_proteomexchange_source_inventory.py": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179",
+      "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    }
+  },
+  "outcome": {
+    "job_conclusion": "failure",
+    "exit_code": 1,
+    "receipt_status": "metadata_headers_partial",
+    "metadata_get_requests": 1,
+    "metadata_size_bytes": 7161,
+    "metadata_sha256": "637acc07939bfe7a6d45cfd1f721b0d2e47810ad4deb7f19c19bc008f6dd85b0",
+    "head_requests": 33,
+    "head_successful_sizes": 0,
+    "held_size_count": 33,
+    "failures": {
+      "URLError": 33
+    },
+    "underlying_transport_cause": "not exposed by existing bounded receipt; no TLS, DNS or provider cause inferred",
+    "original_body_bytes": 0,
+    "xml_companion": "unlocated",
+    "search_display_oversize_hold": true,
+    "elapsed_seconds": 35.126013
+  },
+  "reviewer": "/root",
+  "independent_review": "pending",
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

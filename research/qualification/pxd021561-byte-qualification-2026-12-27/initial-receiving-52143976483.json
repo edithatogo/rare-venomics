@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd021561_initial_grouped_qualification_receiving",
+  "status": "historical_failure_received",
+  "source_id": "PXD021561",
+  "scope": "Receive the actual failed grouped producer, its complete projected receipt and job log. Preserve zero byte-qualified originals; this record does not admit a release or approve another execution.",
+  "reviewer": "/root/t09_candidate_review",
+  "record_date": "2026-12-27",
+  "actual_run": {
+    "repository": "edithatogo/rare-venomics",
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "run_id": 52143976483,
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "source_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-27T17:19:06Z",
+    "updated_at": "2026-12-27T17:34:33Z",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143976483"
+  },
+  "actual_job": {
+    "job_id": 161239199872,
+    "name": "Receive fixed Bronze source metadata (-1)",
+    "conclusion": "failure",
+    "started_at": "2026-12-27T17:19:10Z",
+    "completed_at": "2026-12-27T17:34:32Z",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143976483/job/161239199872",
+    "exact_main_checkout_step": "success",
+    "native_toolchain_step": "success",
+    "receive_step": "failure",
+    "receive_exit_code": 1,
+    "upload_step": "success",
+    "selectors": {
+      "qualify_pxd021561_bytes": true,
+      "qualify_pxd016503_bytes": false,
+      "recover_pxd016503_bytes": "disabled",
+      "recovery_object": -1
+    }
+  },
+  "artifact": {
+    "artifact_id": 17990840570,
+    "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143976483-1",
+    "created_at": "2026-12-27T17:34:30Z",
+    "expires_at": "2027-01-10T17:34:29Z",
+    "archive_size_bytes": 30278,
+    "archive_sha256": "879462c991bb27c5a229c90b2a4722ff0d08498099a0191f46d11771db3437df",
+    "provider_digest": "sha256:879462c991bb27c5a229c90b2a4722ff0d08498099a0191f46d11771db3437df",
+    "upload_log_id_size_sha256_match": true,
+    "member_count": 1,
+    "expanded_size_bytes": 173442,
+    "members": [
+      {
+        "path": "bronze-source-inventory-receipt.json",
+        "size_bytes": 173442,
+        "compressed_size_bytes": 30092,
+        "sha256": "525192eb1a2445dca5dbc5ce2bb4c4fe4ec08d8646490cfa695508feea80a325",
+        "crc32": "d683cded",
+        "declared_crc32": "d683cded",
+        "compression_method": 8
+      }
+    ],
+    "all_member_sizes_crc32_sha256_verified": true,
+    "receiving_method": "Bounded standard-library HTTPS read of the connector-materialized Actions archive into memory; every ZIP member streamed in memory for declared-size, SHA256 and CRC32 verification. No extraction or local files.",
+    "bounds": {
+      "archive_bytes": 16777216,
+      "member_count": 256,
+      "member_bytes": 16777216,
+      "expanded_bytes": 83886080
+    },
+    "rejected_member_features": [
+      "duplicate names",
+      "absolute paths",
+      "parent traversal",
+      "backslashes",
+      "NUL paths",
+      "encryption",
+      "symlinks",
+      "compression other than stored or deflate"
+    ],
+    "unreceived_sibling_artifacts": "The discovery-plan artifact was listed but not downloaded; receiving is scoped to the failed qualification job."
+  },
+  "retained_evidence": {
+    "producer_receipt": {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/initial-receipt-52143976483.json",
+      "git_blob": "762ba59fe0ba00bea09b74f1c2d6274e88160a3f",
+      "size_bytes": 173442,
+      "sha256": "525192eb1a2445dca5dbc5ce2bb4c4fe4ec08d8646490cfa695508feea80a325"
+    },
+    "decoded_job_log": {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/initial-job-161239199872.log",
+      "git_blob": "0304cdecfa74cc27efb2c37bcb02460ff07784aa",
+      "size_bytes": 25471,
+      "sha256": "8ba0c1bf85ddd2324e21af35ad124b363b6a947ee53b84159c346ed56a11c375"
+    },
+    "raw_receipt_and_log_remote_readback_verified": true
+  },
+  "source_verification": {
+    "revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "source_binding_count": 13,
+    "canonical_source_bindings_sha256": "dafd7e7cd63e812b4a84ee5c7e3f573b3b525956570e17aaa27523fbbb05e311",
+    "canonicalization": "UTF-8 JSON of the receipt source_bindings object, recursively sorted object keys, compact separators, no newline.",
+    "bindings": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+        "size_bytes": 22984,
+        "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+      },
+      {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+        "size_bytes": 1235,
+        "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+      },
+      {
+        "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+        "size_bytes": 22422,
+        "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+        "size_bytes": 1970,
+        "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+      },
+      {
+        "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+        "size_bytes": 9229,
+        "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+      },
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "size_bytes": 23240,
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+        "size_bytes": 42766,
+        "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+      },
+      {
+        "path": "scripts/acquisition_batch.py",
+        "git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+        "size_bytes": 31797,
+        "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+      },
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+        "size_bytes": 79662,
+        "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+      },
+      {
+        "path": "tools/catalogue/Cargo.lock",
+        "git_blob": "89ace256d32e0abdbf751b39fc32d6d8485abe08",
+        "size_bytes": 43571,
+        "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794"
+      },
+      {
+        "path": "tools/catalogue/Cargo.toml",
+        "git_blob": "28dfd2c595c710c3d3775848a96b9e85bff075ea",
+        "size_bytes": 501,
+        "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b"
+      },
+      {
+        "path": "tools/catalogue/src/lib.rs",
+        "git_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+        "size_bytes": 12028,
+        "sha256": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450"
+      },
+      {
+        "path": "tools/catalogue/src/main.rs",
+        "git_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+        "size_bytes": 14304,
+        "sha256": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+      }
+    ],
+    "all_receipt_digests_match_exact_historical_source_blobs": true,
+    "all_blobs_match_historical_tree_modes_and_types": true,
+    "receipt_run_attempt_revision_match": true,
+    "actual_workflow_selectors_match_log": true,
+    "before_after_evidence": {
+      "explicit_receipt_booleans_present": false,
+      "checkout_step_verified": true,
+      "producer_control_flow_observation": "The exact historical main function requires the fixed hosted/current-main context before enumeration and again after qualification. Its outer exception path would replace status with failed and fixed_metadata_boundary_failed. The actual receipt retained fixed_native_subset_enumerated with no outer failure; the exit code is explained by the nested incomplete qualification. Successful producer boundary checks are inferred from this reviewed normal control flow, not invented explicit receipt fields."
+    }
+  },
+  "native_metadata": {
+    "status": "fixed_native_subset_enumerated",
+    "native_exit_code": 0,
+    "native_timed_out": false,
+    "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "native_registry_sha256": "290126fd6b0087d54432b755213cab45fbdcf6a63ee4afd0277f1af507389ab1",
+    "complete_primary_response_count": 7,
+    "not_enumerated_source_count": 11,
+    "pxd021561_indexed_count": 32,
+    "qualification_selected_count": 34,
+    "indexed_and_checksum_scope": "The fixed contract joins 32 indexed metadata rows and two separately declared provider manifests; all 34 ordered IDs, sizes, roles, categories and explicit MD5 declarations match the received attempts.",
+    "qualification_metadata_responses": [
+      {
+        "cache_reused": false,
+        "redirect_observed": false,
+        "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1",
+        "size_bytes": 6036,
+        "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561"
+      },
+      {
+        "cache_reused": false,
+        "redirect_observed": false,
+        "sha256": "170f6d2e2656ba9e0d16922205fbe66c1579ca8919c1656ce9ad2aab61b91dcb",
+        "size_bytes": 37512,
+        "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561/files/all"
+      }
+    ],
+    "checksum_inventory_response": {
+      "cache_reused": false,
+      "redirect_observed": false,
+      "sha256": "02d24dc8afcada27f0176bde9eef9e02b8440853ce6d086bf16fb2ea0ccda38f",
+      "size_bytes": 2487,
+      "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021561",
+      "wire_bytes_verified": true
+    },
+    "metadata_response_join_matches_native_record": true,
+    "metadata_transfer_attempts": [
+      {
+        "number": 1,
+        "received_bytes": 2487
+      }
+    ],
+    "metadata_transferred_bytes": 2487,
+    "source_selection_verified": true,
+    "native_selection_sha256": "0997a996b84b0eac0b210a52ea55c4b0ce55d4610ee4572a1ea23e58b5acbb78",
+    "contract": {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    "source_review_scope": {
+      "project_selection": {
+        "accession": "PXD021561",
+        "license": "Creative Commons Public Domain (CC0)",
+        "organisms": [
+          {
+            "@type": "CvParam",
+            "cvLabel": "NEWT",
+            "accession": "NEWT:320549",
+            "name": "Bothrops alcatraz"
+          }
+        ]
+      },
+      "rights": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+        "label": "Creative Commons Public Domain (CC0)",
+        "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+        "human_clinical_source": false,
+        "cohort_class": "venom_only"
+      },
+      "qualification_contents_reviewed": false,
+      "qualification_disclosure_approved": false,
+      "native_license_label_null_is_projection_only": true
+    }
+  },
+  "qualification": {
+    "status": "incomplete",
+    "selected_count": 34,
+    "selected_bytes": 5325693582,
+    "qualified_count": 0,
+    "qualified_bytes": 0,
+    "download_attempted": 7,
+    "unattempted": 27,
+    "transfer_attempt_count": 10,
+    "transferred_bytes": 555593477,
+    "size_mismatch_count": 4,
+    "unexpected_error_count": 1,
+    "attempted_timeout_count": 2,
+    "unattempted_timeout_count": 27,
+    "observed_sha256_count": 0,
+    "computed_md5_count": 0,
+    "all_temporary_objects_removed": true,
+    "groups": [
+      {
+        "group_id": "group-01",
+        "selected_count": 23,
+        "selected_bytes": 2597537052,
+        "download_attempted": 6,
+        "unattempted": 17,
+        "qualified_count": 0,
+        "qualified_bytes": 0,
+        "transfer_attempt_count": 9,
+        "transferred_bytes": 179154693,
+        "error_counts": {
+          "payload_size_mismatch": 4,
+          "unexpected_error": 1,
+          "payload_time_budget": 18
+        },
+        "all_temporary_objects_removed": true
+      },
+      {
+        "group_id": "group-02",
+        "selected_count": 11,
+        "selected_bytes": 2728156530,
+        "download_attempted": 1,
+        "unattempted": 10,
+        "qualified_count": 0,
+        "qualified_bytes": 0,
+        "transfer_attempt_count": 1,
+        "transferred_bytes": 376438784,
+        "error_counts": {
+          "payload_time_budget": 11
+        },
+        "all_temporary_objects_removed": true
+      }
+    ],
+    "selected_role_counts": {
+      "community_metadata": 1,
+      "indexed_metadata": 1,
+      "provider_manifest": 2,
+      "raw_original": 21,
+      "search_original": 9
+    },
+    "attempted_object_outcomes": [
+      {
+        "declared_bytes": 530636432,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 16639761,
+        "observed_bytes": 16639761,
+        "opaque_object_id": "0c305619341509ddeebbd3c552627ebd34474930b9441c6db216c1eede1144e5",
+        "role": "raw_original",
+        "source_checksum": "874fcbfe009f5153b79d337397677adf",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 16639761
+          }
+        ],
+        "transferred_bytes": 16639761
+      },
+      {
+        "declared_bytes": 401136910,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 3935761,
+        "observed_bytes": 3935761,
+        "opaque_object_id": "d4b79e8ccfa7856ca628d6a6d869614fcbb6ed8f40a2c325d34c9418145787e5",
+        "role": "raw_original",
+        "source_checksum": "b13eaf372e3109791f15e8037afa12e0",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 0
+          },
+          {
+            "number": 2,
+            "received_bytes": 3935761
+          }
+        ],
+        "transferred_bytes": 3935761
+      },
+      {
+        "declared_bytes": 347635010,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 38535761,
+        "observed_bytes": 38535761,
+        "opaque_object_id": "e3a245581f991751434505093730f4b6d62f7ccc54ff5e0e43d630720e7e7ab0",
+        "role": "raw_original",
+        "source_checksum": "1ae17402a9b2004ab1c45c29176fe895",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 38535761
+          }
+        ],
+        "transferred_bytes": 38535761
+      },
+      {
+        "declared_bytes": 239715546,
+        "download_attempted": true,
+        "error_code": "unexpected_error",
+        "failure_stage": "deposit_measurement",
+        "opaque_object_id": "167961a9458794f26393eb3b8c4344c3d839d2e51e65b9c49fa58ba453c4fc8f",
+        "role": "raw_original",
+        "source_checksum": "6a8c8eb716f578427490602ee527b36d",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 0
+          },
+          {
+            "number": 2,
+            "received_bytes": 0
+          }
+        ],
+        "transferred_bytes": 0
+      },
+      {
+        "declared_bytes": 216111588,
+        "download_attempted": true,
+        "error_code": "payload_size_mismatch",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 69711762,
+        "observed_bytes": 69711762,
+        "opaque_object_id": "025749c1423cc8ca8aa6afff373e3a866339f9aae8aa0931e7770b417e59b3bf",
+        "role": "raw_original",
+        "source_checksum": "f0e69cdf0ffc00ce717da76a73b623ba",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 69711762
+          }
+        ],
+        "transferred_bytes": 69711762
+      },
+      {
+        "declared_bytes": 207208878,
+        "download_attempted": true,
+        "error_code": "payload_time_budget",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 50331648,
+        "opaque_object_id": "06c56c91928de9eb2499dd10561d1499c3dceeb2e75146b315043538803c8a3e",
+        "role": "raw_original",
+        "source_checksum": "257efbb970a27c05a53ae319771fa8fb",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 0
+          },
+          {
+            "number": 2,
+            "received_bytes": 50331648
+          }
+        ],
+        "transferred_bytes": 50331648
+      },
+      {
+        "declared_bytes": 512548362,
+        "download_attempted": true,
+        "error_code": "payload_time_budget",
+        "failure_stage": "deposit_measurement",
+        "file_bytes_at_cleanup": 376438784,
+        "opaque_object_id": "c3cd8302ac0786ef0a2e23b96dfda0b5bf9b1f8a58937e965db4229af9e02fcd",
+        "role": "raw_original",
+        "source_checksum": "2ea8f23ec1992e464271888cf12cd869",
+        "source_checksum_algorithm": "MD5",
+        "source_file_category": "RAW",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 376438784
+          }
+        ],
+        "transferred_bytes": 376438784
+      }
+    ],
+    "limits": {
+      "max_group_bytes": 4000000000,
+      "max_object_bytes": 530636432,
+      "max_metadata_bytes": 16384,
+      "reserve_bytes": 2000000000,
+      "qualification_timeout_seconds": 900,
+      "group_timeout_seconds": 420,
+      "object_timeout_seconds": 420,
+      "metadata_timeout_seconds": 60,
+      "retries": 1
+    },
+    "producer_uses_exact_size_restart": false,
+    "observed_failure": "Four returned temporary files were shorter than their exact declared sizes. One attempted object received only the safe unexpected_error code. Two further attempted objects reached the group time budget; the other 27 were not attempted after their group budgets. No object reached accepted size plus SHA256 plus declared-MD5 verification.",
+    "causal_limit": "The receipt does not identify the underlying network or server reason for the short files or unexpected_error. No provider throttling, DNS, TLS or other transport diagnosis is inferred.",
+    "original_byte_credit": 0,
+    "declared_md5_verifications": 0,
+    "partial_transfer_bytes_are_not_qualified_bytes": true,
+    "producer_started_at_utc": "2026-12-27T17:19:25.013153+00:00",
+    "producer_completed_at_utc": "2026-12-27T17:34:29.118829+00:00"
+  },
+  "cleanup": {
+    "raw_metadata_cleanup_complete": true,
+    "temporary_originals_cleanup_complete": true,
+    "qualification_metadata_cleanup_complete": true,
+    "all_34_temporary_object_removed_flags": true,
+    "local_artifact_extraction": false,
+    "original_requests_by_receiver": false
+  },
+  "independent_receipt_projection_review": {
+    "reviewer": "/root/t09_scope_review",
+    "scope": "Fetched and rehashed the exact retained producer receipt, then checked 0/34, metadata closure, seven attempted rows, four short-size failures, two time-budget failures, one opaque unexpected error and cleanup. This does not claim a second independent ZIP download or log/source verification.",
+    "decision": "agrees_with_retained_receipt_projection"
+  },
+  "disposition": {
+    "historical_failure_preserved": true,
+    "complete_selected_source_qualification": false,
+    "eligible_originals_still_require_new_source_bound_complete_receiving": true,
+    "unchanged_bulk_retry_authorized_by_this_record": false,
+    "source_contract_changed": false,
+    "branch_or_ref_changed": false,
+    "workflow_dispatched": false,
+    "publication": false,
+    "publication_verified": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false,
+    "contents_reviewed": false,
+    "disclosure_approved": false,
+    "provider_errors_disclosed": false,
+    "filename_and_locations_disclosed": false
+  },
+  "next_source_work": {
+    "status": "separate_inactive_preparation_owned_by_root_and_scope",
+    "boundary": "Any granular successor must retain this failed grouped dialect as zero-credit history, the fixed 34 declarations and ordinary source/size/MD5/cleanup guards. A complete 34-index aggregate and separately reviewed final-source admission are required; this receiving record does not itself approve the implementation or its execution."
+  }
+}

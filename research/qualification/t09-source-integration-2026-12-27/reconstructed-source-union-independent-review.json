@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_reconstructed_t09_source_union_review",
+  "status": "approved_for_inactive_serial_integration_and_hosted_validation",
+  "reviewer": "/root/t09_candidate_review",
+  "reviewed_on": "2026-12-27",
+  "reviewed_commit": "101d35d9aa831ae86a7a7580944ee9605b5fc46d",
+  "reviewed_tree": "6163e7994e38e07ba236e017861bc9b51220bff0",
+  "ordered_parents": [
+    "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4"
+  ],
+  "source_manifest": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/reconstructed-source-union.json",
+    "git_blob": "a989a8b356e06b5d82da0e426e6210cb7b10ae4a",
+    "size_bytes": 48342,
+    "sha256": "2bfae9913cff7ccaf3c2b9880288505a915f10049cfd3b30bd7844ff6c5f8ccb"
+  },
+  "base": {
+    "commit": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "leaf_count": 3849
+  },
+  "decision_scope": "Independent preservation review of the already source-reviewed inactive preparations. This verifies the exact union, its immutable contribution identities and all retained bytes; it does not replace the constituent functional reviews or grant execution, original-byte, publication or scientific acceptance.",
+  "methods": [
+    "Fetched the union commit, complete recursive tree and pinned source manifest through the repository connector.",
+    "Fetched all eight non-base contribution commits and their complete recursive trees, verifying their declared tree and ordered-parent identities.",
+    "Fetched and independently rehashed all 90 unique UTF-8 source blobs covering 91 source paths; checked byte lengths, SHA256, Git blob, file mode and type against the manifest and union tree.",
+    "Reconstructed the complete final tree independently from b800, the immutable qualification/caller/document/diagnostic/ACS contribution deltas, the three separately approved evidence blobs and the manifest.",
+    "Compared all unchanged b800 leaves, including Conductor, SAST, active pipeline/coverage, historical receipts and unrelated main changes."
+  ],
+  "contribution_envelopes": {
+    "base": {
+      "commit": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+      "parents": [
+        "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc"
+      ]
+    },
+    "qualification_base": {
+      "commit": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127",
+      "parents": [
+        "dc18b7c524b984ce6cd702c29a4020415bf66e5f"
+      ]
+    },
+    "qualification_tip": {
+      "commit": "f942c2c6652affc8360956fc6ec7a86076af63af",
+      "tree": "ec9e085a00ccca708bef815b2cbc6ce09d16c42c",
+      "parents": [
+        "dfc9c9bd8937bab71f5bcda52b2e0d8a68f20d18"
+      ]
+    },
+    "caller_tip": {
+      "commit": "724dbf354c52036bd971a18eba5c102acd37d7aa",
+      "tree": "b8bd5dd2ee4d4929cb9a78a27a5a5eedea027ed8",
+      "parents": [
+        "5a80132dcd722d366f7aaa282a34017e41e8f9c5"
+      ]
+    },
+    "pmc_docs": {
+      "commit": "5cd7ddf46b58404b2b858b86deac35c628f86311",
+      "tree": "3e82b478e8b6a9fde5cc29e3f5539a49ab15cee2",
+      "parents": [
+        "df900bac9dfb1e0843caf541ebadf0a196be9fac"
+      ]
+    },
+    "diagnostic_tip": {
+      "commit": "3d0f31dd2d8948e918e0ab6895e1eb1a64686ca9",
+      "tree": "ca2952a2c2fdf466e08d2fc49f76d1b5ee427c05",
+      "parents": [
+        "f942c2c6652affc8360956fc6ec7a86076af63af"
+      ]
+    },
+    "acs_tip": {
+      "commit": "da5ef5896b080e706340392243cd84b6bb3845af",
+      "tree": "4f2c0c0df2be7e3a5c8cbea287f47d3d80f8d40e",
+      "parents": [
+        "f942c2c6652affc8360956fc6ec7a86076af63af"
+      ]
+    },
+    "pride_receiver": {
+      "commit": "7a5680a492c555d185ab15f8d00ed52d658a84d8",
+      "tree": "bef786703cd64558e08f2cd7d68ce5c4f7f6919c",
+      "parents": [
+        "fe8079f55b90dd623d282cdc0882cb759d8a0559"
+      ]
+    },
+    "pride_prep": {
+      "commit": "fe8079f55b90dd623d282cdc0882cb759d8a0559",
+      "tree": "2d20d24b4a1892ffe941f3bc1f6f405f87075211",
+      "parents": [
+        "4a45b25f0f206709c816ae5d8c6487b9239f8a52"
+      ]
+    }
+  },
+  "exact_assembly": {
+    "qualification_paths": 45,
+    "caller_only_paths": 33,
+    "identical_shared_paths": 29,
+    "older_shared_caller_blobs_not_adopted": [
+      ".github/workflows/reusable-discovery-intake.yml",
+      "scripts/bronze_study_check.py",
+      "scripts/proteomexchange_source_inventory.py",
+      "scripts/tests/test_bronze_study_check.py"
+    ],
+    "pmc_proposal_paths": 3,
+    "root_storage_paths": 1,
+    "root_preparation_review_paths": 1,
+    "diagnostic_source_replacement_paths": 1,
+    "diagnostic_added_test_paths": 1,
+    "diagnostic_review_paths": 1,
+    "acs_added_paths": 6,
+    "acs_replaced_paths": 3,
+    "authorized_shared_replacements": [
+      {
+        "path": "scripts/proteomexchange_source_inventory.py",
+        "prior_blob": "a1cce80e73c6b3aa2adf3fa7e23b8dd5632815db",
+        "final_blob": "a6992a36069afda66ad474067c1c26205138b644",
+        "reason": "typed_diagnostic"
+      },
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "prior_blob": "c9131affba4a8d29c886eb726601c0120caf443f",
+        "final_blob": "500cd5dada2a5e3918e4b4a2d91d1e93f5e06976",
+        "reason": "acs_qualification"
+      },
+      {
+        "path": "scripts/bronze_study_check.py",
+        "prior_blob": "28d0dde56223928bee0987e49fc6357afb2bcb67",
+        "final_blob": "cbfe662c0b231f23f7dcd3a997b42fb971f3c92e",
+        "reason": "acs_qualification"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "prior_blob": "e414ad43d389f85f0d10898f85cd0a4a7ad386f7",
+        "final_blob": "6951d92e2bb10b1355fcde1df63dffa9eaf7a931",
+        "reason": "acs_qualification"
+      }
+    ],
+    "source_paths": 91,
+    "unique_source_blobs": 90,
+    "total_source_bytes": 2723731,
+    "additional_manifest_paths": 1
+  },
+  "tree_result": {
+    "added_paths": 82,
+    "modified_paths": 10,
+    "deleted_paths": 0,
+    "unchanged_base_leaves": 3839,
+    "final_leaves": 3931,
+    "independent_reconstruction_matches_entire_tree": true,
+    "all_blob_mode_type_size_and_sha_bindings_match": true,
+    "source_delta_overlap_with_intervening_b800_changes": 0
+  },
+  "final_shared_source_bindings": [
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "500cd5dada2a5e3918e4b4a2d91d1e93f5e06976",
+      "size_bytes": 45634,
+      "sha256": "9267a058c183816a425918bd6eabae281616fe83d77b05716f864a11641111fc",
+      "mode": "100644",
+      "change": "modified",
+      "base_git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+      "provenance": [
+        "qualification_tip",
+        "acs_qualification"
+      ]
+    },
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "cbfe662c0b231f23f7dcd3a997b42fb971f3c92e",
+      "size_bytes": 103395,
+      "sha256": "2afadca30b4d70cfcbaafa7a653065c0fb2f88eb5c79eebebf2e59c56f225d69",
+      "mode": "100644",
+      "change": "modified",
+      "base_git_blob": "2791f58e9fcfb0040d45878cfdd28052f3c51e95",
+      "provenance": [
+        "qualification_tip",
+        "acs_qualification"
+      ]
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "a6992a36069afda66ad474067c1c26205138b644",
+      "size_bytes": 114098,
+      "sha256": "4ebe7807f86c3481f8e14ec64b8c5a31396a408e1886850147565defc1d466f8",
+      "mode": "100644",
+      "change": "modified",
+      "base_git_blob": "0eba6dc843b83ab87e170132f47371e66f997749",
+      "provenance": [
+        "qualification_tip",
+        "typed_diagnostic"
+      ]
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "976186a4419789c74fc7ffb36424c5755a4eb423",
+      "size_bytes": 129997,
+      "sha256": "35666bb9e7c26838e103117233a99b181ce2e13868f835bc2fffdf4361d31423",
+      "mode": "100644",
+      "change": "modified",
+      "base_git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+      "provenance": [
+        "caller_tip"
+      ]
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/reusable-discovery-intake.yml",
+    "git_blob": "500cd5dada2a5e3918e4b4a2d91d1e93f5e06976",
+    "manual_input_count": 25,
+    "exact_dispatch_input_list_verified": true,
+    "source_equals_reviewed_acs_successor": true,
+    "executed_by_this_review": false
+  },
+  "preserved_current_scope": {
+    "conductor": true,
+    "sast_inventory_and_findings": true,
+    "pipeline_and_registered_inputs": true,
+    "current_archive_coverage": true,
+    "unrelated_main_files": true,
+    "prior_failed_receipts": true,
+    "scientific_admission": true
+  },
+  "excluded_root_owned_integration": [
+    "Historical qualification receiving records other than the explicitly included three-PMC storage receipt",
+    "The later actual PXD016503 file-release decision and its activation records",
+    "Current Conductor package changes",
+    "Current SAST source inventory and coupled T08 pin",
+    "Pipeline, release registrations and active coverage changes"
+  ],
+  "review_outcome": {
+    "concrete_preservation_defects_found": 0,
+    "all_91_source_paths_present": true,
+    "all_90_unique_blobs_read_and_rehashed": true,
+    "all_three_extra_evidence_blob_bindings_exact": true,
+    "pending_preparation_and_receiving_statuses_preserved": true,
+    "source_manifest_assembly_time_review_null_preserved": true,
+    "qualifier_and_receiver_claims_not_promoted": true
+  },
+  "limits": {
+    "project_code_or_tests_executed": false,
+    "formatter_or_scanner_executed": false,
+    "original_payload_or_head_requests": 0,
+    "local_files_or_checkout_created": false,
+    "branch_ref_or_workflow_changed": false,
+    "new_source_review_scope_added": false,
+    "hosted_exact_tree_ci": null,
+    "receiving_main": null,
+    "qualification_source_admission": null,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pmc_raw_predecessor_alternative_contribution",
+  "repository": "edithatogo/rare-venomics",
+  "commit": "3f921f024cfea9e3660a7a11a20ba5aac619a320",
+  "tree": "451016efedea7375476b8881f374692c98cb5a11",
+  "parents": [
+    "b3408ff0971122159aad84e96725546a0fdb4281"
+  ],
+  "entries": [
+    {
+      "size_bytes": 130642,
+      "sha256": "33201ac1ada5a03637759f0abd73a5450d41f3847e76adc867a68ddd6743bc44",
+      "git_blob": "bb7e0d948e6e24c73b70ad2fdf3136f43300243a",
+      "path": "tools/hf-release/envenomation_archive.py"
+    },
+    {
+      "size_bytes": 33175,
+      "sha256": "4c6f5fe373779378e4263f85e9359a0461b75170eb57e653af398383ab559eef",
+      "git_blob": "550de8c48e043e7e480825d09540865aaa17ae5b",
+      "path": "tools/hf-release/tests/test_pmc_published_original_scope.py"
+    },
+    {
+      "size_bytes": 8652,
+      "sha256": "f7d0c9398aac3e7ba901db6fe7390c5682bf4567d3028fb48e1bf81112dff3a4",
+      "git_blob": "f858829ba3253c791a30ddead35b0704451f251d",
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/transition-README.md"
+    },
+    {
+      "path": "research/qualification/pmc-published-original-scope-2026-12-27/transition-source-review.json",
+      "size_bytes": 32238,
+      "sha256": "90c1969f3cccf6620e8e61a9fa312d99dee315972d9000129f36c55e99e760e4",
+      "git_blob": "27660e91ec20498d8d7654cc56c85bd21b72ce3a"
+    }
+  ],
+  "preservation": {
+    "modified_paths": 4,
+    "added_paths": 0,
+    "deleted_paths": 0,
+    "unchanged_parent_leaves": 3936,
+    "total_leaves": 3940,
+    "all_implementation_blobs_fetched_back_exactly": true,
+    "full_tree_and_commit_fetched_back_exactly": true,
+    "archived_source_only_guard_substitution": true,
+    "unchanged_other_top_level_function_blocks": 20,
+    "existing_pxd_pride_metabolights_and_dispatcher_bytes_unchanged": true,
+    "exact_raw_predecessor": {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+      "git_blob": "eb5865f9b3433f35c7f593e9f7f18957644afc47",
+      "size_bytes": 115003,
+      "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+    },
+    "scope_template_and_fifteen_other_rows_unchanged": true,
+    "final_review_delta": [
+      "status",
+      "independent_source_review"
+    ],
+    "historical_source_review_record_preserved_logically": true
+  },
+  "source_review": {
+    "reviewer": "/root/t09_scope_review",
+    "decision": "Approved the exact source, 29 authored cases, README and preparation review for inactive integration and hosted validation.",
+    "actual_execution": false,
+    "final_commit_preservation_review": {
+      "reviewer": "/root/t09_scope_review",
+      "decision": "approved",
+      "commit": "3f921f024cfea9e3660a7a11a20ba5aac619a320",
+      "tree": "451016efedea7375476b8881f374692c98cb5a11",
+      "sole_parent": "b3408ff0971122159aad84e96725546a0fdb4281",
+      "exact_four_modifications_independently_verified": true,
+      "additions": 0,
+      "deletions": 0,
+      "unchanged_parent_leaves": 3936,
+      "total_leaves": 3940,
+      "all_four_map_identities_independently_verified": true,
+      "final_review_changes_only_status_and_actual_independent_decision": true,
+      "tests_executed": false,
+      "actual_scope_adoption_or_publication_received": false
+    }
+  },
+  "limits": {
+    "archive_bytes": 130642,
+    "archive_context_cap_bytes": 131072,
+    "remaining_archive_context_bytes": 430,
+    "later_pxd016503_after_pmc_requires_separate_source_predecessor_and_dispatcher_rebinding": true,
+    "actual_predecessor_adoption_received": false,
+    "current_coverage_changed": false,
+    "refs_changed": false,
+    "workflow_or_dispatch_changed": false,
+    "project_code_or_tests_executed": false,
+    "original_requests": false,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "prior_preparation_map": {
+    "git_blob": "081a1db514621b3139b3e13fc94e7814126f5504",
+    "size_bytes": 3314,
+    "sha256": "e01bebc2ae597eb4afeb03cedccd4fe497c34bb9c0ed044f08561b6883455d84"
+  }
+}

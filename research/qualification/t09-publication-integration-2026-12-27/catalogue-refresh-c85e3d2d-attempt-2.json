@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "scope": "T09 catalogue receiving; metadata only",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head_sha": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "evaluation_merge_sha": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+  "base_sha": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "run_id": 52135978522,
+  "run_attempt": 2,
+  "job_id": 161222187156,
+  "conclusion": "failure",
+  "artifact": {
+    "id": 17987682437,
+    "size_bytes": 90327,
+    "sha256": "450f35bf87056bc91fcc1d30e38fde039cec80ef0bde1562de96e49b184da15c",
+    "member_count": 6,
+    "expanded_bytes": 2802485,
+    "all_crc_passed": true,
+    "all_receipt_outputs_matched": true,
+    "actual_upload_log_matched": true,
+    "members": [
+      {
+        "name": "catalogue-refresh-receipt.json",
+        "size_bytes": 3074,
+        "sha256": "c137316cbf0d0b7a0194dd5113dad2098b38516782884f22755677975fa52434",
+        "crc32": "acd4ad2c"
+      },
+      {
+        "name": "catalogue-refresh-tables/datasets.jsonl",
+        "size_bytes": 43819,
+        "sha256": "a6f5cadc833d0c514f1b8cdcdcab58ccc960428f73e058ac646c9dfe49631ce7",
+        "crc32": "0f4f19f8"
+      },
+      {
+        "name": "catalogue-refresh-tables/assays.jsonl",
+        "size_bytes": 1379291,
+        "sha256": "c40001321f49bd1b5a1b04d066606fad74cb0aa5f6f959cf168fa1dd8df7e8cc",
+        "crc32": "867ba419"
+      },
+      {
+        "name": "catalogue-refresh-tables/files.jsonl",
+        "size_bytes": 1291424,
+        "sha256": "d173b99a7511792b86387398041da190310b0363126f425aa8a4595632e4568f",
+        "crc32": "6a3b2063"
+      },
+      {
+        "name": "catalogue-refresh-tables/requests.jsonl",
+        "size_bytes": 83721,
+        "sha256": "8a792a5c468e6739d97395d8f7f4795e69f0b2e92edf4496acfa8e77a60c2f3a",
+        "crc32": "46651f3f"
+      },
+      {
+        "name": "catalogue-refresh-tables/summary.json",
+        "size_bytes": 1156,
+        "sha256": "092e5d9631b104d4204ea55a2054d4ddd117de292fdfc49fa970f53331790909",
+        "crc32": "aeeecf12"
+      }
+    ]
+  },
+  "receipt": {
+    "git_blob": "db8ac515c037ea9c2480437737a257793d3cac80",
+    "name": "catalogue-refresh-receipt.json",
+    "size_bytes": 3074,
+    "sha256": "c137316cbf0d0b7a0194dd5113dad2098b38516782884f22755677975fa52434",
+    "crc32": "acd4ad2c"
+  },
+  "actual_job_log": {
+    "git_blob": "2483f380946fd805950675107383436bb429641d",
+    "size_bytes": 50944,
+    "sha256": "a6333383b7fe366f00ea92ce5af3519c3156675198b31de676e8003708b3a621"
+  },
+  "summary": {
+    "catalogued_accession_count": 33,
+    "completed_at_unix_ms": 1798389634354,
+    "distinct_assay_accessions": 3446,
+    "elapsed_seconds": 201.330522341,
+    "extra_accessions": [
+      "GSE199836",
+      "GSE104812",
+      "GSE62219",
+      "GSE132181",
+      "GSE83334",
+      "GSE27097"
+    ],
+    "failed_accession_count": 2,
+    "file_metadata_rows": 5347,
+    "independent_cohort_count": null,
+    "limitations": [
+      "Seed inventory, not an exhaustive rare-disease survey",
+      "GEO assay identifiers are not independent participants",
+      "SuperSeries/subseries memberships can repeat assays",
+      "File URLs are source-declared listings, not fresh download checks",
+      "Scientific admission and sample phenotypes require separate curation",
+      "Raw API/SOFT cache is excluded from public catalogue; contacts and personal traits are not exported"
+    ],
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "request_receipts": 136,
+    "requested_accession_count": 35,
+    "schema_version": 1,
+    "series_assay_membership_rows": 3513,
+    "started_at_unix_ms": 1798389433023,
+    "status": "complete_with_failures",
+    "tool_version": "0.1.0"
+  },
+  "request_count": 136,
+  "request_status_counts": {
+    "200": 134,
+    "404": 2
+  },
+  "failed_accessions": [
+    {
+      "accession": "GSE104812",
+      "error": "HTTP 404 or invalid metadata body from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104812&targ=self&form=text&view=quick",
+      "status": "failed"
+    },
+    {
+      "accession": "GSE116300",
+      "error": "HTTP 404 or invalid metadata body from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=self&form=text&view=quick",
+      "status": "failed"
+    }
+  ],
+  "comparison_with_attempt_1": [
+    {
+      "accession": "GSE104812",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Oct 12 2017"
+      ],
+      "second_status": "failed"
+    },
+    {
+      "accession": "GSE116300",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jun 27 2018"
+      ],
+      "second_status": "failed"
+    },
+    {
+      "accession": "GSE120428",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Nov 26 2018"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE125367",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jun 27 2019"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE128801",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on May 19 2019"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE132181",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jun 04 2020"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE152421",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jun 14 2020"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE152427",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jun 14 2020"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE154566",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Dec 15 2020"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE167230",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on May 25 2021"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE191274",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Mar 01 2022"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE191276",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Mar 01 2022"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE199836",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE218186",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Jan 24 2023"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE221644",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Apr 18 2023"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE261305",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE269416",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE27097",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE289158",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE289159",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE299394",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE301386",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE309381",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE62219",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE66552",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE74432",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE83334",
+      "first_status": "failed",
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE86829",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Sep 12 2016"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE86831",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Sep 12 2016"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE86833",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Sep 12 2016"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE92577",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Apr 01 2017"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE92579",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Apr 01 2017"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE92580",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on Apr 01 2017"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "GSE97362",
+      "first_status": "catalogued",
+      "first_source_status": [
+        "Public on May 03 2017"
+      ],
+      "second_status": "catalogued"
+    },
+    {
+      "accession": "PXD003403",
+      "first_status": "catalogued",
+      "second_status": "catalogued"
+    }
+  ],
+  "retry_decision": {
+    "status": "one_final_unchanged_attempt_authorized",
+    "basis": [
+      "All 13 accessions which failed in attempt 1 were catalogued successfully in attempt 2.",
+      "Both accessions which failed in attempt 2 were catalogued successfully in attempt 1.",
+      "The same 17 source/workflow/registry leaves had previously catalogued all 35 accessions in run 52132833873.",
+      "The two failed attempts remain failed evidence. No per-accession results are combined to claim a successful full run."
+    ],
+    "job_to_rerun": 161222187156,
+    "maximum_further_unchanged_attempts": 1,
+    "if_failed": "Retain upstream metadata hold; do not merge or dispatch main-bound source qualification.",
+    "source_changes": false,
+    "gate_changes": false,
+    "scientific_admission": false,
+    "publication": false
+  },
+  "all_applicable_workflows_received": false,
+  "main_receiving": false
+}

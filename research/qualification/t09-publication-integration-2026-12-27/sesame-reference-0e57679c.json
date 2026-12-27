@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_base_reference_receiving",
+  "reviewed_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head": "0e57679c6c4363fc3d67f703d5b1a73bff1fa152",
+  "base": "39b6e6d0b03075fee0718fa0e7af5753360889d4",
+  "evaluation_merge": "b9f810a898a0300f1ba1719d9dea76637ab5a20f",
+  "run_id": 52132833828,
+  "run_attempt": 1,
+  "job_id": 161203475453,
+  "status": "passed",
+  "artifact": {
+    "id": 17986735666,
+    "size_bytes": 40096,
+    "sha256": "2cdc27bcdab6c6b310057e58c1849fc678692ddd2de831389555d1dd92043e30",
+    "member_count": 8,
+    "expanded_bytes": 375132,
+    "all_members_received_in_memory": true,
+    "all_crc_and_sha256_verified": true,
+    "members": [
+      {
+        "path": "native-build.log",
+        "size_bytes": 27387,
+        "sha256": "438ee29d644d0de6d7b9c333444cd0f3e0503574b3c51c85ffd3c489e77cedaf",
+        "crc32": 603707106
+      },
+      {
+        "path": "runtime-install.log",
+        "size_bytes": 19467,
+        "sha256": "b04ce832f95ff3de3dbf5a76a9f7e97f0e71b2aa1951cc8d0808cd331cfdfbbe",
+        "crc32": 2260241432
+      },
+      {
+        "path": "serial-install.log",
+        "size_bytes": 52993,
+        "sha256": "10aef18ef4e3ed9a79dcc59bdf8740608c2bedcff1698d457a26a35d1b184de8",
+        "crc32": 2454673059
+      },
+      {
+        "path": "source-hashes.json",
+        "size_bytes": 945,
+        "sha256": "489e159878235d6723caa4720ce5fe9ddfc6aa845483151e10c88488dce09995",
+        "crc32": 887819017
+      },
+      {
+        "path": "stage-input-output-sha256.txt",
+        "size_bytes": 258,
+        "sha256": "0f8e292dbbc4e2c4c581707bd5d862e2504f4ff25d36d0e9206594f1fe7a1259",
+        "crc32": 2930632104
+      },
+      {
+        "path": "technical-arrays/python-profile.json",
+        "size_bytes": 60971,
+        "sha256": "c8bbb36e3e914007e51410c9f49e64b0e0a707b291d308eedf49a091953fe5e3",
+        "crc32": 956213602
+      },
+      {
+        "path": "technical-arrays/receipt.json",
+        "size_bytes": 209694,
+        "sha256": "c673de171081f37cb535048806c65a6c1b54ea04098b2cd1eaac09e522387d4b",
+        "crc32": 3494394569
+      },
+      {
+        "path": "transport-tests.log",
+        "size_bytes": 3417,
+        "sha256": "9febddfecadf95b948bc701cf9320a0d9ad79740d78e88bbb3114e08f9fc22f5",
+        "crc32": 4240297088
+      }
+    ]
+  },
+  "technical_receipt": {
+    "schema_version": 1,
+    "scope": "two_frozen_public_GM12878_technical_arrays_only",
+    "status": "passed",
+    "scientific_admission": false,
+    "production_admission": false,
+    "raw_rehosting": false,
+    "per_probe_values_retained": false,
+    "parity_accepted": false,
+    "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "supplementary_contract_sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+    "github_run_id": "52132833828",
+    "github_run_attempt": "1",
+    "source_revision": "b9f810a898a0300f1ba1719d9dea76637ab5a20f",
+    "full_families_validated": true,
+    "numerical_comparison_passed": true,
+    "python_profile_sha256": "c8bbb36e3e914007e51410c9f49e64b0e0a707b291d308eedf49a091953fe5e3",
+    "elapsed_seconds": 1036.556278
+  },
+  "platforms": [
+    "EPIC",
+    "EPICv2"
+  ],
+  "source_hashes": {
+    "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+    "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+    "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+    "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+    "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+    "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+    "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+    "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+    "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+    "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5",
+    "preprocessCore_1.72.0.tar.gz": "4472052371147cfbf91d223eb15f3b030d236de9b4bba6b58a205c368d53884d"
+  },
+  "profile_source_sha256": {
+    "scripts/performance_profile.py": "037e10b59c7d23e3652270498f017c26f0ab8e2d86019d191656a5c18815ff07",
+    "scripts/tests/performance_reference_profile.R": "dbdad840cf804ed01f6a4e0e9c1d7a30fafff2326e1d321787170ee3d58428f1",
+    "research/contracts/performance-workloads-v1.json": "0c4cd6f7cffe0035a3b761a2548540b0ed72eaeeb28a51b328a485ff7f42a33c"
+  },
+  "receiving": {
+    "reviewer": "/root",
+    "originals_fetched_locally": false,
+    "files_extracted": false,
+    "project_execution_locally": false
+  },
+  "limits": {
+    "parity_accepted": false,
+    "scientific_admission": false,
+    "production_admission": false,
+    "raw_rehosting": false,
+    "whole_archive_complete": false,
+    "current_main_receiving": false
+  },
+  "history": "Retain the separate 9cdf840 attempt1 HTTP503 failure and its unchanged attempt2 success; neither is substituted for this current-base result."
+}

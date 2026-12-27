@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_file_release_preparation",
+  "source_id": "PXD016503",
+  "status": "source_decision_ready_pending_actual_receiving_and_independent_final_review",
+  "prepared_by": "/root/t09_candidate_review",
+  "observed_utc_date": "2026-12-27",
+  "scope": "The exact twelve provider-indexed data originals, including six RAW and six SEARCH objects, plus the separately reviewed provider README companion.",
+  "not_an_active_release_review": true,
+  "evidence_bindings": {
+    "review": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+      "git_blob": "aaf557d3a34746008716ae6c64db21421735d56c",
+      "size_bytes": 20037,
+      "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9"
+    },
+    "mapping": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+      "git_blob": "cdb5b00906cb3e7d4f410656d0e86c4f4373ee05",
+      "size_bytes": 13147,
+      "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+    },
+    "manifest": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/manifest-template.json",
+      "git_blob": "4126872bbd2370be806059be5ff219aaef25af88",
+      "size_bytes": 14735,
+      "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256"
+    },
+    "pending": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.pending.json",
+      "git_blob": "46eb172be31f168a455e9a9d09f8c77d7b9d737a",
+      "size_bytes": 1439,
+      "sha256": "1e51e5ae0dd12caa06d18cdbae59804a3849cb31f90d75101332509562c98f9f"
+    },
+    "data": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    "companion": {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    "notice": {
+      "path": "research/releases/2026-12-27-pxd016503-originals/NOTICE.md",
+      "git_blob": "4eb5a661e62387d82ce6d96959eef7b654bbfa62",
+      "size_bytes": 1404,
+      "sha256": "39ac266970be0845a01f1072e15cd3de6eee5d0ea2f5cec946018425f3c70ca6"
+    }
+  },
+  "administrative_rights": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+    "git_blob": "1fed60fb2f8a9a3cc99911e1f558f4adad851836",
+    "size_bytes": 30140,
+    "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+    "observed_at": "2026-12-26T01:11:31+00:00",
+    "declared_licence": "Creative Commons Public Domain (CC0)",
+    "historical_inventory_pending_unchanged": true
+  },
+  "fresh_primary_metadata_review": {
+    "method": "TinyFish fetch_content, format json, ttl 0; exactly two official metadata endpoints. Returned code-block text was read and hashed in RAM; this is not an independently captured wire response.",
+    "requests": 2,
+    "original_requests": 0,
+    "exact_retrieval_timestamp_recorded": false,
+    "http_status_or_headers_independently_recorded": false,
+    "project": {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503",
+      "size_bytes": 5541,
+      "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+      "returned_final_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503",
+      "sha256_matches_retained_contract": true
+    },
+    "files": {
+      "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all",
+      "size_bytes": 13597,
+      "sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b",
+      "returned_final_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all",
+      "count": 12,
+      "sha256_matches_retained_contract": true
+    },
+    "licence": "Creative Commons Public Domain (CC0)",
+    "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+    "organism_term": {
+      "accession": "NEWT:7742",
+      "name": "Vertebrata <metazoa>"
+    },
+    "organism_part": {
+      "accession": "BTO:0001439",
+      "name": "Venom"
+    },
+    "all_twelve_full_source_record_sha256_values_recomputed_and_matched": true,
+    "all_twelve_sizes_checksums_categories_filenames_and_fixed_provider_routes_matched": true,
+    "project_additional_attributes_empty": true,
+    "all_file_additional_attributes_empty": true,
+    "additional_file_specific_licence_or_restriction_declared": false,
+    "limitation": "Metadata identity and source notices only; no data payload or README original was fetched by this review."
+  },
+  "supported_decisions": {
+    "nonhuman_scope": {
+      "source_catalogue_classification": "venom_only",
+      "human_clinical_source": false,
+      "specimen": "snake venom",
+      "venom_taxa": [
+        "Pseudechis colletti",
+        "Bitis arietans"
+      ],
+      "provider_declared_organism": "Vertebrata <metazoa>",
+      "provider_declared_organism_part": "Venom",
+      "limitation": "The provider organism term is broad. The specific nonhuman classification comes from the pinned source catalogue and reviewed snake-venom source context; it is not inferred from a file suffix.",
+      "restricted_human_input_requirements_applicable_to_this_preservation_scope": false
+    },
+    "source_terms": "The exact PXD016503 project CC0 declaration, current unchanged metadata and retained accession-specific administrative review support unchanged public preservation of all thirteen selected source objects.",
+    "locator_disclosure": "The prior bounded exact-metadata locator assessment remains applicable to the byte-identical listing. Each exact HTTPS original route and destination is bound by the unchanged source map and manifest template; none is inferred from a missing filename.",
+    "file_specific_decision": "All six RAW and six SEARCH original objects are approved at the source-metadata and unchanged-public-copy scope, subject to the already defined actual receiving and exact final artifact identity. The provider categories remain unchanged.",
+    "opaque_content_limit": "The original data contents, binary formats and scientific values have not been inspected. That limitation is retained; no contrary file-specific condition was identified in the reviewed source metadata. This record does not claim absence of arbitrary embedded identifiers or notices.",
+    "readme_decision": "Preserve the exact provider companion unchanged under the same source-specific CC0 basis. The retained bounded normalized notice inspection found no additional data object or contrary notice; that 1,329-byte representation is not an original-byte identity.",
+    "notice_decision": "Preserve the provider README and the existing 1,404-byte repository-authored source notice. The notice accurately distinguishes twelve data originals, one companion, undeclared original checksum algorithms, explicit README MD5 and preservation-only scope.",
+    "article_copyright_basis_used": false,
+    "additional_author_permission_or_unpublished_study_output_certification_required": false,
+    "restricted_human_input_requirement_created": false
+  },
+  "expected_inventory": {
+    "data_originals": 12,
+    "category_counts": {
+      "RAW": 6,
+      "SEARCH": 6
+    },
+    "category_bytes": {
+      "RAW": 1579643251,
+      "SEARCH": 320412014
+    },
+    "provider_manifest_companions": 1,
+    "deposit_objects": 13,
+    "declared_data_bytes": 1900055265,
+    "declared_companion_bytes": 1330,
+    "declared_deposit_bytes": 1900056595,
+    "repository_authored_notice_objects": 1,
+    "manifest_objects": 14,
+    "all_thirteen_observed_manifest_sizes_and_sha256_currently_null": true
+  },
+  "expected_objects": [
+    {
+      "source_map_index": 0,
+      "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+      "declared_size_bytes": 270146282,
+      "declared_checksum": "dbbc5351e267463be7c3caefe67d80921244363a",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "a566303608ece8690f6baa1e6ccee028b16298b4dfd949fa49864269e73471e6",
+      "path_in_repo": "bronze/pride/PXD016503/b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 1,
+      "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+      "declared_size_bytes": 251352395,
+      "declared_checksum": "7b5594d9bca65c16f32b6743938102dc3637667c",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "9669b57fb4f840de0656183c3231170e4e9eb191bcbc437701f7e4a59f1502aa",
+      "path_in_repo": "bronze/pride/PXD016503/64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 2,
+      "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+      "declared_size_bytes": 256607913,
+      "declared_checksum": "0a3bc8baac0389bd221f23fe1b5730d7d6b12e9a",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "f8d1e7acf011f0b9b5b77aff23ae2192320f9d84df0231a232479f1c35d2c9f4",
+      "path_in_repo": "bronze/pride/PXD016503/98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 3,
+      "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+      "declared_size_bytes": 60689752,
+      "declared_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "307d4a5fe2845116488a777d0a612334dd890f6973b5583eb5ce20e84b329967",
+      "path_in_repo": "bronze/pride/PXD016503/affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 4,
+      "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+      "declared_size_bytes": 279922303,
+      "declared_checksum": "1ea2d421b3bedd850742156c802211adc51c82dd",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "72bc83b3bc92f69815dcb4ef00a3630adfcd1051bc7c22e732f6744745f8bf11",
+      "path_in_repo": "bronze/pride/PXD016503/7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 5,
+      "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+      "declared_size_bytes": 251745202,
+      "declared_checksum": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "9a1c8aec2682c8f33e16806d4ca2c3219870c3bd0551694498df41bfaf9bfd62",
+      "path_in_repo": "bronze/pride/PXD016503/b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 6,
+      "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+      "declared_size_bytes": 58093516,
+      "declared_checksum": "770db15202fa9a91279a9f447f65ace9907be382",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "5afbcda50147be305977dd213cde72644c333a235a02fa1ebb2811a60a7de81c",
+      "path_in_repo": "bronze/pride/PXD016503/1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 7,
+      "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+      "role": "data_original",
+      "source_file_category": "RAW",
+      "declared_suffix": ".raw",
+      "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+      "declared_size_bytes": 269869156,
+      "declared_checksum": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "a64855a75b6c9b1f5254291942f95a2ddf53706fc1ae8b837f86e747db268c9d",
+      "path_in_repo": "bronze/pride/PXD016503/d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5.raw",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 8,
+      "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+      "declared_size_bytes": 42456534,
+      "declared_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "1e39a763d060dbeb24b01d37c4c301c7b2ea30b3d89dde1d67dfe1469230b330",
+      "path_in_repo": "bronze/pride/PXD016503/a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 9,
+      "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+      "declared_size_bytes": 49817573,
+      "declared_checksum": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "4dfc546ed9f5123f7fa29071171333548297f12dcb4efa57fb0d49107ebb89b1",
+      "path_in_repo": "bronze/pride/PXD016503/9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 10,
+      "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+      "declared_size_bytes": 64821287,
+      "declared_checksum": "f1fad39d950315a5316f7ced89c0bf2e63d4fc4b",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "2838f111c066495734326ae94a07088503ec18f160effd9923db7ee2ae647417",
+      "path_in_repo": "bronze/pride/PXD016503/980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 11,
+      "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+      "role": "data_original",
+      "source_file_category": "SEARCH",
+      "declared_suffix": ".dat",
+      "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+      "declared_size_bytes": 44533352,
+      "declared_checksum": "b0286bf046d8817ad2d20400cbd1d1fbc882da3a",
+      "provider_checksum_algorithm": null,
+      "source_url_sha256": "3187ae7a1aa03202c3e1ab0f96d671f8efab58ade71a5dcc9cb7c55373b9a1ab",
+      "path_in_repo": "bronze/pride/PXD016503/7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f.dat",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    },
+    {
+      "source_map_index": 12,
+      "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+      "role": "provider_file_manifest_companion",
+      "source_file_category": null,
+      "declared_suffix": ".txt",
+      "source_record_sha256": null,
+      "declared_size_bytes": 1330,
+      "declared_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+      "provider_checksum_algorithm": "MD5",
+      "source_url_sha256": "01733a3f5d99b6dacc0eb41be45a3fa9eac82abffa8ed3369d1c4bec5f45b0b6",
+      "path_in_repo": "bronze/pride/PXD016503/README.txt",
+      "source_metadata_public_copy_supported": true,
+      "exact_locator_disclosure_supported": true,
+      "unchanged_original_preservation_supported": true,
+      "contents_reviewed": false
+    }
+  ],
+  "companion_identity_note": "The older source map names the README role and exact URL/size/MD5. Its opaque ID and zero scientific data-file credit are separately supplied by the approved companion contract, prior review and manifest template; they were not invented as fields in the old map.",
+  "retained_history": {
+    "initial_failed_run_id": 52112616047,
+    "initial_failed_run_attempt": 1,
+    "initial_failed_artifact_id": 17978106876,
+    "initial_receipt_sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+    "initial_source_after_current_main_mismatch_retained": true,
+    "initial_data_qualified_count": 1,
+    "initial_data_selected_count": 12,
+    "initial_companion_qualified": true,
+    "initial_companion_observed_bytes": 1330,
+    "initial_companion_observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+    "historical_partial_result_supplies_no_missing_recovery_credit": true
+  },
+  "remaining_condition": {
+    "summary": "Receive the complete exact twelve-index recovery set and its independently attributed source/artifact evidence, then bind the resulting thirteen actual byte identities into the unchanged final manifest and independently review that finite projection.",
+    "data": "Each of the twelve fixed indices must have an accepted successful source-bound job and artifact/member receipt, exact declared length and observed SHA256, all prescribed metadata/transfer/source checks, and completed cleanup. Retain failed and incomplete attempts separately.",
+    "companion": "Each accepted recovery job must retain its own 1,330-byte README observation with declared MD5 match and cleanup; all twelve observed README SHA256 values must agree. Publish one companion and retain zero data-file credit. The old failed bulk attempt does not substitute for a missing recovery companion observation.",
+    "source_binding": "Root must supply the actual independently reviewed qualification source map/revision/tree and its canonical SHA256. The older preparatory e7a671 source map is not silently substituted for the live source.",
+    "manifest": "Fill only the thirteen observed sizes/SHA256 values in the frozen manifest template and its preparation status. Retain all exact URLs, opaque destination paths, review bindings and the already verified repository NOTICE.",
+    "final_review": "Fill prepared_release_review.byte_receiving, manifest, qualification_source_bindings_sha256 and all thirteen object byte identities; set the finite approved status/public-copy fields only after those joins. Obtain a distinct independent reviewer over the exact final projection excluding only its own pointer.",
+    "publication": "The existing publisher and current-main receiving gates remain required. Actual immutable Hub readback is still necessary for stored-object credit; no alternative upload path is introduced."
+  },
+  "prepared_release_review": {
+    "schema_version": 1,
+    "record_type": "pxd016503_recovery_file_release_review",
+    "source_id": "PXD016503",
+    "status": "awaiting_actual_recovery_and_manifest",
+    "prepared_by": "/root/t09_candidate_review",
+    "public_copy_approved": false,
+    "scope": {
+      "data_originals": 12,
+      "provider_manifest_companions": 1,
+      "deposit_objects": 13,
+      "declared_data_bytes": 1900055265,
+      "declared_companion_bytes": 1330,
+      "declared_deposit_bytes": 1900056595
+    },
+    "source_review": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+      "size_bytes": 20037,
+      "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9"
+    },
+    "source_map": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+      "size_bytes": 13147,
+      "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+    },
+    "byte_receiving": null,
+    "manifest": null,
+    "objects": [
+      {
+        "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5.raw",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+        "role": "data_original",
+        "path_in_repo": "bronze/pride/PXD016503/7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f.dat",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      },
+      {
+        "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+        "role": "provider_file_manifest_companion",
+        "path_in_repo": "bronze/pride/PXD016503/README.txt",
+        "size_bytes": null,
+        "sha256": null,
+        "contents_reviewed": false,
+        "public_copy_approved": false
+      }
+    ],
+    "provider_checksum_algorithms": {
+      "data_originals": null,
+      "provider_manifest_companion": "MD5"
+    },
+    "qualification_source_bindings_sha256": null,
+    "contents_reviewed": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false,
+    "independent_review": {
+      "reviewer": null,
+      "status": "awaiting_actual_receiving_and_manifest",
+      "approved_projection_sha256": null
+    }
+  },
+  "unchanged_boundaries": {
+    "historical_source_reviews_unchanged": true,
+    "current_coverage_unchanged": true,
+    "source_file_count_or_full_source_inventory_not_promoted": true,
+    "whole_study_output_or_article_rights_claim": false,
+    "original_downloads_by_this_review": 0,
+    "project_execution": false,
+    "tests_executed": false,
+    "workflow_dispatch": false,
+    "ref_change": false,
+    "public_copy_approved": false,
+    "publication": false,
+    "scientific_admission": false,
+    "contents_reviewed": false,
+    "full_source_backup_complete": false
+  },
+  "independent_final_review": null
+}

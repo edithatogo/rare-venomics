@@ -1,0 +1,1823 @@
+{
+  "bronze": {
+    "declared_entries": 580,
+    "distinct_bytes": 108332233147,
+    "distinct_objects": 578,
+    "distinct_paths": 575,
+    "registered": 54,
+    "repeated_entries": 2,
+    "transfer_complete": false,
+    "verified_distinct_bytes": 51253069712,
+    "verified_distinct_objects": 354,
+    "verified_entries": 356,
+    "verified_releases": 38
+  },
+  "coverage": {
+    "additional": [
+      {
+        "release_id": "2026-12-08-t07-synthetic",
+        "scope": "registered_publish",
+        "source_id": "T07_retained_native_synthetic",
+        "state": "release_verified"
+      },
+      {
+        "release_id": null,
+        "scope": "not_selected_member_specific_review",
+        "source_id": "T07_complete_native_artifact",
+        "state": "unselected"
+      },
+      {
+        "release_id": "2026-12-08-cpic-change-history",
+        "scope": "registered_publish",
+        "source_id": "CPIC_change_history_v1_61_0",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-cpic-diplotypes",
+        "scope": "registered_publish",
+        "source_id": "CPIC_diplotype_workbooks",
+        "state": "release_verified"
+      },
+      {
+        "historical_scope": "not_selected_unverified_bytes",
+        "release_id": null,
+        "scope": "held_full_export_rights_and_disclosure",
+        "source_id": "CPIC_SQL_database_dump",
+        "state": "unselected"
+      },
+      {
+        "release_id": "2026-12-08-lysosomal-engineered",
+        "scope": "registered_publish",
+        "source_id": "Lysosomal_engineered_original_13",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-lysosomal-additional",
+        "scope": "registered_publish",
+        "source_id": "Lysosomal_five_additional_workbooks",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-cellosaurus-reference",
+        "scope": "registered_publish",
+        "source_id": "Cellosaurus_lysosomal_reference_projection",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-venomseq-originals",
+        "scope": "registered_publish",
+        "source_id": "GSE126575_VenomSeq",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-plos-supplements",
+        "scope": "registered_publish",
+        "source_id": "PXD041548_and_article_supplements",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-skin-supplement",
+        "scope": "registered_publish",
+        "source_id": "Skin_article_supplement",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-11-25-v01",
+        "scope": "registered_reuse",
+        "source_id": "V01_public_metadata_aggregates",
+        "state": "release_verified"
+      },
+      {
+        "release_id": null,
+        "scope": "held_source_access_and_admission",
+        "source_id": "V01_clinical_event_or_narrative_sources",
+        "state": "unselected"
+      },
+      {
+        "release_id": null,
+        "scope": "source_linked_reference",
+        "source_id": "V02_public_source_feasibility",
+        "state": "reference_only"
+      },
+      {
+        "release_id": "2026-11-22-metadata-subset",
+        "scope": "registered_reuse",
+        "source_id": "Catalogue_published_projection",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-catalogue-refresh",
+        "scope": "registered_publish",
+        "source_id": "Catalogue_December_allowlisted_projection",
+        "state": "release_verified"
+      },
+      {
+        "release_id": null,
+        "scope": "excluded_from_public_release",
+        "source_id": "Catalogue_raw_API_cache",
+        "state": "unselected"
+      },
+      {
+        "release_id": null,
+        "scope": "reuse_existing_source_bound_assets",
+        "source_id": "Existing_ontology_and_annotation_assets",
+        "state": "unselected"
+      },
+      {
+        "release_id": null,
+        "scope": "not_selected",
+        "source_id": "Model_weights_and_candidate_annotations",
+        "state": "unselected"
+      },
+      {
+        "release_id": "2026-12-08-methylation-reference-leads",
+        "scope": "registered_publish",
+        "source_id": "Methylation_source_discovery_and_frozen_reference_regions",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-methylation-originals-wave1",
+        "scope": "registered_publish",
+        "source_id": "Methylation_exact_originals_wave1",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-08-methylation-matrices-wave2",
+        "scope": "registered_publish",
+        "source_id": "Methylation_original_processed_matrices_wave2",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "scope": "registered_publish",
+        "source_id": "Methylation_originals_wave3",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "scope": "registered_publish",
+        "source_id": "Methylation_originals_wave4",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-09-native-method-diagnostics",
+        "scope": "registered_publish",
+        "source_id": "Native_method_diagnostics_2026_12_09",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "scope": "registered_publish",
+        "source_id": "Methylation_originals_wave5",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-methylation-originals-wave6",
+        "scope": "registered_publish",
+        "source_id": "Methylation_originals_wave6",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-v01-aihw-animals",
+        "scope": "registered_publish",
+        "source_id": "V01_AIHW_contact_with_animals_2021_22_tables",
+        "state": "release_verified"
+      },
+      {
+        "release_id": null,
+        "scope": "not_selected_member_specific_review",
+        "source_id": "V01_eAtlas_expanded_20181130_private_original",
+        "state": "unselected"
+      },
+      {
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "scope": "registered_publish",
+        "source_id": "Methylation_original_processed_matrices_wave7",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "scope": "registered_publish",
+        "source_id": "Rare_disease_processed_originals_2026_12_10",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "scope": "registered_publish",
+        "source_id": "Rare_disease_array_chromatin_originals_2026_12_10",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "scope": "registered_publish",
+        "source_id": "Kabuki_neural_chip_original_2026_12_10",
+        "state": "release_verified"
+      },
+      {
+        "release_id": null,
+        "scope": "not_selected_member_specific_review",
+        "source_id": "V01_eAtlas_historical_2017_service_projection_private_snapshot",
+        "state": "unselected"
+      },
+      {
+        "release_id": "2026-12-10-methylation-processed-originals",
+        "scope": "registered_publish",
+        "source_id": "Methylation_processed_originals_2026_12_10",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "scope": "registered_publish",
+        "source_id": "v01-avip-2025-published-tables",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v01-public-sources",
+        "scope": "registered_publish",
+        "source_id": "v01-ncsbc-zenodo-24753265-v2",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "morbakka",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "alatina-transcriptome",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "alatina-supplements",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "bothrops-pairs",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "chironex-proteome",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-v02-animal-originals",
+        "scope": "registered_publish",
+        "source_id": "alatina-genome",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "scope": "registered_publish",
+        "source_id": "GSE248215",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "scope": "registered_publish",
+        "source_id": "GSE287744",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "scope": "registered_publish",
+        "source_id": "GSE334138",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-11-t06-response-originals",
+        "scope": "registered_publish",
+        "source_id": "GSE92866",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-13-v02-crotalus-source",
+        "scope": "source_linked_reference",
+        "source_id": "dowell-2025-crotalus-atrox-individual-source",
+        "state": "reference_only"
+      },
+      {
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "scope": "registered_publish",
+        "source_id": "envenomation_omics_inventory_20261218",
+        "state": "release_verified"
+      },
+      {
+        "release_id": "2026-12-19-cpic-diplotypes",
+        "scope": "registered_publish",
+        "source_id": "CPIC_diplotype_workbooks_2026_12_11",
+        "state": "release_verified"
+      }
+    ],
+    "core": [
+      {
+        "accession": "GSE97362",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-08-geo-originals",
+        "rights_pointer": "/datasets/0",
+        "scope": "registered_publish",
+        "selected_bytes": 2181539840,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE116300",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-08-geo-originals",
+        "rights_pointer": "/datasets/1",
+        "scope": "registered_publish",
+        "selected_bytes": 565248000,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE218186",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-08-geo-originals",
+        "rights_pointer": "/datasets/2",
+        "scope": "registered_publish",
+        "selected_bytes": 1082193920,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE74432",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "rights_pointer": "/datasets/3",
+        "scope": "registered_publish",
+        "selected_bytes": 1230653440,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE191276",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-08-methylation-originals-wave1",
+        "rights_pointer": "/datasets/4",
+        "scope": "registered_publish",
+        "selected_bytes": 103802880,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE191274",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "rights_pointer": "/datasets/5",
+        "scope": "registered_publish",
+        "selected_bytes": 4175499,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE167230",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/6",
+        "scope": "registered_publish",
+        "selected_bytes": 283719680,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE66552",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/7",
+        "scope": "registered_publish",
+        "selected_bytes": 575457280,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE125367",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "rights_pointer": "/datasets/8",
+        "scope": "registered_publish",
+        "selected_bytes": 815953920,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE152427",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "rights_pointer": "/datasets/9",
+        "scope": "registered_publish",
+        "selected_bytes": 244254905,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE152421",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "rights_pointer": "/datasets/10",
+        "scope": "registered_publish",
+        "selected_bytes": 5580726,
+        "selected_files": 2,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE221644",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/11",
+        "scope": "registered_publish",
+        "selected_bytes": 418908160,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE269416",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "rights_pointer": "/datasets/12",
+        "scope": "registered_publish",
+        "selected_bytes": 4478484480,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE261305",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "rights_pointer": "/datasets/13",
+        "scope": "registered_publish",
+        "selected_bytes": 1227028,
+        "selected_files": 2,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "PXD003403",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": null,
+        "rights_pointer": "/datasets/14",
+        "scope": "held_exact_source_rights",
+        "state": "unselected"
+      },
+      {
+        "accession": "GSE86829",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/15",
+        "scope": "registered_publish",
+        "selected_bytes": 319406080,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE86831",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/16",
+        "scope": "registered_publish",
+        "selected_bytes": 390850560,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE86833",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": null,
+        "rights_pointer": "/datasets/17",
+        "scope": "conditional_source_linked",
+        "state": "unselected"
+      },
+      {
+        "accession": "GSE92580",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": null,
+        "rights_pointer": "/datasets/18",
+        "scope": "conditional_source_linked",
+        "state": "unselected"
+      },
+      {
+        "accession": "GSE92577",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/19",
+        "scope": "registered_publish",
+        "selected_bytes": 293478400,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE92579",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/20",
+        "scope": "registered_publish",
+        "selected_bytes": 534405120,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE289159",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "rights_pointer": "/datasets/21",
+        "scope": "registered_publish",
+        "selected_bytes": 5769025,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE289158",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "rights_pointer": "/datasets/22",
+        "scope": "registered_publish",
+        "selected_bytes": 13139374080,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE299394",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "rights_pointer": "/datasets/23",
+        "scope": "registered_publish",
+        "selected_bytes": 545121772,
+        "selected_files": 2,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE309381",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "rights_pointer": "/datasets/24",
+        "scope": "registered_publish",
+        "selected_bytes": 2742546,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE128801",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/25",
+        "scope": "registered_publish",
+        "selected_bytes": 295854080,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE120428",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "rights_pointer": "/datasets/26",
+        "scope": "registered_publish",
+        "selected_bytes": 359188480,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE301386",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "rights_pointer": "/datasets/27",
+        "scope": "registered_publish",
+        "selected_bytes": 1081815040,
+        "selected_files": 1,
+        "state": "selection_verified"
+      },
+      {
+        "accession": "GSE154566",
+        "metadata_release": "2026-11-22-metadata-subset",
+        "metadata_verified": true,
+        "release_id": null,
+        "rights_pointer": "/datasets/28",
+        "scope": "metadata_only_selected",
+        "state": "unselected"
+      }
+    ],
+    "cpic": {
+      "current": {
+        "declared": 16,
+        "edition": "2026-10-26",
+        "held": 1,
+        "held_ids": [
+          1405723
+        ],
+        "pin": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
+        "release_id": "2026-12-08-cpic-diplotypes",
+        "scientific_acceptance": false,
+        "selected": 15,
+        "verified": 15
+      },
+      "pending": {
+        "declared": 16,
+        "edition": "2026-12-11",
+        "held": 1,
+        "held_ids": [
+          1405723
+        ],
+        "pin": "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+        "release_id": "2026-12-19-cpic-diplotypes",
+        "scientific_acceptance": false,
+        "selected": 15,
+        "verified": 15
+      }
+    },
+    "cpic_export": {
+      "expanded_bytes": 33735305,
+      "expanded_sha256": "413fd534cc725dccfce23fefc5c9c2feb07eab6628b6f5171842d4f606ef9737",
+      "first_repeat_run": 51887110755,
+      "observed_sha256": "372f547b003fdff9c3357e606efb6adfa184843b6b63fab948eeea479b21e510",
+      "public_copy_approved": false,
+      "publication": false,
+      "repeat_hash_matched": true,
+      "repeat_run": 51908945939,
+      "run_id": 51808172263,
+      "size_bytes": 3862754,
+      "status": "observed_pending_review"
+    },
+    "cpic_storage": {
+      "complete": true,
+      "declared": 32,
+      "editions": {
+        "2026-10-26": {
+          "declared": 16,
+          "verified": 16
+        },
+        "2026-12-11": {
+          "declared": 16,
+          "verified": 16
+        }
+      },
+      "release_id": "2026-12-25-cpic-storage",
+      "scientific_admission": false,
+      "verified": 32
+    },
+    "fixed_sources": {
+      "article_media_declared": 47,
+      "article_media_unqualified": 36,
+      "complete": false,
+      "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "provider_listing_count": 9,
+      "qualified_transfers_complete": false,
+      "register_sources_checked": 18,
+      "scientific_admission": false,
+      "sources": [
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 1,
+          "source_id": "PMC6563188",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 1
+        },
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 1,
+          "source_id": "PMC8618272",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 1
+        },
+        {
+          "article_listing": {
+            "non_image_media": 3,
+            "status": "non_image_media_listed",
+            "unqualified_media": 1
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 52750107582,
+            "declared_files": 61,
+            "files_missing_checksum": 61,
+            "files_missing_size": 0,
+            "projection_sha256": "d35cd9b58902d9c6ef5e605538236229e143cfcba43bba53fac2411798f44539",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 2,
+          "source_id": "PXD041548",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 2
+        },
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 105343115459,
+            "declared_files": 50,
+            "files_missing_checksum": 0,
+            "files_missing_size": 0,
+            "projection_sha256": "3bce9b0ecd29d8d394dc7c4b7817dd0b3b0bc6bb890ab593979b9679563cef84",
+            "scope": "public_run_catalogue"
+          },
+          "qualified_files": 1,
+          "source_id": "PRJNA855360",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 1
+        },
+        {
+          "article_listing": {
+            "non_image_media": 4,
+            "status": "non_image_media_listed",
+            "unqualified_media": 1
+          },
+          "current_deposit_selection": {
+            "hub_verified": 7,
+            "matched_native_digest": 70,
+            "selected": 67,
+            "source_linked_only": 3
+          },
+          "deposit_preservation": {
+            "data_originals": 60,
+            "hub_verified": 0,
+            "provider_manifest_companions": 0,
+            "selected": 60,
+            "selected_bytes": 5588731771
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 70,
+          "source_id": "MTBLS9306",
+          "status": "transfer_failed",
+          "study_inventory": {
+            "article": {
+              "hub_verified": 3,
+              "matched_native_digest": 4,
+              "selected": 3,
+              "source_linked_only": 1
+            },
+            "current_deposit": {
+              "hub_verified": 7,
+              "matched_native_digest": 70,
+              "selected": 7,
+              "source_linked_only": 63
+            }
+          },
+          "unverified_selections": 60,
+          "verified_files": 10
+        },
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "current_deposit_selection": {
+            "hub_verified": 13,
+            "matched_native_digest": 178,
+            "selected": 177,
+            "source_linked_only": 1
+          },
+          "deposit_preservation": {
+            "data_originals": 164,
+            "hub_verified": 0,
+            "provider_manifest_companions": 0,
+            "selected": 164,
+            "selected_bytes": 51490431664
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 178,
+          "source_id": "MTBLS5430",
+          "status": "transfer_failed",
+          "study_inventory": {
+            "current_deposit": {
+              "hub_verified": 13,
+              "matched_native_digest": 178,
+              "selected": 13,
+              "source_linked_only": 165
+            }
+          },
+          "unverified_selections": 164,
+          "verified_files": 14
+        },
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 1,
+          "source_id": "PMC8473211",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 1
+        },
+        {
+          "article_listing": {
+            "non_image_media": 1,
+            "status": "non_image_media_listed",
+            "unqualified_media": 0
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 1,
+          "source_id": "PMC9503785",
+          "status": "partially_archived",
+          "unverified_selections": 0,
+          "verified_files": 1
+        },
+        {
+          "article_listing": {
+            "status": "no_pmc_identifier_in_matching_doi_record"
+          },
+          "expected_files": null,
+          "inventory_state": "rights_hold",
+          "qualified_files": 0,
+          "source_id": "10.1021/pr101208f",
+          "status": "rights_hold",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "status": "no_pmc_identifier_in_matching_doi_record"
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 1900055265,
+            "declared_files": 12,
+            "files_missing_checksum": 0,
+            "files_missing_size": 0,
+            "projection_sha256": "1ab1aa6e98294abf956c6c1454adc77bdc5bdd9d34b9349409428a0c0689f5e4",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD016503",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "status": "no_pmc_identifier_in_matching_doi_record"
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 5325685220,
+            "declared_files": 32,
+            "files_missing_checksum": 1,
+            "files_missing_size": 0,
+            "projection_sha256": "595235fc2046820ed77cd558a177cf2f45be0f4181d09e6b6f72ea30221e36eb",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD021561",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "non_image_media": 13,
+            "status": "non_image_media_listed",
+            "unqualified_media": 13
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 25685631568,
+            "declared_files": 33,
+            "files_missing_checksum": 1,
+            "files_missing_size": 0,
+            "projection_sha256": "ee64ac2ee0ceb67922e47329891ff583e65c5b410d265e43c6ebfaca07bfe2a2",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD021060",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "non_image_media": 14,
+            "status": "non_image_media_listed",
+            "unqualified_media": 14
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 5704471862,
+            "declared_files": 35,
+            "files_missing_checksum": 35,
+            "files_missing_size": 0,
+            "projection_sha256": "6d2484f70a7031f5b1373014c719e8c649100870d1b0defd28e35ff2d807e872",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD056368",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "status": "no_article_identifier_in_catalogue"
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": null,
+            "declared_files": 33,
+            "files_missing_checksum": 33,
+            "files_missing_size": 33,
+            "projection_sha256": "7b4979a71f4a94ada834aea479887db4c5f5f814ec73ebcc9ffb9b06d2fe1ffd",
+            "scope": "historical_announcement"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD040300",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "non_image_media": 4,
+            "status": "non_image_media_listed",
+            "unqualified_media": 4
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 28222763663,
+            "declared_files": 27,
+            "files_missing_checksum": 27,
+            "files_missing_size": 0,
+            "projection_sha256": "001fd3c29903482f64af8b10d1a484bf0e4585e58b96f5261005ddd1e787f565",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD066016",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "status": "no_article_identifier_in_catalogue"
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 0,
+          "source_id": "PXD057613",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "status": "no_pmc_identifier_in_matching_doi_record"
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "provider_listing": {
+            "declared_bytes": 11323823414,
+            "declared_files": 41,
+            "files_missing_checksum": 41,
+            "files_missing_size": 0,
+            "projection_sha256": "4f18f3da6337fc676b60cbca1ebd005d7c48c673a116dedbe84c3934d04b2bf3",
+            "scope": "primary_provider_listing"
+          },
+          "qualified_files": 0,
+          "source_id": "PXD073641",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        },
+        {
+          "article_listing": {
+            "non_image_media": 3,
+            "status": "non_image_media_listed",
+            "unqualified_media": 3
+          },
+          "expected_files": null,
+          "inventory_state": "pending",
+          "qualified_files": 0,
+          "source_id": "PMC13480627",
+          "status": "inventory_pending",
+          "unverified_selections": 0,
+          "verified_files": 0
+        }
+      ],
+      "supplemental_catalogues": {
+        "MSV000096324": {
+          "declared_files": 8,
+          "source_id": "PXD057613"
+        },
+        "MTBLS11304": {
+          "source_id": "PXD056368",
+          "visible_file_links": null
+        },
+        "MTBLS5430": {
+          "source_id": "MTBLS5430",
+          "visible_file_links": 209
+        },
+        "MTBLS9306": {
+          "source_id": "MTBLS9306",
+          "visible_file_links": 93
+        }
+      }
+    },
+    "historical_publish_now_reused": [
+      "2026-12-11-venomics-notices"
+    ],
+    "historical_release_count": 36,
+    "input_sha256": {
+      "research/experiments/source-dispositions.json": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/article-correspondence-2026-12-26.json": "8925a3a30380d30fbad82bb47fab66ba6be916a38feff2b2246e769d45ad8076",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-disclosure-holds-2026-12-26.json": "904924c15474a9ead6c2e38a395f0c5f5ddbf1c62459abd3eb4232553ce44685",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json": "0a587f1e0402bd2c0ec151152f5367a36d68c52a7e55bbdd81fc83ecb7fc2e8e",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-measurements-2026-12-26.json": "83c7b21e26eb7ee572bcab0c393de4f9c50b8753ded636f506e5938420a6ca90",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json": "50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-storage-2026-12-25.json": "dcb3f54a47b09b5536122fcfaf69b01679b3594bb59c10536c8e2693adf8f9c8",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/declaration-cross-check-2026-12-26.json": "9d6476a5c06585943d1f734ea2544be3b900e937d54530751d4298d0474a3b8c",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-review-2026-12-26.json": "1a135b97460e2aa87632affa936606cef22e49b0c857f53f4160e36fc433d50a",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/primary-provider-contracts-review.json": "d6ab2669cb80b80cef7142e78938196d189032d8c28f0bf498bccf625c120949",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/provider-listings-2026-12-25.json": "ea5de5f978bc667105ab25f336b5f5653ec8550f5b2645942d1db718b2df1546",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/public-directory-counts-2026-12-25.json": "68f51ad5e9cfae9064c01bb997f45a065bfc31e1f9fba2ac14a3f48a39c62233",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json": "b88b78e0f9057ec05b87edbd3fb3a74fee20a4586d9457a341fe394af0b94727",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-comparison-2026-12-26.json": "e42246bf27e3f599e52833097c16e7b6edb57d5e1d80d7b183e448393b5d98d9",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-NOTICE.md": "abc40127d6075ae88dc71cae07aea103ecea87b83c9798c21010aa858796307c",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members-review.json": "ff0fbb0ffd22bfd9aeaf9a4092d366f9e379a599ac03a69b9717cbfed749c3f5",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-members.json": "f7eaff96feb20f6e5eba6a647920fd73b780d5de53fa728d6f6a94077ee94c24",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-observations.json": "945b5a615bee69df41ac6c6a98a1bcf681347e2fb480bcb2f3d313278b933783",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/study-checkpoint-2026-12-26.json": "d5398cd2cb9c81e032b9355d744791d7f127300246be2611f9efb078e689b6e0",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json": "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-all-2026-12-27.json": "89ecd71600612e55663d0c26b61facb48f5960f812b6e6c7f059ae015e4d0709",
+      "research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-first-2026-12-27.json": "7c7b17db6ee6a9cb168bdd1067d3df19e4b021446a2f8cc9b282261ffdab8082",
+      "research/qualification/envenomation-archive-2026-12-18/mtbls5430-raw-only-inventory-review-2026-12-27.json": "ff9dd4a051752b91d6d01eee508d7e0c06214b890b6f46c637e001a851264885",
+      "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-inventory-review-2026-12-27.json": "a7f5d3608c91f100079931498416d2ef3eb803ad6543058145ff31180689a107",
+      "research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-remaining-inventory-review-2026-12-27.json": "c30dcd5420f1176b725881561409eb4e07df7966c5d64854e16be11cc847e7c8",
+      "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-19.json": "6f7d79c66077a384da920f6fd81cfcd89cad9deedbf414553aaac8b2a32b70dd",
+      "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-25.json": "2806ac410b07828b01f5526863eb356b6ccfb36c0a74f5dd5cebe575316722d0",
+      "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876",
+      "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json": "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51",
+      "research/qualification/mtbls5430-raw-preservation-2026-12-27/provider-announcement-projection.json": "3df321067da4d05c0166eb0657b3837443f509c70bcca7d6b73f79b17dd4dd01",
+      "research/qualification/mtbls5430-raw-preservation-2026-12-27/publication-map.json": "eb43b336c46998b988546ec4f6fe212abc1df5768d0f799314868f937249ec65",
+      "research/qualification/mtbls5430-raw-preservation-2026-12-27/release-map.json": "6e8ba86d8376ae869e5807b6e7c26fdc547b20a7a5ea0f3696339f25ffd6e19a",
+      "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0",
+      "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json": "6de18c202eb88ca157d3db02673c46a9b288362413b51529c0b8eb41a18f604c",
+      "research/registries/dataset-backup-inventory.json": "8a25b28c29bf723b39c455e805a35524e24b66034771a2b246309cd556a9eaa2",
+      "research/registries/dataset-rights.json": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+      "research/registries/t06-cpic-corpus-pins-2026-12-06.json": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777",
+      "research/registries/t06-cpic-corpus-pins-2026-12-19.json": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5",
+      "research/releases/2026-12-06-cpic-change-history/source-manifest.json": "f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a",
+      "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "research/releases/2026-12-26-bronze-inventory/reference-status.json": "29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18",
+      "research/releases/2026-12-26-bronze-inventory/source-status.json": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d",
+      "research/releases/2026-12-26-bronze-inventory/study-files.json": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-03/NOTICE.md": "95163945a4e0fd2a4dce9c9b1967d4fa27bf0f2877f2d87c7240840f29384a12",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-03/manifest.json": "c6e895851959516829242340883f994261ac3f3d04ca0f947d2a31f5a504505d",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-04/NOTICE.md": "6e5eeae7e7f3a18a8715d376118d57375309200059fd44ac73602ac668f823ff",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-04/manifest.json": "869d67dfeee8005237ebbfeaf60a3d723e81613a6043a764a302a9725f21f8ab",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-05/NOTICE.md": "625f3d242e5c0c3a2c90fd067043158e7d1c486bdc4f8b55c521bbbf5524cb78",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-05/manifest.json": "33556983a5c5b40e3f57a3420b2a905a2f587cae40932d3db9579571218c8a06",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-06/NOTICE.md": "6b0202d1b24ed68b538da74d0bf8c5ce5d81a1c6bb3f65aac0c12665f011507b",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-06/manifest.json": "6d067ee22fbb36d95f89d4978ff1015cce7bba8687d4e97e1201e9b90398f3cc",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-07/NOTICE.md": "7cb3e671a83b327993a951c8a44a54aa4826df0c08436eb35b32efa0b64a693a",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-07/manifest.json": "7485cbbf73e533a578b773697ac6bd6c371b9db1fb322fb843c3529045b84470",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-08/NOTICE.md": "4d3842456d380a2fdececc25acbc9e6ca64f5c8f84064f00f01b78b5083c690e",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-08/manifest.json": "e5770ee8fa499ebc79ddc521b3c12d0570d3777c5e438c2c86df4e5cdd7a6085",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-09/NOTICE.md": "67801cd0d4061172754b02fa3c492e6888afac6ece6aaef922160410570653d5",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-09/manifest.json": "ec6bbc54bfb86e4ef37a55404132babf9e3301562abca47e4b3f7fd960423d5f",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-10/NOTICE.md": "15889f156d3c64e28a8cdd4f13b358e67eb7fce6e16881839605fefb54b7ea4d",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-10/manifest.json": "f5f9999736a0345773caa1261b08c80574a113e8834a15320edacbbf61572c09",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-11/NOTICE.md": "fe6e5a255478be7aae26c331769fa1e508d061a99cdca5c9dfe739ee66c8bd06",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-11/manifest.json": "650dc54d050d404945cd4de56fb7818126706c32508ab0f87faa28ac43322115",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-12/NOTICE.md": "b3e818134cd9df858a412f6cddbefc894bce4cae7a3e14ff69c914898cc71bda",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-12/manifest.json": "83bad9fbe84326e266121e785cd14b08ae8965e0833bf2812e65aa4fcb9b0000",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-13/NOTICE.md": "d7e40a1ff7ac8bf8c3f24f0b8b5a02ced1c5d6f4f45fd62b75bebbc621a961a7",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-13/manifest.json": "c6d0047411019b83ba2749774a741246b19411b99c972b0ffbc07ecca8149ccb",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-14/NOTICE.md": "ae5908719e824b10b7b48800c92e3d8b7efa747f37b25a4ab314b4b08ac7e79e",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-14/manifest.json": "dedf33ef79640f81944d87c7d899080afd64c9b02f94d6e7a800dd45f73e8e8a",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-15/NOTICE.md": "f67cf8745a6be8f94c83debd7ff60df55e848816ffe22d1ba84f1c78eadcccf6",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-15/manifest.json": "325207eca7e2a3a58eb77563547742d22c92835f8fc3961af321909f763d3099",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-16/NOTICE.md": "3e08d83d6d2b89e457f2d23dae73ceeea7e917699e6001e3ed3e23e1ebe1326a",
+      "research/releases/2026-12-27-mtbls5430-raw-batch-16/manifest.json": "f197aa667756fca2600d373d0dd4395ab37733e3ab3200b7a9c8f9a57cd02303",
+      "research/releases/2026-12-27-mtbls9306-raw-originals/NOTICE.md": "467d7088ccae86d513ab0f18f25d618adeeeab2a1c0a261b69c904d9a450cce1",
+      "research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json": "bac7efed898ef82c586b6457a67ffda8e2786ed5b38acbf82c88225fcd26167a",
+      "research/releases/2026-12-27-mtbls9306-raw-remaining/NOTICE.md": "4eaf1aee4a4ed1a4881f1bc2e3530b346c630195a4223a8912a084079a385748",
+      "research/releases/2026-12-27-mtbls9306-raw-remaining/manifest.json": "548592352c1d1c78e55c713632c55f7896b35ea138013cdbbfa1684ff06a0c86"
+    },
+    "outstanding": {
+      "additional_reference_only": 2,
+      "additional_unselected": 8,
+      "core_without_original_selection": 4,
+      "cpic_storage_outstanding": 0,
+      "fixed_sources_incomplete": 18,
+      "private_reference_readback_unverified": 2,
+      "reference_members_unresolved": 2,
+      "registered_releases_outstanding": 16,
+      "unknown_fixed_file_totals": 18,
+      "unqualified_article_media": 36
+    },
+    "reference_members": {
+      "comparison_run": 51911632364,
+      "declared": 2,
+      "first_comparison_run": 51891880248,
+      "matched_in_distinct_carrier": 2,
+      "member_sha256": [
+        "53f7f2715bbb34b6dee461c704b51b6e6654454513d5fe6121c37a7383323ac0",
+        "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+      ],
+      "private_readback": null,
+      "public_disposition": "rights_hold"
+    },
+    "releases_outside_disposition_index": [],
+    "scientific_admission": false,
+    "status": "incomplete",
+    "supplemental_releases": [
+      "2026-12-11-t06-early-vit-originals",
+      "2026-12-11-venomics-curation",
+      "2026-12-11-venomics-first-results",
+      "2026-12-11-venomics-vit-results",
+      "2026-12-12-venomics-evidence-resolution",
+      "2026-12-12-venomics-source-followthrough",
+      "2026-12-13-irukandji-clinical-information",
+      "2026-12-13-pgx-source-adjudication",
+      "2026-12-13-v02-crotalus-source",
+      "2026-12-13-v02-molecular-reference",
+      "2026-12-13-venom-source-contracts",
+      "2026-12-13-venomics-clinical-completion",
+      "2026-12-25-cpic-storage",
+      "2026-12-25-pmc-supplements",
+      "2026-12-26-bronze-inventory",
+      "2026-12-27-mtbls5430-raw-batch-03",
+      "2026-12-27-mtbls5430-raw-batch-04",
+      "2026-12-27-mtbls5430-raw-batch-05",
+      "2026-12-27-mtbls5430-raw-batch-06",
+      "2026-12-27-mtbls5430-raw-batch-07",
+      "2026-12-27-mtbls5430-raw-batch-08",
+      "2026-12-27-mtbls5430-raw-batch-09",
+      "2026-12-27-mtbls5430-raw-batch-10",
+      "2026-12-27-mtbls5430-raw-batch-11",
+      "2026-12-27-mtbls5430-raw-batch-12",
+      "2026-12-27-mtbls5430-raw-batch-13",
+      "2026-12-27-mtbls5430-raw-batch-14",
+      "2026-12-27-mtbls5430-raw-batch-15",
+      "2026-12-27-mtbls5430-raw-batch-16",
+      "2026-12-27-mtbls9306-raw-originals",
+      "2026-12-27-mtbls9306-raw-remaining"
+    ],
+    "whole_archive_complete": false
+  },
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "declared_entries": 1079,
+  "distinct_bytes": 108352017819,
+  "distinct_objects": 1077,
+  "distinct_paths": 1064,
+  "existing": 44,
+  "inventory_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+  "inventory_sha256": "a2e6a808b3f71c4770d390e17caaf4727db818712877c2a8690e1a64363798bf",
+  "missing_inventory": [],
+  "missing_publication": [],
+  "object_kinds": {
+    "external_source": 278,
+    "metadata": 437,
+    "retained_artifact": 101,
+    "source_archive": 23
+  },
+  "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+  "publication_sha256": "f688b2cd431551c36168366d24b5b7b1ddaddf2ded24ae4d4746455eac496224",
+  "publication_start_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+  "published": 0,
+  "record_type": "bronze_reconciliation",
+  "registered": 67,
+  "registered_status": "held",
+  "releases": [
+    {
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "objects": 30,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-t07-synthetic",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "objects": 13,
+      "publication_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "release_id": "2026-11-22-metadata-subset",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "objects": 4,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-geo-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-cpic-change-history",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "objects": 14,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-lysosomal-engineered",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "objects": 4,
+      "publication_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "release_id": "2026-11-25-v01",
+      "revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "objects": 3,
+      "publication_revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+      "release_id": "2026-12-08-pipeline-notices",
+      "revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "objects": 6,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-lysosomal-additional",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "objects": 2,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-cellosaurus-reference",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "objects": 16,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-cpic-diplotypes",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-venomseq-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+      "objects": 2,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-skin-supplement",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "objects": 3,
+      "publication_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "release_id": "2026-12-08-acquisition-notices",
+      "revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-plos-supplements",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "objects": 7,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-catalogue-refresh",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "objects": 3,
+      "publication_revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+      "release_id": "2026-12-08-reconciliation-notices",
+      "revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+      "objects": 6,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-methylation-reference-leads",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "objects": 4,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "objects": 13,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "objects": 6,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-09-methylation-originals-wave3",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "objects": 11,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "objects": 20,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-09-native-method-diagnostics",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-methylation-originals-wave5",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-methylation-originals-wave6",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-v01-aihw-animals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "objects": 4,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "objects": 8,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "objects": 5,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "objects": 2,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-kabuki-neural-chip-original",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "objects": 16,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+      "objects": 2,
+      "publication_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+      "release_id": "2026-12-11-venomics-notices",
+      "revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+      "objects": 15,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-v01-public-sources",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "objects": 34,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+      "objects": 15,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-t06-response-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+      "objects": 23,
+      "publication_revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+      "release_id": "2026-12-11-venomics-first-results",
+      "revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+      "status": "reused"
+    },
+    {
+      "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "objects": 164,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-venomics-curation",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "objects": 32,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-t06-early-vit-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+      "objects": 38,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-11-venomics-vit-results",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+      "objects": 25,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-12-venomics-source-followthrough",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+      "objects": 48,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-12-venomics-evidence-resolution",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+      "objects": 51,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-venomics-clinical-completion",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+      "objects": 23,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-pgx-source-adjudication",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+      "objects": 10,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-v02-molecular-reference",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "objects": 22,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-venom-source-contracts",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+      "objects": 21,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-v02-crotalus-source",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+      "objects": 39,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-13-irukandji-clinical-information",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
+      "objects": 7,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-18-envenomation-omics-intake",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "58e2ce492bb192ad69bf019076ba09214837aa576bcb5927e77ca71ead104cab",
+      "objects": 16,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-19-cpic-diplotypes",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+      "objects": 4,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-25-pmc-supplements",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab",
+      "objects": 3,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-25-cpic-storage",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "manifest_sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+      "objects": 27,
+      "publication_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-26-bronze-inventory",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "existing"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "bac7efed898ef82c586b6457a67ffda8e2786ed5b38acbf82c88225fcd26167a",
+      "objects": 36,
+      "release_id": "2026-12-27-mtbls9306-raw-originals",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "548592352c1d1c78e55c713632c55f7896b35ea138013cdbbfa1684ff06a0c86",
+      "objects": 26,
+      "release_id": "2026-12-27-mtbls9306-raw-remaining",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "c6e895851959516829242340883f994261ac3f3d04ca0f947d2a31f5a504505d",
+      "objects": 10,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-03",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "869d67dfeee8005237ebbfeaf60a3d723e81613a6043a764a302a9725f21f8ab",
+      "objects": 10,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-04",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "33556983a5c5b40e3f57a3420b2a905a2f587cae40932d3db9579571218c8a06",
+      "objects": 10,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-05",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "6d067ee22fbb36d95f89d4978ff1015cce7bba8687d4e97e1201e9b90398f3cc",
+      "objects": 10,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-06",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "7485cbbf73e533a578b773697ac6bd6c371b9db1fb322fb843c3529045b84470",
+      "objects": 15,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-07",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "e5770ee8fa499ebc79ddc521b3c12d0570d3777c5e438c2c86df4e5cdd7a6085",
+      "objects": 17,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-08",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "ec6bbc54bfb86e4ef37a55404132babf9e3301562abca47e4b3f7fd960423d5f",
+      "objects": 15,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-09",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "f5f9999736a0345773caa1261b08c80574a113e8834a15320edacbbf61572c09",
+      "objects": 20,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-10",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "650dc54d050d404945cd4de56fb7818126706c32508ab0f87faa28ac43322115",
+      "objects": 19,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-11",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "83bad9fbe84326e266121e785cd14b08ae8965e0833bf2812e65aa4fcb9b0000",
+      "objects": 13,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-12",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "c6d0047411019b83ba2749774a741246b19411b99c972b0ffbc07ecca8149ccb",
+      "objects": 11,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-13",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "dedf33ef79640f81944d87c7d899080afd64c9b02f94d6e7a800dd45f73e8e8a",
+      "objects": 11,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-14",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "325207eca7e2a3a58eb77563547742d22c92835f8fc3961af321909f763d3099",
+      "objects": 11,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-15",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    },
+    {
+      "disposition": "failed",
+      "failure_stage": "publication",
+      "manifest_sha256": "f197aa667756fca2600d373d0dd4395ab37733e3ab3200b7a9c8f9a57cd02303",
+      "objects": 6,
+      "release_id": "2026-12-27-mtbls5430-raw-batch-16",
+      "revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "status": "held"
+    }
+  ],
+  "repeated_entries": 2,
+  "reused": 7,
+  "run_attempt": 1,
+  "run_id": 52141100796,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "status": "held",
+  "unexpected_inventory": 0,
+  "unexpected_publication": 0,
+  "verification_scope": "registered_input_transfers",
+  "verified_distinct_bytes": 51272825215,
+  "verified_distinct_objects": 837,
+  "verified_entries": 839,
+  "verified_releases": 51,
+  "whole_archive_complete": false
+}

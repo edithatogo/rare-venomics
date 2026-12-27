@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "qualification_id": "fixed-remaining-pmc-article-files-2026-12-27",
+  "status": "prepared_for_independent_source_review_and_hosted_execution",
+  "scope": "Only the four fixed version-1 article metadata/listing pairs and their complete declared non-image media sets. No article full-text, core PDF, images, human source expansion or raw repository accession files are selected.",
+  "source_listing": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+    "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+    "git_blob": "2e721e899805c6f557fbbcc3191b1e8e40104c4a"
+  },
+  "provider_documentation": {
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/README.txt",
+    "observed_on": "2026-12-27",
+    "metadata_fields": [
+      "pmcid",
+      "version",
+      "doi",
+      "is_pmc_openaccess",
+      "is_manuscript",
+      "is_retracted",
+      "license_code",
+      "xml_url",
+      "pdf_url",
+      "media_urls",
+      "text_url"
+    ],
+    "checksum_basis": "NLM explicitly documents the md5 query value on each declared object URL. S3 ETags are retained only as listing metadata and are not used to infer an algorithm.",
+    "transport_basis": "NLM documents HTTPS access to the same bucket key. Any documented s3:// declaration is mapped only to the same key in https://pmc-oa-opendata.s3.amazonaws.com; the explicit md5 query is retained separately as a declaration."
+  },
+  "limits": {
+    "max_metadata_bytes": 524288,
+    "max_listing_bytes": 1048576,
+    "metadata_timeout_seconds": 60,
+    "max_original_bytes": 10000000,
+    "max_expanded_bytes": 134217728,
+    "max_members": 1024,
+    "max_original_timeout_seconds": 180,
+    "original_retries": 1,
+    "qualification_timeout_seconds": 900,
+    "release_budget_bytes": 4000000000,
+    "free_reserve_bytes": 2000000000,
+    "maximum_parallel_groups": 2,
+    "redirects": 0,
+    "range_requests": false
+  },
+  "image_extensions": [
+    ".gif",
+    ".jpeg",
+    ".jpg",
+    ".png",
+    ".svg",
+    ".tif",
+    ".tiff",
+    ".webp"
+  ],
+  "groups": [
+    {
+      "index": 0,
+      "source_id": "PXD021060",
+      "pmcid": "PMC7993602",
+      "version": "PMC7993602.1",
+      "doi": "10.1371/journal.pntd.0009247",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7993602.1/PMC7993602.1.json",
+      "metadata_sha256": "0c8c83571728b1777a6fdac5fc624c2fd9b10e5293cdf777757de862a518850c",
+      "listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC7993602.1/&max-keys=500",
+      "historical_listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC7993602.&max-keys=500",
+      "historical_listing_sha256": "8a78c7b335dd91f622ae6b9783fe22fef7fcdbc2f4a76bcf5fd087b651080d79",
+      "license_code": "CC BY",
+      "media_count": 23,
+      "image_count": 10,
+      "original_count": 13,
+      "original_bytes": 4861567,
+      "extensions": {
+        ".docx": 12,
+        ".zip": 1
+      },
+      "classification": "nonhuman_venom_or_experimental_animal_article_materials",
+      "publication": false,
+      "disclosure_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "index": 1,
+      "source_id": "PXD056368",
+      "pmcid": "PMC13240240",
+      "version": "PMC13240240.1",
+      "doi": "10.1002/ece3.73724",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13240240.1/PMC13240240.1.json",
+      "metadata_sha256": "d80898d0f79c0a94815dc77c94d771412597a600a8934a21efd8d04b74be35e9",
+      "listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13240240.1/&max-keys=500",
+      "historical_listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13240240.&max-keys=500",
+      "historical_listing_sha256": "86acec317da2ce4a4b033a5fdff8018c7c49dab73ff621396bcf566cd20ced0b",
+      "license_code": "CC BY",
+      "media_count": 18,
+      "image_count": 4,
+      "original_count": 14,
+      "original_bytes": 2446463,
+      "extensions": {
+        ".xlsx": 14
+      },
+      "classification": "nonhuman_venom_or_experimental_animal_article_materials",
+      "publication": false,
+      "disclosure_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "index": 2,
+      "source_id": "PXD066016",
+      "pmcid": "PMC13740374",
+      "version": "PMC13740374.1",
+      "doi": "10.1002/ece3.74629",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13740374.1/PMC13740374.1.json",
+      "metadata_sha256": "7a78bdfab9afcecfbb46a27e73f72584793cdd57ec1c6f328b4e7b7e8d72e015",
+      "listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13740374.1/&max-keys=500",
+      "historical_listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13740374.&max-keys=500",
+      "historical_listing_sha256": "779c9ee8ad6318e215a503fb5cba636f3e4ad748bb0a6129b7368201b1a2a50e",
+      "license_code": "CC BY",
+      "media_count": 7,
+      "image_count": 3,
+      "original_count": 4,
+      "original_bytes": 3281638,
+      "extensions": {
+        ".docx": 1,
+        ".xlsx": 3
+      },
+      "classification": "nonhuman_venom_or_experimental_animal_article_materials",
+      "publication": false,
+      "disclosure_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "index": 3,
+      "source_id": "PMC13480627",
+      "pmcid": "PMC13480627",
+      "version": "PMC13480627.1",
+      "doi": "10.1371/journal.pntd.0014640",
+      "metadata_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13480627.1/PMC13480627.1.json",
+      "metadata_sha256": "d12ac164195e7a6719496c1f7b2d2375fe1971879d94c983f06cbf91fa25bb37",
+      "listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13480627.1/&max-keys=500",
+      "historical_listing_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC13480627.&max-keys=500",
+      "historical_listing_sha256": "2fe0a327694cf328d0b653629e540fdaa7155cd60473bfd958ae4c1098cf2697",
+      "license_code": "CC BY",
+      "media_count": 8,
+      "image_count": 5,
+      "original_count": 3,
+      "original_bytes": 1448094,
+      "extensions": {
+        ".pdf": 1,
+        ".xlsx": 2
+      },
+      "classification": "nonhuman_venom_or_experimental_animal_article_materials",
+      "publication": false,
+      "disclosure_approved": false,
+      "scientific_admission": false
+    }
+  ],
+  "totals": {
+    "groups": 4,
+    "originals": 34,
+    "declared_original_bytes": 12037762
+  },
+  "receiving_boundary": "Receive exact metadata SHA-256 before parsing a selection. Require exact identity, licence, current non-retracted/open status, complete untruncated listing, one-to-one declared URLs and sizes, expected extension/count/byte totals and explicit provider MD5 for all selected originals before the first original request. Verify every acquired object against exact provider size and MD5 and compute a fresh SHA-256. Retain per-file failures, document indicators, source-before/after identities and cleanup. A byte result is not disclosure, redistribution or scientific acceptance.",
+  "rights_boundary": "The retained article-level CC BY declaration supports bounded qualification only. Each original still requires file-specific notice/disclosure review and an approved existing-publisher manifest before redistribution.",
+  "payloads_received": false,
+  "raw_retained": false,
+  "publication": false,
+  "disclosure_approved": false,
+  "scientific_admission": false,
+  "complete_source_backup": false
+}

@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "record_type": "iprox_pmc13480627_fixed_metadata_source_review",
+  "reviewed_on": "2026-12-27",
+  "status": "source_reviewed_inactive_awaiting_hosted_validation",
+  "preparer": "/root/t09_candidate_review",
+  "source_id": "PMC13480627",
+  "provider_project": "IPX0018067000",
+  "provider_subproject": "IPX0018067004",
+  "observed_proteomexchange_accession": "PXD080530",
+  "scope": "Receive one fixed public PROXI project response as metadata. No original body, original HEAD, publication or scientific qualification is selected.",
+  "preparation_parent": {
+    "commit": "5d0e3235ce1d16a227cf9ab3980dab912d767015",
+    "tree": "5e56e8eb0642857930f1e0762ce6d4b9d433a48b",
+    "prior_union": "1aee79aedb1b75397fae69d6270c53e7b7be619e",
+    "reviewed_repository_ancestor": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+    "reason": "Preserve the approved ZIP study implementation required by the shared workflow. Current branch, native jobs, package records and SAST records are unchanged."
+  },
+  "original_observation": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/iprox-pmc13480627-source-review-2026-12-27.json",
+    "git_blob": "7ab604d71e535a5c6953badaa2fa634a28093e52",
+    "size_bytes": 11332,
+    "sha256": "35d1756c0f6e6299ef77709929d7eaa24e5231b2775f7d6b9b183768b17371df",
+    "unchanged": true,
+    "independent_receiving": {
+      "reviewer": "/root/t09_candidate_review",
+      "status": "source_observation_received",
+      "all_four_supporting_repository_bindings_exact": true,
+      "current_repository_comparison_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "limits": "The provider instrument and project identity are independently supported by the new fixed PROXI response. The article-specific instrument statement remains attributed to the original source observation; no new article analysis is asserted."
+    }
+  },
+  "supporting_repository_bindings": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "retained_source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "current_comparison_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "exact_match": true
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b",
+      "retained_source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "current_comparison_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "exact_match": true
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+      "retained_source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "current_comparison_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "exact_match": true
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d",
+      "retained_source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "current_comparison_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+      "exact_match": true
+    }
+  ],
+  "primary_metadata_observation": {
+    "url": "https://www.iprox.cn/proxi/datasets/PXD080530",
+    "representation": "Connector-returned transformed source-reader text; raw wire bytes have not been independently received.",
+    "size_bytes": 2890,
+    "sha256": "838dee51a5d21e55c265e33c3389d7a4dbf33ffa99a2a89df53d94c99acab8c8",
+    "raw_wire_bytes_verified": false,
+    "raw_response_body_retained_in_repository": false,
+    "project_projection_fields": [
+      "accession",
+      "title",
+      "datasetLink",
+      "species",
+      "instruments",
+      "publications"
+    ],
+    "project_projection_sha256": "71b26d799202f1e662a0200cb9a2fa3d73411fd8c3b4b6803e416358b80943b5",
+    "declaration_projection_sha256": "02037e167751dd54423ddf6c2231a36a3df8b6c708f18a8fcf6f854788c5d3b4",
+    "declared_file_count": 2,
+    "category_counts": {
+      "RAW": 1,
+      "SEARCH": 1
+    },
+    "exact_original_lengths_received": false,
+    "original_checksums_received": false,
+    "source_reader_contact_or_method_text_persisted": false,
+    "earlier_timeout_is_preserved": true,
+    "assessment": "The later successful metadata reader observation does not replace the earlier timeout. It supplies the exact fixed endpoint and safe declaration projection for a future raw-byte metadata receipt."
+  },
+  "scope_distinctions": {
+    "ui_observation": {
+      "displayed_file_count": 3,
+      "declared_raw_display": "16.19G",
+      "declared_search_display": "6.79M",
+      "declared_xml_display": "5.44K",
+      "rounded_sizes": true,
+      "source": "research/qualification/bronze-backup-reconciliation-2026-12-19/iprox-pmc13480627-source-review-2026-12-27.json",
+      "independently_repeated_complete_subproject_table": false
+    },
+    "proxi_declarations": {
+      "declared_file_count": 2,
+      "third_xml_declaration_received": false,
+      "declared_inventory_is_not_complete_ui_inventory": true,
+      "original_requests": 0
+    },
+    "project_announcement": {
+      "url": "https://www.iprox.cn/FAF016Controller/readXml.jsonp?fileId=file_1783065053886_xml",
+      "selected_for_new_mode": false,
+      "raw_xml_received": false,
+      "is_third_subproject_file": false,
+      "assessment": "The transformed reader response is not an exact XML declaration. It is distinct from the third displayed subproject file."
+    },
+    "unbound_subproject_xml": {
+      "public_locator": null,
+      "exact_size": null,
+      "original_checksum": null,
+      "qualification_credit": 0,
+      "route_not_inferred_from_filename": true
+    },
+    "instrument": {
+      "provider": "4800 Proteomics Analyzer",
+      "article_retained_observation": "Bruker timsTOF Pro",
+      "discrepancy": true,
+      "scientific_admission": false
+    },
+    "taxonomy": {
+      "provider": "Viperidae",
+      "provider_taxon_id": 8689,
+      "source_venom_species": "Deinagkistrodon acutus",
+      "family_level_provider_metadata_not_promoted_to_analytical_equivalence": true
+    },
+    "raw_original": {
+      "displayed_over_4gb": true,
+      "held": true,
+      "no_original_request": true
+    }
+  },
+  "rights_observation": {
+    "project_public_page": {
+      "url": "https://www.iprox.cn/page/project.html?id=IPX0018067000",
+      "connector_text_sha256": "07f665907a7c6d7509e6ce9e76b26575324d442f356d8e2b64b329c4cdcc376d",
+      "submission_date_supported": "2026-07-03",
+      "displayed_timezone": null,
+      "timestamps_not_normalized": true
+    },
+    "dataset_policy": {
+      "url": "https://www.iprox.cn/page/iproxDataLisence.html",
+      "connector_text_sha256": "3ea035c08740b1357e84deeb1d3b89925cec88c283babc80723e6ee92bcdd00a",
+      "submission_cutoff": "2023-03-23",
+      "applicable_term": "CC0",
+      "article_terms_not_applied_to_dataset": true
+    },
+    "project_page_connector_text_bytes": 9043,
+    "policy_connector_text_bytes": 5717,
+    "basis": "The observed project submission date, 2026-07-03, is after the provider policy cutoff, 2023-03-23. This supports the dated CC0 dataset basis. It does not infer rights for article text, site content or unseen notices inside originals.",
+    "displayed_timezone": null,
+    "timestamp_difference_preserved": "The independent reader and original UI observation display different times with unspecified timezone. Both identify the same 2026-07-03 submission date; no timestamp conversion or replacement is made.",
+    "project_specific_exception_observed": false,
+    "original_file_release_approved": false
+  },
+  "article_supplement_reconciliation": {
+    "source_id": "PMC13480627",
+    "article_version": "PMC13480627.1",
+    "listing": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+      "non_image_count": 3,
+      "declared_bytes": 1448094,
+      "provider_md5_declared_count": 3
+    },
+    "previously_qualified_count": 0,
+    "selected_for_this_mode": false,
+    "byte_receiving_comparison": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pmc-supplement-byte-receiving.json",
+      "sha256": "7a43c0629aa55b63dd5a39e956d288e897d75ef92b3efbb5ac27250f8f5e2d7e",
+      "qualified_article_identifiers": [
+        "PMC8473211",
+        "PMC9503785",
+        "PMC9610966"
+      ],
+      "target_is_not_one_of_them": true
+    },
+    "other_registered_article_materials": [
+      {
+        "release": "2026-12-08-plos-supplements",
+        "source_id": "PMC11020875"
+      },
+      {
+        "release": "2026-12-08-skin-supplement",
+        "source_id": "PMC11209077"
+      }
+    ],
+    "assessment": "The retained complete listing and MD5 declarations are not byte qualification or immutable publication. Current target catalogue, coverage and source inventory remain zero-selected. The three target non-image article originals are a separate later receiving task."
+  },
+  "implementation_bindings": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "45043063394a6defaa714b2a9c5938d906e7cff9",
+      "size_bytes": 79403,
+      "sha256": "2887d76243f0dc0a1bfb4094abd847c99ad7464e0284bf3e0f62cc79265314bd"
+    },
+    {
+      "path": "scripts/tests/test_iprox_pmc13480627_metadata.py",
+      "git_blob": "93e5554f30418863f9ce096f7ee7e5199c14a103",
+      "size_bytes": 26028,
+      "sha256": "c0ad30acb8917f3bf4ad6120c036c23d1fac7794e53e8847a4f0ffa8d4b5c2d2"
+    },
+    {
+      "path": "research/qualification/iprox-pmc13480627-metadata-2026-12-27/contract.json",
+      "git_blob": "0f0dbd4a0076ca0617468f3ee9c802f1b320b71a",
+      "size_bytes": 7099,
+      "sha256": "afe58e4f5339f44124c218c6de13e97cd9cd6b7219ac725a3456c1d8763520f6"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "ebdc1b95880209f68ea4852c5ac7e72bbf49f9c2",
+      "size_bytes": 41468,
+      "sha256": "03c6c06af1b170cfefe3391c865e811a4ad84a1b7d740bdf77770020829f91f7"
+    }
+  ],
+  "implementation": {
+    "cli": "--inspect-iprox-pmc13480627-metadata",
+    "workflow_input": "inspect_iprox_pmc13480627_metadata",
+    "default_enabled": false,
+    "fixed_endpoint_count": 1,
+    "original_or_head_requests": false,
+    "arbitrary_project_or_url_argument": false,
+    "existing_acquisition_download_reused": true,
+    "existing_acquisition_helper_changed": false,
+    "legacy_source_functions_preserved_except_explicit_main_dispatch": true,
+    "legacy_global_source_binding_tuple_preserved": true,
+    "mode_specific_additional_binding_count": 5,
+    "limits": {
+      "max_object_bytes": 1048576,
+      "timeout_seconds": 60,
+      "total_timeout_seconds": 90,
+      "retries": 0,
+      "max_receipt_bytes": 1048576,
+      "reserve_bytes": 2000000000
+    },
+    "real_deadline": "SIGALRM around fixed metadata transfer, parsing and review; 60-second request/parse allowance within a 90-second mode budget.",
+    "current_main_checks": "Existing manual Linux/Python context, current-main identity and exact tracked source bindings before and after the operation.",
+    "cleanup": "Own one new temporary work directory, remove its metadata file and directory, report both page and outer cleanup. Existing work directories are rejected without removal.",
+    "receipt": "Retain bounded numeric transport observations, actual future metadata response SHA256/size and opaque declaration IDs. Raw contacts, summary, method text and exception messages are not emitted.",
+    "independent_failure_credit": "A received metadata response can remain recorded when later source or cleanup validation fails. No source inventory, original integrity or publication credit is inferred."
+  },
+  "authored_regressions": {
+    "path": "scripts/tests/test_iprox_pmc13480627_metadata.py",
+    "count": 19,
+    "cases": [
+      "test_contract_is_fixed_and_bindings_include_the_dated_observation",
+      "test_two_declarations_do_not_supply_the_third_ui_row_or_original_bytes",
+      "test_order_is_stable_but_changed_project_identity_is_rejected",
+      "test_exact_declarations_reject_adjacent_projects_routes_and_added_metadata",
+      "test_invalid_json_duplicates_nonfinite_values_and_byte_bound_fail",
+      "test_contract_and_source_observation_changes_are_not_rebound",
+      "test_extra_source_tracking_extends_the_unchanged_main_guard",
+      "test_real_helper_receives_one_fixed_metadata_body_without_original_requests",
+      "test_http_failures_have_one_attempt_and_no_alternate_or_header_request",
+      "test_changed_response_route_is_rejected_before_reading_original_bytes",
+      "test_before_and_after_main_failures_preserve_only_observed_metadata",
+      "test_changed_declaration_retains_response_hash_without_inventory_credit",
+      "test_disk_and_elapsed_metadata_budgets_fail_before_request",
+      "test_real_alarm_bounds_the_existing_helper_read_and_restores_signal_state",
+      "test_page_cleanup_failure_prevents_metadata_acceptance_after_outer_cleanup",
+      "test_outer_cleanup_failure_is_failed_even_after_metadata_was_received",
+      "test_an_existing_work_directory_is_not_owned_or_removed",
+      "test_mode_is_default_off_and_mutually_exclusive_with_existing_modes",
+      "test_manual_input_reuses_the_exclusive_metadata_job_without_reusable_activation"
+    ],
+    "execution": null,
+    "qualification": null,
+    "status": "authored_only_for_hosted_validation"
+  },
+  "independent_reviews": {
+    "workflow": {
+      "reviewer": "/root/t09_scope_review",
+      "git_blob": "ebdc1b95880209f68ea4852c5ac7e72bbf49f9c2",
+      "sha256": "03c6c06af1b170cfefe3391c865e811a4ad84a1b7d740bdf77770020829f91f7",
+      "status": "approved_for_later_source_integration",
+      "exact_five_hunks_verified": true,
+      "unchanged_prior_inputs": 19,
+      "unchanged_other_jobs": 7,
+      "workflow_call_and_study_job_preserved": true,
+      "runtime_review": false,
+      "execution": false,
+      "metadata_received": false
+    },
+    "contract_and_parser": {
+      "reviewer": "/root/t07_next_ready",
+      "status": "approved_for_integration_and_hosted_validation",
+      "producer_git_blob": "45043063394a6defaa714b2a9c5938d906e7cff9",
+      "contract_git_blob": "0f0dbd4a0076ca0617468f3ee9c802f1b320b71a",
+      "all_three_upstream_documents_and_two_canonical_projections_verified": true,
+      "contract_and_parser": true,
+      "runtime_tests_scope": false,
+      "metadata_or_original_requests": false,
+      "execution": false
+    },
+    "runtime_and_tests": {
+      "reviewer": "/root/t09_scope_review",
+      "status": "approved_for_integration_and_hosted_validation",
+      "producer_git_blob": "45043063394a6defaa714b2a9c5938d906e7cff9",
+      "tests_git_blob": "93e5554f30418863f9ce096f7ee7e5199c14a103",
+      "workflow_git_blob": "ebdc1b95880209f68ea4852c5ac7e72bbf49f9c2",
+      "reviewed_preparation_record_git_blob": "a01467cbb98849f4561a6d45724ecbe74d500d25",
+      "authored_test_bodies_reviewed": 19,
+      "all_28_prior_helper_bodies_preserved": true,
+      "source_before_and_after_guards_reviewed": true,
+      "default_off_transport_deadline_accounting_ownership_and_cleanup_reviewed": true,
+      "concrete_findings": [],
+      "execution": false,
+      "metadata_or_original_requests": false,
+      "receiving": false,
+      "publication": false
+    }
+  },
+  "receiving": {
+    "hosted_validation": null,
+    "current_main_receiving": null,
+    "metadata_receipt": null,
+    "original_byte_receipt": null,
+    "immutable_publication": null
+  },
+  "boundaries": {
+    "current_refs_changed": false,
+    "workflow_dispatched": false,
+    "project_code_executed_locally": false,
+    "original_payload_requests": 0,
+    "original_head_requests": 0,
+    "original_contents_reviewed": false,
+    "disclosure_approved": false,
+    "source_inventory_complete": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

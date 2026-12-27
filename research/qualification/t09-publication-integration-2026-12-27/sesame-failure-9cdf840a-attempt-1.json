@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "record_type": "hosted_reference_transport_failure_receiving",
+  "reviewed_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "candidate_head": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+  "evaluation_merge": "e4ea87c2c499c35c42163a1f862642418f967888",
+  "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127",
+  "base": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+  "run_id": 52129649427,
+  "run_attempt": 1,
+  "job_id": 161193218872,
+  "job": "sesame-repair-parity",
+  "outcome": "failure",
+  "cause": "HTTP Error 503: Backend.max_conn reached",
+  "failure_step": "Receive exact unchanged R sources and build serial preprocessCore",
+  "consequence": "The pinned source intake stopped before the Rust comparison and parity steps. The final source-identity step also failed because source-hashes.json had not been produced.",
+  "source_reference_manifest_sha256": "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b",
+  "code_or_reference_changed": false,
+  "retained_log": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/sesame-reference-9cdf-attempt1.log",
+    "size_bytes": 34609,
+    "sha256": "08ab93a2f1f7e508dd1460c10dca17be0019c33779dee327583886a8890921a8",
+    "git_blob": "44d6b10ea614e6220a09fb84ee6fef88a667dcae"
+  },
+  "artifact": {
+    "id": 17984006780,
+    "size_bytes": 10062,
+    "sha256": "9b5576f8385140ffca0e417f6c62b6dfba1cbe6f2130662199b78075d4ad0506",
+    "member_count": 3,
+    "expanded_bytes": 50271,
+    "members": [
+      {
+        "path": "native-build.log",
+        "size_bytes": 27387,
+        "crc32_unsigned": 93088105,
+        "sha256": "364a8c4feb868c67351a697166d03ea3325b7e70b514f1fac62d3452e96da570"
+      },
+      {
+        "path": "runtime-install.log",
+        "size_bytes": 19467,
+        "crc32_unsigned": 2260241432,
+        "sha256": "b04ce832f95ff3de3dbf5a76a9f7e97f0e71b2aa1951cc8d0808cd331cfdfbbe"
+      },
+      {
+        "path": "transport-tests.log",
+        "size_bytes": 3417,
+        "crc32_unsigned": 1105036548,
+        "sha256": "ae0a51bd1e6b513bd238c2b7f82d4d1b819c06987e64ce91abff4ccae2c09073"
+      }
+    ],
+    "all_member_bytes_and_crcs_received": true
+  },
+  "successful_independent_jobs": [
+    {
+      "id": 161193218549,
+      "name": "synthetic-integration"
+    },
+    {
+      "id": 161193218918,
+      "name": "platform-references"
+    }
+  ],
+  "receiving": {
+    "receiver": "/root",
+    "method": "Exact bounded hosted ZIP received in RAM; all three members verified. Complete decoded job log retained as a Git blob. No project imports, execution or extraction.",
+    "local_project_execution": false
+  },
+  "retry": {
+    "action": "rerun_failed_workflow_run_jobs",
+    "run_id": 52129649427,
+    "request_accepted": true,
+    "source_or_limits_changed": false,
+    "result": null
+  },
+  "limits": {
+    "native_comparison_executed": false,
+    "numerical_parity_accepted": false,
+    "retry_pass_claimed": false,
+    "publication": false,
+    "scientific_admission": false
+  }
+}

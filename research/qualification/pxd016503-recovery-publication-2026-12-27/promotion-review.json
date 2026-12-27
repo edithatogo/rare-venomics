@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_receiver_promotion_review",
+  "status": "inactive_promotion_source_reviewed_awaiting_hosted_gates_and_actual_recovery",
+  "date": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "parent": {
+    "commit": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+    "tree": "1c001699c2444112083402c8ca0c09db64d5d10e"
+  },
+  "approved_draft": {
+    "commit": "7b85473830ccd03a4934f2c9e785ee8411c8d94f",
+    "tree": "f6200cfaacb212bf6a1f5767b89a8b660988a496",
+    "independent_reviewer": "/root/t07_next_ready",
+    "source_and_29_fixture_cases_approved": true,
+    "tests_executed": false
+  },
+  "files": [
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+      "blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+      "size_bytes": 22517,
+      "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+      "blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+      "size_bytes": 17603,
+      "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+      "blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+      "blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+      "size_bytes": 27734,
+      "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+      "blob": "41494cf90e88dd02b309dd03b565669266813ab5",
+      "size_bytes": 18139,
+      "sha256": "e8bc3bef509e65c94afdcb9f6e405cd912c524363a9817198fee2aa58e0727b6"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-review.json",
+      "blob": "4e1949bb6990c22abb9475c89b095b3fab0edea7",
+      "size_bytes": 7480,
+      "sha256": "87239eec485559606697b2a613730075522fac1a7ad2197b628e3b7003dacab8"
+    },
+    {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd016503_recovery_receiving.py",
+      "blob": "cfaacef148ea1458b59461da3ff759236e8c362d",
+      "size_bytes": 27752,
+      "sha256": "aa024c1e0c542e1349926594d55b98c20d316e538d184765c7e35e9cfb8cd207"
+    }
+  ],
+  "change_boundary": {
+    "all_six_original_draft_files_preserved_exactly": true,
+    "runtime_module_bytes_identical_to_approved_draft": true,
+    "test_change": {
+      "before": "SPEC = importlib.util.spec_from_file_location(\n    \"pxd016503_recovery_receiving_draft\", Path(__file__).with_name(\"receive.py\")\n)",
+      "after": "SPEC = importlib.util.spec_from_file_location(\n    \"pxd016503_recovery_receiving\",\n    ROOT / \"tools/hf-release/pxd016503_recovery_receiving.py\",\n)",
+      "root_expression_unchanged": "Path(__file__).resolve().parents[3]"
+    },
+    "synthetic_case_count": 29,
+    "every_existing_source_test_workflow_registry_and_release_preserved": true,
+    "producer_source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "producer_contract_and_historical_failure_unchanged": true,
+    "archive_transition_added": false,
+    "publisher_or_pipeline_registration_added": false
+  },
+  "existing_strict_integration": {
+    "test_runner": "scripts/verify.py",
+    "check": "publisher-tests",
+    "command": "python -m coverage run --append -m unittest discover -s tools/hf-release/tests -v",
+    "source_and_test_match_existing_ruff_include": true,
+    "source_matches_existing_coverage_source": true,
+    "test_file_matches_existing_coverage_omit": true,
+    "current_type_check_scope": "The existing strict Pyright include list names scripts, publisher.py, pipeline.py, catalogue.py, pride_search_evidence.py and two operational source paths. It does not directly include the new, currently unused receiving module. No direct type-check coverage or result is claimed, and the type-check configuration is unchanged.",
+    "gates_and_runner_configuration_changed": false,
+    "test_execution_performed": false,
+    "actual_hosted_gate_results": null
+  },
+  "root_owned_source_inventory_followup": {
+    "path": ".github/opengrep-reviewed-findings.json",
+    "current_base_git_blob": "e3f1998e400ca6b28956bba4b6c88bc5323e33d1",
+    "existing_source_entries": 15,
+    "add_only_this_source_entry": {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    "existing_findings_and_dispositions_preserved": true,
+    "current_inventory_file_modified_by_this_contribution": false,
+    "owner": "/root",
+    "actual_full_scope_hosted_scan_required": true,
+    "prospective_finding_disposition": null,
+    "conductor_current_binding_rebind_owned_by_root": true
+  },
+  "independent_promotion_review": {
+    "reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_hosted_validation",
+    "decision": "approved",
+    "reviewed_runtime_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+    "reviewed_test_blob": "cfaacef148ea1458b59461da3ff759236e8c362d",
+    "reviewed_record_blob": "5c6fb8908a83b40ad54387a2643345fd6a60a160",
+    "reviewed_record_sha256": "27490449ce39257b83c7b3576dcbdacadbad2853f5129aefd33198b1ebc125e8",
+    "all_eight_content_bindings_rehashed": true,
+    "all_six_original_draft_paths_preserved": true,
+    "only_test_import_spec_name_and_path_changed": true,
+    "root_expression_unchanged_and_valid": true,
+    "executed_tests_or_actual_receiving_approved": false
+  },
+  "actual_receiving": {
+    "qualifying_revisions": null,
+    "job_artifact_bindings": null,
+    "fresh_object_sha256": null,
+    "accepted_objects": 0,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  },
+  "no_actions": {
+    "reference_updated": false,
+    "workflow_dispatched": false,
+    "original_requested": false,
+    "local_project_executed": false,
+    "publication_performed": false,
+    "scientific_activation": false
+  }
+}

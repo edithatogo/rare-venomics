@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_fixed_qualification_receiving",
+  "kind": "search-dry",
+  "run_id": 52143904576,
+  "run_attempt": 1,
+  "job_id": 161238977622,
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "artifact": {
+    "id": 17989509507,
+    "size_bytes": 1896,
+    "sha256": "4fdd83f98f51c7a9122f06396ad438e331da8c4f2c1608e36689ecfd21751300",
+    "member_count": 1,
+    "expanded_bytes": 4064,
+    "members": [
+      {
+        "path": "pride-search-evidence-receipt.json",
+        "size_bytes": 4064,
+        "sha256": "cb32ef8aa5803f3289ef231fc7163b5e38540e437b72e1b881e690adc98aaed6",
+        "crc32": 728392495
+      }
+    ],
+    "every_member_crc32_and_sha256_verified": true,
+    "exact_job_upload_identity_matched": true
+  },
+  "source_map": {
+    "paths": 12,
+    "canonical_map_sha256": "05c1405f11be15880d7cd5a20515adb068bc4e772dd446dc3800d8a00c204dd9",
+    "source_sha256": {
+      ".github/workflows/publish-hf.yml": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6",
+      ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+      "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3",
+      "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2",
+      "research/qualification/t06-input-readiness-2026-12-02.json": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+      "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+      "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+      "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "tools/hf-release/pride_search_evidence.py": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d",
+      "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+      "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    }
+  },
+  "outcome": {
+    "job_conclusion": "success",
+    "exit_code": 0,
+    "receipt_status": "dry_run_verified",
+    "payload_size_bytes": 21493014,
+    "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+    "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+    "source_algorithm_explicit": false,
+    "selected_provider_literal_match": true,
+    "cleanup_complete": true,
+    "raw_category_objects_downloaded": 0,
+    "publication_attempted": false,
+    "disclosure_review": "pending"
+  },
+  "reviewer": "/root",
+  "independent_review": "pending",
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

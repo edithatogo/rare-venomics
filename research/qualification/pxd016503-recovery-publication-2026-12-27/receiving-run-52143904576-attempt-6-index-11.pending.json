@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_independent_retry_receiving_pending",
+  "status": "job_and_upload_metadata_received_full_zip_and_receipt_pending",
+  "prepared_on_utc": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "repository": "edithatogo/rare-venomics",
+  "source_id": "PXD016503",
+  "object_index": 11,
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "git_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "run": {
+    "id": 52143904576,
+    "attempt": 6,
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "failure",
+    "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+    "created_at": "2026-12-27T17:18:33Z",
+    "updated_at": "2026-12-27T18:10:39Z",
+    "metadata_identity": {
+      "representation": "received connector JSON text encoded as UTF-8",
+      "size_bytes": 13591,
+      "sha256": "2bb7484f83ffcae0a860ea8155c6d1b709abf7748522d5ec232357e085e49139"
+    }
+  },
+  "job": {
+    "id": 161258345417,
+    "name": "Receive fixed Bronze source metadata (11)",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 52143904576,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Require the exact current main checkout",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Install the pinned native catalogue toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Receive fixed source metadata and requested byte observations",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Preserve only the projected metadata and requested identity receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ],
+    "metadata_identity": {
+      "representation": "compact JSON serialization of the received requested-job projection",
+      "size_bytes": 1327,
+      "sha256": "0b8d3be9d3fa43588c0ebae946d426095b43e44311e2ff72995d0c248e923fb2"
+    }
+  },
+  "artifact": {
+    "id": 17992236299,
+    "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-6-pxd016503-11",
+    "provider_reported_size_bytes": 27645,
+    "provider_reported_sha256": "688376a454f7a512dbc9681aefc17719da56a4874543b3a5c0dc90feaf81e052",
+    "created_at": "2026-12-27T18:10:36Z",
+    "expires_at": "2027-01-10T18:10:36Z",
+    "workflow_run": {
+      "id": 52143904576,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964,
+      "head_branch": "main",
+      "head_sha": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4"
+    },
+    "download_reference_materialized": true,
+    "downloaded_zip_size_verified": false,
+    "downloaded_zip_sha256_verified": false,
+    "member_count": null,
+    "expanded_bytes": null,
+    "members": null
+  },
+  "upload_step": {
+    "conclusion": "success",
+    "actual_id_size_and_sha256_match_provider_metadata": true,
+    "evidence": {
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143904576/job/161258345417",
+      "representation": "received job log text encoded as UTF-8",
+      "size_bytes": 25600,
+      "sha256": "094d8a740365ed15142536ea1650c8942d1aef9282cefab4eae2e47796c15ece"
+    }
+  },
+  "source_attribution": {
+    "run_and_artifact_source_sha_match": true,
+    "checkout_and_source_revision_seen_in_actual_job_log": true,
+    "exact_current_main_checkout_step_conclusion": "success",
+    "qualification_source_map_expected": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "qualification_source_map_verified_from_new_receipt": false
+  },
+  "receipt": null,
+  "recovery": null,
+  "companion": null,
+  "cleanup": null,
+  "receiving_limit": {
+    "reason": "The approved RAM-only byte reader could not start because the execution environment is offline and the exec-server connection returned HTTP 502.",
+    "failure_occurred_before_python_process_started": true,
+    "artifact_or_project_code_executed": false,
+    "complete_zip_crc_sha_and_raw_receipt_review_pending": true
+  },
+  "prior_received_history": {
+    "commit": "f09ec1542c84fdc2b0a329638f7105bb6907d111",
+    "tree": "33e128d901caa13626ad9b41a4bd39006c6c75ab",
+    "map": {
+      "git_blob": "835167b4f74ac402813cd4e04cc6f2b591abe1b2",
+      "size_bytes": 10041,
+      "sha256": "08d66d53ccd3100d89829fccb3276b1be843d0d328f945fa6b1ddac4ec45979e"
+    },
+    "retained_actual_job_receipts": 17,
+    "unique_qualified_indices": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "qualified_data_bytes": 1305105071,
+    "all_prior_history_unchanged": true
+  },
+  "credit": {
+    "reported_job_conclusion": "success",
+    "new_qualified_object_count": 0,
+    "new_qualified_bytes": 0,
+    "unique_fully_received_qualified_indices": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "fully_received_qualified_data_bytes": 1305105071,
+    "indices_without_accepted_complete_receipt": [
+      1,
+      2,
+      8,
+      11
+    ],
+    "successful_job_awaiting_byte_receiving": [
+      11
+    ],
+    "all_twelve_data_objects_qualified": false
+  },
+  "interpretation": "The actual index 11 job and upload succeeded, but this record does not establish its artifact contents, original bytes, README or cleanup. It is metadata-only receiving pending complete ZIP and raw-receipt verification. Copied-forward job status rows are not counted as new execution; all previously received failures and successes remain unchanged.",
+  "scope": {
+    "local_repository_or_dataset_files_created": false,
+    "project_or_test_execution_by_reviewer": false,
+    "original_requests_by_reviewer": 0,
+    "workflow_dispatch_by_reviewer": false,
+    "refs_changed": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  }
+}

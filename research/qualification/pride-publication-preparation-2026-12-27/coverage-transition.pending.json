@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "record_type": "pending_five_pride_coverage_transition",
+  "status": "awaiting_actual_byte_receiving_and_file_preservation_review",
+  "source_ids": [
+    "PXD021561",
+    "PXD021060",
+    "PXD056368",
+    "PXD066016",
+    "PXD073641"
+  ],
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "prior_coverage": null,
+  "prior_coverage_commit": null,
+  "prior_selected_file_count": null,
+  "transition_order": null,
+  "byte_receiving": null,
+  "file_release_reviews": null,
+  "reviewed_locator_maps": null,
+  "notice_bindings": null,
+  "approved_group_manifests": null,
+  "approved_publisher_source": null,
+  "source_review": null,
+  "preserve_every_existing_file_reference": true,
+  "preserve_all_other_source_rows_byte_for_byte": true,
+  "old_pxd016503_single_job_transition_unchanged": true,
+  "new_pxd016503_recovery_transition_unchanged": true,
+  "raw_only_predecessor_transitions_unchanged": true,
+  "sources": [
+    {
+      "source_id": "PXD021561",
+      "status": "pending",
+      "selected_files": [],
+      "added_file_count": 0,
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "known_registered_originals": null,
+      "retained_prior_unresolved": null,
+      "retained_prior_rights_scope": null,
+      "new_unlocated_declaration_holds": [],
+      "retained_additional_holds": null,
+      "file_scope_approved": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD021060",
+      "status": "pending",
+      "selected_files": [],
+      "added_file_count": 0,
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "known_registered_originals": null,
+      "retained_prior_unresolved": null,
+      "retained_prior_rights_scope": null,
+      "new_unlocated_declaration_holds": [],
+      "retained_additional_holds": null,
+      "file_scope_approved": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD056368",
+      "status": "pending",
+      "selected_files": [],
+      "added_file_count": 0,
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "known_registered_originals": null,
+      "retained_prior_unresolved": null,
+      "retained_prior_rights_scope": null,
+      "new_unlocated_declaration_holds": [
+        {
+          "opaque_object_id": "20811561dd0221335160d271c544fffb5a47f6e6e7b501007cd3e49d43c5ab9f",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 3976,
+          "declared_md5": "f6f15427465ade16ac894b5411d21131",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 35,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_additional_holds": {
+        "linked_modality": {
+          "source_id": "MTBLS11304",
+          "historical_observation": {
+            "observed": "2026-12-26T01:11:46+00:00",
+            "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS11304",
+            "status": 401
+          },
+          "accession_belongs_to_same_study": true,
+          "membership_known": false,
+          "rights_known": false,
+          "complete_source_inventory": false,
+          "new_request_performed": false,
+          "authentication_attempted": false,
+          "inference_limit": "Historical unauthenticated HTTP 401 on 2026-12-26 does not establish current private status, absence or public file membership. PRIDE project CC0 is not applied to this modality."
+        },
+        "taxonomy": null
+      },
+      "file_scope_approved": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD066016",
+      "status": "pending",
+      "selected_files": [],
+      "added_file_count": 0,
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "known_registered_originals": null,
+      "retained_prior_unresolved": null,
+      "retained_prior_rights_scope": null,
+      "new_unlocated_declaration_holds": [
+        {
+          "opaque_object_id": "29f160685998be519c49efc6395ee37713aedf67fafef5c05b50610811849168",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 5175,
+          "declared_md5": "67a190217aa23d83e283972a505c4f44",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 28,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_additional_holds": {
+        "linked_modality": null,
+        "taxonomy": null
+      },
+      "file_scope_approved": false,
+      "publication": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD073641",
+      "status": "pending",
+      "selected_files": [],
+      "added_file_count": 0,
+      "full_source_inventory_complete": false,
+      "source_file_count": null,
+      "known_registered_originals": null,
+      "retained_prior_unresolved": null,
+      "retained_prior_rights_scope": null,
+      "new_unlocated_declaration_holds": [
+        {
+          "opaque_object_id": "abc17bd74d44d8d1585dc8446e2f7e3e709cde0c052f9132fd9f41f558923818",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 10369,
+          "declared_md5": "b919d01c55e79167d3446864cd43f7c0",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 42,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_additional_holds": {
+        "linked_modality": null,
+        "taxonomy": {
+          "status": "unresolved_source_discrepancy",
+          "retained_statement": "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+          "primary_reference": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+          "new_taxonomy_reassessment": false,
+          "source_labels_corrected": false,
+          "scientific_admission": false
+        }
+      },
+      "file_scope_approved": false,
+      "publication": false,
+      "scientific_admission": false
+    }
+  ],
+  "registration": false,
+  "publication": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "activation_owner": "/root after exact predecessor, receipts, file reviews, manifest/source bindings and hosted validation"
+}

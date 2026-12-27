@@ -1,0 +1,869 @@
+{
+  "schema_version": 1,
+  "quality_level": "strict",
+  "status": "passed",
+  "started_at": "2026-12-27T16:15:51.169066+00:00",
+  "source_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "coverage_base_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "source_tree_sha256": "738ac8411dfbea3356d75ff3d6e93f970b46cb2e637c09c0975a15afd0cb1932",
+  "dirty_paths": [
+    "M  .github/opengrep-reviewed-findings.json",
+    "M  .github/workflows/rare-disease-orchestration.yml",
+    "M  .github/workflows/reusable-discovery-intake.yml",
+    "M  _typos.toml",
+    "M  conductor/work-packages/WP-ASSURANCE-01.json",
+    "M  conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+    "M  conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+    "M  research/experiments/pipeline.json",
+    "M  research/experiments/rare-disease-orchestration.md",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-metabolights-raw-profile.json",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-metabolights-raw-receiving.json",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-pxd016503-profile.json",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/catalogue-pxd016503-receiving.json",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json",
+    "A  research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-pxd016503.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-all-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-mtbls9306-raw-first-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-pxd016503-mtbls9306-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-pxd016503-mtbls9306-all-raw-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/coverage-pxd016503-mtbls9306-mtbls5430-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls5430-raw-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls5430-raw-only-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-only-remaining-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/mtbls9306-raw-remaining-inventory-review-2026-12-27.json",
+    "A  research/qualification/envenomation-archive-2026-12-18/pxd016503-inventory-review-2026-12-27.json",
+    "A  research/qualification/metabolights-raw-publication-2026-12-27/README.md",
+    "A  research/qualification/mtbls5430-raw-preservation-2026-12-27/README.md",
+    "A  research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
+    "A  research/qualification/mtbls5430-raw-preservation-2026-12-27/provider-announcement-projection.json",
+    "A  research/qualification/mtbls5430-raw-preservation-2026-12-27/publication-map.json",
+    "A  research/qualification/mtbls5430-raw-preservation-2026-12-27/release-map.json",
+    "A  research/qualification/mtbls9306-raw-preservation-2026-12-27/README.md",
+    "A  research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+    "A  research/qualification/mtbls9306-raw-remaining-2026-12-27/README.md",
+    "A  research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+    "A  research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+    "A  research/qualification/pride-remaining-source-census-2026-12-27/review.json",
+    "A  research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receipt-52112616047.json",
+    "A  research/qualification/pxd016503-byte-qualification-2026-12-27/initial-receiving-52112616047.json",
+    "A  research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-main.json",
+    "A  research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+    "A  research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-source-review.json",
+    "A  research/qualification/pxd016503-publication-2026-12-27/README.md",
+    "A  research/qualification/pxd016503-publication-2026-12-27/byte-qualification-receipt.pending.json",
+    "A  research/qualification/pxd016503-publication-2026-12-27/byte-receiving.json",
+    "A  research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+    "A  research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+    "A  research/qualification/pxd021561-byte-qualification-2026-12-27/README.md",
+    "A  research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+    "A  research/qualification/pxd021561-byte-qualification-2026-12-27/provider-census-2026-12-27.json",
+    "A  research/qualification/pxd021561-byte-qualification-2026-12-27/source-formatting-successor.json",
+    "A  research/qualification/pxd021561-byte-qualification-2026-12-27/source-review.json",
+    "A  research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+    "A  research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json",
+    "A  research/qualification/pxd040300-source-review-2026-12-27/review.json",
+    "A  research/qualification/qisu-context-2026-12-27/receiving-source-matching.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/ci-followup-review.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/ci-source-repair-review.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/contribution-map.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/mapping-service-failure-99b18945.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-99b18945.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/opengrep-identities-preflight.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/opengrep-receiving-99b18945.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/package-byte-bound-followup.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/ponytail-gitlink-followup.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/preflight-receiving.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/raw-only-contribution-map.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/raw-only-integration.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/review.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/spelling-followup-review.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format-diff.log",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-format.log",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-lint.log",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-99b18945-python-types.log",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-receipt-99b18945.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
+    "A  research/qualification/t09-publication-integration-2026-12-27/strict-receiving-99b18945.json",
+    "A  research/qualification/t09-source-integration-2026-12-27/review.json",
+    "M  research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+    "M  research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+    "M  research/registries/dataset-backup-inventory.json",
+    "M  research/releases/2026-11-22/hub-staging/verify-metadata.py",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-03/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-03/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-04/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-04/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-05/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-05/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-06/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-06/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-07/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-07/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-08/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-08/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-09/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-09/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-10/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-10/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-11/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-11/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-12/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-12/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-13/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-13/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-14/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-14/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-15/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-15/manifest.json",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-16/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls5430-raw-batch-16/manifest.json",
+    "A  research/releases/2026-12-27-mtbls9306-raw-originals/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls9306-raw-originals/manifest.json",
+    "A  research/releases/2026-12-27-mtbls9306-raw-remaining/NOTICE.md",
+    "A  research/releases/2026-12-27-mtbls9306-raw-remaining/manifest.json",
+    "A  research/releases/2026-12-27-pxd016503-originals/NOTICE.md",
+    "A  research/releases/2026-12-27-pxd016503-originals/manifest.json",
+    "M  research/study-evidence/studies.json",
+    "M  scripts/acquisition_batch.py",
+    "M  scripts/bronze_reconcile.py",
+    "M  scripts/bronze_source_inventory.py",
+    "M  scripts/layered_hybrid_graphrag.py",
+    "M  scripts/pmc_supplement_members.py",
+    "M  scripts/proteomexchange_source_inventory.py",
+    "M  scripts/tests/test_acquisition_batch.py",
+    "M  scripts/tests/test_bronze_reconcile.py",
+    "M  scripts/tests/test_bronze_source_inventory.py",
+    "M  scripts/tests/test_dataset_backup_inventory.py",
+    "M  scripts/tests/test_proteomexchange_source_inventory.py",
+    "M  scripts/tests/test_rare_disease_batch.py",
+    "M  scripts/tests/test_rare_disease_graph.py",
+    "M  scripts/tests/test_rare_disease_integration.py",
+    "M  scripts/tests/test_silver_feature_lake.py",
+    "M  tools/hf-release/envenomation_archive.py",
+    "M  tools/hf-release/publisher.py",
+    "M  tools/hf-release/rare_disease_evidence.py",
+    "M  tools/hf-release/tests/test_envenomation_archive.py",
+    "A  tools/hf-release/tests/test_metabolights_raw_only_preservation.py",
+    "A  tools/hf-release/tests/test_mtbls5430_preservation.py",
+    "A  tools/hf-release/tests/test_mtbls9306_preservation.py",
+    "A  tools/hf-release/tests/test_mtbls9306_remaining_preservation.py",
+    "M  tools/hf-release/tests/test_publisher.py",
+    "A  tools/hf-release/tests/test_pxd_preservation.py",
+    "M  tools/hf-release/tests/test_rare_disease_evidence.py"
+  ],
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "architecture": "x86_64",
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "official_owner_device_accepted": false,
+  "github_run_id": "52135978646",
+  "github_workflow_ref": "edithatogo/rare-venomics/.github/workflows/ci.yml@refs/pull/520/merge",
+  "runner_name": "GitHub Actions 1001231043",
+  "peak_rss_bytes": null,
+  "limitations": [
+    "Code gates do not establish scientific or owner-device acceptance.",
+    "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+    "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+  ],
+  "verification_scope": "full",
+  "not_applicable_checks": [],
+  "checks": [
+    {
+      "name": "rust-version",
+      "command": [
+        "rustc",
+        "+1.95.0",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.011,
+      "log": "rust-version.log"
+    },
+    {
+      "name": "python-version",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.002,
+      "log": "python-version.log"
+    },
+    {
+      "name": "uv-version",
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.005,
+      "log": "uv-version.log"
+    },
+    {
+      "name": "cargo-llvm-cov-version",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.014,
+      "log": "cargo-llvm-cov-version.log"
+    },
+    {
+      "name": "cargo-audit-version",
+      "command": [
+        "cargo-audit",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.002,
+      "log": "cargo-audit-version.log"
+    },
+    {
+      "name": "gitleaks-version",
+      "command": [
+        "gitleaks",
+        "version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.228,
+      "log": "gitleaks-version.log"
+    },
+    {
+      "name": "actionlint-version",
+      "command": [
+        "actionlint",
+        "-version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.003,
+      "log": "actionlint-version.log"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.007,
+      "log": "diff.log"
+    },
+    {
+      "name": "python-lock",
+      "command": [
+        "uv",
+        "lock",
+        "--check",
+        "--project",
+        "tools/hf-release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.009,
+      "log": "python-lock.log"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.862,
+      "log": "contracts.log"
+    },
+    {
+      "name": "workflow-lint",
+      "command": [
+        "actionlint",
+        "-shellcheck="
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.031,
+      "log": "workflow-lint.log"
+    },
+    {
+      "name": "rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.069,
+      "log": "rust-format.log"
+    },
+    {
+      "name": "rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 34.97,
+      "log": "rust-clippy.log"
+    },
+    {
+      "name": "rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 37.092,
+      "log": "rust-test-debug.log"
+    },
+    {
+      "name": "rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 74.439,
+      "log": "rust-test-release.log"
+    },
+    {
+      "name": "rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--doc"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.147,
+      "log": "rust-doctests.log"
+    },
+    {
+      "name": "rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.702,
+      "log": "rust-docs.log"
+    },
+    {
+      "name": "sesame-rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.154,
+      "log": "sesame-rust-format.log"
+    },
+    {
+      "name": "sesame-rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.788,
+      "log": "sesame-rust-clippy.log"
+    },
+    {
+      "name": "sesame-rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 6.578,
+      "log": "sesame-rust-test-debug.log"
+    },
+    {
+      "name": "sesame-rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 10.87,
+      "log": "sesame-rust-test-release.log"
+    },
+    {
+      "name": "sesame-rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--doc"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.131,
+      "log": "sesame-rust-doctests.log"
+    },
+    {
+      "name": "sesame-rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.879,
+      "log": "sesame-rust-docs.log"
+    },
+    {
+      "name": "python-lint",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.221,
+      "log": "python-lint.log"
+    },
+    {
+      "name": "python-format",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.246,
+      "log": "python-format.log"
+    },
+    {
+      "name": "python-types",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pyright"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 22.709,
+      "log": "python-types.log"
+    },
+    {
+      "name": "harness-tests",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "scripts/run_harness_tests.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 417.141,
+      "log": "harness-tests.log"
+    },
+    {
+      "name": "publisher-tests",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 321.941,
+      "log": "publisher-tests.log"
+    },
+    {
+      "name": "limma-consumer-contract",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "scripts/qualify_limma.py",
+        "--output",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 7.178,
+      "log": "limma-consumer-contract.log"
+    },
+    {
+      "name": "python-coverage",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "xml",
+        "-o",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 6.409,
+      "log": "python-coverage.log"
+    },
+    {
+      "name": "python-coverage-summary",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.226,
+      "log": "python-coverage-summary.log"
+    },
+    {
+      "name": "rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-lcov.info"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 41.039,
+      "log": "rust-coverage.log"
+    },
+    {
+      "name": "rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/catalogue/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.792,
+      "log": "rust-advisories.log"
+    },
+    {
+      "name": "rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.096,
+      "log": "rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-lcov.info"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 7.029,
+      "log": "sesame-rust-coverage.log"
+    },
+    {
+      "name": "sesame-rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/sesame-rs/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.784,
+      "log": "sesame-rust-advisories.log"
+    },
+    {
+      "name": "sesame-rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.118,
+      "log": "sesame-rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.018,
+      "log": "sesame-rust-dependency-inventory.log"
+    },
+    {
+      "name": "patch-coverage",
+      "command": [
+        "diff-cover",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-coverage.xml",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/rust-coverage.xml",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml",
+        "--compare-branch",
+        "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+        "--include-untracked",
+        "--branch-coverage",
+        "--fail-under",
+        "90"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.306,
+      "log": "patch-coverage.log"
+    },
+    {
+      "name": "python-advisories",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pip_audit",
+        "--strict",
+        "--progress-spinner",
+        "off",
+        "--format",
+        "cyclonedx-json",
+        "--output",
+        "/home/runner/work/rare-venomics/rare-venomics/artifacts/verification/latest/python-sbom.json"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.356,
+      "log": "python-advisories.log"
+    },
+    {
+      "name": "rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.661,
+      "log": "rust-dependency-inventory.log"
+    },
+    {
+      "name": "source-secrets",
+      "command": [
+        "gitleaks",
+        "dir",
+        "/tmp/atlas-source-scan-r1ulpp8f/source",
+        "--no-banner",
+        "--redact=100",
+        "--config",
+        "/tmp/atlas-source-scan-r1ulpp8f/default.toml",
+        "--gitleaks-ignore-path",
+        "/tmp/atlas-source-scan-r1ulpp8f/empty-ignore",
+        "--ignore-gitleaks-allow"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.698,
+      "log": "source-secrets.log"
+    },
+    {
+      "name": "complete-history",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-c",
+        "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.02,
+      "log": "complete-history.log"
+    },
+    {
+      "name": "history-secrets",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "scripts/hooks.py",
+        "scan-history"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 6.906,
+      "log": "history-secrets.log"
+    }
+  ],
+  "failed_checks": [],
+  "elapsed_seconds": 1015.477,
+  "completed_at": "2026-12-27T16:32:46.645516+00:00"
+}

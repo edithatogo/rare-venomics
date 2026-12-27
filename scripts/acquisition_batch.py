@@ -312,6 +312,30 @@ class BioStudiesRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+LISTED_PRIDE_RESTARTS: dict[str, tuple[str, str, int]] = {
+    "pxd021561-object-recovery": (
+        "PXD021561",
+        "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561/",
+        530_636_432,
+    ),
+    "pxd056368-listed-object-qualification": (
+        "PXD056368",
+        "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD056368/",
+        654_167_191,
+    ),
+    "pxd066016-listed-object-qualification": (
+        "PXD066016",
+        "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD066016/",
+        1_288_292_561,
+    ),
+    "pxd073641-listed-object-qualification": (
+        "PXD073641",
+        "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641/",
+        1_298_700_042,
+    ),
+}
+
+
 def download(
     source: Source,
     target: Path,
@@ -321,15 +345,46 @@ def download(
     exact_size_restart: bool = False,
 ) -> str:
     """Bound URL, bytes, elapsed time and retries; do not emit source contents."""
+    fixed_subset = LISTED_PRIDE_RESTARTS.get(batch.batch_id)
     if type(exact_size_restart) is not bool or (
         exact_size_restart
         and (
-            batch.batch_id != "pxd016503-object-recovery"
+            (
+                batch.batch_id
+                not in ("pxd016503-object-recovery", "pxd021060-object-qualification")
+                and fixed_subset is None
+            )
             or batch.adapter != "fixed-pride-object"
             or type(source.expected_bytes) is not int
             or source.expected_bytes <= 0
             or source.expected_bytes > batch.limits["max_object_bytes"]
             or batch.limits["retries"] != 1
+            or (
+                batch.batch_id == "pxd021060-object-qualification"
+                and (
+                    source.accession != "PXD021060"
+                    or not source.url.startswith(
+                        "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD021060/"
+                    )
+                    or batch.limits["max_object_bytes"] != 1_529_183_264
+                    or type(batch.limits["timeout_seconds"]) is not int
+                    or not 0 < batch.limits["timeout_seconds"] <= 900
+                )
+            )
+            or (
+                fixed_subset is not None
+                and (
+                    source.accession != fixed_subset[0]
+                    or not source.url.startswith(fixed_subset[1])
+                    or batch.limits["max_object_bytes"] != fixed_subset[2]
+                    or type(batch.limits["timeout_seconds"]) is not int
+                    or not 0 < batch.limits["timeout_seconds"] <= 900
+                    or (
+                        batch.batch_id == "pxd021561-object-recovery"
+                        and batch.limits["timeout_seconds"] > 420
+                    )
+                )
+            )
         )
     ):
         raise ValueError("exact restart requires the fixed bounded object")

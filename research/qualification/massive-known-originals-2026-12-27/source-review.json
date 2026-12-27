@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_massive_known_originals_source_implementation_review",
+  "prepared_on": "2026-12-27",
+  "status": "source_reviewed_inactive_awaiting_hosted_validation",
+  "preparer": "/root/t09_candidate_review",
+  "integrator": "/root",
+  "parent": {
+    "commit": "4a45b25f0f206709c816ae5d8c6487b9239f8a52",
+    "tree": "4b7546102117a0a0bf3601b934df69b0239a9b55",
+    "parent_commit": "25471d2cae50ecc6c66c44752334cb48021417c7",
+    "purpose": "Preserve the approved article, iProX metadata, ZIP, PRIDE and MassIVE metadata predecessors as one serial inactive source tree."
+  },
+  "scope": "Measure only the seven previously observed provider-rendered HTTPS originals after both complete public MassIVE metadata pages match. Keep every original measurement independent of disclosure, publication and scientific admission.",
+  "source_selection": {
+    "contract": "research/qualification/massive-known-originals-2026-12-27/contract.json",
+    "selection_sha256": "82e25141d2435f38dbfd53907f548b60e7f4fc8981fc6d9599f5967e681d6dff",
+    "selected_files": 7,
+    "declared_bytes": 20062108,
+    "maximum_file_bytes": 14561994,
+    "by_source": [
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "files": 6,
+        "bytes": 20056414
+      },
+      {
+        "source_id": "PMC9503785",
+        "provider_id": "MSV000089455",
+        "files": 1,
+        "bytes": 5694
+      }
+    ],
+    "selection_from_complete_metadata": true,
+    "metadata_rows": 27,
+    "metadata_pages": 2,
+    "held_rows_without_https_route": 20,
+    "provider_native_checksum": null,
+    "provider_native_checksum_algorithm": null,
+    "observed_sha256": null
+  },
+  "fixed_metadata_basis": {
+    "contract": "research/qualification/massive-source-metadata-2026-12-27/contract.json",
+    "git_blob": "67c4a7b046acd4e6e65411f2476b0adcdb8c8b18",
+    "sha256": "ee430f901560a0d0a7760f74ed04b8468c0950d007e775f7fd2ee50e6b0a7975",
+    "source_review": "research/qualification/massive-source-metadata-2026-12-27/source-review.json",
+    "source_review_git_blob": "77402bdfa0c53a4f82e67b016e977a5b3246018a",
+    "source_review_sha256": "bea3c0e32e8c0f2a36bbf956e060fea0f6330ec260c10566e4a1310459520204",
+    "basis": "The previous independently reviewed public DOM projection pins complete metadata membership, sizes, categories, project identity and the provider route renderer. Hosted raw metadata bytes have not yet been received for this new mode.",
+    "raw_labels_retained": false,
+    "labels_reconstructed_from_hashes": false,
+    "original_routes_probed": false
+  },
+  "rights": {
+    "basis": "Existing individually reviewed project CC0 1.0 labels, exact aliases and public nonhuman catalogue rows.",
+    "review_performed_by_new_mode": "Join the unchanged pinned metadata contract, retained terms and fixed source catalogue before original requests.",
+    "article_licence_inferred": false,
+    "embedded_notice_or_disclosure_clearance_inferred": false,
+    "file_specific_release_review": "required_after_actual_byte_receiving",
+    "new_original_requests_performed": 0
+  },
+  "holds": {
+    "raw_zip": {
+      "declared_bytes": 4625825721,
+      "https_route": null,
+      "selected": false
+    },
+    "unlinked_peak": {
+      "count": 1,
+      "declared_bytes": 951355096,
+      "selected": false
+    },
+    "unlinked_raw": {
+      "count": 18,
+      "selected": false
+    },
+    "ftp_to_https_conversion": false,
+    "source_count_or_backup_completion_changed": false
+  },
+  "implementation_bindings": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "cfc7c638af79df6b5df89341791c0cf3181f18c4",
+      "size_bytes": 100764,
+      "sha256": "42f72312d59270158329568751616216b61a414ee031b2be7f39895de1e4e779"
+    },
+    {
+      "path": "scripts/tests/test_massive_known_originals.py",
+      "git_blob": "9855521648806a054070f6d42c0624a5b3f90218",
+      "size_bytes": 32272,
+      "sha256": "4c09bfc6ca0be6daaa3d614e5fec61ed76bffdac79938c10d8bc31e5150f4e2f"
+    },
+    {
+      "path": "research/qualification/massive-known-originals-2026-12-27/contract.json",
+      "git_blob": "2210a29ee8e367c14c16fac51b571675ec80c7aa",
+      "size_bytes": 10826,
+      "sha256": "ced3016e68e04b377390396437e5aea874ab9ce66508cc7b1fab39fe0f94bd11"
+    },
+    {
+      "path": "research/qualification/massive-known-originals-2026-12-27/README.md",
+      "git_blob": "2d96c126f442c6802cd4cffe65d045422517cb2d",
+      "size_bytes": 3959,
+      "sha256": "fd9c916d0a588adf4e9e08911b6a4de8cd5585f5dc81b6a8a3badb0ca69dca8f"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "60adc7d18f93b5002eb28822f7236a1caa1d3ec4",
+      "size_bytes": 43142,
+      "sha256": "40451d2460afa9f4afba0a9c65287892d1b9898e2e25e10435a361dbe6c307b1"
+    }
+  ],
+  "unchanged_source_dependencies": [
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "0e8cf41b976ac33dd42f9827ecbf4234566785e5",
+      "size_bytes": 33593,
+      "sha256": "289e52eaa6ee4886123565e1e09f691c54f82131dcd9caba41bb305e8870cc05"
+    },
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "59c7cca76be4065c7346f125792d9177360e508d",
+      "size_bytes": 67560,
+      "sha256": "145d8d47014f54686c2845323c95ad821c7063228d99e41a353b1af893a0f261"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "git_blob": "bde16e341a71d6db32afe1a7974affe80a4fd9ec",
+      "size_bytes": 19733,
+      "sha256": "69d5c0cd9a00660a99167e77d7e6d18487283179a0c6549b3d14f6f138b0e68f"
+    }
+  ],
+  "source_reuse": {
+    "new_downloader": false,
+    "existing_acquisition_download_unchanged": true,
+    "existing_massive_parser_unchanged": true,
+    "metadata_receiver_delta": "One default-None route sink, used only by the new finite mode after complete metadata parsing. Legacy calls preserve their old receipt behavior and request scope.",
+    "route_recovery": "The same bounded HTML parser and pinned provider renderer obtain the actual descriptors from newly validated metadata. Every selected route is matched against its fixed route hash; no route or extension is guessed.",
+    "descriptor_format": "Actual validated filename suffix selects only an existing document check or bounded XML check. Unsupported formats remain opaque.",
+    "existing_shared_helper_bodies_exact": [
+      {
+        "name": "markers",
+        "exact": true,
+        "before_chars": 967,
+        "after_chars": 967
+      },
+      {
+        "name": "inspect_document",
+        "exact": true,
+        "before_chars": 2664,
+        "after_chars": 2664
+      },
+      {
+        "name": "document_review",
+        "exact": true,
+        "before_chars": 4808,
+        "after_chars": 4808
+      },
+      {
+        "name": "directory_indicators",
+        "exact": true,
+        "before_chars": 2134,
+        "after_chars": 2134
+      }
+    ],
+    "existing_iprox_functions_unchanged": true,
+    "legacy_main_delta": "One default-off flag and explicit mutual exclusion/dispatch.",
+    "global_legacy_CODE_unchanged": true,
+    "new_mode_source_binding_count": 18,
+    "previous_source_reconstruction_exact": true
+  },
+  "bounds": {
+    "metadata_phase_seconds": 150,
+    "original_phase_seconds": 450,
+    "original_alarm_seconds": 60,
+    "single_end_to_end_600_second_alarm": false,
+    "source_checks_and_final_cleanup_outside_phase_budgets": true,
+    "hosted_job_timeout_minutes": 15,
+    "maximum_object_bytes": 14561994,
+    "actual_disk_reserve_bytes": 2000000000,
+    "retries": 0,
+    "range_requests": false,
+    "redirects": false,
+    "maximum_metadata_requests": 2,
+    "maximum_original_requests": 7,
+    "original_head_requests": 0,
+    "maximum_receipt_bytes": 1048576,
+    "maximum_xml_bytes": 1048576,
+    "maximum_xml_elements": 4096,
+    "maximum_xml_attributes": 16384
+  },
+  "outcome_semantics": {
+    "all_metadata_required_before_originals": true,
+    "metadata_cleanup_required_before_originals": true,
+    "each_original_measured_separately": true,
+    "exact_declared_size_required": true,
+    "sha256_is_fresh_measurement_not_provider_match": true,
+    "successful_per_object_cleanup_required_for_qualification_credit": true,
+    "other_successful_measurements_retained_after_failure": true,
+    "late_current_main_failure_preserves_measurements_without_run_acceptance": true,
+    "cleanup_failure_is_not_success": true,
+    "document_indicators_not_disclosure_approval": true,
+    "unparsed_xml_can_remain_byte_measured": true,
+    "publication_requires_later_independent_file_review": true,
+    "original_filenames_routes_contact_text_contents_or_exception_messages_in_receipt": false
+  },
+  "workflow": {
+    "input": "qualify_massive_known_originals",
+    "default": false,
+    "cli": "--qualify-massive-known-originals",
+    "base_article_workflow_git_blob": "c6008989841b117c38c914be12b5fb165dd36405",
+    "prior_inputs": 21,
+    "current_inputs": 22,
+    "reusable_call_inputs_unchanged": true,
+    "seven_other_jobs_unchanged": true,
+    "zip_and_article_study_job_unchanged": true,
+    "job": "proteomexchange-source-metadata",
+    "receipt_only_upload": true,
+    "permissions": "contents: read",
+    "source_guards": "Exact current main before and after; existing manual hosted Linux and Python requirements retained."
+  },
+  "authored_tests": {
+    "path": "scripts/tests/test_massive_known_originals.py",
+    "cases": 21,
+    "fixture_scope": "Synthetic public strings and small invented bodies; existing metadata fixtures retain all 27 rows and all 20 unlinked holds. No original provider payload fixture.",
+    "real_helper_exercised_in_authored_cases": true,
+    "actual_local_test_execution": false,
+    "hosted_test_result": null,
+    "discovery": "Normal scripts/tests/test_*.py unittest discovery.",
+    "case_names": [
+      "test_fixed_seven_rows_close_against_complete_metadata_and_keep_twenty_holds",
+      "test_contract_edits_are_rejected_before_metadata_or_original_requests",
+      "test_mode_specific_tracking_extends_the_existing_current_main_guard",
+      "test_routes_require_full_membership_and_never_recover_the_unlinked_twenty",
+      "test_real_descriptor_changes_and_adjacent_provider_paths_are_rejected",
+      "test_xml_and_text_reuse_indicators_without_emitting_values_or_clearance",
+      "test_unparsed_xml_and_unknown_descriptor_formats_remain_explicit",
+      "test_existing_document_and_zip_review_functions_are_reused_by_known_kind",
+      "test_real_helper_makes_two_metadata_then_seven_exact_original_gets_and_cleans",
+      "test_short_original_keeps_its_actual_measurement_and_the_other_six",
+      "test_http_and_redirect_failures_have_one_attempt_and_no_fallback",
+      "test_one_metadata_failure_blocks_all_originals_and_keeps_the_other_page",
+      "test_changed_complete_metadata_is_held_before_any_original_request",
+      "test_before_and_after_main_failures_never_become_source_acceptance",
+      "test_original_disk_and_expired_budget_preserve_zero_request_observations",
+      "test_real_original_alarm_keeps_other_files_and_restores_signal_state",
+      "test_per_object_cleanup_failure_cannot_keep_qualification_credit",
+      "test_outer_cleanup_failure_and_preexisting_paths_never_report_success",
+      "test_xml_unparsed_status_never_implies_disclosure_or_provider_integrity",
+      "test_the_original_mode_is_default_off_and_exclusive_with_each_prior_mode",
+      "test_one_finite_workflow_input_preserves_manual_context_and_receipt_only_upload"
+    ]
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_for_serial_integration_and_hosted_validation",
+    "runtime_git_blob": "cfc7c638af79df6b5df89341791c0cf3181f18c4",
+    "contract_git_blob": "2210a29ee8e367c14c16fac51b571675ec80c7aa",
+    "workflow_git_blob": "60adc7d18f93b5002eb28822f7236a1caa1d3ec4",
+    "reviewed_test_git_blob": "ac8aae268bc9e1bf3d424bdcf852181efcd9e630",
+    "final_test_whitespace_git_blob": "9855521648806a054070f6d42c0624a5b3f90218",
+    "final_test_whitespace_review": "approved",
+    "functional_type_fixture_findings": [],
+    "test_bodies_reviewed": 21,
+    "execution": false,
+    "original_requests": false,
+    "final_document_review": {
+      "reviewer": "/root/t09_scope_review",
+      "reviewed_readme_git_blob": "2d96c126f442c6802cd4cffe65d045422517cb2d",
+      "reviewed_preparation_record_git_blob": "b6307ec45bce077868c98b2e9e4a98e2a415914d",
+      "decision": "approved",
+      "final_test_git_blob": "9855521648806a054070f6d42c0624a5b3f90218",
+      "exact_test_whitespace_delta_verified": true,
+      "all_21_test_bodies_preserved": true,
+      "separate_phase_budgets_and_pending_receiving_verified": true,
+      "workflow_utf8_bytes": 43142,
+      "remaining_findings": [],
+      "execution": false,
+      "original_requests": false
+    }
+  },
+  "receiving": {
+    "hosted_source_validation": null,
+    "current_main_receiving": null,
+    "metadata_receipt": null,
+    "original_byte_receipt": null,
+    "independent_file_specific_disclosure": null,
+    "immutable_publication": null
+  },
+  "boundaries": {
+    "inactive_preparation": true,
+    "branch_or_ref_changed": false,
+    "workflow_dispatched": false,
+    "project_or_tests_executed_locally": false,
+    "original_payload_requests": 0,
+    "original_head_requests": 0,
+    "new_qualified_file_credit": 0,
+    "release_registered": false,
+    "disclosure_approved": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

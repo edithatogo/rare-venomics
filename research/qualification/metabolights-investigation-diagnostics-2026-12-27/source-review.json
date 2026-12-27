@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_investigation_contact_diagnostic_source_review",
+  "prepared_on": "2026-12-27",
+  "status": "inactive_source_approved_for_integration_and_hosted_validation",
+  "preparer": "/root/t09_scope_review",
+  "integrator": "/root",
+  "parent": {
+    "commit": "79cfa98e0df1b35365d5adf6ac4803b0a76fceaf",
+    "tree": "9cf8bee3ea6735cd3031665e614fccc07e96605a",
+    "source_review_git_blob": "457fe37e891f8f435cf0be08e0a803fd04b47d92",
+    "source_review_sha256": "4631b66a1a9fb89eba28ee665ca586a9dc4aad48f6e7321de14ebd8acd027972"
+  },
+  "observed_active_boundary": {
+    "main": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+    "pull_request": 520,
+    "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+    "strict_run": 52135978646,
+    "native_job": 161213564063,
+    "receiving_status": "pending_at_preparation",
+    "current_candidate_modified": false,
+    "other_open_prs": [
+      518,
+      521
+    ]
+  },
+  "scope": "Explain only the existing stricter incomplete contact results for fixed r36/r153 without changing acceptance, original hashes or any disclosure/publication disposition.",
+  "authority": {
+    "package": "WP-T09-ENVENOMATION-INTAKE-01",
+    "existing_milestone": "T09.complete_dataset_backup",
+    "root_serial_assignment": "Explicitly authorized inactive source preparation for two fixed investigation TXT diagnostics, independently reviewed before integration.",
+    "publication_authority_expanded": false,
+    "new_author_or_institutional_permission_required": false
+  },
+  "source_facts": {
+    "objects": 2,
+    "bytes": 33963,
+    "source_ids": [
+      "MTBLS9306",
+      "MTBLS5430"
+    ],
+    "recovery_slots": [
+      "r36",
+      "r153"
+    ],
+    "provider_algorithm": "SHA-256",
+    "declared_terms": "EMBL-EBI Terms of Use",
+    "prior_complete_contact_fields_each": 16,
+    "prior_populated_contact_fields_each": 6,
+    "strict_contact_screen_each": {
+      "contact_review_incomplete": 1
+    },
+    "stricter_run_id": 51981918396,
+    "stricter_attempt": 1,
+    "exact_incomplete_branch_previously_recorded": false,
+    "source_copy_holds_retained": true,
+    "actual_investigation_payloads_read_during_preparation": false
+  },
+  "interpretation": {
+    "source_classification": "public_nonhuman_study_investigation_metadata",
+    "researcher_operator_contacts_distinct_from_participant_information": true,
+    "identities_of_values_not_established_by_aggregate_counts": true,
+    "notice_marker_counts_do_not_interpret_rights": true,
+    "default_parser_result_does_not_clear_disclosure": true,
+    "successful_diagnostic_may_leave_contact_structure_incomplete": true,
+    "initial_failure_reason_not_invented": true,
+    "article_docx_outside_selection": true
+  },
+  "implementation_bindings": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "sha256": "cbbec8186f6123870946d43dd22a449e7742ff6e3b5875693b3a5544d430c7ef",
+      "size_bytes": 84898,
+      "git_blob": "28d0dde56223928bee0987e49fc6357afb2bcb67"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "sha256": "a19442ee186541e80aa22920d2db81375ec27391114253f933ceb83148f677f0",
+      "size_bytes": 58478,
+      "git_blob": "e414ad43d389f85f0d10898f85cd0a4a7ad386f7"
+    },
+    {
+      "path": "scripts/tests/test_metabolights_investigation_diagnostics.py",
+      "sha256": "6fa37db9b665a8ec0e1a86c06373cd10ecdc9d24d3b35486c1f86776924752a7",
+      "size_bytes": 30054,
+      "git_blob": "ee0eb2e3bd458a6ff789bb8071c81b411d85453a"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "sha256": "00e0426e5f88a345eecd0c3d69bff4918ce308a862e8ac1325e72f2039ae0c65",
+      "size_bytes": 44393,
+      "git_blob": "bb2a0d1a626c948ba391de815c5eb79f85f84281"
+    },
+    {
+      "path": "research/qualification/metabolights-investigation-diagnostics-2026-12-27/contract.json",
+      "sha256": "9e343df3ab7a0b5681adeb0d7f185e73c42521cafef4326de994c145791a4aca",
+      "size_bytes": 7643,
+      "git_blob": "9932c2b85d62e2c2717df71362d6c01861d7f42f"
+    },
+    {
+      "path": "research/qualification/metabolights-investigation-diagnostics-2026-12-27/README.md",
+      "sha256": "6ccee74a1558185dc28e22753f9aff7313750580377af8ac7f806e08459184be",
+      "size_bytes": 6134,
+      "git_blob": "767f725ef933fb8032612d74508dde4a5c8fe4a6"
+    }
+  ],
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "git_blob": "76e0ceea1ab1ba2d7cb6ee2672e26fdbc3b89d9c",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "git_blob": "c9521720a00bc4ef863c7799468d668f862444fb",
+      "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+      "git_blob": "5b286cdddaa67ee8a6a74d736ed3878b78fca253",
+      "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "git_blob": "69676b3002b52aae8b4541843234c3e10e983b87",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "git_blob": "9039384011e121485b19b5cf9481c5134e436464",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json",
+      "git_blob": "6ba4dabee37e055400b2ab8ce78417d60dec0403",
+      "sha256": "5ef5613eb84bf029331ae60c9827cfca4952db9ec3e2625278a7d8f1be83958a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json",
+      "git_blob": "58dc066bbffdf0ec1e6659c42cefbe953e786296",
+      "sha256": "0a587f1e0402bd2c0ec151152f5367a36d68c52a7e55bbdd81fc83ecb7fc2e8e"
+    }
+  ],
+  "source_delta": {
+    "previous_functions_changed": [
+      "document_review",
+      "main"
+    ],
+    "new_functions": [
+      "investigation_contact_contract",
+      "investigation_contact_timeout",
+      "investigation_contact_main"
+    ],
+    "old_functions_retained": [
+      {
+        "name": "plan",
+        "exact": true
+      },
+      {
+        "name": "markers",
+        "exact": true
+      },
+      {
+        "name": "inspect_document",
+        "exact": true
+      },
+      {
+        "name": "prior_rows",
+        "exact": true
+      },
+      {
+        "name": "recovery",
+        "exact": true
+      },
+      {
+        "name": "directory_indicators",
+        "exact": true
+      },
+      {
+        "name": "measure",
+        "exact": true
+      },
+      {
+        "name": "check",
+        "exact": true
+      },
+      {
+        "name": "zip_member_contract",
+        "exact": true
+      },
+      {
+        "name": "inspect_zip_member_identity",
+        "exact": true
+      },
+      {
+        "name": "zip_member_timeout",
+        "exact": true
+      },
+      {
+        "name": "zip_member_main",
+        "exact": true
+      },
+      {
+        "name": "article_contract",
+        "exact": true
+      },
+      {
+        "name": "article_key",
+        "exact": true
+      },
+      {
+        "name": "article_declaration",
+        "exact": true
+      },
+      {
+        "name": "article_listing",
+        "exact": true
+      },
+      {
+        "name": "article_selection",
+        "exact": true
+      },
+      {
+        "name": "article_document_review",
+        "exact": true
+      },
+      {
+        "name": "article_timeout",
+        "exact": true
+      },
+      {
+        "name": "article_main",
+        "exact": true
+      }
+    ],
+    "existing_test_delta": "Only the complete workflow condition and matrix expectation gain the fixed diagnostic selector.",
+    "new_downloader": false,
+    "acquisition_helper_unchanged": true,
+    "pmc_helper_unchanged": true,
+    "ordinary_document_default_result_and_acceptance_preserved": true,
+    "optional_field": "contact_diagnostics",
+    "finite_reasons": [
+      "nul_character",
+      "isa_label_without_value_cell",
+      "later_contact_heading",
+      "contact_column_width_changed",
+      "csv_parse_error",
+      "unicode_decode_error",
+      "no_nonempty_rows",
+      "contact_header_without_data",
+      "insufficient_distinct_isa_labels",
+      "mixed_isa_and_contact_columns",
+      "complete_contact_structure"
+    ],
+    "new_exception_class": "InvestigationDeadline(RuntimeError)",
+    "preexisting_article_and_zip_deadline_handlers_unchanged": true
+  },
+  "diagnostics": {
+    "text_only": true,
+    "raw_values": false,
+    "raw_labels": false,
+    "source_original_names_and_urls": false,
+    "exception_messages": false,
+    "anonymous_shape_counts": true,
+    "counts_limited_to_consumed_rows": true,
+    "reached_eof_flag": true,
+    "ordinary_marker_counts_preserved": true,
+    "matched_hash_required_before_parsing": true,
+    "disclosure_approved": false
+  },
+  "bounds": {
+    "selected_files": 2,
+    "maximum_object_bytes": 18996,
+    "maximum_declared_combined_bytes": 33963,
+    "request_timeout_seconds": 60,
+    "retries": 1,
+    "wall_alarm_seconds": 180,
+    "alarm_scope": "Before source validation through transfer and parsing; restore prior handler before final cleanup and bounded source-after checks.",
+    "preexisting_alarm_rejected_without_cancelling_it": true,
+    "free_reserve_bytes": 2000000000,
+    "receipt_maximum_bytes": 524288,
+    "exclusive_temporary_directory": true,
+    "no_redirects": true,
+    "no_range_requests": true,
+    "source_before_after_current_main": true,
+    "before_after_source_binding_count": 16,
+    "cleanup_required_for_received_status": true,
+    "transport_batch_id": "fixed-metabolights-investigation-contact-diagnostics-2026-12-27",
+    "transport_retry_behavior": "Restart from an empty temporary file after eligible transport errors; no Range resumption.",
+    "deadline_exception": "InvestigationDeadline",
+    "deadline_bypasses_transport_retries": true
+  },
+  "workflow": {
+    "input": "inspect_investigation_contacts",
+    "default": "disabled",
+    "choices": [
+      "disabled",
+      "all",
+      "r36",
+      "r153"
+    ],
+    "cli_flag": "--investigation-contact-diagnostics",
+    "reused_job": "public-study-check",
+    "maximum_parallel_jobs": 2,
+    "fail_fast": false,
+    "job_timeout_minutes": 55,
+    "permissions": "contents: read",
+    "old_manual_inputs_preserved": 22,
+    "total_manual_inputs": 23,
+    "workflow_call_unchanged": true,
+    "other_jobs": [
+      {
+        "name": "discovery-intake",
+        "exact": true
+      },
+      {
+        "name": "pmc-supplement-intake",
+        "exact": true
+      },
+      {
+        "name": "pmc-supplement-member-inspection",
+        "exact": true
+      },
+      {
+        "name": "bronze-source-metadata",
+        "exact": true
+      },
+      {
+        "name": "pride-search-evidence",
+        "exact": true
+      },
+      {
+        "name": "ena-source-metadata",
+        "exact": true
+      },
+      {
+        "name": "proteomexchange-source-metadata",
+        "exact": true
+      }
+    ],
+    "old_recovery_suffixes_unchanged": true,
+    "article_zip_and_existing_study_modes_retained": true,
+    "only_receipt_uploaded": true
+  },
+  "authored_tests": {
+    "path": "scripts/tests/test_metabolights_investigation_diagnostics.py",
+    "cases": 24,
+    "local_execution": false,
+    "hosted_execution": null,
+    "ordinary_functional_scope": true,
+    "real_fixed_contract_join": true,
+    "receiving_fixture": "Invented TXT bytes and local synthetic temporary repository in future hosted tests. External transport and source environment are substituted. Three cases exercise the actual unchanged download helper with synthetic responses; remaining receiving fixtures substitute transfer only. Real measurement, parser, cleanup, alarm and final acceptance are exercised, and separate cases read the actual fixed contract and retained joins.",
+    "default_result_equivalence_cases": true,
+    "legacy_study_tests_retained": true,
+    "legacy_article_zip_tests_unchanged": true,
+    "discovery": "Existing scripts/tests/test_*.py SharedTestLoader discovery; no new runner or gate.",
+    "ruff": "Existing repository-wide check and format gates; not executed here.",
+    "typing": {
+      "configuration": "pyproject.toml [tool.pyright]",
+      "typeCheckingMode": "strict",
+      "changed_source_included": true,
+      "source_scope": "scripts",
+      "focused_tests_excluded": true,
+      "exclusion": "scripts/tests",
+      "configuration_unchanged": true,
+      "executed": false
+    },
+    "case_names": [
+      "test_complete_row_contacts_preserve_counts_and_never_emit_values",
+      "test_blank_values_remain_distinct_from_absent_value_cells",
+      "test_later_heading_reports_only_consumed_shape_without_reading_past_it",
+      "test_column_width_change_and_header_only_are_distinct",
+      "test_repeated_single_isa_label_and_mixed_layout_keep_existing_holds",
+      "test_unreadable_text_conditions_have_finite_reasons_and_unchanged_acceptance",
+      "test_noncontact_rows_keep_zero_counts_without_participant_or_notice_claims",
+      "test_optional_mode_cannot_be_applied_to_other_document_types",
+      "test_exact_two_slots_join_the_real_provider_and_all_retained_receipts",
+      "test_changed_contract_is_held_before_any_original_request",
+      "test_missing_bound_receiving_is_not_replaced_by_old_numeric_contact_counts",
+      "test_each_fixed_job_records_the_reason_without_clearing_its_incomplete_parser",
+      "test_complete_synthetic_structure_still_does_not_approve_people_or_notices",
+      "test_incomplete_size_and_wrong_digest_never_reach_document_diagnostics",
+      "test_current_main_failure_before_and_after_preserves_distinct_outcomes",
+      "test_a_changed_tracked_source_is_not_accepted_after_measurement",
+      "test_no_other_recovery_slot_or_insufficient_space_can_request_an_original",
+      "test_actual_alarm_escapes_real_helper_retries_and_cleans_partial_bytes",
+      "test_real_transport_retry_restarts_without_range_and_counts_both_attempts",
+      "test_existing_article_and_zip_outer_deadlines_bypass_real_transport_retries",
+      "test_existing_timer_is_left_untouched_and_prevents_requests",
+      "test_cleanup_failure_cannot_be_reported_as_received",
+      "test_existing_receipt_is_not_overwritten",
+      "test_default_disabled_finite_selector_reuses_only_the_existing_study_job"
+    ],
+    "real_helper_cases": [
+      "TXT wall alarm interrupts a partial synthetic response with exactly one transport attempt, cleanup and signal restoration.",
+      "An ordinary interrupted TXT transfer restarts from an empty file without Range, counts both attempts and measures the complete final object.",
+      "The unchanged article and ZIP RuntimeError deadlines interrupt the actual helper without retrying; synthetic temporary bytes and handlers are cleaned/restored."
+    ]
+  },
+  "independent_review": {
+    "reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_hosted_validation",
+    "reviewed_on": "2026-12-27",
+    "reviewed_source_git_blob": "28d0dde56223928bee0987e49fc6357afb2bcb67",
+    "reviewed_test_git_blob": "ee0eb2e3bd458a6ff789bb8071c81b411d85453a",
+    "reviewed_contract_git_blob": "9932c2b85d62e2c2717df71362d6c01861d7f42f",
+    "reviewed_readme_git_blob": "767f725ef933fb8032612d74508dde4a5c8fe4a6",
+    "reviewed_record_git_blob": "68ba98cbc37a19f3885085815681b18284bfcb01",
+    "decision": "All five corrected blobs independently fetched and rehashed. Exact dedicated deadline, diagnostic-only nonresuming batch, contract guard and real-helper cases reviewed with no remaining concrete finding. Original bounds, default parser acceptance, workflow and existing study tests remain exact.",
+    "source_only": true,
+    "authored_cases": 24,
+    "execution": false,
+    "original_requests": 0,
+    "diagnostic_receiving": false,
+    "hold_clearance": false
+  },
+  "receiving": {
+    "hosted_source_validation": null,
+    "current_main": null,
+    "live_diagnostic_receipts": null,
+    "independent_interpretation": null
+  },
+  "boundaries": {
+    "unreferenced_preparation": true,
+    "branch_ref_change": false,
+    "workflow_dispatch": false,
+    "original_payload_requests": 0,
+    "local_project_or_test_execution": false,
+    "local_repository_or_original_retention": false,
+    "release_registered": false,
+    "held_files_released": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "original_parent": {
+    "commit": "35793a2fcebe64f0ebfef0cba6d536df77468463",
+    "tree": "a94f00a11ce4dbb47546c5284f5b40b9efa71341",
+    "study_source_git_blob": "59c7cca76be4065c7346f125792d9177360e508d",
+    "workflow_git_blob": "60adc7d18f93b5002eb28822f7236a1caa1d3ec4"
+  },
+  "preparation_history": [
+    {
+      "commit": "79cfa98e0df1b35365d5adf6ac4803b0a76fceaf",
+      "tree": "9cf8bee3ea6735cd3031665e614fccc07e96605a",
+      "review_git_blob": "457fe37e891f8f435cf0be08e0a803fd04b47d92",
+      "reviewer": "/root/t07_next_ready",
+      "decision": "approved_for_integration_and_hosted_validation_before_followup_interaction_review",
+      "scope": "Initial seven-path diagnostic source and 22 authored functional cases. No execution, originals, receiving or disclosure clearance.",
+      "historical_document_unchanged": true
+    }
+  ],
+  "corrective_followup": {
+    "author": "/root/t09_scope_review",
+    "discovery": "Source inspection after initial approval identified two interactions with the unchanged helper.",
+    "observed_issues": [
+      "The new TXT handler raised TimeoutError, which the existing (OSError, IncompleteRead) retry handler can catch after the one-shot alarm fires.",
+      "The inherited public-study-check batch ID selects the helper's existing resumable path. The original no-Range claim was not accurate for that draft."
+    ],
+    "correction": [
+      "Use dedicated InvestigationDeadline(RuntimeError) for the new TXT wall alarm.",
+      "Use only the new diagnostic's fixed batch ID so existing transport retries restart from an empty file.",
+      "Bind the explicit nonresuming batch in the fixed contract and add real-helper interruption/restart cases."
+    ],
+    "article_zip_assessment": "Exact source inspection confirms ArticleDeadline(RuntimeError) and ZipMemberDeadline(RuntimeError) already bypass retryable OSError. Their runtime handlers and source remain unchanged; the added ordinary cases verify their helper interaction.",
+    "original_approval_not_execution": true,
+    "historical_draft_preserved": true,
+    "acquisition_helper_changed": false,
+    "source_bounds_changed": false,
+    "workflow_changed": false,
+    "existing_study_tests_changed": false,
+    "payload_or_hosted_execution": false
+  }
+}

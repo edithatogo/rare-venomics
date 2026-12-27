@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_article_published_original_inventory_scope_review",
+  "review_id": "pmc-published-original-scope-2026-12-27",
+  "observed_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "evidence_source_revision": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "preparation_parent": "f942c2c6652affc8360956fc6ec7a86076af63af",
+  "status": "inactive_independently_reviewed_scope_proposal_pending_root_adoption",
+  "author": "/root/t09_candidate_review",
+  "scope": {
+    "source_ids": [
+      "PMC6563188",
+      "PMC8618272",
+      "PMC8473211"
+    ],
+    "definition": "Non-image original files publicly declared for each exact versioned PMC article and the matching complete BioStudies supplement record.",
+    "unit": "One externally published original object. A ZIP is one original; its contained members and logical supplementary labels are not extra originals.",
+    "article_renditions_and_figure_images": "Accounted for in the primary listing; excluded from the repository's existing non-image original-file preservation inventory.",
+    "broader_scientific_outputs": "No claim about every laboratory output, unpublished dataset, or inaccessible material produced by the underlying study.",
+    "newly_invented_missing_items": 0,
+    "additional_original_requests_identified": 0
+  },
+  "decision": {
+    "source_specific_inventory_closure_supported": true,
+    "expected_files_by_source": {
+      "PMC6563188": 1,
+      "PMC8618272": 1,
+      "PMC8473211": 1
+    },
+    "total_declared_originals": 3,
+    "total_declared_original_bytes": 2140310,
+    "all_three_exact_originals_already_selected_in_retained_review": true,
+    "known_missing_declared_originals": 0,
+    "conclusion": "Complete primary file records close the finite published-original inventory at these exact article versions. No reviewed source identifies another public original for any of these three sources. The missing separate-deposit observation is not converted into a claim that other scientific data cannot exist.",
+    "current_archive_complete_flags_changed": false,
+    "new_qualified_originals": 0,
+    "new_verified_bytes": 0,
+    "new_publication_decisions": 0,
+    "scientific_admission": false
+  },
+  "evidence_bindings": [
+    {
+      "role": "catalogue",
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "role": "inventory",
+      "path": "research/qualification/envenomation-archive-2026-12-18/source-inventory-review-2026-12-26.json",
+      "git_blob": "b7ee4c6d18ea28904c6b0ee9b42838b5643383b3",
+      "size_bytes": 50378,
+      "sha256": "c6f24bb59d25fa578d87372abe813b0f6976a32a605ee88232848fbba9b59876"
+    },
+    {
+      "role": "listings",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "git_blob": "2e721e899805c6f557fbbcc3191b1e8e40104c4a",
+      "size_bytes": 20668,
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "role": "administrative",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "git_blob": "1fed60fb2f8a9a3cc99911e1f558f4adad851836",
+      "size_bytes": 30140,
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    },
+    {
+      "role": "publication_relationship",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/publication-relationship-review-2026-12-26.json",
+      "git_blob": "46d696daa1fe298aeb1f028e34dc012e50a4b388",
+      "size_bytes": 58793,
+      "sha256": "b88b78e0f9057ec05b87edbd3fb3a74fee20a4586d9457a341fe394af0b94727"
+    },
+    {
+      "role": "mirror",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-mirror-verification.json",
+      "git_blob": "edfda391bff69f81d98db7128a1b05e067009622",
+      "size_bytes": 3789,
+      "sha256": "6155f64ee59326103dc7af5d9cc7482f54207c0b991132dd8f5d720526744013"
+    },
+    {
+      "role": "pmc_receiving",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pmc-supplement-byte-receiving.json",
+      "git_blob": "d9f4bea8756b1064a2e0f2668b6aefda9dfa79e6",
+      "size_bytes": 11169,
+      "sha256": "7a43c0629aa55b63dd5a39e956d288e897d75ef92b3efbb5ac27250f8f5e2d7e"
+    },
+    {
+      "role": "archive_source",
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+      "size_bytes": 77824,
+      "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+    },
+    {
+      "role": "archive_readme",
+      "path": "research/qualification/envenomation-archive-2026-12-18/README.md",
+      "git_blob": "4716b9a253dcb8e4ba249ae5e684b6f57fc097ed",
+      "size_bytes": 2664,
+      "sha256": "2a7023a285bfc704b1bcf3e87083cb07637e04a8d772d9a08de0381f756065f9"
+    }
+  ],
+  "method": [
+    "Read only the primary BioStudies JSON, versioned PMC JSON, rendered public PMC article metadata and rendered PMC object listing through the approved source reader.",
+    "Parse each complete BioStudies JSON and recursively enumerate every files collection; compare the only declared original with the exact existing selected-file row.",
+    "Parse each complete versioned PMC JSON, account for every media URL, and distinguish the one non-image original from figure images and article renditions.",
+    "Require all six freshly observed JSON text hashes to match the corresponding retained primary metadata hashes.",
+    "Read supplementary-material and data-availability statements and named public-deposit identifiers without reproducing scientific methods, authors, contacts or article text.",
+    "Preserve the earlier bidirectional relationship review, including the 2018 dataset citation that was not established as a deposit for the 2021 article.",
+    "Retain the old file qualifications and publication-stage histories; this review does not transfer, inspect, rehash or republish an original."
+  ],
+  "observation_limits": {
+    "source_reader": "Approved public source reader; metadata and article pages only.",
+    "current_json_hashes": "Hashes identify the complete JSON text delivered by the connector. Matching retained identities is recorded; this review does not claim independent raw HTTP wire verification.",
+    "article_text_hashes": "Hashes identify flattened connector text and safe statement projections, not raw HTML or article payload receipt.",
+    "current_listing": "The reader strips XML element tags. Observed keys and versions are accounted for, but current pagination element values are not reconstructed. The retained listing review records its earlier complete enumeration.",
+    "article_links": "No new deposit accession was identified in the reviewed article metadata. Link absence is not proof that unlisted study outputs do not exist.",
+    "provider_md5": "These are explicit declarations in the versioned metadata. This review does not calculate MD5 from original bytes.",
+    "original_bytes_requested": false,
+    "original_head_requests": false,
+    "original_payloads_retained": false,
+    "repository_code_executed": false,
+    "hosted_tests_executed": false,
+    "raw_article_text_retained_in_repository": false
+  },
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "article_version": "PMC6563188.1",
+      "doi": "10.3390/toxins11050246",
+      "biostudies_accession": "S-EPMC6563188",
+      "human_clinical_source": true,
+      "article_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.json",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.json",
+        "size_bytes": 1291,
+        "sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752",
+        "retained_sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752",
+        "matches_retained": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "biostudies_metadata": {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+        "final_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+        "size_bytes": 19476,
+        "sha256": "3015ccd022a797d42cfb9ab36b270d6af4b11cc016d7fad2cf1c0e5f9ed9f7f9",
+        "retained_sha256": "3015ccd022a797d42cfb9ab36b270d6af4b11cc016d7fad2cf1c0e5f9ed9f7f9",
+        "matches_retained": true,
+        "recursive_file_sections_enumerated": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "known_version_listing": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6563188.&max-keys=500",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC6563188.&max-keys=500",
+        "rendered_text_identity": {
+          "size_bytes": 1123,
+          "sha256": "478188acea48ea08a6e6846bb17b8a677f7f70885e8b68cf866be28e17794608"
+        },
+        "listed_key_count": 9,
+        "versions": [
+          "PMC6563188.1"
+        ],
+        "all_observed_keys_accounted": true,
+        "article_rendition_and_metadata_objects": 4,
+        "figure_image_objects": 4,
+        "non_image_original_objects": 1,
+        "all_observed_keys_match_version_metadata": true,
+        "pagination_element_status": "Not reconstructed from tag-stripped current reader output; the retained primary listing review records complete enumeration.",
+        "retained_listing_sha256": "2db98f38784dfcd70863c1f7538d0fcb4d10b616c0aa09b5bade5a168e79c690",
+        "wire_bytes_verified_by_this_review": false
+      },
+      "article_page_metadata": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563188/",
+        "size_bytes": 26758,
+        "sha256": "144938b5972624f594fb71bb174caacc19ea622e65a5e103e01569d8d6ce181f",
+        "meaning": "flattened_connector_text_not_raw_article_wire_bytes",
+        "supplement_section_found": true,
+        "supplement_statement_sha256": "4d0470dcf0a91e3bfdb42b951bbdfd9ea01c629366fc2a611810d4ea91a79e2d",
+        "logical_supplement_labels": 1,
+        "data_availability_section_found": false,
+        "data_availability_classification": "no_separate_statement_observed",
+        "data_availability_statement_sha256": null,
+        "additional_deposit_accession_identified": false,
+        "absence_of_unlisted_study_data_proven": false
+      },
+      "original": {
+        "name": "toxins-11-00246-s001.zip",
+        "source_size_bytes": 92224,
+        "provider_declared_md5": "287cc9322c687234763936a7aaabbd20",
+        "provider_checksum_reverified_by_this_review": false,
+        "retained_selected_file": {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+        }
+      },
+      "scoped_inventory": {
+        "scope": "non_image_original_files_published_with_the_exact_article_version_and_its_BioStudies_supplement_record",
+        "expected_files": 1,
+        "complete": true,
+        "known_missing_declared_originals": 0,
+        "logical_supplement_labels": 1,
+        "zip_members_are_not_extra_originals": true
+      },
+      "broader_study_inventory": {
+        "scope": "all_laboratory_or_study_raw_processed_and_supplemental_outputs",
+        "expected_files": null,
+        "complete": false,
+        "unidentified_files_assumed": 0
+      },
+      "historical_archive_gate": {
+        "inventory_scope": "whole_source_raw_processed_and_supplements",
+        "expected_files": null,
+        "complete": false,
+        "unchanged": true
+      },
+      "new_file_or_byte_credit": 0,
+      "scientific_admission": false,
+      "new_publication_decision": false
+    },
+    {
+      "source_id": "PMC8618272",
+      "article_version": "PMC8618272.1",
+      "doi": "10.3390/toxins13110800",
+      "biostudies_accession": "S-EPMC8618272",
+      "human_clinical_source": true,
+      "article_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.json",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.json",
+        "size_bytes": 1056,
+        "sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f",
+        "retained_sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f",
+        "matches_retained": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "biostudies_metadata": {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+        "final_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+        "size_bytes": 13799,
+        "sha256": "cc84fd52755b442181dc09a2fdda070a44255d435b5b70fa0ad5925eaa4122a3",
+        "retained_sha256": "cc84fd52755b442181dc09a2fdda070a44255d435b5b70fa0ad5925eaa4122a3",
+        "matches_retained": true,
+        "recursive_file_sections_enumerated": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "known_version_listing": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8618272.&max-keys=500",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8618272.&max-keys=500",
+        "rendered_text_identity": {
+          "size_bytes": 873,
+          "sha256": "584a238423808f3a8bd7f5acfab1106e792af4f736ffee7cf98ecea4e2017832"
+        },
+        "listed_key_count": 7,
+        "versions": [
+          "PMC8618272.1"
+        ],
+        "all_observed_keys_accounted": true,
+        "article_rendition_and_metadata_objects": 4,
+        "figure_image_objects": 2,
+        "non_image_original_objects": 1,
+        "all_observed_keys_match_version_metadata": true,
+        "pagination_element_status": "Not reconstructed from tag-stripped current reader output; the retained primary listing review records complete enumeration.",
+        "retained_listing_sha256": "cf9514bcf1773866da4069d7f9704c06dec41cc16e2e3e2fb0bd8de0d658ff0d",
+        "wire_bytes_verified_by_this_review": false
+      },
+      "article_page_metadata": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+        "size_bytes": 31331,
+        "sha256": "56f64fe3f8c69d46321ef6c2fef75152f79bd87bc01648ade1d48c7e53ddddaa",
+        "meaning": "flattened_connector_text_not_raw_article_wire_bytes",
+        "supplement_section_found": true,
+        "supplement_statement_sha256": "20351ac1be304770e7eb0c1c10b1e688d1769337e7df888c75e3147a0ccc78a7",
+        "logical_supplement_labels": 1,
+        "data_availability_section_found": false,
+        "data_availability_classification": "no_separate_statement_observed",
+        "data_availability_statement_sha256": null,
+        "additional_deposit_accession_identified": false,
+        "absence_of_unlisted_study_data_proven": false
+      },
+      "original": {
+        "name": "toxins-13-00800-s001.zip",
+        "source_size_bytes": 62439,
+        "provider_declared_md5": "10fdf1f6244542f0e240fd61f338282b",
+        "provider_checksum_reverified_by_this_review": false,
+        "retained_selected_file": {
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+        }
+      },
+      "scoped_inventory": {
+        "scope": "non_image_original_files_published_with_the_exact_article_version_and_its_BioStudies_supplement_record",
+        "expected_files": 1,
+        "complete": true,
+        "known_missing_declared_originals": 0,
+        "logical_supplement_labels": 1,
+        "zip_members_are_not_extra_originals": true
+      },
+      "broader_study_inventory": {
+        "scope": "all_laboratory_or_study_raw_processed_and_supplemental_outputs",
+        "expected_files": null,
+        "complete": false,
+        "unidentified_files_assumed": 0
+      },
+      "historical_archive_gate": {
+        "inventory_scope": "whole_source_raw_processed_and_supplements",
+        "expected_files": null,
+        "complete": false,
+        "unchanged": true
+      },
+      "new_file_or_byte_credit": 0,
+      "scientific_admission": false,
+      "new_publication_decision": false
+    },
+    {
+      "source_id": "PMC8473211",
+      "article_version": "PMC8473211.1",
+      "doi": "10.3390/toxins13090654",
+      "biostudies_accession": "S-EPMC8473211",
+      "human_clinical_source": false,
+      "article_metadata": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8473211.1/PMC8473211.1.json",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8473211.1/PMC8473211.1.json",
+        "size_bytes": 1847,
+        "sha256": "0e9bddeb747fc7427b3010659add8bb696478dd0b73b47e83c86f7505836d9c8",
+        "retained_sha256": "0e9bddeb747fc7427b3010659add8bb696478dd0b73b47e83c86f7505836d9c8",
+        "matches_retained": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "biostudies_metadata": {
+        "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+        "final_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8473211",
+        "size_bytes": 16630,
+        "sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+        "retained_sha256": "2f61ab6936edacf9ebe21c3d20f287f2f82412e8d2186777602198806daa6842",
+        "matches_retained": true,
+        "recursive_file_sections_enumerated": true,
+        "wire_bytes_verified_by_this_review": false
+      },
+      "known_version_listing": {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8473211.&max-keys=500",
+        "final_url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC8473211.&max-keys=500",
+        "rendered_text_identity": {
+          "size_bytes": 1873,
+          "sha256": "2004f91edec7ff4cde187da2dfd1cdb08bc58a918a5c86e9ffc4e878f333f409"
+        },
+        "listed_key_count": 15,
+        "versions": [
+          "PMC8473211.1"
+        ],
+        "all_observed_keys_accounted": true,
+        "article_rendition_and_metadata_objects": 4,
+        "figure_image_objects": 10,
+        "non_image_original_objects": 1,
+        "all_observed_keys_match_version_metadata": true,
+        "pagination_element_status": "Not reconstructed from tag-stripped current reader output; the retained primary listing review records complete enumeration.",
+        "retained_listing_sha256": "0d9e5417b350bdc9f5811fcdddaab36e31d5d23ded31cff3ac97fa4aafd02149",
+        "wire_bytes_verified_by_this_review": false
+      },
+      "article_page_metadata": {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/",
+        "size_bytes": 33167,
+        "sha256": "6dd879061922b63d8f11595ceedf0ad756d7655538249ea4846a44a6c480feef",
+        "meaning": "flattened_connector_text_not_raw_article_wire_bytes",
+        "supplement_section_found": true,
+        "supplement_statement_sha256": "2a1c4856ef154ae14430d5e09bf659600a787c8027100500f881429c02456239",
+        "logical_supplement_labels": 4,
+        "data_availability_section_found": true,
+        "data_availability_classification": "not_applicable",
+        "data_availability_statement_sha256": "a3014a36534d5612e7e04f74fc455b30bd0101d370991d349923efd6cc69ebc0",
+        "additional_deposit_accession_identified": false,
+        "absence_of_unlisted_study_data_proven": false
+      },
+      "original": {
+        "name": "toxins-13-00654-s001.zip",
+        "source_size_bytes": 1985647,
+        "provider_declared_md5": "83ab1eb252899f20f6c73fb4557d7bff",
+        "provider_checksum_reverified_by_this_review": false,
+        "retained_selected_file": {
+          "release_id": "2026-12-25-pmc-supplements",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+          "size_bytes": 1985647,
+          "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+        }
+      },
+      "scoped_inventory": {
+        "scope": "non_image_original_files_published_with_the_exact_article_version_and_its_BioStudies_supplement_record",
+        "expected_files": 1,
+        "complete": true,
+        "known_missing_declared_originals": 0,
+        "logical_supplement_labels": 4,
+        "zip_members_are_not_extra_originals": true
+      },
+      "broader_study_inventory": {
+        "scope": "all_laboratory_or_study_raw_processed_and_supplemental_outputs",
+        "expected_files": null,
+        "complete": false,
+        "unidentified_files_assumed": 0
+      },
+      "historical_archive_gate": {
+        "inventory_scope": "whole_source_raw_processed_and_supplements",
+        "expected_files": null,
+        "complete": false,
+        "unchanged": true
+      },
+      "new_file_or_byte_credit": 0,
+      "scientific_admission": false,
+      "new_publication_decision": false
+    }
+  ],
+  "preserved_source_rights": {
+    "basis": "The exact selected published packages keep their existing CC BY 4.0 article/supplement review and attribution conditions.",
+    "human_clinical_sources": [
+      "PMC6563188",
+      "PMC8618272"
+    ],
+    "clinical_disclosure_decision": "Unchanged. A complete provider file list does not expand permission to use clinical content or admit scientific analysis.",
+    "nonhuman_source": "PMC8473211",
+    "additional_deposit_rights_inferred": false,
+    "new_file_specific_disclosure_approval": false,
+    "historical_receiving_stage_flags": "Retain each older receipt's own pending/approved state; no earlier member-inspection or publication stage is relabelled."
+  },
+  "current_gate": {
+    "implementation_path": "tools/hf-release/envenomation_archive.py",
+    "inventory_scope_literal": "whole_source_raw_processed_and_supplements",
+    "current_target_rows": {
+      "source_file_count": null,
+      "full_source_inventory_complete": false
+    },
+    "strict_equality_and_file_identity_guards_preserved": true,
+    "runtime_modified": false,
+    "coverage_or_registration_modified": false,
+    "explanation": "The current validator binds each coverage row to its reviewed source count and complete flag. This inactive metadata proposal does not silently replace that scope or make the old rows pass."
+  },
+  "proposed_receiving_transition": {
+    "owner": "T09 root integrator",
+    "status": "not_activated",
+    "exact_source_ids": [
+      "PMC6563188",
+      "PMC8618272",
+      "PMC8473211"
+    ],
+    "exact_original_identities": [
+      {
+        "source_id": "PMC6563188",
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+        "size_bytes": 92224,
+        "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+      },
+      {
+        "source_id": "PMC8618272",
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+        "size_bytes": 62439,
+        "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+      },
+      {
+        "source_id": "PMC8473211",
+        "release_id": "2026-12-25-pmc-supplements",
+        "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+        "size_bytes": 1985647,
+        "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+      }
+    ],
+    "inventory_scope": "Explicitly adopt the finite published-original definition above for these three article sources, with expected_files=1 each, while preserving the dated broader-study observations.",
+    "implementation": "Use a narrowly bound source-specific review/coverage successor through the existing archive validator. Preserve all fifteen other source rows and all current identity, rights, source and publication guards.",
+    "required_independent_action": "Review and adopt this exact source-scope evidence before changing a current count or completion flag.",
+    "existing_storage_condition": "Receive the existing immutable publisher inventory/readback for each already-selected exact original before claiming preserved coverage. This metadata record supplies no substitute byte or publication receipt.",
+    "unavailable_or_hidden_data_requirement": "None invented. No named additional public original remains to be fetched in the reviewed source scope; no author certification of nonexistent or unpublished data is required.",
+    "later_named_deposit": "If primary evidence later identifies a separate deposit or revised article package, add its exact source binding and reassess coverage through the ordinary reviewed transition.",
+    "root_runtime_activation": false,
+    "whole_archive_complete": false,
+    "scientific_admission": false
+  },
+  "review_history": [
+    {
+      "reviewer": "/root/t09_candidate_review",
+      "scope": "Primary metadata and retained-evidence source inspection",
+      "outcome": "Finite published-original inventory closure supported for the three exact article versions.",
+      "execution_claim": false,
+      "independent_adoption": false
+    },
+    {
+      "reviewer": "/root/t09_scope_review",
+      "scope": "Independent evidence, source-scope and exact tree preservation review",
+      "outcome": "approved_for_root_owned_source_scope_adoption",
+      "reviewed_commit": "dce05290ed8b4739d4fd85dc84d1fe3b018d0f39",
+      "source_review_only": true,
+      "root_adoption_pending": true,
+      "execution_claim": false
+    }
+  ],
+  "independent_scope_review": {
+    "reviewer": "/root/t09_scope_review",
+    "reviewed_commit": "dce05290ed8b4739d4fd85dc84d1fe3b018d0f39",
+    "reviewed_tree": "c03adbb8eb6647e05770dc24edc03744aaefcaad",
+    "reviewed_source_review_blob": "3a8b6ca9bd016deeb6591c4cbe067e426c5b7da4",
+    "reviewed_readme_blob": "cd4dad0430a5836430260cebf27cd13fd2ac4d09",
+    "outcome": "approved_for_root_owned_source_scope_adoption",
+    "verified_evidence_bindings": 9,
+    "verified_metadata_hash_joins": 6,
+    "verified_existing_selected_originals": 3,
+    "reviewed_original_bytes": 2140310,
+    "tree_preservation": {
+      "additions": 2,
+      "modified_prior_paths": 0,
+      "deleted_prior_paths": 0,
+      "prior_leaves_preserved": 3871
+    },
+    "finding": "One published non-image original per exact article version is a defensible finite denominator. No named additional public original is established. No concrete defect found.",
+    "scope_limit": "The old whole-study denominator remains unknown. Later activation must explicitly adopt this source-specific scope, preserve fifteen other rows and clinical/rights/publication guards, and receive existing immutable storage evidence.",
+    "observation_limit": "Reviewed the retained primary evidence and bounded fresh-observation record. Did not independently repeat wire-byte or article-text fetching.",
+    "execution_claim": false,
+    "current_activation": false,
+    "new_byte_or_scientific_credit": 0
+  }
+}

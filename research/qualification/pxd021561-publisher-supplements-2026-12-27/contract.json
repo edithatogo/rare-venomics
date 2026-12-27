@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "qualification_id": "pxd021561-fixed-publisher-supplements-2026-12-27",
+  "source_id": "PXD021561",
+  "scope": "Qualify two separately licensed publisher originals through existing no-redirect transport; no publication or complete-source admission.",
+  "article_doi": "10.1021/acs.jproteome.0c00737",
+  "limits": {
+    "max_metadata_bytes": 65536,
+    "metadata_timeout_seconds": 60,
+    "max_original_bytes": 776051,
+    "original_timeout_seconds": 90,
+    "original_retries": 1,
+    "total_wall_seconds": 300,
+    "reserve_bytes": 2000000000,
+    "max_report_bytes": 524288,
+    "maximum_original_count": 2,
+    "redirects": 0,
+    "range_requests": false
+  },
+  "metadata_representation": "Retained SHA256 binds source-reader JSON text. Fresh Actions metadata requires the exact selected identity projection and records actual response hashes; no fixed wire serialization is presumed.",
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/pxd016503-pxd021561-public-original-scope-2026-12-27.json",
+      "git_blob": "9ac4d84650b98dc7c5a56a7269355941f054c2e3",
+      "size_bytes": 9566,
+      "sha256": "38687cbf1b055fee87c51382f2fc4918733f7e40e135036d26ea4317aee18fe1"
+    },
+    {
+      "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/source-metadata.json",
+      "git_blob": "8fdfb33d0e6d456276a8aa17174cf2b63befdfbb",
+      "size_bytes": 4002,
+      "sha256": "bc2814b8bf9c8c7911cb3c4b8c9eaeec668174b3cf08abd57658e465b4f5ef23"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    }
+  ],
+  "objects": [
+    {
+      "index": 0,
+      "provider_article_id": 13526339,
+      "provider_file_id": 25965725,
+      "metadata_url": "https://api.figshare.com/v2/articles/13526339",
+      "metadata_text_sha256": "3dea0a0539941e7dba41ae034fc42a51776c56536bca429f8dc6d980f08b6e64",
+      "metadata_text_bytes": 7205,
+      "identity": {
+        "id": 13526339,
+        "version": 1,
+        "doi": "10.1021/acs.jproteome.0c00737.s001",
+        "resource_doi": "10.1021/acs.jproteome.0c00737",
+        "is_public": true,
+        "is_confidential": false,
+        "is_embargoed": false,
+        "license": {
+          "value": 10,
+          "name": "CC BY-NC 4.0",
+          "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+        },
+        "related_materials": [
+          {
+            "identifier": "10.1021/acs.jproteome.0c00737",
+            "identifier_type": "DOI",
+            "relation": "IsSupplementTo"
+          }
+        ],
+        "files": [
+          {
+            "id": 25965725,
+            "name": "pr0c00737_si_001.pdf",
+            "size": 648653,
+            "is_link_only": false,
+            "download_url": "https://ndownloader.figshare.com/files/25965725",
+            "supplied_md5": "0024597f6842fe39b005d7d39d04933d",
+            "computed_md5": "0024597f6842fe39b005d7d39d04933d",
+            "mimetype": "application/pdf"
+          }
+        ]
+      },
+      "extension": ".pdf",
+      "locator_sha256": "b309c1b5f0fbb326e7b0385802fb3f75873d5ad2e7b58f523eed4d652a2738e6",
+      "name_sha256": "c2e711c1f8e721de96fd93bae6420f14c4e8ca52b5f8c0d95e9a6ebc2ab80c1d",
+      "observed_sha256": null,
+      "contents_reviewed": false,
+      "disclosure_approved": false,
+      "public_copy_approved": false
+    },
+    {
+      "index": 1,
+      "provider_article_id": 13526342,
+      "provider_file_id": 25965728,
+      "metadata_url": "https://api.figshare.com/v2/articles/13526342",
+      "metadata_text_sha256": "36a4311cbd097b1f83b06c0f98d3033d29427c316c8cb3e8cfdc1441e05ca01a",
+      "metadata_text_bytes": 7129,
+      "identity": {
+        "id": 13526342,
+        "version": 1,
+        "doi": "10.1021/acs.jproteome.0c00737.s002",
+        "resource_doi": "10.1021/acs.jproteome.0c00737",
+        "is_public": true,
+        "is_confidential": false,
+        "is_embargoed": false,
+        "license": {
+          "value": 10,
+          "name": "CC BY-NC 4.0",
+          "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+        },
+        "related_materials": [
+          {
+            "identifier": "10.1021/acs.jproteome.0c00737",
+            "identifier_type": "DOI",
+            "relation": "IsSupplementTo"
+          }
+        ],
+        "files": [
+          {
+            "id": 25965728,
+            "name": "pr0c00737_si_002.xlsx",
+            "size": 776051,
+            "is_link_only": false,
+            "download_url": "https://ndownloader.figshare.com/files/25965728",
+            "supplied_md5": "b26165b3b6e84a20476da3c2de5932f2",
+            "computed_md5": "b26165b3b6e84a20476da3c2de5932f2",
+            "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          }
+        ]
+      },
+      "extension": ".xlsx",
+      "locator_sha256": "d217d00f843aa58609841385651a30a1466adeb63e2e32a1b560e4b5e8eba4a8",
+      "name_sha256": "d7ef4edbeda8c0cd783b598aa5847381eb1fb81e536917e8025e267843b1a636",
+      "observed_sha256": null,
+      "contents_reviewed": false,
+      "disclosure_approved": false,
+      "public_copy_approved": false
+    }
+  ],
+  "selected_count": 2,
+  "selected_bytes": 1424704,
+  "rights": {
+    "declared_license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "deposit_license_applies": false,
+    "human_clinical_source": false,
+    "basis": "Exact publisher metadata declares each supplement under CC BY-NC 4.0. Current catalogue and PRIDE reference identify the nonhuman Bothrops alcatraz article. Qualification does not decide noncommercial hosting eligibility, notices or file-level disclosure."
+  },
+  "transport": {
+    "source": "scripts/acquisition_batch.py::download",
+    "adapter": "fixed-version",
+    "redirect_policy": "NoRedirect",
+    "allowed_response": "Exact declared source URL and HTTP 200 only; no destination is followed.",
+    "redirect_observed": null,
+    "redirect_failure": "Retain numeric HTTP status and held outcome. Do not emit Location, infer a route or switch backend.",
+    "backend_extension": false
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "limits_note": "The 300-second wall budget bounds source preparation and timed metadata/original phases; each original is additionally capped at 90 seconds and both metadata requests share 60 seconds. Cleanup and the final bounded source check run after timers are disabled; the unchanged job retains its 55-minute cap."
+}

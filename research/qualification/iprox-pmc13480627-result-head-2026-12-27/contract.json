@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_iprox_single_result_head_contract",
+  "inventory_id": "iprox-pmc13480627-single-result-head-2026-12-27",
+  "status": "inactive_source_preparation",
+  "prepared_on": "2026-12-27",
+  "spec": {
+    "source_id": "PMC13480627",
+    "project": "PXD080530",
+    "provider_project": "IPX0018067000",
+    "provider_subproject": "IPX0018067004",
+    "metadata_url": "https://www.iprox.cn/proxi/datasets/PXD080530",
+    "metadata_contract_path": "research/qualification/iprox-pmc13480627-metadata-2026-12-27/contract.json",
+    "metadata_contract_sha256": "afe58e4f5339f44124c218c6de13e97cd9cd6b7219ac725a3456c1d8763520f6",
+    "metadata_project_projection_sha256": "71b26d799202f1e662a0200cb9a2fa3d73411fd8c3b4b6803e416358b80943b5",
+    "metadata_declaration_projection_sha256": "02037e167751dd54423ddf6c2231a36a3df8b6c708f18a8fcf6f854788c5d3b4",
+    "metadata_declared_file_count": 2,
+    "displayed_ui_file_count": 3,
+    "selected_declaration": {
+      "accession": "MS:1002849",
+      "name": "Search engine output file URI",
+      "value": "https://download.iprox.org/IPX0018067000/IPX0018067004/result.zip"
+    },
+    "selected_locator_sha256": "fbf89e0a526f3869b04dcf2da0d64c3b2758af9fddb88fde391e0dee472fc2f4",
+    "selected_file_id": "c0a143defc08c6342034fe8b4cf80d6cea9759bb4e66b817209f1f93e641a4a9",
+    "file_id_convention": "SHA256 of UTF-8 iprox-pmc13480627-declared-file-v1, NUL, PXD080530, NUL, exact declared locator.",
+    "selected_head_count": 1,
+    "head_method": "HEAD",
+    "accept_encoding": "identity",
+    "head_timeout_seconds": 10,
+    "head_real_alarm_seconds": 10,
+    "head_retries": 0,
+    "metadata_limit_bytes": 1048576,
+    "metadata_phase_budget_seconds": 90,
+    "metadata_real_alarm_seconds": 60,
+    "phase_scope": "Reuse the existing metadata phase and then one independent 10-second HEAD alarm. Current-main checks and final cleanup remain outside these phase budgets; no aggregate invocation alarm is asserted.",
+    "maximum_release_bytes": 4000000000,
+    "hosted_job_timeout_minutes": 15,
+    "original_body_requests": false,
+    "original_head_body_reads": false,
+    "get_fallback": false,
+    "redirects": false,
+    "arbitrary_project_or_locator": false,
+    "provider_declared_size_bytes": null,
+    "provider_declared_checksum": null,
+    "provider_declared_checksum_algorithm": null,
+    "etag_is_checksum": false,
+    "prior_result_display_oversize_hold": false,
+    "raw_original_display_oversize_hold": true,
+    "raw_original_head_requests": 0,
+    "unlocated_subproject_xml": true,
+    "ui_xml_original_locator": null,
+    "instrument_discrepancy_preserved": true,
+    "article_supplements_selected": 0,
+    "source_inventory_complete": false,
+    "disclosure_approved": false,
+    "publication": false,
+    "scientific_admission": false,
+    "size_receiving_criteria": {
+      "exact_response_url": true,
+      "http_status": 200,
+      "single_numeric_content_length": true,
+      "positive_signed_64_bit_length": true,
+      "no_transfer_encoding": true,
+      "identity_content_encoding_only": true,
+      "no_html_representation": true,
+      "no_original_body_read": true
+    },
+    "later_original_qualification_required": true
+  },
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/iprox-pmc13480627-metadata-2026-12-27/contract.json",
+      "git_blob": "0f0dbd4a0076ca0617468f3ee9c802f1b320b71a",
+      "size_bytes": 7099,
+      "sha256": "afe58e4f5339f44124c218c6de13e97cd9cd6b7219ac725a3456c1d8763520f6"
+    },
+    {
+      "path": "research/qualification/iprox-pmc13480627-metadata-2026-12-27/source-review.json",
+      "git_blob": "4015c817f0f9b4549ddb016fff73a9a94b7deeab",
+      "size_bytes": 16359,
+      "sha256": "bd8aa5674801b294a66e43ec30cda20ab312b231ac668fefc199e32391bde311"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/iprox-pmc13480627-source-review-2026-12-27.json",
+      "git_blob": "7ab604d71e535a5c6953badaa2fa634a28093e52",
+      "size_bytes": 11332,
+      "sha256": "35d1756c0f6e6299ef77709929d7eaa24e5231b2775f7d6b9b183768b17371df"
+    }
+  ],
+  "basis": {
+    "source": "The exact result locator is present in the independently reviewed full two-declaration PROXI projection.",
+    "connector_text_identity": {
+      "url": "https://www.iprox.cn/proxi/datasets/PXD080530",
+      "size_bytes": 2890,
+      "sha256": "838dee51a5d21e55c265e33c3389d7a4dbf33ffa99a2a89df53d94c99acab8c8",
+      "raw_wire_bytes_verified": false,
+      "observed_on": "2026-12-27"
+    },
+    "exact_original_size_received": false,
+    "original_requests_performed": 0,
+    "head_requests_performed": 0,
+    "ui_result_display": "6.79M",
+    "ui_display_is_exact_bytes": false,
+    "licence_basis": "Unchanged dated public/nonhuman project CC0 source observation; article licence and later embedded-notice review remain separate.",
+    "previous_PXD040300_SEARCH_oversize_behavior_unchanged": true
+  },
+  "boundaries": {
+    "originals_qualified": 0,
+    "raw_originals_requested": 0,
+    "subproject_xml_route_inferred": false,
+    "provider_integrity_verified": false,
+    "scientific_admission": false,
+    "publication": false,
+    "complete_dataset_backup": false
+  }
+}

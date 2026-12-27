@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_mtbls9306_zip_member_qualification_preparation",
+  "status": "approved_for_integration_and_hosted_validation",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "integrator": "/root",
+  "implementation_parent": "1aee79aedb1b75397fae69d6270c53e7b7be619e",
+  "implementation_parent_tree": "d3829a16af02e882b3bd1c1907f64a94c12168eb",
+  "base_revision": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+  "scope": "Only the two fixed MTBLS9306 ZIP originals in the existing study job; compare streamed regular-file identities to the sixty approved RAW locators without extraction, decoding, publication or scientific admission.",
+  "implementation_files": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "4a0ecfba3e569f12ac1f6c7eb42c0544fedd0840",
+      "size_bytes": 40990,
+      "sha256": "aceb039be9bed5675f369d48d72a8650b338d382eb80e85674e9b9d9464a830e"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "git_blob": "b757f95c31b32a0aed2c7377a3c77b89534122c4",
+      "size_bytes": 57508,
+      "sha256": "950bb8fe5805e36de7bc8fe4e93948e24cfbf1656318627b436214f4bf9ab962"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "b69e37118e7d7b06cc229a5d8a6acb6852f443c2",
+      "size_bytes": 40928,
+      "sha256": "46812e245c1ad5921292080bcba2b4ffeb1b4bc1e170ff1a5898c9f85c21c90d"
+    },
+    {
+      "path": "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+      "git_blob": "a4062961f90005ac3f7e84d7b3928fdbe32dddba",
+      "size_bytes": 18595,
+      "sha256": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f"
+    },
+    {
+      "path": "research/qualification/mtbls9306-zip-members-2026-12-27/README.md",
+      "git_blob": "5edefc11ea99a18e96a01b77e6f15ad66b75a119",
+      "size_bytes": 4711,
+      "sha256": "912e8c0429c6ee1a91f2f316a877fc3123d3ed11b06f984fe76c302f2e38b744"
+    }
+  ],
+  "upstream_evidence": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "path": "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+      "sha256": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0"
+    },
+    {
+      "path": "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+      "sha256": "6de18c202eb88ca157d3db02673c46a9b288362413b51529c0b8eb41a18f604c"
+    }
+  ],
+  "source_selection": {
+    "study": "MTBLS9306",
+    "provider_revision": 2,
+    "archive_count": 2,
+    "archive_bytes": 794561024,
+    "archives": [
+      {
+        "index": 0,
+        "locator_sha256": "c5646011273856ddd60597af588a4c14404377f6e60b1019e10c8ec4cf734c4b",
+        "size_bytes": 414341787,
+        "sha256": "85d6ace55ea19de9312b97cd0b35f053647b1ec47250797341f264be898365c0",
+        "actual_prior_receipt": {
+          "run_id": 51908937384,
+          "run_attempt": 1,
+          "batch": 4,
+          "artifact_id": 17896233778,
+          "job_id": 160489479919
+        },
+        "previous_receipt": null
+      },
+      {
+        "index": 1,
+        "locator_sha256": "5b61c9f285d047b631ac5b7ab19ef8d95188b6079c7299e455b76dcc6212bd6a",
+        "size_bytes": 380219237,
+        "sha256": "4adbbecae1efc48028c0d959a19f0c075ca6a3b102fb4f891f2764d5bb5fddbe",
+        "actual_prior_receipt": {
+          "run_id": 51908937384,
+          "run_attempt": 1,
+          "batch": 5,
+          "artifact_id": 17896648450,
+          "job_id": 160489479914
+        },
+        "previous_receipt": {
+          "run_id": 51887104092,
+          "run_attempt": 1,
+          "batch": 1,
+          "artifact_id": 17889102539,
+          "job_id": 160419726511
+        }
+      }
+    ],
+    "raw_locator_count": 60,
+    "distinct_raw_size_sha256_pairs": 54,
+    "raw_total_bytes": 5588731771,
+    "comparison_all_sixty_joined_to_provider_measurement_and_actual_receipt": true,
+    "earlier_source_reviews_changed": false,
+    "prior_receipts_relabelled": false,
+    "aggregate_success_of_every_historical_run_claimed": false,
+    "new_original_requests": 0
+  },
+  "implementation": {
+    "existing_module": "scripts/bronze_study_check.py",
+    "existing_transport": "acquisition_batch.download",
+    "transport_source_modified": false,
+    "existing_functions_changed": [
+      "measure",
+      "main"
+    ],
+    "unchanged_existing_function_bodies": [
+      "plan",
+      "markers",
+      "inspect_document",
+      "prior_rows",
+      "recovery",
+      "directory_indicators",
+      "document_review",
+      "check"
+    ],
+    "default_measure_call": "The original download(source, path, batch) call remains when observations is None.",
+    "new_mode": "Only z0 and z1 dispatch to the fixed ZIP receiver; old study and recovery selection remains unchanged.",
+    "source_guards": "Existing exact manual-main hosted guard before and after; new source/evidence paths are tracked and their current hashes retained.",
+    "original_identity": "Expected size, original provider SHA256 and previous observed SHA256 must all agree before any member stream.",
+    "member_identity": "Fixed six-entry directory evidence, bounded regular-file streams to EOF/CRC, measured size/SHA256 and every matching approved RAW locator.",
+    "directories": "Empty safe directory entries are reported separately and receive no RAW match credit. The earlier six-entry count is not relabelled as six regular files.",
+    "comments": "Only comment and extra-field byte counts are retained. Comment contents are not inspected or emitted and publication remains false.",
+    "failure": "An unmatched member retains its observed hash without a RAW match; original identity failure prevents member comparison. Current-main or cleanup failure prevents aggregate acceptance.",
+    "source_binding_paths_at_prepared_boundary": 14
+  },
+  "limits": {
+    "max_archive_bytes": 414341787,
+    "max_directory_entries": 6,
+    "max_member_bytes": 109778300,
+    "max_uncompressed_bytes": 658669800,
+    "timeout_seconds": 480,
+    "retries": 2,
+    "total_wall_seconds": 900,
+    "reserve_bytes": 2000000000,
+    "max_release_bytes": 4000000000
+  },
+  "deadline_scope": "A real alarm covers original transfer, full original hashing and member processing. Its RuntimeError subclass is not caught by ordinary OSError transport retry handling. Source validation is separate, and the previous alarm handler is restored.",
+  "workflow": {
+    "parent_blob": "aeca42b5014e2d5f2df8212f03b63c14423cff74",
+    "input": "review_mtbls9306_zip_members",
+    "choices": [
+      "disabled",
+      "all",
+      "0",
+      "1"
+    ],
+    "default": "disabled",
+    "existing_job": "public-study-check",
+    "new_job": false,
+    "batch_tokens": [
+      "z0",
+      "z1"
+    ],
+    "max_parallel": 2,
+    "fail_fast": false,
+    "timeout_minutes": 55,
+    "permission": "contents: read",
+    "selector_conflicts": [
+      "verify_public_study_files",
+      "retry_public_study_files"
+    ],
+    "prior_inputs_preserved": 18,
+    "new_input_count": 19,
+    "all_seven_other_jobs_byte_identical": true,
+    "reusable_call_section_unchanged": true,
+    "article_and_later_iprox_changes": "Separate root/peer-owned later overlays; neither is part of this six-path increment."
+  },
+  "authored_tests": {
+    "path": "scripts/tests/test_bronze_study_check.py",
+    "prior_cases": 29,
+    "new_cases": 13,
+    "total_cases": 42,
+    "old_changes": "Only the exact public-study job condition and matrix assertions include the new selector; all other old test bytes are preserved.",
+    "scope": "Ordinary functional cases for exact source joins, successful members, alias retention, directories, unreviewed comments, failed and incomplete original identity, current-main change, actual short alarm, cleanup and manual selection.",
+    "names": [
+      "test_fixed_contract_joins_two_archives_and_all_sixty_reviewed_aliases",
+      "test_all_regular_members_match_without_extraction_or_decoding",
+      "test_identical_raw_payload_retains_every_reviewed_alias",
+      "test_unmatched_member_is_measured_but_remains_unreviewed",
+      "test_directory_entries_do_not_receive_raw_identity_credit",
+      "test_member_comments_are_counted_without_claiming_they_were_reviewed",
+      "test_successful_mode_records_current_source_and_cleans_the_original",
+      "test_failed_archive_hash_stops_before_any_member_comparison",
+      "test_incomplete_archive_preserves_transfer_count_without_member_credit",
+      "test_current_main_change_keeps_the_observation_without_aggregate_acceptance",
+      "test_actual_member_deadline_restores_handler_and_cleans_the_original",
+      "test_cleanup_error_prevents_acceptance_even_after_matching_members",
+      "test_manual_zip_selector_preserves_existing_study_modes"
+    ],
+    "executed": false,
+    "local_formatter_or_typechecker_run": false,
+    "new_dependency_or_runner": false,
+    "existing_discovery": "Existing SharedTestLoader discovers the additional unittest methods in the existing test file.",
+    "existing_checks": "The unchanged script/test Ruff and production scripts type-check scopes apply; actual final-tree Strict and workflow gates remain pending."
+  },
+  "independent_review": {
+    "reviewer": "/root/t07_next_ready",
+    "status": "approved_for_integration_and_hosted_validation",
+    "source_reviewed_without_execution": true,
+    "findings": [
+      "Remove one extra blank line before the actual-member deadline test.",
+      "Format the four-field status tuple as one string per line with a trailing comma.",
+      "Rename the unused comment-test loop target from pair to _pair."
+    ],
+    "corrections": {
+      "test_blob_before": "980b8c50027c1c80a064aaef2b6a1729c4ef83fd",
+      "test_blob_after": "b757f95c31b32a0aed2c7377a3c77b89534122c4",
+      "exact_test_hunks": 3,
+      "runtime_contract_workflow_changed": false
+    },
+    "final_delta_review": {
+      "reviewer": "/root/t07_next_ready",
+      "status": "approved_for_integration_and_hosted_validation",
+      "reviewed_test_blob": "b757f95c31b32a0aed2c7377a3c77b89534122c4",
+      "reviewed_source_record_blob": "e435ea6c2a14a9e28369c9216cb05cce59ba3fac",
+      "exact_three_test_corrections_verified": true,
+      "remaining_concrete_findings": [],
+      "tests_executed": false,
+      "original_requests": false,
+      "hosted_member_receiving": false
+    },
+    "executed": false
+  },
+  "receiving": {
+    "final_integrated_source_validation": null,
+    "receiving_main_revision": null,
+    "hosted_member_runs": null,
+    "member_hashes": null,
+    "complete_regular_member_match": null,
+    "container_release_review": null,
+    "publication_manifest": null,
+    "immutable_publication_readback": null
+  },
+  "boundaries": {
+    "local_project_execution": false,
+    "local_dataset_or_repository_retention": false,
+    "original_requests_outside_actions": false,
+    "ref_update": false,
+    "workflow_dispatch": false,
+    "original_contents_decoded": false,
+    "contents_reviewed": false,
+    "disclosure_approved": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false,
+    "remaining_contact_text_hold_unchanged": true
+  },
+  "conductor_handoff": {
+    "owner": "/root",
+    "new_directory": "research/qualification/mtbls9306-zip-members-2026-12-27/",
+    "reservations_and_current_pins": "Root serially reconciles the final integrated source and shared workflow. This contribution changes no package record or historical execution map.",
+    "activation": "After independent source review, current-base hosted gates and root receiving; publication remains a separate source-specific step."
+  }
+}

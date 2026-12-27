@@ -1,0 +1,311 @@
+﻿2026-12-27T17:19:11.1577990Z Current runner version: '2.338.2'
+2026-12-27T17:19:11.1598161Z ##[group]Runner Image Provisioner
+2026-12-27T17:19:11.1598837Z Hosted Compute Agent
+2026-12-27T17:19:11.1599425Z Version: 20261111.635
+2026-12-27T17:19:11.1600007Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T17:19:11.1600645Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T17:19:11.1601250Z Worker ID: {0e6089fc-312b-4e50-a1df-26ffaa6cd5d5}
+2026-12-27T17:19:11.1601821Z Region: westus
+2026-12-27T17:19:11.1602343Z Cloud: Azure
+2026-12-27T17:19:11.1602799Z ##[endgroup]
+2026-12-27T17:19:11.1604061Z ##[group]Operating System
+2026-12-27T17:19:11.1604656Z Ubuntu
+2026-12-27T17:19:11.1605115Z 24.04.5
+2026-12-27T17:19:11.1605599Z LTS
+2026-12-27T17:19:11.1606089Z ##[endgroup]
+2026-12-27T17:19:11.1606574Z ##[group]Runner Image
+2026-12-27T17:19:11.1607132Z Image: ubuntu-24.04
+2026-12-27T17:19:11.1607613Z Version: 20261129.29.1
+2026-12-27T17:19:11.1609003Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T17:19:11.1610260Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T17:19:11.1611104Z ##[endgroup]
+2026-12-27T17:19:11.1611976Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T17:19:11.1613579Z Contents: read
+2026-12-27T17:19:11.1614253Z Metadata: read
+2026-12-27T17:19:11.1614829Z ##[endgroup]
+2026-12-27T17:19:11.1616776Z Secret source: Actions
+2026-12-27T17:19:11.1617664Z Cache mode: write
+2026-12-27T17:19:11.1618368Z Prepare workflow directory
+2026-12-27T17:19:11.1872906Z Prepare all required actions
+2026-12-27T17:19:11.1927272Z Getting action download info
+2026-12-27T17:19:11.6330111Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-27T17:19:11.7759660Z Download action repository 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+2026-12-27T17:19:12.2271660Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-27T17:19:12.4091814Z Complete job name: Receive fixed Bronze source metadata (-1)
+2026-12-27T17:19:12.4771142Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-27T17:19:12.4771933Z with:
+2026-12-27T17:19:12.4772311Z   ref: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:19:12.4772798Z   persist-credentials: false
+2026-12-27T17:19:12.4773205Z   submodules: false
+2026-12-27T17:19:12.4773573Z   repository: edithatogo/rare-venomics
+2026-12-27T17:19:12.4776786Z   token: ***
+2026-12-27T17:19:12.4777131Z   ssh-strict: true
+2026-12-27T17:19:12.4777483Z   ssh-user: git
+2026-12-27T17:19:12.4777824Z   clean: true
+2026-12-27T17:19:12.4778172Z   sparse-checkout-cone-mode: true
+2026-12-27T17:19:12.4778591Z   fetch-depth: 1
+2026-12-27T17:19:12.4778929Z   fetch-tags: false
+2026-12-27T17:19:12.4779279Z   show-progress: true
+2026-12-27T17:19:12.4779673Z   lfs: false
+2026-12-27T17:19:12.4780028Z   set-safe-directory: true
+2026-12-27T17:19:12.4780432Z   allow-unsafe-pr-checkout: false
+2026-12-27T17:19:12.4780997Z ##[endgroup]
+2026-12-27T17:19:12.6811343Z Syncing repository: edithatogo/rare-venomics
+2026-12-27T17:19:12.6812944Z ##[group]Getting Git version info
+2026-12-27T17:19:12.6813628Z Working directory is '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T17:19:12.6814842Z [command]/usr/bin/git version
+2026-12-27T17:19:12.6891790Z git version 2.56.1
+2026-12-27T17:19:12.6908233Z ##[endgroup]
+2026-12-27T17:19:12.6917121Z Temporarily overriding HOME='/home/runner/work/_temp/2661cee7-9a32-40d5-8427-02a3c6bfe92e' before making global git config changes
+2026-12-27T17:19:12.6919175Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T17:19:12.6922397Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:19:12.6965097Z Deleting the contents of '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T17:19:12.6967156Z ##[group]Determining repository object format
+2026-12-27T17:19:12.6968497Z ##[endgroup]
+2026-12-27T17:19:12.6969611Z ##[group]Initializing the repository
+2026-12-27T17:19:12.6971604Z [command]/usr/bin/git init /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:19:12.7054404Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T17:19:12.7062601Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T17:19:12.7071840Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T17:19:12.7073250Z hint: call:
+2026-12-27T17:19:12.7074141Z hint:
+2026-12-27T17:19:12.7074869Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T17:19:12.7075738Z hint:
+2026-12-27T17:19:12.7076528Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T17:19:12.7077839Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T17:19:12.7078887Z hint:
+2026-12-27T17:19:12.7079472Z hint: 	git branch -m <name>
+2026-12-27T17:19:12.7080209Z hint:
+2026-12-27T17:19:12.7081248Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T17:19:12.7082162Z Initialized empty Git repository in /home/runner/work/rare-venomics/rare-venomics/.git/
+2026-12-27T17:19:12.7085343Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/rare-venomics
+2026-12-27T17:19:12.7133750Z ##[endgroup]
+2026-12-27T17:19:12.7135134Z ##[group]Disabling automatic garbage collection
+2026-12-27T17:19:12.7144690Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T17:19:12.7185708Z ##[endgroup]
+2026-12-27T17:19:12.7186718Z ##[group]Setting up auth
+2026-12-27T17:19:12.7187434Z Removing SSH command configuration
+2026-12-27T17:19:12.7188465Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:19:12.7222364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:19:12.7736389Z Removing HTTP extra header
+2026-12-27T17:19:12.7741020Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:19:12.7779201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:19:12.7992374Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:19:12.7993438Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:19:12.8034672Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:19:12.8240345Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T17:19:12.8281636Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path /home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:12.8318175Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:12.8355638Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:12.8405876Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:12.8433552Z ##[endgroup]
+2026-12-27T17:19:12.8435090Z ##[group]Fetching the repository
+2026-12-27T17:19:12.8439804Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:19:14.9064172Z From https://github.com/edithatogo/rare-venomics
+2026-12-27T17:19:14.9066040Z  * branch            b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4 -> FETCH_HEAD
+2026-12-27T17:19:14.9073129Z [command]/usr/bin/git rev-parse --verify --quiet b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4^{object}
+2026-12-27T17:19:14.9107309Z b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:19:14.9111240Z ##[endgroup]
+2026-12-27T17:19:14.9111926Z ##[group]Determining the checkout info
+2026-12-27T17:19:14.9112569Z ##[endgroup]
+2026-12-27T17:19:14.9115988Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T17:19:14.9175838Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T17:19:14.9214114Z ##[group]Checking out the ref
+2026-12-27T17:19:14.9217206Z [command]/usr/bin/git checkout --progress --force b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:19:15.2278711Z Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:19:15.2279227Z 
+2026-12-27T17:19:15.2279526Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:19:15.2280227Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:19:15.2280848Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:19:15.2281146Z 
+2026-12-27T17:19:15.2281370Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:19:15.2281917Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:19:15.2282248Z 
+2026-12-27T17:19:15.2282369Z   git switch -c <new-branch-name>
+2026-12-27T17:19:15.2282596Z 
+2026-12-27T17:19:15.2282731Z Or undo this operation with:
+2026-12-27T17:19:15.2282936Z 
+2026-12-27T17:19:15.2283042Z   git switch -
+2026-12-27T17:19:15.2283229Z 
+2026-12-27T17:19:15.2283519Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:19:15.2284316Z 
+2026-12-27T17:19:15.2285856Z HEAD is now at b8005e6 Archive reviewed MetaboLights originals and qualify fixed T09 recovery (#520)
+2026-12-27T17:19:15.2298529Z ##[endgroup]
+2026-12-27T17:19:15.2348185Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T17:19:15.2380106Z b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:19:15.2387658Z ##[group]Removing auth
+2026-12-27T17:19:15.2388016Z Removing SSH command configuration
+2026-12-27T17:19:15.2390653Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:19:15.2428211Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:19:15.2638589Z Removing HTTP extra header
+2026-12-27T17:19:15.2642427Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:19:15.2678983Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:19:15.2884502Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:19:15.2887369Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:19:15.2920698Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T17:19:15.2921429Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T17:19:15.2921821Z includeif.gitdir:/github/workspace/.git.path
+2026-12-27T17:19:15.2922118Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T17:19:15.2930023Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T17:19:15.2966000Z /home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:15.2972922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-60e8b5c3\-8e69\-4356\-86f9\-5f5aba64da11\.config
+2026-12-27T17:19:15.3013333Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T17:19:15.3048578Z /home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:15.3056093Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-60e8b5c3\-8e69\-4356\-86f9\-5f5aba64da11\.config
+2026-12-27T17:19:15.3094276Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-27T17:19:15.3125039Z /github/runner_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:15.3131444Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-60e8b5c3\-8e69\-4356\-86f9\-5f5aba64da11\.config
+2026-12-27T17:19:15.3171796Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T17:19:15.3200816Z /github/runner_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config
+2026-12-27T17:19:15.3206815Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-60e8b5c3\-8e69\-4356\-86f9\-5f5aba64da11\.config
+2026-12-27T17:19:15.3245912Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:19:15.3463693Z Removing credentials config '/home/runner/work/_temp/git-credentials-60e8b5c3-8e69-4356-86f9-5f5aba64da11.config'
+2026-12-27T17:19:15.3473705Z ##[endgroup]
+2026-12-27T17:19:15.3723386Z ##[group]Run set -euo pipefail
+2026-12-27T17:19:15.3723675Z [36;1mset -euo pipefail[0m
+2026-12-27T17:19:15.3724186Z [36;1mbronze_checked_out_revision=$(git rev-parse HEAD)[0m
+2026-12-27T17:19:15.3724644Z [36;1mbronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)[0m
+2026-12-27T17:19:15.3725070Z [36;1mtest "$bronze_checked_out_revision" = "$GITHUB_SHA"[0m
+2026-12-27T17:19:15.3725377Z [36;1mtest "$bronze_current_main_revision" = "$GITHUB_SHA"[0m
+2026-12-27T17:19:15.3766717Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:19:15.3767002Z ##[endgroup]
+2026-12-27T17:19:15.6689957Z ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+2026-12-27T17:19:15.6690263Z with:
+2026-12-27T17:19:15.6690419Z   version: 0.13.15
+2026-12-27T17:19:15.6690588Z   enable-cache: false
+2026-12-27T17:19:15.6690793Z   activate-environment: false
+2026-12-27T17:19:15.6690992Z   no-project: false
+2026-12-27T17:19:15.6691237Z   working-directory: /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:19:15.6691519Z   require-checksums: false
+2026-12-27T17:19:15.6693519Z   github-token: ***
+2026-12-27T17:19:15.6694120Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-27T17:19:15.6694604Z   restore-cache: true
+2026-12-27T17:19:15.6694778Z   save-cache: auto
+2026-12-27T17:19:15.6694941Z   prune-cache: false
+2026-12-27T17:19:15.6695117Z   cache-python: false
+2026-12-27T17:19:15.6695304Z   ignore-nothing-to-cache: false
+2026-12-27T17:19:15.6695551Z   ignore-empty-workdir: false
+2026-12-27T17:19:15.6695766Z   download-from-astral-mirror: true
+2026-12-27T17:19:15.6695986Z   add-problem-matchers: true
+2026-12-27T17:19:15.6696170Z   quiet: false
+2026-12-27T17:19:15.6696342Z   resolution-strategy: highest
+2026-12-27T17:19:15.6696693Z ##[endgroup]
+2026-12-27T17:19:15.8115495Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-27T17:19:15.8792806Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-27T17:19:16.0059785Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/c413fe24-4f77-4760-b7b4-7dee7f448eef -f /home/runner/work/_temp/c27fc515-c5c7-4e3a-af8b-3f2f7243fcc5
+2026-12-27T17:19:16.3751890Z Added /home/runner/.local/bin to the path
+2026-12-27T17:19:16.3755091Z Added /opt/hostedtoolcache/uv/0.13.15/x86_64 to the path
+2026-12-27T17:19:16.3756514Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:19:16.3757144Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-27T17:19:16.3774675Z Successfully installed uv version 0.13.15
+2026-12-27T17:19:16.5758232Z ##[group]Run rustup toolchain install 1.95.0 --profile minimal
+2026-12-27T17:19:16.5758621Z [36;1mrustup toolchain install 1.95.0 --profile minimal[0m
+2026-12-27T17:19:16.5799567Z shell: /usr/bin/bash -e {0}
+2026-12-27T17:19:16.5799775Z env:
+2026-12-27T17:19:16.5800004Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:19:16.5800274Z ##[endgroup]
+2026-12-27T17:19:16.6151917Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-27T17:19:16.7195884Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-27T17:19:16.7196379Z info: downloading 3 components
+2026-12-27T17:19:23.5167884Z 
+2026-12-27T17:19:23.5234374Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-27T17:19:23.5234819Z 
+2026-12-27T17:19:23.5361711Z ##[group]Run set -euo pipefail
+2026-12-27T17:19:23.5361976Z [36;1mset -euo pipefail[0m
+2026-12-27T17:19:23.5362181Z [36;1mqualification=()[0m
+2026-12-27T17:19:23.5362415Z [36;1mif [[ "$PXD016503_BYTES" == "true" ]]; then[0m
+2026-12-27T17:19:23.5362698Z [36;1m  qualification=(--qualify-pxd016503)[0m
+2026-12-27T17:19:23.5362922Z [36;1mfi[0m
+2026-12-27T17:19:23.5363101Z [36;1mif [[ "$PXD021561_BYTES" == "true" ]]; then[0m
+2026-12-27T17:19:23.5363340Z [36;1m  qualification+=(--qualify-pxd021561)[0m
+2026-12-27T17:19:23.5363562Z [36;1mfi[0m
+2026-12-27T17:19:23.5363724Z [36;1mcase "$PXD016503_RECOVERY" in[0m
+2026-12-27T17:19:23.5364134Z [36;1m  ""|disabled) ;;[0m
+2026-12-27T17:19:23.5364331Z [36;1m  all|[0-9]|10|11)[0m
+2026-12-27T17:19:23.5364532Z [36;1m    case "$RECOVERY_OBJECT" in[0m
+2026-12-27T17:19:23.5364862Z [36;1m      [0-9]|10|11) qualification+=(--recover-pxd016503-object "$RECOVERY_OBJECT") ;;[0m
+2026-12-27T17:19:23.5365250Z [36;1m      *) echo "Invalid fixed recovery slot" >&2; exit 1 ;;[0m
+2026-12-27T17:19:23.5365501Z [36;1m    esac[0m
+2026-12-27T17:19:23.5365660Z [36;1m    ;;[0m
+2026-12-27T17:19:23.5365873Z [36;1m  *) echo "Invalid fixed recovery selection" >&2; exit 1 ;;[0m
+2026-12-27T17:19:23.5366133Z [36;1mesac[0m
+2026-12-27T17:19:23.5366367Z [36;1muv run --project tools/hf-release --frozen --python 3.15.2 \[0m
+2026-12-27T17:19:23.5366683Z [36;1m  python scripts/bronze_source_inventory.py \[0m
+2026-12-27T17:19:23.5366944Z [36;1m  --source-revision "$GITHUB_SHA" \[0m
+2026-12-27T17:19:23.5367239Z [36;1m  --work-dir "$RUNNER_TEMP/bronze-source-inventory-work" \[0m
+2026-12-27T17:19:23.5367591Z [36;1m  --receipt "$RUNNER_TEMP/bronze-source-inventory-receipt.json" \[0m
+2026-12-27T17:19:23.5367892Z [36;1m  "${qualification[@]}"[0m
+2026-12-27T17:19:23.5404596Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:19:23.5404862Z env:
+2026-12-27T17:19:23.5405105Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:19:23.5405376Z   PXD016503_BYTES: false
+2026-12-27T17:19:23.5405580Z   PXD021561_BYTES: true
+2026-12-27T17:19:23.5405769Z   PXD016503_RECOVERY: disabled
+2026-12-27T17:19:23.5405980Z   RECOVERY_OBJECT: -1
+2026-12-27T17:19:23.5406161Z ##[endgroup]
+2026-12-27T17:19:23.6657068Z Downloading cpython-3.15.2-linux-x86_64-gnu (download) (36.5MiB)
+2026-12-27T17:19:24.1281393Z  Downloaded cpython-3.15.2-linux-x86_64-gnu (download)
+2026-12-27T17:19:24.2703547Z Using CPython 3.15.2
+2026-12-27T17:19:24.2704163Z Creating virtual environment at: tools/hf-release/.venv
+2026-12-27T17:19:24.3020295Z Downloading chardet (1.6MiB)
+2026-12-27T17:19:24.3021298Z Downloading hf-xet (4.1MiB)
+2026-12-27T17:19:24.3021875Z Downloading pyright (5.9MiB)
+2026-12-27T17:19:24.3034118Z Downloading pygments (1.2MiB)
+2026-12-27T17:19:24.3039417Z Downloading pip (1.9MiB)
+2026-12-27T17:19:24.3118429Z Downloading ruff (10.9MiB)
+2026-12-27T17:19:24.4047447Z  Downloaded chardet
+2026-12-27T17:19:24.4124488Z  Downloaded pip
+2026-12-27T17:19:24.4154632Z  Downloaded pygments
+2026-12-27T17:19:24.4178479Z  Downloaded hf-xet
+2026-12-27T17:19:24.4627444Z  Downloaded ruff
+2026-12-27T17:19:24.5991555Z  Downloaded pyright
+2026-12-27T17:19:24.7102111Z Installed 50 packages in 110ms
+2026-12-27T17:34:29.1375136Z ##[error]Process completed with exit code 1.
+2026-12-27T17:34:29.1477946Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T17:34:29.1478273Z with:
+2026-12-27T17:34:29.1478604Z   name: bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143976483-1
+2026-12-27T17:34:29.1479043Z   path: /home/runner/work/_temp/bronze-source-inventory-receipt.json
+2026-12-27T17:34:29.1479340Z   if-no-files-found: error
+2026-12-27T17:34:29.1479530Z   retention-days: 14
+2026-12-27T17:34:29.1479714Z   compression-level: 6
+2026-12-27T17:34:29.1479892Z   overwrite: false
+2026-12-27T17:34:29.1480072Z   include-hidden-files: false
+2026-12-27T17:34:29.1480263Z   archive: true
+2026-12-27T17:34:29.1480423Z env:
+2026-12-27T17:34:29.1480635Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:34:29.1480901Z ##[endgroup]
+2026-12-27T17:34:29.2696140Z With the provided path, there will be 1 file uploaded
+2026-12-27T17:34:29.2713857Z Artifact name is valid!
+2026-12-27T17:34:29.2714381Z Root directory input is valid!
+2026-12-27T17:34:29.6330825Z Uploading artifact: bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143976483-1.zip
+2026-12-27T17:34:29.6360398Z Beginning upload of artifact content to blob storage
+2026-12-27T17:34:30.0197093Z Uploaded bytes 30278
+2026-12-27T17:34:30.0950047Z Finished uploading artifact content to blob storage!
+2026-12-27T17:34:30.0950901Z SHA256 digest of uploaded artifact is 879462c991bb27c5a229c90b2a4722ff0d08498099a0191f46d11771db3437df
+2026-12-27T17:34:30.0951514Z Finalizing artifact upload
+2026-12-27T17:34:30.6340532Z Artifact bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143976483-1 successfully finalized. Artifact ID 17990840570
+2026-12-27T17:34:30.6342136Z Artifact bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143976483-1 has been successfully uploaded! Final size is 30278 bytes. Artifact ID is 17990840570
+2026-12-27T17:34:30.6344178Z Artifact download URL: https://github.com/edithatogo/rare-venomics/actions/runs/52143976483/artifacts/17990840570
+2026-12-27T17:34:30.6528641Z Post job cleanup.
+2026-12-27T17:34:30.7234546Z [command]/usr/bin/git version
+2026-12-27T17:34:30.7274592Z git version 2.56.1
+2026-12-27T17:34:30.7293068Z Temporarily overriding HOME='/home/runner/work/_temp/162fafb4-028b-45a9-8f28-93145c6f5398' before making global git config changes
+2026-12-27T17:34:30.7294233Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T17:34:30.7298118Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:34:30.7326495Z Removing SSH command configuration
+2026-12-27T17:34:30.7332072Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:34:30.7365135Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:34:30.7596787Z Removing HTTP extra header
+2026-12-27T17:34:30.7602495Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:34:30.7635629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:34:30.7886234Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:34:30.7896441Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:34:30.7940623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:34:30.8310420Z Cleaning up orphan processes

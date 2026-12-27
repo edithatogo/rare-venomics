@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "record_type": "complete_catalogue_receiving_after_preserved_failures",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "evaluation_merge": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+  "run_id": 52135978522,
+  "run_attempt": 3,
+  "job_id": 161227740073,
+  "status": "success",
+  "artifact": {
+    "id": 17988538121,
+    "size_bytes": 92744,
+    "sha256": "4b0d0deb3b0ceb9c93d406601759b20a67cd9411492536e25247011b2c3bbc6c",
+    "member_count": 6,
+    "expanded_bytes": 2883039,
+    "all_crc_and_member_hashes_verified": true,
+    "all_five_receipt_outputs_matched": true,
+    "actual_job_upload_matched": true,
+    "members": [
+      {
+        "name": "catalogue-refresh-tables/assays.jsonl",
+        "size_bytes": 1412963,
+        "sha256": "162433e24a60e749fc15a1e768193758575fb15b00a81f1d1c1aa713c468607c",
+        "crc32": "ffdc253c"
+      },
+      {
+        "name": "catalogue-refresh-receipt.json",
+        "size_bytes": 3070,
+        "sha256": "f2331355c797e280dfb264d2b969ca86280d7f668f52a265a35804bae56e82aa",
+        "crc32": "95e77642"
+      },
+      {
+        "name": "catalogue-refresh-tables/files.jsonl",
+        "size_bytes": 1335599,
+        "sha256": "1685239828fff078ef04e4a609fc8385b802491db1efa219c23a4f8f4ca0c6b8",
+        "crc32": "0ae98c53"
+      },
+      {
+        "name": "catalogue-refresh-tables/datasets.jsonl",
+        "size_bytes": 45302,
+        "sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+        "crc32": "0496ec72"
+      },
+      {
+        "name": "catalogue-refresh-tables/requests.jsonl",
+        "size_bytes": 84963,
+        "sha256": "6f13291b6f349c407bc5b580e8516d5471c8ba7c46b6f8ab48c31a331815d8b0",
+        "crc32": "c92f0f65"
+      },
+      {
+        "name": "catalogue-refresh-tables/summary.json",
+        "size_bytes": 1142,
+        "sha256": "c4114f22658cecd93a6abd45747b090bae09ae47caffd4d893eaa21b79c73e05",
+        "crc32": "174e25ea"
+      }
+    ]
+  },
+  "receipt": {
+    "git_blob": "79aaf7524936ae861baa589846a59c20cf2b5ab5",
+    "name": "catalogue-refresh-receipt.json",
+    "size_bytes": 3070,
+    "sha256": "f2331355c797e280dfb264d2b969ca86280d7f668f52a265a35804bae56e82aa",
+    "crc32": "95e77642"
+  },
+  "job_log": {
+    "git_blob": "75666dd08891412f5176dc1960de54c82f7c8e13",
+    "size_bytes": 55998,
+    "sha256": "4b145021a000c1ec953484c9c3767c99ccb4781d751573a48b3c828ecad7e807"
+  },
+  "summary": {
+    "catalogued_accession_count": 35,
+    "completed_at_unix_ms": 1798390453333,
+    "distinct_assay_accessions": 3538,
+    "elapsed_seconds": 185.408441996,
+    "extra_accessions": [
+      "GSE199836",
+      "GSE104812",
+      "GSE62219",
+      "GSE132181",
+      "GSE83334",
+      "GSE27097"
+    ],
+    "failed_accession_count": 0,
+    "file_metadata_rows": 5535,
+    "independent_cohort_count": null,
+    "limitations": [
+      "Seed inventory, not an exhaustive rare-disease survey",
+      "GEO assay identifiers are not independent participants",
+      "SuperSeries/subseries memberships can repeat assays",
+      "File URLs are source-declared listings, not fresh download checks",
+      "Scientific admission and sample phenotypes require separate curation",
+      "Raw API/SOFT cache is excluded from public catalogue; contacts and personal traits are not exported"
+    ],
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "request_receipts": 138,
+    "requested_accession_count": 35,
+    "schema_version": 1,
+    "series_assay_membership_rows": 3605,
+    "started_at_unix_ms": 1798390267924,
+    "status": "complete",
+    "tool_version": "0.1.0"
+  },
+  "request_status_counts": {
+    "200": 138
+  },
+  "prior_failed_attempts": [
+    {
+      "attempt": 1,
+      "job_id": 161214318885,
+      "artifact_id": 17987421966,
+      "record_blob": "1654509ba5b21e262dbb20756fec61fddaa5f906",
+      "conclusion": "failure",
+      "catalogued": 22,
+      "failed": 13
+    },
+    {
+      "attempt": 2,
+      "job_id": 161222187156,
+      "artifact_id": 17987682437,
+      "record_blob": "91cfb6ff655797886cbe7fe68972e24ba9c1a61d",
+      "conclusion": "failure",
+      "catalogued": 33,
+      "failed": 2
+    }
+  ],
+  "complete_single_attempt": true,
+  "spliced_accession_results": false,
+  "source_changed_between_attempts": false,
+  "gate_changes": false,
+  "scientific_admission": false,
+  "publication": false
+}

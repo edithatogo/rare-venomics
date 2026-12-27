@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd021060_default_off_qualification_source_review",
+  "source_id": "PXD021060",
+  "status": "source_reviewed_inactive_pending_hosted_receiving",
+  "prepared_on": "2026-12-27",
+  "scope": "One fixed deposit object per manually selected hosted job; no publication, source-content review or scientific admission.",
+  "implementation_parent": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+  "preparation_sources": {
+    "current_pr_candidate": "99b1894549d3d61789cc475054c7245686cf34e3",
+    "accepted_inventory_and_existing_test_correction": "7545e86675d8ac016535d50a37dcbcb8a8efb214",
+    "existing_acquisition_git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+    "existing_acquisition_sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+  },
+  "source_scope": {
+    "project_selection": {
+      "accession": "PXD021060",
+      "license": "Creative Commons Public Domain (CC0)",
+      "organisms": [
+        {
+          "@type": "CvParam",
+          "cvLabel": "NEWT",
+          "accession": "NEWT:8707",
+          "name": "Daboia russelii"
+        }
+      ]
+    },
+    "rights": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+      "label": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "cohort_class": "venom_only",
+      "catalogue_taxon": "Daboia russelii"
+    },
+    "census": {
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+      "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+      "size_bytes": 313611,
+      "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100"
+    },
+    "metadata_reference": {
+      "observed_on": "2026-12-27",
+      "representation": "Connector-returned source metadata text; not a new original-byte receipt",
+      "wire_bytes_verified": false,
+      "project": {
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060",
+        "size_bytes": 6084,
+        "sha256": "a8d115a84d31e2f46890748111ad682610b76aeb9f80cb2e10523377174757e6"
+      },
+      "files": {
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060/files/all",
+        "size_bytes": 37065,
+        "sha256": "4ebe267239df376c3dda2488722ee84c2515434f9a7d14736b600e90a97102b9"
+      },
+      "checksum_inventory": {
+        "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD021060",
+        "size_bytes": 2008,
+        "sha256": "2e19fba0ba23701fdb091cb66d148e9ab64613da41cfa805abb2d63002554886"
+      },
+      "native_receipt_context": {
+        "run_id": 52112616047,
+        "artifact_id": 17978106876,
+        "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+        "outer_conclusion": "failure",
+        "metadata_records_received": 33,
+        "original_objects_qualified_for_this_source": 0
+      },
+      "source_identity_fields": [
+        "projectAccessions",
+        "fileName",
+        "fileSizeBytes",
+        "category",
+        "checksum",
+        "locations"
+      ],
+      "source_identity_rule": "Canonical JSON using sorted keys, two-space indentation and a final newline; location values sorted. Current complete response hashes and native row hashes remain independently bound; mutable counters are not fixed identity fields."
+    },
+    "selected_count": 34,
+    "selected_bytes": 25685635044,
+    "indexed_count": 33,
+    "role_counts": {
+      "raw_original": 29,
+      "search_original": 3,
+      "experimental_design": 1,
+      "provider_notice": 1
+    },
+    "group_count": 8,
+    "group_counts_and_bytes": [
+      {
+        "group_id": "group-01",
+        "selected_count": 5,
+        "selected_bytes": 3341463627
+      },
+      {
+        "group_id": "group-02",
+        "selected_count": 4,
+        "selected_bytes": 2988600893
+      },
+      {
+        "group_id": "group-03",
+        "selected_count": 4,
+        "selected_bytes": 2852863600
+      },
+      {
+        "group_id": "group-04",
+        "selected_count": 3,
+        "selected_bytes": 2909292313
+      },
+      {
+        "group_id": "group-05",
+        "selected_count": 4,
+        "selected_bytes": 3592735549
+      },
+      {
+        "group_id": "group-06",
+        "selected_count": 5,
+        "selected_bytes": 3882420228
+      },
+      {
+        "group_id": "group-07",
+        "selected_count": 4,
+        "selected_bytes": 3576139583
+      },
+      {
+        "group_id": "group-08",
+        "selected_count": 5,
+        "selected_bytes": 2542119251
+      }
+    ],
+    "objects_qualified_for_this_source": 0,
+    "missing_implementation_is_not_a_rights_hold": true
+  },
+  "implementation_files": [
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "b79abd6242c1b1affebaf433400fc0d19bfbeb16",
+      "size_bytes": 26978,
+      "sha256": "8de3cdb22eeb3f8d410e5048f0d9f850ce814ced3a56d6c38b2ccf468e2d33f5",
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "7414d5c14bdd808d6b293d6db629e56b7ed4cf5c",
+      "size_bytes": 99462,
+      "sha256": "dee94f1736eb1033fa9ca048347135f171c8762111c61aaf53c2d70e444f9b5d",
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "ab290f3566e8f53b75016c4e3fadcefe4221aa5b",
+      "size_bytes": 32418,
+      "sha256": "a1bfbfad424a53246b9bfaee0273ff0622ee23789b6d4643be3f60934d637dad",
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "git_blob": "05ea4e88b61400656540a64ae77ecf17eb72ac95",
+      "size_bytes": 19733,
+      "sha256": "0c8a55664a9c120deb454bab5ebbc01c6b1e9c2e9ef11438fd737cee63ce7a7e",
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "e15057dc2e9b7a8127640c4359fec87a050a9dcc",
+      "size_bytes": 158021,
+      "sha256": "1372881d1915a4b5fb5aade16f00bb58eddd9e907407a13871713080461c11ea",
+      "readback_exact": true
+    },
+    {
+      "path": "scripts/tests/test_pxd021060_qualification.py",
+      "git_blob": "ceb0b636d3c7901a3036858893e1f4144d35fc4e",
+      "size_bytes": 32384,
+      "sha256": "9e977fa7ac886c65e8800a3a30bc467a5d2036430bf25a54fbbb1368cd497271",
+      "readback_exact": true
+    },
+    {
+      "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+      "size_bytes": 29470,
+      "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf",
+      "readback_exact": true
+    },
+    {
+      "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/README.md",
+      "git_blob": "6059705343e95b103a1513fb4b2b872f11413eee",
+      "size_bytes": 6836,
+      "sha256": "8ec13173c43ee2b068311030a60130286f456ecfcb1ae8b59492242f25fff680",
+      "readback_exact": true
+    }
+  ],
+  "preserved_behavior": {
+    "historical_qualification_receipts_unchanged": true,
+    "legacy_source_modes_unchanged": true,
+    "legacy_source_binding_path_list_unchanged": true,
+    "new_contract_added_to_receipt_only_for_selected_mode": true,
+    "source_before_and_after_current_main_checks_retained": true,
+    "all_source_membership_and_rights_checks_precede_original_request": true,
+    "no_redirects_or_range_requests": true,
+    "existing_transport_flow_unchanged": true,
+    "restart_extension": "A second literal batch/accession/provider-prefix/size/deadline identity uses the existing exact-size restart path with one retry.",
+    "one_temporary_original": true,
+    "cleanup_failure_prevents_object_credit": true,
+    "original_and_metadata_cleanup_remain_owned_by_existing_outer_boundary": true,
+    "per_object_outcomes_do_not_credit_unattempted_objects_or_groups": true,
+    "pipeline_studies_catalogue_publisher_and_release_manifests_unchanged": true
+  },
+  "limits": {
+    "max_group_bytes": 4000000000,
+    "max_object_bytes": 1529183264,
+    "max_metadata_bytes": 16384,
+    "reserve_bytes": 2000000000,
+    "qualification_timeout_seconds": 960,
+    "object_timeout_seconds": 900,
+    "metadata_timeout_seconds": 60,
+    "retries": 1,
+    "max_parallel": 2
+  },
+  "source_hash_coupling": {
+    "acquisition_update_requires_current_pmc_helper_pin": true,
+    "current_pmc_helper_pin_updated_in_this_contribution": true,
+    "runtime_receipts_bind_actual_source_hashes": true,
+    "historical_source_hashes_not_relabelled": true,
+    "integrate_only_after_any_current_main_bound_source_jobs_finish": true
+  },
+  "authored_regressions": {
+    "path": "scripts/tests/test_pxd021060_qualification.py",
+    "test_case_count": 20,
+    "execution_status": "authored_only",
+    "focused_cases": [
+      "Exact census, roles, eight whole-file groups and explicit MD5 closure",
+      "One-object and separate provider-notice accounting",
+      "Changed accession, licence, organism, membership or declaration stops original request",
+      "Mutable counters remain fresh metadata observations without changing fixed source identity",
+      "Wrong original size or MD5, one bounded short-transfer restart and redirect rejection",
+      "Real Linux interruption, disk reserve and remaining deadline",
+      "Occupied path, cleanup failure and independent later outcomes",
+      "Exact restart identity, default-off selectors and both current-main checks",
+      "Outer cleanup and fixed manual matrix/artifact scope"
+    ],
+    "existing_suite_change": "The already-corrected workflow-selection expectation additionally includes the new default-off choice.",
+    "local_execution": false,
+    "hosted_run_id": null,
+    "hosted_result": null,
+    "source_review_formatting": "Six whitespace-only normalizations were applied after independent source review; no local formatter was executed and no hosted formatting pass is claimed."
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/t07_next_ready",
+      "decision": "approved_for_later_integration_and_hosted_validation",
+      "reviewed_git_blobs": {
+        "contract": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+        "acquisition_helper": "ab290f3566e8f53b75016c4e3fadcefe4221aa5b",
+        "current_pmc_pin": "05ea4e88b61400656540a64ae77ecf17eb72ac95",
+        "readme": "6059705343e95b103a1513fb4b2b872f11413eee"
+      },
+      "review_scope": "Exact remote byte identities; all 34 ordered census filename hashes/sizes/explicit MD5s; all 33 native and stable identity projections; separate README identity; eight fixed groups; exact source CC0/nonhuman taxonomy projection; finite acquisition authorization addition and one PMC current pin.",
+      "findings": "No concrete source or contract defect found. The entire existing acquisition transfer body and every other function are unchanged.",
+      "receiving_limit": "Source review only. No original qualification, hosted test pass, publication or scientific approval.",
+      "sequencing": "Preserve currently main-bound jobs and their original fourteen-path source bindings before integrating the future helper/source hash."
+    },
+    {
+      "reviewer": "/root/t09_scope_review",
+      "decision": "approved_for_later_integration_and_hosted_validation",
+      "reviewed_git_blobs": {
+        "inventory": "7414d5c14bdd808d6b293d6db629e56b7ed4cf5c",
+        "focused_tests": "ceb0b636d3c7901a3036858893e1f4144d35fc4e",
+        "workflow": "b79abd6242c1b1affebaf433400fc0d19bfbeb16",
+        "existing_tests": "e15057dc2e9b7a8127640c4359fec87a050a9dcc"
+      },
+      "review_scope": "Full source/workflow and all twenty authored fixture bodies, including existing-helper short restart, real alarm, cleanup, rights/membership/declaration checks, current-main guards, independent object accounting and default-off finite selection.",
+      "findings": "No concrete functional or fixture defect remains. The final successor differs from the first reviewed source/test blobs only by one source and five test whitespace normalization hunks.",
+      "receiving_limit": "Source review only. No test was executed and no original was requested. The contribution remains inactive until the integrator's source-receiving sequence permits integration."
+    }
+  ],
+  "receiving": {
+    "current_source_validation": null,
+    "receiving_main_revision": null,
+    "original_observation_run": null,
+    "per_object_observed_identities": null,
+    "source_specific_publication_review": null,
+    "publication_manifest": null,
+    "immutable_readback": null
+  },
+  "publication": false,
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "full_source_backup_complete": false,
+  "scientific_admission": false,
+  "implementation_parent_tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+  "test_discovery_integration": {
+    "runner": {
+      "path": "scripts/run_harness_tests.py",
+      "git_blob": "842b4e5f2f21f957d7f0dd463fa78d99d7dc84a4"
+    },
+    "verification": {
+      "path": "scripts/verify.py",
+      "git_blob": "f90b75702fd4ac17ac8c2ff611e7f3aedf932133"
+    },
+    "tooling_configuration": {
+      "path": "pyproject.toml",
+      "git_blob": "fce4cbb7acd4cb9fae4494b7acdc313ca0b70ea9"
+    },
+    "discovery": "SharedTestLoader discovers scripts/tests/test_pxd021060_qualification.py through the existing default unittest pattern. It excludes only the two explicitly named historical isolated modules.",
+    "runner_change_required": false,
+    "new_dependencies_required": false,
+    "formatting_and_lint": "The existing scripts/*.py and scripts/tests/*.py Ruff includes cover all authored Python changes.",
+    "production_type_check": "Existing strict Pyright includes scripts and excludes scripts/tests; production qualifier/helper/PMC changes remain included.",
+    "coverage": "The existing shared harness is run under coverage, and the unchanged patch-coverage gate applies.",
+    "observation_kind": "Remote source inspection only, not execution."
+  },
+  "prepared_source_review_notes": [
+    "The parent tree contains the exact corrected inventory and legacy test baselines used for this contribution.",
+    "The actual current GraphRAG binding repair, archive formatter correction, acquisition-test corrections, iProX corrections and all parent evidence are outside the intended delta.",
+    "A new source-bound receipt will carry actual current source hashes. Earlier receipts keep their original source hashes and outcomes."
+  ]
+}
