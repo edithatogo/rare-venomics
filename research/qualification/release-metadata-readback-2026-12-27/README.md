@@ -23,7 +23,7 @@ parsed receipt digest in the inventory. An offline check cannot authenticate
 a provider response or independently verify the separate provenance files.
 It makes no claim about derived outputs, rights or scientific eligibility.
 
-## Verification
+## Verification of the two 51-release inventories
 
 Use a verified copy of the named Bronze reconciliation archive for each
 recorded run. Check its GitHub workflow, main commit, attempt, conclusion
@@ -51,24 +51,42 @@ The Croissant bytes must still match and the receipt digest must differ.
 
 The older 30- and 34-release records also passed at their original source
 revisions. The latter reproduced both files in the [reviewed metadata
-release][old] byte for byte. The current metadata passes the repository's
+release][old] byte for byte. The 51-release metadata passes the repository's
 Croissant core checks. Strict BioCroissant still reports seven gaps. The
 [earlier offline projection][bio] demonstrated validator behavior with
 fixture context. A mixed inventory cannot inherit a single organism, assay
 or protocol from a fixture.
 
-## Earlier provider observations
+## Provider observations on 28 December 2026
 
-The 28 objects in the [14 December follow-up][prior] matched their
-registered identities at the same Hub revision. Three expanded metadata
-queries and 28 single-path checks yielded no aggregate scan disposition.
-Keep the 26 queued and two safe observations as dated evidence and record
-all 28 current observations as unknown. Do not infer a status from the
-absence of a field. The other 245 objects were outside this recheck.
+The [14 December record][prior] covers 28 of the 273 historical paths.
+A recheck on 27 December matched those 28 identities and recorded unknown
+aggregate status for each. The new responses differ from the earlier
+responses for all 28 identical single-path requests. Keep both dates.
 
-No object contents were downloaded for the scan recheck. These checks
-produced no new Hub release and changed no cohort, scientific or
-publication decision.
+The [transfer receipts](registered-transfers-2026-12-28.json) record 90
+metadata requests with 1,418 observations on 28 December. These include
+the 28 single-path repeats. The two inventories overlap.
+
+| Inventory | Safe | Queued | Unscanned | Final safe | Final unscanned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Historical 273 | 263 | 2 | 8 | 265 | 8 |
+| Registered 1,077 | 1,067 | 2 | 8 | 1,069 | 8 |
+
+For each inventory, the ten outstanding objects were checked individually
+and together. Both queued objects in each set subsequently returned safe.
+The same eight unscanned objects account for 37,262,508,976 bytes in each
+inventory. Their paths, object IDs, lengths and LFS digests match. The
+status on each row is the provider's aggregate observation. The checks
+downloaded no payloads and grant no collection-wide clearance.
+
+To repeat the metadata check, use the ordered inputs and one-based
+positions in `provider_metadata`. Send the listed paths in order as
+repeated `paths` fields followed by `expand=true` in a form-encoded POST
+to the pinned Hub endpoint. Verify each Git object ID and size, plus
+the LFS SHA-256 where present. Record `securityFileStatus.status` and
+retain an absent aggregate as unknown. An antivirus result alone cannot
+supply that field. Status may change even at the same commit.
 
 [old]: ../../releases/2026-12-11-assurance-metadata/README.md
 [bio]: ../a08-biocroissant-2026-12-15/README.md
@@ -106,32 +124,46 @@ The publisher requires successful Strict CI and checks the current main
 revision before transfer. Count a transfer only after checking the separate
 publication and inventory receipts against the immutable Hub objects.
 
-## What the automatic publisher retained through PR #535
+## How the publisher recovered the registered releases
 
-The [transfer receipts](registered-transfers-2026-12-28.json) cover three
-attempts against the same 67 registrations. Each publisher ran on protected
-main after Strict CI passed. All three runs failed overall. The next run
-recognised previously verified releases and retried outstanding work.
+The [transfer receipts](registered-transfers-2026-12-28.json) track the
+same 67 registrations across four runs on protected main. The first
+three runs failed overall. The [first attempt after #536][stopped]
+was cancelled before any step ran. The [retry][push-536] passed the
+[Strict CI gate][strict-536] on the same commit and completed the queue.
 
 | Trigger | Registered releases | Bronze releases | Selected original paths |
 | --- | ---: | ---: | ---: |
 | [Push after #533][push-533] | 62/67 | 49/54 | 192/255 |
 | [Schedule][scheduled-publisher] | 65/67 | 52/54 | 234/255 |
 | [Push after #535][push-535] | 66/67 | 53/54 | 243/255 |
+| [Push after #536, attempt 2][push-536] | 67/67 | 54/54 | 255/255 |
 
-The last [inventory][inventory-535] verified 1,064 of 1,077 distinct objects.
-Batch 12 of MTBLS5430 stopped on a provider disconnect after 13 attempts
-on the last file. The temporary checks of the other 11 files in that batch
-add no published paths. The 255 original paths identify 249 distinct
-SHA-256 digests. They cover a subset of the 18 source inventories.
-Even all 255 paths would leave broader coverage, private custody and
-scientific eligibility to separate reviews.
+The [inventory after #535][inventory-535] verified 1,064 of 1,077 distinct
+objects. A disconnect stopped MTBLS5430 batch 12 after 13 attempts on
+its final file. The other 11 temporary files earned no publication credit.
+The retry after #536 published all 12 originals together, verified 59
+existing releases and reused seven pinned releases. The
+[register][inventory-536] contains 1,079 entries and 1,077 distinct objects
+at their recorded revisions. Bronze accounts for 580 entries and 578
+distinct objects.
 
-To check each event, use its run ID, attempt and job ID. Match both GitHub
-archive IDs and SHA-256 digests. Compare the publication, inventory and
-Bronze reconciliation files in both archives. Reproduce the reconciliation
-at the recorded source revision. Match the manifest entries and generated
-manifests for each verified selection to their remote observations.
+The [archive-only run][archive-536] checked the same 21 reviewed releases
+at a [later revision][archive-inventory]. It acquired no new originals
+from upstream sources. Hub verification used download hashes for 23
+originals and LFS hashes for 232.
+All 304 observations matched by release, path, size, digest and verification
+method across the two runs. The 255 original paths represent 249 distinct
+digests. The other observations cover 28 supporting entries and 21
+generated manifests. Coverage of the 18 source inventories, private
+custody and scientific eligibility remain open.
+
+### Reproduce the comparison
+
+Match each job and both archive IDs and digests. Compare the publication,
+inventory and Bronze reconciliation files in both archives. Reproduce the
+reconciliation at the recorded commit, run and attempt. Use the registered
+scope for the four runs and the archive scope for the separate dispatch.
 Keep the pinned revisions of reused releases.
 
 For each verified selection, change one source, plan, manifest or inventory
@@ -139,10 +171,39 @@ identity at a time and remove a remote observation. For each remote object,
 change its size, local hash, observed hash, status or path, or supply an
 unsupported verification method. For each manifest entry, change the
 size, hash and path separately. Restore the original after each check.
-All 7,310 altered cases failed the comparison. The offline metadata
-exporter also rejected all three incomplete inventories without emitting files.
+The comparisons rejected 10,088 changes across the registered runs and
+2,778 in the archive-only run.
+
+### Offline metadata
+
+Use the same exporter command with the 67 manifests from commit
+`4a1e87d8bd6e6b68d7d1714ed17f603f511aea0d`. Match the script and
+validator to their recorded digests before running the checks.
+
+The exporter rejected the three incomplete inventories without writing
+files. On the complete register it checked 1,145 observations including
+66 generated manifests. It wrote 67 rows with eight fields. The receipt
+records both the SHA-256 of the input file and the digest of its parsed
+JSON. The exporter rejected 67 invalid schema versions, 67 contradictory
+failure fields, 1,145 missing observations and 1,145 altered hashes.
+
+The exporter also refused the smaller archive inventory as a full
+register. Substituting any one of its 21 release rows into the earlier
+full inventory failed because the revisions differ. The unchanged full
+receipt reproduced the same export.
+
+The repository's Croissant core check passed with version optional.
+Strict BioCroissant still reports seven gaps. These concern the version,
+organism, assay, protocol reference, rights boundary and two admission
+flags. No fixture data filled those gaps. The export stayed offline.
 
 [push-533]: https://github.com/edithatogo/rare-venomics/actions/runs/52233998644
 [scheduled-publisher]: https://github.com/edithatogo/rare-venomics/actions/runs/52242115726
 [push-535]: https://github.com/edithatogo/rare-venomics/actions/runs/52272413813
 [inventory-535]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/be79c85ff37a3b9f49510fff0ff4cdee547ba327
+[stopped]: https://github.com/edithatogo/rare-venomics/actions/runs/52283698360/attempts/1
+[push-536]: https://github.com/edithatogo/rare-venomics/actions/runs/52283698360/attempts/2
+[strict-536]: https://github.com/edithatogo/rare-venomics/actions/runs/52283698242/attempts/2
+[inventory-536]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/9f4ad4969ff7fa439ae1d94575aabf010e6ad29e
+[archive-536]: https://github.com/edithatogo/rare-venomics/actions/runs/52294017629
+[archive-inventory]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/cf3ec8ddaadc8183d82584f8dfda91ad47a08b9c

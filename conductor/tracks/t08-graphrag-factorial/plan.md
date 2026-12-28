@@ -88,10 +88,13 @@ scientific and external certification acceptance remain distinct.
   two supplements under CC BY-NC 4.0. Their relationship to the 32 project
   declarations and their disclosure status remain open. Preserve the dated
   PMC census and the existing selection.
-  Compare all 21 releases in both scopes. Count 255 original paths and
-  28 supporting entries separately. A full `hosted-pipeline` receipt can
-  verify these releases within the registered plan. A separate
-  `hosted-archive` run needs its own receipt. The
+  The [registered and archive-only receipts](../../../research/qualification/release-metadata-readback-2026-12-27/README.md)
+  match all 21 reviewed releases at two different inventory revisions.
+  Run 52283698360, attempt 2, verified 67 registrations including 54
+  Bronze releases. Run 52294017629 verified the 255 original paths,
+  28 supporting entries and 21 generated manifests separately.
+  The archive-only run acquired no new originals from upstream sources.
+  It checked 23 originals by download and 232 by LFS digest. The
   [25 December guide][bronze-receiving] explains the earlier report fields.
   The [worked examples][selection-accounting] compare two failures,
   a cancellation and a partial recovery.

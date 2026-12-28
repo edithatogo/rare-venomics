@@ -297,12 +297,21 @@ and reproduced the historical 34-release documents exactly. Both
 retains seven strict BioCroissant gaps. The fixture projection cannot
 supply biological context for the registered releases.
 
-On 27 December the new lookups at the same inventory revision matched
-all 28 identities. The provider supplied no aggregate scan disposition
-for any of them. All 28 results were unknown on that date. Neither
-follow-up revisited the other 245 paths. F-UJI, new model loading,
-Viewer activation, source rights and scientific admission remain separate.
-Unobserved provider coverage and the wider continuation remain open.
+The [28 December register][metadata-readback] verified all 67 releases.
+The offline exporter checked 1,145 observations and produced 67 rows
+with eight fields. It rejected the three earlier incomplete inventories
+and 2,424 altered inputs. The core check passed with version optional.
+Strict BioCroissant still reports seven gaps. The new documents remain
+offline.
+
+All 28 identities in the 27 December follow-up matched. That check
+recorded unknown aggregate status. On 28 December the expanded Hub
+responses covered all 273 historical paths and all 1,077 objects in the
+registered input inventory. After the individual and group rechecks,
+the provider marked 265 and 1,069 safe respectively. The same eight
+objects remained unscanned in both inventories. Keep earlier results
+with their dates. F-UJI, new model loading, Viewer activation, source
+rights and scientific admission remain separate.
 
 [bio-audit]: ../../../research/qualification/a08-biocroissant-2026-12-15/README.md
 [metadata-readback]: ../../../research/qualification/release-metadata-readback-2026-12-27/README.md
