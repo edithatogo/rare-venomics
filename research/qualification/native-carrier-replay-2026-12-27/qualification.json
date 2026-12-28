@@ -238,7 +238,7 @@
       {
         "path": "tools/hf-release/pipeline.py",
         "previous": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
-        "updated": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+        "updated": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39",
         "changed_definitions": [
           "assert_checkout",
           "cache_identity",
@@ -247,14 +247,32 @@
           "publish_input"
         ],
         "added_definitions": [
+          "batch_revision",
           "fetch_study_files",
+          "publication_order",
           "recover_study_file",
           "reviewed_study_file",
           "write_input_receipt"
         ],
         "unchanged_definitions": 25,
-        "source_revision": "5cdecb31a26a17b4eb80c5a35a006d2c53bd6919",
-        "scope": "Checked the updated source binding, staged input receipts bounded study transfer and exact remote path membership. The pinned inventory and readback functions agree at syntax-tree level. Independent hosted results are required."
+        "source_revision": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+        "scope": "The receiving source includes bounded study downloads, input receipts and rotation of pending Bronze groups. The JSON reader is unchanged. The earlier comparison predates the rotation. Check each hosted transfer separately.",
+        "previous_check": {
+          "source_revision": "5cdecb31a26a17b4eb80c5a35a006d2c53bd6919",
+          "sha256": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+          "changes_since": {
+            "changed_definitions": [
+              "assert_checkout",
+              "fetch_study_files",
+              "main"
+            ],
+            "added_definitions": [
+              "batch_revision",
+              "publication_order"
+            ],
+            "unchanged_definitions": 31
+          }
+        }
       },
       {
         "path": "tools/hf-release/publisher.py",
@@ -279,9 +297,20 @@
       "scripts/tests/qualify_matched_masks.R": "6d72f85d1ebedcf15775320d84929bdfb0731b2bb99555c88087c7f6837be009",
       "tools/hf-release/reference_evidence.py": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c",
       "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
-      "tools/hf-release/pipeline.py": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+      "tools/hf-release/pipeline.py": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39",
       "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
     },
-    "scientific_admission": false
+    "scientific_admission": false,
+    "checked_at_revision": "820f2acc370add7ca6848cdbd4a77757f152d496",
+    "review_correction": {
+      "pr": 536,
+      "reviewed_head": "53d010c646dc5fc9069a6791dadd6175164b36af",
+      "reviewers": [
+        "R04",
+        "R06"
+      ],
+      "finding": "Both reviewers found an outdated pipeline digest. Compare all receiving inputs again and preserve the original qualification pins.",
+      "prior_qualification_sha256": "265c321421cd5eed6f570220c959f7eedac2fb2bc4c010235f2bea6387460dd2"
+    }
   }
 }
