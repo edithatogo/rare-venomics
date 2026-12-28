@@ -113,6 +113,71 @@ reported separately from the remote publication result; the next release must
 still pass its measured disk check. Do not infer throughput or total disk fit
 from object-size arithmetic or unit tests.
 
+For the reviewed MetaboLights RAW originals, the input publisher matches
+each missing object against the original study index and release approval.
+It uses the [public study reader](../../scripts/bronze_study_check.py) and
+[transfer code](../../scripts/acquisition_batch.py) with the existing per-file
+recovery limits of 1,200 seconds and 12 retries. At most two source files
+are read at once. Only the current attempt's private temporary prefix may
+be continued. A response must supply the exact requested remainder at the
+same address or restart the entire file. Check the final size and SHA-256
+before promoting the file into the cache. A wrong hash ends the attempt.
+
+Each free reader takes the next file in manifest order. After the first
+observed failure, assign no more files for that release. Finish the other
+active read and account for its cache entry. A failure prevents the release
+from being published, even if other files passed verification. The verified
+files stay in that job's cache. A forced stop can still lose the current
+release's in-memory counts. Each saved release records transfer attempts
+and byte counts in manifest order.
+The next hosted job starts with an empty cache. Already verified Hub objects
+remain subject to the usual immutable checks. All release commits are serial.
+
+A [scheduling comparison][source-reader-check] replays the 105 measured
+single-file recovery steps in their original groups. The remaining 59 files
+shared jobs and have no individual duration. The model excludes contention,
+upload and recovery from new failures. It grants no transfer credit.
+
+[source-reader-check]: ../qualification/silver-object-keys-2026-12-27/bounded-readers.json
+
+For the registered upload, the fourteen reviewed MTBLS5430 preservation
+groups share the remaining time through a [rotating order][group-order].
+Other approvals and groups listed with a provenance file go through the
+usual checks first. The Hub listing grants no credit. Rotation requires
+the complete independent group selection and affects release order only.
+Partial group selections, explicit revision reads, dry runs and inventories
+keep their registered order. Read each publication row by release ID.
+The reconciler still reports in registered order.
+
+[group-order]: ../qualification/bronze-transfer-recovery-2026-12-27/rotation.md
+
+The hosted pipeline allows up to 90 minutes for input publication and 15
+minutes for inventory within its 120-minute job. Setup, reconciliation and
+receipt upload share the remaining time. Runner loss, job cancellation or
+exhausting the overall budget can still prevent artifact upload.
+
+Use a separate receipt path for each attempt. Starting either command
+invalidates the previous output at its selected path. The command stages a
+failed receipt before the first Hub lookup and replaces it atomically after
+each release. A progress receipt stays failed until the command finishes.
+A stopped run can therefore show which releases finished and which are missing.
+If the Hub accepted a commit before the receipt update, check the immutable
+revision directly. The next eligible main push or scheduled run rechecks
+the registered inputs against the Hub. It never treats a partial receipt as
+permission to skip a file or to mark the archive complete.
+
+On every read, reject unexpected paths even when the response length
+matches. An already published release must match the requested object
+paths, including provenance, before it can receive transfer credit.
+
+The Actions job log repeats the registered transfer totals, publication
+counts and inventory revision from the public step summary. The log keeps
+the scope warning for a limited preservation batch. The filter excludes
+individual release rows. The step retains the original exit status on a
+failed reconciliation even if the summary was written. Check the pinned
+objects independently before claiming transfer. A missing summary leaves
+counts unknown.
+
 Keep the current main fixed while its source-bound publisher is running. Before
 merging the next package, receive the actual outcome and reconcile any observed
 Hub commit even when the workflow failed. This preserves the workflow's existing

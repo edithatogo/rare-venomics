@@ -319,6 +319,73 @@ def silver_lineage(snapshot: Record, observation: Record, revision: str) -> tupl
     return tables, sources
 
 
+def silver_key_digest(directory: Path, run: Run, observation: Record, tables: Rows) -> str | None:
+    """Require same-attempt key coverage before any trusted history, cache or export."""
+    path = directory / "silver-key-check.json"
+    if run.preview:
+        ep.require(not path.exists() and not path.is_symlink(), "Silver proof in preview")
+        return None
+    proof = load(directory, path.name)
+    # Derive every total from the pinned graph and the checked row observations.
+    # Only the number of GET attempts varies between reads.
+    groups: dict[int, dict[str, Record]] = {}
+    for table in tables:
+        groups.setdefault(table["publication_run_id"], {})[table["table_name"]] = table
+    reports = ep.sequence(proof.get("publications"))
+    ep.require(len(reports) == len(groups), "Silver publications")
+    expected: Rows = []
+    for publication, report in zip(sorted(groups), reports, strict=True):
+        group = groups[publication]
+        attempts = ep.mapping(ep.mapping(report).get("fetch_attempts"))
+        ep.require(
+            attempts.keys() == group.keys()
+            and all(type(n) is int and 1 <= n <= 3 for n in attempts.values()),
+            "Silver fetch attempts",
+        )
+        features = group["features"]
+        expected.append(
+            {
+                "publication_run_id": publication,
+                "objects": len(group),
+                "bytes_verified": sum(row["size_bytes"] for row in group.values()),
+                "fetch_attempts": attempts,
+                "factual_index_rows": group["source_index"]["row_count"]
+                if "source_index" in group
+                else 0,
+                "joined_rows": features["row_count"],
+                "sample_metadata_keys": group["sample_metadata"]["row_count"],
+                "feature_map_keys": group["feature_entity_map"]["row_count"],
+                "distinct_observation_keys": features["row_count"],
+                "grain": "workbook_rows"
+                if features["modality"] == "pgx_reference"
+                else "complete_rectangle",
+            }
+        )
+    same(
+        proof,
+        {
+            "schema_version": 1,
+            "source_revision": run.revision,
+            "workflow_run_id": run.run_id,
+            "attempt": run.attempt,
+            "snapshot_id": observation["snapshot_id"],
+            "input_graph_rev": observation["input_graph_rev"],
+            "range_check_sha256": gold.digest(observation),
+            "selection_sha256": observation["selection_sha256"],
+            "verified": True,
+            "publications": expected,
+            "pyarrow": gold.PYARROW_VERSION,
+            "duckdb": observation["duckdb"],
+            "scope": "public_table_integrity_and_key_coverage",
+            "participant_measurements": False,
+            "cross_publication_linkage": False,
+            "scientific_admission": False,
+        },
+        "Silver key coverage",
+    )
+    return gold.digest(proof)
+
+
 FACTORIAL_HOLD = "no_registered_frozen_scientific_consumer_for_factorial_cell"
 
 
@@ -332,6 +399,8 @@ class Catalogue:
     tables: Rows
     sources: Rows
     history: dict[str, Record]
+    silver_check_sha256: str
+    silver_key_check_sha256: str | None
 
     @property
     def key(self) -> str:
@@ -400,7 +469,9 @@ class Catalogue:
 
 def catalogue(directory: Path, run: Run) -> Catalogue:
     base = graph.build_layered_graphrag()
-    tables, sources = silver_lineage(base, load(directory, "silver-range-check.json"), run.revision)
+    observation = load(directory, "silver-range-check.json")
+    tables, sources = silver_lineage(base, observation, run.revision)
+    key_digest = silver_key_digest(directory, run, observation, tables)
     history: dict[str, Record] = {}
     if not run.preview:
         same(load(directory, "graphrag-metadata-snapshot.json"), base, "Layer 0-2 input")
@@ -416,7 +487,9 @@ def catalogue(directory: Path, run: Run) -> Catalogue:
     start = graph.merge_historical_results(base, list(history.values())) if history else base
     cold = fp.plan_factorial_cells(start, fp.load_analysis_tranches())
     complete = fp.execute_shard(start, cold, tranche_id="all")["updated_snapshot"]
-    return Catalogue(start, cold, complete, tables, sources, history)
+    return Catalogue(
+        start, cold, complete, tables, sources, history, gold.digest(observation), key_digest
+    )
 
 
 def public_prefix(manifest: Record) -> str:
@@ -868,7 +941,8 @@ def build(
         "historical_families": len(ref.history),
         "scientific_export_id": verified["content_id"],
         "replay_attempts": verified["index"]["status_counts"],
-        "silver_check_sha256": gold.digest(load(graph_dir, "silver-range-check.json")),
+        "silver_check_sha256": ref.silver_check_sha256,
+        "silver_key_check_sha256": ref.silver_key_check_sha256,
         "tables": projections,
         "pyarrow": gold.PYARROW_VERSION,
         "objects": [gold.file_record(output, name) for name in sorted(set(FILES) - {MANIFEST})],

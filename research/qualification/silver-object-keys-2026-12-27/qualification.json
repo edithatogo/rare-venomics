@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-27",
+  "scope": "Structural checks of reviewed public projections. No new scientific analysis.",
+  "reviewed_input": {
+    "path": "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json",
+    "sha256": "48cefe10d79180f263241419b3998ed28b1db85b6b7fd1f707b1f8b2dcad8ebf",
+    "selected_addresses_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+    "expected_counts_sha256": "e4cd25f0c82fc0a86ee12126c62edbd491441adb43195c7ead93a0d721c76f40",
+    "total_object_bytes": 171416865,
+    "duckdb_bytes": 115168,
+    "prefix_bytes": 64
+  },
+  "publications": 5,
+  "tables": 16,
+  "manifests": 7,
+  "gold_sources": 115,
+  "complete_grids": 4,
+  "workbook_groups": 1,
+  "factual_index_rows": 50,
+  "earlier_publication": {
+    "producer": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+    "run": 52084566052,
+    "artifact": 17965493322,
+    "archive_sha256": "d4b6ce640690cf214470aadf7ac52466afb12f04e02276e8d2a158ca649b3f15",
+    "receipt_sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
+    "upstream_json": {
+      "dry-run.json": "234d723f132139f17800114ff69d94bfc8497848af39561af551dfc39c7c8af5",
+      "publication.json": "e01c519632378e54d8187c06b88ff9c175ce744dad0fb5ad17682443f4e3affd"
+    },
+    "outer_strict_seconds": 1.005,
+    "inner_strict_seconds": 0.668,
+    "strict_run": 52080559345,
+    "hub_commit": "b7f2229cf78d78644087c0ac40074fa8e7da0734",
+    "objects": 7,
+    "verified_parquet": 3,
+    "parquet_bytes": 18721,
+    "scientific_admission": false
+  },
+  "additional_dimensions": {
+    "sample_keys": 14,
+    "mapping_keys": 93,
+    "expected_observations": 1302,
+    "held_mappings": 93
+  },
+  "source_transitions": [
+    {
+      "path": ".github/workflows/reusable-graphrag-build.yml",
+      "previous": "3657dc5d1fab2dc872e823c9ebaf88273acdb2e06cc11212ea56df1c4ec96443",
+      "updated": "810388fc8bdbffddab4f8627e4840f8a90d2c76ccab00227dc6e3bfe8f487b4e"
+    },
+    {
+      "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+      "previous": "7540d03b1e71d276031eb9011ec570dce0dcbf932f46a0c64ac48ff0d7f30ac7",
+      "updated": "e99cbdbf1de7525f5a0f91a3576dfd38ac2c220f53c17de98e8ca489c0812f29"
+    },
+    {
+      "path": "scripts/gold_result_index.py",
+      "previous": "9a4897f990be19d417adb763fdd14ce6cfb3f939d8270aeb0781c3f3bae91c2f",
+      "updated": "012cde0d3be17216f9cab2d05cd2d21f83c1457a702b91d1155a2fa9337df90f"
+    },
+    {
+      "path": "scripts/medallion_gold.py",
+      "previous": "1ac0bcf2699fe81fd4ff1bdd6949a7ab4e98c3cf59052f0d968c5f3e7121ef84",
+      "updated": "52c8cc77cbad7b20723f1a7d8e49a495cc6c7b7d6d5e3d8535bf1e5c0cefafa7"
+    },
+    {
+      "path": "scripts/tests/test_gold_result_index.py",
+      "previous": "e37d6a6740d989cdd6cfd1fc737dc3dc9be2657edc69c648ab1077735df252f5",
+      "updated": "4eea49f2d609219924d15dc99d01adb0572a2d32124bf642553a76bf92e24095"
+    },
+    {
+      "path": "scripts/tests/test_medallion_gold.py",
+      "previous": "ad753f55683e0f25a556c17ba456fdfb29a6707490f9e19b1ccda1c6b547b87d",
+      "updated": "4aad087831dba4c46513e447db1c4f7412920717d28f1228b6086474bf40c3b1"
+    }
+  ],
+  "new_files": {
+    "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py": "c62cfc208f62af3d1d12c89b2c58f18462de0a8d642741c116e58884c9ba2de2",
+    "research/qualification/silver-multimodality-2026-12-26/test_verify_public_keys.py": "8ecbe8a76355ecc5c88f28dc5a367e3915f7d4eb2b4fa11170384b947123f4fb"
+  },
+  "offline_candidate": {
+    "base": "7c8c13596df9684534ff39f1e38bee573d9472d2",
+    "tree": "56c8346498d8b3979991e93bc5b701f798220419",
+    "patch_sha256": "59061d8567c2f10f7f0daaca7287fef96fb444103a11340db7af8f0ab1e78e69"
+  },
+  "verification": {
+    "focused": 123,
+    "extended": 159,
+    "counts_and_keys": 24,
+    "extended_includes_focused": true,
+    "changed_executable_lines": 121,
+    "changed_branch_exits": 24,
+    "missed_executable_lines": 0,
+    "missed_branch_exits": 0,
+    "scope": "Overlapping suites on generated data and metadata. Coverage includes the new reader and changed executable lines in both Gold modules."
+  },
+  "historical_controls": {
+    "scope": "Earlier implementation on two generated rectangles. Neither a current run nor an execution on participant data.",
+    "initial_failure": {
+      "reason": "DuckDB out of memory while counting distinct pairs",
+      "shape": [
+        17,
+        818992
+      ],
+      "memory_setting": "1GB",
+      "status": "failed"
+    },
+    "corrected": {
+      "input": "Invented technical identifiers and full Cartesian products. No measurements.",
+      "engine": "2.0.1",
+      "pyarrow": "26.0.1",
+      "queries": [
+        {
+          "shape": [
+            17,
+            818992
+          ],
+          "rows": 13922864,
+          "elapsed_seconds": 8.662,
+          "receipt": {
+            "joined_rows": 13922864,
+            "sample_metadata_keys": 17,
+            "feature_map_keys": 818992,
+            "distinct_observation_keys": 13922864,
+            "grain": "complete_rectangle"
+          }
+        },
+        {
+          "shape": [
+            192,
+            25132
+          ],
+          "rows": 4825344,
+          "elapsed_seconds": 1.106,
+          "receipt": {
+            "joined_rows": 4825344,
+            "sample_metadata_keys": 192,
+            "feature_map_keys": 25132,
+            "distinct_observation_keys": 4825344,
+            "grain": "complete_rectangle"
+          }
+        }
+      ],
+      "threads": 2,
+      "duckdb_memory_limit": "1GB",
+      "max_spill": "2GB",
+      "process_max_rss_kib_including_setup": 1171180,
+      "engine_sha256": "d0adf8a7b335a1508ad0cec068194cdaa43af28f05526c2df379c9287c6cb04e",
+      "performance_claim": false,
+      "actual_data": false,
+      "scientific_admission": false
+    }
+  },
+  "participant_measurements": false,
+  "scientific_admission": false,
+  "performance_acceptance": false,
+  "received_range_checks": {
+    "scope": "Prior bounded queries only. No full-object key check ran on either revision.",
+    "pull_request": 519,
+    "first_preview_failure": {
+      "run": 52116088083,
+      "attempt": 1,
+      "job": 161150222432,
+      "stage": "Projection runtime inventory",
+      "response": 503
+    },
+    "preview": {
+      "run": 52116088083,
+      "source": "edf969b7bc63119e57eb36732caa2690dd41aa54",
+      "attempt": 2,
+      "preview": true,
+      "receipt_sha256": "fa7c585fbf7c4d29439419ce2fff8f5bdf6271ac50ac0a95fab3eccef19a15e7",
+      "graph": {
+        "artifact_id": 17979350963,
+        "artifact_name": "medallion-graphrag-snapshot-2",
+        "sha256": "3553bffaa68dbbaeb9b31123d2f51b1dc61496f72ba826cf060154908625edd3",
+        "size_bytes": 101073
+      },
+      "content_id": "f651c21320de48284008a5a4fc12dd0775cf9d1f5d24221e9012209d716a75c6",
+      "publications": 5,
+      "tables": 16,
+      "feature_rows": 18964286,
+      "observed": {
+        "selected_addresses_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+        "expected_counts_sha256": "e4cd25f0c82fc0a86ee12126c62edbd491441adb43195c7ead93a0d721c76f40",
+        "total_object_bytes": 171416865,
+        "duckdb_bytes": 115168,
+        "prefix_bytes": 64
+      },
+      "metadata": {
+        "failed": 0,
+        "held": 302,
+        "metadata_completed": 41,
+        "not_applicable": 107,
+        "not_executed": 0,
+        "skipped_cached": 0
+      },
+      "held_scientific_cells": 450,
+      "scientific_admission": false
+    },
+    "protected_main": {
+      "run": 52118823899,
+      "source": "e3d620453e449800baf52756afe9fead6795cdeb",
+      "attempt": 1,
+      "preview": false,
+      "receipt_sha256": "7d263f9be98834dd5dc2d860689c63062595845266e61f3805750b18479b6ff3",
+      "graph": {
+        "artifact_id": 17980016077,
+        "artifact_name": "medallion-graphrag-snapshot-1",
+        "sha256": "87db358f70a17e400944f00017597c988eb3f27fdd6de5691db765f11f8f9410",
+        "size_bytes": 178187
+      },
+      "content_id": "465535adda1138c94718d6bea26a3161e23f288fa796d7eeff5cf39df254b21f",
+      "publications": 5,
+      "tables": 16,
+      "feature_rows": 18964286,
+      "observed": {
+        "selected_addresses_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+        "expected_counts_sha256": "e4cd25f0c82fc0a86ee12126c62edbd491441adb43195c7ead93a0d721c76f40",
+        "total_object_bytes": 171416865,
+        "duckdb_bytes": 115168,
+        "prefix_bytes": 64
+      },
+      "metadata": {
+        "failed": 0,
+        "held": 302,
+        "metadata_completed": 41,
+        "not_applicable": 107,
+        "not_executed": 0,
+        "skipped_cached": 0
+      },
+      "held_scientific_cells": 450,
+      "scientific_admission": false
+    }
+  },
+  "claims_full_object_readback": false
+}

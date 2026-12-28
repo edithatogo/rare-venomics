@@ -220,11 +220,141 @@ fn interval_rows(directory: &Path) -> Result<Intervals> {
     Ok(intervals)
 }
 
+struct NativeRequestDiagnostics {
+    probability: Vec<Option<f64>>,
+    adjusted: Option<Vec<f64>>,
+    status: Vec<String>,
+    adjusted_status: String,
+}
+
+fn diagnose_native_requests(native: &[NativeResult]) -> NativeRequestDiagnostics {
+    let mut probability = Vec::with_capacity(native.len());
+    let mut status = Vec::with_capacity(native.len());
+    for row in native {
+        match row.request.as_ref() {
+            Some(request) => match diagnostic_wallenius_tail(request, 2_000_000) {
+                Ok(value) => {
+                    probability.push(Some(value));
+                    status.push("computed".to_owned());
+                }
+                Err(error) => {
+                    probability.push(None);
+                    status.push(format!("error:{error}").replace(['\t', '\r', '\n'], " "));
+                }
+            },
+            None => {
+                probability.push(None);
+                status.push("native_unavailable".to_owned());
+            }
+        }
+    }
+    let complete: Option<Vec<f64>> = probability.iter().copied().collect();
+    let (adjusted, adjusted_status) = match complete {
+        Some(values) => match adjust_bh(&values) {
+            Ok(values) => (Some(values), "computed".to_owned()),
+            Err(error) => (
+                None,
+                format!("error:bh:{error}").replace(['\t', '\r', '\n'], " "),
+            ),
+        },
+        None => (None, "error:incomplete_family".to_owned()),
+    };
+    NativeRequestDiagnostics {
+        probability,
+        adjusted,
+        status,
+        adjusted_status,
+    }
+}
+
 struct ReceivedCase {
     native_fdr: Vec<f64>,
     diagnostic_fdr: Option<Vec<f64>>,
     diagnostic_p: Vec<Option<f64>>,
     diagnostic_status: Vec<String>,
+    derived_requests: Vec<TailRequest>,
+    native_request: NativeRequestDiagnostics,
+}
+
+// This additional export does not participate in the frozen primary assessment
+// or existing result counters. Exact odds bits distinguish input rounding from
+// recurrence error; absent results retain their complete planned family rows.
+const NATIVE_REQUEST_HEADER: &str = concat!(
+    "case_id\tset_id\tnative_red\tnative_white\tnative_draws\t",
+    "native_fractional_de\tnative_reported_de\tnative_odds\tnative_odds_bits\t",
+    "rust_red\trust_white\trust_draws\trust_fractional_de\trust_reported_de\t",
+    "rust_odds\trust_odds_bits\tnative_raw_p\tnative_raw_fdr\t",
+    "rust_request_p\trust_request_fdr\tnative_request_p\tnative_request_fdr\t",
+    "receiver_status\trust_request_status\trust_request_fdr_status\t",
+    "native_request_status\tnative_request_fdr_status"
+);
+
+fn request_fields(request: Option<&TailRequest>) -> [String; 7] {
+    match request {
+        Some(request) => [
+            request.red.to_string(),
+            request.white.to_string(),
+            request.draws.to_string(),
+            format!("{:.17e}", request.fractional_de),
+            request.reported_de.to_string(),
+            format!("{:.17e}", request.odds),
+            format!("{:016x}", request.odds.to_bits()),
+        ],
+        None => std::array::from_fn(|_| "NA".to_owned()),
+    }
+}
+
+fn write_native_request_row(
+    output: &mut impl Write,
+    id: &str,
+    set: &str,
+    index: usize,
+    case: &Case,
+    received: Option<&ReceivedCase>,
+    receiver_status: &str,
+) -> Result<()> {
+    let native = &case.native[index];
+    let format_value = |value: Option<f64>| {
+        value
+            .map(|x| format!("{x:.17e}"))
+            .unwrap_or_else(|| "NA".to_owned())
+    };
+    let rust_fdr = received.and_then(|value| value.diagnostic_fdr.as_ref());
+    let native_fdr = received.and_then(|value| value.native_request.adjusted.as_ref());
+    let mut row = vec![id.to_owned(), set.to_owned()];
+    row.extend(request_fields(native.request.as_ref()));
+    row.extend(request_fields(
+        received.map(|value| &value.derived_requests[index]),
+    ));
+    row.extend([
+        format_value(native.probability),
+        format_value(native.adjusted),
+        format_value(received.and_then(|value| value.diagnostic_p[index])),
+        format_value(rust_fdr.map(|values| values[index])),
+        format_value(received.and_then(|value| value.native_request.probability[index])),
+        format_value(native_fdr.map(|values| values[index])),
+        receiver_status.to_owned(),
+        received
+            .map(|value| value.diagnostic_status[index].as_str())
+            .unwrap_or("not_computed")
+            .to_owned(),
+        if rust_fdr.is_some() {
+            "computed"
+        } else {
+            "error:incomplete_family"
+        }
+        .to_owned(),
+        received
+            .map(|value| value.native_request.status[index].as_str())
+            .unwrap_or("not_computed")
+            .to_owned(),
+        received
+            .map(|value| value.native_request.adjusted_status.as_str())
+            .unwrap_or("error:incomplete_family")
+            .to_owned(),
+    ]);
+    writeln!(output, "{}", row.join("\t"))?;
+    Ok(())
 }
 
 fn receive_case(case: &Case, layout: &Layout, sets: &[GeneSet]) -> Result<ReceivedCase> {
@@ -321,6 +451,8 @@ fn receive_case(case: &Case, layout: &Layout, sets: &[GeneSet]) -> Result<Receiv
         diagnostic_fdr,
         diagnostic_p,
         diagnostic_status,
+        derived_requests: family.requests().cloned().collect(),
+        native_request: diagnose_native_requests(&case.native),
     })
 }
 
@@ -789,6 +921,9 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         result_file,
         "case_id\tset_id\tnative_receiver_fdr\tdiagnostic_p\tdiagnostic_fdr\treceiver_status\tdiagnostic_status"
     )?;
+    let mut native_request_file =
+        File::create(directory.join("rust-known-truth-native-request.tsv"))?;
+    writeln!(native_request_file, "{NATIVE_REQUEST_HEADER}")?;
     for (id, case) in &cases {
         let native: Option<Vec<f64>> = case.native.iter().map(|row| row.adjusted).collect();
         if native.is_some() {
@@ -876,6 +1011,15 @@ pub(super) fn run(directory: &Path) -> Result<()> {
                 format_value(native_receiver),
                 format_value(diagnostic_p),
                 format_value(diagnostic_fdr),
+            )?;
+            write_native_request_row(
+                &mut native_request_file,
+                id,
+                set,
+                index,
+                case,
+                received.as_ref(),
+                &receiver_status,
             )?;
         }
     }
@@ -1145,6 +1289,129 @@ pub(super) fn run(directory: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn native_request_export_preserves_binary64_arguments_and_receiver_failures() {
+        let odds = 1.0 + 2.0_f64.powi(-40);
+        assert!(near(odds, 1.0));
+        let request = TailRequest {
+            set_id: "block-01".to_owned(),
+            red: 1,
+            white: 3,
+            draws: 1,
+            fractional_de: 1.0,
+            reported_de: 1,
+            odds,
+        };
+        let expected = odds / (odds + 3.0);
+        let case = Case {
+            scenario: 0,
+            layout: 0,
+            replicate: 1,
+            selected: Vec::new(),
+            genes: Vec::new(),
+            native: vec![NativeResult {
+                request: Some(request.clone()),
+                probability: Some(expected),
+                adjusted: Some(expected),
+            }],
+            status: "computed".to_owned(),
+            selected_count: 0,
+        };
+        let native_request = diagnose_native_requests(&case.native);
+        let probability = native_request.probability[0].unwrap();
+        assert!((probability - expected).abs() < 1e-16);
+        assert_ne!(probability, 0.25);
+        let received = ReceivedCase {
+            native_fdr: vec![expected],
+            diagnostic_p: vec![Some(0.25)],
+            diagnostic_fdr: Some(vec![0.25]),
+            diagnostic_status: vec!["computed".to_owned()],
+            derived_requests: vec![TailRequest {
+                odds: 1.0,
+                ..request
+            }],
+            native_request,
+        };
+        let mut output = Vec::new();
+        write_native_request_row(
+            &mut output,
+            "case-1",
+            "block-01",
+            0,
+            &case,
+            Some(&received),
+            "concordant",
+        )
+        .unwrap();
+        let text = String::from_utf8(output).unwrap();
+        let values: Vec<_> = text.trim_end().split('\t').collect();
+        let headers: Vec<_> = NATIVE_REQUEST_HEADER.split('\t').collect();
+        assert_eq!(headers.len(), 27);
+        assert_eq!(values.len(), headers.len());
+        let row: BTreeMap<_, _> = headers.into_iter().zip(values).collect();
+        assert_eq!(row["case_id"], "case-1");
+        assert_eq!(row["set_id"], "block-01");
+        assert_eq!(row["native_odds_bits"], format!("{:016x}", odds.to_bits()));
+        assert_eq!(row["rust_odds_bits"], format!("{:016x}", 1.0_f64.to_bits()));
+        assert_eq!(number(row["native_raw_p"]).unwrap(), expected);
+        assert_eq!(number(row["rust_request_p"]).unwrap(), 0.25);
+        assert_eq!(number(row["native_request_p"]).unwrap(), probability);
+        assert_eq!(row["rust_request_fdr_status"], "computed");
+        assert_eq!(row["native_request_fdr_status"], "computed");
+
+        let mut output = Vec::new();
+        write_native_request_row(
+            &mut output,
+            "case-1",
+            "block-01",
+            0,
+            &case,
+            None,
+            "error:mapping",
+        )
+        .unwrap();
+        let text = String::from_utf8(output).unwrap();
+        let row: BTreeMap<_, _> = NATIVE_REQUEST_HEADER
+            .split('\t')
+            .zip(text.trim_end().split('\t'))
+            .collect();
+        assert_eq!(row["native_odds_bits"], format!("{:016x}", odds.to_bits()));
+        assert_eq!(row["rust_odds_bits"], "NA");
+        assert_eq!(row["native_request_p"], "NA");
+        assert_eq!(row["receiver_status"], "error:mapping");
+        assert_eq!(row["native_request_status"], "not_computed");
+        assert_eq!(row["native_request_fdr_status"], "error:incomplete_family");
+    }
+
+    #[test]
+    fn incomplete_native_request_family_retains_computed_p_without_bh() {
+        let native = [
+            NativeResult {
+                request: Some(TailRequest {
+                    set_id: "block-01".to_owned(),
+                    red: 1,
+                    white: 3,
+                    draws: 1,
+                    fractional_de: 1.0,
+                    reported_de: 1,
+                    odds: 1.0,
+                }),
+                probability: Some(0.25),
+                adjusted: None,
+            },
+            NativeResult {
+                request: None,
+                probability: None,
+                adjusted: None,
+            },
+        ];
+        let diagnostic = diagnose_native_requests(&native);
+        assert_eq!(diagnostic.probability, [Some(0.25), None]);
+        assert_eq!(diagnostic.status, ["computed", "native_unavailable"]);
+        assert!(diagnostic.adjusted.is_none());
+        assert_eq!(diagnostic.adjusted_status, "error:incomplete_family");
+    }
 
     fn endpoint_intervals(n: usize) -> Intervals {
         let tail: f64 = 0.05 / 14.0;

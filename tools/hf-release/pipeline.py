@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import socket
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from http.client import IncompleteRead
 from pathlib import Path
@@ -24,12 +26,15 @@ from urllib.error import HTTPError, URLError
 import publisher as pub
 from huggingface_hub import HfApi
 from huggingface_hub.errors import HfHubHTTPError
-from huggingface_hub.hf_api import RepoFile
+from huggingface_hub.hf_api import RepoFile, RepoSibling
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import acquisition_batch as acq
+import bronze_study_check as study
 from historical_release_source import frozen_release, frozen_source
 
 Record = dict[str, Any]
+CacheIdentity = tuple[int, int, int, int, int]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
 SOURCE_DISK_RESERVE = 2_000_000_000
@@ -234,9 +239,15 @@ def assert_checkout(plan: Plan, revision: str) -> None:
     paths = [
         plan.path,
         "tools/hf-release/pipeline.py",
+        "tools/hf-release/envenomation_archive.py",
         "tools/hf-release/publisher.py",
         "tools/hf-release/pyproject.toml",
         "tools/hf-release/uv.lock",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        study.INDEX,
+        study.ARTICLE,
         "scripts/experiment_pipeline.py",
         "scripts/named_artifact_receiving.py",
         "scripts/model_eval.py",
@@ -400,15 +411,138 @@ def inspect_input(api: HfApi, plan: Plan, release: Release, revision: str, sourc
     return result
 
 
-def cache_identity(path: Path) -> tuple[int, int, int, int, int]:
+def cache_identity(path: Path) -> CacheIdentity:
     info = path.stat(follow_symlinks=False)
     if not stat.S_ISREG(info.st_mode):
         raise pub.ReleaseError("source cache is no longer a regular file")
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
+def reviewed_study_file(
+    obj: pub.ExternalObject, ledger: dict[str, study.StudyFile]
+) -> study.StudyFile:
+    """Match the exact public original against both the approval and the provider index."""
+    url = obj["source_url"]
+    pub.validate_external_source(url)
+    source = ledger.get(url)
+    raw = cast(Record, obj).get("review_binding")
+    if not isinstance(raw, dict):
+        raise pub.ReleaseError("missing study review")
+    binding = cast(Record, raw)
+    if (
+        source is None
+        or not source.name.startswith("FILES/RAW_FILES/")
+        or source.expected_bytes != obj["size_bytes"]
+        or source.expected_sha256 != obj["sha256"]
+        or type(binding.get("provider_revision")) is not int
+        or binding.get("provider_revision") != 2
+        or binding.get("locator_sha256") != digest(url.encode())
+        or binding.get("native_algorithm") != "SHA-256"
+        or binding.get("native_checksum") != source.expected_sha256
+        or binding.get("decision") != "approved_for_unchanged_public_preservation"
+        or binding.get("scientific_admission") is not False
+    ):
+        raise pub.ReleaseError("study original does not match the reviewed provider identity")
+    return source
+
+
+def recover_study_file(
+    data_root: Path, obj: pub.ExternalObject, source: study.StudyFile, log: Record
+) -> CacheIdentity:
+    """Resume only a prefix created in this private temporary directory."""
+    path = pub.local_path(data_root, obj["cache_path"])
+    part = path.with_name(path.name + ".part")
+    if path.exists() or part.exists() or part.is_symlink():
+        raise pub.ReleaseError("study destination or partial already exists")
+    batch = acq.Batch(
+        "public-study-check",
+        "fixed-version",
+        study.INDEX,
+        study.INDEX_DIGEST,
+        study.ARTICLE_DIGEST,
+        (source,),
+        study.RETRY_LIMITS,
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        temporary = Path(folder) / "original"
+        log["stage"] = "transfer"
+        effective = acq.download(source, temporary, batch, observations=log["attempts"])
+        if effective != source.url:
+            raise pub.ReleaseError("study response did not use the exact reviewed address")
+        log["stage"] = "verification"
+        log["received_bytes"] = temporary.stat().st_size
+        pub.verify_file(temporary, obj)
+        log["stage"] = "cache"
+        pub.local_path(data_root, obj["cache_path"]).hardlink_to(temporary)
+    return cache_identity(path)
+
+
+def fetch_study_files(
+    data_root: Path,
+    inputs: list[pub.ExternalObject],
+    result: Record,
+    created: dict[str, CacheIdentity],
+    *,
+    fetch: bool = True,
+) -> None:
+    """Use the existing two-reader study budget. Only the caller publishes a release."""
+    ledger = {s.url: s for group in study.plan() for s in group}
+    if len({obj["cache_path"] for obj in inputs}) != len(inputs):
+        raise pub.ReleaseError("study download destinations must be distinct")
+    requested: list[tuple[pub.ExternalObject, study.StudyFile]] = []
+    for obj in inputs:
+        source = reviewed_study_file(obj, ledger)
+        path = pub.local_path(data_root, obj["cache_path"])
+        if fetch and not path.exists():
+            requested.append((obj, source))
+        else:
+            pub.verify_file(path, obj)
+    if not requested:
+        return
+    active: dict[Future[CacheIdentity], Record] = {}
+    pending = iter(requested)
+    failure = None
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        while True:
+            # Submit only when a reader is free. Keep the receipt in manifest
+            # order even when the transfer that finishes first is a later row.
+            while failure is None and len(active) < 2:
+                item = next(pending, None)
+                if item is None:
+                    break
+                obj, source = item
+                log: Record = {
+                    "cache_path": obj["cache_path"],
+                    "attempts": [],
+                    "transport": "public-study-check",
+                    "status": "failed",
+                }
+                result.setdefault("source_fetches", []).append(log)
+                future = workers.submit(recover_study_file, data_root, obj, source, log)
+                active[future] = log
+            if not active:
+                if failure is not None:
+                    raise failure
+                return
+            wait(active, return_when=FIRST_COMPLETED)
+            # Drain every observed completion before refilling. On failure,
+            # finish the other reader so its cache identity is accounted for.
+            for future in tuple(active):
+                if not future.done():
+                    continue
+                entry = active.pop(future)
+                try:
+                    created[entry["cache_path"]] = future.result()
+                    entry["status"] = "verified"
+                except Exception as exc:
+                    entry["failure_type"] = type(exc).__name__
+                    record_http_status(entry, exc)
+                    failure = failure or exc
+
+
 def discard_source_cache(
-    data_root: Path, created: dict[str, tuple[int, int, int, int, int]], receipt: Record
+    data_root: Path, created: dict[str, CacheIdentity], receipt: Record
 ) -> None:
     receipt["status"] = "complete"
     for relative, identity in created.items():
@@ -465,14 +599,12 @@ def publish_input(
     result["hub_parent_commit"] = parent
     expected = expectations(plan, release, data_root)
     provenance_path = pub.generated_paths(release.manifest)[1]
+    requested = {p.path_in_repo for p in expected} | {provenance_path}
     infos = read_api.get_paths_info(
-        pub.HUB_REPOSITORY,
-        [p.path_in_repo for p in expected] + [provenance_path],
-        repo_type="dataset",
-        revision=parent,
+        pub.HUB_REPOSITORY, sorted(requested), repo_type="dataset", revision=parent
     )
     occupied = {item.path for item in infos if isinstance(item, RepoFile)}
-    if len(occupied) != len(infos):
+    if len(occupied) != len(infos) or not occupied.issubset(requested):
         raise pub.ReleaseError("remote release contains an unexpected object")
     existing = [p for p in expected if p.path_in_repo in occupied]
     replacements: set[str] = set()
@@ -508,7 +640,7 @@ def publish_input(
         if provenance_path in occupied
         else None
     )
-    if len(occupied) == len(expected) + 1 and not replacements:
+    if occupied == requested and not replacements:
         result.update(
             status="already_published_verified",
             hub_verified_revision=parent,
@@ -522,6 +654,15 @@ def publish_input(
             "historical release is incomplete; separate receiving review required"
         )
     source_disk_budget: Record | None = None
+    study_files = [
+        obj
+        for obj in release.manifest["objects"]
+        if obj["kind"] == "external_source"
+        and obj["path_in_repo"] not in occupied
+        and obj["source_url"].startswith(study.BASE)
+        and obj["source_url"].endswith(".raw")
+    ]
+    study_paths = {obj["cache_path"] for obj in study_files}
     if fetch:
         pending_sources: dict[Path, int] = {}
         for obj in release.manifest["objects"]:
@@ -543,13 +684,22 @@ def publish_input(
             if free < source_disk_budget["pending_source_bytes"] + SOURCE_DISK_RESERVE:
                 raise pub.ReleaseError("insufficient disk space for source download and reserve")
     payloads: list[pub.Payload] = []
-    created_sources: dict[str, tuple[int, int, int, int, int]] = {}
+    created_sources: dict[str, CacheIdentity] = {}
+    if study_files:
+        try:
+            fetch_study_files(data_root, study_files, result, created_sources, fetch=fetch)
+        finally:
+            if cleanup is not None:
+                cleanup["newly_fetched_files"] = len(created_sources)
+                cleanup["newly_fetched_bytes"] = sum(s[2] for s in created_sources.values())
     for obj, expected_object in zip(release.manifest["objects"], expected, strict=False):
         if expected_object.path_in_repo not in occupied and (
             obj["kind"] == "source_archive" or obj["kind"] == "external_source"
         ):
             path = pub.local_path(data_root, obj["cache_path"])
-            created = fetch_source(path, obj, result) if fetch else False
+            created = (
+                fetch and obj["cache_path"] not in study_paths and fetch_source(path, obj, result)
+            )
             expected_object = pub.verify_file(path, obj)
             if created and cleanup is not None:
                 created_sources[obj["cache_path"]] = cache_identity(path)
@@ -876,6 +1026,93 @@ def publish_bundle(
     return result
 
 
+def write_input_receipt(path: Path, receipt: Record) -> None:
+    """Replace a whole progress snapshot, leaving the previous file until the rename."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".receipt-") as scratch:
+        staged = Path(scratch) / path.name
+        pub.write_receipt(staged, receipt)
+        staged.replace(pub.local_path(path.absolute().parent, path.name))
+
+
+def publication_order(selected: list[Release], listed: set[str], run_number: str) -> list[Release]:
+    """Give independent RAW groups a turn without changing the registered selection."""
+    from envenomation_archive import HOSTED_MANIFESTS
+
+    if not re.fullmatch("[1-9][0-9]{0,9}", run_number):
+        return selected
+    ids = {f"2026-12-27-mtbls5430-raw-batch-{n:02d}" for n in range(3, 17)}
+    groups = [r for r in selected if r.id in ids]
+    if len(groups) != len(ids) or any(
+        r.mode != "publish" or r.consumers or digest(r.content) != HOSTED_MANIFESTS.get(r.id)
+        for r in groups
+    ):
+        return selected
+
+    # The pinned groups have disjoint outputs. If another release shares
+    # a destination, preserve the registered order for the entire batch.
+    def destinations(r: Release) -> set[str]:
+        paths = set(pub.generated_paths(r.manifest))
+        for obj in r.manifest["objects"]:
+            paths.add(obj["path_in_repo"])
+            if "cache_path" in obj:
+                paths.add("cache:" + obj["cache_path"])
+        return paths
+
+    claimed = {path for r in groups for path in destinations(r)}
+    if any(claimed.intersection(destinations(r)) for r in selected if r.id not in ids):
+        return selected
+
+    # Five is coprime to fourteen. Every group heads the rotation once
+    # over fourteen consecutive workflow numbers. Filtering listed groups
+    # or skipping a run can repeat or miss the first pending group.
+    start = 5 * int(run_number) % len(groups)
+    pending = [
+        r
+        for r in groups[start:] + groups[:start]
+        if pub.generated_paths(r.manifest)[1] not in listed
+    ]
+    later = {r.id for r in pending}
+    return [r for r in selected if r.id not in later] + pending
+
+
+def batch_revision(api: HfApi, path: Path, record: Record) -> tuple[str, set[str]]:
+    """Allow one rate-limit window before the batch starts, never replay a release."""
+    try:
+        info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
+    except HfHubHTTPError as exc:
+        if exc.response.status_code != 429:
+            raise
+        headers = exc.response.headers
+        after = headers.get("retry-after")
+        if after is not None and not re.fullmatch("[0-9]{1,3}", after):
+            raise
+        delay = int(after) if after is not None else None
+        if "ratelimit" in headers:
+            # Accept one complete Hub hint only. A prefix can mask a longer second wait.
+            hint = re.fullmatch(
+                r'"[a-zA-Z0-9_]+" *; *r *= *([0-9]{1,10}) *; *t *= *([0-9]{1,10})',
+                headers["ratelimit"],
+            )
+            if hint is None:
+                raise
+            if int(hint[1]) == 0:
+                delay = max(delay or 0, int(hint[2]))
+        # One Hub window if there is no hint. Allow a second for rounding.
+        seconds = (300 if delay is None else delay) + 1
+        if seconds > 301:
+            raise
+        record["hub_revision_retry"] = {"http_status": 429, "wait_seconds": seconds}
+        write_input_receipt(path, record)
+        time.sleep(seconds)
+        info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
+    # Use the existing response only to prioritize rechecks. This hint
+    # never substitutes for publish_input's immutable remote verification.
+    siblings: list[RepoSibling] | None = getattr(info, "siblings", None)
+    listed = {item.rfilename for item in siblings or ()}
+    return hex_value(info.sha, 40), listed
+
+
 class Arguments(argparse.Namespace):
     command: str
     config: str
@@ -916,6 +1153,7 @@ def main() -> int:
     parser.add_argument("--input-receipt", type=Path, action="append", default=[])
     args = parser.parse_args(namespace=Arguments())
     result: Record = {"schema_version": 1, "status": "failed", "command": args.command}
+    batch = args.command in ("publish-inputs", "inventory-inputs")
     safe = False
     try:
         receipt = pub.local_path(args.receipt.absolute().parent, args.receipt.name)
@@ -926,7 +1164,14 @@ def main() -> int:
             p.resolve() for p in args.input_receipt + ([args.inventory] if args.inventory else [])
         }:
             raise pub.ReleaseError("receipt would overwrite input evidence")
+        if batch and receipt.exists():
+            # Never expose another invocation's success while staging our first snapshot.
+            if not receipt.is_file():
+                raise pub.ReleaseError("input receipt must be a regular file")
+            receipt.unlink()
         safe = True
+        if batch:
+            write_input_receipt(receipt, result)
         if args.discard_verified_source_cache and args.command != "publish-inputs":
             raise pub.ReleaseError("source cache cleanup is only supported for publish-inputs")
         plan = read_plan(args.root, args.config)
@@ -935,7 +1180,7 @@ def main() -> int:
         selected = [r for r in plan.releases if not args.release or r.id in args.release]
         if args.release and set(args.release) != {r.id for r in selected}:
             raise pub.ReleaseError("unregistered release selection")
-        if args.command in ("publish-inputs", "inventory-inputs"):
+        if batch:
             result.update(
                 record_type="pipeline_publication"
                 if args.command == "publish-inputs"
@@ -944,12 +1189,17 @@ def main() -> int:
                 source_revision=args.source_revision,
                 releases=[],
             )
-            revision = (
-                hex_value(args.revision, 40)
-                if args.revision
-                else hex_value(read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset").sha, 40)
-            )
+            if args.revision:
+                revision = hex_value(args.revision, 40)
+            else:
+                revision, listed = batch_revision(read_api, receipt, result)
+                if args.command == "publish-inputs" and args.upload and args.fetch_sources:
+                    selected = publication_order(
+                        selected, listed, os.environ.get("GITHUB_RUN_NUMBER", "")
+                    )
             result["hub_revision"] = revision
+            # A stopped batch stays failed, even when its last finished release verified.
+            write_input_receipt(receipt, result)
             failures = False
             for release in selected:
                 item: Record = {"release_id": release.id}
@@ -983,6 +1233,7 @@ def main() -> int:
                     item.update(status="failed", failure_type=type(exc).__name__)
                     record_http_status(item, exc)
                 result["releases"].append(item)
+                write_input_receipt(receipt, result)
             if args.command == "inventory-inputs":
                 result["known_outputs"] = known_outputs(read_api, plan, revision)
             result["status"] = "failed" if failures else "complete"
@@ -1029,7 +1280,10 @@ def main() -> int:
         )
         record_http_status(result, exc)
     if safe:
-        pub.write_receipt(args.receipt, result)
+        if batch:
+            write_input_receipt(args.receipt, result)
+        else:
+            pub.write_receipt(args.receipt, result)
     return 1 if result["status"] == "failed" else 0
 
 

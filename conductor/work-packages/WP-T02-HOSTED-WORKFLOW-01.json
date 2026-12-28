@@ -1,13 +1,13 @@
 {
   "id": "WP-T02-HOSTED-WORKFLOW-01",
   "objective": "Receive a synthetic discovery-frozen regional and pathway comparison with exact family, background and hold accounting. Replay the sealed synthetic input before accepting the derived transfer report. Keep all real execution paths closed pending independent admission.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T02.results"
   ],
   "integrator": "root",
   "branch": "fix/t02-whole-family-receiving-20261227",
-  "pull_request": null,
+  "pull_request": 523,
   "acceptance": [
     "The execute-admitted API and CLI reject before input reads, output preparation or numerical helpers until a separate verified regional/pathway N1 and admission contract is implemented.",
     "A distinct qualify-synthetic route requires the literal synthetic fixture marker and emits synthetic-only, scientific_admission=false receipts.",
@@ -109,6 +109,18 @@
       "kind": "implementation",
       "path": "research/qualification/t02-discovery-null-2026-12-27/reference.py",
       "sha256": "ad9fa959cd0c6bf9a4f95df34fbcef7debb37031226454bfc71d992926e2987e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t02-synthetic-family-receiving-2026-12-27/receiving.json",
+      "sha256": "f2d27750977c8cc3d40bc5444407c552d0c9361d543712d1248af174f6535d69",
+      "source_sha": "219a2d03c5955a49fcdae54cd76f29dd82d06130"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t02-synthetic-family-receiving-2026-12-27/receiving.json",
+      "sha256": "f2d27750977c8cc3d40bc5444407c552d0c9361d543712d1248af174f6535d69",
+      "source_sha": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc"
     }
   ],
   "exclusions": [
@@ -118,6 +130,8 @@
     "No restricted human data, new empirical result, publication, certificate or canonical milestone promotion.",
     "PR #434 at 8e462f8ee786368728269e899c77e2050001da0a superseded the earlier hosted entry point. The 27 December handoff supersedes the earlier implementation path allocation for the two named files. Only synthetic qualification changes. The original CpG protocol, actual data, broader method and statistical decisions, private execution and publication remain unchanged. Repeat execution of the same implementation is an integrity check.",
     "The initial selected40 receipt covers six implementation and test files. The subsequent twelve-file review adds one coordinate falsifier to that unit suite. The synthetic null stress leaves the methods unchanged. Discovery dependence does not establish replication dependence. The conditional E1 decision applies to the two original HM450 cohorts only.",
-    "The T02 main revision 2e1d287149bfb5cf06594dbd46c69d8ccf146ffc transferred only the package records for T02 hosted and T07. Return both to T07 for the evaluator trial. Synthetic receiving evidence is checked separately. Keep the scientific package open."
+    "The T02 main revision 2e1d287149bfb5cf06594dbd46c69d8ccf146ffc transferred only the package records for T02 hosted and T07. Return both to T07 for the evaluator trial. Synthetic receiving evidence is checked separately. Keep the scientific package open.",
+    "Received PR #523 at 2e1d287149bfb5cf06594dbd46c69d8ccf146ffc, tree 3f878e3a4aa943e5a4e308481c38bca723212c98. Checked all 22 paths, Strict PR 52133067132 and main 52134675390. Both synthetic workflows have separate checks. The hosted record passes to T08 solely for the synthetic receiving decision. Explicit regional and pathway inference holds remain.",
+    "Received the two synthetic workflows on the checked pull request and on main. Each revision matched 28 files and rejected 56 altered or incomplete cases. The correlation stress test prevents a calibration claim. Release the hosted package reservations. The separate scientific package stays active and still requires admission before any human inference."
   ]
 }

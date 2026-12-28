@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "silver-object-keys-five-publications-2026-12-27",
+  "candidate_revision": "1a58eb3fa0c0016e83964177b5a6db075a7aa7e3",
+  "base_revision": "7c8c13596df9684534ff39f1e38bee573d9472d2",
+  "candidate_kind": "Isolated tree at the independent read-only review. The two test-only repairs and their rerun belong to offline_candidate in qualification.json.",
+  "reviewed_sources": {
+    ".github/workflows/reusable-graphrag-build.yml": "810388fc8bdbffddab4f8627e4840f8a90d2c76ccab00227dc6e3bfe8f487b4e",
+    "conductor/tracks/t08-graphrag-factorial/plan.md": "e99cbdbf1de7525f5a0f91a3576dfd38ac2c220f53c17de98e8ca489c0812f29",
+    "research/qualification/silver-multimodality-2026-12-26/test_verify_public_keys.py": "8ecbe8a76355ecc5c88f28dc5a367e3915f7d4eb2b4fa11170384b947123f4fb",
+    "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py": "c62cfc208f62af3d1d12c89b2c58f18462de0a8d642741c116e58884c9ba2de2",
+    "scripts/gold_result_index.py": "012cde0d3be17216f9cab2d05cd2d21f83c1457a702b91d1155a2fa9337df90f",
+    "scripts/medallion_gold.py": "52c8cc77cbad7b20723f1a7d8e49a495cc6c7b7d6d5e3d8535bf1e5c0cefafa7",
+    "scripts/tests/test_gold_result_index.py": "4eea49f2d609219924d15dc99d01adb0572a2d32124bf642553a76bf92e24095",
+    "scripts/tests/test_medallion_gold.py": "eb51ff8468637e126ff3d7f10f842af72c61ad93efd1d693d8740e8ca96c3645"
+  },
+  "tracked_diff_sha256": "2f82b0cfbcff804e712692629d359de53eec15050b8bbd4bc8dc3511800df859",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Independent static inspection of the four grids, sparse workbook, factual index, qualifier checks, mapping holds and Gold receiver."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Independent static inspection of the five-release selection, source coverage, attempt binding, workflow transfer and trusted boundaries."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Ran both offline suites after correcting the two test cases. Checked the eight source hashes and measured changed executable lines and branch exits."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R04-01",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Can a duplicate publication replace another at the same cardinality?",
+      "evidence": "scripts/tests/test_medallion_gold.py",
+      "observation": "The duplicate case had four rows after the selection grew to five. A length check alone could explain rejection.",
+      "interpretation": "The test did not isolate a duplicate in a complete-length list.",
+      "recommended_action": "Use the current number of results. The revised control fails unless the duplicate is rejected at the expected length.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Does the receiver reject non-records with the correct number of groups?",
+      "evidence": "scripts/tests/test_medallion_gold.py",
+      "observation": "Both reviewers flagged the old group count in the null and duplicate controls.",
+      "interpretation": "The early length check masked validation of the elements.",
+      "recommended_action": "Repeat null to the full result length. The revised test passed with all five groups.",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Could technical key coverage be counted as biological resolution?",
+      "evidence": "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py",
+      "observation": "The fifth group requires unique identifiers and consistent qualifiers. The four rectangular grids, sparse rows and factual index have separate denominators.",
+      "interpretation": "A join of 1,302 technical rows leaves all 93 mappings held.",
+      "recommended_action": "Preserve the individual holds and negative scientific flags. Check live readback separately.",
+      "status": "held"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can a count receipt or another attempt stand in for the full key receipt?",
+      "evidence": "scripts/medallion_gold.py",
+      "observation": "The 115 source paths include the reader. The trusted branch reconstructs the group report using the active run, attempt, input graph, snapshot, selection and prior receipt before trusted use.",
+      "interpretation": "A signed-off range of public addresses alone does not prove the bytes or keys were read.",
+      "recommended_action": "Check the producer and archive on protected main before acknowledging a live transfer.",
+      "status": "held"
+    }
+  ],
+  "scope": "Within-publication key coverage of 16 public tables and binding a protected run to Gold. This structural check changes no scientific method, label disposition or admission decision.",
+  "evidence": [
+    "qualification.json",
+    "README.md",
+    "../silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json"
+  ],
+  "decision": "Both reviews cleared the implementation with a test correction. Only the integrator changed and reran the two controls. The live transfer, biological mappings and scientific gate remain separate.",
+  "adversarial_findings": [
+    "Equal row totals can conceal a missing key and duplicate.",
+    "The same identifier with a conflicting qualifier is not an equivalent source mapping.",
+    "A stale receipt can agree on the number of public objects."
+  ],
+  "strongest_alternative_explanation": "A fabricated but internally consistent proof could pass a local structural test. Checking the trusted job source and the provider artifact remains essential.",
+  "attempted_falsification": [
+    "Preserve the feature count and repeat one observation or change a qualifier. Duplicate an identifier under another qualifier.",
+    "Omit, reorder or duplicate a group. Supply nulls, a different attempt, an unexpected field or an invalid retry count. Test rejection before cache reuse.",
+    "Give a preview a trusted proof, omit a required proof or change the range digest."
+  ],
+  "decision_impact": "Accept the bounded engineering changes for protected testing. No new release or inference.",
+  "limitations": [
+    "The independent reviewers did not execute the suites. The two test-length changes were checked by the integrator.",
+    "The local producer test substitutes the transfer. The earlier fifth release is historical evidence for that release only.",
+    "The agent reviews are not external scientific validation."
+  ]
+}

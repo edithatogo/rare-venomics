@@ -659,6 +659,18 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
         "releases",
         "known_outputs",
     }
+    if "hub_revision_retry" in whole:
+        retry = whole["hub_revision_retry"]
+        require(
+            isinstance(retry, dict)
+            and set(retry) == {"http_status", "wait_seconds"}
+            and type(retry["http_status"]) is int
+            and retry["http_status"] == 429
+            and type(retry["wait_seconds"]) is int
+            and 1 <= retry["wait_seconds"] <= 301,
+            "invalid inventory revision retry",
+        )
+        keys.add("hub_revision_retry")
     require(
         set(whole) == keys
         and whole["schema_version"] == 1
@@ -668,14 +680,16 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
         "whole-release receipt contains unreviewed fields",
     )
     require(
-        inventory
-        == {
-            **whole,
-            "cohort_inputs": inventory.get("cohort_inputs"),
-            "whole_release_receipt_sha256": digest(
-                (bundle / "rare-disease-hub-inventory.json.whole-release.json").read_bytes()
-            ),
-        },
+        canonical(inventory)
+        == canonical(
+            {
+                **whole,
+                "cohort_inputs": inventory.get("cohort_inputs"),
+                "whole_release_receipt_sha256": digest(
+                    (bundle / "rare-disease-hub-inventory.json.whole-release.json").read_bytes()
+                ),
+            }
+        ),
         "combined inventory contains unreviewed fields",
     )
     plan = pipeline.read_plan(checkout, orchestration.PLAN)

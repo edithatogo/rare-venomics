@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 import unittest
+from dataclasses import replace
 from http.client import IncompleteRead
 from pathlib import Path
 from types import SimpleNamespace
@@ -320,6 +321,31 @@ class TransportTests(unittest.TestCase):
             self.hub.snapshots[self.hub.head]["releases/test/provenance.json"], previous
         )
         self.assertEqual(json.loads(previous)["source_revision"], SOURCE)
+
+    def test_equal_length_inventory_cannot_substitute_an_unexpected_path(self):
+        self.publish()
+        extra = "other-release/unrelated.json"
+        self.hub.seed({extra: b"{}"})
+        original = self.hub.get_paths_info
+
+        def substitute(repo, paths, **kwargs):
+            returned = [extra if path == missing else path for path in paths]
+            return original(repo, returned, **kwargs)
+
+        for missing in (
+            self.row["path_in_repo"],
+            "releases/test/manifest.json",
+            "releases/test/provenance.json",
+        ):
+            receipt = {}
+            with (
+                self.subTest(missing=missing),
+                patch.object(self.hub, "get_paths_info", side_effect=substitute),
+                self.assertRaisesRegex(pub.ReleaseError, "unexpected object"),
+            ):
+                self.publish(receipt=receipt)
+            self.assertEqual(receipt["status"], "started")
+            self.assertEqual(len(self.hub.calls), 1)
 
     def test_partial_exact_release_adds_only_missing_paths(self):
         self.hub.seed({self.row["path_in_repo"]: self.data})
@@ -1184,7 +1210,7 @@ class TransportTests(unittest.TestCase):
             patch.object(pub, "assert_source_checkout"),
         ):
             code = transport.main()
-        return code, json.loads(receipt.read_bytes()) if receipt.exists() else None
+        return code, json.loads(receipt.read_bytes()) if receipt.is_file() else None
 
     def test_remote_record_reuses_immutable_metadata_and_checks_bytes(self):
         path = "record.json"
@@ -1222,16 +1248,140 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(receipt["releases"][0]["status"], "failed")
 
-    def test_hub_throttle_status_is_preserved_at_both_inventory_boundaries(self):
-        failure = HfHubHTTPError(
+    @staticmethod
+    def lookup_error(code=429, **headers):
+        return HfHubHTTPError(
             "unsafe-message",
             response=Response(
-                429,
+                code,
                 request=Request("GET", "https://example.invalid/unsafe-path"),
-                headers={"X-Error-Message": "unsafe-header"},
+                headers={"X-Error-Message": "unsafe-header", **headers},
                 content=b"unsafe-body",
             ),
         )
+
+    def test_batch_head_recovers_once_without_repeating_a_release(self):
+        for headers, seconds in (
+            ({}, 301),
+            ({"Retry-After": "0"}, 1),
+            ({"RateLimit": '"api";r=0;t=120'}, 121),
+            ({"RateLimit": '"api";r=0;t=5', "Retry-After": "30"}, 31),
+            ({"RateLimit": '"api";r=0;t=31', "Retry-After": "30"}, 32),
+            ({"RateLimit": '"api";r=4;t=31', "Retry-After": "2"}, 3),
+        ):
+            expected = {"http_status": 429, "wait_seconds": seconds}
+            head = self.hub.repo_info()
+            with (
+                self.subTest(seconds=seconds),
+                patch.object(transport.time, "sleep") as wait,
+                patch.object(
+                    self.hub, "repo_info", side_effect=[self.lookup_error(**headers), head]
+                ) as lookup,
+            ):
+                code, receipt = self.invoke("inventory-inputs")
+                wait.assert_called_once_with(seconds)
+                self.assertEqual(
+                    lookup.call_args_list,
+                    [call(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)] * 2,
+                )
+                self.assertEqual(code, 0)
+                self.assertEqual(receipt["status"], "complete")
+                self.assertEqual(receipt["hub_revision_retry"], expected)
+                self.assertEqual(receipt["hub_revision"], head.sha)
+                self.assertEqual(len(receipt["releases"]), 1)
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+        head = self.hub.repo_info()
+        with (
+            patch.object(self.hub, "repo_info", side_effect=[self.lookup_error(), head, head]),
+            patch.object(transport.time, "sleep") as wait,
+        ):
+            code, receipt = self.invoke("publish-inputs", "--upload")
+        self.assertEqual(code, 0)
+        wait.assert_called_once_with(301)
+        self.assertEqual(len(self.hub.calls), 1)
+        self.assertEqual(receipt["releases"][0]["status"], "published_verified")
+        self.assertEqual(receipt["hub_revision"], head.sha)
+        self.assertNotIn("unsafe-", json.dumps(receipt))
+
+    def test_batch_head_rejects_unusable_hints_and_other_errors(self):
+        for error in (
+            self.lookup_error(403),
+            self.lookup_error(503),
+            self.lookup_error(**{"Retry-After": "301"}),
+            self.lookup_error(**{"Retry-After": "bad"}),
+            self.lookup_error(RateLimit="unsafe-invalid"),
+            self.lookup_error(RateLimit='"api";r=0;t=1, "api";r=0;t=900'),
+            self.lookup_error(RateLimit='"api";r=0;t=1 invalid'),
+            self.lookup_error(RateLimit='invalid "api";r=0;t=1'),
+            self.lookup_error(**{"Retry-After": "1, 900"}),
+            self.lookup_error(RateLimit='"api";r=0;t=301'),
+        ):
+            with (
+                self.subTest(error=error.response.status_code),
+                patch.object(self.hub, "repo_info", side_effect=error) as lookup,
+                patch.object(transport.time, "sleep") as wait,
+            ):
+                code, receipt = self.invoke("publish-inputs", "--upload")
+                self.assertEqual(code, 1)
+                lookup.assert_called_once()
+                wait.assert_not_called()
+                self.assertNotIn("hub_revision_retry", receipt)
+                self.assertEqual(receipt["http_status"], error.response.status_code)
+                self.assertEqual(receipt["releases"], [])
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+        self.assertEqual(self.hub.calls, [])
+
+    def test_batch_head_retry_keeps_interruptions_and_exhaustion_failed(self):
+        with (
+            patch.object(self.hub, "repo_info", side_effect=self.lookup_error()) as lookup,
+            patch.object(transport.time, "sleep", side_effect=KeyboardInterrupt),
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            self.invoke("publish-inputs", "--upload")
+        lookup.assert_called_once()
+        stopped = json.loads((self.work / "receipt.json").read_bytes())
+        self.assertEqual(stopped["status"], "failed")
+        self.assertEqual(stopped["releases"], [])
+        self.assertEqual(stopped["hub_revision_retry"], {"http_status": 429, "wait_seconds": 301})
+        for last in (self.lookup_error(), self.lookup_error(503), SimpleNamespace(sha="bad")):
+            with (
+                patch.object(transport.time, "sleep") as wait,
+                patch.object(self.hub, "repo_info", side_effect=[self.lookup_error(), last]) as get,
+            ):
+                code, receipt = self.invoke("inventory-inputs")
+                self.assertEqual(code, 1)
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(receipt["hub_revision_retry"], stopped["hub_revision_retry"])
+                self.assertNotIn("hub_revision", receipt)
+                self.assertEqual(receipt["releases"], [])
+                self.assertNotIn("unsafe-", json.dumps(receipt))
+                if isinstance(last, HfHubHTTPError):
+                    self.assertEqual(receipt["http_status"], last.response.status_code)
+                self.assertEqual(get.call_count, 2)
+                wait.assert_called_once_with(301)
+
+    def test_batch_head_never_retries_a_release_lookup_or_a_pinned_read(self):
+        with (
+            patch.object(transport.time, "sleep") as wait,
+            patch.object(
+                self.hub, "repo_info", side_effect=[self.hub.repo_info(), self.lookup_error()]
+            ) as get,
+        ):
+            code, receipt = self.invoke("publish-inputs", "--upload")
+            self.assertEqual(code, 1)
+            self.assertEqual(receipt["releases"][0]["http_status"], 429)
+            self.assertNotIn("hub_revision_retry", receipt)
+            self.assertEqual(get.call_count, 2)
+            get.reset_mock()
+            code, receipt = self.invoke("inventory-inputs", "--revision", self.hub.head)
+            self.assertEqual(code, 0)
+            get.assert_not_called()
+            wait.assert_not_called()
+            self.assertNotIn("hub_revision_retry", receipt)
+        self.assertEqual(self.hub.calls, [])
+
+    def test_hub_throttle_status_is_preserved_at_both_inventory_boundaries(self):
+        failure = self.lookup_error()
         with patch.object(transport, "inspect_input", side_effect=failure):
             code, receipt = self.invoke("inventory-inputs")
         self.assertEqual(code, 1)
@@ -1253,7 +1403,388 @@ class TransportTests(unittest.TestCase):
         self.assertIs(type(receipt["http_status"]), int)
         self.assertNotIn("unsafe-", json.dumps(receipt))
 
-    def test_source_http_failure_is_safe_and_independent_releases_continue(self):
+    def study_inputs(self, count=1):
+        data = self.data
+        urls = [x for x in pub.REVIEWED_DATA_SOURCES if "/FILES/RAW_FILES/" in x]
+        sources = [
+            transport.study.StudyFile(
+                "MTBLS9306", url.split("MTBLS9306/")[-1], url, len(data), transport.digest(data)
+            )
+            for url in urls
+            if "/MTBLS9306/" in url
+        ][:count]
+        self.assertEqual(len(sources), count)
+        patch.object(transport.study, "plan", return_value=[sources]).start()
+        self.manifest["objects"] = [
+            {
+                "cache_path": f"study/{i}.raw",
+                "kind": "external_source",
+                "path_in_repo": f"bronze/test/{i}.raw",
+                "source_url": source.url,
+                "sha256": source.expected_sha256,
+                "size_bytes": len(data),
+                "redistribution_basis": "Synthetic regression fixture",
+                "review_binding": {
+                    "native_algorithm": "SHA-256",
+                    "native_checksum": source.expected_sha256,
+                    "locator_sha256": transport.digest(source.url.encode()),
+                    "decision": "approved_for_unchanged_public_preservation",
+                    "provider_revision": 2,
+                    "scientific_admission": False,
+                },
+            }
+            for i, source in enumerate(sources)
+        ]
+        self.sync()
+        return self.manifest["objects"]
+
+    def test_study_resume_uses_the_exact_remaining_bytes_and_verifies_the_whole(self):
+        [row] = self.study_inputs()
+        data = self.data
+        source = row["source_url"]
+        expected = f"bytes 3-{len(data) - 1}/{len(data)}"
+
+        def response(code, value, content_range=None):
+            incoming = io.BytesIO(value)
+            incoming.getcode = lambda: code
+            incoming.getheader = lambda name: content_range if name == "Content-Range" else None
+            incoming.geturl = lambda: source
+            return incoming
+
+        with patch.object(transport.acq.urllib.request, "build_opener") as opener:
+            opened = opener.return_value.open
+            opened.side_effect = [response(200, data[:3]), response(206, data[3:], expected)]
+            result = self.publish(fetch=True, discard=True)
+            self.assertEqual(opened.call_count, 2)
+            self.assertEqual(opened.call_args_list[0].args[0], source)
+            continuation = opened.call_args.args[0]
+            self.assertEqual(continuation.full_url, source)
+            self.assertEqual(continuation.get_header("Range"), "bytes=3-")
+            self.assertEqual(self.publish(fetch=True)["status"], "already_published_verified")
+            self.assertEqual(opened.call_count, 2)
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(self.hub.snapshots[self.hub.head][row["path_in_repo"]], data)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], 1)
+        [fetch] = result["source_fetches"]
+        self.assertEqual(fetch["status"], "verified")
+        self.assertEqual([v["received_bytes"] for v in fetch["attempts"]], [3, len(data) - 3])
+        self.assertNotIn(source, json.dumps(fetch))
+
+    def test_study_integrity_and_missing_review_are_never_retried(self):
+        [row] = self.study_inputs()
+        cache = self.cache / row["cache_path"]
+        original = self.hub.head
+
+        def altered(source, target, batch, **kwargs):
+            target.write_bytes(b"x" * len(self.data))
+            return source.url
+
+        with patch.object(transport.acq, "download", side_effect=altered) as download:
+            receipt = {}
+            with self.assertRaises(pub.ReleaseError):
+                self.publish(fetch=True, receipt=receipt, discard=True)
+            self.assertEqual(download.call_count, 1)
+            self.assertFalse(cache.exists())
+            self.assertEqual(receipt["source_fetches"][0]["stage"], "verification")
+            download.reset_mock()
+            for key, value in (
+                ("decision", "held"),
+                ("provider_revision", 3),
+                ("provider_revision", 2.0),
+                ("native_algorithm", "unknown"),
+                ("native_checksum", "a" * 64),
+                ("scientific_admission", True),
+                ("locator_sha256", "a" * 64),
+            ):
+                with self.subTest(key=key), patch.dict(row["review_binding"], {key: value}):
+                    self.sync()
+                    with self.assertRaises(pub.ReleaseError):
+                        self.publish(fetch=True)
+            for key, value in (
+                ("review_binding", {}),
+                ("review_binding", None),
+                ("size_bytes", 42),
+                ("sha256", "a" * 64),
+            ):
+                with self.subTest(key=key), patch.dict(row, {key: value}):
+                    self.sync()
+                    with self.assertRaises(pub.ReleaseError):
+                        self.publish(fetch=True)
+            download.assert_not_called()
+        self.assertEqual(self.hub.head, original)
+
+    def test_study_preexisting_partial_and_existing_cache_are_untouched(self):
+        [row] = self.study_inputs()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        part = path.with_name(path.name + ".part")
+        part.write_bytes(b"other")
+        with patch.object(transport.acq, "download") as fetch:
+            with self.assertRaises(pub.ReleaseError):
+                self.publish(fetch=True)
+            self.assertEqual(part.read_bytes(), b"other")
+            part.unlink()
+            path.write_bytes(b"mismatched")
+            with self.assertRaises(pub.ReleaseError):
+                self.publish(fetch=True)
+            self.assertEqual(path.read_bytes(), b"mismatched")
+            path.write_bytes(self.data)
+            result = self.publish(fetch=True, discard=True)
+            self.assertEqual(result["status"], "published_verified")
+            self.assertEqual(path.read_bytes(), self.data)
+            fetch.assert_not_called()
+
+    def test_study_cache_never_supplies_missing_approval_or_provider_identity(self):
+        [row] = self.study_inputs()
+        path = self.cache / row["cache_path"]
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.data)
+        head = self.hub.head
+        with patch.object(transport.acq, "download") as download:
+            for fetch in (False, True):
+                with (
+                    self.subTest(fetch=fetch),
+                    patch.dict(row["review_binding"], {"decision": "held"}),
+                ):
+                    self.sync()
+                    with self.assertRaises(pub.ReleaseError):
+                        self.publish(fetch=fetch, discard=True)
+                self.sync()
+                with patch.object(transport.study, "plan", return_value=[]):
+                    with self.assertRaises(pub.ReleaseError):
+                        self.publish(fetch=fetch, discard=True)
+            download.assert_not_called()
+        self.assertEqual(self.hub.head, head)
+        self.assertEqual(path.read_bytes(), self.data)
+
+    def test_study_restart_from_zero_retains_the_unpublished_dry_cache(self):
+        [row] = self.study_inputs()
+        head = self.hub.head
+
+        def response(payload):
+            incoming = io.BytesIO(payload)
+            incoming.geturl = lambda: row["source_url"]
+            incoming.getcode = lambda: 200
+            return incoming
+
+        with patch.object(transport.acq.urllib.request, "build_opener") as opener:
+            opened = opener.return_value.open
+            opened.side_effect = [response(b"xx"), response(self.data)]
+            result = self.publish(fetch=True, upload=False)
+            self.assertEqual(opened.call_count, 2)
+            self.assertEqual(opened.call_args.args[0].get_header("Range"), "bytes=2-")
+            self.assertEqual(result["status"], "dry_run_verified")
+            self.assertNotIn("source_cache_cleanup", result)
+        self.assertEqual((self.cache / row["cache_path"]).read_bytes(), self.data)
+        self.assertEqual(self.hub.head, head)
+
+    def test_study_retry_exhaustion_rejects_a_final_short_response(self):
+        [row] = self.study_inputs()
+        head = self.hub.head
+
+        def reply(request, **kwargs):
+            first = isinstance(request, str)
+            if not first:
+                self.assertEqual(request.get_header("Range"), "bytes=2-")
+            response = io.BytesIO(self.data[:2] if first else b"")
+            response.geturl = lambda: row["source_url"]
+            response.getcode = lambda: 200 if first else 206
+            response.getheader = lambda name: f"bytes 2-{len(self.data) - 1}/{len(self.data)}"
+            return response
+
+        receipt = {}
+        with patch.object(transport.acq.urllib.request, "build_opener") as opener:
+            opener.return_value.open.side_effect = reply
+            with self.assertRaisesRegex(pub.ReleaseError, "size mismatch"):
+                self.publish(fetch=True, receipt=receipt)
+            self.assertEqual(opener.return_value.open.call_count, 13)
+        [fetch] = receipt["source_fetches"]
+        self.assertEqual((fetch["status"], fetch["stage"]), ("failed", "verification"))
+        self.assertEqual([t["received_bytes"] for t in fetch["attempts"]], [2] + [0] * 12)
+        self.assertEqual(self.hub.head, head)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+
+    def test_study_wrong_resume_offset_never_promotes_or_commits(self):
+        [row] = self.study_inputs()
+        head = self.hub.head
+        first = io.BytesIO(self.data[:3])
+        first.geturl = lambda: row["source_url"]
+        first.getcode = lambda: 200
+        second = io.BytesIO(self.data[3:])
+        second.geturl = first.geturl
+        second.getcode = lambda: 206
+        second.getheader = lambda name: f"bytes 2-{len(self.data) - 1}/{len(self.data)}"
+        with patch.object(transport.acq.urllib.request, "build_opener") as opener:
+            opener.return_value.open.side_effect = [first, second]
+            with self.assertRaises(ValueError):
+                self.publish(fetch=True)
+            self.assertEqual(opener.return_value.open.call_count, 2)
+        self.assertEqual(self.hub.head, head)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+
+    def test_study_changed_response_location_fails_before_cache_or_publication(self):
+        [row] = self.study_inputs()
+        original = self.hub.head
+
+        def changed(source, target, batch, **kwargs):
+            target.write_bytes(self.data)
+            return "https://example.invalid/other"
+
+        with patch.object(transport.acq, "download", side_effect=changed):
+            with self.assertRaises(pub.ReleaseError):
+                self.publish(fetch=True)
+        self.assertFalse((self.cache / row["cache_path"]).exists())
+        self.assertEqual(self.hub.head, original)
+
+    def test_study_same_destination_race_fails_without_overwriting(self):
+        [row] = self.study_inputs()
+        existing = self.cache / row["cache_path"]
+
+        def race(source, target, batch, **kwargs):
+            existing.write_bytes(b"first")
+            target.write_bytes(self.data)
+            return source.url
+
+        with patch.object(transport.acq, "download", side_effect=race):
+            with self.assertRaises(FileExistsError):
+                self.publish(fetch=True)
+        self.assertEqual(existing.read_bytes(), b"first")
+
+    def test_study_readers_refill_a_free_slot_and_keep_manifest_order(self):
+        import threading
+
+        rows = self.study_inputs(5)
+        urls = [r["source_url"] for r in rows]
+        first_pair = threading.Barrier(2, timeout=5)
+        third = threading.Event()
+        lock = threading.Lock()
+        active = peak = 0
+
+        def simulate(source, target, batch, **kwargs):
+            nonlocal active, peak
+            with lock:
+                active += 1
+                peak = max(active, peak)
+            try:
+                index = urls.index(source.url)
+                if index < 2:
+                    first_pair.wait()
+                if index == 0:
+                    self.assertTrue(third.wait(5), "reader waited for the whole pair")
+                if index == 2:
+                    third.set()
+                target.write_bytes(self.data)
+                return source.url
+            finally:
+                with lock:
+                    active -= 1
+
+        with patch.object(transport.acq, "download", side_effect=simulate) as fetch:
+            result = self.publish(fetch=True, discard=True)
+            self.assertEqual(fetch.call_count, len(rows))
+        self.assertEqual((peak, active), (2, 0))
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(
+            [(r["cache_path"], r["status"]) for r in result["source_fetches"]],
+            [(r["cache_path"], "verified") for r in rows],
+        )
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], len(rows))
+
+    def test_study_later_failure_drains_busy_reader_without_refilling(self):
+        import threading
+
+        rows = self.study_inputs(5)
+        urls = [r["source_url"] for r in rows]
+        observed = threading.Event()
+        start = self.hub.head
+        original = transport.record_http_status
+
+        def record(entry, exc):
+            original(entry, exc)
+            if isinstance(exc, TimeoutError):
+                observed.set()
+
+        def simulate(source, target, batch, **kwargs):
+            index = urls.index(source.url)
+            if index == 0:
+                self.assertTrue(observed.wait(5), "failure went unobserved")
+            if index == 2:
+                raise TimeoutError("provider detail")
+            target.write_bytes(self.data)
+            return source.url
+
+        receipt = {}
+        with (
+            patch.object(transport, "record_http_status", side_effect=record),
+            patch.object(transport.acq, "download", side_effect=simulate) as fetch,
+            self.assertRaises(TimeoutError),
+        ):
+            self.publish(fetch=True, receipt=receipt, discard=True)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(self.hub.head, start)
+        self.assertEqual(
+            [r["status"] for r in receipt["source_fetches"]], ["verified", "verified", "failed"]
+        )
+        self.assertEqual(receipt["source_cache_cleanup"]["newly_fetched_files"], 2)
+        self.assertEqual(receipt["source_cache_cleanup"]["removed_files"], 0)
+        self.assertNotIn("provider detail", json.dumps(receipt))
+        for i, row in enumerate(rows):
+            self.assertEqual((self.cache / row["cache_path"]).exists(), i < 2)
+
+    def test_study_failure_stops_after_one_pair_without_publishing(self):
+        import threading
+
+        rows = self.study_inputs(3)
+        start = self.hub.head
+        barrier = threading.Barrier(2, timeout=5)
+        observed = threading.Event()
+        original = transport.record_http_status
+
+        def record(entry, exc):
+            original(entry, exc)
+            observed.set()
+
+        def simulate(source, target, batch, **kwargs):
+            self.assertEqual(batch.limits, {"retries": 12, "timeout_seconds": 1200})
+            self.assertEqual(batch.batch_id, "public-study-check")
+            barrier.wait()
+            if source.url == rows[0]["source_url"]:
+                raise TimeoutError("provider detail")
+            self.assertTrue(observed.wait(5))
+            target.write_bytes(self.data)
+            return source.url
+
+        receipt = {}
+        with (
+            patch.object(transport, "record_http_status", side_effect=record),
+            patch.object(transport.acq, "download", side_effect=simulate) as fetch,
+        ):
+            with self.assertRaises(TimeoutError):
+                self.publish(fetch=True, receipt=receipt, discard=True)
+            self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(self.hub.head, start)
+        self.assertEqual([r["status"] for r in receipt["source_fetches"]], ["failed", "verified"])
+        self.assertEqual(receipt["source_cache_cleanup"]["newly_fetched_files"], 1)
+        self.assertEqual((self.cache / rows[1]["cache_path"]).read_bytes(), self.data)
+        self.assertFalse((self.cache / rows[0]["cache_path"]).exists())
+        self.assertFalse((self.cache / rows[2]["cache_path"]).exists())
+        self.assertNotIn("provider detail", json.dumps(receipt))
+
+    def test_study_duplicate_cache_or_insufficient_space_never_downloads(self):
+        rows = self.study_inputs(2)
+        with patch.object(transport.acq, "download") as fetch:
+            with patch.dict(rows[1], {"cache_path": rows[0]["cache_path"]}):
+                self.sync()
+                with self.assertRaises(pub.ReleaseError):
+                    self.publish(fetch=True)
+            self.sync()
+            with patch.object(transport.shutil, "disk_usage", return_value=SimpleNamespace(free=1)):
+                with self.assertRaises(pub.ReleaseError):
+                    self.publish(fetch=True)
+            fetch.assert_not_called()
+
+    def add_second_release(self):
         second = {
             **self.manifest,
             "release_id": "second",
@@ -1269,6 +1800,256 @@ class TransportTests(unittest.TestCase):
                 "consumer_stages": [],
             }
         )
+        self.sync()
+
+    def study_plan(self):
+        return transport.read_plan(TOOL_ROOT.parents[1], "research/experiments/pipeline.json")
+
+    def study_groups(self, plan):
+        return [r for r in plan.releases if r.id.startswith("2026-12-27-mtbls5430-raw-batch-")]
+
+    def test_study_turn_reaches_all_groups_without_changing_the_selection(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        prefix = [r for r in plan.releases if r not in groups]
+        releases = prefix + groups
+        self.assertEqual(
+            [r.id for r in groups],
+            [f"2026-12-27-mtbls5430-raw-batch-{i:02d}" for i in range(3, 17)],
+        )
+        # With no listed groups, each group leads once in 14 consecutive
+        # workflow numbers. An unrelated approval still goes first.
+        selected = [*releases, self.release]
+        first = []
+        for turn in range(1, 15):
+            queue = transport.publication_order(selected, set(), str(turn))
+            self.assertEqual(queue[:-14], [*prefix, self.release])
+            self.assertCountEqual([id(r) for r in queue], [id(r) for r in selected])
+            first.append(queue[-14].id)
+            self.assertEqual(queue, transport.publication_order(selected, set(), str(turn + 14)))
+        self.assertCountEqual(first, [r.id for r in groups])
+        self.assertEqual(selected, [*prefix, *groups, self.release])
+
+    def test_study_turn_stays_in_scope(self):
+        groups = self.study_groups(self.study_plan())
+        for number in ("", "0", "+4", "4 ", "１２", "9" * 100):
+            self.assertEqual(transport.publication_order(groups, set(), number), groups)
+        for changed in (
+            groups[:-1],
+            [replace(groups[0], mode="reuse"), *groups[1:]],
+            [replace(groups[0], consumers=["Other"]), *groups[1:]],
+            [replace(groups[0], content=b"changed"), *groups[1:]],
+            [*groups, replace(self.release, manifest=groups[0].manifest)],
+        ):
+            self.assertEqual(transport.publication_order(changed, set(), "1"), changed)
+
+    def test_study_turn_preserves_order_on_cache_only_or_output_only_overlap(self):
+        groups = self.study_groups(self.study_plan())
+        original = groups[0].manifest["objects"][0]
+        for field in ("cache_path", "path_in_repo"):
+            with self.subTest(field=field):
+                extra = copy.deepcopy(original)
+                extra["path_in_repo"] = "bronze/test/separate.raw"
+                extra["cache_path"] = "inputs/test/separate.raw"
+                extra[field] = original[field]
+                manifest = {**self.manifest, "objects": [extra]}
+                release = replace(self.release, manifest=manifest, content=encoded(manifest))
+                self.assertTrue(
+                    set(pub.generated_paths(manifest)).isdisjoint(
+                        pub.generated_paths(groups[0].manifest)
+                    )
+                )
+                selected = [*groups, release]
+                self.assertEqual(transport.publication_order(selected, set(), "1"), selected)
+
+    def test_study_turn_rechecks_hints_then_records_the_actual_interrupted_order(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        selected = [*groups, self.release]
+        marker = pub.generated_paths(groups[4].manifest)[1]
+        listing = [SimpleNamespace(rfilename=marker), SimpleNamespace(rfilename="irrelevant")]
+        head = SimpleNamespace(sha=self.hub.head, private=False, siblings=listing)
+        observed = []
+
+        def stop(_read, _write, _plan, release, *_args, **_kwargs):
+            observed.append(release.id)
+            if len(observed) == 3:
+                raise KeyboardInterrupt
+            raise pub.ReleaseError("listing alone grants no credit")
+
+        direct = replace(plan, releases=selected)
+        with (
+            patch.dict("os.environ", GITHUB_RUN_NUMBER="1"),
+            patch.object(transport, "read_plan", return_value=direct),
+            patch.object(self.hub, "repo_info", return_value=head) as lookup,
+            patch.object(transport, "publish_input", side_effect=stop),
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            self.invoke("publish-inputs", "--upload", "--fetch-sources")
+        lookup.assert_called_once()
+        self.assertEqual(observed, [groups[4].id, self.release.id, groups[5].id])
+        partial = json.loads((self.work / "receipt.json").read_bytes())
+        self.assertEqual(partial["status"], "failed")
+        self.assertEqual([r["release_id"] for r in partial["releases"]], observed[:2])
+        self.assertEqual([r["status"] for r in partial["releases"]], ["failed", "failed"])
+        self.assertNotIn("irrelevant", json.dumps(partial))
+        self.assertNotIn(marker, json.dumps(partial))
+
+    def test_study_turn_preserves_inventory_dry_run_and_explicit_revision_order(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        direct = replace(plan, releases=groups)
+        for command, flags in (
+            ("inventory-inputs", ["--fetch-sources", "--upload"]),
+            ("publish-inputs", ["--fetch-sources"]),
+            ("publish-inputs", ["--upload"]),
+            ("publish-inputs", ["--upload", "--fetch-sources", "--revision", self.hub.head]),
+        ):
+            observed = []
+
+            def record(release, observed=observed):
+                observed.append(release.id)
+                return {"release_id": release.id, "status": "test"}
+
+            with (
+                self.subTest(command=command, flags=flags),
+                patch.dict("os.environ", GITHUB_RUN_NUMBER="1"),
+                patch.object(transport, "read_plan", return_value=direct),
+                patch.object(transport, "known_outputs", return_value=[]),
+                patch.object(transport, "inspect_input", side_effect=lambda *a: record(a[2])),
+                patch.object(transport, "publish_input", side_effect=lambda *a, **kw: record(a[3])),
+            ):
+                code, receipt = self.invoke(command, *flags)
+                self.assertEqual(code, 0)
+                self.assertEqual(observed, [r.id for r in groups])
+                self.assertEqual([r["release_id"] for r in receipt["releases"]], observed)
+
+    def test_interrupt_keeps_only_finished_releases_and_never_reuses_the_receipt(self):
+        self.add_second_release()
+        dest = self.work / "receipt.json"
+        for command, operation in (
+            ("publish-inputs", "publish_input"),
+            ("inventory-inputs", "inspect_input"),
+        ):
+            with self.subTest(command=command):
+                dest.write_bytes(encoded({"status": "complete", "releases": ["unrelated"]}))
+                fn = getattr(transport, operation)
+                calls = 0
+
+                def interrupt(*args, fn=fn, **kwargs):
+                    nonlocal calls
+                    calls += 1
+                    if calls == 2:
+                        raise KeyboardInterrupt
+                    return fn(*args, **kwargs)
+
+                with patch.object(transport, operation, side_effect=interrupt):
+                    with self.assertRaises(KeyboardInterrupt):
+                        self.invoke(command, "--upload")
+                partial = json.loads(dest.read_bytes())
+                self.assertEqual(partial["status"], "failed")
+                self.assertEqual(partial["source_revision"], SOURCE)
+                self.assertEqual(partial["plan_sha256"], self.plan.sha256)
+                self.assertEqual(partial["command"], command)
+                self.assertEqual([r["release_id"] for r in partial["releases"]], ["test"])
+                head = self.hub.head
+                if command == "publish-inputs":
+                    self.assertEqual(partial["releases"][0]["hub_commit"], head)
+                    partial["releases"][0]["hub_commit"] = "f" * 40
+                    dest.write_bytes(encoded(partial))
+                    code, complete = self.invoke(command, "--upload")
+                    self.assertEqual(code, 0)
+                    first, last = complete["releases"]
+                    self.assertEqual(first["status"], "already_published_verified")
+                    self.assertEqual(first["hub_verified_revision"], head)
+                    self.assertEqual(last["status"], "published_verified")
+                    self.assertEqual(last["hub_parent_commit"], head)
+                else:
+                    self.assertEqual(partial["hub_revision"], head)
+                    self.assertEqual(self.invoke(command)[0], 0)
+
+    def test_interrupted_receipt_write_keeps_the_last_failed_snapshot(self):
+        dest = self.work / "receipt.json"
+        original = pub.write_receipt
+
+        def stop(path, doc):
+            if doc["status"] == "complete":
+                path.write_bytes(b"{")
+                raise KeyboardInterrupt
+            original(path, doc)
+
+        with patch.object(pub, "write_receipt", side_effect=stop):
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke("publish-inputs", "--upload")
+        failed = json.loads(dest.read_bytes())
+        self.assertEqual(failed["status"], "failed")
+        self.assertEqual(failed["releases"][0]["hub_commit"], self.hub.head)
+        self.assertEqual(list(self.work.glob(".receipt-*")), [])
+
+    def test_initial_lookup_stop_leaves_failed_receipts_on_new_and_repeat_runs(self):
+        dest = self.work / "receipt.json"
+        for command in ("publish-inputs", "inventory-inputs"):
+            for previous in (False, True):
+                with self.subTest(command=command, previous=previous):
+                    dest.unlink(missing_ok=True)
+                    if previous:
+                        dest.write_bytes(encoded({"status": "complete", "releases": ["old"]}))
+                    with patch.object(self.hub, "repo_info", side_effect=KeyboardInterrupt):
+                        with self.assertRaises(KeyboardInterrupt):
+                            self.invoke(command)
+                    self.assertEqual(
+                        json.loads(dest.read_bytes()),
+                        {"command": command, "schema_version": 1, "status": "failed"},
+                    )
+
+    def test_first_snapshot_interruption_cannot_leave_a_stale_success(self):
+        dest = self.work / "receipt.json"
+        for command in ("publish-inputs", "inventory-inputs"):
+            with self.subTest(command=command):
+                dest.write_bytes(encoded({"status": "complete", "source_revision": SOURCE}))
+                with patch.object(pub, "write_receipt", side_effect=KeyboardInterrupt):
+                    with self.assertRaises(KeyboardInterrupt):
+                        self.invoke(command)
+                self.assertFalse(dest.exists())
+
+    def test_batch_never_removes_a_directory_to_make_room_for_receipts(self):
+        dest = self.work / "receipt.json"
+        dest.mkdir()
+        with patch.object(self.hub, "repo_info") as lookup:
+            self.assertEqual(self.invoke("publish-inputs", "--upload"), (1, None))
+            lookup.assert_not_called()
+        self.assertTrue(dest.is_dir())
+
+    def test_replaced_destination_is_rechecked_before_progress_rename(self):
+        target = self.work / "untouched"
+        target.write_bytes(b"preserve")
+        path = self.work / "evidence" / "receipt.json"
+        original = pub.write_receipt
+
+        def write(staged, doc):
+            original(staged, doc)
+            path.symlink_to(target)
+
+        with patch.object(pub, "write_receipt", side_effect=write):
+            with self.assertRaises(pub.ReleaseError):
+                transport.write_input_receipt(path, {"status": "failed"})
+        self.assertTrue(path.is_symlink())
+        self.assertEqual(target.read_bytes(), b"preserve")
+        self.assertEqual(list(path.parent.glob(".receipt-*")), [])
+
+    def test_early_stop_discards_stale_success_before_the_first_release(self):
+        dest = self.work / "receipt.json"
+        dest.write_bytes(encoded({"status": "complete"}))
+        with patch.object(transport, "publish_input", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke("publish-inputs", "--upload")
+        snapshot = json.loads(dest.read_bytes())
+        self.assertEqual(snapshot["status"], "failed")
+        self.assertEqual(snapshot["releases"], [])
+        self.assertEqual(snapshot["hub_revision"], self.hub.head)
+
+    def test_source_http_failure_is_safe_and_independent_releases_continue(self):
+        self.add_second_release()
         self.external()
         failure = HTTPError(
             "https://example.invalid/private?credential=unsafe-url-detail",
