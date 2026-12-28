@@ -190,5 +190,28 @@
     "exact_test_patch_applied_from": "af8b673e04501c44f66c62f81f52d24120213e03",
     "formatted_test_blob": "0ec831f14013cd5789755d5ec67e696db5db65cd",
     "runtime_semantics_changed": false
+  },
+  "typing_followthrough": {
+    "failed_run_id": 52225006910,
+    "failed_job_id": 161499481923,
+    "tests_passed": 17,
+    "coverage_percent": 98,
+    "coverage_statements": 359,
+    "coverage_missing_statements": 4,
+    "coverage_branches": 76,
+    "coverage_partial_branches": 5,
+    "ownership": "passed",
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "pyright_errors": 19,
+    "previous_blob": "a864df5b3b892d59773cd3965a89fea9f7dd18b8",
+    "repaired_blob": "b0eb3016966d6feebb2090a5ca088ea1e6cd05b7",
+    "independent_reviewer": "/root/private_route_review",
+    "independent_decision": "Accept for integration: every cast follows the existing runtime dictionary and inventory guards; aliases preserve all values, checks and control flow.",
+    "repaired_execution": "pending; receive actual current-source outcomes in PR534",
+    "retained_diagnostic_failure": {
+      "run_id": 52224715032,
+      "reason": "Coverage run --include conflicted with the existing source configuration; failed before tests. The repair moved filtering to report without suppressing warnings or changing a gate."
+    }
   }
 }

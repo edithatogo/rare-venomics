@@ -180,11 +180,13 @@ def validate_public_receipt(value: object) -> None:
         check(type(receipt[key]) is bool)
     check(type(receipt["members_verified"]) is int)
     check(isinstance(receipt["families"], dict) and isinstance(receipt["outputs"], dict))
+    families = cast(Record, receipt["families"])
+    outputs = cast(Record, receipt["outputs"])
     if receipt["status"] == "failed":
         check(
             isinstance(receipt["failure_stage"], str) and receipt["failure_stage"] in FAILURE_STAGES
         )
-        check(receipt["families"] == {} and receipt["outputs"] == {})
+        check(families == {} and outputs == {})
         check(receipt["members_verified"] == 0)
         check(
             not any(
@@ -222,14 +224,15 @@ def validate_public_receipt(value: object) -> None:
         )
     )
     check(receipt["members_verified"] == len(MEMBERS))
-    check(receipt["families"].keys() == set(FAMILIES))
+    check(families.keys() == set(FAMILIES))
     for family in FAMILIES:
-        counts = receipt["families"][family]
+        counts = families[family]
         check(isinstance(counts, dict) and counts.keys() == {"tested", "selected"})
+        counts = cast(Record, counts)
         check(positive(counts["tested"]) and positive(counts["selected"]))
         check(counts["selected"] <= counts["tested"])
-    check(receipt["outputs"].keys() == OUTPUT_NAMES)
-    for value in receipt["outputs"].values():
+    check(outputs.keys() == OUTPUT_NAMES)
+    for value in outputs.values():
         pin(value)
 
 
@@ -324,16 +327,20 @@ def load_contract(root: Path) -> Record:
             "uncompressed_bytes",
         }
     )
+    archive = cast(Record, archive)
     pin({key: archive[key] for key in ("bytes", "sha256")})
     check(positive(archive["members"]) and positive(archive["uncompressed_bytes"]))
     check(isinstance(value["members"], dict) and value["members"].keys() == MEMBERS.keys())
-    for member_pin in value["members"].values():
+    members = cast(Record, value["members"])
+    for member_pin in members.values():
         pin(member_pin)
-    check(archive["uncompressed_bytes"] >= sum(p["bytes"] for p in value["members"].values()))
+    check(archive["uncompressed_bytes"] >= sum(p["bytes"] for p in members.values()))
     check(archive["members"] >= len(MEMBERS))
     check(isinstance(value["families"], dict) and value["families"].keys() == set(FAMILIES))
-    for counts in value["families"].values():
+    families = cast(Record, value["families"])
+    for counts in families.values():
         check(isinstance(counts, dict) and counts.keys() == {"tested", "selected"})
+        counts = cast(Record, counts)
         check(positive(counts["tested"]) and positive(counts["selected"]))
         check(counts["selected"] <= counts["tested"] <= value["audit_rows"])
     check(positive(value["audit_rows"]))
