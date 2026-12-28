@@ -79,10 +79,13 @@ jobs:
 
           output = Path("artifacts/verification/kabuki-inputs")
           paths = changed_paths(ROOT, os.environ["BASE_SHA"])
-          shared = ".github/actionlint.yaml"
+          shared = {
+              ".github/actionlint.yaml",
+              "conductor/work-packages/WP-ASSURANCE-01.json",
+          }
           owners = {
-              "WP-T07-PERFORMANCE-RUST-01": [p for p in paths if p != shared],
-              "WP-T08-MEDALLION-CONTRACTS-01": [p for p in paths if p == shared],
+              "WP-T07-PERFORMANCE-RUST-01": [p for p in paths if p not in shared],
+              "WP-T08-MEDALLION-CONTRACTS-01": [p for p in paths if p in shared],
           }
           covered = [p for group in owners.values() for p in group]
           if sorted(covered) != paths or len(covered) != len(set(covered)):

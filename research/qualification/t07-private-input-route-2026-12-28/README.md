@@ -44,12 +44,15 @@ the following settings before dispatch. Source review does not approve a host.
 | --- | --- |
 | Runner | Approved official self-hosted Linux X64 runner |
 | Runner labels | self-hosted, Linux, X64, rare-omics-local |
-| Runner prerequisites | Dedicated private execution account, Python 3 and adequate private temporary storage |
+| Runner prerequisites | Private account, Python 3, private temporary storage |
 | Environment | rare-omics-private, restricted to trusted main |
-| Repository variable | KABUKI_PRIVATE_INPUTS_ENABLED set to true after route approval |
+| Repository variable | KABUKI_PRIVATE_INPUTS_ENABLED=true |
 | Environment secret | KABUKI_CPG_ARCHIVE_URL |
-| Secret destination | Read-only direct HTTPS access to the exact contracted archive |
+| Secret destination | Read-only direct HTTPS; exact contracted archive |
 | Dispatch | Kabuki private enrichment inputs, main |
+
+Use a dedicated private execution account with adequate temporary storage.
+Enable the repository variable only after the route and host are approved.
 
 Use the already governed private archive or an approved private mirror. Do not
 place an expiring source URL in a PR, workflow input, repository file or public
@@ -64,8 +67,9 @@ own evidence. This route creates no runner, storage service or publisher.
 ## Private lifecycle and retained evidence
 
 Each run and attempt reserves a fresh private checkout and fails if its path
-already exists. Private files are created under a restrictive umask. The archive,
-members, projections and captured process logs stay within that checkout.
+already exists. Private files are created under a restrictive umask. The
+archive, members, projections and captured process logs stay within that
+checkout.
 
 The receiving process has a 540-second bound within a ten-minute step and a
 twenty-minute job. Preparation, checkout, runtime setup, cleanup and upload have
@@ -102,9 +106,11 @@ A separate public qualification workflow executes those same invented-input
 controls and the actual Conductor package and changed-path ownership checks.
 Private data is never used by PR qualification. The fixed private runner label
 is declared in the shared actionlint configuration under its existing T08/root
-ownership. Qualification checks that exact contributed path against T08 and
-every other actual changed path against T07, with complete and disjoint coverage
-and both global conflict checks. T08's package record and separate PR remain
+ownership. Its original bytes are preserved in the prior-source directory; the
+Assurance evidence locator points there with its original digest unchanged.
+Qualification checks those two exact contributed paths against T08 and every
+other actual changed path against T07, with complete and disjoint coverage and
+both global conflict checks. T08's package record and separate PR remain
 unchanged. Full existing CI, native-hook replay and receiving-main verification
 remain required.
 

@@ -144,6 +144,35 @@
       "interpretation": "The fixed private runner target and lint rules remain intact. No T08 metadata transfer or overlap with the seven-path PR533 is introduced.",
       "recommended_action": "Require fresh full hosted qualification and protected receiving for the combined source.",
       "status": "resolved"
+    },
+    {
+      "id": "PIR-09",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Preserve the earlier Assurance configuration evidence after the active label declaration.",
+      "evidence": [
+        "focused run 52226965530 / job 161505722494",
+        "original Assurance record d9bb777b381facbfbd2bba361d1726b7267226b2",
+        "repaired Assurance record 3b310000e463c2b897e371d09e2e5ad4249d547b",
+        "original and retained config blob 48e02f408a0500d1084d44c94b284dcc46c86a32"
+      ],
+      "observation": "The focused job passed all17 tests and measured98% coverage, then the global context validator rejected a historical Assurance evidence digest still bound to the live config. Preserve the exact original blob under prior-source and change only evidence[55].path; retain its original SHA256. The Assurance package record is already owned by T08/root and is disjoint from PR533.",
+      "interpretation": "Historical acceptance remains bound to its original bytes; current-label acceptance still requires new hosted checks. The two-path T08 partition retains complete candidate coverage.",
+      "recommended_action": "Keep the original digest and all other Assurance fields unchanged; qualify the repaired combined candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-10",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Keep route setup documentation within the repository Markdown format.",
+      "evidence": [
+        "Assurance run 52226965824 / Universal repository health job 161505724338"
+      ],
+      "observation": "Three setup-table rows exceeded the80-character line limit. Shortened table values and retained the original account, storage and approval details in adjacent prose; wrapped an additional prose line without changing instructions.",
+      "interpretation": "The documentation remains complete and the existing formatting rule is retained.",
+      "recommended_action": "Receive the actual current-source Markdown and universal-health results.",
+      "status": "resolved"
     }
   ],
   "attempted_falsification": [
@@ -162,7 +191,9 @@
       "PIR-03",
       "PIR-04",
       "PIR-05",
-      "PIR-08"
+      "PIR-08",
+      "PIR-09",
+      "PIR-10"
     ],
     "retained_external_hold": "PIR-06"
   },
@@ -261,5 +292,38 @@
     "ownership_review": "/root/private_route_inventory independently confirmed the supported two-package contribution and adapter API; /root/private_route_receiver independently confirmed current PR533 scope and unchanged config.",
     "private_runtime_changed": false,
     "receiving": "Fresh current-source hosted qualification and receiving-main observations are retained in PR534."
+  },
+  "historical_evidence_followthrough": {
+    "failed_run_id": 52226965530,
+    "failed_job_id": 161505722494,
+    "tests_passed": 17,
+    "coverage_percent": 98,
+    "failure": "WP-ASSURANCE-01 evidence digest mismatch .github/actionlint.yaml",
+    "reviewed_tree": "6d4733e005823dcaa6d802e0d76f4b9b1f57d806",
+    "original_config_blob": "48e02f408a0500d1084d44c94b284dcc46c86a32",
+    "retained_path": "research/qualification/t07-private-input-route-2026-12-28/prior-source/actionlint.yaml.txt",
+    "unchanged_evidence_sha256": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103",
+    "assurance_record_blob": "3b310000e463c2b897e371d09e2e5ad4249d547b",
+    "independent_reviewer": "/root/private_route_inventory",
+    "independent_decision": "Accepted exact original-blob preservation, single evidence locator change, existing T08 ownership and complete/disjoint13-path coverage; T08 metadata and PR533 remain unchanged.",
+    "registry_binding_inspection": {
+      "observer": "root",
+      "base": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+      "package_records_read": 107,
+      "missing_records": 0,
+      "bindings_to_changed_paths": 1
+    },
+    "failed_artifact": {
+      "id": 18021953166,
+      "size_bytes": 1727,
+      "sha256": "bffdf5b33ecbae13a1ebbc68f6e25752d9f806140109eac8f4ac0383af026689"
+    },
+    "receiving": "Fresh current-source qualification and receiving-main evidence are retained in PR534.",
+    "engineering_review": {
+      "agent": "/root/private_route_review",
+      "tree": "c047d930966fbd0f0cd4e8b2d9c07d1c0e3870b0",
+      "decision": "Accepted exact single-locator replacement, original-byte snapshot, finite existing-owner partition and unchanged failure propagation. Final README retains every setup requirement and has maximum line length80.",
+      "readme_blob": "5eba3e1135154da269c6729acfb71e0babcbebb6"
+    }
   }
 }
