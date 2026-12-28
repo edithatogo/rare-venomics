@@ -127,6 +127,23 @@
       "interpretation": "Other models, replication and scientific replacement are outside this engineering increment.",
       "recommended_action": "Preserve the separate empirical protocol and method requirements.",
       "status": "not_applicable"
+    },
+    {
+      "id": "PIR-08",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Declare the private runner label while preserving existing shared ownership.",
+      "evidence": [
+        "Assurance run 52225476713 / Universal repository health job 161501004027",
+        "repair tree ee13752d9200d9dfd75f8463ca729853c781709b",
+        "actionlint config blob 1e61c019472d323d33675818468d4fd32fd86cb8",
+        "public workflow blob 19f7ddeb6ad5cbcda6dbd46217adcfb703953463",
+        "unchanged T08 package blob 4ec1ea5b909a18a071257d63fcbbec792404f207"
+      ],
+      "observation": "Repository assurance rejected the previously undeclared rare-omics-local label. The repair declares that exact custom label under the existing T08/root owner. The candidate qualification uses existing adapter APIs to check the complete actual path set in disjoint T08-config and T07 partitions, retaining both global conflict checks and nonzero propagation.",
+      "interpretation": "The fixed private runner target and lint rules remain intact. No T08 metadata transfer or overlap with the seven-path PR533 is introduced.",
+      "recommended_action": "Require fresh full hosted qualification and protected receiving for the combined source.",
+      "status": "resolved"
     }
   ],
   "attempted_falsification": [
@@ -144,7 +161,8 @@
       "PIR-02",
       "PIR-03",
       "PIR-04",
-      "PIR-05"
+      "PIR-05",
+      "PIR-08"
     ],
     "retained_external_hold": "PIR-06"
   },
@@ -208,10 +226,40 @@
     "repaired_blob": "b0eb3016966d6feebb2090a5ca088ea1e6cd05b7",
     "independent_reviewer": "/root/private_route_review",
     "independent_decision": "Accept for integration: every cast follows the existing runtime dictionary and inventory guards; aliases preserve all values, checks and control flow.",
-    "repaired_execution": "pending; receive actual current-source outcomes in PR534",
+    "repaired_execution": {
+      "run_id": 52225476181,
+      "job_id": 161500971806,
+      "revision": "98225bdfa7a9f7879ed89942e9dfa755a182a610",
+      "tree": "e7d9e20737d7aab6fd67eabf0e6fdc0d5ab9c4fd",
+      "tests_passed": 17,
+      "coverage_percent": 98,
+      "coverage_statements": 366,
+      "coverage_missing_statements": 4,
+      "coverage_branches": 76,
+      "coverage_partial_branches": 5,
+      "pyright_errors": 0,
+      "lint": "passed",
+      "formatting": "passed",
+      "ownership": "passed",
+      "artifact_id": 18022790528,
+      "artifact_sha256": "def2f92a5b3bf6f7847ce28c1cb90da388466ce15c4e67dd327feb0eafde90f6"
+    },
     "retained_diagnostic_failure": {
       "run_id": 52224715032,
       "reason": "Coverage run --include conflicted with the existing source configuration; failed before tests. The repair moved filtering to report without suppressing warnings or changing a gate."
     }
+  },
+  "actionlint_followthrough": {
+    "failed_run_id": 52225476713,
+    "failed_job_id": 161501004027,
+    "previous_config_blob": "48e02f408a0500d1084d44c94b284dcc46c86a32",
+    "reviewed_repair_tree": "ee13752d9200d9dfd75f8463ca729853c781709b",
+    "config_blob": "1e61c019472d323d33675818468d4fd32fd86cb8",
+    "qualification_workflow_blob": "19f7ddeb6ad5cbcda6dbd46217adcfb703953463",
+    "independent_reviewer": "/root/private_route_review",
+    "independent_decision": "Accepted exact source after checking existing owner, unchanged T08 evidence and PR533 scope, complete/disjoint path partition, both global checks and normal failure propagation.",
+    "ownership_review": "/root/private_route_inventory independently confirmed the supported two-package contribution and adapter API; /root/private_route_receiver independently confirmed current PR533 scope and unchanged config.",
+    "private_runtime_changed": false,
+    "receiving": "Fresh current-source hosted qualification and receiving-main observations are retained in PR534."
   }
 }

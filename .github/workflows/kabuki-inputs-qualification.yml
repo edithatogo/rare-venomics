@@ -68,13 +68,39 @@ jobs:
           set -euo pipefail
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/repo_context.py bootstrap
-          uv run --project tools/hf-release --frozen --python 3.15.2 python \
-            scripts/repo_context.py package WP-T07-PERFORMANCE-RUST-01 \
-            > artifacts/verification/kabuki-inputs/context.json
-          uv run --project tools/hf-release --frozen --python 3.15.2 python \
-            scripts/repo_context.py conflicts WP-T07-PERFORMANCE-RUST-01 \
-            --changed-from "$BASE_SHA" \
-            > artifacts/verification/kabuki-inputs/conflicts.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from repo_context import ROOT, changed_paths, run_engine
+
+          output = Path("artifacts/verification/kabuki-inputs")
+          paths = changed_paths(ROOT, os.environ["BASE_SHA"])
+          shared = ".github/actionlint.yaml"
+          owners = {
+              "WP-T07-PERFORMANCE-RUST-01": [p for p in paths if p != shared],
+              "WP-T08-MEDALLION-CONTRACTS-01": [p for p in paths if p == shared],
+          }
+          covered = [p for group in owners.values() for p in group]
+          if sorted(covered) != paths or len(covered) != len(set(covered)):
+              raise ValueError("Ownership partition must cover every changed path once")
+          (output / "ownership.json").write_text(
+              json.dumps({"base": os.environ["BASE_SHA"], "paths": paths, "owners": owners},
+                         indent=2) + "\n", encoding="utf-8"
+          )
+          for package, changed in owners.items():
+              for command in ("context", "conflicts"):
+                  result = run_engine(
+                      ROOT, command, package,
+                      changed=changed if command == "conflicts" else None,
+                  )
+                  (output / f"{package}-{command}.json").write_text(
+                      json.dumps(result, indent=2) + "\n", encoding="utf-8"
+                  )
+          PY
       - name: Check receiver formatting and types
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \

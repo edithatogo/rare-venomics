@@ -100,8 +100,13 @@ this implementation does not create a public raw-data handoff.
 The ordinary repository Strict workflow discovers the synthetic receiver tests.
 A separate public qualification workflow executes those same invented-input
 controls and the actual Conductor package and changed-path ownership checks.
-Private data is never used by PR qualification. Full existing CI, native-hook
-replay and receiving-main verification remain required.
+Private data is never used by PR qualification. The fixed private runner label
+is declared in the shared actionlint configuration under its existing T08/root
+ownership. Qualification checks that exact contributed path against T08 and
+every other actual changed path against T07, with complete and disjoint coverage
+and both global conflict checks. T08's package record and separate PR remain
+unchanged. Full existing CI, native-hook replay and receiving-main verification
+remain required.
 
 Two independent read-only agent contexts reviewed the contract, original native
 exporter, receiver, tests and workflow. The [source review][review] records the
