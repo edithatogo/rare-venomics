@@ -104,15 +104,40 @@ this implementation does not create a public raw-data handoff.
 The ordinary repository Strict workflow discovers the synthetic receiver tests.
 A separate public qualification workflow executes those same invented-input
 controls and the actual Conductor package and changed-path ownership checks.
-Private data is never used by PR qualification. The fixed private runner label
-is declared in the shared actionlint configuration under its existing T08/root
-ownership. Its original bytes are preserved in the prior-source directory; the
-Assurance evidence locator points there with its original digest unchanged.
-Qualification checks those two exact contributed paths against T08 and every
-other actual changed path against T07, with complete and disjoint coverage and
-both global conflict checks. T08's package record and separate PR remain
-unchanged. Full existing CI, native-hook replay and receiving-main verification
-remain required.
+Private data is never used by PR qualification.
+
+In [PR #534](https://github.com/edithatogo/rare-venomics/pull/534), T08
+owned the shared actionlint configuration and the Assurance record. The
+original configuration is preserved in the prior-source directory with its
+digest unchanged. The [PR run][input-pr] and [main run][input-main] each
+passed 17 synthetic tests. Both archives assigned those two paths to T08
+and the other 11 to T07. Neither run exercised a private host.
+
+The check reads the writer reservations at the candidate revision. T07
+and T08 each supply a context and a global conflict report, even when one
+owns no changed files. Only those packages may cover a change to the
+input route. Each changed path must have exactly one matching reservation.
+Directory reservations end in a slash.
+
+Updating the T07 package record also triggers the public check. A later
+package may receive that record when closing earlier work. If every input
+route file is unchanged, the check also examines the active package that
+explicitly reserves the T07 record. A directory claim alone cannot confer
+that role. The receiving package must supply its own context and conflict
+report. This rule does not grant access to private inputs.
+
+The earlier check assigned the Assurance record to T08 unconditionally.
+That fails when T07 takes the record. Restricting the set to T07 and T08
+also rejected all 19 changes in the rehearsed public retrieval handoff.
+The [ownership tests][ownership-tests] check both cases, both trigger
+lists, duplicate and absent assignments, and attempts to combine a record
+handoff with route edits. Full CI, native-hook replay and verification on
+main remain required.
+
+[ownership-tests]: ../../../scripts/tests/test_kabuki_input_ownership.py
+
+[input-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52227767602
+[input-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52230350255
 
 Two independent read-only agent contexts reviewed the contract, original native
 exporter, receiver, tests and workflow. The [source review][review] records the

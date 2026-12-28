@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "source_patch_sha256": "65694087832be745b4204e3823b131fe447bc91b45941005ce571d6701d4fd90",
+  "changed": {
+    "scripts/performance_profile.py": {
+      "before": "3e11c1344fa27d304546db58a699af295ecf8c3b98d0a08d601a76124b91ba6d",
+      "updated": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749"
+    },
+    "scripts/tests/replay_technical_array_repair.py": {
+      "before": "5c40e739de36128e0961f627d1fd458ad21a7fd1e6b8b57590090d49485bded2",
+      "updated": "abeccc8e378b9f03d94e3b71ec72fd964d3ef7d97483515d96616e34826b2283"
+    },
+    "scripts/tests/test_performance_profile.py": {
+      "before": "af9359c96493873fbf5a4eb80616254c419175953ed655bf2365691f2ae1fd5f",
+      "updated": "5ba4a49b497c33f7a7158c95a82c70695b0d271841793f5ed0c3a3d1825d6dd4"
+    },
+    "scripts/tests/test_replay_technical_array_repair.py": {
+      "before": "774bf845b53f19fd921dfc64927856a13b9abcb9e5ad120cbacc83cfaef63232",
+      "updated": "bc1f338726851995f772bc7fbc89c9cfea3a74b07da0e0da612421165342454a"
+    }
+  },
+  "tests": 63,
+  "changed_executable_lines": 108,
+  "missed_lines": 0,
+  "coverage_scope": [
+    "scripts/performance_profile.py",
+    "scripts/tests/replay_technical_array_repair.py"
+  ],
+  "review": "Independent read-only static reviews R04 and R06. The integrator ran the tests.",
+  "evidence": {
+    "scope": "Synthetic Linux I/O diagnostic on this workstation",
+    "kernel": "6.18.64",
+    "python": "3.15.2",
+    "profile_sha256": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749",
+    "observations": [
+      {
+        "requested_bytes": 0,
+        "child_write_bytes": 0,
+        "parent_delta_before_wait": 0,
+        "parent_delta_at_wait": 0,
+        "pid_confirmed": true
+      },
+      {
+        "requested_bytes": 65536,
+        "child_write_bytes": 65536,
+        "parent_delta_before_wait": 0,
+        "parent_delta_at_wait": 65536,
+        "pid_confirmed": true
+      },
+      {
+        "requested_bytes": 4194304,
+        "child_write_bytes": 4194304,
+        "parent_delta_before_wait": 0,
+        "parent_delta_at_wait": 4194304,
+        "pid_confirmed": true
+      }
+    ],
+    "accepts_performance": false,
+    "accepts_science": false
+  },
+  "profiling_thresholds_changed": false,
+  "qualifying_days": 0,
+  "scientific_admission": false,
+  "production_acceptance": false
+}

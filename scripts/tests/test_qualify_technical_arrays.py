@@ -94,6 +94,60 @@ class TechnicalReceivingTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             return q.receive(self.inputs, self.roots, self.contract)
 
+    def test_exact_finite_matches_preserve_all_previous_errors(self):
+        # Distinct missing sides, sign changes at zero and a subtraction
+        # overflow must survive a later run of exact matches.
+        for exact in (True, False):
+            metric = q.NumericComparison()
+            samples = [
+                (None, 1.0),
+                (-1.0, None),
+                (None, None),
+                (3.0, 4.0),
+                (sys.float_info.max, -sys.float_info.max),
+                (0.0, -0.0),
+                (sys.float_info.max, sys.float_info.max),
+                (5e-324, 5e-324),
+            ]
+            for left, right in samples:
+                metric.add(left, right, exact, 1e-12, 1e-12)
+            self.assertEqual(
+                metric.record(),
+                {
+                    "denominator": 8,
+                    "paired_finite": 5,
+                    "both_na": 1,
+                    "left_na": 2,
+                    "right_na": 2,
+                    "na_mismatches": 2,
+                    "over_tolerance": 2,
+                    "maximum_absolute_error": None,
+                    "maximum_relative_error": 2.0,
+                    "absolute_error_overflows": 1,
+                    "parity_passed": False,
+                },
+            )
+            self.assertEqual(metric.maximum_absolute_error, 1.0)
+
+    def test_equal_values_keep_the_original_per_field_rule(self):
+        for exact, absolute, relative, accepted in [
+            (True, -1, -1, True),
+            (False, -1, -1, False),
+            (False, -1, 0, True),
+            (False, 0, -1, True),
+            (False, 0, 0, True),
+        ]:
+            metric = q.NumericComparison()
+            for a, b in [(1.0, 1.0), (-0.0, 0.0), (-0.5, -0.5)]:
+                metric.add(a, b, exact, absolute, relative)
+            record = metric.record()
+            self.assertEqual(record["denominator"], 3)
+            self.assertEqual(record["paired_finite"], 3)
+            self.assertEqual(record["over_tolerance"], 0 if accepted else 3)
+            self.assertEqual(record["maximum_absolute_error"], 0.0)
+            self.assertEqual(record["maximum_relative_error"], 0.0)
+            self.assertEqual(record["parity_passed"], accepted)
+
     def test_complete_family_denominators_and_no_probe_rows_in_aggregate(self):
         result = self.receive()
         self.assertEqual(result["status"], "diagnostic_complete")

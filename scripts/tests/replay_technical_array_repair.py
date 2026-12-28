@@ -24,10 +24,11 @@ import sys
 import tempfile
 import time
 import urllib.error
-from contextlib import ExitStack
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -65,6 +66,38 @@ def child_limits() -> None:
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
 
+@contextmanager
+def command_log(row: Record, key: str, path: Path) -> Iterator[BinaryIO]:
+    """Stream the created file descriptor, even if its path was replaced."""
+    with path.open("x+b") as stream:
+        try:
+            yield stream
+        finally:
+            try:
+                stream.seek(0)
+                size = os.fstat(stream.fileno()).st_size
+                checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+                require(size == os.fstat(stream.fileno()).st_size, "command log size changed")
+                row[key] = {"bytes": size, "sha256": checksum}
+            except (OSError, MemoryError, ValueError) as error:
+                row.setdefault("output_accounting_errors", {})[key] = type(error).__name__
+
+
+def child_snapshot(usage: resource.struct_rusage) -> Record:
+    """Validate the distinct units in a serial RUSAGE_CHILDREN snapshot."""
+    times = {"user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime}
+    counts = {
+        "filesystem_input_operations": usage.ru_inblock,
+        "filesystem_output_operations": usage.ru_oublock,
+        "lifetime_max_rss_kib_linux": usage.ru_maxrss,
+    }
+    if any(type(v) is not float for v in times.values()) or any(
+        type(v) is not int or v >= 2**64 for v in counts.values()
+    ):
+        raise ValueError("invalid waited-child resource type")
+    return {**times, **counts}
+
+
 def run_command(
     argv: list[str],
     work: Path,
@@ -81,6 +114,10 @@ def run_command(
     stderr = stdout.with_suffix(stdout.suffix + ".stderr")
     row: Record = {
         "role": role,
+        "command_index": len(evidence),
+        "parent_pid": os.getpid(),
+        "child_pid": None,
+        "resource_observation": None,
         "executable_sha256": digest(Path(argv[0])),
         "timeout_seconds": timeout,
         "status": "failed",
@@ -100,9 +137,13 @@ def run_command(
         environment.update(profile_environment)
     before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     started = time.monotonic()
+    ended = None
     process: subprocess.Popen[bytes] | None = None
     try:
-        with stdout.open("xb") as out, stderr.open("xb") as err:
+        with (
+            command_log(row, "stdout", stdout) as out,
+            command_log(row, "stderr", stderr) as err,
+        ):
             process = subprocess.Popen(
                 argv,
                 cwd=work,
@@ -114,6 +155,7 @@ def run_command(
                 preexec_fn=child_limits,
             )
             try:
+                row["child_pid"] = process.pid
                 code = process.wait(timeout=timeout)
             except BaseException:
                 try:
@@ -122,28 +164,36 @@ def run_command(
                     pass
                 process.wait()
                 raise
-        row["returncode"] = code
+            finally:
+                ended = time.monotonic()
         require(code == 0, f"producer failed: {role}")
-        row["status"] = "passed"
     except (subprocess.TimeoutExpired, TimeoutError):
         row["status"] = "timeout"
         raise
     finally:
-        row["elapsed_seconds"] = round(time.monotonic() - started, 6)
-        after_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-        row["resource_observation"] = {
-            "user_cpu_seconds": after_usage.ru_utime - before_usage.ru_utime,
-            "system_cpu_seconds": after_usage.ru_stime - before_usage.ru_stime,
-            "filesystem_input_operations": after_usage.ru_inblock - before_usage.ru_inblock,
-            "filesystem_output_operations": after_usage.ru_oublock - before_usage.ru_oublock,
-            "children_lifetime_max_rss_kib_linux": after_usage.ru_maxrss,
-            "scope": "serial waited-child accounting; RSS is cumulative high-water, not this command/tree peak",
-            "instrumented": profile_environment is not None,
-            "performance_acceptance": False,
-        }
-        for key, path in (("stdout", stdout), ("stderr", stderr)):
-            if path.is_file():
-                row[key] = {"bytes": path.stat().st_size, "sha256": digest(path)}
+        if ended is None:
+            ended = time.monotonic()
+        row["elapsed_seconds"] = round(ended - started, 6)
+        if process is not None and process.returncode is not None:
+            row["returncode"] = process.returncode
+            try:
+                after_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+                delta = profiling.counter_delta(
+                    child_snapshot(before_usage), child_snapshot(after_usage)
+                )
+                row["resource_observation"] = {
+                    "children_lifetime_max_rss_kib_linux": delta.pop("lifetime_max_rss_kib_linux"),
+                    **delta,
+                    "scope": "Serial waited-child counters. RSS is a lifetime high-water mark in KiB.",
+                    "instrumented": profile_environment is not None,
+                    "performance_acceptance": False,
+                }
+            except (OSError, ValueError) as accounting_error:
+                row["accounting_error_type"] = type(accounting_error).__name__
+    # Existing exceptions (including timeout and a nonzero exit) take precedence.
+    require(row["resource_observation"] is not None, "child accounting failed")
+    require("output_accounting_errors" not in row, "output accounting failed")
+    row["status"] = "passed"
 
 
 def source_bindings(args: argparse.Namespace, contract: Record) -> dict[str, str]:
@@ -724,8 +774,8 @@ def replay_platform(
         )
         result.setdefault("comparison_resources", {})[stage] = {
             "wall_seconds": time.monotonic() - stage_started,
-            "own_process": profiling.counter_delta(stage_before, profiling.process_snapshot()),
-            "scope": "Python comparison only; own lifetime RSS is not a stage or tree peak",
+            **profiling.process_window(stage_before, profiling.process_snapshot()),
+            "scope": "Python comparison window. Lifetime RSS cannot identify a stage peak.",
             "diagnostic_only": True,
         }
         print(f"Received complete {name}/{stage}: {len(ids)} rows", flush=True)
@@ -756,6 +806,29 @@ def replay_platform(
     )
 
 
+def finish_receipt(
+    output: Path,
+    receipt: Record,
+    started: float,
+    profile: profiling.PythonProfile | None,
+    failure: type[BaseException] | None,
+) -> None:
+    """Preserve the aggregate outcome even when diagnostics cannot finish."""
+    if profile is not None:
+        receipt["replay_status"] = receipt["status"]
+        try:
+            profile.__exit__(failure, None, None)
+            receipt["python_profile_sha256"] = digest(output / "python-profile.json")
+        except Exception as error:
+            receipt["profile_error_type"] = type(error).__name__
+            if receipt["status"] == "passed":
+                receipt["status"] = "failed"
+    receipt["elapsed_seconds"] = round(time.monotonic() - started, 6)
+    with (output / "receipt.json").open("x", encoding="utf-8") as stream:
+        json.dump(receipt, stream, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
@@ -778,6 +851,8 @@ def main(argv: list[str] | None = None) -> int:
     receipt: Record = {
         "schema_version": 1,
         "scope": "two_frozen_public_GM12878_technical_arrays_only",
+        "resource_schema_version": 2,
+        "process_id": os.getpid(),
         "status": "failed",
         "scientific_admission": False,
         "production_admission": False,
@@ -803,26 +878,29 @@ def main(argv: list[str] | None = None) -> int:
             "parent_address_space_bytes": PARENT_MEMORY,
             "child_address_space_bytes": CHILD_MEMORY,
             "memory_scope": "per-process address-space caps; no process-tree RSS claim",
-            "subprocess_cleanup": "separate process group killed and reaped on interruption",
+            "subprocess_cleanup": "On interruption signal the process group and reap the direct child.",
         },
         "platforms": {},
     }
-    profile = profiling.PythonProfile(output / "python-profile.json") if args.profiles else None
-    if profile is not None:
-        receipt["profile_source_sha256"] = {
-            path: digest(ROOT / path)
-            for path in (
-                "scripts/performance_profile.py",
-                "scripts/tests/performance_reference_profile.R",
-                "research/contracts/performance-workloads-v1.json",
-            )
-        }
-        profile.__enter__()
+    active_profile = None
+    failure = None
     started = time.monotonic()
     deadline = started + WALL_SECONDS
     original_handler = signal.signal(signal.SIGALRM, wall_expired)
     signal.setitimer(signal.ITIMER_REAL, WALL_SECONDS)
     try:
+        profile = profiling.PythonProfile(output / "python-profile.json") if args.profiles else None
+        if profile is not None:
+            receipt["profile_source_sha256"] = {
+                path: digest(ROOT / path)
+                for path in (
+                    "scripts/performance_profile.py",
+                    "scripts/tests/performance_reference_profile.R",
+                    "research/contracts/performance-workloads-v1.json",
+                )
+            }
+            profile.__enter__()
+            active_profile = profile
         require(bool(os.getenv("R_LIBS_USER")), "serial R_LIBS_USER is required")
         for name in ("rscript", "r_source", "native_source", "c_adapter", "rust_adapter"):
             setattr(args, name, getattr(args, name).resolve(strict=True))
@@ -889,18 +967,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         receipt["numerical_comparison_passed"] = receipt["status"] == "passed"
     except (OSError, ValueError, EOFError, MemoryError, subprocess.SubprocessError) as error:
-        receipt.update(status="failed", error_type=type(error).__name__, error=str(error))
+        failure = type(error)
+        receipt.update(status="failed", error_type=failure.__name__, error=str(error))
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, original_handler)
-        if profile is not None:
-            failure = None if receipt["status"] == "passed" else RuntimeError
-            profile.__exit__(failure, None, None)
-            receipt["python_profile_sha256"] = digest(output / "python-profile.json")
-        receipt["elapsed_seconds"] = round(time.monotonic() - started, 6)
-        with (output / "receipt.json").open("x", encoding="utf-8") as stream:
-            json.dump(receipt, stream, indent=2, allow_nan=False)
-            stream.write("\n")
+        finish_receipt(output, receipt, started, active_profile, failure or sys.exc_info()[0])
     print(f"Technical replay {receipt['status']}; aggregate receipt: {output}")
     return 0 if receipt["status"] == "passed" else 1
 

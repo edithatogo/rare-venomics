@@ -6,7 +6,9 @@ on:
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
+      - 'scripts/tests/test_kabuki_input_ownership.py'
       - 'research/contracts/kabuki-enrichment-inputs-v1.json'
       - 'research/qualification/t07-private-input-route-2026-12-28/**'
       - 'research/qualification/t07-supported-domain-2026-12-28/**'
@@ -17,7 +19,9 @@ on:
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
+      - 'scripts/tests/test_kabuki_input_ownership.py'
       - 'research/contracts/kabuki-enrichment-inputs-v1.json'
       - 'research/qualification/t07-private-input-route-2026-12-28/**'
       - 'research/qualification/t07-supported-domain-2026-12-28/**'
@@ -75,21 +79,12 @@ jobs:
           from pathlib import Path
 
           sys.path.insert(0, "scripts")
-          from repo_context import ROOT, changed_paths, run_engine
+          from repo_context import ROOT, changed_paths, load_manifest, run_engine
+          from kabuki_input_ownership import ownership
 
           output = Path("artifacts/verification/kabuki-inputs")
           paths = changed_paths(ROOT, os.environ["BASE_SHA"])
-          shared = {
-              ".github/actionlint.yaml",
-              "conductor/work-packages/WP-ASSURANCE-01.json",
-          }
-          owners = {
-              "WP-T07-PERFORMANCE-RUST-01": [p for p in paths if p not in shared],
-              "WP-T08-MEDALLION-CONTRACTS-01": [p for p in paths if p in shared],
-          }
-          covered = [p for group in owners.values() for p in group]
-          if sorted(covered) != paths or len(covered) != len(set(covered)):
-              raise ValueError("Ownership partition must cover every changed path once")
+          owners = ownership(load_manifest(ROOT)["packages"], paths)
           (output / "ownership.json").write_text(
               json.dumps({"base": os.environ["BASE_SHA"], "paths": paths, "owners": owners},
                          indent=2) + "\n", encoding="utf-8"
@@ -108,12 +103,16 @@ jobs:
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \
             scripts/kabuki_enrichment_inputs.py \
-            scripts/tests/test_kabuki_enrichment_inputs.py
+            scripts/kabuki_input_ownership.py \
+            scripts/tests/test_kabuki_enrichment_inputs.py \
+            scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --diff \
             scripts/kabuki_enrichment_inputs.py \
-            scripts/tests/test_kabuki_enrichment_inputs.py
+            scripts/kabuki_input_ownership.py \
+            scripts/tests/test_kabuki_enrichment_inputs.py \
+            scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
-            -m pyright scripts/kabuki_enrichment_inputs.py
+            -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py
       - name: Retain public synthetic qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

@@ -150,13 +150,17 @@ class NumericComparison:
         self, left: float | None, right: float | None, exact: bool, absolute: float, relative: float
     ) -> None:
         self.denominator += 1
-        self.left_na += left is None
-        self.right_na += right is None
         if left is None or right is None:
+            self.left_na += left is None
+            self.right_na += right is None
             self.both_na += left is None and right is None
             self.na_mismatches += (left is None) != (right is None)
             return
         self.paired_finite += 1
+        # Equal finite values (including signed zero) contribute zero to both
+        # maxima. Keep the same acceptance rule even for nonstandard limits.
+        if left == right and (exact or absolute >= 0.0 or relative >= 0.0):
+            return
         difference = abs(left - right)
         scale = max(abs(left), abs(right))
         if math.isinf(difference):

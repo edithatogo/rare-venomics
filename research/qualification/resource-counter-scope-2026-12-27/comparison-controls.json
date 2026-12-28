@@ -1,0 +1,54 @@
+{
+  "scope": "Repeat the decisions on both synthetic fixtures of each original block separately. Omission tests change one local copy at a time. No pooling by date, fixture or machine.",
+  "source": "research/qualification/t07-evaluator-rollback-2026-12-27/window.json",
+  "window_sha256": "94e0eb9f1384fccba53da7a30c755ba31d332baaa4a3a3e31a71f8a4da0d3da6",
+  "runtime": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+  "original_blocks": 52,
+  "scheduled_days": 8,
+  "additional_days": 0,
+  "qualified_scheduled_days": 0,
+  "production_change": false,
+  "acceptance": false,
+  "slowdown_ms": 100,
+  "budget_basis_points": 500,
+  "outcomes": {
+    "normal": {
+      "fixture_blocks": 104,
+      "usable": 103,
+      "above_budget": 0,
+      "at_budget": 0,
+      "below_budget": 103,
+      "completed": 832,
+      "single_omission_rejected": 832
+    },
+    "slowdown": {
+      "fixture_blocks": 104,
+      "usable": 103,
+      "above_budget": 103,
+      "at_budget": 0,
+      "below_budget": 0,
+      "completed": 832,
+      "single_omission_rejected": 832
+    },
+    "wrong-output": {
+      "fixture_blocks": 104,
+      "usable": 0,
+      "above_budget": 0,
+      "at_budget": 0,
+      "below_budget": 0,
+      "completed": 416,
+      "output_mismatch": 416,
+      "single_omission_rejected": 832
+    },
+    "skipped-work": {
+      "fixture_blocks": 104,
+      "usable": 0,
+      "above_budget": 0,
+      "at_budget": 0,
+      "below_budget": 0,
+      "completed": 416,
+      "output_mismatch": 416,
+      "single_omission_rejected": 832
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "package": "WP-T07-PERFORMANCE-RUST-01",
+  "scope": "Diagnostic receiver comparison on public aggregate records and invented wire inputs",
+  "reviewed": {
+    "receiver_sha256": "183c9cb09c6b57a76338e6f9b9d14adbfb96fc38fd491d99d9ea07c9d56f9d8c",
+    "tests_sha256": "5aebc4279da589909c94855e0a97de256c109b7797276d51a2ee643ec46cac37",
+    "profile_sha256": "99fe5551ad59ab591476ed6590c36178fff4e25f50cd9b653111e4f8be5b0cfc",
+    "protocol_sha256": "e2e7ba10397d3f0feabe6dcdee9f99bf143713f74d70841736069b6baf1ac968",
+    "bench_sha256": "1ac5cd9c0655478049eba1b33b3e417a64c2a743031355791a8aab4707765301"
+  },
+  "reviews": [
+    {
+      "role": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "actual": true,
+      "method": "Independent read-only arithmetic review and inspection of the two prior provider archives as data",
+      "findings": "The finite equality shortcut preserves signed zero, earlier failures, overflow and missingness. Verified 19 source pins, three profile pins, 36 stage files, 180 numeric summaries and the lower bound of 89,519,290 exact finite pairs per run. These seven inputs per platform do not cover a separate standalone input check. Retain the distinction."
+    },
+    {
+      "role": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "actual": true,
+      "method": "Independent read-only review of central sources, initial fixture, plans, raw observations and outputs",
+      "findings": "Checked six inherited files and all 12 invented inputs. Independently reproduced 60 field summaries, all 80 command identities, medians and dispersion. Every workload exceeded the spread rule. Only the equal fixture returned three-way parity. No performance acceptance or independent runner follows."
+    }
+  ],
+  "repair": {
+    "reason": "The broader type check found two invariant dictionary types in the fixture. Only the annotations on OPTIONS and LIMITS changed. Recreated all inputs and compared all eight outputs with the original complete oracles without adding timings.",
+    "typed_replay": {
+      "driver": "d6de282e1ff96286a075fdf43118f8b2ca3e612d652c097200d3d8b0a0c9c017",
+      "original": "638a80128f2ba6ab4af6d179920d55144a360e9d912350df8985c8f99a4bc174",
+      "inputs": 12,
+      "commands": 8,
+      "matched": 8,
+      "ordered_results_sha256": "b674e91a756ca8aa5927a695151fc864d5388ca6a088990b62345ddea7c8d231",
+      "timings_added": 0
+    }
+  },
+  "limits": "Reviewers used local material. New PR and main receipts and complete stage comparisons are still required. No elapsed time on the local fixture can qualify hosted speed, numerical acceptance or a production change.",
+  "simulated_reviews": 0,
+  "performance_acceptance": false,
+  "scientific_admission": false,
+  "qualifying_days": 0
+}

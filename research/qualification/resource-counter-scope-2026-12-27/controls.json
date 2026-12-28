@@ -1,0 +1,131 @@
+{
+  "baseline": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+  "candidate": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "local_binary_sha256": {
+    "baseline": "5079f46c5e9dd32c27a95b1501e27c7f5b14bfca39c996134a461e5118925505",
+    "candidate": "568a8ce361fb2d667dcd849c019ecc29bb01c33233b9c655c54291c98d3ec72d"
+  },
+  "hosted_workflow_sha256": "4ac4dbc7acaea926907a676bf01c8fc52cb0e09a4173e4e8c11be4711407a889",
+  "hosted_receipt_sha256": "7b6d4ae4e01753fdc6bab1272b2e7796171360db10205278e5a573ee2c24fd85",
+  "generator_sha256": "3ce3573a4e5e9962ee25f8e8e07d5bc0f2c10927f6770f57e986a50cf976a6ea",
+  "comparison_sha256": "ba52fc2a21a7b0636f4473cefccd2a1d033d4611e8f878e23b84694318e7bba1",
+  "reader_sha256": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749",
+  "hosted_run": 52150970522,
+  "independent_runner_blocks_added": 0,
+  "acceptance": false,
+  "production_change": false,
+  "scientific_admission": false,
+  "scope": "Read-only reproduction and synthetic perturbations of the existing diagnostic receipt writer. Rebuilt both binaries locally. Only the workload path moved. Timings, DHAT profiles and source records came from the earlier hosted run. No local timing or allocation estimate.",
+  "workload_reproduction_sha256": "43d18547a605899d017da736585311cfb3fe1ebe699f4401591f1ad935b52e69",
+  "replayed_wrapper_sha256": "07e33db0fa986287f6e29786febc13b41130eba7b94e36e15235a4a4ecb9557e",
+  "observations": [
+    {
+      "test": "unchanged",
+      "status": "passed",
+      "reason": null,
+      "delta": {
+        "allocated_bytes": -50503091,
+        "allocated_blocks": -1200268,
+        "global_peak_bytes": -17794880
+      },
+      "receipt": true,
+      "local_observation_sha256": "7b6d4ae4e01753fdc6bab1272b2e7796171360db10205278e5a573ee2c24fd85"
+    },
+    {
+      "test": "equal_heap_counters",
+      "status": "passed",
+      "reason": null,
+      "delta": {
+        "allocated_bytes": 0,
+        "allocated_blocks": 0,
+        "global_peak_bytes": 0
+      },
+      "receipt": true,
+      "local_observation_sha256": "93fb05fedad15a0eded2575675bd315fc663e819ac2079cec0b33218f4766943"
+    },
+    {
+      "test": "increased_allocated_bytes",
+      "status": "allocation_regression",
+      "reason": "detection allocation regression",
+      "delta": {
+        "allocated_bytes": 1,
+        "allocated_blocks": 0,
+        "global_peak_bytes": 0
+      },
+      "receipt": true,
+      "local_observation_sha256": "51425d69c3052f06aa8f55f31f4bb87123d32c7563fc8f47f5d603291ddd020d"
+    },
+    {
+      "test": "increased_allocated_blocks",
+      "status": "allocation_regression",
+      "reason": "detection allocation regression",
+      "delta": {
+        "allocated_bytes": 0,
+        "allocated_blocks": 1,
+        "global_peak_bytes": 0
+      },
+      "receipt": true,
+      "local_observation_sha256": "9b18ce34399488bf1e58f7d72e52d4787388d2db48a5c49f920d7c3520e48752"
+    },
+    {
+      "test": "increased_global_peak_bytes",
+      "status": "allocation_regression",
+      "reason": "detection allocation regression",
+      "delta": {
+        "allocated_bytes": 0,
+        "allocated_blocks": 0,
+        "global_peak_bytes": 1
+      },
+      "receipt": true,
+      "local_observation_sha256": "acd1c85cff17f9fdfc08fc094a2141ac2e2c717398d6df2cfdbc5de702c0592a"
+    },
+    {
+      "test": "missing_last_timing",
+      "status": "rejected",
+      "reason": "missing or linked diagnostic",
+      "receipt": false
+    },
+    {
+      "test": "omitted_pass",
+      "status": "rejected",
+      "reason": "unexpected detection inputs or runs",
+      "receipt": false
+    },
+    {
+      "test": "changed_candidate-100000-0/detection.tsv",
+      "status": "rejected",
+      "reason": "incorrect detection workload",
+      "receipt": false
+    },
+    {
+      "test": "changed_baseline-10000-0/background.tsv",
+      "status": "rejected",
+      "reason": "incorrect detection workload",
+      "receipt": false
+    },
+    {
+      "test": "changed_profile-10000/detection.tsv",
+      "status": "rejected",
+      "reason": "incorrect detection workload",
+      "receipt": false
+    },
+    {
+      "test": "changed_heap-next/background.tsv",
+      "status": "rejected",
+      "reason": "incorrect detection workload",
+      "receipt": false
+    },
+    {
+      "test": "unchanged",
+      "status": "passed",
+      "reason": null,
+      "delta": {
+        "allocated_bytes": -50503091,
+        "allocated_blocks": -1200268,
+        "global_peak_bytes": -17794880
+      },
+      "receipt": true,
+      "local_observation_sha256": "7b6d4ae4e01753fdc6bab1272b2e7796171360db10205278e5a573ee2c24fd85"
+    }
+  ]
+}

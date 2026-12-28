@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scope": "Local Python and serial command accounting only",
+  "source_patch_sha256": "65694087832be745b4204e3823b131fe447bc91b45941005ce571d6701d4fd90",
+  "reviews": [
+    {
+      "role": "R04",
+      "mode": "Independent static review",
+      "candidate": "ed0af58f6fa2f1827eafc230fc0f7ec2b9294ec52cc09ac71fddae58b22fbcc8",
+      "observations": [
+        "A command could pass with invalid waited-child counters.",
+        "A failed profile could suppress the aggregate receipt and imply an invented exception.",
+        "Logs from a failed exclusive creation could be attributed to the new run."
+      ],
+      "recheck": "8cae3d0f1400a066e6205a87edca322cd35d249d852ffd6047b8c67ac262f07f",
+      "result": "Cleared all three repairs. Clarified that the reaping check covers only the direct child."
+    },
+    {
+      "role": "R06",
+      "mode": "Independent static review",
+      "candidate": "fc477682d01102559063e1c54ab5e4d423318c953cfafb24e85a4283ad9dcd00",
+      "observations": [
+        "A whole-log byte read can reach the parent memory limit. An error during finalization could replace the earlier command failure."
+      ],
+      "recheck": "65694087832be745b4204e3823b131fe447bc91b45941005ce571d6701d4fd90",
+      "result": "Cleared descriptor-bound streaming, failure preservation and the timer boundary. Inspected supplied test evidence."
+    },
+    {
+      "role": "integrator",
+      "mode": "Local code execution using invented input",
+      "observations": [
+        "Delaying the log read altered measured runtime before moving the timer boundary.",
+        "An invalid counter or log cannot establish success. Tests retain the original exit, timeout or hold.",
+        "Changing the output path after exclusive open cannot change which file is hashed."
+      ]
+    }
+  ],
+  "limits": [
+    "The kernel test covers one host. Other file systems and collection timings can give different counters.",
+    "A prior measurement cannot establish the scope of a new version.",
+    "Hosted method qualification, device support and independent performance observations are separate."
+  ],
+  "performance_accepted": false,
+  "scientific_admission": false
+}

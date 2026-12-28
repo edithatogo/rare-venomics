@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scope": "supplement_to_frozen_window",
+  "as_of": "2026-12-28 11:44:17 UTC",
+  "prior": {
+    "path": "research/qualification/t07-evaluator-rollback-2026-12-27/window.json",
+    "sha256": "94e0eb9f1384fccba53da7a30c755ba31d332baaa4a3a3e31a71f8a4da0d3da6"
+  },
+  "repository": "edithatogo/limma-rust",
+  "repository_id": 1467383364,
+  "workflow": ".github/workflows/performance-qualification.yml",
+  "workflow_id": 460200785,
+  "cohort_job": 161703097917,
+  "assessment_job": 161703869651,
+  "assessment_status": "skipped",
+  "additional_schedule": {
+    "run_id": 52285606015,
+    "attempt": 1,
+    "event": "schedule",
+    "created_at": "2026-12-28T11:29:10Z",
+    "source": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+    "conclusion": "success",
+    "cohort_artifact": 18045214624,
+    "cohort_sha256": "0777e614e55955f5fdf7afe768f179106b12b18eacc4653d1ba9b8df4091f068",
+    "block_artifacts": [
+      {
+        "block": 0,
+        "job": 161698078563,
+        "artifact": 18047375543,
+        "sha256": "0a04fd55fe45c45e81e59d46a41d716808397703818e40ea3bdae64ec029e1b2",
+        "environment": "07ad99cb733d07839726ab488a49c26fd1ab94415d434fae706ac61d7ea6fd0d"
+      },
+      {
+        "block": 1,
+        "job": 161698078690,
+        "artifact": 18046218238,
+        "sha256": "3b6c823a42e20da17d950ef9f7184d657c3cc2f10cc8471ec7441ad194b9872e",
+        "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+      },
+      {
+        "block": 2,
+        "job": 161698078591,
+        "artifact": 18046321793,
+        "sha256": "9392ca1edc785f2dc7fcbaadd843c2f986a5dba4555efafaad564349ae0ad606",
+        "environment": "a3f44082bd3c9b4884ea07ebd4c7faad399eceda6c1c08b3753e03d099f9b7e0"
+      },
+      {
+        "block": 3,
+        "job": 161698078609,
+        "artifact": 18045424462,
+        "sha256": "29110f626d07a798051b8ca62e48f4377b49d2423950356958ff8592d3831e26",
+        "environment": "8cd686ae500976f71fd52aa67e91c71f4fef89ba20252dfe645fef66e1a6b731"
+      },
+      {
+        "block": 4,
+        "job": 161698078671,
+        "artifact": 18047526253,
+        "sha256": "0d4abcb022546f245484b34505ce30eee0212d9baa3a5c15085002bbb0babfcd",
+        "environment": "0e96f3d9f728578a28a6ed44bda0bd1628d37be78da359c27c7ef2f8dd8b4c9d"
+      },
+      {
+        "block": 5,
+        "job": 161698078698,
+        "artifact": 18046886536,
+        "sha256": "54862eb8a7da2f099fcafae159f4562dd3270472e8f8c02df607f260b92f8f3c",
+        "environment": "4b6655a2423430b4517748025f746d55ef85226cce42c89087c388123f15a244"
+      }
+    ],
+    "missing_blocks": [],
+    "changed_within_day": [
+      "cpu",
+      "kernel"
+    ],
+    "pairs_per_runtime": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "recomputed_blocks": 6,
+    "matched_evaluations": 48,
+    "matched_cohort_groups": 40,
+    "eligible_for_window": false,
+    "reason": "split_runtime"
+  },
+  "window": {
+    "anchor_run": 50607106263,
+    "anchor_source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+    "anchor_closure_available": false,
+    "scheduled_days": 9,
+    "failed_dates": 4,
+    "split_dates": 5,
+    "eligible_days": 0,
+    "remaining_dates": 5,
+    "minimum_qualifying_dates": 10,
+    "minimum_comparable_blocks": 6,
+    "scheduled_blocks": 52,
+    "diagnostic_push_blocks": 6,
+    "replayed_blocks_including_push": 58,
+    "verified_invocations_including_push": 3712,
+    "scheduled_assessment": "2027-01-03T03:17:00Z"
+  },
+  "new_measurements": 0,
+  "window_extension": false,
+  "final_assessment": false,
+  "performance_acceptance": false,
+  "scientific_admission": false
+}
