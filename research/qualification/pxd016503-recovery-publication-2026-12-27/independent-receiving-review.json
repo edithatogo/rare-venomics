@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_independent_review",
+  "status": "approved_actual_receiving",
+  "source_id": "PXD016503",
+  "reviewer": "/root/conductor_toxicology_evidence",
+  "reviewed_utc": "2026-12-28",
+  "source_bindings_sha256": "94f385b416e8882ab0774dffcc2fde91c4d3353377c57aa546b5bf0874a894b7",
+  "contract_sha256": "ad1f2f0cd8b158aff299e5c3d279c1285aa2e1fae022ef7c023be66debb890a4",
+  "approved_projection_sha256": "1b76f28d24d96fefb1df895df89c4596fbc58073e56149233375744e55e35dff",
+  "approved_projection_bytes": 23490,
+  "review_scope": "Historical byte provenance only. Reconstructed all 23,490 canonical bytes and matched the 12 jobs, upload records and retained members to the same revision. All 31 members agreed. The 18 earlier observations, the failed attempt for slot 5 and the initial failure add no credit. Count one companion separately.",
+  "assurance": {
+    "reviewer": "/root/conductor_assurance_evidence",
+    "status": "cleared_historical_projection",
+    "scope": "Reconstructed the same eight fields and verified all 14 source bindings, 12 upload traces, 31 members and 19 excluded observations. Require an exact digest for the final envelope, including the earlier failures and contract. Keep the original receiver binding."
+  },
+  "limits": "Both assessments are independent, read-only agent reviews of retained evidence. They share a model family. The integrator separately checked GitHub. Neither reviewer contacted providers or rehashed original payloads. The technical decision confers no public copy, disclosure, content, deposit completeness, scientific or clinical approval.",
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false,
+  "public_copy_approved": false
+}

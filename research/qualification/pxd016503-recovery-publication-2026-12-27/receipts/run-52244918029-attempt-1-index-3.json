@@ -1,0 +1,3241 @@
+{
+  "companion_qualification": {
+    "computed_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+    "contents_reviewed": false,
+    "contract_sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "declared_bytes": 1330,
+    "declared_md5_matches": true,
+    "disclosure_approved": false,
+    "download_attempted": true,
+    "file_bytes_at_cleanup": 1330,
+    "full_source_backup_complete": false,
+    "observed_bytes": 1330,
+    "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+    "opaque_object_id": "33d6502b96d380e6e1045d067599d59a5104f3994fc71d167c8b2cd477117662",
+    "publication": false,
+    "scientific_admission": false,
+    "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+    "source_checksum_algorithm": "MD5",
+    "source_file_credit": 0,
+    "source_id": "PXD016503",
+    "source_selection_verified": true,
+    "status": "qualified",
+    "temporary_object_removed": true,
+    "transfer_attempts": [
+      {
+        "number": 1,
+        "received_bytes": 1330
+      }
+    ],
+    "transferred_bytes": 1330
+  },
+  "complete_primary_response_count": 7,
+  "completed_at_utc": "2026-12-28T07:08:34.810360+00:00",
+  "filename_and_locations_disclosed": false,
+  "full_source_backup_complete": false,
+  "inventory_id": "envenomation-fixed-source-metadata-2026-12-19",
+  "native_exit_code": 0,
+  "native_registry_sha256": "290126fd6b0087d54432b755213cab45fbdcf6a63ee4afd0277f1af507389ab1",
+  "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "native_timed_out": false,
+  "not_enumerated_source_count": 11,
+  "provider_errors_disclosed": false,
+  "publication": false,
+  "pxd016503_recovery": {
+    "attempts": [
+      {
+        "computed_sha1": "5cda35d8f18784257e71aae39740652bc073bf37",
+        "declared_bytes": 60689752,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 60689752,
+        "observed_sha256": "422cfbbe260589ded48e128e196d4d78696854e9e08f348331dbb2a8458885f3",
+        "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 52581,
+            "number": 1,
+            "outcome": "complete",
+            "received_bytes": 60689752,
+            "response_content_length": 60689752,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 60689752
+      }
+    ],
+    "contents_reviewed": false,
+    "contract_sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "data_contract_sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "disclosure_approved": false,
+    "full_source_backup_complete": false,
+    "indexed_objects": 12,
+    "object_index": 3,
+    "provider_checksum_algorithm_explicit": false,
+    "publication": false,
+    "qualified_bytes": 60689752,
+    "qualified_count": 1,
+    "record_type": "fixed_pxd016503_object_recovery",
+    "scientific_admission": false,
+    "selected_count": 1,
+    "source_id": "PXD016503",
+    "status": "qualified"
+  },
+  "raw_metadata_cleanup_complete": true,
+  "records": [
+    {
+      "accessions": [
+        "S-EPMC6563188"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PMC6563188",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "S-EPMC8618272"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PMC8618272",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "PXD041548"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d77afff516b550079cf402bc5a51d74ed294339ea5f7b4ec4909736dceb7cba2",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ab7b641543b442f7f07683e9a3430b3416ffa44c4d53fd22e0a86efee5e1845c",
+          "source_size_bytes": 978473081
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "977600bb0efea9bc51bcf5fdcd828057a7b0f126ca0a0cf82a64e021d5313af5",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "05e15bb5fb0800de613b1d9814ee2346ac465957d1e5a5e1671b50a07cffd4fb",
+          "source_size_bytes": 913446451
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e6d10636233b1a8295332d01eac835ce2d29397a9deef2c5cfadaeb648f384cd",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0e5638402614860a84acedece197f3b074649973298a0e6fc98489c10cccdd54",
+          "source_size_bytes": 887984705
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "04a8487397af02e6e26650237d1e60bf5cb386afd3b2afde7bcc81a8ea8c53e7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "99d25eee21668bc14a797223dc1371f8cbdc3a2f6948f572ed9365d2a9e7ec85",
+          "source_size_bytes": 917308939
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5f194f02c7a7d3a50662d6aa5cbcf42be064647b81b348c6207d075a623ef00d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "fff05099cad45c7dd1b340b26ddefacf21d88b2d1b7b2a790ecb12a17999df9d",
+          "source_size_bytes": 894106375
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3f4a3e7e79c3a6098587d52c76cc533dc80e8947bcab925b8d47da8b427ae7fe",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ede1584c80c573a72ffcdef8f3dfbb02cc4ade9aacd566b894b16aa9ffa80f20",
+          "source_size_bytes": 890477875
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0ffa7038051a90a017e93374a171e47a047aae4b7dadd90be5877096b173af73",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e6e20ed91391e1fc283bd4e05b5906c348d1402df3e666f3ef5f5f84bbf25445",
+          "source_size_bytes": 839154200
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1731073f2ab9cec215a22ea0b81f75acdc66d1a120797ed8bf18bdc414c6c5e3",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "02f6d96f2d328ad4023c4672b4e7c1bdfdb4fd3bb2582e649255d7c61134003f",
+          "source_size_bytes": 799353765
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d7cd78928e5eeecd50c71ffb43a5d81276ea8d4bbf34514121be6a4f71d4df9b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "032cd1c50ef3a7e987e9c794d41463b965c919d42fb09c56aa7dc80175d12c9b",
+          "source_size_bytes": 901382232
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "94a7f1710e9687085f74c16d60f6d4c991ec1d0ec651737607a7f2fd018b3f5d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "31a0a21ede55db3a63f571af394b63a8e8234014e5c408f9c9a4c300c4fec062",
+          "source_size_bytes": 900977664
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5159b74a262be69203be31c4f249eeb9bb5f12e08c801af9be19a731f127e774",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "83a3436f09218db1ed9156346d85a6fb09df163c38fe3ac100b58df0f142c448",
+          "source_size_bytes": 893057639
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1be8f2f9ce383da4874bc908ae2d3f6c817cd550ca9232d2af3a7245dca51825",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d5623baec0aa898d344d3bc2c4cf0748df5c2f138e70642020eb9d8c0636383c",
+          "source_size_bytes": 827659332
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5b3613bf91086f20455e11d4ec33adc9968067c7e53d30efd3e3ba95b8da81d6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ec5dc57c50626775a626fe02815777d092e6f174f349824de46c14edc7122f70",
+          "source_size_bytes": 823444884
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "70b05a748486d8fd9fbbe6a380076f919464f28fa76bf88208fafdf838eae46c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "31f2b2389b7fc90482ad19ef089bb4bebb731c1371f2ffde6e829e99c7aba20d",
+          "source_size_bytes": 21493014
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c22eabae01add7012130dc7f8aa27e91719b93153ac084c4cb393a95620bd451",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "fe9ecd4c33e854a32c2e4f7bce42408f5d180724a5312e1ac98c5cf1924e6c73",
+          "source_size_bytes": 913965352
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0a5d3e86d08331b13e60857987c093f75d0226f9d0c191601d9948e7983725aa",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9bb08e9fdf967c0a7fc7156fb1f8ec08ea71527c151ad0a265af3a80e02212b7",
+          "source_size_bytes": 892961555
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "eaeb06809463a4ceba3ba87e08893782e104e984117aa834f28ffcaedbea1d27",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "393476e0e7e5ec014d937c6a7aeeddf6f20dd2248a8aea73ed948b42e9f20541",
+          "source_size_bytes": 872014522
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6e14ad791b2430df6bc36f6c31f417b16a41f2f0de8e2577ba4c159041db3b6e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5807be097afc3d10248af4ccd3b19b878df4d5ac5ad90ada291b245683f6acb0",
+          "source_size_bytes": 894636158
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b7eea07b4b90f41b3572f7e2d065ea10c8db2c0097f507973048280e3529d776",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e918cb99d2813a42b881993c3204ac154954cb8304d41dfdb40bbd8998e3e870",
+          "source_size_bytes": 833988259
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f339d658d4e64ea843bb074127696c92c735a472a41cfa2675bc9e638cc77fbf",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "90545e128e815f7e140d44896d936d0e8038bf1d540bd10ca7df6cbcc94ef5c5",
+          "source_size_bytes": 836909044
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "cc3d26897e062c03436f7adc4401be0be45b4fa2758822cf5a4edcca6c7f22d7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "58d1814e2ce5de3f62bb587ba6494f58afc53ba499b4607295abd3a3e8234703",
+          "source_size_bytes": 821011606
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6c22fd354aedc224febd6971d260913ce1d807296e202f7876a28ea65c4aaf4e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "aee5dfd5862ff8106b37ae0480bf1d8d30f4539003d3992088d6dc5a31e43a3c",
+          "source_size_bytes": 865071217
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3b1d314e7e3d31986141aff655ca2543bce51bcf5f6080acf72db132b9608f50",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "2fb3e4e888315874077cfba6c0ab4f12b99e342794844a797132b3c5a07be48d",
+          "source_size_bytes": 810598026
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "91a16a7c0f7f60ccb29baff4f73890cbff67d9b86e8c3a48a4b0ec00547a5845",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5f474acf6f556599bb96434af0a30bc79f668550e9eab7c474fe7c7aa10b0a96",
+          "source_size_bytes": 862009266
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "cbceb0e9eb0efe21d23dc4718096202427b78c37f535d48229d146f78925980e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "4823e6d28903e71411501b74088932bdd3d8f6ea5100381774901b6a94752e8a",
+          "source_size_bytes": 788126919
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7e1659164cd99898d46a332af883660526c1957a77fbdf17e7a9477e3c111814",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "08d79b78370c759e0c2a9608ef52b1d4dcf396de7ae445834f7301fc28736cba",
+          "source_size_bytes": 896684741
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d1c488d6ae9305d9299bd46d128db0e7ac1ce89804c7b5a2c75da48e8a73a574",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "1d17a0a03bd3705a0a8726d40be696fe783a5e6bfbd43063893e21c9a3357500",
+          "source_size_bytes": 879139551
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "38fefc5041d25cc3138518dbd061e6a4519c95a2a57070baa1d59387dbd3ac50",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "65d174ffd2aeee6e73903f6b47449ba9fa566a03302c8e6178f254840692658d",
+          "source_size_bytes": 890509783
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7a5ebe57130111a76b3dc131f42fb431a87fe60efac2e4130ea19d508e40f359",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3059d64ab12b0103f3c03141547bcb23f64e6f0a5512eb5733c77752686de3e1",
+          "source_size_bytes": 879839103
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b001ce1c87bd7c42f85a0747d75f59b5071c2e2cd948d4069970c395d5b69576",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "aaef59dfe3f36280eb3a6aa5d1d73b02a77dee3a5ff00f87dd9688a0fe032791",
+          "source_size_bytes": 827064814
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ec40eaaacae54a45aa5e2a8b375013507367cc2d0aa806954c8c30852bf69f3d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "967e12834279037d37ec8bc25f51cc891fa946973469e91b12c2c926836a1853",
+          "source_size_bytes": 891861469
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "42a7068a9c8bb579aa67225a7d5c9e75f7c57b788646bdf0f969c59e783c0d63",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "621d886557bb9c55ba8e91457aa06a53ca286378b8d9e95e870c41a079dc0b36",
+          "source_size_bytes": 864935253
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c4d8809262e93f8c86336d2b9b84c2fff4efb7f224615f44006a07ce6c2e418d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "557c50c835eba931601bc2a0465eac49ee9fe5d888e2225c1617c428618d9af4",
+          "source_size_bytes": 901998553
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "858db1de79cfc2c5fd4a64f1923997a660e03b739ff418539452403e17e5d5f6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9e369c285221e7eb36e77e818780a181356419494c9e869bfbe352eef8dbcf96",
+          "source_size_bytes": 894364951
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e5b0b9a2d92c29e120155a86773ca9bcbd8a2c673fd19fd47cea98197c09b00c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "f53146ab21a5ec97dde32e070a1b3bfeac8632546fa4ad1b148a381a745ba90c",
+          "source_size_bytes": 905790341
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3f1ce13f138b4a257ad73a5e6505017bd71bee32f95bf21ceca86700e1f9cb77",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "965a62c2be5029e3765c6945eb8af339560f30fcb6cc2723ebb29107778d02b3",
+          "source_size_bytes": 870676384
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "bb07375d0f0fb2393ceb3f423881d87cb72d304247d9c974567066206822d54c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "bd824ff62d68e0bb44438218fac324fa56f08e6efaf84a981947d6bb19e01691",
+          "source_size_bytes": 895191531
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1f1df4233906c0de7bdddae7da854154d9dac1f1cfd12c2059c7e57bb90dc42b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7060fa379de1aff8a0a5991b3ff7a033ef539cba13cee54676237e907ce57f9e",
+          "source_size_bytes": 1000677733
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "214435296e1d1540e154dee35a3b340a60a666fa77ee723cf119efa997890151",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d8b5b83bbed303dcabe8bc4153038883d88fb8043d4b634e3b81dd98cb093af9",
+          "source_size_bytes": 890012183
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6f4244c8e78a7d030c91410e9b71ab1f90b5de0f7d9d020e59330efa647e10c0",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9a59813e5fceda2fd8b417f80262075562a5bbe4f7301122071ef94ea83ae3f3",
+          "source_size_bytes": 911108795
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a32d394c672a180cff8173909e4fafec7c56997b8a76c19dcc0f37d62568cb99",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e5a7b16b5057d48de4505486c8363f3faf725fac276a80f3f0d954b7c8821b5a",
+          "source_size_bytes": 893262873
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "15084a940a9c4eb8e5b59fee6209d8f355430f01163b7228ab4244f9048f5462",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b003772e8b4fc201956d8e3c27230651ce01cb745bd8227f6c4cafc382afdd42",
+          "source_size_bytes": 904229526
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8d77b83829e58c8b57b63fd8ec90613c581110a769ce77d82f61588176ce0b77",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "38a90433fcd5ad3e1d1cf785f7b6f98a4505c8164c26807d5e77b94a4f2db16f",
+          "source_size_bytes": 874438623
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "983d605ef765f69a4352e57889c982ff4109f744f5f3bb21ade837d6aac835a3",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "da7a132158704ca35cbfa49d24c511b8e0c5aa6e4708e9c8dd46956a13c0d4b0",
+          "source_size_bytes": 888540459
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1a72400252612d3ed46a0c19102fae0c53424be5b58154a403cc44fd9c94ae5b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "44596592bb32103d0e06e3af27cb9036ba7c46b763b9751aedf88323c558732b",
+          "source_size_bytes": 886211502
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9d1a0a8a333a4ac19bb99a8eaaa9ff33735e388b9c1dc2b2d08856fc24813454",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "85f9d23be8d1f974bb9a9bb14f913082e03dd2256e7d90a06ea25168517c088c",
+          "source_size_bytes": 818269611
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0c9f70f899d8f36fdfcb82130012eca0da0dc8b776e9ae184406980367f1c95c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7171502a8b1e972579b2d3015db2d288a3c05d0aecf40ccf4266bcc9f8151ea2",
+          "source_size_bytes": 899429234
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "46fa4445abad3ae1133f66e68533de7aaf2fe926a5b977c025e84241009f688f",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d56130cea03166724a169192322147483188cdc4ce23f8b579514467f733988c",
+          "source_size_bytes": 926400651
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "add53491842b716e1d0c9c61a789a59e084997097c85cf2751a1d03a31e8d0f0",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "da68cb459db3cb15d3b0f0ab035436c483c789f18bbfceb05b4fe59e8a392a2c",
+          "source_size_bytes": 809960533
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8deb7166df4e9c9c585965ab672503a39c744277614f1bfcf9b07df14012c3cf",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "fd3d08b4de6d9a05afb522a5e0224a741a03ee5a35d0d7dada67670524636b00",
+          "source_size_bytes": 911898812
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "da8450a3e26e1ab83a9e9e3c86a3a8312be7e52e59a38be378f76518b89d2e49",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0fb17244f74d9f15bc76606d0c6b0fca807d5d01b4ed531658487e785e3d9da1",
+          "source_size_bytes": 825305768
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "efcec5b015d770ac9659bb19547d97a963ddbfecde32951475ccee72c0c40b13",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3ca1942cb91ac6e42aba7bf8bf617892c2f098589f40252a407eaa74a8eabec6",
+          "source_size_bytes": 905807868
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "36dd926576a5a22fb19ab64990c99f9c0bc0efbfe8ee6dca86ed5f434ecaeaa5",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "6b234d656c86ab55f01aa7088c79894f26d2141c1ffc12a38f5686964cad2d94",
+          "source_size_bytes": 903117375
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7be03c3ccf0fa2844f7ec0164c764805d44d7d10b2fe294889876dffb04c393f",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "24cfc20a9a1291c6978e83dd4c36a43280c553453797bd990a2e04eb8137feb5",
+          "source_size_bytes": 829352823
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f482bc5efb4967443ecf955059948536dbe695447fae9fa93f6e849a9ac5803d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "98b7654d4437bf277deaed315ca48e55ce2c249223277e64de5fd27d0d398e45",
+          "source_size_bytes": 896929248
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a981185a29d4f4e152a014c3b9da3de219af8beb421a2ec12ddbb30e75476dc1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "1db439c85486bf0e6276b19edc603e80619c15faab41f719595f3d783b8c2a90",
+          "source_size_bytes": 813091326
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "496e4bb062743951e22a1d7721fe22930b1cb740b487689ef55c1a1bbccb291b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7c1f8ac3655d6e226c8265574af20d2c012b7c24511dcb57adc3f9bde19f52b5",
+          "source_size_bytes": 888700790
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "69a29345cd2ba0d2fe7a6073aea9a6872495fb9d420dc1273d2eb189d33dbbdd",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8dfebc8ae41ea01ec3681ed24231f05dbd71616e27f4988c085619611c19debb",
+          "source_size_bytes": 983828764
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e19c80b828ecd14d853fc6fdd7b34a3ac7a1782944bde98acf4a7ab42c8e3d36",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "f7f881e16bf00fe8a734497b29f444efd672d1e03723e49187367a597cf0d09b",
+          "source_size_bytes": 866113900
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "69b4f4ed7a51a85d1d922fce2297dc459aaa0877355543c7be150294cb4640b5",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "51eea4c3e55c7c69b95781fedf139f8329b689c9115940039208881ee9845fb0",
+          "source_size_bytes": 950692334
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2ca881ac56aaebdd8142532fd22c04fcaa27b7d220e781e078f67f9bc802bb9c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "31faff710d61381117a70eb867ef153e7b89fccc34f192029ac80d908b5030cb",
+          "source_size_bytes": 795058297
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "2885ef97ac77b4cddd8402a8aec168284d7b0715ee3266d7c6c8af33bfdbe006",
+          "size_bytes": 10300,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD041548"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+          "size_bytes": 69272,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD041548/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2024-03-18",
+        "submissionDate": "2023-04-14"
+      },
+      "source_file_count": 61,
+      "source_id": "PXD041548",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PRJNA855360",
+        "SRP384752",
+        "SAMN29490060"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PRJNA855360",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "MTBLS9306"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "MTBLS9306",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "MTBLS5430"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "MTBLS5430",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PMC8473211",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "MSV000089455"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PMC9503785",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "10.1021/pr101208f",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "PXD016503"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+          "source_checksum": "dbbc5351e267463be7c3caefe67d80921244363a",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+          "source_size_bytes": 270146282
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+          "source_checksum": "7b5594d9bca65c16f32b6743938102dc3637667c",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+          "source_size_bytes": 251352395
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+          "source_checksum": "0a3bc8baac0389bd221f23fe1b5730d7d6b12e9a",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+          "source_size_bytes": 256607913
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+          "source_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+          "source_size_bytes": 60689752
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+          "source_checksum": "1ea2d421b3bedd850742156c802211adc51c82dd",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+          "source_size_bytes": 279922303
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+          "source_checksum": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+          "source_size_bytes": 251745202
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+          "source_checksum": "770db15202fa9a91279a9f447f65ace9907be382",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+          "source_size_bytes": 58093516
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+          "source_checksum": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+          "source_size_bytes": 269869156
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+          "source_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+          "source_size_bytes": 42456534
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+          "source_checksum": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+          "source_size_bytes": 49817573
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+          "source_checksum": "f1fad39d950315a5316f7ced89c0bf2e63d4fc4b",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+          "source_size_bytes": 64821287
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+          "source_checksum": "b0286bf046d8817ad2d20400cbd1d1fbc882da3a",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+          "source_size_bytes": 44533352
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "e7b9fee94d405b4e14bcadb08ebab95a9b8631fefa7253547abf7935ec737842",
+          "size_bytes": 5541,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "c4f46837c3d20b50c8c317df801e334725f13ac4c5194a684db2eeea122ca14b",
+          "size_bytes": 13597,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD016503/files/all"
+        }
+      ],
+      "payloads_downloaded": true,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2020-02-17",
+        "submissionDate": "2019-11-28"
+      },
+      "source_file_count": 12,
+      "source_id": "PXD016503",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PXD021561"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f24f3738f62441424d98393913d4dfe27059d80c3e6a1d9ab11426cff5a0d5bc",
+          "source_checksum": "a766207bb78d6db1bdf3b6062513eae645067cae",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "e80758f12afc610f389258387084ef3091d59ff8d0cd3d2d54e4d22597f21660",
+          "source_size_bytes": 2459748
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ace3334f54904d3fa034e8910d313e30d74eb2a49cee8f45b2b7167f0f63af58",
+          "source_checksum": "33c13943cbcf54191e41a8601eb98e678bc65741",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "70ba3fb1e207a701b527abb39ef2241db7f20065bb5fddd257082c13fc1f4c9c",
+          "source_size_bytes": 270963
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "bcbd089f79c6121501b5d3f8b314dc204af9185f1d3428ce73b752164d853e97",
+          "source_checksum": "4efa41785112d730c46406f74fc7fd82dbda48b6",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e989bd69c0bb2e86c9a470016992eb5b8e1df9b1ac27b225e9b2c3980b22bbd7",
+          "source_size_bytes": 168591996
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ac24e77f237753c6077e72d92f36bc3d6613c9ace320da217aae55082bc0dfd0",
+          "source_checksum": "8db016d1b464c64e1fdd1a7215659a09c94f49b2",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "67f2f9874a4b139bed6239de92226ae723c9d13f808509e44db42d462de07638",
+          "source_size_bytes": 164800232
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8a0fa462cf8827d24a90994461322d993200fb6ac56c6fab3656d14d75a5b02d",
+          "source_checksum": "69db9e21881c8c950c2c844a38ec307a1536e6a3",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9f2cf678bd5615f953f407d76e56815325f2e053c099ca056fcfb47d9445832d",
+          "source_size_bytes": 196452844
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2ad6d4787c2cffc40bd993ef8ad74211051d2c0d4f55478b8c485b9ffb47bbbd",
+          "source_checksum": "ed13591765d01c369c1d10e0be3e68a478b362a7",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "9d4e9dcaeb1542fbda27a81e0d18cc75b2f576af849fffb501b6837e2e6738ab",
+          "source_size_bytes": 163005614
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3a7963071bec72031c141e2fb620e59dbf9412d2422bd91929aa1ba1db5f5fbe",
+          "source_checksum": "5f45650593d66caf6692884b51b8ae4e3a6f40ff",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5b3e8e43536b50b11918bc955c2600c80f3338323c414bffcf2701a3e897b13f",
+          "source_size_bytes": 530636432
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ea98974e2813322239bc1929caf7fef9aa950c5590ba1d9a7ba09f50ced45b17",
+          "source_checksum": "7c886f5de91ef453863ad690b8661773dadafbfd",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "0666f9198ce8ba513ff52f9ed6d60cf9157a335cb0f9c889622fe1d00d00df65",
+          "source_size_bytes": 364332
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "056dc3e17d1c8ac97ed197e752fe1265c69f5b70caa2365ee5414365fb2596e3",
+          "source_checksum": "43caf4a68be5ff41c008096526a63876a86442c8",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "c515b79141d6c5cc2cefaa32ad122b9b9fb7cf3023772b767eee600eb37e53e4",
+          "source_size_bytes": 347635010
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "41814dcbac286af2e5dce18ad76e815713dd73c066f84912fd31231f00c26c0b",
+          "source_checksum": "a5018614505dc6b7be61e3e9a2e16124efa8a3a5",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "556188eb1015b8edaedf17295fd03f896efb2b3d7564aa6739061744d11da8eb",
+          "source_size_bytes": 390303
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e1b907e5915253d0931a6bb401417e2731ce31fec2d7cd658da8bd84f2b9ad58",
+          "source_checksum": "7a76fb198db0d5902af74986244c269cbd7fd277",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e8f7bbe435ea1f2d614fa263c334d7c8eafe8a7d0bab01787be45d70f67755b7",
+          "source_size_bytes": 268895976
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2b0f47ee89145610545f47a91026cadc7604a6a7d955892bd2d535435b57cf69",
+          "source_checksum": "1e1ad113eadfe6cd92cd6c9af87ec2a300f145b6",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "522b3c8f86b660564e70f4b86fa91bce0d76b0a4b7b8cfbefdf0e1b0cec4557f",
+          "source_size_bytes": 9989
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "92cd0613220d7e54bfa27b92409f7955d42ebd3a6ce77967a4d91c81ebd67608",
+          "source_checksum": "834c708be66715cdb1ead021fdebcd218f1c45e1",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3c18ccda924a1374b1e77b24761eddf1c8a34b8f12076b5155ef73130c8c3474",
+          "source_size_bytes": 216111588
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c69f3fcbff86fb334b721ad23d4c887ca1c4986a847247f4a0076a50a2cdb4a0",
+          "source_checksum": "c1ce750e7d794d9c4473d76b64e3bbe6253d784b",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "2277959475f3cf7eb082dc0b1900b564764c3b8fac19dab093dcb850c2e5cf62",
+          "source_size_bytes": 239715546
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1b69e1d08094757a41b8a38c42b94f65714a062b6d6b9e492fcfd2612cb2053b",
+          "source_checksum": "6049d1a116f42465b62f56b38af20de079389a4a",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "d9c02560f6526d513f84972255e1aab5d864e5dc5a85d5dd813fe69652897072",
+          "source_size_bytes": 2975931
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f27987f908c6710ca928d8b04f75e656b63908fb4a2ec0152497ec6645c0dec5",
+          "source_checksum": "d17790e9a5a63ae389729242c62c67346b64dab2",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "307687f3bc1a7761e2435680f715c17875827289b5674cf038b535c662dbc9c7",
+          "source_size_bytes": 758942
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "55bddf972fabba2e8155cb31c012e75ffaa87c14c5260dd39309adc61f9b7eff",
+          "source_checksum": "9bb38853fb7429dd8eaed6ce5fefcf9375125bfb",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5fd1a792efb4b517d866685ecdc57d21d3b8b08da1a1c5432a7721d8ef3d7c56",
+          "source_size_bytes": 153895066
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "835b2c0a9622aadae15c7b152fe94423e4404c4ee8cb100f29073cdb749bf6e1",
+          "source_checksum": "2f84fc2798f7cbe26a00290e8af8d19c51d0b046",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "907ef30ca50be65a0251994791fab2968451d79eb415eae0babad395262388ac",
+          "source_size_bytes": 4247029
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "dd34c27630394003e23bc637540e7cf83cdb2f5334a6af973438d86ef9a45c96",
+          "source_checksum": "8e239d96cf5950317b7026ace72bdcbb82ad4e30",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e4d7a07bddf0d0c21f473c50e7b85a4f7580f0221baf174a07d7530b42edf7ca",
+          "source_size_bytes": 512548362
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2840800bf31fcb2c865cb248a5e544c87d091f46cd5ea6821934d317985f7ed7",
+          "source_checksum": "55fed5f2ad5611f30f016140debe3be5381d0b0c",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "c355b606a739312653ae8b26ab65cc19050ade2d1fe036aeb354ff8174a75193",
+          "source_size_bytes": 159221336
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c32474400a3d05cdedcb0d65fcfcee6e3f71b6d4a2029eb4c43d553bce626658",
+          "source_checksum": "06743a10d94f22c84f9791a0d6c471703c32c43d",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5e19c764ede21fdfeeb598cf40297d8d7acc605a2546a6729d8317aa4f0bd4a2",
+          "source_size_bytes": 156888856
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "24d03e6d43804f87cd04e984a2465d8f4ce8fbe1a21f7319dab4f6c48b77dd42",
+          "source_checksum": "ea8b86988a8c90b8d2660bd4ba6ac079308e4a63",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e8bed5c1727fe3befb5f42067f556c54f21309d89ccb62636d6a3275b38308b6",
+          "source_size_bytes": 142878330
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e607da4b6733a19ddc0bd10dba79ebdbe71fa54cffdeb678a71f22ded17e27cd",
+          "source_checksum": "12a69017802928d16e260b3ead151c164299ab19",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b1f7055d705177464f235f3eb9e7fa366cbfd305579bb0282c18d4123b1a273e",
+          "source_size_bytes": 215781258
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0b0329b5aa607a2580571f603d30a5ff7115d92cf2f5bc08aa0b90940b7b139a",
+          "source_checksum": "1e8f74f7ee571e3694069274ec5d143dc8bd283f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a85dd736ea6f470395eb1fa9f063975de409dbcfd29ca76002dffd92f14f160c",
+          "source_size_bytes": 315161788
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b8da6ea22331059a0028716ceca00af36deef3254b8191953a244e828cc73229",
+          "source_checksum": "9a04910d389692488defb413f954fc4caffc4d0d",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "aa5cfd54b1cb261525b6ca0198cca79524fafa58868197f9be0beb956b080bf8",
+          "source_size_bytes": 430965154
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3fdbb6f06448cc3dcf992f2abc69f5f50e464c6680181f8abeeeaf3b6fa36222",
+          "source_checksum": "62b57560c99ab3c7fcb03957ffd454b9db98d4b8",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "aaa222a54953af812943ae2c68ca91bf74d027eb1d80ead65855841939661975",
+          "source_size_bytes": 207208878
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1f1521d08057bf5efbc6bf6c0ded70e4378f4b6e392a1c1f7573e6a7cacc3ed7",
+          "source_checksum": "da912ff25f65bade2cadf899be70338bf9140b8e",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8fb0ee6f9eb9bb4fba2ceb000620e4b5962f4fb736279478f31d6da863206a92",
+          "source_size_bytes": 155191734
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6cfa7820aa364cbfdad8f5d760f26cdbc101a751d9a41f9ff8c949fe48ad273d",
+          "source_checksum": "362dcdb796af3e38fc0f5ef3302e9606b78f9412",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "6b9cd522ce686dc73f583cd41067b163e4756b78ebeac13f1df8b21142201743",
+          "source_size_bytes": 166761862
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "dccd8ffee2e626a7ba541b4ff2effeeedb16c7c5185082865f5a141a84e22182",
+          "source_checksum": "2c4fa216fe2cefd80c60beb93ef16adac2a77983",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "616316a763600be48b74012da2e53df12aa110fc6da58eff6fe07a0ddd7a886f",
+          "source_size_bytes": 537669
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8655ecb8ae585a7417c67b5fdbc8a11c0e8ac351934350aa34bfb76b0e267223",
+          "source_checksum": "1f49df3de7433ffcd08250af1454db4648c9620f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "3dff1feb158b4d0e6522e91782233c7c93861e0a082ec43618e22533e6c85d33",
+          "source_size_bytes": 165016
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c8d0fea93e20132a835d8176e68e3f1378fcbe907f0e53702335ee3e5e69bf11",
+          "source_checksum": "b646ca8975f5260f21b3279efb3810b3d84b204f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5f19c2ba0ed08a4fbf2ed8edeef3d4fe4536cf9b9c20481a04187d9e03a09d93",
+          "source_size_bytes": 401136910
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "86ca64806a0101903f849d4d94b7ef6e91095481b36b33b9d576f2ad53ea163d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "EXPERIMENTAL DESIGN",
+          "source_record_sha256": "b73f33378c4ccca0d51b84ebf6a2ec3ec0d8c6ce461b8ab2adb39b22e4741a6c",
+          "source_size_bytes": 20526
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "babab0d6a9569dc7886ea5a5dce360c0029e667aea57c926bc02a6c28f3ecfe1",
+          "size_bytes": 6036,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "170f6d2e2656ba9e0d16922205fbe66c1579ca8919c1656ce9ad2aab61b91dcb",
+          "size_bytes": 37512,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021561/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2021-01-13",
+        "submissionDate": "2020-09-18"
+      },
+      "source_file_count": 32,
+      "source_id": "PXD021561",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PXD021060"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "66fbb980e6d88ba2ba3c6fe151d01ef96a43b54028da1b5ab740d8fc51354bab",
+          "source_checksum": "db88ecd3ce2e729fe1303cf2e68caf651c718979",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5c3da8681e325725c0b2e9b0696351a2e9fcbf0a6543324a387c112e01cfd7ed",
+          "source_size_bytes": 695759279
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9802599803f6a340c2a5c224a8bf6ce6513b53a24a3a4c36c16068e6cbe3c5e1",
+          "source_checksum": "4e1ce8daa0229d62bc7ff1f30e5195dafdf99e4b",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "07ecb4b72b3d34acce5e60544152d3a9b4172ac0cdfac3e357654dc94302605e",
+          "source_size_bytes": 1124750431
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6f158e84e21a3cafa3049adc16c44b148f96b25cbba82a7c0f8205c3a7b82d9f",
+          "source_checksum": "f998142df23274331337efa8fcd6eab7f602d7be",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "3a3efa1d4cbce7cfca34df2ccabb654aa62223991d7f1b46f0015422504286a0",
+          "source_size_bytes": 1302005
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b9ecc8d70819412e63560b689447ca6aa055aff1d26068bc8c8b75730e09a4a9",
+          "source_checksum": "25d5f177e7fa6643fbf4a86d3b70d70a9e0f1b9c",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "86fb0a81d6a5da1164fff79655759652c8c387f1ce139fe1ef1e37f7f20e922f",
+          "source_size_bytes": 591756643
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ee250d3f08b6242b53c0e1eda269f8e9248a8b20e0b3c6c86d84ee24425b7986",
+          "source_checksum": "d87b2e51ef7b80345da38c7f8103026ed988fd46",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "034f7726422f508834ac77080e7dc7c9df5db54fa95a6961f121aae66e0e5f79",
+          "source_size_bytes": 927895269
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "367dfa54514c4cf7c524d84786e492b0ae8fb4eca51e7bd9498cdc786657e694",
+          "source_checksum": "0d9e8fa9dbc58a039d326f7eff6154f6336f2a88",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "488fad82ea1f09133419d3e7752828e5d38c8832aa24bbbd444c1364318836ae",
+          "source_size_bytes": 839000015
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "fa2da517543e956c1ff14b4b5c199f5540721bba3a937f29c7072f67b8fe7702",
+          "source_checksum": "2bd18ead4505efea947875344af70a0898f29a16",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b8525accbc357158b635d3b07d51e9f8e3ceb273393a392d1e630fd3992fbcec",
+          "source_size_bytes": 747802764
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f08132776df66c9e9bbe275e5c9c288090d0a4724cfec03d91157716228cacd6",
+          "source_checksum": "8bc47426fcb443230b4c065481459cffb7901e59",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "46bc3aaff1271499321c025251b24e45d84265ae9656e53eb56ea08621bbf9c2",
+          "source_size_bytes": 615600536
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "b46f64082cfefc279c8d9e58f1afdc3edc548a9d44c0be0e625054946f980f11",
+          "source_checksum": "3c09479b5e5c3b5949b8f4d199e1153955d1a513",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "feb28ffa6088de489c19f7d69eaac1eb84dd41f588f3d6578c8df13234186f72",
+          "source_size_bytes": 786197578
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3ce8a75d284a5400a135f88ec4a9c112db884c26e88b0bcf265bc8c6c10305e9",
+          "source_checksum": "e66636e55dba4e30bb4d0bf422ed1f4e8c40602e",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a73da38c6fa67f134b7155b53d5c57bf8d228dc8a481c7f1926fac7bb812d054",
+          "source_size_bytes": 1054725947
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d53d605657943d267e2b660445ad9d2f668f7c7cf6175041ba0163fdb2c1f79c",
+          "source_checksum": "7a9b2781dca39aa5710f88145e4ad6a5664d6544",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "bf65600182778aa9a065541f76e6bac3dc7e20164071731a067d269cffb00a3c",
+          "source_size_bytes": 987764101
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "bde5cf5665d5f0b9044e9e879d6b3502c09952df01bbd148c36221dfe6a0f1a1",
+          "source_checksum": "43de30f436f58caa9da4df79d23eb02b84b4cbf1",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "4aa4dce0e3e4b300eda29196379179879aa0d7432af5d770afbdf66c4028f6d1",
+          "source_size_bytes": 810100665
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "fb84c01286c705edfa0c450f86ba4e2595c6c80319f6507e7da33557654eab6c",
+          "source_checksum": "ed71111b1871095cccc8d1b5274494e041717e9c",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "43c5ae0d66a106a407190c6bb79c01969af61676c042ee340233ff284eef73d8",
+          "source_size_bytes": 272887
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2cea58df6344fe518e656d63c58af348d75acac7ed5fe9f1917f0c2c9b85379f",
+          "source_checksum": "06ace5ff53eda0a92fc6373a9835a95575d1cf17",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "baaecd6d260cd6c851382e0bfaa14286b5fbc0fa59e5a8a7cd13ed747b2aeb49",
+          "source_size_bytes": 1529183264
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2362a63a55123e187f4133e98f0b4ebea2e268d8cb5e0bc1b2670d6fb10161c5",
+          "source_checksum": "bdd8c922af385918087c08a7b3fcdc2ee77483b3",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3569422b0185bd96927df96ffa615c49c11a13d6a9e1acadd3e87b77f808aec1",
+          "source_size_bytes": 765997179
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "4971e32ff178bb3d24af4491224be55127cb9c70b535eb1c6d44a4dadb423be3",
+          "source_checksum": "13e7b214b4d0f6843a19abed56941853296858f4",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "da7c0a67391507047503413e4e7c1dc1f969cc6b4740527a29a854c15316fbc5",
+          "source_size_bytes": 614111870
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d0661a595b8e284a97a481e7e51ee7134a763f92bf77aff8593e8c8f4a7453f3",
+          "source_checksum": "3d348b0f8ee5f7f90963c93142a2e36194c0ff33",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "4e7d913476962ebc36d231e7f30c4a69f0bbe77c965ae9805b5b6e1bbb8ce2dd",
+          "source_size_bytes": 1135047097
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "10176e9820d561ecf82ec9c26259990546fb57b8cd3ba5019f851450e5b1539e",
+          "source_checksum": "7dcc1f26aeefd251ab00352a503ba89424bb9543",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "23db52d80673b9a6c114e382b71f2dbdcffb40a41e03e9ecad57684b53bd48d9",
+          "source_size_bytes": 718609979
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1b24a7e99deb2b30c1741c542d43736017b579cde1f5714f0a331d3a65e68777",
+          "source_checksum": "41765dc6153afcc766d7713918c8d24ddf288def",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0cc9d02bbacfdff0417e371d9b5b604a46e85afe1c813e4e4ec1e34624a0b5d9",
+          "source_size_bytes": 555291036
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "16e8b63d531eca755cb3f30e2e1e060258503fe7453060db8312f5d4b62ada6b",
+          "source_checksum": "0b317d9a6c11b804cab39ef1cf9e74528b1fb88f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "c185f86671a65e05d0395c247ceb69a6566afb2c84abf5a30135ab2bf063287d",
+          "source_size_bytes": 1183787437
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f724e7d82707b28984d49d8f130b4874bd96ea1fe6bdd2f6b66be7627a43e675",
+          "source_checksum": "2bab74862e724f743d18cda91a44dfedda7b41e7",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "31e329e56eae212826c943c618866a4780baacfdaa20d9213b55dd670c6089d9",
+          "source_size_bytes": 719961645
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0c7df83dddb513151c7b26658ca5586516570671528465ce2add1a56f1797336",
+          "source_checksum": "82c8373336da0bb2c70ec18cf09ed85f90fab6a0",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7fb332a5d698e219f8a718cbe3cf506ff314df875d1daa33969dc948d57ca94e",
+          "source_size_bytes": 1148284807
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6f125d3b52309cd22d704458e4878095bdbb496ccb04855988e5c4df569cfc55",
+          "source_checksum": "ad65f4ec74bf5e4cd90c94459692a96793c011b5",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "cde8b64add7fe5686e8b6808591b5ebb9051e91c4c2a493a57dac124beed5d92",
+          "source_size_bytes": 1024006880
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a1bf5fb1ff03ab4a2fcbbc45ed8fbe6f3eebac7f13e049957d8495ad7aa73bf7",
+          "source_checksum": "f4cc1eb42f28601817ba297ea161a1f1dde70a0d",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ff4d6ad3ad3a863b2e7c489f6d42a7a2573609baf035d548fd64be468521e7e0",
+          "source_size_bytes": 988657093
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "853db1463cce1a2570019a0ad6479d6cd35a0e185b6e02faa96e84f8ecc3255b",
+          "source_checksum": "962da039febd128cb60e84d20c62c7ba91b8e384",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "8bc73f293b41388d05bf77a90f9b534ba8ae39721d25ace9f320efaeb5ba71cb",
+          "source_size_bytes": 1509803
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9ff11bc1bdc4e91bb39e8dbe9312ced460bb45ba19b0284cfea52dbfedc86d7f",
+          "source_checksum": "3d8897ace516eaa402c99bf51d5dfb6d6c32133f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8b2bfeb5a19d8fbbde11836132998ba396e5ae9adb12cdfa431c48afcb416fb1",
+          "source_size_bytes": 675664365
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "031164b3ccebd347a5217b3b5adc3faa41bc2f4108263507accea51233b47a02",
+          "source_checksum": "e7b23690d7cb657f8114ecb39cb3c9481a4e793a",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ab94a25232a08dc55b484d0222036e0f9cdf136bec18733b55d7dfe0ea170e99",
+          "source_size_bytes": 891635730
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3f20906c735cbc0cb1c2c1ca7fbace6ad8c17f3c83737b1d8f4f496f1cb4dce1",
+          "source_checksum": "c63a0f55652c9127b807bd9d3d2e20d9ac5407fc",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "052c12dfac0e7b4fc8e2437dbd66433e5571a1fbbefff1f9e1d853eef4f20fc5",
+          "source_size_bytes": 1225995761
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "78cf9dbf7181037747db4196ac7781b0e13d874e1e555dbac87f5bb02bb11f4a",
+          "source_checksum": "2c9011f8686282ffd2715b158be0b1d736dc550b",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b718331c0f9d53627bd4e1359113e12f7ee0875fcffe6b5f0d5d66e060b6cfcc",
+          "source_size_bytes": 782843727
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5f11783dd926669f7139af89712ed981c73e93e1123273be1e5a7df4bf688db6",
+          "source_checksum": "251d3c96041f19cb4e88d0ac689f81c9e29e3add",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "c00cde5aa42824a7b57b648958d1fb0af70a6bfbfc9c082c14f72680f48bf36f",
+          "source_size_bytes": 1073993155
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8f64000ac7616b5fa8e76932273e270af43ccd42efa65bd010126ca2a54cfe8b",
+          "source_checksum": "c0b5535e411e8903fbae9c96e65639b48b86d1b0",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d191bd419f0f376f4321e961d6f6e2bbd6c65dcc516c2c2473ef5e6460435232",
+          "source_size_bytes": 901404254
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "95afdaf197e10ffc969d820b8eef30a771e0cb8886608157f45efd31222eecb7",
+          "source_checksum": "6db5767399291b4cd5eba0bf4981da8a221d5e0f",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": true,
+          "source_file_category": "RAW",
+          "source_record_sha256": "45d6ad5314eaefb119b7b4288df196500825aef1c7d87da79aeafd8e0ff09bec",
+          "source_size_bytes": 566693675
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "20d2467f16934438f47892ac8c07f717d32129db1076e755ab591ff5b42be09f",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "EXPERIMENTAL DESIGN",
+          "source_record_sha256": "a857116a5ba4e79d6d81ace26b6a89c92694547bff08ffd4d16c6c2ec8046624",
+          "source_size_bytes": 24691
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "a8d115a84d31e2f46890748111ad682610b76aeb9f80cb2e10523377174757e6",
+          "size_bytes": 6084,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "4ebe267239df376c3dda2488722ee84c2515434f9a7d14736b600e90a97102b9",
+          "size_bytes": 37065,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD021060/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2021-02-26",
+        "submissionDate": "2020-08-23"
+      },
+      "source_file_count": 33,
+      "source_id": "PXD021060",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PXD056368",
+        "MTBLS11304"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "760add2447ea255f2c7639cf5757c2d35777a798e8b63caec2780ae6cc4fbf11",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "4b69f03d13831a82e3fda1c52b893cbbf7f8d0470826b52bffb00618fc0b84fb",
+          "source_size_bytes": 300100784
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6a4fec2afaf013484abc70ef260f368a7c3551aaac73a8759e34c9f1e3115b0c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e78dd9255b72be6828898eb9ecbeaf83286e6008ff04f811130cf42913b84741",
+          "source_size_bytes": 343489076
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8eafdb0fa3b5cbb08c839eaa738b21c3edbc3ad7c56188eeae5cc5cfd725288b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "c7c455cdeb466e5f1454725cbd893005785ef34067f8e7cf8fb9d33783ad5b02",
+          "source_size_bytes": 68336094
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "683ce2518aa616c4b9c59401b6e18d7c1e86a04a44fe399d28e06a29bc6e7e24",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7c5b9c6b2f264fa555ce7bbf3bda089da1ad8afc05129fd9cb1bf20548e4a4da",
+          "source_size_bytes": 367846348
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "08c2d1b227ba66083d9b377bd437de193222291af76ec586240972843d26cbe1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "727c12eadef02ca210c136fcf8dcdc64b1e4a9aa850b737988ac445b5c99b67b",
+          "source_size_bytes": 13791232
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d27ea34c220660f2235a265e46aa2dcd41dfc929dfa97a061fc4fc983f8e4af9",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "16d42c6f9b1ff375136a77c068559aea7fbaecff8ea2d381dc398c7236b8f647",
+          "source_size_bytes": 19615744
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "416df4400b1f77b1dbe26f60ce1d605d568690883f5c2799e34ed3450a8dc3a4",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "cc8f99bdde0f22551c5bbec55d6a4bc6a66640ba655c426b001b8dc674398343",
+          "source_size_bytes": 73612953
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d4e4bcb056c9c460660043f49c42617d1f3fd1ec6669d073c4aa04ffbd9d8c01",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "10b11ef9f008a36ea8014f86f670cd0fcdb7ae09bc78021575e13e9d9ceeab7e",
+          "source_size_bytes": 19746816
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "015d0551deac43b8ef754f616c546e4ea4037231f24a84bc94a06678d5b22a17",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5389aadc4da2f9fc109a1689b8328e7ff1769ac00b1f0100573553f759cd62c1",
+          "source_size_bytes": 415337068
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7427d05c45d5bc727f5f50b3ffb4becc5d8aa0358eaf47532729357b092a5a68",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "91e2e2f916653b374d8b6dfd1a9097c2fbc0b45f09bd29eb529f242205738c31",
+          "source_size_bytes": 1292627
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "becfb04453aeb4bd3cfe580afe2e1137440ebcba0655b0fff110a5ab809e5276",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "92b132e436c5e1bdf3bf57e7b8f4a9a48a2c92fe56dca97c1d7be244d3200cdc",
+          "source_size_bytes": 47353764
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "76a134721c73b1a6ef49b3ce8a4682657c5c38be3d4ab7614d26439062040400",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "f0853cd6118a7b6b0a9126d495fedbd725026487f6db85ee6ae875892c7f494d",
+          "source_size_bytes": 348550540
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "42e08bb4b828e1028e00e86817b88ef4afa0f26a6c2dad448523673a2aa4f3b3",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "0e9f17c2bec8944c9f019bc5c22357811a60c1169f882c5a4a996bc04e9f1f62",
+          "source_size_bytes": 66128669
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "597aac38381e8ab0944cb58c08fe9e32f918b978ba6279e3fc231691e63a06e6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8e7a001c2f30fbc3eb645faf4ca46013ed676d1f52dcbf7ef98722a6d3c4db3c",
+          "source_size_bytes": 17309696
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "16ff4a37d6f9f588bdaae8c815ff70c1f7e8247dbf10ed0722a35c751244368a",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "602ecbae3e2e638001554cf1761e48d9f2ebd3e41fdf1ce763f633d9d305bb68",
+          "source_size_bytes": 82731888
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d53735af8d909052cf7f0eea8aaa733aa3bab62840b3ced524988761881a9071",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "d5325b300682c6a48713241c784b132d752f3aad1ca7e23de6b5e783fdde30b2",
+          "source_size_bytes": 56502611
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7985fc5cd67684eaea7ff9b54813605a752ca2f0aafe7333254e47dee6a103ab",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "49cdd4cdcf44c6e24ff3a042399866d7ebe8fbce55255437690995735cc5ed1f",
+          "source_size_bytes": 18145280
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a72dbb174d651f7abcfdff65eee22ba40bb040fdda693f3b08becb7b4e2d0d75",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "abd48e19d6ae04bc49e336328c310416fc3a82f12d2b9d1f25741b64468db6ea",
+          "source_size_bytes": 654167191
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "8198417d4435eb3e664fa352c259f6a4fd2578a470648c9e91b7e455a38df5c6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a9b47438a6ceb5e25b1308d85148b7be1824607759a665daa2ad65dcd56bae22",
+          "source_size_bytes": 356533208
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "14a9e499d7d196ead60b8421e1f07c4e9f512b63cfb63dfd00cf0f7885166bb9",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "ff97c0126ee85cd415f8fbcfffeb752d48eee9256baafc327d53b894b4aadfb5",
+          "source_size_bytes": 13324288
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "52d46e65b206c9cf8fbb3c16fb9f4045776693a0a239f73e5b8850201a7e8894",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0b7cef27ea7f7976616244372286f3d8e65585bfd0ef2555fc40732d05b93937",
+          "source_size_bytes": 19730432
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ca611b8b628ccb4e897dbf02676c1fbc9654e0a2ec024f0c82d7a8321570d524",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "4fbf7ab3dba5e05c1e4de464b085c8495c70b19c9ebe9ea2a3be468cc4c14c47",
+          "source_size_bytes": 20389888
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "90d403110f64384b037201e8cad4a6b90b4f9321cf1cc358626f7b670d0d45e7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "e19a2392779c9eaddeb0e57cbc90493f34203e44fae21463899f4c9a19b885f0",
+          "source_size_bytes": 76169219
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "471666905811197a222502048c774546f02b19abf66d595398a049a97c99ba17",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "969779c04ef3f524f787aa64a0dbe5d4bc4a70ef4232488e6f93a19f94e4affd",
+          "source_size_bytes": 354538556
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6b243530a377f5b533d5d9ec6b8dc8943de72805f004d0c9c767e8e467b08232",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "7c89e2799ae7dc3cbe1fe37d1ae047def187f1fa3f016b3d4e17ddeec4e197bd",
+          "source_size_bytes": 57233187
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7833db951b438d29e189f0f98591d5969918f7919f033af76279ebd9a0dd55c4",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "e3d0c08667ab394cd951466433090f6f0ab7eda8a578c219832ad556a5373d8b",
+          "source_size_bytes": 76408369
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "94869a57a185db401903aa05c2dfab9281910154fcaa98d5b5138ba3e94d16d3",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "de0b7f5e09f1159afb97ffbdf9c526b3aa5c802432e48e7c34112a274a0fe9e2",
+          "source_size_bytes": 11984896
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "09adc97e1be76fda22ffeb34ce9596859d877d26c02b601d5f40ee5b7fb271b0",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "94da56b85a3e23b00b6a1eca0026d6cbd107608a8aea5c2de15a43b4d33847b0",
+          "source_size_bytes": 20242432
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "27695e7ceb8c06467e909a88d1b6b6fde49a9cbc8738360d30f2a99e0e120181",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "5ffc21be7ac7f2b2e42a848f3e55e5a5667e6f7a89e2486fbc264ba396331332",
+          "source_size_bytes": 364558168
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3b458f65a5cba57be2577485561280a4f45ec3eff9949d1c414fad13a9cbd3d7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "PEAK",
+          "source_record_sha256": "bc30fab6e3c19cb07e3b6754b869cde97ab148b726c513c127d83c3bccccceef",
+          "source_size_bytes": 49690436
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "704eab6bfb16ad1737da7c9fa8c60a2ce22f6e75fd433f30761ccbde0ffb1b81",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "2d64ed4d6e2521a6e89be59812a460273583234204fd96d44798c9347a25f224",
+          "source_size_bytes": 649420800
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1cc2f042b56c51fe6833f4ef722d52e04a5b1b0be3d7734e26df9ce774954c0b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "2ca84c6a45665c21b3562b2c0a15c12d0133ca93143a96794b7284fa3073e90e",
+          "source_size_bytes": 6710298
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c4e87e7abb1b7ad3c21b577118f9731b7fe42f0cac621e70d4dddb2589e27019",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0559093bc931599be6264c0cca1b0f4db73067d8eef9c39d2e6fcce9c13d80fc",
+          "source_size_bytes": 288797108
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2d6414b9647c5770b34476837b0d42e6b52ed071508e234d1ce73b16f2d49bd1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b69ae0835f393378697c5b7906c24334fac0bd5603802cfcad56b6ddd0bbba47",
+          "source_size_bytes": 424675104
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "58cf89edac9993c01efde2ab453b5882c1f6396be93ce775866b6ab1111da9cc",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "EXPERIMENTAL DESIGN",
+          "source_record_sha256": "0f0a5d8c47bc454080bb949a8e8075cf9a4625b870b7a3376a4e543d883897e2",
+          "source_size_bytes": 7092
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "7f3930cdfb75164a15b5e546729ce139f0543d91a1158899cbd2ab401a205082",
+          "size_bytes": 3160,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD056368"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "6c68e1ec6b4d9a114e54c1f04b1ba5e9ae889720dbf26944d104244c08714fba",
+          "size_bytes": 38176,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD056368/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2026-06-14",
+        "submissionDate": "2024-09-30"
+      },
+      "source_file_count": 35,
+      "source_id": "PXD056368",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PXD040300",
+        "IPX0005955000"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PXD040300",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "PXD066016"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f354eac1f9580e4cffd5506e18e86b54a9d5a3b9399a4b6c2ed9109a16317fcd",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "420ec98686902281bd1e8cea0eafc8b9b7a172aad64fcc381d69a17467abd57c",
+          "source_size_bytes": 1134930469
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "59e346847c04cf4bd10be48cfecace10d94c205ce5fd1a37a8a97d91c4818f32",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "8086a49942ae978406d6892e982b88e878e5468af8944b9d640659a59e7e9f86",
+          "source_size_bytes": 774355808
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2f1c6ed5d9f785a7d8d32057eed391b51d0d1f2214f9023f27095fb977756e90",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "d366a97b7f5950fdbdec1de35a258049a941c6f869c27c9081beaee9a13f108a",
+          "source_size_bytes": 1288292561
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "93027c606050262f1b0ffbf95c7657109faaf7b5e1a2e808e5c8ab0a9bdd9cd4",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "1de6789561e0c45bd2e81ad1ef6295f2dd34584d0cad352c1d1fc23e1df3e901",
+          "source_size_bytes": 1000245973
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3e04318e6dbc3538daf877f4b8fcd84c48a0f028e4396b06188f830c170fba0d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8e65e88e5f311462d32af65ee4735c97e6bfa251fe0e195ea921b32d60c2d49b",
+          "source_size_bytes": 1178499017
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f0ed593fc68ba40363313247be040d937671f95f99b7d722d5debad3b8352b1b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a40ae048de65ad9a7704855a776d176da9d05cd0d9f6ad5e5d0d4a4c35f8c02f",
+          "source_size_bytes": 1070096117
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d4e4a0b1e644833a7980c082361f8f9540b8ab4c8912ed5c4723d9351a788e9e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "52b118d51f62cecf37547bc9dc1ffeffa965bf32f4859d0a122ae7b3ea0f71dd",
+          "source_size_bytes": 1061297829
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "98277fdb0c4743505d9e18caf7c0fd344b0033aad501c8e3f9106f7277bbdba4",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "FASTA",
+          "source_record_sha256": "2ce7a2878f15f197a1d14ae343c8c50852dbc692b383c7571ba57708fcad94ae",
+          "source_size_bytes": 214
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "484b0fab382e377a5c8a588f960aea7449d5ceafa6f963a7d4e30c7ed2503b19",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b6d96f3b95868ba3bd49764497269c46fd22cbd62f9d5a741ed486194a58e375",
+          "source_size_bytes": 1007290673
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e47ef26b2d8feab1517101c9cbad0c651b9a11ed54b53dc62deb702b64a5a08b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "82597eeb29b0c160c90422bba9e64c90a08e10ddd803a009af23b4c1aa190d49",
+          "source_size_bytes": 1122997057
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5d4dcbc6c6559c6a7baed97b6159d876f267077fca9b2f2a273564ba7a0c66cb",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "6683a08a97c4ded30305c866bb4f7ffb1bc89353ff143d54432713cfc2ccbb85",
+          "source_size_bytes": 1191343893
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a95397c4bbadf4e88dca0c0a1832cacae4287f45cc2a10806f6d2f372f1ffd90",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "56b702ced0d919d7bf97c80f76cf8d7829b87396f0c0c8d0abe0fba194e9d28b",
+          "source_size_bytes": 994467021
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "bd681ce85c1cf3e42c5f1e8c0d41f8dcc67b3d90cd117803794b2d77b0fc6c0e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "559c3aa8abad546f608c19e0bf1f68235a39940366a64e7c747f6afee8fc2b7d",
+          "source_size_bytes": 1113007429
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e92e244ae313e75e80106c736b30e528a592c2f7be72f0301ff681c7d5f02229",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8a49c3244b5c3d92faffb54e936b1b872f662130e7b204414f8ff134d1bed329",
+          "source_size_bytes": 1081845917
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6708ebd88224c307213d66b89dd5a7218258a20174642e441f3f286b1d43505f",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "afb33d12ca35aa80599d8546a432189c9e06e8172f7b9c5df4f263436e200a63",
+          "source_size_bytes": 1119395045
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5a7c4906434d35541eb2982e28946cf8c320ba20fdb6082a7d54e5f76b8ebc5b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "64608bff5a648e2cfb73613ab391d26aa56836c528047de6f30fb0a4530328af",
+          "source_size_bytes": 1042880325
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "327bc9783a14b2fb4fd2aa1972f429bd9788aed4349296e4e958995a95ace8ae",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "e0d61003f8b9402c1c9112aeb098bef4e847c6d870de03bb77829242abb889f8",
+          "source_size_bytes": 998150049
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "2b2735e1939ad7643790ab18505bdff022cc04ebca7913809bd814fd2c451ebe",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "725656a32831029bfe5c309113050a263ff4f9d3519fd05656bb79e64c69e9b0",
+          "source_size_bytes": 1089917389
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3fbc9d9a2b5ec7113873d830a1b25bc32d681bee64c2c92bbc2dc192ea67f7c7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "b75e397a696994da36c7017ca58941bf3d7a2e337951deb88ee0cbf5672cdf27",
+          "source_size_bytes": 1157021453
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "73d05cf07a5160dec97e72b27d4fd56eec78b507bff7972a09597db4b669b65b",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "c1f1447f1cf26271c12c9c3bcaf697f688e3036b9a065f7a65a8c09f2efb3d60",
+          "source_size_bytes": 1207693341
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "4344aed1c1023d27c625299e3263efcbba19a4edcf6907b5c81d52f5b1f89af9",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "56cee52e86608e46c54494167d23b348efd652917c4bd53b7885a6839c20f047",
+          "source_size_bytes": 1035788109
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "be24955300fcbf1a890663b52e3da6482c865bfc4681a342260583660ed881bf",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "dffccb89450eae00899e33c9411df41dd6d6d0fe5e79a72b4f8e66a70e5bc08e",
+          "source_size_bytes": 1237699089
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a13c2266c78de3060cf9e91abb735d624cf012ec7f1d966e7aa34259f0cbbd57",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "edcdedce434f02877f82b7e4a3391d6096759ce5b8584898443afed788069555",
+          "source_size_bytes": 1135418413
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "0a9f7793cd1612fc11e5726d46c7c001f3d31410b49472ece006d1c7b2e632a2",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "50c71070e98c6821d823765159826962ee32dd1081295d5115f604f9b6375408",
+          "source_size_bytes": 1053837209
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c82456592caf4fcffcdcf253f66f0eb024b37fd02ee324c869e7ebf7b3c38f6d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a9b6aae5cca87504b782b440c1e34b2fed941dc861ab3a062f7ac3b4dd5c81c8",
+          "source_size_bytes": 972746833
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "6f930687052b2f9c31778c68d3f458520f7e873621158b4365bdf33e52ff4f60",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "88001bd1918cf560f5b2db5d07fbf2c35b685a0707fcfcca0019c2fbc5ad3050",
+          "source_size_bytes": 996342565
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "957f4feaf50f4dadf73f852b07b33c5cc25a00c5dc265fdf9df52f19915c93cc",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3c373c3deefcedcdebacff278378b7858f98027f597f621c550e0148b2db5f2e",
+          "source_size_bytes": 1157203865
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "d1dd07f626e8d377e69347ec8a6e777cc6989651f4bcc007c7adb4e7d664857d",
+          "size_bytes": 4678,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "425ea63228c145594b76e48e08c2b5a07faf5c91c6ac621e1ca37805b3fcb490",
+          "size_bytes": 31533,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2026-08-05",
+        "submissionDate": "2025-07-10"
+      },
+      "source_file_count": 27,
+      "source_id": "PXD066016",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "PXD057613",
+        "MSV000096324"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PXD057613",
+      "status": "not_enumerated_by_this_adapter"
+    },
+    {
+      "accessions": [
+        "PXD073641"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "checkpoint_files_complete": {
+        "datasets": true,
+        "files": true,
+        "requests": true
+      },
+      "count_scope": "complete_returned_files_all_array_not_independent_repository_total",
+      "files": [
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9d28458bb3d6490d66b919cb55699575cd09d31dd6ab9749d8e6b7eaa2185f1f",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "a7ab2216af294791838f5ccffec7656013aaeb2b819263e9db0d1d468b82f245",
+          "source_size_bytes": 268396
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "19e10c79bca03ee31b94b37ae04e192d379d7bb6e9c4613f79f7e5bafd3aac16",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "6391b417889b2784239a16488229c1b3c07fec823fb4e2719c57eac8242fe5dd",
+          "source_size_bytes": 580983369
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1642934428a7a25aa628856ea429d42a0fae603418631e30967f609d75ee9a42",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "fc9af5afb87b77b467d9c63908a6d33a61e52de4c09cb5b791a8e649b6018736",
+          "source_size_bytes": 529651589
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "574cc0a9826aac30ab7ebe5558c1fbf7344eb70622131985028e645ace85063c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "eb55963d11e4444421103bbbc5ef8fa5578ad69f2615aa49f58a48f66e97495d",
+          "source_size_bytes": 11612
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "db8c728d93fe93ae28ebfe753abf3b37be50c7ce7044cd035feb990a8e2cdbbe",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "bf4165aa4202e1d210747a94c001f6cc4418b7618ca361307fde095aceeea73f",
+          "source_size_bytes": 504062394
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "463b8d04c332dcec0d859d1fa93010d6380e8bb1c2b9cbb0d813ffd6422540b6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8f252bc6367e3825841201c1672bd6c7b3686edd25b8fc5dea03f6813a10554b",
+          "source_size_bytes": 593393853
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "548d29f474887548aa8acd2db5d070fbd06b340c74abad381c40a7e4e6e80d0c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "6d5bf7e716543472a8a96f6f650ba7782c92d12a6e4f0d06f2a5f85d5196e616",
+          "source_size_bytes": 446278
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9b13a96131ff96048d96e12feba39d195aedc86eebe6c8bed0da71d1d37c2c79",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "f117f0dc689f38b9609381633c839b7e82c4a042ae52a63328c0c9e4ee441244",
+          "source_size_bytes": 299285
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "cfa29dff3b06a989dace347361cb8643b5a79de2123eb22ec79ad60e4bd558f5",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "7b3e0e3af4bd4c9a92ffc22936cf19802d6443793ce6e5e3c3db09524b8c1a95",
+          "source_size_bytes": 576229895
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3ed82eb6dbb72a2d6abaeffed624a589d4acd781b240c7c45f1ca9fc9345b5b1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "f8828ec7526ca07747c6219e2c2a53d145bb509453f831fe3215f5a2e8b4a503",
+          "source_size_bytes": 741213
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "61c216714222ba3010c65ca0b366b6e246d5f89ef5950f94851b68684214320d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "cd1db922add544cf2ee2422e4f99b6ef2f8a161230033bb2da156ab3ee6d88bc",
+          "source_size_bytes": 597081063
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "916095fa25be777888b2500a996c0f15c5dad84c6bea31a508a6aba0840ec4b6",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "954c3862b2c96994fdc9b1ac51defc30870860bae8c9c9ba583b6f264b84512a",
+          "source_size_bytes": 501996585
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "1a1d63d43602b53557048ce830635cd8973228c62c0149af5a7eaef69a63520a",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "45c1bea6fedb84c61eedc7c1f7781e7532010f93a606c477c6dfdd098c9e0af8",
+          "source_size_bytes": 9871
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "39a8c9af7a66fc033e9eceddd50926e0586b0e2e9dd83501a881e9b647a4a835",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "bbe3a6d1f832ec6bf1691aa8b7e6fc81370fc72951f6717e3d37a2163eb6a981",
+          "source_size_bytes": 650000
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d4b71f03c08067ed8ef80f4ad6604571833cc4d816bae9a917b3b37d197a0fa7",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a9e6d6b0f8e7ac08eb4bc9aa34b6de2d1ab0abad71ca3f39de940d6e1344a5b6",
+          "source_size_bytes": 532519231
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3b0988be23cfe6c9533bfeff0faece4da70c0c135b12200bafbf02b93fc554e1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "f167ef0ffce25377a5ff2df30511e49660fdbd7f6994cfaa5ad624fe4d4426aa",
+          "source_size_bytes": 4556
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "c58ccee1b5c6568be1d070caa94702113077432b98989506e33ea423649a8f6d",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "0bd973b65e94f41834b16ddc931f4b8bb1c407e20c8746ccd610f26489625b07",
+          "source_size_bytes": 578740854
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ff170e22053067e4630f2d085ffb95546c82f6c55110b75025262bbeb8dcfe00",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "5a9ac8bdcf0894752ac57f03bf8f8bb6c265c3ead87ad76d6df36203b2c2c7d2",
+          "source_size_bytes": 257807
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "16fb64a93f5e17b08e7bdab2ee30ff393c4004ce14e0b7f119cd45474a480800",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "8b92fb3efa3f74e816b6387720df415a015a24d378f7a041a9b4bcede71e8c3b",
+          "source_size_bytes": 546951160
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ae6731dbc16131b26761163b35014929dd7245ff688bd0aca5c986d679fc18a2",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "ced02a9b011664c2606c6d75e10087336ad3118603e19ae238e7fcbfdd5b730c",
+          "source_size_bytes": 1101
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a667df41abeabe1bcb3a61f8c412d39b04166796dca7c448545f7bc796d6ca26",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "128b1708643527a0079d8fb39a9231e845e7d13b7f267878dc43b5caff6c20f4",
+          "source_size_bytes": 49592
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a81f9620d9eeeb34d2aebd69e718219d9ccfc03297a9b1ded2c524e89f898c4a",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "9af49c940465bb2525a4380192a24eaedae5d0ad00b94d44802a6a8fa4d714b7",
+          "source_size_bytes": 723052
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e5bcb8d8c4db7afb152d4fbc1c2e554bafab94d7774730d25ce30ac616f5b870",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "FASTA",
+          "source_record_sha256": "fe6a1e5113bfb432315b236b10fcb871f694006184b5969b54fa23a4f43447d1",
+          "source_size_bytes": 32758350
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "377cd903a4c60f49299d039969a7057d1743f0d0fad9d73eed0a64bb53c005b5",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "d456641a10b6fbbc41fedc399de38ab948505c8640c4f5b3d658df5f9f557346",
+          "source_size_bytes": 440
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "f8bc55a937fbe0425cfc1b6d2f69a133d08a0fc678636ffdb28e9ff699835626",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "7b3e04b857cfdc137ac11440549e8313f11616c4439b117ae0dc4bf64ada354d",
+          "source_size_bytes": 47254
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "5f490cc113b79ebaa3f731320e6f53c2f7e498dc53d6c01f49d1846f7a091355",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "e0f801ee4c1293b2d300687bf93220d9c03394c451f29df0ccd7bb0783f02724",
+          "source_size_bytes": 24710
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "28d07cd70b0609f3321b7133723115be5efa131c1f460d1d50568a70ee61be6e",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "6a180421ffba0d8b13bbdad7b6ec528649b596143f63b74828d608764fb636c1",
+          "source_size_bytes": 580583113
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "43cf456e3a6025064db2831d0b3fa5ab49cf6cf26ae3c5d8dbec4145365266e9",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "44a37d3358085646a3735548abf24aa9931dcafca05406d002dffcdb777a89c1",
+          "source_size_bytes": 601368227
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "42f6fcabaeeadd0c636d6244d51e81f9523cc3a1c3c81d9d4fde0e7f0bf5a93c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "95f770d54c971ce6938afd3a557ca63b42c9a99bd6197ffdcadd3292b5b8d083",
+          "source_size_bytes": 79906
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "e5a8ddc81a42986f08e7061953dafd822e53472591be154c8d27300e1fc4f668",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "40783d92c622afe3d30d526a2749d755567b4ef6c4833346e0955407c8114299",
+          "source_size_bytes": 1298700042
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "9dd9590ffa1af62dc6a991348280d838e5846836a10614cfa04cac434cee12b0",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "c594ffc712c6fb245dae2d41ce994a434c91aa87ec57145d0af55fa7e5030d07",
+          "source_size_bytes": 4523
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "a81002a88eecbdd189a09eb0dbe1ef3c65c0335585dceab58cb9f179e2c46911",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "OTHER",
+          "source_record_sha256": "05c14044307d237c06d5995bc6d634cc6f689f811a56ee6eca03f9f066eb5109",
+          "source_size_bytes": 29653
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "7b13312e36c433b9fa46f950193003dcb1ccb0b378ae48ba817f8ecaf1f7ecca",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "3015c682cb2e36e647a3f1353e38472f8ce41987eb6a92b9e2c88dba010060ac",
+          "source_size_bytes": 581804802
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ce57522c0e7f1f46c7d48d3569026d08776fe6afb1cfe0b0fa763563e9a09f3c",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "305b4e54e8ee1ba72490f7e8d9bab66be975aac3c24af57ed6cb11a2055237ae",
+          "source_size_bytes": 534340457
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "95102e1c7a433b7ade30b91d8fc029704f014fc8f1fdd98dc7aca60fe7a765e2",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "964a68ca58941ad9e0e742977223b46c4f5328a67d296380e370ce1d74be082d",
+          "source_size_bytes": 535005476
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "d6f7934a111cd1f874ab981671089a165406c54c822abf50a3cb1999103eaa70",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "07474625c458ff1d49c80846a916928e021d93849466095c393aa8ff86aeb202",
+          "source_size_bytes": 8546
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "ce8d28997cea0d3ff28c991cbec6fb95a90b82f615c85d64d0ee6055a73f3696",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a3cb378d6776800469ff71661c90f9a822b81e104cabf55c107f1c2a2711f2f1",
+          "source_size_bytes": 497489587
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "975c720b4eace645d42e76ecc63893dcdd31c961aa58d0e426a84fb8fa1e6fc1",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "a5dc680ad9f207c069142fa31b2f4a6d49d2bf5291ea25ab84483293aa75855b",
+          "source_size_bytes": 569934170
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "29faa94db929b2407d8dbbca0c41d847bf82dc97318eea68dcca5321b012be40",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "RAW",
+          "source_record_sha256": "68213414be671d5baad281354e1d09eeb08b9ed5998d4253b82c5f6c10c65f0c",
+          "source_size_bytes": 546253973
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "3aa45ee961ba39f6e84b62518bcdc2a9178cdce73fc7198665ab24f52ad63378",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "SEARCH",
+          "source_record_sha256": "a191da72ecf93eae53db46886dabb0031cdf18b5a035527f55d50294ad165c86",
+          "source_size_bytes": 303021
+        },
+        {
+          "download_verified": false,
+          "filename_and_locations_disclosed": false,
+          "opaque_object_id": "cf99be9503f579aaca0a30cdc9b93904269d478585f3a64c596fe9e61b461e11",
+          "source_checksum": "",
+          "source_checksum_algorithm": null,
+          "source_checksum_declared": false,
+          "source_file_category": "EXPERIMENTAL DESIGN",
+          "source_record_sha256": "f96cde12db078842a1593a50b0b3f71dbb432a257f4d949821e400620188f3ad",
+          "source_size_bytes": 14408
+        }
+      ],
+      "full_source_backup_complete": false,
+      "metadata_responses": [
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "10519d8803a559be83cb8d3ade71b98382ce233ca71e8b54d58273151e36c352",
+          "size_bytes": 9126,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641"
+        },
+        {
+          "cache_reused": false,
+          "redirect_observed": false,
+          "sha256": "a4b761ed5d8731db5b2d588bb7f6224709069082ef6036e1ce6a68590cf90a08",
+          "size_bytes": 46465,
+          "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641/files/all"
+        }
+      ],
+      "payloads_downloaded": false,
+      "provider": "PRIDE",
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_dates": {
+        "publicationDate": "2026-04-21",
+        "submissionDate": "2026-01-27"
+      },
+      "source_file_count": 41,
+      "source_id": "PXD073641",
+      "source_license_label": null,
+      "source_license_value_sha256": "c3f40abe8403304449703ee4e05aecefcccbacdc8c8f951e277e62b77cefd7f5",
+      "source_path_disclosure_review_complete": false,
+      "status": "complete_primary_response_enumerated"
+    },
+    {
+      "accessions": [
+        "IPX0018067000"
+      ],
+      "catalogue_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "files": [],
+      "full_source_backup_complete": false,
+      "payloads_downloaded": false,
+      "rights_review_complete": false,
+      "scientific_admission": false,
+      "source_file_count": null,
+      "source_id": "PMC13480627",
+      "status": "not_enumerated_by_this_adapter"
+    }
+  ],
+  "recovery_contract_sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+  "run_attempt": "1",
+  "run_id": "52244918029",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_after_validated": true,
+  "source_before_validated": true,
+  "source_bindings": {
+    ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+    "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+    "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+    "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+    "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+    "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+    "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+    "tools/catalogue/src/main.rs": "bb94676ef6237eaf40d32e4ab67c4f8bdbbbf3d13532db656fe9a9d726e83028"
+  },
+  "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "started_at_utc": "2026-12-28T07:06:31.439088+00:00",
+  "status": "fixed_native_subset_enumerated",
+  "temporary_originals_cleanup_complete": true
+}

@@ -1,0 +1,1003 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_job_artifact_attribution",
+  "status": "independently_received",
+  "source_id": "PXD016503",
+  "reviewer": "/root/conductor_toxicology_evidence",
+  "source_revisions": [
+    {
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "source_bindings": {
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+        "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+        "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "tools/catalogue/src/main.rs": "bb94676ef6237eaf40d32e4ab67c4f8bdbbbf3d13532db656fe9a9d726e83028",
+        "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+        "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+        "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+        ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+      },
+      "source_bindings_sha256": "94f385b416e8882ab0774dffcc2fde91c4d3353377c57aa546b5bf0874a894b7",
+      "source_git_blobs": {
+        ".github/workflows/reusable-discovery-intake.yml": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "b578183db0a6b3161efe2b8341f898f968c400b8",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+        "scripts/acquisition_batch.py": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+        "scripts/bronze_source_inventory.py": "6b995f297dbab571208d728199cebb469aca9ada",
+        "tools/catalogue/Cargo.lock": "89ace256d32e0abdbf751b39fc32d6d8485abe08",
+        "tools/catalogue/Cargo.toml": "28dfd2c595c710c3d3775848a96b9e85bff075ea",
+        "tools/catalogue/src/lib.rs": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+        "tools/catalogue/src/main.rs": "16841c64815040802ffe21e1e132e1ec3a3bdd6e"
+      },
+      "verified_by": "/root/conductor_toxicology_evidence",
+      "source_tree_received": true,
+      "git_tree": "af7f5e086388bbdca44629d4bc616051132419b5"
+    }
+  ],
+  "jobs": [
+    {
+      "object_index": 0,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52243301799,
+      "run_attempt": 1,
+      "job_id": 161557553736,
+      "job_name": "Receive fixed Bronze source metadata (0)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18028459298,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52243301799-1-pxd016503-0",
+      "artifact_size_bytes": 27689,
+      "artifact_sha256": "59464326d1e0a61389f71b4f9ad2353e8e88b1923f8902a83b3cd6613502c5c1",
+      "artifact_expires": "2027-01-11T07:00:13Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150324,
+      "member_sha256": "f45cfb4969c306b904e24b1a5ce919d70966a6d9869bd41266e58e292a9879c7",
+      "upload_step": {
+        "job_id": 161557553736,
+        "artifact_id": 18028459298,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52243301799-1-pxd016503-0",
+        "artifact_sha256": "59464326d1e0a61389f71b4f9ad2353e8e88b1923f8902a83b3cd6613502c5c1",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "914c8ce32d691cbdc1e9a460b84bd62265b13c48df489dff41ef7e8834de6662"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:00:13Z",
+      "started_at": "2026-12-28T06:54:49Z",
+      "completed_at": "2026-12-28T07:00:15Z",
+      "retained_upload_projection": {
+        "job_id": 161557553736,
+        "job_name": "Receive fixed Bronze source metadata (0)",
+        "run_id": 52243301799,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18028459298,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52243301799-1-pxd016503-0",
+        "artifact_sha256": "59464326d1e0a61389f71b4f9ad2353e8e88b1923f8902a83b3cd6613502c5c1",
+        "size_bytes": 27689,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 59464326d1e0a61389f71b4f9ad2353e8e88b1923f8902a83b3cd6613502c5c1",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52243301799-1-pxd016503-0 successfully finalized. Artifact ID 18028459298",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52243301799-1-pxd016503-0 has been successfully uploaded! Final size is 27689 bytes. Artifact ID is 18028459298"
+        ]
+      }
+    },
+    {
+      "object_index": 1,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52240146434,
+      "run_attempt": 1,
+      "job_id": 161547514951,
+      "job_name": "Receive fixed Bronze source metadata (1)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18027427520,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240146434-1-pxd016503-1",
+      "artifact_size_bytes": 27681,
+      "artifact_sha256": "fd7cf20f023aee9f5951b7f34e37c6395bb576eacdc53cc1c0b38ce2ce6fb9d6",
+      "artifact_expires": "2027-01-11T06:36:11Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150245,
+      "member_sha256": "0f0377d7868d03212f72e20f41d2341210d6a111d98235e2b51e62791c6c001e",
+      "upload_step": {
+        "job_id": 161547514951,
+        "artifact_id": 18027427520,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240146434-1-pxd016503-1",
+        "artifact_sha256": "fd7cf20f023aee9f5951b7f34e37c6395bb576eacdc53cc1c0b38ce2ce6fb9d6",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "37443dfd4ea0c261232e74004fb1b9f2ce076110b83b5dfbb8a2a875c227e186"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T06:36:11Z",
+      "started_at": "2026-12-28T06:31:57Z",
+      "completed_at": "2026-12-28T06:36:13Z",
+      "retained_upload_projection": {
+        "job_id": 161547514951,
+        "job_name": "Receive fixed Bronze source metadata (1)",
+        "run_id": 52240146434,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18027427520,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240146434-1-pxd016503-1",
+        "artifact_sha256": "fd7cf20f023aee9f5951b7f34e37c6395bb576eacdc53cc1c0b38ce2ce6fb9d6",
+        "size_bytes": 27681,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is fd7cf20f023aee9f5951b7f34e37c6395bb576eacdc53cc1c0b38ce2ce6fb9d6",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240146434-1-pxd016503-1 successfully finalized. Artifact ID 18027427520",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240146434-1-pxd016503-1 has been successfully uploaded! Final size is 27681 bytes. Artifact ID is 18027427520"
+        ]
+      }
+    },
+    {
+      "object_index": 2,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52240822421,
+      "run_attempt": 1,
+      "job_id": 161549650094,
+      "job_name": "Receive fixed Bronze source metadata (2)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18026619566,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240822421-1-pxd016503-2",
+      "artifact_size_bytes": 27640,
+      "artifact_sha256": "6817134c131e0eda66f6fa3c3d3d7121a368e1edeb132149184a3bb4688b595e",
+      "artifact_expires": "2027-01-11T06:42:02Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149998,
+      "member_sha256": "246f27eff08f7156381c415b59c809368633cc4d0a25bc03a670d174a20b5030",
+      "upload_step": {
+        "job_id": 161549650094,
+        "artifact_id": 18026619566,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240822421-1-pxd016503-2",
+        "artifact_sha256": "6817134c131e0eda66f6fa3c3d3d7121a368e1edeb132149184a3bb4688b595e",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "658b9fceac6c051b65bdc5b9ddcfa86925f9e461c07016a226c9dc3374525106"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T06:42:03Z",
+      "started_at": "2026-12-28T06:36:51Z",
+      "completed_at": "2026-12-28T06:42:07Z",
+      "retained_upload_projection": {
+        "job_id": 161549650094,
+        "job_name": "Receive fixed Bronze source metadata (2)",
+        "run_id": 52240822421,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18026619566,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240822421-1-pxd016503-2",
+        "artifact_sha256": "6817134c131e0eda66f6fa3c3d3d7121a368e1edeb132149184a3bb4688b595e",
+        "size_bytes": 27640,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 6817134c131e0eda66f6fa3c3d3d7121a368e1edeb132149184a3bb4688b595e",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240822421-1-pxd016503-2 successfully finalized. Artifact ID 18026619566",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52240822421-1-pxd016503-2 has been successfully uploaded! Final size is 27640 bytes. Artifact ID is 18026619566"
+        ]
+      }
+    },
+    {
+      "object_index": 3,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52244918029,
+      "run_attempt": 1,
+      "job_id": 161562660460,
+      "job_name": "Receive fixed Bronze source metadata (3)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18029207590,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52244918029-1-pxd016503-3",
+      "artifact_size_bytes": 27648,
+      "artifact_sha256": "117505be201a119c979e34a75b111868f11845567c3e42d50da5198301e9081b",
+      "artifact_expires": "2027-01-11T07:08:34Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149994,
+      "member_sha256": "50e20b9dfc9faf986c2b56f0410207c5dda5a96c43ad811a554023c3c927d04f",
+      "upload_step": {
+        "job_id": 161562660460,
+        "artifact_id": 18029207590,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52244918029-1-pxd016503-3",
+        "artifact_sha256": "117505be201a119c979e34a75b111868f11845567c3e42d50da5198301e9081b",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "f24bfe95b08e19f74d6ff90844cf6c2152b8587a3958eefa14c810ce71bbf9ec"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:08:35Z",
+      "started_at": "2026-12-28T07:06:17Z",
+      "completed_at": "2026-12-28T07:08:37Z",
+      "retained_upload_projection": {
+        "job_id": 161562660460,
+        "job_name": "Receive fixed Bronze source metadata (3)",
+        "run_id": 52244918029,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18029207590,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52244918029-1-pxd016503-3",
+        "artifact_sha256": "117505be201a119c979e34a75b111868f11845567c3e42d50da5198301e9081b",
+        "size_bytes": 27648,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 117505be201a119c979e34a75b111868f11845567c3e42d50da5198301e9081b",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52244918029-1-pxd016503-3 successfully finalized. Artifact ID 18029207590",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52244918029-1-pxd016503-3 has been successfully uploaded! Final size is 27648 bytes. Artifact ID is 18029207590"
+        ]
+      }
+    },
+    {
+      "object_index": 4,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52241613653,
+      "run_attempt": 1,
+      "job_id": 161552161195,
+      "job_name": "Receive fixed Bronze source metadata (4)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18029630113,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52241613653-1-pxd016503-4",
+      "artifact_size_bytes": 27642,
+      "artifact_sha256": "34d517efa91464b9c00a7da2feb782a8bc75406bbf3872e0892144873ef2199f",
+      "artifact_expires": "2027-01-11T06:49:23Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149998,
+      "member_sha256": "a6f97a11d9b376eef6b377dbf380f53e4d5f00f65521e802539b18f5d838419d",
+      "upload_step": {
+        "job_id": 161552161195,
+        "artifact_id": 18029630113,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52241613653-1-pxd016503-4",
+        "artifact_sha256": "34d517efa91464b9c00a7da2feb782a8bc75406bbf3872e0892144873ef2199f",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "8fae5854ac96740f5ef153676344275e3be549cdffc472b3a0b5f829c5ed2633"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T06:49:25Z",
+      "started_at": "2026-12-28T06:42:36Z",
+      "completed_at": "2026-12-28T06:49:28Z",
+      "retained_upload_projection": {
+        "job_id": 161552161195,
+        "job_name": "Receive fixed Bronze source metadata (4)",
+        "run_id": 52241613653,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18029630113,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52241613653-1-pxd016503-4",
+        "artifact_sha256": "34d517efa91464b9c00a7da2feb782a8bc75406bbf3872e0892144873ef2199f",
+        "size_bytes": 27642,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 34d517efa91464b9c00a7da2feb782a8bc75406bbf3872e0892144873ef2199f",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52241613653-1-pxd016503-4 successfully finalized. Artifact ID 18029630113",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52241613653-1-pxd016503-4 has been successfully uploaded! Final size is 27642 bytes. Artifact ID is 18029630113"
+        ]
+      }
+    },
+    {
+      "object_index": 5,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52247051653,
+      "run_attempt": 1,
+      "job_id": 161569424193,
+      "job_name": "Receive fixed Bronze source metadata (5)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18029613221,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52247051653-1-pxd016503-5",
+      "artifact_size_bytes": 27685,
+      "artifact_sha256": "e782e82d18f5c4368525afa6de4f26866313d8e0bb46ca81b2ea8ef775438ec3",
+      "artifact_expires": "2027-01-11T07:25:56Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150245,
+      "member_sha256": "58869489b6c54f388ef3e2e38a791896d5a9a94b86002c432d9954d9779a920a",
+      "upload_step": {
+        "job_id": 161569424193,
+        "artifact_id": 18029613221,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52247051653-1-pxd016503-5",
+        "artifact_sha256": "e782e82d18f5c4368525afa6de4f26866313d8e0bb46ca81b2ea8ef775438ec3",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "46fc0e0610890793d9997a71dc5307c1c00d9f26d573c2db4d08be92969b1a05"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:25:57Z",
+      "started_at": "2026-12-28T07:21:28Z",
+      "completed_at": "2026-12-28T07:25:59Z",
+      "retained_upload_projection": {
+        "job_id": 161569424193,
+        "job_name": "Receive fixed Bronze source metadata (5)",
+        "run_id": 52247051653,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18029613221,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52247051653-1-pxd016503-5",
+        "artifact_sha256": "e782e82d18f5c4368525afa6de4f26866313d8e0bb46ca81b2ea8ef775438ec3",
+        "size_bytes": 27685,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is e782e82d18f5c4368525afa6de4f26866313d8e0bb46ca81b2ea8ef775438ec3",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52247051653-1-pxd016503-5 successfully finalized. Artifact ID 18029613221",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52247051653-1-pxd016503-5 has been successfully uploaded! Final size is 27685 bytes. Artifact ID is 18029613221"
+        ]
+      }
+    },
+    {
+      "object_index": 6,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52245335624,
+      "run_attempt": 1,
+      "job_id": 161563988483,
+      "job_name": "Receive fixed Bronze source metadata (6)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18028957756,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245335624-1-pxd016503-6",
+      "artifact_size_bytes": 27691,
+      "artifact_sha256": "26d5855fc1c31d7a8e8ae0a5157921cae31eb3a41e21f24f4cb239038500ac80",
+      "artifact_expires": "2027-01-11T07:11:27Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150241,
+      "member_sha256": "5f035d820a815d98b78ff8b6cc9ece1294dda9c926fcaf875ffa6876877e4469",
+      "upload_step": {
+        "job_id": 161563988483,
+        "artifact_id": 18028957756,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245335624-1-pxd016503-6",
+        "artifact_sha256": "26d5855fc1c31d7a8e8ae0a5157921cae31eb3a41e21f24f4cb239038500ac80",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "72160be81d711ba1ee3df70cda5b995167e756a4bc20149abac2e6bd45d89f35"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:11:27Z",
+      "started_at": "2026-12-28T07:09:16Z",
+      "completed_at": "2026-12-28T07:11:29Z",
+      "retained_upload_projection": {
+        "job_id": 161563988483,
+        "job_name": "Receive fixed Bronze source metadata (6)",
+        "run_id": 52245335624,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18028957756,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245335624-1-pxd016503-6",
+        "artifact_sha256": "26d5855fc1c31d7a8e8ae0a5157921cae31eb3a41e21f24f4cb239038500ac80",
+        "size_bytes": 27691,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 26d5855fc1c31d7a8e8ae0a5157921cae31eb3a41e21f24f4cb239038500ac80",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245335624-1-pxd016503-6 successfully finalized. Artifact ID 18028957756",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245335624-1-pxd016503-6 has been successfully uploaded! Final size is 27691 bytes. Artifact ID is 18028957756"
+        ]
+      }
+    },
+    {
+      "object_index": 7,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52242615446,
+      "run_attempt": 1,
+      "job_id": 161555356798,
+      "job_name": "Receive fixed Bronze source metadata (7)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18028154628,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52242615446-1-pxd016503-7",
+      "artifact_size_bytes": 27689,
+      "artifact_sha256": "b772471811c1e312c3c118799c844e1de8b0c388fe2f32a21892b8cb53bef940",
+      "artifact_expires": "2027-01-11T06:53:51Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150257,
+      "member_sha256": "a833318895d1b1da21731683569b28aec28b4a7260442843515089b755262047",
+      "upload_step": {
+        "job_id": 161555356798,
+        "artifact_id": 18028154628,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52242615446-1-pxd016503-7",
+        "artifact_sha256": "b772471811c1e312c3c118799c844e1de8b0c388fe2f32a21892b8cb53bef940",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "fa0a34b2cfe4906ac025417a5b151076d922c31af1b9b43b6b370b873e2a830c"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T06:53:53Z",
+      "started_at": "2026-12-28T06:49:53Z",
+      "completed_at": "2026-12-28T06:53:56Z",
+      "retained_upload_projection": {
+        "job_id": 161555356798,
+        "job_name": "Receive fixed Bronze source metadata (7)",
+        "run_id": 52242615446,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18028154628,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52242615446-1-pxd016503-7",
+        "artifact_sha256": "b772471811c1e312c3c118799c844e1de8b0c388fe2f32a21892b8cb53bef940",
+        "size_bytes": 27689,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is b772471811c1e312c3c118799c844e1de8b0c388fe2f32a21892b8cb53bef940",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52242615446-1-pxd016503-7 successfully finalized. Artifact ID 18028154628",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52242615446-1-pxd016503-7 has been successfully uploaded! Final size is 27689 bytes. Artifact ID is 18028154628"
+        ]
+      }
+    },
+    {
+      "object_index": 8,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52239772742,
+      "run_attempt": 1,
+      "job_id": 161546372693,
+      "job_name": "Receive fixed Bronze source metadata (8)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18027258341,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52239772742-1-pxd016503-8",
+      "artifact_size_bytes": 27649,
+      "artifact_sha256": "44ea54cb538fd6ff7ed2c5ea5a29b09425a59e99087f120ef6e5fc42aabc79ae",
+      "artifact_expires": "2027-01-11T06:31:04Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149993,
+      "member_sha256": "59bc84be0301a4dc1f1a31ab414b91c5b93b47b4c5a5d6077c3e8e5fe25a7870",
+      "upload_step": {
+        "job_id": 161546372693,
+        "artifact_id": 18027258341,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52239772742-1-pxd016503-8",
+        "artifact_sha256": "44ea54cb538fd6ff7ed2c5ea5a29b09425a59e99087f120ef6e5fc42aabc79ae",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "9c5baf83ae60c41a817d2b51d73af1b3e6460f10610e454842ecd7f29cab3f43"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T06:31:05Z",
+      "started_at": "2026-12-28T06:29:27Z",
+      "completed_at": "2026-12-28T06:31:07Z",
+      "retained_upload_projection": {
+        "job_id": 161546372693,
+        "job_name": "Receive fixed Bronze source metadata (8)",
+        "run_id": 52239772742,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18027258341,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52239772742-1-pxd016503-8",
+        "artifact_sha256": "44ea54cb538fd6ff7ed2c5ea5a29b09425a59e99087f120ef6e5fc42aabc79ae",
+        "size_bytes": 27649,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 44ea54cb538fd6ff7ed2c5ea5a29b09425a59e99087f120ef6e5fc42aabc79ae",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52239772742-1-pxd016503-8 successfully finalized. Artifact ID 18027258341",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52239772742-1-pxd016503-8 has been successfully uploaded! Final size is 27649 bytes. Artifact ID is 18027258341"
+        ]
+      }
+    },
+    {
+      "object_index": 9,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52245729404,
+      "run_attempt": 1,
+      "job_id": 161565243379,
+      "job_name": "Receive fixed Bronze source metadata (9)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18029756813,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245729404-1-pxd016503-9",
+      "artifact_size_bytes": 27649,
+      "artifact_sha256": "2b17be9be2cf9c5073b3700098e38208e674c59dcce6c9c991d46d0aedd1369d",
+      "artifact_expires": "2027-01-11T07:14:15Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149994,
+      "member_sha256": "1c4e9652c09bde5398bfaa273bca608c85b69df919f6c5f801c819994274b93e",
+      "upload_step": {
+        "job_id": 161565243379,
+        "artifact_id": 18029756813,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245729404-1-pxd016503-9",
+        "artifact_sha256": "2b17be9be2cf9c5073b3700098e38208e674c59dcce6c9c991d46d0aedd1369d",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "78d8c55b055345fa1e1ab8f352025f820fa7d2beaf7674e8aafda544c4100284"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:14:16Z",
+      "started_at": "2026-12-28T07:12:02Z",
+      "completed_at": "2026-12-28T07:14:17Z",
+      "retained_upload_projection": {
+        "job_id": 161565243379,
+        "job_name": "Receive fixed Bronze source metadata (9)",
+        "run_id": 52245729404,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18029756813,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245729404-1-pxd016503-9",
+        "artifact_sha256": "2b17be9be2cf9c5073b3700098e38208e674c59dcce6c9c991d46d0aedd1369d",
+        "size_bytes": 27649,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 2b17be9be2cf9c5073b3700098e38208e674c59dcce6c9c991d46d0aedd1369d",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245729404-1-pxd016503-9 successfully finalized. Artifact ID 18029756813",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52245729404-1-pxd016503-9 has been successfully uploaded! Final size is 27649 bytes. Artifact ID is 18029756813"
+        ]
+      }
+    },
+    {
+      "object_index": 10,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52246107591,
+      "run_attempt": 1,
+      "job_id": 161566449110,
+      "job_name": "Receive fixed Bronze source metadata (10)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18029089196,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246107591-1-pxd016503-10",
+      "artifact_size_bytes": 27698,
+      "artifact_sha256": "03accf9df2c184ff19d2dc3fba3b4cbe8d619b332432c8ae447ba0872cc9ece1",
+      "artifact_expires": "2027-01-11T07:18:06Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 150310,
+      "member_sha256": "2f99ad0bec2da72d763c7ee7310f523a5a297fd446e036ca58146c9a1910bec6",
+      "upload_step": {
+        "job_id": 161566449110,
+        "artifact_id": 18029089196,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246107591-1-pxd016503-10",
+        "artifact_sha256": "03accf9df2c184ff19d2dc3fba3b4cbe8d619b332432c8ae447ba0872cc9ece1",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "e602cddb58765b862d19c83ab75d53149468d5d8b7558e4b150398e968e52bd7"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:18:08Z",
+      "started_at": "2026-12-28T07:14:45Z",
+      "completed_at": "2026-12-28T07:18:11Z",
+      "retained_upload_projection": {
+        "job_id": 161566449110,
+        "job_name": "Receive fixed Bronze source metadata (10)",
+        "run_id": 52246107591,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18029089196,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246107591-1-pxd016503-10",
+        "artifact_sha256": "03accf9df2c184ff19d2dc3fba3b4cbe8d619b332432c8ae447ba0872cc9ece1",
+        "size_bytes": 27698,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 03accf9df2c184ff19d2dc3fba3b4cbe8d619b332432c8ae447ba0872cc9ece1",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246107591-1-pxd016503-10 successfully finalized. Artifact ID 18029089196",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246107591-1-pxd016503-10 has been successfully uploaded! Final size is 27698 bytes. Artifact ID is 18029089196"
+        ]
+      }
+    },
+    {
+      "object_index": 11,
+      "repository": "edithatogo/rare-venomics",
+      "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+      "event": "workflow_dispatch",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "run_id": 52246670118,
+      "run_attempt": 1,
+      "job_id": 161568247897,
+      "job_name": "Receive fixed Bronze source metadata (11)",
+      "run_status": "completed",
+      "run_conclusion": "success",
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "artifact_id": 18030895595,
+      "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246670118-1-pxd016503-11",
+      "artifact_size_bytes": 27645,
+      "artifact_sha256": "2c491fa5747bccdd499ad0c9e6c1546b707251b6bd4a96439bda12c3d8a21f0d",
+      "artifact_expires": "2027-01-11T07:20:34Z",
+      "member_name": "bronze-source-inventory-receipt.json",
+      "member_size_bytes": 149994,
+      "member_sha256": "1bf31194da1a106d4e89ed923960f2612cd2bcf0ce9b5716de6b6ec468576f58",
+      "upload_step": {
+        "job_id": 161568247897,
+        "artifact_id": 18030895595,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246670118-1-pxd016503-11",
+        "artifact_sha256": "2c491fa5747bccdd499ad0c9e6c1546b707251b6bd4a96439bda12c3d8a21f0d",
+        "conclusion": "success",
+        "representation": "received_upload_step_projection",
+        "evidence_sha256": "d2b557c25be57acfd7b35296f072d11937379b7d878cfa68df2242243c065825"
+      },
+      "artifact_expired": false,
+      "reviewer": "/root/conductor_toxicology_evidence",
+      "observed_at": "2026-12-28T14:40:16Z",
+      "artifact_created": "2026-12-28T07:20:35Z",
+      "started_at": "2026-12-28T07:18:43Z",
+      "completed_at": "2026-12-28T07:20:38Z",
+      "retained_upload_projection": {
+        "job_id": 161568247897,
+        "job_name": "Receive fixed Bronze source metadata (11)",
+        "run_id": 52246670118,
+        "run_attempt": 1,
+        "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "artifact_id": 18030895595,
+        "artifact_name": "bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246670118-1-pxd016503-11",
+        "artifact_sha256": "2c491fa5747bccdd499ad0c9e6c1546b707251b6bd4a96439bda12c3d8a21f0d",
+        "size_bytes": 27645,
+        "upload_step": 7,
+        "step_conclusions": [
+          [
+            3,
+            "Require the exact current main checkout",
+            "success"
+          ],
+          [
+            6,
+            "Receive fixed source metadata and requested byte observations",
+            "success"
+          ],
+          [
+            7,
+            "Preserve only the projected metadata and requested identity receipts",
+            "success"
+          ]
+        ],
+        "representation": "received_upload_step_projection",
+        "conclusion": "success",
+        "line_numbers": [
+          290,
+          292,
+          293
+        ],
+        "source_lines": [
+          "SHA256 digest of uploaded artifact is 2c491fa5747bccdd499ad0c9e6c1546b707251b6bd4a96439bda12c3d8a21f0d",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246670118-1-pxd016503-11 successfully finalized. Artifact ID 18030895595",
+          "Artifact bronze-source-metadata-2687a141c0eead1806b767577c95b108ba53b8f0-52246670118-1-pxd016503-11 has been successfully uploaded! Final size is 27645 bytes. Artifact ID is 18030895595"
+        ]
+      }
+    }
+  ],
+  "event": "workflow_dispatch",
+  "provider_review": "The integrator checked the GitHub workflow, job, upload and artifact metadata. Both read-only reviewers checked the retained projections. Expiry records the observed status on the verification date.",
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}
